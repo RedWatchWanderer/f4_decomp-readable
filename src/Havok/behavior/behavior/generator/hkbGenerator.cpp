@@ -36,7 +36,7 @@ bool hkbGenerator::canRecycleOutput() const
 namespace ns_hkbGenerator_updateSync {
 struct hkbGenerator;
 struct Object2;
-struct Object3;
+struct hkMemoryAllocator;
 struct hkbGeneratorSyncInfo;
 
 struct hkbGenerator
@@ -48,13 +48,13 @@ struct hkbGenerator
 struct Object2
 {
     uint8_t pad0[0x58];
-    Object3* m58; // +0x58
+    hkMemoryAllocator* m58; // +0x58
 };
 
-struct Object3
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void* vf1(int);
+    virtual void* blockAlloc(int);
 };
 
 struct hkbGeneratorSyncInfo
@@ -77,7 +77,7 @@ void* hkbGenerator_updateSync(hkbGenerator* apArg1)
     if (apArg1->m_syncInfo == 0)
     {
         Object2* result = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        void* result2 = result->m58->vf1(0xa8);
+        void* result2 = result->m58->blockAlloc(0xa8);
         void* value4 = result2;
         if (result2 != 0)
         {
@@ -163,10 +163,10 @@ void hkbGenerator::computePartitionInfo(const hkArray<hkbNodeChildInfo> &activeC
 namespace ns_hkbGenerator_discardSyncInfo {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
-struct Object {
+struct hkMemoryAllocator {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10(void* ptr, uint32_t size);
+    virtual void blockAlloc();
+    virtual void blockFree(void* ptr, uint32_t size);
 };
 
 struct TlsBlock {
@@ -181,7 +181,7 @@ struct TlsBlock {
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    Object* allocator;
+    hkMemoryAllocator* allocator;
 };
 
 class hkbGeneratorSyncInfo;
@@ -210,7 +210,7 @@ void hkbGenerator::discardSyncInfo()
     void* buffer = m_syncInfo;
     if (buffer) {
         TlsBlock* tls = (TlsBlock*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        tls->allocator->unk10(buffer, 0xa8);
+        tls->allocator->blockFree(buffer, 0xa8);
     }
     m_syncInfo = 0;
 }
@@ -226,11 +226,11 @@ struct TlsSlot
     void* unk58;
 };
 
-struct Object
+struct hkMemoryAllocator
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10(void* pointer, uint32_t size);
+    virtual void blockAlloc();
+    virtual void blockFree(void* pointer, uint32_t size);
 };
 
 void hkbGeneratorSyncInfo_operator_delete(void* p)
@@ -239,7 +239,7 @@ void hkbGeneratorSyncInfo_operator_delete(void* p)
         return;
 
     TlsSlot* tls = (TlsSlot*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    Object* allocator = (Object*)tls->unk58;
-    allocator->unk10(p, 0xa8);
+    hkMemoryAllocator* allocator = (hkMemoryAllocator*)tls->unk58;
+    allocator->blockFree(p, 0xa8);
 }
 }   // namespace ns_hkbGeneratorSyncInfo_operator_delete

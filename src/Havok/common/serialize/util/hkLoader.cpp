@@ -8,13 +8,13 @@
 
 // @f4 0x1417487e0
 namespace ns_hkLoader_load_char {
-struct GlobalObject
+struct hkBuiltinTypeRegistry
 {
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void* unk20();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void* getTypeInfoRegistry();
 };
 
 struct hkLoader
@@ -31,11 +31,11 @@ struct hkLoader
     virtual void unk48(void* arg, void* result);
 };
 
-extern GlobalObject* hkSingleton_hkBuiltinTypeRegistry_s_instance;
+extern hkBuiltinTypeRegistry* hkSingleton_hkBuiltinTypeRegistry_s_instance;
 
 void hkLoader_load_char(hkLoader* self, void* filename)
 {
-    void* result = hkSingleton_hkBuiltinTypeRegistry_s_instance->unk20();
+    void* result = hkSingleton_hkBuiltinTypeRegistry_s_instance->getTypeInfoRegistry();
     self->unk48(filename, result);
 }
 }   // namespace ns_hkLoader_load_char
@@ -43,12 +43,12 @@ void hkLoader_load_char(hkLoader* self, void* filename)
 // @f4 0x141748820
 namespace ns_hkLoader_load_hkStreamReader {
 class hkStreamReader;
-struct Service
+struct hkBuiltinTypeRegistry
 {
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
     virtual void* acquire();
 };
 
@@ -65,7 +65,7 @@ struct hkLoader
     virtual void invoke(void* arg, void* value);
 };
 
-extern Service* hkSingleton_hkBuiltinTypeRegistry_s_instance;
+extern hkBuiltinTypeRegistry* hkSingleton_hkBuiltinTypeRegistry_s_instance;
 
 void hkLoader_load_hkStreamReader(hkLoader* handler, hkStreamReader* streamIn)
 {

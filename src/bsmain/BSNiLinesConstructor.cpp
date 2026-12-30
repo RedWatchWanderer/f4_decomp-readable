@@ -257,10 +257,10 @@ void BSNiLinesConstructor::AddLines(BSScrapArray<NiPoint3> const& arVertexArray,
 // @f4 0x141d039a0
 namespace ns_BSNiLinesConstructor_Flush {
 struct BSNiLinesConstructor;
-struct Object2;
-struct Object3;
+struct IRendererResourceManager;
+struct NiShadeProperty;
 struct Object4;
-struct Object5;
+struct NiRefObject;
 struct NiNode;
 
 class NiPoint3;
@@ -276,112 +276,112 @@ struct BSNiLinesConstructor
     void Flush();
 };
 
-struct Object2
+struct IRendererResourceManager
 {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
     virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
+    virtual void CreateTriShapeRendererData();
+    virtual void CreateSubIndexTriShape();
+    virtual void IncRefTriShape();
+    virtual void DecRefTriShape();
     virtual void vf8();
     virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void* vf18(unsigned int, void*, int, void*, __int64, __int64, __int64, __int64, __int64, void*, __int64, __int64, __int64, __int64, __int64);
+    virtual void IncRefDynamicTriShape();
+    virtual void DecRefDynamicTriShape();
+    virtual void ConvertBSTriShapeToBSDynamicTriShape();
+    virtual void ApplyMaterials();
+    virtual void SetTriShapeStreamDynamicFlags();
+    virtual void CreateParticleShape();
+    virtual void IncRefParticleShape();
+    virtual void DecRefParticleShape();
+    virtual void* CreateLineShape(unsigned int, void*, int, void*, __int64, __int64, __int64, __int64, __int64, void*, __int64, __int64, __int64, __int64, __int64);
     virtual void vf19();
     virtual void vf20();
     virtual void vf21();
-    virtual void vf22();
-    virtual void vf23();
-    virtual void vf24();
-    virtual void vf25();
-    virtual void vf26();
-    virtual void vf27();
-    virtual void vf28();
-    virtual void vf29();
-    virtual void vf30();
-    virtual void vf31();
-    virtual void vf32();
-    virtual void vf33();
-    virtual void vf34();
-    virtual void vf35();
-    virtual void vf36();
-    virtual void vf37();
-    virtual void vf38();
-    virtual void vf39();
-    virtual void vf40();
-    virtual void vf41();
-    virtual Object3* vf42(unsigned char, int);
+    virtual void IncRefLines();
+    virtual void DecRefLines();
+    virtual void IncRefDynamicLines();
+    virtual void DecRefDynamicLines();
+    virtual void LoadTexture();
+    virtual void CreateStreamingTexture();
+    virtual void ReadStreamingTextureData();
+    virtual void CreateStreamingTextureArraySlice();
+    virtual void ReadStreamingTextureDataToArraySlice();
+    virtual void FinishStreamingTexture();
+    virtual void IncRefTexture();
+    virtual void DecRefTexture();
+    virtual void GetTextureWidthHeight();
+    virtual void GetTextureFormat();
+    virtual void UpdateTextureToDesiredMipLevel();
+    virtual void LoadUpgradeTextureData();
+    virtual void UpdateStreamingTextureToDesiredMipLevel();
+    virtual void FinishStreamingTextureUpgade();
+    virtual void CreateVertexBuffer();
+    virtual void DecRefVertexBuffer();
+    virtual NiShadeProperty* CreateDefaultEffectShaderProperty(unsigned char, int);
 };
 
-struct Object3
+struct NiShadeProperty
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void vf3();
     virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
-    virtual void vf21();
-    virtual void vf22();
-    virtual void vf23();
-    virtual void vf24();
-    virtual void vf25();
-    virtual void vf26();
-    virtual void vf27();
-    virtual void vf28();
-    virtual void vf29();
-    virtual void vf30();
-    virtual void vf31();
-    virtual void vf32();
-    virtual void vf33();
-    virtual void vf34();
-    virtual void vf35();
-    virtual void vf36();
-    virtual void vf37();
-    virtual void vf38();
-    virtual void vf39();
-    virtual void vf40();
-    virtual void vf41();
-    virtual void* vf42(Object4*);
-    int m8;
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
+    virtual void Type();
+    virtual void Update();
+    virtual void* SetupGeometry(Object4*);
+    int m_uiRefCount;
 };
 
 struct Object4
 {
     uint8_t pad0[0x138];
-    Object5* m138;
+    NiRefObject* m138;
 };
 
-struct Object5
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8;
+    virtual void* DeleteThis();
+    int m_uiRefCount;
 };
 
 struct NiNode
@@ -447,7 +447,7 @@ struct NiNode
     virtual void* AttachChild(Object4*, unsigned char);
 };
 
-extern Object2* IRendererResourceManager_pInstance;
+extern IRendererResourceManager* IRendererResourceManager_pInstance;
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_GetThreadScrapHeap(void*);
@@ -484,27 +484,27 @@ void BSNiLinesConstructor::Flush()
         }
         memcpy(vertices, pVertexArray, (((unsigned __int64)(unsigned int)uiVertexCount) * 3) << 2);
         memcpy(normals, pColorArray, ((unsigned __int64)(unsigned int)uiVertexCount) << 4);
-        Object4* meshData = (Object4*)IRendererResourceManager_pInstance->vf18((unsigned int)indexCount >> 1, indices, uiVertexCount, vertices, 0, 0, 0, 0, 0, normals, 0, 0, 0, 0, 0);
-        Object3* mesh = (Object3*)(IRendererResourceManager_pInstance->vf42(1, 0));
+        Object4* meshData = (Object4*)IRendererResourceManager_pInstance->CreateLineShape((unsigned int)indexCount >> 1, indices, uiVertexCount, vertices, 0, 0, 0, 0, 0, normals, 0, 0, 0, 0, 0);
+        NiShadeProperty* mesh = (NiShadeProperty*)(IRendererResourceManager_pInstance->CreateDefaultEffectShaderProperty(1, 0));
         if (mesh != 0)
         {
-            mesh->vf42(meshData);
+            mesh->SetupGeometry(meshData);
         }
         if (meshData->m138 != (void*)mesh)
         {
-            Object5* oldRef = meshData->m138;
+            NiRefObject* oldRef = meshData->m138;
             if (mesh != 0)
             {
                 void* newRef = meshData->m138;
-                _InterlockedIncrement((long*)&mesh->m8);
-                oldRef = (Object5*)newRef;
+                _InterlockedIncrement((long*)&mesh->m_uiRefCount);
+                oldRef = (NiRefObject*)newRef;
             }
-            meshData->m138 = (Object5*)mesh;
+            meshData->m138 = (NiRefObject*)mesh;
             if (oldRef != 0)
             {
-                long fc_t1 = _InterlockedDecrement ( ( long * ) & oldRef -> m8 ) ;
+                long fc_t1 = _InterlockedDecrement ( ( long * ) & oldRef -> m_uiRefCount ) ;
                 if ( fc_t1 == 0 ) {
-                    oldRef->vf1();
+                    oldRef->DeleteThis();
                 }
             }
         }

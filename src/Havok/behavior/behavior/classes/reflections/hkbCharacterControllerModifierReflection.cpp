@@ -20,14 +20,14 @@ void finishLoadedObjecthkbCharacterControllerModifier(void* apThis)
 namespace ns_cleanupLoadedObjecthkbCharacterControllerModifier {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkbCharacterControllerModifier;
 
-struct Object
+struct hkbCharacterControllerModifier
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbCharacterControllerModifier(Object* p)
+void cleanupLoadedObjecthkbCharacterControllerModifier(hkbCharacterControllerModifier* p)
 {
     p->vf0(0);
 }

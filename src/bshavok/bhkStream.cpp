@@ -615,13 +615,13 @@ void NiStreamSaveBinary_hkVector4f(Object* object, void* context)
 
 // @f4 0x141dbac50
 namespace ns_hkObjectResource_stealContents_hkRootLevelContainer {
-class DispatchInterface_1c {
+class hkBuiltinTypeRegistry {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t getTypeInfoRegistry() = 0;
 };
 uint64_t hkRootLevelContainer_staticClass();
 uint64_t hkClass_getName(uint64_t);
@@ -632,7 +632,7 @@ extern uint64_t hkSingleton_hkBuiltinTypeRegistry_s_instance;
 void hkObjectResource_stealContents_hkRootLevelContainer(uint64_t self)
 {
     const uint64_t value1 = hkSingleton_hkBuiltinTypeRegistry_s_instance;
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_1c*>(value1)->Invoke();
+    const uint64_t callResult1 = reinterpret_cast<hkBuiltinTypeRegistry*>(value1)->getTypeInfoRegistry();
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self);
     const uint64_t callResult2 = hkRootLevelContainer_staticClass();
     const uint64_t callResult3 = hkClass_getName(callResult2);

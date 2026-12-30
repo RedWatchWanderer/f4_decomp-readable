@@ -390,11 +390,11 @@ struct SoundCallbackMgr {
     uint8_t unk0[0xc];
     BSSpinLock m_0c;
     uint8_t unk1[0x10];
-    uint32_t m_24;
-    uint32_t m_28;
-    uint32_t m_2c;
+    uint32_t kWaitingOnSoundFinished_uiSize;
+    uint32_t kWaitingOnSoundFinished_uiFree;
+    uint32_t kWaitingOnSoundFinished_uiLastFree;
     uint8_t unk2[0x10];
-    Entry* m_40;
+    Entry* kWaitingOnSoundFinished_pTable;
 
     void DropAllRunningData();
 };
@@ -403,9 +403,9 @@ struct SoundCallbackMgr {
 void SoundCallbackMgr::DropAllRunningData() {
     TLSAutoTag tag(0x12);
     BSAutoLock<BSSpinLock> guard(m_0c);
-    Entry* e = m_40;
+    Entry* e = kWaitingOnSoundFinished_pTable;
     if (e) {
-        uint32_t n = m_24;
+        uint32_t n = kWaitingOnSoundFinished_uiSize;
         while (n != 0) {
             --n;
             if (e->m_10) {
@@ -423,9 +423,9 @@ void SoundCallbackMgr::DropAllRunningData() {
             ++e;
         }
     } else {
-        m_24 = 0;
+        kWaitingOnSoundFinished_uiSize = 0;
     }
-    m_28 = m_24;
-    m_2c = m_24;
+    kWaitingOnSoundFinished_uiFree = kWaitingOnSoundFinished_uiSize;
+    kWaitingOnSoundFinished_uiLastFree = kWaitingOnSoundFinished_uiSize;
 }
 }   // namespace ns_GameScript_SoundCallbackMgr_DropAllRunningData

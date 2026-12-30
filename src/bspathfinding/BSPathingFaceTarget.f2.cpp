@@ -113,9 +113,9 @@ struct Vec {
 
 struct IMovementState {
     virtual void Dummy0();
-    virtual void Dummy1();
-    virtual void Dummy2();
-    virtual void Dummy3();
+    virtual void DoGetNumericID();
+    virtual void DoGetPathingLocation();
+    virtual void DoGetLocation();
     virtual void GetRotation(Vec* out);
 };
 

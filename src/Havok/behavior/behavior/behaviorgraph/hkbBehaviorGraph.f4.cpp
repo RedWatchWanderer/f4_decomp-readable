@@ -3044,7 +3044,7 @@ public:
     virtual bool isValid(const hkbCharacter *character, ErrorString &errorString) const;
     virtual void precompute(); virtual void cloneNode(); virtual void createInternalState(); virtual void getInternalState();
     virtual void getInternalStateUser(); virtual void setInternalState(); virtual void setInternalStateUser(); virtual void getActiveEvents();
-    virtual void getActiveVariablesSpecial(); virtual void v23(); virtual void v24();
+    virtual void getActiveVariablesSpecial(); virtual void generate(); virtual void canRecycleOutput();
     virtual void updateSync(const hkbContext &context);
     char m_pad[0x78 - 8];
     hkbGeneratorSyncInfo *m_syncInfo;

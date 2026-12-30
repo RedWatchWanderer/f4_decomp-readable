@@ -572,72 +572,72 @@ public:
     hkUint32 m_memSizeAndRefCount;
 };
 
-class LocalBhkCharacterController
+class bhkCharacterController
 {
 public:
     virtual void Slot00() = 0;
-    virtual void Slot01() = 0;
-    virtual void Slot02() = 0;
+    virtual void DeleteThis() = 0;
+    virtual void GetRTTI() = 0;
     virtual void Slot03() = 0;
     virtual void Slot04() = 0;
-    virtual void Slot05() = 0;
-    virtual void Slot06() = 0;
-    virtual void Slot07() = 0;
-    virtual void Slot08() = 0;
-    virtual void Slot09() = 0;
-    virtual void Slot10() = 0;
-    virtual void Slot11() = 0;
-    virtual void Slot12() = 0;
-    virtual void Slot13() = 0;
-    virtual void Slot14() = 0;
-    virtual void Slot15() = 0;
-    virtual void Slot16() = 0;
-    virtual void Slot17() = 0;
-    virtual void Slot18() = 0;
-    virtual void Slot19() = 0;
-    virtual void Slot20() = 0;
-    virtual void Slot21() = 0;
-    virtual void Slot22() = 0;
-    virtual void Slot23() = 0;
-    virtual void Slot24() = 0;
-    virtual void Slot25() = 0;
-    virtual void Slot26() = 0;
-    virtual void Slot27() = 0;
-    virtual void Slot28() = 0;
-    virtual void Slot29() = 0;
-    virtual void Slot30() = 0;
-    virtual void Slot31() = 0;
-    virtual void Slot32() = 0;
-    virtual void Slot33() = 0;
-    virtual void Slot34() = 0;
-    virtual void Slot35() = 0;
-    virtual void Slot36() = 0;
-    virtual void Slot37() = 0;
-    virtual void Slot38() = 0;
-    virtual void Slot39() = 0;
-    virtual void Slot40() = 0;
-    virtual void Slot41() = 0;
-    virtual void Slot42() = 0;
-    virtual void Slot43() = 0;
-    virtual void Slot44() = 0;
-    virtual void Slot45() = 0;
-    virtual void Slot46() = 0;
-    virtual void Slot47() = 0;
-    virtual void Slot48() = 0;
-    virtual void Slot49() = 0;
-    virtual void Slot50() = 0;
-    virtual void Slot51() = 0;
-    virtual void Slot52() = 0;
-    virtual void Slot53() = 0;
-    virtual void Slot54() = 0;
-    virtual void Slot55() = 0;
-    virtual void Slot56() = 0;
-    virtual void Slot57() = 0;
+    virtual void IsSwitchNode() = 0;
+    virtual void IsFadeNode() = 0;
+    virtual void IsMultiBoundNode() = 0;
+    virtual void IsGeometry() = 0;
+    virtual void IsTriStrips() = 0;
+    virtual void IsTriShape() = 0;
+    virtual void IsDynamicTriShape() = 0;
+    virtual void IsSegmentedTriShape() = 0;
+    virtual void IsSubIndexTriShape() = 0;
+    virtual void IsNiGeometry() = 0;
+    virtual void IsNiTriBasedGeom() = 0;
+    virtual void IsNiTriShape() = 0;
+    virtual void IsParticlesGeom() = 0;
+    virtual void IsParticleSystem() = 0;
+    virtual void IsLinesGeom() = 0;
+    virtual void IsLight() = 0;
+    virtual void IsBhkNiCollisionObject() = 0;
+    virtual void IsBhkBlendCollisionObject() = 0;
+    virtual void IsBhkRigidBody() = 0;
+    virtual void IsBhkLimitedHingeConstraint() = 0;
+    virtual void IsbhkNPCollisionObject() = 0;
+    virtual void CreateClone() = 0;
+    virtual void LoadBinary() = 0;
+    virtual void LinkObject() = 0;
+    virtual void RegisterStreamables() = 0;
+    virtual void SaveBinary() = 0;
+    virtual void IsEqual() = 0;
+    virtual void ProcessClone() = 0;
+    virtual void PostLinkObject() = 0;
+    virtual void StreamCanSkip() = 0;
+    virtual void GetStreamableRTTI() = 0;
+    virtual void GetBlockAllocationSize() = 0;
+    virtual void GetGroup() = 0;
+    virtual void SetGroup() = 0;
+    virtual void IsNiControllerManager() = 0;
+    virtual void SetSceneGraphObject() = 0;
+    virtual void UpdateWorldData() = 0;
+    virtual void Initialize() = 0;
+    virtual void Convert() = 0;
+    virtual void LockMotionImpl() = 0;
+    virtual void CreateInstance() = 0;
+    virtual void AddToWorld() = 0;
+    virtual void RemoveFromWorld() = 0;
+    virtual void SetCollisionFilterInfo() = 0;
+    virtual void GetKeepDistanceImpl() = 0;
+    virtual void InitPhysicsSystemImpl() = 0;
+    virtual void GetPositionImpl() = 0;
+    virtual void SetPositionImpl() = 0;
+    virtual void GetPredictedPositionImpl() = 0;
+    virtual void ClearPreviousStepCachedDataImpl() = 0;
+    virtual void GetTransformImpl() = 0;
+    virtual void SetTransformImpl() = 0;
+    virtual void GetLinearVelocityImpl() = 0;
     virtual void SetLinearVelocityImpl(const hkVector4& velocity) = 0;   // 1d0
 };
 
 // src: RTTI
-class bhkCharProxyController : public hknpCharacterProxyListener, public LocalBhkCharacterController
+class bhkCharProxyController : public hknpCharacterProxyListener, public bhkCharacterController
 {
 public:
     virtual void contactAddedCallback(const hknpCharacterProxy* proxy, const hknpCharacterProxy::Contact& contact);
@@ -824,13 +824,13 @@ public:
     uint64_t pad8;
 };
 
-class CollisionHandler {
+class bhkCharacterCollisionHandler {
 public:
-    virtual ~CollisionHandler();
+    virtual ~bhkCharacterCollisionHandler();
     virtual void OnBump(bhkCharacterController* controller, void* otherRef);
 };
 
-extern CollisionHandler* BSTSingletonExplicit_pInstanceS_bhkCharacterCollisionHandler;
+extern bhkCharacterCollisionHandler* BSTSingletonExplicit_pInstanceS_bhkCharacterCollisionHandler;
 
 // src: RTTI
 class bhkCharProxyController : public hknpCharacterProxyListener, public bhkCharacterController {
@@ -2280,7 +2280,7 @@ struct MoveData {
 
 struct bhkCharProxyController {
     virtual void unk00();
-    virtual void unk08();
+    virtual void DeleteThis();
     virtual void getClassType();
     virtual void deleteThisReferencedObject();
     virtual void processConstraintsCallback();
@@ -2291,59 +2291,59 @@ struct bhkCharProxyController {
     virtual void shapeChangedCallback();
     virtual void characterCallback();
     virtual void triggerVolumeInteractionCallback();
-    virtual void unk60();
-    virtual void unk68();
-    virtual void unk70();
-    virtual void unk78();
-    virtual void unk80();
-    virtual void unk88();
-    virtual void unk90();
-    virtual void unk98();
-    virtual void unka0();
-    virtual void unka8();
-    virtual void unkb0();
-    virtual void unkb8();
-    virtual void unkc0();
-    virtual void unkc8();
-    virtual void unkd0();
-    virtual void unkd8();
-    virtual void unke0();
-    virtual void unke8();
-    virtual void unkf0();
-    virtual void unkf8();
-    virtual void unk100();
-    virtual void unk108();
-    virtual void unk110();
-    virtual void unk118();
-    virtual void unk120();
-    virtual void unk128();
-    virtual void unk130();
-    virtual void unk138();
-    virtual void unk140();
-    virtual void unk148();
-    virtual void unk150();
-    virtual void unk158();
-    virtual void unk160();
-    virtual void unk168();
-    virtual void unk170();
-    virtual void unk178();
-    virtual void unk180();
-    virtual void unk188();
-    virtual void unk190();
-    virtual void unk198();
-    virtual void unk1a0();
-    virtual void unk1a8();
-    virtual void unk1b0();
-    virtual void unk1b8();
-    virtual void unk1c0();
-    virtual void unk1c8();
-    virtual void unk1d0();
-    virtual void unk1d8();
-    virtual void unk1e0();
-    virtual void unk1e8();
-    virtual void unk1f0();
-    virtual void unk1f8();
-    virtual void *unk200();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
+    virtual void SetSceneGraphObject();
+    virtual void UpdateWorldData();
+    virtual void Initialize();
+    virtual void Convert();
+    virtual void LockMotionImpl();
+    virtual void CreateInstance();
+    virtual void AddToWorld();
+    virtual void RemoveFromWorld();
+    virtual void SetCollisionFilterInfo();
+    virtual void GetKeepDistanceImpl();
+    virtual void InitPhysicsSystemImpl();
+    virtual void GetPositionImpl();
+    virtual void SetPositionImpl();
+    virtual void GetPredictedPositionImpl();
+    virtual void ClearPreviousStepCachedDataImpl();
+    virtual void GetTransformImpl();
+    virtual void SetTransformImpl();
+    virtual void GetLinearVelocityImpl();
+    virtual void SetLinearVelocityImpl();
+    virtual void CheckPenetrationImpl();
+    virtual void IntegrateStepImpl();
+    virtual void FinishMoveImpl();
+    virtual void CheckSupportImpl();
+    virtual void SetWorldImpl();
+    virtual void *GetWorldImpl();
 };
 
 void bhkWorld_RegisterCharacterForNextUpdate(void *target, void *arg);
@@ -2353,7 +2353,7 @@ void bhkCharProxyController_FinishMoveImpl(bhkCharProxyController *holder, const
     if (arMoveData.bDeferMove == 0)
         return;
 
-    void *inner = holder->unk200();
+    void *inner = holder->GetWorldImpl();
     if (inner == 0)
         return;
 
@@ -3149,7 +3149,7 @@ void hknpCharacterProxyListener_operator_delete(void* p, hk_size_t nbytes)
 
 // @f4 0x141dc6f70
 namespace ns_NiPointer_bhkCharProxyController_operator_assign {
-struct Counter {
+struct NiRefObject {
     virtual void Unused0();
     virtual void Destroy();
     volatile long refCount;
@@ -3157,7 +3157,7 @@ struct Counter {
 
 struct Counted {
     char unused0[0x10];
-    Counter counter;
+    NiRefObject counter;
 };
 
 // Assigns a reference-counted object to the holder: a reference is taken on the new one (+0x18) and the old one's
@@ -3171,7 +3171,7 @@ Counted** NiPointer_bhkCharProxyController_operator_assign(Counted** holder, Cou
         }
         *holder = apObject;
         if (old) {
-            Counter* counter = &old->counter;
+            NiRefObject* counter = &old->counter;
             if (_InterlockedDecrement(&counter->refCount) == 0) {
                 counter->Destroy();
             }

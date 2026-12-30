@@ -374,7 +374,7 @@ bool ExtraAttachedArrows3D::DataItem::IsVisible() const
 
 // @f4 0x1400c1ce0
 namespace ns_ExtraAttachedArrows3D_DataItem_IsFadingOut {
-struct vc0 {
+struct NiObject {
     virtual void s0();
     virtual void s1();
     virtual void s2();
@@ -413,7 +413,7 @@ unsigned char ExtraAttachedArrows3D_DataItem_IsFadingOut(__int64 self)
                   __int64 v1002_in1 = v1002;
                   __int64& v1001_in1 = v1001;
                   v1004_in1 = (__int64)(*(__int64*)((char*)(v1002_in1)));
-                  v1001_in1 = (__int64)((vc0*)(v1002_in1))->s6();
+                  v1001_in1 = (__int64)((NiObject*)(v1002_in1))->s6();
               }
             if (v1001 != (__int64)0) {
                 v1017 = (__int64)(*(__int64*)((char*)(v1001) + 264));

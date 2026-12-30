@@ -26,7 +26,7 @@ double Scaleform_Timer_GetProfileSeconds()
 namespace ns_Scaleform_Timer_GetProfileTicks {
 struct CounterTarget;
 
-struct TimerProvider
+struct TimerOverride
 {
     virtual void unk00();
     virtual void unk08();
@@ -42,12 +42,12 @@ uint64_t Scaleform_Timer_GetProfileTicks()
     LARGE_INTEGER counter;
     QueryPerformanceCounter(&counter);
 
-    TimerProvider* provider = (*reinterpret_cast<TimerProvider**>(&TimerOverrideInstance));
+    TimerOverride* provider = (*reinterpret_cast<TimerOverride**>(&TimerOverrideInstance));
     uint64_t ticks;
     if (provider != 0)
     {
         ticks = provider->unk10(counter.QuadPart);
-        provider = (*reinterpret_cast<TimerProvider**>(&TimerOverrideInstance));
+        provider = (*reinterpret_cast<TimerOverride**>(&TimerOverrideInstance));
     }
     else
     {
@@ -60,7 +60,7 @@ uint64_t Scaleform_Timer_GetProfileTicks()
         LARGE_INTEGER freq;
         QueryPerformanceFrequency(&freq);
         frequency = freq.QuadPart;
-        provider = (*reinterpret_cast<TimerProvider**>(&TimerOverrideInstance));
+        provider = (*reinterpret_cast<TimerOverride**>(&TimerOverrideInstance));
         perfFreq = frequency;
     }
 
@@ -117,23 +117,23 @@ uint64_t Scaleform::Timer::GetRawFrequency()
 
 // @f4 0x142122930
 namespace ns_Scaleform_Timer_GetRawTicks {
-struct CounterTarget
+struct TimerOverride
 {
     virtual void unk00() = 0;
-    virtual void unk08() = 0;
-    virtual uint64_t unk10(uint64_t counter) = 0;
+    virtual void GetTicksMs() = 0;
+    virtual uint64_t GetRawTicks(uint64_t counter) = 0;
 };
 
-extern CounterTarget* TimerOverrideInstance;
+extern TimerOverride* TimerOverrideInstance;
 
 uint64_t Scaleform_Timer_GetRawTicks()
 {
     LARGE_INTEGER li;
     QueryPerformanceCounter(&li);
 
-    CounterTarget* target = TimerOverrideInstance;
+    TimerOverride* target = TimerOverrideInstance;
     if (target != 0)
-        return target->unk10(li.QuadPart);
+        return target->GetRawTicks(li.QuadPart);
 
     return li.QuadPart;
 }

@@ -491,8 +491,8 @@ struct NiAVObject {
     virtual void PreAttachUpdate() = 0;
     virtual void PostAttachUpdate() = 0;
     virtual void OnVisible() = 0;
-    virtual void VFunc1D0() = 0;
-    virtual void VFunc1D8() = 0;
+    virtual void AttachChild() = 0;
+    virtual void InsertChildAt() = 0;
     virtual void VFunc1E0() = 0;
     virtual void VFunc1E8() = 0;
     virtual void VFunc1F0() = 0;

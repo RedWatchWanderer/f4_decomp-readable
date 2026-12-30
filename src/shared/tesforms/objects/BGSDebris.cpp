@@ -186,19 +186,19 @@ struct ArgsType {
 };
 
 // A reference-counted object whose second virtual slot releases it.  src: reasoned name
-struct RefCounted {
+struct NiRefObject {
     virtual void slot0();
     virtual void Release();   // +0x08
-    int32_t refCount;         // +0x08
+    int32_t m_uiRefCount;         // +0x08
 };
 
 extern "C" void BSModelDB_Demand(void* owner, void** object, ArgsType* filter);
-extern "C" void BSVisit_TraverseScenegraphNPCollision_lambda_1ce18dab(RefCounted* object, void** out);
+extern "C" void BSVisit_TraverseScenegraphNPCollision_lambda_1ce18dab(NiRefObject* object, void** out);
 
 // Drops one reference and releases the object on the last one.  src: reasoned name
-static __forceinline void ReleaseObject(RefCounted* object)
+static __forceinline void ReleaseObject(NiRefObject* object)
 {
-    if (object != NULL && _InterlockedDecrement((long*)&object->refCount) == 0)
+    if (object != NULL && _InterlockedDecrement((long*)&object->m_uiRefCount) == 0)
         object->Release();
 }
 
@@ -206,7 +206,7 @@ static __forceinline void ReleaseObject(RefCounted* object)
 // src: reasoned name
 void BGSDebris_TestHavokLayer_char(void* apFilename)
 {
-    RefCounted* spnode = NULL;
+    NiRefObject* spnode = NULL;
 
     ArgsType filter;
     filter.reserved = 0;
@@ -486,13 +486,13 @@ class TESFullName
 {
 public:
     virtual ~TESFullName();
-    virtual void fn01();
-    virtual void fn02();
-    virtual void fn03();
-    virtual void fn04();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void fn05();
     virtual void fn06();
-    virtual void fn07();
+    virtual void GetFullNameLength();
     virtual const char* GetFullName();                           // slot 8
     void TESFullName_LoadFullNameChunk(TESFile* file);                            // loads FULL
 

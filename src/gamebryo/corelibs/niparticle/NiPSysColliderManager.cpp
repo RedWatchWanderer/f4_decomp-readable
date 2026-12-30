@@ -676,7 +676,7 @@ namespace ns_NiPSysCollider_SetNext {
 struct RefCounted
 {
     virtual void unknown000();
-    virtual void unknown008();
+    virtual void DeleteThis();
     long refCount;
 };
 
@@ -701,7 +701,7 @@ void NiPSysCollider::SetNext(RefCounted* pkNext)
         {
             if (_InterlockedDecrement(&previous->refCount) == 0)
             {
-                previous->unknown008();
+                previous->DeleteThis();
             }
         }
     }

@@ -22,14 +22,14 @@ void finishLoadedObjecthkbSequenceInternalState(void* p)
 namespace ns_cleanupLoadedObjecthkbSequenceInternalState {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkbSequenceInternalState;
 
-struct Object
+struct hkbSequenceInternalState
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbSequenceInternalState(Object* p)
+void cleanupLoadedObjecthkbSequenceInternalState(hkbSequenceInternalState* p)
 {
     p->vf0(0);
 }

@@ -5,18 +5,18 @@
 #include "enums/BSContainer.h"
 
 // @f4 0x140c4b790
-struct Owner6 {
+struct BGSBaseAlias {
     virtual void Slot0() = 0;
-    virtual void Slot1() = 0;
-    virtual void Slot2() = 0;
-    virtual void Slot3() = 0;
-    virtual void Slot4() = 0;
-    virtual void Slot5() = 0;
+    virtual void Load() = 0;
+    virtual void InitItem() = 0;
+    virtual void QType() = 0;
+    virtual void QExternalQuest() = 0;
+    virtual void ClearExternalQuest() = 0;
     virtual void Notify() = 0;
 };
 
 // QuestMenuUtils_lambda_e73b3edf_operator_call: notify the optional object, then report success.
-int QuestMenuUtils_lambda_e73b3edf_operator_call(void* self, Owner6* apAlias)
+int QuestMenuUtils_lambda_e73b3edf_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias) apAlias->Notify();
     return BSContainer::Continue;

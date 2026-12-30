@@ -153,34 +153,34 @@ struct BGSProcedureWander
 	void* Parameters_ParametersA_pBuffer;
 };
 
-struct Checker
+struct IAIWorldLocation
 {
 	virtual void unk00() = 0;
-	virtual void unk08() = 0;
-	virtual void unk10() = 0;
-	virtual void unk18() = 0;
-	virtual void unk20() = 0;
-	virtual void unk28() = 0;
-	virtual void unk30() = 0;
-	virtual void unk38() = 0;
-	virtual void unk40() = 0;
-	virtual void unk48() = 0;
-	virtual void unk50() = 0;
-	virtual void unk58() = 0;
-	virtual void unk60() = 0;
-	virtual void unk68() = 0;
-	virtual void unk70() = 0;
-	virtual void unk78() = 0;
-	virtual void unk80() = 0;
-	virtual void unk88() = 0;
-	virtual void unk90() = 0;
-	virtual bool unk98() = 0;
+	virtual void Clone() = 0;
+	virtual void RecycleChildren() = 0;
+	virtual void IsInSameSpaceAs() = 0;
+	virtual void GetRefDistanceSqFrom() = 0;
+	virtual void IsRefAt() = 0;
+	virtual void GetOrientation() = 0;
+	virtual void GetLocationCoord() = 0;
+	virtual void GetParentCell() = 0;
+	virtual void GetWorldSpace() = 0;
+	virtual void GetOuterBoundRadius() = 0;
+	virtual void GetRadius() = 0;
+	virtual void IsMobile() = 0;
+	virtual void GetPathingShouldOrientAtEnd() = 0;
+	virtual void GetPreferSoftPathing() = 0;
+	virtual void GetPathingOrientAtEndTolerance() = 0;
+	virtual void GetWorldLocation() = 0;
+	virtual void IsSpherical() = 0;
+	virtual void GetAsRef() = 0;
+	virtual bool IsValid() = 0;
 };
 
 struct Sub
 {
 	uint64_t unk00;
-	Checker* checker;
+	IAIWorldLocation* checker;
 };
 
 struct BGSProcessParams
@@ -223,12 +223,12 @@ void BGSProcedureWander_Process(BGSProcedureWander* source, BGSProcessContext* a
 	else
 		bit = 0;
 
-	Checker* checker = sub->checker;
-	if (checker == 0 || !checker->unk98())
+	IAIWorldLocation* checker = sub->checker;
+	if (checker == 0 || !checker->IsValid())
 	{
 		source->InitExecState(arContext);
 		checker = sub->checker;
-		if (checker == 0 || !checker->unk98())
+		if (checker == 0 || !checker->IsValid())
 			return;
 	}
 
@@ -666,7 +666,7 @@ struct IAIWorldLocation {
 // The target resolved for the procedure.  src: RTTI
 struct BGSTargetHandle {
     virtual void unk00() = 0;
-    virtual void unk01() = 0;
+    virtual void Create() = 0;
     virtual void setTarget(void* p) = 0;   // +0x10
 };
 
@@ -2116,14 +2116,14 @@ void* BGSProcedureTyped_QExpectedParamType_kProcedureWanderParamTypes(void* self
 namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureWanderParamTypes {
 // BGSProcedureTyped_QExpectedParamTypeName_kProcedureWanderParamTypes: calls virtual function 1 of the object in entry a_index of the table kProcedureWanderParamTypes_0_pTypeCheck.
 // src: reasoned (name unknown)
-class Inner {
+class IPackageDataTypeCheck {
 public:
     virtual void Unk00();
-    virtual void Unk01();  // 08
+    virtual void GetTypeName();  // 08
 };
 
 struct Entry {
-    Inner* object;  // 00
+    IPackageDataTypeCheck* object;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
 };
@@ -2138,7 +2138,7 @@ struct Object {
 
 void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedureWanderParamTypes(uint32_t iparamIndex)
 {
-    kProcedureWanderParamTypes_0_pTypeCheck[iparamIndex].object->Unk01();
+    kProcedureWanderParamTypes_0_pTypeCheck[iparamIndex].object->GetTypeName();
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureWanderParamTypes
 

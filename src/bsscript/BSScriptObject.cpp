@@ -124,7 +124,7 @@ void BSFixedString_dtor(BSFixedString* str);
 
 int BSsprintf(char* buffer, uint64_t size, const char* format, ...);
 
-class VirtualMachine
+class IObjectHandlePolicy
 {
 public:
     virtual void Unk00();
@@ -145,7 +145,7 @@ public:
     virtual void GetHandleString(uint64_t handle, BSFixedString& out);
 };
 
-extern VirtualMachine* BSScript_Object_pHandlePolicy;
+extern IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 
 namespace BSScript
 {
@@ -191,7 +191,7 @@ void BSScript::Object::CastToString(char* asBuffer, unsigned int auiBufferSize, 
 namespace ns_BSScript_Object_GetHandle {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
-class Notifier
+class IObjectHandlePolicy
 {
 public:
     virtual void Slot0();
@@ -203,7 +203,7 @@ public:
     virtual void Notify();      // slot 6 (0x30)
 };
 
-extern Notifier* BSScript_Object_pHandlePolicy;
+extern IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 
 struct Object
 {
@@ -249,7 +249,7 @@ void* Object::BSScript_Object_GetHandle()
 
 // @f4 0x1426ec190
 namespace ns_BSScript_Object_PreSave {
-class DispatchInterface_1b {
+class IVMSaveLoadInterface {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -307,7 +307,7 @@ uint64_t BSScript_Variable_PreSave(uint64_t, uint64_t);
 
 uint64_t BSScript_Object_PreSave(uint64_t self, uint64_t akSaveLoadInterface)
 {
-    const uint64_t callResult271 = reinterpret_cast<DispatchInterface_1b*>(akSaveLoadInterface)->Invoke();
+    const uint64_t callResult271 = reinterpret_cast<IVMSaveLoadInterface*>(akSaveLoadInterface)->Invoke();
     BSScript_Internal_WritableStringTable_AddToStringTable(callResult271, self + 0x10);
     const uint64_t callResult511 = reinterpret_cast<DispatchInterface_33*>(akSaveLoadInterface)->Invoke();
     const uint64_t callResult671 = BSScript_Internal_WritableTypeTable_AddToTypeTable_ObjectTypeInfo(callResult511, self + 0x8, akSaveLoadInterface);
@@ -341,7 +341,7 @@ uint64_t BSScript_Object_PreSave(uint64_t self, uint64_t akSaveLoadInterface)
 namespace ns_BSScript_Object_IncRef {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long ms);
 
-class Manager
+class IObjectHandlePolicy
 {
 public:
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
@@ -351,7 +351,7 @@ public:
     virtual void Init(void* arg);   // 0x68
 };
 
-extern Manager* BSScript_Object_pHandlePolicy;
+extern IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 
 struct Object
 {

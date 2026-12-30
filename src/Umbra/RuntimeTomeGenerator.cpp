@@ -1976,7 +1976,7 @@ static inline const int32_t& MaxInt(const int32_t& a, const int32_t& b) {
 }
 
 struct TreeBuilder {
-    uint64_t field00;
+    uint64_t NodeArray_pBuffer;
     uint64_t field08;
     uint64_t field10;
     uint64_t field18;

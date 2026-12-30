@@ -43,7 +43,7 @@ BGSModelMaterialSwap* BGSModelMaterialSwap_ctor(BGSModelMaterialSwap* self)
 namespace ns_BGSModelMaterialSwap_dtor {
 uint64_t TESModel_ClearDataComponent();
 uint64_t TESModel_dtor(uint64_t);
-class DispatchInterface_51 {
+class BGSMaterialSwap {
 public:
 
     virtual uint64_t Invoke(uint32_t) = 0;
@@ -63,7 +63,7 @@ uint64_t BGSModelMaterialSwap_dtor(uint64_t self)
             const uint32_t value631 = *reinterpret_cast<const uint32_t*>(value541 + 0x10);
             if (!((static_cast<uint8_t>((value631 >> 14)) & 1) == 0)) {
                 const uint64_t value731 = *reinterpret_cast<const uint64_t*>(value541);
-                reinterpret_cast<DispatchInterface_51*>(value541)->Invoke(1);
+                reinterpret_cast<BGSMaterialSwap*>(value541)->Invoke(1);
             }
         }
     }
@@ -89,7 +89,7 @@ void BGSModelMaterialSwap_InitializeDataComponent(S* self)
 // @f4 0x140052d30
 namespace ns_BGSModelMaterialSwap_ClearDataComponent {
 uint64_t TESModel_ClearDataComponent();
-class DispatchInterface_47 {
+class BGSMaterialSwap {
 public:
 
     virtual uint64_t Invoke(uint32_t) = 0;
@@ -107,7 +107,7 @@ void BGSModelMaterialSwap_ClearDataComponent(BGSModelMaterialSwap* self)
             const uint32_t value531 = *reinterpret_cast<const uint32_t*>(value441 + 0x10);
             if (!((static_cast<uint8_t>((value531 >> 14)) & 1) == 0)) {
                 const uint64_t value631 = *reinterpret_cast<const uint64_t*>(value441);
-                reinterpret_cast<DispatchInterface_47*>(value441)->Invoke(1);
+                reinterpret_cast<BGSMaterialSwap*>(value441)->Invoke(1);
             }
         }
     }
@@ -236,25 +236,25 @@ public:
     virtual float GetColorRemappingIndex() const;
 };
 
-struct MaterialSwapManager
+struct IRendererResourceManager
 {
     virtual void vf00();
     virtual void vf08();
     virtual void vf10();
     virtual void vf18();
-    virtual void vf20();
-    virtual void vf28();
-    virtual void vf30();
-    virtual void vf38();
+    virtual void CreateTriShapeRendererData();
+    virtual void CreateSubIndexTriShape();
+    virtual void IncRefTriShape();
+    virtual void DecRefTriShape();
     virtual void vf40();
     virtual void vf48();
-    virtual void vf50();
-    virtual void vf58();
-    virtual void vf60();
+    virtual void IncRefDynamicTriShape();
+    virtual void DecRefDynamicTriShape();
+    virtual void ConvertBSTriShapeToBSDynamicTriShape();
     virtual void RestoreDefaultMaterials(NiAVObject* ap3D);
 };
 
-extern MaterialSwapManager* IRendererResourceManager_pInstance;
+extern IRendererResourceManager* IRendererResourceManager_pInstance;
 
 struct SwapMaterialsFunctor
 {

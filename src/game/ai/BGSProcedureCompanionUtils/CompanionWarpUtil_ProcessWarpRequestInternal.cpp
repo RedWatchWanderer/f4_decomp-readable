@@ -265,14 +265,14 @@ class IPathingWaterHeight
 {
 public:
     virtual ~IPathingWaterHeight();
-    virtual void unk08();
+    virtual void GetPotentialNavMeshInfoForLocation();
     virtual void unk10();
     virtual void unk18();
     virtual void unk20();
     virtual void unk28();
     virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
+    virtual void GetSelectedDebugRef();
+    virtual void GetPathingDoorFromCollision();
     virtual float GetWaterHeight(const BSPathingLocation& arLocation) const;
 };
 

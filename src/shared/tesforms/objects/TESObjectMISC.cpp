@@ -177,113 +177,113 @@ struct ScrapBuffer
     char* data;
 };
 
-class KeyFormBase
+class TESObjectMISC
 {
 public:
     virtual void V000();
-    virtual void V001();
-    virtual void V002();
-    virtual void V003();
-    virtual void V004();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void V005();
     virtual void V006();
-    virtual void V007();
-    virtual void V008();
-    virtual void V009();
-    virtual void V010();
-    virtual void V011();
-    virtual void V012();
-    virtual void V013();
-    virtual void V014();
-    virtual void V015();
-    virtual void V016();
-    virtual void V017();
-    virtual void V018();
-    virtual void V019();
-    virtual void V020();
-    virtual void V021();
-    virtual void V022();
-    virtual void V023();
-    virtual void V024();
-    virtual void V025();
-    virtual void V026();
-    virtual void V027();
-    virtual void V028();
-    virtual void V029();
-    virtual void V030();
-    virtual void V031();
-    virtual void V032();
-    virtual void V033();
-    virtual void V034();
-    virtual void V035();
-    virtual void V036();
-    virtual void V037();
-    virtual void V038();
-    virtual void V039();
-    virtual void V040();
-    virtual void V041();
-    virtual void V042();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange();
+    virtual void RemoveChange();
+    virtual void FindInFileFast();
+    virtual void CheckSaveGame();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void InitItemImpl();
+    virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType();
+    virtual void GetFormDetailedString();
+    virtual void GetKnown();
+    virtual void GetRandomAnim();
+    virtual void GetPlayable();
+    virtual void IsHeadingMarker();
+    virtual void IsHeadtrackMarker();
+    virtual void GetDangerous();
+    virtual void QHasCurrents();
+    virtual void GetObstacle();
+    virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap();
+    virtual void GetMustUpdate();
+    virtual void SetOnLocalMap();
+    virtual void GetIgnoredBySandbox();
+    virtual void SetDelete();
+    virtual void SetAltered();
+    virtual void SaveObjectBound();
     virtual void LoadBounds(TESFile* file);
-    virtual void V044();
+    virtual void SavePreviewTransform();
     virtual void LoadPattern(TESFile* file);
-    virtual void V046();
-    virtual void V047();
-    virtual void V048();
-    virtual void V049();
+    virtual void IsBoundObject();
+    virtual void IsObject();
+    virtual void IsMagicItem();
+    virtual void IsWater();
     virtual void V050();
     virtual void V051();
-    virtual void V052();
-    virtual void V053();
-    virtual void V054();
-    virtual void V055();
-    virtual void V056();
-    virtual void V057();
-    virtual void V058();
+    virtual void GetRefCount();
+    virtual void GetTextForParsedSubTag();
+    virtual void Copy();
+    virtual void BelongsInGroup();
+    virtual void CreateGroupData();
+    virtual void GetFormEditorIDLength();
+    virtual void GetFormEditorID();
     virtual bool SetFormEditorID(const char* id);
-    virtual void V060();
-    virtual void V061();
-    virtual void V062();
-    virtual void V063();
-    virtual void V064();
-    virtual void V065();
-    virtual void V066();
-    virtual void V067();
+    virtual void IsParentForm();
+    virtual void IsParentFormTree();
+    virtual void IsFormTypeChild();
+    virtual void LoopingActivate();
+    virtual void Activate();
+    virtual void SetFormID();
+    virtual void GetObjectTypeName();
+    virtual void QAvailableInGame();
     virtual void* GetObjectTemplate();
-    virtual void V069();
-    virtual void V070();
-    virtual void V071();
-    virtual void V072();
-    virtual void V073();
-    virtual void V074();
-    virtual void V075();
-    virtual void V076();
-    virtual void V077();
+    virtual void GetPreviewTransform();
+    virtual void GetSoundTagComponent();
+    virtual void GetFilledSlots();
+    virtual void GetFilledSlotsImpl();
+    virtual void GetDesirability();
+    virtual void IsBoundAnimObject();
+    virtual void GetWaterType();
+    virtual void IsAutoCalc();
+    virtual void SetAutoCalc();
     virtual void V078();
-    virtual void V079();
-    virtual void V080();
-    virtual void V081();
+    virtual void UnClone3D();
+    virtual void IsMarker();
+    virtual void IsOcclusionMarker();
     virtual void V082();
-    virtual void V083();
-    virtual void V084();
-    virtual void V085();
-    virtual void V086();
-    virtual void V087();
-    virtual void V088();
-    virtual void V089();
-    virtual void V090();
-    virtual void V091();
-    virtual void V092();
-    virtual void V093();
+    virtual void IncRef();
+    virtual void DecRef();
+    virtual void LoadGraphics();
+    virtual void CreateInstanceData();
+    virtual void GetBaseInstanceData();
+    virtual void GetAttachedMarkersVisible();
+    virtual void SetAttachedMarkersVisible();
+    virtual void QSupportsCountPerInstance();
+    virtual void SetObjectVoiceType();
+    virtual void GetObjectVoiceType();
+    virtual void GetSoundForTag();
     virtual void V094();
     virtual void V095();
-    virtual void V096();
-    virtual void V097();
-    virtual void V098();
-    virtual void V099();
-    virtual void V100();
-    virtual void V101();
-    virtual void V102();
-    virtual void V103();
+    virtual void GetActivateText();
+    virtual void CalculateDoFavor();
+    virtual void HandleRemoveItemFromContainer();
+    virtual void OnRemove3D();
+    virtual void OnCheckModels();
+    virtual void OnCopyReference();
+    virtual void OnFinishScale();
+    virtual void SaveImpl();
     virtual void LoadUnknownChunk(TESFile* file, int32_t chunk);
 
     uint64_t unk08[12];
@@ -334,7 +334,7 @@ public:
     uint64_t unk08[3];
 };
 
-class TESKey : public KeyFormBase, public TESFullName, public KeyModel, public TESTexture,
+class TESKey : public TESObjectMISC, public TESFullName, public KeyModel, public TESTexture,
                public KeyValueForm, public BGSDestructibleObjectForm, public BGSMessageIcon
 {
 public:
@@ -2030,7 +2030,7 @@ struct TableEntry {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSMod_Attachment_TESObjectMISC_2(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
@@ -2071,7 +2071,7 @@ struct HashTable
 {
     uint32_t unk00;        // 0x00
     uint32_t mask;         // 0x04
-    uint64_t unk08;        // 0x08
+    uint64_t m_next;        // 0x08
     TableBucket* end;      // 0x10
     uint64_t unk18;        // 0x18
     TableBucket* buckets;  // 0x20

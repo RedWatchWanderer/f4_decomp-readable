@@ -63,14 +63,14 @@ struct ContextSave {
 
 struct IniSettingFile {
     virtual void v00();
-    virtual void v01();
-    virtual void v02();
-    virtual void v03();
-    virtual void v04();
+    virtual void Add();
+    virtual void Remove();
+    virtual void WriteSetting();
+    virtual void ReadSetting();
     virtual bool Open(int mode);
     virtual void Close();
-    virtual void v07();
-    virtual void v08();
+    virtual void ReadSettingsFromProfile();
+    virtual void WriteSettings();
     virtual void Load();
     void LoadFrom(const char* path)
     {
@@ -228,18 +228,18 @@ extern float real_bf800000;
 extern const char* sStartingConsoleCommand_uValue_str;
 extern char Main_lambda_ae04aed5_helper_func_cdecl;
 
-struct Window_FUN {
+struct BSGameStreamUtility {
     virtual void v00();
-    virtual void v01();
+    virtual void IsChunkInstalled();
     virtual void Setup(bool flag, void* a, void* b, int c, int d, bool e, bool f);
-    virtual void v03();
-    virtual void v04();
+    virtual void doDestroy();
+    virtual void doGetInstallProgress();
     virtual bool IsReady();
 };
 
-struct Input_FUN {
+struct BSGameDataSystemUtility {
     virtual void v00();
-    virtual void v01();
+    virtual void DoMessage();
     virtual void Enable(bool flag);
 };
 
@@ -291,7 +291,7 @@ bool PluginsFile_SupportsBackup();
 void PluginsFile_Backup(int a);
 void PluginsFile_Restore(int a);
 void LoadINIsFromPluginFile();
-Input_FUN* BSGameDataSystemUtility_QInstance();
+BSGameDataSystemUtility* BSGameDataSystemUtility_QInstance();
 void BSResource_SetAllowRuntimeStreamCreation(bool a);
 void TESModelDB_InitSDM();
 void BSStaticTriShapeDB_InitSDM();
@@ -380,7 +380,7 @@ void BSPlatform_BSBethesdaPlatform_InitSDM();
 void BSSocket_InitSDM();
 void BSCompanionAutodiscover_InitSDM();
 void PipboyCompanionService_InitSDM();
-Window_FUN* BSGameStreamUtility_QInstance();
+BSGameStreamUtility* BSGameStreamUtility_QInstance();
 void InitGameDataThread_Start();
 void MainMenu_OpenMainMenu(bool a);
 void StreamingInstallMenu_OpenStreamingInstallMenu();
@@ -2162,22 +2162,22 @@ void* Main_MenuRootCamera3D() { return ((Obj*)Main_sp3DMenuRoot)->m_v; }
 
 // @f4 0x140d3c710
 namespace ns_Main_FreeMenuRootNode {
-struct RefCounted
+struct NiRefObject
 {
 	virtual void* Dtor(unsigned int auiFlags);
 	virtual void DeleteThis();
-	long iRefCount;
+	long m_uiRefCount;
 };
 
-extern RefCounted* Main_spMenuRoot;
+extern NiRefObject* Main_spMenuRoot;
 
 void Main_FreeMenuRootNode()
 {
-	RefCounted* pObject = Main_spMenuRoot;
+	NiRefObject* pObject = Main_spMenuRoot;
 	if (pObject)
 	{
 		Main_spMenuRoot = 0;
-		if (_InterlockedDecrement(&pObject->iRefCount) == 0)
+		if (_InterlockedDecrement(&pObject->m_uiRefCount) == 0)
 			pObject->DeleteThis();
 	}
 }
@@ -2185,22 +2185,22 @@ void Main_FreeMenuRootNode()
 
 // @f4 0x140d3c740
 namespace ns_Main_FreeMenuRootNode3D {
-struct RefCounted
+struct NiRefObject
 {
 	virtual void* Dtor(unsigned int auiFlags);
 	virtual void DeleteThis();
-	long iRefCount;
+	long m_uiRefCount;
 };
 
-extern RefCounted* Main_sp3DMenuRoot;
+extern NiRefObject* Main_sp3DMenuRoot;
 
 void Main_FreeMenuRootNode3D()
 {
-	RefCounted* pObject = Main_sp3DMenuRoot;
+	NiRefObject* pObject = Main_sp3DMenuRoot;
 	if (pObject)
 	{
 		Main_sp3DMenuRoot = 0;
-		if (_InterlockedDecrement(&pObject->iRefCount) == 0)
+		if (_InterlockedDecrement(&pObject->m_uiRefCount) == 0)
 			pObject->DeleteThis();
 	}
 }

@@ -811,16 +811,16 @@ namespace ns_ClearArray_MessageBoxData_BSTArrayHeapAllocator {
 // ClearArray_MessageBoxData_BSTArrayHeapAllocator: deletes every item an array points to; then, when the array has a buffer, empties it and, when asked,
 // also gives the buffer back. The items are a private polymorphic stand-in; the array uses the shared include/ types.
 
-class Item
+class MessageBoxData
 {
 public:
-    virtual ~Item();
+    virtual ~MessageBoxData();
 };
 
 struct ItemArray
 {
-    Item** begin() { return base.size == 0 ? 0 : static_cast<Item**>(allocator.data); }
-    Item** end() { return base.size == 0 ? 0 : static_cast<Item**>(allocator.data) + base.size; }
+    MessageBoxData** begin() { return base.size == 0 ? 0 : static_cast<MessageBoxData**>(allocator.data); }
+    MessageBoxData** end() { return base.size == 0 ? 0 : static_cast<MessageBoxData**>(allocator.data) + base.size; }
 
     void ClearArray_MessageBoxData_BSTArrayHeapAllocator(bool release);
 
@@ -830,7 +830,7 @@ struct ItemArray
 
 void ItemArray::ClearArray_MessageBoxData_BSTArrayHeapAllocator(bool abFreeMemory)
 {
-    for (Item* item : *this)
+    for (MessageBoxData* item : *this)
         delete item;
     if (allocator.data)
     {
@@ -942,7 +942,7 @@ unsigned int FindFirstGreaterEqualSorted<BGSSaveLoadFileEntry*, CompareSaveEntri
 
 // @f4 0x1412af0a0
 namespace ns_BSTArray_ForEach_MessageBoxData {
-class Item
+class MessageBoxData
 {
 public:
     virtual void unknown000(int value);
@@ -952,19 +952,19 @@ class ItemArray
 {
 public:
     bool empty() const { return count == 0; }
-    Item** begin() const { return empty() ? 0 : data; }
-    Item** end() const { return empty() ? 0 : data + count; }
+    MessageBoxData** begin() const { return empty() ? 0 : data; }
+    MessageBoxData** end() const { return empty() ? 0 : data + count; }
 
     uint32_t BSTArray_ForEach_MessageBoxData();
 
-    Item** data;
+    MessageBoxData** data;
     uint8_t unknown010[0x8];
     uint32_t count;
 };
 
 uint32_t ItemArray::BSTArray_ForEach_MessageBoxData()
 {
-    for (Item* item : *this)
+    for (MessageBoxData* item : *this)
     {
         if (item != 0)
             item->unknown000(1);
@@ -1376,7 +1376,7 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 
-struct Memberb0
+struct BSGFxShaderFXTarget
 {
 	char data[0xb0];
 };
@@ -1385,7 +1385,7 @@ struct Memberb0
 struct FXMessageBoxMenu
 {
 	char pad00[0xb0];
-	Memberb0 BGRect_mc;
+	BSGFxShaderFXTarget BGRect_mc;
 	BSGFxShaderFXTarget BGRectBlack_mc;
 };
 void BSGFxShaderFXTarget_dtor(void* apThis);

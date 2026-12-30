@@ -7,40 +7,40 @@
 
 // @f4 0x141739930
 namespace ns_BSIRagdollContactListenerModifierSingleton_ModifyListenerAttachment {
-class Listener {
+class BSIRagdollContactListenerModifierSingleton {
 public:
     virtual void Slot00();
-    virtual void Slot01(void* a, void* b, bool flag);
-    virtual bool Slot02(unsigned int a, unsigned int b);
+    virtual void ModifyListenerAttachmentImpl(void* a, void* b, bool flag);
+    virtual bool ShouldBodiesCollideImpl(unsigned int a, unsigned int b);
 };
 
-extern Listener* BSIRagdollContactListenerModifierSingleton_pInstanceS;
+extern BSIRagdollContactListenerModifierSingleton* BSIRagdollContactListenerModifierSingleton_pInstanceS;
 
 // src: reasoned; forwards to slot 1 of the global listener when there is one. Name unknown.
 void BSIRagdollContactListenerModifierSingleton_ModifyListenerAttachment(void* arContext, void* arListener, bool abAttach)
 {
-    Listener* listener = BSIRagdollContactListenerModifierSingleton_pInstanceS;
+    BSIRagdollContactListenerModifierSingleton* listener = BSIRagdollContactListenerModifierSingleton_pInstanceS;
     if (listener) {
-        listener->Slot01(arContext, arListener, abAttach);
+        listener->ModifyListenerAttachmentImpl(arContext, arListener, abAttach);
     }
 }
 }   // namespace ns_BSIRagdollContactListenerModifierSingleton_ModifyListenerAttachment
 
 // @f4 0x141739960
 namespace ns_BSIRagdollContactListenerModifierSingleton_ShouldBodiesCollide {
-struct Interface
+struct BSIRagdollContactListenerModifierSingleton
 {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual bool unknown010(uint32_t first, uint32_t second);
+    virtual void ModifyListenerAttachmentImpl();
+    virtual bool ShouldBodiesCollideImpl(uint32_t first, uint32_t second);
 };
 
-extern Interface* BSIRagdollContactListenerModifierSingleton_pInstanceS;
+extern BSIRagdollContactListenerModifierSingleton* BSIRagdollContactListenerModifierSingleton_pInstanceS;
 
 bool BSIRagdollContactListenerModifierSingleton_ShouldBodiesCollide(uint32_t uiCollisionFilerInfoA, uint32_t uiCollisionFilerInfoB)
 {
-    Interface* object = BSIRagdollContactListenerModifierSingleton_pInstanceS;
-    return object == NULL || object->unknown010(uiCollisionFilerInfoA, uiCollisionFilerInfoB);
+    BSIRagdollContactListenerModifierSingleton* object = BSIRagdollContactListenerModifierSingleton_pInstanceS;
+    return object == NULL || object->ShouldBodiesCollideImpl(uiCollisionFilerInfoA, uiCollisionFilerInfoB);
 }
 }   // namespace ns_BSIRagdollContactListenerModifierSingleton_ShouldBodiesCollide
 

@@ -159,7 +159,7 @@ namespace ns_Umbra_KDTree_rank {
 struct Descriptor
 {
     uint32_t count;
-    uint32_t unk04;
+    uint32_t m_imageHeight;
     uint32_t* words;
     void* aux;
 };

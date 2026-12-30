@@ -141,10 +141,10 @@ struct Item;
 class Checker {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual bool Unk04(Item* a_item);  // 20
+    virtual void Add();
+    virtual void Remove();
+    virtual void WriteSetting();
+    virtual bool ReadSetting(Item* a_item);  // 20
 };
 
 struct Callback {
@@ -157,7 +157,7 @@ struct Callback {
 uint32_t Callback::TESTopic_lambda_8070c6ed_operator_call(void* a_key, Item* apSetting)
 {
     if (apSetting) {
-        *result &= checker->Unk04(apSetting);
+        *result &= checker->ReadSetting(apSetting);
     }
     return BSContainer::Continue;
 }
@@ -361,16 +361,16 @@ void TESTopic::InitItemImpl()
 
 // @f4 0x140619430
 namespace ns_TESTopic_SetAltered {
-struct FormV {
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
-    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
-    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
+struct TESForm {
+    virtual void v00(); virtual void GetFormComponentType(); virtual void InitializeDataComponent(); virtual void ClearDataComponent(); virtual void InitComponent(); virtual void v05(); virtual void v06(); virtual void InitializeData();
+    virtual void ClearData(); virtual void Load(); virtual void LoadPartial(); virtual void LoadEdit(); virtual void CreateDuplicateForm(); virtual void AddChange(); virtual void RemoveChange(); virtual void FindInFileFast();
+    virtual void CheckSaveGame(); virtual void SaveGame(); virtual void LoadGame(); virtual void InitLoadGame(); virtual void FinishLoadGame(); virtual void Revert(); virtual void InitItemImpl(); virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile(); virtual void GetSavedFormType(); virtual void GetFormDetailedString(); virtual void GetKnown(); virtual void GetRandomAnim(); virtual void GetPlayable(); virtual void IsHeadingMarker(); virtual void IsHeadtrackMarker();
+    virtual void GetDangerous(); virtual void QHasCurrents(); virtual void GetObstacle(); virtual void QIsLODLandObject(); virtual void GetOnLocalMap(); virtual void GetMustUpdate(); virtual void SetOnLocalMap(); virtual void GetIgnoredBySandbox();
     virtual void v40(); virtual void SetDelete(bool);
 };
 struct TESTopic {
-    void* vt; char pad[8]; unsigned int flags; char pad2[0x2c]; FormV* owner;
+    void* vt; char pad[8]; unsigned int flags; char pad2[0x2c]; TESForm* owner;
     void TESForm_SetAltered(bool);
     void SetAltered(bool deleted);
 };
@@ -1646,67 +1646,67 @@ namespace ns_QuickSortTopicCompareByPriority {
 
 extern "C" __declspec(dllimport) int __cdecl _stricmp(const char* lhs, const char* rhs);
 
-class SortedForm
+class TESTopic
 {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void Unk05();
     virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void Unk13();
-    virtual void Unk14();
-    virtual void Unk15();
-    virtual void Unk16();
-    virtual void Unk17();
-    virtual void Unk18();
-    virtual void Unk19();
-    virtual void Unk20();
-    virtual void Unk21();
-    virtual void Unk22();
-    virtual void Unk23();
-    virtual void Unk24();
-    virtual void Unk25();
-    virtual void Unk26();
-    virtual void Unk27();
-    virtual void Unk28();
-    virtual void Unk29();
-    virtual void Unk30();
-    virtual void Unk31();
-    virtual void Unk32();
-    virtual void Unk33();
-    virtual void Unk34();
-    virtual void Unk35();
-    virtual void Unk36();
-    virtual void Unk37();
-    virtual void Unk38();
-    virtual void Unk39();
-    virtual void Unk40();
-    virtual void Unk41();
-    virtual void Unk42();
-    virtual void Unk43();
-    virtual void Unk44();
-    virtual void Unk45();
-    virtual void Unk46();
-    virtual void Unk47();
-    virtual void Unk48();
-    virtual void Unk49();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange();
+    virtual void RemoveChange();
+    virtual void FindInFileFast();
+    virtual void CheckSaveGame();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void InitItemImpl();
+    virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType();
+    virtual void GetFormDetailedString();
+    virtual void GetKnown();
+    virtual void GetRandomAnim();
+    virtual void GetPlayable();
+    virtual void IsHeadingMarker();
+    virtual void IsHeadtrackMarker();
+    virtual void GetDangerous();
+    virtual void QHasCurrents();
+    virtual void GetObstacle();
+    virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap();
+    virtual void GetMustUpdate();
+    virtual void SetOnLocalMap();
+    virtual void GetIgnoredBySandbox();
+    virtual void SetDelete();
+    virtual void SetAltered();
+    virtual void SaveObjectBound();
+    virtual void LoadObjectBound();
+    virtual void SavePreviewTransform();
+    virtual void LoadPreviewTransform();
+    virtual void IsBoundObject();
+    virtual void IsObject();
+    virtual void IsMagicItem();
+    virtual void IsWater();
     virtual void Unk50();
     virtual void Unk51();
-    virtual void Unk52();
-    virtual void Unk53();
-    virtual void Unk54();
-    virtual void Unk55();
-    virtual void Unk56();
-    virtual void Unk57();
+    virtual void GetRefCount();
+    virtual void GetTextForParsedSubTag();
+    virtual void Copy();
+    virtual void BelongsInGroup();
+    virtual void CreateGroupData();
+    virtual void GetFormEditorIDLength();
     virtual const char* GetSortName() const;   // slot 58
 
     uint32_t GetKind() const { return kind; }
@@ -1715,7 +1715,7 @@ public:
     uint8_t kind;   // 37
 };
 
-int CompareForms(const SortedForm* apForm1, const SortedForm* apForm2)
+int CompareForms(const TESTopic* apForm1, const TESTopic* apForm2)
 {
     uint32_t lhsKind = apForm1->GetKind();
     uint32_t rhsKind = apForm2->GetKind();
@@ -4651,7 +4651,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -4680,7 +4680,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -4709,7 +4709,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -4738,7 +4738,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;

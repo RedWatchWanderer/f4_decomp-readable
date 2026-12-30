@@ -267,13 +267,13 @@ struct Value {
     void* unk18;
 };
 
-struct HandleCount {
+struct NiRefObject {
     virtual void Unk00();
     virtual void DeleteThis();
-    long count;
+    long m_uiRefCount;
 };
 
-struct KeywordList {
+struct TESObjectREFR {
     virtual void Unk00();
     virtual bool HasKeyword(void* keyword, void* instance);
 };
@@ -289,9 +289,9 @@ struct Reference {
     uint8_t pCamera[0x12];
     uint8_t formType;
     uint8_t unk1B[5];
-    HandleCount handleCount;
+    NiRefObject handleCount;
     uint8_t unk30[0x20];
-    KeywordList keywords;
+    TESObjectREFR keywords;
     uint8_t unk58[0x88];
     BaseForm* base;
     uint8_t unkE8[0x18];
@@ -303,8 +303,8 @@ struct ReferencePtr {
     ~ReferencePtr()
     {
         if (ref) {
-            HandleCount* handle = &ref->handleCount;
-            if ((_InterlockedDecrement(&handle->count) & 0x3ff) == 0)
+            NiRefObject* handle = &ref->handleCount;
+            if ((_InterlockedDecrement(&handle->m_uiRefCount) & 0x3ff) == 0)
                 handle->DeleteThis();
         }
     }

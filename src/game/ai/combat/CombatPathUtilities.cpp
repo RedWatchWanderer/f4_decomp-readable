@@ -1849,26 +1849,26 @@ static inline void ReleaseRequest(Request* request)
     }
 }
 
-struct Item {
+struct IMovementQueryPathFollowing {
     virtual void unk00() = 0;
-    virtual void unk08() = 0;
-    virtual void unk10() = 0;
-    virtual float unk18() = 0;
-    virtual void unk20() = 0;
-    virtual void unk28() = 0;
-    virtual void unk30() = 0;
-    virtual bool unk38(Request** out) = 0;
+    virtual void QLastGoalReached() = 0;
+    virtual void QLastPathInterrupted() = 0;
+    virtual float QCurrentPathParameter() = 0;
+    virtual void IsPathing() = 0;
+    virtual void IsMoving() = 0;
+    virtual void GetCurrentRequest() = 0;
+    virtual bool GetCurrentPath(Request** out) = 0;
 };
 
-struct Inner {
+struct MovementControllerAI {
     virtual void unk00() = 0;
-    virtual void unk08() = 0;
+    virtual void RegisterInterface() = 0;
     virtual void unk10() = 0;
-    virtual Item* unk18(void* key) = 0;
+    virtual IMovementQueryPathFollowing* unk18(void* key) = 0;
 };
 
 struct Wrapper {
-    Inner* inner;
+    MovementControllerAI* inner;
 };
 
 
@@ -1885,10 +1885,10 @@ bool CombatPathUtilities_GetCurrentPath(void* arActor, CombatPathingSolution& ar
     bool changed = false;
     Request* spcurrentPath = 0;
     Wrapper* wrapper = Actor_QMovementControllerNPC(arActor, &arPath);
-    Item* item = wrapper->inner->unk18(&IMovementQueryPathFollowing_TypeString);
-    if (item != 0 && item->unk38(&spcurrentPath))
+    IMovementQueryPathFollowing* item = wrapper->inner->unk18(&IMovementQueryPathFollowing_TypeString);
+    if (item != 0 && item->GetCurrentPath(&spcurrentPath))
     {
-        float value = item->unk18();
+        float value = item->QCurrentPathParameter();
         StoredValue stored;
         stored.request = spcurrentPath;
         if (stored.request)
@@ -3291,22 +3291,22 @@ bool CombatPathUtilities_lambda_ac34f989_helper_func_cdecl(ManagedObject* const&
 
 // @f4 0x1411fca50
 namespace ns_CombatPathUtilities_lambda_2d288505_operator_call {
-struct Object {
+struct NiRefObject {
     virtual void unk00();
-    virtual void unk08();
+    virtual void DeleteThis();
 
     void Release()
     {
-        if ((_InterlockedDecrement(&packedRefCount) & 0x3ff) == 0)
-            unk08();
+        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
+            DeleteThis();
     }
 
-    long packedRefCount;
+    long m_uiRefCount;
 };
 
 struct LocalReference {
-    uint64_t field00; uint64_t unk08; uint64_t unk10; uint64_t unk18;
-    Object handleRef;
+    uint64_t field00; uint64_t DeleteThis; uint64_t unk10; uint64_t unk18;
+    NiRefObject handleRef;
 };
 
 struct Filter {
@@ -3357,22 +3357,22 @@ namespace ns_CombatPathUtilities_lambda_b995c300_operator_call {
 struct LocalReference;
 struct Reference;
 
-struct Object {
+struct NiRefObject {
     virtual void unk00();
-    virtual void unk08();
+    virtual void DeleteThis();
 
     void Release()
     {
-        if ((_InterlockedDecrement(&packedRefCount) & 0x3ff) == 0)
-            unk08();
+        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
+            DeleteThis();
     }
 
-    long packedRefCount;
+    long m_uiRefCount;
 };
 
 struct ReferenceCopy {
-    uint64_t field00; uint64_t unk08; uint64_t unk10; uint64_t unk18;
-    Object handleRef;
+    uint64_t field00; uint64_t DeleteThis; uint64_t unk10; uint64_t unk18;
+    NiRefObject handleRef;
 };
 
 struct Params {
@@ -6158,18 +6158,18 @@ CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestWeightedMultiG
 // @f4 0x1412001e0
 namespace ns_CombatPathUtilities_CreateGenericPath_CombatPathingGoalPolicyFollow {
 // A reference-counted object (count at +8).  src: reasoned name
-struct RefCounted {
+struct CombatPathingRequest {
     virtual void DeleteThis(uint32_t flags);
     volatile long refCount;
 };
 
 // A counted pointer that starts empty.  src: reasoned name
 struct RefPtr {
-    RefCounted* object;
+    CombatPathingRequest* object;
     RefPtr() : object(0) {}
     ~RefPtr()
     {
-        RefCounted* o = object;
+        CombatPathingRequest* o = object;
         if (o && _InterlockedDecrement(&o->refCount) == 0)
             o->DeleteThis(1);
     }
@@ -7139,17 +7139,17 @@ int CombatPathBuilderUtilities_GetBuilderType_CombatPathingGoalPolicyFollow()
 
 // @f4 0x141200bb0
 namespace ns_CombatNavmeshSearch_GetGoalPolicy_CombatPathingGoalPolicyFollow {
-class CombatPathingTypeSink
+class CombatNavmeshSearch
 {
 public:
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Unknown07();
+    virtual void GetNodeConnections();
+    virtual void IsGoalNode();
+    virtual void AddStartNode();
+    virtual void AddStartNodes();
+    virtual void AddNode();
+    virtual void AddGoalNode();
+    virtual void Search();
     virtual bool WriteTypeID(uint32_t typeID);
 };
 
@@ -7158,7 +7158,7 @@ extern uint32_t CombatPathingGoalPolicyFollow_GetClassType_uiclassType;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* typeID, const char* name, void* arg3, void* arg4);
 
 // src: STRING "CombatPathingGoalPolicyFollow": hands the class's lazily registered type id to the sink
-void WriteCombatPathingGoalPolicyFollowType(CombatPathingTypeSink* sink)
+void WriteCombatPathingGoalPolicyFollowType(CombatNavmeshSearch* sink)
 {
     uint32_t typeID;
     if (!(CombatPathingGoalPolicyFollow_GetClassType_local_static_guard & 1)) {

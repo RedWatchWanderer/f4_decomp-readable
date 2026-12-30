@@ -823,7 +823,7 @@ extern "C" Scaleform_Ptr_Scaleform_Render_ShapeMeshProvider_ctor_AS3_All_Obj* Sc
 
 // @f4 0x142431670
 namespace ns_Scaleform_Ptr_Scaleform_Render_VectorGlyphShape_ctor_Render_GlyphCache_2 {
-struct Object
+struct MeshProvider_RCImpl
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -832,7 +832,7 @@ struct Object
 struct VectorGlyphShape
 {
     uint8_t unknown000[0x10];
-    Object object;
+    MeshProvider_RCImpl object;
 };
 
 struct Slot
@@ -887,7 +887,7 @@ struct Element
     uint8_t unknown000[8];
     uint64_t count;
     int64_t unknown010;
-    uint8_t unknown018[8];
+    uint8_t ArenaIsEmpty[8];
 };
 
 struct Object
@@ -895,24 +895,24 @@ struct Object
     Element* buffer;
 };
 
-struct Allocator
+struct MemoryHeap
 {
     virtual void unknown000() = 0;
-    virtual void unknown008() = 0;
-    virtual void unknown010() = 0;
-    virtual void unknown018() = 0;
-    virtual void unknown020() = 0;
-    virtual void unknown028() = 0;
-    virtual void unknown030() = 0;
-    virtual void unknown038() = 0;
-    virtual void unknown040() = 0;
+    virtual void CreateArena() = 0;
+    virtual void DestroyArena() = 0;
+    virtual void ArenaIsEmpty() = 0;
+    virtual void CreateHeap() = 0;
+    virtual void SetLimitHandler() = 0;
+    virtual void SetLimit() = 0;
+    virtual void AddRef() = 0;
+    virtual void Release() = 0;
     virtual void unknown048() = 0;
     virtual void unknown050() = 0;
-    virtual void unknown058() = 0;
-    virtual void unknown060(Element* buffer) = 0;
+    virtual void Realloc() = 0;
+    virtual void Free(Element* buffer) = 0;
 };
 
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_Hash_dtor_GlyphParamHash(Object* object)
 {
@@ -924,7 +924,7 @@ void Scaleform_Hash_dtor_GlyphParamHash(Object* object)
             if (object->buffer[i].unknown010 != -2)
                 object->buffer[i].unknown010 = -2;
         }
-        Scaleform_Memory_pGlobalHeap->unknown060(object->buffer);
+        Scaleform_Memory_pGlobalHeap->Free(object->buffer);
         object->buffer = NULL;
     }
 }
@@ -932,7 +932,7 @@ void Scaleform_Hash_dtor_GlyphParamHash(Object* object)
 
 // @f4 0x142432330
 namespace ns_Scaleform_HashLH_dtor_GlyphParamHash {
-struct Allocator
+struct MemoryHeap
 {
     virtual void v00();
     virtual void v08();
@@ -949,7 +949,7 @@ struct Allocator
     virtual void Free(void* block);
 };
 
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct Slot
 {
@@ -989,7 +989,7 @@ void Scaleform_HashLH_dtor_Render(Owner* owner)
 
 // @f4 0x142432390
 namespace ns_Scaleform_HashSet_dtor_GlyphParamHash {
-struct Allocator
+struct MemoryHeap
 {
     virtual void v00();
     virtual void v08();
@@ -1006,7 +1006,7 @@ struct Allocator
     virtual void Free(void* block);
 };
 
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct Slot
 {
@@ -1046,7 +1046,7 @@ void Scaleform_HashSet_dtor_GlyphParamHash(Owner* owner)
 
 // @f4 0x142432400
 namespace ns_Scaleform_HashSetBase_dtor_GlyphParamHash {
-struct Allocator
+struct MemoryHeap
 {
     virtual void v00();
     virtual void v08();
@@ -1063,7 +1063,7 @@ struct Allocator
     virtual void Free(void* block);
 };
 
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct Slot
 {
@@ -1106,7 +1106,7 @@ namespace ns_Scaleform_HashSetBase_dtor_VectorGlyphShape {
 extern "C" unsigned __int64 Scaleform_Memory_pGlobalHeap;
 
 // Value held by a hash-set entry; the ref-counted object begins 0x10 bytes in.
-struct VectorGlyphValue {
+struct MeshProvider_RCImpl {
     virtual void firstVirtual() {}
     virtual void secondVirtual() {}
     virtual void releaseValue() {}
@@ -1145,7 +1145,7 @@ void GlyphHashSet::Scaleform_HashSetBase_dtor_VectorGlyphShape()
                 void* held = entry->value;
                 if (held != nullptr)
                 {
-                    VectorGlyphValue* obj = (VectorGlyphValue*)((char*)held + 0x10);
+                    MeshProvider_RCImpl* obj = (MeshProvider_RCImpl*)((char*)held + 0x10);
                     obj->releaseValue();
                 }
                 entry->nextInChain = (unsigned __int64)-2;
@@ -1230,7 +1230,7 @@ struct Node
     Node* next;
 };
 
-struct Interface
+struct MemoryHeap
 {
     virtual void unknown000() = 0;
     virtual void unknown008() = 0;
@@ -1247,7 +1247,7 @@ struct Interface
     virtual void unknown060(Node* node) = 0;
 };
 
-extern Interface* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ListAllocBase_dtor_TextNotifier(Node** object)
 {
@@ -1257,7 +1257,7 @@ void Scaleform_ListAllocBase_dtor_TextNotifier(Node** object)
     Node* next;
     do
     {
-        Interface* iface = Scaleform_Memory_pGlobalHeap;
+        MemoryHeap* iface = Scaleform_Memory_pGlobalHeap;
         next = current->next;
         iface->unknown060(current);
         current = next;
@@ -1315,7 +1315,7 @@ struct Node
     Node* next;
 };
 
-struct Interface
+struct MemoryHeap
 {
     virtual void unknown000() = 0;
     virtual void unknown008() = 0;
@@ -1332,7 +1332,7 @@ struct Interface
     virtual void unknown060(Node* node) = 0;
 };
 
-extern Interface* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ListAllocLH_POD_Scaleform_Render_TextNotifier_127_75_dtor(Node** object)
 {
@@ -1342,7 +1342,7 @@ void Scaleform_ListAllocLH_POD_Scaleform_Render_TextNotifier_127_75_dtor(Node** 
     Node* next;
     do
     {
-        Interface* iface = Scaleform_Memory_pGlobalHeap;
+        MemoryHeap* iface = Scaleform_Memory_pGlobalHeap;
         next = current->next;
         iface->unknown060(current);
         current = next;
@@ -1416,13 +1416,13 @@ struct RefCount {
     long refCount;
 };
 
-struct ReleaseObject {
+struct RefCountVImpl {
     virtual void reserved0();
     virtual void reserved1();
     virtual void Release();
 };
 
-struct Heap {
+struct MemoryHeap {
     virtual void reserved0();
     virtual void reserved1();
     virtual void reserved2();
@@ -1447,7 +1447,7 @@ struct ImageWord {
     union {
         void* ptr;
         RefCount* counted;
-        ReleaseObject* released;
+        RefCountVImpl* released;
     };
 };
 
@@ -1457,8 +1457,8 @@ struct ImageData {
             unsigned char reserved00[0x18];
             RefCount* count;
             unsigned char reserved20[0x20];
-            ReleaseObject* fillA;
-            ReleaseObject* fillB;
+            RefCountVImpl* fillA;
+            RefCountVImpl* fillB;
             void* reserved50;
             unsigned char reserved58[0x08];
             unsigned char queue[0x20];
@@ -1498,7 +1498,7 @@ struct GlyphCache {
     unsigned char queue1098[0x70];
     ImageWord loopAnchor;
     unsigned char fields1110[0xe8];
-    ReleaseObject* updateBuffer;
+    RefCountVImpl* updateBuffer;
     unsigned char glyphsToUpdate[0x28];
     DataArray rectsToUpdate;
     unsigned char textLists[0x20];
@@ -1534,7 +1534,7 @@ extern unsigned char Scaleform_Render_TessBase_vftable[];
 extern unsigned char Scaleform_Render_GlyphEvictNotifier_vftable[];
 extern unsigned char Scaleform_Render_GlyphCacheConfig_vftable[];
 extern unsigned char Scaleform_Render_CacheBase_vftable[];
-extern Heap* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_Render_GlyphCache_Destroy(GlyphCache* cache);
 void Scaleform_Render_LinearHeap_ClearAndRelease(void* heap);
@@ -1628,18 +1628,18 @@ class LocalHandleManager;
 class MemoryManager {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void unk48();
     virtual void unk50();
-    virtual void unk58();
-    virtual void unk60(void* block);
+    virtual void Realloc();
+    virtual void Free(void* block);
 };
 
 extern LocalHandleManager* Scaleform_Memory_pGlobalHeap;
@@ -1718,7 +1718,7 @@ void Scaleform_Render_GlyphQueue_dtor(GlyphQueue* object)
     NodeFE0* node = object->unk118;
     while (node) {
         NodeFE0* next = node->next;
-        ((MemoryManager*)(*&Scaleform_Memory_pGlobalHeap))->unk60(node);
+        ((MemoryManager*)(*&Scaleform_Memory_pGlobalHeap))->Free(node);
         node = next;
     }
 
@@ -1728,16 +1728,16 @@ void Scaleform_Render_GlyphQueue_dtor(GlyphQueue* object)
             if (object->table108->slots[index].key != -2)
                 object->table108->slots[index].key = -2;
         }
-        ((MemoryManager*)(*&Scaleform_Memory_pGlobalHeap))->unk60(object->table108);
+        ((MemoryManager*)(*&Scaleform_Memory_pGlobalHeap))->Free(object->table108);
         object->table108 = 0;
     }
 
-    ((MemoryManager*)(*&Scaleform_Memory_pGlobalHeap))->unk60(object->unkF0);
+    ((MemoryManager*)(*&Scaleform_Memory_pGlobalHeap))->Free(object->unkF0);
 
     Node1FC0* other = object->unkC8;
     while (other) {
         Node1FC0* next = other->next;
-        ((MemoryManager*)(*&Scaleform_Memory_pGlobalHeap))->unk60(other);
+        ((MemoryManager*)(*&Scaleform_Memory_pGlobalHeap))->Free(other);
         other = next;
     }
 
@@ -1747,7 +1747,7 @@ void Scaleform_Render_GlyphQueue_dtor(GlyphQueue* object)
     Node3398* tail = object->unk20;
     while (tail) {
         Node3398* next = tail->next;
-        ((MemoryManager*)(*&Scaleform_Memory_pGlobalHeap))->unk60(tail);
+        ((MemoryManager*)(*&Scaleform_Memory_pGlobalHeap))->Free(tail);
         tail = next;
     }
 }
@@ -1755,10 +1755,10 @@ void Scaleform_Render_GlyphQueue_dtor(GlyphQueue* object)
 
 // @f4 0x142432b50
 namespace ns_Scaleform_Render_GlyphRaster_dtor {
-class Type;
+class MemoryHeap;
 struct GlyphRaster;
 
-class Type
+class MemoryHeap
 {
 
 public:
@@ -1783,7 +1783,7 @@ struct GlyphRaster
 	unsigned __int64 u10;
 };
 
-extern Type* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountNTSImplCore_dtor(GlyphRaster*);
 
 void Scaleform_Render_GlyphRaster_dtor(GlyphRaster* apThis)
@@ -1796,10 +1796,10 @@ void Scaleform_Render_GlyphRaster_dtor(GlyphRaster* apThis)
 
 // @f4 0x142432b80
 namespace ns_Scaleform_Render_GlyphShape_dtor {
-class Type;
+class MemoryHeap;
 struct GlyphShape;
 
-class Type
+class MemoryHeap
 {
 
 public:
@@ -1836,7 +1836,7 @@ struct GlyphShape
 	unsigned __int64 Data_Data_Data;
 };
 
-extern Type* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_ArrayDataBase_dtor_Render_StrokeStyleType(void*);
 void Scaleform_ArrayDataBase_dtor_Render_FillStyleType(void*);
 void Scaleform_RefCountImplCore_dtor(GlyphShape*);
@@ -1857,7 +1857,7 @@ uint64_t Scaleform_Render_ImageData_freePlanes(uint64_t);
 struct InterlockedWord4At0 {
     volatile long value;
 };
-class DispatchInterface_5b {
+class MemoryHeap {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -1877,9 +1877,9 @@ class DispatchInterface_32 {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t Release() = 0;
 };
-class DispatchInterface_23 {
+class RefCountVImpl {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -1907,12 +1907,12 @@ uint64_t Scaleform_Render_GlyphTextureMapper_dtor(const GlyphTextureMapper* type
     const uint64_t value231 = typed1->field68;
     if (!(value231 == 0)) {
         const uint64_t value321 = *reinterpret_cast<const uint64_t*>(value231);
-        reinterpret_cast<DispatchInterface_23*>(value231)->Invoke();
+        reinterpret_cast<RefCountVImpl*>(value231)->Invoke();
     }
     const uint64_t value381 = typed1->field60;
     if (!(value381 == 0)) {
         const uint64_t value471 = *reinterpret_cast<const uint64_t*>(value381);
-        reinterpret_cast<DispatchInterface_32*>(value381)->Invoke();
+        reinterpret_cast<DispatchInterface_32*>(value381)->Release();
     }
     const uint64_t callResult571 = Scaleform_Render_ImageData_freePlanes(reinterpret_cast<uintptr_t>(typed1) + 0x20);
     const uint64_t value621 = typed1->field38;
@@ -1925,7 +1925,7 @@ uint64_t Scaleform_Render_GlyphTextureMapper_dtor(const GlyphTextureMapper* type
         } else {
             const uint64_t value761 = Scaleform_Memory_pGlobalHeap;
             const uint64_t value831 = *reinterpret_cast<const uint64_t*>(value761);
-            return reinterpret_cast<DispatchInterface_5b*>(value761)->Invoke(value621);
+            return reinterpret_cast<MemoryHeap*>(value761)->Invoke(value621);
         }
     }
 }
@@ -2047,7 +2047,7 @@ extern "C" void* Scaleform_Ptr_Scaleform_Render_VectorGlyphShape_operator_assign
 
 // @f4 0x142432e00
 namespace ns_Scaleform_Ptr_Scaleform_Render_VectorGlyphShape_operator_assign_Render_GlyphCache_2 {
-struct RefCounted
+struct MeshProvider_RCImpl
 {
     virtual void Dummy0();
     virtual void IncRef();
@@ -2056,14 +2056,14 @@ struct RefCounted
 
 struct Holder
 {
-    RefCounted* object;
+    MeshProvider_RCImpl* object;
 };
 
 struct Target
 {
     void* vtbl;
     void* pad;
-    RefCounted sub;   // +0x10
+    MeshProvider_RCImpl sub;   // +0x10
 };
 
 Holder* Scaleform_Ptr_Scaleform_Render_VectorGlyphShape_operator_assign_Render_GlyphCache_2(Holder* self, Target* psrc)
@@ -2073,7 +2073,7 @@ Holder* Scaleform_Ptr_Scaleform_Render_VectorGlyphShape_operator_assign_Render_G
     Target* old = (Target*)self->object;
     if (old)
         old->sub.DecRef();
-    self->object = (RefCounted*)psrc;
+    self->object = (MeshProvider_RCImpl*)psrc;
     return self;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_VectorGlyphShape_operator_assign_Render_GlyphCache_2
@@ -2146,19 +2146,19 @@ ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_GlyphShape_operator_assign(
 
 // @f4 0x142432f10
 namespace ns_Scaleform_Ptr_Scaleform_Render_GlyphTextureImage_operator_assign_Render_GlyphCache {
-struct RefCounted {
+struct RefCountVImpl {
     virtual void Unk00();
     virtual void Unk08();
     virtual void Release();
 };
 
 struct Holder {
-    RefCounted* ptr;
+    RefCountVImpl* ptr;
 };
 
-extern "C" Holder* Scaleform_Ptr_Scaleform_Render_GlyphTextureImage_operator_assign_Render_GlyphCache(Holder* self, RefCounted* src)
+extern "C" Holder* Scaleform_Ptr_Scaleform_Render_GlyphTextureImage_operator_assign_Render_GlyphCache(Holder* self, RefCountVImpl* src)
 {
-    RefCounted* old = self->ptr;
+    RefCountVImpl* old = self->ptr;
     if (old != nullptr) {
         old->Release();
     }
@@ -2169,7 +2169,7 @@ extern "C" Holder* Scaleform_Ptr_Scaleform_Render_GlyphTextureImage_operator_ass
 
 // @f4 0x142432f50
 namespace ns_Scaleform_Ptr_Scaleform_Render_GlyphTextureImage_operator_assign_Render_GlyphCache_2 {
-struct ManagedObject
+struct RefCountVImpl
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -2178,14 +2178,14 @@ struct ManagedObject
 
 struct ObjectSlot
 {
-    ManagedObject* object;
+    RefCountVImpl* object;
 };
 
-ObjectSlot* Scaleform_Ptr_Scaleform_Render_GlyphTextureImage_operator_assign_Render_GlyphCache_2(ObjectSlot* slot, ManagedObject* psrc)
+ObjectSlot* Scaleform_Ptr_Scaleform_Render_GlyphTextureImage_operator_assign_Render_GlyphCache_2(ObjectSlot* slot, RefCountVImpl* psrc)
 {
     if (psrc)
         psrc->unknown008();
-    ManagedObject* previous = slot->object;
+    RefCountVImpl* previous = slot->object;
     if (previous)
         previous->unknown010();
     slot->object = psrc;
@@ -2195,7 +2195,7 @@ ObjectSlot* Scaleform_Ptr_Scaleform_Render_GlyphTextureImage_operator_assign_Ren
 
 // @f4 0x142432f90
 namespace ns_Scaleform_Ptr_Scaleform_Render_RawImage_operator_assign_Render_GlyphCache {
-struct ManagedObject
+struct RefCountVImpl
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -2204,14 +2204,14 @@ struct ManagedObject
 
 struct ObjectSlot
 {
-    ManagedObject* object;
+    RefCountVImpl* object;
 };
 
-ObjectSlot* Scaleform_Ptr_Scaleform_Render_RawImage_operator_assign_Render_GlyphCache(ObjectSlot* slot, ManagedObject* psrc)
+ObjectSlot* Scaleform_Ptr_Scaleform_Render_RawImage_operator_assign_Render_GlyphCache(ObjectSlot* slot, RefCountVImpl* psrc)
 {
     if (psrc)
         psrc->unknown008();
-    ManagedObject* previous = slot->object;
+    RefCountVImpl* previous = slot->object;
     if (previous)
         previous->unknown010();
     slot->object = psrc;
@@ -2419,17 +2419,17 @@ class MemoryHeap
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
-	virtual void Unknown04();
-	virtual void Unknown05();
-	virtual void Unknown06();
-	virtual void Unknown07();
-	virtual void Unknown08();
+	virtual void CreateArena();
+	virtual void DestroyArena();
+	virtual void ArenaIsEmpty();
+	virtual void CreateHeap();
+	virtual void SetLimitHandler();
+	virtual void SetLimit();
+	virtual void AddRef();
+	virtual void Release();
 	virtual void Unknown09();
 	virtual void Unknown10();
-	virtual void Unknown11();
+	virtual void Realloc();
 	virtual void Deallocate(void* apMemory);
 };
 
@@ -2654,7 +2654,7 @@ extern "C" GlyphRaster* Scaleform_Render_GlyphRaster_scalar_deleting_dtor(GlyphR
 // @f4 0x142433580
 namespace ns_Scaleform_Render_GlyphShape_scalar_deleting_dtor {
 // The engine-wide block allocator interface.
-class BlockAllocator {
+class MemoryHeap {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -2671,7 +2671,7 @@ public:
     virtual void Free(void* memory);
 };
 
-extern BlockAllocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct GlyphShape {
     uint8_t unk00[0x30];
@@ -3007,7 +3007,7 @@ void Scaleform_HashSetBase_CheckExpand_VectorGlyphShape(Container* object, void*
 
 // @f4 0x1424339b0
 namespace ns_Scaleform_HashSetBase_Clear_VectorGlyphShape {
-class ObjectBase
+class MeshProvider_RCImpl
 {
 public:
     virtual void unk00();
@@ -3019,7 +3019,7 @@ struct Object
 {
     uint64_t unk00;
     uint64_t unk08;
-    ObjectBase unk10;
+    MeshProvider_RCImpl unk10;
 };
 
 struct Slot
@@ -3040,18 +3040,18 @@ class MemoryManager
 {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void unk48();
     virtual void unk50();
-    virtual void unk58();
-    virtual void unk60(void* block);
+    virtual void Realloc();
+    virtual void Free(void* block);
 };
 
 
@@ -3074,7 +3074,7 @@ void Scaleform_HashSetBase_Clear_VectorGlyphShape(Table** self)
                 slot.key = -2;
             }
         }
-        ((MemoryManager*)Scaleform_Memory_pGlobalHeap)->unk60(*self);
+        ((MemoryManager*)Scaleform_Memory_pGlobalHeap)->Free(*self);
         *self = 0;
     }
 }
@@ -4747,7 +4747,7 @@ uint32_t Object_1424352c0::Scaleform_Render_Font_HasNativeHinting() const
 
 // @f4 0x1424352d0
 namespace ns_Scaleform_Render_GlyphCache_Initialize {
-class DispatchInterface1424352d0_17 {
+class HAL {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -4761,7 +4761,7 @@ uint64_t Scaleform_Render_GlyphCache_Initialize(uint64_t self, uint64_t ren, uin
 {
     *reinterpret_cast<uint64_t*>(self + 0x60) = ren;
     *reinterpret_cast<uint64_t*>(self + 0x68) = fillMan;
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface1424352d0_17*>(ren)->Invoke();
+    const uint64_t callResult1 = reinterpret_cast<HAL*>(ren)->Invoke();
     if (static_cast<uint8_t>(callResult1) == 0) {
         return callResult1;
     }
@@ -7306,7 +7306,7 @@ struct RecordBlock {
 };
 
 // The block heap behind the shared global allocator.
-class IBlockHeap {
+class MemoryHeap {
 public:
     virtual void vt00() = 0;
     virtual void vt01() = 0;
@@ -7325,7 +7325,7 @@ public:
     virtual void *Allocate(RecordBlock *owner, size_t bytes, int *type) = 0;
 };
 
-extern IBlockHeap *Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap *Scaleform_Memory_pGlobalHeap;
 
 // Scaleform_ArrayUnsafeBase_Reserve_Texture: replaces the block when minCount exceeds the capacity, then
 // clears the live count.
@@ -7446,13 +7446,13 @@ void FloatArrayData::Scaleform_ArrayDataBase_ResizeNoConstruct_float_AllocatorLH
 
 // @f4 0x142437010
 namespace ns_Scaleform_Render_GlyphCache_SetParams {
-class DispatchInterface_68 {
+class HAL {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t IsInitialized() = 0;
 };
 uint64_t Scaleform_Render_GlyphCache_initialize(uint64_t);
 
@@ -7490,7 +7490,7 @@ uint8_t Scaleform_Render_GlyphCache_SetParams(uint64_t self, uint64_t params)
     if (value29 == 0) {
         return 1;
     }
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_68*>(value29)->Invoke();
+    const uint64_t callResult1 = reinterpret_cast<HAL*>(value29)->IsInitialized();
     if (static_cast<uint8_t>(callResult1) == 0) {
         return 1;
     }
@@ -8385,53 +8385,53 @@ void GlyphCache::UnpinAllSlots() {
 
 // @f4 0x142437550
 namespace ns_Scaleform_Render_GlyphTextureMapper_Update {
-struct TargetObject
+struct Texture
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual void unk50();
-    virtual void unk58();
-    virtual void unk60();
-    virtual void unk68();
-    virtual void unk70();
-    virtual void unk78();
-    virtual void unk80();
+    virtual void Initialize();
+    virtual void IsValid();
+    virtual void GetImage();
+    virtual void GetFormat();
+    virtual void GetImageFormat();
+    virtual void GetTextureSize();
+    virtual void GetUVGenMatrix();
+    virtual void ImageLost();
+    virtual void LoseManager();
+    virtual void LoseTextureData();
+    virtual void ReleaseHWTextures();
+    virtual void ApplyTexture();
+    virtual void Map();
+    virtual void Unmap();
+    virtual void UpdateRenderTargetData();
+    virtual void UpdateStagingData();
     virtual void unk88();
     virtual bool unk90(void* data, uint32_t index, uint32_t flags);
 };
 
-struct GlyphTextureImage
+struct Image
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual void unk50();
-    virtual void unk58();
-    virtual void unk60();
-    virtual void unk68();
-    virtual void unk70();
-    virtual void unk78();
-    virtual void unk80();
-    virtual void unk88();
-    virtual void unk90();
+    virtual void AddRef();
+    virtual void Release();
+    virtual void GetImageType();
+    virtual void GetFormat();
+    virtual void GetSize();
+    virtual void GetRect();
+    virtual void GetMipmapCount();
+    virtual void Decode();
+    virtual void GetAsImage();
+    virtual void IsDelegate();
+    virtual void CreateSubImage();
+    virtual void GetUse();
+    virtual void SetMatrix();
+    virtual void GetMatrix();
+    virtual void SetMatrixInverse();
+    virtual void GetMatrixInverse();
+    virtual void Map();
+    virtual void Unmap();
     virtual void unk98();
     virtual void unka0();
-    virtual TargetObject* unka8(void* key);
+    virtual Texture* GetTexture(void* key);
 };
 
 struct GlyphTextureMapper
@@ -8440,7 +8440,7 @@ struct GlyphTextureMapper
     uint32_t Method;
     void* pTexMan;
     uint8_t unk10[0x58];
-    GlyphTextureImage* pTexImg;
+    Image* pTexImg;
     bool Update(void* data, uint32_t index);
 };
 
@@ -8448,7 +8448,7 @@ bool GlyphTextureMapper::Update(void* updates, uint32_t count)
 {
     if (Method == 1)
     {
-        TargetObject* target = pTexImg->unka8(pTexMan);
+        Texture* target = pTexImg->GetTexture(pTexMan);
         if (!target)
             return false;
         return target->unk90(updates, count, 0);
@@ -8707,9 +8707,9 @@ namespace ns_Scaleform_Render_GlyphCache_checkInitialization {
 class HAL {
 public:
     virtual void v00();
-    virtual void v01();
-    virtual void v02();
-    virtual void v03();
+    virtual void initHAL();
+    virtual void initMatrices();
+    virtual void shutdownHAL();
     virtual bool IsReady();
 };
 
@@ -9081,24 +9081,24 @@ struct Node
     Node* next;
 };
 
-struct Interface
+struct MemoryHeap
 {
     virtual void unknown000() = 0;
-    virtual void unknown008() = 0;
-    virtual void unknown010() = 0;
-    virtual void unknown018() = 0;
-    virtual void unknown020() = 0;
-    virtual void unknown028() = 0;
-    virtual void unknown030() = 0;
-    virtual void unknown038() = 0;
-    virtual void unknown040() = 0;
+    virtual void CreateArena() = 0;
+    virtual void DestroyArena() = 0;
+    virtual void ArenaIsEmpty() = 0;
+    virtual void CreateHeap() = 0;
+    virtual void SetLimitHandler() = 0;
+    virtual void SetLimit() = 0;
+    virtual void AddRef() = 0;
+    virtual void Release() = 0;
     virtual void unknown048() = 0;
     virtual void unknown050() = 0;
-    virtual void unknown058() = 0;
-    virtual void unknown060(Node* node) = 0;
+    virtual void Realloc() = 0;
+    virtual void Free(Node* node) = 0;
 };
 
-extern Interface* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ListAllocBase_freeMem_TextNotifier(Node** object)
 {
@@ -9108,9 +9108,9 @@ void Scaleform_ListAllocBase_freeMem_TextNotifier(Node** object)
     Node* next;
     do
     {
-        Interface* iface = Scaleform_Memory_pGlobalHeap;
+        MemoryHeap* iface = Scaleform_Memory_pGlobalHeap;
         next = current->next;
-        iface->unknown060(current);
+        iface->Free(current);
         current = next;
     } while (next != NULL);
 }
@@ -9413,10 +9413,10 @@ struct MemoryHeap {
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern uint8_t Scaleform_Alg_UpperBit(uintptr_t v);
 
-struct RefBase { virtual void v0(); virtual void AddRef(); virtual void Release(); };
+struct MeshProvider_RCImpl { virtual void v0(); virtual void AddRef(); virtual void Release(); };
 struct VGS {
     uint8_t unk00[0x10];
-    RefBase refBase;
+    MeshProvider_RCImpl refBase;
     uint8_t unk18[0x20];
     uint64_t f38;
     uint16_t f40;

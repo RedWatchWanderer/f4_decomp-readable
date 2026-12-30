@@ -138,17 +138,17 @@ void OpenEffect_Start(OpenEffectView* effect)
 namespace ns_CheckOpenEffectTarget {
 // The service object the owner holds; only the two virtual slots this check
 // uses are named.  src: reasoned name (virtual interface)
-struct Service
+struct MagicTarget
 {
     virtual void Reserved0();
-    virtual void Reserved1();
-    virtual Service* GetActive();   // vtable +0x10
+    virtual void AddTarget();
+    virtual MagicTarget* GetActive();   // vtable +0x10
     virtual bool IsBlocked();       // vtable +0x18
 };
 
 struct Owner
 {
-    Service* service;   // 0x00
+    MagicTarget* service;   // 0x00
 };
 
 // The input query behind the two button codes.  src: reasoned name

@@ -10819,7 +10819,7 @@ namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_AABB_Point_4 {
 struct Frame {
     float field_00;
     float field_04;
-    float field_08;
+    float TagCount;
     NiPoint3 origin;
     NiPoint3 axis0;
     NiPoint3 axis1;
@@ -18128,7 +18128,7 @@ namespace ns_CombatMathUtilities_CalculateSupport_Box_SweptShape_Point {
 struct Frame {
     float field_00;
     float field_04;
-    float field_08;
+    float TagCount;
     NiPoint3 origin;
     NiPoint3 axis0;
     NiPoint3 axis1;
@@ -18869,7 +18869,7 @@ namespace ns_CombatMathUtilities_CalculateSupport_Capsule_SweptShape_Point {
 struct Frame {
     float field_00;
     float field_04;
-    float field_08;
+    float TagCount;
     NiPoint3 origin;
     NiPoint3 axis0;
     NiPoint3 axis1;
@@ -19556,7 +19556,7 @@ namespace ns_CombatMathUtilities_CalculateSupport_Cone_SweptShape_Point {
 struct Frame {
     float field_00;
     float field_04;
-    float field_08;
+    float TagCount;
     NiPoint3 origin;
     NiPoint3 axis0;
     NiPoint3 axis1;
@@ -20278,7 +20278,7 @@ namespace ns_CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_Point {
 struct Frame {
     float field_00;
     float field_04;
-    float field_08;
+    float TagCount;
     NiPoint3 origin;
     NiPoint3 axis0;
     NiPoint3 axis1;

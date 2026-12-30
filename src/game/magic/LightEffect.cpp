@@ -131,74 +131,74 @@ LightEffect* LightEffect_Instantiate(Actor* apCaster, MagicItem* apSpell, Effect
 // @f4 0x140c619e0
 namespace ns_LightEffect_SwitchAttachedRoot {
 class NiNode;
-struct TargetNode {
+struct NiNode {
     virtual void vf00() throw() {}
-    virtual void vf08() throw() {}
-    virtual void vf10() throw() {}
+    virtual void DeleteThis() throw() {}
+    virtual void GetRTTI() throw() {}
     virtual void vf18() throw() {}
     virtual void vf20() throw() {}
-    virtual void vf28() throw() {}
-    virtual void vf30() throw() {}
-    virtual void vf38() throw() {}
-    virtual void vf40() throw() {}
-    virtual void vf48() throw() {}
-    virtual void vf50() throw() {}
-    virtual void vf58() throw() {}
-    virtual void vf60() throw() {}
-    virtual void vf68() throw() {}
-    virtual void vf70() throw() {}
-    virtual void vf78() throw() {}
-    virtual void vf80() throw() {}
-    virtual void vf88() throw() {}
-    virtual void vf90() throw() {}
-    virtual void vf98() throw() {}
-    virtual void vfa0() throw() {}
-    virtual void vfa8() throw() {}
-    virtual void vfb0() throw() {}
-    virtual void vfb8() throw() {}
-    virtual void vfc0() throw() {}
-    virtual void vfc8() throw() {}
-    virtual void vfd0() throw() {}
-    virtual void vfd8() throw() {}
-    virtual void vfe0() throw() {}
-    virtual void vfe8() throw() {}
-    virtual void vff0() throw() {}
-    virtual void vff8() throw() {}
-    virtual void vf100() throw() {}
-    virtual void vf108() throw() {}
-    virtual void vf110() throw() {}
-    virtual void vf118() throw() {}
-    virtual void vf120() throw() {}
-    virtual void vf128() throw() {}
-    virtual void vf130() throw() {}
-    virtual void vf138() throw() {}
-    virtual void vf140() throw() {}
-    virtual void vf148() throw() {}
-    virtual void vf150() throw() {}
-    virtual void vf158() throw() {}
-    virtual void vf160() throw() {}
-    virtual void vf168() throw() {}
-    virtual void vf170() throw() {}
-    virtual void vf178() throw() {}
-    virtual void vf180() throw() {}
-    virtual void vf188() throw() {}
-    virtual void vf190() throw() {}
-    virtual void vf198() throw() {}
-    virtual void vf1a0() throw() {}
-    virtual void vf1a8() throw() {}
-    virtual void vf1b0() throw() {}
-    virtual void vf1b8() throw() {}
-    virtual void vf1c0() throw() {}
-    virtual void vf1c8() throw() {}
+    virtual void IsSwitchNode() throw() {}
+    virtual void IsFadeNode() throw() {}
+    virtual void IsMultiBoundNode() throw() {}
+    virtual void IsGeometry() throw() {}
+    virtual void IsTriStrips() throw() {}
+    virtual void IsTriShape() throw() {}
+    virtual void IsDynamicTriShape() throw() {}
+    virtual void IsSegmentedTriShape() throw() {}
+    virtual void IsSubIndexTriShape() throw() {}
+    virtual void IsNiGeometry() throw() {}
+    virtual void IsNiTriBasedGeom() throw() {}
+    virtual void IsNiTriShape() throw() {}
+    virtual void IsParticlesGeom() throw() {}
+    virtual void IsParticleSystem() throw() {}
+    virtual void IsLinesGeom() throw() {}
+    virtual void IsLight() throw() {}
+    virtual void IsBhkNiCollisionObject() throw() {}
+    virtual void IsBhkBlendCollisionObject() throw() {}
+    virtual void IsBhkRigidBody() throw() {}
+    virtual void IsBhkLimitedHingeConstraint() throw() {}
+    virtual void IsbhkNPCollisionObject() throw() {}
+    virtual void CreateClone() throw() {}
+    virtual void LoadBinary() throw() {}
+    virtual void LinkObject() throw() {}
+    virtual void RegisterStreamables() throw() {}
+    virtual void SaveBinary() throw() {}
+    virtual void IsEqual() throw() {}
+    virtual void ProcessClone() throw() {}
+    virtual void PostLinkObject() throw() {}
+    virtual void StreamCanSkip() throw() {}
+    virtual void GetStreamableRTTI() throw() {}
+    virtual void GetBlockAllocationSize() throw() {}
+    virtual void GetGroup() throw() {}
+    virtual void SetGroup() throw() {}
+    virtual void IsNiControllerManager() throw() {}
+    virtual void UpdateControllers() throw() {}
+    virtual void PerformOp() throw() {}
+    virtual void AttachProperty() throw() {}
+    virtual void SetMaterialNeedsUpdate() throw() {}
+    virtual void SetDefaultMaterialNeedsUpdateFlag() throw() {}
+    virtual void SetAppCulled() throw() {}
+    virtual void GetObjectByName() throw() {}
+    virtual void SetSelectiveUpdateFlags() throw() {}
+    virtual void UpdateDownwardPass() throw() {}
+    virtual void UpdateSelectedDownwardPass() throw() {}
+    virtual void UpdateRigidDownwardPass() throw() {}
+    virtual void UpdateWorldBound() throw() {}
+    virtual void UpdateWorldData() throw() {}
+    virtual void UpdateTransformAndBounds() throw() {}
+    virtual void UpdateTransforms() throw() {}
+    virtual void PreAttachUpdate() throw() {}
+    virtual void PostAttachUpdate() throw() {}
+    virtual void OnVisible() throw() {}
     virtual void Attach(void* obj, bool flag) throw() {}
 };
 
-struct HitEffect {
+struct NiObject {
     virtual void vf00() throw() {}
-    virtual void vf08() throw() {}
-    virtual void vf10() throw() {}
+    virtual void DeleteThis() throw() {}
+    virtual void GetRTTI() throw() {}
     virtual void vf18() throw() {}
-    virtual TargetNode* GetNode() throw() { return nullptr; }
+    virtual NiNode* GetNode() throw() { return nullptr; }
 };
 
 void* MagicTarget_GetTargetAsActor(void* p) throw();
@@ -209,11 +209,11 @@ extern char ActiveEffect_ForEachHitEffectVisitor_vftable[];
 
 struct AttachLightHitEffectVisitor {
     void* vftable;
-    void* unk08;
-    HitEffect* unk10;
-    bool unk18;
+    void* pRoot;
+    NiObject* pNode;
+    bool bAllAttached;
 
-    AttachLightHitEffectVisitor(void* a) : vftable(AttachLightHitEffectVisitor_vftable), unk08(a), unk10(nullptr), unk18(true) {}
+    AttachLightHitEffectVisitor(void* a) : vftable(AttachLightHitEffectVisitor_vftable), pRoot(a), pNode(nullptr), bAllAttached(true) {}
     ~AttachLightHitEffectVisitor() throw() { vftable = ActiveEffect_ForEachHitEffectVisitor_vftable; }
 };
 
@@ -226,16 +226,16 @@ void ActiveEffect::LightEffect_SwitchAttachedRoot(NiNode* unused, NiNode* apToNo
 {
     void* p58 = *(void**)(this + 0x58);
     if (p58 && MagicTarget_GetTargetAsActor(p58) && *(void**)(this + 0x98)) {
-        HitEffect* result = nullptr;
+        NiObject* result = nullptr;
         {
             AttachLightHitEffectVisitor visitor(apToNode);
             ActiveEffect_ForEachHitEffect(this, &visitor);
-            if (visitor.unk18) {
-                result = visitor.unk10;
+            if (visitor.bAllAttached) {
+                result = visitor.pNode;
             }
         }
         if (result) {
-            TargetNode* node = result->GetNode();
+            NiNode* node = result->GetNode();
             if (node) {
                 node->Attach(*(void**)(this + 0x98), true);
             }
@@ -568,9 +568,9 @@ void LightEffect::AttachLight() {
 
 // @f4 0x140c61d70
 namespace ns_LightEffect_DetachLight {
-struct VObject {
+struct NiRefObject {
     virtual void Unk_00();
-    virtual void Unk_01();
+    virtual void DeleteThis();
 };
 
 extern unsigned char LightEffect_iLightCount[];
@@ -613,7 +613,7 @@ void LightEffect_DetachLight(__int64 obj, __int64 unused, __int64 unused2, unsig
             *(__int64 *)&((fields::LightEffect *)obj)->spPointLight_m_pObject = 0;
             interlockedDecrement = _InterlockedDecrement((long*)(ptr2 + 8));
             if (interlockedDecrement == 0) {
-                ((VObject*)ptr2)->Unk_01();
+                ((NiRefObject*)ptr2)->DeleteThis();
             }
         }
         value5 = (unsigned int)*(int*)LightEffect_iLightCount - 1;
@@ -808,7 +808,7 @@ namespace ns_CheckLightTarget {
 // addr: 0x140c61fd0
 // src: Fallout 4 PC_PDB_2019 0x140c61fd0 (CheckLightTarget); RTTI (BSHandleRefObject); Gamebryo (NiPointer<T>)
 
-struct LocalBSHandleRefObject {
+struct NiRefObject {
     virtual void V00();
     virtual void DeleteThis();
     volatile long m_uiRefCount;
@@ -820,7 +820,7 @@ struct LocalMagicTarget {
 
 struct LocalActor {
     char pad00[0x20];
-    LocalBSHandleRefObject handleRef;
+    NiRefObject handleRef;
     char pad30[0xe0];
     LocalMagicTarget magicTarget;
 };
@@ -831,7 +831,7 @@ struct LocalNiPointer {
 
     ~LocalNiPointer() throw() {
         if (m_pObject) {
-            LocalBSHandleRefObject* ref = &m_pObject->handleRef;
+            NiRefObject* ref = &m_pObject->handleRef;
             if ((_InterlockedDecrement(&ref->m_uiRefCount) & 0x3ff) == 0) {
                 ref->DeleteThis();
             }

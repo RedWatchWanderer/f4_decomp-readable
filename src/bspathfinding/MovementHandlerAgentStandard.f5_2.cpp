@@ -292,32 +292,32 @@ public:
 };
 
 // the movement controller's interfaces, looked up by their type descriptors
-class IMovementQueryPathRequest
+class IMovementQueryPathingState
 {
 public:
-    virtual ~IMovementQueryPathRequest();
+    virtual ~IMovementQueryPathingState();
     virtual void GetPathingRequest(BSTSmartPointer<BSPathingRequest>& arspRequest) const;   // +0x8
     virtual bool GetPathingSolution(BSTSmartPointer<BSPathingSolution>& arspPath) const;    // +0x10
 };
 
-class IMovementQueryLastFrame
+class IMovementQueryDeltas
 {
 public:
-    virtual ~IMovementQueryLastFrame();
+    virtual ~IMovementQueryDeltas();
     virtual float GetLastFrameSpeed() const;                       // +0x8
     virtual const NiPoint3& GetLastFrameMovement() const;          // +0x10
     virtual const NiPoint3& GetLastFrameAngularVelocity() const;   // +0x18
 };
 
-class IMovementQueryIdleControl
+class IMovementMotionDrivenControl
 {
 public:
-    virtual ~IMovementQueryIdleControl();
-    virtual void Slot08();
-    virtual void Slot10();
-    virtual void Slot18();
+    virtual ~IMovementMotionDrivenControl();
+    virtual void SetAnimationDriven();
+    virtual void SetMotionDriven();
+    virtual void SetAnimationDrivenAllowRotation();
     virtual bool GetAllowIdleTransitions() const;   // +0x20
-    virtual void Slot28();
+    virtual void GetAnimationDriven();
     virtual bool GetRotateInPlace() const;          // +0x30
 };
 
@@ -336,12 +336,12 @@ public:
     virtual unsigned int GetPathingMode() const;   // +0xd8
 };
 
-class IMovementMessageTarget
+class IMovementMessageInterface
 {
 public:
-    virtual ~IMovementMessageTarget();
-    virtual void Slot08();
-    virtual void Slot10();
+    virtual ~IMovementMessageInterface();
+    virtual void PostWarpToMessage();
+    virtual void PostMessageA();
     virtual void PostMessage(const MovementMessage& arMessage);   // +0x18
 };
 
@@ -816,7 +816,7 @@ void MovementHandlerAgentStandard::UpdateSmallDelta(MovementHandlerAgentUpdateDa
     desiredOrientation_WS.z = arUpdateData.rUpdateData.Angle.z;
     MovementUtils::WrapEulerAngleVector(desiredOrientation_WS);
 
-    IMovementQueryPathRequest* pPathRequest = pRegisterInterface ? reinterpret_cast<IMovementQueryPathRequest*>(pRegisterInterface->Slot18(IMovementQueryPathingState_TypeString)) : 0;
+    IMovementQueryPathingState* pPathRequest = pRegisterInterface ? reinterpret_cast<IMovementQueryPathingState*>(pRegisterInterface->Slot18(IMovementQueryPathingState_TypeString)) : 0;
     BSTSmartPointer<BSPathingRequest> sprequest;
     if (pPathRequest)
         pPathRequest->GetPathingRequest(sprequest);
@@ -824,7 +824,7 @@ void MovementHandlerAgentStandard::UpdateSmallDelta(MovementHandlerAgentUpdateDa
     AlignedPoint3A lastFrameMovementAngle_BS(NiPoint3::ZERO);
     AlignedPoint3A lastFrameAngularVelocity(NiPoint3::ZERO);
     float flastFrameMovementSpeed;
-    IMovementQueryLastFrame* pLastFrame = pRegisterInterface ? reinterpret_cast<IMovementQueryLastFrame*>(pRegisterInterface->Slot18(IMovementQueryDeltas_TypeString)) : 0;
+    IMovementQueryDeltas* pLastFrame = pRegisterInterface ? reinterpret_cast<IMovementQueryDeltas*>(pRegisterInterface->Slot18(IMovementQueryDeltas_TypeString)) : 0;
     if (pLastFrame && State.eState != 2 && State.eState != 8)
     {
         lastFrameMovementAngle_BS = pLastFrame->GetLastFrameMovement();
@@ -840,7 +840,7 @@ void MovementHandlerAgentStandard::UpdateSmallDelta(MovementHandlerAgentUpdateDa
 
     bool bRotateInPlace = false;
     bool bAllowIdles = true;
-    IMovementQueryIdleControl* pIdleControl = pRegisterInterface ? reinterpret_cast<IMovementQueryIdleControl*>(pRegisterInterface->Slot18(IMovementMotionDrivenControl_TypeString)) : 0;
+    IMovementMotionDrivenControl* pIdleControl = pRegisterInterface ? reinterpret_cast<IMovementMotionDrivenControl*>(pRegisterInterface->Slot18(IMovementMotionDrivenControl_TypeString)) : 0;
     if (pIdleControl)
     {
         bAllowIdles = pIdleControl->GetAllowIdleTransitions();
@@ -1018,7 +1018,7 @@ void MovementHandlerAgentStandard::UpdateSmallDelta(MovementHandlerAgentUpdateDa
 
         if (bCanStrafe && pRegisterInterface)
         {
-            IMovementMessageTarget* pMessageTarget = reinterpret_cast<IMovementMessageTarget*>(pRegisterInterface->Slot18(IMovementMessageInterface_TypeString));
+            IMovementMessageInterface* pMessageTarget = reinterpret_cast<IMovementMessageInterface*>(pRegisterInterface->Slot18(IMovementMessageInterface_TypeString));
             if (pMessageTarget)
             {
                 const float flastFrameYaw = lastFrameMovementAngle_BS.z;

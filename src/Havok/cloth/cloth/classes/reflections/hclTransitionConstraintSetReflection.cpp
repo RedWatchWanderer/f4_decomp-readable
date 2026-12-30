@@ -17,14 +17,14 @@ void cleanupLoadedObjecthclTransitionConstraintSetPerParticle()
 namespace ns_cleanupLoadedObjecthclTransitionConstraintSet {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hclTransitionConstraintSet;
 
-struct Object
+struct hclTransitionConstraintSet
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthclTransitionConstraintSet(Object* p)
+void cleanupLoadedObjecthclTransitionConstraintSet(hclTransitionConstraintSet* p)
 {
     p->vf0(0);
 }
@@ -70,11 +70,11 @@ hclTransitionConstraintSet::hclTransitionConstraintSet()
 // @f4 0x141e03e50
 namespace ns_hkArray_dtor_hclTransitionConstraintSet {
 // The Havok container heap allocator; slot 4 frees a buffer.
-struct HeapAllocator {
+struct hkMemoryAllocator {
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void BufFree(void* buffer, int32_t bytes);
 };
 // The allocator instance (hkContainerHeapAllocator::s_alloc).
@@ -100,7 +100,7 @@ void HavokArray::hkArray_dtor_hclTransitionConstraintSet()
     size = 0;
     if (capacity >= 0)
     {
-        reinterpret_cast<HeapAllocator*>(hkContainerHeapAllocator_s_alloc)->BufFree(data, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(PerParticle)));
+        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->BufFree(data, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(PerParticle)));
     }
     data = NULL;
     capacity = static_cast<int32_t>(0x80000000);
@@ -137,7 +137,7 @@ void hclTransitionConstraintSet_operator_delete(void* p, hk_size_t nbytes)
 
 // @f4 0x141e03f20
 namespace ns_hclTransitionConstraintSet_scalar_deleting_dtor {
-class HavokHeap
+class hkMemoryAllocator
 {
 public:
     virtual void* BlockAlloc(int32_t size);
@@ -148,7 +148,7 @@ public:
 struct HavokThreadMemory
 {
     uint8_t routerState[0x58];
-    HavokHeap* heap;
+    hkMemoryAllocator* heap;
 };
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;

@@ -228,11 +228,11 @@ struct RegionDataNode
     RegionDataNode* next;
 };
 
-class RegionDataManager
+class TESRegionDataManager
 {
 public:
-    virtual void V00(); virtual void V01(); virtual void V02(); virtual void V03(); virtual void V04();
-    virtual void V05(); virtual void V06(); virtual void V07(); virtual void V08();
+    virtual void V00(); virtual void GetLastLoadedRegion(); virtual void ConstructRegionData(); virtual void IsRegionDataObjects(); virtual void IsRegionDataWeather();
+    virtual void IsRegionDataMap(); virtual void IsRegionDataLandscape(); virtual void IsRegionDataGrass(); virtual void IsRegionDataSound();
     virtual void LoadChunk(TESFile* file, void* region);
 };
 
@@ -241,7 +241,7 @@ struct DataHandler
     uint8_t unk0000[0x1010];
     uint8_t loading;                    // +0x1010
     uint8_t unk1011[7];
-    RegionDataManager* regionManager;   // +0x1018
+    TESRegionDataManager* regionManager;   // +0x1018
 };
 
 class TESRegion

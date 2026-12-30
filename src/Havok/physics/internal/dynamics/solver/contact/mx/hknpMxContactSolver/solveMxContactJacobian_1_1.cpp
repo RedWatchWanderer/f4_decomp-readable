@@ -495,8 +495,8 @@ public:
         int m_manifoldIndex;
         hkUint32 m_wasImpulseClipped;
     };
-    virtual void slot5();
-    virtual void slot6();
+    virtual void postContactJacobianSetup();
+    virtual void postContactJacobianReused();
     virtual void postContactSolve(const hknpSimulationThreadContext &, const ContactSolverCallbackInput &,
                                   const hkVector4f &, float);
     virtual void postContactImpulseClipped(const hknpSimulationThreadContext &, const ContactSolverCallbackInput &,

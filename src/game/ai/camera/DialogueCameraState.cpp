@@ -757,97 +757,97 @@ class DialogueManager
 {
 public:
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void v5();
     virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
-    virtual void v13();
-    virtual void v14();
-    virtual void v15();
-    virtual void v16();
-    virtual void v17();
-    virtual void v18();
-    virtual void v19();
-    virtual void v20();
-    virtual void v21();
-    virtual void v22();
-    virtual void v23();
-    virtual void v24();
-    virtual void v25();
-    virtual void v26();
-    virtual void v27();
-    virtual void v28();
-    virtual void v29();
-    virtual void v30();
-    virtual void v31();
-    virtual void v32();
-    virtual void v33();
-    virtual void v34();
-    virtual void v35();
-    virtual void v36();
-    virtual void v37();
-    virtual void v38();
-    virtual void v39();
-    virtual void v40();
-    virtual void v41();
-    virtual void v42();
-    virtual void v43();
-    virtual void v44();
-    virtual void v45();
-    virtual void v46();
-    virtual void v47();
-    virtual void v48();
-    virtual void v49();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange();
+    virtual void RemoveChange();
+    virtual void FindInFileFast();
+    virtual void CheckSaveGame();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void InitItemImpl();
+    virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType();
+    virtual void GetFormDetailedString();
+    virtual void GetKnown();
+    virtual void GetRandomAnim();
+    virtual void GetPlayable();
+    virtual void IsHeadingMarker();
+    virtual void IsHeadtrackMarker();
+    virtual void GetDangerous();
+    virtual void QHasCurrents();
+    virtual void GetObstacle();
+    virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap();
+    virtual void GetMustUpdate();
+    virtual void SetOnLocalMap();
+    virtual void GetIgnoredBySandbox();
+    virtual void SetDelete();
+    virtual void SetAltered();
+    virtual void SaveObjectBound();
+    virtual void LoadObjectBound();
+    virtual void SavePreviewTransform();
+    virtual void LoadPreviewTransform();
+    virtual void IsBoundObject();
+    virtual void IsObject();
+    virtual void IsMagicItem();
+    virtual void IsWater();
     virtual void v50();
     virtual void v51();
-    virtual void v52();
-    virtual void v53();
-    virtual void v54();
-    virtual void v55();
-    virtual void v56();
-    virtual void v57();
-    virtual void v58();
-    virtual void v59();
-    virtual void v60();
-    virtual void v61();
-    virtual void v62();
-    virtual void v63();
-    virtual void v64();
-    virtual void v65();
-    virtual void v66();
-    virtual void v67();
-    virtual void v68();
-    virtual void v69();
-    virtual void v70();
-    virtual void v71();
-    virtual void v72();
-    virtual void v73();
-    virtual void v74();
-    virtual void v75();
+    virtual void GetRefCount();
+    virtual void GetTextForParsedSubTag();
+    virtual void Copy();
+    virtual void BelongsInGroup();
+    virtual void CreateGroupData();
+    virtual void GetFormEditorIDLength();
+    virtual void GetFormEditorID();
+    virtual void SetFormEditorID();
+    virtual void IsParentForm();
+    virtual void IsParentFormTree();
+    virtual void IsFormTypeChild();
+    virtual void LoopingActivate();
+    virtual void Activate();
+    virtual void SetFormID();
+    virtual void GetObjectTypeName();
+    virtual void QAvailableInGame();
+    virtual void GetObjectTemplate();
+    virtual void GetPreviewTransform();
+    virtual void GetSoundTagComponent();
+    virtual void GetFilledSlots();
+    virtual void GetFilledSlotsImpl();
+    virtual void GetDesirability();
+    virtual void Predestroy();
+    virtual void PreModelLoaderQueueing();
     virtual void v76();
     virtual void v77();
-    virtual void v78();
-    virtual void v79();
-    virtual void v80();
-    virtual void v81();
-    virtual void v82();
-    virtual void v83();
-    virtual void v84();
-    virtual void v85();
-    virtual void v86();
-    virtual void v87();
-    virtual void v88();
-    virtual void v89();
-    virtual void v90();
-    virtual void v91();
+    virtual void IsTalking();
+    virtual void ForceEditorLocation();
+    virtual void Update3DPosition();
+    virtual void UpdateSoundCallBack();
+    virtual void SetDialoguewithPlayer();
+    virtual void AddDynamicIdleCRC();
+    virtual void GetPreviousDynamicIdleCRCS();
+    virtual void GetFullLODRef();
+    virtual void SetFullLODRef();
+    virtual void GetSequencer();
+    virtual void QCanUpdateSync();
+    virtual void GetAllowPromoteToPersistent();
+    virtual void DoesFloat();
+    virtual void CheckForCurrentAliasPackage();
     virtual BGSScene* GetCurrentScene();    // 0x2e0
 
     char pad08[0xd70 - 8];
@@ -1015,97 +1015,97 @@ class Manager
 {
 public:
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void v5();
     virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
-    virtual void v13();
-    virtual void v14();
-    virtual void v15();
-    virtual void v16();
-    virtual void v17();
-    virtual void v18();
-    virtual void v19();
-    virtual void v20();
-    virtual void v21();
-    virtual void v22();
-    virtual void v23();
-    virtual void v24();
-    virtual void v25();
-    virtual void v26();
-    virtual void v27();
-    virtual void v28();
-    virtual void v29();
-    virtual void v30();
-    virtual void v31();
-    virtual void v32();
-    virtual void v33();
-    virtual void v34();
-    virtual void v35();
-    virtual void v36();
-    virtual void v37();
-    virtual void v38();
-    virtual void v39();
-    virtual void v40();
-    virtual void v41();
-    virtual void v42();
-    virtual void v43();
-    virtual void v44();
-    virtual void v45();
-    virtual void v46();
-    virtual void v47();
-    virtual void v48();
-    virtual void v49();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange();
+    virtual void RemoveChange();
+    virtual void FindInFileFast();
+    virtual void CheckSaveGame();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void InitItemImpl();
+    virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType();
+    virtual void GetFormDetailedString();
+    virtual void GetKnown();
+    virtual void GetRandomAnim();
+    virtual void GetPlayable();
+    virtual void IsHeadingMarker();
+    virtual void IsHeadtrackMarker();
+    virtual void GetDangerous();
+    virtual void QHasCurrents();
+    virtual void GetObstacle();
+    virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap();
+    virtual void GetMustUpdate();
+    virtual void SetOnLocalMap();
+    virtual void GetIgnoredBySandbox();
+    virtual void SetDelete();
+    virtual void SetAltered();
+    virtual void SaveObjectBound();
+    virtual void LoadObjectBound();
+    virtual void SavePreviewTransform();
+    virtual void LoadPreviewTransform();
+    virtual void IsBoundObject();
+    virtual void IsObject();
+    virtual void IsMagicItem();
+    virtual void IsWater();
     virtual void v50();
     virtual void v51();
-    virtual void v52();
-    virtual void v53();
-    virtual void v54();
-    virtual void v55();
-    virtual void v56();
-    virtual void v57();
-    virtual void v58();
-    virtual void v59();
-    virtual void v60();
-    virtual void v61();
-    virtual void v62();
-    virtual void v63();
-    virtual void v64();
-    virtual void v65();
-    virtual void v66();
-    virtual void v67();
-    virtual void v68();
-    virtual void v69();
-    virtual void v70();
-    virtual void v71();
-    virtual void v72();
-    virtual void v73();
-    virtual void v74();
-    virtual void v75();
+    virtual void GetRefCount();
+    virtual void GetTextForParsedSubTag();
+    virtual void Copy();
+    virtual void BelongsInGroup();
+    virtual void CreateGroupData();
+    virtual void GetFormEditorIDLength();
+    virtual void GetFormEditorID();
+    virtual void SetFormEditorID();
+    virtual void IsParentForm();
+    virtual void IsParentFormTree();
+    virtual void IsFormTypeChild();
+    virtual void LoopingActivate();
+    virtual void Activate();
+    virtual void SetFormID();
+    virtual void GetObjectTypeName();
+    virtual void QAvailableInGame();
+    virtual void GetObjectTemplate();
+    virtual void GetPreviewTransform();
+    virtual void GetSoundTagComponent();
+    virtual void GetFilledSlots();
+    virtual void GetFilledSlotsImpl();
+    virtual void GetDesirability();
+    virtual void Predestroy();
+    virtual void PreModelLoaderQueueing();
     virtual void v76();
     virtual void v77();
-    virtual void v78();
-    virtual void v79();
-    virtual void v80();
-    virtual void v81();
-    virtual void v82();
-    virtual void v83();
-    virtual void v84();
-    virtual void v85();
-    virtual void v86();
-    virtual void v87();
-    virtual void v88();
-    virtual void v89();
-    virtual void v90();
-    virtual void v91();
+    virtual void IsTalking();
+    virtual void ForceEditorLocation();
+    virtual void Update3DPosition();
+    virtual void UpdateSoundCallBack();
+    virtual void SetDialoguewithPlayer();
+    virtual void AddDynamicIdleCRC();
+    virtual void GetPreviousDynamicIdleCRCS();
+    virtual void GetFullLODRef();
+    virtual void SetFullLODRef();
+    virtual void GetSequencer();
+    virtual void QCanUpdateSync();
+    virtual void GetAllowPromoteToPersistent();
+    virtual void DoesFloat();
+    virtual void CheckForCurrentAliasPackage();
     virtual ParentedRecord* GetCurrent();
 
     char pad08[0xd70 - 0x08];
@@ -1838,21 +1838,21 @@ void DialogueCameraState::ClearCurrentCamera(bool abAlsoClearPath)
 
 // @f4 0x14083bee0
 namespace ns_DialogueCameraState_ClearData {
-struct CameraRef {
-  virtual ~CameraRef();
+struct NiRefObject {
+  virtual ~NiRefObject();
   virtual void deleteThis();
-  long refs;
-  void retain() { _InterlockedIncrement(&refs); }
+  long m_uiRefCount;
+  void retain() { _InterlockedIncrement(&m_uiRefCount); }
   long release() {
-    const long remaining = _InterlockedDecrement(&refs);
+    const long remaining = _InterlockedDecrement(&m_uiRefCount);
     if (!remaining)
       deleteThis();
     return remaining;
   }
 };
-struct HandleRef : CameraRef {
+struct HandleRef : NiRefObject {
   void release() {
-    if ((_InterlockedDecrement(&refs) & 0x3ff) == 0)
+    if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
       deleteThis();
   }
 };
@@ -1893,7 +1893,7 @@ struct DialogueCameraState {
   ImageSpaceModifierInstanceForm* animation;
   CameraPointer<CameraTarget> actors[6];
   TESObjectREFR* scene;
-  CameraPointer<CameraRef> nodes[2];
+  CameraPointer<NiRefObject> nodes[2];
   void *focus, *target, *subject, *transition, *speaker;
   unsigned shotIndex;
   float time, duration;
@@ -2331,7 +2331,7 @@ extern "C" void ThirdPersonState_dtor(ThirdPersonState* self)
 
 // @f4 0x14083d2f0
 namespace ns_BSPointerHandleSmartPointer_operator_assign_TESObjectREFR_NiPointer {
-class Counted
+class NiRefObject
 {
 public:
     virtual void v0();
@@ -2342,7 +2342,7 @@ public:
 struct Target
 {
     char pad00[0x20];
-    Counted counted;  // 0x20
+    NiRefObject counted;  // 0x20
 };
 
 struct Ref
@@ -2363,7 +2363,7 @@ Ref* Ref::BSPointerHandleSmartPointer_operator_assign_TESObjectREFR_NiPointer(Re
         ptr = newObj;
         if (old)
         {
-            Counted* c = &old->counted;
+            NiRefObject* c = &old->counted;
             if (((_InterlockedExchangeAdd(&c->refCount, -1) - 1) & 0x3ff) == 0)
                 c->Destroy();
         }

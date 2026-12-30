@@ -2255,13 +2255,13 @@ bool NavMeshObstacleManager::DeleteCurrentTasks()
 
 // @f4 0x140759fd0
 namespace ns_NavMeshObstacleManager_ProcessOpenDoors {
-struct ObstacleRefObject {
-  virtual ~ObstacleRefObject();
+struct NiRefObject {
+  virtual ~NiRefObject();
   virtual void DeleteThis() = 0;
-  long references;
-  void retain() { _InterlockedIncrement(&references); }
+  long m_uiRefCount;
+  void retain() { _InterlockedIncrement(&m_uiRefCount); }
   void release() {
-    long left = _InterlockedDecrement(&references);
+    long left = _InterlockedDecrement(&m_uiRefCount);
     if (!left)
       DeleteThis();
   }
@@ -2287,11 +2287,11 @@ template <class T> struct ObstacleArray : BSTArrayHeapAllocator, BSTArrayBase {
   }
 };
 struct BSNavmeshInfo;
-struct BSNavmeshObstacleData : ObstacleRefObject {
+struct BSNavmeshObstacleData : NiRefObject {
   char objectData[0x118];
   ObstacleArray<BSNavmeshInfo *> meshes;
 };
-class BSNavmeshReferenceObstacleArray : public ObstacleRefObject {
+class BSNavmeshReferenceObstacleArray : public NiRefObject {
 public:
   void *context;
   ObstacleArray<BSNavmeshObstacleData *> obstacles;
@@ -2312,7 +2312,7 @@ public:
     }
   }
   void reset() {
-    if (ptr && !_InterlockedDecrement(&ptr->references))
+    if (ptr && !_InterlockedDecrement(&ptr->m_uiRefCount))
       ptr->DeleteThis();
     ptr = 0;
   }
@@ -3020,10 +3020,10 @@ struct TESWorldSpace {
 extern TES* tes_2;
 TESObjectCELL* TES_GetCurrentCell(TES* tes);
 
-struct RefObject {
+struct NiRefObject {
     virtual void unk00();
-    virtual void unk08();
-    long refCount;
+    virtual void DeleteThis();
+    long m_uiRefCount;
 };
 
 struct Task {
@@ -3031,25 +3031,25 @@ struct Task {
     uint64_t unk08;
     uint32_t kind;
     uint32_t unk14;
-    RefObject* target;
+    NiRefObject* target;
 };
 
-struct NavMeshObstacle {
+struct NavMesh {
     virtual void unk00(uint32_t flags);
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
-    long refCount;
+    long uiRefCount;
     uint8_t unk34[0xf4];
-    Task** tasks;
+    Task** Obstacles_pBuffer;
     uint64_t unk130;
-    uint32_t taskCount;
+    uint32_t Obstacles_iSize;
 };
 
 struct Object2 {
-    NavMeshObstacle** items;
+    NavMesh** items;
     uint64_t unk08;
     uint32_t count;
 };
@@ -3101,30 +3101,30 @@ void NavMeshObstacleManager::CheckTasks()
             for (uint32_t i = 0; i < nav->count; ++i)
             {
                 BSReadWriteLock_LockForRead(&NavMeshArray_ArrayAccessLock);
-                NavMeshObstacle* obstacle;
+                NavMesh* obstacle;
                 if (i >= nav->count)
                     obstacle = 0;
                 else
                 {
                     obstacle = nav->items[i];
                     if (obstacle)
-                        _InterlockedIncrement(&obstacle->refCount);
+                        _InterlockedIncrement(&obstacle->uiRefCount);
                 }
                 BSReadWriteLock_UnlockRead(&NavMeshArray_ArrayAccessLock);
 
-                for (uint32_t t = 0; t < obstacle->taskCount; ++t)
+                for (uint32_t t = 0; t < obstacle->Obstacles_iSize; ++t)
                 {
-                    Task* task = obstacle->tasks[t];
+                    Task* task = obstacle->Obstacles_pBuffer[t];
                     if (task->kind == 1 && task->target)
                     {
-                        RefObject* ref = task->target;
-                        _InterlockedIncrement(&ref->refCount);
-                        long refRemaining = _InterlockedDecrement(&ref->refCount);
+                        NiRefObject* ref = task->target;
+                        _InterlockedIncrement(&ref->m_uiRefCount);
+                        long refRemaining = _InterlockedDecrement(&ref->m_uiRefCount);
                         if (refRemaining == 0)
-                            ref->unk08();
+                            ref->DeleteThis();
                     }
                 }
-                long obstacleRemaining = _InterlockedDecrement(&obstacle->refCount);
+                long obstacleRemaining = _InterlockedDecrement(&obstacle->uiRefCount);
                 if (obstacleRemaining == 0)
                     obstacle->unk00(1);
             }
@@ -3138,30 +3138,30 @@ namespace ns_NavMeshObstacleManager_CheckNavMeshesVersusObstacle {
 class NavMeshObstacleManager;
 // A reference-counted object: the count at +0x08, the release slot at +0x08.
 // src: reasoned name
-class RefObject {
+class NiRefObject {
 public:
     virtual void slot0();     // +0x00
-    virtual void slot1();     // +0x08
-    long m_iRefCount;         // +0x08
+    virtual void DeleteThis();     // +0x08
+    long m_uiRefCount;         // +0x08
 };
 
 // Takes a temporary reference for the length of the scope.  src: reasoned name
 class ObjectPtr {
 public:
-    ObjectPtr(RefObject* pObject) : m_pObject(pObject)
+    ObjectPtr(NiRefObject* pObject) : m_pObject(pObject)
     {
         if (m_pObject != NULL)
-            _InterlockedIncrement(&m_pObject->m_iRefCount);
+            _InterlockedIncrement(&m_pObject->m_uiRefCount);
     }
 
     ~ObjectPtr()
     {
         if (m_pObject != NULL &&
-            _InterlockedDecrement(&m_pObject->m_iRefCount) == 0)
-            m_pObject->slot1();
+            _InterlockedDecrement(&m_pObject->m_uiRefCount) == 0)
+            m_pObject->DeleteThis();
     }
 
-    RefObject* m_pObject;
+    NiRefObject* m_pObject;
 };
 
 // One queued element: the kind at +0x10 and the object at +0x18.
@@ -3170,7 +3170,7 @@ struct Element {
     uint8_t m_pad00[0x10];
     uint32_t m_ui10;       // +0x10
     uint8_t m_pad14[0x04];
-    RefObject* m_pObject18; // +0x18
+    NiRefObject* m_pObject18; // +0x18
 };
 
 // The owner of the element array.  src: reasoned name
@@ -3190,7 +3190,7 @@ void NavMeshObstacleManager_CheckNavMeshesVersusObstacle(NavMeshObstacleManager*
         Element* pElement = (*apNavMesh)->m_ppElements128[i];
         if (pElement->m_ui10 == 1)
         {
-            RefObject* pObject = pElement->m_pObject18;
+            NiRefObject* pObject = pElement->m_pObject18;
             if (pObject != NULL)
             {
                 ObjectPtr reference(pObject);
@@ -3956,17 +3956,17 @@ public:
 };
 
 // A NavMesh: a form whose navmesh part, at 0x28, holds the reference count.
-class Unknown_NavMesh : public Unknown_Form {
+class NavMesh : public Unknown_Form {
 public:
     void DecRef()
     {
-        if (_InterlockedDecrement(reinterpret_cast<long*>(&refCount)) == 0) {
+        if (_InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)) == 0) {
             delete this;
         }
     }
 
     BSNavmesh navmesh;
-    uint32_t refCount;
+    uint32_t uiRefCount;
 };
 
 // A BSTSmartPointer<NavMesh>.
@@ -3974,14 +3974,14 @@ class Unknown_NavMeshPtr {
 public:
     ~Unknown_NavMeshPtr()
     {
-        Unknown_NavMesh* pObject = object;
+        NavMesh* pObject = object;
         if (pObject) {
             pObject->DecRef();
         }
     }
-    Unknown_NavMesh* operator->() const { return object; }
+    NavMesh* operator->() const { return object; }
 
-    Unknown_NavMesh* object;
+    NavMesh* object;
 };
 
 // The allocator of a BSScrapArray.  src: RTTI (BSScrapArrayAllocator)
@@ -6044,9 +6044,9 @@ void TraverseEntries(Table* arHashMap, uint32_t (*arFunctor)(uint64_t)) {
 
 // @f4 0x14075fe60
 namespace ns_NavMeshObstacleManager_GatherObstaclesForReference_BSScrapArrayAllocator {
-struct VObject {
+struct NiRefObject {
     virtual void Unk_00();
-    virtual void Unk_01();
+    virtual void DeleteThis();
 };
 typedef unsigned char (*Callback)(__int64, __int64, int);
 typedef __int64 (*Callback2)(__int64);
@@ -6126,7 +6126,7 @@ void NavMeshObstacleManager_GatherObstaclesForReference_BSScrapArrayAllocator(__
                 if (ptr5 != 0) {
                     interlockedDecrement = _InterlockedDecrement((long*)(ptr5 + 8));
                     if (interlockedDecrement == 0) {
-                        ((VObject*)ptr5)->Unk_01();
+                        ((NiRefObject*)ptr5)->DeleteThis();
                     }
                 }
             }
@@ -6141,9 +6141,9 @@ void NavMeshObstacleManager_GatherObstaclesForReference_BSScrapArrayAllocator(__
 
 // @f4 0x14075ffc0
 namespace ns_NavMeshObstacleManager_GatherObstaclesForReference_BSTArrayHeapAllocator {
-struct VObject {
+struct NiRefObject {
     virtual void Unk_00();
-    virtual void Unk_01();
+    virtual void DeleteThis();
 };
 typedef unsigned char (*Callback)(__int64, __int64, int);
 typedef __int64 (*Callback2)(__int64);
@@ -6223,7 +6223,7 @@ void NavMeshObstacleManager_GatherObstaclesForReference_BSTArrayHeapAllocator(__
                 if (ptr5 != 0) {
                     interlockedDecrement = _InterlockedDecrement((long*)(ptr5 + 8));
                     if (interlockedDecrement == 0) {
-                        ((VObject*)ptr5)->Unk_01();
+                        ((NiRefObject*)ptr5)->DeleteThis();
                     }
                 }
             }
@@ -6493,7 +6493,7 @@ struct HashEntry {
 struct HashTable {
     uint32_t unk00;
     uint32_t mask;
-    uint64_t field08;
+    uint64_t m_next;
     HashEntry* end;
     uint64_t unk18;
     HashEntry* buckets;
@@ -6741,8 +6741,8 @@ struct EntryTable {
     uint32_t count;
     uint32_t field_08;
     uint32_t field_0c;
-    uint64_t field_10;
-    uint64_t field_18;
+    uint64_t EntryPages_Root_pVoidPrev;
+    uint64_t EntryPages_Root_pVoidNext;
     Entry* entries;
 };
 
@@ -8023,12 +8023,12 @@ void BhkNPCollisionObjectPtrArray::BSTArray_bhkNPCollisionObject_BSTArrayHeapAll
 
 // @f4 0x140762040
 namespace ns_BSTArray_dtor_BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAllocator {
-class RefCounted
+class NavMesh
 {
 public:
     virtual void* Destroy(uint32_t flags);
     char pad08[0x28];
-    uint32_t refCount;              // 0x30
+    uint32_t uiRefCount;              // 0x30
 };
 
 struct BSTArrayBase_dtor_ : public BSTArrayBase
@@ -8041,7 +8041,7 @@ struct Owner_BSTArray_dtor_BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCo
     ~Owner_BSTArray_dtor_BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAllocator() throw();
 
     void* unknown00;                // 0x00
-    RefCounted** data;    // 0x08
+    NavMesh** data;    // 0x08
     uint32_t capacity;              // 0x10
     uint32_t pad14;
     BSTArrayBase_dtor_ base;    // 0x18
@@ -8051,7 +8051,7 @@ void BSScrapArrayAllocator_Deallocate(Owner_BSTArray_dtor_BSTSmartPointer_NavMes
 
 Owner_BSTArray_dtor_BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAllocator::~Owner_BSTArray_dtor_BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAllocator() throw()
 {
-    RefCounted** entry = data;
+    NavMesh** entry = data;
     if (entry)
     {
         uint32_t count = base.size;
@@ -8060,8 +8060,8 @@ Owner_BSTArray_dtor_BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCount_BSS
             uint64_t n = count;
             do
             {
-                RefCounted* object = *entry;
-                if (object && _InterlockedDecrement((long*)&object->refCount) == 0)
+                NavMesh* object = *entry;
+                if (object && _InterlockedDecrement((long*)&object->uiRefCount) == 0)
                     object->Destroy(1);
                 ++entry;
             } while (--n);
@@ -8178,10 +8178,10 @@ namespace ns_BSTScatterTableBase_dtor_BSNavmeshReferenceObstacleArray {
 // src: reasoned from PC_PDB_2019 0x140364e60 (BSTScatterTableBase destructor, BSGeometry to NiPointer of BSFadeNode)
 
 // src: reasoned from PC_PDB_2019 0x140364e60
-class RefObj
+class NiRefObject
 {
 public:
-    virtual ~RefObj();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
     volatile long m_uiRefCount;
 };
@@ -8190,7 +8190,7 @@ public:
 struct Entry
 {
     void* key;
-    RefObj* value;
+    NiRefObject* value;
     Entry* pNext;
 };
 
@@ -8208,7 +8208,7 @@ struct Table
 
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
-void BSTScatterTableKernel_NoOpFunctor_BSNavmeshReferenceObstacleArray(Entry* apEntry, RefObj** apValue);
+void BSTScatterTableKernel_NoOpFunctor_BSNavmeshReferenceObstacleArray(Entry* apEntry, NiRefObject** apValue);
 void MemoryManager_UpdateInitState(char* apBuffer, unsigned int* apFence);
 void MemoryManager_Deallocate(char* apMgr, void* apMemory, bool abAligned);
 
@@ -8224,7 +8224,7 @@ void BSTScatterTableBase_dtor_BSNavmeshReferenceObstacleArray(Table* apThis)
             if (pEntry->pNext)
             {
                 BSTScatterTableKernel_NoOpFunctor_BSNavmeshReferenceObstacleArray(pEntry, &pEntry->value);
-                RefObj* pObj = pEntry->value;
+                NiRefObject* pObj = pEntry->value;
                 pEntry->pNext = 0;
                 if (pObj)
                 {
@@ -8334,7 +8334,7 @@ extern int MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(void* manager, int* state);
 
-class RefTarget
+class NiRefObject
 {
 public:
 	virtual void v0();
@@ -8345,11 +8345,11 @@ public:
 struct Entry
 {
 	void* key;                     // 0x00
-	RefTarget* value;    // 0x08
+	NiRefObject* value;    // 0x08
 	void* next;                    // 0x10: null when the slot is empty
 };
 
-void BSTScatterTableKernel_NoOpFunctor_bhkNPCollisionObject_BSNavmeshObstacleData(Entry* entry, RefTarget** value) throw();
+void BSTScatterTableKernel_NoOpFunctor_bhkNPCollisionObject_BSNavmeshObstacleData(Entry* entry, NiRefObject** value) throw();
 
 struct Table
 {
@@ -8377,7 +8377,7 @@ void Table::BSTScatterTableBase_dtor_bhkNPCollisionObject_BSNavmeshObstacleData(
 				if (entry->next)
 				{
 					BSTScatterTableKernel_NoOpFunctor_bhkNPCollisionObject_BSNavmeshObstacleData(entry, &entry->value);
-					RefTarget* v = entry->value;
+					NiRefObject* v = entry->value;
 					entry->next = 0;
 					if (v && AtomicDecrement(&v->refCount) == 0)
 						v->Destroy();
@@ -8551,29 +8551,29 @@ namespace ns_NiPointer_BSNavmeshObstacleCoverData_operator_assign {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+struct NiRefObject {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
+    long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* held;              // 0x00
+    NiRefObject* held;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSNavmeshObstacleCoverData_operator_assign(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_BSNavmeshObstacleCoverData_operator_assign(RefCell42a* self, NiRefObject* apObject)
 {
-    RefCounted42a* prev = self->held;
+    NiRefObject* prev = self->held;
 
     if (prev != apObject) {
         if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->count);
+            _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
         if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
+            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
                 prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
@@ -8619,29 +8619,29 @@ namespace ns_NiPointer_BSNavmeshReferenceObstacleArray_operator_assign_NavMeshOb
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+struct NiRefObject {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
+    long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* held;              // 0x00
+    NiRefObject* held;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSNavmeshReferenceObstacleArray_operator_assign_NavMeshObstacleManager_2(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_BSNavmeshReferenceObstacleArray_operator_assign_NavMeshObstacleManager_2(RefCell42a* self, NiRefObject* apObject)
 {
-    RefCounted42a* prev = self->held;
+    NiRefObject* prev = self->held;
 
     if (prev != apObject) {
         if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->count);
+            _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
         if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
+            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
                 prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
@@ -8653,12 +8653,12 @@ RefCell42a* NiPointer_BSNavmeshReferenceObstacleArray_operator_assign_NavMeshObs
 
 // @f4 0x140762cb0
 namespace ns_ClearObstaclesFtor_operator_call {
-class NiRefObject_762cb0
+class BSNavmesh
 {
 public:
     virtual void DeleteThis(uint32_t flags);
 
-    long refCount;
+    long uiRefCount;
 };
 
 template <class T>
@@ -8669,7 +8669,7 @@ public:
     ~NiPointer()
     {
         T* held = object;
-        if (held && _InterlockedDecrement(&held->refCount) == 0)
+        if (held && _InterlockedDecrement(&held->uiRefCount) == 0)
             held->DeleteThis(1);
     }
 
@@ -8689,7 +8689,7 @@ struct SimpleArray
     uint32_t count;
 };
 
-class Node : public NiRefObject_762cb0
+class Node : public BSNavmesh
 {
 };
 
@@ -9379,7 +9379,7 @@ void BSTArray_bhkNPCollisionObject_BSTArrayHeapAllocator_Clear(PtrArray* array, 
 
 // @f4 0x1407638e0
 namespace ns_BSTArray_Clear_BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAllocator {
-class RefObject
+class NavMesh
 {
 public:
     virtual void* Delete(uint32_t flags);
@@ -9392,11 +9392,11 @@ class Elem
 public:
     ~Elem() throw()
     {
-        RefObject* p = ptr;
+        NavMesh* p = ptr;
         if (p && _InterlockedDecrement(&p->refCount) == 0)
             p->Delete(1);
     }
-    RefObject* ptr;
+    NavMesh* ptr;
 };
 
 class ScrapHeap;
@@ -9595,20 +9595,20 @@ void BSTArray<MeshPointer, BSScrapArrayAllocator>::DestructItems(unsigned aiStar
 
 // @f4 0x140763d10
 namespace ns_BSTArray_DestructItems_BSNavmeshObstacleData {
-struct RefCounted
+struct NiRefObject
 {
 	virtual void* Dtor(unsigned int auiFlags);
 	virtual void DeleteThis();
-	long iRefCount;
+	long m_uiRefCount;
 };
 
-void BSTArray_DestructItems_BSNavmeshObstacleData(RefCounted*** apThis, unsigned int aiStartIndex, unsigned int aiCount)
+void BSTArray_DestructItems_BSNavmeshObstacleData(NiRefObject*** apThis, unsigned int aiStartIndex, unsigned int aiCount)
 {
-	RefCounted** ppEntry = *apThis + aiStartIndex;
+	NiRefObject** ppEntry = *apThis + aiStartIndex;
 	for (unsigned int i = 0; i < aiCount; ++i)
 	{
-		RefCounted* pObject = ppEntry[i];
-		if (pObject && !_InterlockedDecrement(&pObject->iRefCount))
+		NiRefObject* pObject = ppEntry[i];
+		if (pObject && !_InterlockedDecrement(&pObject->m_uiRefCount))
 			pObject->DeleteThis();
 	}
 }
@@ -9693,7 +9693,7 @@ struct TableEntry {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_NavMeshObstacleManager_5(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
@@ -9730,7 +9730,7 @@ struct TableEntry {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_NavMeshObstacleManager_6(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
@@ -9767,7 +9767,7 @@ struct TableEntry {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_NavMeshObstacleManager_7(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
@@ -9852,7 +9852,7 @@ struct HashTable
 {
     uint32_t unk00;        // 0x00
     uint32_t mask;         // 0x04
-    uint64_t unk08;        // 0x08
+    uint64_t m_next;        // 0x08
     TableBucket* end;      // 0x10
     uint64_t unk18;        // 0x18
     TableBucket* buckets;  // 0x20

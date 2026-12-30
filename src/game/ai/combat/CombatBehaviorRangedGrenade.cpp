@@ -394,8 +394,8 @@ bool CombatBehaviorContextGrenade::CheckShouldThrow() const
 
 // @f4 0x140887680
 namespace ns_CombatBehaviorContextGrenade_CalcThrowChance {
-struct HandleBase {
-  virtual ~HandleBase();
+struct NiRefObject {
+  virtual ~NiRefObject();
   virtual void destroy();
   volatile long count;
   void release() {
@@ -406,7 +406,7 @@ struct HandleBase {
 class Actor {
 public:
   char objectData[0x20];
-  HandleBase handle;
+  NiRefObject handle;
   char referenceAndActorState[0x134 - 0x30];
   unsigned actorFlags;
 };
@@ -2421,10 +2421,10 @@ namespace ns_CombatGroup_ForEachTargetT_lambda_e926cdb3 {
 // A reference-counted object whose second virtual slot runs when the count
 // lands on a multiple of 0x400.  Layout: vtable at +0, count at +8.
 // src: reasoned from the interlocked decrement and the virtual call
-struct CountedLock {
+struct NiRefObject {
     virtual void firstSlot() {}
     virtual void onCountReached() {}
-    long count;                 // +8
+    long m_uiRefCount;                 // +8
 };
 
 // The object returned by the lookup carries the lock at offset 0x20.
@@ -2433,7 +2433,7 @@ struct FoundObject {
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    CountedLock lock;           // +0x20
+    NiRefObject lock;           // +0x20
 };
 
 // One 0xd0-byte record in the owner's array.
@@ -2504,8 +2504,8 @@ uint32_t CombatGroup::ForEachTargetT(void* arFunctor, void* apIgnoreTarget)
             if (found != apIgnoreTarget)
                 result = CombatBehaviorRangedGrenade_lambda_e926cdb3_operator_call(arFunctor, found);
 
-            CountedLock* lock = &found->lock;
-            if ((_InterlockedDecrement(&lock->count) & 0x3ff) == 0)
+            NiRefObject* lock = &found->lock;
+            if ((_InterlockedDecrement(&lock->m_uiRefCount) & 0x3ff) == 0)
                 lock->onCountReached();
         }
     }
@@ -3746,7 +3746,7 @@ namespace ns_CombatStaticBlackboard_ctor_CombatBehaviorContextGrenade {
 class LayoutField {
 public:
     virtual void Unk00();
-    virtual void Unk01();
+    virtual void GetObjectSize();
     virtual void Unk02();
     virtual void Construct(void* part);  // 03 (reasoned name)
 
@@ -4149,10 +4149,10 @@ struct CombatProjectileAimController
     long m_uiRefCount; // +8  // src: PDB 1.10.155
 };
 
-struct WeaponInstanceData
+struct TBO_InstanceData
 {
     virtual void Release(int flags) = 0;
-    long BSIntrusiveRefCounted; // +8  // src: PDB 1.10.155
+    long uiRefCount; // +8  // src: PDB 1.10.155
 };
 
 
@@ -4176,7 +4176,7 @@ void CombatEventSource_Unregister(void* controller, unsigned int eventId, const 
 struct CombatBlackboardMember
 {
     virtual void unk0();
-    virtual void unk1();
+    virtual void GetObjectSize();
     virtual void unk2();
     virtual void unk3();
     virtual void apply(void* target) = 0;
@@ -4204,17 +4204,17 @@ private:
     struct WeaponInstance
     {
         void* pObject;
-        WeaponInstanceData* spInstanceData; // +8
+        TBO_InstanceData* spInstanceData; // +8
     };
     WeaponInstance Weapon; // +0x10  // src: PDB 1.10.155
 };
 
 CombatBehaviorContextGrenade::~CombatBehaviorContextGrenade()
 {
-    WeaponInstanceData* instanceData = Weapon.spInstanceData;
+    TBO_InstanceData* instanceData = Weapon.spInstanceData;
     if (instanceData != nullptr)
     {
-        unsigned int newRefCount = _InterlockedDecrement(&instanceData->BSIntrusiveRefCounted);
+        unsigned int newRefCount = _InterlockedDecrement(&instanceData->uiRefCount);
         if (newRefCount == 0)
             instanceData->Release(1);
     }
@@ -6108,7 +6108,7 @@ namespace ns_BSTScatterTableKernel_GetAt_CombatBehaviorRangedGrenade_2 {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_CombatBehaviorRangedGrenade_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)

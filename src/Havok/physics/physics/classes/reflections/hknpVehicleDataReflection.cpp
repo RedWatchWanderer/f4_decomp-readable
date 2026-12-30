@@ -30,15 +30,15 @@ void finishLoadedObjecthknpVehicleData(uint64_t *p)
 
 // @f4 0x141e07820
 namespace ns_cleanupLoadedObjecthknpVehicleData {
-struct Object;
+struct hknpVehicleData;
 
-struct Object
+struct hknpVehicleData
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthknpVehicleData(Object* p)
+void cleanupLoadedObjecthknpVehicleData(hknpVehicleData* p)
 {
     p->vf0(0);
 }
@@ -141,16 +141,16 @@ namespace ns_hkArray_signed_char_hkContainerHeapAllocator_dtor {
 // addr: 0x1416dd8e0
 // src: reasoned from disassembly
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
-extern Allocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 void hkArray_signed_char_hkContainerHeapAllocator_dtor(ByteBuffer* buffer)
 {
@@ -159,8 +159,8 @@ void hkArray_signed_char_hkContainerHeapAllocator_dtor(ByteBuffer* buffer)
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff);
-        Allocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->unk20(buffer->data, bytes);
+        hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
+        allocator->bufFree(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -226,15 +226,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hknpVehicleData_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -322,16 +322,16 @@ namespace ns_hkArray_signed_char_hkContainerHeapAllocator_clearAndDeallocate {
 // addr: 0x1416dd8e0
 // src: reasoned from disassembly
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
-extern Allocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 void hkArray_signed_char_hkContainerHeapAllocator_clearAndDeallocate(ByteBuffer* buffer)
 {
@@ -340,8 +340,8 @@ void hkArray_signed_char_hkContainerHeapAllocator_clearAndDeallocate(ByteBuffer*
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff);
-        Allocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->unk20(buffer->data, bytes);
+        hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
+        allocator->bufFree(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);

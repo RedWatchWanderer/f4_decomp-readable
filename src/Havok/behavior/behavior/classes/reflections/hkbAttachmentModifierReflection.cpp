@@ -26,15 +26,15 @@ void finishLoadedObjecthkbAttachmentModifier(void* object)
 
 // @f4 0x141ddfb50
 namespace ns_cleanupLoadedObjecthkbAttachmentModifier {
-struct Object;
+struct hkbAttachmentModifier;
 
-struct Object
+struct hkbAttachmentModifier
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthkbAttachmentModifier(Object* p)
+void cleanupLoadedObjecthkbAttachmentModifier(hkbAttachmentModifier* p)
 {
     p->vf0(0);
 }

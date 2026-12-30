@@ -2021,12 +2021,12 @@ void BlockPool::Release()
 // @f4 0x140883f10
 namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorMovementRequest {
 // src: reasoned name. A reference-counted object (NiRefObject-style: count at +8, vtable slot 1 frees it).
-class RefCountedStackObject {
+class NiRefObject {
 public:
-    virtual ~RefCountedStackObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
 
-    long refCount;  // 08
+    long m_uiRefCount;  // 08
 };
 
 // src: reasoned name. A byte stack of fixed-size entries: the block and the byte offset past the top entry.
@@ -2042,13 +2042,13 @@ struct CombatBehaviorStack {
 struct ObjectStackEntry {
     ~ObjectStackEntry()
     {
-        RefCountedStackObject* held = object;
-        if (held && _InterlockedDecrement(&held->refCount) == 0) {
+        NiRefObject* held = object;
+        if (held && _InterlockedDecrement(&held->m_uiRefCount) == 0) {
             held->DeleteThis();
         }
     }
 
-    RefCountedStackObject* object;  // 00
+    NiRefObject* object;  // 00
 };
 
 // src: reasoned name (one instance of a template). Destroys the top 0x8-byte entry, which releases the object it
@@ -2687,7 +2687,7 @@ namespace ns_CombatStaticBlackboard_ctor_CombatBehaviorContextMovementRequest {
 class LayoutField {
 public:
     virtual void Unk00();
-    virtual void Unk01();
+    virtual void GetObjectSize();
     virtual void Unk02();
     virtual void Construct(void* part);  // 03 (reasoned name)
 
@@ -3090,12 +3090,12 @@ public:
 class Listener {
 public:
     virtual void V00();
-    virtual void V01();
+    virtual void GetObjectSize();
     virtual void V02();
     virtual void V03();
     virtual void Apply(void* target);
 
-    uint64_t unk08;
+    uint64_t Name_pData;
     uint32_t offset;
 };
 

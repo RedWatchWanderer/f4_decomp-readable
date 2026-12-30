@@ -9445,7 +9445,7 @@ inline long AtomicDecrement(volatile long* v)
     return count;
 }
 
-struct Counted {
+struct NiRefObject {
     virtual void v0() = 0;
     virtual void Release() = 0;
     volatile long refCount;
@@ -9454,19 +9454,19 @@ struct Counted {
 struct Ref {
     Ref() throw() : ptr(0) {}
     ~Ref() throw() {
-        Counted* p = ptr;
+        NiRefObject* p = ptr;
         if (p && AtomicDecrement(&p->refCount) == 0)
             p->Release();
     }
-    Counted* ptr;
+    NiRefObject* ptr;
 };
 
-struct Provider {
+struct TESModel {
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void v5();
     virtual void v6();
     virtual void* Get();
@@ -9474,7 +9474,7 @@ struct Provider {
 
 struct Target {
     char pad[0x78];
-    Provider provider;
+    TESModel provider;
 };
 
 struct Owner {
@@ -9498,7 +9498,7 @@ void* AllocateDefaultAlignedBytes(uint64_t size) throw();
 bool QueuedFile_GetAllChildrenFinished(void*) throw();
 uint32_t BGSProjectile_GetPreCloneCount(void*, Args*) throw();
 bool BSModelDB_FindModel(void*, Ref*) throw();
-void* BSCloneReserver_ctor(void*, Counted*, uint32_t) throw();
+void* BSCloneReserver_ctor(void*, NiRefObject*, uint32_t) throw();
 void NiPointer_BSCloneReserver_operator_assign_AIProcess_MiddleHigh(void** slot, void* value) throw();
 
 int AIProcess_MiddleHigh_lambda_fe7b3b38_operator_call(void* unused, Args* arEquippedWeapon)

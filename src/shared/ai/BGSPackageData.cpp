@@ -607,7 +607,7 @@ namespace ns_BGSPackageDataRefOLD_GetObjectA {
 struct Tag {};
 struct BGSPackageDataRefOLD;
 struct Object2;
-struct Object3;
+struct NiRefObject;
 
 struct BGSPackageDataRefOLD
 {
@@ -623,11 +623,11 @@ struct Object2
     void* me0; // +0xe0
 };
 
-struct Object3
+struct NiRefObject
 {
     virtual void vf1();
-    virtual void vf0();
-    int m8; // +0x8
+    virtual void DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(void*, void*);
@@ -641,12 +641,12 @@ void* BGSPackageDataRefOLD_GetObjectA(const BGSPackageDataRefOLD* apArg1, Tag)
     void* object = 0;
     if (spRef != 0)
     {
-        Object3* sub = (Object3*)&spRef->m20;
+        NiRefObject* sub = (NiRefObject*)&spRef->m20;
         void* value = (&spRef->me0)[0];
-        long previous = _InterlockedExchangeAdd((long*)&sub->m8, -1);
+        long previous = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
         if (((previous - 1) & 0x3ff) == 0)
         {
-            sub->vf0();
+            sub->DeleteThis();
         }
         object = value;
     }
@@ -1003,9 +1003,9 @@ class Inner
 {
 public:
     virtual bool Slot0(void* a, void* b);
-    virtual bool Slot1(void* a, void* b);
-    virtual bool Slot2(void* a, void* b);
-    virtual bool Slot3(void* a, void* b);
+    virtual bool AllocateLocation(void* a, void* b);
+    virtual bool GetAsPackageLocation(void* a, void* b);
+    virtual bool IsRefAtLocation(void* a, void* b);
 };
 
 class PackageLocation
@@ -1031,7 +1031,7 @@ bool BGSPackageDataLocation::BGSPackageDataLocation_IsRefAtLocation(void* arUser
     {
         Inner* inner = provider->GetInner();
         if (inner)
-            result = inner->Slot3(arUser, apThatRef);
+            result = inner->IsRefAtLocation(arUser, apThatRef);
     }
     return result;
 }
@@ -3018,7 +3018,7 @@ void BGSPackageDataPointerTemplate_dtor_IPackageData(uint64_t *self)
 // @f4 0x1406ab950
 namespace ns_BGSPackageDataPointerTemplate_dtor_IPackageDataAIWorldLocationHandle {
 uint64_t BSFixedString_dtor(uint64_t);
-class DispatchInterface_2f {
+class PackageLocation {
 public:
 
     virtual uint64_t Invoke(uint32_t) = 0;
@@ -3045,7 +3045,7 @@ uint64_t BGSPackageDataPointerTemplate_dtor_IPackageDataAIWorldLocationHandle(ui
         *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(IAIWorldLocationHandle_vftable);
         return reinterpret_cast<uintptr_t>(IAIWorldLocationHandle_vftable);
     }
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_2f*>(value3)->Invoke(1);
+    const uint64_t callResult1 = reinterpret_cast<PackageLocation*>(value3)->Invoke(1);
     *reinterpret_cast<uint64_t*>(self + 0x10) = (*reinterpret_cast<const uint64_t*>(self + 0x10) & 0xfffffffffffffffcULL);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BGSNamedPackageData_IPackageDataAIWorldLocationHandle_vftable_IAIWorldLocationHandle);
     *reinterpret_cast<uint64_t*>(self + 0x8) = reinterpret_cast<uintptr_t>(BGSNamedPackageData_IPackageDataAIWorldLocationHandle_vftable_IPackageData);
@@ -5259,7 +5259,7 @@ extern "C" void BGSPackageDataPointerTemplate_Copy_kPackageDataTargetSelectorTyp
 namespace ns_BGSPackageDataPointerTemplate_Copy_IPackageDataAIWorldLocationHandle {
 struct Object;
 struct Object2;
-struct Object3;
+struct PackageLocation;
 
 struct Object
 {
@@ -5270,10 +5270,10 @@ struct Object
 struct Object2
 {
     uint8_t pad0[0x10];
-    Object3* m10; // +0x10
+    PackageLocation* m10; // +0x10
 };
 
-struct Object3
+struct PackageLocation
 {
     virtual void vf0(int);
 };
@@ -5316,7 +5316,7 @@ void BGSPackageDataPointerTemplate_Copy_IPackageDataAIWorldLocationHandle(Object
                 void* result5 = PackageLocation_ctor(result4);
                 value8 = result5;
             }
-            apArg1->m10 = (Object3*)value8;
+            apArg1->m10 = (PackageLocation*)value8;
             PackageLocation_Copy(value8, value4, 0);
             value10 = value8;
             value11 = value4;

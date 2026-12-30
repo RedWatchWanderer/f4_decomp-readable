@@ -171,12 +171,12 @@ struct FileData
     uint64_t rest;
 };
 
-struct Shader
+struct NiRefObject
 {
     virtual void Unused() throw();
     virtual void Release() throw();
 
-    long refCount;
+    long m_uiRefCount;
 };
 
 struct Array : BSTArrayHeapAllocator, BSTArrayBase
@@ -223,20 +223,20 @@ void BGSMaterialObject::BGSMaterialObject_ClearData() throw()
     }
 
     Array* shaderArray = &PropertyA;
-    Shader** shaderList = static_cast<Shader**>(shaderArray->data);
+    NiRefObject** shaderList = static_cast<NiRefObject**>(shaderArray->data);
     if (shaderList)
     {
         if (shaderArray->size)
         {
-            auto release = [](Shader** pShaders, uint32_t aCount) throw()
+            auto release = [](NiRefObject** pShaders, uint32_t aCount) throw()
             {
                 size_t left = aCount;
                 do
                 {
-                    Shader* shader = *pShaders;
+                    NiRefObject* shader = *pShaders;
                     if (shader)
                     {
-                        uint32_t count = _InterlockedDecrement(&shader->refCount);
+                        uint32_t count = _InterlockedDecrement(&shader->m_uiRefCount);
                         if (count == 0)
                             shader->Release();
                     }
@@ -487,9 +487,9 @@ public:
 
 struct DIRECTIONAL_DATA
 {
-    DIRECTIONAL_DATA() : f08(0.4f), f0c(0.4f), f10(512.0f), f14(512.0f), f18(0.0f), f1c(0), f20(-1.0f), f24(1.0f), f28(0.0f) {}
+    DIRECTIONAL_DATA() : f08(0.4f), f0c(0.4f), f10(512.0f), f14(512.0f), f18(0.0f), ProjectionDir_y(0), f20(-1.0f), f24(1.0f), f28(0.0f) {}
     float f08, f0c, f10, f14, f18;
-    uint32_t f1c;
+    uint32_t ProjectionDir_y;
     float f20, f24, f28;
 };
 

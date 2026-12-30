@@ -167,17 +167,17 @@ struct CommandEffect
     Object hCommandedActor;
 };
 
-struct Counted
+struct NiRefObject
 {
     virtual void unknown000();
-    virtual void unknown008();
-    long refCount;
+    virtual void DeleteThis();
+    long m_uiRefCount;
 };
 
 struct TESObjectREFR
 {
     uint8_t unknown000[0x20];
-    Counted counted;
+    NiRefObject counted;
 };
 
 void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(Object* object, TESObjectREFR** result);
@@ -188,10 +188,10 @@ TESObjectREFR* CommandEffect_GetVisualsTarget(CommandEffect* container)
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&container->hCommandedActor, &reference);
     if (reference != NULL)
     {
-        Counted* counted = &reference->counted;
-        long newCount = _InterlockedDecrement(&counted->refCount);
+        NiRefObject* counted = &reference->counted;
+        long newCount = _InterlockedDecrement(&counted->m_uiRefCount);
         if ((newCount & 0x3ff) == 0)
-            counted->unknown008();
+            counted->DeleteThis();
     }
     return reference;
 }
@@ -200,9 +200,9 @@ TESObjectREFR* CommandEffect_GetVisualsTarget(CommandEffect* container)
 // @f4 0x140c58310
 namespace ns_CommandEffect_SaveGame {
 // src: modding community (BSHandleRefObject: reference count in the low 10 bits at +8, DeleteThis is vtable slot 1)
-class CommandHandleRefObject {
+class NiRefObject {
 public:
-    virtual ~CommandHandleRefObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
 
     volatile long handleRefCount;  // 08
@@ -211,7 +211,7 @@ public:
 // src: modding community (TESObjectREFR: its BSHandleRefObject base at +0x20)
 struct CommandedReference {
     uint8_t unk00[0x20];
-    CommandHandleRefObject handleRef;  // 20
+    NiRefObject handleRef;  // 20
 };
 
 // src: modding community (an NiPointer to a reference; released by hand below)
@@ -250,7 +250,7 @@ void CommandEffect_SaveGame(CommandEffect* effect, CommandSaveBuffer* apSaveGame
         BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, reference, 0);
         // the NiPointer's release
         if (reference) {
-            CommandHandleRefObject* ref = &reference->handleRef;
+            NiRefObject* ref = &reference->handleRef;
             if ((_InterlockedDecrement(&ref->handleRefCount) & 0x3FF) == 0) {
                 ref->DeleteThis();
             }
@@ -275,7 +275,7 @@ void CommandEffect_LoadGame(char* self, void* apLoadGameBuffer)
 namespace ns_CommandEffect_FinishLoadGame {
 struct CommandEffect;
 struct Object2;
-struct Object3;
+struct NiRefObject;
 struct Object4;
 struct Object5;
 
@@ -293,11 +293,11 @@ struct Object2
     unsigned char m20; // +0x20
 };
 
-struct Object3
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8; // +0x8
+    virtual void* DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 struct Object4
@@ -309,8 +309,8 @@ struct Object4
 struct Object5
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8; // +0x8
+    virtual void* DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -343,11 +343,11 @@ void CommandEffect_FinishLoadGame(CommandEffect* apThis, BGSLoadFormBuffer* apLo
     Object4* value13 = (Object4*)value7;
     if (value8 != 0)
     {
-        Object3* sub = (Object3*)&value8->m20;
-        long result5 = _InterlockedDecrement((long*)&sub->m8);
+        NiRefObject* sub = (NiRefObject*)&value8->m20;
+        long result5 = _InterlockedDecrement((long*)&sub->m_uiRefCount);
         if (((result5) & 0x3ff) == 0)
         {
-            sub->vf1();
+            sub->DeleteThis();
         }
         value13 = (Object4*)spcommanded;
     }
@@ -355,10 +355,10 @@ void CommandEffect_FinishLoadGame(CommandEffect* apThis, BGSLoadFormBuffer* apLo
     if (value13 != 0)
     {
         Object5* sub2 = (Object5*)&value13->m20;
-        long result7 = _InterlockedDecrement((long*)&sub2->m8);
+        long result7 = _InterlockedDecrement((long*)&sub2->m_uiRefCount);
         if (((result7) & 0x3ff) == 0)
         {
-            sub2->vf1();
+            sub2->DeleteThis();
         }
         value17 = result7;
     }

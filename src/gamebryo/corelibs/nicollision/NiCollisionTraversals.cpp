@@ -252,14 +252,14 @@ extern unsigned char MemoryManager_Instance_cbuffer;
 
 struct Node {
     virtual void vf0() = 0;
-    virtual void vf1() = 0;
-    virtual void vf2() = 0;
+    virtual void DeleteThis() = 0;
+    virtual void GetRTTI() = 0;
     virtual void vf3() = 0;
     virtual void* vf4() = 0;   // vtable +0x20
-    virtual void vf5() = 0;
-    virtual void vf6() = 0;
-    virtual void vf7() = 0;
-    virtual void* vf8() = 0;   // vtable +0x40
+    virtual void IsSwitchNode() = 0;
+    virtual void IsFadeNode() = 0;
+    virtual void IsMultiBoundNode() = 0;
+    virtual void* IsGeometry() = 0;   // vtable +0x40
 
     char   pad1[0x100 - 8];
     void*  field_100;
@@ -281,7 +281,7 @@ void NiCollisionTraversals_CreateWorldVertices(Node* pkObj)
     if (f) {
         NiCollisionData_CreateWorldVertices(f);
     } else {
-        void* v = p->vf8();
+        void* v = p->IsGeometry();
         if (v) {
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -313,8 +313,8 @@ void NiCollisionTraversals_UpdateWorldVertices(Node* obj);
 struct Node
 {
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void v3();
     virtual Node* AsNode();
 
@@ -348,20 +348,20 @@ void NiCollisionTraversals_UpdateWorldVertices(Node* pkObj)
 namespace ns_NiCollisionTraversals_DestroyWorldVertices {
 // src: FNV bhkRigidBody traversal; target direct property operation.
 struct Property{void NiCollisionData_DestroyWorldVertices();};
-struct Scene{virtual void slot0();virtual void slot1();virtual void slot2();virtual void slot3();virtual Scene* AsNode();void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;Property* property;void* field108;void* field110;void* field118;void* field120;Scene** children;unsigned short capacity,count;};
+struct Scene{virtual void slot0();virtual void DeleteThis();virtual void GetRTTI();virtual void slot3();virtual Scene* AsNode();void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;Property* property;void* field108;void* field110;void* field118;void* field120;Scene** children;unsigned short capacity,count;};
 void NiCollisionTraversals_DestroyWorldVertices(Scene* pkObj){if(!pkObj)return;if(pkObj->property)pkObj->property->NiCollisionData_DestroyWorldVertices();if(pkObj->AsNode()){for(unsigned i=0;i<pkObj->count;++i)if(pkObj->children[i])NiCollisionTraversals_DestroyWorldVertices(pkObj->children[i]);}}
 }   // namespace ns_NiCollisionTraversals_DestroyWorldVertices
 
 // @f4 0x141bdc760
 namespace ns_NiCollisionTraversals_UpdateWorldNormals {
-struct Property{void NiCollisionData_UpdateWorldNormals();};struct Object{virtual void slot0();virtual void slot1();virtual void slot2();virtual void slot3();virtual void* AsNode();void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;Property* property;void* field108;void* field110;void* field118;void* field120;Object** children;unsigned short capacity,count;};void NiCollisionTraversals_UpdateWorldNormals(Object* pkObj){if(!pkObj)return;if(pkObj->property)pkObj->property->NiCollisionData_UpdateWorldNormals();if(pkObj->AsNode()){for(unsigned i=0;i<pkObj->count;++i){Object* child=pkObj->children[i];if(child)NiCollisionTraversals_UpdateWorldNormals(child);}}}
+struct Property{void NiCollisionData_UpdateWorldNormals();};struct Object{virtual void slot0();virtual void DeleteThis();virtual void GetRTTI();virtual void slot3();virtual void* AsNode();void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;Property* property;void* field108;void* field110;void* field118;void* field120;Object** children;unsigned short capacity,count;};void NiCollisionTraversals_UpdateWorldNormals(Object* pkObj){if(!pkObj)return;if(pkObj->property)pkObj->property->NiCollisionData_UpdateWorldNormals();if(pkObj->AsNode()){for(unsigned i=0;i<pkObj->count;++i){Object* child=pkObj->children[i];if(child)NiCollisionTraversals_UpdateWorldNormals(child);}}}
 }   // namespace ns_NiCollisionTraversals_UpdateWorldNormals
 
 // @f4 0x141bdc7e0
 namespace ns_NiCollisionTraversals_DestroyWorldNormals {
 // src: FNV bhkRigidBody traversal; target direct property operation.
 struct Property{void NiCollisionData_DestroyWorldNormals();};
-struct Scene{virtual void slot0();virtual void slot1();virtual void slot2();virtual void slot3();virtual Scene* AsNode();void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;Property* property;void* field108;void* field110;void* field118;void* field120;Scene** children;unsigned short capacity,count;};
+struct Scene{virtual void slot0();virtual void DeleteThis();virtual void GetRTTI();virtual void slot3();virtual Scene* AsNode();void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;Property* property;void* field108;void* field110;void* field118;void* field120;Scene** children;unsigned short capacity,count;};
 void NiCollisionTraversals_DestroyWorldNormals(Scene* pkObj){if(!pkObj)return;if(pkObj->property)pkObj->property->NiCollisionData_DestroyWorldNormals();if(pkObj->AsNode()){for(unsigned i=0;i<pkObj->count;++i)if(pkObj->children[i])NiCollisionTraversals_DestroyWorldNormals(pkObj->children[i]);}}
 }   // namespace ns_NiCollisionTraversals_DestroyWorldNormals
 
@@ -3419,14 +3419,14 @@ void BSTArray_dtor_NiCollisionTraversals(ScrapObjectArray* self, void* unused)
 // @f4 0x141bdefe0
 namespace ns_BSTSmartPointer_operator_assign_NiCollisionTraversals {
 // A reference-counted object; slot 0 is its deleting destructor.
-struct RefCounted {
+struct IFindIntersections {
     virtual void DeleteThis(uint32_t flags);
     long refCount;  // 08
 };
 
 // NiPointer / BSTSmartPointer.
 struct SmartPointer {
-    RefCounted* object;
+    IFindIntersections* object;
 
     SmartPointer* BSTSmartPointer_operator_assign_NiCollisionTraversals(const SmartPointer& other);
 };
@@ -3434,8 +3434,8 @@ struct SmartPointer {
 // operator=: take a reference to the other pointer's object and release the old one.
 SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_NiCollisionTraversals(const SmartPointer& aRhs)
 {
-    RefCounted* newObject = aRhs.object;
-    RefCounted* oldObject = object;
+    IFindIntersections* newObject = aRhs.object;
+    IFindIntersections* oldObject = object;
     if (newObject != oldObject)
     {
         if (newObject != NULL)
@@ -3454,9 +3454,9 @@ SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_NiCollisionTraversal
 
 // @f4 0x141bdf0d0
 namespace ns_NiCollisionTraversals_InstalledIntersectionTests_FindApplicableTest_operator_call {
-struct Candidate
+struct IFindIntersections
 {
-    virtual ~Candidate();
+    virtual ~IFindIntersections();
     virtual bool Accepts(const void* criteria);
 
     long references;
@@ -3465,17 +3465,17 @@ struct Candidate
 struct CandidateSearch
 {
     const void* criteria;
-    Candidate* selected;
+    IFindIntersections* selected;
 
-    uint32_t NiCollisionTraversals_InstalledIntersectionTests_FindApplicableTest_operator_call(Candidate* const& entry);
+    uint32_t NiCollisionTraversals_InstalledIntersectionTests_FindApplicableTest_operator_call(IFindIntersections* const& entry);
 };
 
-uint32_t CandidateSearch::NiCollisionTraversals_InstalledIntersectionTests_FindApplicableTest_operator_call(Candidate* const& arTest)
+uint32_t CandidateSearch::NiCollisionTraversals_InstalledIntersectionTests_FindApplicableTest_operator_call(IFindIntersections* const& arTest)
 {
     if (arTest->Accepts(criteria))
     {
-        Candidate* next = arTest;
-        Candidate* previous = selected;
+        IFindIntersections* next = arTest;
+        IFindIntersections* previous = selected;
         if (next != previous)
         {
             if (next)
@@ -3637,11 +3637,11 @@ uint32_t InstalledIntersectionTests::AddIntersectionTest(void* const& arTest)
 // @f4 0x141bdf340
 namespace ns_NiPick_Results_AddNew {
 
-struct Object4
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void* vf1(NiAVObject*);
-    int m8;
+    virtual void* DeleteThis(NiAVObject*);
+    int m_uiRefCount;
 };
 
 struct NiNode
@@ -3653,7 +3653,7 @@ struct NiNode
 
 struct Record
 {
-    Object4* m_spObject;
+    NiRefObject* m_spObject;
     uint8_t pad8[0x28];
     NiNode* m_spProxyParent;
 
@@ -3687,7 +3687,7 @@ Record* Results::NiPick_Results_AddNew(NiAVObject* pObject)
     unsigned int uiIndex;
     unsigned int uiMaxSize;
     Record* sub;
-    Object4* value4;
+    NiRefObject* value4;
     NiNode* value7;
     if (m_uiValidResults < (unsigned int)m12)
     {
@@ -3699,13 +3699,13 @@ Record* Results::NiPick_Results_AddNew(NiAVObject* pObject)
             {
                 _InterlockedIncrement((long*)&pObject->m_uiRefCount);
             }
-            sub->m_spObject = (Object4*)pObject;
+            sub->m_spObject = (NiRefObject*)pObject;
             if (value4 != 0)
             {
-                long count0 = _InterlockedDecrement((long*)&value4->m8);
+                long count0 = _InterlockedDecrement((long*)&value4->m_uiRefCount);
                 if (count0 == 0)
                 {
-                    value4->vf1(pObject);
+                    value4->DeleteThis(pObject);
                 }
             }
         }
@@ -3783,9 +3783,9 @@ uint32_t BSTSmartPointerNiCollisionTraversals_IFindIntersectionsBSTSmartPointerI
 
 // @f4 0x141bdf4b0
 namespace ns_BSTArray_Clear_NiCollisionTraversals {
-struct RefCountedObject {
+struct IFindIntersections {
     virtual void DeleteThis(uint32_t flags);
-    uint32_t refCount;
+    uint32_t uiRefCount;
 };
 
 struct RefCountedArray {
@@ -3799,10 +3799,10 @@ void BSTArray_Clear_NiCollisionTraversals(RefCountedArray* array, bool abFreeMem
         uint32_t count = array->base.size;
         if (count != 0) {
             size_t remaining = count;
-            RefCountedObject** entry = static_cast<RefCountedObject**>(array->allocator.data);
+            IFindIntersections** entry = static_cast<IFindIntersections**>(array->allocator.data);
             do {
-                RefCountedObject* object = *entry;
-                if (object && _InterlockedDecrement(reinterpret_cast<long*>(&object->refCount)) == 0) {
+                IFindIntersections* object = *entry;
+                if (object && _InterlockedDecrement(reinterpret_cast<long*>(&object->uiRefCount)) == 0) {
                     object->DeleteThis(1);
                 }
                 ++entry;

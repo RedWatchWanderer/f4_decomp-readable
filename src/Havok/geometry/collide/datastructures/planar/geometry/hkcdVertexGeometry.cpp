@@ -57,16 +57,16 @@ uint64_t * hkcdVertexGeometry_VPolygonCollectionBase_ctor_2(uint64_t *self)
 // @f4 0x141fde1a0
 namespace ns_hkcdVertexGeometry_createFromPlanarGeometry {
 class hkcdPlanarGeometry;
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
-extern Allocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 struct TempBuffer {
     void* data;
@@ -92,8 +92,8 @@ void* hkcdVertexGeometry_createFromPlanarGeometry(void* srcGeom)
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
-        Allocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->unk20(allPolys.data, bytes);
+        hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
+        allocator->bufFree(allPolys.data, bytes);
     }
     return result;
 }
@@ -996,7 +996,7 @@ ConstructedObject* hkcdVertexGeometry_VPolygonCollection_ctor(ConstructedObject*
 // @f4 0x141fe66d0
 namespace ns_hkArray_dtor_EdgeIdDiscriminant {
 // The heap every buffer's block comes from: an object with a virtual free entry.
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -1005,7 +1005,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-extern Allocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 // Frees the buffer's block and marks the buffer empty.
 void hkArray_dtor_hkcdVertexGeometry(ValueBuffer* buffer)
@@ -1015,7 +1015,7 @@ void hkArray_dtor_hkcdVertexGeometry(ValueBuffer* buffer)
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
-        Allocator* allocator = &hkContainerHeapAllocator_s_alloc;
+        hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
         allocator->Deallocate(buffer->data, bytes);
     }
     buffer->data = 0;
@@ -1271,16 +1271,16 @@ namespace ns_hkcdVertexGeometry_VPolygonCollection_dtor {
 // addr: 0x1415d86a0
 // src: reasoned from RTTI (hkBaseObject-derived array holder destructor)
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
-extern Allocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 extern const void* const hkBaseObject_vftable[];
 
 struct VPolygonCollection {
@@ -1298,8 +1298,8 @@ void hkcdVertexGeometry_VPolygonCollection_dtor(VPolygonCollection* buffer)
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
-        Allocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->unk20(buffer->m_storage_m_data, bytes);
+        hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
+        allocator->bufFree(buffer->m_storage_m_data, bytes);
     }
     buffer->m_storage_m_data = 0;
     buffer->m_storage_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
@@ -1312,16 +1312,16 @@ namespace ns_hkcdVertexGeometry_VPolygonCollectionBase_dtor {
 // addr: 0x1415d86a0
 // src: reasoned from RTTI (hkBaseObject-derived array holder destructor)
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
-extern Allocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 extern const void* const hkBaseObject_vftable[];
 
 struct VPolygonCollectionBase {
@@ -1339,8 +1339,8 @@ void hkcdVertexGeometry_VPolygonCollectionBase_dtor(VPolygonCollectionBase* buff
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
-        Allocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->unk20(buffer->data, bytes);
+        hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
+        allocator->bufFree(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -1358,7 +1358,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -1368,7 +1368,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hkcdVertexGeometry_operator_new(unsigned long long nbytes)
@@ -1511,13 +1511,13 @@ namespace ns_hkcdVertexGeometry_VPolygonCollection_scalar_deleting_dtor {
 extern "C" __declspec(dllimport) void *__stdcall TlsGetValue(unsigned long index);
 extern unsigned int hkMemoryRouter_s_memoryRouter;
 struct hkMemoryAllocatorStub {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v0(); virtual void blockAlloc(); virtual void blockFree(); virtual void bufAlloc();
     virtual void bufFree(void *p, int numBytes);
 };
 struct hkContainerHeapAllocatorStub : hkMemoryAllocatorStub { };
 extern hkContainerHeapAllocatorStub hkContainerHeapAllocator_s_alloc;
-struct hkHeapStub { virtual void v0(); virtual void v1(); virtual void blockFree(void *p, int numBytes); };
-struct hkRouterStub { char pad[0x58]; hkHeapStub *heap; };
+struct hkMemoryAllocator { virtual void v0(); virtual void blockAlloc(); virtual void blockFree(void *p, int numBytes); };
+struct hkRouterStub { char pad[0x58]; hkMemoryAllocator *heap; };
 class hkBaseObject { public: virtual ~hkBaseObject() {} };
 struct VPolygonCollection {
     void *vtable; short pad8; unsigned short memSizeAndFlags;
@@ -1545,13 +1545,13 @@ namespace ns_hkcdVertexGeometry_VPolygonCollectionBase_scalar_deleting_dtor {
 extern "C" __declspec(dllimport) void *__stdcall TlsGetValue(unsigned long index);
 extern unsigned int hkMemoryRouter_s_memoryRouter;
 struct hkMemoryAllocatorStub {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v0(); virtual void blockAlloc(); virtual void blockFree(); virtual void bufAlloc();
     virtual void bufFree(void *p, int numBytes);
 };
 struct hkContainerHeapAllocatorStub : hkMemoryAllocatorStub { };
 extern hkContainerHeapAllocatorStub hkContainerHeapAllocator_s_alloc;
-struct hkHeapStub { virtual void v0(); virtual void v1(); virtual void blockFree(void *p, int numBytes); };
-struct hkRouterStub { char pad[0x58]; hkHeapStub *heap; };
+struct hkMemoryAllocator { virtual void v0(); virtual void blockAlloc(); virtual void blockFree(void *p, int numBytes); };
+struct hkRouterStub { char pad[0x58]; hkMemoryAllocator *heap; };
 class hkBaseObject { public: virtual ~hkBaseObject() {} };
 struct VPolygonCollectionBase {
     void *vtable; short pad8; unsigned short memSizeAndFlags;
@@ -1579,15 +1579,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkcdVertexGeometry_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {

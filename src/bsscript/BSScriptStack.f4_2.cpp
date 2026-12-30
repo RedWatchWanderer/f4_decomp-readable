@@ -56,21 +56,21 @@ struct NameArray
 };
 
 // A reference-counted list node with a name.
-class Node
+class ObjectTypeInfo
 {
 public:
-    virtual ~Node();
+    virtual ~ObjectTypeInfo();
     volatile long refCount;            // 0x08
-    BSFixedString name;                // 0x10
-    Node* next;              // 0x18
+    BSFixedString sName;                // 0x10
+    ObjectTypeInfo* pParentTypeInfo;              // 0x18
 };
 
 // Strong pointer to a node.
 struct NodePtr
 {
-    Node* object;
+    ObjectTypeInfo* object;
 
-    explicit NodePtr(Node* p) : object(p)
+    explicit NodePtr(ObjectTypeInfo* p) : object(p)
     {
         if (object)
             _InterlockedIncrement(&object->refCount);
@@ -80,11 +80,11 @@ struct NodePtr
         if (object && _InterlockedDecrement(&object->refCount) == 0)
             delete object;
     }
-    NodePtr& operator=(Node* p)
+    NodePtr& operator=(ObjectTypeInfo* p)
     {
         if (p != object)
         {
-            Node* old = object;
+            ObjectTypeInfo* old = object;
             object = p;
             if (p)
                 _InterlockedIncrement(&p->refCount);
@@ -95,32 +95,32 @@ struct NodePtr
     }
 };
 
-void BSScript_ObjectTypeInfo_GetVariableNameArray(Node* node, NameArray* names);
+void BSScript_ObjectTypeInfo_GetVariableNameArray(ObjectTypeInfo* node, NameArray* names);
 
-class Source
+class IFunction
 {
 public:
     virtual void Unk00();
     virtual void Unk01();
     virtual const BSFixedString& GetName();     // 0x10
-    virtual void Unk03(); virtual void Unk04(); virtual void Unk05(); virtual void Unk06(); virtual void Unk07();
-    virtual void Unk08();
+    virtual void GetStateName(); virtual void GetReturnType(); virtual void GetParamCount(); virtual void GetParam(); virtual void GetStackFrameSize();
+    virtual void GetIsNative();
     virtual bool IsDefault();                   // 0x48
 };
 
-class Target
+class IVirtualMachine
 {
 public:
-    virtual void Unk00(); virtual void Unk01(); virtual void Unk02(); virtual void Unk03(); virtual void Unk04();
-    virtual void Unk05(); virtual void Unk06(); virtual void Unk07(); virtual void Unk08(); virtual void Unk09();
-    virtual void Unk10(); virtual void Unk11(); virtual void Unk12(); virtual void Unk13(); virtual void Unk14();
-    virtual void Unk15(); virtual void Unk16(); virtual void Unk17(); virtual void Unk18(); virtual void Unk19();
-    virtual void Unk20(); virtual void Unk21(); virtual void Unk22(); virtual void Unk23(); virtual void Unk24();
-    virtual void Unk25(); virtual void Unk26(); virtual void Unk27(); virtual void Unk28(); virtual void Unk29();
-    virtual void Unk30(); virtual void Unk31(); virtual void Unk32(); virtual void Unk33(); virtual void Unk34();
-    virtual void Unk35(); virtual void Unk36(); virtual void Unk37(); virtual void Unk38(); virtual void Unk39();
-    virtual void Unk40(); virtual void Unk41(); virtual void Unk42(); virtual void Unk43(); virtual void Unk44();
-    virtual void Unk45(); virtual void Unk46(); virtual void Unk47(); virtual void Unk48(); virtual void Unk49();
+    virtual void Unk00(); virtual void SetLoader(); virtual void SetLinkedCallback(); virtual void Update(); virtual void UpdateTasklets();
+    virtual void SetOverstressed(); virtual void IsCompletelyFrozen(); virtual void RegisterObjectType(); virtual void Unk08(); virtual void Unk09();
+    virtual void Unk10(); virtual void Unk11(); virtual void GetTypeIDForScriptObject(); virtual void GetScriptObjectsWithATypeID(); virtual void GetParentNativeType();
+    virtual void TypeIsValid(); virtual void ReloadType(); virtual void TasksToJobs(); virtual void CalculateFullReloadList(); virtual void GetScriptStructType();
+    virtual void GetScriptStructTypeNoLoad(); virtual void GetChildStructTypes(); virtual void Unk22(); virtual void Unk23(); virtual void CreateStruct();
+    virtual void Unk25(); virtual void Unk26(); virtual void BindNativeMethod(); virtual void Unk28(); virtual void Unk29();
+    virtual void ForEachBoundObject(); virtual void FindBoundObject(); virtual void MoveBoundObjects(); virtual void ResetAllBoundObjects(); virtual void CastObject();
+    virtual void SetPropertyValue(); virtual void GetPropertyValue(); virtual void Unk37(); virtual void Unk38(); virtual void HandleImplementsEvent();
+    virtual void AddEventRelay(); virtual void RemoveEventRelay(); virtual void RemoveAllEventRelays(); virtual void SendEvent(); virtual void DispatchStaticCall();
+    virtual void Unk45(); virtual void Unk46(); virtual void DispatchUnboundMethodCall(); virtual void IsWaitingOnLatent(); virtual void ReturnFromLatent();
     virtual void* GetHandle();                  // 0x190
 };
 
@@ -130,13 +130,13 @@ void BSScript_UnlinkedTypes_Function_SetFromFunction(Result* result, Binder* bin
 
 struct Binder
 {
-    Source* source;          // 0x00
+    IFunction* source;          // 0x00
 
-    bool BSScript_BuildUnlinkedFunction(Node** list, Target* target, Result* result_);
+    bool BSScript_BuildUnlinkedFunction(ObjectTypeInfo** list, IVirtualMachine* target, Result* result_);
 };
 
 // Binds target: directly when the source is the default one, otherwise through the list node named like the source.
-bool Binder::BSScript_BuildUnlinkedFunction(Node** apObjType, Target* akVM, Result* arkUnlinkedFunction)
+bool Binder::BSScript_BuildUnlinkedFunction(ObjectTypeInfo** apObjType, IVirtualMachine* akVM, Result* arkUnlinkedFunction)
 {
     bool result = true;
     if (source->IsDefault())
@@ -154,14 +154,14 @@ bool Binder::BSScript_BuildUnlinkedFunction(Node** apObjType, Target* akVM, Resu
                 result = false;
                 break;
             }
-            if (node.object->name.data == name.data)
+            if (node.object->sName.data == name.data)
             {
                 NameArray kreverseMemberHash;
                 BSScript_ObjectTypeInfo_GetVariableNameArray(node.object, &kreverseMemberHash);
                 BSScript_UnlinkedTypes_Function_SetFromFunction(arkUnlinkedFunction, this, &kreverseMemberHash, akVM->GetHandle());
                 break;
             }
-            node = node.object->next;
+            node = node.object->pParentTypeInfo;
         }
     }
     return result;

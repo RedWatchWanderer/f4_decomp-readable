@@ -2200,10 +2200,10 @@ void SmallArr::Clear() {
 // @f4 0x1424a3040
 namespace ns_BSVirtualPathingNode_operator_assign {
 // A reference-counted engine object.  src: reasoned name
-struct Reference
+struct MovementMessage
 {
-    virtual ~Reference();
-    long m_lRefCount;   // 0x08
+    virtual ~MovementMessage();
+    long uiRefCount;   // 0x08
 };
 
 // The pathing location record being assigned.  src: symbol
@@ -2211,9 +2211,9 @@ struct Reference
 struct PathingLocation
 {
     uint8_t m_auGap00[0x20];
-    Reference* m_pRef20;   // 0x20
+    MovementMessage* m_pRef20;   // 0x20
     uint8_t m_auGap28[8];
-    Reference* m_pRef30;   // 0x30
+    MovementMessage* m_pRef30;   // 0x30
 };
 
 // Copies the record's common fields and its first reference member.
@@ -2225,16 +2225,16 @@ PathingLocation* BSVirtualPathingNode_operator_assign(PathingLocation* self, con
 {
     BSPathingLocation_operator_assign(self, other);
 
-    Reference* pNew = other->m_pRef30;
-    Reference* pOld = self->m_pRef30;
+    MovementMessage* pNew = other->m_pRef30;
+    MovementMessage* pOld = self->m_pRef30;
     if (pNew != pOld)
     {
         if (pNew != NULL)
-            _InterlockedIncrement(&pNew->m_lRefCount);
+            _InterlockedIncrement(&pNew->uiRefCount);
         self->m_pRef30 = pNew;
         if (pOld != NULL)
         {
-            if (_InterlockedDecrement(&pOld->m_lRefCount) == 0)
+            if (_InterlockedDecrement(&pOld->uiRefCount) == 0)
                 delete pOld;
         }
     }
@@ -2892,15 +2892,15 @@ struct InlineArr38 {
     };
 };
 
-struct BaseV20 {
+struct BSPathingStreamRead {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v20(uint32_t* out);
 };
 
 extern void BSTArray_BSVirtualPathingNode_BSTSmallArrayHeapAllocator_112_SetSize(InlineArr38* a2, uint32_t count);
-extern void BSVirtualPathingNode_Read(Elem38* e, BaseV20* self);
+extern void BSVirtualPathingNode_Read(Elem38* e, BSPathingStreamRead* self);
 
-bool copy_elems_38(BaseV20* self, InlineArr38* arRetVal) {
+bool copy_elems_38(BSPathingStreamRead* self, InlineArr38* arRetVal) {
     uint32_t count;
     self->v20(&count);
     BSTArray_BSVirtualPathingNode_BSTSmallArrayHeapAllocator_112_SetSize(arRetVal, count);

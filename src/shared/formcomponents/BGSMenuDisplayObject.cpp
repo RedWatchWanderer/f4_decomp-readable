@@ -112,7 +112,7 @@ extern "C" void BGSMenuDisplayObject_InitComponent(Cls_1401421a0* self, void* fo
 // @f4 0x140142220
 namespace ns_BGSMenuDisplayObject_GetMenuDisplayObjectForForm {
 // Interface whose slot 7 reports a value.
-class ValueSource
+class BGSMenuDisplayObject
 {
 public:
     virtual void Function00();
@@ -131,9 +131,9 @@ struct TESForm
     uint8_t pad00[0x1a];
     uint8_t formType;  // 0x1a
     uint8_t pad1b[0x30 - 0x1b];
-    ValueSource listSource;  // 0x30
+    BGSMenuDisplayObject listSource;  // 0x30
     uint8_t pad38[0xe0 - 0x38];
-    ValueSource objectSource;  // 0xe0
+    BGSMenuDisplayObject objectSource;  // 0xe0
 };
 
 bool TESFormUtils_IsSpellForm(TESForm* form);
@@ -142,7 +142,7 @@ bool TESFormUtils_IsSpellForm(TESForm* form);
 // forms that qualify.
 uint32_t BGSMenuDisplayObject_GetMenuDisplayObjectForForm(TESForm* apForm)
 {
-    ValueSource* source = 0;
+    BGSMenuDisplayObject* source = 0;
     if (apForm)
     {
         uint32_t type = apForm->formType;

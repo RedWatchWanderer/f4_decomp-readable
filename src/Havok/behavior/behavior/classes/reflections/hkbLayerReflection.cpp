@@ -22,14 +22,14 @@ void finishLoadedObjecthkbLayer(void* apThis)
 namespace ns_cleanupLoadedObjecthkbLayer {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkbLayer;
 
-struct Object
+struct hkbLayer
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbLayer(Object* p)
+void cleanupLoadedObjecthkbLayer(hkbLayer* p)
 {
     p->vf0(0);
 }

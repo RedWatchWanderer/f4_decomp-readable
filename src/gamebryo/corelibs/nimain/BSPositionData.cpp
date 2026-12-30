@@ -26,14 +26,14 @@ BSPositionData* BSPositionData_CreateClone(BSPositionData* self)
 // @f4 0x141baa240
 namespace ns_BSPositionData_LoadBinary {
 uint64_t NiExtraData_LoadBinary();
-class DispatchInterface_3a {
+class NiBinaryStream {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
+    virtual uint64_t DoRead(uint64_t, uint32_t) = 0;
 };
 uint64_t BSPositionData_LoadData(uint64_t, uint64_t, uint32_t);
 
@@ -43,7 +43,7 @@ uint64_t BSPositionData_LoadBinary(uint64_t self, uint64_t arStream)
     NiExtraData_LoadBinary();
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arStream + 0x398);
     uisize = 0;
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_3a*>(value2)->Invoke(reinterpret_cast<uintptr_t>(&uisize), 4);
+    const uint64_t callResult2 = reinterpret_cast<NiBinaryStream*>(value2)->DoRead(reinterpret_cast<uintptr_t>(&uisize), 4);
     *reinterpret_cast<uint64_t*>(value2 + 0x8) = (*reinterpret_cast<const uint64_t*>(value2 + 0x8) + callResult2);
     const uint32_t value7 = uisize;
     const uint64_t callResult3 = BSPositionData_LoadData(self, arStream, value7);

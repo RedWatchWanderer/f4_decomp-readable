@@ -254,10 +254,10 @@ extern float NiPoint3_INFINITY_POINT3;
 extern float NiPoint3_INFINITY_POINT3_y;
 extern float NiPoint3_INFINITY_POINT3_z;
 
-struct Counter {
+struct NiRefObject {
     virtual void Func0() throw();
-    virtual void Func1() throw();
-    long count;
+    virtual void DeleteThis() throw();
+    long m_uiRefCount;
 };
 
 struct Obj {
@@ -265,7 +265,7 @@ struct Obj {
     uint64_t b;
     uint64_t c;
     uint64_t d;
-    Counter counter;
+    NiRefObject counter;
 };
 
 
@@ -280,9 +280,9 @@ struct Ptr {
     Ptr(Obj* p) throw() : ptr(p) {}
     ~Ptr() throw() {
         if (ptr) {
-            Counter* c = &ptr->counter;
-            if ((_InterlockedDecrement(&c->count) & 0x3ff) == 0) {
-                c->Func1();
+            NiRefObject* c = &ptr->counter;
+            if ((_InterlockedDecrement(&c->m_uiRefCount) & 0x3ff) == 0) {
+                c->DeleteThis();
             }
         }
     }
@@ -1445,8 +1445,8 @@ bool BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPoin
 
 // @f4 0x14000ac90
 namespace ns_BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2 {
-struct RefBase {
-    virtual ~RefBase();
+struct NiRefObject {
+    virtual ~NiRefObject();
     virtual void DeleteThis();
     volatile long refCount;
 
@@ -1463,13 +1463,13 @@ struct RefBase {
 
 struct TargetObj {
     uint8_t pad[0x20];
-    RefBase ref;
+    NiRefObject ref;
 };
 
 struct HandleEntry {
     uint32_t flags;
     uint32_t pad;
-    RefBase* objRef;
+    NiRefObject* objRef;
 };
 
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_address[];
@@ -1507,7 +1507,7 @@ bool __fastcall ResolveHandle(const uint32_t* aHandle, SmartPtr& spSmartPointerO
         uint32_t index = id & 0x1FFFFF;
         uint32_t age = id & 0x3E00000;
         HandleEntry* entry = &BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_address[index];
-        RefBase* r = entry->objRef;
+        NiRefObject* r = entry->objRef;
         TargetObj* target = r ? reinterpret_cast<TargetObj*>(reinterpret_cast<uintptr_t>(r) - 0x20) : NULL;
         spSmartPointerOut.Assign(target);
         uint32_t flags = entry->flags;
@@ -2028,15 +2028,15 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSAIWorldLocationPrimitive()
 // @f4 0x142b51680
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSAIWorldLocationPrimitive {
 // Reference-counted object: virtual slots, then a 32-bit count.
-struct CountedObject {
+struct NiRefObject {
     virtual void VirtualSlot0();
     virtual void VirtualSlot1();
-    long refCount;
+    long m_uiRefCount;
 };
 
 // One table entry: an object pointer and an unused 64-bit field.
 struct CountedEntry {
-    CountedObject* object;
+    NiRefObject* object;
     uint64_t field_8;
 };
 
@@ -2048,9 +2048,9 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
     CountedEntry* cursor = &BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; index >= 0; --index) {
         --cursor;
-        CountedObject* object = cursor->object;
+        NiRefObject* object = cursor->object;
         if (object != 0) {
-            if ((_InterlockedDecrement(&object->refCount) & 0x3ff) == 0) {
+            if ((_InterlockedDecrement(&object->m_uiRefCount) & 0x3ff) == 0) {
                 object->VirtualSlot1();
             }
         }

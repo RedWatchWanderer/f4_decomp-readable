@@ -267,26 +267,26 @@ int hkBufferedStreamReader::peek(void* buf, int nbytes)
 // @f4 0x141749cc0
 namespace ns_hkBufferedStreamReader_isOk {
 struct Object;
-struct Object2;
+struct hkStreamReader;
 struct Object3;
 struct Object4;
 
 struct Object
 {
     uint8_t pad0[0x10];
-    Object2* m10; // +0x10
+    hkStreamReader* m10; // +0x10
     uint8_t pad18[0x10];
     int m28; // +0x28
     int m2c; // +0x2c
 };
 
-struct Object2
+struct hkStreamReader
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual Object3* vf4(void*);
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual Object3* isOk(void*);
 };
 
 struct Object3
@@ -305,7 +305,7 @@ void* hkBufferedStreamReader_isOk(Object* apArg1, Object4* apArg2)
     __int64 tmp;
     if (apArg1->m28 == apArg1->m2c)
     {
-        if (apArg1->m10->vf4(&tmp)->m0 == 0)
+        if (apArg1->m10->isOk(&tmp)->m0 == 0)
         {
             apArg2->m0 = 0;
             return apArg2;
@@ -537,7 +537,7 @@ void hkMemoryRouter_alignedAlloc(void* threadData, uint32_t index, uint32_t valu
 
 struct ThreadContext
 {
-    uint64_t unk00;
+    uint64_t m_data;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
@@ -613,15 +613,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkBufferedStreamReader_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -642,15 +642,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void* hkBaseObject_vftable;
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {

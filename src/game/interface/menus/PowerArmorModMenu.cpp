@@ -564,30 +564,30 @@ struct EquipResult
 struct PowerArmorModMenu
 {
     virtual void Virtual00() = 0;
-    virtual void Virtual01() = 0;
-    virtual void Virtual02() = 0;
-    virtual void Virtual03() = 0;
-    virtual void Virtual04() = 0;
-    virtual void Virtual05() = 0;
-    virtual void Virtual06() = 0;
-    virtual void Virtual07() = 0;
-    virtual void Virtual08() = 0;
-    virtual void Virtual09() = 0;
-    virtual void Virtual10() = 0;
-    virtual void Virtual11() = 0;
-    virtual void Virtual12() = 0;
-    virtual void Virtual13() = 0;
-    virtual void Virtual14() = 0;
-    virtual void Virtual15() = 0;
-    virtual void Virtual16() = 0;
-    virtual void Virtual17() = 0;
-    virtual void Virtual18() = 0;
-    virtual void Virtual19() = 0;
-    virtual void Virtual20() = 0;
-    virtual void Virtual21() = 0;
-    virtual void Virtual22() = 0;
-    virtual void Virtual23() = 0;
-    virtual void Virtual24() = 0;
+    virtual void Call() = 0;
+    virtual void MapCodeObjectFunctions() = 0;
+    virtual void ProcessMessage() = 0;
+    virtual void AdvanceMovie() = 0;
+    virtual void PreDisplay() = 0;
+    virtual void PostDisplay() = 0;
+    virtual void PassesRenderConditionText() = 0;
+    virtual void SetIsTopButtonBar() = 0;
+    virtual void OnMenuStackChanged() = 0;
+    virtual void OnMenuDisplayStateChanged() = 0;
+    virtual void OnAddedToMenuStack() = 0;
+    virtual void OnRemovedFromMenuStack() = 0;
+    virtual void CanAdvanceMovie() = 0;
+    virtual void CanHandleWhenDisabled() = 0;
+    virtual void OnButtonEventRelease() = 0;
+    virtual void CacheShaderFXQuadsForRenderer_Impl() = 0;
+    virtual void TransferCachedShaderFXQuadsForRenderer() = 0;
+    virtual void SetViewportRect() = 0;
+    virtual void AppendShaderFXInfos() = 0;
+    virtual void OnHideMenu() = 0;
+    virtual void UpdateMenu() = 0;
+    virtual void BuildCanceled() = 0;
+    virtual void BuildConfirmed() = 0;
+    virtual void GetWorkbenchHasInventory() = 0;
     virtual EquipResult* GetEquipped() = 0;
 
     unsigned char unk0[0x2e8];
@@ -5206,7 +5206,7 @@ namespace ns_BSTScatterTableKernel_GetAt_PowerArmorModMenu_2 {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_PowerArmorModMenu_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)

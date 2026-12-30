@@ -124,7 +124,7 @@ struct Node
     Node* unknown15e0;
 };
 
-struct Interface
+struct MemoryHeap
 {
     virtual void unknown000() = 0;
     virtual void unknown008() = 0;
@@ -141,7 +141,7 @@ struct Interface
     virtual void unknown060(Node* node) = 0;
 };
 
-extern Interface* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ListAllocBase_dtor_GFx(Node** object)
 {
@@ -150,7 +150,7 @@ void Scaleform_ListAllocBase_dtor_GFx(Node** object)
         return;
     for (;;)
     {
-        Interface* iface = Scaleform_Memory_pGlobalHeap;
+        MemoryHeap* iface = Scaleform_Memory_pGlobalHeap;
         Node* next = current->unknown15e0;
         iface->unknown060(current);
         current = next;
@@ -168,7 +168,7 @@ struct Node
     Node* unknown15e0;
 };
 
-struct Interface
+struct MemoryHeap
 {
     virtual void unknown000() = 0;
     virtual void unknown008() = 0;
@@ -185,7 +185,7 @@ struct Interface
     virtual void unknown060(Node* node) = 0;
 };
 
-extern Interface* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ListAllocDH_dtor(Node** object)
 {
@@ -194,7 +194,7 @@ void Scaleform_ListAllocDH_dtor(Node** object)
         return;
     for (;;)
     {
-        Interface* iface = Scaleform_Memory_pGlobalHeap;
+        MemoryHeap* iface = Scaleform_Memory_pGlobalHeap;
         Node* next = current->unknown15e0;
         iface->unknown060(current);
         current = next;
@@ -208,7 +208,7 @@ void Scaleform_ListAllocDH_dtor(Node** object)
 namespace ns_Scaleform_GFx_FontHandle_dtor {
 struct FontHandle;
 struct Object2;
-struct Object3;
+struct MemoryHeap;
 
 struct FontHandle
 {
@@ -228,7 +228,7 @@ struct Object2
     int m8; // +0x8
 };
 
-struct Object3
+struct MemoryHeap
 {
     virtual void vf1();
     virtual void vf0();
@@ -246,7 +246,7 @@ struct Object3
 };
 
 
-extern Object3* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_Render_Text_FontHandle_vftable[];
 extern unsigned char Scaleform_GFx_FontHandle_vftable[];
 void Scaleform_RefCountImplCore_dtor(void*);
@@ -286,7 +286,7 @@ void Scaleform_GFx_FontHandle_dtor(FontHandle* apArg1)
 
 // @f4 0x14226b4b0
 namespace ns_Scaleform_Render_Text_FontHandle_dtor {
-struct Allocator
+struct MemoryHeap
 {
     virtual void unk00();
     virtual void unk08();
@@ -334,7 +334,7 @@ void Scaleform_Render_Text_FontHandle_dtor(FontHandle* object)
 
     RefBlock* block = (RefBlock*)(object->taggedPtr & ~(uintptr_t)3);
     if (_InterlockedDecrement(&block->refCount) == 0)
-        (*reinterpret_cast<Allocator**>(&Scaleform_Memory_pGlobalHeap))->unk60(block);
+        (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->unk60(block);
 
     Scaleform_RefCountImplCore_dtor(object);
 }
@@ -344,7 +344,7 @@ void Scaleform_Render_Text_FontHandle_dtor(FontHandle* object)
 namespace ns_Scaleform_GFx_Sprite_dtor {
 struct Sprite;
 struct CharacterHandle;
-struct Object3;
+struct MemoryHeap;
 
 struct Sprite
 {
@@ -365,24 +365,24 @@ struct CharacterHandle
     int m0; // +0x0
 };
 
-struct Object3
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object3* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_GFx_Sprite_vftable_RefCountBaseWeakSupport[];
 extern unsigned char Scaleform_GFx_Sprite_vftable_LogBase[];
 void Scaleform_RefCountNTSImpl_Release(void*);
@@ -406,7 +406,7 @@ void Scaleform_GFx_Sprite_dtor(Sprite* apArg1)
         if (value3->m0 <= 0)
         {
             Scaleform_GFx_CharacterHandle_dtor(value3);
-            Scaleform_Memory_pGlobalHeap->vf12(value3);
+            Scaleform_Memory_pGlobalHeap->Free(value3);
         }
         value6 = value3;
     }
@@ -430,7 +430,7 @@ struct ListNode
     ListNode* next;
 };
 
-struct Disposable
+struct MemoryHeap
 {
     virtual void unk00();
     virtual void unk08();
@@ -485,13 +485,13 @@ void Scaleform_GFx_TimelineSnapshot_dtor(TimelineSnapshot* owner)
     sentinel->unk00 = sentinel;
     sentinel->next = sentinel;
 
-    (*reinterpret_cast<Disposable**>(&Scaleform_Memory_pGlobalHeap))->unk60(owner->SnapshotSortedArray_Data_Data);
+    (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->unk60(owner->SnapshotSortedArray_Data_Data);
 
     ListElement* element = owner->SnapshotHeap_FirstPage;
     while (element != 0)
     {
         ListElement* next = element->next;
-        (*reinterpret_cast<Disposable**>(&Scaleform_Memory_pGlobalHeap))->unk60(element);
+        (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->unk60(element);
         element = next;
     }
 }
@@ -532,9 +532,9 @@ namespace Scaleform
 
 // @f4 0x14226b6d0
 namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_FontHandle {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -551,7 +551,7 @@ struct Object
     virtual void vf12(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImplCore_dtor(void*, int);
 
 void* Scaleform_RefCountBase_scalar_deleting_dtor_FontHandle(void* apArg1, int apArg2)
@@ -567,26 +567,26 @@ void* Scaleform_RefCountBase_scalar_deleting_dtor_FontHandle(void* apArg1, int a
 
 // @f4 0x14226b710
 namespace ns_Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountImpl_74 {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImplCore_dtor(void*, int);
 
 void* Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountImpl_74(void* apArg1, int apArg2)
@@ -594,7 +594,7 @@ void* Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountImpl_74(void* 
     Scaleform_RefCountImplCore_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -602,9 +602,9 @@ void* Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountImpl_74(void* 
 
 // @f4 0x14226b750
 namespace ns_Scaleform_GFx_FontHandle_scalar_deleting_dtor {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -621,7 +621,7 @@ struct Object
     virtual void vf12(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_GFx_FontHandle_dtor(void*, int);
 
 void* Scaleform_GFx_FontHandle_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -654,7 +654,7 @@ struct FontHandle
     void* pFont;
 };
 
-struct Allocator
+struct MemoryHeap
 {
     virtual void unk00();
     virtual void unk08();
@@ -681,7 +681,7 @@ FontHandle* Scaleform_Render_Text_FontHandle_scalar_deleting_dtor(FontHandle* se
     uint64_t* refBlock = (uint64_t*)((uintptr_t)self->FontName & ~(uintptr_t)3);
     if (_InterlockedDecrement((long*)((char*)refBlock + 8)) == 0)
     {
-        Allocator* allocator = *(Allocator**)&Scaleform_Memory_pGlobalHeap;
+        MemoryHeap* allocator = *(MemoryHeap**)&Scaleform_Memory_pGlobalHeap;
         allocator->unk60(refBlock);
     }
 
@@ -689,7 +689,7 @@ FontHandle* Scaleform_Render_Text_FontHandle_scalar_deleting_dtor(FontHandle* se
 
     if (deleteFlag & 1)
     {
-        Allocator* allocator = *(Allocator**)&Scaleform_Memory_pGlobalHeap;
+        MemoryHeap* allocator = *(MemoryHeap**)&Scaleform_Memory_pGlobalHeap;
         allocator->unk60(self);
     }
 
@@ -710,9 +710,9 @@ uint64_t Scaleform_GFx_TimelineSnapshot_SnapshotElement_scalar_deleting_dtor(uin
 
 // @f4 0x14226b820
 namespace ns_Scaleform_GFx_Sprite_scalar_deleting_dtor {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -729,7 +729,7 @@ struct Object
     virtual void vf12(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_GFx_Sprite_dtor(void*, int);
 
 void* Scaleform_GFx_Sprite_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -766,14 +766,14 @@ class InteractiveObject;
 
 namespace GFx = Scaleform::GFx;
 
-class DispatchTarget;
+class AvmSpriteBase;
 
-class AvmObjectView
+class AvmDisplayObjBase
 {
 public:
     virtual void* reserved0();
     virtual void* reserved1();
-    virtual DispatchTarget* GetTarget();
+    virtual AvmSpriteBase* GetTarget();
 };
 
 class VTablePrefix
@@ -787,7 +787,7 @@ public:
     virtual void* v20(); virtual void* v21(); virtual void* v22();
 };
 
-class DispatchTarget : public VTablePrefix
+class AvmSpriteBase : public VTablePrefix
 {
 public:
     virtual GFx::DisplayObjectBase* AddDisplayObject(
@@ -832,8 +832,8 @@ DisplayObjectBase* Sprite::AddDisplayObject(
     if (avmOffset)
     {
         unsigned int* table = (unsigned int*)this;
-        AvmObjectView* view = (AvmObjectView*)(table + avmOffset);
-        DispatchTarget* target = view->GetTarget();
+        AvmDisplayObjBase* view = (AvmDisplayObjBase*)(table + avmOffset);
+        AvmSpriteBase* target = view->GetTarget();
         return target->AddDisplayObject(pos, name, peventHandlers, pinitSource,
                                         createFrame, addFlags, pcharCreateOverride, origChar);
     }
@@ -1718,25 +1718,25 @@ struct Sprite
 struct TimelineDef
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
+    virtual void GetKey();
+    virtual void GetResourceTypeCode();
+    virtual void GetResourceReport();
+    virtual void GetType();
+    virtual void Display();
+    virtual void DefPointTestLocal();
+    virtual void GetBoundsLocal();
+    virtual void GetRectBoundsLocal();
+    virtual void GetVersion();
+    virtual void GetFrameCount();
+    virtual void GetPlaylist();
+    virtual void GetInitActions();
+    virtual void GetLabeledFrame();
 };
 
 
 void Scaleform_GFx_Sprite_GetLabeledFrame(Sprite* apArg1)
 {
-    apArg1->m110->vf13();
+    apArg1->m110->GetLabeledFrame();
 }
 }   // namespace ns_Scaleform_GFx_Sprite_GetLabeledFrame
 
@@ -3461,7 +3461,7 @@ void Sprite::IncrementFrameAndCheckForLoop()
 
 // @f4 0x14226cb00
 namespace ns_Scaleform_GFx_Sprite_IsFocusEnabled {
-struct Result {
+struct AvmInteractiveObjBase {
     virtual void unk00() = 0;
     virtual void unk08() = 0;
     virtual void unk10() = 0;
@@ -3485,10 +3485,10 @@ struct Result {
     virtual bool unka0(int action) = 0;
 };
 
-struct Handler {
+struct AvmDisplayObjBase {
     virtual void unk00() = 0;
-    virtual Result* unk08() = 0;
-    virtual Result* unk10() = 0;
+    virtual AvmInteractiveObjBase* unk08() = 0;
+    virtual AvmInteractiveObjBase* unk10() = 0;
 };
 
 struct Sprite {
@@ -3511,8 +3511,8 @@ bool Scaleform_GFx_Sprite_IsFocusEnabled(Sprite* state, int fmt)
         uint8_t index = state->index6d;
         if (index != 0)
         {
-            Handler* handler = reinterpret_cast<Handler*>(&state->slots[index]);
-            Result* result = handler->unk10();
+            AvmDisplayObjBase* handler = reinterpret_cast<AvmDisplayObjBase*>(&state->slots[index]);
+            AvmInteractiveObjBase* result = handler->unk10();
             return result->unka0(fmt);
         }
     }
@@ -3521,8 +3521,8 @@ bool Scaleform_GFx_Sprite_IsFocusEnabled(Sprite* state, int fmt)
         uint8_t index = state->index6d;
         if (index != 0)
         {
-            Handler* handler = reinterpret_cast<Handler*>(&state->slots[index]);
-            Result* result = handler->unk08();
+            AvmDisplayObjBase* handler = reinterpret_cast<AvmDisplayObjBase*>(&state->slots[index]);
+            AvmInteractiveObjBase* result = handler->unk08();
             return result->unk60();
         }
         return false;
@@ -3798,14 +3798,14 @@ struct Sprite
     bool MustBeInPlaylist();
 };
 
-struct Base
+struct AvmDisplayObjBase
 {
     virtual void unk00();
     virtual void unk08();
     virtual void* unk10();
 };
 
-struct Result
+struct AvmSpriteBase
 {
     virtual void unk00();
     virtual void unk08();
@@ -3846,8 +3846,8 @@ bool Sprite::MustBeInPlaylist()
     uint8_t index = this->index;
     if (index != 0)
     {
-        Base* base = (Base*)((uint32_t*)this + (uint32_t)index);
-        Result* result = (Result*)base->unk10();
+        AvmDisplayObjBase* base = (AvmDisplayObjBase*)((uint32_t*)this + (uint32_t)index);
+        AvmSpriteBase* result = (AvmSpriteBase*)base->unk10();
         return result->unkf8();
     }
     return false;
@@ -6249,24 +6249,24 @@ struct Node
     Node* unknown15e0;
 };
 
-struct Interface
+struct MemoryHeap
 {
     virtual void unknown000() = 0;
-    virtual void unknown008() = 0;
-    virtual void unknown010() = 0;
-    virtual void unknown018() = 0;
-    virtual void unknown020() = 0;
-    virtual void unknown028() = 0;
-    virtual void unknown030() = 0;
-    virtual void unknown038() = 0;
-    virtual void unknown040() = 0;
+    virtual void CreateArena() = 0;
+    virtual void DestroyArena() = 0;
+    virtual void ArenaIsEmpty() = 0;
+    virtual void CreateHeap() = 0;
+    virtual void SetLimitHandler() = 0;
+    virtual void SetLimit() = 0;
+    virtual void AddRef() = 0;
+    virtual void Release() = 0;
     virtual void unknown048() = 0;
     virtual void unknown050() = 0;
-    virtual void unknown058() = 0;
-    virtual void unknown060(Node* node) = 0;
+    virtual void Realloc() = 0;
+    virtual void Free(Node* node) = 0;
 };
 
-extern Interface* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ListAllocBase_freeMem_GFx(Node** object)
 {
@@ -6275,9 +6275,9 @@ void Scaleform_ListAllocBase_freeMem_GFx(Node** object)
         return;
     for (;;)
     {
-        Interface* iface = Scaleform_Memory_pGlobalHeap;
+        MemoryHeap* iface = Scaleform_Memory_pGlobalHeap;
         Node* next = current->unknown15e0;
-        iface->unknown060(current);
+        iface->Free(current);
         current = next;
         if (next == NULL)
             break;

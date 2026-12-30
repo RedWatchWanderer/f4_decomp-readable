@@ -47,15 +47,15 @@ void finishLoadedObjecthkbFootIkModifier(void* object)
 
 // @f4 0x141de3f10
 namespace ns_cleanupLoadedObjecthkbFootIkModifier {
-struct Object;
+struct hkbFootIkModifier;
 
-struct Object
+struct hkbFootIkModifier
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthkbFootIkModifier(Object* p)
+void cleanupLoadedObjecthkbFootIkModifier(hkbFootIkModifier* p)
 {
     p->vf0(0);
 }

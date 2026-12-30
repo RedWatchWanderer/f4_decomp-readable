@@ -238,7 +238,7 @@ extern "C" void Scaleform_Render_D3D1x_MeshBufferSetImpl_dtor_IndexBuffer(void* 
 namespace ns_Scaleform_Render_D3D1x_MeshBufferSetImpl_dtor_VertexBuffer {
 // The global service that owns the registered payloads. Its vtable slot at
 // 0x60 removes one payload; the remaining slots belong to other operations.
-struct Service {
+struct MemoryHeap {
     virtual void slot0() = 0;
     virtual void slot1() = 0;
     virtual void slot2() = 0;
@@ -265,7 +265,7 @@ struct Entry {
 
 extern "C" {
 extern unsigned char Scaleform_Render_D3D1x_MeshBufferSet_vftable[];
-extern Service* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_AllocAddr_dtor(void* object);
 }
 
@@ -324,7 +324,7 @@ extern "C" void Scaleform_Render_D3D1x_MeshBufferSet_dtor(void* self)
 namespace ns_Scaleform_Render_D3D1x_MeshCache_dtor {
 struct MeshCache;
 class ID3D11Buffer;
-class Type;
+class MemoryHeap;
 class ID3D11DeviceContext;
 class ID3D11Device;
 
@@ -366,7 +366,7 @@ public:
 	virtual void Release();
 };
 
-class Type
+class MemoryHeap
 {
 
 public:
@@ -406,7 +406,7 @@ public:
 extern char Scaleform_Render_D3D1x_MeshCache_vftable_CacheBase[];
 extern char Scaleform_Render_D3D1x_MeshCache_vftable_MeshCacheConfig[];
 extern char Scaleform_Render_D3D1x_MeshBufferSet_vftable[];
-extern Type* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_Render_D3D1x_MeshCache_Reset();
 void Scaleform_AllocAddr_dtor(void*);
 void Scaleform_Render_MeshCache_dtor(MeshCache*);
@@ -477,28 +477,28 @@ extern "C" uint8_t Scaleform_Render_MeshBuffer_vftable[];
 extern "C" uint8_t* Scaleform_Memory_pGlobalHeap;
 
 // The manager whose twelfth virtual slot frees a block.  src: reasoned name
-class AllocationManager {
+class MemoryHeap {
 public:
     virtual void unknown00();
-    virtual void unknown08();
-    virtual void unknown10();
-    virtual void unknown18();
-    virtual void unknown20();
-    virtual void unknown28();
-    virtual void unknown30();
-    virtual void unknown38();
-    virtual void unknown40();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void unknown48();
     virtual void unknown50();
-    virtual void unknown58();
+    virtual void Realloc();
     virtual void Free(void* object);  // 0x60
 };
 
 // The reference-counted object owning the payload at 0x40.  src: reasoned name
-class OwnedPayload {
+class IUnknown {
 public:
-    virtual void unknown00();
-    virtual void unknown08();
+    virtual void QueryInterface();
+    virtual void AddRef();
     virtual void Release();  // 0x10
 };
 
@@ -506,7 +506,7 @@ public:
 struct DestructedObject {
     void* vtable;        // 0x00
     uint8_t pad08[0x38];
-    OwnedPayload* payload;  // 0x40
+    IUnknown* payload;  // 0x40
 };
 
 // Tears the object down, releases its payload and frees it when the delete flag is set.
@@ -519,7 +519,7 @@ void* DestructedObject_Delete(DestructedObject* self, uint32_t flags)
     *(void**)self = Scaleform_Render_MeshBuffer_vftable;
 
     if (flags & 1)
-        ((AllocationManager*)Scaleform_Memory_pGlobalHeap)->Free(self);
+        ((MemoryHeap*)Scaleform_Memory_pGlobalHeap)->Free(self);
 
     return self;
 }
@@ -576,20 +576,20 @@ extern "C" uint8_t* Scaleform_Memory_pGlobalHeap;
 void FreeDefaultAlignedAllocation(void* memory);
 
 // The manager whose twelfth virtual slot detaches a tracked payload.  src: reasoned name
-class AllocationManager {
+class MemoryHeap {
 public:
     virtual void unknown00();
-    virtual void unknown08();
-    virtual void unknown10();
-    virtual void unknown18();
-    virtual void unknown20();
-    virtual void unknown28();
-    virtual void unknown30();
-    virtual void unknown38();
-    virtual void unknown40();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void unknown48();
     virtual void unknown50();
-    virtual void unknown58();
+    virtual void Realloc();
     virtual void Detach(void* payload);  // 0x60
 };
 
@@ -607,7 +607,7 @@ void* TrackedObject_ScalarDelete(TrackedObject* self, uint32_t flags)
     *(void**)self = Scaleform_Render_D3D1x_MeshBufferSet_vftable;
     Scaleform_AllocAddr_dtor(self->subObject);
 
-    ((AllocationManager*)Scaleform_Memory_pGlobalHeap)->Detach(self->payload);
+    ((MemoryHeap*)Scaleform_Memory_pGlobalHeap)->Detach(self->payload);
 
     if (flags & 1)
         FreeDefaultAlignedAllocation(self);
@@ -631,7 +631,7 @@ extern "C" uint8_t* Scaleform_Memory_pGlobalHeap;
 void FreeDefaultAlignedAllocation(void* memory);
 
 // The manager whose twelfth virtual slot detaches a tracked payload.  src: reasoned name
-class AllocationManager {
+class MemoryHeap {
 public:
     virtual void unknown00();
     virtual void unknown08();
@@ -662,7 +662,7 @@ void* TrackedObject_Delete(TrackedObject* self, uint32_t flags)
     *(void**)self = Scaleform_Render_D3D1x_MeshBufferSet_vftable;
     Scaleform_AllocAddr_dtor(self->subObject);
 
-    ((AllocationManager*)Scaleform_Memory_pGlobalHeap)->Detach(self->payload);
+    ((MemoryHeap*)Scaleform_Memory_pGlobalHeap)->Detach(self->payload);
 
     if (flags & 1)
         FreeDefaultAlignedAllocation(self);
@@ -1656,7 +1656,7 @@ extern "C" void Scaleform_Render_D3D1x_MeshBufferSetImpl_CreateBuffer_VertexBuff
 // @f4 0x142338090
 namespace ns_Scaleform_Render_D3D1x_MeshBufferSet_DestroyBuffer {
 uint64_t Scaleform_AllocAddr_RemoveSegment(uint64_t, uint64_t, uint64_t, uint64_t);
-class DispatchInterface_5e {
+class MeshBuffer {
 public:
 
     virtual uint64_t Invoke(uint32_t) = 0;
@@ -1674,7 +1674,7 @@ void Scaleform_Render_D3D1x_MeshBufferSet_DestroyBuffer(uint64_t self, uint64_t 
     *reinterpret_cast<uint64_t*>(value7 + (value6 * 8)) = 0;
     if (!(static_cast<uint8_t>(static_cast<uint32_t>(deleteBuffer)) == 0)) {
         const uint64_t value9 = *reinterpret_cast<const uint64_t*>(pbuffer);
-        reinterpret_cast<DispatchInterface_5e*>(pbuffer)->Invoke(1);
+        reinterpret_cast<MeshBuffer*>(pbuffer)->Invoke(1);
         return;
     }
     return;
@@ -2669,8 +2669,8 @@ namespace ns_Scaleform_Render_D3D1x_MeshBuffer_Lock {
 struct ID3D11DeviceContext;
 struct ChainHandler {
     virtual void unk00();
-    virtual void unk08();
-    virtual bool unk10(void* ctx);
+    virtual void allocBuffer();
+    virtual bool DoLock(void* ctx);
 };
 
 struct MeshBuffer {
@@ -2688,7 +2688,7 @@ void* Scaleform_Render_D3D1x_MeshBuffer_Lock(MeshBuffer* owner, LockList* locked
 {
     if (owner->target == 0) {
         ChainHandler* handler = (ChainHandler*)owner;
-        if (!handler->unk10(pcontext)) {
+        if (!handler->DoLock(pcontext)) {
             return 0;
         }
         owner->next = lockedBuffers->head;
@@ -2867,7 +2867,7 @@ extern "C" void Scaleform_AllocAddr_RemoveSegment(void* allocator, uint64_t addr
 extern "C" void Scaleform_Render_MeshStagingBuffer_Reset(void* stagingBuffer);                              // MeshStagingBuffer::Reset
 
 // Minimal COM interface of the objects the cache keeps; only Release (third slot) is used here.
-struct D3D11Unknown {
+struct IUnknown {
     virtual int32_t QueryInterface(const void* iid, void** object) = 0;
     virtual uint32_t AddRef() = 0;
     virtual uint32_t Release() = 0;
@@ -2952,8 +2952,8 @@ struct MeshCache {
     char Base[0x68];                            // +0x000 Render::MeshCache up to the staging buffer
     MeshStagingBuffer StagingBuffer;            // +0x068
     char pad98[8];                              // +0x098
-    Ptr<D3D11Unknown> pDevice;                  // +0x0a0
-    Ptr<D3D11Unknown> pDeviceContext;           // +0x0a8
+    Ptr<IUnknown> pDevice;                  // +0x0a0
+    Ptr<IUnknown> pDeviceContext;           // +0x0a8
     char padB0[8];                              // +0x0b0 pShaderManager
     MeshCacheListSet CacheList;                 // +0x0b8
     MeshBufferSet VertexBuffers;                // +0x150
@@ -2964,7 +2964,7 @@ struct MeshCache {
     MeshBuffer* pLockedBufferFirst;             // +0x1f0
     MeshBufferList ChunkBuffers;                // +0x1f8
     MeshBufferList PendingDestructionBuffers;   // +0x208
-    Ptr<D3D11Unknown> pMaskEraseBatchVertexBuffer; // +0x218
+    Ptr<IUnknown> pMaskEraseBatchVertexBuffer; // +0x218
 };
 
 // The owner of a list node: the object holding it starts eight bytes before the node.
@@ -4257,14 +4257,14 @@ class MeshCache
 {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void* Unk08(Node* node, void* arg2, void* arg3);
+    virtual void UnlockBuffers();
+    virtual void GetQueueMode();
+    virtual void BeginFrame();
+    virtual void EndFrame();
+    virtual void LockBuffers();
+    virtual void AreBuffersLocked();
+    virtual void GetItemUseStatus();
+    virtual void* Evict(Node* node, void* arg2, void* arg3);
 
     bool Scaleform_Render_D3D1x_MeshCache_evictMeshesInBuffer(ListSlot* lists, uint64_t listCount, MeshBuffer* target);
 
@@ -4288,7 +4288,7 @@ bool MeshCache::Scaleform_Render_D3D1x_MeshCache_evictMeshesInBuffer(ListSlot* p
                 node = node->next;
                 continue;
             }
-            if (!Unk08(node, 0, 0))
+            if (!Evict(node, 0, 0))
             {
                 released = true;
                 if (node->first == pbuffer)

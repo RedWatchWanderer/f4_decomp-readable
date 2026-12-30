@@ -26,14 +26,14 @@ void finishLoadedObjecthknpPhysicsSceneData(void* apThis)
 namespace ns_cleanupLoadedObjecthknpPhysicsSceneData {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hknpPhysicsSceneData;
 
-struct Object
+struct hknpPhysicsSceneData
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthknpPhysicsSceneData(Object* p)
+void cleanupLoadedObjecthknpPhysicsSceneData(hknpPhysicsSceneData* p)
 {
     p->vf0(0);
 }
@@ -77,14 +77,14 @@ void finishLoadedObjecthknpRefWorldCinfo(uint64_t p)
 namespace ns_cleanupLoadedObjecthknpRefWorldCinfo {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hknpRefWorldCinfo;
 
-struct Object
+struct hknpRefWorldCinfo
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthknpRefWorldCinfo(Object* p)
+void cleanupLoadedObjecthknpRefWorldCinfo(hknpRefWorldCinfo* p)
 {
     p->vf0(0);
 }
@@ -161,7 +161,7 @@ extern uint32_t hkMemoryRouter_s_memoryRouter;
 struct hknpRefWorldCinfo
 {
     void* vtable;
-    char unk08[0x2];
+    char blockAlloc[0x2];
     uint16_t unk0a;
 };
 
@@ -171,11 +171,11 @@ struct TlsHolder
     void* unk58;
 };
 
-struct TlsVtable
+struct hkMemoryAllocator
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10(void* object, uint32_t size);
+    virtual void blockAlloc();
+    virtual void blockFree(void* object, uint32_t size);
 };
 
 hknpRefWorldCinfo* hknpRefWorldCinfo_scalar_deleting_dtor(hknpRefWorldCinfo* self, int flags)
@@ -191,8 +191,8 @@ hknpRefWorldCinfo* hknpRefWorldCinfo_scalar_deleting_dtor(hknpRefWorldCinfo* sel
             size = stored;
 
         TlsHolder* holder = (TlsHolder*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        TlsVtable* vtbl = (TlsVtable*)holder->unk58;
-        vtbl->unk10(self, size);
+        hkMemoryAllocator* vtbl = (hkMemoryAllocator*)holder->unk58;
+        vtbl->blockFree(self, size);
     }
 
     return self;

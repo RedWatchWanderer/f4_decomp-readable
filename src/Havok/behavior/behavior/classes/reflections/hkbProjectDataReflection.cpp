@@ -30,15 +30,15 @@ void finishLoadedObjecthkbProjectData(void* thisPtr)
 
 // @f4 0x14174c600
 namespace ns_cleanupLoadedObjecthkbProjectData {
-struct Object;
+struct hkbProjectData;
 
-struct Object
+struct hkbProjectData
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthkbProjectData(Object* p)
+void cleanupLoadedObjecthkbProjectData(hkbProjectData* p)
 {
     p->vf0(0);
 }

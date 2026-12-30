@@ -21,14 +21,14 @@ void finishLoadedObjecthkbGetUpModifier(void* apThis)
 namespace ns_cleanupLoadedObjecthkbGetUpModifier {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkbGetUpModifier;
 
-struct Object
+struct hkbGetUpModifier
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbGetUpModifier(Object* p)
+void cleanupLoadedObjecthkbGetUpModifier(hkbGetUpModifier* p)
 {
     p->vf0(0);
 }

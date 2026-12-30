@@ -652,7 +652,7 @@ public:
     virtual void GetIsShadowLight();
     virtual void GetProjection(unsigned int auiIndex, XMFLOAT4X4A& arMatrix);
     virtual bool IsFrustumLight() const;
-    virtual void unk30();
+    virtual void GetIsDirectionalLight();
     virtual bool IsParabolicLight() const;
 };
 

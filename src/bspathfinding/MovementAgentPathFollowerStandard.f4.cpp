@@ -1156,14 +1156,14 @@ struct BSAutoReadLock {
     }
 };
 
-struct SpeedProvider {
-    virtual ~SpeedProvider();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
+struct IMovementState {
+    virtual ~IMovementState();
+    virtual void DoGetNumericID();
+    virtual void DoGetPathingLocation();
+    virtual void DoGetLocation();
+    virtual void DoGetEulerAngles();
+    virtual void DoGetMovementSpeed();
+    virtual void DoGetAnimationSpeed();
     virtual float GetSpeed();
 };
 
@@ -1180,7 +1180,7 @@ struct PathingOwner {
     uint32_t state180;
     uint8_t m184[12];
     PathingData* path190;
-    SpeedProvider* GetSpeedProvider() const { return *(SpeedProvider* const*)((const char*)this - 0x18); }
+    IMovementState* GetSpeedProvider() const { return *(IMovementState* const*)((const char*)this - 0x18); }
 };
 
 // src: PC_PDB_2019 0x142505ff0
@@ -2029,23 +2029,23 @@ public:
     uint8_t pad2[0x5];
 };
 
-class MovementState
+class IMovementState
 {
 public:
     virtual void F0() const;
-    virtual void F1() const;
+    virtual void DoGetNumericID() const;
     virtual void GetLocation(BSPathingLocation& location) const;
-    virtual void F3() const;
+    virtual void DoGetLocation() const;
     virtual void GetRotation(NiPoint3A& rotation) const;
-    virtual void F5() const;
-    virtual void F6() const;
-    virtual void F7() const;
-    virtual void F8() const;
-    virtual void F9() const;
+    virtual void DoGetMovementSpeed() const;
+    virtual void DoGetAnimationSpeed() const;
+    virtual void DoGetCurrentSpeed() const;
+    virtual void DoGetRotationSpeed() const;
+    virtual void DoGetMovementRotation() const;
     virtual bool GetMaxSpeeds(Movement::MaxSpeeds& maxSpeeds) const;
 };
 
-class SpeedProvider
+class IMovementParameters
 {
 public:
     virtual void F0();
@@ -2084,13 +2084,13 @@ bool MovementAgentPathFollowerStandard::CanReachGoalAtRequestedSpeed(const BSPat
     Movement::MaxSpeeds maxSpeeds;
 
     bool result = true;
-    const MovementState* state = *reinterpret_cast<const MovementState* const*>(
+    const IMovementState* state = *reinterpret_cast<const IMovementState* const*>(
         this + 0x10);
 
     if (state->GetMaxSpeeds(maxSpeeds)) {
         BSPathingLocation curLoc;
 
-        state = *reinterpret_cast<const MovementState* const*>(
+        state = *reinterpret_cast<const IMovementState* const*>(
             this + 0x10);
         state->GetLocation(curLoc);
 
@@ -2102,8 +2102,8 @@ bool MovementAgentPathFollowerStandard::CanReachGoalAtRequestedSpeed(const BSPat
             if (static_cast<uint32_t>(requestLocation->flags & 2) <= 0u &&
                 *reinterpret_cast<BSPathingCell* const*>(&BSPathingLocation_GetCell(requestLocation)) != 0 &&
                 (*reinterpret_cast<BSPathingCell* const*>(&BSPathingLocation_GetCell(&curLoc)))->CanReach(BSPathingLocation_GetCell(requestLocation))) {
-                SpeedProvider* speedProvider =
-                    *reinterpret_cast<SpeedProvider* const*>(requestBytes + 0x100);
+                IMovementParameters* speedProvider =
+                    *reinterpret_cast<IMovementParameters* const*>(requestBytes + 0x100);
 
                 if (speedProvider != 0) {
                     float speed = MovementUtils_DenormalizeSpeed(
@@ -2114,7 +2114,7 @@ bool MovementAgentPathFollowerStandard::CanReachGoalAtRequestedSpeed(const BSPat
                     curEuler.y = NiPoint3_ZERO_y;
                     curEuler.z = NiPoint3_ZERO_z;
 
-                    state = *reinterpret_cast<const MovementState* const*>(
+                    state = *reinterpret_cast<const IMovementState* const*>(
                         this + 0x10);
                     state->GetRotation(curEuler);
 

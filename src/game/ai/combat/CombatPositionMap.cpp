@@ -772,16 +772,16 @@ bool CombatPositionMap::CheckReservedActorValid(Actor* object, Actor* object2) c
 
 // @f4 0x1408c2090
 namespace ns_CombatPositionTracker_SaveGame {
-struct HandleObject
+struct NiRefObject
 {
-    virtual ~HandleObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
-    long referenceCountAndFlags;
+    long m_uiRefCount;
 
     void Release()
     {
         const unsigned referenceMask = 0x3ff;
-        if ((_InterlockedDecrement(&referenceCountAndFlags) & referenceMask) == 0)
+        if ((_InterlockedDecrement(&m_uiRefCount) & referenceMask) == 0)
             DeleteThis();
     }
 };
@@ -794,7 +794,7 @@ struct Actor
     uint32_t formFlags;
     uint32_t formId;
     uint64_t formState;
-    HandleObject handleObject;
+    NiRefObject handleObject;
 };
 
 

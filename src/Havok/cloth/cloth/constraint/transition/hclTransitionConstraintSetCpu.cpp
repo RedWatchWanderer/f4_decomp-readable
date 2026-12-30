@@ -1094,16 +1094,16 @@ namespace ns_hclTransitionConstraintInstanceData_dtor {
 // addr: 0x1415d86a0
 // src: reasoned from RTTI (hkBaseObject-derived array holder destructor)
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
-extern Allocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 extern const void* const hkBaseObject_vftable[];
 
 struct hclTransitionConstraintInstanceData {
@@ -1121,8 +1121,8 @@ void hclTransitionConstraintInstanceData_dtor(hclTransitionConstraintInstanceDat
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
-        Allocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->unk20(buffer->m_maxDistance_m_data, bytes);
+        hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
+        allocator->bufFree(buffer->m_maxDistance_m_data, bytes);
     }
     buffer->m_maxDistance_m_data = 0;
     buffer->m_maxDistance_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
@@ -1201,5 +1201,5 @@ struct ArrayAllocator {AllocatorVtable* vtable;void FreeArray(void* data,unsigne
 extern ArrayAllocator hkContainerHeapAllocator_s_alloc;
 struct ArrayStorage {void* data;int count;unsigned capacity;void release(unsigned elementSize){unsigned cap=capacity;count=0;if((cap&0x80000000u)==0)hkContainerHeapAllocator_s_alloc.FreeArray(data,(cap&0x3fffffffu)*elementSize);data=0;capacity=0x80000000u;}};
 extern unsigned hkMemoryRouter_s_memoryRouter;extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned);
-struct Callback{virtual void v0();virtual void v1();virtual void Notify(void*,unsigned);};struct ThreadData{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;Callback* callback;};extern void* hkBaseObject_vftable[];struct hclTransitionConstraintInstanceData{void* vtable;unsigned short field08,size;unsigned field0c;ArrayStorage array;void* field20;void* field28;hclTransitionConstraintInstanceData* hclTransitionConstraintInstanceData_scalar_deleting_dtor(unsigned);};hclTransitionConstraintInstanceData* hclTransitionConstraintInstanceData::hclTransitionConstraintInstanceData_scalar_deleting_dtor(unsigned flags){array.release(4);vtable=hkBaseObject_vftable;if(flags&1){unsigned bytes=size==0xffff?0x30:size;ThreadData* thread=(ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);thread->callback->Notify(this,bytes);}return this;}
+struct hkMemoryAllocator{virtual void v0();virtual void blockAlloc();virtual void Notify(void*,unsigned);};struct ThreadData{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;hkMemoryAllocator* callback;};extern void* hkBaseObject_vftable[];struct hclTransitionConstraintInstanceData{void* vtable;unsigned short field08,size;unsigned field0c;ArrayStorage array;void* field20;void* field28;hclTransitionConstraintInstanceData* hclTransitionConstraintInstanceData_scalar_deleting_dtor(unsigned);};hclTransitionConstraintInstanceData* hclTransitionConstraintInstanceData::hclTransitionConstraintInstanceData_scalar_deleting_dtor(unsigned flags){array.release(4);vtable=hkBaseObject_vftable;if(flags&1){unsigned bytes=size==0xffff?0x30:size;ThreadData* thread=(ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);thread->callback->Notify(this,bytes);}return this;}
 }   // namespace ns_hclTransitionConstraintInstanceData_scalar_deleting_dtor

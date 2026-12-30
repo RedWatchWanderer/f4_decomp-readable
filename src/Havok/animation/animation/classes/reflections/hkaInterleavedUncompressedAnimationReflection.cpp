@@ -25,14 +25,14 @@ void finishLoadedObjecthkaInterleavedUncompressedAnimation(void* p)
 namespace ns_cleanupLoadedObjecthkaInterleavedUncompressedAnimation {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkaInterleavedUncompressedAnimation;
 
-struct Object
+struct hkaInterleavedUncompressedAnimation
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkaInterleavedUncompressedAnimation(Object* p)
+void cleanupLoadedObjecthkaInterleavedUncompressedAnimation(hkaInterleavedUncompressedAnimation* p)
 {
     p->vf0(0);
 }
@@ -70,13 +70,13 @@ hkaInterleavedUncompressedAnimation* hkaInterleavedUncompressedAnimation_ctor(hk
 namespace ns_hkaInterleavedUncompressedAnimation_dtor {
 class Allocator;
 
-class LocalAllocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 extern Allocator hkContainerHeapAllocator_s_alloc;
@@ -99,14 +99,14 @@ struct hkaInterleavedUncompressedAnimation {
     Object2 m_floats;
 };
 
-static inline void releaseBuffer(LocalAllocator* allocator, Object2* buffer, uint32_t elementSize)
+static inline void releaseBuffer(hkMemoryAllocator* allocator, Object2* buffer, uint32_t elementSize)
 {
     int32_t count = buffer->count;
     buffer->field = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * elementSize;
-        allocator->unk20(buffer->data, bytes);
+        allocator->bufFree(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -116,7 +116,7 @@ void hkaAnimation_dtor(hkaInterleavedUncompressedAnimation* object);
 
 void hkaInterleavedUncompressedAnimation_dtor(hkaInterleavedUncompressedAnimation* object)
 {
-    LocalAllocator* allocator = reinterpret_cast<LocalAllocator*>(&hkContainerHeapAllocator_s_alloc);
+    hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc);
     releaseBuffer(allocator, &object->m_floats, 4);
     releaseBuffer(allocator, &object->m_transforms, 48);
     return hkaAnimation_dtor(object);
@@ -161,15 +161,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkaInterleavedUncompressedAnimation_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {

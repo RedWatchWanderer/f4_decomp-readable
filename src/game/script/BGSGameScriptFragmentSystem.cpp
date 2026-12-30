@@ -2198,8 +2198,8 @@ struct EntryTable {
     uint32_t count;
     uint32_t field_08;
     uint32_t field_0c;
-    void* field_10;
-    void* field_18;
+    void* EntryPages_Root_pVoidPrev;
+    void* EntryPages_Root_pVoidNext;
     Entry* entries;
 };
 
@@ -5884,7 +5884,7 @@ struct TableEntry {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptFragmentSystem_2(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
@@ -5921,7 +5921,7 @@ struct TableEntry {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_10(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
@@ -5958,7 +5958,7 @@ struct TableEntry {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_11(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
@@ -5995,7 +5995,7 @@ struct TableEntry {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_12(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
@@ -6161,7 +6161,7 @@ struct TableEntry {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_16(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)

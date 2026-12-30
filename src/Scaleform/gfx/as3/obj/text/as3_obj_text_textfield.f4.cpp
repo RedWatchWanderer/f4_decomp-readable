@@ -5990,7 +5990,7 @@ public:
     void* unk00;
 };
 
-class Instance : public InstanceBase0, public InstanceBase1
+class TextSnapshot : public InstanceBase0, public InstanceBase1
 {
 };
 
@@ -6000,7 +6000,7 @@ public:
     uint32_t flags;      // 00
     uint32_t unk04;      // 04
     void* bonus;         // 08
-    Instance* object;    // 10
+    TextSnapshot* object;    // 10
     void* unk18;         // 18
 
     CheckResult Convert2Int32(uint32_t& out) const;
@@ -6019,7 +6019,7 @@ public:
 };
 
 
-extern void (Instance::*Scaleform_GFx_AS3_ThunkFunc2_Method_TextSnapshot_5)(SPtr<ASObject>& result, uint32_t first, uint32_t second);
+extern void (TextSnapshot::*Scaleform_GFx_AS3_ThunkFunc2_Method_TextSnapshot_5)(SPtr<ASObject>& result, uint32_t first, uint32_t second);
 
 struct ThunkArgs0
 {
@@ -6059,7 +6059,7 @@ struct ThunkArgs2 : ThunkArgs1
 
 void Scaleform_GFx_AS3_ThunkFunc2_Func_TextSnapshot(const ThunkInfo& info, VM& vm, const Value& obj, Value& result, unsigned argc, const Value* argv)
 {
-    Instance* object = obj.object;
+    TextSnapshot* object = obj.object;
     ThunkArgs2 args(vm, result, argc, argv);
     if (!vm.IsException())
         (object->*Scaleform_GFx_AS3_ThunkFunc2_Method_TextSnapshot_5)(args.r, args.a0, args.a1);
@@ -12543,7 +12543,7 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_getImageReference_AS3
 struct FlashUI
 {
     virtual void unknown000();
-    virtual void unknown008(int kind, const char* text);
+    virtual void Output(int kind, const char* text);
 };
 
 struct VM
@@ -12578,7 +12578,7 @@ struct TextField
 ObjectPointer TextField::Scaleform_GFx_AS3_Instances_fl_text_TextField_getImageReference_AS3_Obj_Text_All()
 {
     ObjectPointer result;
-    type->machine->output->unknown008(2, "The method TextField::getImageReference() is not implemented\n");
+    type->machine->output->Output(2, "The method TextField::getImageReference() is not implemented\n");
     return result;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_getImageReference_AS3_Obj_Text_All

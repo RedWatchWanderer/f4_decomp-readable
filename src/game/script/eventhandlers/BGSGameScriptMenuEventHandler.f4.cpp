@@ -1278,22 +1278,22 @@ public:
 };
 
 // The memory buffer behind a storage stream.
-struct Unknown_Buffer
+struct StreamBuffer
 {
-    uint64_t unk00;
-    uint64_t unk08;
-    char* cursor;
+    uint64_t Capacity;
+    uint64_t Buffer;
+    char* pHead;
 };
 
 // A storage stream that writes either straight into its buffer or through a virtual call.
-class Unknown_Storage
+class BSStorage
 {
 public:
     virtual void Unk00() = 0;
-    virtual void Unk01() = 0;
-    virtual void Unk02() = 0;
-    virtual void Unk03() = 0;
-    virtual void Unk04() = 0;
+    virtual void GetSize() = 0;
+    virtual void GetPosition() = 0;
+    virtual void Seek() = 0;
+    virtual void Read() = 0;
     virtual int Write(uint32_t size, const void* data) = 0;
 
     int BSStorage_PrepareStreamBuffer(uint32_t size);
@@ -1301,36 +1301,36 @@ public:
     template <class T>
     int WriteValue(const T& value)
     {
-        if (direct && buffer) {
+        if (UseStreamBuffer && buffer) {
             int result = BSStorage_PrepareStreamBuffer(sizeof(T));
             if (result) {
                 return result;
             }
-            Unknown_Buffer* target = buffer;
-            *reinterpret_cast<T*>(target->cursor) = value;
-            target->cursor += sizeof(T);
+            StreamBuffer* target = buffer;
+            *reinterpret_cast<T*>(target->pHead) = value;
+            target->pHead += sizeof(T);
             return 0;
         }
         return Write(sizeof(T), &value);
     }
 
     uint64_t unk08;
-    Unknown_Buffer* buffer;
-    bool direct;
+    StreamBuffer* buffer;
+    bool UseStreamBuffer;
 };
 
 // Turns objects into the handles that are saved.
-class Unknown_HandleSource
+class IVMSaveLoadInterface
 {
 public:
     virtual void Unk00() = 0;
-    virtual void Unk01() = 0;
-    virtual void Unk02() = 0;
-    virtual void Unk03() = 0;
-    virtual void Unk04() = 0;
-    virtual void Unk05() = 0;
-    virtual void Unk06() = 0;
-    virtual void Unk07() = 0;
+    virtual void SaveGame() = 0;
+    virtual void LoadGame() = 0;
+    virtual void MarkSaveInvalid() = 0;
+    virtual void GetSaveGameVersion() = 0;
+    virtual void CleanupSave() = 0;
+    virtual void CleanupLoad() = 0;
+    virtual void DropAllRunningData() = 0;
     virtual uint64_t GetHandle(Unknown_Object* object) = 0;
 };
 
@@ -1340,8 +1340,8 @@ struct Unknown_Visitor
     int BGSGameScriptMenuEventHandler_lambda_dab78333_operator_call(Unknown_Ref object);
 
     bool* success;
-    Unknown_Storage* storage;
-    Unknown_HandleSource* handles;
+    BSStorage* storage;
+    IVMSaveLoadInterface* handles;
 };
 
 int Unknown_Visitor::BGSGameScriptMenuEventHandler_lambda_dab78333_operator_call(Unknown_Ref apObj)

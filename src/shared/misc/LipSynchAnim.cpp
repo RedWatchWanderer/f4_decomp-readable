@@ -151,11 +151,11 @@ class Location
 {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
+    virtual void DoMount();
+    virtual void DoUnmount();
+    virtual void DoCreateStream();
+    virtual void DoCreateAsyncStream();
+    virtual void DoTraversePrefix();
     virtual void Unk06();
     virtual void Unk07();
     virtual void Prepare(const char* path);
@@ -1836,25 +1836,25 @@ void Tree::BSTIntrusiveRBTree_Rotate_LipSynchAnim_LipSynchAnimDB_64_RightLeft(Tr
 
 // @f4 0x1401d85c0
 namespace ns_BSResource_StreamRequestGetStreamKey_LipSynchAnim {
-struct Stream
+struct StreamBase
 {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void* unknown018();
+    virtual void DoOpen();
+    virtual void DoClose();
+    virtual void* DoGetKey();
 };
 
 struct Object
 {
     uint8_t unknown000[0x10];
-    Stream* subObject;
+    StreamBase* subObject;
 };
 
 void* BSResource_StreamRequestGetStreamKey_LipSynchAnim(Object* aEntry)
 {
-    Stream* subObject = aEntry->subObject;
+    StreamBase* subObject = aEntry->subObject;
     if (subObject != nullptr)
-        return subObject->unknown018();
+        return subObject->DoGetKey();
     return nullptr;
 }
 }   // namespace ns_BSResource_StreamRequestGetStreamKey_LipSynchAnim
@@ -4474,7 +4474,7 @@ struct Iter {
 };
 
 struct Alloc {
-    uint64_t unk00;
+    uint64_t m_addr;
     Alloc() { BSTObjectArenaScrapAllocBase_ctor(this); }
 };
 
@@ -4715,18 +4715,18 @@ void BSResource_EntryDBBase_Request_LipSynchAnimDB_ID_LipSynchAnim_ArgsType(unsi
 // @f4 0x1401dbaf0
 namespace ns_BSResource_Streamer_Request_LipSynchAnim {
 // Provider with a virtual query in slot 3.
-struct Stream {
+struct StreamBase {
     virtual void slot_0();
-    virtual void slot_1();
-    virtual void slot_2();
+    virtual void DoOpen();
+    virtual void DoClose();
     virtual uint64_t Query();
 };
 
 // Holder of an optional provider at +0x10.
 struct Binding {
-    uint64_t field_00;
-    uint64_t field_08;
-    Stream* provider;
+    uint64_t m_memberPath_m_stringAndFlag;
+    uint64_t m_memberClass;
+    StreamBase* provider;
 };
 
 struct NameSource {
@@ -5252,7 +5252,7 @@ struct HashKey
 
 struct HashTable
 {
-    void* unk00;            // 00
+    void* m_flags;            // 00
     HashKey** entries;      // 08
     unsigned int capacity;  // 10
 };

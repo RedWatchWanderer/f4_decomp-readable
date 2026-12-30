@@ -394,7 +394,7 @@ bool HavokStream_ConvertFileForTargetPlatform(const char* apInputFilenameAndPath
 
 // @f4 0x140633860
 namespace ns_HavokFileStreambufReader_dtor {
-class DispatchInterface_2a {
+class BSFile {
 public:
 
     virtual uint64_t Invoke(uint32_t) = 0;
@@ -416,7 +416,7 @@ uint64_t HavokFileStreambufReader_dtor(uint64_t self)
         *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(hkBaseObject_vftable);
         return reinterpret_cast<uintptr_t>(hkBaseObject_vftable);
     }
-    reinterpret_cast<DispatchInterface_2a*>(value2)->Invoke(1);
+    reinterpret_cast<BSFile*>(value2)->Invoke(1);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(hkBaseObject_vftable);
     return reinterpret_cast<uintptr_t>(hkBaseObject_vftable);
 }
@@ -424,20 +424,20 @@ uint64_t HavokFileStreambufReader_dtor(uint64_t self)
 
 // @f4 0x1406338b0
 namespace ns_HavokFileStreambufReader_read {
-class DispatchInterface_13 {
+class NiBinaryStream {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke(uint64_t, int64_t) = 0;
+    virtual uint64_t DoRead(uint64_t, int64_t) = 0;
 };
 
 uint64_t HavokFileStreambufReader_read(HavokFileStreambufReader* self, uint64_t apBuf, uint64_t aiBytes)
 {
     const uint64_t value1 = reinterpret_cast<uint64_t>(self->pFile);
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_13*>(value1)->Invoke(apBuf, static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(aiBytes))));
+    const uint64_t callResult1 = reinterpret_cast<NiBinaryStream*>(value1)->DoRead(apBuf, static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(aiBytes))));
     *reinterpret_cast<uint64_t*>(value1 + 0x8) = (*reinterpret_cast<const uint64_t*>(value1 + 0x8) + callResult1);
     return callResult1;
 }
@@ -445,27 +445,27 @@ uint64_t HavokFileStreambufReader_read(HavokFileStreambufReader* self, uint64_t 
 
 // @f4 0x1406338e0
 namespace ns_HavokFileStreambufReader_seek {
-struct VirtualObject
+struct BSFile
 {
     virtual void unknown000();
     virtual void unknown008();
     virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
+    virtual void DoRead();
+    virtual void DoWrite();
     virtual void unknown038(int64_t index, int value);
 };
 
 struct ObjectHolder
 {
     uint8_t unknown000[0x10];
-    VirtualObject* object;
+    BSFile* object;
 };
 
 int* HavokFileStreambufReader_seek(ObjectHolder* holder, int* result, int aiOffset, int aeWhence)
 {
-    VirtualObject* object = holder->object;
+    BSFile* object = holder->object;
     *result = 1;
     if (object != NULL)
     {
@@ -594,7 +594,7 @@ HavokFileStreambufWriter* HavokFileStreambufWriter_ctor(HavokFileStreambufWriter
 
 // @f4 0x140633a40
 namespace ns_HavokFileStreambufWriter_dtor {
-class DispatchInterface_2a {
+class BSFile {
 public:
 
     virtual uint64_t Invoke(uint32_t) = 0;
@@ -611,7 +611,7 @@ uint64_t HavokFileStreambufWriter_dtor(uint64_t self)
         const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x10);
         if (!(value3 == 0)) {
             const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3);
-            reinterpret_cast<DispatchInterface_2a*>(value3)->Invoke(1);
+            reinterpret_cast<BSFile*>(value3)->Invoke(1);
             *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(hkBaseObject_vftable);
             return reinterpret_cast<uintptr_t>(hkBaseObject_vftable);
         }
@@ -625,7 +625,7 @@ uint64_t HavokFileStreambufWriter_dtor(uint64_t self)
 
 // @f4 0x140633aa0
 namespace ns_HavokFileStreambufWriter_write {
-class DispatchInterface_13 {
+class NiBinaryStream {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -633,13 +633,13 @@ public:
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
     virtual void ReservedSlot5() = 0;
-    virtual uint64_t Invoke(uint64_t, int64_t) = 0;
+    virtual uint64_t DoWrite(uint64_t, int64_t) = 0;
 };
 
 uint64_t HavokFileStreambufWriter_write(uint64_t self, uint64_t apBuf, uint64_t aiBytes)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_13*>(value1)->Invoke(apBuf, static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(aiBytes))));
+    const uint64_t callResult1 = reinterpret_cast<NiBinaryStream*>(value1)->DoWrite(apBuf, static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(aiBytes))));
     *reinterpret_cast<uint64_t*>(value1 + 0x8) = (*reinterpret_cast<const uint64_t*>(value1 + 0x8) + callResult1);
     return callResult1;
 }
@@ -662,27 +662,27 @@ void HavokFileStreambufWriter::flush()
 
 // @f4 0x140633ae0
 namespace ns_HavokFileStreambufWriter_seek {
-struct VirtualObject
+struct BSFile
 {
     virtual void unknown000();
     virtual void unknown008();
     virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
+    virtual void DoRead();
+    virtual void DoWrite();
     virtual void unknown038(int64_t index, int value);
 };
 
 struct ObjectHolder
 {
     uint8_t unknown000[0x10];
-    VirtualObject* object;
+    BSFile* object;
 };
 
 int* HavokFileStreambufWriter_seek(ObjectHolder* holder, int* result, int aiOffset, int aeWhence)
 {
-    VirtualObject* object = holder->object;
+    BSFile* object = holder->object;
     *result = 1;
     if (object != NULL)
     {
@@ -988,11 +988,11 @@ uint64_t hkMap_ctor_HavokStream(uint64_t self, uint64_t nelem)
 // @f4 0x140634650
 namespace ns_hkArray_HavokError_hkFileLine_hkContainerHeapAllocator_dtor {
 // The Havok container heap allocator; slot 4 frees a buffer.
-struct HeapAllocator {
+struct hkMemoryAllocator {
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void BufFree(void* buffer, int32_t bytes);
 };
 // The allocator instance (hkContainerHeapAllocator::s_alloc).
@@ -1018,7 +1018,7 @@ void HavokArray::hkArray_HavokError_hkFileLine_hkContainerHeapAllocator_dtor()
     size = 0;
     if (capacity >= 0)
     {
-        reinterpret_cast<HeapAllocator*>(hkContainerHeapAllocator_s_alloc)->BufFree(data, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(hkFileLine)));
+        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->BufFree(data, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(hkFileLine)));
     }
     data = NULL;
     capacity = static_cast<int32_t>(0x80000000);
@@ -1130,17 +1130,17 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t tlsIndex);
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
-struct VirtualObject
+struct hkMemoryAllocator
 {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010(void* object, uint32_t value);
+    virtual void blockAlloc();
+    virtual void blockFree(void* object, uint32_t value);
 };
 
 struct ThreadContext
 {
     uint8_t unknown000[0x58];
-    VirtualObject* unknown058;
+    hkMemoryAllocator* unknown058;
 };
 
 void RagdollFurnitureModifier_operator_delete(void* p)
@@ -1148,8 +1148,8 @@ void RagdollFurnitureModifier_operator_delete(void* p)
     if (p == NULL)
         return;
     ThreadContext* context = (ThreadContext*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    VirtualObject* virtualObject = context->unknown058;
-    virtualObject->unknown010(p, 0x10);
+    hkMemoryAllocator* virtualObject = context->unknown058;
+    virtualObject->blockFree(p, 0x10);
 }
 }   // namespace ns_RagdollFurnitureModifier_operator_delete
 
@@ -1165,10 +1165,10 @@ struct AllocatedBlock
     uint16_t allocationSize;
 };
 
-class MemoryAllocator
+class hkMemoryAllocator
 {
 public:
-    virtual ~MemoryAllocator();
+    virtual ~hkMemoryAllocator();
     virtual void* BlockAlloc(int32_t bytes);
     virtual void BlockFree(void* block, int32_t bytes);
 };
@@ -1182,16 +1182,16 @@ struct StackAllocator
     void* limit;
     void* firstNonLifoEnd;
     void* cachedEmptySlab;
-    MemoryAllocator* slabAllocator;
-    MemoryAllocator* largeAllocator;
-    MemoryAllocator* internalAllocator;
+    hkMemoryAllocator* slabAllocator;
+    hkMemoryAllocator* largeAllocator;
+    hkMemoryAllocator* internalAllocator;
 };
 
 struct MemoryRouter
 {
     StackAllocator stack;
-    MemoryAllocator* temporary;
-    MemoryAllocator* heap;
+    hkMemoryAllocator* temporary;
+    hkMemoryAllocator* heap;
 };
 
 void hkError_operator_delete(AllocatedBlock* p, size_t nbytes)
@@ -1212,11 +1212,11 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
 // Stand-ins (Q5 flagged until include/ has the classes).
-class DispatchTarget {
+class hkMemoryAllocator {
 public:
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2(void*, uint32_t);
+    virtual void blockAlloc();
+    virtual void blockFree(void*, uint32_t);
 };
 
 class Cls {
@@ -1236,8 +1236,8 @@ void Cls::hkFileSystem_operator_delete(uint64_t nbytes)
         idx = w;
     }
     void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    DispatchTarget* tgt = *(DispatchTarget**)((char*)tls + 0x58);
-    tgt->Slot2(this, (uint32_t)idx);
+    hkMemoryAllocator* tgt = *(hkMemoryAllocator**)((char*)tls + 0x58);
+    tgt->blockFree(this, (uint32_t)idx);
 }
 }   // namespace ns_hkFileSystem_operator_delete
 
@@ -1249,11 +1249,11 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
 // Stand-ins (Q5 flagged until include/ has the classes).
-class DispatchTarget {
+class hkMemoryAllocator {
 public:
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2(void*, uint32_t);
+    virtual void blockAlloc();
+    virtual void blockFree(void*, uint32_t);
 };
 
 class Cls {
@@ -1273,8 +1273,8 @@ void Cls::hkStreamReader_operator_delete(uint64_t nbytes)
         idx = w;
     }
     void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    DispatchTarget* tgt = *(DispatchTarget**)((char*)tls + 0x58);
-    tgt->Slot2(this, (uint32_t)idx);
+    hkMemoryAllocator* tgt = *(hkMemoryAllocator**)((char*)tls + 0x58);
+    tgt->blockFree(this, (uint32_t)idx);
 }
 }   // namespace ns_hkStreamReader_operator_delete
 
@@ -1286,11 +1286,11 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
 // Stand-ins (Q5 flagged until include/ has the classes).
-class DispatchTarget {
+class hkMemoryAllocator {
 public:
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2(void*, uint32_t);
+    virtual void blockAlloc();
+    virtual void blockFree(void*, uint32_t);
 };
 
 class Cls {
@@ -1310,8 +1310,8 @@ void Cls::hkStreamWriter_operator_delete(uint64_t nbytes)
         idx = w;
     }
     void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    DispatchTarget* tgt = *(DispatchTarget**)((char*)tls + 0x58);
-    tgt->Slot2(this, (uint32_t)idx);
+    hkMemoryAllocator* tgt = *(hkMemoryAllocator**)((char*)tls + 0x58);
+    tgt->blockFree(this, (uint32_t)idx);
 }
 }   // namespace ns_hkStreamWriter_operator_delete
 
@@ -1456,17 +1456,17 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long a_ind
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-struct HavokThreadAllocator
+struct hkMemoryAllocator
 {
     virtual void Unk_00();
-    virtual void Unk_01();
+    virtual void blockAlloc();
     virtual void BlockFree(void* a_block, unsigned int a_size);
 };
 
 struct HavokMemoryRouter
 {
     unsigned char pad00[0x58];
-    HavokThreadAllocator* allocator;
+    hkMemoryAllocator* allocator;
 };
 
 struct BSFile
@@ -1513,7 +1513,7 @@ namespace ns_HavokFileStreambufWriter_scalar_deleting_dtor {
 struct HavokFileStreambufWriter;
 class BSFile;
 struct Result1;
-class Type3_58;
+class hkMemoryAllocator;
 
 struct HavokFileStreambufWriter
 {
@@ -1535,16 +1535,16 @@ public:
 struct Result1
 {
 	char pad00[0x58];
-	Type3_58* p58;
+	hkMemoryAllocator* p58;
 };
 
-class Type3_58
+class hkMemoryAllocator
 {
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2(HavokFileStreambufWriter*, unsigned int);
+	virtual void blockAlloc();
+	virtual void blockFree(HavokFileStreambufWriter*, unsigned int);
 };
 
 extern unsigned int hkMemoryRouter_s_memoryRouter;
@@ -1574,7 +1574,7 @@ HavokFileStreambufWriter* HavokFileStreambufWriter_scalar_deleting_dtor(HavokFil
 	v2 = (unsigned short)v1;
 	}
 	Result1* r1 = (Result1*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-	r1->p58->V2(apThis, v2);
+	r1->p58->blockFree(apThis, v2);
 	}
 	return apThis;
 }
@@ -1619,10 +1619,10 @@ namespace ns_RagdollFurnitureModifier_scalar_deleting_dtor {
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long index);
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-class MemoryAllocator
+class hkMemoryAllocator
 {
 public:
-    virtual ~MemoryAllocator();
+    virtual ~hkMemoryAllocator();
     virtual void* BlockAlloc(int32_t bytes);
     virtual void BlockFree(void* block, int32_t bytes);
 };
@@ -1636,16 +1636,16 @@ struct StackAllocator
     void* limit;
     void* firstNonLifoEnd;
     void* cachedEmptySlab;
-    MemoryAllocator* slabAllocator;
-    MemoryAllocator* largeAllocator;
-    MemoryAllocator* internalAllocator;
+    hkMemoryAllocator* slabAllocator;
+    hkMemoryAllocator* largeAllocator;
+    hkMemoryAllocator* internalAllocator;
 };
 
 struct MemoryRouter
 {
     StackAllocator stack;
-    MemoryAllocator* temporary;
-    MemoryAllocator* heap;
+    hkMemoryAllocator* temporary;
+    hkMemoryAllocator* heap;
 };
 
 struct RagdollFurnitureModifier
@@ -1678,15 +1678,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void* hkBaseObject_vftable;
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -1707,15 +1707,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void* hkBaseObject_vftable;
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -1736,15 +1736,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void* hkBaseObject_vftable;
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -1765,15 +1765,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void* hkBaseObject_vftable;
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -1794,15 +1794,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void* hkBaseObject_vftable;
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -1887,18 +1887,18 @@ void HavokError::KillArray(hkArray<hkFileLine, hkContainerHeapAllocator>& arArra
 
 // @f4 0x140635100
 namespace ns_BSTSingletonSDM_KillSDM_RagdollFurnitureModifier {
-struct ProcessState
+struct RagdollFurnitureModifier
 {
-    virtual ~ProcessState();
+    virtual ~RagdollFurnitureModifier();
 };
 
-extern ProcessState* BSTSingletonSDMBase_pinstanceS_RagdollFurnitureModifier;
+extern RagdollFurnitureModifier* BSTSingletonSDMBase_pinstanceS_RagdollFurnitureModifier;
 
 void BSTSingletonSDM_KillSDM_RagdollFurnitureModifier()
 {
     if (BSTSingletonSDMBase_pinstanceS_RagdollFurnitureModifier)
     {
-        BSTSingletonSDMBase_pinstanceS_RagdollFurnitureModifier->~ProcessState();
+        BSTSingletonSDMBase_pinstanceS_RagdollFurnitureModifier->~RagdollFurnitureModifier();
         BSTSingletonSDMBase_pinstanceS_RagdollFurnitureModifier = 0;
     }
 }
@@ -2548,10 +2548,10 @@ void hknpModifier::modifyMotionGravity(hknpSimulationThreadContext const& tl,
 
 // @f4 0x140635ac0
 namespace ns_HavokStreambufFactory_openWriter {
-class DispatchInterface_21 {
+class hkMemoryAllocator {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual uint64_t blockAlloc(uint32_t) = 0;
 };
 uint64_t HavokFileStreambufWriter_ctor(uint64_t, uint64_t);
 
@@ -2562,7 +2562,7 @@ uint64_t HavokStreambufFactory_openWriter(uint64_t self, uint64_t apName)
     const uint32_t value1 = hkMemoryRouter_s_memoryRouter;
     const uint64_t callResult1 = reinterpret_cast<uintptr_t>(TlsGetValue(static_cast<DWORD>(value1)));
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(callResult1 + 0x58);
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_21*>(value3)->Invoke(0x20);
+    const uint64_t callResult2 = reinterpret_cast<hkMemoryAllocator*>(value3)->blockAlloc(0x20);
     if (!(callResult2 == 0)) {
         return HavokFileStreambufWriter_ctor(callResult2, apName);
     }

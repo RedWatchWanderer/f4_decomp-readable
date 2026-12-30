@@ -203,14 +203,14 @@ public:
     }
 };
 
-class TextureDBSingletonOwner {
+class NiTextureDBForwarded {
 public:
-    virtual ~TextureDBSingletonOwner();
+    virtual ~NiTextureDBForwarded();
 };
 
 extern TextureEntryDB* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
-extern TextureDBSingletonOwner* BSTextureDB_pNiTextureDB;
-extern TextureDBSingletonOwner* ITextureDB_pHandler;
+extern NiTextureDBForwarded* BSTextureDB_pNiTextureDB;
+extern NiTextureDBForwarded* ITextureDB_pHandler;
 
 // src: PC_PDB_2019 0x141c95e90
 void BSTextureDB::KillSDM()
@@ -251,7 +251,7 @@ void BSTextureDB::KillSDM()
         BSTSingletonSDMBase_pinstanceS_BSTextureDB = nullptr;
     }
 
-    TextureDBSingletonOwner* owner = BSTextureDB_pNiTextureDB;
+    NiTextureDBForwarded* owner = BSTextureDB_pNiTextureDB;
     if (owner == ITextureDB_pHandler && owner) {
         ITextureDB_pHandler = nullptr;
     }
@@ -1131,11 +1131,11 @@ bool BSTextureDB_IsNameCubeMap(const char* apName)
 namespace ns_BSTextureDB_CreateNullTexture {
 struct Object;
 struct Object2;
-struct Object3;
+struct NiRefObject;
 
 struct Object
 {
-    Object3* m0;
+    NiRefObject* m0;
 };
 
 struct Object2
@@ -1144,11 +1144,11 @@ struct Object2
     int m8;
 };
 
-struct Object3
+struct NiRefObject
 {
     virtual void unk0();
-    virtual void* unk8();
-    int m8;
+    virtual void* DeleteThis();
+    int m_uiRefCount;
 };
 
 
@@ -1164,19 +1164,19 @@ int BSTextureDB_CreateNullTexture(void* apNameText, Object* apArg2)
     Object2* result2 = (Object2*)(NiTexture_Create(result, 0, 1));
     if (apArg2->m0 != (void*)result2)
     {
-        Object3* value4 = apArg2->m0;
+        NiRefObject* value4 = apArg2->m0;
         if (result2 != 0)
         {
             void* value3 = apArg2->m0;
             _InterlockedIncrement((long*)&result2->m8);
-            value4 = (Object3*)value3;
+            value4 = (NiRefObject*)value3;
         }
-        apArg2->m0 = (Object3*)result2;
+        apArg2->m0 = (NiRefObject*)result2;
         if (value4 != 0)
         {
-            if (_InterlockedDecrement((long*)&value4->m8) == 0)
+            if (_InterlockedDecrement((long*)&value4->m_uiRefCount) == 0)
             {
-                value4->unk8();
+                value4->DeleteThis();
             }
         }
     }
@@ -3315,7 +3315,7 @@ struct PostFlushNotify {
     ~PostFlushNotify() throw() { BSResource_IEntryDB_PostFlushNotify_dtor(this); }
     void* vtable;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pNext;
     uint64_t unk18;
     uint64_t unk20;
 };
@@ -3327,7 +3327,7 @@ struct HandleArray {
         BSTArrayBase_dtor(&count);
     }
     uint64_t slot00;
-    uint64_t slot08;
+    uint64_t HandleA_pBuffer;
     uint64_t slot10;
     uint64_t slot18;
     uint64_t slot20;

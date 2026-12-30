@@ -16,14 +16,14 @@ void cleanupLoadedObjecthclGatherSomeVerticesOperatorVertexPair()
 namespace ns_cleanupLoadedObjecthclGatherSomeVerticesOperator {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hclGatherSomeVerticesOperator;
 
-struct Object
+struct hclGatherSomeVerticesOperator
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthclGatherSomeVerticesOperator(Object* p)
+void cleanupLoadedObjecthclGatherSomeVerticesOperator(hclGatherSomeVerticesOperator* p)
 {
     p->vf0(0);
 }

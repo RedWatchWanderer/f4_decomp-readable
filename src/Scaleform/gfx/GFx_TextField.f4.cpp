@@ -2369,13 +2369,13 @@ namespace ns_Scaleform_ConstructorMov_DestructArray_HTMLImageTagInfo {
 
 extern "C" void Scaleform_RefCountNTSImpl_Release(void* p);
 
-struct MemHeap {
+struct MemoryHeap {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
     virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
     virtual void Free(void* ptr);
 };
-extern "C" MemHeap* Scaleform_Memory_pGlobalHeap;
+extern "C" MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct StrData {
     size_t Size;
@@ -3701,7 +3701,7 @@ namespace Scaleform
 
 // @f4 0x142299090
 namespace ns_Scaleform_GFx_TextField_SetRestrict {
-class Allocator
+class MemoryHeap
 {
 public:
     virtual void v00();
@@ -3719,8 +3719,8 @@ public:
     virtual void Free(void* block);     // 0x60
 };
 
-extern Allocator* Scaleform_Memory_pGlobalHeap;
-inline Allocator& GetAllocator() { return *Scaleform_Memory_pGlobalHeap; }
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
+inline MemoryHeap& GetAllocator() { return *Scaleform_Memory_pGlobalHeap; }
 
 inline long AtomicDecrement(volatile long* v)
 {
@@ -3882,7 +3882,7 @@ struct TextField {
     void SetTextColor(unsigned long rgb);
 };
 
-struct Provider {
+struct MemoryHeap {
     virtual void unk00();
     virtual void unk01();
     virtual void unk02();
@@ -3938,7 +3938,7 @@ static inline void UpdateColor(ColorState* state, uint32_t rgb)
 
 void TextField::SetTextColor(unsigned long rgb)
 {
-    ColorState colorTextFmt((*reinterpret_cast<Provider**>(&Scaleform_Memory_pGlobalHeap))->unk78(this));
+    ColorState colorTextFmt((*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->unk78(this));
 
     UpdateColor(&colorTextFmt, rgb);
     Scaleform_Render_Text_DocView_SetTextFormat(component, &colorTextFmt, 0, -1);

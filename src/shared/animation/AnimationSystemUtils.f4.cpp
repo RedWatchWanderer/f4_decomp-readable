@@ -903,7 +903,7 @@ bool AnimationSystemUtils::GetRootBehaviorFilenameFromProject(const char* apRoot
 
 // @f4 0x140802a30
 namespace ns_AnimationSystemUtils_IsActiveGraphInTransition {
-struct RefObj
+struct BSAnimationGraphManager
 {
     virtual void Destroy(uint32_t flags) throw();
     volatile long refCount;     // 0x08
@@ -914,12 +914,12 @@ struct Ref
     Ref() throw() : ptr(0) {}
     ~Ref() throw()
     {
-        RefObj* p = ptr;
+        BSAnimationGraphManager* p = ptr;
         if (p && _InterlockedDecrement(&p->refCount) == 0)
             p->Destroy(1);
     }
 
-    RefObj* ptr;
+    BSAnimationGraphManager* ptr;
 };
 
 struct Functor
@@ -927,16 +927,16 @@ struct Functor
     uint8_t* flag;
 };
 
-void BSAnimationGraphManager_VisitActiveGraph_GraphInTransitionFunctor(RefObj* object, Functor* functor) throw();
+void BSAnimationGraphManager_VisitActiveGraph_GraphInTransitionFunctor(BSAnimationGraphManager* object, Functor* functor) throw();
 
-class Source
+class IAnimationGraphManagerHolder
 {
 public:
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual bool Get(RefObj** out);
+    virtual void NotifyAnimationGraphImpl();
+    virtual void EventSuccessfullyProcessed();
+    virtual void ModifyInitialAnimationStateImpl();
+    virtual bool Get(BSAnimationGraphManager** out);
 };
 
 class TESObjectREFR
@@ -945,7 +945,7 @@ public:
     uint8_t AnimationSystemUtils_IsActiveGraphInTransition();
 
     char pad00[0x48];
-    Source source;    // 0x48
+    IAnimationGraphManagerHolder source;    // 0x48
 };
 
 uint8_t TESObjectREFR::AnimationSystemUtils_IsActiveGraphInTransition()

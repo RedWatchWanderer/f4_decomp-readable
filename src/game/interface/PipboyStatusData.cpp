@@ -1127,7 +1127,7 @@ public:
     virtual void Serialize();
     virtual void SerializeChanges();
     virtual void GetType();
-    virtual void Unk28();
+    virtual void OnValueChanged();
 
     uint32_t uiId;
     bool IsDirtyToGame;
@@ -1143,7 +1143,7 @@ public:
     {
         if (Value != aValue) {
             Value = aValue;
-            Unk28();
+            OnValueChanged();
         }
         return *this;
     }
@@ -1318,7 +1318,7 @@ public:
     virtual void Serialize();
     virtual void SerializeChanges();
     virtual void GetType();
-    virtual void Unk28();
+    virtual void OnValueChanged();
 
     uint32_t uiId;
     bool IsDirtyToGame;
@@ -1334,7 +1334,7 @@ public:
     {
         if (Value != aValue) {
             Value = aValue;
-            Unk28();
+            OnValueChanged();
         }
         return *this;
     }
@@ -1712,7 +1712,7 @@ public:
     virtual void Serialize();
     virtual void SerializeChanges();
     virtual void GetType();
-    virtual void Unk28();
+    virtual void OnValueChanged();
 
     uint32_t uiId;
     bool IsDirtyToGame;
@@ -1728,7 +1728,7 @@ public:
     {
         if (Value != aValue) {
             Value = aValue;
-            Unk28();
+            OnValueChanged();
         }
         return *this;
     }
@@ -2439,24 +2439,24 @@ namespace ns_PipboyStatusData_IsObjectPipboy {
 class PipboyStatusData;
 struct Player;
 
-struct VirtualThing {
+struct BGSBipedObjectForm {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void unk28();
     virtual void unk30();
-    virtual uint8_t unk38(uint32_t value);
+    virtual uint8_t FillsBipedSlot(uint32_t value);
 };
 
 struct Object {
     uint8_t unk00[0x14];
     uint32_t value;
-    uint8_t unk18[2];
+    uint8_t ClearDataComponent[2];
     uint8_t type;
     uint8_t unk1b[0x1c5];
-    VirtualThing subObject;
+    BGSBipedObjectForm subObject;
 };
 
 struct GlobalThing {
@@ -2475,7 +2475,7 @@ uint8_t PipboyStatusData_IsObjectPipboy(const PipboyStatusData* arg, Object* arO
 
     if (arObject->type != 0x1d)
         return 0;
-    if (!arObject->subObject.unk38(kind))
+    if (!arObject->subObject.FillsBipedSlot(kind))
         return 0;
 
     return arObject->value != PipboyDusty_pForm->value;
@@ -2485,26 +2485,26 @@ uint8_t PipboyStatusData_IsObjectPipboy(const PipboyStatusData* arg, Object* arO
 // @f4 0x140c45ea0
 namespace ns_PipboyStatusData_IsObjectPipboy_BIPED_OBJECT {
 class PipboyStatusData;
-struct VirtualInterface
+struct BGSBipedObjectForm
 {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void unknown028();
     virtual void unknown030();
-    virtual bool unknown038(int value);
+    virtual bool FillsBipedSlot(int value);
 };
 
 struct Object
 {
     uint8_t unknown000[0x14];
     uint32_t unknown014;
-    uint8_t unknown018[2];
+    uint8_t ClearDataComponent[2];
     uint8_t unknown01a;
     uint8_t unknown01b[0x1c5];
-    VirtualInterface unknown1e0;
+    BGSBipedObjectForm unknown1e0;
 };
 
 struct GlobalData
@@ -2519,7 +2519,7 @@ uint8_t PipboyStatusData_IsObjectPipboy_BIPED_OBJECT(const PipboyStatusData* con
 {
     if (arObject->unknown01a != 0x1d)
         return false;
-    if (!arObject->unknown1e0.unknown038(pipboyObject))
+    if (!arObject->unknown1e0.FillsBipedSlot(pipboyObject))
         return false;
     return arObject->unknown014 != PipboyDusty_pForm->unknown014;
 }
@@ -2878,13 +2878,13 @@ bool PipboyStatusData_lambda_6e70976e_helper_func_cdecl(EventSink* aHandle)
 // @f4 0x140c46580
 namespace ns_PipboyStatusData_lambda_95757d19_operator_call {
 // Interface embedded in the form at +0x1E0; slot 7 tests a count against it.
-struct CountTester
+struct BGSBipedObjectForm
 {
 	virtual void Unk00();
-	virtual void Unk01();
-	virtual void Unk02();
-	virtual void Unk03();
-	virtual void Unk04();
+	virtual void GetFormComponentType();
+	virtual void InitializeDataComponent();
+	virtual void ClearDataComponent();
+	virtual void InitComponent();
 	virtual void Unk05();
 	virtual void Unk06();
 	virtual bool AcceptsCount(uint32_t a_count);
@@ -2897,7 +2897,7 @@ struct Form
 	uint8_t  unk018[0x2];
 	uint8_t  formType;  // 01A
 	uint8_t  unk01B[0x1E0 - 0x1B];
-	CountTester tester; // 1E0
+	BGSBipedObjectForm tester; // 1E0
 };
 
 extern Form* PipboyDusty_pForm;
@@ -3122,14 +3122,14 @@ enum ForEachResult
 }
 
 // The part of a holotape/terminal-like object that says whether it is available at a given rank.
-class AvailabilityComponent
+class BGSBipedObjectForm
 {
 public:
     virtual void Slot00();
-    virtual void Slot08();
-    virtual void Slot10();
-    virtual void Slot18();
-    virtual void Slot20();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void Slot28();
     virtual void Slot30();
     virtual bool IsAvailable(uint32_t auiValue);
@@ -3146,7 +3146,7 @@ public:
     uint8_t formFlags[2];
     uint8_t cFormType;
     uint8_t objectData[0x1c5];
-    AvailabilityComponent kAvailability;
+    BGSBipedObjectForm kAvailability;
 };
 
 extern TESBoundObject* PipboyDusty_pForm;

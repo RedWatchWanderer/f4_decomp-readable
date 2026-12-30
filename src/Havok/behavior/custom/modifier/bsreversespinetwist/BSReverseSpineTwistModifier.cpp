@@ -311,16 +311,16 @@ BSReverseSpineTwistModifier::BSReverseSpineTwistModifier(hkFinishLoadedObjectFla
 
 // @f4 0x141f74370
 namespace ns_BSReverseSpineTwistModifier_dtor {
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
-extern Allocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 void hkbNode_dtor(void* object);
 
@@ -338,8 +338,8 @@ void BSReverseSpineTwistModifier_dtor(BSReverseSpineTwistModifier* object)
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 2;
-        Allocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->unk20(object->m_parentOfBone0ToCOMIndices_m_data, bytes);
+        hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
+        allocator->bufFree(object->m_parentOfBone0ToCOMIndices_m_data, bytes);
     }
     object->m_parentOfBone0ToCOMIndices_m_data = 0;
     object->m_parentOfBone0ToCOMIndices_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
@@ -406,10 +406,10 @@ void BSReverseSpineTwistModifier_operator_delete(void* p, hk_size_t nbytes)
 // @f4 0x141f74460
 namespace ns_BSReverseSpineTwistModifier_scalar_deleting_dtor {
 // Reference: saved FNV hkawaveletcompressedanimationclass.cpp ClearAndNotify; sibling task-0850 TLS/callback binding reviewed read-only.
-struct Allocator {virtual void slot0();virtual void slot1();virtual void slot2();virtual void slot3();virtual void ReturnMemory(void*,unsigned);};extern Allocator hkContainerHeapAllocator_s_alloc;
-struct Array {unsigned short* data;int count;unsigned capacity;void Clear(Allocator* allocator){unsigned cap=capacity;count=0;if((cap&0x80000000)==0)allocator->ReturnMemory(data,(cap&0x3fffffff)*2);data=0;capacity=0x80000000;}};
+struct hkMemoryAllocator {virtual void slot0();virtual void blockAlloc();virtual void blockFree();virtual void bufAlloc();virtual void ReturnMemory(void*,unsigned);};extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
+struct Array {unsigned short* data;int count;unsigned capacity;void Clear(hkMemoryAllocator* allocator){unsigned cap=capacity;count=0;if((cap&0x80000000)==0)allocator->ReturnMemory(data,(cap&0x3fffffff)*2);data=0;capacity=0x80000000;}};
 extern unsigned hkMemoryRouter_s_memoryRouter;extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned);
-struct Callback{virtual void slot0();virtual void slot1();virtual void Notify(void*,unsigned);};
+struct Callback{virtual void slot0();virtual void blockAlloc();virtual void Notify(void*,unsigned);};
 struct ThreadData{
 void* field0;
 void* field8;

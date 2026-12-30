@@ -117,21 +117,21 @@ struct HUDCompassDirectionMarker
     float fHeading;
 };
 
-struct ObjectInterface
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
 struct GFxValue
@@ -145,14 +145,14 @@ struct GFxValue
 struct DisplayObjectInit
 {
     uint8_t pad0[0xe0];
-    void* me0;
-    void* me8;
+    void* symbolName_pData;
+    void* instanceName_pData;
     uint8_t padf0[0x8];
-    void* mf8;
-    uint64_t m100;
+    void* initArgs_Data_Data;
+    uint64_t initArgs_Data_Size;
 };
 
-extern ObjectInterface* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern unsigned char HUDCompassMarkerBase_vftable_BSGFxDisplayObject[];
 extern unsigned char HUDCompassMarkerBase_vftable_BSTEventSink[];
 extern unsigned char HUDCompassDirectionMarker_vftable_BSGFxDisplayObject[];
@@ -178,13 +178,13 @@ HUDCompassDirectionMarker* HUDCompassDirectionMarker_ctor(HUDCompassDirectionMar
     apThis->m50 = HUDCompassMarkerBase_vftable_BSTEventSink;
     apThis->bShowHUDWarningColor = 0;
     BSGFxShaderFXTarget_SetToHUDColor(apThis, 0);
-    Scaleform_ConstructorCPP_Scaleform_GFx_MemberValue_DestructArray(init.mf8, (void*)(init.m100));
-    if (init.mf8 != 0)
+    Scaleform_ConstructorCPP_Scaleform_GFx_MemberValue_DestructArray(init.initArgs_Data_Data, (void*)(init.initArgs_Data_Size));
+    if (init.initArgs_Data_Data != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(init.mf8);
+        Scaleform_Memory_pGlobalHeap->Free(init.initArgs_Data_Data);
     }
-    BSFixedStringCS_dtor(&init.me8);
-    BSFixedStringCS_dtor(&init.me0);
+    BSFixedStringCS_dtor(&init.instanceName_pData);
+    BSFixedStringCS_dtor(&init.symbolName_pData);
     apThis->m0 = HUDCompassDirectionMarker_vftable_BSGFxDisplayObject;
     apThis->m50 = HUDCompassDirectionMarker_vftable_BSTEventSink;
     void* result = BSGFxObject_GetMember((uint8_t*)apThis + 8, &direction, "Direction_tf");

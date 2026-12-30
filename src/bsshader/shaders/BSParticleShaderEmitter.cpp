@@ -525,8 +525,8 @@ class Source
 {
 public:
     virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void Slot03();
     virtual Node* GetNode();      // 0x20
 
@@ -784,13 +784,13 @@ bool BSParticleShaderEmitter_lambda_d0450b14_helper_func_cdecl(void* apArg)
 
 // @f4 0x14284b570
 namespace ns_BSTArray_Add_BonePair {
-struct VObject {
+struct NiRefObject {
     virtual void Unk_00();
-    virtual void Unk_01();
+    virtual void DeleteThis();
 };
 struct VObject2 {
     virtual void Unk_00();
-    virtual void Unk_01();
+    virtual void DeleteThis();
 };
 
 extern unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -840,14 +840,14 @@ int BSTArray_Add_BonePair(__int64 obj, __int64 aP0, __int64 aP1)
     __int64 ptr3 = *(__int64*)aP0;
     if (ptr3 != 0) {
         if (_InterlockedDecrement((long*)(ptr3 + 8)) == 0) {
-            ((VObject*)ptr3)->Unk_01();
+            ((NiRefObject*)ptr3)->DeleteThis();
         }
     }
     __int64 ptr4 = *(__int64*)aP1;
     if (ptr4 != 0) {
         interlockedDecrement = _InterlockedDecrement((long*)(ptr4 + 8));
         if (interlockedDecrement == 0) {
-            ((VObject2*)ptr4)->Unk_01();
+            ((VObject2*)ptr4)->DeleteThis();
         }
     }
     return result;
@@ -1297,10 +1297,10 @@ void BSFlattenedBoneSmartRef_ClearRef(uint64_t self)
 
 // @f4 0x14284bdc0
 namespace ns_NiTNewInterface_NiPointer_NiNode_Deallocate {
-struct RefCounted {
+struct NiRefObject {
     virtual void Slot0();
     virtual void DeleteThis();
-    uint32_t field_08;
+    uint32_t m_uiRefCount;
 };
 
 struct ArrayHeader {
@@ -1314,16 +1314,16 @@ void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, bool flag);
 
 // Releases every reference held in a counted array of objects and frees the array block.
-void NiTNewInterface_NiPointer_NiNode_Deallocate(RefCounted** items)
+void NiTNewInterface_NiPointer_NiNode_Deallocate(NiRefObject** items)
 {
     if (items) {
         ArrayHeader* header = reinterpret_cast<ArrayHeader*>(items) - 1;
         int count = header->count;
-        RefCounted** cursor = items + count;
+        NiRefObject** cursor = items + count;
         while (--count >= 0) {
-            RefCounted* object = *--cursor;
+            NiRefObject* object = *--cursor;
             if (object) {
-                uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&object->field_08));
+                uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&object->m_uiRefCount));
                 if (newRefCount == 0)
                     object->DeleteThis();
             }
@@ -1746,17 +1746,17 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSParticleShaderEmitter()
 
 // @f4 0x142c09580
 namespace ns_atexit_NiTArray_tcmp_NiNode {
-struct RefObject
+struct NiRefObject
 {
-    virtual ~RefObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
     volatile long refs;
 };
-extern RefObject* NiTArray_NiPointer_NiNode_NiTNewInterface_NiPointer_NiNode_SetAt_tcmp;
+extern NiRefObject* NiTArray_NiPointer_NiNode_NiTNewInterface_NiPointer_NiNode_SetAt_tcmp;
 
 void atexit_NiTArray_tcmp_NiNode()
 {
-    RefObject* object = NiTArray_NiPointer_NiNode_NiTNewInterface_NiPointer_NiNode_SetAt_tcmp;
+    NiRefObject* object = NiTArray_NiPointer_NiNode_NiTNewInterface_NiPointer_NiNode_SetAt_tcmp;
     if (object && _InterlockedDecrement(&object->refs) == 0)
         object->DeleteThis();
 }

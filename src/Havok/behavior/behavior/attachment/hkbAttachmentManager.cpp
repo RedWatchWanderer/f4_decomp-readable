@@ -83,16 +83,16 @@ void hkbAttachmentManager_detach(void* owner, int mode, bool present);
 class TlsAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
+    virtual void blockAlloc();
     virtual void Free(void* block, uint32_t size);
 };
 
-class GlobalAllocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void Free(void* block, uint32_t size);
 };
 
@@ -111,10 +111,10 @@ union TokenState {
     } parts;
 };
 
-struct Token {
+struct hkReferencedObject {
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10();
+    virtual void getClassType();
     virtual void release();
     TokenState state;
 };
@@ -123,7 +123,7 @@ struct hkbAttachmentManager {
     void** data;
     uint32_t size;
     uint32_t capacity;
-    Token* token;
+    hkReferencedObject* token;
     CRITICAL_SECTION* criticalSection;
 
     ~hkbAttachmentManager();
@@ -143,7 +143,7 @@ hkbAttachmentManager::~hkbAttachmentManager()
         tls->allocator->Free(critical, 0x28);
     }
 
-    Token* tok = token;
+    hkReferencedObject* tok = token;
     if (tok != 0) {
         if (tok->state.parts.flag != 0) {
             long current;
@@ -161,7 +161,7 @@ hkbAttachmentManager::~hkbAttachmentManager()
     int cap = (int)capacity;
     (&size)[0] = 0;
     if (cap >= 0)
-        reinterpret_cast<GlobalAllocator*>(hkContainerHeapAllocator_s_alloc)->Free(data, (cap & 0x3fffffff) * 8);
+        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->Free(data, (cap & 0x3fffffff) * 8);
     data = 0;
     capacity = 0x80000000;
 }
@@ -999,11 +999,11 @@ struct ThreadLocalBlock
     void* unk58;
 };
 
-struct WorkerInterface
+struct hkMemoryAllocator
 {
     virtual void unk00() = 0;
-    virtual void unk08() = 0;
-    virtual void unk10(void* object, uint32_t size) = 0;
+    virtual void blockAlloc() = 0;
+    virtual void blockFree(void* object, uint32_t size) = 0;
 };
 
 void hkbAttachmentInstance_operator_delete(void* p)
@@ -1011,8 +1011,8 @@ void hkbAttachmentInstance_operator_delete(void* p)
     if (p != 0)
     {
         ThreadLocalBlock* block = (ThreadLocalBlock*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        WorkerInterface* worker = (WorkerInterface*)block->unk58;
-        worker->unk10(p, 0x78);
+        hkMemoryAllocator* worker = (hkMemoryAllocator*)block->unk58;
+        worker->blockFree(p, 0x78);
     }
 }
 }   // namespace ns_hkbAttachmentInstance_operator_delete
@@ -1107,7 +1107,7 @@ hkbAttachmentTargets& hkbAttachmentTargets::operator=(const hkbAttachmentTargets
 namespace ns_hkbAttachmentInstance_scalar_deleting_dtor {
 struct hkbAttachmentInstance;
 struct Object2;
-struct Object3;
+struct hkMemoryAllocator;
 
 struct hkbAttachmentInstance
 {
@@ -1120,14 +1120,14 @@ struct hkbAttachmentInstance
 struct Object2
 {
     uint8_t pad0[0x58];
-    Object3* m58; // +0x58
+    hkMemoryAllocator* m58; // +0x58
 };
 
-struct Object3
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2(hkbAttachmentInstance*, int);
+    virtual void blockAlloc();
+    virtual void blockFree(hkbAttachmentInstance*, int);
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
@@ -1164,7 +1164,7 @@ hkbAttachmentInstance* hkbAttachmentInstance_scalar_deleting_dtor(hkbAttachmentI
     if ((apArg2 & 1) != 0)
     {
         Object2* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        result2->m58->vf2(apArg1, 0x78);
+        result2->m58->blockFree(apArg1, 0x78);
     }
     return apArg1;
 }

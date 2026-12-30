@@ -898,11 +898,11 @@ extern "C" bool BGSAnimationSystemUtils_CancelLoadingIdle(TESObjectREFR* arActor
 
 // @f4 0x140f92990
 namespace ns_BGSAnimationSystemUtils_GetProjectForActor {
-class Slot
+class TESModel
 {
 public:
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6();
+    virtual void v0(); virtual void GetFormComponentType(); virtual void InitializeDataComponent(); virtual void ClearDataComponent();
+    virtual void InitComponent(); virtual void v5(); virtual void v6();
     virtual void* Apply();           // slot 7 (+0x38)
     char pad08[0x30 - 0x8];
 };
@@ -910,7 +910,7 @@ public:
 struct Data
 {
     char pad00[0x2e8];
-    Slot slots[1];        // 0x2e8
+    TESModel slots[1];        // 0x2e8
 };
 
 class Actor
@@ -1909,17 +1909,17 @@ class TESActionData : public BGSActionData
 {
 };
 
-struct LocalNiRefObject
+struct BSAnimationGraphManager
 {
     virtual void DeleteThis(int flags) = 0;
-    long refCount;
+    long uiRefCount;
 };
 
 struct Entry
 {
     BSFixedString first;
     BSFixedString second;
-    LocalNiRefObject* object;
+    BSAnimationGraphManager* object;
     bool found;
 };
 
@@ -1944,11 +1944,11 @@ namespace
                     RequestIdleFunctor_ctor(&request, &arActionData.actionName, &arDynamicAnimationFilenameC, &aspManager);
                     BSAnimationGraphManager_VisitActiveGraph_RequestIdleFunctor(aspManager.pPtr, &request);
 
-                    LocalNiRefObject* object = request.object;
+                    BSAnimationGraphManager* object = request.object;
                     result = request.found;
                     if (object != 0)
                     {
-                        if (_InterlockedDecrement(&object->refCount) == 0)
+                        if (_InterlockedDecrement(&object->uiRefCount) == 0)
                             object->DeleteThis(1);
                     }
                     BSFixedString_dtor(&request.second);
@@ -5381,7 +5381,7 @@ struct HashTable
 {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     HashEntry* sentinel;
     uint64_t unk18;
     HashEntry* entries;
@@ -6323,12 +6323,12 @@ void BSPassByTargetTriggerModifierInterfaceSDM::KillSDM()
 // @f4 0x140f99770
 namespace ns_BSTSingletonSDM_KillSDM_BSRagdollDriverInterface {
 // `anonymous_namespace'::BSRagdollDriverInterface: the singleton object (destroyed through its virtual destructor).
-class Anonymous_namespace_BSRagdollDriverInterface {
+class BSRagdollDriverInterface {
 public:
-    virtual ~Anonymous_namespace_BSRagdollDriverInterface();
+    virtual ~BSRagdollDriverInterface();
 };
 
-extern Anonymous_namespace_BSRagdollDriverInterface* BSTSingletonSDMBase_pinstanceS_BSRagdollDriverInterface_global;  // the singleton, constructed in a static buffer
+extern BSRagdollDriverInterface* BSTSingletonSDMBase_pinstanceS_BSRagdollDriverInterface_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDM<`anonymous_namespace'::BSRagdollDriverInterface,BSTSingletonSDMOpStaticBuffer>
 struct Anonymous_namespace_BSRagdollDriverInterfaceSDM {
@@ -6340,7 +6340,7 @@ struct Anonymous_namespace_BSRagdollDriverInterfaceSDM {
 void Anonymous_namespace_BSRagdollDriverInterfaceSDM::KillSDM()
 {
     if (BSTSingletonSDMBase_pinstanceS_BSRagdollDriverInterface_global) {
-        BSTSingletonSDMBase_pinstanceS_BSRagdollDriverInterface_global->~Anonymous_namespace_BSRagdollDriverInterface();
+        BSTSingletonSDMBase_pinstanceS_BSRagdollDriverInterface_global->~BSRagdollDriverInterface();
         BSTSingletonSDMBase_pinstanceS_BSRagdollDriverInterface_global = nullptr;
     }
 }
@@ -6500,12 +6500,12 @@ void BSPassByTargetTriggerModifierInterfaceSDMBase::KillSDM()
 // @f4 0x140f998f0
 namespace ns_BSTSingletonSDMBase_KillSDM_BSRagdollDriverInterface {
 // `anonymous_namespace'::BSRagdollDriverInterface: the singleton object (destroyed through its virtual destructor).
-class Anonymous_namespace_BSRagdollDriverInterface {
+class BSRagdollDriverInterface {
 public:
-    virtual ~Anonymous_namespace_BSRagdollDriverInterface();
+    virtual ~BSRagdollDriverInterface();
 };
 
-extern Anonymous_namespace_BSRagdollDriverInterface* BSTSingletonSDMBase_pinstanceS_BSRagdollDriverInterface_global;  // the singleton, constructed in a static buffer
+extern BSRagdollDriverInterface* BSTSingletonSDMBase_pinstanceS_BSRagdollDriverInterface_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<`anonymous_namespace'::BSRagdollDriverInterface,BSTSingletonSDMOpStaticBuffer<`anonymous_namespace'::BSRagdollDriverInterface>>>
 struct Anonymous_namespace_BSRagdollDriverInterfaceSDMBase {
@@ -6517,7 +6517,7 @@ struct Anonymous_namespace_BSRagdollDriverInterfaceSDMBase {
 void Anonymous_namespace_BSRagdollDriverInterfaceSDMBase::KillSDM()
 {
     if (BSTSingletonSDMBase_pinstanceS_BSRagdollDriverInterface_global) {
-        BSTSingletonSDMBase_pinstanceS_BSRagdollDriverInterface_global->~Anonymous_namespace_BSRagdollDriverInterface();
+        BSTSingletonSDMBase_pinstanceS_BSRagdollDriverInterface_global->~BSRagdollDriverInterface();
         BSTSingletonSDMBase_pinstanceS_BSRagdollDriverInterface_global = nullptr;
     }
 }
@@ -6566,8 +6566,8 @@ struct LazyStatic;
 struct LazyResult;
 
 // src: reasoned name. Any object with a virtual destructor in vtable slot 0.
-struct VirtualDestructible {
-    virtual ~VirtualDestructible();
+struct BSLookAtModifierInterface {
+    virtual ~BSLookAtModifierInterface();
 };
 
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_BSLookAtModifierInterface;  // the cached result
@@ -6580,7 +6580,7 @@ void BSLookAtModifierInterface_KillSDM()
     LazyResult* result = BSTSingletonSDMBase_pinstanceS_BSLookAtModifierInterface;
     BSILookAtModifierSingleton_pInstanceS = 0;
     if (result) {
-        reinterpret_cast<VirtualDestructible*>(result)->~VirtualDestructible();
+        reinterpret_cast<BSLookAtModifierInterface*>(result)->~BSLookAtModifierInterface();
         BSTSingletonSDMBase_pinstanceS_BSLookAtModifierInterface = 0;
     }
 }
@@ -7307,7 +7307,7 @@ struct HandleEntry
 	}
 
 	BSHandleRefObject* object;  // 00
-	uint64_t unk08;             // 08
+	uint64_t uiTimestamp;             // 08
 };
 
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];

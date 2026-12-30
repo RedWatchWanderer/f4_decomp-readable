@@ -19,14 +19,14 @@ void finishLoadedObjectBSAssignVariablesModifier(void* apThis)
 namespace ns_cleanupLoadedObjectBSAssignVariablesModifier {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct BSAssignVariablesModifier;
 
-struct Object
+struct BSAssignVariablesModifier
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjectBSAssignVariablesModifier(Object* p)
+void cleanupLoadedObjectBSAssignVariablesModifier(BSAssignVariablesModifier* p)
 {
     p->vf0(0);
 }

@@ -528,7 +528,7 @@ bool PathBuilderPathingRequest_BuildPath(void* self, NavTarget** source, void* g
 // @f4 0x14079a250
 namespace ns_PathBuilderRotatePath_BuildPath {
 struct Object;
-struct Object3;
+struct BSPathingRequest;
 
 struct Object
 {
@@ -536,7 +536,7 @@ struct Object
 };
 
 
-struct Object3
+struct BSPathingRequest
 {
     virtual void vf0(int);
 };
@@ -546,8 +546,8 @@ unsigned char BuildZeroLengthPath(void*, void*, void*);
 
 int PathBuilderRotatePath_BuildPath(void* apArg1, Object* apArg2, void* aspRetSolution)
 {
-    Object3* tmp;
-    tmp = (Object3*)apArg2->m0;
+    BSPathingRequest* tmp;
+    tmp = (BSPathingRequest*)apArg2->m0;
     PathingRequestRotate* value2 = apArg2->m0;
     if (apArg2->m0 != 0)
     {

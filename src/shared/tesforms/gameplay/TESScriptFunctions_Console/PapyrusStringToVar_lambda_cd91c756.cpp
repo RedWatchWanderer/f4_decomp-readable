@@ -75,16 +75,16 @@ public:
 };
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
-class IFunctionStub
+class IFunction
 {
 public:
-    virtual ~IFunctionStub();
+    virtual ~IFunction();
     virtual const BSFixedString& GetName() const;
 };
 
 struct ErrorLambda
 {
-    IFunctionStub* const* ppFunction;
+    IFunction* const* ppFunction;
     const unsigned int* puiParam;
 
     void operator()(const char* apReason) const

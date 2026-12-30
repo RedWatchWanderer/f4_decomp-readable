@@ -103,9 +103,9 @@ protected:
 // Handle-table entry stand-in, size 0x10 (gaps named by offset)
 struct HandleEntry
 {
-    unsigned int unknown000;
+    unsigned int hSndHandle_iSoundID;
     unsigned int unknown004;
-    void* unknown008;
+    void* uiTimestamp;
 };
 
 // BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries, the handle entry table (a stand-in: its stride and the object pointer at +8 are measured, the rest is unproven)
@@ -123,10 +123,10 @@ public:
             unsigned int uiIndex = aHandle.iBits & 0x1fffff;
             unsigned int uiAgeBits = aHandle.iBits & 0x3e00000;
             HandleEntry* pEntry = &BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
-            BSHandleRefObject* pHandleObject = static_cast<BSHandleRefObject*>(pEntry->unknown008);
+            BSHandleRefObject* pHandleObject = static_cast<BSHandleRefObject*>(pEntry->uiTimestamp);
             T* pObject = pHandleObject ? static_cast<T*>(pHandleObject) : (T*)0;
             spSmartPointerOut = pObject;
-            if (((pEntry->unknown000 >> 26) & 1) == 0 || (pEntry->unknown000 & 0x3e00000) != uiAgeBits || (spSmartPointerOut->NiRefObject::GetRefCount() >> 11) != uiIndex)
+            if (((pEntry->hSndHandle_iSoundID >> 26) & 1) == 0 || (pEntry->hSndHandle_iSoundID & 0x3e00000) != uiAgeBits || (spSmartPointerOut->NiRefObject::GetRefCount() >> 11) != uiIndex)
             {
                 aHandle.iBits = 0;
                 spSmartPointerOut = (T*)0;
@@ -676,15 +676,15 @@ public:
 };
 
 
-class CombatRefBase {
+class NiRefObject {
 public:
-    virtual ~CombatRefBase();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
     volatile long uiRefCount;
 };
 
-class CombatObject : public CombatRefBase {};
-class CombatSharedObject : public CombatRefBase {};
+class CombatObject : public NiRefObject {};
+class CombatSharedObject : public NiRefObject {};
 
 template <class ObjT, class MgrT, class SaveT, class LoadT>
 class CombatObjectT {

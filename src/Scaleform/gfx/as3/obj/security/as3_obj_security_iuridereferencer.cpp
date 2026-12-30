@@ -285,25 +285,25 @@ struct IURIDereferencer {
     int64_t ITraits;
 };
 
-struct Allocator {
+struct MemoryHeap {
     virtual void slot_00();
-    virtual void slot_01();
-    virtual void slot_02();
-    virtual void slot_03();
-    virtual void slot_04();
-    virtual void slot_05();
-    virtual void slot_06();
-    virtual void slot_07();
-    virtual void slot_08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void slot_09();
     virtual void slot_0a();
-    virtual void slot_0b();
+    virtual void Realloc();
     virtual void Free(void* memory);
 };
 
 void Scaleform_GFx_AS3_Traits_dtor(IURIDereferencer* object);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Counted* counted);
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // Drops a tagged reference held by the object, runs the base teardown and optionally frees the object.
 IURIDereferencer* Scaleform_GFx_AS3_ClassTraits_fl_security_IURIDereferencer_scalar_deleting_dtor(IURIDereferencer* object, uint32_t flags)
@@ -335,25 +335,25 @@ struct XMLSignatureValidator {
     int64_t ITraits;
 };
 
-struct Allocator {
+struct MemoryHeap {
     virtual void slot_00();
-    virtual void slot_01();
-    virtual void slot_02();
-    virtual void slot_03();
-    virtual void slot_04();
-    virtual void slot_05();
-    virtual void slot_06();
-    virtual void slot_07();
-    virtual void slot_08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void slot_09();
     virtual void slot_0a();
-    virtual void slot_0b();
+    virtual void Realloc();
     virtual void Free(void* memory);
 };
 
 void Scaleform_GFx_AS3_Traits_dtor(XMLSignatureValidator* object);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Counted* counted);
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // Drops a tagged reference held by the object, runs the base teardown and optionally frees the object.
 XMLSignatureValidator* Scaleform_GFx_AS3_ClassTraits_fl_security_XMLSignatureValidator_scalar_deleting_dtor(XMLSignatureValidator* object, uint32_t flags)

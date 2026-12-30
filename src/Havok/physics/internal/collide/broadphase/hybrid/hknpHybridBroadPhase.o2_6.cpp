@@ -97,7 +97,7 @@ void hknpHybridBroadPhase::update(hknpBody* bodies, hknpBroadPhase::UpdateMode m
 namespace ns_hknpHybridBroadPhase_buildTaskGraph {
 struct Object;
 struct Object2;
-struct Object3;
+struct hkMemoryAllocator;
 
 struct Object
 {
@@ -108,13 +108,13 @@ struct Object
 struct Object2
 {
     uint8_t pad0[0x58];
-    Object3* m58; // +0x58
+    hkMemoryAllocator* m58; // +0x58
 };
 
-struct Object3
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void* vf1(int);
+    virtual void* blockAlloc(int);
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
@@ -127,7 +127,7 @@ void* hknpHybridBroadPhase_buildTaskGraph(Object* apArg1, void* apArg2, void* wo
     if (apArg1->m98 == 0)
     {
         Object2* result = (Object2*)(TlsGetValue(hkMemoryRouter_s_memoryRouter, apArg2, world, simulationContext));
-        void* result2 = result->m58->vf1(0x100);
+        void* result2 = result->m58->blockAlloc(0x100);
         void* value4 = result2;
         if (result2 != 0)
         {

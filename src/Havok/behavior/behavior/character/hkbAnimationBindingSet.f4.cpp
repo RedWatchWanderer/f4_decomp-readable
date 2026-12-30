@@ -15,7 +15,7 @@ class hkBaseObject {
 public:
     virtual ~hkBaseObject() {}
     virtual void v1() {}
-    virtual void v2() {}
+    virtual void getClassType() {}
     virtual void destroy() {}
 };
 

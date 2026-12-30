@@ -40,9 +40,9 @@ BSSkyShaderProperty* CreateClone(BSSkyShaderProperty* object, NiCloningProcess& 
 
 // @f4 0x14287bf40
 namespace ns_BSSkyShaderProperty_CopyMembers {
-struct VObject {
+struct NiRefObject {
     virtual void Unk_00();
-    virtual void Unk_01();
+    virtual void DeleteThis();
 };
 
 void BSShaderProperty_CopyMembers();
@@ -67,7 +67,7 @@ int BSSkyShaderProperty_CopyMembers(__int64 obj, __int64 pDest)
             if (ptr2 != 0) {
                 value = _InterlockedDecrement((long*)(ptr2 + 8));
                 if (value == 0) {
-                    ((VObject*)ptr2)->Unk_01();
+                    ((NiRefObject*)ptr2)->DeleteThis();
                 }
             }
         }
@@ -341,7 +341,7 @@ BSSkyShaderProperty::BSSkyShaderProperty()  // src: PC_PDB_2019 0x14287c260
 namespace ns_BSSkyShaderProperty_dtor {
 struct BSSkyShaderProperty;
 struct Object2;
-struct Object3;
+struct NiRefObject;
 struct Object4;
 struct Object5;
 
@@ -361,14 +361,14 @@ struct BSSkyShaderProperty
 
 struct Object2
 {
-    Object3* m0;
+    NiRefObject* m0;
 };
 
-struct Object3
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1();
-    int m8;
+    virtual void DeleteThis();
+    int m_uiRefCount;
 };
 
 struct Object4
@@ -379,8 +379,8 @@ struct Object4
 struct Object5
 {
     virtual void vf0();
-    virtual void vf1();
-    int m8;
+    virtual void DeleteThis();
+    int m_uiRefCount;
 };
 
 extern unsigned char BSSkyShaderProperty_vftable[];
@@ -400,12 +400,12 @@ void BSSkyShaderProperty_dtor(BSSkyShaderProperty* apArg1)
     {
         if (cur->m0 != 0)
         {
-            Object3* value = cur->m0;
+            NiRefObject* value = cur->m0;
             cur->m0 = 0;
-            long refCount = _InterlockedDecrement((long*)&value->m8);
+            long refCount = _InterlockedDecrement((long*)&value->m_uiRefCount);
             if (refCount == 0)
             {
-                value->vf1();
+                value->DeleteThis();
             }
         }
         cur = (Object2*)((uint8_t*)cur + 0x8);
@@ -420,10 +420,10 @@ void BSSkyShaderProperty_dtor(BSSkyShaderProperty* apArg1)
         if (value2->m0 != 0)
         {
             Object5* ptr = value2->m0;
-            long refCount2 = _InterlockedDecrement((long*)&ptr->m8);
+            long refCount2 = _InterlockedDecrement((long*)&ptr->m_uiRefCount);
             if (refCount2 == 0)
             {
-                ptr->vf1();
+                ptr->DeleteThis();
             }
         }
         cur2 = value2;

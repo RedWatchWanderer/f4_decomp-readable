@@ -152,7 +152,7 @@ hkOstream::hkOstream(const char* filename)
 namespace ns_hkOstream_ctor_hkArray {
 struct hkOstream;
 struct Object2;
-struct Object3;
+struct hkMemoryAllocator;
 
 class hkStreamWriter;
 struct hkOstream
@@ -166,13 +166,13 @@ struct hkOstream
 struct Object2
 {
     uint8_t pad0[0x58];
-    Object3* m58;
+    hkMemoryAllocator* m58;
 };
 
-struct Object3
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void* vf1(int);
+    virtual void* blockAlloc(int);
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
@@ -205,7 +205,7 @@ hkOstream* hkOstream_ctor_hkArray(hkOstream* apArg1, void* buf)
     (&apArg1->m0)[0] = hkOstream_vftable;
     apArg1->m_writer = 0;
     Object2* result = (Object2*)(TlsGetValue(hkMemoryRouter_s_memoryRouter, buf));
-    void* result2 = result->m58->vf1(0 + 0x28);
+    void* result2 = result->m58->blockAlloc(0 + 0x28);
     void* value4 = 0;
     if (result2 != 0)
     {
@@ -271,23 +271,23 @@ void* hkOstream_dtor(hkOstream* apArg1)
 // @f4 0x14174cf30
 namespace ns_hkOstream_isOk {
 struct Object;
-struct Object2;
+struct hkStreamWriter;
 struct Object3;
 struct Object4;
 
 struct Object
 {
     uint8_t pad0[0x10];
-    Object2* m10; // +0x10
+    hkStreamWriter* m10; // +0x10
 };
 
-struct Object2
+struct hkStreamWriter
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual Object3* vf4(void*);
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual Object3* isOk(void*);
 };
 
 struct Object3
@@ -306,7 +306,7 @@ void* hkOstream_isOk(Object* apArg1, Object4* apArg2)
     __int64 tmp;
     if (apArg1->m10 != 0)
     {
-        if (apArg1->m10->vf4(&tmp)->m0 != 0)
+        if (apArg1->m10->isOk(&tmp)->m0 != 0)
         {
             apArg2->m0 = 1;
             return apArg2;
@@ -1091,7 +1091,7 @@ hkRefPtr::~hkRefPtr() {
 namespace ns_hkArrayStreamWriter_dtor {
 struct hkArrayStreamWriter;
 struct Object2;
-struct Object3;
+struct hkMemoryAllocator;
 
 struct hkArrayStreamWriter
 {
@@ -1105,14 +1105,14 @@ struct hkArrayStreamWriter
 struct Object2
 {
     uint8_t pad0[0x58];
-    Object3* m58; // +0x58
+    hkMemoryAllocator* m58; // +0x58
 };
 
-struct Object3
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2(void*, int);
+    virtual void blockAlloc();
+    virtual void blockFree(void*, int);
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
@@ -1128,7 +1128,7 @@ void* hkArrayStreamWriter_dtor(hkArrayStreamWriter* apArg1)
         if (apArg1->m_arr != 0)
         {
             void* value = apArg1->m_arr;
-            TlsGetValue(hkMemoryRouter_s_memoryRouter)->m58->vf2(value, 0x10);
+            TlsGetValue(hkMemoryRouter_s_memoryRouter)->m58->blockFree(value, 0x10);
             apArg1->m0 = hkBaseObject_vftable;
             return hkBaseObject_vftable;
         }
@@ -1144,7 +1144,7 @@ void* hkArrayStreamWriter_dtor(hkArrayStreamWriter* apArg1)
 namespace ns_hkMemoryTrackStreamWriter_dtor {
 struct hkMemoryTrackStreamWriter;
 struct Object2;
-struct Object3;
+struct hkMemoryAllocator;
 
 struct hkMemoryTrackStreamWriter
 {
@@ -1157,14 +1157,14 @@ struct hkMemoryTrackStreamWriter
 struct Object2
 {
     uint8_t pad0[0x58];
-    Object3* m58; // +0x58
+    hkMemoryAllocator* m58; // +0x58
 };
 
-struct Object3
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2(void*, int);
+    virtual void blockAlloc();
+    virtual void blockFree(void*, int);
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
@@ -1182,7 +1182,7 @@ void* hkMemoryTrackStreamWriter_dtor(hkMemoryTrackStreamWriter* apArg1)
         {
             void* value = apArg1->m10;
             hkMemoryTrack_dtor(apArg1->m10);
-            TlsGetValue(hkMemoryRouter_s_memoryRouter)->m58->vf2(value, 0x20);
+            TlsGetValue(hkMemoryRouter_s_memoryRouter)->m58->blockFree(value, 0x20);
             apArg1->m0 = hkBaseObject_vftable;
             return hkBaseObject_vftable;
         }
@@ -1204,7 +1204,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -1214,7 +1214,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hkArrayStreamWriter_operator_new(unsigned long long nbytes)
@@ -1234,7 +1234,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -1244,7 +1244,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hkMemoryTrackStreamWriter_operator_new(unsigned long long nbytes)
@@ -1401,10 +1401,10 @@ struct ThreadData {
     void* allocator;
 };
 
-struct Object {
+struct hkMemoryAllocator {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10(void* ptr, uint32_t flags);
+    virtual void blockAlloc();
+    virtual void blockFree(void* ptr, uint32_t flags);
 };
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -1413,8 +1413,8 @@ void* hkArrayBase_char_scalar_deleting_dtor(void* ptr, uint8_t flags)
 {
     if ((flags & 1) != 0 && ptr != 0) {
         ThreadData* threadData = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        Object* allocator = (Object*)threadData->allocator;
-        allocator->unk10(ptr, 0x10);
+        hkMemoryAllocator* allocator = (hkMemoryAllocator*)threadData->allocator;
+        allocator->blockFree(ptr, 0x10);
     }
     return ptr;
 }
@@ -1426,15 +1426,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkArrayStreamWriter_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -1455,11 +1455,11 @@ extern uint32_t hkMemoryRouter_s_memoryRouter;
 
 void hkMemoryTrack_dtor(void* object);
 
-struct TlsContext
+struct hkMemoryAllocator
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10(void* object, uint32_t size);
+    virtual void blockAlloc();
+    virtual void blockFree(void* object, uint32_t size);
 };
 
 struct TlsBlock
@@ -1475,7 +1475,7 @@ struct TlsBlock
     void* unk40;
     void* unk48;
     void* unk50;
-    TlsContext* context;
+    hkMemoryAllocator* context;
 };
 
 void* hkMemoryTrack_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -1485,7 +1485,7 @@ void* hkMemoryTrack_scalar_deleting_dtor(void* object, uint32_t flags)
     if ((flags & 1) != 0 && object != 0)
     {
         TlsBlock* tls = (TlsBlock*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        tls->context->unk10(object, 0x20);
+        tls->context->blockFree(object, 0x20);
     }
 
     return object;
@@ -1529,15 +1529,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkOstream_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {

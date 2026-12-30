@@ -446,35 +446,35 @@ void BSActorPathingMessageQueue_scalar_deleting_dtor(BSActorPathingMessageQueue*
 void* BSPathManager_QInstance();
 bool BSPathManager_BuildPath(void* manager, UnknownHandle* handle, BSActorPathingMessageQueue** shared, bool flag);
 
-class UnknownOwner
+class IMovementState
 {
 public:
     virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
+    virtual void DoGetNumericID();
+    virtual void DoGetPathingLocation();
     virtual void MovementPathManagerArbiter_ForceRepath();
-    virtual void Unk20();
-    virtual void Unk28();
-    virtual void Unk30();
-    virtual void Unk38();
-    virtual void Unk40();
-    virtual void Unk48();
-    virtual void Unk50();
-    virtual void Unk58();
-    virtual void Unk60();
-    virtual void Unk68();
-    virtual void Unk70();
-    virtual void Unk78();
-    virtual void Unk80();
-    virtual void Unk88();
-    virtual void Unk90();
-    virtual void Unk98();
-    virtual void UnkA0();
-    virtual void UnkA8();
-    virtual void UnkB0();
-    virtual void UnkB8();
-    virtual void UnkC0();
-    virtual bool UnkC8(UnknownHandle* handle);
+    virtual void DoGetEulerAngles();
+    virtual void DoGetMovementSpeed();
+    virtual void DoGetAnimationSpeed();
+    virtual void DoGetCurrentSpeed();
+    virtual void DoGetRotationSpeed();
+    virtual void DoGetMovementRotation();
+    virtual void DoGetCurrentMaxSpeeds();
+    virtual void DoGetMovementRadius();
+    virtual void DoGetMovementWidth();
+    virtual void DoGetMovementLength();
+    virtual void DoGetMovementHeight();
+    virtual void DoGetMovementPitch();
+    virtual void DoGetLookingHeight();
+    virtual void DoGetPathingRadius();
+    virtual void DoMakeDefaultMovementParameters();
+    virtual void DoGetDefaultMovementParameters();
+    virtual void DoGetFlightAngleGain();
+    virtual void DoGetCharacterState();
+    virtual void DoGetUseVelocityObstacles();
+    virtual void DoGetCollisionFilter();
+    virtual void DoCanRotate();
+    virtual bool DoUpdatePathingRequest(UnknownHandle* handle);
 };
 
 class IMovementPathManagerDataTracker
@@ -491,15 +491,15 @@ public:
     virtual void Unk00();
 
     uint64_t unk08;
-    UnknownOwner* owner;
+    IMovementState* owner;
 };
 
 class UnknownBaseB
 {
 public:
     virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10(UnknownHandle* handle);
+    virtual void GetPipelineStage();
+    virtual void GetArbiterType(UnknownHandle* handle);
     virtual void MovementPathManagerArbiter_ForceRepath();
 };
 
@@ -548,8 +548,8 @@ void MovementPathManagerArbiter::MovementPathManagerArbiter_ForceRepath()
             }
         }
         case 2: {
-            bool accepted = owner->UnkC8(&handle);
-            Unk10(&handle);
+            bool accepted = owner->DoUpdatePathingRequest(&handle);
+            GetArbiterType(&handle);
             BSPathingSolution* held = spPath;
             if (held) {
                 spPath = nullptr;
@@ -800,9 +800,9 @@ public:
 class MovementInterfaceID;
 extern MovementInterfaceID IMovementQueryPathFollowing_TypeString;
 
-class IMovementPathingState {
+class IMovementQueryPathFollowing {
 public:
-    virtual ~IMovementPathingState();
+    virtual ~IMovementQueryPathFollowing();
     virtual bool IsPathComplete() const;
     virtual bool IsPathFailed() const;
 };
@@ -812,7 +812,7 @@ public:
     virtual ~IMovementControllerRegisterInterface();
     virtual void RegisterInterface();
     virtual void Unk02();
-    virtual IMovementPathingState* QueryInterface(const MovementInterfaceID& arID);
+    virtual IMovementQueryPathFollowing* QueryInterface(const MovementInterfaceID& arID);
 };
 
 struct MovementPathManagerUpdateData {
@@ -862,7 +862,7 @@ void MovementPathManagerArbiter::Update(const MovementPathManagerUpdateData& arU
         UpdateBuildingPath(arUpdateData);
     if (eState == STATE_PROCESSING) {
         if (pRegisterInterface) {
-            IMovementPathingState* pathingState = pRegisterInterface->QueryInterface(IMovementQueryPathFollowing_TypeString);
+            IMovementQueryPathFollowing* pathingState = pRegisterInterface->QueryInterface(IMovementQueryPathFollowing_TypeString);
             if (pathingState) {
                 if (pathingState->IsPathComplete())
                     CompletePath();

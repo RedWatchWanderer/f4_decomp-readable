@@ -53,14 +53,14 @@ void finishLoadedObjecthkbEventRangeDataArray(void* p)
 namespace ns_cleanupLoadedObjecthkbEventRangeDataArray {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkbEventRangeDataArray;
 
-struct Object
+struct hkbEventRangeDataArray
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbEventRangeDataArray(Object* p)
+void cleanupLoadedObjecthkbEventRangeDataArray(hkbEventRangeDataArray* p)
 {
     p->vf0(0);
 }
@@ -87,15 +87,15 @@ void finishLoadedObjecthkbEventsFromRangeModifier(void* object)
 
 // @f4 0x141de2ab0
 namespace ns_cleanupLoadedObjecthkbEventsFromRangeModifier {
-struct Object;
+struct hkbEventsFromRangeModifier;
 
-struct Object
+struct hkbEventsFromRangeModifier
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthkbEventsFromRangeModifier(Object* p)
+void cleanupLoadedObjecthkbEventsFromRangeModifier(hkbEventsFromRangeModifier* p)
 {
     p->vf0(0);
 }
@@ -180,9 +180,9 @@ class hkContainerHeapAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 
@@ -549,9 +549,9 @@ class hkContainerHeapAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 

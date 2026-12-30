@@ -319,7 +319,7 @@ void BSClothUtils_BSInstantiationUtil_instantiate(void* apArg1)
 
 // @f4 0x141dab720
 namespace ns_BSClothUtils_BSInstantiationUtil_instantiateBSTriShapeBuffer {
-struct vc0 {
+struct hkMemoryAllocator {
     virtual void s0();
     virtual __int64 s1(int);
 };
@@ -436,7 +436,7 @@ __int64 BSClothUtils_BSInstantiationUtil_instantiateBSTriShapeBuffer(__int64 sel
     v1112 = (unsigned int)((int)320);
     v1113 = (__int64)(*(__int64*)((char*)v1103 + 88));
     v1114 = (__int64)(*(__int64*)(v1113));
-    v1119 = (__int64)((vc0*)(v1113))->s1((int)((int)(v1112)));
+    v1119 = (__int64)((hkMemoryAllocator*)(v1113))->s1((int)((int)(v1112)));
     if (v1119 != (__int64)0) {
         v1128 = (__int64)(v1006);
         v1129 = (__int64)(v1097);
@@ -456,13 +456,13 @@ namespace ns_BSClothUtils_BSTransformSet_dtor {
 
 extern void* hkContainerHeapAllocator_s_alloc;
 
-struct BufferAllocator
+struct hkMemoryAllocator
 {
     virtual void unk00();
-    virtual void slot01();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* buffer, int numBytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* buffer, int numBytes);
 };
 
 template <class T>
@@ -473,7 +473,7 @@ struct Object
         m_size = 0;
         if (m_capacityAndFlags >= 0)
         {
-            reinterpret_cast<BufferAllocator*>(&hkContainerHeapAllocator_s_alloc)->unk20(
+            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
                 m_data, (m_capacityAndFlags & 0x3fffffff) * static_cast<int>(sizeof(T)));
         }
         m_data = 0;
@@ -496,11 +496,11 @@ struct BitField
     int m_numBitsAndFlags;
 };
 
-struct ReferencedObject
+struct hkReferencedObject
 {
     virtual void unk00();
     virtual void slot01();
-    virtual void unk10();
+    virtual void getClassType();
     virtual void deleteThisReferencedObject();
 
     void removeReference()
@@ -543,23 +543,23 @@ struct SkeletonPointer
         m_object = 0;
     }
 
-    ReferencedObject* m_object;
+    hkReferencedObject* m_object;
 };
 
 // src: PC_PDB_2019 NiAVObject
 
-class RefObject
+class NiRefObject
 {
 public:
     virtual void unk00();
-    virtual void slot01();
+    virtual void DeleteThis();
 
     void decRef()
     {
         long count0 = _InterlockedDecrement(&m_uiRefCount);
         if (count0 == 0)
         {
-            slot01();
+            DeleteThis();
         }
     }
 
@@ -567,7 +567,7 @@ public:
 };
 
 // src: PC_PDB_2019 NiNode
-class NiNode : public RefObject
+class NiNode : public NiRefObject
 {
 };
 
@@ -1639,16 +1639,16 @@ extern const uint8_t CachedNameExtraDataNameSC;
 
 struct SceneObject {
     virtual void Unk_00();
-    virtual void Unk_08();
-    virtual void Unk_10();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void Unk_18();
     virtual void Unk_20();
-    virtual void Unk_28();
-    virtual void Unk_30();
-    virtual void Unk_38();
-    virtual void Unk_40();
-    virtual void Unk_48();
-    virtual void* Unk_50();           // 50: nonzero for the kind of object searched
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void* IsTriShape();           // 50: nonzero for the kind of object searched
 
     uint8_t pad08[0x8];
     FixedString name;                 // 10
@@ -1668,7 +1668,7 @@ struct FindNamedObjectVisitor {
 // An exact name match gives the object itself; a prefix-only match gives its parent.
 bool FindNamedObjectVisitor::BSClothUtils_lambda_ab125ee5_operator_call(SceneObject* apGeom)
 {
-    if (apGeom->Unk_50() && BSFixedString_QLength(&apGeom->name))
+    if (apGeom->IsTriShape() && BSFixedString_QLength(&apGeom->name))
     {
         FixedString geometryName;
         BSFixedString_ctor_2(&geometryName, &apGeom->name);
@@ -2303,11 +2303,11 @@ namespace ns_BSTObjectArena_Add_NiAVObject_NiPointer {
 struct Object;
 struct Object2;
 struct Object3;
-struct Object4;
+struct NiRefObject;
 
 struct Object
 {
-    Object4* m0; // +0x0
+    NiRefObject* m0; // +0x0
 };
 
 struct Object2
@@ -2321,11 +2321,11 @@ struct Object3
     int m38; // +0x38
 };
 
-struct Object4
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1();
-    int m8; // +0x8
+    virtual void DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -2342,11 +2342,11 @@ int BSTObjectArena_Add_NiAVObject_NiPointer(Object3* aP0, Object* apArg1)
     if (apArg1->m0 != 0)
     {
         int value2 = aP0->m38 - 1;
-        Object4* value3 = apArg1->m0;
-        long count0 = _InterlockedDecrement((long*)&apArg1->m0->m8);
+        NiRefObject* value3 = apArg1->m0;
+        long count0 = _InterlockedDecrement((long*)&apArg1->m0->m_uiRefCount);
         if (count0 == 0)
         {
-            value3->vf1();
+            value3->DeleteThis();
             value5 = value2;
         }
     }
@@ -3897,13 +3897,13 @@ void* hkBitFieldBase_operator_assign(void* apThis)
 
 // @f4 0x141db2640
 namespace ns_hkBitFieldStorage_operator_assign_hkArray {
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void* unk18(int* size);
-    virtual void unk20(void* block, uint32_t size);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void* bufAlloc(int* size);
+    virtual void bufFree(void* block, uint32_t size);
 };
 
 struct Object {
@@ -3915,9 +3915,9 @@ struct Object {
 
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 
-static inline Allocator* GlobalAllocator()
+static inline hkMemoryAllocator* GlobalAllocator()
 {
-    return reinterpret_cast<Allocator*>(hkContainerHeapAllocator_s_alloc);
+    return reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc);
 }
 
 Object* hkBitFieldStorage_operator_assign_hkArray(Object* dest, Object* source)
@@ -3927,9 +3927,9 @@ Object* hkBitFieldStorage_operator_assign_hkArray(Object* dest, Object* source)
 
     if (available < source->size) {
         if (capacity >= 0)
-            GlobalAllocator()->unk20(dest->data, (uint32_t)(available * 4));
+            GlobalAllocator()->bufFree(dest->data, (uint32_t)(available * 4));
         int bytes = source->size * 4;
-        dest->data = (uint32_t*)GlobalAllocator()->unk18(&bytes);
+        dest->data = (uint32_t*)GlobalAllocator()->bufAlloc(&bytes);
         dest->capacity = bytes / 4;
     }
 
@@ -4022,7 +4022,7 @@ bool BSTSetBase_SetForEachConstShimFunctor_lambda_fbc51225_operator_call(Matcher
 namespace ns_BSClothUtils_BSInstantiationUtil_scalar_deleting_dtor {
 struct BSInstantiationUtil;
 struct Result1;
-class Type2_58;
+class hkMemoryAllocator;
 
 struct BSInstantiationUtil
 {
@@ -4036,16 +4036,16 @@ struct BSInstantiationUtil
 struct Result1
 {
 	char pad00[0x58];
-	Type2_58* p58;
+	hkMemoryAllocator* p58;
 };
 
-class Type2_58
+class hkMemoryAllocator
 {
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2(BSInstantiationUtil*, unsigned int);
+	virtual void blockAlloc();
+	virtual void blockFree(BSInstantiationUtil*, unsigned int);
 };
 
 extern unsigned int hkMemoryRouter_s_memoryRouter;
@@ -4067,7 +4067,7 @@ BSInstantiationUtil* BSClothUtils_BSInstantiationUtil_scalar_deleting_dtor(BSIns
 	v1 = (unsigned short)v0;
 	}
 	Result1* r1 = (Result1*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-	r1->p58->V2(apThis, v1);
+	r1->p58->blockFree(apThis, v1);
 	}
 	return apThis;
 }
@@ -4138,21 +4138,21 @@ void* BSClothUtils_BSTriShapeBuffer_scalar_deleting_dtor(hkReferencedObject* sel
 // @f4 0x141db2b50
 namespace ns_hclTransformSetUsage_TransformTracker_scalar_deleting_dtor {
 struct Result1;
-class Type1_58;
+class hkMemoryAllocator;
 
 struct Result1
 {
 	char pad00[0x58];
-	Type1_58* p58;
+	hkMemoryAllocator* p58;
 };
 
-class Type1_58
+class hkMemoryAllocator
 {
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2(unsigned __int64, unsigned int);
+	virtual void blockAlloc();
+	virtual void blockFree(unsigned __int64, unsigned int);
 };
 
 extern unsigned int hkMemoryRouter_s_memoryRouter;
@@ -4167,7 +4167,7 @@ unsigned __int64 hclTransformSetUsage_TransformTracker_scalar_deleting_dtor(unsi
 	if (auiArg0)
 	{
 	Result1* r1 = (Result1*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-	r1->p58->V2(auiArg0, 0x48);
+	r1->p58->blockFree(auiArg0, 0x48);
 	}
 	}
 	return auiArg0;
@@ -4178,7 +4178,7 @@ unsigned __int64 hclTransformSetUsage_TransformTracker_scalar_deleting_dtor(unsi
 namespace ns_hclInstantiationUtil_scalar_deleting_dtor {
 struct hclInstantiationUtil;
 struct Result0;
-class Type2_58;
+class hkMemoryAllocator;
 
 struct hclInstantiationUtil
 {
@@ -4190,16 +4190,16 @@ struct hclInstantiationUtil
 struct Result0
 {
 	char pad00[0x58];
-	Type2_58* p58;
+	hkMemoryAllocator* p58;
 };
 
-class Type2_58
+class hkMemoryAllocator
 {
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2(hclInstantiationUtil*, unsigned int);
+	virtual void blockAlloc();
+	virtual void blockFree(hclInstantiationUtil*, unsigned int);
 };
 
 extern unsigned int hkMemoryRouter_s_memoryRouter;
@@ -4219,7 +4219,7 @@ hclInstantiationUtil* hclInstantiationUtil_scalar_deleting_dtor(hclInstantiation
 	v1 = (unsigned short)v0;
 	}
 	Result0* r0 = (Result0*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-	r0->p58->V2(apThis, v1);
+	r0->p58->blockFree(apThis, v1);
 	}
 	return apThis;
 }

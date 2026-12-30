@@ -1680,13 +1680,13 @@ public:
 };
 
 
-class hkbSymbolMap
+class hkbSymbolIdMap
 {
 public:
-    virtual ~hkbSymbolMap();
+    virtual ~hkbSymbolIdMap();
     virtual void Vfunc08();
-    virtual void Vfunc10();
-    virtual void Vfunc18();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
     virtual int getExternal(int aiInternalID) const;     // 20
 };
 
@@ -1694,7 +1694,7 @@ class hkbProjectData
 {
 public:
     char cPad000[0xf0];
-    hkbSymbolMap* m_eventIdMap;                 // f0
+    hkbSymbolIdMap* m_eventIdMap;                 // f0
 };
 
 namespace BShkbHkxDB
@@ -1718,7 +1718,7 @@ public:
 
 namespace
 {
-    class SubGraphEventSymbolMap : public hkbSymbolMap
+    class SubGraphEventSymbolMap : public hkbSymbolIdMap
     {
     public:
         virtual int getExternal(int aiInternalID) const;
@@ -1776,17 +1776,17 @@ namespace BSCRC32 {
     void GenerateCRC(unsigned int& crc, uint64_t value, unsigned int seed);
 }
 
-struct IProvider {
+struct hkbSymbolIdMap {
     virtual void slot0() = 0;
     virtual void slot1() = 0;
-    virtual void slot2() = 0;
-    virtual void slot3() = 0;
+    virtual void getClassType() = 0;
+    virtual void deleteThisReferencedObject() = 0;
     virtual int getIndex() = 0;
 };
 
 struct ProviderHolder {
     char pad0[0x100];
-    IProvider* provider;
+    hkbSymbolIdMap* provider;
 };
 
 struct NameArray {
@@ -1837,8 +1837,8 @@ namespace {
 struct SubGraphVariableSymbolMap {
     virtual void slot0() = 0;
     virtual void slot1() = 0;
-    virtual void slot2() = 0;
-    virtual void slot3() = 0;
+    virtual void getClassType() = 0;
+    virtual void deleteThisReferencedObject() = 0;
     virtual int getExternal(int aiInternalID) const;
 
     char pad8[0x28];
@@ -2008,26 +2008,26 @@ struct VariableHashTable
     }
 };
 
-class SymbolMapBase
+class hkbSymbolIdMap
 {
 public:
-    virtual ~SymbolMapBase();
+    virtual ~hkbSymbolIdMap();
     virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void getExternal();
     virtual int getInternal(int aiExternalID) const;
 };
 
 struct BehaviorGraphProvider
 {
     uint8_t m_kData[0x100];
-    SymbolMapBase* m_pInnerMap;
+    hkbSymbolIdMap* m_pInnerMap;
 };
 
 namespace
 {
-    class SubGraphVariableSymbolMap : public SymbolMapBase
+    class SubGraphVariableSymbolMap : public hkbSymbolIdMap
     {
     public:
         virtual int getInternal(int aiExternalID) const;
@@ -2053,7 +2053,7 @@ namespace
             int iSlot = pEntry->m_iValue;
             if (iSlot >= 0)
             {
-                SymbolMapBase* pInnerMap = m_pProvider->m_pInnerMap;
+                hkbSymbolIdMap* pInnerMap = m_pProvider->m_pInnerMap;
                 if (pInnerMap)
                     return pInnerMap->getInternal(iSlot);
             }

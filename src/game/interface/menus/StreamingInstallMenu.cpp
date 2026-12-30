@@ -351,13 +351,13 @@ struct StreamingInstallMenu {
     uint8_t ReadyToStartGame;
 };
 
-struct StreamUtility {
+struct BSGameStreamUtility {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual bool unk28();
+    virtual void IsChunkInstalled();
+    virtual void doInitialize();
+    virtual void doDestroy();
+    virtual void doGetInstallProgress();
+    virtual bool doGetAllGameDataAvailable();
 };
 
 struct Movie {
@@ -414,7 +414,7 @@ void LocalAdvanceMovie(StreamingInstallMenu* menu, float elapsed, uint32_t count
     ((GameMenuBase*)menu)->AdvanceMovie(elapsed, counter);
 }
 void StreamingInstallMenu_UpdateVideoPlaylist(StreamingInstallMenu* menu, float elapsed);
-StreamUtility* BSGameStreamUtility_QInstance();
+BSGameStreamUtility* BSGameStreamUtility_QInstance();
 void Main_StartLoadGameData();
 void MoviePlayer_Stop(MoviePlayer* player);
 bool Scaleform_GFx_Value_ObjectInterface_Invoke(ObjectInterface* objectInterface, void* context, Value* result, const char* name, const Value* args, uint64_t count, bool flag);
@@ -434,8 +434,8 @@ void MainMenu_OpenMainMenuAfterInstallScreen();
 void StreamingInstallMenu_AdvanceMovie(StreamingInstallMenu* menu, float afTimeDelta, uint32_t auiTime)
 {
     LocalAdvanceMovie(menu, afTimeDelta, auiTime);
-    StreamUtility* utility = BSGameStreamUtility_QInstance();
-    if (!utility->unk28() || StreamingInstallMenu_MovieIsPreLoading != 0)
+    BSGameStreamUtility* utility = BSGameStreamUtility_QInstance();
+    if (!utility->doGetAllGameDataAvailable() || StreamingInstallMenu_MovieIsPreLoading != 0)
         return StreamingInstallMenu_UpdateVideoPlaylist(menu, afTimeDelta);
 
     if (menu->PostIntallationInitialized == 0)

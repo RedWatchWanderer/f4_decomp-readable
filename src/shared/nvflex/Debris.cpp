@@ -1041,7 +1041,7 @@ uint64_t std_basic_ostream_Sentry_base_ctor(uint8_t* self, uint8_t* _Ostr)
 namespace ns_std_basic_ostream_sentry_ctor {
 struct StreamBuf {
     virtual void unk00();
-    virtual void unk08();
+    virtual void _Lock();
 };
 
 struct VTable {
@@ -1073,7 +1073,7 @@ Result* std_basic_ostream_sentry_ctor(Result* out, Stream* _Ostr)
     out->stream = _Ostr;
 
     if (imp_rdbuf_basic_ios_DU_char_traits_D_std_std_QEBAPEAV_basic_streambuf_DU_char_traits_D_std_2_XZ(getIos(_Ostr)))
-        imp_rdbuf_basic_ios_DU_char_traits_D_std_std_QEBAPEAV_basic_streambuf_DU_char_traits_D_std_2_XZ(getIos(out->stream))->unk08();
+        imp_rdbuf_basic_ios_DU_char_traits_D_std_std_QEBAPEAV_basic_streambuf_DU_char_traits_D_std_2_XZ(getIos(out->stream))->_Lock();
 
     if (imp_good_ios_base_std_QEBA_NXZ(getIos(_Ostr))) {
         if (imp_tie_basic_ios_DU_char_traits_D_std_std_QEBAPEAV_basic_ostream_DU_char_traits_D_std_2_XZ(getIos(_Ostr)))
@@ -1458,25 +1458,25 @@ void std_basic_ostream_sentry_dtor(void* self)
 
 // @f4 0x140261300
 namespace ns_NVFlex_CollectMeshes_operator_call {
-class Source_140261300
+class NiObject
 {
 public:
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9();
+    virtual void v0(); virtual void DeleteThis(); virtual void GetRTTI(); virtual void v3();
+    virtual void v4(); virtual void IsSwitchNode(); virtual void IsFadeNode(); virtual void IsMultiBoundNode();
+    virtual void IsGeometry(); virtual void IsTriStrips();
     virtual void* Clone();      // 0x50
 };
 
 class PointerArray_140261300 : public BSTArrayHeapAllocator
 {
 public:
-    uint32_t NVFlex_CollectMeshes_operator_call(Source_140261300* source);
+    uint32_t NVFlex_CollectMeshes_operator_call(NiObject* source);
 
     BSTArrayBase base;      // 0x10
     void** items() { return (void**)data; }
 };
 
-uint32_t PointerArray_140261300::NVFlex_CollectMeshes_operator_call(Source_140261300* apAVObject)
+uint32_t PointerArray_140261300::NVFlex_CollectMeshes_operator_call(NiObject* apAVObject)
 {
     void* clone = apAVObject->Clone();
     if (clone)
@@ -2959,7 +2959,7 @@ void std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris
 
 struct _Generic_error_category {
     virtual void v0();
-    virtual void v1();
+    virtual void name();
     StrRep* message(StrRep* out, int err);
 };
 
@@ -3225,8 +3225,8 @@ namespace ns_std_basic_filebuf_char_std_char_traits_char_sync {
 struct FileBuffer
 {
     virtual void unk00();
-    virtual void unk01();
-    virtual void unk02();
+    virtual void _Lock();
+    virtual void _Unlock();
     virtual int  overflow(int character); // slot 3
 
     int std_basic_filebuf_char_std_char_traits_char_sync();
@@ -3249,13 +3249,13 @@ extern char* (*imp_egptr_basic_streambuf_DU_char_traits_D_std_std_IEBAPEADXZ)(vo
 
 struct StreamBuffer {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(int value);
-    virtual void unk28();
-    virtual void unk30();
-    virtual int unk38();
+    virtual void _Lock();
+    virtual void _Unlock();
+    virtual void overflow();
+    virtual void pbackfail(int value);
+    virtual void showmanyc();
+    virtual void underflow();
+    virtual int uflow();
 };
 
 int std_basic_filebuf_char_std_char_traits_char_underflow(StreamBuffer* streamBuf)
@@ -3265,10 +3265,10 @@ int std_basic_filebuf_char_std_char_traits_char_underflow(StreamBuffer* streamBu
         if (imp_gptr_basic_streambuf_DU_char_traits_D_std_std_IEBAPEADXZ(streamBuf) < end)
             return (unsigned char)*imp_gptr_basic_streambuf_DU_char_traits_D_std_std_IEBAPEADXZ(streamBuf);
     }
-    int result = streamBuf->unk38();
+    int result = streamBuf->uflow();
     if (result == -1)
         return result;
-    streamBuf->unk20(result);
+    streamBuf->pbackfail(result);
     return result;
 }
 }   // namespace ns_std_basic_filebuf_char_std_char_traits_char_underflow

@@ -30,15 +30,15 @@ void finishLoadedObjecthkxVertexBuffer(void* object)
 
 // @f4 0x141a97970
 namespace ns_cleanupLoadedObjecthkxVertexBuffer {
-struct Object;
+struct hkxVertexBuffer;
 
-struct Object
+struct hkxVertexBuffer
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthkxVertexBuffer(Object* p)
+void cleanupLoadedObjecthkxVertexBuffer(hkxVertexBuffer* p)
 {
     p->vf0(0);
 }
@@ -58,7 +58,7 @@ void* getVtablehkxVertexBuffer(void* apArg1, void* apArg2, void* apArg3, void* a
 // @f4 0x141a979d0
 namespace ns_hkxVertexBuffer_VertexData_dtor {
 struct VertexData;
-struct Object2;
+struct hkMemoryAllocator;
 
 struct VertexData
 {
@@ -79,13 +79,13 @@ struct VertexData
     int m_uint8Data_m_capacityAndFlags; // +0x4c
 };
 
-struct Object2
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4(void*, int);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void*, int);
 };
 
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
@@ -96,7 +96,7 @@ void hkxVertexBuffer_VertexData_dtor(VertexData* apArg1)
     apArg1->m_uint8Data_m_size = 0;
     if (value >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_uint8Data_m_data, value & 0x3fffffff);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_uint8Data_m_data, value & 0x3fffffff);
     }
     apArg1->m_uint8Data_m_data = 0;
     apArg1->m_uint8Data_m_capacityAndFlags = 0x80000000;
@@ -104,7 +104,7 @@ void hkxVertexBuffer_VertexData_dtor(VertexData* apArg1)
     apArg1->m_uint16Data_m_size = 0;
     if (value2 >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_uint16Data_m_data, (value2 & 0x3fffffff) + (value2 & 0x3fffffff));
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_uint16Data_m_data, (value2 & 0x3fffffff) + (value2 & 0x3fffffff));
     }
     apArg1->m_uint16Data_m_data = 0;
     (&apArg1->m_uint16Data_m_capacityAndFlags)[0] = 0x80000000;
@@ -112,7 +112,7 @@ void hkxVertexBuffer_VertexData_dtor(VertexData* apArg1)
     apArg1->m_uint32Data_m_size = 0;
     if (value3 >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_uint32Data_m_data, (value3 & 0x3fffffff) * 4);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_uint32Data_m_data, (value3 & 0x3fffffff) * 4);
     }
     apArg1->m_uint32Data_m_data = 0;
     apArg1->m_uint32Data_m_capacityAndFlags = 0x80000000;
@@ -120,7 +120,7 @@ void hkxVertexBuffer_VertexData_dtor(VertexData* apArg1)
     apArg1->m_floatData_m_size = 0;
     if (value4 >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_floatData_m_data, (value4 & 0x3fffffff) * 4);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_floatData_m_data, (value4 & 0x3fffffff) * 4);
     }
     apArg1->m_floatData_m_data = 0;
     (&apArg1->m_floatData_m_capacityAndFlags)[0] = 0x80000000;
@@ -128,7 +128,7 @@ void hkxVertexBuffer_VertexData_dtor(VertexData* apArg1)
     apArg1->m_vectorData_m_size = 0;
     if (value5 >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_vectorData_m_data, (value5 & 0x3fffffff) * 4);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_vectorData_m_data, (value5 & 0x3fffffff) * 4);
     }
     apArg1->m_vectorData_m_capacityAndFlags = 0x80000000;
     (&apArg1->m_vectorData_m_data)[0] = 0;
@@ -139,17 +139,17 @@ void hkxVertexBuffer_VertexData_dtor(VertexData* apArg1)
 namespace ns_hkxVertexBuffer_VertexData_operator_delete {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
-struct ThreadWorker
+struct hkMemoryAllocator
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10(void* object, uint32_t size);
+    virtual void blockAlloc();
+    virtual void blockFree(void* object, uint32_t size);
 };
 
 struct ThreadContext
 {
     uint8_t unk00[0x58];
-    ThreadWorker* worker;
+    hkMemoryAllocator* worker;
 };
 
 void hkxVertexBuffer_VertexData_operator_delete(void* p)
@@ -158,8 +158,8 @@ void hkxVertexBuffer_VertexData_operator_delete(void* p)
         return;
 
     ThreadContext* context = (ThreadContext*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    ThreadWorker* worker = context->worker;
-    worker->unk10(p, 0x68);
+    hkMemoryAllocator* worker = context->worker;
+    worker->blockFree(p, 0x68);
 }
 }   // namespace ns_hkxVertexBuffer_VertexData_operator_delete
 
@@ -169,15 +169,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkxVertexBuffer_VertexData_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 void* target(void* self, uint32_t flags) {

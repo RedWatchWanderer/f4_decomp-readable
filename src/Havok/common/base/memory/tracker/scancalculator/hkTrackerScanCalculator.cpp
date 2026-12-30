@@ -131,7 +131,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -141,7 +141,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hkTrackerScanSnapshot_operator_new(unsigned long long nbytes)
@@ -165,11 +165,11 @@ struct ThreadData
     void* unk58;
 };
 
-struct Allocator
+struct hkMemoryAllocator
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10(void* object, uint32_t size);
+    virtual void blockAlloc();
+    virtual void blockFree(void* object, uint32_t size);
 };
 
 void hkTrackerLayoutBlock_operator_delete(void* p)
@@ -178,28 +178,28 @@ void hkTrackerLayoutBlock_operator_delete(void* p)
     {
         void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         ThreadData* threadData = (ThreadData*)tls;
-        Allocator* allocator = (Allocator*)threadData->unk58;
-        allocator->unk10(p, 0x30);
+        hkMemoryAllocator* allocator = (hkMemoryAllocator*)threadData->unk58;
+        allocator->blockFree(p, 0x30);
     }
 }
 }   // namespace ns_hkTrackerLayoutBlock_operator_delete
 
 // @f4 0x141ac1630
 namespace ns_hkTrackerLayoutBlock_scalar_deleting_dtor {
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 class Destructor {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10(void* object, uint32_t flags);
+    virtual void blockAlloc();
+    virtual void blockFree(void* object, uint32_t flags);
 };
 
 struct ThreadState {
@@ -237,8 +237,8 @@ hkTrackerLayoutBlock* hkTrackerLayoutBlock_scalar_deleting_dtor(hkTrackerLayoutB
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        Allocator* allocator = reinterpret_cast<Allocator*>(&hkContainerHeapAllocator_s_alloc);
-        allocator->unk20(buffer->m_references_m_data, bytes);
+        hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc);
+        allocator->bufFree(buffer->m_references_m_data, bytes);
     }
     buffer->m_references_m_data = 0;
     buffer->m_references_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
@@ -248,7 +248,7 @@ hkTrackerLayoutBlock* hkTrackerLayoutBlock_scalar_deleting_dtor(hkTrackerLayoutB
         void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         ThreadState* state = static_cast<ThreadState*>(tls);
         Destructor* destructor = state->destructor;
-        destructor->unk10(buffer, 0x30);
+        destructor->blockFree(buffer, 0x30);
     }
     return buffer;
 }

@@ -98,13 +98,13 @@ struct ShapeDataInterface
 struct Object2
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual int vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
+    virtual void IsEmpty();
+    virtual void GetFillStyleCount();
+    virtual int GetStrokeStyleCount();
+    virtual void GetFillStyle();
+    virtual void GetStrokeStyle();
+    virtual void GetStartingPos();
+    virtual void Rewind();
 };
 
 void Scaleform_Render_ExpandBoundsToFill_Scaleform_Render_Matrix2x4_float(void*, void*, ShapeDataInterface*);
@@ -117,9 +117,9 @@ void* Scaleform_Render_ComputeBoundsFillAndStrokesSimplified(ShapeDataInterface*
     apArg1->m8 = 0xf149f2ca;
     apArg1->mc = 0xf149f2ca;
     Scaleform_Render_ExpandBoundsToFill_Scaleform_Render_Matrix2x4_float(shape, trans, apArg1);
-    if (shape->vf3() != 0)
+    if (shape->GetStrokeStyleCount() != 0)
     {
-        shape->vf7();
+        shape->Rewind();
         Scaleform_Render_ExpandBoundsToStrokesSimplified(shape, trans, apArg1);
     }
     return apArg1;
@@ -1083,7 +1083,7 @@ StrokeStyleType* Scaleform_Render_StrokeStyleType_ctor(StrokeStyleType* destinat
 
 // @f4 0x1421d57b0
 namespace ns_Scaleform_ArrayStaticBuffPOD_unsigned_short_72_2_dtor {
-struct Object2
+struct MemoryHeap
 {
     virtual void unk00();
     virtual void unk08();
@@ -1100,7 +1100,7 @@ struct Object2
     virtual void unk60(void* ptr);
 };
 
-extern Object2* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct Object
 {
@@ -1154,7 +1154,7 @@ struct ArrayStaticBuffPOD
     uint32_t* Data;
 };
 
-struct Manager
+struct MemoryHeap
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -1171,7 +1171,7 @@ struct Manager
     virtual void unknown060(void* current);
 };
 
-extern Manager* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ArrayStaticBuffPOD_unsigned_int_16_2_dtor(ArrayStaticBuffPOD* const object)
 {
@@ -1203,7 +1203,7 @@ struct Object
     void* unknown218;
 };
 
-struct Manager
+struct MemoryHeap
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -1220,7 +1220,7 @@ struct Manager
     virtual void unknown060(void* current);
 };
 
-extern "C" Manager* Scaleform_Memory_pGlobalHeap;
+extern "C" MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ArrayStaticBuffPOD_dtor_VertexOutput(Object* object)
 {
@@ -1242,7 +1242,7 @@ void Scaleform_ArrayStaticBuffPOD_dtor_VertexOutput(Object* object)
 
 // @f4 0x1421d58d0
 namespace ns_Scaleform_ArrayStaticBuffPOD_dtor_ShapeMeshProvider {
-struct Object2
+struct MemoryHeap
 {
     virtual void unk00();
     virtual void unk08();
@@ -1259,7 +1259,7 @@ struct Object2
     virtual void unk60(void* ptr);
 };
 
-extern Object2* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct Object
 {
@@ -1374,7 +1374,7 @@ struct Scale9GridTess
     void* unknown230;
 };
 
-struct Manager
+struct MemoryHeap
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -1391,7 +1391,7 @@ struct Manager
     virtual void unknown060(void* current);
 };
 
-extern Manager* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_Render_Scale9GridTess_dtor(Scale9GridTess* object)
 {
@@ -1414,7 +1414,7 @@ void Scaleform_Render_Scale9GridTess_dtor(Scale9GridTess* object)
 // @f4 0x1421d5bc0
 namespace ns_Scaleform_Render_ShapeMeshProvider_dtor {
 struct ShapeMeshProvider;
-struct Object2;
+struct MemoryHeap;
 
 struct ShapeMeshProvider
 {
@@ -1431,24 +1431,24 @@ struct ShapeMeshProvider
     void* m60; // +0x60
 };
 
-struct Object2
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object2* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_Render_MeshProvider_vftable[];
 extern unsigned char Scaleform_Render_MeshProvider_KeySupport_vftable_RefCountBase[];
 extern unsigned char Scaleform_Render_MeshProvider_KeySupport_vftable[];
@@ -1470,8 +1470,8 @@ void Scaleform_Render_ShapeMeshProvider_dtor(ShapeMeshProvider* apArg1)
     {
         Scaleform_RefCountImpl_Release(apArg1->m58);
     }
-    Scaleform_Memory_pGlobalHeap->vf12(apArg1->m40);
-    Scaleform_Memory_pGlobalHeap->vf12(apArg1->m28);
+    Scaleform_Memory_pGlobalHeap->Free(apArg1->m40);
+    Scaleform_Memory_pGlobalHeap->Free(apArg1->m28);
     apArg1->m0 = Scaleform_Render_MeshProvider_KeySupport_vftable_RefCountBase;
     apArg1->m10 = Scaleform_Render_MeshProvider_KeySupport_vftable;
     Scaleform_Render_MeshKeySetHandle_releaseCache(&apArg1->m18);
@@ -1673,26 +1673,26 @@ template void InstantiateVtable<ThunkOwner>();
 
 // @f4 0x1421d5f70
 namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_MorphShapeData {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImplCore_dtor(void*, int);
 
 void* Scaleform_RefCountBase_scalar_deleting_dtor_MorphShapeData(void* apArg1, int apArg2)
@@ -1700,7 +1700,7 @@ void* Scaleform_RefCountBase_scalar_deleting_dtor_MorphShapeData(void* apArg1, i
     Scaleform_RefCountImplCore_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -1708,26 +1708,26 @@ void* Scaleform_RefCountBase_scalar_deleting_dtor_MorphShapeData(void* apArg1, i
 
 // @f4 0x1421d5fb0
 namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_MeshProvider_RCImpl {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImplCore_dtor(void*, int);
 
 void* Scaleform_RefCountBase_scalar_deleting_dtor_MeshProvider_RCImpl(void* apArg1, int apArg2)
@@ -1735,7 +1735,7 @@ void* Scaleform_RefCountBase_scalar_deleting_dtor_MeshProvider_RCImpl(void* apAr
     Scaleform_RefCountImplCore_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -1744,7 +1744,7 @@ void* Scaleform_RefCountBase_scalar_deleting_dtor_MeshProvider_RCImpl(void* apAr
 // @f4 0x1421d5ff0
 namespace ns_Scaleform_Render_ShapeDataFloatTempl_scalar_deleting_dtor_ArrayLH_POD {
 struct Object;
-struct Object2;
+struct MemoryHeap;
 
 struct Object
 {
@@ -1754,7 +1754,7 @@ struct Object
     unsigned char m30; // +0x30
 };
 
-struct Object2
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -1771,7 +1771,7 @@ struct Object2
     virtual void vf12(void*);
 };
 
-extern Object2* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_ArrayDataBase_dtor_Render_FillStyleType(void*);
 void Scaleform_ArrayDataBase_dtor_Render_StrokeStyleType(void*, int);
 void Scaleform_RefCountImplCore_dtor(void*);
@@ -1860,7 +1860,7 @@ namespace ns_Scaleform_Render_MeshProvider_KeySupport_scalar_deleting_dtor {
 // generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
 
 struct MeshProviderKeySupport;
-struct Object2;
+struct MemoryHeap;
 
 struct MeshProviderKeySupport
 {
@@ -1870,7 +1870,7 @@ struct MeshProviderKeySupport
     unsigned char m18; // +0x18
 };
 
-struct Object2
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -1887,7 +1887,7 @@ struct Object2
     virtual void* vf12(void*);
 };
 
-extern Object2* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_Render_MeshProvider_vftable[];
 extern unsigned char Scaleform_Render_MeshProvider_KeySupport_vftable_RefCountBase[];
 extern unsigned char Scaleform_Render_MeshProvider_KeySupport_vftable[];
@@ -1913,7 +1913,7 @@ void* MeshProviderKeySupport_VectorDeletingDestructor(MeshProviderKeySupport* se
 // @f4 0x1421d6140
 namespace ns_Scaleform_Render_MeshProvider_RCImpl_scalar_deleting_dtor {
 struct MeshProvider_RCImpl;
-struct Object2;
+struct MemoryHeap;
 
 struct MeshProvider_RCImpl
 {
@@ -1921,24 +1921,24 @@ struct MeshProvider_RCImpl
     void* m10; // +0x10
 };
 
-struct Object2
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object2* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_Render_MeshProvider_vftable[];
 void Scaleform_RefCountImplCore_dtor(MeshProvider_RCImpl*, int);
 
@@ -1948,7 +1948,7 @@ void* Scaleform_Render_MeshProvider_RCImpl_scalar_deleting_dtor(MeshProvider_RCI
     Scaleform_RefCountImplCore_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -1957,7 +1957,7 @@ void* Scaleform_Render_MeshProvider_RCImpl_scalar_deleting_dtor(MeshProvider_RCI
 // @f4 0x1421d6190
 namespace ns_Scaleform_Render_MorphInterpolator_scalar_deleting_dtor {
 struct MorphInterpolator;
-struct Object2;
+struct MemoryHeap;
 
 struct MorphInterpolator
 {
@@ -1966,7 +1966,7 @@ struct MorphInterpolator
     void* m18; // +0x18
 };
 
-struct Object2
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -1983,7 +1983,7 @@ struct Object2
     virtual void vf12(void*);
 };
 
-extern Object2* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImplCore_dtor(void*);
 void Scaleform_RefCountImpl_Release(void*);
 
@@ -2008,9 +2008,9 @@ void* Scaleform_Render_MorphInterpolator_scalar_deleting_dtor(MorphInterpolator*
 
 // @f4 0x1421d61f0
 namespace ns_Scaleform_Render_MorphShapeData_scalar_deleting_dtor {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -2027,7 +2027,7 @@ struct Object
     virtual void vf12(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_Render_MorphShapeData_dtor(void*, int);
 
 void* Scaleform_Render_MorphShapeData_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -2043,26 +2043,26 @@ void* Scaleform_Render_MorphShapeData_scalar_deleting_dtor(void* apArg1, int apA
 
 // @f4 0x1421d6230
 namespace ns_Scaleform_Render_ShapeMeshProvider_scalar_deleting_dtor {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_Render_ShapeMeshProvider_dtor(void*, int);
 
 void* Scaleform_Render_ShapeMeshProvider_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -2070,7 +2070,7 @@ void* Scaleform_Render_ShapeMeshProvider_scalar_deleting_dtor(void* apArg1, int 
     Scaleform_Render_ShapeMeshProvider_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -2144,7 +2144,7 @@ void MeshProvider_RCImpl::AddRef() {
 // @f4 0x1421d62c0
 namespace ns_Scaleform_Render_ShapeMeshProvider_AttachShape {
 struct ShapeMeshProvider;
-struct Object2;
+struct MemoryHeap;
 
 struct ShapeMeshProvider
 {
@@ -2154,7 +2154,7 @@ struct ShapeMeshProvider
     void AttachShape(void* apArg2, void* apArg3);
 };
 
-struct Object2
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -2173,7 +2173,7 @@ struct Object2
     virtual void* vf14(void*, int, void*);
 };
 
-extern Object2* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void* Scaleform_RefCountImpl_AddRef(void*, void*, void*);
 void* Scaleform_RefCountImpl_Release(void*);
 void* Scaleform_Render_MorphShapeData_ctor(void*, void*);
@@ -2242,7 +2242,7 @@ void Scaleform_ArrayBase_Clear_uchar_AllocatorLH_POD(Container* self)
 
 // @f4 0x1421d63c0
 namespace ns_Scaleform_ArrayBase_Clear_uint {
-struct Manager
+struct MemoryHeap
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -2266,7 +2266,7 @@ struct Object
     uint64_t unknown010;
 };
 
-extern Manager* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ArrayBase_Clear_uint(Object* object)
 {
@@ -2287,7 +2287,7 @@ void Scaleform_ArrayBase_Clear_uint(Object* object)
 
 // @f4 0x1421d6420
 namespace ns_Scaleform_ArrayBase_Clear_ShapeMeshProvider {
-struct Manager
+struct MemoryHeap
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -2311,7 +2311,7 @@ struct Object
     uint64_t unknown010;
 };
 
-extern Manager* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ArrayBase_Clear_ShapeMeshProvider(Object* object)
 {
@@ -2333,7 +2333,7 @@ void Scaleform_ArrayBase_Clear_ShapeMeshProvider(Object* object)
 // @f4 0x1421d64a0
 namespace ns_Scaleform_ArrayStaticBuffPOD_unsigned_short_72_2_Clear {
 struct Object;
-struct Object2;
+struct MemoryHeap;
 
 struct Object
 {
@@ -2345,7 +2345,7 @@ struct Object
     void* ma8; // +0xa8
 };
 
-struct Object2
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -2362,7 +2362,7 @@ struct Object2
     virtual void vf12(void*);
 };
 
-extern Object2* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ArrayStaticBuffPOD_unsigned_short_72_2_Clear(Object* apArg1)
 {
@@ -2391,7 +2391,7 @@ struct ArrayStaticBuffPOD
     uint32_t* Data;
 };
 
-struct Manager
+struct MemoryHeap
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -2408,7 +2408,7 @@ struct Manager
     virtual void unknown060(void* current);
 };
 
-extern Manager* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ArrayStaticBuffPOD_unsigned_int_16_2_Clear(ArrayStaticBuffPOD* const object)
 {
@@ -2440,7 +2440,7 @@ struct Object
     void* unknown218;
 };
 
-struct Manager
+struct MemoryHeap
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -2457,7 +2457,7 @@ struct Manager
     virtual void unknown060(void* current);
 };
 
-extern "C" Manager* Scaleform_Memory_pGlobalHeap;
+extern "C" MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ArrayStaticBuffPOD_Clear_VertexOutput(Object* object)
 {
@@ -2480,7 +2480,7 @@ void Scaleform_ArrayStaticBuffPOD_Clear_VertexOutput(Object* object)
 // @f4 0x1421d65c0
 namespace ns_Scaleform_ArrayStaticBuffPOD_Clear_ShapeMeshProvider {
 struct Object;
-struct Object2;
+struct MemoryHeap;
 
 struct Object
 {
@@ -2492,7 +2492,7 @@ struct Object
     void* m318; // +0x318
 };
 
-struct Object2
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -2509,7 +2509,7 @@ struct Object2
     virtual void vf12(void*);
 };
 
-extern Object2* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ArrayStaticBuffPOD_Clear_ShapeMeshProvider(Object* apArg1)
 {
@@ -2610,11 +2610,11 @@ void ShapeDataFloatTempl<ArrayLH_POD<unsigned char, 2, ArrayDefaultPolicy> >::Cl
 // @f4 0x1421d66a0
 namespace ns_Scaleform_Render_MeshGenerator_Clear {
 struct MeshGenerator;
-struct Object2;
-struct Object3;
-struct Object4;
-struct Object5;
-struct Object6;
+struct Tessellator;
+struct Stroker;
+struct StrokeSorter;
+struct Hairliner;
+struct StrokerAA;
 
 struct MeshGenerator
 {
@@ -2637,50 +2637,50 @@ struct MeshGenerator
     void Clear();
 };
 
-struct Object2
+struct Tessellator
 {
     virtual void vf0();
     virtual void vf1();
 };
 
-struct Object3
+struct Stroker
 {
     virtual void vf0();
     virtual void vf1();
 };
 
-struct Object4
+struct StrokeSorter
 {
     virtual void vf0();
     virtual void vf1();
 };
 
-struct Object5
+struct Hairliner
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void Clear();
 };
 
-struct Object6
+struct StrokerAA
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void Clear();
 };
 
 void Scaleform_Render_LinearHeap_ClearAndRelease(void*);
 
 void MeshGenerator::Clear()
 {
-    Object2* sub = (Object2*)&ma0;
+    Tessellator* sub = (Tessellator*)&ma0;
     sub->vf1();
-    Object3* sub2 = (Object3*)&m608;
+    Stroker* sub2 = (Stroker*)&m608;
     sub2->vf1();
-    Object4* sub3 = (Object4*)&m660;
+    StrokeSorter* sub3 = (StrokeSorter*)&m660;
     sub3->vf1();
-    Object5* sub4 = (Object5*)&m730;
-    sub4->vf1();
-    Object6* sub5 = (Object6*)&m9d0;
-    sub5->vf1();
+    Hairliner* sub4 = (Hairliner*)&m730;
+    sub4->Clear();
+    StrokerAA* sub5 = (StrokerAA*)&m9d0;
+    sub5->Clear();
     Scaleform_Render_LinearHeap_ClearAndRelease(this);
     Scaleform_Render_LinearHeap_ClearAndRelease(&m28);
     Scaleform_Render_LinearHeap_ClearAndRelease(&m50);
@@ -3359,9 +3359,9 @@ struct MorphShapeData {
 
 struct PrimaryObject {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
+    virtual void IsEmpty();
+    virtual void GetFillStyleCount();
+    virtual void GetStrokeStyleCount();
     virtual void apply(int index, FillStyleType* target, float value);
 };
 
@@ -3431,14 +3431,14 @@ struct MorphInterpolator
 struct ShapeDataInterface
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
+    virtual void IsEmpty();
+    virtual void GetFillStyleCount();
 };
 
 
 void Scaleform_Render_MorphInterpolator_GetFillStyleCount(MorphInterpolator* apArg1)
 {
-    apArg1->pShapeData->vf2();
+    apArg1->pShapeData->GetFillStyleCount();
 }
 }   // namespace ns_Scaleform_Render_MorphInterpolator_GetFillStyleCount
 
@@ -3457,14 +3457,14 @@ struct ShapeMeshProvider
 struct ShapeDataInterface
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
+    virtual void IsEmpty();
+    virtual void GetFillStyleCount();
 };
 
 
 void ShapeMeshProvider::GetFillStyleCount()
 {
-    m58->vf2();
+    m58->GetFillStyleCount();
 }
 }   // namespace ns_Scaleform_Render_ShapeMeshProvider_GetFillStyleCount
 
@@ -7952,10 +7952,10 @@ namespace ns_Scaleform_Render_fillStyleIsComplex {
 struct ShapeDataInterface
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(int flag, void* out);
+    virtual void IsEmpty();
+    virtual void GetFillStyleCount();
+    virtual void GetStrokeStyleCount();
+    virtual void GetFillStyle(int flag, void* out);
 };
 
 void Scaleform_RefCountImpl_Release(void* ptr);
@@ -7972,7 +7972,7 @@ bool Scaleform_Render_fillStyleIsComplex(ShapeDataInterface* shape, unsigned int
 
         Holder f;
         f.ptr = 0;
-        shape->unk20(style, &f);
+        shape->GetFillStyle(style, &f);
 
         void* ptr = f.ptr;
         bool result = ptr != 0;

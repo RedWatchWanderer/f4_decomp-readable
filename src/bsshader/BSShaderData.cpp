@@ -475,10 +475,10 @@ struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
 };
-class DispatchInterface_3f {
+class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke(uint64_t, uint64_t) = 0;
+    virtual uint64_t DeleteThis(uint64_t, uint64_t) = 0;
 };
 
 uint32_t SetupTexturesLightingShader(BSShaderData* self, uint64_t apShaderProp)
@@ -495,7 +495,7 @@ uint32_t SetupTexturesLightingShader(BSShaderData* self, uint64_t apShaderProp)
             const uint32_t atomicValue541 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value241)->value));
             if (!(atomicValue541 != 0)) {
                 const uint64_t value601 = *reinterpret_cast<const uint64_t*>(value241);
-                reinterpret_cast<DispatchInterface_3f*>(value241)->Invoke(apShaderProp, value171);
+                reinterpret_cast<NiRefObject*>(value241)->DeleteThis(apShaderProp, value171);
             }
         }
     }
@@ -2281,19 +2281,19 @@ void BSShaderData::ApplyMaterialData(BSGeometry * apTarget, bool abSwap)
 namespace ns_BSShaderData_CopyTemplateData {
 // src: PC_PDB_2019 0x1427c4800
 
-struct MaterialTextureSet {
+struct NiRefObject {
     virtual void Destroy();
     virtual void Release();
 
-    void IncRefCount() { _InterlockedIncrement(&referenceCount); }
+    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
     void DecRefCount()
     {
-        uint32_t newRefCount = _InterlockedDecrement(&referenceCount);
+        uint32_t newRefCount = _InterlockedDecrement(&m_uiRefCount);
         if (newRefCount == 0)
             Release();
     }
 
-    long referenceCount;
+    long m_uiRefCount;
 };
 
 
@@ -2415,7 +2415,7 @@ struct BSShaderData {
     float HairTintColor_r;
     float HairTintColor_g;
     float HairTintColor_b;
-    NiPointer<MaterialTextureSet> textureSet;
+    NiPointer<NiRefObject> textureSet;
     uint32_t eClampMode;
 
     void BSShaderData_CopyTemplateData(const BSShaderData& arRhs);
@@ -2425,8 +2425,8 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool aligned);
-MaterialTextureSet* BSShaderTextureSet_ctor(void* storage);
-void BSShaderTextureSet_CopyTextureFileNames(MaterialTextureSet* target, const MaterialTextureSet* source);
+NiRefObject* BSShaderTextureSet_ctor(void* storage);
+void BSShaderTextureSet_CopyTextureFileNames(NiRefObject* target, const NiRefObject* source);
 void BSFixedString_operator_assign(BSFixedString* target, const BSFixedString* source);
 
 void BSShaderData::BSShaderData_CopyTemplateData(const BSShaderData& arRhs)
@@ -4722,7 +4722,7 @@ int BSLightingShaderMaterialBase_IsLightingShaderMaterialEnvmap(const BSLighting
 namespace ns_BSLightingShaderProperty_SetBackLightPower {
 // BSLightingShaderProperty_SetBackLightPower: sets the float at +0xB4 of the object held at +0x58.
 // src: reasoned (name unknown)
-struct Inner {
+struct BSShaderMaterial {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
@@ -4761,7 +4761,7 @@ struct BSLightingShaderProperty {
     uint64_t kDebugRenderPassList;  // 40
     uint64_t pFadeNode;  // 48
     uint64_t pEffectData;  // 50
-    Inner* inner;  // 58
+    BSShaderMaterial* inner;  // 58
 
     void BSLightingShaderProperty_SetBackLightPower(float a_value);
 };
@@ -4793,7 +4793,7 @@ uint32_t BSEffectShaderProperty_SetBaseColor_NiColorA(BSEffectShaderProperty* se
 namespace ns_BSEffectShaderProperty_SetBaseColorScale {
 // BSEffectShaderProperty_SetBaseColorScale: sets the float at +0x84 of the object held at +0x58.
 // src: reasoned (name unknown)
-struct Inner {
+struct BSShaderMaterial {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
@@ -4826,7 +4826,7 @@ struct BSEffectShaderProperty {
     uint64_t kDebugRenderPassList;  // 40
     uint64_t pFadeNode;  // 48
     uint64_t pEffectData;  // 50
-    Inner* inner;  // 58
+    BSShaderMaterial* inner;  // 58
 
     void BSEffectShaderProperty_SetBaseColorScale(float a_value);
 };
@@ -4889,7 +4889,7 @@ void NiAlphaProperty::NiAlphaProperty_SetEnableEditorAlphaRef(bool abEditorAlpha
 namespace ns_BSEffectShaderProperty_SetEnvMapScale {
 // BSEffectShaderProperty_SetEnvMapScale: sets the float at +0xB0 of the object held at +0x58.
 // src: reasoned (name unknown)
-struct Inner {
+struct BSShaderMaterial {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
@@ -4927,7 +4927,7 @@ struct BSEffectShaderProperty {
     uint64_t kDebugRenderPassList;  // 40
     uint64_t pFadeNode;  // 48
     uint64_t pEffectData;  // 50
-    Inner* inner;  // 58
+    BSShaderMaterial* inner;  // 58
 
     void BSEffectShaderProperty_SetEnvMapScale(float a_value);
 };
@@ -4995,7 +4995,7 @@ uint32_t BSEffectShaderProperty_SetFalloffData(uint64_t self, uint64_t aFalloffD
 namespace ns_BSLightingShaderProperty_SetFresnelPower {
 // BSLightingShaderProperty_SetFresnelPower: sets the float at +0x90 of the object held at +0x58.
 // src: reasoned (name unknown)
-struct Inner {
+struct BSShaderMaterial {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
@@ -5029,7 +5029,7 @@ struct BSLightingShaderProperty {
     uint64_t kDebugRenderPassList;  // 40
     uint64_t pFadeNode;  // 48
     uint64_t pEffectData;  // 50
-    Inner* inner;  // 58
+    BSShaderMaterial* inner;  // 58
 
     void BSLightingShaderProperty_SetFresnelPower(float a_value);
 };
@@ -5107,7 +5107,7 @@ void BSEffectShaderProperty_SetNormalTextureFilename(void *object) {
 namespace ns_BSLightingShaderProperty_SetRimLightPower {
 // BSLightingShaderProperty_SetRimLightPower: sets the float at +0xB0 of the object held at +0x58.
 // src: reasoned (name unknown)
-struct Inner {
+struct BSShaderMaterial {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
@@ -5145,7 +5145,7 @@ struct BSLightingShaderProperty {
     uint64_t kDebugRenderPassList;  // 40
     uint64_t pFadeNode;  // 48
     uint64_t pEffectData;  // 50
-    Inner* inner;  // 58
+    BSShaderMaterial* inner;  // 58
 
     void BSLightingShaderProperty_SetRimLightPower(float a_value);
 };
@@ -5179,7 +5179,7 @@ void BSLightingShaderProperty::SetRootName()
 namespace ns_BSLightingShaderProperty_SetSmoothness {
 // BSLightingShaderProperty_SetSmoothness: sets the float at +0x88 of the object held at +0x58.
 // src: reasoned (name unknown)
-struct Inner {
+struct BSShaderMaterial {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
@@ -5212,7 +5212,7 @@ struct BSLightingShaderProperty {
     uint64_t kDebugRenderPassList;  // 40
     uint64_t pFadeNode;  // 48
     uint64_t pEffectData;  // 50
-    Inner* inner;  // 58
+    BSShaderMaterial* inner;  // 58
 
     void BSLightingShaderProperty_SetSmoothness(float a_value);
 };
@@ -5227,7 +5227,7 @@ void BSLightingShaderProperty::BSLightingShaderProperty_SetSmoothness(float afSm
 namespace ns_BSEffectShaderProperty_SetSoftFalloffDepth {
 // BSEffectShaderProperty_SetSoftFalloffDepth: sets the float at +0x80 of the object held at +0x58.
 // src: reasoned (name unknown)
-struct Inner {
+struct BSShaderMaterial {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
@@ -5259,7 +5259,7 @@ struct BSEffectShaderProperty {
     uint64_t kDebugRenderPassList;  // 40
     uint64_t pFadeNode;  // 48
     uint64_t pEffectData;  // 50
-    Inner* inner;  // 58
+    BSShaderMaterial* inner;  // 58
 
     void BSEffectShaderProperty_SetSoftFalloffDepth(float a_value);
 };
@@ -5350,7 +5350,7 @@ void BSLightingShaderProperty::BSLightingShaderProperty_SetSpecularColorScale(fl
 namespace ns_BSLightingShaderProperty_SetSubSurfaceLightRolloff {
 // BSLightingShaderProperty_SetSubSurfaceLightRolloff: sets the float at +0xAC of the object held at +0x58.
 // src: reasoned (name unknown)
-struct Inner {
+struct BSShaderMaterial {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
@@ -5388,7 +5388,7 @@ struct BSLightingShaderProperty {
     uint64_t kDebugRenderPassList;  // 40
     uint64_t pFadeNode;  // 48
     uint64_t pEffectData;  // 50
-    Inner* inner;  // 58
+    BSShaderMaterial* inner;  // 58
 
     void BSLightingShaderProperty_SetSubSurfaceLightRolloff(float a_value);
 };

@@ -682,7 +682,7 @@ struct NativeFunction
     NativeCallback callback;
 };
 
-struct VirtualMachine
+struct IVirtualMachine
 {
     virtual void Method00();
     virtual void Method01();
@@ -725,44 +725,44 @@ extern const void* const BSScript_NativeFunction0_BSInputEnableLayer_bool_vftabl
 void MemoryManager_UpdateInitState(MemoryManager*, int32_t*);
 void* MemoryManager_Allocate(MemoryManager*, size_t, uint32_t, bool);
 void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(NativeFunction*, const char*, const char*, bool isStatic, uint32_t parameterCount);
-NativeFunction* BSScript_NativeFunction0_ctor_StaticFunctionTag(NativeFunction*, const char*, const char*, NativeCallback, VirtualMachine*&);
-NativeFunction* BSScript_NativeFunction11_ctor_BSInputEnableLayer(NativeFunction*, const char*, const char*, NativeCallback, VirtualMachine*&);
+NativeFunction* BSScript_NativeFunction0_ctor_StaticFunctionTag(NativeFunction*, const char*, const char*, NativeCallback, IVirtualMachine*&);
+NativeFunction* BSScript_NativeFunction11_ctor_BSInputEnableLayer(NativeFunction*, const char*, const char*, NativeCallback, IVirtualMachine*&);
 
-BSInputEnableLayer* GameScript_st_InputEnableLayer_Create(VirtualMachine*, uint32_t, StaticFunctionTag*);
-void GameScript_mem_InputEnableLayer_Delete(VirtualMachine*, uint32_t, BSInputEnableLayer*);
-void GameScript_mem_InputEnableLayer_DisablePlayerControls(VirtualMachine*, uint32_t, BSInputEnableLayer*, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool);
-void GameScript_mem_InputEnableLayer_EnableActivate(VirtualMachine*, uint32_t, BSInputEnableLayer*, bool);
-void GameScript_mem_InputEnableLayer_EnableVATS(VirtualMachine*, uint32_t, BSInputEnableLayer*, bool);
-void GameScript_mem_InputEnableLayer_EnableCamSwitch(VirtualMachine*, uint32_t, BSInputEnableLayer*, bool);
-void GameScript_mem_InputEnableLayer_EnableFastTravel(VirtualMachine*, uint32_t, BSInputEnableLayer*, bool);
-void GameScript_mem_InputEnableLayer_EnableFavorites(VirtualMachine*, uint32_t, BSInputEnableLayer*, bool);
-void GameScript_mem_InputEnableLayer_EnableFighting(VirtualMachine*, uint32_t, BSInputEnableLayer*, bool);
-void GameScript_mem_InputEnableLayer_EnableJournal(VirtualMachine*, uint32_t, BSInputEnableLayer*, bool);
-void GameScript_mem_InputEnableLayer_EnableJumping(VirtualMachine*, uint32_t, BSInputEnableLayer*, bool);
-void GameScript_mem_InputEnableLayer_EnableLooking(VirtualMachine*, uint32_t, BSInputEnableLayer*, bool);
-void GameScript_mem_InputEnableLayer_EnableMenu(VirtualMachine*, uint32_t, BSInputEnableLayer*, bool);
-void GameScript_mem_InputEnableLayer_EnableMovement(VirtualMachine*, uint32_t, BSInputEnableLayer*, bool);
-void GameScript_mem_InputEnableLayer_EnableRunning(VirtualMachine*, uint32_t, BSInputEnableLayer*, bool);
-void GameScript_mem_InputEnableLayer_EnableSprinting(VirtualMachine*, uint32_t, BSInputEnableLayer*, bool);
-void GameScript_mem_InputEnableLayer_EnableZKey(VirtualMachine*, uint32_t, BSInputEnableLayer*, bool);
-void GameScript_mem_InputEnableLayer_EnablePlayerControls(VirtualMachine*, uint32_t, BSInputEnableLayer*, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool);
-void GameScript_mem_InputEnableLayer_EnableSneaking(VirtualMachine*, uint32_t, BSInputEnableLayer*, bool);
-bool GameScript_mem_InputEnableLayer_IsActivateEnabled(VirtualMachine*, uint32_t, BSInputEnableLayer*);
-bool GameScript_mem_InputEnableLayer_IsVATSEnabled(VirtualMachine*, uint32_t, BSInputEnableLayer*);
-bool GameScript_mem_InputEnableLayer_IsCamSwitchEnabled(VirtualMachine*, uint32_t, BSInputEnableLayer*);
-bool GameScript_mem_InputEnableLayer_IsFastTravelEnabled(VirtualMachine*, uint32_t, BSInputEnableLayer*);
-bool GameScript_mem_InputEnableLayer_IsFavoritesEnabled(VirtualMachine*, uint32_t, BSInputEnableLayer*);
-bool GameScript_mem_InputEnableLayer_IsFightingEnabled(VirtualMachine*, uint32_t, BSInputEnableLayer*);
-bool GameScript_mem_InputEnableLayer_IsJournalEnabled(VirtualMachine*, uint32_t, BSInputEnableLayer*);
-bool GameScript_mem_InputEnableLayer_IsJumpingEnabled(VirtualMachine*, uint32_t, BSInputEnableLayer*);
-bool GameScript_mem_InputEnableLayer_IsLookingEnabled(VirtualMachine*, uint32_t, BSInputEnableLayer*);
-bool GameScript_mem_InputEnableLayer_IsMenuEnabled(VirtualMachine*, uint32_t, BSInputEnableLayer*);
-bool GameScript_mem_InputEnableLayer_IsMovementEnabled(VirtualMachine*, uint32_t, BSInputEnableLayer*);
-bool GameScript_mem_InputEnableLayer_IsRunningEnabled(VirtualMachine*, uint32_t, BSInputEnableLayer*);
-bool GameScript_mem_InputEnableLayer_IsSprintingEnabled(VirtualMachine*, uint32_t, BSInputEnableLayer*);
-bool GameScript_mem_InputEnableLayer_IsZKeyEnabled(VirtualMachine*, uint32_t, BSInputEnableLayer*);
-bool GameScript_mem_InputEnableLayer_IsSneakingEnabled(VirtualMachine*, uint32_t, BSInputEnableLayer*);
-void GameScript_BindBSInputEnableLayerToScript_mem_InputEnableLayer_Reset_InputEnableLayer_Reset(VirtualMachine*, uint32_t, BSInputEnableLayer*);
+BSInputEnableLayer* GameScript_st_InputEnableLayer_Create(IVirtualMachine*, uint32_t, StaticFunctionTag*);
+void GameScript_mem_InputEnableLayer_Delete(IVirtualMachine*, uint32_t, BSInputEnableLayer*);
+void GameScript_mem_InputEnableLayer_DisablePlayerControls(IVirtualMachine*, uint32_t, BSInputEnableLayer*, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool);
+void GameScript_mem_InputEnableLayer_EnableActivate(IVirtualMachine*, uint32_t, BSInputEnableLayer*, bool);
+void GameScript_mem_InputEnableLayer_EnableVATS(IVirtualMachine*, uint32_t, BSInputEnableLayer*, bool);
+void GameScript_mem_InputEnableLayer_EnableCamSwitch(IVirtualMachine*, uint32_t, BSInputEnableLayer*, bool);
+void GameScript_mem_InputEnableLayer_EnableFastTravel(IVirtualMachine*, uint32_t, BSInputEnableLayer*, bool);
+void GameScript_mem_InputEnableLayer_EnableFavorites(IVirtualMachine*, uint32_t, BSInputEnableLayer*, bool);
+void GameScript_mem_InputEnableLayer_EnableFighting(IVirtualMachine*, uint32_t, BSInputEnableLayer*, bool);
+void GameScript_mem_InputEnableLayer_EnableJournal(IVirtualMachine*, uint32_t, BSInputEnableLayer*, bool);
+void GameScript_mem_InputEnableLayer_EnableJumping(IVirtualMachine*, uint32_t, BSInputEnableLayer*, bool);
+void GameScript_mem_InputEnableLayer_EnableLooking(IVirtualMachine*, uint32_t, BSInputEnableLayer*, bool);
+void GameScript_mem_InputEnableLayer_EnableMenu(IVirtualMachine*, uint32_t, BSInputEnableLayer*, bool);
+void GameScript_mem_InputEnableLayer_EnableMovement(IVirtualMachine*, uint32_t, BSInputEnableLayer*, bool);
+void GameScript_mem_InputEnableLayer_EnableRunning(IVirtualMachine*, uint32_t, BSInputEnableLayer*, bool);
+void GameScript_mem_InputEnableLayer_EnableSprinting(IVirtualMachine*, uint32_t, BSInputEnableLayer*, bool);
+void GameScript_mem_InputEnableLayer_EnableZKey(IVirtualMachine*, uint32_t, BSInputEnableLayer*, bool);
+void GameScript_mem_InputEnableLayer_EnablePlayerControls(IVirtualMachine*, uint32_t, BSInputEnableLayer*, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool);
+void GameScript_mem_InputEnableLayer_EnableSneaking(IVirtualMachine*, uint32_t, BSInputEnableLayer*, bool);
+bool GameScript_mem_InputEnableLayer_IsActivateEnabled(IVirtualMachine*, uint32_t, BSInputEnableLayer*);
+bool GameScript_mem_InputEnableLayer_IsVATSEnabled(IVirtualMachine*, uint32_t, BSInputEnableLayer*);
+bool GameScript_mem_InputEnableLayer_IsCamSwitchEnabled(IVirtualMachine*, uint32_t, BSInputEnableLayer*);
+bool GameScript_mem_InputEnableLayer_IsFastTravelEnabled(IVirtualMachine*, uint32_t, BSInputEnableLayer*);
+bool GameScript_mem_InputEnableLayer_IsFavoritesEnabled(IVirtualMachine*, uint32_t, BSInputEnableLayer*);
+bool GameScript_mem_InputEnableLayer_IsFightingEnabled(IVirtualMachine*, uint32_t, BSInputEnableLayer*);
+bool GameScript_mem_InputEnableLayer_IsJournalEnabled(IVirtualMachine*, uint32_t, BSInputEnableLayer*);
+bool GameScript_mem_InputEnableLayer_IsJumpingEnabled(IVirtualMachine*, uint32_t, BSInputEnableLayer*);
+bool GameScript_mem_InputEnableLayer_IsLookingEnabled(IVirtualMachine*, uint32_t, BSInputEnableLayer*);
+bool GameScript_mem_InputEnableLayer_IsMenuEnabled(IVirtualMachine*, uint32_t, BSInputEnableLayer*);
+bool GameScript_mem_InputEnableLayer_IsMovementEnabled(IVirtualMachine*, uint32_t, BSInputEnableLayer*);
+bool GameScript_mem_InputEnableLayer_IsRunningEnabled(IVirtualMachine*, uint32_t, BSInputEnableLayer*);
+bool GameScript_mem_InputEnableLayer_IsSprintingEnabled(IVirtualMachine*, uint32_t, BSInputEnableLayer*);
+bool GameScript_mem_InputEnableLayer_IsZKeyEnabled(IVirtualMachine*, uint32_t, BSInputEnableLayer*);
+bool GameScript_mem_InputEnableLayer_IsSneakingEnabled(IVirtualMachine*, uint32_t, BSInputEnableLayer*);
+void GameScript_BindBSInputEnableLayerToScript_mem_InputEnableLayer_Reset_InputEnableLayer_Reset(IVirtualMachine*, uint32_t, BSInputEnableLayer*);
 
 inline NativeFunction* ConstructFunction0(NativeFunction* function, const char* name, const char* scriptClass,
                                           NativeCallback callback, const void* dispatch, ScriptType::Kind result)
@@ -808,16 +808,16 @@ inline NativeFunction* NewFunction1(const char* name, const char* scriptClass, N
 
 typedef NativeFunction* (*ObjectFunctionConstructor)(NativeFunction* function, const char* name,
                                                      const char* scriptClass, NativeCallback callback,
-                                                     VirtualMachine*& machine);
+                                                     IVirtualMachine*& machine);
 
 inline NativeFunction* NewObjectFunction(ObjectFunctionConstructor construct, const char* name,
-                                         const char* scriptClass, NativeCallback callback, VirtualMachine*& machine)
+                                         const char* scriptClass, NativeCallback callback, IVirtualMachine*& machine)
 {
     NativeFunction* function = static_cast<NativeFunction*>(AllocateScriptMemory(sizeof(NativeFunction)));
     return function ? construct(function, name, scriptClass, callback, machine) : 0;
 }
 
-void GameScript_BindBSInputEnableLayerToScript(VirtualMachine*& apVM)
+void GameScript_BindBSInputEnableLayerToScript(IVirtualMachine*& apVM)
 {
     AllocationContext context;
     context.Enter(0x17);
@@ -982,12 +982,12 @@ void BSScript_Variable_FromObject_BSScriptVariable(Variable* variable, const Obj
 struct IObjectHandlePolicy
 {
     virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual void Unk20();
-    virtual void Unk28();
-    virtual void Unk30();
+    virtual void HandleIsType();
+    virtual void GetHandleType();
+    virtual void IsHandleLoaded();
+    virtual void IsHandleObjectAvailable();
+    virtual void ShouldAttemptToCleanHandle();
+    virtual void EmptyHandle();
     virtual uint64_t GetHandleForObject(uint32_t formType, const void* object);
 };
 
@@ -1112,7 +1112,7 @@ Variable BSScript_Internal_CreateVarFromValue(const void* form, IVirtualMachine*
 namespace ns_BSScript_Internal_BindCObject {
 extern "C" void __fastcall BSScript_ObjectBindPolicy_BindObject(void* target, void* src, void* val);
 
-struct Ref {
+struct ObjectTypeInfo {
     virtual void Destroy(uint32_t flags);
     volatile long refCount;
     uint32_t pad0c;
@@ -1121,21 +1121,21 @@ struct Ref {
 
 struct Holder {
     void* f00;
-    Ref* ref;
+    ObjectTypeInfo* ref;
 };
 
-struct Ctx {
+struct IObjectHandlePolicy {
     virtual void v0();
-    virtual bool v1(uint32_t id, void* val);
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void* v6();
-    virtual void* v7(uint32_t tag, void* key);
+    virtual bool HandleIsType(uint32_t id, void* val);
+    virtual void GetHandleType();
+    virtual void IsHandleLoaded();
+    virtual void IsHandleObjectAvailable();
+    virtual void ShouldAttemptToCleanHandle();
+    virtual void* EmptyHandle();
+    virtual void* GetHandleForObject(uint32_t tag, void* key);
 };
 
-struct Target {
+struct IVirtualMachine {
     virtual void v0();
     virtual void v1();
     virtual void v2();
@@ -1150,7 +1150,7 @@ struct Target {
     virtual void v11();
     virtual bool Resolve(const char* name, uint32_t* outId);
     void* GetTarget() {
-        typedef void* (__fastcall *Fn)(Target*);
+        typedef void* (__fastcall *Fn)(IVirtualMachine*);
         return (*(Fn**)this)[0x1a8 / 8](this);
     }
 };
@@ -1160,19 +1160,19 @@ struct Self {
 
     // Resolves target slot by name and applies context value if compatible.
     // src: reasoned name
-    void __fastcall ApplyValue(void* key, Ctx* ctx, Target* tgt);
+    void __fastcall ApplyValue(void* key, IObjectHandlePolicy* ctx, IVirtualMachine* tgt);
 };
 
-void __fastcall Self::ApplyValue(void* akCObj, Ctx* akHandlePolicy, Target* arVM) {
-    Ref* sp = 0;
+void __fastcall Self::ApplyValue(void* akCObj, IObjectHandlePolicy* akHandlePolicy, IVirtualMachine* arVM) {
+    ObjectTypeInfo* sp = 0;
     uint32_t id = 0;
     if (holder->ref) {
         sp = holder->ref;
         _InterlockedIncrement(&sp->refCount);
     }
     if (arVM->Resolve(sp->data, &id)) {
-        void* val = akHandlePolicy->v7(0xa4, akCObj);
-        if (akHandlePolicy->v1(id, val) || val == akHandlePolicy->v6()) {
+        void* val = akHandlePolicy->GetHandleForObject(0xa4, akCObj);
+        if (akHandlePolicy->HandleIsType(id, val) || val == akHandlePolicy->EmptyHandle()) {
             BSScript_ObjectBindPolicy_BindObject(arVM->GetTarget(), this, val);
         }
     }
@@ -2660,12 +2660,12 @@ extern "C" {
     void* __fastcall BSScript_Object_GetHandle(void* sub);
 }
 
-struct Mgr {
+struct IObjectHandlePolicy {
     virtual void v0();
     virtual bool __fastcall Check(uint32_t id, void* val);
 };
 
-extern "C" Mgr* BSScript_Object_pHandlePolicy;
+extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name

@@ -406,11 +406,11 @@ namespace ns_GridCellArray_MoveItem {
 class GridArray {
 public:
     virtual void Virtual0() = 0;
-    virtual void Virtual1() = 0;
-    virtual void Virtual2() = 0;
-    virtual void Virtual3() = 0;
-    virtual void Virtual4() = 0;
-    virtual void Virtual5() = 0;
+    virtual void DetachAll() = 0;
+    virtual void KillAll() = 0;
+    virtual void SetCenter() = 0;
+    virtual void Shift() = 0;
+    virtual void Detach() = 0;
     virtual void AttachCell(unsigned aiX, unsigned aiY) = 0;
 
     uint64_t pCellData;

@@ -46,7 +46,7 @@ struct ListOutput
     ListHeader* printHeader;
 };
 
-class ScriptVirtualMachine;
+class IVirtualMachine;
 struct ScriptVisitor;
 struct ScriptVisitorImpl;
 
@@ -71,7 +71,7 @@ struct ScriptVisitorVTable
 };
 
 // src: bound-object enumeration slot in the script virtual machine interface
-class ScriptVirtualMachine
+class IVirtualMachine
 {
 public:
     virtual void Unmapped00();
@@ -110,7 +110,7 @@ public:
 // src: virtual machine smart pointer layout
 struct ScriptMachinePtr
 {
-    ScriptVirtualMachine* machine;
+    IVirtualMachine* machine;
 };
 
 extern const ScriptVisitorVTable std_Func_impl_vftable_lambda_d628282d;  // src: RTTI for the bound-script visitor

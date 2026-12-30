@@ -126,14 +126,14 @@ void IPathBuilderTracker_dtor(void* self)
 
 // @f4 0x142520480
 namespace ns_IPathBuilderTracker_Message {
-struct Log {
+struct IPathBuilderTracker {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Print(uint32_t level, const char* format, va_list arguments);
 };
 
 // Formats a message with the log's third virtual function at level 0.
-void IPathBuilderTracker_Message(Log* log, const char* apFormatString, ...)
+void IPathBuilderTracker_Message(IPathBuilderTracker* log, const char* apFormatString, ...)
 {
     va_list arguments;
     va_start(arguments, apFormatString);
@@ -143,14 +143,14 @@ void IPathBuilderTracker_Message(Log* log, const char* apFormatString, ...)
 
 // @f4 0x1425204b0
 namespace ns_IPathBuilderTracker_Warning {
-struct Log {
+struct IPathBuilderTracker {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Print(uint32_t level, const char* format, va_list arguments);
 };
 
 // Formats a message with the log's third virtual function at level 1.
-void IPathBuilderTracker_Warning(Log* log, const char* apFormatString, ...)
+void IPathBuilderTracker_Warning(IPathBuilderTracker* log, const char* apFormatString, ...)
 {
     va_list arguments;
     va_start(arguments, apFormatString);
@@ -160,14 +160,14 @@ void IPathBuilderTracker_Warning(Log* log, const char* apFormatString, ...)
 
 // @f4 0x1425204f0
 namespace ns_IPathBuilderTracker_Error {
-struct Log {
+struct IPathBuilderTracker {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Print(uint32_t level, const char* format, va_list arguments);
 };
 
 // Formats a message with the log's third virtual function at level 2.
-void IPathBuilderTracker_Error(Log* log, const char* apFormatString, ...)
+void IPathBuilderTracker_Error(IPathBuilderTracker* log, const char* apFormatString, ...)
 {
     va_list arguments;
     va_start(arguments, apFormatString);
@@ -177,13 +177,13 @@ void IPathBuilderTracker_Error(Log* log, const char* apFormatString, ...)
 
 // @f4 0x142520530
 namespace ns_IPathBuilderTracker_MessageWithPathingLocation {
-struct Log {
+struct IPathBuilderTracker {
     virtual void Unused0();
     virtual void Print(void* channel, uint32_t level, const char* format, va_list arguments);
 };
 
 // Formats a message on the given channel with the log's second virtual function at level 0.
-void IPathBuilderTracker_MessageWithPathingLocation(Log* log, void* arLocation, const char* apFormatString, ...)
+void IPathBuilderTracker_MessageWithPathingLocation(IPathBuilderTracker* log, void* arLocation, const char* apFormatString, ...)
 {
     va_list arguments;
     va_start(arguments, apFormatString);
@@ -1499,7 +1499,7 @@ void AddLoadedPathMeshes(Unknown_InfoArray& arOutAllowedMeshesA, const BSPathing
 
 // @f4 0x1425279d0
 namespace ns_AddConnectedPreferredMeshes {
-struct vc0 {
+struct BSPathingCellManager {
     virtual float s0();
 };
 
@@ -1578,7 +1578,7 @@ __int64 AddConnectedPreferredMeshes(__int64 arOutAllowedMeshesA, __int64 arOrigi
         v1047 = (__int64)((__int64)(*(__int64*)BSTSingletonExplicit_BSPathingCellManager_QinstancePtr_pInstanceS));
         (*(__int64*)((char*)(v1047)));
         v1049 = (__int64)((__int64)(*(__int64*)BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS));
-        v1057 = (float)((vc0*)(v1047))->s0();
+        v1057 = (float)((BSPathingCellManager*)(v1047))->s0();
         v1063 = (__int64)((__int64)&lframe + (__int64)16);
         v1064 = (__int64)(arOrigin);
         v1065 = (__int64)(arOriginInfo);
@@ -1960,7 +1960,7 @@ struct BSNavmesh
 // One chained hash-table slot.  src: reasoned name
 struct MapEntry
 {
-    uint64_t unk00;                  // 0x00
+    uint64_t Name_HeapTypeBits;                  // 0x00
     BSNavmesh* value;   // 0x08
     MapEntry* next;        // 0x10
 };
@@ -2673,7 +2673,7 @@ struct BSNavmesh
 // One chained hash-table slot.  src: reasoned name
 struct MapEntry
 {
-    uint64_t unk00;                  // 0x00
+    uint64_t Name_HeapTypeBits;                  // 0x00
     BSNavmesh* value;   // 0x08
     MapEntry* next;        // 0x10
 };
@@ -3051,10 +3051,10 @@ uint32_t BSPathBuilder_ApplyMeanderSettingsVoid_5_WaveSettingsArrayScrap::AddUni
 
 // @f4 0x142529340
 namespace ns_AutoRegisterPathBuilderFactory_BuildPath_PathBuilderBSPathingRequest {
-class Request
+class BSPathingRequest
 {
 public:
-    virtual ~Request();
+    virtual ~BSPathingRequest();
     virtual uint32_t GetType();
     volatile long references;       // 0x08
 };
@@ -3075,23 +3075,23 @@ struct PathBuilderBSPathingRequest
     char pad00[8];
 };
 
-bool PathBuilderBSPathingRequest_BuildPath(PathBuilderBSPathingRequest* inner, Request** request, HeapPath** path);
+bool PathBuilderBSPathingRequest_BuildPath(PathBuilderBSPathingRequest* inner, BSPathingRequest** request, HeapPath** path);
 
 struct Factory
 {
     char pad00[8];
     PathBuilderBSPathingRequest inner;       // 0x08
 
-    bool AutoRegisterPathBuilderFactory_BuildPath_PathBuilderBSPathingRequest(Request** request, HeapPath** path);
+    bool AutoRegisterPathBuilderFactory_BuildPath_PathBuilderBSPathingRequest(BSPathingRequest** request, HeapPath** path);
 };
 
-bool Factory::AutoRegisterPathBuilderFactory_BuildPath_PathBuilderBSPathingRequest(Request** request, HeapPath** aspRetSolution)
+bool Factory::AutoRegisterPathBuilderFactory_BuildPath_PathBuilderBSPathingRequest(BSPathingRequest** request, HeapPath** aspRetSolution)
 {
     bool result;
     if (*request && (*request)->GetType() == BSPathingRequest_GetClassType())
     {
-        Request* object = *request;
-        Request* temp = object;
+        BSPathingRequest* object = *request;
+        BSPathingRequest* temp = object;
         if (object)
             _InterlockedIncrement(&object->references);
         result = PathBuilderBSPathingRequest_BuildPath(&inner, &temp, aspRetSolution);
@@ -3493,7 +3493,7 @@ struct TableEntry {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSNavmesh_BSTScatterTableScrapAllocator(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)

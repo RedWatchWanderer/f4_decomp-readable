@@ -203,16 +203,16 @@ namespace ns_hclSimClothInstance_overrideSimulationInfo {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-class BlockAllocator {
+class hkMemoryAllocator {
 public:
-    virtual ~BlockAllocator();
+    virtual ~hkMemoryAllocator();
     virtual void* BlockAlloc(int size);
     virtual void BlockFree(void* p, int size);
 };
 
 struct ThreadMemory {
     uint8_t unk00[0x58];
-    BlockAllocator* allocator;  // +0x58
+    hkMemoryAllocator* allocator;  // +0x58
 };
 
 struct hkBool {
@@ -296,16 +296,16 @@ namespace ns_hclSimClothInstance_resetSimulationInfo {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-class BlockAllocator {
+class hkMemoryAllocator {
 public:
-    virtual ~BlockAllocator();
+    virtual ~hkMemoryAllocator();
     virtual void* BlockAlloc(int size);
     virtual void BlockFree(void* p, int size);
 };
 
 struct ThreadMemory {
     uint8_t unk00[0x58];
-    BlockAllocator* allocator;  // +0x58
+    hkMemoryAllocator* allocator;  // +0x58
 };
 
 

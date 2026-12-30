@@ -2514,14 +2514,14 @@ void init_bhkConvert_vHk2BSScaleSC_CombatMagicCaster()
 // @f4 0x142bea6d0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatMagicCaster {
 // A reference-counted object whose low 10 count bits hold the references.
-struct HandleRefObject142be {
+struct NiRefObject {
     virtual void Unused0();
     virtual void DeleteThis();
-    long refCount;
+    long m_uiRefCount;
 };
 
 struct HandleEntry142be {
-    HandleRefObject142be* object;
+    NiRefObject* object;
     uint64_t handleBits;
 };
 
@@ -2534,8 +2534,8 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
     HandleEntry142be* entry = &BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
     for (; i >= 0; --i) {
         --entry;
-        HandleRefObject142be* object = entry->object;
-        if (object && (_InterlockedDecrement(&object->refCount) & 0x3ff) == 0)
+        NiRefObject* object = entry->object;
+        if (object && (_InterlockedDecrement(&object->m_uiRefCount) & 0x3ff) == 0)
             object->DeleteThis();
     }
 }

@@ -5424,7 +5424,7 @@ struct ObjectInterface
 };
 
 // The script object whose getter the thunk forwards to.
-struct Object : ObjectBase, ObjectInterface
+struct RegExp : ObjectBase, ObjectInterface
 {
 };
 
@@ -5449,13 +5449,13 @@ struct BoolResult
 };
 
 // The getter this thunk is bound to.
-extern void (Object::* const Scaleform_GFx_AS3_ThunkFunc0_Method_RegExp_1)(bool&);
+extern void (RegExp::* const Scaleform_GFx_AS3_ThunkFunc0_Method_RegExp_1)(bool&);
 
 // Calls the bound boolean getter on the script object and returns its result as a script value.
 void Scaleform_GFx_AS3_ThunkFunc0_Func_RegExp_1(const ThunkInfo&, Machine& vm, const Value& obj,
                    Value& result, unsigned int, const Value*)
 {
-    Object* target = (Object*)obj.GetObject();
+    RegExp* target = (RegExp*)obj.GetObject();
     BoolResult args(vm, result);
     (target->*Scaleform_GFx_AS3_ThunkFunc0_Method_RegExp_1)(args.value);
 }
@@ -5963,7 +5963,7 @@ struct ObjectInterface
 };
 
 // The script object whose getter the thunk forwards to.
-struct Object : ObjectBase, ObjectInterface
+struct RegExp : ObjectBase, ObjectInterface
 {
 };
 
@@ -5988,13 +5988,13 @@ struct BoolResult
 };
 
 // The getter this thunk is bound to.
-extern void (Object::* const Scaleform_GFx_AS3_ThunkFunc0_Method_RegExp_2)(bool&);
+extern void (RegExp::* const Scaleform_GFx_AS3_ThunkFunc0_Method_RegExp_2)(bool&);
 
 // Calls the bound boolean getter on the script object and returns its result as a script value.
 void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_RegExp_2(const ThunkInfo&, Machine& vm, const Value& obj,
                    Value& result, unsigned int, const Value*)
 {
-    Object* target = (Object*)obj.GetObject();
+    RegExp* target = (RegExp*)obj.GetObject();
     BoolResult args(vm, result);
     (target->*Scaleform_GFx_AS3_ThunkFunc0_Method_RegExp_2)(args.value);
 }
@@ -6409,7 +6409,7 @@ struct ObjectInterface
 };
 
 // The script object whose getter the thunk forwards to.
-struct Object : ObjectBase, ObjectInterface
+struct RegExp : ObjectBase, ObjectInterface
 {
 };
 
@@ -6434,13 +6434,13 @@ struct BoolResult
 };
 
 // The getter this thunk is bound to.
-extern void (Object::* const Scaleform_GFx_AS3_ThunkFunc0_Method_RegExp_3)(bool&);
+extern void (RegExp::* const Scaleform_GFx_AS3_ThunkFunc0_Method_RegExp_3)(bool&);
 
 // Calls the bound boolean getter on the script object and returns its result as a script value.
 void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_RegExp_3(const ThunkInfo&, Machine& vm, const Value& obj,
                    Value& result, unsigned int, const Value*)
 {
-    Object* target = (Object*)obj.GetObject();
+    RegExp* target = (RegExp*)obj.GetObject();
     BoolResult args(vm, result);
     (target->*Scaleform_GFx_AS3_ThunkFunc0_Method_RegExp_3)(args.value);
 }
@@ -7209,7 +7209,7 @@ struct ObjectInterface
 };
 
 // The script object whose getter the thunk forwards to.
-struct Object : ObjectBase, ObjectInterface
+struct RegExp : ObjectBase, ObjectInterface
 {
 };
 
@@ -7234,13 +7234,13 @@ struct BoolResult
 };
 
 // The getter this thunk is bound to.
-extern void (Object::* const Scaleform_GFx_AS3_ThunkFunc0_Method_RegExp_6)(bool&);
+extern void (RegExp::* const Scaleform_GFx_AS3_ThunkFunc0_Method_RegExp_6)(bool&);
 
 // Calls the bound boolean getter on the script object and returns its result as a script value.
 void Scaleform_GFx_AS3_ThunkFunc0_Func_RegExp_6(const ThunkInfo&, Machine& vm, const Value& obj,
                    Value& result, unsigned int, const Value*)
 {
-    Object* target = (Object*)obj.GetObject();
+    RegExp* target = (RegExp*)obj.GetObject();
     BoolResult args(vm, result);
     (target->*Scaleform_GFx_AS3_ThunkFunc0_Method_RegExp_6)(args.value);
 }
@@ -7418,7 +7418,7 @@ struct ObjectInterface
 };
 
 // The script object whose getter the thunk forwards to.
-struct Object : ObjectBase, ObjectInterface
+struct RegExp : ObjectBase, ObjectInterface
 {
 };
 
@@ -7443,13 +7443,13 @@ struct BoolResult
 };
 
 // The getter this thunk is bound to.
-extern void (Object::* const Scaleform_GFx_AS3_ThunkFunc0_Method_RegExp_7)(bool&);
+extern void (RegExp::* const Scaleform_GFx_AS3_ThunkFunc0_Method_RegExp_7)(bool&);
 
 // Calls the bound boolean getter on the script object and returns its result as a script value.
 void Scaleform_GFx_AS3_ThunkFunc0_Func_RegExp_7(const ThunkInfo&, Machine& vm, const Value& obj,
                    Value& result, unsigned int, const Value*)
 {
-    Object* target = (Object*)obj.GetObject();
+    RegExp* target = (RegExp*)obj.GetObject();
     BoolResult args(vm, result);
     (target->*Scaleform_GFx_AS3_ThunkFunc0_Method_RegExp_7)(args.value);
 }
@@ -75119,9 +75119,9 @@ struct DefArgs {
 
 struct BaseA { uint64_t a; };
 struct BaseB { uint64_t b; };
-struct Target : BaseA, BaseB {};
+struct GlobalObjectCPP : BaseA, BaseB {};
 
-typedef void (Target::*MethodPtr)(ASString&, const Value&);
+typedef void (GlobalObjectCPP::*MethodPtr)(ASString&, const Value&);
 extern MethodPtr Scaleform_GFx_AS3_ThunkFunc1_Method_GlobalObjectCPP_88;
 
 struct UnboxBase {
@@ -75144,7 +75144,7 @@ struct ThunkInfo {
 
 // src: PC_PDB_2019 0x14218c5b0
 void ThunkInfo::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
-    Target* obj = (Target*)_this.value.vptr.p1;
+    GlobalObjectCPP* obj = (GlobalObjectCPP*)_this.value.vptr.p1;
     DefArgs def_ags = DefArgs(Value(Scaleform_GFx_AS3_Value_GetUndefined()));
     UnboxArgV1 args(vm, result, argc, argv, def_ags);
     if (!vm.handleException) {
@@ -79286,9 +79286,9 @@ struct LocalVM {
 
 struct BaseA { uint64_t a; };
 struct BaseB { uint64_t b; };
-struct Target : BaseA, BaseB {};
+struct Array : BaseA, BaseB {};
 
-typedef void (Target::*MethodPtr)(SPtr&, int32_t, int32_t);
+typedef void (Array::*MethodPtr)(SPtr&, int32_t, int32_t);
 extern MethodPtr Scaleform_GFx_AS3_ThunkFunc2_Method_Array_8;
 
 struct UnboxBase {
@@ -79332,7 +79332,7 @@ struct ThunkInfo {
 
 // src: PC_PDB_2019 0x14218f3f0
 void ThunkInfo::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
-    Target* obj = (Target*)_this.value.vptr.p1;
+    Array* obj = (Array*)_this.value.vptr.p1;
     UnboxArgV2 args(vm, result, argc, argv, 0, 0xFFFFFF);
     if (!vm.handleException) {
         (obj->*Scaleform_GFx_AS3_ThunkFunc2_Method_Array_8)(args.r, args.a1, args.a2);
@@ -80085,8 +80085,8 @@ struct DefArgs {
 struct LocalVM { uint8_t unk00[0xA8]; bool handleException; };
 struct BaseA { uint64_t a; };
 struct BaseB { uint64_t b; };
-struct Target : BaseA, BaseB {};
-typedef void (Target::*MethodPtr)(int32_t&, const Value&, int32_t);
+struct Array : BaseA, BaseB {};
+typedef void (Array::*MethodPtr)(int32_t&, const Value&, int32_t);
 extern MethodPtr Scaleform_GFx_AS3_ThunkFunc2_Method_Array_13;
 
 struct UnboxBase {
@@ -80116,7 +80116,7 @@ struct ThunkInfo {
 };
 // src: PC_PDB_2019 0x142190210
 void ThunkInfo::Scaleform_GFx_AS3_ThunkFunc2_Func_13_long(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
-    Target* obj = (Target*)_this.value.vptr.p1;
+    Array* obj = (Array*)_this.value.vptr.p1;
     DefArgs def_ags(Value(Scaleform_GFx_AS3_Value_GetUndefined()), 0);
     UnboxArgV2 args(vm, result, argc, argv, def_ags);
     if (!vm.handleException) {
@@ -80186,8 +80186,8 @@ struct DefArgs {
 struct LocalVM { uint8_t unk00[0xA8]; bool handleException; };
 struct BaseA { uint64_t a; };
 struct BaseB { uint64_t b; };
-struct Target : BaseA, BaseB {};
-typedef void (Target::*MethodPtr)(int32_t&, const Value&, int32_t);
+struct Array : BaseA, BaseB {};
+typedef void (Array::*MethodPtr)(int32_t&, const Value&, int32_t);
 extern MethodPtr Scaleform_GFx_AS3_ThunkFunc2_Method_Array_14;
 
 struct UnboxBase {
@@ -80217,7 +80217,7 @@ struct ThunkInfo {
 };
 // src: PC_PDB_2019 0x1421903e0
 void ThunkInfo::Scaleform_GFx_AS3_ThunkFunc2_Func_14_long(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
-    Target* obj = (Target*)_this.value.vptr.p1;
+    Array* obj = (Array*)_this.value.vptr.p1;
     DefArgs def_ags(Value(Scaleform_GFx_AS3_Value_GetUndefined()), 0x7FFFFFFF);
     UnboxArgV2 args(vm, result, argc, argv, def_ags);
     if (!vm.handleException) {

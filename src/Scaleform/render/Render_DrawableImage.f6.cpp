@@ -22,8 +22,8 @@ struct RefCounted {
     virtual void v0() = 0;
     virtual void AddRef() = 0;
     virtual void Release() = 0;
-    virtual void v3() = 0;
-    virtual void v4() = 0;
+    virtual void GetImageType() = 0;
+    virtual void GetFormat() = 0;
     virtual Size GetSize() const = 0;
 };
 
@@ -162,8 +162,8 @@ struct RefCounted {
     virtual void v0() = 0;
     virtual void AddRef() = 0;
     virtual void Release() = 0;
-    virtual void v3() = 0;
-    virtual void v4() = 0;
+    virtual void GetImageType() = 0;
+    virtual void GetFormat() = 0;
     virtual Size GetSize() const = 0;
 };
 
@@ -4421,8 +4421,8 @@ struct RefCounted {
     virtual void v0() = 0;
     virtual void AddRef() = 0;
     virtual void Release() = 0;
-    virtual void v3() = 0;
-    virtual void v4() = 0;
+    virtual void GetImageType() = 0;
+    virtual void GetFormat() = 0;
     virtual Size GetSize() const = 0;
 };
 
@@ -4683,8 +4683,8 @@ struct RefCounted {
     virtual void v0() = 0;
     virtual void AddRef() = 0;
     virtual void Release() = 0;
-    virtual void v3() = 0;
-    virtual void v4() = 0;
+    virtual void GetImageType() = 0;
+    virtual void GetFormat() = 0;
     virtual Size GetSize() const = 0;
 };
 
@@ -5070,8 +5070,8 @@ struct RefCounted {
     virtual void v0() = 0;
     virtual void AddRef() = 0;
     virtual void Release() = 0;
-    virtual void v3() = 0;
-    virtual void v4() = 0;
+    virtual void GetImageType() = 0;
+    virtual void GetFormat() = 0;
     virtual Size GetSize() const = 0;
 };
 

@@ -90,16 +90,16 @@ namespace ns_hkArray_hkbHandIkControlsModifier_Hand_hkContainerHeapAllocator_dto
 // addr: 0x1400603a0
 // src: reasoned name
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
-extern Allocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 struct Buffer {
     void* data;
@@ -115,8 +115,8 @@ void hkArray_hkbHandIkControlsModifier_Hand_hkContainerHeapAllocator_dtor(Buffer
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 0x70;
-        Allocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->unk20(buffer->data, bytes);
+        hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
+        allocator->bufFree(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -127,13 +127,13 @@ void hkArray_hkbHandIkControlsModifier_Hand_hkContainerHeapAllocator_dtor(Buffer
 namespace ns_hkbHandIkControlsModifier_dtor {
 class LocalObject;
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 extern LocalObject hkContainerHeapAllocator_s_alloc;
@@ -154,8 +154,8 @@ void hkbHandIkControlsModifier_dtor(hkbHandIkControlsModifier* object)
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 0x70;
-        Allocator* allocator = reinterpret_cast<Allocator*>(&hkContainerHeapAllocator_s_alloc);
-        allocator->unk20(object->m_hands_m_data, bytes);
+        hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc);
+        allocator->bufFree(object->m_hands_m_data, bytes);
     }
     object->m_hands_m_data = 0;
     object->m_hands_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
@@ -173,7 +173,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -183,7 +183,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hkbHandIkControlsModifier_operator_new(unsigned long long nbytes)
@@ -367,16 +367,16 @@ namespace ns_hkArray_clearAndDeallocate_hkbHandIkControlsModifier {
 // addr: 0x1400603a0
 // src: reasoned name
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
-extern Allocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 struct Buffer {
     void* data;
@@ -392,8 +392,8 @@ void hkArray_clearAndDeallocate_hkbHandIkControlsModifier(Buffer* buffer)
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 0x70;
-        Allocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->unk20(buffer->data, bytes);
+        hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
+        allocator->bufFree(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);

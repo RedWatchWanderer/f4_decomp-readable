@@ -32,10 +32,10 @@
 
 // @f4 0x141dbcb40
 namespace ns_bhkCollisionQuery_InitSDM {
-class DispatchInterface_9c {
+class hkMemoryAllocator {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual uint64_t blockAlloc(uint32_t) = 0;
 };
 uint64_t hkSemaphore_ctor(uint64_t, uint32_t, uint32_t, uint32_t);
 
@@ -83,7 +83,7 @@ void bhkCollisionQuery_InitSDM()
     ullClosestResultEnd = static_cast<uint64_t>(0);
     const uint64_t callResult1 = reinterpret_cast<uintptr_t>(TlsGetValue(static_cast<DWORD>(value1)));
     const uint64_t value21 = *reinterpret_cast<const uint64_t*>(callResult1 + 0x58);
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_9c*>(value21)->Invoke(static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x8));
+    const uint64_t callResult2 = reinterpret_cast<hkMemoryAllocator*>(value21)->blockAlloc(static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x8));
     if (!(callResult2 == 0)) {
         const uint64_t callResult3 = hkSemaphore_ctor(callResult2, 0, 0x3e8, 0);
         pBusyWaitSema = callResult3;
@@ -101,7 +101,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 extern unsigned long hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread's memory router
 extern void* pBusyWaitSema;  // the current instance
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void Unused0();
     virtual void Unused1();
     virtual void BlockFree(void* block, int size);
@@ -117,7 +117,7 @@ void bhkCollisionQuery_KillSDM()
     if (instance) {
         hkSemaphore_dtor(instance);
         char* router = static_cast<char*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        (*reinterpret_cast<Allocator**>(router + 0x58))->BlockFree(instance, 8);
+        (*reinterpret_cast<hkMemoryAllocator**>(router + 0x58))->BlockFree(instance, 8);
     }
     pBusyWaitSema = 0;
 }
@@ -2412,16 +2412,16 @@ void Array::ClearAndDeallocate() {
 // @f4 0x141dc0630
 namespace ns_hkArray_hknpRayCastQuery_hkContainerHeapAllocator_dtor {
 
-struct HeapAllocator
+struct hkMemoryAllocator
 {
-    virtual ~HeapAllocator();
+    virtual ~hkMemoryAllocator();
     virtual void* BlockAllocate(int32_t bytes);
     virtual void BlockFree(void* memory, int32_t bytes);
     virtual void* BufferAllocate(int32_t& bytes);
     virtual void BufferFree(void* memory, int32_t bytes);
 };
 
-extern HeapAllocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 struct SolverArray
 {
@@ -2438,7 +2438,7 @@ void SolverArray::hkArray_hknpRayCastQuery_hkContainerHeapAllocator_dtor()
     count = 0;
     if (capacity >= 0)
     {
-        HeapAllocator* heap = &hkContainerHeapAllocator_s_alloc;
+        hkMemoryAllocator* heap = &hkContainerHeapAllocator_s_alloc;
         heap->BufferFree(entries, (capacity & 0x3fffffff) * sizeof(hknpRayCastQuery));
     }
     entries = 0;
@@ -2495,17 +2495,17 @@ class hkContainerHeapAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
 
-struct Elem
+struct hknpBSCustomCollisionFilter
 {
-	virtual ~Elem();
+	virtual ~hknpBSCustomCollisionFilter();
 
 	char m_pad[32];
 };
@@ -2537,7 +2537,7 @@ hkArray<T, A>::~hkArray()
 	m_data = 0;
 	m_capacityAndFlags = 0x80000000;
 }
-template hkArray<Elem, hkContainerHeapAllocator>::~hkArray();
+template hkArray<hknpBSCustomCollisionFilter, hkContainerHeapAllocator>::~hkArray();
 }   // namespace ns_hkArray_hknpBSCustomCollisionFilter_hkContainerHeapAllocator_dtor
 
 // @f4 0x141dc0850
@@ -2554,9 +2554,9 @@ struct ThreadScratchAllocator
     char* slabStart;
 };
 
-struct HeapAllocator
+struct hkMemoryAllocator
 {
-    virtual ~HeapAllocator();
+    virtual ~hkMemoryAllocator();
     virtual void* BlockAllocate(int32_t bytes);
     virtual void BlockFree(void* memory, int32_t bytes);
     virtual void* BufferAllocate(int32_t& bytes);
@@ -2564,7 +2564,7 @@ struct HeapAllocator
 };
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
-extern HeapAllocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 void hkLifoAllocator_slowBlockFree(ThreadScratchAllocator* allocator, char* memory, int32_t bytes);
 
@@ -2598,7 +2598,7 @@ void ScratchArray::hkLocalArray_hknpShape_dtor()
     count = 0;
     if (capacity >= 0)
     {
-        HeapAllocator* heap = &hkContainerHeapAllocator_s_alloc;
+        hkMemoryAllocator* heap = &hkContainerHeapAllocator_s_alloc;
         heap->BufferFree(blocks, (capacity & 0x3fffffff) * sizeof(uint64_t));
     }
     blocks = 0;
@@ -2681,16 +2681,16 @@ hkLocalArray<hknpBSCustomCollisionFilter>::~hkLocalArray()
 
 // @f4 0x141dc0e00
 namespace ns_hknpFixedClosestHitCollector_dtor {
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
-extern Allocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 extern const void* const hkBaseObject_vftable[];
 
 struct hknpCollisionResult {
@@ -2714,8 +2714,8 @@ void hknpFixedClosestHitCollector_dtor(hknpFixedClosestHitCollector* object)
     {
         uint32_t entryCount = static_cast<uint32_t>(object->Results_m_capacityAndFlags) & 0x3fffffffu;
         uint32_t bytes = entryCount * 96;
-        Allocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->unk20(object->Results_m_data, bytes);
+        hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
+        allocator->bufFree(object->Results_m_data, bytes);
     }
     object->Results_m_data = 0;
     object->Results_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
@@ -3478,9 +3478,9 @@ class hkContainerHeapAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 
@@ -3525,9 +3525,9 @@ class hkContainerHeapAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 
@@ -3571,9 +3571,9 @@ class hkContainerHeapAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 
@@ -3616,7 +3616,7 @@ template void hkArray<Elem, hkContainerHeapAllocator>::clearAndDeallocate();
 // @f4 0x141dc1920
 namespace ns_hkArray_hknpShapeCastQuery_hkContainerHeapAllocator_clearAndDeallocate {
 struct Object;
-struct Object2;
+struct hkMemoryAllocator;
 
 struct Object
 {
@@ -3625,13 +3625,13 @@ struct Object
     int mc; // +0xc
 };
 
-struct Object2
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4(void*, int);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void*, int);
 };
 
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
@@ -3642,7 +3642,7 @@ void hkArray_hknpShapeCastQuery_hkContainerHeapAllocator_clearAndDeallocate(Obje
     apArg1->m8 = 0;
     if (value >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m0, (value & 0x3fffffff) * 0x80);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m0, (value & 0x3fffffff) * 0x80);
     }
     apArg1->m0 = 0;
     apArg1->mc = 0x80000000;
@@ -4534,11 +4534,11 @@ void init_bhkConvert_vBS2HkScaleSC_bhkCollisionQuery()
 
 // @f4 0x142c00480
 namespace ns_atexit_ClosestRequestA {
-struct RefObject
+struct hkReferencedObject
 {
     virtual void unk00() = 0;
     virtual void unk08() = 0;
-    virtual void unk10() = 0;
+    virtual void getClassType() = 0;
     virtual void release() = 0;
     uint16_t refCount;
     uint16_t flags;
@@ -4546,7 +4546,7 @@ struct RefObject
 
 struct Slot
 {
-    RefObject* object;
+    hkReferencedObject* object;
     uint8_t unk08[0x48];
 };
 
@@ -4558,7 +4558,7 @@ void atexit_ClosestRequestA()
     Slot* slot = &ClosestResultA_0_m_queryBodyInfo_m_shapeUserData_m_storage;
     do
     {
-        RefObject* object = slot[-1].object;
+        hkReferencedObject* object = slot[-1].object;
         --slot;
         if (object != 0 && object->flags != 0)
         {
@@ -4583,11 +4583,11 @@ void atexit_ClosestRequestA()
 
 // @f4 0x142c00500
 namespace ns_atexit_RayCastRequestA {
-struct RefObject
+struct hkReferencedObject
 {
     virtual void unk00() = 0;
     virtual void unk08() = 0;
-    virtual void unk10() = 0;
+    virtual void getClassType() = 0;
     virtual void release() = 0;
     uint16_t refCount;
     uint16_t flags;
@@ -4595,7 +4595,7 @@ struct RefObject
 
 struct Slot
 {
-    RefObject* object;
+    hkReferencedObject* object;
     uint8_t unk08[0x48];
 };
 
@@ -4607,7 +4607,7 @@ void atexit_RayCastRequestA()
     Slot* slot = &RayCastResultA_0_m_queryBodyInfo_m_shapeUserData_m_storage;
     do
     {
-        RefObject* object = slot[-1].object;
+        hkReferencedObject* object = slot[-1].object;
         --slot;
         if (object != 0 && object->flags != 0)
         {
@@ -4632,11 +4632,11 @@ void atexit_RayCastRequestA()
 
 // @f4 0x142c00580
 namespace ns_atexit_ShapeCastRequestA {
-struct RefObject
+struct hkReferencedObject
 {
     virtual void unk00() = 0;
     virtual void unk08() = 0;
-    virtual void unk10() = 0;
+    virtual void getClassType() = 0;
     virtual void release() = 0;
     uint16_t refCount;
     uint16_t flags;
@@ -4644,7 +4644,7 @@ struct RefObject
 
 struct Slot
 {
-    RefObject* object;
+    hkReferencedObject* object;
     uint8_t unk08[0x48];
 };
 
@@ -4656,7 +4656,7 @@ void atexit_ShapeCastRequestA()
     Slot* slot = &ShapeCastResultA_0_m_queryBodyInfo_m_shapeUserData_m_storage;
     do
     {
-        RefObject* object = slot[-1].object;
+        hkReferencedObject* object = slot[-1].object;
         --slot;
         if (object != 0 && object->flags != 0)
         {

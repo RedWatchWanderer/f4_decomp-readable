@@ -17,14 +17,14 @@ void finishLoadedObjectBSLimbIKModifier(void* apThis)
 namespace ns_cleanupLoadedObjectBSLimbIKModifier {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct BSLimbIKModifier;
 
-struct Object
+struct BSLimbIKModifier
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjectBSLimbIKModifier(Object* p)
+void cleanupLoadedObjectBSLimbIKModifier(BSLimbIKModifier* p)
 {
     p->vf0(0);
 }

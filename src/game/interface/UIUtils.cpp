@@ -1646,7 +1646,7 @@ namespace ns_ReferenceHasArmor {
 struct ArmorQuery;
 struct FormProperty;
 struct InventorySource;
-struct ArmorComponent {
+struct BGSKeywordForm {
     virtual void Unresolved();
     virtual bool Matches(ArmorQuery* query, bool useDefault);
 };
@@ -1720,7 +1720,7 @@ struct InventoryObject {
     uint64_t unknown200;
     uint64_t unknown208;
 
-    ArmorComponent armorComponent;
+    BGSKeywordForm armorComponent;
 };
 
 struct InventoryEntry {
@@ -3304,7 +3304,7 @@ struct HashNode {
 struct HashTable {
     uint32_t reserved0;
     uint32_t bucketCount;
-    uint64_t reserved8;
+    uint64_t m_next;
     HashNode* endSentinel;
 };
 
@@ -4007,10 +4007,10 @@ namespace ns_BSTArray_NiPointer_Actor_BSTArrayHeapAllocator_Clear {
 typedef volatile long AtomicLong;
 
 // A node held by the array: its reference-count sub-object sits at +0x20.
-struct RefCountedNode {
+struct NiRefObject {
     virtual void unkVirtual();
     virtual void Release();
-    uint32_t lockCount;  // 0x08
+    uint32_t m_uiRefCount;  // 0x08
 };
 
 struct ArrayNode {
@@ -4018,7 +4018,7 @@ struct ArrayNode {
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    RefCountedNode ref;  // 0x20
+    NiRefObject ref;  // 0x20
 };
 
 // The heap allocator is the leading sub-object, so Deallocate() acts on the
@@ -4036,8 +4036,8 @@ void BSTArray_NiPointer_Actor_BSTArrayHeapAllocator_Clear(ArrayLike* self, bool 
         for (size_t i = count; i != 0; --i) {
             ArrayNode* node = *elements;
             if (node != nullptr) {
-                RefCountedNode* ref = &node->ref;
-                if ((_InterlockedDecrement((AtomicLong*)&ref->lockCount) & 0x3ff) == 0) {
+                NiRefObject* ref = &node->ref;
+                if ((_InterlockedDecrement((AtomicLong*)&ref->m_uiRefCount) & 0x3ff) == 0) {
                     ref->Release();
                 }
             }

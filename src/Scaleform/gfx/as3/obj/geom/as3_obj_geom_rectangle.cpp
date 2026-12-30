@@ -1384,17 +1384,17 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_Vector3D_23(void* owner, VM* vm, Animatio
 
 // @f4 0x1423bf310
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Rectangle_17 {
-struct ASStringNode : NativeBaseA, NativeBaseB
+struct Rectangle : NativeBaseA, NativeBaseB
 {
 };
 
-extern void (ASStringNode::*Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_17)(bool& result, uint64_t handle);
+extern void (Rectangle::*Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_17)(bool& result, uint64_t handle);
 
 struct Value
 {
     uint64_t unknown00;
     uint64_t unknown08;
-    ASStringNode* target;  // 0x10
+    Rectangle* target;  // 0x10
 };
 
 // Temporary argument value; releases what it holds when it goes out of scope.
@@ -1438,7 +1438,7 @@ struct CallContext
 void Scaleform_GFx_AS3_ThunkFunc1_Func_Rectangle_17(void* self, CallState* vm, Value* obj, ResultSlot* out,
                    uint32_t argc, void* argv)
 {
-    ASStringNode* target = obj->target;
+    Rectangle* target = obj->target;
     CallContext args = { vm, out, false, 0 };
     if (argc > 0)
     {
@@ -2181,17 +2181,17 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_Transform_4_Matrix(void* unused, VM* ctx,
 
 // @f4 0x1423bfec0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Rectangle_23 {
-struct ASStringNode : NativeBaseA, NativeBaseB
+struct Rectangle : NativeBaseA, NativeBaseB
 {
 };
 
-extern void (ASStringNode::*Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_23)(bool& result);
+extern void (Rectangle::*Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_23)(bool& result);
 
 struct Value
 {
     uint64_t unknown00;
     uint64_t unknown08;
-    ASStringNode* target;  // 0x10
+    Rectangle* target;  // 0x10
 };
 
 void Scaleform_GFx_AS3_ThunkFunc0_Func_Rectangle_23(void* self, CallState* vm, Value* obj, ResultSlot* out)
@@ -2365,12 +2365,12 @@ struct InstanceInterface {
     void* unk00;
 };
 // The native object the thunk calls into (more than one base, so its member pointers carry a this adjustment).
-struct Instance : InstanceBase, InstanceInterface {
+struct Rectangle : InstanceBase, InstanceInterface {
 };
 
 double Scaleform_GFx_NumberUtil_NaN();
 
-extern void (Instance::*Scaleform_GFx_AS3_ThunkFunc2_Method_Rectangle_24)(Value& result, double a0, double a1);
+extern void (Rectangle::*Scaleform_GFx_AS3_ThunkFunc2_Method_Rectangle_24)(Value& result, double a0, double a1);
 
 struct DefaultArgs {
     DefaultArgs(double first, double second) : a0(first), a1(second) {}
@@ -2408,7 +2408,7 @@ struct UnboxArgs2 : UnboxArgs1 {
 // exception, calls the bound method with the result value and both numbers.
 void Scaleform_GFx_AS3_ThunkFunc2_Func_Rectangle_24(const ThunkInfo& info, VM& vm, const Value& obj, Value& result, unsigned argc, const Value* argv)
 {
-    Instance* object = static_cast<Instance*>(obj.object);
+    Rectangle* object = static_cast<Rectangle*>(obj.object);
     UnboxArgs2 args(vm, result, argc, argv, DefaultArgs(Scaleform_GFx_NumberUtil_NaN(), Scaleform_GFx_NumberUtil_NaN()));
     if (!vm.IsException())
         (object->*Scaleform_GFx_AS3_ThunkFunc2_Method_Rectangle_24)(args.result, args.a0, args.a1);
@@ -2876,9 +2876,9 @@ struct LocalVM {
 
 struct BaseA { uint64_t a; };
 struct BaseB { uint64_t b; };
-struct Target : BaseA, BaseB {};
+struct Matrix : BaseA, BaseB {};
 
-typedef void (Target::*MethodPtr)(Value&, double, double, double, double, double);
+typedef void (Matrix::*MethodPtr)(Value&, double, double, double, double, double);
 extern MethodPtr Scaleform_GFx_AS3_ThunkFunc5_Method_Matrix_2;
 
 struct UnboxBase {
@@ -2946,7 +2946,7 @@ struct ThunkInfo {
 
 // src: PC_PDB_2019 0x1423c07b0
 void ThunkInfo::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
-    Target* obj = (Target*)_this.value.vptr.p1;
+    Matrix* obj = (Matrix*)_this.value.vptr.p1;
     UnboxArgV5 args(vm, result, argc, argv, Scaleform_GFx_NumberUtil_NaN(), Scaleform_GFx_NumberUtil_NaN(), 0.0, 0.0, 0.0);
     if (!vm.handleException) {
         (obj->*Scaleform_GFx_AS3_ThunkFunc5_Method_Matrix_2)(*args.result, args.a1, args.a2, args.a3, args.a4, args.a5);
@@ -4271,11 +4271,11 @@ struct Value
 };
 
 
-struct ASStringNode : public HandlerBaseA, public HandlerBaseB
+struct ColorTransform : public HandlerBaseA, public HandlerBaseB
 {
 };
 
-typedef void (ASStringNode::*HandlerMethod)(void* data, uint32_t value);
+typedef void (ColorTransform::*HandlerMethod)(void* data, uint32_t value);
 
 extern HandlerMethod Scaleform_GFx_AS3_ThunkFunc1_Method_ColorTransform_ulong;
 
@@ -4283,7 +4283,7 @@ struct Owner
 {
     uint64_t unk00;
     uint64_t unk08;
-    ASStringNode* handler;
+    ColorTransform* handler;
 };
 
 struct VM
@@ -4321,7 +4321,7 @@ struct CallArgs
 
 void Scaleform_GFx_AS3_ThunkFunc1_Func_ColorTransform_ulong(void* self, VM* vm, Owner* obj, void* result, uint32_t argc, const Value* argv)
 {
-    ASStringNode* handler = obj->handler;
+    ColorTransform* handler = obj->handler;
     CallArgs args = { vm, result, 0 };
     if (argc > 0)
     {
@@ -4392,7 +4392,7 @@ void CallNumberMethodThunk(void* context, ScaleformVMState* vm, ScaleformValue* 
 // @f4 0x1423c2560
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_geom_Matrix3D_MakeClassTraits {
 // A memory allocator exposing Allocate in virtual slot 0x50.  src: reasoned name (vtable slot).
-struct Allocator {
+struct MemoryHeap {
     virtual void slot00() = 0;
     virtual void slot01() = 0;
     virtual void slot02() = 0;
@@ -4409,7 +4409,7 @@ struct Allocator {
 // The object that owns the allocator.  src: reasoned name (allocator at +0x30).
 struct Creator {
     uint64_t unk00, unk08, unk10, unk18, unk20, unk28;
-    Allocator* allocator;       // +0x30
+    MemoryHeap* allocator;       // +0x30
 };
 
 // The pair of created objects returned by the factory.  src: reasoned name.
@@ -4429,7 +4429,7 @@ extern "C" void Scaleform_GFx_AS3_Class_ctor(void* object, void* first);
 Result* Scaleform_GFx_AS3_ClassTraits_fl_geom_Matrix3D_MakeClassTraits(Result* __restrict result, Creator* __restrict vm)
 {
     void* first;
-    Allocator* allocator = vm->allocator;
+    MemoryHeap* allocator = vm->allocator;
     first = allocator->Allocate(0xd0, 0);
     if (first)
     {
@@ -5023,17 +5023,17 @@ void CallNumberMethodThunk(void* context, ScaleformVMState* vm, ScaleformValue* 
 
 // @f4 0x1423c2f10
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Matrix3D_15 {
-struct ASStringNode : NativeBaseA, NativeBaseB
+struct Matrix3D : NativeBaseA, NativeBaseB
 {
 };
 
-extern void (ASStringNode::*Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_15)(bool& result);
+extern void (Matrix3D::*Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_15)(bool& result);
 
 struct Value
 {
     uint64_t unknown00;
     uint64_t unknown08;
-    ASStringNode* target;  // 0x10
+    Matrix3D* target;  // 0x10
 };
 
 void Scaleform_GFx_AS3_ThunkFunc0_Func_Matrix3D_15(void* self, CallState* vm, Value* obj, ResultSlot* out)
@@ -6050,8 +6050,8 @@ uint64_t Scaleform_GFx_AS3_Impl_GetMethodDefArg_fl_geom(uint64_t arg1, uint64_t 
 namespace ns_Scaleform_GFx_AS3_Impl_GetMethodDefArg_fl_geom_Matrix3D_21 {
 // Reference-counted modifier produced by the factory; +0x18 is its count.
 struct Modifier {
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t m_currentBlock;
+    uint64_t m_currentByteLocation;
     uint64_t unk10;
     int32_t refCount;       // +0x18
 };
@@ -7977,7 +7977,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_InstanceTraits_fl_ge
 
 // @f4 0x1423c69a0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_ColorTransform_ctor {
-struct Object
+struct ColorTransform
 {
 	void** pVtable;
 	char pad08[0x38];
@@ -7990,10 +7990,10 @@ struct Object
 	unsigned __int64 u70;
 	unsigned __int64 u78;
 };
-void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(Object* apThis);
+void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(ColorTransform* apThis);
 extern void* Scaleform_GFx_AS3_Instances_fl_geom_ColorTransform_vftable[];
 
-Object* Scaleform_GFx_AS3_Instances_fl_geom_ColorTransform_ctor(Object* apThis)
+ColorTransform* Scaleform_GFx_AS3_Instances_fl_geom_ColorTransform_ctor(ColorTransform* apThis)
 {
 	Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(apThis);
 	apThis->pVtable = Scaleform_GFx_AS3_Instances_fl_geom_ColorTransform_vftable;
@@ -8305,7 +8305,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_InstanceTraits_fl_ge
 
 // @f4 0x1423c6cc0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Point_ctor {
-struct Object
+struct Point
 {
 	void** pVtable;
 	char pad08[0x38];
@@ -8313,9 +8313,9 @@ struct Object
 	unsigned __int64 u48;
 };
 extern void* Scaleform_GFx_AS3_Instances_fl_geom_Point_vftable[];
-void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(Object* apThis);
+void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(Point* apThis);
 
-Object* Scaleform_GFx_AS3_Instances_fl_geom_Point_ctor(Object* apThis)
+Point* Scaleform_GFx_AS3_Instances_fl_geom_Point_ctor(Point* apThis)
 {
 	Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(apThis);
 	apThis->pVtable = Scaleform_GFx_AS3_Instances_fl_geom_Point_vftable;
@@ -9274,7 +9274,7 @@ struct VM
     uint8_t skip;
 };
 
-struct Object
+struct Point
 {
     char field_00[0x20];
     uint32_t refs;
@@ -9284,18 +9284,18 @@ struct Holder
 {
     VM* context;
     void* target;
-    Object* object;
+    Point* object;
 };
 
-extern void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(void* target, Object* object);
-extern void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Object* object);
+extern void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(void* target, Point* object);
+extern void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Point* object);
 
-inline bool IsTagged(Object* object)
+inline bool IsTagged(Point* object)
 {
     return (reinterpret_cast<uintptr_t>(object) & 1) != 0;
 }
 
-inline void Release(Object* object)
+inline void Release(Point* object)
 {
     if (object && !IsTagged(object)) {
         uint32_t refs = object->refs;
@@ -9311,17 +9311,17 @@ void Scaleform_GFx_AS3_UnboxArgV1_dtor_Point(Holder* holder)
 {
     if (!holder->context->skip) {
         void* target = holder->target;
-        Object* object = holder->object;
+        Point* object = holder->object;
         if (object) {
             object->refs = (object->refs + 1) & 0x8fbfffff;
         }
         Scaleform_GFx_AS3_Value_AssignUnsafe_Object(target, object);
         Release(object);
     }
-    Object* held = holder->object;
+    Point* held = holder->object;
     if (held) {
         if (IsTagged(held)) {
-            holder->object = reinterpret_cast<Object*>(reinterpret_cast<uintptr_t>(held) - 1);
+            holder->object = reinterpret_cast<Point*>(reinterpret_cast<uintptr_t>(held) - 1);
             return;
         }
         uint32_t refs = held->refs;
@@ -10631,7 +10631,7 @@ void* Scaleform_Render_operator_mul_Matrix3x4(void* apThis)
 namespace ns_Scaleform_operator_add_String_GFx {
 uint64_t Scaleform_String_ctor_uint64(uint64_t, uint64_t, uint32_t);
 uint64_t Scaleform_String_operator_add_SF_String(uint64_t, uint64_t, uint64_t);
-class DispatchInterface_4b {
+class MemoryHeap {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -10645,7 +10645,7 @@ public:
     virtual void ReservedSlot9() = 0;
     virtual void ReservedSlot10() = 0;
     virtual void ReservedSlot11() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t Free(uint64_t) = 0;
 };
 
 extern uint64_t Scaleform_Memory_pGlobalHeap;
@@ -10663,7 +10663,7 @@ uint64_t Scaleform_operator_add_String_GFx(uint64_t arg1, uint64_t l, uint64_t r
     if (!(atomicValue591 != 0)) {
         const uint64_t value651 = Scaleform_Memory_pGlobalHeap;
         const uint64_t value721 = *reinterpret_cast<const uint64_t*>(value651);
-        reinterpret_cast<DispatchInterface_4b*>(value651)->Invoke((value501 & 0xfffffffffffffffcULL));
+        reinterpret_cast<MemoryHeap*>(value651)->Free((value501 & 0xfffffffffffffffcULL));
     }
     return arg1;
 }
@@ -10683,24 +10683,24 @@ struct TaggedTarget
     unsigned int refBits;
 };
 
-struct GlobalHeap
+struct MemoryHeap
 {
     virtual void Unk_00();
-    virtual void Unk_01();
-    virtual void Unk_02();
-    virtual void Unk_03();
-    virtual void Unk_04();
-    virtual void Unk_05();
-    virtual void Unk_06();
-    virtual void Unk_07();
-    virtual void Unk_08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void Unk_09();
     virtual void Unk_0A();
-    virtual void Unk_0B();
+    virtual void Realloc();
     virtual void Free(void* a_block);
 };
 
-extern GlobalHeap* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct ColorTransform
 {
@@ -10737,20 +10737,20 @@ ColorTransform* ColorTransform::Scaleform_GFx_AS3_ClassTraits_fl_geom_ColorTrans
 // @f4 0x1423c8560
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_geom_ColorTransform_scalar_deleting_dtor {
 // The global heap; slot 12 frees a block.
-class ScaleformMemoryHeap {
+class MemoryHeap {
 public:
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Unknown07();
-    virtual void Unknown08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void Unknown09();
     virtual void Unknown0A();
-    virtual void Unknown0B();
+    virtual void Realloc();
     virtual void Free(void* block);
 };
 
@@ -10759,7 +10759,7 @@ public:
     void ReleaseResources();
 };
 
-extern ScaleformMemoryHeap* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
 void* Owner_Destroy(Owner* object, unsigned int flags)
@@ -10892,20 +10892,20 @@ Matrix3D* Matrix3D::Scaleform_GFx_AS3_ClassTraits_fl_geom_Matrix3D_scalar_deleti
 // @f4 0x1423c8650
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_geom_Matrix3D_scalar_deleting_dtor {
 // The global heap; slot 12 frees a block.
-class ScaleformMemoryHeap {
+class MemoryHeap {
 public:
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Unknown07();
-    virtual void Unknown08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void Unknown09();
     virtual void Unknown0A();
-    virtual void Unknown0B();
+    virtual void Realloc();
     virtual void Free(void* block);
 };
 
@@ -10914,7 +10914,7 @@ public:
     void ReleaseResources();
 };
 
-extern ScaleformMemoryHeap* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
 void* Owner_Destroy(Owner* object, unsigned int flags)
@@ -10965,25 +10965,25 @@ struct Matrix {
     int64_t tagged;
 };
 
-struct Allocator {
+struct MemoryHeap {
     virtual void slot_00();
-    virtual void slot_01();
-    virtual void slot_02();
-    virtual void slot_03();
-    virtual void slot_04();
-    virtual void slot_05();
-    virtual void slot_06();
-    virtual void slot_07();
-    virtual void slot_08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void slot_09();
     virtual void slot_0a();
-    virtual void slot_0b();
+    virtual void Realloc();
     virtual void Free(void* memory);
 };
 
 void Scaleform_GFx_AS3_Traits_dtor(Matrix* object);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Counted* counted);
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // Drops a tagged reference held by the object, runs the base teardown and optionally frees the object.
 Matrix* Scaleform_GFx_AS3_ClassTraits_fl_geom_Matrix_scalar_deleting_dtor(Matrix* object, uint32_t flags)
@@ -11011,20 +11011,20 @@ Matrix* Scaleform_GFx_AS3_ClassTraits_fl_geom_Matrix_scalar_deleting_dtor(Matrix
 // @f4 0x1423c8740
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_geom_Matrix_scalar_deleting_dtor {
 // The global heap; slot 12 frees a block.
-class ScaleformMemoryHeap {
+class MemoryHeap {
 public:
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Unknown07();
-    virtual void Unknown08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void Unknown09();
     virtual void Unknown0A();
-    virtual void Unknown0B();
+    virtual void Realloc();
     virtual void Free(void* block);
 };
 
@@ -11033,7 +11033,7 @@ public:
     void ReleaseResources();
 };
 
-extern ScaleformMemoryHeap* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
 void* Owner_Destroy(Owner* object, unsigned int flags)
@@ -11084,25 +11084,25 @@ struct PerspectiveProjection {
     int64_t tagged;
 };
 
-struct Allocator {
+struct MemoryHeap {
     virtual void slot_00();
-    virtual void slot_01();
-    virtual void slot_02();
-    virtual void slot_03();
-    virtual void slot_04();
-    virtual void slot_05();
-    virtual void slot_06();
-    virtual void slot_07();
-    virtual void slot_08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void slot_09();
     virtual void slot_0a();
-    virtual void slot_0b();
+    virtual void Realloc();
     virtual void Free(void* memory);
 };
 
 void Scaleform_GFx_AS3_Traits_dtor(PerspectiveProjection* object);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Counted* counted);
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // Drops a tagged reference held by the object, runs the base teardown and optionally frees the object.
 PerspectiveProjection* Scaleform_GFx_AS3_ClassTraits_fl_geom_PerspectiveProjection_scalar_deleting_dtor(PerspectiveProjection* object, uint32_t flags)
@@ -11130,20 +11130,20 @@ PerspectiveProjection* Scaleform_GFx_AS3_ClassTraits_fl_geom_PerspectiveProjecti
 // @f4 0x1423c8830
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_geom_PerspectiveProjection_scalar_deleting_dtor {
 // The global heap; slot 12 frees a block.
-class ScaleformMemoryHeap {
+class MemoryHeap {
 public:
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Unknown07();
-    virtual void Unknown08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void Unknown09();
     virtual void Unknown0A();
-    virtual void Unknown0B();
+    virtual void Realloc();
     virtual void Free(void* block);
 };
 
@@ -11152,7 +11152,7 @@ public:
     void ReleaseResources();
 };
 
-extern ScaleformMemoryHeap* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
 void* Owner_Destroy(Owner* object, unsigned int flags)
@@ -11203,25 +11203,25 @@ struct Point {
     int64_t tagged;
 };
 
-struct Allocator {
+struct MemoryHeap {
     virtual void slot_00();
-    virtual void slot_01();
-    virtual void slot_02();
-    virtual void slot_03();
-    virtual void slot_04();
-    virtual void slot_05();
-    virtual void slot_06();
-    virtual void slot_07();
-    virtual void slot_08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void slot_09();
     virtual void slot_0a();
-    virtual void slot_0b();
+    virtual void Realloc();
     virtual void Free(void* memory);
 };
 
 void Scaleform_GFx_AS3_Traits_dtor(Point* object);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Counted* counted);
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // Drops a tagged reference held by the object, runs the base teardown and optionally frees the object.
 Point* Scaleform_GFx_AS3_ClassTraits_fl_geom_Point_scalar_deleting_dtor(Point* object, uint32_t flags)
@@ -11281,20 +11281,20 @@ void* Scaleform_GFx_AS3_Classes_fl_geom_Point_scalar_deleting_dtor(void* apThis,
 // @f4 0x1423c8960
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_geom_Point_scalar_deleting_dtor {
 // The global heap; slot 12 frees a block.
-class ScaleformMemoryHeap {
+class MemoryHeap {
 public:
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Unknown07();
-    virtual void Unknown08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void Unknown09();
     virtual void Unknown0A();
-    virtual void Unknown0B();
+    virtual void Realloc();
     virtual void Free(void* block);
 };
 
@@ -11303,7 +11303,7 @@ public:
     void ReleaseResources();
 };
 
-extern ScaleformMemoryHeap* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
 void* Owner_Destroy(Owner* object, unsigned int flags)
@@ -11354,25 +11354,25 @@ struct Rectangle {
     int64_t tagged;
 };
 
-struct Allocator {
+struct MemoryHeap {
     virtual void slot_00();
-    virtual void slot_01();
-    virtual void slot_02();
-    virtual void slot_03();
-    virtual void slot_04();
-    virtual void slot_05();
-    virtual void slot_06();
-    virtual void slot_07();
-    virtual void slot_08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void slot_09();
     virtual void slot_0a();
-    virtual void slot_0b();
+    virtual void Realloc();
     virtual void Free(void* memory);
 };
 
 void Scaleform_GFx_AS3_Traits_dtor(Rectangle* object);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Counted* counted);
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // Drops a tagged reference held by the object, runs the base teardown and optionally frees the object.
 Rectangle* Scaleform_GFx_AS3_ClassTraits_fl_geom_Rectangle_scalar_deleting_dtor(Rectangle* object, uint32_t flags)
@@ -11400,20 +11400,20 @@ Rectangle* Scaleform_GFx_AS3_ClassTraits_fl_geom_Rectangle_scalar_deleting_dtor(
 // @f4 0x1423c8a50
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_geom_Rectangle_scalar_deleting_dtor {
 // The global heap; slot 12 frees a block.
-class ScaleformMemoryHeap {
+class MemoryHeap {
 public:
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Unknown07();
-    virtual void Unknown08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void Unknown09();
     virtual void Unknown0A();
-    virtual void Unknown0B();
+    virtual void Realloc();
     virtual void Free(void* block);
 };
 
@@ -11422,7 +11422,7 @@ public:
     void ReleaseResources();
 };
 
-extern ScaleformMemoryHeap* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
 void* Owner_Destroy(Owner* object, unsigned int flags)
@@ -11473,25 +11473,25 @@ struct Transform {
     int64_t ITraits;
 };
 
-struct Allocator {
+struct MemoryHeap {
     virtual void slot_00();
-    virtual void slot_01();
-    virtual void slot_02();
-    virtual void slot_03();
-    virtual void slot_04();
-    virtual void slot_05();
-    virtual void slot_06();
-    virtual void slot_07();
-    virtual void slot_08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void slot_09();
     virtual void slot_0a();
-    virtual void slot_0b();
+    virtual void Realloc();
     virtual void Free(void* memory);
 };
 
 void Scaleform_GFx_AS3_Traits_dtor(Transform* object);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Counted* counted);
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // Drops a tagged reference held by the object, runs the base teardown and optionally frees the object.
 Transform* Scaleform_GFx_AS3_ClassTraits_fl_geom_Transform_scalar_deleting_dtor(Transform* object, uint32_t flags)
@@ -11519,20 +11519,20 @@ Transform* Scaleform_GFx_AS3_ClassTraits_fl_geom_Transform_scalar_deleting_dtor(
 // @f4 0x1423c8b40
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_geom_Transform_scalar_deleting_dtor {
 // The global heap; slot 12 frees a block.
-class ScaleformMemoryHeap {
+class MemoryHeap {
 public:
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Unknown07();
-    virtual void Unknown08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void Unknown09();
     virtual void Unknown0A();
-    virtual void Unknown0B();
+    virtual void Realloc();
     virtual void Free(void* block);
 };
 
@@ -11541,7 +11541,7 @@ public:
     void ReleaseResources();
 };
 
-extern ScaleformMemoryHeap* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
 void* Owner_Destroy(Owner* object, unsigned int flags)
@@ -11605,11 +11605,11 @@ struct ScrapHeap {
     virtual void AllocateAlignImpl();
     virtual void DeallocateAlignImpl();
     virtual void TryAllocateImpl();
-    virtual void Unknown07();
-    virtual void Unknown08();
+    virtual void AddRef();
+    virtual void Release();
     virtual void Unknown09();
     virtual void Unknown10();
-    virtual void Unknown11();
+    virtual void Realloc();
     virtual void Deallocate(void* block);
 };
 
@@ -11677,20 +11677,20 @@ void* Scaleform_GFx_AS3_Classes_fl_geom_Vector3D_scalar_deleting_dtor(void* apTh
 // @f4 0x1423c8c70
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_geom_Vector3D_scalar_deleting_dtor {
 // The global heap; slot 12 frees a block.
-class ScaleformMemoryHeap {
+class MemoryHeap {
 public:
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Unknown07();
-    virtual void Unknown08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void Unknown09();
     virtual void Unknown0A();
-    virtual void Unknown0B();
+    virtual void Realloc();
     virtual void Free(void* block);
 };
 
@@ -11699,7 +11699,7 @@ public:
     void ReleaseResources();
 };
 
-extern ScaleformMemoryHeap* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
 void* Owner_Destroy(Owner* object, unsigned int flags)

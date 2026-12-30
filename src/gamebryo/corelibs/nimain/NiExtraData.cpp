@@ -615,50 +615,50 @@ bool LockedCollection141b96aa0::Remove(LockedItem* arKey)
 
 // @f4 0x141b96bd0
 namespace ns_NiExtraDataContainer_RegisterStreamables {
-class MessageListener {
+class NiExtraData {
 public:
     virtual void V00();
-    virtual void V01();
-    virtual void V02();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void V03();
     virtual void V04();
-    virtual void V05();
-    virtual void V06();
-    virtual void V07();
-    virtual void V08();
-    virtual void V09();
-    virtual void V10();
-    virtual void V11();
-    virtual void V12();
-    virtual void V13();
-    virtual void V14();
-    virtual void V15();
-    virtual void V16();
-    virtual void V17();
-    virtual void V18();
-    virtual void V19();
-    virtual void V20();
-    virtual void V21();
-    virtual void V22();
-    virtual void V23();
-    virtual void V24();
-    virtual void V25();
-    virtual void V26();
-    virtual void V27();
-    virtual void V28();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
     virtual void Apply(void* message);
-    virtual void V30();
-    virtual void V31();
-    virtual void V32();
-    virtual void V33();
-    virtual void V34();
-    virtual void V35();
-    virtual void V36();
-    virtual void V37();
-    virtual void V38();
-    virtual void V39();
-    virtual void V40();
-    virtual void V41();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
+    virtual void KeepForExport();
+    virtual void KeepForExporterOnly();
     virtual bool IsActive();
 };
 
@@ -681,9 +681,9 @@ struct WriteLockScope {
 
 struct MessageListenerArray : BSTArrayHeapAllocator, BSTArrayBase {
     struct iterator {
-        MessageListener** ptr;
-        iterator(MessageListener** p) : ptr(p) {}
-        MessageListener*& operator*() const { return *ptr; }
+        NiExtraData** ptr;
+        iterator(NiExtraData** p) : ptr(p) {}
+        NiExtraData*& operator*() const { return *ptr; }
         iterator& operator++() {
             ++ptr;
             return *this;
@@ -691,15 +691,15 @@ struct MessageListenerArray : BSTArrayHeapAllocator, BSTArrayBase {
         bool operator!=(const iterator& other) const { return ptr != other.ptr; }
     };
     iterator begin() {
-        MessageListener** first = 0;
+        NiExtraData** first = 0;
         if (size)
-            first = static_cast<MessageListener**>(data);
+            first = static_cast<NiExtraData**>(data);
         return iterator(first);
     }
     iterator end() {
-        MessageListener** last = 0;
+        NiExtraData** last = 0;
         if (size)
-            last = static_cast<MessageListener**>(data) + size;
+            last = static_cast<NiExtraData**>(data) + size;
         return iterator(last);
     }
 };
@@ -715,7 +715,7 @@ struct NiExtraDataContainer {
 void NiExtraDataContainer::NiExtraDataContainer_RegisterStreamables(void* arStream) {
     WriteLockScope scope = {&Lock};
     scope.lock->BSReadWriteLock_LockForRead();
-    for (MessageListener*& listener : listeners) {
+    for (NiExtraData*& listener : listeners) {
         if (listener && listener->IsActive())
             listener->Apply(arStream);
     }

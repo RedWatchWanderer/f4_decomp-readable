@@ -180,7 +180,7 @@ void* Obj::Scaleform_Render_StateData_ArrayData_GetStates()
 namespace ns_Scaleform_Render_StateData_ArrayData_Release {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
-struct HeapObject
+struct Interface
 {
     virtual void unknown000() = 0;
     virtual void unknown008() = 0;
@@ -189,7 +189,7 @@ struct HeapObject
 
 struct Entry
 {
-    HeapObject* object;
+    Interface* object;
     uint64_t value;
 };
 
@@ -198,24 +198,24 @@ struct StateData
     long refCount;
 };
 
-struct Allocator
+struct MemoryHeap
 {
     virtual void unknown000() = 0;
-    virtual void unknown008() = 0;
-    virtual void unknown010() = 0;
-    virtual void unknown018() = 0;
-    virtual void unknown020() = 0;
-    virtual void unknown028() = 0;
-    virtual void unknown030() = 0;
-    virtual void unknown038() = 0;
-    virtual void unknown040() = 0;
+    virtual void CreateArena() = 0;
+    virtual void DestroyArena() = 0;
+    virtual void ArenaIsEmpty() = 0;
+    virtual void CreateHeap() = 0;
+    virtual void SetLimitHandler() = 0;
+    virtual void SetLimit() = 0;
+    virtual void AddRef() = 0;
+    virtual void Release() = 0;
     virtual void unknown048() = 0;
     virtual void unknown050() = 0;
-    virtual void unknown058() = 0;
-    virtual void unknown060(StateData* data) = 0;
+    virtual void Realloc() = 0;
+    virtual void Free(StateData* data) = 0;
 };
 
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_Render_StateData_ArrayData_Release(StateData* object, uint64_t count)
 {
@@ -227,13 +227,13 @@ void Scaleform_Render_StateData_ArrayData_Release(StateData* object, uint64_t co
             uint64_t remaining = count;
             do
             {
-                HeapObject* heapObject = entry->object;
+                Interface* heapObject = entry->object;
                 heapObject->unknown010(entry->value, 1);
                 ++entry;
                 --remaining;
             } while (remaining != 0);
         }
-        Scaleform_Memory_pGlobalHeap->unknown060(object);
+        Scaleform_Memory_pGlobalHeap->Free(object);
     }
 }
 }   // namespace ns_Scaleform_Render_StateData_ArrayData_Release

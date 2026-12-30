@@ -4085,10 +4085,10 @@ struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
 };
-class DispatchInterface_b5 {
+class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 uint64_t CombatBehaviorEventSink_ctor_CombatBehaviorAttackFromCover_CombatSuppressiveFireRequest(uint64_t);
 uint64_t CombatBehaviorEventSink_ctor_CombatActorHitEvent(uint64_t);
@@ -4132,7 +4132,7 @@ uint64_t CombatBehaviorTreeNodeObjectBase_CombatBehaviorAttackFromCover_LoadGame
             const uint32_t atomicValue1721 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value1451)->value));
             if (!(atomicValue1721 != 0)) {
                 const uint64_t value1781 = *reinterpret_cast<const uint64_t*>(value1451);
-                const uint64_t callResult1811 = reinterpret_cast<DispatchInterface_b5*>(value1451)->Invoke();
+                const uint64_t callResult1811 = reinterpret_cast<NiRefObject*>(value1451)->DeleteThis();
                 return callResult1811;
             } else {
                 return callResult1401;
@@ -4155,10 +4155,10 @@ struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
 };
-class DispatchInterface_b5 {
+class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 uint64_t CombatBehaviorEventSink_ctor_CombatBehaviorAttackFromCover_CombatSuppressiveFireRequest(uint64_t);
 uint64_t CombatBehaviorEventSink_ctor_CombatActorHitEvent(uint64_t);
@@ -4202,7 +4202,7 @@ uint64_t CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorBlindFireFromCo
             const uint32_t atomicValue1721 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value1451)->value));
             if (!(atomicValue1721 != 0)) {
                 const uint64_t value1781 = *reinterpret_cast<const uint64_t*>(value1451);
-                const uint64_t callResult1811 = reinterpret_cast<DispatchInterface_b5*>(value1451)->Invoke();
+                const uint64_t callResult1811 = reinterpret_cast<NiRefObject*>(value1451)->DeleteThis();
                 return callResult1811;
             } else {
                 return callResult1401;

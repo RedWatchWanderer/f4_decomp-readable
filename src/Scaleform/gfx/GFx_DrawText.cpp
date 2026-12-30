@@ -34,7 +34,7 @@ struct DrawTextImpl
     int m8; // +0x8
     uint8_t padc[0x4];
     Object7* m10; // +0x10
-    TreeText* m18; // +0x18
+    TreeText* pTextNode_pObject; // +0x18
     void* m20; // +0x20
 };
 
@@ -43,27 +43,27 @@ struct DrawTextManager
     uint8_t pad0[0x8];
     int m8; // +0x8
     uint8_t padc[0xc];
-    DrawTextManagerImpl* m18; // +0x18
+    DrawTextManagerImpl* pImpl; // +0x18
 };
 
 struct Object3
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
+    virtual void Realloc();
+    virtual void Free();
     virtual void vf13();
     virtual void vf14();
-    virtual void* vf15(void*);
+    virtual void* GetAllocHeap(void*);
 };
 
 struct DrawTextManagerImpl
@@ -75,14 +75,14 @@ struct DrawTextManagerImpl
 struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void* vf10(int, int);
 };
@@ -132,27 +132,27 @@ void* Scaleform_GFx_DrawTextImpl_ctor(DrawTextImpl* apArg1, DrawTextManager* pdt
         ++pdtMgr->m8;
     }
     apArg1->m10 = (Object7*)pdtMgr;
-    apArg1->m18 = 0;
-    void* result = Scaleform_Memory_pGlobalHeap->vf15(apArg1);
+    apArg1->pTextNode_pObject = 0;
+    void* result = Scaleform_Memory_pGlobalHeap->GetAllocHeap(apArg1);
     apArg1->m20 = result;
-    DrawTextManagerImpl* value2 = pdtMgr->m18;
-    void* result2 = pdtMgr->m18->m70->vf10(0xb0, 0);
+    DrawTextManagerImpl* value2 = pdtMgr->pImpl;
+    void* result2 = pdtMgr->pImpl->m70->vf10(0xb0, 0);
     if (result2 != 0)
     {
         Scaleform_Render_TreeText_NodeData_ctor_2(result2);
     }
     void* result4 = Scaleform_Render_ContextImpl_Context_createEntryHelper(&value2->m70, result2);
-    if (apArg1->m18 != 0)
+    if (apArg1->pTextNode_pObject != 0)
     {
-        void* value6 = apArg1->m18;
-        if (--apArg1->m18->m8 == 0)
+        void* value6 = apArg1->pTextNode_pObject;
+        if (--apArg1->pTextNode_pObject->m8 == 0)
         {
             Scaleform_Render_ContextImpl_Entry_destroyHelper(value6);
         }
     }
-    (&apArg1->m18)[0] = (TreeText*)result4;
+    (&apArg1->pTextNode_pObject)[0] = (TreeText*)result4;
     Object8* result6 = (Object8*)(Scaleform_GFx_StateBag_GetLog(&apArg1->m10->m10, &tmp));
-    Scaleform_Render_TreeText_Init_Allocator(apArg1->m18, apArg1->m10->m18->m18, apArg1->m10->m18->m20, result6->m0);
+    Scaleform_Render_TreeText_Init_Allocator(apArg1->pTextNode_pObject, apArg1->m10->m18->m18, apArg1->m10->m18->m20, result6->m0);
     if (tmp != 0)
     {
         Scaleform_RefCountImpl_Release(tmp);
@@ -448,31 +448,31 @@ struct DrawTextManager
 struct Object2
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
 struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
 };
 
 extern Object2* Scaleform_Memory_pGlobalHeap;
@@ -490,9 +490,9 @@ void Scaleform_GFx_DrawTextManager_dtor(DrawTextManager* apArg1)
     if (value != 0)
     {
         Scaleform_GFx_DrawTextManagerImpl_dtor(value);
-        Scaleform_Memory_pGlobalHeap->vf12(value);
+        Scaleform_Memory_pGlobalHeap->Free(value);
     }
-    apArg1->m20->vf8();
+    apArg1->m20->Release();
     apArg1->m10 = Scaleform_GFx_StateBag_vftable;
     Scaleform_RefCountNTSImplCore_dtor(apArg1);
 }
@@ -918,26 +918,26 @@ DrawTextManager::TextParams& DrawTextManager::TextParams::operator=(const TextPa
 
 // @f4 0x1422eacd0
 namespace ns_Scaleform_RefCountBaseNTS_scalar_deleting_dtor_DrawText {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountNTSImplCore_dtor(void*, int);
 
 void* Scaleform_RefCountBaseNTS_scalar_deleting_dtor_DrawText(void* apArg1, int apArg2)
@@ -945,7 +945,7 @@ void* Scaleform_RefCountBaseNTS_scalar_deleting_dtor_DrawText(void* apArg1, int 
     Scaleform_RefCountNTSImplCore_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -953,26 +953,26 @@ void* Scaleform_RefCountBaseNTS_scalar_deleting_dtor_DrawText(void* apArg1, int 
 
 // @f4 0x1422ead10
 namespace ns_Scaleform_RefCountBaseNTS_scalar_deleting_dtor_DrawTextManager {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountNTSImplCore_dtor(void*, int);
 
 void* Scaleform_RefCountBaseNTS_scalar_deleting_dtor_DrawTextManager(void* apArg1, int apArg2)
@@ -980,7 +980,7 @@ void* Scaleform_RefCountBaseNTS_scalar_deleting_dtor_DrawTextManager(void* apArg
     Scaleform_RefCountNTSImplCore_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -988,26 +988,26 @@ void* Scaleform_RefCountBaseNTS_scalar_deleting_dtor_DrawTextManager(void* apArg
 
 // @f4 0x1422ead50
 namespace ns_Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountNTSImpl_325 {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountNTSImplCore_dtor(void*, int);
 
 void* Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountNTSImpl_325(void* apArg1, int apArg2)
@@ -1015,7 +1015,7 @@ void* Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountNTSImpl_325(vo
     Scaleform_RefCountNTSImplCore_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -1024,31 +1024,31 @@ void* Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountNTSImpl_325(vo
 // @f4 0x1422ead90
 namespace ns_Scaleform_GFx_DrawText_scalar_deleting_dtor {
 struct DrawText;
-struct Object2;
+struct MemoryHeap;
 
 struct DrawText
 {
     void* m0; // +0x0
 };
 
-struct Object2
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object2* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_GFx_DrawText_vftable[];
 void Scaleform_RefCountNTSImplCore_dtor(DrawText*, int);
 
@@ -1058,7 +1058,7 @@ void* Scaleform_GFx_DrawText_scalar_deleting_dtor(DrawText* apArg1, int apArg2)
     Scaleform_RefCountNTSImplCore_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -1066,26 +1066,26 @@ void* Scaleform_GFx_DrawText_scalar_deleting_dtor(DrawText* apArg1, int apArg2)
 
 // @f4 0x1422eade0
 namespace ns_Scaleform_GFx_DrawTextImpl_scalar_deleting_dtor {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_GFx_DrawTextImpl_dtor(void*, int);
 
 void* Scaleform_GFx_DrawTextImpl_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1093,7 +1093,7 @@ void* Scaleform_GFx_DrawTextImpl_scalar_deleting_dtor(void* apArg1, int apArg2)
     Scaleform_GFx_DrawTextImpl_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -1101,9 +1101,9 @@ void* Scaleform_GFx_DrawTextImpl_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x1422eae20
 namespace ns_Scaleform_GFx_DrawTextManager_scalar_deleting_dtor {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -1120,7 +1120,7 @@ struct Object
     virtual void vf12(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_GFx_DrawTextManager_dtor(void*, int);
 
 void* Scaleform_GFx_DrawTextManager_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1136,9 +1136,9 @@ void* Scaleform_GFx_DrawTextManager_scalar_deleting_dtor(void* apArg1, int apArg
 
 // @f4 0x1422eae60
 namespace ns_Scaleform_GFx_DrawTextManagerImpl_scalar_deleting_dtor {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -1155,7 +1155,7 @@ struct Object
     virtual void vf12(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_GFx_DrawTextManagerImpl_dtor(void*, int);
 
 void* Scaleform_GFx_DrawTextManagerImpl_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1384,22 +1384,22 @@ struct Object3
     virtual void vf1();
     virtual void vf2();
     virtual void* vf3(void*, __int64);
-    virtual void vf4();
+    virtual void GetText();
     virtual void vf6();
     virtual void vf8();
     virtual void vf5();
-    virtual void vf7();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf13();
-    virtual void vf12();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf18();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void* vf19(void*);
+    virtual void GetHtmlText();
+    virtual void SetColor();
+    virtual void SetFont();
+    virtual void SetFontSize();
+    virtual void SetLetterSpacing();
+    virtual void SetFontStyle();
+    virtual void SetUnderline();
+    virtual void SetMultiline();
+    virtual void IsMultiline();
+    virtual void SetWordWrap();
+    virtual void IsWordWrap();
+    virtual void* SetRect(void*);
     uint8_t pad8[0x10];
     void* __restrict m18;
 };
@@ -1429,7 +1429,7 @@ Object3* DrawTextManager::Scaleform_GFx_DrawTextManager_CreateText_char(void* pu
     {
         value4 = 0;
     }
-    value4->vf19(viewRect);
+    value4->SetRect(viewRect);
     value4->vf3(putf8Str, -1);
     if (ptxtParams == 0)
     {
@@ -1908,10 +1908,10 @@ void* DrawTextManager::GetFontManagerStates()
 
 // @f4 0x1422eb9b0
 namespace ns_Scaleform_GFx_StateBag_GetFontProvider {
-struct Object;
+struct StateBag;
 struct Object2;
 
-struct Object
+struct StateBag
 {
     virtual void vf0();
     virtual void vf1();
@@ -1925,7 +1925,7 @@ struct Object2
 };
 
 
-void* Scaleform_GFx_StateBag_GetFontProvider(Object* apArg1, Object2* apArg2)
+void* Scaleform_GFx_StateBag_GetFontProvider(StateBag* apArg1, Object2* apArg2)
 {
     apArg2->m0 = apArg1->vf3(0x16);
     return apArg2;
@@ -2186,8 +2186,8 @@ struct TreeText;
 
 struct ChunkHeader
 {
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t m_flags;
+    uint64_t m_next;
     uint64_t unk10;
     uint64_t unk18;
     struct ChunkTable* table;
@@ -2827,16 +2827,16 @@ struct StateBag;
 
 struct StateBag
 {
-    virtual void vf0();
+    virtual void GetStateBagImpl();
     virtual void vf1();
-    virtual void vf2(int, void*);
+    virtual void SetState(int, void*);
     void SetFontProvider(void* apArg2);
 };
 
 
 void StateBag::SetFontProvider(void* ptr)
 {
-    vf2(0x16, ptr);
+    SetState(0x16, ptr);
 }
 }   // namespace ns_Scaleform_GFx_StateBag_SetFontProvider
 
@@ -2904,20 +2904,20 @@ struct Result {
     uint64_t unk18;
 };
 
-struct GlobalObject {
+struct MemoryHeap {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void unk48();
     virtual void unk50();
-    virtual void unk58();
-    virtual void unk60(uint64_t value);
+    virtual void Realloc();
+    virtual void Free(uint64_t value);
 };
 
 extern void* Scaleform_Memory_pGlobalHeap;
@@ -2955,7 +2955,7 @@ void Scaleform_GFx_DrawTextImpl_SetHtmlText_String(DrawTextImpl* context, String
     }
 
     Scaleform_ConstructorMov_DestructArray_HTMLImageTagInfo(imgInfoArr.unk00, imgInfoArr.unk08);
-    (*reinterpret_cast<GlobalObject**>(&Scaleform_Memory_pGlobalHeap))->unk60(imgInfoArr.unk00);
+    (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->Free(imgInfoArr.unk00);
 }
 }   // namespace ns_Scaleform_GFx_DrawTextImpl_SetHtmlText_String
 
@@ -2971,7 +2971,7 @@ struct StackObj20
 
 struct DrawTextImpl;
 struct DrawTextManager;
-struct Object3;
+struct MemoryHeap;
 
 struct DrawTextImpl
 {
@@ -2983,27 +2983,27 @@ struct DrawTextImpl
 struct DrawTextManager
 {
     uint8_t pad0[0x20];
-    void* m20; // +0x20
+    void* pHeap; // +0x20
 };
 
-struct Object3
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object3* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_ConstructorMov_DestructArray_HTMLImageTagInfo(void*, void*);
 void Scaleform_GFx_DrawTextManager_CheckFontStatesChange(void*, void*, void*);
 void Scaleform_GFx_DrawTextImpl_ProcessImageTags(void*, void*, void*);
@@ -3015,7 +3015,7 @@ void Scaleform_GFx_DrawTextImpl_SetHtmlText_char(DrawTextImpl* apArg1, void* put
     StackObj20 imgInfoArr;
     Scaleform_GFx_DrawTextManager_CheckFontStatesChange(apArg1->pDrawTextCtxt, putf8Str, lengthInBytes);
     void* value2 = apArg1->pTextNode;
-    imgInfoArr.m18 = apArg1->pDrawTextCtxt->m20;
+    imgInfoArr.m18 = apArg1->pDrawTextCtxt->pHeap;
     imgInfoArr.m0 = 0;
     imgInfoArr.m8 = 0;
     imgInfoArr.m10 = 0;
@@ -3027,7 +3027,7 @@ void Scaleform_GFx_DrawTextImpl_SetHtmlText_char(DrawTextImpl* apArg1, void* put
         Scaleform_GFx_DrawTextImpl_ProcessImageTags(result3, value4, &imgInfoArr);
     }
     Scaleform_ConstructorMov_DestructArray_HTMLImageTagInfo(imgInfoArr.m0, imgInfoArr.m8);
-    Scaleform_Memory_pGlobalHeap->vf12(imgInfoArr.m0);
+    Scaleform_Memory_pGlobalHeap->Free(imgInfoArr.m0);
 }
 }   // namespace ns_Scaleform_GFx_DrawTextImpl_SetHtmlText_char
 
@@ -3043,13 +3043,13 @@ struct StackObj20
 
 struct DrawTextImpl;
 struct DrawTextManager;
-struct Object3;
+struct MemoryHeap;
 
 struct DrawTextImpl
 {
     uint8_t pad0[0x10];
-    DrawTextManager* m10; // +0x10
-    void* m18; // +0x18
+    DrawTextManager* pDrawTextCtxt_pObject; // +0x10
+    void* pTextNode_pObject; // +0x18
 };
 
 struct DrawTextManager
@@ -3058,24 +3058,24 @@ struct DrawTextManager
     void* m20; // +0x20
 };
 
-struct Object3
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object3* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_ConstructorMov_DestructArray_HTMLImageTagInfo(void*, void*);
 void Scaleform_GFx_DrawTextManager_CheckFontStatesChange(void*, void*, void*);
 void Scaleform_GFx_DrawTextImpl_ProcessImageTags(void*, void*, void*);
@@ -3085,21 +3085,21 @@ void Scaleform_Render_TreeText_SetHtmlText_wchar_t(void*, void*, void*, void*);
 void Scaleform_GFx_DrawTextImpl_SetHtmlText_wchar_t(DrawTextImpl* apArg1, void* pstr, void* lengthInChars)
 {
     StackObj20 imgInfoArr;
-    Scaleform_GFx_DrawTextManager_CheckFontStatesChange(apArg1->m10, pstr, lengthInChars);
-    void* value2 = apArg1->m18;
-    imgInfoArr.m18 = apArg1->m10->m20;
+    Scaleform_GFx_DrawTextManager_CheckFontStatesChange(apArg1->pDrawTextCtxt_pObject, pstr, lengthInChars);
+    void* value2 = apArg1->pTextNode_pObject;
+    imgInfoArr.m18 = apArg1->pDrawTextCtxt_pObject->m20;
     imgInfoArr.m0 = 0;
     imgInfoArr.m8 = 0;
     imgInfoArr.m10 = 0;
     Scaleform_Render_TreeText_SetHtmlText_wchar_t(value2, pstr, lengthInChars, &imgInfoArr);
     if (imgInfoArr.m8 != 0)
     {
-        void* value4 = apArg1->m10;
-        void* result3 = Scaleform_Render_TreeText_GetDocView(apArg1->m18, imgInfoArr.m8);
+        void* value4 = apArg1->pDrawTextCtxt_pObject;
+        void* result3 = Scaleform_Render_TreeText_GetDocView(apArg1->pTextNode_pObject, imgInfoArr.m8);
         Scaleform_GFx_DrawTextImpl_ProcessImageTags(result3, value4, &imgInfoArr);
     }
     Scaleform_ConstructorMov_DestructArray_HTMLImageTagInfo(imgInfoArr.m0, imgInfoArr.m8);
-    Scaleform_Memory_pGlobalHeap->vf12(imgInfoArr.m0);
+    Scaleform_Memory_pGlobalHeap->Free(imgInfoArr.m0);
 }
 }   // namespace ns_Scaleform_GFx_DrawTextImpl_SetHtmlText_wchar_t
 

@@ -513,12 +513,12 @@ bool BGSConveyorBelt_lambda_352a25d8_operator_call(void** a, void* arAction)
 
 // @f4 0x1400577d0
 namespace ns_BGSConveyorBelt_lambda_9ecf11c3_operator_call {
-class Shared
+class hkReferencedObject
 {
 public:
     virtual void v0();
     virtual void v1();
-    virtual void v2();
+    virtual void getClassType();
     virtual void Destroy();
 
     union
@@ -550,7 +550,7 @@ public:
 struct Holder
 {
     char pad[0x10];
-    Shared* ref;
+    hkReferencedObject* ref;
 };
 
 struct Ctx
@@ -570,7 +570,7 @@ int BGSConveyorBelt_lambda_9ecf11c3_operator_call(Ctx* ctx, Arg* apColObj)
     {
         BGSConveyorBelt_ConveyorBelt_SetSurfaceVelocity(ctx->holder, obj, apColObj, 0);
         Holder* h = ctx->holder;
-        Shared* r = h->ref;
+        hkReferencedObject* r = h->ref;
         if (r)
             r->Release();
         h->ref = 0;
@@ -1351,7 +1351,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -1361,7 +1361,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hknpLinearSurfaceVelocity_operator_new(unsigned long long nbytes)
@@ -2412,17 +2412,17 @@ void LocalBSTScatterTableBase::BSTScatterTableBase_SetAtImpl_BSTScatterTableTrai
 
 // @f4 0x140059550
 namespace ns_BGSConveyorBelt_ConveyorBelt_SetOn {
-struct RefCountedHandle
+struct NiRefObject
 {
     virtual void unk00();
-    virtual void unk08();
+    virtual void DeleteThis();
 
-    long refCount;
+    long m_uiRefCount;
 };
 
 struct SmartPointer
 {
-    RefCountedHandle* ptr;
+    NiRefObject* ptr;
     int unk08;
 };
 
@@ -2584,7 +2584,7 @@ struct ConveyorBelt
 };
 
 bool BSFlattenedBoneTree_GetBoneByName(void* object, void* out, SmartPointer* result);
-void BSVisit_TraverseScenegraphNPCollision_lambda_35216c8d(RefCountedHandle* handle, ConveyorBelt** arg);
+void BSVisit_TraverseScenegraphNPCollision_lambda_35216c8d(NiRefObject* handle, ConveyorBelt** arg);
 
 void ConveyorBelt::SetOn(TESObjectREFR* arReference, bool aOn)
 {
@@ -2610,11 +2610,11 @@ void ConveyorBelt::SetOn(TESObjectREFR* arReference, bool aOn)
         BSVisit_TraverseScenegraphNPCollision_lambda_35216c8d(refData.ptr, &arg);
     }
 
-    RefCountedHandle* handle = refData.ptr;
+    NiRefObject* handle = refData.ptr;
     if (handle != 0)
     {
-        if (_InterlockedDecrement(&handle->refCount) == 0)
-            handle->unk08();
+        if (_InterlockedDecrement(&handle->m_uiRefCount) == 0)
+            handle->DeleteThis();
     }
 }
 }   // namespace ns_BGSConveyorBelt_ConveyorBelt_SetOn

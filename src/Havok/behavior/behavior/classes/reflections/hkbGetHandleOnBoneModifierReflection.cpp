@@ -26,15 +26,15 @@ void finishLoadedObjecthkbGetHandleOnBoneModifier(void* object)
 
 // @f4 0x141de41d0
 namespace ns_cleanupLoadedObjecthkbGetHandleOnBoneModifier {
-struct Object;
+struct hkbGetHandleOnBoneModifier;
 
-struct Object
+struct hkbGetHandleOnBoneModifier
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthkbGetHandleOnBoneModifier(Object* p)
+void cleanupLoadedObjecthkbGetHandleOnBoneModifier(hkbGetHandleOnBoneModifier* p)
 {
     p->vf0(0);
 }

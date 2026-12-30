@@ -217,7 +217,7 @@ namespace ns_hknpPrepare2ndRoundNarrowPhaseTask_operator_delete {
 // src: PC_PDB_2019 0x1418fd190
 
 // The thread's memory allocator: the free entry is the third virtual function of the interface.
-class HkMemoryAllocator
+class hkMemoryAllocator
 {
 public:
     virtual void Unused00();
@@ -229,7 +229,7 @@ public:
 struct HkThreadMemory
 {
     uint8_t m_reserved[0x58];
-    HkMemoryAllocator* m_allocator;
+    hkMemoryAllocator* m_allocator;
 };
 
 // The size of a heap block is kept in a 16-bit field at offset 0xa.
@@ -268,15 +268,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void* hkBaseObject_vftable;
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {

@@ -282,7 +282,7 @@ void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
 
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
-struct CameraRefObject
+struct NiRefObject
 {
     virtual void Slot0();
     virtual void DeleteThis();
@@ -330,7 +330,7 @@ class BaseCamera
 {
 public:
     char pad00[0x90];
-    CameraRefObject* spRef;             // 0x90
+    NiRefObject* spRef;             // 0x90
     char pad98[0x18];
 };
 
@@ -347,7 +347,7 @@ Camera::~Camera() throw()
 {
     delete pData;
     pData = 0;
-    CameraRefObject* ref = spRef;
+    NiRefObject* ref = spRef;
     if (ref && AtomicDecrement(&ref->refCount) == 0)
         ref->DeleteThis();
 }

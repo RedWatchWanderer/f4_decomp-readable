@@ -424,11 +424,11 @@ struct ComponentTransformTrackers {
     }
 };
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void f0() {}
-    virtual void f1() {}
-    virtual void f2() {}
-    virtual void f3() {}
+    virtual void blockAlloc() {}
+    virtual void blockFree() {}
+    virtual void bufAlloc() {}
     virtual void Free(void* ptr, int size) {}
 };
 
@@ -450,7 +450,7 @@ void Array::hkArray_dtor_hclTransformSetUsageTracker()
     }
     size = 0;
     if (capacityAndFlags >= 0) {
-        ((Allocator*)&hkContainerHeapAllocator_s_alloc)->Free(data, (capacityAndFlags & 0x3fffffff) * (int)sizeof(ComponentTransformTrackers));
+        ((hkMemoryAllocator*)&hkContainerHeapAllocator_s_alloc)->Free(data, (capacityAndFlags & 0x3fffffff) * (int)sizeof(ComponentTransformTrackers));
     }
     data = 0;
     capacityAndFlags = (int32_t)0x80000000;
@@ -508,18 +508,18 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
-class MemoryAllocator
+class hkMemoryAllocator
 {
 public:
     virtual void Slot00();
-    virtual void Slot01();
+    virtual void blockAlloc();
     virtual void BlockFree(void* memory, int size);
 };
 
 struct MemoryRouter
 {
     uint8_t unk00[0x58];
-    MemoryAllocator* heap;
+    hkMemoryAllocator* heap;
 };
 
 struct TransformTracker

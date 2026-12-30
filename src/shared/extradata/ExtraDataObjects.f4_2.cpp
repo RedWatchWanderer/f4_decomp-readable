@@ -96,17 +96,17 @@ public:
     char extraData[16];
 };
 
-class LimbObject {
+class TBO_InstanceData {
 public:
-    virtual ~LimbObject();
-    long refCount;
+    virtual ~TBO_InstanceData();
+    long uiRefCount;
 };
 struct LimbEntry {
     void* part;
-    LimbObject* object;
+    TBO_InstanceData* object;
     ~LimbEntry() {
-        LimbObject* retained = object;
-        if (retained && _InterlockedDecrement(&retained->refCount) == 0)
+        TBO_InstanceData* retained = object;
+        if (retained && _InterlockedDecrement(&retained->uiRefCount) == 0)
             delete retained;
     }
 };

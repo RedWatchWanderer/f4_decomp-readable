@@ -145,16 +145,16 @@ struct ScopedReadLock {
     }
 };
 
-struct RefStrObj {
+struct TBO_InstanceData {
     virtual void Release(int a);
     volatile long refCount;
 };
 
 struct RefStr {
     void* str;
-    RefStrObj* obj;
+    TBO_InstanceData* obj;
     ~RefStr() {
-        RefStrObj* c = obj;
+        TBO_InstanceData* c = obj;
         if (c && _InterlockedDecrement(&c->refCount) == 0) {
             c->Release(1);
         }
@@ -230,16 +230,16 @@ struct ScopedReadLock {
     }
 };
 
-struct RefStrObj {
+struct TBO_InstanceData {
     virtual void Release(int a);
     volatile long refCount;
 };
 
 struct RefStr {
     void* str;
-    RefStrObj* obj;
+    TBO_InstanceData* obj;
     ~RefStr() {
-        RefStrObj* c = obj;
+        TBO_InstanceData* c = obj;
         if (c && _InterlockedDecrement(&c->refCount) == 0) {
             c->Release(1);
         }

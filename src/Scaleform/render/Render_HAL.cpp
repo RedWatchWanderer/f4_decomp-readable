@@ -1075,7 +1075,7 @@ uint64_t Scaleform_Render_PrimitiveFillData_ctor_Render_HAL(uint64_t self, const
 
 // @f4 0x142330ff0
 namespace ns_Scaleform_RefCountBaseStatImpl_Scaleform_RefCountImpl_65_operator_new {
-struct Registry {
+struct MemoryHeap {
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
@@ -1093,7 +1093,7 @@ struct Registry {
     virtual void* unk70(void* second, void* first, const uint32_t* type);
 };
 
-extern Registry* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // Scaleform_RefCountBaseStatImpl_Scaleform_RefCountImpl_65_operator_new: registers its two arguments with the registry under type 0x41.  src: reasoned name (placeholder kept)
 void* Scaleform_RefCountBaseStatImpl_Scaleform_RefCountImpl_65_operator_new(void* sz, void* adr)
@@ -1193,12 +1193,12 @@ class DispatchInterface_4b {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t Release() = 0;
 };
-class DispatchInterface_3c {
+class RenderBuffer {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t AddRef() = 0;
 };
 uint64_t Scaleform_RefCountImpl_Release(uint64_t);
 uint64_t Scaleform_RefCountImpl_AddRef(uint64_t);
@@ -1228,12 +1228,12 @@ uint64_t Scaleform_Render_HAL_FilterStackEntry_operator_assign(ObservedLayout1* 
     const uint64_t value481 = typed2->field8;
     if (!(value481 == 0)) {
         const uint64_t value571 = *reinterpret_cast<const uint64_t*>(value481);
-        reinterpret_cast<DispatchInterface_3c*>(value481)->Invoke();
+        reinterpret_cast<RenderBuffer*>(value481)->AddRef();
     }
     const uint64_t value631 = typed1->field8;
     if (!(value631 == 0)) {
         const uint64_t value721 = *reinterpret_cast<const uint64_t*>(value631);
-        reinterpret_cast<DispatchInterface_4b*>(value631)->Invoke();
+        reinterpret_cast<DispatchInterface_4b*>(value631)->Release();
     }
     const uint64_t value781 = typed2->field8;
     typed1->field8 = value781;
@@ -1510,7 +1510,7 @@ struct Scaleform_Render_RenderEvent_Begin_Object
     volatile long refCount; // 0x08
 };
 
-class Scaleform_Render_RenderEvent_Begin_Heap
+class MemoryHeap
 {
 public:
     virtual void Unk000();
@@ -1527,7 +1527,7 @@ public:
     virtual void Unk00B();    virtual void Free(Scaleform_Render_RenderEvent_Begin_Object* object); // 0x60
 };
 
-extern Scaleform_Render_RenderEvent_Begin_Heap* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // Reasoned: drops a reference to the object held in a tagged pointer; frees it at zero.
 struct RenderEvent
@@ -2598,7 +2598,7 @@ void Scaleform_Render_MatrixState_CopyTo(MatrixState* apThis, unsigned __int64 s
 
 // @f4 0x142332750
 namespace ns_Scaleform_Render_HAL_CreatePrimitiveFill {
-class DispatchInterface_1b {
+class MemoryHeap {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -2619,7 +2619,7 @@ extern unsigned char Scaleform_Render_PrimitiveFill_vftable[];
 uint64_t Scaleform_Render_HAL_CreatePrimitiveFill(uint64_t self, uint64_t data)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x70);
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_1b*>(value1)->Invoke(static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x40), 0);
+    const uint64_t callResult1 = reinterpret_cast<MemoryHeap*>(value1)->Invoke(static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x40), 0);
     if (!(callResult1 == 0)) {
         *reinterpret_cast<uint32_t*>(callResult1 + 0x8) = 1;
         *reinterpret_cast<uint64_t*>(callResult1) = reinterpret_cast<uintptr_t>(Scaleform_Render_PrimitiveFill_vftable);
@@ -2634,31 +2634,31 @@ uint64_t Scaleform_Render_HAL_CreatePrimitiveFill(uint64_t self, uint64_t data)
 // @f4 0x1423327d0
 namespace ns_Scaleform_ConstructorMov_Scaleform_Render_HAL_FilterStackEntry_Destruct {
 struct FilterStackEntry;
-class RenderTarget;
+class RenderBuffer;
 
 struct FilterStackEntry
 {
 	unsigned __int64 u0;
-	RenderTarget* p8;
+	RenderBuffer* p8;
 };
 
-class RenderTarget
+class RenderBuffer
 {
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
+	virtual void AddRef();
+	virtual void Release();
 };
 
 void Scaleform_RefCountImpl_Release(unsigned __int64);
 
 void Scaleform_ConstructorMov_Scaleform_Render_HAL_FilterStackEntry_Destruct(FilterStackEntry* p)
 {
-	RenderTarget* v0 = p->p8;
+	RenderBuffer* v0 = p->p8;
 	if (v0)
 	{
-	v0->V2();
+	v0->Release();
 	}
 	unsigned __int64 v1 = p->u0;
 	if (v1)
@@ -3106,11 +3106,11 @@ void Scaleform_Render_HAL_DrawablePaletteMap()
 namespace ns_Scaleform_Render_HALBeginDisplayItem_EmitToHAL {
 struct Arg2;
 struct Arg1;
-class Type2_0;
+class HAL;
 
 struct Arg2
 {
-	Type2_0* p0;
+	HAL* p0;
 };
 
 struct Arg1
@@ -3119,7 +3119,7 @@ struct Arg1
 	unsigned __int64 u8;
 };
 
-class Type2_0
+class HAL
 {
 
 public:
@@ -3146,14 +3146,14 @@ void Scaleform_Render_HALBeginDisplayItem_EmitToHAL(void*, Arg1* item, Arg2* qp)
 // @f4 0x142332c10
 namespace ns_Scaleform_Render_HALEndDisplayItem_EmitToHAL {
 struct Arg2;
-class Type1_0;
+class HAL;
 
 struct Arg2
 {
-	Type1_0* p0;
+	HAL* p0;
 };
 
-class Type1_0
+class HAL
 {
 
 public:
@@ -4142,7 +4142,7 @@ extern "C" void Scaleform_RefCountImpl_AddRef(void* pointer);
 
 // A reference counted object whose AddRef is the second virtual function.
 // src: reasoned name
-struct Counted {
+struct RenderBuffer {
     virtual void Destroy(uint32_t flags);  // slot 0
     virtual void AddRef();                 // slot 1
 };
@@ -4151,7 +4151,7 @@ struct Counted {
 // src: reasoned name
 struct Item {
     void* first;      // +0x00
-    Counted* second;  // +0x08
+    RenderBuffer* second;  // +0x08
 };
 
 // A counted array of items.
@@ -5781,15 +5781,15 @@ void GArr::Scaleform_ArrayDataBase_ResizeNoConstruct_UserDataState(void* pheapAd
 
 // @f4 0x1423350f0
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_FilterStackEntry {
-struct RenderTarget {
+struct RenderBuffer {
     virtual void Vfunc0();
-    virtual void Vfunc1();
+    virtual void AddRef();
     virtual void Release();
 };
 
 struct FilterStackEntry {
     void* pPrimitive;
-    RenderTarget* pRenderTarget;
+    RenderBuffer* pRenderTarget;
 };
 
 struct EntryArray {
@@ -6748,7 +6748,7 @@ class MatrixState
 
 public:
 	virtual void V0();
-	virtual void V1();
+	virtual void GetFullViewportMatrix();
 	virtual void V2(unsigned __int64, unsigned __int64);
 };
 
@@ -6818,26 +6818,26 @@ uint64_t Scaleform_Render_Matrix4x4_float_Translation(uint64_t arg1, float tX, f
 
 // @f4 0x142335c50
 namespace ns_Scaleform_ListAllocBase_allocate_BeginDisplayData {
-class Heap {
+class MemoryHeap {
 public:
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void v9();
     virtual void v10();
-    virtual void v11();
-    virtual void v12();
+    virtual void Realloc();
+    virtual void Free();
     virtual void v13();
     virtual void* Alloc(void* poolId, uint32_t size, int* tag);
 };
 
-extern "C" Heap* Scaleform_Memory_pGlobalHeap;
+extern "C" MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct FreeNode {
     FreeNode* next;
@@ -7260,7 +7260,7 @@ bool Scaleform_Render_HAL_initHAL(uint8_t* self, uint8_t* params)
 // @f4 0x142336390
 namespace ns_Scaleform_Render_HAL_initMatrices {
 struct Local8;
-class Type;
+class MemoryHeap;
 struct HAL;
 
 struct Local8
@@ -7269,23 +7269,23 @@ struct Local8
 	char pad04[0x4];
 };
 
-class Type
+class MemoryHeap
 {
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
+	virtual void CreateArena();
+	virtual void DestroyArena();
+	virtual void ArenaIsEmpty();
+	virtual void CreateHeap();
+	virtual void SetLimitHandler();
+	virtual void SetLimit();
+	virtual void AddRef();
+	virtual void Release();
 	virtual void V9();
 	virtual void V10();
-	virtual void V11();
-	virtual void V12();
+	virtual void Realloc();
+	virtual void Free();
 	virtual void V13();
 	virtual unsigned __int64 V14(HAL*, unsigned int, void*);
 };
@@ -7296,14 +7296,14 @@ struct HAL
 	unsigned __int64 Matrices;
 };
 
-extern Type* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 unsigned __int64 Scaleform_Render_MatrixState_ctor_HAL(unsigned __int64, HAL*);
 void Scaleform_RefCountImpl_Release(unsigned __int64);
 
 void Scaleform_Render_HAL_initMatrices(HAL* apThis)
 {
 	Local8 kLocal8;
-	Type* v0 = Scaleform_Memory_pGlobalHeap;
+	MemoryHeap* v0 = Scaleform_Memory_pGlobalHeap;
 	kLocal8.u0 = 0x41;
 	unsigned __int64 r0 = v0->V14(apThis, 0x2c0, &kLocal8);
 	unsigned __int64 v1;

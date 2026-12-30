@@ -507,23 +507,23 @@ public:
 };
 
 // The parts of an actor's movement that can be asked for
-class IMovementQueryPathFollower
+class IMovementQueryPathFollowing
 {
 public:
-    virtual ~IMovementQueryPathFollower();
-    virtual void V008();
-    virtual void V010();
+    virtual ~IMovementQueryPathFollowing();
+    virtual void QLastGoalReached();
+    virtual void QLastPathInterrupted();
     virtual float GetPathParameter() const;          // 0x18
-    virtual void V020();
-    virtual void V028();
-    virtual void V030();
+    virtual void IsPathing();
+    virtual void IsMoving();
+    virtual void GetCurrentRequest();
     virtual void GetPathingSolution(BSPathingSolutionPtr& arspSolution) const;   // 0x38
     virtual bool GetGoal(NiPoint3A& arGoal, float& arfRadius) const;             // 0x40
     virtual bool GetDistanceToGoal(float& arfDistance) const;                    // 0x48
-    virtual void V050();
-    virtual void V058();
-    virtual void V060();
-    virtual void V068();
+    virtual void HasCurrentGoalAngle();
+    virtual void CalculateAnticipatedLocation();
+    virtual void CalculateAnticipatedLocationAndDirection();
+    virtual void CalculateMaximumSpeedToFollowPath();
     virtual void PredictLocation(float afTime, NiPoint3A& arLocation, NiPoint3A& arDirection, float& arfUnused) const;   // 0x70
     virtual void V078();
     virtual bool GetClosestPointOnPath(const NiPoint3A& arPoint, float& arfParameter, NiPoint3A& arClosest, NiPoint3A& arTangent) const;   // 0x80
@@ -547,7 +547,7 @@ public:
     virtual void RegisterInterface();
     virtual void V010();
     virtual void* QueryInterface(const BSFixedString& arType);
-    IMovementQueryPathFollower* QPathFollower() { return static_cast<IMovementQueryPathFollower*>(QueryInterface(IMovementQueryPathFollowing_TypeString)); }   // 0x1406dfca0
+    IMovementQueryPathFollowing* QPathFollower() { return static_cast<IMovementQueryPathFollowing*>(QueryInterface(IMovementQueryPathFollowing_TypeString)); }   // 0x1406dfca0
     IMovementSetGoal* QSetGoal() { return static_cast<IMovementSetGoal*>(QueryInterface(IMovementSetGoal::TypeString)); }
     void SetSprinting(bool abSprinting);
 };
@@ -638,30 +638,30 @@ public:
     virtual void SetAltered(); virtual void SaveObjectBound(); virtual void LoadObjectBound(); virtual void SavePreviewTransform(); virtual void LoadPreviewTransform(); virtual void IsBoundObject(); virtual void IsObject(); virtual void IsMagicItem(); virtual void IsWater(); virtual void V190();
     virtual void V198(); virtual void GetRefCount(); virtual void GetTextForParsedSubTag(); virtual void Copy(); virtual void BelongsInGroup(); virtual void CreateGroupData(); virtual void GetFormEditorIDLength(); virtual void GetFormEditorID(); virtual void SetFormEditorID(); virtual void IsParentForm();
     virtual void IsParentFormTree(); virtual void IsFormTypeChild(); virtual void LoopingActivate(); virtual void Activate(); virtual void SetFormID(); virtual void GetObjectTypeName(); virtual void QAvailableInGame(); virtual void GetObjectTemplate(); virtual void GetPreviewTransform(); virtual void GetSoundTagComponent();
-    virtual void GetFilledSlots(); virtual void GetFilledSlotsImpl(); virtual void GetDesirability(); virtual void V250(); virtual void V258(); virtual void V260(); virtual void V268(); virtual void V270(); virtual void V278(); virtual void V280();
-    virtual void V288(); virtual void V290(); virtual void V298(); virtual void V2A0(); virtual void V2A8(); virtual void V2B0(); virtual void V2B8(); virtual void V2C0(); virtual void V2C8(); virtual void V2D0();
-    virtual void V2D8(); virtual void V2E0(); virtual void V2E8(); virtual void V2F0(); virtual void V2F8(); virtual void V300(); virtual void V308(); virtual void V310(); virtual void V318(); virtual void V320();
-    virtual void V328(); virtual void V330();
+    virtual void GetFilledSlots(); virtual void GetFilledSlotsImpl(); virtual void GetDesirability(); virtual void Predestroy(); virtual void PreModelLoaderQueueing(); virtual void V260(); virtual void V268(); virtual void IsTalking(); virtual void ForceEditorLocation(); virtual void Update3DPosition();
+    virtual void UpdateSoundCallBack(); virtual void SetDialoguewithPlayer(); virtual void AddDynamicIdleCRC(); virtual void GetPreviousDynamicIdleCRCS(); virtual void GetFullLODRef(); virtual void SetFullLODRef(); virtual void GetSequencer(); virtual void QCanUpdateSync(); virtual void GetAllowPromoteToPersistent(); virtual void DoesFloat();
+    virtual void CheckForCurrentAliasPackage(); virtual void GetCurrentScene(); virtual void SetCurrentScene(); virtual void UpdateInDialogue(); virtual void GetExclusiveBranch(); virtual void SetExclusiveBranch(); virtual void StopCurrentDialogue(); virtual void FadeCurrentDialogue(); virtual void PauseCurrentDialogue(); virtual void ResumeCurrentDialogue();
+    virtual void SetActorCause(); virtual void GetActorCause();
     virtual float GetSoftCollisionRadius() const;   // Q14: slot 0x338, the radius the follow distance uses; the name is ours
-    virtual void V340(); virtual void V348(); virtual void V350(); virtual void V358(); virtual void V360(); virtual void V368(); virtual void V370(); virtual void V378(); virtual void V380(); virtual void V388();
-    virtual void V390(); virtual void V398(); virtual void V3A0(); virtual void V3A8(); virtual void V3B0(); virtual void V3B8(); virtual void V3C0(); virtual void V3C8(); virtual void V3D0(); virtual void V3D8();
-    virtual void V3E0(); virtual void V3E8(); virtual void V3F0(); virtual void V3F8(); virtual void V400(); virtual void V408(); virtual void V410(); virtual void V418(); virtual void V420(); virtual void V428();
-    virtual void V430(); virtual void V438(); virtual void V440(); virtual void V448(); virtual void V450(); virtual void V458(); virtual void V460(); virtual void V468(); virtual void V470(); virtual void V478();
-    virtual void V480(); virtual void V488(); virtual void V490(); virtual void V498(); virtual void V4A0(); virtual void V4A8(); virtual void V4B0(); virtual void V4B8(); virtual void V4C0(); virtual void V4C8();
-    virtual void V4D0(); virtual void V4D8(); virtual void V4E0(); virtual void V4E8(); virtual void V4F0(); virtual void V4F8(); virtual void V500(); virtual void V508(); virtual void V510(); virtual void V518();
-    virtual void V520(); virtual void V528(); virtual void V530(); virtual void V538(); virtual void V540(); virtual void V548(); virtual void V550(); virtual void V558(); virtual void V560(); virtual void V568();
-    virtual void V570(); virtual void V578(); virtual void V580(); virtual void V588(); virtual void V590(); virtual void V598(); virtual void V5A0(); virtual void V5A8(); virtual void V5B0(); virtual void V5B8();
-    virtual void V5C0(); virtual void V5C8(); virtual void V5D0(); virtual void V5D8(); virtual void V5E0(); virtual void V5E8(); virtual void V5F0(); virtual void V5F8();
+    virtual void GetActorHeightOrRefBound(); virtual void GetStartingAngle(); virtual void GetStartingLocation(); virtual void SetStartingPosition(); virtual void UpdateRefLight(); virtual void RemoveItem(); virtual void AddWornOutfitImpl(); virtual void AddWornItem(); virtual void V380(); virtual void V388();
+    virtual void SetEquipStateLocked(); virtual void SendContainerChangedEvent(); virtual void UnequipArmorFromSlot(); virtual void RemoveAllObjectsWorn(); virtual void PostRemoveWornObject(); virtual void Set3DUpdateFlag(); virtual void ClearAll3DUpdateFlags(); virtual void AdjustItemWeight(); virtual void AddObjecttoContainer(); virtual void GetLookingAtLocation();
+    virtual void GetMagicCaster(); virtual void GetMagicTarget(); virtual void IsChild(); virtual void GetTemplateActorBase(); virtual void SetTemplateActorBase(); virtual void GetFaceNodeSkinned(); virtual void GetFaceNode(); virtual void ClampToGround(); virtual void DetachHavok(); virtual void InitHavok();
+    virtual void Load3D(); virtual void Release3DRelatedData(); virtual void Set3D(); virtual void ShouldBackgroundClone(); virtual void IsReadyForAttach(); virtual void V458(); virtual void V460(); virtual void GetFullyLoaded3D(); virtual void Is3rdPersonVisible(); virtual void PopulateGraphProjectsToLoad();
+    virtual void GetTESModel(); virtual void GetVisualsRace(); virtual void GetPhysicsTransform(); virtual void GetBoundMin(); virtual void GetBoundMax(); virtual void GetBehaviorRootNameOverrides(); virtual void GetBehaviorRootNameReplacement(); virtual void GetBehaviorRootData(); virtual void OnHeadInitialized(); virtual void InitNonNPCAnimation();
+    virtual void CheckAndFixSkinAndBoneOrder(); virtual void ModifyAnimationUpdateData(); virtual void ShouldSaveAnimationOnUnloading(); virtual void ShouldSaveAnimationOnSaving(); virtual void ShouldPerformRevert(); virtual void UpdateAnimation(); virtual void CollectPickNodes(); virtual void V508(); virtual void V510(); virtual void GetCurrentBiped();
+    virtual void SetBiped(); virtual void AttachWeapon(); virtual void RemoveWeapon(); virtual void CreateInventoryList(); virtual void DestroyInventoryList(); virtual void SetRunsInLow(); virtual void SetObjectReference(); virtual void MoveHavok(); virtual void GetLinearVelocity(); virtual void ApplyMovementDelta();
+    virtual void SetActionComplete(); virtual void SetMovementComplete(); virtual void Disable(); virtual void ResetInventory(); virtual void GetCurrent3D(); virtual void V598(); virtual void V5A0(); virtual void V5A8(); virtual void V5B0(); virtual void OnAddCellPerformQueueReference();
+    virtual void DoMoveToHigh(); virtual void TryMoveToMiddleLow(); virtual void TryChangeSkyCellActorsProcessLevel(); virtual void SetDisplayGeometry(); virtual void TryUpdateActorLastSeenTime(); virtual void SaveGameTest(); virtual void GetSaveParentCell(); virtual void SetParentCell();
     virtual bool IsDead(bool abNotEssential) const;
-    virtual void V608(); virtual void V610(); virtual void V618(); virtual void V620(); virtual void V628(); virtual void V630();
+    virtual void ProcessInWater(); virtual void ApplyCurrent(); virtual void GetDecalGroup(); virtual void InitDefaultWornImpl(); virtual void HasKeywordHelper(); virtual void PlayPickUpSound();
     virtual float GetHeading() const;   // Q14: slot 0x638, the heading the path request starts with
-    virtual void V640(); virtual void V648(); virtual void V650(); virtual void V658(); virtual void V660(); virtual void V668(); virtual void V670(); virtual void V678(); virtual void V680(); virtual void V688();
-    virtual void V690(); virtual void V698(); virtual void V6A0(); virtual void V6A8(); virtual void V6B0(); virtual void V6B8(); virtual void V6C0(); virtual void V6C8(); virtual void V6D0(); virtual void V6D8();
-    virtual void V6E0(); virtual void V6E8(); virtual void V6F0(); virtual void V6F8(); virtual void V700(); virtual void V708(); virtual void V710(); virtual void V718(); virtual void V720(); virtual void V728();
-    virtual void V730(); virtual void V738(); virtual void V740(); virtual void V748(); virtual void V750(); virtual void V758(); virtual void V760(); virtual void V768(); virtual void V770(); virtual void V778();
-    virtual void V780(); virtual void V788(); virtual void V790(); virtual void V798(); virtual void V7A0(); virtual void V7A8(); virtual void V7B0(); virtual void V7B8(); virtual void V7C0();
+    virtual void SetAvoidanceDisabled(); virtual void DrawWeaponMagicHands(); virtual void SetPosition(); virtual void KillDying(); virtual void Resurrect(); virtual void PutActorInChairBedQuick(); virtual void PutActorOnMountQuick(); virtual void Update(); virtual void UpdateNoAI(); virtual void UpdateMotionDrivenState();
+    virtual void UpdateCharacterControllerSimulationSettings(); virtual void PotentiallyFixRagdollState(); virtual void UpdateNonRenderSafe(); virtual void ShouldHandleEquipNow(); virtual void SetCrimeGoldValue(); virtual void ModCrimeGoldValue(); virtual void RemoveCrimeGoldValue(); virtual void GetCrimeGoldValue(); virtual void GoToPrison(); virtual void ServePrisonTime();
+    virtual void PayFine(); virtual void GetCurrentEyeLevel(); virtual void SetInDialoguewithPlayer(); virtual void GetCannibal(); virtual void SetCannibal(); virtual void GetVampireFeed(); virtual void SetVampireFeed(); virtual void InitiateVampireFeedPackage(); virtual void InitiateCannibalPackage(); virtual void GetEyeHeading();
+    virtual void GetEyeAngles(); virtual void GetEyeVector(); virtual void SetRefraction(); virtual void GetAcrobatics(); virtual void Get3DUpdateFlag(); virtual void DropObject(); virtual void PickUpObject(); virtual void AttachArrow(); virtual void DetachArrow(); virtual void ReloadWeapon();
+    virtual void UseAmmo(); virtual void CalculateCachedOwnerIsInCombatantFaction(); virtual void GetCombatGroup(); virtual void SetCombatGroup(); virtual void CheckValidTarget(); virtual void InitiateDialogue(); virtual void EndDialogue(); virtual void SetUpTalkingActivatorActor(); virtual void InitiateFlee();
     virtual void InitiateGetUpPackage();
-    virtual void V7D0(); virtual void V7D8(); virtual void V7E0(); virtual void V7E8();
+    virtual void PutCreatedPackage(); virtual void UpdateAlpha(); virtual void SetAlpha(); virtual void GetAlpha();
     virtual bool IsPlayerRef() const;   // Q14: slot 0x7f0, asked of the leader before it is compared with the player; the name is ours
 
     unsigned int GetFormID() const { return uiFormID; }
@@ -1457,7 +1457,7 @@ void BGSProcedureFollowExecState::ProcessHigh(BGSProcessContext& arContext, bool
             MovementControllerNPCPtr spMovement(pActor->QMovementControllerNPC());
             if (spMovement)
             {
-                const IMovementQueryPathFollower* pPathFollower = spMovement->QPathFollower();
+                const IMovementQueryPathFollowing* pPathFollower = spMovement->QPathFollower();
                 if (pPathFollower)
                 {
                     // the way along the path counts when it is longer than the straight line
@@ -1509,7 +1509,7 @@ void BGSProcedureFollowExecState::ProcessHigh(BGSProcessContext& arContext, bool
             MovementControllerNPCPtr spMovement(spTargetActor->QMovementControllerNPC());
             if (spMovement)
             {
-                const IMovementQueryPathFollower* pPathFollower = spMovement->QPathFollower();
+                const IMovementQueryPathFollowing* pPathFollower = spMovement->QPathFollower();
                 SetTargetNotFollowingPath((!pPathFollower || !pPathFollower->GetGoal(targetloc, ftheirGoalRadius)) && bUseTargetNotFollowingPathBehaviorS.uValue.b);
             }
         }
@@ -1608,7 +1608,7 @@ void BGSProcedureFollowExecState::ProcessHigh(BGSProcessContext& arContext, bool
                 const bool bTargetMoving = pTargetMover && pTargetMover->kState.CurrentlyMoving();
 
                 MovementControllerNPCPtr spMovement(pActor->QMovementControllerNPC());
-                const IMovementQueryPathFollower* pPathFollower = spMovement && spRequest ? spMovement->QPathFollower() : 0;
+                const IMovementQueryPathFollowing* pPathFollower = spMovement && spRequest ? spMovement->QPathFollower() : 0;
                 if (pPathFollower)
                 {
                     pPathFollower->GetGoal(myGoal, fmyGoalRadius);

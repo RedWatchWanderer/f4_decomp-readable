@@ -938,7 +938,7 @@ struct BSAutoLock
 };
 
 // Reference-counted object released through virtual slot 1.
-class RefCounted
+class NiRefObject
 {
 public:
     virtual void Destroy();
@@ -964,7 +964,7 @@ struct RefPtr
 class CombatTargetLocationSearchResult;
 
 // The search the result belongs to: it points back at the result under its lock.
-class CombatTargetLocationSearch : public RefCounted
+class CombatTargetLocationSearch : public NiRefObject
 {
 public:
     CombatTargetLocationSearchResult* result;   // 0x10
@@ -988,7 +988,7 @@ public:
     virtual ~CombatTargetLocationSearchResult() throw();
 
     RefPtr<CombatTargetLocationSearch> search;     // 0x10
-    RefPtr<RefCounted> other;                       // 0x18
+    RefPtr<NiRefObject> other;                       // 0x18
 };
 
 // Detaches the result from its search under the search's lock, then releases both references.
@@ -1614,10 +1614,10 @@ struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
 };
-class DispatchInterface_3a {
+class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 
 uint64_t CombatPathingGoalPolicyFindTargetLocation_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
@@ -1639,7 +1639,7 @@ uint64_t CombatPathingGoalPolicyFindTargetLocation_LoadGame(uint64_t self, uint6
                 return callResult121;
             } else {
                 const uint64_t value501 = *reinterpret_cast<const uint64_t*>(value171);
-                return reinterpret_cast<DispatchInterface_3a*>(value171)->Invoke();
+                return reinterpret_cast<NiRefObject*>(value171)->DeleteThis();
             }
         }
     }
@@ -1749,22 +1749,22 @@ bool CombatTargetMap_lambda_648ee4cc_helper_func_cdecl(ManagedObject* const& aHa
 
 // @f4 0x141096730
 namespace ns_CombatTargetMap_lambda_0151eece_operator_call {
-struct Object {
+struct NiRefObject {
     virtual void unk00();
-    virtual void unk08();
+    virtual void DeleteThis();
 
     void Release()
     {
-        if ((_InterlockedDecrement(&packedRefCount) & 0x3ff) == 0)
-            unk08();
+        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
+            DeleteThis();
     }
 
-    long packedRefCount;
+    long m_uiRefCount;
 };
 
 struct LocalReference {
-    uint64_t field00; uint64_t unk08; uint64_t unk10; uint64_t unk18;
-    Object handleRef;
+    uint64_t field00; uint64_t DeleteThis; uint64_t unk10; uint64_t unk18;
+    NiRefObject handleRef;
 };
 
 struct Filter {
@@ -1815,22 +1815,22 @@ namespace ns_CombatTargetMap_lambda_ce0e782e_operator_call {
 struct LocalReference;
 struct Reference;
 
-struct Object {
+struct NiRefObject {
     virtual void unk00();
-    virtual void unk08();
+    virtual void DeleteThis();
 
     void Release()
     {
-        if ((_InterlockedDecrement(&packedRefCount) & 0x3ff) == 0)
-            unk08();
+        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
+            DeleteThis();
     }
 
-    long packedRefCount;
+    long m_uiRefCount;
 };
 
 struct ReferenceCopy {
-    uint64_t field00; uint64_t unk08; uint64_t unk10; uint64_t unk18;
-    Object handleRef;
+    uint64_t field00; uint64_t DeleteThis; uint64_t unk10; uint64_t unk18;
+    NiRefObject handleRef;
 };
 
 struct Params {
@@ -3255,17 +3255,17 @@ int CombatPathBuilderUtilities_GetBuilderType_CombatPathingGoalPolicyFindTargetL
 
 // @f4 0x141098250
 namespace ns_CombatNavmeshSearch_GetGoalPolicy_CombatPathingGoalPolicyFindTargetLocation {
-class CombatPathingTypeSink
+class CombatNavmeshSearch
 {
 public:
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Unknown07();
+    virtual void GetNodeConnections();
+    virtual void IsGoalNode();
+    virtual void AddStartNode();
+    virtual void AddStartNodes();
+    virtual void AddNode();
+    virtual void AddGoalNode();
+    virtual void Search();
     virtual bool WriteTypeID(uint32_t typeID);
 };
 
@@ -3274,7 +3274,7 @@ extern uint32_t CombatPathingGoalPolicyFindTargetLocation_GetClassType_uiclassTy
 void BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* typeID, const char* name, void* arg3, void* arg4);
 
 // src: STRING "CombatPathingGoalPolicyFindTargetLocation": hands the class's lazily registered type id to the sink
-void WriteCombatPathingGoalPolicyFindTargetLocationType(CombatPathingTypeSink* sink)
+void WriteCombatPathingGoalPolicyFindTargetLocationType(CombatNavmeshSearch* sink)
 {
     uint32_t typeID;
     if (!(CombatPathingGoalPolicyFindTargetLocation_GetClassType_local_static_guard & 1)) {
@@ -6224,7 +6224,7 @@ public:
 
 // A reference-counted object that deletes itself through its first virtual (the deleting destructor, flag 1 = free
 // the memory) when the count at +8 reaches zero.
-class DeletedRefObject
+class CombatPathingRequest
 {
 public:
 	virtual void* DeletingDestructor(unsigned int a_flags);
@@ -6245,7 +6245,7 @@ public:
 // reference-counted pointer at +0 and the goal's at +0x30.
 struct CombatPathRequestFindTargetLocation9aa40
 {
-	NiPointer<DeletedRefObject> m_request;  // 0
+	NiPointer<CombatPathingRequest> m_request;  // 0
 	uint64_t unk8;  // 8
 	uint64_t unk10;  // 10
 	uint64_t unk18;  // 18
@@ -6283,7 +6283,7 @@ public:
 
 // A reference-counted object that deletes itself through its first virtual (the deleting destructor, flag 1 = free
 // the memory) when the count at +8 reaches zero.
-class DeletedRefObject
+class CombatPathingRequest
 {
 public:
 	virtual void* DeletingDestructor(unsigned int a_flags);
@@ -6319,7 +6319,7 @@ struct CombatPathFindTargetLocation9aa90
 	uint64_t unk98, unkA0, unkA8, unkB0, unkB8, unkC0, unkC8;  // 98-CF
 	const void* m_destinationVtable;  // D0
 	uint64_t unkD8, unkE0, unkE8, unkF0, unkF8, unk100, unk108;  // D8-10F
-	NiPointer<DeletedRefObject> m_request;  // 110
+	NiPointer<CombatPathingRequest> m_request;  // 110
 	uint64_t unk118, unk120, unk128, unk130, unk138;  // 118-13F
 	NiPointer<NiRefObject>      m_goal;     // 140
 
@@ -6362,7 +6362,7 @@ public:
 
 // A reference-counted object that deletes itself through its first virtual (the deleting destructor, flag 1 = free
 // the memory) when the count at +8 reaches zero.
-class DeletedRefObject
+class CombatPathingRequest
 {
 public:
 	virtual void* DeletingDestructor(unsigned int a_flags);
@@ -6397,7 +6397,7 @@ struct CombatPathFindTargetLocation9ab10
 	uint64_t unk58, unk60, unk68, unk70, unk78, unk80, unk88, unk90;  // 58-97
 	const void* m_destinationVtable;  // 98
 	uint64_t unkA0, unkA8, unkB0, unkB8, unkC0, unkC8, unkD0;  // A0-D7
-	NiPointer<DeletedRefObject> m_request;  // D8
+	NiPointer<CombatPathingRequest> m_request;  // D8
 	uint64_t unkE0, unkE8, unkF0, unkF8, unk100;  // E0-107
 	NiPointer<NiRefObject>      m_goal;     // 108
 
@@ -6440,7 +6440,7 @@ public:
 
 // A reference-counted object that deletes itself through its first virtual (the deleting destructor, flag 1 = free
 // the memory) when the count at +8 reaches zero.
-class DeletedRefObject
+class CombatPathingRequest
 {
 public:
 	virtual void* DeletingDestructor(unsigned int a_flags);
@@ -6482,7 +6482,7 @@ struct CombatPathFindTargetLocation9ab90
 	uint64_t unk58, unk60, unk68, unk70;  // 58-77
 	const void* m_destinationVtable;  // 78
 	uint64_t unk80, unk88, unk90, unk98, unkA0, unkA8, unkB0;  // 80-B7
-	NiPointer<DeletedRefObject> m_request;  // B8
+	NiPointer<CombatPathingRequest> m_request;  // B8
 	uint64_t unkC0, unkC8, unkD0, unkD8, unkE0;  // C0-E7
 	NiPointer<NiRefObject>      m_goal;     // E8
 
@@ -6524,7 +6524,7 @@ public:
 
 // A reference-counted object that deletes itself through its first virtual (the deleting destructor, flag 1 = free
 // the memory) when the count at +8 reaches zero.
-class DeletedRefObject
+class CombatPathingRequest
 {
 public:
 	virtual void* DeletingDestructor(unsigned int a_flags);
@@ -6558,7 +6558,7 @@ struct CombatPathFindTargetLocation9ac10
 	uint64_t unk18, unk20, unk28, unk30, unk38;  // 18-3F
 	const void* m_destinationVtable;  // 40
 	uint64_t unk48, unk50, unk58, unk60, unk68, unk70, unk78;  // 48-7F
-	NiPointer<DeletedRefObject> m_request;  // 80
+	NiPointer<CombatPathingRequest> m_request;  // 80
 	uint64_t unk88, unk90, unk98, unkA0, unkA8;  // 88-AF
 	NiPointer<NiRefObject>      m_goal;     // B0
 
@@ -9558,8 +9558,8 @@ struct Container {
 
 struct Handler {
     virtual void slot_0();
-    virtual void slot_1();
-    virtual void slot_2();
+    virtual void GetNodeConnections();
+    virtual void IsGoalNode();
     virtual void process(Element* element, float value);
 };
 
@@ -9601,8 +9601,8 @@ struct Container {
 
 struct Handler {
     virtual void slot_0();
-    virtual void slot_1();
-    virtual void slot_2();
+    virtual void GetNodeConnections();
+    virtual void IsGoalNode();
     virtual void process(Element* element, float value);
 };
 
@@ -10035,7 +10035,7 @@ namespace ns_CombatPathingRequestGeneric_CopyTo_CombatPathingGoalPolicyFindTarge
 struct Object;
 struct Object2;
 struct CombatTargetLocationSearch;
-struct Object4;
+struct NiRefObject;
 
 struct Object
 {
@@ -10065,7 +10065,7 @@ struct Object2
     int m184;
     int m188;
     uint8_t pad18c[0x4];
-    Object4* m190;
+    NiRefObject* m190;
     void* m198;
     void* m1a0;
     void* m1a8;
@@ -10077,11 +10077,11 @@ struct CombatTargetLocationSearch
     int m_uiRefCount;
 };
 
-struct Object4
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8;
+    virtual void* DeleteThis();
+    int m_uiRefCount;
 };
 
 void* CombatPathingRequest_CopyTo(void*, void*);
@@ -10098,22 +10098,22 @@ void CombatPathingRequestGeneric_CopyTo_CombatPathingGoalPolicyFindTargetLocatio
     if ((void*)apRequest->m190 != apArg1->m190)
     {
         void* value4 = apArg1->m190;
-        Object4* value5 = apRequest->m190;
+        NiRefObject* value5 = apRequest->m190;
         if (apArg1->m190 != 0)
         {
             void* value2 = apArg1->m190;
             void* value3 = apRequest->m190;
             _InterlockedIncrement((long*)&apArg1->m190->m_uiRefCount);
             value4 = value2;
-            value5 = (Object4*)value3;
+            value5 = (NiRefObject*)value3;
         }
-        apRequest->m190 = (Object4*)value4;
+        apRequest->m190 = (NiRefObject*)value4;
         if (value5 != 0)
         {
-            long count = _InterlockedDecrement((long*)&value5->m8);
+            long count = _InterlockedDecrement((long*)&value5->m_uiRefCount);
             if (count == 0)
             {
-                value5->vf1();
+                value5->DeleteThis();
             }
         }
     }
@@ -10543,23 +10543,23 @@ extern "C" uint8_t MemoryManager_Instance_cbuffer[];
 extern "C" void __fastcall MemoryManager_UpdateInitState(void* mgr, uint32_t* flag);
 extern "C" void* __fastcall MemoryManager_Allocate(void* mgr, size_t sz, uint32_t align, bool b);
 
-struct Ref {
+struct CombatPathingRequest {
     virtual void* ScalarDtor(uint32_t flags) = 0;
-    int32_t refCount;
+    int32_t uiRefCount;
 };
 
-extern "C" Ref* __fastcall CombatPathingRequestGeneric_ctor_CombatPathingGoalPolicyFindTargetLocation(void* mem, void* a, void* b);
+extern "C" CombatPathingRequest* __fastcall CombatPathingRequestGeneric_ctor_CombatPathingGoalPolicyFindTargetLocation(void* mem, void* a, void* b);
 
 struct Ptr {
-    Ref* p;
-    void operator=(Ref* rhs) {
-        Ref* old = p;
+    CombatPathingRequest* p;
+    void operator=(CombatPathingRequest* rhs) {
+        CombatPathingRequest* old = p;
         if (rhs != old) {
             if (rhs) {
-                _InterlockedIncrement((long*)&rhs->refCount);
+                _InterlockedIncrement((long*)&rhs->uiRefCount);
             }
             p = rhs;
-            if (old && _InterlockedDecrement((long*)&old->refCount) == 0) {
+            if (old && _InterlockedDecrement((long*)&old->uiRefCount) == 0) {
                 old->ScalarDtor(1);
             }
         }
@@ -10572,15 +10572,15 @@ struct Obj {
     uint8_t end40[8];
 
     // src: reasoned name
-    Ref* __fastcall InitPtr();
+    CombatPathingRequest* __fastcall InitPtr();
 };
 
-Ref* __fastcall Obj::InitPtr() {
+CombatPathingRequest* __fastcall Obj::InitPtr() {
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* mem = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x1b0, 0, false);
-    Ref* res = mem ? CombatPathingRequestGeneric_ctor_CombatPathingGoalPolicyFindTargetLocation(mem, pad8, end40) : 0;
+    CombatPathingRequest* res = mem ? CombatPathingRequestGeneric_ctor_CombatPathingGoalPolicyFindTargetLocation(mem, pad8, end40) : 0;
     ptr = res;
     return ptr.p;
 }
@@ -10973,7 +10973,7 @@ struct HashTable
 {
     uint32_t unk00;        // 0x00
     uint32_t mask;         // 0x04
-    uint64_t unk08;        // 0x08
+    uint64_t m_next;        // 0x08
     TableBucket* end;      // 0x10
     uint64_t unk18;        // 0x18
     TableBucket* buckets;  // 0x20
@@ -13198,17 +13198,17 @@ float CombatTargetLocationAngle_QWidth(C* self)
 
 // @f4 0x1410a0e60
 namespace ns_CombatPathRequest_Queue_CombatPathingGoalPolicyFindTargetLocation {
-struct Ref {
+struct BSPathingRequest {
     virtual void Destroy(int);
     volatile long refCount;
 };
 struct SmartPtr {
-    Ref* ptr;
-    SmartPtr(Ref* p) : ptr(p) {
+    BSPathingRequest* ptr;
+    SmartPtr(BSPathingRequest* p) : ptr(p) {
         if (ptr) _InterlockedIncrement(&ptr->refCount);
     }
     ~SmartPtr() {
-        Ref* r = ptr;
+        BSPathingRequest* r = ptr;
         if (r && _InterlockedDecrement(&r->refCount) == 0) {
             r->Destroy(1);
         }
@@ -13216,7 +13216,7 @@ struct SmartPtr {
 };
 extern "C" void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
 extern "C" bool CombatPathManager_QueuePath(void*, void*, const SmartPtr& p);
-bool CombatPathRequest_Queue_CombatPathingGoalPolicyFindTargetLocation(Ref** self, void* apPath) {
+bool CombatPathRequest_Queue_CombatPathingGoalPolicyFindTargetLocation(BSPathingRequest** self, void* apPath) {
     return CombatPathManager_QueuePath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, SmartPtr(*self));
 }
 }   // namespace ns_CombatPathRequest_Queue_CombatPathingGoalPolicyFindTargetLocation

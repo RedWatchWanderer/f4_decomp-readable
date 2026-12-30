@@ -333,7 +333,7 @@ extern int MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(void* manager, int* state) throw();
 
-class RefCounted
+class NiRefObject
 {
 public:
     virtual void Unk00();
@@ -347,20 +347,20 @@ inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecreme
 struct Ptr
 {
     Ptr() throw() : object(0) {}
-    Ptr(RefCounted* p) throw() : object(p)
+    Ptr(NiRefObject* p) throw() : object(p)
     {
         if (object)
             _InterlockedIncrement(&object->refCount);
     }
     ~Ptr() throw()
     {
-        RefCounted* p = object;
+        NiRefObject* p = object;
         if (p && AtomicDecrement(&p->refCount) == 0)
             p->DeleteThis();
     }
-    Ptr& operator=(RefCounted* p) throw()
+    Ptr& operator=(NiRefObject* p) throw()
     {
-        RefCounted* old = object;
+        NiRefObject* old = object;
         if (old != p)
         {
             if (p)
@@ -372,7 +372,7 @@ struct Ptr
         return *this;
     }
 
-    RefCounted* object;
+    NiRefObject* object;
 };
 
 void NiObjectGarbage_Add(Ptr* ptr) throw();

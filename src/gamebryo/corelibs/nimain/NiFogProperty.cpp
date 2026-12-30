@@ -260,22 +260,22 @@ void NiFogProperty_SDMInit() {
 
 // @f4 0x141bd20b0
 namespace ns_NiFogProperty_SDMShutdown {
-struct RefCounted
+struct NiRefObject
 {
 	virtual void* Dtor(unsigned int auiFlags);
 	virtual void DeleteThis();
-	long iRefCount;
+	long m_uiRefCount;
 };
 
-extern RefCounted* NiFogProperty_ms_spDefault;
+extern NiRefObject* NiFogProperty_ms_spDefault;
 
 void NiFogProperty_SDMShutdown()
 {
-	RefCounted* pObject = NiFogProperty_ms_spDefault;
+	NiRefObject* pObject = NiFogProperty_ms_spDefault;
 	if (pObject)
 	{
 		NiFogProperty_ms_spDefault = 0;
-		if (_InterlockedDecrement(&pObject->iRefCount) == 0)
+		if (_InterlockedDecrement(&pObject->m_uiRefCount) == 0)
 			pObject->DeleteThis();
 	}
 }
@@ -366,20 +366,20 @@ void NiBinaryStreamSave<NiTFlags<uint16_t, NiFogProperty>>(NiBinaryStream& strea
 // @f4 0x141bd2130
 namespace ns_NiStreamLoadBinary_NiTFlags_unsigned_short_NiFogProperty {
 // A byte stream.  src: reasoned name
-struct Stream {
+struct NiBinaryStream {
     virtual void Unknown00();
     virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
     virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x28
-    uint64_t position;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
 // The reader's stream sits at +0x398.  src: reasoned name
 struct Reader {
     char unknown000[0x398];
-    Stream* stream;
+    NiBinaryStream* stream;
 
     void NiStreamLoadBinary_NiTFlags_unsigned_short_NiFogProperty(void* buffer);
 };
@@ -387,29 +387,29 @@ struct Reader {
 // Reads 2 bytes and moves the stream on by what was read.
 void Reader::NiStreamLoadBinary_NiTFlags_unsigned_short_NiFogProperty(void* value)
 {
-    Stream* s = stream;
-    s->position += s->Read(value, 2);
+    NiBinaryStream* s = stream;
+    s->m_uiAbsoluteCurrentPos += s->Read(value, 2);
 }
 }   // namespace ns_NiStreamLoadBinary_NiTFlags_unsigned_short_NiFogProperty
 
 // @f4 0x141bd2160
 namespace ns_NiStreamSaveBinary_NiTFlags_unsigned_short_NiFogProperty {
 // A byte stream.  src: reasoned name
-struct Stream {
+struct NiBinaryStream {
     virtual void Unknown00();
     virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
+    virtual void DoRead();
     virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x30
-    uint64_t position;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
 // The reader's stream sits at +0x3a0.  src: reasoned name
 struct Reader {
     char unknown000[0x3a0];
-    Stream* stream;
+    NiBinaryStream* stream;
 
     void NiStreamSaveBinary_NiTFlags_unsigned_short_NiFogProperty(void* buffer);
 };
@@ -417,8 +417,8 @@ struct Reader {
 // Reads 2 bytes and moves the stream on by what was read.
 void Reader::NiStreamSaveBinary_NiTFlags_unsigned_short_NiFogProperty(void* value)
 {
-    Stream* s = stream;
-    s->position += s->Read(value, 2);
+    NiBinaryStream* s = stream;
+    s->m_uiAbsoluteCurrentPos += s->Read(value, 2);
 }
 }   // namespace ns_NiStreamSaveBinary_NiTFlags_unsigned_short_NiFogProperty
 
@@ -449,7 +449,7 @@ class NiFogProperty : public NiProperty_NiObjectNET_ctor
 {
 public:
     NiFogProperty() throw();
-    virtual void Dummy1();
+    virtual void DeleteThis();
 
     uint16_t flags;             // 0x28
     float depth;                // 0x2c
@@ -663,17 +663,17 @@ void init_NiFogProperty_ms_spDefault()
 
 // @f4 0x142bfe100
 namespace ns_atexit_NiFogProperty_ms_spDefault {
-struct RefObject
+struct NiRefObject
 {
-    virtual ~RefObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
     volatile long refs;
 };
-extern RefObject* NiFogProperty_ms_spDefault;
+extern NiRefObject* NiFogProperty_ms_spDefault;
 
 void atexit_NiFogProperty_ms_spDefault()
 {
-    RefObject* object = NiFogProperty_ms_spDefault;
+    NiRefObject* object = NiFogProperty_ms_spDefault;
     if (object && _InterlockedDecrement(&object->refs) == 0)
         object->DeleteThis();
 }

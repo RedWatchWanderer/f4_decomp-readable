@@ -90,9 +90,9 @@ struct Unused;
 // Tests items.  src: reasoned name
 struct Checker {
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
+    virtual void Add();
+    virtual void Remove();
+    virtual void WriteSetting();
     virtual bool Check(Item* item) = 0;  // vtable +0x20
 };
 

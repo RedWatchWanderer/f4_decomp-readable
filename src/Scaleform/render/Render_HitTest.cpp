@@ -333,30 +333,30 @@ struct Object
 {
     uint8_t unknown000[0x8];
     void* unknown008;
-    uint8_t unknown010[0x8];
+    uint8_t DestroyArena[0x8];
     void* unknown018;
-    uint8_t unknown020[0x1f8];
+    uint8_t CreateHeap[0x1f8];
     void* unknown218;
 };
 
-struct Manager
+struct MemoryHeap
 {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void unknown048();
     virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060(void* current);
+    virtual void Realloc();
+    virtual void Free(void* current);
 };
 
-extern "C" Manager* Scaleform_Memory_pGlobalHeap;
+extern "C" MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ArrayStaticBuffPOD_Scaleform_Render_Math2D_QuadCoord_32_2_dtor(Object* object)
 {
@@ -364,7 +364,7 @@ void Scaleform_ArrayStaticBuffPOD_Scaleform_Render_Math2D_QuadCoord_32_2_dtor(Ob
     void* head = &object->unknown018;
     if (current != head)
     {
-        Scaleform_Memory_pGlobalHeap->unknown060(current);
+        Scaleform_Memory_pGlobalHeap->Free(current);
         object->unknown218 = head;
         object->unknown008 = 0;
     }
@@ -382,30 +382,30 @@ struct QuadCurvePath
 {
     uint8_t unknown000[0x8];
     void* Quads_Size;
-    uint8_t unknown010[0x8];
+    uint8_t DestroyArena[0x8];
     void* unknown018;
-    uint8_t unknown020[0x1f8];
+    uint8_t CreateHeap[0x1f8];
     void* Quads_Data;
 };
 
-struct Manager
+struct MemoryHeap
 {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void unknown048();
     virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060(void* current);
+    virtual void Realloc();
+    virtual void Free(void* current);
 };
 
-extern "C" Manager* Scaleform_Memory_pGlobalHeap;
+extern "C" MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_Render_Math2D_QuadCurvePath_dtor(QuadCurvePath* object)
 {
@@ -413,7 +413,7 @@ void Scaleform_Render_Math2D_QuadCurvePath_dtor(QuadCurvePath* object)
     void* head = &object->unknown018;
     if (current != head)
     {
-        Scaleform_Memory_pGlobalHeap->unknown060(current);
+        Scaleform_Memory_pGlobalHeap->Free(current);
         object->Quads_Data = head;
         object->Quads_Size = 0;
     }
@@ -584,30 +584,30 @@ struct Object
 {
     uint8_t unknown000[0x8];
     void* unknown008;
-    uint8_t unknown010[0x8];
+    uint8_t DestroyArena[0x8];
     void* unknown018;
-    uint8_t unknown020[0x1f8];
+    uint8_t CreateHeap[0x1f8];
     void* unknown218;
 };
 
-struct Manager
+struct MemoryHeap
 {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void unknown048();
     virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060(void* current);
+    virtual void Realloc();
+    virtual void Free(void* current);
 };
 
-extern "C" Manager* Scaleform_Memory_pGlobalHeap;
+extern "C" MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ArrayStaticBuffPOD_Clear_Math2D(Object* object)
 {
@@ -615,7 +615,7 @@ void Scaleform_ArrayStaticBuffPOD_Clear_Math2D(Object* object)
     void* head = &object->unknown018;
     if (current != head)
     {
-        Scaleform_Memory_pGlobalHeap->unknown060(current);
+        Scaleform_Memory_pGlobalHeap->Free(current);
         object->unknown218 = head;
         object->unknown008 = 0;
     }

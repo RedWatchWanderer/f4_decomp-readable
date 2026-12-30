@@ -1756,15 +1756,15 @@ public:
 };
 } }
 
-class Allocator {
+class MemoryHeap {
 public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09(); virtual void v0a(); virtual void v0b();
+    virtual void v00(); virtual void CreateArena(); virtual void DestroyArena(); virtual void ArenaIsEmpty();
+    virtual void CreateHeap(); virtual void SetLimitHandler(); virtual void SetLimit(); virtual void AddRef();
+    virtual void Release(); virtual void v09(); virtual void v0a(); virtual void Realloc();
     virtual void Free(void* p);
 };
 
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern void* ExamineConfirmMenu_vftable_SWFToCodeFunctionHandler[];
 extern void* ExamineConfirmMenu_vftable_BSInputEventUser[];
 

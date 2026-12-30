@@ -782,8 +782,8 @@ class SysAlloc
 {
 public:
     virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
+    virtual void initHeapEngine();
+    virtual void shutdownHeapEngine();
     virtual void* Allocate(size_t size, size_t alignment);  // slot 3
 };
 

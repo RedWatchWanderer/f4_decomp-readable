@@ -30,31 +30,31 @@ struct Variable {
     uint64_t value;
 };
 
-struct Policy {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6();
+struct IObjectHandlePolicy {
+    virtual void v0(); virtual void HandleIsType(); virtual void GetHandleType(); virtual void IsHandleLoaded();
+    virtual void IsHandleObjectAvailable(); virtual void ShouldAttemptToCleanHandle(); virtual void EmptyHandle();
     virtual void* GetHandle(uint32_t kind, void* obj);
 };
 
-struct LocalVM {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+struct IVirtualMachine {
+    virtual void v0(); virtual void SetLoader(); virtual void SetLinkedCallback(); virtual void Update();
+    virtual void UpdateTasklets(); virtual void SetOverstressed(); virtual void IsCompletelyFrozen(); virtual void RegisterObjectType();
     virtual void v8();
     virtual bool ResolveType(uint32_t kind, ObjectTypeInfo** out);
-    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
-    virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
-    virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21();
+    virtual void v10(); virtual void v11(); virtual void GetTypeIDForScriptObject(); virtual void GetScriptObjectsWithATypeID();
+    virtual void GetParentNativeType(); virtual void TypeIsValid(); virtual void ReloadType(); virtual void TasksToJobs();
+    virtual void CalculateFullReloadList(); virtual void GetScriptStructType(); virtual void GetScriptStructTypeNoLoad(); virtual void GetChildStructTypes();
     virtual void v22();
     virtual bool CreateObject(void* namePtr, void** outObj);
-    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
-    virtual void v28(); virtual void v29(); virtual void v30();
+    virtual void CreateStruct(); virtual void v25(); virtual void v26(); virtual void BindNativeMethod();
+    virtual void v28(); virtual void v29(); virtual void ForEachBoundObject();
     virtual bool FindBoundObject(void* handle, const char* name, uint32_t a, void** outObj, bool b);
-    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
-    virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
-    virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
-    virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47();
-    virtual void v48(); virtual void v49(); virtual void v50();
-    virtual Policy* GetPolicy();
+    virtual void MoveBoundObjects(); virtual void ResetAllBoundObjects(); virtual void CastObject(); virtual void SetPropertyValue();
+    virtual void GetPropertyValue(); virtual void v37(); virtual void v38(); virtual void HandleImplementsEvent();
+    virtual void AddEventRelay(); virtual void RemoveEventRelay(); virtual void RemoveAllEventRelays(); virtual void SendEvent();
+    virtual void DispatchStaticCall(); virtual void v45(); virtual void v46(); virtual void DispatchUnboundMethodCall();
+    virtual void IsWaitingOnLatent(); virtual void ReturnFromLatent(); virtual void GetErrorLogger();
+    virtual IObjectHandlePolicy* GetPolicy();
 };
 
 extern "C" {
@@ -63,7 +63,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 VarType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(VarType* out, TypePtr* ptr, bool arr);
 uint8_t* BSScript_TypeInfo_GetObjectTypeInfo(VarType* vt);
 const char* BSFixedString_QString(void* p);
-void BSScript_Internal_BindCObject_TESQuest_BGSTESPackageBindings(void** objPtr, void* obj, Policy* pol, LocalVM* vm);
+void BSScript_Internal_BindCObject_TESQuest_BGSTESPackageBindings(void** objPtr, void* obj, IObjectHandlePolicy* pol, IVirtualMachine* vm);
 VarType* BSScript_TypeInfo_ctor_ObjectTypeInfo(VarType* out, uint8_t* info, bool arr);
 void BSScript_Variable_Cleanup(Variable* v);
 void BSScript_Variable_FromObject_BSScriptVariable(Variable* dst, void** objPtr);
@@ -108,7 +108,7 @@ static inline void ResetVar(Variable* v, const VarType& t) {
 
 // Binds a script object of VM type 0x50 and stores it in the output variable.
 // src: reasoned name
-Variable* BindScriptObject(Variable* out, void* obj, LocalVM* arVM) {
+Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
     InitType(&out->type);
     out->value = 0;
     if (obj) {
@@ -169,31 +169,31 @@ struct Variable {
     uint64_t value;
 };
 
-struct Policy {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6();
+struct IObjectHandlePolicy {
+    virtual void v0(); virtual void HandleIsType(); virtual void GetHandleType(); virtual void IsHandleLoaded();
+    virtual void IsHandleObjectAvailable(); virtual void ShouldAttemptToCleanHandle(); virtual void EmptyHandle();
     virtual void* GetHandle(uint32_t kind, void* obj);
 };
 
-struct LocalVM {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+struct IVirtualMachine {
+    virtual void v0(); virtual void SetLoader(); virtual void SetLinkedCallback(); virtual void Update();
+    virtual void UpdateTasklets(); virtual void SetOverstressed(); virtual void IsCompletelyFrozen(); virtual void RegisterObjectType();
     virtual void v8();
     virtual bool ResolveType(uint32_t kind, ObjectTypeInfo** out);
-    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
-    virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
-    virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21();
+    virtual void v10(); virtual void v11(); virtual void GetTypeIDForScriptObject(); virtual void GetScriptObjectsWithATypeID();
+    virtual void GetParentNativeType(); virtual void TypeIsValid(); virtual void ReloadType(); virtual void TasksToJobs();
+    virtual void CalculateFullReloadList(); virtual void GetScriptStructType(); virtual void GetScriptStructTypeNoLoad(); virtual void GetChildStructTypes();
     virtual void v22();
     virtual bool CreateObject(void* namePtr, void** outObj);
-    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
-    virtual void v28(); virtual void v29(); virtual void v30();
+    virtual void CreateStruct(); virtual void v25(); virtual void v26(); virtual void BindNativeMethod();
+    virtual void v28(); virtual void v29(); virtual void ForEachBoundObject();
     virtual bool FindBoundObject(void* handle, const char* name, uint32_t a, void** outObj, bool b);
-    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
-    virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
-    virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
-    virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47();
-    virtual void v48(); virtual void v49(); virtual void v50();
-    virtual Policy* GetPolicy();
+    virtual void MoveBoundObjects(); virtual void ResetAllBoundObjects(); virtual void CastObject(); virtual void SetPropertyValue();
+    virtual void GetPropertyValue(); virtual void v37(); virtual void v38(); virtual void HandleImplementsEvent();
+    virtual void AddEventRelay(); virtual void RemoveEventRelay(); virtual void RemoveAllEventRelays(); virtual void SendEvent();
+    virtual void DispatchStaticCall(); virtual void v45(); virtual void v46(); virtual void DispatchUnboundMethodCall();
+    virtual void IsWaitingOnLatent(); virtual void ReturnFromLatent(); virtual void GetErrorLogger();
+    virtual IObjectHandlePolicy* GetPolicy();
 };
 
 extern "C" {
@@ -202,7 +202,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 VarType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(VarType* out, TypePtr* ptr, bool arr);
 uint8_t* BSScript_TypeInfo_GetObjectTypeInfo(VarType* vt);
 const char* BSFixedString_QString(void* p);
-void BSScript_Internal_BindCObject_TESPackage_BGSTESPackageBindings(void** objPtr, void* obj, Policy* pol, LocalVM* vm);
+void BSScript_Internal_BindCObject_TESPackage_BGSTESPackageBindings(void** objPtr, void* obj, IObjectHandlePolicy* pol, IVirtualMachine* vm);
 VarType* BSScript_TypeInfo_ctor_ObjectTypeInfo(VarType* out, uint8_t* info, bool arr);
 void BSScript_Variable_Cleanup(Variable* v);
 void BSScript_Variable_FromObject_BSScriptVariable(Variable* dst, void** objPtr);
@@ -247,7 +247,7 @@ static inline void ResetVar(Variable* v, const VarType& t) {
 
 // Binds a script object of VM type 0x52 and stores it in the output variable.
 // src: reasoned name
-Variable* BindScriptObject(Variable* out, void* obj, LocalVM* arVM) {
+Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
     InitType(&out->type);
     out->value = 0;
     if (obj) {
@@ -355,56 +355,56 @@ class IVirtualMachine
 {
 public:
     virtual ~IVirtualMachine();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
+    virtual void SetLoader();
+    virtual void SetLinkedCallback();
+    virtual void Update();
+    virtual void UpdateTasklets();
+    virtual void SetOverstressed();
+    virtual void IsCompletelyFrozen();
+    virtual void RegisterObjectType();
     virtual void unknown040();
     virtual void unknown048();
     virtual void unknown050();
     virtual void unknown058();
     virtual bool GetTypeIDForScriptObject(const BSFixedString& objectTypeName, uint32_t& typeID) const;
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078();
-    virtual void unknown080();
-    virtual void unknown088();
-    virtual void unknown090();
-    virtual void unknown098();
-    virtual void unknown0a0();
-    virtual void unknown0a8();
+    virtual void GetScriptObjectsWithATypeID();
+    virtual void GetParentNativeType();
+    virtual void TypeIsValid();
+    virtual void ReloadType();
+    virtual void TasksToJobs();
+    virtual void CalculateFullReloadList();
+    virtual void GetScriptStructType();
+    virtual void GetScriptStructTypeNoLoad();
+    virtual void GetChildStructTypes();
     virtual void unknown0b0();
     virtual void unknown0b8();
-    virtual void unknown0c0();
+    virtual void CreateStruct();
     virtual void unknown0c8();
     virtual void unknown0d0();
-    virtual void unknown0d8();
+    virtual void BindNativeMethod();
     virtual void unknown0e0();
     virtual void unknown0e8();
-    virtual void unknown0f0();
-    virtual void unknown0f8();
-    virtual void unknown100();
-    virtual void unknown108();
-    virtual void unknown110();
-    virtual void unknown118();
-    virtual void unknown120();
+    virtual void ForEachBoundObject();
+    virtual void FindBoundObject();
+    virtual void MoveBoundObjects();
+    virtual void ResetAllBoundObjects();
+    virtual void CastObject();
+    virtual void SetPropertyValue();
+    virtual void GetPropertyValue();
     virtual void unknown128();
     virtual void unknown130();
-    virtual void unknown138();
-    virtual void unknown140();
-    virtual void unknown148();
-    virtual void unknown150();
-    virtual void unknown158();
-    virtual void unknown160();
+    virtual void HandleImplementsEvent();
+    virtual void AddEventRelay();
+    virtual void RemoveEventRelay();
+    virtual void RemoveAllEventRelays();
+    virtual void SendEvent();
+    virtual void DispatchStaticCall();
     virtual void unknown168();
     virtual void unknown170();
-    virtual void unknown178();
-    virtual void unknown180();
-    virtual void unknown188();
-    virtual void unknown190();
+    virtual void DispatchUnboundMethodCall();
+    virtual void IsWaitingOnLatent();
+    virtual void ReturnFromLatent();
+    virtual void GetErrorLogger();
     virtual void unknown198();
     virtual void unknown1a0();
     virtual ObjectBindPolicy& GetObjectBindPolicy();

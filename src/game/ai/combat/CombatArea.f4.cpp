@@ -1714,10 +1714,10 @@ public:
 	};
 
 	virtual ~CombatAreaHoldPosition();
-	virtual void Virtual01();
-	virtual void Virtual02();
-	virtual void Virtual03();
-	virtual void Virtual04();
+	virtual void DeleteThis();
+	virtual void GetObjectType();
+	virtual void SaveGame();
+	virtual void LoadGame();
 	virtual void Virtual05();
 	virtual bool IsLocationInArea(const BGSWorldLocation& arLocation, float afBuffer);  // name guessed
 

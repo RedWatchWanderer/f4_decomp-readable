@@ -708,7 +708,7 @@ extern "C" void MemoryManager_UpdateInitState(void* once, void* state);
 
 // The object the context caches, reference-counted at +0x30.
 // src: reasoned name
-struct QueuedHandles
+struct IOTask
 {
     virtual void Destroy(int aFlag);  // vtable slot 0
     char pad08[0x28];
@@ -719,7 +719,7 @@ struct QueuedHandles
 struct BuildContext
 {
     char pad0[8];
-    QueuedHandles* m_pCached;  // +0x08
+    IOTask* m_pCached;  // +0x08
     void* m_pField10;         // +0x10
     int m_iField18;           // +0x18
 };
@@ -754,11 +754,11 @@ void TESModel::QueueMaterials(BuildContext* arQueuedTask)
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-            QueuedHandles* created = (QueuedHandles*)MemoryManager_Instance_cbuffer.Allocate(0xd0, 0, false);
+            IOTask* created = (IOTask*)MemoryManager_Instance_cbuffer.Allocate(0xd0, 0, false);
             if (created)
-                created = (QueuedHandles*)BSMaterialDB_QueuedHandles_ctor(created, arQueuedTask->m_iField18, arQueuedTask->m_pField10);
+                created = (IOTask*)BSMaterialDB_QueuedHandles_ctor(created, arQueuedTask->m_iField18, arQueuedTask->m_pField10);
 
-            QueuedHandles* old = arQueuedTask->m_pCached;
+            IOTask* old = arQueuedTask->m_pCached;
             if (created != old)
             {
                 if (created)

@@ -854,7 +854,7 @@ hkArray<hkSkinnedMeshShape::BoneSection, hkContainerHeapAllocator>::~hkArray()
 // @f4 0x141f589c0
 namespace ns_hkArray_hkSkinnedMeshShape_BoneSet_hkContainerHeapAllocator_dtor {
 // The heap every buffer's block comes from: an object with a virtual free entry.
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -863,7 +863,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-extern Allocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 // Frees the buffer's block and marks the buffer empty.
 void hkArray_hkSkinnedMeshShape_BoneSet_hkContainerHeapAllocator_dtor(ValueBuffer* buffer)
@@ -873,7 +873,7 @@ void hkArray_hkSkinnedMeshShape_BoneSet_hkContainerHeapAllocator_dtor(ValueBuffe
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
-        Allocator* allocator = &hkContainerHeapAllocator_s_alloc;
+        hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
         allocator->Deallocate(buffer->data, bytes);
     }
     buffer->data = 0;
@@ -922,10 +922,10 @@ template struct hkArray<Elem>;
 // @f4 0x141f58ac0
 namespace ns_hkStorageSkinnedMeshShape_dtor {
 // Reference-counted mesh object: the low half of m_memSizeAndRefCount is the count.
-class MeshReferenced
+class hkReferencedObject
 {
 public:
-    virtual ~MeshReferenced();
+    virtual ~hkReferencedObject();
     virtual void firstVirtual();
     virtual void secondVirtual();
     virtual void deleteThisReferencedObject();
@@ -938,7 +938,7 @@ struct BoneSection
 {
     ~BoneSection()
     {
-        MeshReferenced* mesh = m_meshBuffer;
+        hkReferencedObject* mesh = m_meshBuffer;
         if (mesh != nullptr && (unsigned short)(mesh->m_memSizeAndRefCount >> 16) != 0) {
             unsigned int oldCount;
             unsigned int newCount;
@@ -952,7 +952,7 @@ struct BoneSection
         m_meshBuffer = nullptr;
     }
 
-    MeshReferenced* m_meshBuffer; // +0
+    hkReferencedObject* m_meshBuffer; // +0
     unsigned __int64 m_reserved;  // +8
 };
 
@@ -1179,15 +1179,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkSkinnedMeshShape_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -1208,15 +1208,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkStorageSkinnedMeshShape_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -1621,9 +1621,9 @@ class hkContainerHeapAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 

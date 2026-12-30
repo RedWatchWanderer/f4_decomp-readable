@@ -23,7 +23,7 @@ class RefObject {
 public:
     virtual void Slot0();
     virtual void Slot1();
-    virtual void Slot2();
+    virtual void getClassType();
     virtual void DeleteThis();
 
     union {

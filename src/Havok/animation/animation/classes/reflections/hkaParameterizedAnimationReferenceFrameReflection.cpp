@@ -37,14 +37,14 @@ void finishLoadedObjecthkaParameterizedAnimationReferenceFrame(Object* p)
 namespace ns_cleanupLoadedObjecthkaParameterizedAnimationReferenceFrame {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkaParameterizedAnimationReferenceFrame;
 
-struct Object
+struct hkaParameterizedAnimationReferenceFrame
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkaParameterizedAnimationReferenceFrame(Object* p)
+void cleanupLoadedObjecthkaParameterizedAnimationReferenceFrame(hkaParameterizedAnimationReferenceFrame* p)
 {
     p->vf0(0);
 }
@@ -84,7 +84,7 @@ hkaParameterizedAnimationReferenceFrame* hkaParameterizedAnimationReferenceFrame
 // @f4 0x141e137b0
 namespace ns_hkaParameterizedAnimationReferenceFrame_dtor {
 struct hkaParameterizedAnimationReferenceFrame;
-struct Object2;
+struct hkMemoryAllocator;
 
 class hkVector4f;
 struct hkaParameterizedAnimationReferenceFrame
@@ -103,13 +103,13 @@ struct hkaParameterizedAnimationReferenceFrame
     int m_parameterTypes_m_capacityAndFlags; // +0x7c
 };
 
-struct Object2
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4(void*, int);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void*, int);
 };
 
 extern unsigned char hkBaseObject_vftable[];
@@ -121,7 +121,7 @@ void* hkaParameterizedAnimationReferenceFrame_dtor(hkaParameterizedAnimationRefe
     apArg1->m_parameterTypes_m_size = 0;
     if (value >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_parameterTypes_m_data, (value & 0x3fffffff) * 4);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_parameterTypes_m_data, (value & 0x3fffffff) * 4);
     }
     apArg1->m_parameterTypes_m_data = 0;
     apArg1->m_parameterTypes_m_capacityAndFlags = 0x80000000;
@@ -129,7 +129,7 @@ void* hkaParameterizedAnimationReferenceFrame_dtor(hkaParameterizedAnimationRefe
     apArg1->m_parameterValues_m_size = 0;
     if (value2 >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_parameterValues_m_data, (value2 & 0x3fffffff) * 4);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_parameterValues_m_data, (value2 & 0x3fffffff) * 4);
     }
     apArg1->m_parameterValues_m_data = 0;
     (&apArg1->m_parameterValues_m_capacityAndFlags)[0] = 0x80000000;
@@ -137,7 +137,7 @@ void* hkaParameterizedAnimationReferenceFrame_dtor(hkaParameterizedAnimationRefe
     apArg1->m_referenceFrameSamples_m_size = 0;
     if (value3 >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_referenceFrameSamples_m_data, (value3 & 0x3fffffff) * 0x10);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_referenceFrameSamples_m_data, (value3 & 0x3fffffff) * 0x10);
     }
     apArg1->m_referenceFrameSamples_m_data = 0;
     (&apArg1->m_referenceFrameSamples_m_capacityAndFlags)[0] = 0x80000000;
@@ -167,15 +167,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkaParameterizedAnimationReferenceFrame_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {

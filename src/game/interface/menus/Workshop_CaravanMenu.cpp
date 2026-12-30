@@ -636,70 +636,70 @@ struct ObjectTypeInfo {
     uint8_t field_10[8];
 };
 
-struct Factory {
+struct IObjectHandlePolicy {
     virtual void slot_00();
-    virtual void slot_01();
-    virtual void slot_02();
-    virtual void slot_03();
-    virtual void slot_04();
-    virtual void slot_05();
-    virtual void slot_06();
-    virtual void* slot_07(uint32_t code, void* name);
+    virtual void HandleIsType();
+    virtual void GetHandleType();
+    virtual void IsHandleLoaded();
+    virtual void IsHandleObjectAvailable();
+    virtual void ShouldAttemptToCleanHandle();
+    virtual void EmptyHandle();
+    virtual void* GetHandleForObject(uint32_t code, void* name);
 };
 
 struct IVirtualMachine {
     virtual void slot_00();
-    virtual void slot_01();
-    virtual void slot_02();
-    virtual void slot_03();
-    virtual void slot_04();
-    virtual void slot_05();
-    virtual void slot_06();
-    virtual void slot_07();
+    virtual void SetLoader();
+    virtual void SetLinkedCallback();
+    virtual void Update();
+    virtual void UpdateTasklets();
+    virtual void SetOverstressed();
+    virtual void IsCompletelyFrozen();
+    virtual void RegisterObjectType();
     virtual void slot_08();
     virtual bool slot_09(uint32_t code, Object** out);
     virtual void slot_0a();
     virtual void slot_0b();
-    virtual void slot_0c();
-    virtual void slot_0d();
-    virtual void slot_0e();
-    virtual void slot_0f();
-    virtual void slot_10();
-    virtual void slot_11();
-    virtual void slot_12();
-    virtual void slot_13();
-    virtual void slot_14();
-    virtual void slot_15();
+    virtual void GetTypeIDForScriptObject();
+    virtual void GetScriptObjectsWithATypeID();
+    virtual void GetParentNativeType();
+    virtual void TypeIsValid();
+    virtual void ReloadType();
+    virtual void TasksToJobs();
+    virtual void CalculateFullReloadList();
+    virtual void GetScriptStructType();
+    virtual void GetScriptStructTypeNoLoad();
+    virtual void GetChildStructTypes();
     virtual void slot_16();
     virtual bool slot_17(void* key, Object** out);
-    virtual void slot_18();
+    virtual void CreateStruct();
     virtual void slot_19();
     virtual void slot_1a();
-    virtual void slot_1b();
+    virtual void BindNativeMethod();
     virtual void slot_1c();
     virtual void slot_1d();
-    virtual void slot_1e();
-    virtual bool slot_1f(void* handle, void* key, void* arg, Object** out, bool flag);
-    virtual void slot_20();
-    virtual void slot_21();
-    virtual void slot_22();
-    virtual void slot_23();
-    virtual void slot_24();
+    virtual void ForEachBoundObject();
+    virtual bool FindBoundObject(void* handle, void* key, void* arg, Object** out, bool flag);
+    virtual void MoveBoundObjects();
+    virtual void ResetAllBoundObjects();
+    virtual void CastObject();
+    virtual void SetPropertyValue();
+    virtual void GetPropertyValue();
     virtual void slot_25();
     virtual void slot_26();
-    virtual void slot_27();
-    virtual void slot_28();
-    virtual void slot_29();
-    virtual void slot_2a();
-    virtual void slot_2b();
-    virtual void slot_2c();
+    virtual void HandleImplementsEvent();
+    virtual void AddEventRelay();
+    virtual void RemoveEventRelay();
+    virtual void RemoveAllEventRelays();
+    virtual void SendEvent();
+    virtual void DispatchStaticCall();
     virtual void slot_2d();
     virtual void slot_2e();
-    virtual void slot_2f();
-    virtual void slot_30();
-    virtual void slot_31();
-    virtual void slot_32();
-    virtual Factory* slot_33();
+    virtual void DispatchUnboundMethodCall();
+    virtual void IsWaitingOnLatent();
+    virtual void ReturnFromLatent();
+    virtual void GetErrorLogger();
+    virtual IObjectHandlePolicy* slot_33();
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -708,7 +708,7 @@ extern char MemoryManager_Instance_cbuffer;
 TypeInfo* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(TypeInfo* result, Object** object, int flag);
 ObjectTypeInfo* BSScript_TypeInfo_GetObjectTypeInfo(TypeInfo* type);
 void* BSFixedString_QString(void* key);
-void BSScript_Internal_BindCObject_BGSLocation_Workshop_CaravanMenu(Object** object, void* name, Factory* factory, IVirtualMachine* context);
+void BSScript_Internal_BindCObject_BGSLocation_Workshop_CaravanMenu(Object** object, void* name, IObjectHandlePolicy* factory, IVirtualMachine* context);
 TypeInfo* BSScript_TypeInfo_ctor_ObjectTypeInfo(TypeInfo* result, ObjectTypeInfo* info, int flag);
 void BSScript_Variable_Cleanup(VariableValue* variable);
 void BSScript_Variable_FromObject_BSScriptVariable(Variable* variable, Object** object);
@@ -749,9 +749,9 @@ Variable BSScript_Internal_CreateVarFromValue_BGSLocation_Workshop_CaravanMenu(v
             owner->DecRef();
         ObjectTypeInfo* info = BSScript_TypeInfo_GetObjectTypeInfo(&type);
         Object* pnewObj = 0;
-        void* handle = arVM->slot_33()->slot_07(0x6b, name);
+        void* handle = arVM->slot_33()->GetHandleForObject(0x6b, name);
         void* key = BSFixedString_QString(&info->field_10);
-        if (!arVM->slot_1f(handle, key, 0, &pnewObj, false)) {
+        if (!arVM->FindBoundObject(handle, key, 0, &pnewObj, false)) {
             if (arVM->slot_17(&info->field_10, &pnewObj)) {
                 if (pnewObj != 0)
                     BSScript_Internal_BindCObject_BGSLocation_Workshop_CaravanMenu(&pnewObj, name, arVM->slot_33(), arVM);
@@ -892,11 +892,11 @@ bool Workshop_CaravanMenu_lambda_60e3b341_helper_func_cdecl(ManagedObject* const
 
 // @f4 0x140c02c10
 namespace ns_BSScript_Internal_BindCObject_BGSLocation_Workshop_CaravanMenu {
-struct Ref {
-    virtual ~Ref() {}
+struct ObjectTypeInfo {
+    virtual ~ObjectTypeInfo() {}
     volatile long refCount;
     uint32_t unk0c;
-    uint64_t val;
+    uint64_t sName;
 
     void DecRef() {
         if (_InterlockedDecrement(&refCount) == 0) {
@@ -907,72 +907,72 @@ struct Ref {
 
 struct LocalA1 {
     uint64_t unk00;
-    Ref* ref;
+    ObjectTypeInfo* ref;
 };
 
 struct IObjectHandlePolicy {
     virtual void V0() {}
-    virtual bool V1(uint32_t, void*) { return false; }
-    virtual void V2() {}
-    virtual void V3() {}
-    virtual void V4() {}
-    virtual void V5() {}
-    virtual void* V6() { return 0; }
-    virtual void* V7(uint32_t, void*) { return 0; }
+    virtual bool HandleIsType(uint32_t, void*) { return false; }
+    virtual void GetHandleType() {}
+    virtual void IsHandleLoaded() {}
+    virtual void IsHandleObjectAvailable() {}
+    virtual void ShouldAttemptToCleanHandle() {}
+    virtual void* EmptyHandle() { return 0; }
+    virtual void* GetHandleForObject(uint32_t, void*) { return 0; }
 };
 
 struct IVirtualMachine {
     virtual void V0() {}
-    virtual void V1() {}
-    virtual void V2() {}
-    virtual void V3() {}
-    virtual void V4() {}
-    virtual void V5() {}
-    virtual void V6() {}
-    virtual void V7() {}
+    virtual void SetLoader() {}
+    virtual void SetLinkedCallback() {}
+    virtual void Update() {}
+    virtual void UpdateTasklets() {}
+    virtual void SetOverstressed() {}
+    virtual void IsCompletelyFrozen() {}
+    virtual void RegisterObjectType() {}
     virtual void V8() {}
     virtual void V9() {}
     virtual void V10() {}
     virtual void V11() {}
-    virtual bool V12(void*, uint32_t*) { return false; }
-    virtual void V13() {}
-    virtual void V14() {}
-    virtual void V15() {}
-    virtual void V16() {}
-    virtual void V17() {}
-    virtual void V18() {}
-    virtual void V19() {}
-    virtual void V20() {}
-    virtual void V21() {}
+    virtual bool GetTypeIDForScriptObject(void*, uint32_t*) { return false; }
+    virtual void GetScriptObjectsWithATypeID() {}
+    virtual void GetParentNativeType() {}
+    virtual void TypeIsValid() {}
+    virtual void ReloadType() {}
+    virtual void TasksToJobs() {}
+    virtual void CalculateFullReloadList() {}
+    virtual void GetScriptStructType() {}
+    virtual void GetScriptStructTypeNoLoad() {}
+    virtual void GetChildStructTypes() {}
     virtual void V22() {}
     virtual void V23() {}
-    virtual void V24() {}
+    virtual void CreateStruct() {}
     virtual void V25() {}
     virtual void V26() {}
-    virtual void V27() {}
+    virtual void BindNativeMethod() {}
     virtual void V28() {}
     virtual void V29() {}
-    virtual void V30() {}
-    virtual void V31() {}
-    virtual void V32() {}
-    virtual void V33() {}
-    virtual void V34() {}
-    virtual void V35() {}
-    virtual void V36() {}
+    virtual void ForEachBoundObject() {}
+    virtual void FindBoundObject() {}
+    virtual void MoveBoundObjects() {}
+    virtual void ResetAllBoundObjects() {}
+    virtual void CastObject() {}
+    virtual void SetPropertyValue() {}
+    virtual void GetPropertyValue() {}
     virtual void V37() {}
     virtual void V38() {}
-    virtual void V39() {}
-    virtual void V40() {}
-    virtual void V41() {}
-    virtual void V42() {}
-    virtual void V43() {}
-    virtual void V44() {}
+    virtual void HandleImplementsEvent() {}
+    virtual void AddEventRelay() {}
+    virtual void RemoveEventRelay() {}
+    virtual void RemoveAllEventRelays() {}
+    virtual void SendEvent() {}
+    virtual void DispatchStaticCall() {}
     virtual void V45() {}
     virtual void V46() {}
-    virtual void V47() {}
-    virtual void V48() {}
-    virtual void V49() {}
-    virtual void V50() {}
+    virtual void DispatchUnboundMethodCall() {}
+    virtual void IsWaitingOnLatent() {}
+    virtual void ReturnFromLatent() {}
+    virtual void GetErrorLogger() {}
     virtual void V51() {}
     virtual void V52() {}
     virtual void* V53() { return 0; }
@@ -981,15 +981,15 @@ struct IVirtualMachine {
 extern void BSScript_ObjectBindPolicy_BindObject(void* obj, LocalA1** a1, void* p);
 
 void BSScript_Internal_BindCObject_BGSLocation_Workshop_CaravanMenu(LocalA1** apScriptObj, void* akCObj, IObjectHandlePolicy* akHandlePolicy, IVirtualMachine* arVM) {
-    Ref* sp = 0;
+    ObjectTypeInfo* sp = 0;
     uint32_t uitargetTypeID = 0;
     if ((*apScriptObj)->ref) {
         sp = (*apScriptObj)->ref;
         _InterlockedIncrement(&sp->refCount);
     }
-    if (arVM->V12(&sp->val, &uitargetTypeID)) {
-        void* p = akHandlePolicy->V7(0x6b, akCObj);
-        if (akHandlePolicy->V1(uitargetTypeID, p) || p == akHandlePolicy->V6()) {
+    if (arVM->GetTypeIDForScriptObject(&sp->sName, &uitargetTypeID)) {
+        void* p = akHandlePolicy->GetHandleForObject(0x6b, akCObj);
+        if (akHandlePolicy->HandleIsType(uitargetTypeID, p) || p == akHandlePolicy->EmptyHandle()) {
             BSScript_ObjectBindPolicy_BindObject(arVM->V53(), apScriptObj, p);
         }
     }
@@ -1314,17 +1314,17 @@ struct Item
     uint8_t unknown000[1];
 };
 
-class Worker
+class TESObjectREFR
 {
 public:
     virtual void unknown000();
-    virtual bool unknown008(Item* item, uint8_t flags);
+    virtual bool GetFormComponentType(Item* item, uint8_t flags);
 };
 
 struct Container
 {
     uint8_t unknown000[0x50];
-    Worker worker;
+    TESObjectREFR worker;
 };
 
 struct Output
@@ -1350,7 +1350,7 @@ void BGSListForm::BGSListForm_ForEachInList_lambda_2a8c18b8(Output* arFunc)
     Item** end = ArrayOfForms_iSize == 0 ? 0 : ArrayOfForms_pBuffer + ArrayOfForms_iSize;
     for (Item** element = begin; element != end; ++element)
     {
-        if ((*arFunc->container)->worker.unknown008(*element, 0))
+        if ((*arFunc->container)->worker.GetFormComponentType(*element, 0))
             *arFunc->flag = true;
         if (*arFunc->flag)
             break;
@@ -1365,17 +1365,17 @@ struct Item
     uint8_t unknown000[1];
 };
 
-class Worker
+class TESObjectREFR
 {
 public:
     virtual void unknown000();
-    virtual bool unknown008(Item* item, uint8_t flags);
+    virtual bool GetFormComponentType(Item* item, uint8_t flags);
 };
 
 struct Container
 {
     uint8_t unknown000[0x50];
-    Worker worker;
+    TESObjectREFR worker;
 };
 
 struct Output
@@ -1401,7 +1401,7 @@ void BGSListForm::BGSListForm_ForEachInList_lambda_b032e544(Output* arFunc)
     Item** end = ArrayOfForms_iSize == 0 ? 0 : ArrayOfForms_pBuffer + ArrayOfForms_iSize;
     for (Item** element = begin; element != end; ++element)
     {
-        if ((*arFunc->container)->worker.unknown008(*element, 0))
+        if ((*arFunc->container)->worker.GetFormComponentType(*element, 0))
             *arFunc->flag = true;
         if (*arFunc->flag)
             break;
@@ -1416,17 +1416,17 @@ struct Item
     uint8_t unknown000[1];
 };
 
-class Worker
+class TESObjectREFR
 {
 public:
     virtual void unknown000();
-    virtual bool unknown008(Item* item, uint8_t flags);
+    virtual bool GetFormComponentType(Item* item, uint8_t flags);
 };
 
 struct Container
 {
     uint8_t unknown000[0x50];
-    Worker worker;
+    TESObjectREFR worker;
 };
 
 struct Output
@@ -1452,7 +1452,7 @@ void BGSListForm::BGSListForm_ForEachInList_lambda_e7c2bb6b(Output* arFunc)
     Item** end = ArrayOfForms_iSize == 0 ? 0 : ArrayOfForms_pBuffer + ArrayOfForms_iSize;
     for (Item** element = begin; element != end; ++element)
     {
-        if ((*arFunc->container)->worker.unknown008(*element, 0))
+        if ((*arFunc->container)->worker.GetFormComponentType(*element, 0))
             *arFunc->flag = true;
         if (*arFunc->flag)
             break;
@@ -1467,17 +1467,17 @@ struct Item
     uint8_t unknown000[1];
 };
 
-class Worker
+class TESObjectREFR
 {
 public:
     virtual void unknown000();
-    virtual bool unknown008(Item* item, uint8_t flags);
+    virtual bool GetFormComponentType(Item* item, uint8_t flags);
 };
 
 struct Container
 {
     uint8_t unknown000[0x50];
-    Worker worker;
+    TESObjectREFR worker;
 };
 
 struct Output
@@ -1503,7 +1503,7 @@ void BGSListForm::BGSListForm_ForEachInList_lambda_e850dae1(Output* arFunc)
     Item** end = ArrayOfForms_iSize == 0 ? 0 : ArrayOfForms_pBuffer + ArrayOfForms_iSize;
     for (Item** element = begin; element != end; ++element)
     {
-        if ((*arFunc->container)->worker.unknown008(*element, 0))
+        if ((*arFunc->container)->worker.GetFormComponentType(*element, 0))
             *arFunc->flag = true;
         if (*arFunc->flag)
             break;
@@ -1848,7 +1848,7 @@ void* ScalarDeletingDestructor(nsWS_Caravan::MessageData* object, unsigned int f
 // @f4 0x140c03dc0
 namespace ns_Workshop_CaravanMenu_scalar_deleting_dtor {
 struct Workshop_CaravanMenu;
-class Type;
+class MemoryHeap;
 
 
 struct Workshop_CaravanMenu
@@ -1860,26 +1860,26 @@ struct Workshop_CaravanMenu
 	MessageData CurrData;
 };
 
-class Type
+class MemoryHeap
 {
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
+	virtual void CreateArena();
+	virtual void DestroyArena();
+	virtual void ArenaIsEmpty();
+	virtual void CreateHeap();
+	virtual void SetLimitHandler();
+	virtual void SetLimit();
+	virtual void AddRef();
+	virtual void Release();
 	virtual void V9();
 	virtual void V10();
-	virtual void V11();
-	virtual void V12(Workshop_CaravanMenu*);
+	virtual void Realloc();
+	virtual void Free(Workshop_CaravanMenu*);
 };
 
-extern Type* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern void* Workshop_CaravanMenu_vftable_SWFToCodeFunctionHandler[];
 extern void* Workshop_CaravanMenu_vftable_BSInputEventUser[];
 unsigned __int64 HUDMode_QWorkshopCaravanMode();
@@ -1897,7 +1897,7 @@ Workshop_CaravanMenu* Workshop_CaravanMenu_scalar_deleting_dtor(Workshop_Caravan
 	GameMenuBase_dtor(apThis);
 	if (((unsigned char)((unsigned int)auiArg1) & 1))
 	{
-	Scaleform_Memory_pGlobalHeap->V12(apThis);
+	Scaleform_Memory_pGlobalHeap->Free(apThis);
 	}
 	return apThis;
 }
@@ -1906,7 +1906,7 @@ Workshop_CaravanMenu* Workshop_CaravanMenu_scalar_deleting_dtor(Workshop_Caravan
 // @f4 0x140c03e30
 namespace ns_nsWS_Caravan_MessageData_Clear {
 uint64_t BSStringT_char_1_DynamicMemoryManagementPol_Set(uint64_t, uint64_t, uint32_t);
-class DispatchInterface_50 {
+class IVirtualMachine {
 public:
 
     virtual uint64_t Invoke(uint32_t) = 0;
@@ -1938,7 +1938,7 @@ uint64_t nsWS_Caravan_MessageData_Clear(uint64_t self)
         *reinterpret_cast<uint32_t*>(self + 0x60) = 0x100;
         return callResult1;
     }
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_50*>(value7)->Invoke(static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x1));
+    const uint64_t callResult2 = reinterpret_cast<IVirtualMachine*>(value7)->Invoke(static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x1));
     *reinterpret_cast<uint32_t*>(self + 0x48) = 0;
     *reinterpret_cast<uint64_t*>(self + 0x38) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint32_t*>(self + 0x60) = 0x100;

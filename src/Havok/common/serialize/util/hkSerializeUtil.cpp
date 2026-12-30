@@ -21,17 +21,17 @@
 // @f4 0x1415007d0
 namespace ns_hkSerializeUtil_LoadOptions_getClassNameRegistry {
 // src: reasoned; the global at 0x145b02b90 is an object whose vtable slots 4 and 5 hand out defaults
-class DefaultProvider {
+class hkBuiltinTypeRegistry {
 public:
     virtual void Slot00();
     virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void* Slot04();
-    virtual void* Slot05();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void* getTypeInfoRegistry();
+    virtual void* getClassNameRegistry();
 };
 
-extern DefaultProvider* hkSingleton_hkBuiltinTypeRegistry_s_instance;
+extern hkBuiltinTypeRegistry* hkSingleton_hkBuiltinTypeRegistry_s_instance;
 
 // src: reasoned layout: an optional pointer at +8
 struct LoadOptions {
@@ -45,7 +45,7 @@ void*LoadOptions::getClassNameRegistry() const
 {
     void* value = m_classNameReg;
     if (!value) {
-        return hkSingleton_hkBuiltinTypeRegistry_s_instance->Slot05();
+        return hkSingleton_hkBuiltinTypeRegistry_s_instance->getClassNameRegistry();
     }
     return value;
 }
@@ -54,17 +54,17 @@ void*LoadOptions::getClassNameRegistry() const
 // @f4 0x1415007f0
 namespace ns_hkSerializeUtil_LoadOptions_getTypeInfoRegistry {
 // src: reasoned; the global at 0x145b02b90 is an object whose vtable slots 4 and 5 hand out defaults
-class DefaultProvider {
+class hkBuiltinTypeRegistry {
 public:
     virtual void Slot00();
     virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void* Slot04();
-    virtual void* Slot05();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void* getTypeInfoRegistry();
+    virtual void* getClassNameRegistry();
 };
 
-extern DefaultProvider* hkSingleton_hkBuiltinTypeRegistry_s_instance;
+extern hkBuiltinTypeRegistry* hkSingleton_hkBuiltinTypeRegistry_s_instance;
 
 // src: reasoned layout: an optional pointer at +0x10
 struct LoadOptions {
@@ -79,7 +79,7 @@ void*LoadOptions::getTypeInfoRegistry() const
 {
     void* value = m_typeInfoReg;
     if (!value) {
-        return hkSingleton_hkBuiltinTypeRegistry_s_instance->Slot04();
+        return hkSingleton_hkBuiltinTypeRegistry_s_instance->getTypeInfoRegistry();
     }
     return value;
 }
@@ -331,15 +331,15 @@ struct LoadOptions {
     hkUint8 m_pad[0x17];
 };
 
-struct VersionHandler {
+struct hkSerializeDeprecated {
     virtual void v0();
     virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void isEnabled();
+    virtual void saveXmlPackfile();
+    virtual void isLoadable();
+    virtual void loadOldPackfile();
     virtual hkObjectResource* load(hkStreamReader* sr, const hkSerializeUtil::FormatDetails* details, hkSerializeUtil::ErrorDetails* errorOut);
 };
 
@@ -352,7 +352,7 @@ extern "C" hkObjectResource* loadNewPackfileOnHeap(hkStreamReader* sr, const hkS
 
 extern "C" hkLayoutRules hkStructureLayout_HostLayoutRules;
 extern "C" int hkBinaryPackfileWriter_CURRENT_FILE_VERSION;
-extern "C" VersionHandler* hkSingleton_hkSerializeDeprecated_s_instance;
+extern "C" hkSerializeDeprecated* hkSingleton_hkSerializeDeprecated_s_instance;
 
 extern "C" hkObjectResource* hkSerializeUtil_loadOnHeap_hkStreamReader(hkStreamReader* streamIn, hkSerializeUtil::ErrorDetails* errorOut, const LoadOptions* options) {
     if (!streamIn) {
@@ -599,14 +599,14 @@ void hkSerializeUtil_detectFormat_char(void* fileName, void* details, void* erro
 
 // @f4 0x141501d40
 namespace ns_hkSerializeUtil_isLoadable {
-struct vc0 {
+struct hkStreamReader {
     virtual void s0();
     virtual void s1();
     virtual void s2();
     virtual void s3();
     virtual __int64 s4(__int64);
 };
-struct vc1 {
+struct hkSerializeDeprecated {
     virtual void s0();
     virtual void s1();
     virtual void s2();
@@ -679,7 +679,7 @@ unsigned int hkSerializeUtil_isLoadable(__int64 sr)
         __int64 v1070;
         v1004 = (__int64)(*(__int64*)((char*)((__int64)(sr))));
         v1005 = (__int64)((__int64)&v_lh0);
-        v1010 = (__int64)((vc0*)((__int64)(sr)))->s4((__int64)(v1005));
+        v1010 = (__int64)((hkStreamReader*)((__int64)(sr)))->s4((__int64)(v1005));
         if ((unsigned char)*(unsigned char*)((char*)(v1010)) != (unsigned char)0) {
             v1019 = (__int64)((__int64)&v_lh0);
             v1020 = (__int64)(v1003);
@@ -727,7 +727,7 @@ unsigned int hkSerializeUtil_isLoadable(__int64 sr)
             v1115 = (__int64)((__int64)(*(__int64*)hkSingleton_hkSerializeDeprecated_s_instance));
             v1116 = (__int64)((__int64)&details);
             v1117 = (__int64)(*(__int64*)((char*)(v1115)));
-            v1122 = (int)((vc1*)(v1115))->s6((__int64)(v1116));
+            v1122 = (int)((hkSerializeDeprecated*)(v1115))->s6((__int64)(v1116));
             if (v1122 == (unsigned int)0) goto LType;
             LCopy:;
             v1131 = (unsigned int)((int)1);
@@ -1250,12 +1250,12 @@ hkTypeInfoRegistry* hkTypeInfoRegistry_ctor(hkTypeInfoRegistry* self, int finish
 
 // @f4 0x141503330
 namespace ns_hkArray_hkDataClassImpl_hkContainerTempAllocator_dtor {
-struct AllocatorStub
+struct hkMemoryAllocator
 {
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void Free(void *block, unsigned int bytes);
 };
 
@@ -1277,7 +1277,7 @@ void BufferStub::hkArray_hkDataClassImpl_hkContainerTempAllocator_dtor()
     this->size = 0;
 
     if ((int)cap >= 0) {
-        AllocatorStub *allocator = (AllocatorStub *)&hkContainerTempAllocator_s_alloc;
+        hkMemoryAllocator *allocator = (hkMemoryAllocator *)&hkContainerTempAllocator_s_alloc;
         allocator->Free(this->data, (cap & 0x3fffffff) * 8);
         this->data = 0;
         this->capacity = 0x80000000;
@@ -1621,16 +1621,16 @@ void hkPackfileWriter_Options_dtor(Options* owner)
 
 // @f4 0x1415036a0
 namespace ns_hkTagfileWriter_Options_dtor {
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
-extern Allocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 struct Options {
     uint32_t field00;
@@ -1647,8 +1647,8 @@ void hkTagfileWriter_Options_dtor(Options* buffer)
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 2;
-        Allocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->unk20(buffer->m_truePredicates_m_data, bytes);
+        hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
+        allocator->bufFree(buffer->m_truePredicates_m_data, bytes);
     }
     buffer->m_truePredicates_m_data = 0;
     buffer->m_truePredicates_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
@@ -1927,15 +1927,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void* hkBaseObject_vftable;
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -1984,7 +1984,7 @@ struct ArrayAllocator {AllocatorVtable* vtable;void FreeArray(void* data,unsigne
 extern ArrayAllocator hkContainerTempAllocator_s_alloc;
 struct ArrayStorage {void* data;int count;unsigned capacity;void release(unsigned elementSize){unsigned cap=capacity;count=0;if((cap&0x80000000u)==0)hkContainerTempAllocator_s_alloc.FreeArray(data,(cap&0x3fffffffu)*elementSize);data=0;capacity=0x80000000u;}};
 extern unsigned hkMemoryRouter_s_memoryRouter;extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned);
-struct Callback{virtual void v0();virtual void v1();virtual void Notify(void*,unsigned);};struct ThreadData{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;Callback* callback;};extern void* hkBaseObject_vftable[];struct PeekStreamReader{void* vtable;unsigned short field08,size;unsigned field0c;void* field10;ArrayStorage array;void* field28;PeekStreamReader* PeekStreamReader_scalar_deleting_dtor(unsigned);};PeekStreamReader* PeekStreamReader::PeekStreamReader_scalar_deleting_dtor(unsigned flags){array.release(1);vtable=hkBaseObject_vftable;if(flags&1){unsigned bytes=size==0xffff?0x30:size;ThreadData* thread=(ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);thread->callback->Notify(this,bytes);}return this;}
+struct hkMemoryAllocator{virtual void v0();virtual void blockAlloc();virtual void Notify(void*,unsigned);};struct ThreadData{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;hkMemoryAllocator* callback;};extern void* hkBaseObject_vftable[];struct PeekStreamReader{void* vtable;unsigned short field08,size;unsigned field0c;void* field10;ArrayStorage array;void* field28;PeekStreamReader* PeekStreamReader_scalar_deleting_dtor(unsigned);};PeekStreamReader* PeekStreamReader::PeekStreamReader_scalar_deleting_dtor(unsigned flags){array.release(1);vtable=hkBaseObject_vftable;if(flags&1){unsigned bytes=size==0xffff?0x30:size;ThreadData* thread=(ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);thread->callback->Notify(this,bytes);}return this;}
 }   // namespace ns_PeekStreamReader_scalar_deleting_dtor
 
 // @f4 0x141503df0
@@ -1993,15 +1993,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void* hkBaseObject_vftable;
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -2022,15 +2022,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void* hkBaseObject_vftable;
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -2051,15 +2051,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void* hkBaseObject_vftable;
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -2081,17 +2081,17 @@ void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_dtor(void* s
 extern char hkBaseObject_vftable;
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
-struct Allocator
+struct hkMemoryAllocator
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10(void* object, uint32_t size);
+    virtual void blockAlloc();
+    virtual void blockFree(void* object, uint32_t size);
 };
 
 struct TlsBlock
 {
     char pad00[0x58];
-    Allocator* allocator;
+    hkMemoryAllocator* allocator;
 };
 
 struct hkTypeInfoRegistry
@@ -2113,7 +2113,7 @@ hkTypeInfoRegistry* hkTypeInfoRegistry_scalar_deleting_dtor(hkTypeInfoRegistry* 
             size = self->memSize;
 
         TlsBlock* tls = (TlsBlock*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        tls->allocator->unk10(self, size);
+        tls->allocator->blockFree(self, size);
     }
 
     return self;
@@ -2166,15 +2166,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void* hkBaseObject_vftable;
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -2554,16 +2554,16 @@ void* hkTypeInfoRegistry_cleanupLoadedObject(hkTypeInfoRegistry* apArg1, void* o
 // @f4 0x141504470
 namespace ns_hkArray_hkDataClassImpl_hkContainerTempAllocator_clearAndDeallocate {
 // The heap every array's block comes from: an object with a virtual free entry.
-class Object {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
-extern Object hkContainerTempAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;
 
 // An array of pointers: its block, the number in use, and the capacity with its flag bits.
 struct PointerArray {
@@ -2580,8 +2580,8 @@ void hkArray_hkDataClassImpl_hkContainerTempAllocator_clearAndDeallocate(Pointer
     if (capacityAndFlags >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(capacityAndFlags & 0x3fffffff) * sizeof(void*);
-        Object* allocator = &hkContainerTempAllocator_s_alloc;
-        allocator->unk20(array->data, bytes);
+        hkMemoryAllocator* allocator = &hkContainerTempAllocator_s_alloc;
+        allocator->bufFree(array->data, bytes);
     }
     array->data = 0;
     array->capacityAndFlags = static_cast<int32_t>(0x80000000u);
@@ -2732,19 +2732,19 @@ void* hkTypeInfoRegistry_finishLoadedObject(const hkTypeInfoRegistry* context, v
 // @f4 0x1415046b0
 namespace ns_hkDataObject_getClass {
 struct Object;
-struct Object2;
+struct hkDataObjectImpl;
 struct Object3;
 
 struct Object
 {
-    Object2* m0; // +0x0
+    hkDataObjectImpl* m0; // +0x0
 };
 
-struct Object2
+struct hkDataObjectImpl
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void* vf2(void*);
+    virtual void getHandle();
+    virtual void* getClass(void*);
 };
 
 struct Object3
@@ -2755,7 +2755,7 @@ struct Object3
 
 void* hkDataObject_getClass(Object* apArg1, Object3* apArg2)
 {
-    apArg2->m0 = apArg1->m0->vf2(apArg2);
+    apArg2->m0 = apArg1->m0->getClass(apArg2);
     return apArg2;
 }
 }   // namespace ns_hkDataObject_getClass
@@ -2884,12 +2884,12 @@ struct BoolResult {
     bool value;
 };
 
-class InnerStream {
+class hkStreamReader {
 public:
     virtual void Unk00();
     virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
     virtual BoolResult HasData();
 };
 
@@ -2900,8 +2900,8 @@ public:
 
     void* vtable;
     uint64_t unk08;
-    InnerStream* inner;
-    uint64_t unk18;
+    hkStreamReader* inner;
+    uint64_t m_peekBuffer_m_data;
     uint64_t unk20;
     int32_t position;
 };

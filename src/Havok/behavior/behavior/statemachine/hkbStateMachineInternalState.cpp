@@ -303,7 +303,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -313,7 +313,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hkbStateMachineInternalState_operator_new(unsigned long long nbytes)
@@ -341,12 +341,12 @@ void hkbStateMachineInternalState_operator_delete(GameObject* object, uint64_t i
 // @f4 0x1419a3fb0
 namespace ns_hkArray_unsigned_char_hkContainerHeapAllocator_operator_assign {
 // src: placeholder name hkArray_unsigned_char_hkContainerHeapAllocator_operator_assign (the real member is an hkArray<char> assignment; shape from local disassembly)
-struct hkMemoryAllocatorStub {
-    virtual void v0(); virtual void v1(); virtual void v2();
+struct hkMemoryAllocator {
+    virtual void v0(); virtual void blockAlloc(); virtual void blockFree();
     virtual void *bufAlloc(int &numBytesInOut);
     virtual void bufFree(void *p, int numBytes);
 };
-struct hkContainerHeapAllocatorStub : hkMemoryAllocatorStub { };
+struct hkContainerHeapAllocatorStub : hkMemoryAllocator { };
 extern hkContainerHeapAllocatorStub hkContainerHeapAllocator_s_alloc;
 struct hkArrayStub {
     char *data; int size; int capacityAndFlags;
@@ -356,9 +356,9 @@ hkArrayStub &hkArrayStub::hkArray_unsigned_char_hkContainerHeapAllocator_operato
 {
     if ((capacityAndFlags & 0x3fffffff) < a.size) {
         if (capacityAndFlags >= 0)
-            static_cast<hkMemoryAllocatorStub &>(hkContainerHeapAllocator_s_alloc).bufFree(data, capacityAndFlags & 0x3fffffff);
+            static_cast<hkMemoryAllocator &>(hkContainerHeapAllocator_s_alloc).bufFree(data, capacityAndFlags & 0x3fffffff);
         int bytes = a.size;
-        data = (char *)static_cast<hkMemoryAllocatorStub &>(hkContainerHeapAllocator_s_alloc).bufAlloc(bytes);
+        data = (char *)static_cast<hkMemoryAllocator &>(hkContainerHeapAllocator_s_alloc).bufAlloc(bytes);
         capacityAndFlags = bytes;
     }
     int n = a.size;
@@ -420,15 +420,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkbStateMachineInternalState_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {

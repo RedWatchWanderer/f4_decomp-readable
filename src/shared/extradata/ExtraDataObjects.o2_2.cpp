@@ -816,7 +816,7 @@ struct Object2;
 struct Object3;
 struct BShkbAnimationGraph;
 struct Object5;
-struct Object6;
+struct NiRefObject;
 
 struct ExtraAnimGraphPreload
 {
@@ -847,11 +847,11 @@ struct Object5
     unsigned char m20; // +0x20
 };
 
-struct Object6
+struct NiRefObject
 {
     virtual void vf0() throw();
-    virtual void* vf1();
-    int m8; // +0x8
+    virtual void* DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -912,11 +912,11 @@ unsigned char ExtraAnimGraphPreload_ConstructAnimationGraph(ExtraAnimGraphPreloa
             value15 = (Object5*)value14;
         }
         bool value17 = (aspAnimGraph->m0 != 0);
-        Object6* sub = (Object6*)&value15->m20;
-        long result8 = _InterlockedDecrement((long*)&sub->m8);
+        NiRefObject* sub = (NiRefObject*)&value15->m20;
+        long result8 = _InterlockedDecrement((long*)&sub->m_uiRefCount);
         if ((0x3ff & (result8)) == 0)
         {
-            sub->vf1();
+            sub->DeleteThis();
         }
         return value17;
     }
@@ -926,27 +926,27 @@ unsigned char ExtraAnimGraphPreload_ConstructAnimationGraph(ExtraAnimGraphPreloa
 
 // @f4 0x1400c8fb0
 namespace ns_ExtraAnimGraphPreload_ReleaseInitialSubgraphs {
-class Ref
+class BSAnimationGraphManager
 {
 public:
     virtual void* DeletingDtor(uint32_t flags);
     volatile long refCount;
 };
 
-class Source
+class IAnimationGraphManagerHolder
 {
 public:
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual bool Get(Ref** out);
+    virtual void NotifyAnimationGraphImpl();
+    virtual void EventSuccessfullyProcessed();
+    virtual void ModifyInitialAnimationStateImpl();
+    virtual bool Get(BSAnimationGraphManager** out);
 };
 
 struct ExtraAnimGraphPreload
 {
     char pad00[0x18];
-    Source source;    // 0x18
+    IAnimationGraphManagerHolder source;    // 0x18
     char pad20[0x30 - 0x18 - sizeof(void*)];
     char* SubGraphHandleA_pBuffer;                 // 0x30
     char pad38[0x164 - 0x38];
@@ -954,19 +954,19 @@ struct ExtraAnimGraphPreload
     void ReleaseInitialSubgraphs();
 };
 
-void AnimationSystemUtils_ReleaseSubGraph(Ref** ref, void* dest) throw();
+void AnimationSystemUtils_ReleaseSubGraph(BSAnimationGraphManager** ref, void* dest) throw();
 
 void ExtraAnimGraphPreload::ReleaseInitialSubgraphs()
 {
     if (bTaskCompleted)
     {
-        Ref* spanimGraphMgr = 0;
+        BSAnimationGraphManager* spanimGraphMgr = 0;
         if (source.Get(&spanimGraphMgr))
         {
             AnimationSystemUtils_ReleaseSubGraph(&spanimGraphMgr, SubGraphHandleA_pBuffer);
             AnimationSystemUtils_ReleaseSubGraph(&spanimGraphMgr, SubGraphHandleA_pBuffer + 0x40);
         }
-        Ref* r = spanimGraphMgr;
+        BSAnimationGraphManager* r = spanimGraphMgr;
         if (r && _InterlockedDecrement(&r->refCount) == 0)
             r->DeletingDtor(1);
     }
@@ -1150,7 +1150,7 @@ uint64_t ExtraVoiceType_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
 // @f4 0x1400c94c0
 namespace ns_ExtraDataObjects_lambda_62d0652d_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -1161,7 +1161,7 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int ExtraDataObjects_lambda_62d0652d_operator_call(void* self, Closable21e* apAlias)
+int ExtraDataObjects_lambda_62d0652d_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->close();
@@ -9189,10 +9189,10 @@ void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // An object kept alive by an intrusive reference count.
-struct RefCountedItem {
-    virtual ~RefCountedItem();
+struct RefrInteraction {
+    virtual ~RefrInteraction();
 
-    long refCount;  // 08
+    long uiRefCount;  // 08
 };
 
 // A BSTArray of reference-counted pointers.
@@ -9203,13 +9203,13 @@ struct RefCountedItemArray {
 
 void BSTArray_dtor_RefrInteraction(RefCountedItemArray* array)
 {
-    RefCountedItem** items = static_cast<RefCountedItem**>(array->allocator.data);
+    RefrInteraction** items = static_cast<RefrInteraction**>(array->allocator.data);
     if (items) {
         uint32_t count = array->base.size;
         if (count) {
             for (uint64_t i = count; i != 0; --i) {
-                RefCountedItem* item = *items;
-                if (item && _InterlockedDecrement(&item->refCount) == 0) {
+                RefrInteraction* item = *items;
+                if (item && _InterlockedDecrement(&item->uiRefCount) == 0) {
                     delete item;
                 }
                 ++items;
@@ -9741,7 +9741,7 @@ RHandle::~RHandle() {
 // @f4 0x1400d3870
 namespace ns_hkArray_hknpBodyId_hkContainerHeapAllocator_dtor {
 // The heap every buffer's block comes from: an object with a virtual free entry.
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -9750,7 +9750,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-extern Allocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 // Frees the buffer's block and marks the buffer empty.
 void hkArray_hknpBodyId_hkContainerHeapAllocator_dtor(ValueBuffer* buffer)
@@ -9760,7 +9760,7 @@ void hkArray_hknpBodyId_hkContainerHeapAllocator_dtor(ValueBuffer* buffer)
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
-        Allocator* allocator = &hkContainerHeapAllocator_s_alloc;
+        hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
         allocator->Deallocate(buffer->data, bytes);
     }
     buffer->data = 0;
@@ -9830,12 +9830,12 @@ extern void* BSExtraData_vftable[];
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* alloc);
 
-struct RefCounted
+struct IOTask
 {
     virtual void Release(int flags);
 
     uint8_t unk08[0x28];
-    long refCount;
+    long iRefCount;
 };
 
 template <class T>
@@ -9846,7 +9846,7 @@ struct SmartPtr
         T* p = ptr;
         if (p)
         {
-            uint32_t newCount = _InterlockedDecrement(&p->refCount);
+            uint32_t newCount = _InterlockedDecrement(&p->iRefCount);
             if (newCount == 0)
                 p->Release(1);
         }
@@ -9886,14 +9886,14 @@ struct BSExtraData
 struct ExtraCellGrassData : BSExtraData
 {
     Array<void*> items;
-    SmartPtr<RefCounted> task;
+    SmartPtr<IOTask> task;
 
     void ExtraCellGrassData_dtor();
 };
 
 void ExtraCellGrassData::ExtraCellGrassData_dtor()
 {
-    task.~SmartPtr<RefCounted>();
+    task.~SmartPtr<IOTask>();
     items.~Array<void*>();
     BSExtraData::~BSExtraData();
 }
@@ -10364,21 +10364,21 @@ void** AssignIntrusiveReference(void** reference, void* apRhs)
 
 // @f4 0x1400d4280
 namespace ns_BSTSmartPointer_operator_assign_BShkbAnimationGraph_ExtraDataObjects {
-struct RefCounted
+struct BShkbAnimationGraph
 {
 	virtual void* Dtor(unsigned int auiFlags);
-	long iRefCount;
+	long uiRefCount;
 };
 
-RefCounted** BSTSmartPointer_operator_assign_BShkbAnimationGraph_ExtraDataObjects(RefCounted** apThis, RefCounted* apRhs)
+BShkbAnimationGraph** BSTSmartPointer_operator_assign_BShkbAnimationGraph_ExtraDataObjects(BShkbAnimationGraph** apThis, BShkbAnimationGraph* apRhs)
 {
-	RefCounted* pOld = *apThis;
+	BShkbAnimationGraph* pOld = *apThis;
 	if (apRhs != pOld)
 	{
 		if (apRhs)
-			_InterlockedIncrement(&apRhs->iRefCount);
+			_InterlockedIncrement(&apRhs->uiRefCount);
 		*apThis = apRhs;
-		if (pOld && !_InterlockedDecrement(&pOld->iRefCount))
+		if (pOld && !_InterlockedDecrement(&pOld->uiRefCount))
 			pOld->Dtor(1);
 	}
 	return apThis;
@@ -10427,29 +10427,29 @@ RefCountedPtr* BSTSmartPointer_operator_assign_BipedAnim_ExtraDataObjects(RefCou
 
 // @f4 0x1400d4330
 namespace ns_BSTSmartPointer_operator_assign_BShkbHkxDB {
-struct RefObject
+struct IOTask
 {
     virtual void unknown000(uint32_t decrement) = 0;
     uint8_t unknown008[0x28];
-    long refCount;
+    long iRefCount;
 };
 
 struct RefPointerSlot
 {
-    RefObject* pointer;
+    IOTask* pointer;
 };
 
-RefPointerSlot* BSTSmartPointer_operator_assign_BShkbHkxDB(RefPointerSlot* self, RefObject* apRhs)
+RefPointerSlot* BSTSmartPointer_operator_assign_BShkbHkxDB(RefPointerSlot* self, IOTask* apRhs)
 {
-    RefObject* previous = self->pointer;
+    IOTask* previous = self->pointer;
     if (apRhs != previous)
     {
         if (apRhs != NULL)
-            _InterlockedIncrement(&apRhs->refCount);
+            _InterlockedIncrement(&apRhs->iRefCount);
         self->pointer = apRhs;
         if (previous != NULL)
         {
-            if (_InterlockedDecrement(&previous->refCount) == 0)
+            if (_InterlockedDecrement(&previous->iRefCount) == 0)
                 previous->unknown000(1);
         }
     }
@@ -10566,29 +10566,29 @@ namespace ns_NiPointer_BSLines_operator_assign {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+struct NiRefObject {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
+    long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* held;              // 0x00
+    NiRefObject* held;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSLines_operator_assign(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_BSLines_operator_assign(RefCell42a* self, NiRefObject* apObject)
 {
-    RefCounted42a* prev = self->held;
+    NiRefObject* prev = self->held;
 
     if (prev != apObject) {
         if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->count);
+            _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
         if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
+            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
                 prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
@@ -12047,16 +12047,16 @@ void* ExtraFriendHits_scalar_deleting_dtor(ExtraFriendHits* extra, uint32_t flag
 // @f4 0x1400d6430
 namespace ns_ExtraFurnitureEntryData_scalar_deleting_dtor {
 struct ExtraFurnitureEntryData;
-struct QueuedHandles;
+struct IOTask;
 
 struct ExtraFurnitureEntryData
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
-    QueuedHandles* spFurnitureTextData; // +0x18
+    IOTask* spFurnitureTextData; // +0x18
 };
 
-struct QueuedHandles
+struct IOTask
 {
     virtual void* vf0(int);
     uint8_t pad8[0x28];
@@ -12074,7 +12074,7 @@ void* ExtraFurnitureEntryData_scalar_deleting_dtor(ExtraFurnitureEntryData* apAr
 {
     if (apArg1->spFurnitureTextData != 0)
     {
-        QueuedHandles* value = apArg1->spFurnitureTextData;
+        IOTask* value = apArg1->spFurnitureTextData;
         if (_InterlockedDecrement((long*)&apArg1->spFurnitureTextData->iRefCount) == 0)
         {
             value->vf0(1);

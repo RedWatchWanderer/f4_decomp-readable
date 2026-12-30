@@ -2322,7 +2322,7 @@ namespace ns_PipboyMenu_lambda_08aa2a5f_operator_call {
 struct Object;
 struct Object2;
 struct Object3;
-struct Object4;
+struct NiRefObject;
 
 struct Object
 {
@@ -2340,11 +2340,11 @@ struct Object3
     unsigned char m20; // +0x20
 };
 
-struct Object4
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8; // +0x8
+    virtual void* DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -2366,11 +2366,11 @@ int PipboyMenu_lambda_08aa2a5f_operator_call(Object* apArg1, void* aMapMarker)
         {
             TravelMarkerStateChange_NotifyOfChange(aMapMarker, result2, apArg1->m0->m0, 0);
         }
-        Object4* sub = (Object4*)&value2->m20;
-        long result4 = _InterlockedExchangeAdd((long*)&sub->m8, -1);
+        NiRefObject* sub = (NiRefObject*)&value2->m20;
+        long result4 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
         if (((result4 - 1) & 0x3ff) == 0)
         {
-            sub->vf1();
+            sub->DeleteThis();
         }
         value8 = value2;
     }

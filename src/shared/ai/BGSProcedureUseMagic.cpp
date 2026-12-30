@@ -675,10 +675,10 @@ namespace ns_BGSProcedureUseMagicExecState_ProcessEvent {
 // state is 6 (casting), one cast is used up (+0x48) and the state becomes 5. Always continues (returns 0).
 
 // src: modding community (BSHandleRefObject: reference count in the low 10 bits)
-class LocalBSHandleRefObject
+class NiRefObject
 {
 public:
-    virtual ~LocalBSHandleRefObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
 
     void DecRefHandle() throw()
@@ -694,7 +694,7 @@ public:
 struct TESObjectREFR
 {
     char formPart[0x20];
-    LocalBSHandleRefObject handleRefObject;   // 20
+    NiRefObject handleRefObject;   // 20
 };
 
 // src: Gamebryo (NiPointer<T>), with the reference's handle count
@@ -2753,14 +2753,14 @@ extern "C" void* BGSProcedureTyped_QExpectedParamType_kProcedureUseMagicParamTyp
 namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureUseMagicParamTypes {
 // BGSProcedureTyped_QExpectedParamTypeName_kProcedureUseMagicParamTypes: calls virtual function 1 of the object in entry a_index of the table kProcedureUseMagicParamTypes_0_pTypeCheck.
 // src: reasoned (name unknown)
-class Inner {
+class IPackageDataTypeCheck {
 public:
     virtual void Unk00();
-    virtual void Unk01();  // 08
+    virtual void GetTypeName();  // 08
 };
 
 struct Entry {
-    Inner* object;  // 00
+    IPackageDataTypeCheck* object;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
 };
@@ -2775,7 +2775,7 @@ struct Object {
 
 void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedureUseMagicParamTypes(uint32_t iparamIndex)
 {
-    kProcedureUseMagicParamTypes_0_pTypeCheck[iparamIndex].object->Unk01();
+    kProcedureUseMagicParamTypes_0_pTypeCheck[iparamIndex].object->GetTypeName();
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureUseMagicParamTypes
 

@@ -8607,7 +8607,7 @@ struct ExtraBendableSplineParams {
     uint8_t Data_bEndDetached;
 };
 
-struct Notified {
+struct BSExtraData {
     virtual void Notify(int flag);
 };
 
@@ -8630,7 +8630,7 @@ void MemoryManager_UpdateInitState(void* heap, void* flag);
 void* MemoryManager_Allocate(void* heap, uint32_t size, uint32_t alignment, bool aligned);
 void BSReadWriteLock_LockForWrite(void* lock);
 void BSReadWriteLock_UnlockWrite(void* lock);
-Notified* BaseExtraList_UnlinkExtra(void* table, uint8_t type);
+BSExtraData* BaseExtraList_UnlinkExtra(void* table, uint8_t type);
 
 struct AutoLock {
     void* lock;
@@ -8676,7 +8676,7 @@ void ExtraDataList::SetBendableSplineInfo(const float* apThickness, const float*
         if (ExtraBendableSplineParams_IsDefault(data)) {
             AutoLock guard(lock);
             if (data) {
-                Notified* notified = BaseExtraList_UnlinkExtra(table, data->cEtype);
+                BSExtraData* notified = BaseExtraList_UnlinkExtra(table, data->cEtype);
                 if (notified) notified->Notify(1);
             }
         }
@@ -9967,10 +9967,10 @@ public:
 };
 
 // src: reasoned name (the callback a walk over the linked-reference children reports each child to)
-class LinkedRefChildVisitor
+class ILinkedReferenceFunctor
 {
 public:
-    virtual ~LinkedRefChildVisitor();
+    virtual ~ILinkedReferenceFunctor();
     virtual void Visit(BGSKeyword* apKeyword, TESObjectREFR* apRefChild);
 };
 
@@ -9980,7 +9980,7 @@ namespace
     // src: reasoned name (the member: the callback each child is handed to)
     struct ForEachLinkedRefChildFunctor
     {
-        LinkedRefChildVisitor* pVisitor;    // 00
+        ILinkedReferenceFunctor* pVisitor;    // 00
 
         // Looks the child reference up and hands it with its keyword to the callback.
         BSContainer::ForEachResult operator()(const ExtraLinkedRefChildren::LinkedRefChild& arChild)

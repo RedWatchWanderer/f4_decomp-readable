@@ -1185,14 +1185,14 @@ void init_nsStartMenu_InputMapping_RemappingHandler_G()
 
 // @f4 0x142bd02c0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_StartMenu_InputMapping {
-struct HandleObject {
+struct NiRefObject {
     virtual void Destroy();
     virtual void DeleteThis();
 
-    long referenceState;
+    long m_uiRefCount;
 
     void Release() {
-        const uint32_t remaining = _InterlockedExchangeAdd(&referenceState, -1) - 1;
+        const uint32_t remaining = _InterlockedExchangeAdd(&m_uiRefCount, -1) - 1;
         if (!(remaining & 0x3ff)) {
             DeleteThis();
         }
@@ -1200,7 +1200,7 @@ struct HandleObject {
 };
 
 struct ObjectHandleSlot {
-    HandleObject* object;
+    NiRefObject* object;
     uint32_t generation;
     uint32_t nextFreeSlot;
 };
@@ -1212,7 +1212,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Sta
     int32_t index = HandleSlotCount - 1;
     ObjectHandleSlot* slot = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + HandleSlotCount;
     do {
-        HandleObject* object = (--slot)->object;
+        NiRefObject* object = (--slot)->object;
         if (object) {
             object->Release();
         }

@@ -327,22 +327,22 @@ struct Arg;
 
 class Node;
 
-class Child
+class bhkNPCollisionObject
 {
 public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
-    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
-    virtual void v24();
+    virtual void v00(); virtual void DeleteThis(); virtual void GetRTTI(); virtual void v03();
+    virtual void v04(); virtual void IsSwitchNode(); virtual void IsFadeNode(); virtual void IsMultiBoundNode();
+    virtual void IsGeometry(); virtual void IsTriStrips(); virtual void IsTriShape(); virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape(); virtual void IsSubIndexTriShape(); virtual void IsNiGeometry(); virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape(); virtual void IsParticlesGeom(); virtual void IsParticleSystem(); virtual void IsLinesGeom();
+    virtual void IsLight(); virtual void IsBhkNiCollisionObject(); virtual void IsBhkBlendCollisionObject(); virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
     virtual void* GetTarget();      // 0xc8
-    virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29();
-    virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33();
-    virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37();
-    virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41();
-    virtual void v42(); virtual void v43(); virtual void v44();
+    virtual void CreateClone(); virtual void LoadBinary(); virtual void LinkObject(); virtual void RegisterStreamables();
+    virtual void SaveBinary(); virtual void IsEqual(); virtual void ProcessClone(); virtual void PostLinkObject();
+    virtual void StreamCanSkip(); virtual void GetStreamableRTTI(); virtual void GetBlockAllocationSize(); virtual void GetGroup();
+    virtual void SetGroup(); virtual void IsNiControllerManager(); virtual void SetSceneGraphObject(); virtual void UpdateWorldData();
+    virtual void Initialize(); virtual void Convert(); virtual void LockMotionImpl();
     virtual void Notify(Arg* arg);    // 0x168
 };
 
@@ -356,13 +356,13 @@ struct List
 class Node
 {
 public:
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v0(); virtual void DeleteThis(); virtual void GetRTTI(); virtual void v3();
     virtual Node* GetNode();  // 0x20
 
     int BSVisit_TraverseScenegraphNPCollision_lambda_9f4591ff(Arg** arg);
 
     char pad08[0xf8];
-    Child* child;             // 0x100
+    bhkNPCollisionObject* child;             // 0x100
     char pad108[0x20];
     List children;            // 0x128
     char pad130[2];
@@ -377,7 +377,7 @@ int Node::BSVisit_TraverseScenegraphNPCollision_lambda_9f4591ff(Arg** visitor)
     int result = i;
     if (this)
     {
-        Child* c = child;
+        bhkNPCollisionObject* c = child;
         if (c)
         {
             if (c->GetTarget())
@@ -4553,19 +4553,19 @@ CombatAnimationEvent* CombatAnimationEvent_ctor_Actor_2(CombatAnimationEvent* se
 
 // @f4 0x140de1db0
 namespace ns_CombatNonSupportContactEvent_ctor {
-class Counted
+class NiRefObject
 {
 public:
     virtual void unknown000();
-    virtual void unknown008();
+    virtual void DeleteThis();
 
-    long refCount;
+    long m_uiRefCount;
 };
 
 struct InnerObject
 {
     uint8_t unknown000[0x20];
-    Counted counted;
+    NiRefObject counted;
 };
 
 struct Value
@@ -4589,15 +4589,15 @@ Value& CombatNonSupportContactEvent_ctor(Value* object, const Value* arPoint, Re
     object->inner = aspObstacle->object;
     InnerObject* added = aspObstacle->object;
     if (added != NULL)
-        _InterlockedIncrement(&added->counted.refCount);
+        _InterlockedIncrement(&added->counted.m_uiRefCount);
     object->inner = added;
     InnerObject* released = aspObstacle->object;
     if (released != NULL)
     {
-        Counted* counted = &released->counted;
-        long newCount = _InterlockedExchangeAdd(&counted->refCount, -1) - 1;
+        NiRefObject* counted = &released->counted;
+        long newCount = _InterlockedExchangeAdd(&counted->m_uiRefCount, -1) - 1;
         if ((newCount & 0x3ff) == 0)
-            counted->unknown008();
+            counted->DeleteThis();
     }
     return *object;
 }
@@ -5658,16 +5658,16 @@ void AllocatorArray::BSTArray_TESPackage_BSScrapArrayAllocator_dtor()
 namespace ns_BSTArray_dtor_BSPathingRequest {
 extern "C" long _InterlockedDecrement(long* value);
 
-struct RefCounted
+struct BSPathingRequest
 {
     virtual void unknown000(int value);
-    long refCount;
+    long uiRefCount;
 };
 
 struct Entry
 {
     uint8_t unknown000[8];
-    RefCounted* ref;
+    BSPathingRequest* ref;
 };
 
 struct Object
@@ -5692,8 +5692,8 @@ void BSTArray_dtor_BSPathingRequest(Object* object)
             uint64_t remaining = count;
             do
             {
-                RefCounted* ref = entries->ref;
-                if (ref != NULL && _InterlockedDecrement(&ref->refCount) == 0)
+                BSPathingRequest* ref = entries->ref;
+                if (ref != NULL && _InterlockedDecrement(&ref->uiRefCount) == 0)
                     ref->unknown000(1);
                 ++entries;
             } while (--remaining != 0);
@@ -5783,16 +5783,16 @@ void AllocatorArray::BSTArray_dtor_AnimationSpeedInformationTypes_RequestedSpeed
 namespace ns_BSTArray_BGSObjectInstance_BSScrapArrayAllocator_dtor {
 extern "C" long _InterlockedDecrement(long* value);
 
-struct RefCounted
+struct TBO_InstanceData
 {
     virtual void unknown000(int value);
-    long refCount;
+    long uiRefCount;
 };
 
 struct Entry
 {
     uint8_t unknown000[8];
-    RefCounted* ref;
+    TBO_InstanceData* ref;
 };
 
 struct Object
@@ -5817,8 +5817,8 @@ void BSTArray_BGSObjectInstance_BSScrapArrayAllocator_dtor(Object* object)
             uint64_t remaining = count;
             do
             {
-                RefCounted* ref = entries->ref;
-                if (ref != NULL && _InterlockedDecrement(&ref->refCount) == 0)
+                TBO_InstanceData* ref = entries->ref;
+                if (ref != NULL && _InterlockedDecrement(&ref->uiRefCount) == 0)
                     ref->unknown000(1);
                 ++entries;
             } while (--remaining != 0);
@@ -5835,8 +5835,8 @@ namespace ns_BSTArray_EquippedWeapon_BSScrapArrayAllocator_dtor {
 struct Object;
 struct Object2;
 struct Object3;
-struct Object4;
-struct Object5;
+struct NiRefObject;
+struct TBO_InstanceData;
 
 struct Object
 {
@@ -5854,22 +5854,22 @@ struct Object2
 
 struct Object3
 {
-    Object5* m0; // +0x0
+    TBO_InstanceData* m0; // +0x0
     uint8_t pad8[0x10];
-    Object4* m18; // +0x18
+    NiRefObject* m18; // +0x18
 };
 
-struct Object4
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1();
-    int m8; // +0x8
+    virtual void DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
-struct Object5
+struct TBO_InstanceData
 {
     virtual void vf0(int);
-    int m8; // +0x8
+    int uiRefCount; // +0x8
 };
 
 
@@ -5892,17 +5892,17 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_dtor(Object* apArg1)
             {
                 if (cur->m18 != 0)
                 {
-                    Object4* value5 = cur->m18;
-                    long count0 = _InterlockedDecrement((long*)&cur->m18->m8);
+                    NiRefObject* value5 = cur->m18;
+                    long count0 = _InterlockedDecrement((long*)&cur->m18->m_uiRefCount);
                     if (count0 == 0)
                     {
-                        value5->vf1();
+                        value5->DeleteThis();
                     }
                 }
                 if (cur->m0 != 0)
                 {
-                    Object5* value6 = cur->m0;
-                    if (_InterlockedDecrement((long*)&cur->m0->m8) == 0)
+                    TBO_InstanceData* value6 = cur->m0;
+                    if (_InterlockedDecrement((long*)&cur->m0->uiRefCount) == 0)
                     {
                         value6->vf0(1);
                     }
@@ -6658,8 +6658,8 @@ namespace ns_BSTObjectArena_NiPointer_Actor_BSTObjectArenaScrapAlloc_32_dtor {
 extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void* q, void* page);
 extern "C" void BSTObjectArenaScrapAllocBase_dtor(void* q);
 
-struct RefBase {
-    virtual ~RefBase();
+struct NiRefObject {
+    virtual ~NiRefObject();
     virtual void DeleteThis();
     volatile long refCount;
 
@@ -6672,7 +6672,7 @@ struct RefBase {
 
 struct TargetObj {
     uint8_t pad[0x20];
-    RefBase ref;
+    NiRefObject ref;
 };
 
 struct Item {
@@ -7143,19 +7143,19 @@ void EquipActorOutfitItemsFunctor_dtor(char* apThis)
 
 // @f4 0x140de4b60
 namespace ns_FindActorsToRespondToCrimeinHighListVisitor_dtor {
-class Counted
+class NiRefObject
 {
 public:
     virtual void unknown000();
-    virtual void unknown008();
+    virtual void DeleteThis();
 
-    long refCount;
+    long m_uiRefCount;
 };
 
 struct CountedHolder
 {
     uint8_t unknown000[0x20];
-    Counted counted;
+    NiRefObject counted;
 };
 
 struct FindActorsToRespondToCrimeinHighListVisitor
@@ -7165,10 +7165,10 @@ struct FindActorsToRespondToCrimeinHighListVisitor
     CountedHolder* first;
 };
 
-static inline void DecRefCount(Counted* counted)
+static inline void DecRefCount(NiRefObject* counted)
 {
-    if ((_InterlockedDecrement(&counted->refCount) & 0x3ff) == 0)
-        counted->unknown008();
+    if ((_InterlockedDecrement(&counted->m_uiRefCount) & 0x3ff) == 0)
+        counted->DeleteThis();
 }
 
 void FindActorsToRespondToCrimeinHighListVisitor_dtor(FindActorsToRespondToCrimeinHighListVisitor* object)
@@ -7567,7 +7567,7 @@ void ActorMovementMessageMap_MessageHandlerWrapper_operator_call_MovementMessage
 // @f4 0x140de59b0
 namespace ns_ActorMovementMessageMap_MessageHandlerWrapper_operator_call_MovementMessagePathFailed {
 class MovementMessagePathFailed;
-class MovementMessageHandler;
+class Actor;
 
 template <int N>
 struct ActorMovementMessageMap
@@ -7576,15 +7576,15 @@ struct ActorMovementMessageMap
     struct MessageHandlerWrapper
     {
         virtual ~MessageHandlerWrapper() {}
-        virtual void ActorMovementMessageMap_MessageHandlerWrapper_operator_call_MovementMessagePathFailed(MovementMessageHandler* target, void* msg);
+        virtual void ActorMovementMessageMap_MessageHandlerWrapper_operator_call_MovementMessagePathFailed(Actor* target, void* msg);
 
-        void (MovementMessageHandler::*handler)(void*);
+        void (Actor::*handler)(void*);
     };
 };
 
 class MovementBaseA { public: virtual void a0(); };
 class MovementBaseB { public: virtual void b0(); };
-class MovementMessageHandler : public MovementBaseA, public MovementBaseB
+class Actor : public MovementBaseA, public MovementBaseB
 {
 public:
     virtual void v0();
@@ -7592,7 +7592,7 @@ public:
 
 template <int N>
 template <class Msg>
-void ActorMovementMessageMap<N>::MessageHandlerWrapper<Msg>::ActorMovementMessageMap_MessageHandlerWrapper_operator_call_MovementMessagePathFailed(MovementMessageHandler* arActor, void* arMessage)
+void ActorMovementMessageMap<N>::MessageHandlerWrapper<Msg>::ActorMovementMessageMap_MessageHandlerWrapper_operator_call_MovementMessagePathFailed(Actor* arActor, void* arMessage)
 {
     (arActor->*handler)(arMessage);
 }
@@ -8987,52 +8987,52 @@ class Object
 {
 public:
     virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void Slot03();
     virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
-    virtual void Slot16();
-    virtual void Slot17();
-    virtual void Slot18();
-    virtual void Slot19();
-    virtual void Slot20();
-    virtual void Slot21();
-    virtual void Slot22();
-    virtual void Slot23();
-    virtual void Slot24();
-    virtual void Slot25();
-    virtual void Slot26();
-    virtual void Slot27();
-    virtual void Slot28();
-    virtual void Slot29();
-    virtual void Slot30();
-    virtual void Slot31();
-    virtual void Slot32();
-    virtual void Slot33();
-    virtual void Slot34();
-    virtual void Slot35();
-    virtual void Slot36();
-    virtual void Slot37();
-    virtual void Slot38();
-    virtual void Slot39();
-    virtual void Slot40();
-    virtual void Slot41();
-    virtual void Slot42();
-    virtual void Slot43();
-    virtual void Slot44();
-    virtual void Slot45();
-    virtual void Slot46();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
+    virtual void Initialize();
+    virtual void Attach();
+    virtual void Detach();
+    virtual void Update();
+    virtual void Get3D();
+    virtual void GetManagerHandlesSaveLoad();
+    virtual void GetClearWhenCellIsUnloaded();
     virtual int GetType();      // 0x178
     char pad08[0x118 - 0x8];
     uint32_t flags;             // 0x118
@@ -12409,16 +12409,16 @@ void NiCamera::BSTArray_TESPackage_BSScrapArrayAllocator_Clear(bool abFreeMemory
 namespace ns_BSTArray_Clear_BSPathingRequest {
 // A reference-counted object: vtable at +0x00, count at +0x08.
 // src: reasoned name
-struct RefObject {
+struct BSPathingRequest {
     virtual void Delete(int freeMemory);
-    long refCount;   // +0x08
+    long uiRefCount;   // +0x08
 };
 
 // One 0x10-byte slot in the tracked array; the object is at +0x08.
 // src: reasoned name
 struct Slot {
     uint64_t  pad000;
-    RefObject* object;   // +0x08
+    BSPathingRequest* object;   // +0x08
 };
 
 // The owner holding the tracked array at +0x08 and its count at +0x18.
@@ -12442,8 +12442,8 @@ void BSTArray_Clear_BSPathingRequest(Owner* self, bool abFreeMemory)
         Slot* slots = self->slots;
         for (uint32_t i = 0; i < count; ++i)
         {
-            RefObject* object = slots[i].object;
-            if (object != NULL && _InterlockedDecrement(&object->refCount) == 0)
+            BSPathingRequest* object = slots[i].object;
+            if (object != NULL && _InterlockedDecrement(&object->uiRefCount) == 0)
                 object->Delete(1);
         }
 
@@ -12679,27 +12679,27 @@ void PointerEntryArray::BSTArray_BGSObjectInstance_BSScrapArrayAllocator_Clear(b
 // @f4 0x140de9820
 namespace ns_BSTArray_EquippedWeapon_BSScrapArrayAllocator_Clear {
 // The reference type released through vtable slot 1.  src: reasoned name
-class RefTypeA {
+class NiRefObject {
 public:
     virtual void Slot0();
     virtual void Release();  // vtable slot 1
 
-    long m_count;  // +0x08
+    long m_uiRefCount;  // +0x08
 };
 
 // The reference type deleted through vtable slot 0 with a flag.  src: reasoned name
-class RefTypeB {
+class TBO_InstanceData {
 public:
     virtual void DeleteThis(int32_t flags);  // vtable slot 0
 
-    long m_count;  // +0x08
+    long uiRefCount;  // +0x08
 };
 
 // One entry of the managed array.  src: reasoned name
 struct ManagedElement {
-    RefTypeB* m_pB;   // +0x00
+    TBO_InstanceData* m_pB;   // +0x00
     uint8_t m_pad08[0x10];
-    RefTypeA* m_pA;   // +0x18
+    NiRefObject* m_pA;   // +0x18
 };
 
 // The managed array: the block at +0x08 and the element count at +0x18.
@@ -12715,10 +12715,10 @@ struct ManagedArray {
 extern "C" void BSScrapArrayAllocator_Deallocate(void* array);
 
 // Releases one reference-counted object through slot 1.  src: reasoned name
-static __forceinline void ReleaseRefA(RefTypeA* ref)
+static __forceinline void ReleaseRefA(NiRefObject* ref)
 {
     if (ref != NULL) {
-        long remaining = _InterlockedDecrement(&ref->m_count);
+        long remaining = _InterlockedDecrement(&ref->m_uiRefCount);
         if (remaining == 0)
             ref->Release();
     }
@@ -12726,10 +12726,10 @@ static __forceinline void ReleaseRefA(RefTypeA* ref)
 
 // Releases one reference-counted object through slot 0 with the deleting flag.
 // src: reasoned name
-static __forceinline void ReleaseRefB(RefTypeB* ref)
+static __forceinline void ReleaseRefB(TBO_InstanceData* ref)
 {
     if (ref != NULL) {
-        long remaining = _InterlockedDecrement(&ref->m_count);
+        long remaining = _InterlockedDecrement(&ref->uiRefCount);
         if (remaining == 0)
             ref->DeleteThis(1);
     }
@@ -12914,8 +12914,8 @@ void ChunkQueue::Clear(bool abFreeMemory) {
 namespace ns_BSTObjectArena_NiPointer_Actor_BSTObjectArenaScrapAlloc_32_Clear {
 extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void* q, void* page);
 
-struct RefBase {
-    virtual ~RefBase();
+struct NiRefObject {
+    virtual ~NiRefObject();
     virtual void DeleteThis();
     volatile long refCount;
 
@@ -12928,7 +12928,7 @@ struct RefBase {
 
 struct TargetObj {
     uint8_t pad[0x20];
-    RefBase ref;
+    NiRefObject ref;
 };
 
 struct Item {
@@ -13180,19 +13180,19 @@ void BSTObjectArena_ClearFront_BSFixedString_float(Object* object, bool abFreeMe
 
 // @f4 0x140dea020
 namespace ns_BSTObjectArena_NiPointer_Actor_BSTObjectArenaScrapAlloc_32_ClearFront {
-class RefCounted
+class NiRefObject
 {
 public:
     virtual void unknown000();
-    virtual void unknown008();
+    virtual void DeleteThis();
 
-    long refCount;
+    long m_uiRefCount;
 };
 
 struct Inner
 {
     uint8_t unknown000[0x20];
-    RefCounted counted;
+    NiRefObject counted;
 };
 
 struct Object
@@ -13211,9 +13211,9 @@ void BSTObjectArena_NiPointer_Actor_BSTObjectArenaScrapAlloc_32_ClearFront(Objec
     Inner* inner = *object->cursor;
     if (inner != NULL)
     {
-        RefCounted* counted = &inner->counted;
-        if ((_InterlockedDecrement(&counted->refCount) & 0x3FF) == 0)
-            counted->unknown008();
+        NiRefObject* counted = &inner->counted;
+        if ((_InterlockedDecrement(&counted->m_uiRefCount) & 0x3FF) == 0)
+            counted->DeleteThis();
     }
     Inner** base = object->base;
     ++object->cursor;
@@ -13667,13 +13667,13 @@ void BSTArray<BGSObjectInstance, BSScrapArrayAllocator>::DestructItems(unsigned 
 
 // @f4 0x140dea660
 namespace ns_BSTArray_EquippedWeapon_BSScrapArrayAllocator_DestructItems {
-struct RefObjectA
+struct TBO_InstanceData
 {
     virtual void Destroy(uint32_t flags) throw();
     volatile long refCount;     // 0x08
 };
 
-struct RefObjectB
+struct NiRefObject
 {
     virtual void Unknown00() throw();
     virtual void Release() throw();
@@ -13682,10 +13682,10 @@ struct RefObjectB
 
 struct PtrA
 {
-    RefObjectA* object;
+    TBO_InstanceData* object;
     ~PtrA() throw()
     {
-        RefObjectA* p = object;
+        TBO_InstanceData* p = object;
         if (p && _InterlockedDecrement(&p->refCount) == 0)
             p->Destroy(1);
     }
@@ -13693,10 +13693,10 @@ struct PtrA
 
 struct PtrB
 {
-    RefObjectB* object;
+    NiRefObject* object;
     ~PtrB() throw()
     {
-        RefObjectB* p = object;
+        NiRefObject* p = object;
         if (p && _InterlockedDecrement(&p->refCount) == 0)
             p->Release();
     }
@@ -14109,7 +14109,7 @@ struct TableEntry {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_Actor_5(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
@@ -14146,7 +14146,7 @@ struct TableEntry {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_Actor_6(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
@@ -14176,7 +14176,7 @@ namespace ns_BSTScatterTableKernel_GetAt_Actor_7 {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_Actor_7(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
@@ -14206,7 +14206,7 @@ namespace ns_BSTScatterTableKernel_GetAt_Actor_8 {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_Actor_8(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)

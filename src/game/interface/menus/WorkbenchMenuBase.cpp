@@ -92,7 +92,7 @@ struct NiNode;
 struct Object7;
 struct Object8;
 struct Object9;
-struct Object10;
+struct NiRefObject;
 struct TESObjectREFR;
 struct Object12;
 
@@ -163,8 +163,8 @@ struct Object7
 struct Object8
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8; // +0x8
+    virtual void* DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 struct Object9
@@ -173,11 +173,11 @@ struct Object9
     unsigned char m20; // +0x20
 };
 
-struct Object10
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8; // +0x8
+    virtual void* DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 struct TESObjectREFR
@@ -189,8 +189,8 @@ struct TESObjectREFR
 struct Object12
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8; // +0x8
+    virtual void* DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -312,10 +312,10 @@ void WorkbenchMenuBase_dtor(WorkbenchMenuBase* apThis)
     if (apThis->spWorkbenchRef_m_pObject != 0)
     {
         Object8* sub = (Object8*)&apThis->spWorkbenchRef_m_pObject->m20;
-        long result27 = _InterlockedDecrement((long*)&sub->m8);
+        long result27 = _InterlockedDecrement((long*)&sub->m_uiRefCount);
         if (((result27) & 0x3ff) == 0)
         {
-            sub->vf1();
+            sub->DeleteThis();
         }
     }
     BSTArray_WorkbenchMenuBase_ModChoiceData_BSTArrayHeapAllocator_dtor(&apThis->m2d0);
@@ -324,21 +324,21 @@ void WorkbenchMenuBase_dtor(WorkbenchMenuBase* apThis)
     BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_dtor(&apThis->mf0);
     if (apThis->spWorkbenchContainerRef_m_pObject != 0)
     {
-        Object10* sub2 = (Object10*)&apThis->spWorkbenchContainerRef_m_pObject->m20;
-        long result33 = _InterlockedDecrement((long*)&sub2->m8);
+        NiRefObject* sub2 = (NiRefObject*)&apThis->spWorkbenchContainerRef_m_pObject->m20;
+        long result33 = _InterlockedDecrement((long*)&sub2->m_uiRefCount);
         if (((result33) & 0x3ff) == 0)
         {
-            sub2->vf1();
+            sub2->DeleteThis();
         }
     }
     int value48 = -1;
     if (apThis->spSharedContainerRef_m_pObject != 0)
     {
         Object12* sub3 = (Object12*)&apThis->spSharedContainerRef_m_pObject->m20;
-        long result35 = _InterlockedDecrement((long*)&sub3->m8);
+        long result35 = _InterlockedDecrement((long*)&sub3->m_uiRefCount);
         if (((result35) & 0x3ff) == 0)
         {
-            sub3->vf1();
+            sub3->DeleteThis();
         }
         value48 = result35;
     }
@@ -1624,7 +1624,7 @@ struct Object;
 struct Object2;
 struct Object3;
 struct Object4;
-struct Object5;
+struct NiRefObject;
 struct Object6;
 
 struct Object
@@ -1653,18 +1653,18 @@ struct Object4
     Object3* m0;
 };
 
-struct Object5
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void* vf1();
-    int32_t m8;
+    virtual void* DeleteThis();
+    int32_t m_uiRefCount;
 };
 
 struct Object6
 {
     virtual void vf0();
-    virtual void* vf1();
-    int32_t m8;
+    virtual void* DeleteThis();
+    int32_t m_uiRefCount;
 };
 
 struct StackObj20
@@ -1705,11 +1705,11 @@ uint32_t BSTArray_Add_NiPointer_TESObjectREFR_PlayerCharacter(Object* aP0, Objec
 
         if (item != 0)
         {
-            Object5* refCount = (Object5*)((uint8_t*)item + 0x20);
-            int32_t oldCount = _InterlockedExchangeAdd((long*)&refCount->m8, decrementValue);
+            NiRefObject* refCount = (NiRefObject*)((uint8_t*)item + 0x20);
+            int32_t oldCount = _InterlockedExchangeAdd((long*)&refCount->m_uiRefCount, decrementValue);
             if (((oldCount - 1) & 0x3ff) == 0)
             {
-                refCount->vf1();
+                refCount->DeleteThis();
             }
         }
     }
@@ -1717,9 +1717,9 @@ uint32_t BSTArray_Add_NiPointer_TESObjectREFR_PlayerCharacter(Object* aP0, Objec
     if (apArg1->m0 != 0)
     {
         Object6* refCount = (Object6*)((uint8_t*)apArg1->m0 + 0x20);
-        if ((((_InterlockedExchangeAdd((long*)&refCount->m8, decrementValue)) - 1) & 0x3ff) == 0)
+        if ((((_InterlockedExchangeAdd((long*)&refCount->m_uiRefCount, decrementValue)) - 1) & 0x3ff) == 0)
         {
-            refCount->vf1();
+            refCount->DeleteThis();
         }
     }
 

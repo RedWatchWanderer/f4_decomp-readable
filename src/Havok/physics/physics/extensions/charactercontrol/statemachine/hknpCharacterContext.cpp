@@ -297,11 +297,11 @@ struct Object
     uint16_t index;
 };
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void Method0();
-    virtual void Method1();
+    virtual void blockAlloc();
     virtual void *Process(Object *object, uint32_t index);
 };
 
@@ -311,7 +311,7 @@ void *hknpCharacterContext_operator_delete(Object *p, uint64_t nbytes)
 {
     uint64_t index = p->index == 0xffff ? nbytes : p->index;
     void *context = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    Handler *handler = *reinterpret_cast<Handler **>(static_cast<char *>(context) + 0x58);
+    hkMemoryAllocator *handler = *reinterpret_cast<hkMemoryAllocator **>(static_cast<char *>(context) + 0x58);
     return handler->Process(p, static_cast<uint32_t>(index));
 }
 }   // namespace ns_hknpCharacterContext_operator_delete
@@ -322,15 +322,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hknpCharacterContext_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {

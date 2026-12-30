@@ -228,7 +228,7 @@ extern "C" void Actor_ChangeGunState(Actor* actor, int state);                  
 
 // The refcounted subobject embedded in Actor; slot 1 is DeleteThis.
 // src: PDB 1.10.155
-struct RefCountedObject
+struct NiRefObject
 {
     virtual void firstVirtual() {}
     virtual void DeleteThis() {}
@@ -246,7 +246,7 @@ struct ActorState
 struct Actor
 {
     char pad0[0x20];
-    RefCountedObject handleRefObject;  // src: PDB 1.10.155
+    NiRefObject handleRefObject;  // src: PDB 1.10.155
     char pad30[0xF8];
     ActorState actorState;  // src: PDB 1.10.155
 };
@@ -323,7 +323,7 @@ void CombatBehaviorContextGun::Exit()
 
     if (heldActor != nullptr)
     {
-        RefCountedObject* ref = &heldActor->handleRefObject;
+        NiRefObject* ref = &heldActor->handleRefObject;
         if ((_InterlockedDecrement(&ref->m_uiRefCount) & 0x3ff) == 0)
             ref->DeleteThis();
     }
@@ -3791,7 +3791,7 @@ struct FrameRef {
 };
 
 struct ThreadContext {
-    void* unk000;
+    void* m_data;
     void* unk008;
     void* unk010;
     void* unk018;
@@ -4172,10 +4172,10 @@ void CombatBehaviorTreeNode_ctor(void* node);
 // Node with a vtable, a 64-bit value and a flag byte, 0x38 bytes.
 struct TreeNode {
     void* vtable;
-    void* field_08;
-    void* field_10;
-    void* field_18;
-    void* field_20;
+    void* RefCount;
+    void* pNative;
+    void* pRenderer;
+    void* pParent;
     uint64_t value;
     bool flag;
 };
@@ -5421,7 +5421,7 @@ namespace ns_CombatStaticBlackboard_ctor_CombatBehaviorContextGun {
 class LayoutField {
 public:
     virtual void Unk00();
-    virtual void Unk01();
+    virtual void GetObjectSize();
     virtual void Unk02();
     virtual void Construct(void* part);  // 03 (reasoned name)
 

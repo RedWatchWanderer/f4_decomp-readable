@@ -992,7 +992,7 @@ enum StateTransitionResult {
 };
 
 struct SplineData {
-    uint32_t f00;
+    uint32_t fNumTiles;
     float fCurrentTime;
     float fDuration;
 };

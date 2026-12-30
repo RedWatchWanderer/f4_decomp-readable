@@ -50,7 +50,7 @@ bool BGSBGSKeywordBindings_lambda_3763db3e_operator_call(void*** self, void** ot
 // @f4 0x1413a8300
 namespace ns_GameScript_mem_Keyword_SendStoryEvent {
 struct Object;
-struct Object2;
+struct IVirtualMachine;
 
 struct Object
 {
@@ -58,7 +58,7 @@ struct Object
     unsigned char md0;
 };
 
-struct Object2
+struct IVirtualMachine
 {
     virtual void vf0();
     virtual void vf1();
@@ -141,13 +141,13 @@ extern "C" void BSFixedString_dtor(void*);
 extern "C" void BSScript_ICachedErrorMessage_ctor(void*) throw();
 extern "C" void BSScript_ICachedErrorMessage_dtor(void*);
 
-void GameScript_mem_Keyword_SendStoryEvent(Object2* apVM, int auiStackID, void* apSelf, void* apArg4, void* apArg5, void* apArg6, int apArg7, int arg5)
+void GameScript_mem_Keyword_SendStoryEvent(IVirtualMachine* apVM, int auiStackID, void* apSelf, void* apArg4, void* apArg5, void* apArg6, int apArg7, int arg5)
 {
     Object* global = BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
     void* arg4 = apArg4;
     void* arg3 = apSelf;
     int arg2 = auiStackID;
-    Object2* arg1 = apVM;
+    IVirtualMachine* arg1 = apVM;
     if (global->md0 != 0)
     {
         unsigned char scriptEvent[12];
@@ -933,12 +933,12 @@ extern "C" {
     void* __fastcall BSScript_Object_GetHandle(void* sub);
 }
 
-struct Mgr {
+struct IObjectHandlePolicy {
     virtual void v0();
     virtual bool __fastcall Check(uint32_t id, void* val);
 };
 
-extern "C" Mgr* BSScript_Object_pHandlePolicy;
+extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name

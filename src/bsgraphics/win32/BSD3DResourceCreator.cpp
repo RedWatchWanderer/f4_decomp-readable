@@ -1112,16 +1112,16 @@ extern "C" void BSD3DResourceCreator_AddBufferToRelease(BSD3DResourceCreator* se
 
 // @f4 0x141d49a30
 namespace ns_BSD3DResourceCreator_AddImmutableConstantBufferToRelease {
-struct ImmutableConstantBufferVtbl
+struct IUnknown
 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
+    virtual void QueryInterface();
+    virtual void AddRef();
+    virtual void Release();
 };
 
 struct ImmutableConstantBuffer
 {
-    ImmutableConstantBufferVtbl* vtbl;
+    IUnknown* vtbl;
 };
 
 struct ResourceRequest
@@ -1185,7 +1185,7 @@ void BSD3DResourceCreator::AddImmutableConstantBufferToRelease(ImmutableConstant
         {
             Sleep(1);
         }
-        apBuffer->vtbl->vf2();
+        apBuffer->vtbl->Release();
         apBuffer->vtbl = 0;
     }
 
@@ -1230,8 +1230,8 @@ struct QueueEntry
 {
     uint32_t type;
     uint32_t unk04;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_event_m_payload;
+    uint64_t m_event_m_sender;
     void* payload;
 };
 
@@ -1259,7 +1259,7 @@ void BSD3DResourceCreator::AddTextureToRelease(void* apTexture)
         WaitForSingleObject(waitHandle, 0xFFFFFFFF);
         QueueEntry* entry = BSTLocklessQueue_PtrMultiProdCons_Next_Request(unk48300);
         entry->type = 0xc;
-        entry->unk08 = 0;
+        entry->m_event_m_payload = 0;
         entry->payload = apTexture;
         BSTLocklessQueue_PtrMultiProdCons_Add_Request(queue38100, entry);
         SetEvent(signalEvent);
@@ -2920,19 +2920,19 @@ struct SubmitRecord {
 };
 
 // A sink with a virtual submission entry point at vtable slot 7.  src: RTTI
-struct TaskSink {
-    virtual void slot0() = 0;
-    virtual void slot1() = 0;
-    virtual void slot2() = 0;
-    virtual void slot3() = 0;
-    virtual void slot4() = 0;
-    virtual void slot5() = 0;
-    virtual void slot6() = 0;
+struct ID3D11Device {
+    virtual void QueryInterface() = 0;
+    virtual void AddRef() = 0;
+    virtual void Release() = 0;
+    virtual void CreateBuffer() = 0;
+    virtual void CreateTexture1D() = 0;
+    virtual void CreateTexture2D() = 0;
+    virtual void CreateTexture3D() = 0;
     virtual void submit(void* source, SubmitRecord* record, void* completion) = 0;
 };
 
 extern "C" volatile uint32_t BSGraphics_PresentBarrier;
-extern "C" TaskSink* pDeviceProxy;
+extern "C" ID3D11Device* pDeviceProxy;
 extern "C" __declspec(dllimport) void Sleep(uint32_t milliseconds);
 
 void BSD3DResourceCreator_CreateSRVRequested(BSD3DResourceCreator* unused, Buffer* apBuffer)
@@ -3071,20 +3071,20 @@ struct LocalSRVDesc
     uint32_t unk14;
 };
 
-struct Dispatcher
+struct ID3D11Device
 {
-    virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
+    virtual void QueryInterface();
+    virtual void AddRef();
+    virtual void Release();
+    virtual void CreateBuffer();
+    virtual void CreateTexture1D();
+    virtual void CreateTexture2D();
+    virtual void CreateTexture3D();
     virtual void process(void* arg, LocalSRVDesc* desc, Request* request);
 };
 
 extern volatile int BSGraphics_PresentBarrier;
-extern Dispatcher* pDeviceProxy;
+extern ID3D11Device* pDeviceProxy;
 extern uint8_t BSGraphics_gRenderer;
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 
@@ -3125,7 +3125,7 @@ void BSD3DResourceCreator::CreateSRVRequested(BSGraphics::Texture* apTexture)
 namespace ns_BSD3DResourceCreator_CreateUAVRequested_Texture {
 class BSD3DResourceCreator;
 struct Texture;
-struct Object2;
+struct ID3D11Device;
 
 struct Texture
 {
@@ -3137,20 +3137,20 @@ struct Texture
     uint32_t m34;
 };
 
-struct Object2
+struct ID3D11Device
 {
-    virtual void vf2();
-    virtual void vf0();
-    virtual void vf3();
-    virtual void vf1();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8(void*, unsigned int, void*);
+    virtual void QueryInterface();
+    virtual void AddRef();
+    virtual void Release();
+    virtual void CreateBuffer();
+    virtual void CreateTexture1D();
+    virtual void CreateTexture2D();
+    virtual void CreateTexture3D();
+    virtual void CreateShaderResourceView();
+    virtual void CreateUnorderedAccessView(void*, unsigned int, void*);
 };
 
-extern Object2* pDeviceProxy;
+extern ID3D11Device* pDeviceProxy;
 extern volatile int BSGraphics_PresentBarrier;
 extern unsigned char BSGraphics_gRenderer[];
 void BSGraphics_Renderer_DecRef_Texture(void*, Texture*);
@@ -3166,7 +3166,7 @@ void BSD3DResourceCreator_CreateUAVRequested(BSD3DResourceCreator* apArg1, Textu
             Sleep(1);
             spin = BSGraphics_PresentBarrier;
         }
-        pDeviceProxy->vf8(apTexture->m8, 0, &apTexture->m10);
+        pDeviceProxy->CreateUnorderedAccessView(apTexture->m8, 0, &apTexture->m10);
     }
     _InterlockedDecrement((long*)&apTexture->m30);
     BSGraphics_Renderer_DecRef_Texture(BSGraphics_gRenderer, apTexture);
@@ -3288,27 +3288,27 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds
 
 extern volatile uint32_t BSGraphics_PresentBarrier; // non-zero while the resource is busy
 
-struct Resource
+struct IUnknown
 {
-    virtual void unk00();
-    virtual void unk01();
+    virtual void QueryInterface();
+    virtual void AddRef();
     virtual void Release(); // slot 2
 };
 
 struct Queue;
 
-void BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_32_BSGraphics(Queue* queue, Resource** resource); // queues the slot
+void BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_32_BSGraphics(Queue* queue, IUnknown** resource); // queues the slot
 
 struct BSD3DResourceCreator
 {
-    void BSD3DResourceCreator_ReleaseImmutableConstantBufferRequested(Resource** resource);
+    void BSD3DResourceCreator_ReleaseImmutableConstantBufferRequested(IUnknown** resource);
 
     uint8_t          unk00000[0x99088];
     Queue* ImmutableConstantBufferCache_pAlloc; // 0x99088
 };
 
 // Releases the resource once it is no longer busy, then hands the empty slot to the queue.
-void BSD3DResourceCreator::BSD3DResourceCreator_ReleaseImmutableConstantBufferRequested(Resource** apBuffer)
+void BSD3DResourceCreator::BSD3DResourceCreator_ReleaseImmutableConstantBufferRequested(IUnknown** apBuffer)
 {
     if (*apBuffer)
     {
@@ -3487,13 +3487,13 @@ extern char BSGraphics_gRenderer[];
 
 
 // Minimal stand-in for the D3D11 device-child vtable: Release is the third entry.
-struct D3D11DeviceChild {
+struct IUnknown {
     virtual void QueryInterface() = 0;
     virtual void AddRef() = 0;
     virtual void Release() = 0;
 };
 
-struct ID3D11Texture2D : D3D11DeviceChild {};
+struct ID3D11Texture2D : IUnknown {};
 
 namespace BSGraphics {
 
@@ -3507,9 +3507,9 @@ struct TextureHeader {
 
 class Texture {
 public:
-    D3D11DeviceChild* pSRView;       // +0x00
+    IUnknown* pSRView;       // +0x00
     ID3D11Texture2D* pTexture2D;     // +0x08
-    D3D11DeviceChild* pUAView;       // +0x10
+    IUnknown* pUAView;       // +0x10
     TextureStreamData* pStreamData;  // +0x18
     uint8_t _pad0[0x08];             // +0x20
     TextureHeader Header;            // +0x28
@@ -6605,14 +6605,14 @@ struct Desc {
     uint64_t size;
 };
 
-class Factory {
+class ID3D11Device {
 public:
-    virtual void v0(); virtual void v1(); virtual void v2();
+    virtual void QueryInterface(); virtual void AddRef(); virtual void Release();
     virtual void Create(const Desc* desc, void* a, void* b);
 };
 
 extern volatile int BSGraphics_PresentBarrier;
-extern Factory* pDeviceProxy;
+extern ID3D11Device* pDeviceProxy;
 
 void BSD3DResourceCreator_BufferAllocator_D3DBufferHeap_AllocateD3DBuffer(char* self)
 {

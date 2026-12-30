@@ -443,13 +443,13 @@ hkbTwistModifier::hkbTwistModifier(hkFinishLoadedObjectFlag flag)
 namespace ns_hkbTwistModifier_dtor {
 struct Object;
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 extern uint8_t hkContainerHeapAllocator_s_alloc;
@@ -472,8 +472,8 @@ void hkbTwistModifier_dtor(hkbTwistModifier* object)
     if (highCount >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(highCount & 0x3fffffff) * 2;
-        Allocator* allocator = reinterpret_cast<Allocator*>(&hkContainerHeapAllocator_s_alloc);
-        allocator->unk20(object->m_parentBoneIndices_m_data, bytes);
+        hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc);
+        allocator->bufFree(object->m_parentBoneIndices_m_data, bytes);
     }
     object->m_parentBoneIndices_m_data = 0;
     int32_t* highCountSlot = &object->m_parentBoneIndices_m_capacityAndFlags;
@@ -483,8 +483,8 @@ void hkbTwistModifier_dtor(hkbTwistModifier* object)
     if (lowCount >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(lowCount & 0x3fffffff) * 2;
-        Allocator* allocator = reinterpret_cast<Allocator*>(&hkContainerHeapAllocator_s_alloc);
-        allocator->unk20(object->m_boneChainIndices_m_data, bytes);
+        hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc);
+        allocator->bufFree(object->m_boneChainIndices_m_data, bytes);
     }
     object->m_boneChainIndices_m_data = 0;
     object->m_boneChainIndices_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
@@ -502,7 +502,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -512,7 +512,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hkbTwistModifier_operator_new(unsigned long long nbytes)
@@ -543,15 +543,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkbTwistModifier_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {

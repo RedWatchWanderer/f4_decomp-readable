@@ -150,17 +150,17 @@ public:
     virtual void setInternalStateUser();
     virtual void getActiveEvents();
     virtual void getActiveVariablesSpecial();
-    virtual void vfuncB8();
-    virtual void vfuncC0();
-    virtual void vfuncC8();
-    virtual void vfuncD0();
-    virtual void vfuncD8();
-    virtual void vfuncE0();
-    virtual void vfuncE8();
-    virtual void vfuncF0();
-    virtual void vfuncF8();
-    virtual void vfunc100();
-    virtual void vfunc108();
+    virtual void generate();
+    virtual void canRecycleOutput();
+    virtual void updateSync();
+    virtual void setLocalTime();
+    virtual void startEcho();
+    virtual void preUpdate();
+    virtual void computePartitionInfo();
+    virtual void isDone();
+    virtual void getFromGeneratorBlendOutTime();
+    virtual void getToGeneratorBlendInTime();
+    virtual void setParentStateMachine();
     // src: PC_PDB_2019 0x141eeec70
     virtual void computePatchedBindings(const hkbContext& context, const hkbBehaviorGraph& behaviorGraph);
 
@@ -470,14 +470,14 @@ extern DWORD hkMemoryRouter_s_memoryRouter;
 void* hkbGeneratorSyncInfo_ctor(void* mem);
 void hkString_memCpy(void* dest, void* src, uint32_t size);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void unk00();
-    virtual void* unk08(uint32_t size);
+    virtual void* blockAlloc(uint32_t size);
 };
 
 struct TlsBlock {
     char unk00[0x58];
-    Allocator* allocator;
+    hkMemoryAllocator* allocator;
 };
 
 class hkbGeneratorSyncInfo;
@@ -500,7 +500,7 @@ void hkbManualSelectorTransitionEffect_updateSync(hkbManualSelectorTransitionEff
 
     if (owner->m_syncInfo == 0) {
         TlsBlock* tls = (TlsBlock*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        void* mem = tls->allocator->unk08(0xa8);
+        void* mem = tls->allocator->blockAlloc(0xa8);
         if (mem)
             mem = hkbGeneratorSyncInfo_ctor(mem);
         owner->m_syncInfo = mem;
@@ -764,7 +764,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -774,7 +774,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hkbManualSelectorTransitionEffect_operator_new(unsigned long long nbytes)

@@ -222,7 +222,7 @@ class Result2
 
 public:
 	virtual void V0();
-	virtual void V1();
+	virtual void DeleteThis();
 	volatile long u8;
 	char pad0c[0x24];
 	unsigned __int64 u30;
@@ -294,7 +294,7 @@ void DisguiseEffect::InitiateDetectionCheck()
 	}
 	if (!_InterlockedDecrement(&v0->u8))
 	{
-	v0->V1();
+	v0->DeleteThis();
 	}
 }
 }   // namespace ns_DisguiseEffect_InitiateDetectionCheck
@@ -386,15 +386,15 @@ namespace ns_DisguiseEffect_DetectionChecker_DetectionFinished {
 struct DetectionChecker;
 struct Object2;
 struct Object3;
-struct Object4;
+struct NiRefObject;
 struct DisguiseEffect;
 struct MagicItem;
 
 struct DetectionChecker
 {
     uint8_t pad0[0x2c];
-    unsigned int m2c; // +0x2c
-    DisguiseEffect* m30; // +0x30
+    unsigned int uiFlags; // +0x2c
+    DisguiseEffect* pDisguiseEffect; // +0x30
     unsigned char m38; // +0x38
 };
 
@@ -410,11 +410,11 @@ struct Object3
     unsigned char m20; // +0x20
 };
 
-struct Object4
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8; // +0x8
+    virtual void* DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 struct DisguiseEffect
@@ -544,7 +544,7 @@ void DisguiseEffect_DetectionChecker_DetectionFinished(DetectionChecker* apThis)
 {
     {
         Object2* tmp;
-        if (apThis->m30 == 0)
+        if (apThis->pDisguiseEffect == 0)
         {
             tmp = 0;
             BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&apThis->m38, &tmp);
@@ -553,32 +553,32 @@ void DisguiseEffect_DetectionChecker_DetectionFinished(DetectionChecker* apThis)
             {
                 Object3* value2 = (Object3*)tmp;
                 void* result2 = MagicTarget_FindEffect(&tmp->m110, 0x2c, 1);
-                apThis->m30 = (DisguiseEffect*)result2;
-                Object4* sub = (Object4*)&value2->m20;
-                long result3 = _InterlockedExchangeAdd((long*)&sub->m8, -1);
+                apThis->pDisguiseEffect = (DisguiseEffect*)result2;
+                NiRefObject* sub = (NiRefObject*)&value2->m20;
+                long result3 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
                 if (((result3 - 1) & 0x3ff) == 0)
                 {
-                    sub->vf1();
+                    sub->DeleteThis();
                 }
                 value7 = value2;
             }
         }
     }
-    if (apThis->m30 != 0)
+    if (apThis->pDisguiseEffect != 0)
     {
-        if ((((uint8_t)(apThis->m2c >> 2) & 1)) != 0)
+        if ((((uint8_t)(apThis->uiFlags >> 2) & 1)) != 0)
         {
-            if (apThis->m30->m98 == 1)
+            if (apThis->pDisguiseEffect->m98 == 1)
             {
-                ActiveEffect_Dispel(apThis->m30, 0);
+                ActiveEffect_Dispel(apThis->pDisguiseEffect, 0);
             }
-            apThis->m30->m98 = 3;
+            apThis->pDisguiseEffect->m98 = 3;
             void* value10 = pPlayer_2;
-            int result6 = apThis->m30->m48->GetSpellType();
+            int result6 = apThis->pDisguiseEffect->m48->GetSpellType();
             PlayerCharacter_PlayMagicFailureSound(value10, result6);
             return;
         }
-        apThis->m30->m98 = 2;
+        apThis->pDisguiseEffect->m98 = 2;
     }
 }
 }   // namespace ns_DisguiseEffect_DetectionChecker_DetectionFinished
@@ -982,7 +982,7 @@ namespace ns_NiPointer_DisguiseEffect_DetectionChecker_Release {
 class DetectionChecker {
 public:
     virtual void Unk00();
-    virtual void Unk01();  // 08
+    virtual void DeleteThis();  // 08
 
         volatile long refCount;  // 08
 };
@@ -996,7 +996,7 @@ struct Object {
 void Object::NiPointer_DisguiseEffect_DetectionChecker_Release(DetectionChecker* apObject)
 {
     if (apObject && _InterlockedDecrement(&apObject->refCount) == 0) {
-        apObject->Unk01();
+        apObject->DeleteThis();
     }
 }
 }   // namespace ns_NiPointer_DisguiseEffect_DetectionChecker_Release

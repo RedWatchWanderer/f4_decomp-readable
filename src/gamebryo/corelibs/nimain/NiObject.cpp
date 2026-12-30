@@ -1096,10 +1096,10 @@ void* BSTScatterTableHeapAllocator_Allocate_NiObject_bool(ArrayAllocator*, uint3
 
 // @f4 0x141b95850
 namespace ns_NiTNewInterface_NiPointer_NiObject_Deallocate {
-struct RefCounted {
+struct NiRefObject {
     virtual void Slot0();
     virtual void DeleteThis();
-    uint32_t field_08;
+    uint32_t m_uiRefCount;
 };
 
 struct ArrayHeader {
@@ -1113,16 +1113,16 @@ void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, bool flag);
 
 // Releases every reference held in a counted array of objects and frees the array block.
-void NiTNewInterface_NiPointer_NiObject_Deallocate(RefCounted** items)
+void NiTNewInterface_NiPointer_NiObject_Deallocate(NiRefObject** items)
 {
     if (items) {
         ArrayHeader* header = reinterpret_cast<ArrayHeader*>(items) - 1;
         int count = header->count;
-        RefCounted** cursor = items + count;
+        NiRefObject** cursor = items + count;
         while (--count >= 0) {
-            RefCounted* object = *--cursor;
+            NiRefObject* object = *--cursor;
             if (object) {
-                uint32_t newRefCount = _InterlockedDecrement(&object->field_08);
+                uint32_t newRefCount = _InterlockedDecrement(&object->m_uiRefCount);
                 if (newRefCount == 0)
                     object->DeleteThis();
             }
@@ -1139,7 +1139,7 @@ namespace ns_BSTScatterTableKernel_GetAt_NiObject_2 {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_NiObject_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
@@ -1522,7 +1522,7 @@ public:
     uint32_t capacity;
     uint32_t growSize;
     uint32_t threshold;
-    uint64_t unk10;
+    uint64_t m_meta;
     uint64_t unk18;
     HashEntry* entries;
 };

@@ -12,7 +12,7 @@ extern "C" unsigned long hkMemoryRouter_s_memoryRouter;
 extern "C" void* (__stdcall *imp_TlsGetValue)(unsigned long);
 extern "C" char hkbComputeRotationFromAxisAngleModifierInternalState_vftable;
 
-struct Allocator
+struct hkMemoryAllocator
 {
     virtual void* vf0();
     virtual void* allocate(unsigned int size);
@@ -21,7 +21,7 @@ struct Allocator
 struct ThreadData
 {
     char m_padding[0x58];
-    Allocator* m_allocator;
+    hkMemoryAllocator* m_allocator;
 };
 
 struct InternalState
@@ -111,7 +111,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -121,7 +121,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hkbComputeRotationFromAxisAngleModifierInternalState_operator_new_2(unsigned long long nbytes)

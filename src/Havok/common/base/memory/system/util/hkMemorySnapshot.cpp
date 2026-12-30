@@ -227,7 +227,7 @@ struct VolAt___int64 { volatile __int64 v; }; struct vc0 {
     virtual void s3();
     virtual __int64 s4(__int64, int);
 };
-struct vc1 {
+struct hkMemoryAllocator {
     virtual void s0();
     virtual void s1();
     virtual void s2();
@@ -301,7 +301,7 @@ void hkMemorySnapshot_clear(__int64 self)
                 v1035 = (__int64)(*(__int64*)((char*)(v1032) + 32));
                 v1036 = (unsigned int)(v1033 & (unsigned int)1073741823);
                 v1037 = (unsigned int)(v1036 * 4);
-                ((vc1*)(v1031))->s4((__int64)(v1035), (int)((int)(v1037)));
+                ((hkMemoryAllocator*)(v1031))->s4((__int64)(v1035), (int)((int)(v1037)));
             }
             v1028 = (unsigned int)(v1028 + (unsigned int)1);
             *(__int64*)((char*)(v1032) + 32) = (__int64)(v1009);

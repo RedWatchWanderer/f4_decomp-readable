@@ -961,26 +961,26 @@ Object* BSTScatterTableEntry_scalar_deleting_dtor_BSFixedStringWCS(Object* apThi
 
 // @f4 0x142112a40
 namespace ns_Scaleform_RefCountBase_Scaleform_Log_2_scalar_deleting_dtor {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImplCore_dtor(void*, int);
 
 void* Scaleform_RefCountBase_Scaleform_Log_2_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -988,7 +988,7 @@ void* Scaleform_RefCountBase_Scaleform_Log_2_scalar_deleting_dtor(void* apArg1, 
     Scaleform_RefCountImplCore_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -1146,26 +1146,26 @@ void* BSScaleformSysMemMapper_scalar_deleting_dtor(BSScaleformSysMemMapper* sink
 
 // @f4 0x142112c90
 namespace ns_BSScaleformTranslator_scalar_deleting_dtor {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void BSScaleformTranslator_dtor(void*, int);
 
 void* BSScaleformTranslator_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1173,7 +1173,7 @@ void* BSScaleformTranslator_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSScaleformTranslator_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -1207,26 +1207,26 @@ void* ScalarDeletingDestructor(BSStreamParserData* object, unsigned int flags)
 
 // @f4 0x142112d30
 namespace ns_Scaleform_Log_scalar_deleting_dtor {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_Log_dtor(void*, int);
 
 void* Scaleform_Log_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1234,7 +1234,7 @@ void* Scaleform_Log_scalar_deleting_dtor(void* apArg1, int apArg2)
     Scaleform_Log_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -1296,31 +1296,31 @@ void* Scaleform_SysMemMapper_scalar_deleting_dtor(SysMemMapper* apArg1, unsigned
 // @f4 0x142112e00
 namespace ns_Scaleform_GFx_Translator_scalar_deleting_dtor {
 struct Translator;
-struct Object2;
+struct MemoryHeap;
 
 struct Translator
 {
     void* m0; // +0x0
 };
 
-struct Object2
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object2* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_GFx_State_vftable[];
 void Scaleform_RefCountImplCore_dtor(Translator*, int);
 
@@ -1330,7 +1330,7 @@ void* Scaleform_GFx_Translator_scalar_deleting_dtor(Translator* apArg1, int apAr
     Scaleform_RefCountImplCore_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -1339,31 +1339,31 @@ void* Scaleform_GFx_Translator_scalar_deleting_dtor(Translator* apArg1, int apAr
 // @f4 0x142112e50
 namespace ns_Scaleform_GFx_ZlibSupport_scalar_deleting_dtor {
 struct ZlibSupport;
-struct Object2;
+struct MemoryHeap;
 
 struct ZlibSupport
 {
     void* m0; // +0x0
 };
 
-struct Object2
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object2* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_GFx_State_vftable[];
 void Scaleform_RefCountImplCore_dtor(ZlibSupport*, int);
 
@@ -1373,7 +1373,7 @@ void* Scaleform_GFx_ZlibSupport_scalar_deleting_dtor(ZlibSupport* apArg1, int ap
     Scaleform_RefCountImplCore_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -1382,31 +1382,31 @@ void* Scaleform_GFx_ZlibSupport_scalar_deleting_dtor(ZlibSupport* apArg1, int ap
 // @f4 0x142112ea0
 namespace ns_Scaleform_GFx_ZlibSupportBase_scalar_deleting_dtor {
 struct ZlibSupportBase;
-struct Object2;
+struct MemoryHeap;
 
 struct ZlibSupportBase
 {
     void* m0; // +0x0
 };
 
-struct Object2
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object2* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_GFx_State_vftable[];
 void Scaleform_RefCountImplCore_dtor(ZlibSupportBase*, int);
 
@@ -1416,7 +1416,7 @@ void* Scaleform_GFx_ZlibSupportBase_scalar_deleting_dtor(ZlibSupportBase* apArg1
     Scaleform_RefCountImplCore_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -1437,16 +1437,16 @@ struct BSScaleformAllocatorPaged
 struct SysAllocMapper
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
+    virtual void initHeapEngine();
+    virtual void shutdownHeapEngine();
+    virtual void GetInfo();
+    virtual void Alloc();
 };
 
 
 void BSScaleformAllocatorPaged::Alloc()
 {
-    pAllocator->vf4();
+    pAllocator->Alloc();
 }
 }   // namespace ns_BSScaleformAllocatorPaged_Alloc
 
@@ -1479,14 +1479,14 @@ struct BSStreamParserData {
     virtual void* GetStream();
 };
 
-struct Sink {
+struct NiBinaryStream {
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10();
-    virtual void* unk18();
-    virtual void unk20();
-    virtual void* unk28(void* owner, uint64_t count);
-    uint64_t offset;
+    virtual void Seek();
+    virtual void* GetPosition();
+    virtual void GetBufferInfo();
+    virtual void* DoRead(void* owner, uint64_t count);
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
 struct Owner {
@@ -1502,16 +1502,16 @@ bool BSStreamParser_char_BufferStream(Owner* owner)
     void* result = 0;
 
     void* data = source->GetStream();
-    Sink* sink = (Sink*)data;
+    NiBinaryStream* sink = (NiBinaryStream*)data;
     if (sink != 0)
     {
-        uint64_t base = (uint64_t)sink->unk18();
+        uint64_t base = (uint64_t)sink->GetPosition();
         uint64_t remaining = owner->limit - base;
         if (remaining > 0xff)
             remaining = 0xff;
 
-        result = sink->unk28(owner, remaining);
-        sink->offset += (uint64_t)result;
+        result = sink->DoRead(owner, remaining);
+        sink->m_uiAbsoluteCurrentPos += (uint64_t)result;
         ((uint8_t*)result)[(uint64_t)owner] = 0;
         owner->self = owner;
     }
@@ -1545,28 +1545,28 @@ struct Object2 {
 
 struct MovieDef {
     virtual void unk00() = 0;
-    virtual void unk08() = 0;
-    virtual void unk10() = 0;
-    virtual void unk18() = 0;
-    virtual void unk20() = 0;
-    virtual void unk28() = 0;
-    virtual void unk30() = 0;
-    virtual void unk38() = 0;
-    virtual void unk40() = 0;
-    virtual void unk48() = 0;
-    virtual void unk50() = 0;
-    virtual void unk58() = 0;
-    virtual void unk60() = 0;
-    virtual void unk68() = 0;
-    virtual void unk70() = 0;
-    virtual void unk78() = 0;
-    virtual void unk80() = 0;
-    virtual void unk88() = 0;
-    virtual void unk90() = 0;
-    virtual void unk98() = 0;
-    virtual void unka0() = 0;
-    virtual void unka8() = 0;
-    virtual void unkb0() = 0;
+    virtual void GetKey() = 0;
+    virtual void GetResourceTypeCode() = 0;
+    virtual void GetResourceReport() = 0;
+    virtual void GetVersion() = 0;
+    virtual void GetLoadingFrame() = 0;
+    virtual void GetWidth() = 0;
+    virtual void GetHeight() = 0;
+    virtual void GetFrameCount() = 0;
+    virtual void GetFrameRate() = 0;
+    virtual void GetFrameRect() = 0;
+    virtual void GetSWFFlags() = 0;
+    virtual void GetFileURL() = 0;
+    virtual void WaitForLoadFinish() = 0;
+    virtual void WaitForFrame() = 0;
+    virtual void GetFileAttributesA() = 0;
+    virtual void GetMetadata() = 0;
+    virtual void GetLoadDataHeap() = 0;
+    virtual void GetBindDataHeap() = 0;
+    virtual void GetImageHeap() = 0;
+    virtual void GetMovieDataResource() = 0;
+    virtual void GetExporterInfo() = 0;
+    virtual void CreateMemoryContext() = 0;
     virtual void unkb8() = 0;
     virtual void unkc0(Object2& config, uint8_t flag, void* arg4, void* arg5) = 0;
 };
@@ -1667,17 +1667,17 @@ struct BSScaleformAllocatorPaged
 struct SysAllocMapper
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
+    virtual void initHeapEngine();
+    virtual void shutdownHeapEngine();
+    virtual void GetInfo();
+    virtual void Alloc();
+    virtual void Free();
 };
 
 
 void BSScaleformAllocatorPaged::Free()
 {
-    pAllocator->vf5();
+    pAllocator->Free();
 }
 }   // namespace ns_BSScaleformAllocatorPaged_Free
 
@@ -1719,15 +1719,15 @@ unsigned int BSStreamParser<char>::GetDelimiterBit(unsigned int auiCharValue)
 
 // @f4 0x1421131a0
 namespace ns_Scaleform_GFx_StateBag_GetFontLib {
-struct Object;
+struct StateBag;
 struct Object2;
 
-struct Object
+struct StateBag
 {
-    virtual void vf0();
+    virtual void GetStateBagImpl();
     virtual void vf1();
-    virtual void vf2();
-    virtual void* vf3(int);
+    virtual void SetState();
+    virtual void* GetStateAddRef(int);
 };
 
 struct Object2
@@ -1736,24 +1736,24 @@ struct Object2
 };
 
 
-void* Scaleform_GFx_StateBag_GetFontLib(Object* apArg1, Object2* apArg2)
+void* Scaleform_GFx_StateBag_GetFontLib(StateBag* apArg1, Object2* apArg2)
 {
-    apArg2->m0 = apArg1->vf3(0x14);
+    apArg2->m0 = apArg1->GetStateAddRef(0x14);
     return apArg2;
 }
 }   // namespace ns_Scaleform_GFx_StateBag_GetFontLib
 
 // @f4 0x1421131c0
 namespace ns_Scaleform_GFx_StateBag_GetFontMap {
-struct Object;
+struct StateBag;
 struct Object2;
 
-struct Object
+struct StateBag
 {
-    virtual void vf0();
+    virtual void GetStateBagImpl();
     virtual void vf1();
-    virtual void vf2();
-    virtual void* vf3(int);
+    virtual void SetState();
+    virtual void* GetStateAddRef(int);
 };
 
 struct Object2
@@ -1762,9 +1762,9 @@ struct Object2
 };
 
 
-void* Scaleform_GFx_StateBag_GetFontMap(Object* apArg1, Object2* apArg2)
+void* Scaleform_GFx_StateBag_GetFontMap(StateBag* apArg1, Object2* apArg2)
 {
-    apArg2->m0 = apArg1->vf3(0x17);
+    apArg2->m0 = apArg1->GetStateAddRef(0x17);
     return apArg2;
 }
 }   // namespace ns_Scaleform_GFx_StateBag_GetFontMap
@@ -1784,23 +1784,23 @@ struct BSScaleformAllocatorPaged
 struct SysAllocMapper
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
+    virtual void initHeapEngine();
+    virtual void shutdownHeapEngine();
+    virtual void GetInfo();
+    virtual void Alloc();
+    virtual void Free();
+    virtual void ReallocInPlace();
+    virtual void AllocSysDirect();
+    virtual void FreeSysDirect();
+    virtual void GetBase();
+    virtual void GetSize();
+    virtual void GetFootprint();
 };
 
 
 void BSScaleformAllocatorPaged::GetFootprint()
 {
-    pAllocator->vf11();
+    pAllocator->GetFootprint();
 }
 }   // namespace ns_BSScaleformAllocatorPaged_GetFootprint
 
@@ -1819,15 +1819,15 @@ struct BSScaleformAllocatorPaged
 struct SysAllocMapper
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
+    virtual void initHeapEngine();
+    virtual void shutdownHeapEngine();
+    virtual void GetInfo();
 };
 
 
 void BSScaleformAllocatorPaged::GetInfo()
 {
-    pAllocator->vf3();
+    pAllocator->GetInfo();
 }
 }   // namespace ns_BSScaleformAllocatorPaged_GetInfo
 
@@ -1999,24 +1999,24 @@ struct BSScaleformAllocatorPaged
 struct SysAllocMapper
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
+    virtual void initHeapEngine();
+    virtual void shutdownHeapEngine();
+    virtual void GetInfo();
+    virtual void Alloc();
+    virtual void Free();
+    virtual void ReallocInPlace();
+    virtual void AllocSysDirect();
+    virtual void FreeSysDirect();
+    virtual void GetBase();
+    virtual void GetSize();
+    virtual void GetFootprint();
+    virtual void GetUsedSpace();
 };
 
 
 void BSScaleformAllocatorPaged::GetUsedSpace()
 {
-    pAllocator->vf12();
+    pAllocator->GetUsedSpace();
 }
 }   // namespace ns_BSScaleformAllocatorPaged_GetUsedSpace
 
@@ -2051,12 +2051,12 @@ void BSTSingletonSDMBase_InitSDM_BSScaleformAllocatorPaged()
 // @f4 0x142113520
 namespace ns_BSTSingletonSDM_KillSDM_BSScaleformAllocatorPaged {
 // `anonymous_namespace'::BSScaleformAllocatorPaged: the singleton object (destroyed through its virtual destructor).
-class Anonymous_namespace_BSScaleformAllocatorPaged {
+class BSScaleformAllocatorPaged {
 public:
-    virtual ~Anonymous_namespace_BSScaleformAllocatorPaged();
+    virtual ~BSScaleformAllocatorPaged();
 };
 
-extern Anonymous_namespace_BSScaleformAllocatorPaged* BSTSingletonSDMBase_pinstanceS_BSScaleformAllocatorPaged_global;  // the singleton, constructed in a static buffer
+extern BSScaleformAllocatorPaged* BSTSingletonSDMBase_pinstanceS_BSScaleformAllocatorPaged_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDM<`anonymous_namespace'::BSScaleformAllocatorPaged,BSTSingletonSDMOpStaticBuffer>
 struct Anonymous_namespace_BSScaleformAllocatorPagedSDM {
@@ -2068,7 +2068,7 @@ struct Anonymous_namespace_BSScaleformAllocatorPagedSDM {
 void Anonymous_namespace_BSScaleformAllocatorPagedSDM::KillSDM()
 {
     if (BSTSingletonSDMBase_pinstanceS_BSScaleformAllocatorPaged_global) {
-        BSTSingletonSDMBase_pinstanceS_BSScaleformAllocatorPaged_global->~Anonymous_namespace_BSScaleformAllocatorPaged();
+        BSTSingletonSDMBase_pinstanceS_BSScaleformAllocatorPaged_global->~BSScaleformAllocatorPaged();
         BSTSingletonSDMBase_pinstanceS_BSScaleformAllocatorPaged_global = nullptr;
     }
 }
@@ -2077,12 +2077,12 @@ void Anonymous_namespace_BSScaleformAllocatorPagedSDM::KillSDM()
 // @f4 0x142113550
 namespace ns_BSTSingletonSDMBase_KillSDM_BSScaleformAllocatorPaged {
 // `anonymous_namespace'::BSScaleformAllocatorPaged: the singleton object (destroyed through its virtual destructor).
-class Anonymous_namespace_BSScaleformAllocatorPaged {
+class BSScaleformAllocatorPaged {
 public:
-    virtual ~Anonymous_namespace_BSScaleformAllocatorPaged();
+    virtual ~BSScaleformAllocatorPaged();
 };
 
-extern Anonymous_namespace_BSScaleformAllocatorPaged* BSTSingletonSDMBase_pinstanceS_BSScaleformAllocatorPaged_global;  // the singleton, constructed in a static buffer
+extern BSScaleformAllocatorPaged* BSTSingletonSDMBase_pinstanceS_BSScaleformAllocatorPaged_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<`anonymous_namespace'::BSScaleformAllocatorPaged,BSTSingletonSDMOpStaticBuffer<`anonymous_namespace'::BSScaleformAllocatorPaged>>>
 struct Anonymous_namespace_BSScaleformAllocatorPagedSDMBase {
@@ -2094,7 +2094,7 @@ struct Anonymous_namespace_BSScaleformAllocatorPagedSDMBase {
 void Anonymous_namespace_BSScaleformAllocatorPagedSDMBase::KillSDM()
 {
     if (BSTSingletonSDMBase_pinstanceS_BSScaleformAllocatorPaged_global) {
-        BSTSingletonSDMBase_pinstanceS_BSScaleformAllocatorPaged_global->~Anonymous_namespace_BSScaleformAllocatorPaged();
+        BSTSingletonSDMBase_pinstanceS_BSScaleformAllocatorPaged_global->~BSScaleformAllocatorPaged();
         BSTSingletonSDMBase_pinstanceS_BSScaleformAllocatorPaged_global = nullptr;
     }
 }
@@ -2127,11 +2127,11 @@ namespace ns_BSScaleformAllocatorPaged_ReallocInPlace {
 struct SysAllocMapper
 {
     virtual void vf0() = 0;
-    virtual void vf1() = 0;
-    virtual void vf2() = 0;
-    virtual void vf3() = 0;
-    virtual void vf4() = 0;
-    virtual void vf5() = 0;
+    virtual void initHeapEngine() = 0;
+    virtual void shutdownHeapEngine() = 0;
+    virtual void GetInfo() = 0;
+    virtual void Alloc() = 0;
+    virtual void Free() = 0;
     virtual bool ReallocInPlace(void*, unsigned __int64, unsigned __int64, unsigned __int64) = 0;
 };
 
@@ -2250,16 +2250,16 @@ struct StateBag;
 
 struct StateBag
 {
-    virtual void vf0();
+    virtual void GetStateBagImpl();
     virtual void vf1();
-    virtual void vf2(int, void*);
+    virtual void SetState(int, void*);
     void SetAS3Support(void* apArg2);
 };
 
 
 void StateBag::SetAS3Support(void* ptr)
 {
-    vf2(0x27, ptr);
+    SetState(0x27, ptr);
 }
 }   // namespace ns_Scaleform_GFx_StateBag_SetAS3Support
 
@@ -2322,16 +2322,16 @@ struct StateBag;
 
 struct StateBag
 {
-    virtual void vf0();
+    virtual void GetStateBagImpl();
     virtual void vf1();
-    virtual void vf2(int, void*);
+    virtual void SetState(int, void*);
     void SetFontLib(void* apArg2);
 };
 
 
 void StateBag::SetFontLib(void* pri)
 {
-    vf2(0x14, pri);
+    SetState(0x14, pri);
 }
 }   // namespace ns_Scaleform_GFx_StateBag_SetFontLib
 
@@ -2341,16 +2341,16 @@ struct StateBag;
 
 struct StateBag
 {
-    virtual void vf0();
+    virtual void GetStateBagImpl();
     virtual void vf1();
-    virtual void vf2(int, void*);
+    virtual void SetState(int, void*);
     void SetFontMap(void* apArg2);
 };
 
 
 void StateBag::SetFontMap(void* ptr)
 {
-    vf2(0x17, ptr);
+    SetState(0x17, ptr);
 }
 }   // namespace ns_Scaleform_GFx_StateBag_SetFontMap
 
@@ -2360,16 +2360,16 @@ struct StateBag;
 
 struct StateBag
 {
-    virtual void vf0();
+    virtual void GetStateBagImpl();
     virtual void vf1();
-    virtual void vf2(int, void*);
+    virtual void SetState(int, void*);
     void SetImageCreator(void* apArg2);
 };
 
 
 void StateBag::SetImageCreator(void* ptr)
 {
-    vf2(0xe, ptr);
+    SetState(0xe, ptr);
 }
 }   // namespace ns_Scaleform_GFx_StateBag_SetImageCreator
 
@@ -2379,16 +2379,16 @@ struct StateBag;
 
 struct StateBag
 {
-    virtual void vf0();
+    virtual void GetStateBagImpl();
     virtual void vf1();
-    virtual void vf2(int, void*);
+    virtual void SetState(int, void*);
     void SetTranslator(void* apArg2);
 };
 
 
 void StateBag::SetTranslator(void* ptr)
 {
-    vf2(1, ptr);
+    SetState(1, ptr);
 }
 }   // namespace ns_Scaleform_GFx_StateBag_SetTranslator
 

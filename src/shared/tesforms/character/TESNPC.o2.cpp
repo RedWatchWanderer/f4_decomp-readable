@@ -613,27 +613,27 @@ void* BSTScatterTableHeapAllocator_Allocate_BODY_MORPH_REGION(ArrayAllocator*, u
 
 // @f4 0x1405ce9b0
 namespace ns_BGSMod_Property_Bridge_TESNPC_InstanceData_ApplyMods_BGSObjectInstanceExtra {
-struct Object
+struct TBO_InstanceData
 {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078();
-    virtual void unknown080();
-    virtual void unknown088();
-    virtual void unknown090(void* value);
+    virtual void GetKeywordData();
+    virtual void DeleteKeywordData();
+    virtual void CreateKeywordData();
+    virtual void GetBlockBashData();
+    virtual void DeleteBlockBashData();
+    virtual void CreateBlockBashData();
+    virtual void GetEnchantmentArray();
+    virtual void DeleteEnchantmentArray();
+    virtual void CreateEnchantmentArray();
+    virtual void GetMaterialSwapArray();
+    virtual void DeleteMaterialSwapArray();
+    virtual void CreateMaterialSwapArray();
+    virtual void GetWeight();
+    virtual void GetValue();
+    virtual void GetHealth();
+    virtual void GetColorRemappingIndex();
+    virtual void PostAttach3D();
+    virtual void PostApplyMods(void* value);
 };
 
 struct ArgList
@@ -644,14 +644,14 @@ struct ArgList
 
 extern "C" void BGSObjectInstanceExtra_ForEachObjectModPropertyModAndRank_lambda_01f69bba(void* context, ArgList* args, void* value, bool flag);
 
-void BGSMod_Property_Bridge_TESNPC_InstanceData_ApplyMods(void* owner, Object* apData, void* arExtra, void* apObj)
+void BGSMod_Property_Bridge_TESNPC_InstanceData_ApplyMods(void* owner, TBO_InstanceData* apData, void* arExtra, void* apObj)
 {
     ArgList args;
     args.unknown000 = &apData;
     args.unknown008 = &apObj;
     BGSObjectInstanceExtra_ForEachObjectModPropertyModAndRank_lambda_01f69bba(arExtra, &args, apObj, true);
     if (apData != 0)
-        apData->unknown090(apObj);
+        apData->PostApplyMods(apObj);
 }
 }   // namespace ns_BGSMod_Property_Bridge_TESNPC_InstanceData_ApplyMods_BGSObjectInstanceExtra
 
@@ -2206,7 +2206,7 @@ bool BSTScatterTableBase_GetAtImpl_BODY_MORPH_REGION(uint8_t* self, const uint64
 
 // @f4 0x1405cfd70
 namespace ns_TESActorBase_GetBaseActorValue {
-struct vc0 {
+struct TESActorBase {
     virtual void s0();
     virtual void s1();
 };
@@ -2215,7 +2215,7 @@ struct vc0 {
 void TESActorBase_GetBaseActorValue(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->s1();
+    ((TESActorBase*)((__int64)(self)))->s1();
     return;
 }
 }   // namespace ns_TESActorBase_GetBaseActorValue
@@ -2833,7 +2833,7 @@ const NiNode* NiAVObject::GetParent() {
 
 // @f4 0x1405d01e0
 namespace ns_TESActorBase_GetPermanentActorValue {
-struct vc0 {
+struct TESActorBase {
     virtual void s0();
     virtual void s1();
 };
@@ -2842,7 +2842,7 @@ struct vc0 {
 void TESActorBase_GetPermanentActorValue(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->s1();
+    ((TESActorBase*)((__int64)(self)))->s1();
     return;
 }
 }   // namespace ns_TESActorBase_GetPermanentActorValue
@@ -7309,7 +7309,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -7556,7 +7556,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -7585,7 +7585,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -7614,7 +7614,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -7675,7 +7675,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -7704,7 +7704,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -7733,7 +7733,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -7762,7 +7762,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -7791,7 +7791,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -7820,7 +7820,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -7898,7 +7898,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -7927,7 +7927,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -7956,7 +7956,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;

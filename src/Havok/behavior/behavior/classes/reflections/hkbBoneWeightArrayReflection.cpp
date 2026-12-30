@@ -28,14 +28,14 @@ void finishLoadedObjecthkbBoneWeightArray(uint64_t *p)
 namespace ns_cleanupLoadedObjecthkbBoneWeightArray {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkbBoneWeightArray;
 
-struct Object
+struct hkbBoneWeightArray
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbBoneWeightArray(Object* p)
+void cleanupLoadedObjecthkbBoneWeightArray(hkbBoneWeightArray* p)
 {
     p->vf0(0);
 }

@@ -21,14 +21,14 @@ void finishLoadedObjecthkbComputeWorldFromModelModifier(void* apThis)
 namespace ns_cleanupLoadedObjecthkbComputeWorldFromModelModifier {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkbComputeWorldFromModelModifier;
 
-struct Object
+struct hkbComputeWorldFromModelModifier
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbComputeWorldFromModelModifier(Object* p)
+void cleanupLoadedObjecthkbComputeWorldFromModelModifier(hkbComputeWorldFromModelModifier* p)
 {
     p->vf0(0);
 }

@@ -53,13 +53,13 @@ struct SessionExternalAccountInfo; // src: PDB 1.10.155
 
 struct SessionValidateResult // src: PDB 1.10.155
 {
-    SessionExternalAccountInfo* field_0;
+    SessionExternalAccountInfo* m_userId_m_dynamicBuffer__Myfirst;
     char pad_8[0x40];
-    SessionExternalAccountInfo* field_48;
+    SessionExternalAccountInfo* m_masterAccountId_m_dynamicBuffer__Myfirst;
     char pad_50[0x40];
-    SessionExternalAccountInfo* field_90;
+    SessionExternalAccountInfo* m_username_m_dynamicBuffer__Myfirst;
     char pad_98[0x58];
-    SessionExternalAccountInfo* field_f0;
+    SessionExternalAccountInfo* m_clientId_m_dynamicBuffer__Myfirst;
     char pad_f8[0x78];
 };
 
@@ -70,32 +70,32 @@ void __fastcall bnet_SessionValidateResult_dtor(SessionValidateResult* self) // 
 {
     bnet_SessionExternalAccountInfo_dtor((SessionExternalAccountInfo*)((char*)self + 0x170));
 
-    if (self->field_f0 != nullptr)
+    if (self->m_clientId_m_dynamicBuffer__Myfirst != nullptr)
     {
-        ((void(*)(void*))*&bnet_impl_detail_ToValue_ctor_helper)(self->field_f0);
-        self->field_f0 = nullptr;
-        *((unsigned __int64*)((char*)&self->field_f0 + 8)) = 0;
-        *((unsigned __int64*)((char*)&self->field_f0 + 16)) = 0;
+        ((void(*)(void*))*&bnet_impl_detail_ToValue_ctor_helper)(self->m_clientId_m_dynamicBuffer__Myfirst);
+        self->m_clientId_m_dynamicBuffer__Myfirst = nullptr;
+        *((unsigned __int64*)((char*)&self->m_clientId_m_dynamicBuffer__Myfirst + 8)) = 0;
+        *((unsigned __int64*)((char*)&self->m_clientId_m_dynamicBuffer__Myfirst + 16)) = 0;
     }
-    if (self->field_90 != nullptr)
+    if (self->m_username_m_dynamicBuffer__Myfirst != nullptr)
     {
-        ((void(*)(void*))*&bnet_impl_detail_ToValue_ctor_helper)(self->field_90);
-        self->field_90 = nullptr;
-        *((unsigned __int64*)((char*)&self->field_90 + 8)) = 0;
-        *((unsigned __int64*)((char*)&self->field_90 + 16)) = 0;
+        ((void(*)(void*))*&bnet_impl_detail_ToValue_ctor_helper)(self->m_username_m_dynamicBuffer__Myfirst);
+        self->m_username_m_dynamicBuffer__Myfirst = nullptr;
+        *((unsigned __int64*)((char*)&self->m_username_m_dynamicBuffer__Myfirst + 8)) = 0;
+        *((unsigned __int64*)((char*)&self->m_username_m_dynamicBuffer__Myfirst + 16)) = 0;
     }
-    if (self->field_48 != nullptr)
+    if (self->m_masterAccountId_m_dynamicBuffer__Myfirst != nullptr)
     {
-        ((void(*)(void*))*&bnet_impl_detail_ToValue_ctor_helper)(self->field_48);
-        self->field_48 = nullptr;
-        *((unsigned __int64*)((char*)&self->field_48 + 8)) = 0;
-        *((unsigned __int64*)((char*)&self->field_48 + 16)) = 0;
+        ((void(*)(void*))*&bnet_impl_detail_ToValue_ctor_helper)(self->m_masterAccountId_m_dynamicBuffer__Myfirst);
+        self->m_masterAccountId_m_dynamicBuffer__Myfirst = nullptr;
+        *((unsigned __int64*)((char*)&self->m_masterAccountId_m_dynamicBuffer__Myfirst + 8)) = 0;
+        *((unsigned __int64*)((char*)&self->m_masterAccountId_m_dynamicBuffer__Myfirst + 16)) = 0;
     }
-    if (self->field_0 != nullptr)
+    if (self->m_userId_m_dynamicBuffer__Myfirst != nullptr)
     {
-        ((void(*)(void*))*&bnet_impl_detail_ToValue_ctor_helper)(self->field_0);
-        self->field_0 = nullptr;
-        *((unsigned __int64*)((char*)&self->field_0 + 8)) = 0;
-        *((unsigned __int64*)((char*)&self->field_0 + 16)) = 0;
+        ((void(*)(void*))*&bnet_impl_detail_ToValue_ctor_helper)(self->m_userId_m_dynamicBuffer__Myfirst);
+        self->m_userId_m_dynamicBuffer__Myfirst = nullptr;
+        *((unsigned __int64*)((char*)&self->m_userId_m_dynamicBuffer__Myfirst + 8)) = 0;
+        *((unsigned __int64*)((char*)&self->m_userId_m_dynamicBuffer__Myfirst + 16)) = 0;
     }
 }

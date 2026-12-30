@@ -135,19 +135,19 @@ struct TESForm
     uint8_t formType;
 };
 
-struct ScriptState
+struct IVirtualMachine
 {
-    virtual ~ScriptState();
+    virtual ~IVirtualMachine();
 
     long referenceCount;
 };
 
 struct ScriptSystem
 {
-    ScriptState* State()
+    IVirtualMachine* State()
     {
         const size_t stateOffset = 0xb0;
-        return *reinterpret_cast<ScriptState**>(reinterpret_cast<char*>(this) + stateOffset);
+        return *reinterpret_cast<IVirtualMachine**>(reinterpret_cast<char*>(this) + stateOffset);
     }
 };
 
@@ -163,7 +163,7 @@ struct ScrollCastFunctor
     TESForm* scroll;
     uint32_t caster;
     uint32_t target;
-    ScriptState* state;
+    IVirtualMachine* state;
 
     bool ReadPayload(SaveReader* reader, bool* resolved);
     bool LoadImpl(SaveReader* reader, LoadContext* context, bool& resolved);
@@ -196,8 +196,8 @@ __forceinline bool ScrollCastFunctor::ReadPayload(SaveReader* reader, bool* reso
 bool ScrollCastFunctor::LoadImpl(SaveReader* aStorage, LoadContext*, bool& arDataValid)
 {
     const bool loaded = ReadPayload(aStorage, &arDataValid);
-    ScriptState* replacement = BSTSingletonSDMBase_pinstanceS_GameVM->State();
-    ScriptState* previous = state;
+    IVirtualMachine* replacement = BSTSingletonSDMBase_pinstanceS_GameVM->State();
+    IVirtualMachine* previous = state;
     if (replacement != previous)
     {
         if (replacement)
@@ -1137,12 +1137,12 @@ extern "C" {
     void* __fastcall BSScript_Object_GetHandle(void* sub);
 }
 
-struct Mgr {
+struct IObjectHandlePolicy {
     virtual void v0();
     virtual bool __fastcall Check(uint32_t id, void* val);
 };
 
-extern "C" Mgr* BSScript_Object_pHandlePolicy;
+extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name

@@ -242,12 +242,12 @@ void BGSProjectileData::BGSProjectileData_LoadFrom(ScrapStreamer* reader) {
 
 // @f4 0x1402f9f80
 namespace ns_BGSProjectile_dtor {
-class DispatchInterface_68 {
+class TESModel {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t ClearDataComponent() = 0;
 };
 uint64_t TESModel_dtor(uint64_t);
 uint64_t BGSDestructibleObjectForm_dtor(uint64_t);
@@ -268,7 +268,7 @@ uint64_t BGSProjectile_dtor(uint64_t self)
     *reinterpret_cast<uint64_t*>((self + 0x150) - 0xd8) = reinterpret_cast<uintptr_t>(BGSProjectile_vftable_TESModel);
     *reinterpret_cast<uint64_t*>((self + 0x150) - 0xa8) = reinterpret_cast<uintptr_t>(BGSProjectile_vftable_BGSPreloadable);
     *reinterpret_cast<uint64_t*>((self + 0x150) - 0xa0) = reinterpret_cast<uintptr_t>(BGSProjectile_vftable_BGSDestructibleObjectForm);
-    reinterpret_cast<DispatchInterface_68*>((self + 0x150))->Invoke();
+    reinterpret_cast<TESModel*>((self + 0x150))->ClearDataComponent();
     TESModel_dtor(self + 0x150);
     BGSDestructibleObjectForm_dtor(self + 0xb0);
     *reinterpret_cast<uint64_t*>(self + 0xa8) = reinterpret_cast<uintptr_t>(BaseFormComponent_vftable);
@@ -843,11 +843,11 @@ struct BGSProjectile
     virtual void GetWaterType();
     virtual void IsAutoCalc();
     virtual void SetAutoCalc();
-    virtual void vf78();
+    virtual void Clone3D();
     virtual void UnClone3D();
     virtual void IsMarker();
     virtual void IsOcclusionMarker();
-    virtual void vf82();
+    virtual void ReplaceModel();
     virtual void IncRef();
     virtual void DecRef();
     virtual void* LoadGraphics(void*);
@@ -1053,13 +1053,13 @@ struct TESObjectREFR
     virtual void GetDecalGroup();
     virtual void InitDefaultWornImpl();
     virtual void HasKeywordHelper();
-    virtual unsigned char vf198(unsigned int);
+    virtual unsigned char IsMissileProjectile(unsigned int);
     uint8_t pad8[0xc];
     int iFormID; // +0x14
     uint8_t pad18[0x1b0];
-    void* m1c8; // +0x1c8
+    void* pSpell; // +0x1c8
     uint8_t pad1d0[0x40];
-    void* m210; // +0x210
+    void* pClonePoolKey; // +0x210
 };
 
 struct Object5
@@ -1112,9 +1112,9 @@ void BGSProjectile_Clone3D(BGSProjectile* apThis, TESObjectREFR* apRequester, Ob
             result3 = TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, apRequester->iFormID);
             if (result3 != 0)
             {
-                if ((((unsigned int)pSaveLoadGame->m360 >> 1) & 1) == 0 && apRequester->m1c8 == 0)
+                if ((((unsigned int)pSaveLoadGame->m360 >> 1) & 1) == 0 && apRequester->pSpell == 0)
                 {
-                    result4 = apRequester->vf198((unsigned int)pSaveLoadGame->m360 >> 1);
+                    result4 = apRequester->IsMissileProjectile((unsigned int)pSaveLoadGame->m360 >> 1);
                     if (result4 == 0)
                     {
                         result5 = BSClonePools_RequestClone(BSTSingletonSDMBase_pinstanceS_BSClonePools, result2, arsp3d);
@@ -1122,7 +1122,7 @@ void BGSProjectile_Clone3D(BGSProjectile* apThis, TESObjectREFR* apRequester, Ob
                         {
                             goto L_c2;
                         }
-                        apRequester->m210 = result2;
+                        apRequester->pClonePoolKey = result2;
                     }
                 }
             }

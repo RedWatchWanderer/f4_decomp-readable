@@ -94,14 +94,14 @@ public:
     char pad[0x38];
 };
 
-class BSMovementParametersBase : public BSIntrusiveRefCount
+class IMovementParameters : public BSIntrusiveRefCount
 {
 public:
-    virtual ~BSMovementParametersBase();
+    virtual ~IMovementParameters();
     static void* operator new(size_t aSize) { return MemoryManager::Instance().Allocate(aSize, 0, false); }
     static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 };
-class MovementParameters : public BSMovementParametersBase
+class MovementParameters : public IMovementParameters
 {
 public:
     MovementParameters(float afSpeed, float afDecel, float afMoveDecel, float afAngleAccel)
@@ -179,7 +179,7 @@ public:
     unsigned int uiFlags;              // 0xd8
     unsigned char ucTraversal;         // 0xdc
     char padDD[0x23];
-    BSTSmartPointer<BSMovementParametersBase, BSTSmartPointerIntrusiveRefCount> spMoveParams; // 0x100
+    BSTSmartPointer<IMovementParameters, BSTSmartPointerIntrusiveRefCount> spMoveParams; // 0x100
 };
 
 class ActorTurnSource

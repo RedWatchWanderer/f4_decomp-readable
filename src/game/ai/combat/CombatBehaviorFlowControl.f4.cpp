@@ -157,7 +157,7 @@ public:
     virtual void LoadGame();
     virtual void Validate();
     virtual void GetType();
-    virtual float Unk50();
+    virtual float GetValue();
 
     BSFixedString Name;
     CombatBehaviorTreeNode* pParent;
@@ -237,7 +237,7 @@ uint32_t RandomChanceChildSelector::SelectChild(const CombatBehaviorTreeNode* ap
     uint32_t result = 0xffffffff;
     for (uint32_t i = 0; i < apNode->uiChildCount; ++i) {
         if (!(uiSelectedChildren & (1 << i))) {
-            float chance = apNode->pChildArray[i]->Unk50();
+            float chance = apNode->pChildArray[i]->GetValue();
             if (!(BSRandom::Float0To1() > chance)) {
                 validChildArray.Add(i);
             }

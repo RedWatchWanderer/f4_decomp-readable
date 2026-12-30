@@ -1774,7 +1774,7 @@ bool MagicTarget::IsSpellTarget(MagicItem* apSpell)
 
 // @f4 0x140c6ba60
 namespace ns_MagicTarget_IsSpellTypeTarget {
-class DispatchInterface_12 {
+class MagicTarget {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -1783,7 +1783,7 @@ public:
     virtual void ReservedSlot4() = 0;
     virtual void ReservedSlot5() = 0;
     virtual void ReservedSlot6() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t GetActiveEffectList() = 0;
 };
 uint64_t BSTArray_ForEach_IsSpellTypeTargetFunctor(uint64_t, uint64_t);
 
@@ -1797,7 +1797,7 @@ uint64_t MagicTarget_IsSpellTypeTarget(uint64_t self, uint64_t aeSpellType)
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
     localState1.value1 = static_cast<uint32_t>(aeSpellType);
     localState1.value2 = 0;
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_12*>(self)->Invoke();
+    const uint64_t callResult1 = reinterpret_cast<MagicTarget*>(self)->GetActiveEffectList();
     if (!(callResult1 == 0)) {
         *reinterpret_cast<uint8_t*>(callResult1 + 0x18) = (*reinterpret_cast<const uint8_t*>(callResult1 + 0x18) + 1);
         BSTArray_ForEach_IsSpellTypeTargetFunctor(callResult1, reinterpret_cast<uintptr_t>(&localState1));
@@ -1979,10 +1979,10 @@ public:
 };
 
 // src: MagicTarget virtual layout and the active-effect traversal
-class MagicTargetEffectListSource
+class MagicTarget
 {
 public:
-    virtual ~MagicTargetEffectListSource();
+    virtual ~MagicTarget();
     virtual void AddTarget();
     virtual void GetTargetStatsObject();
     virtual void MagicTargetIsActor();
@@ -2018,7 +2018,7 @@ bool MagicTarget_IsEnchantmentTarget(MagicTarget* target, TESBoundObject* apEnch
         auto isEnchantmentActive = [target, &bfound, &apEnchantmentSource](EnchantmentItem* enchantment) {
             if (enchantment != nullptr)
             {
-                ActiveEffectList* effectList = reinterpret_cast<MagicTargetEffectListSource*>(target)->GetActiveEffectList();
+                ActiveEffectList* effectList = reinterpret_cast<MagicTarget*>(target)->GetActiveEffectList();
                 if (effectList != nullptr)
                 {
                     ++effectList->iterationDepth;
@@ -2860,9 +2860,9 @@ class EffectItem
 {
 public:
     virtual void unk_00();
-    virtual void unk_08();
+    virtual void AddTarget();
     virtual TESObjectREFR* GetCaster();
-    virtual void unk_18();
+    virtual void MagicTargetIsActor();
     virtual bool IsHostile();
 };
 
@@ -3575,7 +3575,7 @@ uint64_t MagicTarget_GetTargetAsActor(uint64_t self)
 namespace ns_MagicTarget_EvaluateSpellConditions {
 // One entry in a notification list. The class interface is only known up to the
 // slot that this unit calls.
-class Entry {
+class ActiveEffect {
 public:
     virtual void Entry00();
     virtual void Entry01();
@@ -3584,20 +3584,20 @@ public:
     virtual void Entry04();
     virtual void Entry05();
     virtual void Entry06();
-    virtual void Slot7(float value, bool visible);
+    virtual void EvaluateActiveStatus(float value, bool visible);
 };
 
 // The list that owns the entries, together with its reentrancy counter.
 struct EntryList {
-    Entry** data;
+    ActiveEffect** data;
     uint32_t capacity;
     uint32_t unused0C;
     uint32_t size;
     uint32_t unused14;
     uint8_t updating;
 
-    Entry** begin() { return size == 0 ? 0 : data; }
-    Entry** end() { return size == 0 ? 0 : data + size; }
+    ActiveEffect** begin() { return size == 0 ? 0 : data; }
+    ActiveEffect** end() { return size == 0 ? 0 : data + size; }
 };
 
 // The object that hands out the list through a virtual slot.
@@ -3624,13 +3624,13 @@ void MagicTarget::EvaluateSpellConditions()
 
     ++list->updating;
 
-    Entry** it = list->begin();
-    Entry** last = list->end();
+    ActiveEffect** it = list->begin();
+    ActiveEffect** last = list->end();
     for (; it != last; ++it)
     {
-        Entry* entry = *it;
+        ActiveEffect* entry = *it;
         if (entry)
-            entry->Slot7(0.0f, true);
+            entry->EvaluateActiveStatus(0.0f, true);
     }
 
     --list->updating;
@@ -4365,9 +4365,9 @@ struct MagicTarget
 struct Source
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
+    virtual void AdjustForPerks();
+    virtual void OnAdd();
+    virtual void OnRemove();
 };
 
 struct ActiveEffect
@@ -4389,7 +4389,7 @@ void MagicTarget_RemoveEffect(MagicTarget* target, ActiveEffect* apEffect, bool 
         if (result != 0)
         {
             target->EffectRemoved(apEffect);
-            ((Source*)apEffect)->unk18();
+            ((Source*)apEffect)->OnRemove();
             ActiveEffectList_Remove(result, apEffect);
         }
     }
@@ -5330,7 +5330,7 @@ class Visitor
 {
 public:
     float* unk00;   // 0x00
-    BSTArray<ActiveEffect*>* unk08;   // 0x08
+    BSTArray<ActiveEffect*>* visited;   // 0x08
 };
 
 // The visitor of a for-each over the active effects: updates every effect that should be updated; when flag 31
@@ -5369,7 +5369,7 @@ ForEachResult MagicTarget_lambda_52cab948_operator_call(Visitor* apVisitor, cons
         }
         if ((bool)((pEffect->uiFlags >> 0x1f) & 1) && !(bool)((pEffect->uiFlags >> 0x1e) & 1))
         {
-            apVisitor->unk08->Add(pEffect);
+            apVisitor->visited->Add(pEffect);
         }
     }
     return VisitContinue;
@@ -6092,38 +6092,38 @@ int Closure::MagicTarget_lambda_871b7014_operator_call(Item** arspActiveEffect)
 
 // @f4 0x140c6eeb0
 namespace ns_MagicTarget_lambda_d76a7a8e_operator_call {
-struct Target
+struct ActiveEffect
 {
     virtual void unk00();
-    virtual void unk01();
-    virtual void unk02();
-    virtual void unk03();
-    virtual void unk04();
+    virtual void AdjustForPerks();
+    virtual void OnAdd();
+    virtual void OnRemove();
+    virtual void GetVisualsTarget();
     virtual void unk05();
-    virtual void unk06();
+    virtual void EvaluateConditions();
     virtual void Update(float delay, bool now); // slot 7
 
     uint8_t unk08[0x40];
-    void*   owner; // 0x48
+    void*   pSpell; // 0x48
     uint8_t unk50[0x20];
-    void*   value; // 0x70
+    void*   pDisplacementSpell; // 0x70
 };
 
 // A visitor: sets the value on targets owned by *owner.
 struct Visitor
 {
-    int MagicTarget_lambda_d76a7a8e_operator_call(Target** target);
+    int MagicTarget_lambda_d76a7a8e_operator_call(ActiveEffect** target);
 
     void** owner; // 0x00
     void** value; // 0x08
 };
 
-int Visitor::MagicTarget_lambda_d76a7a8e_operator_call(Target** arspActiveEffect)
+int Visitor::MagicTarget_lambda_d76a7a8e_operator_call(ActiveEffect** arspActiveEffect)
 {
-    Target* t = *arspActiveEffect;
-    if (t && t->owner == *owner)
+    ActiveEffect* t = *arspActiveEffect;
+    if (t && t->pSpell == *owner)
     {
-        t->value = *value;
+        t->pDisplacementSpell = *value;
         t->Update(0.0f, true);
     }
     return BSContainer::Continue;
@@ -6132,17 +6132,17 @@ int Visitor::MagicTarget_lambda_d76a7a8e_operator_call(Target** arspActiveEffect
 
 // @f4 0x140c6ef00
 namespace ns_MagicTarget_lambda_7d23c849_operator_call {
-class Target
+class ActiveEffect
 {
 public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06();
-    virtual void Slot7(float value, bool flag);
+    virtual void v00(); virtual void AdjustForPerks(); virtual void OnAdd(); virtual void OnRemove();
+    virtual void GetVisualsTarget(); virtual void Update(); virtual void EvaluateConditions();
+    virtual void EvaluateActiveStatus(float value, bool flag);
 };
 
 struct Handle
 {
-    Target* target;
+    ActiveEffect* target;
 };
 
 class Owner
@@ -6153,9 +6153,9 @@ public:
 
 int Owner::MagicTarget_lambda_7d23c849_operator_call(Handle* arspActiveEffect)
 {
-    Target* target = arspActiveEffect->target;
+    ActiveEffect* target = arspActiveEffect->target;
     if (target)
-        target->Slot7(0.0f, true);
+        target->EvaluateActiveStatus(0.0f, true);
     return BSContainer::Continue;
 }
 }   // namespace ns_MagicTarget_lambda_7d23c849_operator_call
@@ -6211,22 +6211,22 @@ uint32_t FindActiveEffectByIDFunctor_operator_call(char* arg0, char* arg1)
 
 // @f4 0x140c6f030
 namespace ns_MagicTarget_lambda_b810f9f5_operator_call {
-struct Object
+struct ActiveEffect
 {
     virtual void v00();
-    virtual void v08();
-    virtual void v10();
-    virtual void v18();
-    virtual void v20();
-    virtual void v28();
-    virtual void v30();
-    virtual void v38();
+    virtual void AdjustForPerks();
+    virtual void OnAdd();
+    virtual void OnRemove();
+    virtual void GetVisualsTarget();
+    virtual void Update();
+    virtual void EvaluateConditions();
+    virtual void EvaluateActiveStatus();
     virtual bool Query();       // +0x40
 
     char pad08[0x84 - 8];
-    uint32_t flags;             // 0x84
+    uint32_t uiFlags;             // 0x84
 
-    bool IsActive() const { return (~(flags >> 15)) & 1; }
+    bool IsActive() const { return (~(uiFlags >> 15)) & 1; }
 };
 
 struct Result
@@ -6238,12 +6238,12 @@ struct Collector
 {
     Result* result;
 
-    int MagicTarget_lambda_b810f9f5_operator_call(Object** pobj);
+    int MagicTarget_lambda_b810f9f5_operator_call(ActiveEffect** pobj);
 };
 
-int Collector::MagicTarget_lambda_b810f9f5_operator_call(Object** arspEffect)
+int Collector::MagicTarget_lambda_b810f9f5_operator_call(ActiveEffect** arspEffect)
 {
-    Object* obj = *arspEffect;
+    ActiveEffect* obj = *arspEffect;
     int found = (obj && obj->IsActive() && obj->Query()) ? 1 : 0;
     result->value = (uint8_t)found;
     return result->value == 0;
@@ -8725,24 +8725,24 @@ namespace ns_BSTArray_ForEach_lambda_f674adc1 {
 // addr: 0x140c70c60
 // src: Fallout4 PC_PDB_2019 0x140c70c60 BSTArray ForEach over ActiveEffect smart pointers
 
-struct LocalActiveEffect {
+struct ActiveEffect {
     virtual void V00();
-    virtual void V01();
-    virtual void V02();
-    virtual void V03();
-    virtual void V04();
-    virtual void V05();
-    virtual void V06();
-    virtual void V07();
-    virtual void V08();
-    virtual bool V09();
+    virtual void AdjustForPerks();
+    virtual void OnAdd();
+    virtual void OnRemove();
+    virtual void GetVisualsTarget();
+    virtual void Update();
+    virtual void EvaluateConditions();
+    virtual void EvaluateActiveStatus();
+    virtual void IsCausingHealthDamage();
+    virtual bool IsCausingRadDamage();
 
     char pad08[0x7C];
     unsigned int uiFlags;
 };
 
 struct EffectPtr {
-    LocalActiveEffect* pEffect;
+    ActiveEffect* pEffect;
 };
 
 struct EffectFunctor {
@@ -8761,8 +8761,8 @@ int BSTArray_ForEach_lambda_f674adc1(EffectArray* self, const EffectFunctor& fun
     EffectPtr* pEnd = self->uiSize == 0 ? 0 : self->pData + self->uiSize;
     int iResult = 1;
     for (; pIter != pEnd; ++pIter) {
-        LocalActiveEffect* pEffect = pIter->pEffect;
-        *functor.pbResult = pEffect && ((unsigned char)~(pEffect->uiFlags >> 15) & 1) && pEffect->V09();
+        ActiveEffect* pEffect = pIter->pEffect;
+        *functor.pbResult = pEffect && ((unsigned char)~(pEffect->uiFlags >> 15) & 1) && pEffect->IsCausingRadDamage();
         iResult = *functor.pbResult ? 0 : 1;
         if (iResult != 1)
             break;
@@ -10469,7 +10469,7 @@ void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 namespace ns_MagicTarget_ForEachActiveEffect_lambda_7d23c849 {
 // One entry in a notification list. The class interface is only known up to the
 // slot that this unit calls.
-class Entry {
+class ActiveEffect {
 public:
     virtual void Entry00();
     virtual void Entry01();
@@ -10483,15 +10483,15 @@ public:
 
 // The list that owns the entries, together with its reentrancy counter.
 struct EntryList {
-    Entry** data;
+    ActiveEffect** data;
     uint32_t capacity;
     uint32_t unused0C;
     uint32_t size;
     uint32_t unused14;
     uint8_t updating;
 
-    Entry** begin() { return size == 0 ? 0 : data; }
-    Entry** end() { return size == 0 ? 0 : data + size; }
+    ActiveEffect** begin() { return size == 0 ? 0 : data; }
+    ActiveEffect** end() { return size == 0 ? 0 : data + size; }
 };
 
 // The object that hands out the list through a virtual accessor.
@@ -10518,11 +10518,11 @@ void MagicTarget::ForEachActiveEffect()
 
     ++list->updating;
 
-    Entry** it = list->begin();
-    Entry** last = list->end();
+    ActiveEffect** it = list->begin();
+    ActiveEffect** last = list->end();
     for (; it != last; ++it)
     {
-        Entry* entry = *it;
+        ActiveEffect* entry = *it;
         if (entry)
             entry->Apply(0.0f, true);
     }
@@ -11552,10 +11552,10 @@ void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // An object kept alive by an intrusive reference count.
-struct RefCountedItem {
-    virtual ~RefCountedItem();
+struct ActiveEffect {
+    virtual ~ActiveEffect();
 
-    long refCount;  // 08
+    long uiRefCount;  // 08
 };
 
 // A BSTArray of reference-counted pointers.
@@ -11566,13 +11566,13 @@ struct RefCountedItemArray {
 
 void BSTArray_dtor_ActiveEffect(RefCountedItemArray* array)
 {
-    RefCountedItem** items = static_cast<RefCountedItem**>(array->allocator.data);
+    ActiveEffect** items = static_cast<ActiveEffect**>(array->allocator.data);
     if (items) {
         uint32_t count = array->base.size;
         if (count) {
             for (uint64_t i = count; i != 0; --i) {
-                RefCountedItem* item = *items;
-                if (item && _InterlockedDecrement(&item->refCount) == 0) {
+                ActiveEffect* item = *items;
+                if (item && _InterlockedDecrement(&item->uiRefCount) == 0) {
                     delete item;
                 }
                 ++items;
@@ -11589,14 +11589,14 @@ void BSTArray_dtor_ActiveEffect(RefCountedItemArray* array)
 // @f4 0x140c72490
 namespace ns_BSTSmartPointer_operator_assign_ActiveEffect_BSTSmartPointerIntrusiveRefCount_MagicTarget {
 // A reference-counted object; slot 0 is its deleting destructor.
-struct RefCounted {
+struct ActiveEffect {
     virtual void DeleteThis(uint32_t flags);
-    long refCount;  // 08
+    long uiRefCount;  // 08
 };
 
 // NiPointer / BSTSmartPointer.
 struct SmartPointer {
-    RefCounted* object;
+    ActiveEffect* object;
 
     SmartPointer* BSTSmartPointer_operator_assign_ActiveEffect_BSTSmartPointerIntrusiveRefCount_MagicTarget(const SmartPointer& other);
 };
@@ -11604,16 +11604,16 @@ struct SmartPointer {
 // operator=: take a reference to the other pointer's object and release the old one.
 SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_ActiveEffect_BSTSmartPointerIntrusiveRefCount_MagicTarget(const SmartPointer& aRhs)
 {
-    RefCounted* newObject = aRhs.object;
-    RefCounted* oldObject = object;
+    ActiveEffect* newObject = aRhs.object;
+    ActiveEffect* oldObject = object;
     if (newObject != oldObject)
     {
         if (newObject != NULL)
         {
-            _InterlockedIncrement(&newObject->refCount);
+            _InterlockedIncrement(&newObject->uiRefCount);
         }
         object = newObject;
-        if (oldObject != NULL && _InterlockedDecrement(&oldObject->refCount) == 0)
+        if (oldObject != NULL && _InterlockedDecrement(&oldObject->uiRefCount) == 0)
         {
             oldObject->DeleteThis(1);
         }
@@ -11665,7 +11665,7 @@ struct Object2
 
 struct DispelEffectFunctor
 {
-    unsigned char m0; // +0x0
+    unsigned char bDispelImmediately; // +0x0
 };
 
 void ActiveEffect_Dispel(void*, int);
@@ -11676,7 +11676,7 @@ int DispelEffectFunctor_operator_call(DispelEffectFunctor* apThis, Object* arspE
     void* value = arspEffect->m0 ? arspEffect->m0->QEffectSetting() : 0;
     if (value != 0 && (GetEffectsDispel(value, arspEffect)) != 0)
     {
-        ActiveEffect_Dispel(arspEffect->m0, apThis->m0);
+        ActiveEffect_Dispel(arspEffect->m0, apThis->bDispelImmediately);
     }
     return BSContainer::Continue;
 }
@@ -12464,13 +12464,13 @@ void NiCamera::BSTArray_ActiveEffect_BSScrapArrayAllocator_Clear(bool abFreeMemo
 // @f4 0x140c72ca0
 namespace ns_BSTArray_Clear_ActiveEffect {
 // Intrusively reference-counted object (count at +8, scalar deleting destructor in slot 0).
-class RefCounted
+class ActiveEffect
 {
 public:
     virtual void* DeleteScalar(uint32_t flags);
 
 
-    uint32_t refCount;              // 0x08
+    uint32_t uiRefCount;              // 0x08
 };
 
 template <class T>
@@ -12480,14 +12480,14 @@ public:
     ~SmartPointer()
     {
         T* object = pointer;
-        if (object && _InterlockedDecrement((long*)&object->refCount) == 0)
+        if (object && _InterlockedDecrement((long*)&object->uiRefCount) == 0)
             object->DeleteScalar(1);
     }
 
     T* pointer;
 };
 
-typedef SmartPointer<RefCounted> Pointer;
+typedef SmartPointer<ActiveEffect> Pointer;
 
 class PointerArray : public BSTArrayHeapAllocator
 {
@@ -12732,21 +12732,21 @@ void BSTSmartPointerActiveEffectBSTSmartPointerIntrusiveRefCountArray::MoveItems
 
 // @f4 0x140c73040
 namespace ns_BSTArray_Remove_ActiveEffect {
-struct RefCounted {
+struct ActiveEffect {
     virtual void* Destroy(uint32_t flags) = 0;
-    uint32_t refCount;
+    uint32_t uiRefCount;
 };
 
 struct RefArray {
-    RefCounted** data;
+    ActiveEffect** data;
     uint32_t capacity;
     uint32_t pad_0c;
     BSTArrayBase base;
 };
 
-static inline void Release(RefCounted* object)
+static inline void Release(ActiveEffect* object)
 {
-    if (object && _InterlockedDecrement(reinterpret_cast<long*>(&object->refCount)) == 0)
+    if (object && _InterlockedDecrement(reinterpret_cast<long*>(&object->uiRefCount)) == 0)
         object->Destroy(1);
 }
 
@@ -12754,7 +12754,7 @@ static inline void Release(RefCounted* object)
 void BSTArray_Remove_ActiveEffect(RefArray* array, uint32_t aiIndex, uint32_t aiHowMany)
 {
     if (aiHowMany == array->base.size) {
-        RefCounted** item = array->data;
+        ActiveEffect** item = array->data;
         if (item) {
             if (array->base.size != 0) {
                 for (uint64_t remaining = array->base.size; remaining != 0; ++item, --remaining)
@@ -12763,7 +12763,7 @@ void BSTArray_Remove_ActiveEffect(RefArray* array, uint32_t aiIndex, uint32_t ai
             array->base.size = 0;
         }
     } else {
-        RefCounted** item = array->data + aiIndex;
+        ActiveEffect** item = array->data + aiIndex;
         if (aiHowMany != 0) {
             for (uint64_t remaining = aiHowMany; remaining != 0; ++item, --remaining)
                 Release(*item);

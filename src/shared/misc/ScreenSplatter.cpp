@@ -711,17 +711,17 @@ void atexit_ScreenSplatter_spCamera()
 
 // @f4 0x142b5b2d0
 namespace ns_atexit_ScreenSplatter_spRoot {
-struct RefObject
+struct NiRefObject
 {
-    virtual ~RefObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
     volatile long refs;
 };
-extern RefObject* ScreenSplatter_spRoot;
+extern NiRefObject* ScreenSplatter_spRoot;
 
 void atexit_ScreenSplatter_spRoot()
 {
-    RefObject* object = ScreenSplatter_spRoot;
+    NiRefObject* object = ScreenSplatter_spRoot;
     if (object && _InterlockedDecrement(&object->refs) == 0)
         object->DeleteThis();
 }

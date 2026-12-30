@@ -25,14 +25,14 @@ void finishLoadedObjecthkbStateListener(void* p)
 namespace ns_cleanupLoadedObjecthkbStateListener {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkbStateListener;
 
-struct Object
+struct hkbStateListener
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbStateListener(Object* p)
+void cleanupLoadedObjecthkbStateListener(hkbStateListener* p)
 {
     p->vf0(0);
 }

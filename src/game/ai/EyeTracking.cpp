@@ -359,11 +359,11 @@ void LocalFn() {
 
 // @f4 0x1409bfa90
 namespace ns_EyeTrackingService_KillSDM {
-struct RefObject
+struct NiRefObject
 {
     virtual void unk00() = 0;
-    virtual void unk08() = 0;
-    uint32_t refCount;
+    virtual void DeleteThis() = 0;
+    uint32_t m_uiRefCount;
 };
 
 struct GlobalData
@@ -372,9 +372,9 @@ struct GlobalData
     uint32_t state[0x20];
     uint32_t unk430[0x30];
     uint32_t unk4f0[0x20];
-    RefObject* unk570[0x1e];
-    RefObject* unk660[0x1e];
-    RefObject* unk750[0x3c];
+    NiRefObject* unk570[0x1e];
+    NiRefObject* unk660[0x1e];
+    NiRefObject* unk750[0x3c];
     struct Point3 {
         float x, y, z;
         Point3() {}
@@ -382,8 +382,8 @@ struct GlobalData
         Point3& operator=(const Point3& o) { x = o.x; y = o.y; z = o.z; return *this; }
     } unk930[0x1e];
     uint8_t unk968[8];
-    RefObject* unkaa0[0x1e];
-    RefObject* unkb90[0x1e];
+    NiRefObject* unkaa0[0x1e];
+    NiRefObject* unkb90[0x1e];
 };
 
 extern GlobalData lambda_1472f570_operator_call_helper;
@@ -391,11 +391,11 @@ extern uint32_t uiCurrentNumberTracking;
 extern uint32_t uiNumNonNullTargets;
 extern GlobalData::Point3 NiPoint3_ZERO;
 
-static inline void ReleaseRef(RefObject* object)
+static inline void ReleaseRef(NiRefObject* object)
 {
-    uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&object->refCount));
+    uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&object->m_uiRefCount));
     if (newRefCount == 0)
-        object->unk08();
+        object->DeleteThis();
 }
 
 // src: PC_PDB_2019 0x1409bfa90
@@ -412,25 +412,25 @@ void EyeTrackingService::KillSDM()
         {
             uint32_t index = i;
 
-            RefObject* old = (&lambda_1472f570_operator_call_helper)->unk660[index];
+            NiRefObject* old = (&lambda_1472f570_operator_call_helper)->unk660[index];
             (&lambda_1472f570_operator_call_helper)->state[index] = 0xffffffff;
             if (old)
             {
-                (&lambda_1472f570_operator_call_helper)->unk660[index] = reinterpret_cast<RefObject*>(zero);
+                (&lambda_1472f570_operator_call_helper)->unk660[index] = reinterpret_cast<NiRefObject*>(zero);
                 ReleaseRef(old);
             }
 
             old = (&lambda_1472f570_operator_call_helper)->unk750[index];
             if (old)
             {
-                (&lambda_1472f570_operator_call_helper)->unk750[index] = reinterpret_cast<RefObject*>(zero);
+                (&lambda_1472f570_operator_call_helper)->unk750[index] = reinterpret_cast<NiRefObject*>(zero);
                 ReleaseRef(old);
             }
 
             old = (&lambda_1472f570_operator_call_helper)->unk570[index];
             if (old)
             {
-                (&lambda_1472f570_operator_call_helper)->unk570[index] = reinterpret_cast<RefObject*>(zero);
+                (&lambda_1472f570_operator_call_helper)->unk570[index] = reinterpret_cast<NiRefObject*>(zero);
                 ReleaseRef(old);
             }
 
@@ -439,14 +439,14 @@ void EyeTrackingService::KillSDM()
             (&lambda_1472f570_operator_call_helper)->unk4f0[index] = static_cast<uint32_t>(zero);
             if (old)
             {
-                (&lambda_1472f570_operator_call_helper)->unkaa0[index] = reinterpret_cast<RefObject*>(zero);
+                (&lambda_1472f570_operator_call_helper)->unkaa0[index] = reinterpret_cast<NiRefObject*>(zero);
                 ReleaseRef(old);
             }
 
             old = (&lambda_1472f570_operator_call_helper)->unkb90[index];
             if (old)
             {
-                (&lambda_1472f570_operator_call_helper)->unkb90[index] = reinterpret_cast<RefObject*>(zero);
+                (&lambda_1472f570_operator_call_helper)->unkb90[index] = reinterpret_cast<NiRefObject*>(zero);
                 ReleaseRef(old);
             }
 
@@ -558,25 +558,25 @@ extern "C" void EyeTrackingService_SetNewEyeGeometry(uint32_t auiHandle, void** 
 
 // @f4 0x1409bfdb0
 namespace ns_EyeTrackingService_AddEyeTarget {
-struct EyeNode {
-  virtual ~EyeNode();
+struct NiRefObject {
+  virtual ~NiRefObject();
   virtual void DeleteThis();
-  long references;
+  long m_uiRefCount;
   long release() {
-    long left = _InterlockedDecrement(&references);
+    long left = _InterlockedDecrement(&m_uiRefCount);
     if (!left)
       DeleteThis();
     return left;
   }
 };
 struct EyeNodePtr {
-  EyeNode *node;
+  NiRefObject *node;
   EyeNodePtr &operator=(const EyeNodePtr &source) {
-    EyeNode *incoming = source.node;
-    EyeNode *previous = node;
+    NiRefObject *incoming = source.node;
+    NiRefObject *previous = node;
     if (previous != incoming) {
       if (incoming)
-        _InterlockedIncrement(&incoming->references);
+        _InterlockedIncrement(&incoming->m_uiRefCount);
       node = incoming;
       if (previous)
         previous->release();

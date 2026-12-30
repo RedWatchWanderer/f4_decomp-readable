@@ -26,7 +26,7 @@ struct Appearance { Color color; float alpha;
  void CopyFrom(const Appearance& other) { float opacity=other.alpha; color=other.color; alpha=opacity; } };
 struct Child { ChildVtable* methods; void* properties[35]; Appearance tint; };
 struct Instance { void* data; void* channel; void* settings[4]; Appearance tint; };
-struct Pending { virtual ~Pending(); void Release() { if(!_InterlockedDecrement(&references)) delete this; } void* header[3]; Instance sequence; void* state[11]; unsigned kind; volatile long references; bool ready; };
+struct BSProceduralLightningTasklet { virtual ~BSProceduralLightningTasklet(); void Release() { if(!_InterlockedDecrement(&references)) delete this; } void* header[3]; Instance sequence; void* state[11]; unsigned kind; volatile long references; bool ready; };
 struct Template { void* properties[38]; void* property; void* material; };
 struct Flags { unsigned short bits; bool active() const { return (bits >> 3) & 1; } bool reset() const { return (bits >> 5) & 1; } bool scaled() const { return (bits >> 6) & 1; } bool dirty() const { return (bits >> 7) & 1; } };
 struct BSProceduralLightningController {
@@ -34,14 +34,14 @@ struct BSProceduralLightningController {
     NiObjectNET* m_pkTarget; void* next; void* children[11]; Child* child; void* parent;
     Instance sequence; void* tracks[7]; Track* visibleTrack; Track* alternateTrack;
     void* animation[8]; void* state[2]; float weight,ratio; unsigned short mode;
-    bool animated,changed; Pending* pending; bool visible,alternate;
+    bool animated,changed; BSProceduralLightningTasklet* pending; bool visible,alternate;
 };
 extern const float NiInterpController_INVALID_TIME;
 extern __declspec(thread) int etMemContextS;
 extern void BSProceduralLightningController_UpdateGenerationParams(BSProceduralLightningController*,float);
 extern void BSProceduralLightningController_UpdateProcessParams(BSProceduralLightningController*,float);
 extern void BSProceduralLightningController_AddTasklet(BSProceduralLightningController*);
-extern void BSProceduralLightningTasklet_GetShape(Pending*,Child**);
+extern void BSProceduralLightningTasklet_GetShape(BSProceduralLightningTasklet*,Child**);
 extern void BSProceduralGeometry_Lightning_Instance_operator_assign(Instance*,Instance*);
 extern Template* BSProceduralLightningController_GetPropertyHolder(BSProceduralLightningController*);
 extern void BSShaderProperty_ClearRenderPasses(void*);

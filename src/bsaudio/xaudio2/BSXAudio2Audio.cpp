@@ -531,7 +531,7 @@ public:
 };
 
 // src: PC_PDB_2019 (the monitor's effect object: its destructor is slot 14)
-class XAudio2MonitorEffect
+class MonitorAPO
 {
 public:
     virtual void unresolved_vfunc_0();
@@ -548,7 +548,7 @@ public:
     virtual void unresolved_vfunc_11();
     virtual void unresolved_vfunc_12();
     virtual void unresolved_vfunc_13();
-    virtual ~XAudio2MonitorEffect();
+    virtual ~MonitorAPO();
 };
 
 namespace
@@ -556,7 +556,7 @@ namespace
     // src: PC_PDB_2019 (anonymous XAudio2Monitor: an effect and the voice it watches)
     struct XAudio2Monitor
     {
-        XAudio2MonitorEffect* pEffect;   // 0x00
+        MonitorAPO* pEffect;   // 0x00
         IXAudio2Voice* pVoice;           // 0x08
     };
 

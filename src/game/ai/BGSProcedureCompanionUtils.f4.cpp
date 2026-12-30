@@ -103,17 +103,17 @@ public:
     unsigned int uiNumPoints;          // a0
 };
 
-class IMovementPathDistanceInterface {
+class IMovementQueryPathFollowing {
 public:
-    virtual ~IMovementPathDistanceInterface();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
+    virtual ~IMovementQueryPathFollowing();
+    virtual void QLastGoalReached();
+    virtual void QLastPathInterrupted();
+    virtual void QCurrentPathParameter();
+    virtual void IsPathing();
+    virtual void IsMoving();
+    virtual void GetCurrentRequest();
+    virtual void GetCurrentPath();
+    virtual void GetCurrentGoalAndRadius();
     virtual void GetPathDistance(float& arDistance) const;   // 09
 };
 
@@ -209,7 +209,7 @@ bool CompanionWarpUtil::CheckDistancesWarpRequest(const Actor& aWarpSubject, con
         {
             float pathDistance = 0.0f;
             if (aWarpSubject.QMovementControllerNPC()) {
-                IMovementPathDistanceInterface* pInterface = static_cast<IMovementPathDistanceInterface*>(
+                IMovementQueryPathFollowing* pInterface = static_cast<IMovementQueryPathFollowing*>(
                     aWarpSubject.QMovementControllerNPC()->QueryInterface(&IMovementQueryPathFollowing_TypeString));
                 if (pInterface)
                     pInterface->GetPathDistance(pathDistance);

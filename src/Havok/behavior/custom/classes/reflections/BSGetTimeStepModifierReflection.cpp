@@ -17,14 +17,14 @@ void finishLoadedObjectBSGetTimeStepModifier(void* apThis)
 namespace ns_cleanupLoadedObjectBSGetTimeStepModifier {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct BSGetTimeStepModifier;
 
-struct Object
+struct BSGetTimeStepModifier
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjectBSGetTimeStepModifier(Object* p)
+void cleanupLoadedObjectBSGetTimeStepModifier(BSGetTimeStepModifier* p)
 {
     p->vf0(0);
 }

@@ -781,11 +781,11 @@ void* BSUtilities_lambda_0df06984_ctor(void** self, void* value) { *self = value
 
 // @f4 0x141c95340
 namespace ns_BSUtilities_lambda_0df06984_operator_call {
-class DispatchInterface_24 {
+class NiObject {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t GetRTTI() = 0;
 };
 
 extern unsigned char BSFlattenedBoneTree_ms_RTTI[];
@@ -800,7 +800,7 @@ uint32_t BSUtilities_lambda_0df06984_operator_call(uint64_t self, uint64_t apObj
     if (apObj == 0) {
         return BSVisit::Continue;
     }
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_24*>(apObj)->Invoke();
+    const uint64_t callResult1 = reinterpret_cast<NiObject*>(apObj)->GetRTTI();
     if (callResult1 != reinterpret_cast<uintptr_t>(BSFlattenedBoneTree_ms_RTTI)) {
         return BSVisit::Continue;
     }

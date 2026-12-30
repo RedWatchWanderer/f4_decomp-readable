@@ -745,35 +745,35 @@ public:
     virtual void GetFilledSlots();
     virtual void GetFilledSlotsImpl();
     virtual void GetDesirability();
-    virtual void v074();
-    virtual void v075();
-    virtual void v076();
-    virtual void v077();
+    virtual void IsBoundAnimObject();
+    virtual void GetWaterType();
+    virtual void IsAutoCalc();
+    virtual void SetAutoCalc();
     virtual void v078();
-    virtual void v079();
-    virtual void v080();
-    virtual void v081();
+    virtual void UnClone3D();
+    virtual void IsMarker();
+    virtual void IsOcclusionMarker();
     virtual void v082();
-    virtual void v083();
-    virtual void v084();
-    virtual void v085();
-    virtual void v086();
-    virtual void v087();
-    virtual void v088();
-    virtual void v089();
-    virtual void v090();
-    virtual void v091();
-    virtual void v092();
-    virtual void v093();
+    virtual void IncRef();
+    virtual void DecRef();
+    virtual void LoadGraphics();
+    virtual void CreateInstanceData();
+    virtual void GetBaseInstanceData();
+    virtual void GetAttachedMarkersVisible();
+    virtual void SetAttachedMarkersVisible();
+    virtual void QSupportsCountPerInstance();
+    virtual void SetObjectVoiceType();
+    virtual void GetObjectVoiceType();
+    virtual void GetSoundForTag();
     virtual void v094();
     virtual void v095();
-    virtual void v096();
-    virtual void v097();
-    virtual void v098();
-    virtual void v099();
-    virtual void v100();
-    virtual void v101();
-    virtual void v102();
+    virtual void GetActivateText();
+    virtual void CalculateDoFavor();
+    virtual void HandleRemoveItemFromContainer();
+    virtual void OnRemove3D();
+    virtual void OnCheckModels();
+    virtual void OnCopyReference();
+    virtual void OnFinishScale();
     virtual int32_t GetMagicType() const;
     uint8_t unk08[0x1a - 0x08];
     uint8_t formType;
@@ -2203,7 +2203,7 @@ struct Entry {
 };
 
 struct Sink {
-    uint32_t unk00;
+    uint32_t Type;
 };
 
 struct Manager {
@@ -3770,25 +3770,25 @@ namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEnt
 // Exit-time teardown of the global handle table: walks the 0x200000 entries from the last to the first and drops
 // each entry's reference on its object; the last reference deletes the object.
 
-class HandleRefObject
+class NiRefObject
 {
 public:
 	virtual void Unk00();
 	virtual void DeleteThis();
 
-	long refCountAndHandle;  // 08
+	long m_uiRefCount;  // 08
 };
 
 struct HandleRefPtr
 {
 	~HandleRefPtr()
 	{
-		HandleRefObject* released = object;
-		if (released && (_InterlockedDecrement(&released->refCountAndHandle) & 0x3FF) == 0)
+		NiRefObject* released = object;
+		if (released && (_InterlockedDecrement(&released->m_uiRefCount) & 0x3FF) == 0)
 			released->DeleteThis();
 	}
 
-	HandleRefObject* object;  // 00
+	NiRefObject* object;  // 00
 };
 
 struct HandleEntry
@@ -3846,7 +3846,7 @@ extern "C" char SettingT_INIPrefSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_INIPrefSettingCollection_pCollection;

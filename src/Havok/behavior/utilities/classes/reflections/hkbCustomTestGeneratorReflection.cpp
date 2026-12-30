@@ -25,14 +25,14 @@ void finishLoadedObjecthkbCustomTestGenerator(void* p)
 namespace ns_cleanupLoadedObjecthkbCustomTestGenerator {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkbCustomTestGenerator;
 
-struct Object
+struct hkbCustomTestGenerator
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbCustomTestGenerator(Object* p)
+void cleanupLoadedObjecthkbCustomTestGenerator(hkbCustomTestGenerator* p)
 {
     p->vf0(0);
 }
@@ -67,14 +67,14 @@ void finishLoadedObjecthkbCustomTestGeneratorAnnotatedTypes(void* p)
 namespace ns_cleanupLoadedObjecthkbCustomTestGeneratorAnnotatedTypes {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkbCustomTestGeneratorAnnotatedTypes;
 
-struct Object
+struct hkbCustomTestGeneratorAnnotatedTypes
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbCustomTestGeneratorAnnotatedTypes(Object* p)
+void cleanupLoadedObjecthkbCustomTestGeneratorAnnotatedTypes(hkbCustomTestGeneratorAnnotatedTypes* p)
 {
     p->vf0(0);
 }
@@ -336,14 +336,14 @@ void finishLoadedObjecthkbCustomTestGeneratorBoneTypes(void* apThis)
 namespace ns_cleanupLoadedObjecthkbCustomTestGeneratorBoneTypes {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkbCustomTestGeneratorBoneTypes;
 
-struct Object
+struct hkbCustomTestGeneratorBoneTypes
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbCustomTestGeneratorBoneTypes(Object* p)
+void cleanupLoadedObjecthkbCustomTestGeneratorBoneTypes(hkbCustomTestGeneratorBoneTypes* p)
 {
     p->vf0(0);
 }
@@ -378,14 +378,14 @@ void finishLoadedObjecthkbCustomTestGeneratorComplexTypes(void* p)
 namespace ns_cleanupLoadedObjecthkbCustomTestGeneratorComplexTypes {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkbCustomTestGeneratorComplexTypes;
 
-struct Object
+struct hkbCustomTestGeneratorComplexTypes
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbCustomTestGeneratorComplexTypes(Object* p)
+void cleanupLoadedObjecthkbCustomTestGeneratorComplexTypes(hkbCustomTestGeneratorComplexTypes* p)
 {
     p->vf0(0);
 }
@@ -418,14 +418,14 @@ void finishLoadedObjecthkbCustomTestGeneratorHiddenTypes(void* apThis)
 namespace ns_cleanupLoadedObjecthkbCustomTestGeneratorHiddenTypes {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkbCustomTestGeneratorHiddenTypes;
 
-struct Object
+struct hkbCustomTestGeneratorHiddenTypes
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbCustomTestGeneratorHiddenTypes(Object* p)
+void cleanupLoadedObjecthkbCustomTestGeneratorHiddenTypes(hkbCustomTestGeneratorHiddenTypes* p)
 {
     p->vf0(0);
 }
@@ -477,14 +477,14 @@ void finishLoadedObjecthkbCustomTestGeneratorNestedTypes(void* p)
 namespace ns_cleanupLoadedObjecthkbCustomTestGeneratorNestedTypes {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkbCustomTestGeneratorNestedTypes;
 
-struct Object
+struct hkbCustomTestGeneratorNestedTypes
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbCustomTestGeneratorNestedTypes(Object* p)
+void cleanupLoadedObjecthkbCustomTestGeneratorNestedTypes(hkbCustomTestGeneratorNestedTypes* p)
 {
     p->vf0(0);
 }
@@ -519,14 +519,14 @@ void finishLoadedObjecthkbCustomTestGeneratorNestedTypesBase(void* p)
 namespace ns_cleanupLoadedObjecthkbCustomTestGeneratorNestedTypesBase {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkbCustomTestGeneratorNestedTypesBase;
 
-struct Object
+struct hkbCustomTestGeneratorNestedTypesBase
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbCustomTestGeneratorNestedTypesBase(Object* p)
+void cleanupLoadedObjecthkbCustomTestGeneratorNestedTypesBase(hkbCustomTestGeneratorNestedTypesBase* p)
 {
     p->vf0(0);
 }
@@ -559,14 +559,14 @@ void finishLoadedObjecthkbCustomTestGeneratorSimpleTypes(void* p)
 namespace ns_cleanupLoadedObjecthkbCustomTestGeneratorSimpleTypes {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkbCustomTestGeneratorSimpleTypes;
 
-struct Object
+struct hkbCustomTestGeneratorSimpleTypes
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbCustomTestGeneratorSimpleTypes(Object* p)
+void cleanupLoadedObjecthkbCustomTestGeneratorSimpleTypes(hkbCustomTestGeneratorSimpleTypes* p)
 {
     p->vf0(0);
 }

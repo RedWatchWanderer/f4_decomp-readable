@@ -1755,7 +1755,7 @@ struct Value {
 };
 
 struct Frame {
-    uint64_t unk00;
+    uint64_t pTagPtrList;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
@@ -3352,9 +3352,9 @@ struct Value { uint32_t flags; uint32_t pad04; void* bonus; uint64_t val0; uint6
 struct VM { uint8_t pad00[0xa8]; bool exception; };
 struct BaseA { void* a; };
 struct BaseB { void* b; };
-struct Obj : BaseA, BaseB {};
+struct DisplayObjectContainer : BaseA, BaseB {};
 
-typedef void (Obj::*Method)(const Value&, int32_t, int32_t);
+typedef void (DisplayObjectContainer::*Method)(const Value&, int32_t, int32_t);
 extern "C" Method Scaleform_GFx_AS3_ThunkFunc2_Method_DisplayObjectContainer_16;
 extern "C" CheckResult* Scaleform_GFx_AS3_Value_Convert2Int32(const Value* self, CheckResult* outRet, int32_t* outVal);
 
@@ -3378,7 +3378,7 @@ void Func(
     const Value* argv)
 {
     (void)ti;
-    Obj* obj = reinterpret_cast<Obj*>(selfVal.val0);
+    DisplayObjectContainer* obj = reinterpret_cast<DisplayObjectContainer*>(selfVal.val0);
     CallState args(vm, result);
     if (argc > 0) {
         CheckResult cr;
@@ -5237,7 +5237,7 @@ extern CheckResult* Scaleform_GFx_AS3_Value_Convert2Int32(const Value* val, Chec
 extern CheckResult* Scaleform_GFx_AS3_Value_Convert2UInt32(const Value* val, CheckResult* cr, uint32_t& out);
 extern bool Scaleform_GFx_AS3_Value_Convert2Boolean(const Value* val);
 
-struct LocalVU {
+struct VU {
     union {
         bool vbool;
         int32_t vint;
@@ -5255,7 +5255,7 @@ struct Value {
     uint32_t flags;
     uint32_t unk04;
     void* bonus;
-    LocalVU value;
+    VU value;
 
 };
 
@@ -5266,9 +5266,9 @@ struct LocalVM {
 
 struct BaseA { uint64_t a; };
 struct BaseB { uint64_t b; };
-struct Target : BaseA, BaseB {};
+struct BitmapData : BaseA, BaseB {};
 
-typedef void (Target::*MethodPtr)(Value&, int32_t, uint32_t, uint32_t, uint32_t, bool);
+typedef void (BitmapData::*MethodPtr)(Value&, int32_t, uint32_t, uint32_t, uint32_t, bool);
 extern MethodPtr Scaleform_GFx_AS3_ThunkFunc5_Method_BitmapData_24;
 
 struct UnboxBase {
@@ -5336,7 +5336,7 @@ struct ThunkInfo {
 
 // src: PC_PDB_2019 0x142238e70
 void ThunkInfo::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
-    Target* obj = (Target*)_this.value.vptr.p1;
+    BitmapData* obj = (BitmapData*)_this.value.vptr.p1;
     UnboxArgV5 args(vm, result, argc, argv, 0, 0u, 0xFFu, 7u, false);
     if (!vm.handleException) {
         (obj->*Scaleform_GFx_AS3_ThunkFunc5_Method_BitmapData_24)(*args.result, args.a1, args.a2, args.a3, args.a4, args.a5);
@@ -8572,10 +8572,10 @@ void* Scaleform_GFx_AS3_Value_ctor_FrameLabel(Value* apArg1, Object2* v)
 
 // @f4 0x14223cb00
 namespace ns_Scaleform_GFx_AS3_Value_ctor_Scene {
-struct Object;
+struct Value;
 struct Object2;
 
-struct Object
+struct Value
 {
     int m0; // +0x0
     uint8_t pad4[0x4];
@@ -8587,9 +8587,9 @@ struct Object2
     void* m0; // +0x0
 };
 
-void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(Object*, void*);
+void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(Value*, void*);
 
-void* Scaleform_GFx_AS3_Value_ctor_Scene(Object* apArg1, Object2* v)
+void* Scaleform_GFx_AS3_Value_ctor_Scene(Value* apArg1, Object2* v)
 {
     apArg1->m0 = 0;
     apArg1->m8 = 0;
@@ -12221,7 +12221,7 @@ struct LocalData
     void* result;
 };
 
-struct LookupObject
+struct Traits
 {
     virtual void unk00() = 0;
     virtual void unk08() = 0;
@@ -12298,7 +12298,7 @@ struct VM
     uint64_t unk1c0;
     uint64_t unk1c8;
     uint64_t unk1d0;
-    LookupObject* unk1d8;
+    Traits* unk1d8;
 };
 void Scaleform_GFx_AS3_Value_ReleaseWeakRef(LocalVariant*);
 void Scaleform_GFx_AS3_Value_ReleaseInternal(LocalVariant*);
@@ -12308,7 +12308,7 @@ void Scaleform_GFx_AS3_ReadArg_Scaleform_GFx_AS3_Instances_fl_Object(VM* vm, uin
     if (argc <= n)
         return;
 
-    LookupObject* lookup = vm->unk1d8;
+    Traits* lookup = vm->unk1d8;
 
     LocalData local;
     local.flags = 0;
@@ -12861,7 +12861,7 @@ struct ResultHolder {
     uint64_t unk10;
 };
 
-struct Provider {
+struct Traits {
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
@@ -12878,7 +12878,7 @@ struct Provider {
 
 struct Owner {
     uint8_t unk000[0x1d8];
-    Provider* provider;
+    Traits* provider;
 };
 void Scaleform_GFx_AS3_Value_ReleaseWeakRef(LocalVariant*);
 void Scaleform_GFx_AS3_Value_ReleaseInternal(LocalVariant*);
@@ -17627,7 +17627,7 @@ struct VM {
     uint64_t unk28;
     uint64_t MHeap;
     uint64_t XMLSupport_;
-    uint64_t unk40;
+    uint64_t OpStack_pCurrent;
     uint64_t OpStack_pStack;
     uint64_t OpStack_pCurrentPage;
     uint64_t OpStack_pReserved;
@@ -19385,7 +19385,7 @@ struct VM {
 };
 
 struct Frame {
-    uint64_t unk00;
+    uint64_t pTagPtrList;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
@@ -19956,7 +19956,7 @@ struct Source {
 };
 
 struct Frame {
-    uint64_t unk00;
+    uint64_t pTagPtrList;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
@@ -20065,7 +20065,7 @@ struct Source {
 };
 
 struct Frame {
-    uint64_t unk00;
+    uint64_t pTagPtrList;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
@@ -20891,25 +20891,25 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_display_ActionScriptVersion_ctor(ActionSc
 
 // @f4 0x142246a10
 namespace ns_Scaleform_GFx_AS3_Classes_fl_display_ActionScriptVersion_ctor {
-struct Object;
+struct ActionScriptVersion;
 
-struct Object
+struct ActionScriptVersion
 {
     void* m0; // +0x0
     uint8_t pad8[0x48];
-    int m50; // +0x50
-    int m54; // +0x54
+    int ACTIONSCRIPT2; // +0x50
+    int ACTIONSCRIPT3; // +0x54
 };
 
 extern unsigned char Scaleform_GFx_AS3_Classes_fl_display_ActionScriptVersion_vftable[];
 void Scaleform_GFx_AS3_Class_ctor(void*);
 
-void* Scaleform_GFx_AS3_Classes_fl_display_ActionScriptVersion_ctor(Object* apArg1)
+void* Scaleform_GFx_AS3_Classes_fl_display_ActionScriptVersion_ctor(ActionScriptVersion* apArg1)
 {
     Scaleform_GFx_AS3_Class_ctor(apArg1);
     apArg1->m0 = Scaleform_GFx_AS3_Classes_fl_display_ActionScriptVersion_vftable;
-    apArg1->m50 = 2;
-    apArg1->m54 = 3;
+    apArg1->ACTIONSCRIPT2 = 2;
+    apArg1->ACTIONSCRIPT3 = 3;
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_display_ActionScriptVersion_ctor
@@ -21228,7 +21228,7 @@ struct Value {
 struct Descr {
     uint32_t flags;
     uint32_t unk04;
-    uint64_t unk08;
+    uint64_t Method_Bonus;
     uint64_t unk10;
     uint64_t unk18;
     uint32_t Frame;
@@ -21239,7 +21239,7 @@ void Scaleform_GFx_AS3_Value_AddRefInternal(Source*);
 Descr* Scaleform_GFx_AS3_Instances_fl_display_MovieClip_FrameScript_Descr_ctor_uint(Descr* result, uint32_t f, Value* frMethod)
 {
     result->flags = frMethod->flags;
-    result->unk08 = frMethod->unk08;
+    result->Method_Bonus = frMethod->unk08;
     result->unk10 = frMethod->unk10;
     result->unk18 = frMethod->unk18;
 

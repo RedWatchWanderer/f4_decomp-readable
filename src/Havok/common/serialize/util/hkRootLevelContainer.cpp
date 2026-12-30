@@ -327,7 +327,7 @@ void hkRefVariant::operator=(const hkRefVariant& other)
 namespace ns_hkRootLevelContainer_NamedVariant_scalar_deleting_dtor {
 struct NamedVariant;
 struct Object2;
-struct Object3;
+struct hkMemoryAllocator;
 
 struct NamedVariant
 {
@@ -340,14 +340,14 @@ struct NamedVariant
 struct Object2
 {
     uint8_t pad0[0x58];
-    Object3* m58; // +0x58
+    hkMemoryAllocator* m58; // +0x58
 };
 
-struct Object3
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2(NamedVariant*, int);
+    virtual void blockAlloc();
+    virtual void blockFree(NamedVariant*, int);
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
@@ -385,7 +385,7 @@ NamedVariant* hkRootLevelContainer_NamedVariant_scalar_deleting_dtor(NamedVarian
     if ((apArg2 & 1) != 0)
     {
         Object2* result3 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        result3->m58->vf2(apArg1, 0x18);
+        result3->m58->blockFree(apArg1, 0x18);
     }
     return apArg1;
 }

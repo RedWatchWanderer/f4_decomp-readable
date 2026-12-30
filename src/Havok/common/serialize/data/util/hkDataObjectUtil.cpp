@@ -22,20 +22,20 @@ extern void* hkSingleton_hkBuiltinTypeRegistry_s_instance;
 
 void hkDataObjectUtil_toResourceWithRegistry(void* self, void* value, uint32_t index);
 
-struct Provider
+struct hkBuiltinTypeRegistry
 {
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void* unk28();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void getTypeInfoRegistry();
+    virtual void* getClassNameRegistry();
 };
 
 void hkDataObjectUtil_toResource(void* src, uint32_t destroyOnCopy)
 {
-    Provider* provider = (Provider*)hkSingleton_hkBuiltinTypeRegistry_s_instance;
-    void* value = provider->unk28();
+    hkBuiltinTypeRegistry* provider = (hkBuiltinTypeRegistry*)hkSingleton_hkBuiltinTypeRegistry_s_instance;
+    void* value = provider->getClassNameRegistry();
     return hkDataObjectUtil_toResourceWithRegistry(src, value, destroyOnCopy);
 }
 }   // namespace ns_hkDataObjectUtil_toResource
@@ -688,13 +688,13 @@ void hkSerializeMultiMap_dtor_hkDataObject_Handle(Object* buffer)
 
 // @f4 0x1417dc9c0
 namespace ns_hkDataObjectToNative_CopyInfoOut_dtor {
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 extern "C" {
@@ -730,8 +730,8 @@ void hkDataObjectToNative_CopyInfoOut_dtor(CopyInfoOut* buffer)
     if (count2 >= 0)
     {
         uint32_t bytes2 = static_cast<uint32_t>(count2 & 0x3fffffff) * 16;
-        Allocator* allocator = reinterpret_cast<Allocator*>(&hkContainerTempAllocator_s_alloc);
-        allocator->unk20(tail->data, bytes2);
+        hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(&hkContainerTempAllocator_s_alloc);
+        allocator->bufFree(tail->data, bytes2);
     }
     tail->data = 0;
     tail->count = static_cast<int32_t>(0x80000000u);
@@ -742,8 +742,8 @@ void hkDataObjectToNative_CopyInfoOut_dtor(CopyInfoOut* buffer)
     if (count1 >= 0)
     {
         uint32_t bytes1 = static_cast<uint32_t>(count1 & 0x3fffffff) * 32;
-        Allocator* allocator = reinterpret_cast<Allocator*>(&hkContainerTempAllocator_s_alloc);
-        allocator->unk20(head->data, bytes1);
+        hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(&hkContainerTempAllocator_s_alloc);
+        allocator->bufFree(head->data, bytes1);
     }
     CountCell* countCell = reinterpret_cast<CountCell*>(&head->count);
     countCell->value = static_cast<int32_t>(0x80000000u);
@@ -809,7 +809,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -819,7 +819,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hkObjectResource_operator_new(unsigned long long nbytes)
@@ -839,7 +839,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -849,7 +849,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hkPackfileData_operator_new(unsigned long long nbytes)
@@ -947,25 +947,25 @@ void hkRefPtr<Obj>::operator=(Obj* e) {
 // @f4 0x1417dcce0
 namespace ns_hkDataObject_operator_index_hkDataObjectUtil {
 struct Object;
-struct Object2;
+struct hkDataObjectImpl;
 
 struct Object
 {
-    Object2* m0; // +0x0
+    hkDataObjectImpl* m0; // +0x0
 };
 
-struct Object2
+struct hkDataObjectImpl
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3(void*);
+    virtual void getHandle();
+    virtual void getClass();
+    virtual void accessByName(void*);
 };
 
 
 void* hkDataObject_operator_index_hkDataObjectUtil(Object* apArg1, void* apArg2)
 {
-    apArg1->m0->vf3(apArg2);
+    apArg1->m0->accessByName(apArg2);
     return apArg2;
 }
 }   // namespace ns_hkDataObject_operator_index_hkDataObjectUtil
@@ -4436,14 +4436,14 @@ class hkTypeInfoRegistry;
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void* (*imp_TlsGetValue)(uint32_t index);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void* LocalUnk00();
     virtual void* allocate(uint32_t size);
 };
 
 struct ThreadData {
     uint8_t unk00[0x58];
-    Allocator* allocator;
+    hkMemoryAllocator* allocator;
 };
 
 struct hkPackfileData {

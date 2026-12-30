@@ -23,14 +23,14 @@ void finishLoadedObjecthkbExpressionCondition(uint64_t p)
 namespace ns_cleanupLoadedObjecthkbExpressionCondition {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkbExpressionCondition;
 
-struct Object
+struct hkbExpressionCondition
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbExpressionCondition(Object* p)
+void cleanupLoadedObjecthkbExpressionCondition(hkbExpressionCondition* p)
 {
     p->vf0(0);
 }

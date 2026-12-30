@@ -132,7 +132,7 @@ public:
     virtual void setInternalStateUser() {}
     virtual void getActiveEvents() {}
     virtual void getActiveVariablesSpecial() {}
-    virtual void vfunc_17() {}
+    virtual void generate() {}
     virtual bool canRecycleOutput() { return false; }
 
     unsigned __int64 m_userData;

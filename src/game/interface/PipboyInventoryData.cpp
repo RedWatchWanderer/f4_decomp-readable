@@ -140,9 +140,9 @@ struct Unused;
 // Tests items.  src: reasoned name
 struct Checker {
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
+    virtual void Add();
+    virtual void Remove();
+    virtual void WriteSetting();
     virtual bool Check(Item* item) = 0;  // vtable +0x20
 };
 
@@ -166,7 +166,7 @@ namespace ns_PipboyInventoryUtils_MatchesSlot {
 class BGSKeyword;   // src: PDB 1.10.155
 
 // src: reasoned - the keyword interface subobject the armor carries at 0x210.
-class KeywordFormInterface
+class BGSKeywordForm
 {
 public:
     virtual void Destroy();                                                     // slot 0 (+0x0)
@@ -180,7 +180,7 @@ class TESObjectARMO : public TESForm
 public:
     char pad_0020[0x1E8];              // the base classes between TESForm and BGSKeywordForm
     void* keywordFormVtbl;             // 0x208, BGSKeywordForm's own vtable pointer
-    KeywordFormInterface keywordForm;  // 0x210
+    BGSKeywordForm keywordForm;  // 0x210
 };
 
 BGSKeyword* PowerArmor_GetFrameKeyword();   // PowerArmor::GetFrameKeyword
@@ -4039,7 +4039,7 @@ int PipboyInventoryData_lambda_e2ac6d63_operator_call(Context* context, SecondAr
 
 // @f4 0x140c12330
 namespace ns_PipboyInventoryData_lambda_c82a2352_operator_call {
-struct RefObject
+struct TBO_InstanceData
 {
     virtual void Destroy(uint32_t flags) throw();
     volatile long refCount;
@@ -4049,12 +4049,12 @@ struct Handle
 {
     ~Handle() throw()
     {
-        RefObject* p = object;
+        TBO_InstanceData* p = object;
         if (p && _InterlockedDecrement(&p->refCount) == 0)
             p->Destroy(1);
     }
     void* pad00;
-    RefObject* object;
+    TBO_InstanceData* object;
 };
 
 struct Globals
@@ -8323,8 +8323,8 @@ struct EntryTable {
     uint32_t count;
     uint32_t field_08;
     uint32_t field_0c;
-    uint64_t field_10;
-    uint64_t field_18;
+    uint64_t EntryPages_Root_pVoidPrev;
+    uint64_t EntryPages_Root_pVoidNext;
     Entry* entries;
 };
 
@@ -10163,7 +10163,7 @@ namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSComponent_Pipb
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSComponent_PipboyObject_PipboyInventoryData_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)

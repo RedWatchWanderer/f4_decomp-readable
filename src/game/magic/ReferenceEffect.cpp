@@ -111,7 +111,7 @@ void* ReferenceEffect_ctor(ReferenceEffect* apArg1)
 // @f4 0x140c7bb40
 namespace ns_ReferenceEffect_dtor {
 uint64_t BSTempEffect_dtor(uint64_t);
-class DispatchInterface_34 {
+class ReferenceEffectController {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -123,7 +123,7 @@ public:
     virtual void ReservedSlot7() = 0;
     virtual void ReservedSlot8() = 0;
     virtual void ReservedSlot9() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t RemoveHitEffect(uint64_t) = 0;
 };
 class DispatchInterface_4e {
 public:
@@ -146,7 +146,7 @@ uint64_t ReferenceEffect_dtor(uint64_t self)
         *reinterpret_cast<uint64_t*>(self + 0x30) = 0;
         return BSTempEffect_dtor(self);
     }
-    reinterpret_cast<DispatchInterface_34*>(value6)->Invoke(self);
+    reinterpret_cast<ReferenceEffectController*>(value6)->RemoveHitEffect(self);
     const uint8_t value9 = *reinterpret_cast<const uint8_t*>(self + 0x41);
     if (value9 == 0) {
         *reinterpret_cast<uint64_t*>(self + 0x30) = 0;

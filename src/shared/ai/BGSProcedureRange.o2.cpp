@@ -181,8 +181,8 @@ class hkBaseObject
 public:
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
 };
 
 class hkReferencedObject : public hkBaseObject
@@ -207,7 +207,7 @@ void hkReferencedObject::removeReference() const
         } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
         if ((newVal & 0xffff) == 0)
         {
-            o->vf3();
+            o->deleteThisReferencedObject();
         }
     }
 }
@@ -1510,15 +1510,15 @@ void init_bhkConvert_vHk2BSScaleSC_BGSProcedureRange()
 // @f4 0x142b51bc0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureRange {
 // Reference-counted object: virtual slots, then a 32-bit count.
-struct CountedObject {
+struct NiRefObject {
     virtual void VirtualSlot0();
     virtual void VirtualSlot1();
-    long refCount;
+    long m_uiRefCount;
 };
 
 // One table entry: an object pointer and an unused 64-bit field.
 struct CountedEntry {
-    CountedObject* object;
+    NiRefObject* object;
     uint64_t field_8;
 };
 
@@ -1530,9 +1530,9 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
     CountedEntry* cursor = &BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; index >= 0; --index) {
         --cursor;
-        CountedObject* object = cursor->object;
+        NiRefObject* object = cursor->object;
         if (object != 0) {
-            if ((_InterlockedDecrement(&object->refCount) & 0x3ff) == 0) {
+            if ((_InterlockedDecrement(&object->m_uiRefCount) & 0x3ff) == 0) {
                 object->VirtualSlot1();
             }
         }

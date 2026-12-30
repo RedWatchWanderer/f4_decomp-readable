@@ -22,14 +22,14 @@ void finishLoadedObjecthkbGeneratorTransitionEffect(void* apThis)
 namespace ns_cleanupLoadedObjecthkbGeneratorTransitionEffect {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkbGeneratorTransitionEffect;
 
-struct Object
+struct hkbGeneratorTransitionEffect
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbGeneratorTransitionEffect(Object* p)
+void cleanupLoadedObjecthkbGeneratorTransitionEffect(hkbGeneratorTransitionEffect* p)
 {
     p->vf0(0);
 }

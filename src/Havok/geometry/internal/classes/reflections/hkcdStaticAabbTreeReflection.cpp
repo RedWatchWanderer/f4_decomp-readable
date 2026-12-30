@@ -20,14 +20,14 @@ void finishLoadedObjecthkcdStaticAabbTree(void* apThis)
 namespace ns_cleanupLoadedObjecthkcdStaticAabbTree {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkcdStaticAabbTree;
 
-struct Object
+struct hkcdStaticAabbTree
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkcdStaticAabbTree(Object* p)
+void cleanupLoadedObjecthkcdStaticAabbTree(hkcdStaticAabbTree* p)
 {
     p->vf0(0);
 }

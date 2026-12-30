@@ -192,9 +192,9 @@ void FlameProjectile_Handle3DLoaded_Object::FlameProjectile_Handle3DLoaded()
 // @f4 0x140fb80e0
 namespace ns_FlameProjectile_ShouldUseDesiredTarget {
 // src: modding community (BSHandleRefObject: reference count in the low 10 bits at +8, DeleteThis is vtable slot 1)
-class FlameHandleRefObject {
+class NiRefObject {
 public:
-    virtual ~FlameHandleRefObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
 
     volatile long handleRefCount;  // 08
@@ -203,7 +203,7 @@ public:
 // src: modding community (TESObjectREFR: its BSHandleRefObject base at +0x20)
 struct FlameShooterReference {
     uint8_t unk00[0x20];
-    FlameHandleRefObject handleRef;  // 20
+    NiRefObject handleRef;  // 20
 };
 
 // src: modding community (an NiPointer to a reference: releasing it drops the handle reference count)
@@ -214,7 +214,7 @@ struct FlameShooterPointer {
     ~FlameShooterPointer()
     {
         if (object) {
-            FlameHandleRefObject* ref = &object->handleRef;
+            NiRefObject* ref = &object->handleRef;
             if ((_InterlockedDecrement(&ref->handleRefCount) & 0x3FF) == 0) {
                 ref->DeleteThis();
             }

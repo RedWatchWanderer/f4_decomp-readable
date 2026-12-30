@@ -5665,8 +5665,8 @@ CombatAnimation::~CombatAnimation()
 
 // @f4 0x14086ac60
 namespace ns_CombatSharedPathT_CombatPath_BeginPath {
-struct HandleBase {
-  virtual ~HandleBase();
+struct NiRefObject {
+  virtual ~NiRefObject();
   virtual void destroy() throw();
   volatile long count;
   __forceinline void DestroyReference() throw() { destroy(); }
@@ -5686,7 +5686,7 @@ struct CombatController {
 };
 struct Actor {
   char objectData[0x20];
-  HandleBase handle;
+  NiRefObject handle;
   char referenceAndActorState[0x328 - 0x30];
   CombatController *pCombatController;
 };
@@ -5954,19 +5954,19 @@ struct NodePtr {
     }
 };
 
-struct Ref {
+struct BSPathingRequest {
     virtual void DeleteThis(uint32_t flags);
-    long refCount;
+    long uiRefCount;
 };
 
 struct RefPtr {
-    Ref* ptr;
-    RefPtr(Ref* p) : ptr(p) {
-        if (ptr) _InterlockedIncrement(&ptr->refCount);
+    BSPathingRequest* ptr;
+    RefPtr(BSPathingRequest* p) : ptr(p) {
+        if (ptr) _InterlockedIncrement(&ptr->uiRefCount);
     }
     ~RefPtr() {
-        Ref* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+        BSPathingRequest* p = ptr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             p->DeleteThis(1);
         }
     }
@@ -5979,7 +5979,7 @@ bool CombatPathManager_SetPath(void* map, void* k, const RefPtr& a, NodePtr* n);
 
 // Allocates a tracking node and registers it in both global tables.
 // src: reasoned name
-bool RegisterTrackingNode(Ref** self, void* apPath) {
+bool RegisterTrackingNode(BSPathingRequest** self, void* apPath) {
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }

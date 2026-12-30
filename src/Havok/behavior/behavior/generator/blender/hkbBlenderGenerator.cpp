@@ -489,13 +489,13 @@ class hkbGeneratorOutput;
 class hkQsTransformf;
 class hkaSkeleton;
 
-struct TrackHeader {
+struct Tracks {
     char pad00[0x14];
     int16_t dataOffset;
 };
 
 struct hkbGeneratorOutput {
-    TrackHeader* m_tracks;
+    Tracks* m_tracks;
 };
 
 struct hkaSkeleton {
@@ -1074,9 +1074,9 @@ class hkContainerHeapAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 
@@ -1171,7 +1171,7 @@ hkRefPtr::~hkRefPtr() {
 
 // @f4 0x1418ce130
 namespace ns_hkbBoneWeightArray_dtor {
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -1204,7 +1204,7 @@ void hkbBoneWeightArray_dtor(hkbBoneWeightArray* buffer)
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
-        Allocator* allocator = reinterpret_cast<Allocator*>(&hkContainerHeapAllocator_s_alloc);
+        hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc);
         allocator->Deallocate(buffer->m_boneWeights_m_data, bytes);
     }
     buffer->m_boneWeights_m_data = 0;
@@ -1223,7 +1223,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -1233,7 +1233,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hkbBlenderGenerator_operator_new(unsigned long long nbytes)
@@ -1253,7 +1253,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -1263,7 +1263,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hkbBlenderGeneratorChild_operator_new(unsigned long long nbytes)
@@ -1283,7 +1283,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -1293,7 +1293,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hkbBoneWeightArray_operator_new_hkbBlenderGenerator(unsigned long long nbytes)
@@ -1358,15 +1358,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkbBlenderGenerator_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -1387,15 +1387,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkbBlenderGeneratorChild_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -1413,7 +1413,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 // @f4 0x1418ce440
 namespace ns_hkbBoneWeightArray_scalar_deleting_dtor {
 struct hkbBoneWeightArray;
-struct Object2;
+struct hkMemoryAllocator;
 struct Object3;
 struct Object4;
 
@@ -1427,13 +1427,13 @@ struct hkbBoneWeightArray
     int m_boneWeights_m_capacityAndFlags; // +0x3c
 };
 
-struct Object2
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4(void*, int);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void*, int);
 };
 
 struct Object3
@@ -1445,8 +1445,8 @@ struct Object3
 struct Object4
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2(hkbBoneWeightArray*, int);
+    virtual void blockAlloc();
+    virtual void blockFree(hkbBoneWeightArray*, int);
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
@@ -1460,7 +1460,7 @@ hkbBoneWeightArray* hkbBoneWeightArray_scalar_deleting_dtor(hkbBoneWeightArray* 
     apArg1->m_boneWeights_m_size = 0;
     if (value >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_boneWeights_m_data, (value & 0x3fffffff) * 4);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_boneWeights_m_data, (value & 0x3fffffff) * 4);
     }
     apArg1->m_boneWeights_m_data = 0;
     apArg1->m_boneWeights_m_capacityAndFlags = 0x80000000;
@@ -1473,7 +1473,7 @@ hkbBoneWeightArray* hkbBoneWeightArray_scalar_deleting_dtor(hkbBoneWeightArray* 
             value4 = apArg1->ma;
         }
         Object3* result3 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        result3->m58->vf2(apArg1, value4);
+        result3->m58->blockFree(apArg1, value4);
     }
     return apArg1;
 }
@@ -2234,9 +2234,9 @@ class hkContainerHeapAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 

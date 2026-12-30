@@ -208,7 +208,7 @@ void hkThreadPool_operator_delete(void* p, hk_size_t nbytes)
 namespace ns_bhkThreadPool_scalar_deleting_dtor {
 struct bhkThreadPool;
 struct Result0;
-class Type2_58;
+class hkMemoryAllocator;
 
 struct bhkThreadPool
 {
@@ -220,16 +220,16 @@ struct bhkThreadPool
 struct Result0
 {
 	char pad00[0x58];
-	Type2_58* p58;
+	hkMemoryAllocator* p58;
 };
 
-class Type2_58
+class hkMemoryAllocator
 {
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2(bhkThreadPool*, unsigned int);
+	virtual void blockAlloc();
+	virtual void blockFree(bhkThreadPool*, unsigned int);
 };
 
 extern unsigned int hkMemoryRouter_s_memoryRouter;
@@ -249,7 +249,7 @@ bhkThreadPool* bhkThreadPool_scalar_deleting_dtor(bhkThreadPool* apThis, unsigne
 	v1 = (unsigned short)v0;
 	}
 	Result0* r0 = (Result0*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-	r0->p58->V2(apThis, v1);
+	r0->p58->blockFree(apThis, v1);
 	}
 	return apThis;
 }
@@ -258,21 +258,21 @@ bhkThreadPool* bhkThreadPool_scalar_deleting_dtor(bhkThreadPool* apThis, unsigne
 // @f4 0x141db9650
 namespace ns_hkJobQueue_scalar_deleting_dtor {
 struct Result1;
-class Type1_58;
+class hkMemoryAllocator;
 
 struct Result1
 {
 	char pad00[0x58];
-	Type1_58* p58;
+	hkMemoryAllocator* p58;
 };
 
-class Type1_58
+class hkMemoryAllocator
 {
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2(unsigned __int64, unsigned int);
+	virtual void blockAlloc();
+	virtual void blockFree(unsigned __int64, unsigned int);
 };
 
 extern unsigned int hkMemoryRouter_s_memoryRouter;
@@ -287,7 +287,7 @@ unsigned __int64 hkJobQueue_scalar_deleting_dtor(unsigned __int64 auiArg0, unsig
 	if (auiArg0)
 	{
 	Result1* r1 = (Result1*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-	r1->p58->V2(auiArg0, 0x350);
+	r1->p58->blockFree(auiArg0, 0x350);
 	}
 	}
 	return auiArg0;

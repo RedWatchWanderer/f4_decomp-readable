@@ -571,7 +571,7 @@ namespace hkcdSimdTreeUtils
 namespace ns_hkcdSimdTreeUtils_queryHasFlush_flushIfNeeded_1 {
 struct Object;
 struct BufferedQuery;
-struct Object3;
+struct PairCollector;
 
 struct Object
 {
@@ -584,14 +584,14 @@ struct BufferedQuery
     uint8_t pad0[0x400];
     unsigned char m400; // +0x400
     uint8_t pad401[0x3ff];
-    Object3* m800; // +0x800
+    PairCollector* m800; // +0x800
     int m808; // +0x808
 };
 
-struct Object3
+struct PairCollector
 {
     virtual void vf0();
-    virtual void vf1(void*, void*, int);
+    virtual void addPairs(void*, void*, int);
 };
 
 
@@ -601,7 +601,7 @@ void hkcdSimdTreeUtils_queryHasFlush_flushIfNeeded_1(Object* query)
     if (query->m10->m808 >= 0xc0)
     {
         BufferedQuery* value = query->m10;
-        query->m10->m800->vf1(query->m10, &query->m10->m400, query->m10->m808);
+        query->m10->m800->addPairs(query->m10, &query->m10->m400, query->m10->m808);
         value->m808 = 0;
         value2 = value;
     }
@@ -632,7 +632,7 @@ struct BufferedQuery
 struct PairCollector
 {
     virtual void vf0();
-    virtual void vf1(void*, void*, int);
+    virtual void addPairs(void*, void*, int);
 };
 
 
@@ -642,7 +642,7 @@ void hkcdSimdTreeUtils_queryHasFlush_flushIfNeeded_0(Object* query)
     if (query->m10->m808 >= 0xc0)
     {
         BufferedQuery* value = query->m10;
-        query->m10->m800->vf1(query->m10, &query->m10->m400, query->m10->m808);
+        query->m10->m800->addPairs(query->m10, &query->m10->m400, query->m10->m808);
         value->m808 = 0;
         value2 = value;
     }
@@ -3024,7 +3024,7 @@ struct BufferedQuery
 struct PairCollector
 {
     virtual void vf0();
-    virtual void vf1(BufferedQuery*, void*, int);
+    virtual void addPairs(BufferedQuery*, void*, int);
 };
 
 
@@ -3032,7 +3032,7 @@ void BufferedQuery::flush()
 {
     if (m_size > 0)
     {
-        m_collector->vf1(this, &m400, m_size);
+        m_collector->addPairs(this, &m400, m_size);
         m_size = 0;
     }
 }
@@ -3062,7 +3062,7 @@ struct BufferedQuery
 struct PairCollector
 {
     virtual void vf0();
-    virtual void vf1(void*, void*, int);
+    virtual void addPairs(void*, void*, int);
 };
 
 
@@ -3072,7 +3072,7 @@ void hkcdSimdTreeUtils_PairwiseQueryWrapper_flushIfNeeded_1(Object* apArg1)
     if (apArg1->m10->m_size >= 0xc0)
     {
         BufferedQuery* value = apArg1->m10;
-        apArg1->m10->m_collector->vf1(apArg1->m10, &apArg1->m10->m400, apArg1->m10->m_size);
+        apArg1->m10->m_collector->addPairs(apArg1->m10, &apArg1->m10->m400, apArg1->m10->m_size);
         value->m_size = 0;
         value2 = value;
     }
@@ -3103,7 +3103,7 @@ struct BufferedQuery
 struct PairCollector
 {
     virtual void vf0();
-    virtual void vf1(void*, void*, int);
+    virtual void addPairs(void*, void*, int);
 };
 
 
@@ -3113,7 +3113,7 @@ void hkcdSimdTreeUtils_PairwiseQueryWrapper_flushIfNeeded_0(Object* apArg1)
     if (apArg1->m10->m_size >= 0xc0)
     {
         BufferedQuery* value = apArg1->m10;
-        apArg1->m10->m_collector->vf1(apArg1->m10, &apArg1->m10->m400, apArg1->m10->m_size);
+        apArg1->m10->m_collector->addPairs(apArg1->m10, &apArg1->m10->m400, apArg1->m10->m_size);
         value->m_size = 0;
         value2 = value;
     }

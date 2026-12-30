@@ -779,8 +779,8 @@ void CombatBehaviorGroundAttack::Update()
 
 // @f4 0x1411522f0
 namespace ns_CombatBehaviorFlyingAttack_Update {
-struct HandleBase {
-  virtual ~HandleBase();
+struct NiRefObject {
+  virtual ~NiRefObject();
   virtual void destroy();
   volatile long count;
   void release() {
@@ -790,7 +790,7 @@ struct HandleBase {
 };
 struct Actor {
   char objectData[0x20];
-  HandleBase handle;
+  NiRefObject handle;
   char referenceAndActorState[0x100];
   unsigned movementFlags;
 };

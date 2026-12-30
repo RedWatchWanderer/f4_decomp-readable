@@ -210,16 +210,16 @@ BoolResult hclSimulateOperator::hclSimulateOperator_spuSupported(const hclClothI
 namespace ns_hclSimulateOperator_getBufferUsage {
 class hclBufferUsageTracker;
 
-class hclSimClothOperator
+class hclConstraintSet
 {
 public:
 	virtual void Unk00();
 	virtual void Unk01();
-	virtual void Unk02();
-	virtual void Unk03();
-	virtual void Unk04();
-	virtual void Unk05();
-	virtual void Unk06();
+	virtual void getClassType();
+	virtual void deleteThisReferencedObject();
+	virtual void createInstanceData();
+	virtual void spuSupported();
+	virtual void spuElfsSupported();
 	virtual void updateBufferUsage(hclBufferUsageTracker& a_tracker);  // 38
 };
 
@@ -235,7 +235,7 @@ class hclSimClothData  // src: RTTI
 {
 public:
 	uint8_t                       unk00[0xB8];
-	hkArray<hclSimClothOperator*> m_operators;  // B8
+	hkArray<hclConstraintSet*> m_operators;  // B8
 };
 
 class hclClothData  // src: RTTI
@@ -286,12 +286,12 @@ class hclConstraintSet
 public:
     virtual ~hclConstraintSet();
     virtual void Func01();
-    virtual void Func02();
-    virtual void Func03();
-    virtual void Func04();
-    virtual void Func05();
-    virtual void Func06();
-    virtual void Func07();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void createInstanceData();
+    virtual void spuSupported();
+    virtual void spuElfsSupported();
+    virtual void getBufferUsage();
     virtual void Apply(void* target);
 };
 

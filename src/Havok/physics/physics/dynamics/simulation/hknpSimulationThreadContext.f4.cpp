@@ -90,7 +90,7 @@ struct hknpConstraintSolver {
     virtual void deleteThisReferencedObject();
     virtual void allocateTemps();
     virtual void solveJacobians();
-    virtual void v6();
+    virtual void getContactSolverType();
     virtual void setup(int n, void* out);
 };
 

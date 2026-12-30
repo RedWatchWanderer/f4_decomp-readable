@@ -126,15 +126,15 @@ public:
 struct MovementStateSpeeds
 {
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
-    virtual void Slot8();
-    virtual void Slot9();
+    virtual void DoGetNumericID();
+    virtual void DoGetPathingLocation();
+    virtual void DoGetLocation();
+    virtual void DoGetEulerAngles();
+    virtual void DoGetMovementSpeed();
+    virtual void DoGetAnimationSpeed();
+    virtual void DoGetCurrentSpeed();
+    virtual void DoGetRotationSpeed();
+    virtual void DoGetMovementRotation();
     virtual void GetSpeeds(MovementSpeedData& arSpeeds);
 };
 

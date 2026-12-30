@@ -44,9 +44,9 @@ void BSNavmeshEdgeExtraInfo_Read(uint32_t* object, BSPathingStreamRead& arStream
 }
 
 // @f4 0x14255b0f0
-struct Object;
+struct BSNavmeshEdgeExtraInfo;
 
-struct Object
+struct BSNavmeshEdgeExtraInfo
 {
     uint8_t pad0[0x4];
     unsigned char m4; // +0x4
@@ -54,7 +54,7 @@ struct Object
 
 void BSNavmeshTriangleEdgePortal_FixupNumericID(void*);
 
-void BSNavmeshEdgeExtraInfo_FixupNumericID(Object* apArg1)
+void BSNavmeshEdgeExtraInfo_FixupNumericID(BSNavmeshEdgeExtraInfo* apArg1)
 {
     BSNavmeshTriangleEdgePortal_FixupNumericID(&apArg1->m4);
 }

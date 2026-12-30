@@ -23,14 +23,14 @@ void finishLoadedObjecthkbGravityModifier(void* p)
 namespace ns_cleanupLoadedObjecthkbGravityModifier {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkbGravityModifier;
 
-struct Object
+struct hkbGravityModifier
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbGravityModifier(Object* p)
+void cleanupLoadedObjecthkbGravityModifier(hkbGravityModifier* p)
 {
     p->vf0(0);
 }

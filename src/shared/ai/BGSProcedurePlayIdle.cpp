@@ -1951,13 +1951,13 @@ void* BGSProcedureTyped_QExpectedParamType_kProcedurePlayIdleParamTypes(unsigned
 
 // @f4 0x140014860
 namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedurePlayIdleParamTypes {
-struct TestObject
+struct IPackageDataTypeCheck
 {
     virtual void first() = 0;
     virtual void second() = 0;
 };
 
-extern TestObject* kProcedurePlayIdleParamTypes_0_pTypeCheck[];
+extern IPackageDataTypeCheck* kProcedurePlayIdleParamTypes_0_pTypeCheck[];
 
 void BGSProcedureTyped_QExpectedParamTypeName_kProcedurePlayIdleParamTypes(unsigned int, unsigned int iparamIndex)
 {
@@ -2576,15 +2576,15 @@ void init_bhkConvert_vHk2BSScaleSC_BGSProcedurePlayIdle()
 // @f4 0x142b51a30
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedurePlayIdle {
 // Reference-counted object: virtual slots, then a 32-bit count.
-struct CountedObject {
+struct NiRefObject {
     virtual void VirtualSlot0();
     virtual void VirtualSlot1();
-    long refCount;
+    long m_uiRefCount;
 };
 
 // One table entry: an object pointer and an unused 64-bit field.
 struct CountedEntry {
-    CountedObject* object;
+    NiRefObject* object;
     uint64_t field_8;
 };
 
@@ -2596,9 +2596,9 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
     CountedEntry* cursor = &BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; index >= 0; --index) {
         --cursor;
-        CountedObject* object = cursor->object;
+        NiRefObject* object = cursor->object;
         if (object != 0) {
-            if ((_InterlockedDecrement(&object->refCount) & 0x3ff) == 0) {
+            if ((_InterlockedDecrement(&object->m_uiRefCount) & 0x3ff) == 0) {
                 object->VirtualSlot1();
             }
         }

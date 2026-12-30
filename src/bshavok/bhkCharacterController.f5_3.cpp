@@ -174,11 +174,11 @@ struct FindCharacterWorldObjFunctor {
 class ControllerInfoBase {
 public:
     virtual void vfunc0();
-    virtual void vfunc1();
-    virtual void vfunc2();
+    virtual void SetPositionImpl();
+    virtual void SetOrientationImpl();
     virtual float GetKeepDistanceImpl();   // 0x18
-    virtual void vfunc4();
-    virtual void vfunc5();
+    virtual void GetContactAngleSensitivityImpl();
+    virtual void SetContactAngleSensitivityImpl();
     virtual float GetHeightImpl();         // 0x30
 };
 

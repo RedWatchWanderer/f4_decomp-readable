@@ -3228,25 +3228,25 @@ public:
 };
 
 
-struct hkRefObj {
+struct hkReferencedObject {
     virtual void v0();
     virtual void v1();
-    virtual void v2();
+    virtual void getClassType();
     virtual void removeReferenceLockUnchecked();
     union {
         struct {
             uint16_t memSizeAndFlags;
             uint16_t refCount;
         };
-        long memSizeAndRefCount;
+        long m_memSizeAndRefCount;
     };
     void removeReference() {
         if (refCount != 0) {
             long cur, next;
             do {
-                cur = memSizeAndRefCount;
+                cur = m_memSizeAndRefCount;
                 next = (cur & ~0xffff) | ((cur - 1) & 0xffff);
-            } while (_InterlockedCompareExchange(&memSizeAndRefCount, next, cur) != cur);
+            } while (_InterlockedCompareExchange(&m_memSizeAndRefCount, next, cur) != cur);
             if ((next & 0xffff) == 0) {
                 removeReferenceLockUnchecked();
             }
@@ -3255,7 +3255,7 @@ struct hkRefObj {
 };
 
 struct Elem {
-    hkRefObj* ptr;
+    hkReferencedObject* ptr;
     ~Elem() {
         if (ptr) {
             ptr->removeReference();
@@ -3709,9 +3709,9 @@ class hkDataAllocator
 {
 public:
     virtual void Unknown00();
-    virtual void Unknown08();
-    virtual void Unknown10();
-    virtual void Unknown18();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void Free(void* p, uint32_t count);     // 0x20
 };
 
@@ -4653,7 +4653,7 @@ void hkArray_short_hkContainerHeapAllocator_clearAndDeallocate(hkArrayBase* arra
 // @f4 0x141648dc0
 namespace ns_hkArray_float_hkContainerHeapAllocator_clearAndDeallocate_BShkbAnimationGraph {
 // The heap every buffer's block comes from: an object with a virtual free entry.
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -4662,7 +4662,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-extern Allocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 // Frees the buffer's block and marks the buffer empty.
 void hkArray_float_hkContainerHeapAllocator_clearAndDeallocate(ValueBuffer* buffer)
@@ -4672,7 +4672,7 @@ void hkArray_float_hkContainerHeapAllocator_clearAndDeallocate(ValueBuffer* buff
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
-        Allocator* allocator = &hkContainerHeapAllocator_s_alloc;
+        hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
         allocator->Deallocate(buffer->data, bytes);
     }
     buffer->data = 0;
@@ -4682,12 +4682,12 @@ void hkArray_float_hkContainerHeapAllocator_clearAndDeallocate(ValueBuffer* buff
 
 // @f4 0x141648e20
 namespace ns_hkArray_clearAndDeallocate_hkbAnimationBindingWithTriggers_hkContainerHeapAllocator {
-struct AllocatorStub
+struct hkMemoryAllocator
 {
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void Free(void *block, unsigned int bytes);
 };
 
@@ -4709,7 +4709,7 @@ void BufferStub::hkArray_clearAndDeallocate_hkbAnimationBindingWithTriggers()
     this->size = 0;
 
     if ((int)cap >= 0) {
-        AllocatorStub *allocator = (AllocatorStub *)&hkContainerHeapAllocator_s_alloc;
+        hkMemoryAllocator *allocator = (hkMemoryAllocator *)&hkContainerHeapAllocator_s_alloc;
         allocator->Free(this->data, (cap & 0x3fffffff) * 8);
         this->data = 0;
         this->capacity = 0x80000000;
@@ -4779,10 +4779,10 @@ void hkArray_clearAndDeallocate_hkaSkeleton(EntryArray* array)
 // @f4 0x141648fd0
 namespace ns_hkArray_clearAndDeallocate_hkbAssetBundle {
 // An object whose reference count lives in the low half of the word at +8.
-struct RefCountedObject {
+struct hkReferencedObject {
     virtual void Unk00();
     virtual void Unk08();
-    virtual void Unk10();
+    virtual void getClassType();
     virtual void DeleteThis();
 
     uint16_t refCount;
@@ -4790,29 +4790,29 @@ struct RefCountedObject {
 };
 
 // The allocator that owns the array's block.
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void Deallocate(void* block, uint32_t size);
 };
 
-extern Allocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 // An array of reference-counted pointers with a capacity whose top bit marks a block it does not own.
 struct PointerArray {
-    RefCountedObject** data;
+    hkReferencedObject** data;
     int32_t size;
     int32_t capacity;
 };
 
 void hkArray_clearAndDeallocate_hkbAssetBundle(PointerArray* array)
 {
-    RefCountedObject** items = array->data;
+    hkReferencedObject** items = array->data;
     for (int i = array->size - 1; i >= 0; --i) {
-        RefCountedObject*& slot = items[i];
-        RefCountedObject* object = slot;
+        hkReferencedObject*& slot = items[i];
+        hkReferencedObject* object = slot;
         if (object && object->unk0A != 0) {
             long* word = (long*)&object->refCount;
             long oldValue;
@@ -4829,7 +4829,7 @@ void hkArray_clearAndDeallocate_hkbAssetBundle(PointerArray* array)
     }
     array->size = 0;
     if (array->capacity >= 0) {
-        Allocator* allocator = &hkContainerHeapAllocator_s_alloc;
+        hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
         allocator->Deallocate(array->data, (array->capacity & 0x3FFFFFFF) * 8);
     }
     array->data = 0;
@@ -6006,15 +6006,15 @@ void hkRefPtr_hkbSymbolIdMap_setAndDontIncrementRefCount(hkbSymbolIdMap** slot, 
 namespace ns_hkQueue_hkbEvent_setCapacity {
 class hkbNode;
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void unk00();
-    virtual void* unk08(int bytes);
-    virtual void unk10(void* ptr, int bytes);
+    virtual void* blockAlloc(int bytes);
+    virtual void blockFree(void* ptr, int bytes);
 };
 
 struct ThreadContext {
     uint8_t unk00[0x58];
-    Allocator* allocator;
+    hkMemoryAllocator* allocator;
 };
 
 struct RingBuffer {
@@ -6034,13 +6034,13 @@ void hkString_memCpy(void* dest, void* src, int bytes);
 static inline void* Allocate(int bytes)
 {
     ThreadContext* context = (ThreadContext*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    return context->allocator->unk08(bytes);
+    return context->allocator->blockAlloc(bytes);
 }
 
 static inline void Deallocate(void* ptr, int bytes)
 {
     ThreadContext* context = (ThreadContext*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    context->allocator->unk10(ptr, bytes);
+    context->allocator->blockFree(ptr, bytes);
 }
 
 void hkQueue_hkbEvent_setCapacity(RingBuffer* buffer, int n)

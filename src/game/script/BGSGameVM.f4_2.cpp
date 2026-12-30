@@ -105,7 +105,7 @@ struct SaveFileHandleReaderWriter : IHandleReaderWriter {
 class IVMSaveLoadInterface {
 public:
     virtual ~IVMSaveLoadInterface();
-    virtual void Unk01();
+    virtual void SaveGame();
     virtual bool LoadGame(const BSStorage& aStorage, IHandleReaderWriter& arHandles, bool& arbDataValid, bool& arbDataMissing);
 };
 
@@ -207,16 +207,16 @@ void GameScript_ObjectBindPolicy_ResolveScriptProperties(void* apPolicy);
 
 class IVirtualMachine {
 public:
-    virtual void V00(); virtual void V01(); virtual void V02(); virtual void V03(); virtual void V04(); virtual void V05(); virtual void V06(); virtual void V07();
-    virtual void V08(); virtual void V09(); virtual void V10(); virtual void V11(); virtual void V12(); virtual void V13(); virtual void V14(); virtual void V15();
-    virtual void V16(); virtual void V17(); virtual void V18(); virtual void V19(); virtual void V20(); virtual void V21(); virtual void V22(); virtual void V23();
-    virtual void V24(); virtual void V25(); virtual void V26(); virtual void V27(); virtual void V28(); virtual void V29(); virtual void V30(); virtual void V31();
-    virtual void V32(); virtual void V33(); virtual void V34(); virtual void V35(); virtual void V36(); virtual void V37(); virtual void V38(); virtual void V39();
-    virtual void V40(); virtual void V41(); virtual void V42(); virtual void V43(); virtual void V44(); virtual void V45(); virtual void V46(); virtual void V47();
-    virtual void V48();
+    virtual void V00(); virtual void SetLoader(); virtual void SetLinkedCallback(); virtual void Update(); virtual void UpdateTasklets(); virtual void SetOverstressed(); virtual void IsCompletelyFrozen(); virtual void RegisterObjectType();
+    virtual void V08(); virtual void V09(); virtual void V10(); virtual void V11(); virtual void GetTypeIDForScriptObject(); virtual void GetScriptObjectsWithATypeID(); virtual void GetParentNativeType(); virtual void TypeIsValid();
+    virtual void ReloadType(); virtual void TasksToJobs(); virtual void CalculateFullReloadList(); virtual void GetScriptStructType(); virtual void GetScriptStructTypeNoLoad(); virtual void GetChildStructTypes(); virtual void V22(); virtual void V23();
+    virtual void CreateStruct(); virtual void V25(); virtual void V26(); virtual void BindNativeMethod(); virtual void V28(); virtual void V29(); virtual void ForEachBoundObject(); virtual void FindBoundObject();
+    virtual void MoveBoundObjects(); virtual void ResetAllBoundObjects(); virtual void CastObject(); virtual void SetPropertyValue(); virtual void GetPropertyValue(); virtual void V37(); virtual void V38(); virtual void HandleImplementsEvent();
+    virtual void AddEventRelay(); virtual void RemoveEventRelay(); virtual void RemoveAllEventRelays(); virtual void SendEvent(); virtual void DispatchStaticCall(); virtual void V45(); virtual void V46(); virtual void DispatchUnboundMethodCall();
+    virtual void IsWaitingOnLatent();
     virtual void ReturnFromLatent(uint32_t auiStackID, const Variable& arValue);
-    virtual void V50(); virtual void V51(); virtual void V52(); virtual void V53(); virtual void V54(); virtual void V55(); virtual void V56(); virtual void V57();
-    virtual void V58(); virtual void V59();
+    virtual void GetErrorLogger(); virtual void V51(); virtual void V52(); virtual void V53(); virtual void V54(); virtual void GetSavePatcherInterface(); virtual void RegisterForLogEvent(); virtual void UnregisterForLogEvent();
+    virtual void RegisterForStatsEvent(); virtual void UnregisterForStatsEvent();
     virtual void TraceStack(const ICachedErrorMessage& arMessage, uint32_t auiStackID, ErrorLogger::Severity aeSeverity);
 };
 

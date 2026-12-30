@@ -10,8 +10,8 @@
 
 struct IVirtualMachine {
     virtual void VFunc0();
-    virtual void VFunc1();
-    virtual void VFunc2();
+    virtual void SetLoader();
+    virtual void SetLinkedCallback();
     virtual void Update(float rem); // +0x18
 };
 

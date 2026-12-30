@@ -5,17 +5,17 @@
 #include "types/D3D11_TEXTURE2D_DESC.h"
 
 
-struct IUnknown_D3D {
+struct IUnknown {
     virtual int32_t QueryInterface(const void* riid, void** ppvObject) = 0;
     virtual uint32_t AddRef() = 0;
     virtual uint32_t Release() = 0;
 };
 
-struct ID3D11DeviceChild : public IUnknown_D3D {
+struct ID3D11DeviceChild : public IUnknown {
     virtual void GetDevice(void** ppDevice) = 0;
     virtual int32_t GetPrivateData(const void* guid, uint32_t* pDataSize, void* pData) = 0;
     virtual int32_t SetPrivateData(const void* guid, uint32_t DataSize, const void* pData) = 0;
-    virtual int32_t SetPrivateDataInterface(const void* guid, const IUnknown_D3D* pData) = 0;
+    virtual int32_t SetPrivateDataInterface(const void* guid, const IUnknown* pData) = 0;
 };
 
 struct ID3D11Resource : public ID3D11DeviceChild {

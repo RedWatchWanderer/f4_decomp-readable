@@ -241,16 +241,16 @@ extern int MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(void* manager, int* state);
 
-class Graph
+class BShkbAnimationGraph
 {
 public:
     virtual void* Delete(uint32_t flags);
 
-    uint32_t pad08;
+    uint32_t uiRefCount;
     char body[0x3c4];
 };
 
-Graph* BShkbAnimationGraph_ctor(Graph* self, int a, int b);
+BShkbAnimationGraph* BShkbAnimationGraph_ctor(BShkbAnimationGraph* self, int a, int b);
 
 class SimpleAnimationGraphManagerHolder
 {
@@ -262,22 +262,22 @@ public:
     virtual void GetAnimationGraphManagerImpl();
     virtual void SetAnimationGraphManagerImpl();
     virtual void PopulateGraphNodesToTarget();
-    virtual bool SimpleAnimationGraphManagerHolder_ConstructAnimationGraph(Graph** out);
+    virtual bool SimpleAnimationGraphManagerHolder_ConstructAnimationGraph(BShkbAnimationGraph** out);
 };
 
-bool SimpleAnimationGraphManagerHolder::SimpleAnimationGraphManagerHolder_ConstructAnimationGraph(Graph** aspAnimGraph)
+bool SimpleAnimationGraphManagerHolder::SimpleAnimationGraphManagerHolder_ConstructAnimationGraph(BShkbAnimationGraph** aspAnimGraph)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    Graph* graph = (Graph*)((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(0x3d0, 0x10, true);
-    Graph* created = graph ? BShkbAnimationGraph_ctor(graph, 0, 0) : 0;
-    Graph* old = *aspAnimGraph;
+    BShkbAnimationGraph* graph = (BShkbAnimationGraph*)((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(0x3d0, 0x10, true);
+    BShkbAnimationGraph* created = graph ? BShkbAnimationGraph_ctor(graph, 0, 0) : 0;
+    BShkbAnimationGraph* old = *aspAnimGraph;
     if (created != old)
     {
         if (created)
-            _InterlockedIncrement((long*)&created->pad08);
+            _InterlockedIncrement((long*)&created->uiRefCount);
         *aspAnimGraph = created;
-        if (old && _InterlockedDecrement((long*)&old->pad08) == 0)
+        if (old && _InterlockedDecrement((long*)&old->uiRefCount) == 0)
             old->Delete(1);
     }
     return *aspAnimGraph != 0;

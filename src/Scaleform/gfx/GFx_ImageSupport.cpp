@@ -312,10 +312,10 @@ public:
     virtual void ReservedSlot9() = 0;
     virtual void ReservedSlot10() = 0;
     virtual void ReservedSlot11() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t Free(uint64_t) = 0;
 };
 uint64_t Scaleform_Render_Image_dtor(uint64_t);
-class DispatchInterface_21 {
+class MemoryHeap {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -329,7 +329,7 @@ public:
     virtual void ReservedSlot9() = 0;
     virtual void ReservedSlot10() = 0;
     virtual void ReservedSlot11() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t Free(uint64_t) = 0;
 };
 
 extern uint64_t Scaleform_Memory_pGlobalHeap;
@@ -341,11 +341,11 @@ uint64_t Scaleform_Render_MemoryBufferImage_dtor(uint64_t self)
     if (!(atomicValue171 != 0)) {
         const uint64_t value231 = Scaleform_Memory_pGlobalHeap;
         const uint64_t value301 = *reinterpret_cast<const uint64_t*>(value231);
-        reinterpret_cast<DispatchInterface_21*>(value231)->Invoke((value61 & 0xfffffffffffffffcULL));
+        reinterpret_cast<MemoryHeap*>(value231)->Free((value61 & 0xfffffffffffffffcULL));
     }
     const uint64_t value361 = Scaleform_Memory_pGlobalHeap;
     const uint64_t value431 = *reinterpret_cast<const uint64_t*>(self + 0x38);
-    reinterpret_cast<DispatchInterface_32*>(value361)->Invoke(value431);
+    reinterpret_cast<DispatchInterface_32*>(value361)->Free(value431);
     return Scaleform_Render_Image_dtor(self);
 }
 }   // namespace ns_Scaleform_Render_MemoryBufferImage_dtor
@@ -366,10 +366,10 @@ public:
     virtual void ReservedSlot9() = 0;
     virtual void ReservedSlot10() = 0;
     virtual void ReservedSlot11() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t Free(uint64_t) = 0;
 };
 uint64_t Scaleform_Render_Image_dtor(uint64_t);
-class DispatchInterface_2f {
+class MemoryHeap {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -383,7 +383,7 @@ public:
     virtual void ReservedSlot9() = 0;
     virtual void ReservedSlot10() = 0;
     virtual void ReservedSlot11() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t Free(uint64_t) = 0;
 };
 uint64_t Scaleform_RefCountImpl_Release(uint64_t);
 
@@ -400,11 +400,11 @@ uint64_t Scaleform_GFx_MemoryBufferZlibImage_dtor(uint64_t self)
     if (!(atomicValue311 != 0)) {
         const uint64_t value371 = Scaleform_Memory_pGlobalHeap;
         const uint64_t value441 = *reinterpret_cast<const uint64_t*>(value371);
-        reinterpret_cast<DispatchInterface_2f*>(value371)->Invoke((value231 & 0xfffffffffffffffcULL));
+        reinterpret_cast<MemoryHeap*>(value371)->Free((value231 & 0xfffffffffffffffcULL));
     }
     const uint64_t value501 = Scaleform_Memory_pGlobalHeap;
     const uint64_t value571 = *reinterpret_cast<const uint64_t*>(self + 0x38);
-    reinterpret_cast<DispatchInterface_40*>(value501)->Invoke(value571);
+    reinterpret_cast<DispatchInterface_40*>(value501)->Free(value571);
     return Scaleform_Render_Image_dtor(self);
 }
 }   // namespace ns_Scaleform_GFx_MemoryBufferZlibImage_dtor
@@ -486,7 +486,7 @@ public:
     virtual void ReservedSlot9() = 0;
     virtual void ReservedSlot10() = 0;
     virtual void ReservedSlot11() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t Free(uint64_t) = 0;
 };
 uint64_t Scaleform_Render_Image_dtor(uint64_t);
 class DispatchInterface_64 {
@@ -503,9 +503,9 @@ public:
     virtual void ReservedSlot9() = 0;
     virtual void ReservedSlot10() = 0;
     virtual void ReservedSlot11() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t Free(uint64_t) = 0;
 };
-class DispatchInterface_35 {
+class MemoryHeap {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -519,7 +519,7 @@ public:
     virtual void ReservedSlot9() = 0;
     virtual void ReservedSlot10() = 0;
     virtual void ReservedSlot11() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t Free(uint64_t) = 0;
 };
 uint64_t Scaleform_RefCountImpl_Release(uint64_t);
 
@@ -536,16 +536,16 @@ uint64_t Scaleform_GFx_MemoryBufferZlibImage_scalar_deleting_dtor(uint64_t arg1,
     if (!(atomicValue371 != 0)) {
         const uint64_t value431 = Scaleform_Memory_pGlobalHeap;
         const uint64_t value501 = *reinterpret_cast<const uint64_t*>(value431);
-        reinterpret_cast<DispatchInterface_35*>(value431)->Invoke((value291 & 0xfffffffffffffffcULL));
+        reinterpret_cast<MemoryHeap*>(value431)->Free((value291 & 0xfffffffffffffffcULL));
     }
     const uint64_t value561 = Scaleform_Memory_pGlobalHeap;
     const uint64_t value631 = *reinterpret_cast<const uint64_t*>(arg1 + 0x38);
-    reinterpret_cast<DispatchInterface_46*>(value561)->Invoke(value631);
+    reinterpret_cast<DispatchInterface_46*>(value561)->Free(value631);
     Scaleform_Render_Image_dtor(arg1);
     if (!((static_cast<uint8_t>(arg2) & 1) == 0)) {
         const uint64_t value871 = Scaleform_Memory_pGlobalHeap;
         const uint64_t value971 = *reinterpret_cast<const uint64_t*>(value871);
-        reinterpret_cast<DispatchInterface_64*>(value871)->Invoke(arg1);
+        reinterpret_cast<DispatchInterface_64*>(value871)->Free(arg1);
     }
     return arg1;
 }
@@ -554,7 +554,7 @@ uint64_t Scaleform_GFx_MemoryBufferZlibImage_scalar_deleting_dtor(uint64_t arg1,
 // @f4 0x142302280
 namespace ns_Scaleform_GFx_ZlibImageSource_scalar_deleting_dtor {
 struct ZlibImageSource;
-class Type;
+class MemoryHeap;
 
 struct ZlibImageSource
 {
@@ -563,27 +563,27 @@ struct ZlibImageSource
 	unsigned __int64 u38;
 };
 
-class Type
+class MemoryHeap
 {
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
+	virtual void CreateArena();
+	virtual void DestroyArena();
+	virtual void ArenaIsEmpty();
+	virtual void CreateHeap();
+	virtual void SetLimitHandler();
+	virtual void SetLimit();
+	virtual void AddRef();
+	virtual void Release();
 	virtual void V9();
 	virtual void V10();
-	virtual void V11();
-	virtual void V12(ZlibImageSource*);
+	virtual void Realloc();
+	virtual void Free(ZlibImageSource*);
 };
 
 extern char Scaleform_GFx_ZlibImageSource_vftable[];
-extern Type* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImpl_Release(unsigned __int64);
 void Scaleform_Render_FileImageSource_dtor(ZlibImageSource*);
 
@@ -598,7 +598,7 @@ ZlibImageSource* Scaleform_GFx_ZlibImageSource_scalar_deleting_dtor(ZlibImageSou
 	Scaleform_Render_FileImageSource_dtor(apThis);
 	if (((unsigned char)((unsigned int)auiArg1) & 1))
 	{
-	Scaleform_Memory_pGlobalHeap->V12(apThis);
+	Scaleform_Memory_pGlobalHeap->Free(apThis);
 	}
 	return apThis;
 }

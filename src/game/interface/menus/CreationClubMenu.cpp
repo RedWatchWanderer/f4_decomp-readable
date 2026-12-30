@@ -3445,10 +3445,10 @@ public:
 
 // A request still in flight; the array owns it and the platform holds its handle.
 // src: reasoned
-class AsyncRequest
+class AsyncModRequest
 {
 public:
-    virtual ~AsyncRequest();
+    virtual ~AsyncModRequest();
 
     __int64 uiRequestID;
 };
@@ -3511,23 +3511,23 @@ void ReturnToLoginAfterFailure(BSPlatform::BNetResult aResult, ASYNC_REQUEST_TYP
     BSReadWriteLock_LockForWrite(&CreationClub_LoadImageLock);
 
     // Cancels the requests still in flight, then deletes them.
-    AsyncRequest** pCancelBuffer = (AsyncRequest**)CreationClub_AsyncRequestLog.allocator.data;
+    AsyncModRequest** pCancelBuffer = (AsyncModRequest**)CreationClub_AsyncRequestLog.allocator.data;
     unsigned int uiCancelCount = CreationClub_AsyncRequestLog.base.size;
-    AsyncRequest** pCancelBegin = !uiCancelCount ? 0 : pCancelBuffer;
-    AsyncRequest** pCancelEnd = !uiCancelCount ? 0 : pCancelBuffer + uiCancelCount;
+    AsyncModRequest** pCancelBegin = !uiCancelCount ? 0 : pCancelBuffer;
+    AsyncModRequest** pCancelEnd = !uiCancelCount ? 0 : pCancelBuffer + uiCancelCount;
     while (pCancelBegin != pCancelEnd)
     {
         BSPlatform_BSBethesdaPlatform_CancelRequest(BSTSingletonSDMBase_pinstanceS_BSPlatform, (*pCancelBegin)->uiRequestID);
         ++pCancelBegin;
     }
 
-    AsyncRequest** pDeleteBuffer = (AsyncRequest**)CreationClub_AsyncRequestLog.allocator.data;
+    AsyncModRequest** pDeleteBuffer = (AsyncModRequest**)CreationClub_AsyncRequestLog.allocator.data;
     unsigned int uiDeleteCount = CreationClub_AsyncRequestLog.base.size;
-    AsyncRequest** pDeleteBegin = !uiDeleteCount ? 0 : pDeleteBuffer;
-    AsyncRequest** pDeleteEnd = !uiDeleteCount ? 0 : pDeleteBuffer + uiDeleteCount;
+    AsyncModRequest** pDeleteBegin = !uiDeleteCount ? 0 : pDeleteBuffer;
+    AsyncModRequest** pDeleteEnd = !uiDeleteCount ? 0 : pDeleteBuffer + uiDeleteCount;
     while (pDeleteBegin != pDeleteEnd)
     {
-        AsyncRequest* pRequest = *pDeleteBegin;
+        AsyncModRequest* pRequest = *pDeleteBegin;
         if (pRequest)
             delete pRequest;
         ++pDeleteBegin;
@@ -3538,13 +3538,13 @@ void ReturnToLoginAfterFailure(BSPlatform::BNetResult aResult, ASYNC_REQUEST_TYP
         CreationClub_AsyncRequestLog.base.size = 0;
     }
 
-    AsyncRequest** pPendingBuffer = (AsyncRequest**)CreationClub_PendingRequests.allocator.data;
+    AsyncModRequest** pPendingBuffer = (AsyncModRequest**)CreationClub_PendingRequests.allocator.data;
     unsigned int uiPendingCount = CreationClub_PendingRequests.base.size;
-    AsyncRequest** pPendingBegin = !uiPendingCount ? 0 : pPendingBuffer;
-    AsyncRequest** pPendingEnd = !uiPendingCount ? 0 : pPendingBuffer + uiPendingCount;
+    AsyncModRequest** pPendingBegin = !uiPendingCount ? 0 : pPendingBuffer;
+    AsyncModRequest** pPendingEnd = !uiPendingCount ? 0 : pPendingBuffer + uiPendingCount;
     while (pPendingBegin != pPendingEnd)
     {
-        AsyncRequest* pRequest = *pPendingBegin;
+        AsyncModRequest* pRequest = *pPendingBegin;
         if (pRequest)
             delete pRequest;
         ++pPendingBegin;
@@ -6066,16 +6066,16 @@ namespace ns_ClearArray_CreationClub_AsyncModRequest_BSTArrayHeapAllocator {
 // ClearArray_CreationClub_AsyncModRequest_BSTArrayHeapAllocator: deletes every item an array points to; then, when the array has a buffer, empties it and, when asked,
 // also gives the buffer back. The items are a private polymorphic stand-in; the array uses the shared include/ types.
 
-class Item
+class AsyncModRequest
 {
 public:
-    virtual ~Item();
+    virtual ~AsyncModRequest();
 };
 
 struct ItemArray
 {
-    Item** begin() { return base.size == 0 ? 0 : static_cast<Item**>(allocator.data); }
-    Item** end() { return base.size == 0 ? 0 : static_cast<Item**>(allocator.data) + base.size; }
+    AsyncModRequest** begin() { return base.size == 0 ? 0 : static_cast<AsyncModRequest**>(allocator.data); }
+    AsyncModRequest** end() { return base.size == 0 ? 0 : static_cast<AsyncModRequest**>(allocator.data) + base.size; }
 
     void ClearArray_CreationClub_AsyncModRequest_BSTArrayHeapAllocator(bool release);
 
@@ -6085,7 +6085,7 @@ struct ItemArray
 
 void ItemArray::ClearArray_CreationClub_AsyncModRequest_BSTArrayHeapAllocator(bool abFreeMemory)
 {
-    for (Item* item : *this)
+    for (AsyncModRequest* item : *this)
         delete item;
     if (allocator.data)
     {
@@ -6591,7 +6591,7 @@ int32_t Find_CreationClub_DownloadImageRequest_BSTArray(PointerArray* arArray, v
 
 // @f4 0x140b585e0
 namespace ns_BSTArray_ForEach_CreationClub_AsyncModRequest {
-class Item
+class AsyncModRequest
 {
 public:
     virtual void unknown000(int value);
@@ -6601,19 +6601,19 @@ class ItemArray
 {
 public:
     bool empty() const { return count == 0; }
-    Item** begin() const { return empty() ? 0 : data; }
-    Item** end() const { return empty() ? 0 : data + count; }
+    AsyncModRequest** begin() const { return empty() ? 0 : data; }
+    AsyncModRequest** end() const { return empty() ? 0 : data + count; }
 
     uint32_t BSTArray_ForEach_CreationClub_AsyncModRequest();
 
-    Item** data;
+    AsyncModRequest** data;
     uint8_t unknown010[0x8];
     uint32_t count;
 };
 
 uint32_t ItemArray::BSTArray_ForEach_CreationClub_AsyncModRequest()
 {
-    for (Item* item : *this)
+    for (AsyncModRequest* item : *this)
     {
         if (item != 0)
             item->unknown000(1);
@@ -7268,7 +7268,7 @@ namespace ns_BSGFxObject_make_unique_ptr_Value_11 {
 // destination aliases the internal staging slot, the freshly built target is destroyed
 // instead of stored.
 
-class GfxTarget // stand-in for the 0xb0-byte GFx target object; slot 0 destroys it
+class BSGFxShaderFXTarget // stand-in for the 0xb0-byte GFx target object; slot 0 destroys it
 {
 public:
     virtual void vt00(unsigned int flags); // flags & 1 frees the object after cleanup
@@ -7278,20 +7278,20 @@ extern unsigned char MemoryManager_Instance_cbuffer; // shared memory heap objec
 extern unsigned int MemoryManager_Instance_uiinitFence;  // heap init state (2 = ready)
 
 void MemoryManager_UpdateInitState(void* heap, unsigned int* state);
-GfxTarget* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int align, unsigned int flags);
-GfxTarget* BSGFxShaderFXTarget_ctor_Value_char(GfxTarget* raw, void* a2, const char* a3);
+BSGFxShaderFXTarget* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int align, unsigned int flags);
+BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(BSGFxShaderFXTarget* raw, void* a2, const char* a3);
 
-void BSGFxObject_make_unique_ptr_Value_11(GfxTarget** out, void* arParam1, const char* arParam2)
+void BSGFxObject_make_unique_ptr_Value_11(BSGFxShaderFXTarget** out, void* arParam1, const char* arParam2)
 {
-    GfxTarget* src;
-    GfxTarget** staging = &src;
+    BSGFxShaderFXTarget* src;
+    BSGFxShaderFXTarget** staging = &src;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    GfxTarget* raw = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, 0);
+    BSGFxShaderFXTarget* raw = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, 0);
     src = raw ? BSGFxShaderFXTarget_ctor_Value_char(raw, arParam1, arParam2) : NULL;
     if (out != staging)
     {
-        GfxTarget* old = *out;
+        BSGFxShaderFXTarget* old = *out;
         if (src != old)
         {
             if (old)

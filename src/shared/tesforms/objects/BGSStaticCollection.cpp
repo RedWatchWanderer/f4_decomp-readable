@@ -384,13 +384,13 @@ class TESFullName
 {
 public:
     virtual ~TESFullName();
-    virtual void fn01();
-    virtual void fn02();
-    virtual void fn03();
-    virtual void fn04();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void fn05();
     virtual void fn06();
-    virtual void fn07();
+    virtual void GetFullNameLength();
     virtual const char* GetFullName();                           // slot 8
     void TESFullName_LoadFullNameChunk(TESFile* file);                            // loads FULL
 
@@ -3648,23 +3648,23 @@ extern "C" void* BGSStaticCollection_RootFacade_vftable;
 struct RootFacade {
     void* vtable;
     uint8_t unk08[0x1b8];
-    void* unk1c0;
-    void* unk1c8;
+    void* spHandleA_pPtr;
+    void* RootHandle_pEntry;
 };
 
 extern "C" RootFacade* BGSStaticCollection_RootFacade_ctor(RootFacade* self)
 {
     BSFadeNode_ctor(self);
     self->vtable = &BGSStaticCollection_RootFacade_vftable;
-    self->unk1c0 = nullptr;
-    self->unk1c8 = nullptr;
+    self->spHandleA_pPtr = nullptr;
+    self->RootHandle_pEntry = nullptr;
     return self;
 }
 }   // namespace ns_BGSStaticCollection_RootFacade_ctor
 
 // @f4 0x1403020d0
 namespace ns_BSAutoQueuedResourceCollection_QueuedBGSStaticCollection_dtor {
-class DispatchInterface_3d {
+class IOTask {
 public:
 
     virtual uint64_t Invoke(uint32_t) = 0;
@@ -3685,7 +3685,7 @@ void BSAutoQueuedResourceCollection_QueuedBGSStaticCollection_dtor(uint64_t self
         const uint32_t atomicValue421 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value331 + 0x30)->fetch_sub(1) - 1);
         if (!(atomicValue421 != 0)) {
             const uint64_t value481 = *reinterpret_cast<const uint64_t*>(value331);
-            reinterpret_cast<DispatchInterface_3d*>(value331)->Invoke(1);
+            reinterpret_cast<IOTask*>(value331)->Invoke(1);
         }
     }
 }
@@ -3781,24 +3781,24 @@ void BSTArray_BSMeshCombiner_DescEntry_BSTArrayHeapAllocator_dtor(BSTArrayHeapAl
 // @f4 0x140302270
 namespace ns_BSTArray_BSMeshCombiner_ShapeEntry_BSTArrayHeapAllocator_dtor {
 // An intrusively reference-counted object held by pointer in the array.
-struct RefCountedItem {
+struct NiRefObject {
     virtual void Unk00();
     virtual void DeleteThis();
 
     void DecRefCount()
     {
-        uint32_t newRefCount = _InterlockedDecrement(&refCount);
+        uint32_t newRefCount = _InterlockedDecrement(&m_uiRefCount);
         if (newRefCount == 0) {
             DeleteThis();
         }
     }
 
-    long refCount;
+    long m_uiRefCount;
 };
 
 // One array element: a smart pointer to a reference-counted object and a second word.
 struct RefCountedItemEntry {
-    RefCountedItem* item;
+    NiRefObject* item;
     uint64_t unk08;
 };
 
@@ -3819,7 +3819,7 @@ void BSTArray_BSMeshCombiner_ShapeEntry_BSTArrayHeapAllocator_dtor(RefCountedIte
         if (count) {
             uint64_t remaining = count;
             do {
-                RefCountedItem* item = items->item;
+                NiRefObject* item = items->item;
                 if (item) {
                     item->DecRefCount();
                 }
@@ -3891,18 +3891,18 @@ namespace ns_BSTObjectArena_NiPointer_NiNode_BSTObjectArenaScrapAlloc_32_dtor {
 extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void* q, void* page);
 extern "C" void BSTObjectArenaScrapAllocBase_dtor(void* q);
 
-struct RefObj {
+struct NiRefObject {
     virtual void Unused() {}
     virtual void ReleaseThis() = 0;
-    long refCount;
+    long m_uiRefCount;
     uint32_t DecRef() {
-        uint32_t r = (uint32_t)_InterlockedDecrement(&refCount);
+        uint32_t r = (uint32_t)_InterlockedDecrement(&m_uiRefCount);
         if (r == 0) ReleaseThis();
         return r;
     }
 };
 struct SmartPtr {
-    RefObj* ptr;
+    NiRefObject* ptr;
     ~SmartPtr() {
         if (ptr) ptr->DecRef();
     }
@@ -4379,23 +4379,23 @@ RefPtr* BSTSmartPointer_operator_assign_BGSStaticCollection(RefPtr* self, RefPtr
 // @f4 0x140302dd0
 namespace ns_BSTSmartPointer_operator_assign_QueuedBGSStaticCollection {
 // A reference-counted object with a virtual destructor; the count lives at +0x30.  src: modding community (BSIntrusiveRefCounted)
-struct RefObject {
-    virtual ~RefObject();
+struct IOTask {
+    virtual ~IOTask();
     char unknown008[0x28];
     volatile long refCount;
 };
 
 // A counted pointer.  src: modding community (BSTSmartPointer)
 struct RefPtr {
-    RefObject* object;
+    IOTask* object;
 
-    RefPtr* BSTSmartPointer_operator_assign_QueuedBGSStaticCollection(RefObject* other);
+    RefPtr* BSTSmartPointer_operator_assign_QueuedBGSStaticCollection(IOTask* other);
 };
 
 // Takes a reference to the new object and releases the old one.
-RefPtr* RefPtr::BSTSmartPointer_operator_assign_QueuedBGSStaticCollection(RefObject* apRhs)
+RefPtr* RefPtr::BSTSmartPointer_operator_assign_QueuedBGSStaticCollection(IOTask* apRhs)
 {
-    RefObject* old = object;
+    IOTask* old = object;
     if (apRhs != old) {
         if (apRhs)
             _InterlockedIncrement(&apRhs->refCount);
@@ -4504,14 +4504,14 @@ FlaggedObject* Setting_operator_assign_bool(FlaggedObject* self, bool abValue)
 
 // @f4 0x140302f80
 namespace ns_hknpBodyCinfo_operator_assign {
-struct Ref { virtual void Delete(unsigned);virtual void slot1();virtual void slot2();virtual void Release();
+struct hkReferencedObject { virtual void Delete(unsigned);virtual void slot1();virtual void getClassType();virtual void Release();
  union {long refs;struct {unsigned short count,flags;};};unsigned unk0c;
  void Add(){if(flags){long old,next;do{old=refs;next=(old&0xffff0000)|((old+1)&0xffff);}while(_InterlockedCompareExchange(&refs,next,old)!=old);}}
  void Drop(){if(flags){long old,next;do{old=refs;next=(old&0xffff0000)|((old-1)&0xffff);}while(_InterlockedCompareExchange(&refs,next,old)!=old);if((unsigned short)next==0)Release();}}
 };
 
 struct Name{const char* text;void hkStringPtr_operator_assign(const Name&);};
-struct hknpBodyCinfo{void* shape;unsigned reserved,motion;unsigned char quality;unsigned short material;unsigned filter,flags;float distance;Name name;unsigned long long user;__m128 position,orientation;unsigned char spu;Ref* frame;hknpBodyCinfo& operator=(const hknpBodyCinfo&);};
+struct hknpBodyCinfo{void* shape;unsigned reserved,motion;unsigned char quality;unsigned short material;unsigned filter,flags;float distance;Name name;unsigned long long user;__m128 position,orientation;unsigned char spu;hkReferencedObject* frame;hknpBodyCinfo& operator=(const hknpBodyCinfo&);};
 // src: PC_PDB_2019 0x140302f80
 hknpBodyCinfo& hknpBodyCinfo::operator=(const hknpBodyCinfo& other){shape=other.shape;reserved=other.reserved;motion=other.motion;quality=other.quality;material=other.material;filter=other.filter;flags=other.flags;distance=other.distance;name.hkStringPtr_operator_assign(other.name);user=other.user;position=other.position;orientation=other.orientation;spu=other.spu;if(other.frame)other.frame->Add();if(frame)frame->Drop();frame=other.frame;return *this;}
 }   // namespace ns_hknpBodyCinfo_operator_assign
@@ -4722,7 +4722,7 @@ public:
 
 // A reference-counted object with its count at +0x30 that deletes itself through its first virtual (the deleting
 // destructor, flag 1 = free the memory) when the count reaches zero; DecRefCount returns the new count.
-class RefObjectCountAt30
+class IOTask
 {
 public:
 	virtual void* DeletingDestructor(unsigned int a_flags);
@@ -4736,11 +4736,11 @@ public:
 		return count;
 	}
 
-	void*         unk08;       // 08
-	void*         unk10;       // 10
-	void*         unk18;       // 18
-	void*         unk20;       // 20
-	void*         unk28;       // 28
+	void*         iKey;       // 08
+	void*         pLeft;       // 10
+	void*         pRight;       // 18
+	void*         ppRoot;       // 20
+	void*         uiParentAndBlack;       // 28
 	volatile long m_refCount;  // 30
 };
 
@@ -4750,29 +4750,29 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(MemoryManager* a_manager, int* a_state);
 
 // The constructor of the object created here (0xd8 bytes): takes the owner's word at +0x18 and pointer at +0x10.
-RefObjectCountAt30* QueuedBGSStaticCollection_ctor(void* a_memory, unsigned int a_value, void* a_pointer);
+IOTask* QueuedBGSStaticCollection_ctor(void* a_memory, unsigned int a_value, void* a_pointer);
 
 // An owner of a lazily created reference-counted object: the object pointer at +8, then the two values its
 // constructor is given.
 struct LazyObjectOwner3032d0
 {
 	void*                         unk00;     // 00
-	NiPointer<RefObjectCountAt30> m_object;  // 08
+	NiPointer<IOTask> m_object;  // 08
 	void*                         m_pointer; // 10
 	unsigned int                  m_value;   // 18
 
-	NiPointer<RefObjectCountAt30>& BSAutoQueuedResourceCollection_QueuedBGSStaticCollection_operator_arrow();
+	NiPointer<IOTask>& BSAutoQueuedResourceCollection_QueuedBGSStaticCollection_operator_arrow();
 };
 
 // Returns the object, creating it on first use from the game's memory manager (set up first if needed).
-NiPointer<RefObjectCountAt30>& LazyObjectOwner3032d0::BSAutoQueuedResourceCollection_QueuedBGSStaticCollection_operator_arrow()
+NiPointer<IOTask>& LazyObjectOwner3032d0::BSAutoQueuedResourceCollection_QueuedBGSStaticCollection_operator_arrow()
 {
 	if (!m_object.m_object) {
 		if (MemoryManager_Instance_uiinitFence != 2)
 			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 		void* memory = MemoryManager_Instance_cbuffer.Allocate(0xd8, 0, false);
-		RefObjectCountAt30* object = memory ? QueuedBGSStaticCollection_ctor(memory, m_value, m_pointer) : 0;
-		RefObjectCountAt30* old = m_object.m_object;
+		IOTask* object = memory ? QueuedBGSStaticCollection_ctor(memory, m_value, m_pointer) : 0;
+		IOTask* old = m_object.m_object;
 		if (object != old) {
 			if (object) {
 				_InterlockedIncrement(&object->m_refCount);
@@ -6339,8 +6339,8 @@ struct RefCounted {
 struct RootFacade {
     void* vtable;            // 0x000
     uint8_t pad08[0x1b8];    // 0x008
-    void* field1c0;          // 0x1c0
-    void* field1c8;          // 0x1c8
+    void* spHandleA_pPtr;          // 0x1c0
+    void* RootHandle_pEntry;          // 0x1c8
 };
 
 // Creates a copy of the facade and fills it from the source.
@@ -6355,24 +6355,24 @@ RootFacade* RootFacade_Clone(RootFacade* self, void* arCloning)
         BSFadeNode_ctor(facade);
         void*& vtable = facade->vtable;
         vtable = BGSStaticCollection_RootFacade_vftable;
-        facade->field1c0 = NULL;
-        facade->field1c8 = NULL;
+        facade->spHandleA_pPtr = NULL;
+        facade->RootHandle_pEntry = NULL;
     } else {
         facade = NULL;
     }
 
     BSFadeNode_CopyMembers(self, facade, arCloning);
 
-    void* source = self->field1c0;
-    void* old = facade->field1c0;
+    void* source = self->spHandleA_pPtr;
+    void* old = facade->spHandleA_pPtr;
     if (source != old) {
         if (source != NULL)
             _InterlockedIncrement(&((RefCounted*)source)->count);
-        facade->field1c0 = source;
+        facade->spHandleA_pPtr = source;
         BSTSmartPointerIntrusiveRefCount_Release_BGSStaticCollection(old);
     }
 
-    BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager(&facade->field1c8, &self->field1c8);
+    BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager(&facade->RootHandle_pEntry, &self->RootHandle_pEntry);
     return facade;
 }
 }   // namespace ns_BGSStaticCollection_RootFacade_CreateClone
@@ -6435,15 +6435,15 @@ void ObjectEntryArray::BSTArray_BSMeshCombiner_ShapeEntry_BSTArrayHeapAllocator_
 
 // @f4 0x140304b50
 namespace ns_BSTArray_NiPointer_BSTriShape_BSTArrayHeapAllocator_DestructItems {
-struct RefCounted  // src: reasoned
+struct NiRefObject  // src: reasoned
 {
-	virtual ~RefCounted() {}
+	virtual ~NiRefObject() {}
 	virtual void DeleteThis() {}
-	long refCount;
+	long m_uiRefCount;
 
 	void DecRef()
 	{
-		if ( _InterlockedDecrement( &refCount ) == 0 )
+		if ( _InterlockedDecrement( &m_uiRefCount ) == 0 )
 		{
 			DeleteThis();
 		}
@@ -6483,7 +6483,7 @@ void ArrayView<T>::BSTArray_NiPointer_BSTriShape_BSTArrayHeapAllocator_DestructI
 	}
 }
 
-template void ArrayView< RefPtr<RefCounted> >::BSTArray_NiPointer_BSTriShape_BSTArrayHeapAllocator_DestructItems( uint32_t startIndex, uint32_t count );
+template void ArrayView< RefPtr<NiRefObject> >::BSTArray_NiPointer_BSTriShape_BSTArrayHeapAllocator_DestructItems( uint32_t startIndex, uint32_t count );
 }   // namespace ns_BSTArray_NiPointer_BSTriShape_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x140304ba0
@@ -6558,7 +6558,7 @@ namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESBoundObject_BS
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESBoundObject_BSSimpleList_BGSStaticCollection_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)

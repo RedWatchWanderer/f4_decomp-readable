@@ -595,7 +595,7 @@ bool ThirdPersonState::GetFreeRotationMode() const
 namespace ns_ThirdPersonState_SetFreeRotationMode {
 class Actor;
 
-struct RefBase {            // BSHandleRefObject-like at Actor+0x20
+struct NiRefObject {            // BSHandleRefObject-like at Actor+0x20
     virtual void r0() throw();
     virtual void DeleteThis() throw();
     volatile long m_uiRefCount;
@@ -886,7 +886,7 @@ public:
     virtual void s276() throw();
     virtual bool Check277() throw();
     char pad8[0x18];
-    RefBase ref;            // +0x20
+    NiRefObject ref;            // +0x20
     char pad30[0x100];
     unsigned int flags130;  // +0x130
 };

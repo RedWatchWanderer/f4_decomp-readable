@@ -414,16 +414,16 @@ class hknpConstraintSolver : public hkReferencedObject
   public:
     virtual void allocateTemps() = 0;
     virtual void solveJacobians() = 0;
-    virtual void unknown30() = 0;
-    virtual void unknown38() = 0;
-    virtual void unknown40() = 0;
-    virtual void unknown48() = 0;
-    virtual void unknown50() = 0;
-    virtual void unknown58() = 0;
-    virtual void unknown60() = 0;
-    virtual void unknown68() = 0;
-    virtual void unknown70() = 0;
-    virtual void unknown78() = 0;
+    virtual void getContactSolverType() = 0;
+    virtual void createInjectors() = 0;
+    virtual void destroyInjectors() = 0;
+    virtual void bindInjectors() = 0;
+    virtual void flushInjectors() = 0;
+    virtual void initInjector() = 0;
+    virtual void setMergeFriction() = 0;
+    virtual void injectJacobian() = 0;
+    virtual void initConstants() = 0;
+    virtual void hintUsingSameBodies() = 0;
     virtual void flushJacobians(hknpCsContactJacInjector* jacInjector) = 0; // 80
 };
 

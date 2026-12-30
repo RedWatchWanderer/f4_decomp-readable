@@ -159,9 +159,9 @@ struct Unused;
 // Tests items.  src: reasoned name
 struct Checker {
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
+    virtual void Add();
+    virtual void Remove();
+    virtual void WriteSetting();
     virtual bool Check(Item* item) = 0;  // vtable +0x20
 };
 
@@ -627,13 +627,13 @@ class TESFullName
 {
 public:
     virtual ~TESFullName();
-    virtual void fn01();
-    virtual void fn02();
-    virtual void fn03();
-    virtual void fn04();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void fn05();
     virtual void fn06();
-    virtual void fn07();
+    virtual void GetFullNameLength();
     virtual const char* GetFullName();                           // slot 8
     void TESFullName_LoadFullNameChunk(TESFile* file);                            // loads FULL
 
@@ -1160,7 +1160,7 @@ void BGSConstructibleObject::SetMenuArt(BGSArtObject* apObj)
 
 // @f4 0x1402e8020
 namespace ns_BGSConstructibleObject_CanBeCreatedOnWorkbench {
-struct Source_BGSConstructibleObject_CanBeCreatedOnWorkbench {
+struct BGSKeywordForm {
     virtual void Slot0();
     virtual bool Query(void* key, void* extra);
 };
@@ -1218,7 +1218,7 @@ struct TESFurniture {
     DestructibleObjectData* pData;
     void* unkc8;
     void* unkd0;
-    Source_BGSConstructibleObject_CanBeCreatedOnWorkbench source;
+    BGSKeywordForm source;
 };
 
 extern void* pPlayer_2;
@@ -3092,7 +3092,7 @@ namespace ns_BSTScatterTableKernel_GetAt_BGSConstructibleObject_2 {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BGSConstructibleObject_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
@@ -3917,7 +3917,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;

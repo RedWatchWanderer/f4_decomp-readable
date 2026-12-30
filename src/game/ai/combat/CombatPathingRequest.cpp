@@ -974,12 +974,12 @@ public:
 	virtual void V8();
 	virtual void V9();
 	virtual void V10();
-	virtual void V11();
-	virtual void V12();
-	virtual void V13();
-	virtual void V14();
+	virtual void DoWriteNumericID();
+	virtual void DoWritePathingRequest();
+	virtual void DoWritePathingSolution();
+	virtual void DoWritePlayIdleResult();
 	virtual void V15();
-	virtual unsigned int V16();
+	virtual unsigned int GetType();
 	unsigned __int64 u8;
 };
 
@@ -1011,7 +1011,7 @@ void BSPathingRequest_Write(CombatPathingRequest*, Arg1*);
 
 void CombatPathingRequest_Write(CombatPathingRequest* apThis, Arg1* arStream)
 {
-	unsigned int r0 = arStream->V16();
+	unsigned int r0 = arStream->GetType();
 	unsigned int v0 = (unsigned int)r0;
 	unsigned int classType = PathingStreamSaveGame_GetClassType();
 	if (v0 == (unsigned int)classType)
@@ -1045,11 +1045,11 @@ public:
 	virtual void V10();
 	virtual void V11();
 	virtual void V12();
-	virtual void V13();
-	virtual void V14();
-	virtual void V15();
+	virtual void DoReadPathingRequest();
+	virtual void DoReadPathingSolution();
+	virtual void DoReadPlayIdleResult();
 	virtual void V16();
-	virtual unsigned int V17();
+	virtual unsigned int GetType();
 	unsigned __int64 u8;
 };
 
@@ -1082,7 +1082,7 @@ void BSPathingRequest_Read(CombatPathingRequest*, Arg1*);
 
 void CombatPathingRequest_Read(CombatPathingRequest* apThis, Arg1* arStream)
 {
-	unsigned int r0 = arStream->V17();
+	unsigned int r0 = arStream->GetType();
 	unsigned int v0 = (unsigned int)r0;
 	unsigned int classType = PathingStreamLoadGame_GetClassType();
 	if (v0 == (unsigned int)classType)
@@ -1121,17 +1121,17 @@ public:
 };
 
 extern void BGSSaveGameBuffer_SaveFormID_TESForm(BGSSaveGameBuffer *, TESForm *, unsigned);
-struct HandleRef {
-  virtual ~HandleRef();
+struct NiRefObject {
+  virtual ~NiRefObject();
   virtual void DeleteThis();
-  long referenceCount;
+  long m_uiRefCount;
   void release() {
-    if (!(_InterlockedDecrement(&referenceCount) & 0x3ff))
+    if (!(_InterlockedDecrement(&m_uiRefCount) & 0x3ff))
       DeleteThis();
   }
 };
 struct ObjectReference : TESForm {
-  HandleRef handle;
+  NiRefObject handle;
 };
 struct ResolvedReference {
   ObjectReference *value;
@@ -3010,17 +3010,17 @@ unsigned int GetTypeCRC_CombatPathBuilderOpen()
 
 // @f4 0x1411f13b0
 namespace ns_CombatNavmeshSearch_GetGoalPolicy_CombatPathingGoalPolicyMultiGoal {
-class CombatPathingTypeSink
+class CombatNavmeshSearch
 {
 public:
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Unknown07();
+    virtual void GetNodeConnections();
+    virtual void IsGoalNode();
+    virtual void AddStartNode();
+    virtual void AddStartNodes();
+    virtual void AddNode();
+    virtual void AddGoalNode();
+    virtual void Search();
     virtual bool WriteTypeID(uint32_t typeID);
 };
 
@@ -3029,7 +3029,7 @@ extern uint32_t CombatPathingGoalPolicyLocation_GetClassType_uiclassType;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* typeID, const char* name, void* arg3, void* arg4);
 
 // src: STRING "CombatPathingGoalPolicyLocation": hands the class's lazily registered type id to the sink
-void WriteCombatPathingGoalPolicyLocationType(CombatPathingTypeSink* sink)
+void WriteCombatPathingGoalPolicyLocationType(CombatNavmeshSearch* sink)
 {
     uint32_t typeID;
     if (!(CombatPathingGoalPolicyLocation_GetClassType_local_static_guard & 1)) {
@@ -6015,8 +6015,8 @@ struct Container {
 
 struct Handler {
     virtual void slot_0();
-    virtual void slot_1();
-    virtual void slot_2();
+    virtual void GetNodeConnections();
+    virtual void IsGoalNode();
     virtual void process(Element* element, float value);
 };
 
@@ -6058,8 +6058,8 @@ struct Container {
 
 struct Handler {
     virtual void slot_0();
-    virtual void slot_1();
-    virtual void slot_2();
+    virtual void GetNodeConnections();
+    virtual void IsGoalNode();
     virtual void process(Element* element, float value);
 };
 
@@ -7091,7 +7091,7 @@ bool EventTracker::CombatNavmeshSearchT_IsGoalNode_CombatPathingGoalPolicyMultiG
 
 // @f4 0x1411f6760
 namespace ns_BSPathingStream_Trait_BSNavmeshTriLocation_Read {
-struct VObject {
+struct BSPathingStreamRead {
     virtual void Unk_00();
     virtual void Unk_01();
     virtual void Unk_02();
@@ -7106,10 +7106,10 @@ struct VObject {
     virtual void Unk_0B();
     virtual void Unk_0C(__int64);
 };
-struct VObject2 {
+struct BSNavmeshInfoMap {
     virtual void Unk_00();
-    virtual void Unk_01();
-    virtual __int64 Unk_02(int);
+    virtual void GetNavMeshInfoFixID();
+    virtual __int64 GetNavmeshInfo(int);
 };
 typedef void (*Callback)(__int64, __int64);
 typedef unsigned char (*Callback2)(__int64, __int64);
@@ -7123,12 +7123,12 @@ unsigned char BSPathingStream_Trait_BSNavmeshTriLocation_Read(__int64 obj, __int
     *(__int64*)obj;
     __int64 value = (__int64)&value2;
     value2 = 0;
-    ((VObject*)obj)->Unk_0C(value);
+    ((BSPathingStreamRead*)obj)->Unk_0C(value);
     unsigned int value3 = value2;
     if (value3 != 0) {
         ptr = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
         *(__int64*)ptr;
-        *(__int64*)arVal = ((VObject2*)ptr)->Unk_02((int)value3);
+        *(__int64*)arVal = ((BSNavmeshInfoMap*)ptr)->GetNavmeshInfo((int)value3);
     } else {
         *(int*)arVal = 0;
         *(int*)(arVal + 4) = 0;

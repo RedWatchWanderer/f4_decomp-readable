@@ -3,27 +3,27 @@
 // src: PC_PDB_2019 0x142138da0
 
 // The global memory router; only the allocation slot this wrapper reaches is described.
-class MemoryRouter
+class MemoryHeap
 {
 public:
     virtual void V00();
-    virtual void V01();
-    virtual void V02();
-    virtual void V03();
-    virtual void V04();
-    virtual void V05();
-    virtual void V06();
-    virtual void V07();
-    virtual void V08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void V09();
     virtual void V10();
-    virtual void V11();
-    virtual void V12();
+    virtual void Realloc();
+    virtual void Free();
     virtual void V13();
     virtual void* Alloc(const void* p, unsigned __int64 size, const int* alignment);  // 0x70
 };
 
-extern MemoryRouter* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 namespace Scaleform
 {

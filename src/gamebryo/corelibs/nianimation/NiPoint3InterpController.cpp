@@ -471,9 +471,9 @@ class NiInterpController;
 void NiTimeController_dtor(NiInterpController* object);  // NiInterpController's destructor
 
 // src: modding community (NiRefObject: reference count at +8, DeleteThis is vtable slot 1)
-class NiPoint3InterpControllerMemberRef {
+class NiRefObject {
 public:
-    virtual ~NiPoint3InterpControllerMemberRef();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
 
     volatile long refCount;  // 08
@@ -490,14 +490,14 @@ struct NiPoint3InterpControllerDtorView {
     void* unk30;
     void* unk38;
     void* unk40;
-    NiPoint3InterpControllerMemberRef* member;  // 48
+    NiRefObject* member;  // 48
 };
 
 // src: RTTI (slot 0 of NiPoint3InterpController's vtable: its scalar deleting destructor, written out). Releases the reference at
 // +0x48 (an NiPointer), runs NiInterpController's destructor, and returns the memory to the engine heap when bit 0 of flags is set.
 void* ScalarDeletingDestructor(NiPoint3InterpControllerDtorView* object, unsigned int flags)
 {
-    NiPoint3InterpControllerMemberRef* member = object->member;
+    NiRefObject* member = object->member;
     if (member && _InterlockedDecrement(&member->refCount) == 0) {
         member->DeleteThis();
     }

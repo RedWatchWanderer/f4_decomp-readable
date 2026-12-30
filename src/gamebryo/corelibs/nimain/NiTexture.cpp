@@ -175,7 +175,7 @@ public:
 };
 
 // the renderer's texture creation interface (slot 27 creates the streamed texture)
-class NiTextureCreator
+class IRendererResourceManager
 {
 public:
     virtual void VirtualSlot00(); virtual void VirtualSlot01(); virtual void VirtualSlot02(); virtual void VirtualSlot03();
@@ -188,7 +188,7 @@ public:
     virtual void CreateStreamingTexture(NiTexture* apTexture, const void* apUserDataIn, void* apUserDataOut) throw();
 };
 
-extern NiTextureCreator* IRendererResourceManager_pInstance;
+extern IRendererResourceManager* IRendererResourceManager_pInstance;
 extern const char str_ddx[];   // "ddx"
 
 // src: PC_PDB_2019 0x141ba5050

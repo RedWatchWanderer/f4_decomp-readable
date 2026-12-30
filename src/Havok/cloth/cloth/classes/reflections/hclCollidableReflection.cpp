@@ -25,14 +25,14 @@ void finishLoadedObjecthclCollidable(uint64_t p)
 namespace ns_cleanupLoadedObjecthclCollidable {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hclCollidable;
 
-struct Object
+struct hclCollidable
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthclCollidable(Object* p)
+void cleanupLoadedObjecthclCollidable(hclCollidable* p)
 {
     p->vf0(0);
 }

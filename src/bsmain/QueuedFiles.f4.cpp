@@ -151,7 +151,7 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* manager, int* state);
 void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
 
-class Counted
+class IOTask
 {
 public:
     virtual void DeleteThis(uint32_t flags);
@@ -191,7 +191,7 @@ class QueuedFile : public QueuedFileBase_IOTask_dtor
 public:
     virtual ~QueuedFile();
 
-    Counted* counted;   // 0x48
+    IOTask* counted;   // 0x48
     QueuedChildren* heap;         // 0x50
 };
 
@@ -203,7 +203,7 @@ QueuedFile::~QueuedFile()
         h->pChildrenA.BSTArray_NiPointer_QueuedFile_BSTSmallArrayHeapAllocator_40_dtor();
         delete h;
     }
-    Counted* c = counted;
+    IOTask* c = counted;
     if (c && AtomicDecrement(&c->refCount) == 0)
         c->DeleteThis(1);
 }

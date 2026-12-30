@@ -287,40 +287,40 @@ void SaveBinary(NiMultiTargetTransformController* controller, NiStream& kStream)
 // @f4 0x141c1c3e0
 namespace ns_NiMultiTargetTransformController_IsEqual {
 // src: modding community (Gamebryo NiObject: IsEqual is vtable slot 31)
-class MultiTarget {
+class NiAVObject {
 public:
-    virtual ~MultiTarget();
-    virtual void Unk01();
-    virtual void Unk02();
+    virtual ~NiAVObject();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void Unk03();
     virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void Unk13();
-    virtual void Unk14();
-    virtual void Unk15();
-    virtual void Unk16();
-    virtual void Unk17();
-    virtual void Unk18();
-    virtual void Unk19();
-    virtual void Unk20();
-    virtual void Unk21();
-    virtual void Unk22();
-    virtual void Unk23();
-    virtual void Unk24();
-    virtual void Unk25();
-    virtual void Unk26();
-    virtual void Unk27();
-    virtual void Unk28();
-    virtual void Unk29();
-    virtual void Unk30();
-    virtual bool IsEqual(MultiTarget* other);
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual bool IsEqual(NiAVObject* other);
 };
 
 // src: RTTI (.?AVNiMultiTargetTransformController@@) seen through the members this function compares; a separate
@@ -336,7 +336,7 @@ struct MultiTargetControllerView {
     void* unk38;
     void* unk40;
     void* unk48;
-    MultiTarget** targets;   // 50
+    NiAVObject** targets;   // 50
     uint16_t targetCount;    // 58
 };
 
@@ -1086,12 +1086,12 @@ public:
     virtual void unknown158();
     virtual void unknown160();
     virtual void unknown168();
-    virtual void unknown170();
-    virtual void unknown178();
-    virtual void unknown180();
-    virtual void unknown188();
-    virtual void unknown190();
-    virtual bool unknown198() const;   // whether the interpolator supports transform values
+    virtual void IsBoolValueSupported();
+    virtual void IsFloatValueSupported();
+    virtual void IsQuaternionValueSupported();
+    virtual void IsPoint3ValueSupported();
+    virtual void IsColorAValueSupported();
+    virtual bool IsTransformValueSupported() const;   // whether the interpolator supports transform values
 
     unsigned char unknown008[0x8];
 };
@@ -1110,7 +1110,7 @@ public:
 
 bool NiMultiTargetTransformController::NiMultiTargetTransformController_InterpolatorIsCorrectType(NiInterpolator* pkInterpolator, uint16_t usIndex) const
 {
-    return pkInterpolator->unknown198();
+    return pkInterpolator->IsTransformValueSupported();
 }
 }   // namespace ns_NiMultiTargetTransformController_InterpolatorIsCorrectType
 

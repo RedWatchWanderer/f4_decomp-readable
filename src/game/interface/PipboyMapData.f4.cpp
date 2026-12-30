@@ -4470,7 +4470,7 @@ class PipboyValue
 {
 public:
     virtual ~PipboyValue();
-    virtual void Virtual01(); virtual void Virtual02(); virtual void Virtual03(); virtual void Virtual04();
+    virtual void ClearDirtyToGame(); virtual void Serialize(); virtual void SerializeChanges(); virtual void GetType();
     // src: reasoned name (virtual slot 5: marks the value changed so the Pip-Boy is sent its new state)
     virtual void SetDirty();
 

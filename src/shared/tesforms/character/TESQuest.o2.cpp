@@ -241,18 +241,18 @@ struct FindRefConditionalStateData
     void* vftable;
     ConditionTarget* target;
     uint8_t pad[0x60];
-    void* m70;
-    void* m78;
-    void* m80;
-    void* m88;
+    void* ConditionChecker_pGoodDataArray;
+    void* ConditionChecker_pTimer;
+    void* ConditionChecker_pConditions;
+    void* ConditionChecker_pTimeOutRef;
     void* m90;
-    uint8_t m98;
+    uint8_t ConditionChecker_bContinued;
     uint8_t pad99[0x7];
     BSTArrayHeapAllocator allocator1;
     uint8_t padb0[8];
     BSTArrayHeapAllocator allocator2;
     uint8_t padc8[0x8];
-    void* md0;
+    void* pTimeOutLoc;
     int32_t md8;
 };
 
@@ -273,21 +273,21 @@ void* FindRefConditionalStateData_ctor(FindRefConditionalStateData* self)
     allocator1 = &self->allocator1;
     allocator2 = &self->allocator2;
 
-    self->m70 = zero;
-    self->m78 = zero;
-    self->m80 = zero;
-    self->m88 = zero;
+    self->ConditionChecker_pGoodDataArray = zero;
+    self->ConditionChecker_pTimer = zero;
+    self->ConditionChecker_pConditions = zero;
+    self->ConditionChecker_pTimeOutRef = zero;
     self->m90 = zero;
-    self->m98 = (uint8_t)zero;
+    self->ConditionChecker_bContinued = (uint8_t)zero;
 
     BSTArrayHeapAllocator_ctor(allocator1);
     BSTArrayBase_ctor((uint8_t*)allocator1 + 0x10);
     BSTArrayHeapAllocator_ctor(allocator2);
     BSTArrayBase_ctor((uint8_t*)allocator2 + 0x10);
 
-    self->md0 = zero;
+    self->pTimeOutLoc = zero;
     self->md8 = (int32_t)zero;
-    self->m70 = allocator1;
+    self->ConditionChecker_pGoodDataArray = allocator1;
     return self;
 }
 }   // namespace ns_FindRefConditionalStateData_ctor
@@ -299,7 +299,7 @@ class BGSRefAlias;
 class TESQuest;
 uint8_t* InitializeFields0And8And10And18And20And28And30And64And38And40And48And50And58And60(uint8_t* fields) throw();
 
-struct RefHolder
+struct NiRefObject
 {
     virtual void Dummy0();
     virtual void Destroy() throw();
@@ -310,7 +310,7 @@ class ExtraDataList;
 struct TESObjectREFR
 {
     uint8_t pad[0x20];
-    RefHolder holder;     // 0x20
+    NiRefObject holder;     // 0x20
     uint8_t pad2[0xd0];
     ExtraDataList* spExtraList;
 };
@@ -353,7 +353,7 @@ FindUnloadedUniqueNPCRefsForAliasVisitor* FindUnloadedUniqueNPCRefsForAliasVisit
         self->held = n;
         if (old)
         {
-            RefHolder* h = &old->holder;
+            NiRefObject* h = &old->holder;
             if (((_InterlockedExchangeAdd(&h->refCount, -1) - 1) & 0x3ff) == 0)
                 h->Destroy();
         }
@@ -1450,16 +1450,16 @@ void QueuedPromoteQuestTask_dtor(QueuedPromoteQuestTask* object)
 
 // @f4 0x1405ef640
 namespace ns_NiPointer_QueuedPromoteQuestTask_operator_assign {
-struct RefCounted
+struct IOTask
 {
 	virtual void* Dtor(unsigned int auiFlags);
 	char pad08[0x28];
 	long iRefCount;
 };
 
-RefCounted** NiPointer_QueuedPromoteQuestTask_operator_assign(RefCounted** apThis, RefCounted* apObject)
+IOTask** NiPointer_QueuedPromoteQuestTask_operator_assign(IOTask** apThis, IOTask* apObject)
 {
-	RefCounted* pOld = *apThis;
+	IOTask* pOld = *apThis;
 	if (pOld != apObject)
 	{
 		if (apObject)
@@ -2246,9 +2246,9 @@ struct Object4;
 
 struct FindUnloadedUniqueActorForAliasVisitor
 {
-    Object4* m0; // +0x0
-    Object2* m8; // +0x8
-    unsigned char m10; // +0x10
+    Object4* pOutData; // +0x0
+    Object2* pAlias; // +0x8
+    unsigned char bFound; // +0x10
 };
 
 struct Object2
@@ -2283,9 +2283,9 @@ unsigned char TESQuest_IsFormReserved(int);
 int FindUnloadedUniqueActorForAliasVisitor_operator_call(FindUnloadedUniqueActorForAliasVisitor* apThis, Object3* aData)
 {
     void* value;
-    if (apThis->m8->m20 == 6)
+    if (apThis->pAlias->m20 == 6)
     {
-        value = apThis->m8->m28;
+        value = apThis->pAlias->m28;
     }
     else
     {
@@ -2293,20 +2293,20 @@ int FindUnloadedUniqueActorForAliasVisitor_operator_call(FindUnloadedUniqueActor
     }
     if (aData->m0 == value)
     {
-        if ((((uint8_t)(apThis->m8->m1c >> 4) & 1)) != 0 || (TES_GetDeadCount(tes_2, aData->m0)) == 0)
+        if ((((uint8_t)(apThis->pAlias->m1c >> 4) & 1)) != 0 || (TES_GetDeadCount(tes_2, aData->m0)) == 0)
         {
-            if ((((uint8_t)(apThis->m8->m1c >> 7) & 1)) != 0 || BGSLocation_IsRefDisabled(aData->m8) == 0)
+            if ((((uint8_t)(apThis->pAlias->m1c >> 7) & 1)) != 0 || BGSLocation_IsRefDisabled(aData->m8) == 0)
             {
-                if ((((uint8_t)(apThis->m8->m1c >> 9) & 1)) != 0 || TESQuest_IsFormReserved(aData->m8) == 0)
+                if ((((uint8_t)(apThis->pAlias->m1c >> 9) & 1)) != 0 || TESQuest_IsFormReserved(aData->m8) == 0)
                 {
-                    apThis->m0->m0 = aData->m8;
-                    apThis->m0->m18 = aData->m10;
+                    apThis->pOutData->m0 = aData->m8;
+                    apThis->pOutData->m18 = aData->m10;
                 }
             }
         }
-        apThis->m10 = 1;
+        apThis->bFound = 1;
     }
-    return (apThis->m10 == 0);
+    return (apThis->bFound == 0);
 }
 }   // namespace ns_FindUnloadedUniqueActorForAliasVisitor_operator_call
 
@@ -5823,13 +5823,13 @@ struct HandleEntry
 };
 
 // Object a handle refers to: a virtual interface and a reference count word.
-class HandleObject
+class NiRefObject
 {
 public:
     virtual void Unused();
     virtual void DeleteThis();
 
-    long refcount;  // 08
+    long m_uiRefCount;  // 08
 };
 
 // The table the handles index into.
@@ -5860,13 +5860,13 @@ void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_Destroy_TESQues
 
     if ((entry->packed & 0x04000000) != 0 && ((entry->packed ^ id) & 0x03E00000) == 0)
     {
-        ((HandleObject*)entry->object)->refcount &= 0x3FF;
+        ((NiRefObject*)entry->object)->m_uiRefCount &= 0x3FF;
 
-        HandleObject* object = (HandleObject*)entry->object;
+        NiRefObject* object = (NiRefObject*)entry->object;
         if (object != 0)
         {
             entry->object = 0;
-            if ((_InterlockedDecrement(&object->refcount) & 0x3FF) == 0)
+            if ((_InterlockedDecrement(&object->m_uiRefCount) & 0x3FF) == 0)
                 object->DeleteThis();
         }
 
@@ -7135,9 +7135,9 @@ namespace ns_BGSLocAlias_IsLocAlias_TESQuest {
 extern "C" void* BGSLocAlias_Type;
 
 struct VTable {
-    void* unk00;
-    void* unk08;
-    void* unk10;
+    void* pTraits;
+    void* VTMethods_Data_Data;
+    void* VTMethods_Data_Size;
     void* (*getType)(void*);
 };
 
@@ -7163,9 +7163,9 @@ namespace ns_BGSRefCollectionAlias_IsRefCollectionAlias_TESQuest {
 extern "C" void* BGSRefAlias_CollType;
 
 struct VTable {
-    void* unk00;
-    void* unk08;
-    void* unk10;
+    void* pTraits;
+    void* VTMethods_Data_Data;
+    void* VTMethods_Data_Size;
     void* (*getType)(void*);
 };
 
@@ -8445,14 +8445,14 @@ uint32_t BGSBaseAlias::QForceToAlias() const
 
 // @f4 0x1405f5d90
 namespace ns_CheckRefAgainstConditionsFunc_ReGetTimedOutRef {
-struct HandleObject {
-    virtual ~HandleObject();
+struct NiRefObject {
+    virtual ~NiRefObject();
     virtual void DeleteThis();
-    long references;
+    long m_uiRefCount;
 
     void Release()
     {
-        const uint32_t remaining = _InterlockedExchangeAdd(&references, -1) - 1;
+        const uint32_t remaining = _InterlockedExchangeAdd(&m_uiRefCount, -1) - 1;
         if (!(remaining & 0x3ff))
             DeleteThis();
     }
@@ -8469,7 +8469,7 @@ struct TESForm {
 };
 struct TESObjectREFR : TESForm {
     unsigned char formState[0x18];
-    HandleObject handle;
+    NiRefObject handle;
 };
 struct ReferencePointer {
     TESObjectREFR* reference;
@@ -8479,7 +8479,7 @@ struct ReferencePointer {
         TESObjectREFR* previous = reference;
         if (previous != resolved) {
             if (resolved)
-                _InterlockedIncrement(&resolved->handle.references);
+                _InterlockedIncrement(&resolved->handle.m_uiRefCount);
             reference = resolved;
             if (previous)
                 previous->handle.Release();
@@ -9810,13 +9810,13 @@ public:
 struct FindRefConditionalStateData
 {
     uint64_t unk00; uint64_t unk08; uint64_t unk10; uint64_t unk18;
-    uint64_t unk20; uint64_t unk28; uint64_t unk30; uint64_t unk38;
+    uint64_t ConditionChecker_ParamData_pScopeEvent; uint64_t unk28; uint64_t unk30; uint64_t unk38;
     uint64_t unk40; uint64_t unk48; uint64_t unk50; uint64_t unk58;
     uint64_t unk60; uint64_t unk68; uint64_t unk70; uint64_t unk78;
-    uint64_t unk80; uint64_t unk88; uint64_t unk90; uint64_t unk98;
+    uint64_t ConditionChecker_pConditions; uint64_t unk88; uint64_t unk90; uint64_t unk98;
     BSTArray<uint32_t> refsA; // 0xa0
     BSTArray<uint32_t> refsB; // 0xb8
-    uint64_t unkD0;
+    uint64_t pTimeOutLoc;
     bool bFlagD8;
     bool bFlagD9;
     bool bFlagDA;

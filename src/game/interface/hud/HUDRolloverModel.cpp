@@ -1350,7 +1350,7 @@ struct GotRecord258 {
 GotRecord258* BSTSingletonImplicit_ActorValue_QInstance(void* source);  // the record for the source
 
 // src: reasoned name. The evaluator at +0x58 of the manager (vtable slot 1 gives a value for a subject).
-class SubjectEvaluator {
+class Actor {
 public:
     virtual void V00();
     virtual float Evaluate(void* subject);  // 08
@@ -1359,7 +1359,7 @@ public:
 // src: reasoned name. The view of the manager used here.
 struct TaskManagerEvaluatorView {
     char unk00[0x58];
-    SubjectEvaluator evaluator;  // 58
+    Actor evaluator;  // 58
 };
 
 // src: reasoned name (one of a pair of copies). Whether the manager's evaluator gives a positive value for the
@@ -1386,7 +1386,7 @@ struct GotRecord258 {
 GotRecord258* BSTSingletonImplicit_ActorValue_QInstance(void* source);  // the record for the source
 
 // src: reasoned name. The evaluator at +0x58 of the manager (vtable slot 1 gives a value for a subject).
-class SubjectEvaluator {
+class Actor {
 public:
     virtual void V00();
     virtual float Evaluate(void* subject);  // 08
@@ -1395,7 +1395,7 @@ public:
 // src: reasoned name. The view of the manager used here.
 struct TaskManagerEvaluatorView {
     char unk00[0x58];
-    SubjectEvaluator evaluator;  // 58
+    Actor evaluator;  // 58
 };
 
 // src: reasoned name (one of a pair of copies). Whether the manager's evaluator gives a positive value for the
@@ -1941,63 +1941,63 @@ namespace ns_HUDRolloverModel_lambda_9ea4cd3c_operator_call {
 class LookupKey;
 
 // src: reasoned name. An object whose virtual at slot 0x31 (+0x188) is called.
-class SlotObject49 {
+class TESObjectREFR {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void Unk05();
     virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0A();
-    virtual void Unk0B();
-    virtual void Unk0C();
-    virtual void Unk0D();
-    virtual void Unk0E();
-    virtual void Unk0F();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void Unk13();
-    virtual void Unk14();
-    virtual void Unk15();
-    virtual void Unk16();
-    virtual void Unk17();
-    virtual void Unk18();
-    virtual void Unk19();
-    virtual void Unk1A();
-    virtual void Unk1B();
-    virtual void Unk1C();
-    virtual void Unk1D();
-    virtual void Unk1E();
-    virtual void Unk1F();
-    virtual void Unk20();
-    virtual void Unk21();
-    virtual void Unk22();
-    virtual void Unk23();
-    virtual void Unk24();
-    virtual void Unk25();
-    virtual void Unk26();
-    virtual void Unk27();
-    virtual void Unk28();
-    virtual void Unk29();
-    virtual void Unk2A();
-    virtual void Unk2B();
-    virtual void Unk2C();
-    virtual void Unk2D();
-    virtual void Unk2E();
-    virtual void Unk2F();
-    virtual void Unk30();
-    virtual void Invoke();  // slot 0x31
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange();
+    virtual void RemoveChange();
+    virtual void FindInFileFast();
+    virtual void CheckSaveGame();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void InitItemImpl();
+    virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType();
+    virtual void GetFormDetailedString();
+    virtual void GetKnown();
+    virtual void GetRandomAnim();
+    virtual void GetPlayable();
+    virtual void IsHeadingMarker();
+    virtual void IsHeadtrackMarker();
+    virtual void GetDangerous();
+    virtual void QHasCurrents();
+    virtual void GetObstacle();
+    virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap();
+    virtual void GetMustUpdate();
+    virtual void SetOnLocalMap();
+    virtual void GetIgnoredBySandbox();
+    virtual void SetDelete();
+    virtual void SetAltered();
+    virtual void SaveObjectBound();
+    virtual void LoadObjectBound();
+    virtual void SavePreviewTransform();
+    virtual void LoadPreviewTransform();
+    virtual void IsBoundObject();
+    virtual void IsObject();
+    virtual void IsMagicItem();
+    virtual void IsWater();  // slot 0x31
 };
 
 // src: reasoned name. What the lookup returns: a pointer to the object.
 struct SlotObjectRef {
-    SlotObject49* object;
+    TESObjectREFR* object;
 };
 
 SlotObjectRef* BSTCachedCalculation_lambda_074410dc_operator_call(LookupKey* key);  // finds the object for the key
@@ -2010,7 +2010,7 @@ struct LookupHolder {
 // src: reasoned name (one instance of a forwarding template). Calls slot 0x31 of the held key's object.
 void HUDRolloverModel_lambda_9ea4cd3c_operator_call(const LookupHolder* holder)
 {
-    BSTCachedCalculation_lambda_074410dc_operator_call(holder->key)->object->Invoke();
+    BSTCachedCalculation_lambda_074410dc_operator_call(holder->key)->object->IsWater();
 }
 }   // namespace ns_HUDRolloverModel_lambda_9ea4cd3c_operator_call
 
@@ -2473,7 +2473,7 @@ namespace ns_HUDRolloverModel_lambda_b74c8fcc_operator_call {
 struct Object;
 struct Type1_0;
 struct Result0;
-class Type3_0;
+class TESObjectREFR;
 struct Type4_8;
 
 struct Object
@@ -2492,63 +2492,63 @@ struct Type1_0
 
 struct Result0
 {
-	Type3_0* p0;
+	TESObjectREFR* p0;
 };
 
-class Type3_0
+class TESObjectREFR
 {
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
+	virtual void GetFormComponentType();
+	virtual void InitializeDataComponent();
+	virtual void ClearDataComponent();
+	virtual void InitComponent();
 	virtual void V5();
 	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11();
-	virtual void V12();
-	virtual void V13();
-	virtual void V14();
-	virtual void V15();
-	virtual void V16();
-	virtual void V17();
-	virtual void V18();
-	virtual void V19();
-	virtual void V20();
-	virtual void V21();
-	virtual void V22();
-	virtual void V23();
-	virtual void V24();
-	virtual void V25();
-	virtual void V26();
-	virtual void V27();
-	virtual void V28();
-	virtual void V29();
-	virtual void V30();
-	virtual void V31();
-	virtual void V32();
-	virtual void V33();
-	virtual void V34();
-	virtual void V35();
-	virtual void V36();
-	virtual void V37();
-	virtual void V38();
-	virtual void V39();
-	virtual void V40();
-	virtual void V41();
-	virtual void V42();
-	virtual void V43();
-	virtual void V44();
-	virtual void V45();
-	virtual void V46();
-	virtual void V47();
-	virtual void V48();
-	virtual unsigned char V49();
+	virtual void InitializeData();
+	virtual void ClearData();
+	virtual void Load();
+	virtual void LoadPartial();
+	virtual void LoadEdit();
+	virtual void CreateDuplicateForm();
+	virtual void AddChange();
+	virtual void RemoveChange();
+	virtual void FindInFileFast();
+	virtual void CheckSaveGame();
+	virtual void SaveGame();
+	virtual void LoadGame();
+	virtual void InitLoadGame();
+	virtual void FinishLoadGame();
+	virtual void Revert();
+	virtual void InitItemImpl();
+	virtual void GetRevertFile();
+	virtual void GetDescriptionOwnerFile();
+	virtual void GetSavedFormType();
+	virtual void GetFormDetailedString();
+	virtual void GetKnown();
+	virtual void GetRandomAnim();
+	virtual void GetPlayable();
+	virtual void IsHeadingMarker();
+	virtual void IsHeadtrackMarker();
+	virtual void GetDangerous();
+	virtual void QHasCurrents();
+	virtual void GetObstacle();
+	virtual void QIsLODLandObject();
+	virtual void GetOnLocalMap();
+	virtual void GetMustUpdate();
+	virtual void SetOnLocalMap();
+	virtual void GetIgnoredBySandbox();
+	virtual void SetDelete();
+	virtual void SetAltered();
+	virtual void SaveObjectBound();
+	virtual void LoadObjectBound();
+	virtual void SavePreviewTransform();
+	virtual void LoadPreviewTransform();
+	virtual void IsBoundObject();
+	virtual void IsObject();
+	virtual void IsMagicItem();
+	virtual unsigned char IsWater();
 };
 
 struct Member8_Type4_8
@@ -2573,7 +2573,7 @@ unsigned char HUDRolloverModel_lambda_b74c8fcc_operator_call(Object* apThis)
 	if (!v0->u1)
 	{
 	Result0* r0 = BSTCachedCalculation_lambda_074410dc_operator_call(v0->u8);
-	unsigned char r1 = r0->p0->V49();
+	unsigned char r1 = r0->p0->IsWater();
 	v0->u0 = (unsigned char)r1;
 	if (!v0->u1)
 	{
@@ -4435,7 +4435,7 @@ struct Object10;
 struct Object11;
 struct Object12;
 struct Object13;
-struct Object14;
+struct TESObjectREFR;
 struct Object15;
 
 struct Object
@@ -4535,61 +4535,61 @@ struct Object12
 
 struct Object13
 {
-    Object14* m0; // +0x0
+    TESObjectREFR* m0; // +0x0
 };
 
-struct Object14
+struct TESObjectREFR
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void vf5();
     virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
-    virtual void vf21();
-    virtual void vf22();
-    virtual void vf23();
-    virtual void vf24();
-    virtual void vf25();
-    virtual void vf26();
-    virtual void vf27();
-    virtual void vf28();
-    virtual void vf29();
-    virtual void vf30();
-    virtual void vf31();
-    virtual void vf32();
-    virtual void vf33();
-    virtual void vf34();
-    virtual void vf35();
-    virtual void vf36();
-    virtual void vf37();
-    virtual void vf38();
-    virtual void vf39();
-    virtual void vf40();
-    virtual void vf41();
-    virtual void vf42();
-    virtual void vf43();
-    virtual void vf44();
-    virtual void vf45();
-    virtual void vf46();
-    virtual void vf47();
-    virtual void vf48();
-    virtual unsigned char vf49();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange();
+    virtual void RemoveChange();
+    virtual void FindInFileFast();
+    virtual void CheckSaveGame();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void InitItemImpl();
+    virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType();
+    virtual void GetFormDetailedString();
+    virtual void GetKnown();
+    virtual void GetRandomAnim();
+    virtual void GetPlayable();
+    virtual void IsHeadingMarker();
+    virtual void IsHeadtrackMarker();
+    virtual void GetDangerous();
+    virtual void QHasCurrents();
+    virtual void GetObstacle();
+    virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap();
+    virtual void GetMustUpdate();
+    virtual void SetOnLocalMap();
+    virtual void GetIgnoredBySandbox();
+    virtual void SetDelete();
+    virtual void SetAltered();
+    virtual void SaveObjectBound();
+    virtual void LoadObjectBound();
+    virtual void SavePreviewTransform();
+    virtual void LoadPreviewTransform();
+    virtual void IsBoundObject();
+    virtual void IsObject();
+    virtual void IsMagicItem();
+    virtual unsigned char IsWater();
 };
 
 struct Object15
@@ -4752,7 +4752,7 @@ bool HUDRolloverModel_lambda_8d899252_operator_call(Object* apArg1)
                                 {
                                     Object12* value30 = apArg1->m48;
                                     Object13* result8 = BSTCachedCalculation_lambda_074410dc_operator_call(apArg1->m48->m8);
-                                    unsigned char result9 = result8->m0->vf49();
+                                    unsigned char result9 = result8->m0->IsWater();
                                     value30->m0 = result9;
                                     if (value30->m1 == 0)
                                     {
@@ -11162,18 +11162,18 @@ void BSTEventSinkPlayerCommandTypeEventPtrArray::BSTArray_BSTEventSink_PlayerCom
 namespace ns_BSTCachedCalculation_lambda_074410dc_dtor {
 // src: modding community (BSHandleRefObject: a reference count in the low 10 bits at +8, deleted through virtual
 // slot 1 when it drops to zero).
-class HandleRefObjectPart {
+class NiRefObject {
 public:
-    virtual ~HandleRefObjectPart();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
 
-    long refCountAndFlags;  // 08
+    long m_uiRefCount;  // 08
 };
 
 // src: reasoned name. An object whose handle-counted part sits at +0x20.
 struct HandleCountedObject20 {
     char unk00[0x20];
-    HandleRefObjectPart handlePart;  // 20
+    NiRefObject handlePart;  // 20
 };
 
 // src: reasoned name. An optional counted handle: the object and whether there is one.
@@ -11189,8 +11189,8 @@ void BSTCachedCalculation_lambda_074410dc_dtor(OptionalHandleRef* optional)
     if (optional->present) {
         HandleCountedObject20* object = optional->object;
         if (object) {
-            HandleRefObjectPart* part = &object->handlePart;
-            if (((_InterlockedExchangeAdd(&part->refCountAndFlags, -1) - 1) & 0x3ff) == 0) {
+            NiRefObject* part = &object->handlePart;
+            if (((_InterlockedExchangeAdd(&part->m_uiRefCount, -1) - 1) & 0x3ff) == 0) {
                 part->DeleteThis();
             }
         }
@@ -11203,18 +11203,18 @@ void BSTCachedCalculation_lambda_074410dc_dtor(OptionalHandleRef* optional)
 namespace ns_BSTCachedCalculation_lambda_18a986fe_dtor {
 // src: modding community (BSHandleRefObject: a reference count in the low 10 bits at +8, deleted through virtual
 // slot 1 when it drops to zero).
-class HandleRefObjectPart {
+class NiRefObject {
 public:
-    virtual ~HandleRefObjectPart();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
 
-    long refCountAndFlags;  // 08
+    long m_uiRefCount;  // 08
 };
 
 // src: reasoned name. An object whose handle-counted part sits at +0x20.
 struct HandleCountedObject20 {
     char unk00[0x20];
-    HandleRefObjectPart handlePart;  // 20
+    NiRefObject handlePart;  // 20
 };
 
 // src: reasoned name. An optional counted handle: the object and whether there is one.
@@ -11230,8 +11230,8 @@ void BSTCachedCalculation_lambda_18a986fe_dtor(OptionalHandleRef* optional)
     if (optional->present) {
         HandleCountedObject20* object = optional->object;
         if (object) {
-            HandleRefObjectPart* part = &object->handlePart;
-            if (((_InterlockedExchangeAdd(&part->refCountAndFlags, -1) - 1) & 0x3ff) == 0) {
+            NiRefObject* part = &object->handlePart;
+            if (((_InterlockedExchangeAdd(&part->m_uiRefCount, -1) - 1) & 0x3ff) == 0) {
                 part->DeleteThis();
             }
         }
@@ -11280,18 +11280,18 @@ void BSTCachedCalculation_lambda_2b8d0fee_dtor(void* param) {
 namespace ns_BSTCachedCalculation_lambda_38c007ce_dtor {
 // src: modding community (BSHandleRefObject: a reference count in the low 10 bits at +8, deleted through virtual
 // slot 1 when it drops to zero).
-class HandleRefObjectPart {
+class NiRefObject {
 public:
-    virtual ~HandleRefObjectPart();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
 
-    long refCountAndFlags;  // 08
+    long m_uiRefCount;  // 08
 };
 
 // src: reasoned name. An object whose handle-counted part sits at +0x20.
 struct HandleCountedObject20 {
     char unk00[0x20];
-    HandleRefObjectPart handlePart;  // 20
+    NiRefObject handlePart;  // 20
 };
 
 // src: reasoned name. An optional counted handle: the object and whether there is one.
@@ -11307,8 +11307,8 @@ void BSTCachedCalculation_lambda_38c007ce_dtor(OptionalHandleRef* optional)
     if (optional->present) {
         HandleCountedObject20* object = optional->object;
         if (object) {
-            HandleRefObjectPart* part = &object->handlePart;
-            if (((_InterlockedExchangeAdd(&part->refCountAndFlags, -1) - 1) & 0x3ff) == 0) {
+            NiRefObject* part = &object->handlePart;
+            if (((_InterlockedExchangeAdd(&part->m_uiRefCount, -1) - 1) & 0x3ff) == 0) {
                 part->DeleteThis();
             }
         }
@@ -11343,18 +11343,18 @@ void HeldResource::BSTCachedCalculation_lambda_9752f469_dtor()
 namespace ns_BSTCachedCalculation_lambda_ce70b206_dtor {
 // src: modding community (BSHandleRefObject: a reference count in the low 10 bits at +8, deleted through virtual
 // slot 1 when it drops to zero).
-class HandleRefObjectPart {
+class NiRefObject {
 public:
-    virtual ~HandleRefObjectPart();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
 
-    long refCountAndFlags;  // 08
+    long m_uiRefCount;  // 08
 };
 
 // src: reasoned name. An object whose handle-counted part sits at +0x20.
 struct HandleCountedObject20 {
     char unk00[0x20];
-    HandleRefObjectPart handlePart;  // 20
+    NiRefObject handlePart;  // 20
 };
 
 // src: reasoned name. An optional counted handle: the object and whether there is one.
@@ -11370,8 +11370,8 @@ void BSTCachedCalculation_lambda_ce70b206_dtor(OptionalHandleRef* optional)
     if (optional->present) {
         HandleCountedObject20* object = optional->object;
         if (object) {
-            HandleRefObjectPart* part = &object->handlePart;
-            if (((_InterlockedExchangeAdd(&part->refCountAndFlags, -1) - 1) & 0x3ff) == 0) {
+            NiRefObject* part = &object->handlePart;
+            if (((_InterlockedExchangeAdd(&part->m_uiRefCount, -1) - 1) & 0x3ff) == 0) {
                 part->DeleteThis();
             }
         }
@@ -11384,17 +11384,17 @@ void BSTCachedCalculation_lambda_ce70b206_dtor(OptionalHandleRef* optional)
 namespace ns_BSTCachedCalculation_lambda_d824e8ea_dtor {
 // src: modding community (BSIntrusiveRefCounted: a reference count at +8 of an object deleted through its virtual
 // destructor when the count reaches zero)
-class IntrusiveCountedObject {
+class TBO_InstanceData {
 public:
-    virtual ~IntrusiveCountedObject();
+    virtual ~TBO_InstanceData();
 
-    long refCount;  // 08
+    long uiRefCount;  // 08
 };
 
 // src: reasoned name. An optional intrusively counted pointer at +8 with its flag at +0x10.
 struct OptionalIntrusivePtrF10 {
     char unk00[8];
-    IntrusiveCountedObject* object;  // 08
+    TBO_InstanceData* object;  // 08
     bool present;                    // 10
 };
 
@@ -11403,8 +11403,8 @@ struct OptionalIntrusivePtrF10 {
 void BSTCachedCalculation_lambda_d824e8ea_dtor(OptionalIntrusivePtrF10* optional)
 {
     if (optional->present) {
-        IntrusiveCountedObject* object = optional->object;
-        if (object && _InterlockedDecrement(&object->refCount) == 0) {
+        TBO_InstanceData* object = optional->object;
+        if (object && _InterlockedDecrement(&object->uiRefCount) == 0) {
             delete object;
         }
         optional->present = false;
@@ -11416,18 +11416,18 @@ void BSTCachedCalculation_lambda_d824e8ea_dtor(OptionalIntrusivePtrF10* optional
 namespace ns_BSTCachedCalculation_lambda_eb92ed9c_dtor {
 // src: modding community (BSHandleRefObject: a reference count in the low 10 bits at +8, deleted through virtual
 // slot 1 when it drops to zero).
-class HandleRefObjectPart {
+class NiRefObject {
 public:
-    virtual ~HandleRefObjectPart();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
 
-    long refCountAndFlags;  // 08
+    long m_uiRefCount;  // 08
 };
 
 // src: reasoned name. An object whose handle-counted part sits at +0x20.
 struct HandleCountedObject20 {
     char unk00[0x20];
-    HandleRefObjectPart handlePart;  // 20
+    NiRefObject handlePart;  // 20
 };
 
 // src: reasoned name. An optional counted handle: the object and whether there is one.
@@ -11443,8 +11443,8 @@ void BSTCachedCalculation_lambda_eb92ed9c_dtor(OptionalHandleRef* optional)
     if (optional->present) {
         HandleCountedObject20* object = optional->object;
         if (object) {
-            HandleRefObjectPart* part = &object->handlePart;
-            if (((_InterlockedExchangeAdd(&part->refCountAndFlags, -1) - 1) & 0x3ff) == 0) {
+            NiRefObject* part = &object->handlePart;
+            if (((_InterlockedExchangeAdd(&part->m_uiRefCount, -1) - 1) & 0x3ff) == 0) {
                 part->DeleteThis();
             }
         }
@@ -12163,17 +12163,17 @@ void BSTOptional_BGSLocalizedString_dtor(NiAVObject* apArg1)
 namespace ns_BSTOptional_BGSObjectInstance_dtor {
 // src: modding community (BSIntrusiveRefCounted: a reference count at +8 of an object deleted through its virtual
 // destructor when the count reaches zero)
-class IntrusiveCountedObject {
+class TBO_InstanceData {
 public:
-    virtual ~IntrusiveCountedObject();
+    virtual ~TBO_InstanceData();
 
-    long refCount;  // 08
+    long uiRefCount;  // 08
 };
 
 // src: reasoned name. An optional intrusively counted pointer at +8 with its flag at +0x10.
 struct OptionalIntrusivePtrF10 {
     char unk00[8];
-    IntrusiveCountedObject* object;  // 08
+    TBO_InstanceData* object;  // 08
     bool present;                    // 10
 };
 
@@ -12182,8 +12182,8 @@ struct OptionalIntrusivePtrF10 {
 void BSTOptional_BGSObjectInstance_dtor(OptionalIntrusivePtrF10* optional)
 {
     if (optional->present) {
-        IntrusiveCountedObject* object = optional->object;
-        if (object && _InterlockedDecrement(&object->refCount) == 0) {
+        TBO_InstanceData* object = optional->object;
+        if (object && _InterlockedDecrement(&object->uiRefCount) == 0) {
             delete object;
         }
         optional->present = false;
@@ -13564,7 +13564,7 @@ struct Object2;
 struct Object3;
 struct Object4;
 struct Object5;
-struct Object6;
+struct NiRefObject;
 struct Object7;
 
 struct Object
@@ -13602,18 +13602,18 @@ struct Object5
     unsigned char m20;
 };
 
-struct Object6
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8;
+    virtual void* DeleteThis();
+    int m_uiRefCount;
 };
 
 struct Object7
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8;
+    virtual void* DeleteThis();
+    int m_uiRefCount;
 };
 
 void* BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(void*, void*);
@@ -13628,7 +13628,7 @@ Object* BSTCachedCalculation_lambda_18a986fe_operator_call(Object* apArg1)
     void* result2;
     Object5* value7;
     void* value6;
-    Object6* sub;
+    NiRefObject* sub;
     long result3;
     void* result4;
     int value14;
@@ -13673,11 +13673,11 @@ Object* BSTCachedCalculation_lambda_18a986fe_operator_call(Object* apArg1)
             {
                 goto L_b4;
             }
-            sub = (Object6*)&value7->m20;
-            result3 = _InterlockedDecrement((long*)&sub->m8);
+            sub = (NiRefObject*)&value7->m20;
+            result3 = _InterlockedDecrement((long*)&sub->m_uiRefCount);
             if (((result3) & 0x3ff) == 0)
             {
-                result4 = sub->vf1();
+                result4 = sub->DeleteThis();
             }
         }
         else
@@ -13695,10 +13695,10 @@ Object* BSTCachedCalculation_lambda_18a986fe_operator_call(Object* apArg1)
         if (tmp != 0)
         {
             sub2 = (Object7*)&tmp->m20;
-            result5 = _InterlockedDecrement((long*)&sub2->m8);
+            result5 = _InterlockedDecrement((long*)&sub2->m_uiRefCount);
             if (((result5) & 0x3ff) == 0)
             {
-                result6 = sub2->vf1();
+                result6 = sub2->DeleteThis();
             }
             value14 = result5;
         }
@@ -14247,17 +14247,17 @@ struct Source
     void Assign(const int& v) { if (cachedValid) cachedValue = v; else { cachedValue = v; cachedValid = true; } }
 };
 
-struct Releasable
+struct NiRefObject
 {
     virtual void v0();
     virtual void Destroy();
-    long refs;                      // 0x08
+    long m_uiRefCount;                      // 0x08
 };
 
 struct Resolved
 {
     char pad00[0x20];
-    Releasable owner;     // 0x20
+    NiRefObject owner;     // 0x20
 };
 
 struct Cache
@@ -14279,8 +14279,8 @@ inline const int& Source::Get()
 
 static inline void Release(Resolved* p)
 {
-    Releasable* r = &p->owner;
-    if (((_InterlockedExchangeAdd((long*)&r->refs, -1) - 1) & 0x3ff) == 0)
+    NiRefObject* r = &p->owner;
+    if (((_InterlockedExchangeAdd((long*)&r->m_uiRefCount, -1) - 1) & 0x3ff) == 0)
         r->Destroy();
 }
 
@@ -14300,7 +14300,7 @@ Cache* BSTCachedCalculation_lambda_38c007ce_operator_call(Cache* self)
             {
                 if (newValue)
                 {
-                    _InterlockedIncrement((long*)&newValue->owner.refs);
+                    _InterlockedIncrement((long*)&newValue->owner.m_uiRefCount);
                     newValue = result;
                 }
                 self->value = newValue;
@@ -14313,7 +14313,7 @@ Cache* BSTCachedCalculation_lambda_38c007ce_operator_call(Cache* self)
             self->value = newValue;
             if (newValue)
             {
-                _InterlockedIncrement((long*)&newValue->owner.refs);
+                _InterlockedIncrement((long*)&newValue->owner.m_uiRefCount);
                 newValue = result;
             }
             self->value = newValue;

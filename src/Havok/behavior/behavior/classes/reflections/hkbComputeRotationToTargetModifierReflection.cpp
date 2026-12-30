@@ -17,14 +17,14 @@ void finishLoadedObjecthkbComputeRotationToTargetModifier(void* apThis)
 namespace ns_cleanupLoadedObjecthkbComputeRotationToTargetModifier {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkbComputeRotationToTargetModifier;
 
-struct Object
+struct hkbComputeRotationToTargetModifier
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbComputeRotationToTargetModifier(Object* p)
+void cleanupLoadedObjecthkbComputeRotationToTargetModifier(hkbComputeRotationToTargetModifier* p)
 {
     p->vf0(0);
 }

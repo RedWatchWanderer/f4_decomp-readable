@@ -2469,7 +2469,7 @@ namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBS
 struct HashTable {
     uint32_t field_0;
     uint32_t bucketCount;
-    uint64_t field_8;
+    uint64_t m_next;
     HashEntry* end;
 };
 
@@ -2997,7 +2997,7 @@ void BGSProcedureBase_InitActorAnimPose()
 
 // @f4 0x140011e30
 namespace ns_BGSProcedureBase_InitActorLocation {
-struct vc0 {
+struct BGSProcedureBase {
     virtual void s0();
     virtual void s1();
     virtual void s2();
@@ -3014,7 +3014,7 @@ struct vc0 {
 void BGSProcedureBase_InitActorLocation(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->s9();
+    ((BGSProcedureBase*)((__int64)(self)))->s9();
     return;
 }
 }   // namespace ns_BGSProcedureBase_InitActorLocation
@@ -4415,9 +4415,9 @@ void init_bhkConvert_vHk2BSScaleSC_BGSProcedureHeadtrack()
 
 // @f4 0x142b51860
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureHeadtrack {
-struct HandleObject
+struct NiRefObject
 {
-    virtual ~HandleObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
 
     volatile long referencesAndIndex;
@@ -4432,7 +4432,7 @@ struct HandleObject
 struct HandleEntry
 {
     uint32_t state;
-    HandleObject* object;
+    NiRefObject* object;
 };
 
 const int entryCount = 0x200000;
@@ -4443,7 +4443,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
     HandleEntry* entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries + entryCount;
     for (int index = entryCount - 1; index >= 0; --index)
     {
-        HandleObject* object = (--entry)->object;
+        NiRefObject* object = (--entry)->object;
         if (object)
             object->Release();
     }

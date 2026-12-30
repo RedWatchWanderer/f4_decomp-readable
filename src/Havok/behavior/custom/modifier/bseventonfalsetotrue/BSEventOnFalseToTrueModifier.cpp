@@ -338,25 +338,25 @@ namespace ns_BSEventOnFalseToTrueModifier_dtor {
 // BSEventOnFalseToTrueModifier_dtor: releases the three 16-bit-counted resources (deleting each with its last
 // reference), clears them and runs the base teardown.
 
-struct Ref16Resource
+struct hkReferencedObject
 {
     virtual void Unk_00();
     virtual void Unk_01();
-    virtual void Unk_02();
+    virtual void getClassType();
     virtual void DeleteThis();
 
-    long refWord;
+    long m_memSizeAndRefCount;
 };
 
-inline void ReleaseRef16(Ref16Resource* a_resource)
+inline void ReleaseRef16(hkReferencedObject* a_resource)
 {
-    if (a_resource && reinterpret_cast<unsigned short*>(&a_resource->refWord)[1] != 0) {
+    if (a_resource && reinterpret_cast<unsigned short*>(&a_resource->m_memSizeAndRefCount)[1] != 0) {
         long oldValue;
         long newValue;
         do {
-            oldValue = a_resource->refWord;
+            oldValue = a_resource->m_memSizeAndRefCount;
             newValue = (((oldValue - 1) ^ oldValue) & 0xFFFF) ^ oldValue;
-        } while (_InterlockedCompareExchange(&a_resource->refWord, newValue, oldValue) != oldValue);
+        } while (_InterlockedCompareExchange(&a_resource->m_memSizeAndRefCount, newValue, oldValue) != oldValue);
         if (static_cast<unsigned short>(newValue) == 0) {
             a_resource->DeleteThis();
         }
@@ -371,7 +371,7 @@ struct Ref16Ptr
         ptr = 0;
     }
 
-    Ref16Resource* ptr;
+    hkReferencedObject* ptr;
 };
 
 struct BSEventOnFalseToTrueModifier

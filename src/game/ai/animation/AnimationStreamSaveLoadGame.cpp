@@ -475,32 +475,32 @@ extern "C" bool AnimationStreamSaveGame_WriteImpl_ushort(AnimationStreamSaveGame
 
 // @f4 0x140f8fe30
 namespace ns_AnimationStreamSaveGame_WriteImpl_short {
-struct AnimationSaveBuffer {
+struct BGSSaveGameBuffer {
     char unknown[8];
-    unsigned char* data;
-    uint32_t capacity;
-    uint32_t size;
+    unsigned char* Buffer;
+    uint32_t iBufferSize;
+    uint32_t iBufferPosition;
 };
 
-void BGSSaveGameBuffer_ExpandBuffer(AnimationSaveBuffer* buffer, uint32_t newCapacity);
+void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer* buffer, uint32_t newCapacity);
 
 struct AnimationStreamSaveGame {
     char unknown[8];
-    AnimationSaveBuffer* buffer;
+    BGSSaveGameBuffer* buffer;
 
     bool WriteImpl(const uint16_t& value);
 };
 
 bool AnimationStreamSaveGame::WriteImpl(const uint16_t& arsInt)
 {
-    AnimationSaveBuffer* writer = buffer;
+    BGSSaveGameBuffer* writer = buffer;
     const uint16_t savedValue = arsInt;
-    const uint32_t newSize = writer->size + sizeof(savedValue);
-    if (newSize > writer->capacity) {
+    const uint32_t newSize = writer->iBufferPosition + sizeof(savedValue);
+    if (newSize > writer->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(writer, newSize);
     }
-    memcpy(writer->data + writer->size, &savedValue, sizeof(savedValue));
-    writer->size = newSize;
+    memcpy(writer->Buffer + writer->iBufferPosition, &savedValue, sizeof(savedValue));
+    writer->iBufferPosition = newSize;
     return true;
 }
 }   // namespace ns_AnimationStreamSaveGame_WriteImpl_short

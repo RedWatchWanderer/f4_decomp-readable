@@ -97,7 +97,7 @@ extern "C" void MovementPathManagerAgentLoadedAreaMonitor_dtor(MovementPathManag
 namespace ns_MovementPathManagerAgentLoadedAreaMonitor_Activate {
 class MovementPathManagerAgentLoadedAreaMonitor;
 
-struct Source {
+struct IMovementState {
     virtual void Unused0();
     virtual uint32_t GetValue();
 };
@@ -107,7 +107,7 @@ struct Source {
 void MovementPathManagerAgentLoadedAreaMonitor_Activate(MovementPathManagerAgentLoadedAreaMonitor* object)
 {
     char* bytes = reinterpret_cast<char*>(object);
-    *reinterpret_cast<uint32_t*>(bytes + 0x20) = (*reinterpret_cast<Source**>(bytes + 0x10))->GetValue();
+    *reinterpret_cast<uint32_t*>(bytes + 0x20) = (*reinterpret_cast<IMovementState**>(bytes + 0x10))->GetValue();
 }
 }   // namespace ns_MovementPathManagerAgentLoadedAreaMonitor_Activate
 
@@ -169,21 +169,21 @@ unsigned char MovementPathManagerAgentLoadedAreaMonitor_QClassAgentSaveType()
 namespace ns_MovementPathManagerAgentLoadedAreaMonitor_SetNewPath {
 extern "C" void BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(void* self, void* ptr);
 
-struct RefCounted {
+struct BSPathingRequest {
     virtual void Release(uint32_t flags);
     volatile long refCount;
 };
 
 struct MovementPathManagerAgentLoadedAreaMonitor {
     uint8_t unk00[0x10];
-    RefCounted* pMovementState;
+    BSPathingRequest* pMovementState;
     uint8_t unk18[0x8];
 };
 
-extern "C" void MovementPathManagerAgentLoadedAreaMonitor_SetNewPath(MovementPathManagerAgentLoadedAreaMonitor* self, RefCounted** aspRequest, void* aspSolution)
+extern "C" void MovementPathManagerAgentLoadedAreaMonitor_SetNewPath(MovementPathManagerAgentLoadedAreaMonitor* self, BSPathingRequest** aspRequest, void* aspSolution)
 {
-    RefCounted* incoming = *aspRequest;
-    RefCounted* current = self->pMovementState;
+    BSPathingRequest* incoming = *aspRequest;
+    BSPathingRequest* current = self->pMovementState;
     if (incoming != current) {
         if (incoming != nullptr) {
             _InterlockedIncrement(&incoming->refCount);
@@ -202,17 +202,17 @@ extern "C" void MovementPathManagerAgentLoadedAreaMonitor_SetNewPath(MovementPat
 // @f4 0x14253f6b0
 namespace ns_MovementPathManagerAgentLoadedAreaMonitor_ClearPath {
 struct MovementPathManagerAgentLoadedAreaMonitor;
-class Type1_10;
+class BSPathingRequest;
 struct Type2_18;
 
 struct MovementPathManagerAgentLoadedAreaMonitor
 {
 	char pad00[0x10];
-	Type1_10* pMovementState;
+	BSPathingRequest* pMovementState;
 	Type2_18* p18;
 };
 
-class Type1_10
+class BSPathingRequest
 {
 
 public:
@@ -232,7 +232,7 @@ void MemoryManager_UpdateInitState(void*, void*);
 
 void MovementPathManagerAgentLoadedAreaMonitor_ClearPath(MovementPathManagerAgentLoadedAreaMonitor* apThis)
 {
-	Type1_10* p102 = apThis->pMovementState;
+	BSPathingRequest* p102 = apThis->pMovementState;
 	if (p102)
 	{
 	apThis->pMovementState = 0;

@@ -23,14 +23,14 @@ void finishLoadedObjecthknpCharacterProxyCinfo(void* p)
 namespace ns_cleanupLoadedObjecthknpCharacterProxyCinfo {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hknpCharacterProxyCinfo;
 
-struct Object
+struct hknpCharacterProxyCinfo
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthknpCharacterProxyCinfo(Object* p)
+void cleanupLoadedObjecthknpCharacterProxyCinfo(hknpCharacterProxyCinfo* p)
 {
     p->vf0(0);
 }

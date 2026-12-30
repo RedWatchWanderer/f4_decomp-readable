@@ -2363,9 +2363,9 @@ class hkContainerHeapAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 
@@ -2601,7 +2601,7 @@ struct Object2;
 struct ColorPair
 {
     uint8_t pad0[0x8];
-    int m8; // +0x8
+    int m_color; // +0x8
 };
 
 struct Object2
@@ -2615,7 +2615,7 @@ void hkStringPtr_ctor_2(void*, void*);
 void* hkMonitorStreamColorTable_ColorPair_ctor_hkMonitorStreamAnalyzer(Object2* apArg1, ColorPair* apArg2)
 {
     hkStringPtr_ctor_2(apArg1, apArg2);
-    apArg1->m8 = apArg2->m8;
+    apArg1->m8 = apArg2->m_color;
     return apArg1;
 }
 }   // namespace ns_hkMonitorStreamColorTable_ColorPair_ctor_hkMonitorStreamAnalyzer
@@ -2792,9 +2792,9 @@ class hkContainerHeapAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 
@@ -2967,9 +2967,9 @@ class hkContainerHeapAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 
@@ -3038,9 +3038,9 @@ class hkContainerHeapAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 
@@ -3220,16 +3220,16 @@ namespace ns_Indenter_dtor_hkMonitorStreamAnalyzer {
 // addr: 0x1416dd8e0
 // src: reasoned from disassembly
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
-extern Allocator hkContainerDebugAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerDebugAllocator_s_alloc;
 
 void Indenter_dtor_hkMonitorStreamAnalyzer(ByteBuffer* buffer)
 {
@@ -3238,8 +3238,8 @@ void Indenter_dtor_hkMonitorStreamAnalyzer(ByteBuffer* buffer)
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff);
-        Allocator* allocator = &hkContainerDebugAllocator_s_alloc;
-        allocator->unk20(buffer->data, bytes);
+        hkMemoryAllocator* allocator = &hkContainerDebugAllocator_s_alloc;
+        allocator->bufFree(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -3322,11 +3322,11 @@ struct ThreadData
     void* unk58;
 };
 
-struct Allocator
+struct hkMemoryAllocator
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10(void* object, uint32_t size);
+    virtual void blockAlloc();
+    virtual void blockFree(void* object, uint32_t size);
 };
 
 void hkMonitorStreamAnalyzer_Node_operator_delete(void* p)
@@ -3335,8 +3335,8 @@ void hkMonitorStreamAnalyzer_Node_operator_delete(void* p)
     {
         void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         ThreadData* threadData = (ThreadData*)tls;
-        Allocator* allocator = (Allocator*)threadData->unk58;
-        allocator->unk10(p, 0x98);
+        hkMemoryAllocator* allocator = (hkMemoryAllocator*)threadData->unk58;
+        allocator->blockFree(p, 0x98);
     }
 }
 }   // namespace ns_hkMonitorStreamAnalyzer_Node_operator_delete
@@ -3345,17 +3345,17 @@ void hkMonitorStreamAnalyzer_Node_operator_delete(void* p)
 namespace ns_hkMonitorStreamAnalyzerPrintByTypeInfo_operator_delete {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
-struct Manager
+struct hkMemoryAllocator
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10(void* object, uint32_t size);
+    virtual void blockAlloc();
+    virtual void blockFree(void* object, uint32_t size);
 };
 
 struct ThreadContext
 {
     uint8_t unk00[0x60];
-    Manager* manager;
+    hkMemoryAllocator* manager;
 };
 
 void hkMonitorStreamAnalyzerPrintByTypeInfo_operator_delete(void* p)
@@ -3363,8 +3363,8 @@ void hkMonitorStreamAnalyzerPrintByTypeInfo_operator_delete(void* p)
     if (p != 0)
     {
         ThreadContext* context = (ThreadContext*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        Manager* manager = context->manager;
-        manager->unk10(p, 0xb8);
+        hkMemoryAllocator* manager = context->manager;
+        manager->blockFree(p, 0xb8);
     }
 }
 }   // namespace ns_hkMonitorStreamAnalyzerPrintByTypeInfo_operator_delete
@@ -3550,20 +3550,20 @@ void* hkMonitorStreamFrameInfo_operator_assign(Object2* apArg1, Object* apArg2)
 namespace ns_hkArray_scalar_deleting_dtor_hkMonitorStreamFrameInfo {
 class Object;
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t size);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t size);
 };
 
 class FreeList {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk20(void* block, uint32_t size);
+    virtual void blockAlloc();
+    virtual void blockFree(void* block, uint32_t size);
 };
 
 struct hkMonitorStreamFrameInfo {
@@ -3595,8 +3595,8 @@ ItemArray* hkArray_scalar_deleting_dtor_hkMonitorStreamFrameInfo(ItemArray* arra
     uint32_t capacity = array->capacity;
     array->size = 0;
     if ((int)capacity >= 0) {
-        Allocator* allocator = reinterpret_cast<Allocator*>(reinterpret_cast<uint8_t*>(&hkContainerHeapAllocator_s_alloc));
-        allocator->unk20(array->data, (capacity & 0x3fffffff) * 40);
+        hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(reinterpret_cast<uint8_t*>(&hkContainerHeapAllocator_s_alloc));
+        allocator->bufFree(array->data, (capacity & 0x3fffffff) * 40);
     }
     array->data = 0;
     array->capacity = 0x80000000;
@@ -3604,7 +3604,7 @@ ItemArray* hkArray_scalar_deleting_dtor_hkMonitorStreamFrameInfo(ItemArray* arra
     if (flags & 1) {
         void* tls = reinterpret_cast<void*(__stdcall*)(DWORD)>(imp_TlsGetValue)((*&hkMemoryRouter_s_memoryRouter));
         FreeList* freeList = *reinterpret_cast<FreeList**>(reinterpret_cast<uint8_t*>(tls) + 0x58);
-        freeList->unk20(array, 16);
+        freeList->blockFree(array, 16);
     }
 
     return array;
@@ -3617,15 +3617,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkMonitorStreamAnalyzer_Node_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 void* target(void* self, uint32_t flags) {
@@ -3711,15 +3711,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkStringPtr_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 void* target(void* self, uint32_t flags) {
@@ -5264,7 +5264,7 @@ struct Object2;
 
 struct Indenter
 {
-    Object2* m0;
+    Object2* m_indent_m_data;
     int m_indent_m_size;
     int m_indent_m_capacityAndFlags;
     void clear();
@@ -5286,7 +5286,7 @@ void Indenter::clear()
         hkArrayUtil_reserve(&tmp, hkContainerDebugAllocator_s_alloc, this, (((int)((m_indent_m_capacityAndFlags & 0x3fffffff) + (m_indent_m_capacityAndFlags & 0x3fffffff))) > 1 ? (m_indent_m_capacityAndFlags & 0x3fffffff) + (m_indent_m_capacityAndFlags & 0x3fffffff) : 1), 1);
     }
     (&m_indent_m_size)[0] = 1;
-    m0->m0 = 0;
+    m_indent_m_data->m0 = 0;
 }
 }   // namespace ns_Indenter_clear
 
@@ -5404,9 +5404,9 @@ class hkContainerHeapAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 
@@ -5520,9 +5520,9 @@ class hkContainerHeapAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 
@@ -5591,9 +5591,9 @@ class hkContainerHeapAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 

@@ -12,7 +12,7 @@
 class DispatchInterface_21 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 
 extern uint64_t BGSLOSManager_pInstance;
@@ -31,7 +31,7 @@ void BGSLOSManager_dtor(uint64_t self)
         BSTSingletonSDMBase_pinstanceS_BGSLOSManager = static_cast<uint64_t>(0);
         return;
     }
-    reinterpret_cast<DispatchInterface_21*>(value2)->Invoke();
+    reinterpret_cast<DispatchInterface_21*>(value2)->DeleteThis();
     BSTSingletonSDMBase_pinstanceS_BGSLOSManager = static_cast<uint64_t>(0);
     return;
 }

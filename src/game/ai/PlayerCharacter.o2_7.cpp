@@ -627,8 +627,8 @@ struct Object
 struct Object2
 {
     virtual void vf0();
-    virtual void vf1();
-    int m8; // +0x8
+    virtual void DeleteThis();
+    int m_uiRefCount; // +0x8
     uint8_t padc[0x94];
     float ma0; // +0xa0
     float ma4; // +0xa4
@@ -652,7 +652,7 @@ int PlayerCharacter_lambda_e76a39da_operator_call(Object3* apArg1, Object* apMuz
     Object2* value = apMuzzleFlash->m20;
     if (value)
     {
-        _InterlockedIncrement((long*)&value->m8);
+        _InterlockedIncrement((long*)&value->m_uiRefCount);
         float f0 = value->ma0;
         float f1 = value->ma4;
         float f2 = value->ma8;
@@ -665,9 +665,9 @@ int PlayerCharacter_lambda_e76a39da_operator_call(Object3* apArg1, Object* apMuz
         value->ma0 = d0;
         value->ma4 = d1;
         value->ma8 = d2;
-        if (_InterlockedDecrement((long*)&value->m8) == 0)
+        if (_InterlockedDecrement((long*)&value->m_uiRefCount) == 0)
         {
-            value->vf1();
+            value->DeleteThis();
         }
     }
     return BSContainer::Continue;

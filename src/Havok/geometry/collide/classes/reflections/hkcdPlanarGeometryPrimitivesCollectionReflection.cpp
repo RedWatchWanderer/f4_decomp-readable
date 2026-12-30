@@ -71,16 +71,16 @@ namespace ns_hkcdPlanarGeometryPrimitives_Collection_28_dtor {
 // addr: 0x1415d86a0
 // src: reasoned from RTTI (hkBaseObject-derived array holder destructor)
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
-extern Allocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 extern const void* const hkBaseObject_vftable[];
 
 struct IntBuffer {
@@ -98,8 +98,8 @@ void hkcdPlanarGeometryPrimitives_Collection_28_dtor(IntBuffer* buffer)
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
-        Allocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->unk20(buffer->data, bytes);
+        hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
+        allocator->bufFree(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -113,13 +113,13 @@ namespace ns_hkcdPlanarGeometryPrimitives_Collection_28_scalar_deleting_dtor {
 extern "C" __declspec(dllimport) void *__stdcall TlsGetValue(unsigned long index);
 extern unsigned int hkMemoryRouter_s_memoryRouter;
 struct hkMemoryAllocatorStub {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v0(); virtual void blockAlloc(); virtual void blockFree(); virtual void bufAlloc();
     virtual void bufFree(void *p, int numBytes);
 };
 struct hkContainerHeapAllocatorStub : hkMemoryAllocatorStub { };
 extern hkContainerHeapAllocatorStub hkContainerHeapAllocator_s_alloc;
-struct hkHeapStub { virtual void v0(); virtual void v1(); virtual void blockFree(void *p, int numBytes); };
-struct hkRouterStub { char pad[0x58]; hkHeapStub *heap; };
+struct hkMemoryAllocator { virtual void v0(); virtual void blockAlloc(); virtual void blockFree(void *p, int numBytes); };
+struct hkRouterStub { char pad[0x58]; hkMemoryAllocator *heap; };
 class hkBaseObject { public: virtual ~hkBaseObject() {} };
 struct hkDerivedStub {
     void *vtable; short pad8; unsigned short memSizeAndFlags;

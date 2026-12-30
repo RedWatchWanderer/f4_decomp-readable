@@ -23,13 +23,13 @@ void finishLoadedObjecthkMeshSectionCinfo() {
 
 // @f4 0x141ac1900
 namespace ns_cleanupLoadedObjecthkMeshSectionCinfo {
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 extern uint32_t hkContainerHeapAllocator_s_alloc;
@@ -51,8 +51,8 @@ void cleanupLoadedObjecthkMeshSectionCinfo(HalfBuffer* p)
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 2;
-        Allocator* allocator = reinterpret_cast<Allocator*>(&hkContainerHeapAllocator_s_alloc);
-        allocator->unk20(p->data, bytes);
+        hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc);
+        allocator->bufFree(p->data, bytes);
     }
     p->data = 0;
     p->count = static_cast<int32_t>(0x80000000u);
@@ -119,13 +119,13 @@ void hkMeshSectionCinfo_operator_delete(int64_t p)
 
 // @f4 0x141ac1a60
 namespace ns_hkMeshSectionCinfo_scalar_deleting_dtor {
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 extern uint32_t hkContainerHeapAllocator_s_alloc;
@@ -139,8 +139,8 @@ struct TlsHolder {
 class TlsObject {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10(void* object, uint32_t flags);
+    virtual void blockAlloc();
+    virtual void blockFree(void* object, uint32_t flags);
 };
 
 struct hkMeshSectionCinfo {
@@ -158,8 +158,8 @@ hkMeshSectionCinfo* hkMeshSectionCinfo_scalar_deleting_dtor(hkMeshSectionCinfo* 
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 2;
-        Allocator* allocator = reinterpret_cast<Allocator*>(&hkContainerHeapAllocator_s_alloc);
-        allocator->unk20(buffer->m_boneMatrixMap_m_mapping_m_data, bytes);
+        hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc);
+        allocator->bufFree(buffer->m_boneMatrixMap_m_mapping_m_data, bytes);
     }
     buffer->m_boneMatrixMap_m_mapping_m_data = 0;
     buffer->m_boneMatrixMap_m_mapping_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
@@ -168,7 +168,7 @@ hkMeshSectionCinfo* hkMeshSectionCinfo_scalar_deleting_dtor(hkMeshSectionCinfo* 
     {
         TlsHolder* holder = static_cast<TlsHolder*>(TlsGetValue((*reinterpret_cast<DWORD*>(&hkMemoryRouter_s_memoryRouter))));
         TlsObject* object = static_cast<TlsObject*>(holder->unk58);
-        object->unk10(buffer, 0x40);
+        object->blockFree(buffer, 0x40);
     }
 
     return buffer;

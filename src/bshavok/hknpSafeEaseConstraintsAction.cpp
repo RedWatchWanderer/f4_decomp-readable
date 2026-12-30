@@ -382,10 +382,10 @@ struct TlsBlock {
     void* unk58;
 };
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10(void* ptr, uint32_t size);
+    virtual void blockAlloc();
+    virtual void blockFree(void* ptr, uint32_t size);
 };
 
 void hkSignal_unsubscribeAll(void* target, void* object);
@@ -405,8 +405,8 @@ hknpSafeEaseConstraintsAction* hknpSafeEaseConstraintsAction_scalar_deleting_dto
             size = stored;
 
         TlsBlock* tls = (TlsBlock*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        Allocator* allocator = (Allocator*)tls->unk58;
-        allocator->unk10(object, size);
+        hkMemoryAllocator* allocator = (hkMemoryAllocator*)tls->unk58;
+        allocator->blockFree(object, size);
     }
 
     return object;

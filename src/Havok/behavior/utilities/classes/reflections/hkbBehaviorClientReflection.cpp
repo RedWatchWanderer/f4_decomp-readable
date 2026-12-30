@@ -20,14 +20,14 @@ void finishLoadedObjecthkbClientCharacterState(void* apThis)
 namespace ns_cleanupLoadedObjecthkbClientCharacterState {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkbClientCharacterState;
 
-struct Object
+struct hkbClientCharacterState
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbClientCharacterState(Object* p)
+void cleanupLoadedObjecthkbClientCharacterState(hkbClientCharacterState* p)
 {
     p->vf0(0);
 }

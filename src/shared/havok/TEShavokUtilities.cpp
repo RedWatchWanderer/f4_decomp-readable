@@ -2935,7 +2935,7 @@ public:
     virtual Node* AsNode();
 };
 
-class SubObject {
+class NiObject {
 public:
     virtual void Unk00();
     virtual void Unk08();
@@ -2967,7 +2967,7 @@ public:
 
 struct Node {
     uint8_t unk00[0x100];
-    SubObject* sub;
+    NiObject* sub;
     uint8_t unk108[0x20];
     NiAVObject** children;
     uint16_t capacity;
@@ -2984,13 +2984,13 @@ struct SubInner2 {
     uint8_t flags;
 };
 
-float bhkNPCollisionObject_GetMass(SubObject* sub);
+float bhkNPCollisionObject_GetMass(NiObject* sub);
 
 int BSVisit_TraverseScenegraphNPCollision_lambda_499c6ed8(NiAVObject* apAVObject, float** visitor)
 {
     int result = 0;
     if (apAVObject) {
-        SubObject* sub = ((Node*)apAVObject)->sub;
+        NiObject* sub = ((Node*)apAVObject)->sub;
         if (sub) {
             if (sub->UnkC8()) {
                 SubInner* inner = (SubInner*)sub;

@@ -2056,10 +2056,10 @@ class NiBinaryStream {
 public:
     virtual void fn0() = 0;
     virtual void fn1() = 0;
-    virtual void fn2() = 0;
-    virtual void fn3() = 0;
-    virtual void fn4() = 0;
-    virtual void fn5() = 0;
+    virtual void Seek() = 0;
+    virtual void GetPosition() = 0;
+    virtual void GetBufferInfo() = 0;
+    virtual void DoRead() = 0;
     virtual uint64_t Write(uint64_t, uint64_t) = 0;
     uint64_t bytesWritten;
 };

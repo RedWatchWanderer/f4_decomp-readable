@@ -909,8 +909,8 @@ namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_dtor {
 struct Object;
 struct Object2;
 struct Object3;
-struct Object4;
-struct Object5;
+struct NiRefObject;
+struct TBO_InstanceData;
 
 struct Object
 {
@@ -927,22 +927,22 @@ struct Object2
 
 struct Object3
 {
-    Object5* m0; // +0x0
+    TBO_InstanceData* m0; // +0x0
     uint8_t pad8[0x10];
-    Object4* m18; // +0x18
+    NiRefObject* m18; // +0x18
 };
 
-struct Object4
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1();
-    int m8; // +0x8
+    virtual void DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
-struct Object5
+struct TBO_InstanceData
 {
     virtual void vf0(int);
-    int m8; // +0x8
+    int uiRefCount; // +0x8
 };
 
 
@@ -966,17 +966,17 @@ void BSTArray_EquippedItem_BSTArrayHeapAllocator_dtor(Object* apArg1)
             {
                 if (cur->m18 != 0)
                 {
-                    Object4* value5 = cur->m18;
-                    long count0 = _InterlockedDecrement((long*)&cur->m18->m8);
+                    NiRefObject* value5 = cur->m18;
+                    long count0 = _InterlockedDecrement((long*)&cur->m18->m_uiRefCount);
                     if (count0 == 0)
                     {
-                        value5->vf1();
+                        value5->DeleteThis();
                     }
                 }
                 if (cur->m0 != 0)
                 {
-                    Object5* value7 = cur->m0;
-                    if (_InterlockedDecrement((long*)&cur->m0->m8) == 0)
+                    TBO_InstanceData* value7 = cur->m0;
+                    if (_InterlockedDecrement((long*)&cur->m0->uiRefCount) == 0)
                     {
                         value7->vf0(1);
                     }
@@ -1284,14 +1284,14 @@ void SitSleepUtilData_dtor(SitSleepUtilData* self) {
 // @f4 0x140e8c1e0
 namespace ns_BSTSmartPointer_operator_assign_AIProcess_MiddleHigh {
 // A reference-counted object; slot 0 is its deleting destructor.
-struct RefCounted {
+struct IAnimationStanceData {
     virtual void DeleteThis(uint32_t flags);
-    long refCount;  // 08
+    long uiRefCount;  // 08
 };
 
 // NiPointer / BSTSmartPointer.
 struct SmartPointer {
-    RefCounted* object;
+    IAnimationStanceData* object;
 
     SmartPointer* BSTSmartPointer_operator_assign_AIProcess_MiddleHigh(const SmartPointer& other);
 };
@@ -1299,16 +1299,16 @@ struct SmartPointer {
 // operator=: take a reference to the other pointer's object and release the old one.
 SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_AIProcess_MiddleHigh(const SmartPointer& aRhs)
 {
-    RefCounted* newObject = aRhs.object;
-    RefCounted* oldObject = object;
+    IAnimationStanceData* newObject = aRhs.object;
+    IAnimationStanceData* oldObject = object;
     if (newObject != oldObject)
     {
         if (newObject != NULL)
         {
-            _InterlockedIncrement(&newObject->refCount);
+            _InterlockedIncrement(&newObject->uiRefCount);
         }
         object = newObject;
-        if (oldObject != NULL && _InterlockedDecrement(&oldObject->refCount) == 0)
+        if (oldObject != NULL && _InterlockedDecrement(&oldObject->uiRefCount) == 0)
         {
             oldObject->DeleteThis(1);
         }
@@ -1342,14 +1342,14 @@ RefPtr* RefPtr::BSTSmartPointer_operator_assign_AIProcess_MiddleHigh_2(RefObject
 // @f4 0x140e8c260
 namespace ns_BSTSmartPointer_operator_assign_bhkRagdollPenetrationUtil_AIProcess_MiddleHigh {
 // A reference-counted object; slot 0 is its deleting destructor.
-struct RefCounted {
+struct bhkRagdollPenetrationUtil {
     virtual void DeleteThis(uint32_t flags);
-    long refCount;  // 08
+    long uiRefCount;  // 08
 };
 
 // NiPointer / BSTSmartPointer.
 struct SmartPointer {
-    RefCounted* object;
+    bhkRagdollPenetrationUtil* object;
 
     SmartPointer* BSTSmartPointer_operator_assign_bhkRagdollPenetrationUtil_AIProcess_MiddleHigh(const SmartPointer& other);
 };
@@ -1357,16 +1357,16 @@ struct SmartPointer {
 // operator=: take a reference to the other pointer's object and release the old one.
 SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_bhkRagdollPenetrationUtil_AIProcess_MiddleHigh(const SmartPointer& aRhs)
 {
-    RefCounted* newObject = aRhs.object;
-    RefCounted* oldObject = object;
+    bhkRagdollPenetrationUtil* newObject = aRhs.object;
+    bhkRagdollPenetrationUtil* oldObject = object;
     if (newObject != oldObject)
     {
         if (newObject != NULL)
         {
-            _InterlockedIncrement(&newObject->refCount);
+            _InterlockedIncrement(&newObject->uiRefCount);
         }
         object = newObject;
-        if (oldObject != NULL && _InterlockedDecrement(&oldObject->refCount) == 0)
+        if (oldObject != NULL && _InterlockedDecrement(&oldObject->uiRefCount) == 0)
         {
             oldObject->DeleteThis(1);
         }
@@ -1380,29 +1380,29 @@ namespace ns_NiPointer_BSCloneReserver_operator_assign_AIProcess_MiddleHigh {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+struct NiRefObject {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
+    long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* held;              // 0x00
+    NiRefObject* held;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSCloneReserver_operator_assign_AIProcess_MiddleHigh(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_BSCloneReserver_operator_assign_AIProcess_MiddleHigh(RefCell42a* self, NiRefObject* apObject)
 {
-    RefCounted42a* prev = self->held;
+    NiRefObject* prev = self->held;
 
     if (prev != apObject) {
         if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->count);
+            _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
         if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
+            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
                 prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
@@ -1417,29 +1417,29 @@ namespace ns_NiPointer_EquippedWeaponData_operator_assign {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+struct NiRefObject {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
+    long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* held;              // 0x00
+    NiRefObject* held;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_EquippedWeaponData_operator_assign(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_EquippedWeaponData_operator_assign(RefCell42a* self, NiRefObject* apObject)
 {
-    RefCounted42a* prev = self->held;
+    NiRefObject* prev = self->held;
 
     if (prev != apObject) {
         if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->count);
+            _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
         if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
+            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
                 prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
@@ -1471,29 +1471,29 @@ namespace ns_NiPointer_bhkCharacterController_operator_assign_AIProcess_MiddleHi
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+struct NiRefObject {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
+    long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* held;              // 0x00
+    NiRefObject* held;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_bhkCharacterController_operator_assign_AIProcess_MiddleHigh_2(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_bhkCharacterController_operator_assign_AIProcess_MiddleHigh_2(RefCell42a* self, NiRefObject* apObject)
 {
-    RefCounted42a* prev = self->held;
+    NiRefObject* prev = self->held;
 
     if (prev != apObject) {
         if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->count);
+            _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
         if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
+            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
                 prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
@@ -1593,9 +1593,9 @@ template <> AnimationSystemUtils::TESModelAndAnimationHandles& BSAutoQueuedResou
 
 // @f4 0x140e8c810
 namespace ns_DamageRootNodeSetter_operator_call {
-struct Result
+struct NiObject
 {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v0(); virtual void DeleteThis(); virtual void GetRTTI(); virtual void v3();
     virtual void* Get();    // 0x20
 };
 
@@ -1613,7 +1613,7 @@ struct Table
 
 bool BGSBodyPart_IsDamageable(Obj* obj);
 void* BSFixedString_QString(Obj* obj);
-Result* BSUtilities_GetObjectByName(void* ctx, Obj* obj, bool a, bool b);
+NiObject* BSUtilities_GetObjectByName(void* ctx, Obj* obj, bool a, bool b);
 
 struct Owner
 {
@@ -1626,7 +1626,7 @@ struct Owner
 bool Owner::DamageRootNodeSetter_operator_call(Obj* arPart)
 {
     void* value;
-    Result* r;
+    NiObject* r;
     if (BGSBodyPart_IsDamageable(arPart) && BSFixedString_QString(arPart) && (r = BSUtilities_GetObjectByName(ctx, arPart, true, true)) != 0)
         value = r->Get();
     else
@@ -1748,12 +1748,12 @@ void* AimModel_scalar_deleting_dtor(void* apArg1, int apArg2)
 namespace ns_DeferredHideLimb_scalar_deleting_dtor {
 struct DeferredHideLimb;
 struct NiNode;
-struct Object3;
+struct NiRefObject;
 
 struct DeferredHideLimb
 {
     uint8_t pad0[0x8];
-    Object3* spDismemberedLimbRoot_m_pObject; // +0x8
+    NiRefObject* spDismemberedLimbRoot_m_pObject; // +0x8
     NiNode* spReplacementLimb_m_pObject; // +0x10
 };
 
@@ -1764,11 +1764,11 @@ struct NiNode
     int m_uiRefCount; // +0x8
 };
 
-struct Object3
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1();
-    int m8; // +0x8
+    virtual void DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -1790,10 +1790,10 @@ void* DeferredHideLimb_scalar_deleting_dtor(DeferredHideLimb* apArg1, int apArg2
     }
     if (apArg1->spDismemberedLimbRoot_m_pObject != 0)
     {
-        Object3* value2 = apArg1->spDismemberedLimbRoot_m_pObject;
-        if (_InterlockedDecrement((long*)&apArg1->spDismemberedLimbRoot_m_pObject->m8) == 0)
+        NiRefObject* value2 = apArg1->spDismemberedLimbRoot_m_pObject;
+        if (_InterlockedDecrement((long*)&apArg1->spDismemberedLimbRoot_m_pObject->m_uiRefCount) == 0)
         {
-            value2->vf1();
+            value2->DeleteThis();
         }
     }
     if ((apArg2 & 1) != 0)
@@ -4346,11 +4346,11 @@ void DestroyINIPrefSetting_bAllowShadowcasterNPCLights_Display()
 
 // @f4 0x142bdfe50
 namespace ns_atexit_spPoseBoundUnitBoxShape {
-class RefObject {
+class hkReferencedObject {
 public:
     virtual void Unk00();
     virtual void Unk01();
-    virtual void Unk02();
+    virtual void getClassType();
     virtual void DeleteThis();  // slot 3
 
     // Drops one reference (the low 16 bits at +8), deleting the object on the last one; nothing when its size is 0.
@@ -4373,7 +4373,7 @@ public:
     uint16_t references;  // 08
     uint16_t size;        // 0A
 };
-extern RefObject* spPoseBoundUnitBoxShape;
+extern hkReferencedObject* spPoseBoundUnitBoxShape;
 
 // Releases the reference held at 0x145ac79b8 and clears it.
 void atexit_spPoseBoundUnitBoxShape()

@@ -9097,9 +9097,9 @@ struct Context { int previous;Context(int value):previous(etMemContextS){etMemCo
 
 extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Heap MemoryManager_Instance_cbuffer;
 
-struct Created_BSScript_Internal_CodeTasklet_ctor {virtual void Destroy(unsigned);long count;char rest[0x44];Created_BSScript_Internal_CodeTasklet_ctor(void*,void*,void*);static void* operator new(size_t size){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer.MemoryManager_Allocate(size,0,false);}};
-struct VirtualMachine {char first[0x68];void* context;bool BSScript_Internal_VirtualMachine_CreateEmptyTasklet(void*,Created_BSScript_Internal_CodeTasklet_ctor**);};
-bool VirtualMachine::BSScript_Internal_VirtualMachine_CreateEmptyTasklet(void* apStack,Created_BSScript_Internal_CodeTasklet_ctor** arpNewTasklet){Context scope(0x13);Created_BSScript_Internal_CodeTasklet_ctor* result=new Created_BSScript_Internal_CodeTasklet_ctor(apStack,reinterpret_cast<char*>(this)-0x18,context);Created_BSScript_Internal_CodeTasklet_ctor* old=*arpNewTasklet;if(result!=old){if(result)_InterlockedIncrement(&result->count);*arpNewTasklet=result;if(old && !_InterlockedDecrement(&old->count))old->Destroy(1);}return true;}
+struct CodeTasklet {virtual void Destroy(unsigned);long count;char rest[0x44];CodeTasklet(void*,void*,void*);static void* operator new(size_t size){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer.MemoryManager_Allocate(size,0,false);}};
+struct VirtualMachine {char first[0x68];void* context;bool BSScript_Internal_VirtualMachine_CreateEmptyTasklet(void*,CodeTasklet**);};
+bool VirtualMachine::BSScript_Internal_VirtualMachine_CreateEmptyTasklet(void* apStack,CodeTasklet** arpNewTasklet){Context scope(0x13);CodeTasklet* result=new CodeTasklet(apStack,reinterpret_cast<char*>(this)-0x18,context);CodeTasklet* old=*arpNewTasklet;if(result!=old){if(result)_InterlockedIncrement(&result->count);*arpNewTasklet=result;if(old && !_InterlockedDecrement(&old->count))old->Destroy(1);}return true;}
 }   // namespace ns_BSScript_Internal_VirtualMachine_CreateEmptyTasklet
 
 // @f4 0x14273d730
@@ -20152,12 +20152,12 @@ public:
     CachedErrorMessageImpl(T text) : text(text) {}
 };
 }}
-struct ObjectType {
-    virtual ~ObjectType();
+struct ObjectTypeInfo {
+    virtual ~ObjectTypeInfo();
     volatile long references;
     BSFixedString name;
 };
-struct ScriptObject { unsigned flags; ObjectType* type; };
+struct ScriptObject { unsigned flags; ObjectTypeInfo* type; };
 struct AttachedScript {
     uintptr_t tagged;
     ScriptObject* Object() const { return reinterpret_cast<ScriptObject*>(tagged & ~uintptr_t(1)); }
@@ -20215,7 +20215,7 @@ int WriteObjectTableEntryFunctor::BSScript_Internal_WriteObjectTableEntryFunctor
     if (attached.Object()) {
         id = context->ops->GetID(context, attached.Object());
         flagged = (attached.tagged & 1) != 0;
-        ObjectType* type = attached.Object()->type;
+        ObjectTypeInfo* type = attached.Object()->type;
         if (type) {
             _InterlockedIncrement(&type->references);
             typeName = type->name;

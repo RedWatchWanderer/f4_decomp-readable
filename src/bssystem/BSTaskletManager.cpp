@@ -320,17 +320,17 @@ void BSTaskletManager_SetTaskletThreadPriority(BSTaskletManager*)
 // @f4 0x141b6c960
 namespace ns_BSTaskletManager_OnStartup {
 // Calls virtual slot 1 on each non-null entry of a global table
-struct BSTaskletManager_OnStartup_Entry {
+struct BSTaskletManagerCallback {
     virtual void Slot0();
     virtual void Slot1();
 };
 
 extern int BSTaskletManager_siNumStartup;
-extern BSTaskletManager_OnStartup_Entry* BSTaskletManager_spOnStartup[];
+extern BSTaskletManagerCallback* BSTaskletManager_spOnStartup[];
 
 void BSTaskletManager_OnStartup() {
     for (int i = 0; i < BSTaskletManager_siNumStartup; ++i) {
-        BSTaskletManager_OnStartup_Entry* e = BSTaskletManager_spOnStartup[i];
+        BSTaskletManagerCallback* e = BSTaskletManager_spOnStartup[i];
         if (e) {
             e->Slot1();
         }
@@ -343,7 +343,7 @@ namespace ns_BSTaskletManager_OnExit {
 extern "C" int BSTaskletManager_siNumExit;
 extern "C" void* BSTaskletManager_spOnExit;
 
-struct Cls {
+struct BSTaskletManagerCallback {
     virtual void vfunc0();
     virtual void vfunc8();
 };
@@ -355,7 +355,7 @@ extern "C" void BSTaskletManager_OnExit()
     if (count > 0) {
         void** slot = &BSTaskletManager_spOnExit;
         do {
-            Cls* obj = static_cast<Cls*>(*slot);
+            BSTaskletManagerCallback* obj = static_cast<BSTaskletManagerCallback*>(*slot);
             if (obj != nullptr) {
                 obj->vfunc8();
                 count = BSTaskletManager_siNumExit;

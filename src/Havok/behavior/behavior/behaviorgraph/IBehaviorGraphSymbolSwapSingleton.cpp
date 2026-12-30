@@ -12,9 +12,9 @@ struct hkbBehaviorGraph;
 struct Manager
 {
     virtual void unk00();
-    virtual void unk01();
-    virtual void unk02();
-    virtual void unk03();
+    virtual void OnCloneImpl();
+    virtual void OnSubBehaviorActivateImpl();
+    virtual void OnSubBehaviorDeactivateImpl();
     virtual uint32_t Adjust(hkbBehaviorGraph* source, hkbBehaviorGraph* target, uint32_t value); // slot 4
 };
 

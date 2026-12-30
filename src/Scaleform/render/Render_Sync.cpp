@@ -167,65 +167,65 @@ TwoPointers* Scaleform_ArrayBase_Iterator_ctor(TwoPointers* ptr, void* first, vo
 
 // @f4 0x142326700
 namespace ns_Scaleform_ArrayBase_dtor_Fence {
-struct Virtual13
+struct MemoryHeap
 {
 	virtual void F0();
-	virtual void F1();
-	virtual void F2();
-	virtual void F3();
-	virtual void F4();
-	virtual void F5();
-	virtual void F6();
-	virtual void F7();
-	virtual void F8();
+	virtual void CreateArena();
+	virtual void DestroyArena();
+	virtual void ArenaIsEmpty();
+	virtual void CreateHeap();
+	virtual void SetLimitHandler();
+	virtual void SetLimit();
+	virtual void AddRef();
+	virtual void Release();
 	virtual void F9();
 	virtual void F10();
-	virtual void F11();
-	virtual void F12(void* apArg);
+	virtual void Realloc();
+	virtual void Free(void* apArg);
 };
 
-extern Virtual13* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_ConstructorMov_DestructArray_Fence(void* apA, void* apB);
 
 void Scaleform_ArrayBase_dtor_Fence(void** apThis)
 {
 	Scaleform_ConstructorMov_DestructArray_Fence(apThis[0], apThis[1]);
-	Scaleform_Memory_pGlobalHeap->F12(apThis[0]);
+	Scaleform_Memory_pGlobalHeap->Free(apThis[0]);
 }
 }   // namespace ns_Scaleform_ArrayBase_dtor_Fence
 
 // @f4 0x142326730
 namespace ns_Scaleform_ArrayData_dtor_Fence {
-struct Virtual13
+struct MemoryHeap
 {
 	virtual void F0();
-	virtual void F1();
-	virtual void F2();
-	virtual void F3();
-	virtual void F4();
-	virtual void F5();
-	virtual void F6();
-	virtual void F7();
-	virtual void F8();
+	virtual void CreateArena();
+	virtual void DestroyArena();
+	virtual void ArenaIsEmpty();
+	virtual void CreateHeap();
+	virtual void SetLimitHandler();
+	virtual void SetLimit();
+	virtual void AddRef();
+	virtual void Release();
 	virtual void F9();
 	virtual void F10();
-	virtual void F11();
-	virtual void F12(void* apArg);
+	virtual void Realloc();
+	virtual void Free(void* apArg);
 };
 
-extern Virtual13* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_ConstructorMov_DestructArray_Fence(void* apA, void* apB);
 
 void Scaleform_ArrayData_dtor_Fence(void** apThis)
 {
 	Scaleform_ConstructorMov_DestructArray_Fence(apThis[0], apThis[1]);
-	Scaleform_Memory_pGlobalHeap->F12(apThis[0]);
+	Scaleform_Memory_pGlobalHeap->Free(apThis[0]);
 }
 }   // namespace ns_Scaleform_ArrayData_dtor_Fence
 
 // @f4 0x142326760
 namespace ns_Scaleform_ArrayDataBase_dtor_Fence {
-struct Virtual13
+struct MemoryHeap
 {
 	virtual void F0();
 	virtual void F1();
@@ -242,7 +242,7 @@ struct Virtual13
 	virtual void F12(void* apArg);
 };
 
-extern Virtual13* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_ConstructorMov_DestructArray_Fence(void* apA, void* apB);
 
 void Scaleform_ArrayDataBase_dtor_Fence(void** apThis)
@@ -254,7 +254,7 @@ void Scaleform_ArrayDataBase_dtor_Fence(void** apThis)
 
 // @f4 0x142326790
 namespace ns_Scaleform_ArrayLH_dtor_Fence {
-struct Virtual13
+struct MemoryHeap
 {
 	virtual void F0();
 	virtual void F1();
@@ -271,7 +271,7 @@ struct Virtual13
 	virtual void F12(void* apArg);
 };
 
-extern Virtual13* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_ConstructorMov_DestructArray_Fence(void* apA, void* apB);
 
 void Scaleform_ArrayLH_dtor_Fence(void** apThis)
@@ -327,7 +327,7 @@ struct Object
     int64_t index;
 };
 
-struct Recycler
+struct MemoryHeap
 {
     virtual void unk00();
     virtual void unk08();
@@ -409,14 +409,14 @@ void Scaleform_Render_FenceFrame_dtor(FenceFrame* frame)
     frame->frameEndFence = 0;
 
     Scaleform_ConstructorMov_DestructArray_Fence(fences->data, fences->count);
-    Recycler* recycler = (*reinterpret_cast<Recycler**>(&Scaleform_Memory_pGlobalHeap));
+    MemoryHeap* recycler = (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap));
     return recycler->unk60(fences->data);
 }
 }   // namespace ns_Scaleform_Render_FenceFrame_dtor
 
 // @f4 0x142326900
 namespace ns_Scaleform_Render_RenderSync_dtor {
-struct Allocator {
+struct MemoryHeap {
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
@@ -458,7 +458,7 @@ struct RenderSync {
 };
 
 extern const void* Scaleform_Render_RenderSync_vftable;
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_Render_RenderSync_ReleaseOutstandingFrames(RenderSync* object);
 void Scaleform_RefCountImplCore_dtor(RenderSync* object);
 
@@ -1436,7 +1436,7 @@ struct PoolChunk
 };
 
 // The global allocator's vtable: the allocation routine is slot 14 (0x70).
-struct Allocator
+struct MemoryHeap
 {
     virtual void unk0() = 0;
     virtual void unk1() = 0;
@@ -1455,7 +1455,7 @@ struct Allocator
     virtual void* allocate(void* tag, uint32_t size, uint32_t* flags) = 0;
 };
 
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // A chunked, free-list backed pool of 16-byte slots.  src: reasoned name from the
 // chunk size (0x7f8), the 127-slot fast path and the per-slot recycling list.
@@ -1503,7 +1503,7 @@ void* AcquireSlot(SlotPool* self)
 namespace ns_Scaleform_ListAllocBase_allocate_FenceFrame {
 struct Object;
 struct Object2;
-struct Object3;
+struct MemoryHeap;
 struct Object4;
 struct Object5;
 
@@ -1522,7 +1522,7 @@ struct Object2
     void* m0; // +0x0
 };
 
-struct Object3
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -1553,7 +1553,7 @@ struct Object5
     void* m1fc0; // +0x1fc0
 };
 
-extern Object3* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void* Scaleform_ListAllocBase_allocate_FenceFrame(Object* apArg1)
 {

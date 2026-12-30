@@ -2221,14 +2221,14 @@ namespace ns_IAnimationGraphManagerHolder_VisitActiveGraph {
 // gives one, hands it with a_arg to BSAnimationGraphManager_VisitActiveGraph_ResetGraphJigglerModifiersFunctor, then drops the reference (deleting the result at zero).
 // src: reasoned (the shape of a smart pointer local; name unknown)
 
-class Result {
+class BSAnimationGraphManager {
 public:
-    virtual ~Result();
+    virtual ~BSAnimationGraphManager();
 
     volatile long refCount;  // 08
 };
 
-void BSAnimationGraphManager_VisitActiveGraph_ResetGraphJigglerModifiersFunctor(Result* a_result, void* a_arg);
+void BSAnimationGraphManager_VisitActiveGraph_ResetGraphJigglerModifiersFunctor(BSAnimationGraphManager* a_result, void* a_arg);
 
 class IAnimationGraphManagerHolder {
 public:
@@ -2236,18 +2236,18 @@ public:
     virtual void NotifyAnimationGraphImpl();
     virtual void EventSuccessfullyProcessed();
     virtual void ModifyInitialAnimationStateImpl();
-    virtual bool GetAnimationGraphManagerImpl(Result** a_result);  // 20
+    virtual bool GetAnimationGraphManagerImpl(BSAnimationGraphManager** a_result);  // 20
 
     void IAnimationGraphManagerHolder_VisitActiveGraph(void* a_arg);
 };
 
 void IAnimationGraphManagerHolder::IAnimationGraphManagerHolder_VisitActiveGraph(void* arFunctor)
 {
-    Result* spmanager = 0;
+    BSAnimationGraphManager* spmanager = 0;
     if (GetAnimationGraphManagerImpl(&spmanager)) {
         BSAnimationGraphManager_VisitActiveGraph_ResetGraphJigglerModifiersFunctor(spmanager, arFunctor);
     }
-    Result* held = spmanager;
+    BSAnimationGraphManager* held = spmanager;
     if (held && _InterlockedDecrement(&held->refCount) == 0) {
         delete held;
     }

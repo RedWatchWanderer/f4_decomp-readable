@@ -31,12 +31,12 @@ void BSCore_InitSDM()
 
 // @f4 0x141b1b000
 namespace ns_BSCore_KillSDM {
-class Heap {
+class BSTGlobalEvent {
 public:
     virtual void Slot00(unsigned int flags);
 };
 
-extern Heap* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 extern bool bCoreInitialized;
 
 // src: reasoned; destroys the global heap (slot 0 with 0) and clears it, once it was created. Name unknown.

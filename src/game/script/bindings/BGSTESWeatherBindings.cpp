@@ -180,33 +180,33 @@ struct NativeFunction
     NativeCallback callback;
 };
 
-struct VirtualMachine
+struct IVirtualMachine
 {
     virtual void Method00();
-    virtual void Method01();
-    virtual void Method02();
-    virtual void Method03();
-    virtual void Method04();
-    virtual void Method05();
-    virtual void Method06();
-    virtual void Method07();
+    virtual void SetLoader();
+    virtual void SetLinkedCallback();
+    virtual void Update();
+    virtual void UpdateTasklets();
+    virtual void SetOverstressed();
+    virtual void IsCompletelyFrozen();
+    virtual void RegisterObjectType();
     virtual void Method08();
     virtual void Method09();
     virtual void Method10();
     virtual void Method11();
-    virtual void Method12();
-    virtual void Method13();
-    virtual void Method14();
-    virtual void Method15();
-    virtual void Method16();
-    virtual void Method17();
-    virtual void Method18();
-    virtual void Method19();
-    virtual void Method20();
-    virtual void Method21();
+    virtual void GetTypeIDForScriptObject();
+    virtual void GetScriptObjectsWithATypeID();
+    virtual void GetParentNativeType();
+    virtual void TypeIsValid();
+    virtual void ReloadType();
+    virtual void TasksToJobs();
+    virtual void CalculateFullReloadList();
+    virtual void GetScriptStructType();
+    virtual void GetScriptStructTypeNoLoad();
+    virtual void GetChildStructTypes();
     virtual void Method22();
     virtual void Method23();
-    virtual void Method24();
+    virtual void CreateStruct();
     virtual void Method25();
     virtual void Method26();
     virtual void BindNativeMethod(NativeFunction* function);
@@ -218,13 +218,13 @@ NativeFunction* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_
                               uint32_t parameterCount);
 extern const void* const BSScript_NativeFunction1_BSScript_StaticFunctionTag_void_bool_vftable[];
 void GameScript_BindTESWeatherToScript_st_Weather_EnableAmbientParticles_Weather_EnableAmbientParticles();
-NativeFunction* BSScript_NativeFunction1_ctor_TESWeather(NativeFunction*, const char* name, const char* scriptClass, NativeCallback callback, VirtualMachine*& machine);
+NativeFunction* BSScript_NativeFunction1_ctor_TESWeather(NativeFunction*, const char* name, const char* scriptClass, NativeCallback callback, IVirtualMachine*& machine);
 void GameScript_BindTESWeatherToScript_st_Weather_FindWeather_Weather_FindWeather();
 extern const void* const BSScript_NativeFunction1_TESWeather_void_bool_vftable[];
 void GameScript_mem_Weather_ForceActive();
 extern const void* const BSScript_NativeFunction0_TESWeather_int_vftable[];
 void GameScript_mem_Weather_GetClassification_address();
-NativeFunction* BSScript_NativeFunction0_BSScript_StaticFunctionTag_TESWeather_ctor(NativeFunction*, const char* name, const char* scriptClass, NativeCallback callback, VirtualMachine*& machine);
+NativeFunction* BSScript_NativeFunction0_BSScript_StaticFunctionTag_TESWeather_ctor(NativeFunction*, const char* name, const char* scriptClass, NativeCallback callback, IVirtualMachine*& machine);
 void GameScript_BindTESWeatherToScript_st_Weather_GetCurrentWeather_Weather_GetCurrentWeather();
 extern const void* const BSScript_NativeFunction0_BSScript_StaticFunctionTag_float_vftable[];
 void GameScript_BindTESWeatherToScript_st_Weather_GetCurrentWeatherTransition_Weather_GetCurrentWeatherTransition();
@@ -260,10 +260,10 @@ inline NativeFunction* NewFunction1(const char* name, const char* scriptClass, b
 
 typedef NativeFunction* (*ObjectFunctionConstructor)(NativeFunction* function, const char* name,
                                                      const char* scriptClass, NativeCallback callback,
-                                                     VirtualMachine*& machine);
+                                                     IVirtualMachine*& machine);
 
 inline NativeFunction* NewObjectFunction(ObjectFunctionConstructor construct, const char* name,
-                                         const char* scriptClass, NativeCallback callback, VirtualMachine*& machine)
+                                         const char* scriptClass, NativeCallback callback, IVirtualMachine*& machine)
 {
     NativeFunction* function = static_cast<NativeFunction*>(AllocateScriptMemory(sizeof(NativeFunction)));
     return function ? construct(function, name, scriptClass, callback, machine) : 0;
@@ -313,7 +313,7 @@ inline NativeFunction* NewFunction2(const char* name, const char* scriptClass, b
     return function ? ConstructFunction2(function, name, scriptClass, isStatic, callback, dispatch, result, first, second) : 0;
 }
 
-void GameScript_BindTESWeatherToScript(VirtualMachine*& apVM)
+void GameScript_BindTESWeatherToScript(IVirtualMachine*& apVM)
 {
     AllocationContext context;
     context.Enter(0x17);
@@ -673,12 +673,12 @@ void BSScript_Variable_FromObject_BSScriptVariable(Variable* variable, const Obj
 struct IObjectHandlePolicy
 {
     virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual void Unk20();
-    virtual void Unk28();
-    virtual void Unk30();
+    virtual void HandleIsType();
+    virtual void GetHandleType();
+    virtual void IsHandleLoaded();
+    virtual void IsHandleObjectAvailable();
+    virtual void ShouldAttemptToCleanHandle();
+    virtual void EmptyHandle();
     virtual uint64_t GetHandleForObject(uint32_t formType, const void* object);
 };
 
@@ -686,56 +686,56 @@ struct IObjectHandlePolicy
 struct IVirtualMachine
 {
     virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual void Unk20();
-    virtual void Unk28();
-    virtual void Unk30();
-    virtual void Unk38();
+    virtual void SetLoader();
+    virtual void SetLinkedCallback();
+    virtual void Update();
+    virtual void UpdateTasklets();
+    virtual void SetOverstressed();
+    virtual void IsCompletelyFrozen();
+    virtual void RegisterObjectType();
     virtual void Unk40();
     virtual bool GetScriptObjectType(uint32_t formType, ObjectTypeInfoPointer& typeInfo);
     virtual void Unk50();
     virtual void Unk58();
-    virtual void Unk60();
-    virtual void Unk68();
-    virtual void Unk70();
-    virtual void Unk78();
-    virtual void Unk80();
-    virtual void Unk88();
-    virtual void Unk90();
-    virtual void Unk98();
-    virtual void UnkA0();
-    virtual void UnkA8();
+    virtual void GetTypeIDForScriptObject();
+    virtual void GetScriptObjectsWithATypeID();
+    virtual void GetParentNativeType();
+    virtual void TypeIsValid();
+    virtual void ReloadType();
+    virtual void TasksToJobs();
+    virtual void CalculateFullReloadList();
+    virtual void GetScriptStructType();
+    virtual void GetScriptStructTypeNoLoad();
+    virtual void GetChildStructTypes();
     virtual void UnkB0();
     virtual bool CreateObject(const BSFixedString& className, ObjectPointer& object);
-    virtual void UnkC0();
+    virtual void CreateStruct();
     virtual void UnkC8();
     virtual void UnkD0();
-    virtual void UnkD8();
+    virtual void BindNativeMethod();
     virtual void UnkE0();
     virtual void UnkE8();
-    virtual void UnkF0();
+    virtual void ForEachBoundObject();
     virtual bool FindBoundObject(uint64_t handle, const char* className, bool allowConstructed, ObjectPointer& object, bool exactMatch);
-    virtual void Unk100();
-    virtual void Unk108();
-    virtual void Unk110();
-    virtual void Unk118();
-    virtual void Unk120();
+    virtual void MoveBoundObjects();
+    virtual void ResetAllBoundObjects();
+    virtual void CastObject();
+    virtual void SetPropertyValue();
+    virtual void GetPropertyValue();
     virtual void Unk128();
     virtual void Unk130();
-    virtual void Unk138();
-    virtual void Unk140();
-    virtual void Unk148();
-    virtual void Unk150();
-    virtual void Unk158();
-    virtual void Unk160();
+    virtual void HandleImplementsEvent();
+    virtual void AddEventRelay();
+    virtual void RemoveEventRelay();
+    virtual void RemoveAllEventRelays();
+    virtual void SendEvent();
+    virtual void DispatchStaticCall();
     virtual void Unk168();
     virtual void Unk170();
-    virtual void Unk178();
-    virtual void Unk180();
-    virtual void Unk188();
-    virtual void Unk190();
+    virtual void DispatchUnboundMethodCall();
+    virtual void IsWaitingOnLatent();
+    virtual void ReturnFromLatent();
+    virtual void GetErrorLogger();
     virtual IObjectHandlePolicy* GetObjectHandlePolicy();
 };
 
@@ -803,17 +803,17 @@ Variable BSScript_Internal_CreateVarFromValue_TESWeather(const void* form, IVirt
 namespace ns_BSScript_Internal_BindCObject_TESWeather {
 // src: reasoned from the code. Reference-counted payload: the vtable pointer sits at +0,
 // the atomic reference count at +0x08 and the value the source validates at +0x10.
-struct Payload {
-    virtual ~Payload();
+struct ObjectTypeInfo {
+    virtual ~ObjectTypeInfo();
     volatile long references;   // +0x08
     int pad0c;
-    void* value;                // +0x10
+    void* sName;                // +0x10
 };
 
 // src: reasoned from the code. The owner's link keeps the payload pointer at +0x08.
 struct PayloadLink {
     void* unk00;
-    Payload* payload;           // +0x08
+    ObjectTypeInfo* payload;           // +0x08
 };
 
 // src: reasoned from the code. Resolver: slot 1 accepts an id plus a payload handle,
@@ -896,13 +896,13 @@ void BSScript_Internal_BindCObject_TESWeather(PayloadLink** self, void* akCObj, 
                    IVirtualMachine* arVM)
 {
     int id = 0;
-    Payload* held = 0;
+    ObjectTypeInfo* held = 0;
     if ((*self)->payload) {
         held = (*self)->payload;
         _InterlockedIncrement(&held->references);
     }
 
-    if (arVM->vm12(&held->value, &id)) {
+    if (arVM->vm12(&held->sName, &id)) {
         void* handle = akHandlePolicy->vm07(0x39, akCObj);
         if (akHandlePolicy->vm01(id, handle) || handle == akHandlePolicy->vm06()) {
             BSScript_ObjectBindPolicy_BindObject(arVM->vm53(), self, handle);
@@ -2101,17 +2101,17 @@ union ScriptType
     uint64_t encoded;
 };
 
-struct TypeInfo
+struct ObjectTypeInfo
 {
-    virtual ~TypeInfo();
-    long references;
+    virtual ~ObjectTypeInfo();
+    long uiRefCount;
 };
 
 struct TypeRegistry;
 struct TypeRegistryDispatch
 {
     void* reserved[9];
-    bool (*findType)(TypeRegistry* registry, uint32_t formType, TypeInfo** result);
+    bool (*findType)(TypeRegistry* registry, uint32_t formType, ObjectTypeInfo** result);
 };
 
 struct TypeRegistry
@@ -2119,11 +2119,11 @@ struct TypeRegistry
     TypeRegistryDispatch* dispatch;
 };
 
-ScriptType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(ScriptType* result, TypeInfo* const* info, bool isArray);
+ScriptType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(ScriptType* result, ObjectTypeInfo* const* info, bool isArray);
 
 ScriptType* BSScript_TypeTraits_TESWeather_QTypeInfo_BGSTESWeatherBindings(ScriptType* result, TypeRegistry* registry)
 {
-    TypeInfo* info = 0;
+    ObjectTypeInfo* info = 0;
     ScriptType resolvedType;
     ScriptType fallbackType;
     const ScriptType* selection;
@@ -2139,8 +2139,8 @@ ScriptType* BSScript_TypeTraits_TESWeather_QTypeInfo_BGSTESWeatherBindings(Scrip
     }
     *result = *selection;
 
-    TypeInfo* retainedInfo = info;
-    if (retainedInfo && !_InterlockedDecrement(&retainedInfo->references))
+    ObjectTypeInfo* retainedInfo = info;
+    if (retainedInfo && !_InterlockedDecrement(&retainedInfo->uiRefCount))
         delete retainedInfo;
     return result;
 }
@@ -2197,14 +2197,14 @@ struct ScriptVariable
 };
 
 // Maps object handles to game forms.
-class ObjectHandlePolicy
+class IObjectHandlePolicy
 {
 public:
-    virtual ~ObjectHandlePolicy();
+    virtual ~IObjectHandlePolicy();
     virtual bool HandleIsType(uint32_t formType, uint64_t handle);
 };
 
-extern ObjectHandlePolicy* BSScript_Object_pHandlePolicy;
+extern IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 
 // True when the variable holds a script object bound to a form of type 0x39.
 bool BSScript_TypeTraits_TESWeather_TypeMatches(const ScriptVariable* akVar)

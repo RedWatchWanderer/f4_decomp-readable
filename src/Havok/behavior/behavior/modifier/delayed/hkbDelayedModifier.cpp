@@ -345,30 +345,30 @@ struct Object6
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf10();
-    virtual void vf9();
-    virtual void vf11();
-    virtual void vf12();
-    virtual unsigned char vf13(void*, void*);
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf18();
-    virtual void vf17();
-    virtual void vf19();
-    virtual void vf20();
-    virtual void vf21();
-    virtual void vf23();
-    virtual void vf22();
-    virtual void vf24();
-    virtual void* vf25(void*, void*);
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void collectBindables();
+    virtual void copyVariablesToMembers();
+    virtual void copyVariableToEnable();
+    virtual void activate();
+    virtual void update();
+    virtual void handleEvent();
+    virtual void deactivate();
+    virtual void getMaxNumChildren();
+    virtual void getChildren();
+    virtual unsigned char isValid(void*, void*);
+    virtual void precompute();
+    virtual void cloneNode();
+    virtual void createInternalState();
+    virtual void getInternalState();
+    virtual void getInternalStateUser();
+    virtual void setInternalState();
+    virtual void setInternalStateUser();
+    virtual void getActiveEvents();
+    virtual void getActiveVariablesSpecial();
+    virtual void modify();
+    virtual void predictiveModify();
+    virtual void* modifySyncInfo(void*, void*);
 };
 
 void* hkStringPtr_ctor(void*);
@@ -394,14 +394,14 @@ void hkbDelayedModifier_modifySyncInfo(hkbDelayedModifier* apArg1, hkbContext* _
         if (value4->m_checkNodeValidity != 0)
         {
             auto t1 = context->m_character;
-            result3 = result->vf13(t1, &tmp);
+            result3 = result->isValid(t1, &tmp);
             if (result3 == 0)
             {
                 result5 = hkStringPtr_dtor(&tmp);
                 return;
             }
         }
-        result4 = result->vf25(context, syncInfo);
+        result4 = result->modifySyncInfo(context, syncInfo);
         result5 = hkStringPtr_dtor(&tmp);
     }
 }
@@ -450,7 +450,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -460,7 +460,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hkbDelayedModifier_operator_new(unsigned long long nbytes)
@@ -491,15 +491,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkbModifierWrapper_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {

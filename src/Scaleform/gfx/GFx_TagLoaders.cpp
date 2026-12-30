@@ -99,7 +99,7 @@ void GFx_SetBackgroundColorLoader(LoadProcess* p, const TagInfo& tagInfo)
 
 // @f4 0x14212fa10
 namespace ns_Scaleform_GFx_GFx_JpegTablesLoader {
-struct vc0 {
+struct MemoryHeap {
     virtual void s0();
     virtual void s1();
     virtual void s2();
@@ -178,7 +178,7 @@ void Scaleform_GFx_GFx_JpegTablesLoader(__int64 p, __int64 tagInfo)
             v1017 = (unsigned int)((unsigned int)0);
             v1018 = (__int64)(*(__int64*)((char*)(v1016) + 56));
             v1020 = (unsigned int)(v1017 + (unsigned int)32);
-            v1021 = (__int64)((vc0*)(v1018))->s10((int)((int)(v1020)), (int)((int)(v1017)));
+            v1021 = (__int64)((MemoryHeap*)(v1018))->s10((int)((int)(v1020)), (int)((int)(v1017)));
             if (v1021 != (__int64)0) {
                 v1022 = (__int64)(*(__int64*)((char*)(v1010) + 56));
                 v1024 = (__int64)(*(int*)((char*)(v1014) + 8));
@@ -1429,7 +1429,7 @@ void    __stdcall GFx_DefineFontInfoLoader(LoadProcess* p, const TagInfo& tagInf
 
 // @f4 0x142130950
 namespace ns_Scaleform_GFx_GFx_PlaceObject3Loader {
-struct vc0 {
+struct ASSupport {
     virtual void s0();
     virtual void s1();
     virtual void s2();
@@ -1517,7 +1517,7 @@ __int64 Scaleform_GFx_GFx_PlaceObject3Loader(__int64 p)
             v1071 = (__int64)(*(__int64*)((char*)(v1055)));
             v1072 = (__int64)(v1038);
             v1073 = (__int64)(v1006);
-            v1062 = (__int64)((vc0*)(v1055))->s8((__int64)(v1073), (__int64)(v1072));
+            v1062 = (__int64)((ASSupport*)(v1055))->s8((__int64)(v1073), (__int64)(v1072));
             v1086 = (__int64)(v1062);
             goto LocalL;
         }
@@ -1578,7 +1578,7 @@ struct ASSupport;
 struct Object5;
 struct Object6;
 struct Object7;
-struct Object8;
+struct RemoveObjectTag;
 
 struct LoadProcess
 {
@@ -1616,7 +1616,7 @@ struct ASSupport
     virtual void vf6();
     virtual void vf7();
     virtual void vf8();
-    virtual Object8* vf9(void*);
+    virtual RemoveObjectTag* vf9(void*);
 };
 
 struct Object5
@@ -1636,7 +1636,7 @@ struct Object7
     void* m0;
 };
 
-struct Object8
+struct RemoveObjectTag
 {
     virtual void vf0();
     virtual void vf1();
@@ -1656,14 +1656,14 @@ extern unsigned char Scaleform_GFx_RemoveObjectTag_vftable[];
 extern const char str_GFx_RemoveObjectLoader_AS2_support_is_no[];
 extern const char str_RemoveObject_d_d[];
 
-void Scaleform_GFx_LoadProcess_AddExecuteTag(void*, Object8*);
+void Scaleform_GFx_LoadProcess_AddExecuteTag(void*, RemoveObjectTag*);
 void Scaleform_GFx_LogBase_Scaleform_GFx_LoadProcess_LogError(void*, const char*);
 void Scaleform_GFx_LogBase_Scaleform_GFx_LoadProcess_LogParse(void*, const char*, int, int);
 void* Scaleform_GFx_DataAllocator_OverflowAlloc(void*, int);
 
 void Scaleform_GFx_GFx_RemoveObjectLoader(LoadProcess* p)
 {
-    Object8* value9;
+    RemoveObjectTag* value9;
     if ((p->m38->md0 & 8) == 0)
     {
         if (p->m18->m48 == 0)
@@ -1671,7 +1671,7 @@ void Scaleform_GFx_GFx_RemoveObjectLoader(LoadProcess* p)
             Scaleform_GFx_LogBase_Scaleform_GFx_LoadProcess_LogError(&p->m20, str_GFx_RemoveObjectLoader_AS2_support_is_no);
             return;
         }
-        Object8* result = p->m18->m48->vf9(p);
+        RemoveObjectTag* result = p->m18->m48->vf9(p);
         value9 = result;
     }
     else
@@ -1697,7 +1697,7 @@ void Scaleform_GFx_GFx_RemoveObjectLoader(LoadProcess* p)
             return;
         }
         (&value7->m0)[0] = Scaleform_GFx_RemoveObjectTag_vftable;
-        value9 = (Object8*)value7;
+        value9 = (RemoveObjectTag*)value7;
     }
     if (value9 != 0)
     {
@@ -1742,7 +1742,7 @@ struct Inner
     void* unk48;
 };
 
-struct Handler
+struct ASSupport
 {
     virtual void unk00();
     virtual void unk08();
@@ -1769,7 +1769,7 @@ void Scaleform_GFx_GFx_DoActionLoader(LoadProcess* p, void* tagInfo)
     if (!(flags->flags & 8))
     {
         Inner* inner = (Inner*)p->unk18;
-        Handler* handler = (Handler*)inner->unk48;
+        ASSupport* handler = (ASSupport*)inner->unk48;
         if (handler == 0)
         {
             Scaleform_GFx_LogBase_Scaleform_GFx_LoadProcess_LogError((uint8_t*)p + 0x20, &str_GFx_DoActionLoader_AS2_support_is_not_in);
@@ -1940,7 +1940,7 @@ static inline RefObject* untag(RefObject* value)
     return (RefObject*)((uintptr_t)value & ~(uintptr_t)3);
 }
 
-struct Destroyer
+struct MemoryHeap
 {
     virtual void unk00();
     virtual void unk08();
@@ -2042,7 +2042,7 @@ void Scaleform_GFx_GFx_FrameLabelLoader(LoadProcess* p)
 
     RefObject* dying = untag(name.object);
     if (_InterlockedDecrement(&dying->refCount) == 0)
-        (*reinterpret_cast<Destroyer**>(&Scaleform_Memory_pGlobalHeap))->unk60(dying);
+        (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->unk60(dying);
 }
 }   // namespace ns_Scaleform_GFx_GFx_FrameLabelLoader
 
@@ -2828,22 +2828,22 @@ void* LoadProcess::AllocTag()
 
 // @f4 0x142133c80
 namespace ns_Scaleform_Ptr_Scaleform_Render_Image_ctor_GFx_TagLoaders {
-struct Image {
+struct RefCountVImpl {
     virtual void unk00();
     virtual void unk08();
 };
 
 struct Source {
-    Image* ref;
+    RefCountVImpl* ref;
 };
 
 struct Holder {
-    Image* ref;
+    RefCountVImpl* ref;
 };
 
 Holder* Scaleform_Ptr_Scaleform_Render_Image_ctor_GFx_TagLoaders(Holder* holder, Source* src)
 {
-    Image* previous = src->ref;
+    RefCountVImpl* previous = src->ref;
     if (previous != 0)
         previous->unk08();
     holder->ref = src->ref;
@@ -3377,7 +3377,7 @@ void Scaleform_ArrayDataBase_dtor_ImportData(ArrayData* self) {
 // @f4 0x142134540
 namespace ns_Scaleform_ArrayDataBase_dtor_TextureGlyph_AllocatorGH {
 // src: PC_PDB_2019 0x142134540
-class MemMgr
+class MemoryHeap
 {
 public:
 	virtual void Unknown00();
@@ -3395,11 +3395,11 @@ public:
 	virtual void Free(void* p);
 };
 
-extern MemMgr* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-struct Elem
+struct TextureGlyph
 {
-	virtual ~Elem();
+	virtual ~TextureGlyph();
 
 	char m_pad[0x38];
 };
@@ -3407,7 +3407,7 @@ struct Elem
 class Array
 {
 public:
-	Elem* m_pData;
+	TextureGlyph* m_pData;
 	unsigned __int64 m_uiSize;
 
 	~Array();
@@ -3416,21 +3416,21 @@ public:
 // src: PC_PDB_2019 0x142134540
 Array::~Array()
 {
-	Elem* pData = m_pData;
+	TextureGlyph* pData = m_pData;
 	unsigned __int64 uiCount = m_uiSize;
-	Elem* p = &pData[uiCount - 1];
+	TextureGlyph* p = &pData[uiCount - 1];
 	if (uiCount != 0)
 	{
 		do
 		{
-			p->~Elem();
+			p->~TextureGlyph();
 			--p;
 		} while (--uiCount != 0);
 	}
 
 	if (m_pData != 0)
 	{
-		MemMgr& mgr = *Scaleform_Memory_pGlobalHeap;
+		MemoryHeap& mgr = *Scaleform_Memory_pGlobalHeap;
 		mgr.Free(m_pData);
 	}
 }
@@ -3581,7 +3581,7 @@ HashSetBase<ImageNode, ImageNode::NodeHashF, ImageNode::NodeAltHashF,
 // @f4 0x142134890
 namespace ns_Scaleform_Render_JPEG_ExtraData_dtor {
 struct ExtraData;
-struct Object2;
+struct MemoryHeap;
 
 struct ExtraData
 {
@@ -3590,7 +3590,7 @@ struct ExtraData
     void* Data; // +0x10
 };
 
-struct Object2
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -3607,7 +3607,7 @@ struct Object2
     virtual void vf12(void*);
 };
 
-extern Object2* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_Render_JPEG_ExtraData_vftable[];
 void Scaleform_RefCountImplCore_dtor(void*);
 
@@ -3638,7 +3638,7 @@ struct ImageFileInfo
     uintptr_t blockA;
 };
 
-struct Allocator
+struct MemoryHeap
 {
     virtual void unk00();
     virtual void unk08();
@@ -3663,11 +3663,11 @@ void Scaleform_GFx_ImageFileInfo_dtor(ImageFileInfo* owner)
 {
     RefCountedBlock* first = (RefCountedBlock*)(owner->blockA & ~(uintptr_t)3);
     if (_InterlockedDecrement(&first->refCount) == 0)
-        (*reinterpret_cast<Allocator**>(&Scaleform_Memory_pGlobalHeap))->unk60(first);
+        (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->unk60(first);
 
     RefCountedBlock* second = (RefCountedBlock*)(owner->blockB & ~(uintptr_t)3);
     if (_InterlockedDecrement(&second->refCount) == 0)
-        (*reinterpret_cast<Allocator**>(&Scaleform_Memory_pGlobalHeap))->unk60(second);
+        (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->unk60(second);
 
     Scaleform_RefCountNTSImplCore_dtor(owner);
 }
@@ -3699,7 +3699,7 @@ void Scaleform_GFx_SubImageResourceInfo_dtor(SubImageResourceInfo* apArg1)
 // @f4 0x142134a50
 namespace ns_Scaleform_Render_JPEG_TablesHeader_dtor {
 struct TablesHeader;
-struct Object2;
+struct MemoryHeap;
 
 struct TablesHeader
 {
@@ -3708,7 +3708,7 @@ struct TablesHeader
     void* Data; // +0x10
 };
 
-struct Object2
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -3725,7 +3725,7 @@ struct Object2
     virtual void vf12(void*);
 };
 
-extern Object2* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_Render_JPEG_ExtraData_vftable[];
 void Scaleform_RefCountImplCore_dtor(void*);
 
@@ -3741,15 +3741,15 @@ void Scaleform_Render_JPEG_TablesHeader_dtor(TablesHeader* apArg1)
 // @f4 0x142134a90
 namespace ns_Scaleform_Render_TextureGlyph_dtor {
 struct TextureGlyph;
-struct Image;
+struct RefCountVImpl;
 
 struct TextureGlyph
 {
     uint8_t pad0[0x10];
-    Image* m10; // +0x10
+    RefCountVImpl* m10; // +0x10
 };
 
-struct Image
+struct RefCountVImpl
 {
     virtual void vf0();
     virtual void vf1();
@@ -3795,9 +3795,9 @@ void Scaleform_GFx_TextureGlyphData_dtor(int64_t self)
 
 // @f4 0x142134b60
 namespace ns_Scaleform_NewOverrideBase_258_operator_new {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -3816,7 +3816,7 @@ struct Object
     virtual void vf14(void*, void*, void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_NewOverrideBase_258_operator_new(void* sz, void* adr)
 {
@@ -3991,9 +3991,9 @@ Object* Scaleform_HashNode_scalar_deleting_dtor_ResourcePtr(Object* apArg1, int 
 
 // @f4 0x142134f30
 namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_JPEG {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -4010,7 +4010,7 @@ struct Object
     virtual void vf12(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImplCore_dtor(void*, int);
 
 void* Scaleform_RefCountBase_scalar_deleting_dtor_JPEG(void* apArg1, int apArg2)
@@ -4026,9 +4026,9 @@ void* Scaleform_RefCountBase_scalar_deleting_dtor_JPEG(void* apArg1, int apArg2)
 
 // @f4 0x142134f70
 namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_TextureGlyph {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -4045,7 +4045,7 @@ struct Object
     virtual void vf12(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImplCore_dtor(void*, int);
 
 void* Scaleform_RefCountBase_scalar_deleting_dtor_TextureGlyph(void* apArg1, int apArg2)
@@ -4061,9 +4061,9 @@ void* Scaleform_RefCountBase_scalar_deleting_dtor_TextureGlyph(void* apArg1, int
 
 // @f4 0x142134fb0
 namespace ns_Scaleform_RefCountBaseNTS_scalar_deleting_dtor_SubImageResourceInfo {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -4080,7 +4080,7 @@ struct Object
     virtual void vf12(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountNTSImplCore_dtor(void*, int);
 
 void* Scaleform_RefCountBaseNTS_scalar_deleting_dtor_SubImageResourceInfo(void* apArg1, int apArg2)
@@ -4096,9 +4096,9 @@ void* Scaleform_RefCountBaseNTS_scalar_deleting_dtor_SubImageResourceInfo(void* 
 
 // @f4 0x142134ff0
 namespace ns_Scaleform_RefCountBaseNTS_scalar_deleting_dtor_TextureGlyphData {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -4115,7 +4115,7 @@ struct Object
     virtual void vf12(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountNTSImplCore_dtor(void*, int);
 
 void* Scaleform_RefCountBaseNTS_scalar_deleting_dtor_TextureGlyphData(void* apArg1, int apArg2)
@@ -4131,9 +4131,9 @@ void* Scaleform_RefCountBaseNTS_scalar_deleting_dtor_TextureGlyphData(void* apAr
 
 // @f4 0x142135030
 namespace ns_Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountNTSImpl_261 {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -4150,7 +4150,7 @@ struct Object
     virtual void vf12(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountNTSImplCore_dtor(void*, int);
 
 void* Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountNTSImpl_261(void* apArg1, int apArg2)
@@ -4166,9 +4166,9 @@ void* Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountNTSImpl_261(vo
 
 // @f4 0x142135070
 namespace ns_Scaleform_GFx_ConstShapeWithStyles_scalar_deleting_dtor {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -4185,7 +4185,7 @@ struct Object
     virtual void vf12(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_GFx_ConstShapeWithStyles_dtor(void*, int);
 
 void* Scaleform_GFx_ConstShapeWithStyles_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -4222,7 +4222,7 @@ ExecuteTag *Scaleform_GFx_ExecuteTag_scalar_deleting_dtor(ExecuteTag *object, un
 // @f4 0x1421350e0
 namespace ns_Scaleform_Render_JPEG_ExtraData_scalar_deleting_dtor {
 struct ExtraData;
-struct Object2;
+struct MemoryHeap;
 
 struct ExtraData
 {
@@ -4231,7 +4231,7 @@ struct ExtraData
     void* Data; // +0x10
 };
 
-struct Object2
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -4248,7 +4248,7 @@ struct Object2
     virtual void vf12(void*);
 };
 
-extern Object2* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_Render_JPEG_ExtraData_vftable[];
 void Scaleform_RefCountImplCore_dtor(void*);
 
@@ -4269,13 +4269,13 @@ void* Scaleform_Render_JPEG_ExtraData_scalar_deleting_dtor(ExtraData* apArg1, in
 // @f4 0x142135140
 namespace ns_Scaleform_GFx_MovieDataDef_FrameLabelInfo_scalar_deleting_dtor {
 // src: reasoned
-struct Heap {
+struct MemoryHeap {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
     virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
     virtual void Free(void* p);
 };
-extern Heap* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 struct FrameLabelInfo {
     uint64_t HeapTypeBits;
 };
@@ -4627,9 +4627,9 @@ void* Scaleform_GFx_SetBackgroundColorTag_scalar_deleting_dtor(SetBackgroundColo
 
 // @f4 0x142135390
 namespace ns_Scaleform_GFx_ShapeDataBase_scalar_deleting_dtor {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -4646,7 +4646,7 @@ struct Object
     virtual void vf12(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImplCore_dtor(void*, int);
 
 void* Scaleform_GFx_ShapeDataBase_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -4663,7 +4663,7 @@ void* Scaleform_GFx_ShapeDataBase_scalar_deleting_dtor(void* apArg1, int apArg2)
 // @f4 0x1421353d0
 namespace ns_Scaleform_GFx_SubImageResourceInfo_scalar_deleting_dtor {
 struct SubImageResourceInfo;
-struct Object2;
+struct MemoryHeap;
 
 struct SubImageResourceInfo
 {
@@ -4671,7 +4671,7 @@ struct SubImageResourceInfo
     void* Image; // +0x18
 };
 
-struct Object2
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -4688,7 +4688,7 @@ struct Object2
     virtual void vf12(void*);
 };
 
-extern Object2* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountNTSImplCore_dtor(void*);
 void Scaleform_GFx_Resource_Release(void*, int);
 
@@ -4766,7 +4766,7 @@ void* ImportData::Symbol::Scaleform_GFx_ImportData_Symbol_scalar_deleting_dtor(u
 // @f4 0x142135470
 namespace ns_Scaleform_Render_JPEG_TablesHeader_scalar_deleting_dtor {
 struct TablesHeader;
-struct Object2;
+struct MemoryHeap;
 
 struct TablesHeader
 {
@@ -4775,7 +4775,7 @@ struct TablesHeader
     void* Data; // +0x10
 };
 
-struct Object2
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -4792,7 +4792,7 @@ struct Object2
     virtual void vf12(void*);
 };
 
-extern Object2* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_Render_JPEG_ExtraData_vftable[];
 void Scaleform_RefCountImplCore_dtor(void*);
 
@@ -4813,23 +4813,23 @@ void* Scaleform_Render_JPEG_TablesHeader_scalar_deleting_dtor(TablesHeader* apAr
 // @f4 0x1421354d0
 namespace ns_Scaleform_Render_TextureGlyph_scalar_deleting_dtor {
 struct TextureGlyph;
-struct Image;
-struct Object3;
+struct RefCountVImpl;
+struct MemoryHeap;
 
 struct TextureGlyph
 {
     uint8_t pad0[0x10];
-    Image* m10; // +0x10
+    RefCountVImpl* m10; // +0x10
 };
 
-struct Image
+struct RefCountVImpl
 {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2(int);
 };
 
-struct Object3
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -4846,7 +4846,7 @@ struct Object3
     virtual void vf12(void*);
 };
 
-extern Object3* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImplCore_dtor(void*);
 
 void* Scaleform_Render_TextureGlyph_scalar_deleting_dtor(TextureGlyph* apArg1, int apArg2)
@@ -4866,9 +4866,9 @@ void* Scaleform_Render_TextureGlyph_scalar_deleting_dtor(TextureGlyph* apArg1, i
 
 // @f4 0x142135520
 namespace ns_Scaleform_GFx_TextureGlyphData_scalar_deleting_dtor {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -4885,7 +4885,7 @@ struct Object
     virtual void vf12(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_GFx_TextureGlyphData_dtor(void*, int);
 
 void* Scaleform_GFx_TextureGlyphData_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -5404,7 +5404,7 @@ struct Local
 };
 
 
-struct Deleter
+struct MemoryHeap
 {
     virtual void unk00() = 0;
     virtual void unk08() = 0;
@@ -5433,7 +5433,7 @@ static inline void ReleaseRef(void* tagged)
 {
     RefCounted* object = (RefCounted*)((uintptr_t)tagged & ~(uintptr_t)3);
     if (_InterlockedDecrement(&object->refCount) == 0)
-        (*reinterpret_cast<Deleter**>(&Scaleform_Memory_pGlobalHeap))->unk60(object);
+        (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->unk60(object);
 }
 
 void ImportData::AddSymbol(void* psymbolName, int characterId, uint32_t bindIndex)
@@ -5536,7 +5536,7 @@ void Scaleform_ConstructorMov_Scaleform_GFx_ImportData_Symbol_Construct(Symbol* 
 namespace ns_Scaleform_ConstructorMov_DestructArray_FrameLabelInfo {
 struct Object;
 struct Object2;
-struct Object3;
+struct MemoryHeap;
 
 struct Object
 {
@@ -5549,7 +5549,7 @@ struct Object2
     int m8; // +0x8
 };
 
-struct Object3
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -5567,7 +5567,7 @@ struct Object3
 };
 
 
-extern Object3* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ConstructorMov_DestructArray_FrameLabelInfo(void* p, unsigned __int64 count)
 {
@@ -5711,7 +5711,7 @@ void Scaleform_GFx_PlaceObject2Taga_Execute(void* apArg1, void* apArg2)
 
 // @f4 0x142135cd0
 namespace ns_Scaleform_GFx_ExecuteTag_ExecuteWithPriority {
-struct vc0 {
+struct ExecuteTag {
     virtual void s0();
     virtual void s1();
 };
@@ -5720,7 +5720,7 @@ struct vc0 {
 void Scaleform_GFx_ExecuteTag_ExecuteWithPriority(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->s1();
+    ((ExecuteTag*)((__int64)(self)))->s1();
     return;
 }
 }   // namespace ns_Scaleform_GFx_ExecuteTag_ExecuteWithPriority

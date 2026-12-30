@@ -431,25 +431,25 @@ PooledResourceScope* Scaleform_Render_MeshCache_StagingBufferPrep_ctor(PooledRes
 
 // @f4 0x14243c190
 namespace ns_Scaleform_HashSet_dtor_MeshCacheItem {
-class HeapAllocator
+class MemoryHeap
 {
 public:
     virtual void Func00();
-    virtual void Func01();
-    virtual void Func02();
-    virtual void Func03();
-    virtual void Func04();
-    virtual void Func05();
-    virtual void Func06();
-    virtual void Func07();
-    virtual void Func08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void Func09();
     virtual void Func10();
-    virtual void Func11();
+    virtual void Realloc();
     virtual void Deallocate(void* block);
 };
 
-extern HeapAllocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 
 struct TableData
@@ -484,25 +484,25 @@ void Scaleform_HashSet_dtor_MeshCacheItem(TableOwner* owner)
 
 // @f4 0x14243c1f0
 namespace ns_Scaleform_HashSetBase_dtor_MeshCacheItem {
-class HeapAllocator
+class MemoryHeap
 {
 public:
     virtual void Func00();
-    virtual void Func01();
-    virtual void Func02();
-    virtual void Func03();
-    virtual void Func04();
-    virtual void Func05();
-    virtual void Func06();
-    virtual void Func07();
-    virtual void Func08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void Func09();
     virtual void Func10();
-    virtual void Func11();
+    virtual void Realloc();
     virtual void Deallocate(void* block);
 };
 
-extern HeapAllocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 
 struct TableData
@@ -537,7 +537,7 @@ void Scaleform_HashSetBase_dtor_MeshCacheItem(TableOwner* owner)
 
 // @f4 0x14243c250
 namespace ns_Scaleform_HashSetLH_dtor_MeshCacheItem {
-class HeapAllocator
+class MemoryHeap
 {
 public:
     virtual void Func00();
@@ -555,7 +555,7 @@ public:
     virtual void Deallocate(void* block);
 };
 
-extern HeapAllocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 
 struct TableData
@@ -1564,25 +1564,25 @@ namespace Scaleform
 
 // @f4 0x14243cb50
 namespace ns_Scaleform_HashSetBase_Clear_MeshCacheItem {
-class HeapAllocator
+class MemoryHeap
 {
 public:
     virtual void Func00();
-    virtual void Func01();
-    virtual void Func02();
-    virtual void Func03();
-    virtual void Func04();
-    virtual void Func05();
-    virtual void Func06();
-    virtual void Func07();
-    virtual void Func08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void Func09();
     virtual void Func10();
-    virtual void Func11();
+    virtual void Realloc();
     virtual void Deallocate(void* block);
 };
 
-extern HeapAllocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 
 struct TableData
@@ -1621,17 +1621,17 @@ namespace ns_Scaleform_Render_MeshCacheItem_Destroy {
 class MemoryManager {
 public:
     virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void Slot09();
     virtual void Slot10();
-    virtual void Slot11();
+    virtual void Realloc();
     virtual void Deallocate(void* memory);  // src: reasoned
 };
 
@@ -1647,7 +1647,7 @@ struct GroupLink {
 };
 
 // Told when a member has no more groups.  src: reasoned
-class MemberListener {
+class MeshProvider {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -1678,7 +1678,7 @@ struct Member {
     uint64_t unknown40;
     uint64_t unknown48;
     uint64_t unknown50;
-    MemberListener* listener;
+    MeshProvider* listener;
     uint64_t unknown60;
     uint64_t unknown68;
     uint64_t unknown70;
@@ -2730,18 +2730,18 @@ class MeshCache
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7(MeshCacheItem*);
+	virtual void UnlockBuffers();
+	virtual void GetQueueMode();
+	virtual void BeginFrame();
+	virtual void EndFrame();
+	virtual void LockBuffers();
+	virtual void AreBuffersLocked();
+	virtual void GetItemUseStatus(MeshCacheItem*);
 };
 
 void MeshCacheItem::GetUseStatus()
 {
-	p10->pCache->V7(this);
+	p10->pCache->GetItemUseStatus(this);
 }
 }   // namespace ns_Scaleform_Render_MeshCacheItem_GetUseStatus
 
@@ -2819,19 +2819,19 @@ class MeshCache
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8(MeshCacheItem*, unsigned int, unsigned __int64);
+	virtual void UnlockBuffers();
+	virtual void GetQueueMode();
+	virtual void BeginFrame();
+	virtual void EndFrame();
+	virtual void LockBuffers();
+	virtual void AreBuffersLocked();
+	virtual void GetItemUseStatus();
+	virtual void Evict(MeshCacheItem*, unsigned int, unsigned __int64);
 };
 
 void MeshCacheItem::NotifyMeshRelease(unsigned __int64 pmesh)
 {
-	p10->p0->V8(this, 0, pmesh);
+	p10->p0->Evict(this, 0, pmesh);
 }
 }   // namespace ns_Scaleform_Render_MeshCacheItem_NotifyMeshRelease
 
@@ -2902,8 +2902,8 @@ struct VertexOutput
 struct MeshProvider
 {
     virtual void Reserved0();
-    virtual void Reserved1();
-    virtual void Reserved2();
+    virtual void AddRef();
+    virtual void Release();
     virtual void GetData(ComplexMesh* mesh, VertexOutput* output, uint32_t meshGenFlags);
 };
 
@@ -3087,7 +3087,7 @@ struct Object;
 struct Object2;
 struct Object3;
 struct Object4;
-struct Object5;
+struct MemoryHeap;
 
 struct Object
 {
@@ -3113,24 +3113,24 @@ struct Object4
     void* m8; // +0x8
 };
 
-struct Object5
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object5* __restrict Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* __restrict Scaleform_Memory_pGlobalHeap;
 void memmove_2(Object3*, void*, unsigned __int64);
 
 void Scaleform_Render_ArrayReserveLH_Mov_RemoveAt_MeshCacheItem(Object* apArg1, unsigned __int64 index)
@@ -3153,7 +3153,7 @@ void Scaleform_Render_ArrayReserveLH_Mov_RemoveAt_MeshCacheItem(Object* apArg1, 
         Object4* value5 = value3->m0;
         value3->m0 = (Object4*)value3->m0->m0;
         value3->m8 = value5->m8;
-        Scaleform_Memory_pGlobalHeap->vf12(value5);
+        Scaleform_Memory_pGlobalHeap->Free(value5);
         return;
     }
 }
@@ -3359,7 +3359,7 @@ void DynamicMesh::Scaleform_Render_ComplexMeshVertexOutput_SetIndices(uint32_t g
 
 // @f4 0x14243de10
 namespace ns_Scaleform_Render_MeshVertexOutput_SetIndices {
-class DispatchInterface_75 {
+class MeshCache {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -3372,7 +3372,7 @@ public:
     virtual void ReservedSlot8() = 0;
     virtual void ReservedSlot9() = 0;
     virtual void ReservedSlot10() = 0;
-    virtual uint64_t Invoke(uint64_t, uint64_t, uint32_t, uint64_t, uint32_t, uint64_t, uint64_t) = 0;
+    virtual uint64_t SetLargeMeshIndices(uint64_t, uint64_t, uint32_t, uint64_t, uint32_t, uint64_t, uint64_t) = 0;
 };
 uint64_t memcpy_2(uint64_t, uint64_t, uint64_t, uint32_t);
 
@@ -3395,7 +3395,7 @@ void Scaleform_Render_MeshVertexOutput_SetIndices(uint64_t self, uint32_t fillIn
                 const uint64_t value831 = *reinterpret_cast<const uint64_t*>(value751);
                 const uint64_t value861 = *reinterpret_cast<const uint64_t*>(self + 0x50);
                 const uint64_t value951 = *reinterpret_cast<const uint64_t*>(self + 0x28);
-                reinterpret_cast<DispatchInterface_75*>(value751)->Invoke(value861, value791, indexOffset, indices, indexCount, value951, value711);
+                reinterpret_cast<MeshCache*>(value751)->SetLargeMeshIndices(value861, value791, indexOffset, indices, indexCount, value951, value711);
             }
         }
     }
@@ -3564,7 +3564,7 @@ void Scaleform_Render_ComplexMeshVertexOutput_SetVertices(ComplexMeshVertexOutpu
 
 // @f4 0x14243e010
 namespace ns_Scaleform_Render_MeshVertexOutput_SetVertices {
-class DispatchInterface_82 {
+class MeshCache {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -3576,7 +3576,7 @@ public:
     virtual void ReservedSlot7() = 0;
     virtual void ReservedSlot8() = 0;
     virtual void ReservedSlot9() = 0;
-    virtual uint64_t Invoke(uint64_t, uint64_t, uint32_t, uint64_t, uint32_t, uint64_t, uint64_t) = 0;
+    virtual uint64_t SetLargeMeshVertices(uint64_t, uint64_t, uint32_t, uint64_t, uint32_t, uint64_t, uint64_t) = 0;
 };
 uint64_t memcpy_2(uint64_t, uint64_t, uint32_t, uint32_t);
 
@@ -3601,7 +3601,7 @@ void Scaleform_Render_MeshVertexOutput_SetVertices(uint64_t self, uint32_t fillI
                 const uint64_t value961 = *reinterpret_cast<const uint64_t*>(value881);
                 const uint64_t value991 = *reinterpret_cast<const uint64_t*>(self + 0x50);
                 const uint64_t value1081 = *reinterpret_cast<const uint64_t*>(self + 0x28);
-                reinterpret_cast<DispatchInterface_82*>(value881)->Invoke(value991, value921, vertexOffset, vertices, vertexCount, value1081, value841);
+                reinterpret_cast<MeshCache*>(value881)->SetLargeMeshVertices(value991, value921, vertexOffset, vertices, vertexCount, value1081, value841);
             }
         }
     }
@@ -3657,14 +3657,14 @@ namespace ns_Scaleform_Render_ArrayReserveLH_Mov_insertSpot_MeshCacheItem {
 extern "C" void* memmove_2(void* d, const void* s, unsigned long long n);   // memmove, src: reasoned
 
 // src: PC_PDB_2019 0x14243e1c0 Scaleform::Render::ArrayReserveLH_Mov<MeshCacheItem*,2>::insertSpot
-class SysHeapLike {
+class MemoryHeap {
 public:
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v0(); virtual void CreateArena(); virtual void DestroyArena(); virtual void ArenaIsEmpty();
+    virtual void CreateHeap(); virtual void SetLimitHandler(); virtual void SetLimit(); virtual void AddRef();
+    virtual void Release(); virtual void v9(); virtual void v10(); virtual void Realloc();
     virtual void Free(void* p);
 };
-extern SysHeapLike* Scaleform_Memory_pGlobalHeap;   // src: reasoned
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;   // src: reasoned
 
 struct MeshArr {
     unsigned long long Size;

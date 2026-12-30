@@ -512,25 +512,25 @@ public:
 class bhkCharProxyController
 {
 public:
-    virtual void v00(); virtual void v01(); virtual void getClassType(); virtual void deleteThisReferencedObject();
+    virtual void v00(); virtual void DeleteThis(); virtual void getClassType(); virtual void deleteThisReferencedObject();
     virtual void processConstraintsCallback(); virtual void contactAddedCallback(); virtual void contactRemovedCallback(); virtual void characterInteractionCallback();
     virtual void objectInteractionCallback(); virtual void shapeChangedCallback(); virtual void characterCallback(); virtual void triggerVolumeInteractionCallback();
-    virtual void v0c(); virtual void v0d(); virtual void v0e(); virtual void v0f();
-    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
-    virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
-    virtual void v18(); virtual void v19(); virtual void v1a(); virtual void v1b();
-    virtual void v1c(); virtual void v1d(); virtual void v1e(); virtual void v1f();
-    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
-    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
-    virtual void v28(); virtual void v29(); virtual void v2a(); virtual void v2b();
-    virtual void v2c(); virtual void v2d(); virtual void v2e(); virtual void v2f();
-    virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33();
-    virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37();
+    virtual void IsSegmentedTriShape(); virtual void IsSubIndexTriShape(); virtual void IsNiGeometry(); virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape(); virtual void IsParticlesGeom(); virtual void IsParticleSystem(); virtual void IsLinesGeom();
+    virtual void IsLight(); virtual void IsBhkNiCollisionObject(); virtual void IsBhkBlendCollisionObject(); virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint(); virtual void IsbhkNPCollisionObject(); virtual void CreateClone(); virtual void LoadBinary();
+    virtual void LinkObject(); virtual void RegisterStreamables(); virtual void SaveBinary(); virtual void IsEqual();
+    virtual void ProcessClone(); virtual void PostLinkObject(); virtual void StreamCanSkip(); virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize(); virtual void GetGroup(); virtual void SetGroup(); virtual void IsNiControllerManager();
+    virtual void SetSceneGraphObject(); virtual void UpdateWorldData(); virtual void Initialize(); virtual void Convert();
+    virtual void LockMotionImpl(); virtual void CreateInstance(); virtual void AddToWorld(); virtual void RemoveFromWorld();
+    virtual void SetCollisionFilterInfo(); virtual void GetKeepDistanceImpl(); virtual void InitPhysicsSystemImpl(); virtual void GetPositionImpl();
+    virtual void SetPositionImpl(); virtual void GetPredictedPositionImpl(); virtual void ClearPreviousStepCachedDataImpl(); virtual void GetTransformImpl();
 protected:
     virtual void SetTransformImpl(const hkTransformf& arTransformC);
 public:
-    virtual void v39(); virtual void v3a(); virtual void v3b();
-    virtual void v3c(); virtual void v3d(); virtual void v3e(); virtual void v3f();
+    virtual void GetLinearVelocityImpl(); virtual void SetLinearVelocityImpl(); virtual void CheckPenetrationImpl();
+    virtual void IntegrateStepImpl(); virtual void FinishMoveImpl(); virtual void CheckSupportImpl(); virtual void SetWorldImpl();
     virtual World* GetWorld();
 
     char pad08[0x470 - 8];

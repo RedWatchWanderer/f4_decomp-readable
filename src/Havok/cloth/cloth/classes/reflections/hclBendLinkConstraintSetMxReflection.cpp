@@ -23,14 +23,14 @@ void cleanupLoadedObjecthclBendLinkConstraintSetMxSingle()
 namespace ns_cleanupLoadedObjecthclBendLinkConstraintSetMx {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hclBendLinkConstraintSetMx;
 
-struct Object
+struct hclBendLinkConstraintSetMx
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthclBendLinkConstraintSetMx(Object* p)
+void cleanupLoadedObjecthclBendLinkConstraintSetMx(hclBendLinkConstraintSetMx* p)
 {
     p->vf0(0);
 }

@@ -36,15 +36,15 @@ void finishLoadedObjectBSiStateTaggingGenerator(void* p)
 
 // @f4 0x1418bc740
 namespace ns_cleanupLoadedObjectBSiStateTaggingGenerator {
-struct Object;
+struct BSiStateTaggingGenerator;
 
-struct Object
+struct BSiStateTaggingGenerator
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjectBSiStateTaggingGenerator(Object* p)
+void cleanupLoadedObjectBSiStateTaggingGenerator(BSiStateTaggingGenerator* p)
 {
     p->vf0(0);
 }
@@ -82,14 +82,14 @@ void finishLoadedObjectBSiStateTaggingStateListener(void* apThis)
 namespace ns_cleanupLoadedObjectBSiStateTaggingStateListener {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct BSiStateTaggingStateListener;
 
-struct Object
+struct BSiStateTaggingStateListener
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjectBSiStateTaggingStateListener(Object* p)
+void cleanupLoadedObjectBSiStateTaggingStateListener(BSiStateTaggingStateListener* p)
 {
     p->vf0(0);
 }

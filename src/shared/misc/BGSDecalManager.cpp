@@ -812,7 +812,7 @@ void BGSDecalManager::RemoveStaticDecalsIntersecting(Holder* arspRef)
 
 // @f4 0x140181ca0
 namespace ns_BGSDecalManager_RemoveAllDecals_bool {
-struct vc0 {
+struct NiNode {
     virtual void s0();
     virtual void s1();
     virtual void s2();
@@ -876,7 +876,7 @@ struct vc0 {
     virtual void s60();
     virtual void s61(__int64);
 };
-struct vc1 {
+struct NiRefObject {
     virtual void s0();
     virtual void s1();
 };
@@ -966,7 +966,7 @@ void BGSDecalManager_RemoveAllDecals_bool(__int64 self, bool abSkipPermanent)
                           v1072 = (__int64)(*(__int64*)((char*)(v1056) + 40));
                           v1073 = (__int64)(v1056);
                           v1074 = (__int64)(*(__int64*)((char*)(v1072)));
-                          ((vc0*)(v1072))->s61((__int64)(v1073));
+                          ((NiNode*)(v1072))->s61((__int64)(v1073));
                           if (v1071 != (__int64)0) {
                               *(__int64*)((char*)(v1071) + 264) &= (__int64)(-1073741825);
                               v1088 = (unsigned int)((int)(-1));
@@ -997,7 +997,7 @@ void BGSDecalManager_RemoveAllDecals_bool(__int64 self, bool abSkipPermanent)
                           t31 = (int)_InterlockedDecrement((long*)(t29));
                           if (t31 == (int)0) {
                               v1123 = (__int64)(*(__int64*)((char*)(v1122)));
-                              ((vc1*)(v1122))->s1();
+                              ((NiRefObject*)(v1122))->s1();
                           }
                       }
                       v1119 = (__int64)(v1119 + (__int64)8);
@@ -1247,37 +1247,37 @@ void* BGSDecalManager_GetDecal(const BGSDecalManager* owner, void** apEffect)
 
 // @f4 0x140182570
 namespace ns_BGSDecalManager_DoRemoveDecal {
-struct Object;
+struct NiRefObject;
 
-struct Object
+struct NiRefObject
 {
     virtual void vf0();
-    int m8;
+    int m_uiRefCount;
     virtual void* vf1();
 };
 
 __declspec(noalias) void* BGSDecalManager_RemoveDecal_NiPointer(void*, void*, int);
 extern "C" __declspec(noalias) void* BGSDecalManager_RemovePermanentDecal(void*, void*, int);
 
-static __forceinline void Help_1(Object*& tmp)
+static __forceinline void Help_1(NiRefObject*& tmp)
 {
     if (tmp != 0)
     {
-        if ((_InterlockedDecrement((long*)&tmp->m8)) == 0)
+        if ((_InterlockedDecrement((long*)&tmp->m_uiRefCount)) == 0)
         {
             tmp->vf1();
         }
     }
 }
 
-static __forceinline void Help_2(Object*& tmp)
+static __forceinline void Help_2(NiRefObject*& tmp)
 {
     tmp = 0;
 }
 
 void BGSDecalManager_DoRemoveDecal(void* __restrict apArg1, unsigned int uiDecalID, bool abPermanent)
 {
-    union { Object* tmp; unsigned char pad_1[8]; };
+    union { NiRefObject* tmp; unsigned char pad_1[8]; };
     Help_2(tmp);
     if ((uint8_t)abPermanent != 0)
     {
@@ -2248,7 +2248,7 @@ public:
     virtual void ReservedSlot0() = 0;
     virtual uint64_t Invoke() = 0;
 };
-class DispatchInterface_27 {
+class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
     virtual uint64_t Invoke() = 0;
@@ -2262,7 +2262,7 @@ void BGSDecalEmitter_dtor(uint64_t self)
         const uint32_t atomicValue301 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value131)->value));
         if (!(atomicValue301 != 0)) {
             const uint64_t value361 = *reinterpret_cast<const uint64_t*>(value131);
-            reinterpret_cast<DispatchInterface_27*>(value131)->Invoke();
+            reinterpret_cast<NiRefObject*>(value131)->Invoke();
         }
     }
     const uint64_t value421 = *reinterpret_cast<const uint64_t*>(self + 0x10);
@@ -3640,7 +3640,7 @@ namespace ns_BSTempEffectScreenSpaceDecal_ctor_BSDeferredDecal {
 struct DECAL_CREATION_DATA;
 struct BSTempEffectScreenSpaceDecal;
 struct BSDFDecal;
-struct Object4;
+struct NiRefObject;
 
 class TESObjectCELL;
 struct DECAL_CREATION_DATA
@@ -3659,7 +3659,7 @@ struct BSTempEffectScreenSpaceDecal
     uint8_t pad8[0x28];
     unsigned char m30; // +0x30
     uint8_t pad31[0x7];
-    Object4* m38; // +0x38
+    NiRefObject* m38; // +0x38
 };
 
 struct BSDFDecal
@@ -3668,11 +3668,11 @@ struct BSDFDecal
     int m_uiRefCount; // +0x8
 };
 
-struct Object4
+struct NiRefObject
 {
     virtual void vf0();
     virtual void vf1();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -3690,17 +3690,17 @@ void* BSTempEffectScreenSpaceDecal_ctor_BSDeferredDecal(BSTempEffectScreenSpaceD
     ShadowSceneNode_AddDecal(BSShaderManager_St, apDecal);
     if ((void*)apThis->m38 != apDecal)
     {
-        Object4* value5 = apThis->m38;
+        NiRefObject* value5 = apThis->m38;
         if (apDecal != 0)
         {
             void* value4 = apThis->m38;
             _InterlockedIncrement((long*)&apDecal->m_uiRefCount);
-            value5 = (Object4*)value4;
+            value5 = (NiRefObject*)value4;
         }
-        apThis->m38 = (Object4*)apDecal;
+        apThis->m38 = (NiRefObject*)apDecal;
         if (value5 != 0)
         {
-            long count0 = _InterlockedDecrement((long*)&value5->m8);
+            long count0 = _InterlockedDecrement((long*)&value5->m_uiRefCount);
             if (count0 == 0)
             {
                 value5->vf1();
@@ -4132,21 +4132,21 @@ uint64_t ConcreteTempEffectFactory_BSTempEffectScreenSpaceDecal_2_dtor(uint64_t 
 
 // @f4 0x140185fe0
 namespace ns_BSTLocklessQueue_ObjQueueBase_dtor_BGSDecalManager {
-struct RefObj {
+struct NiRefObject {
     virtual void v0();
     virtual void DeleteThis();
     volatile long refCount;
 };
 
-inline uint32_t DecRefCount(RefObj* object) {
+inline uint32_t DecRefCount(NiRefObject* object) {
     uint32_t count = _InterlockedDecrement(&object->refCount);
     if (count == 0) object->DeleteThis();
     return count;
 }
 
 struct PendingSkinnedDecal {
-    RefObj* a;
-    RefObj* b;
+    NiRefObject* a;
+    NiRefObject* b;
     uint64_t pad;
 };
 
@@ -4159,7 +4159,7 @@ void Table::BSTLocklessQueue_ObjQueueBase_dtor_BGSDecalManager() {
     PendingSkinnedDecal* p = elems + 128;
     for (int i = 127; i >= 0; --i) {
         --p;
-        RefObj* o = p->b;
+        NiRefObject* o = p->b;
         if (o) DecRefCount(o);
         o = p->a;
         if (o) DecRefCount(o);
@@ -4170,7 +4170,7 @@ void Table::BSTLocklessQueue_ObjQueueBase_dtor_BGSDecalManager() {
 // @f4 0x1401860a0
 namespace ns_BSTempEffectScreenSpaceDecal_dtor {
 // A reference-counted object; the count sits after the vtable pointer.  src: reasoned name
-class BSDFDecal {
+class NiRefObject {
 public:
     virtual void Destroy();     // vtable +0
     virtual void Release();     // vtable +8
@@ -4181,7 +4181,7 @@ public:
 struct BSTempEffectScreenSpaceDecal {
     void* vtable;           // +0x00
     char pad08[0x30];
-    BSDFDecal* payload;     // +0x38
+    NiRefObject* payload;     // +0x38
 };
 
 // The decal vtable.  src: RTTI
@@ -4190,18 +4190,18 @@ extern "C" char BSTempEffectScreenSpaceDecal_vftable[];
 // The decal manager.  src: reasoned name
 extern "C" void* BSShaderManager_St;
 
-extern "C" void ShadowSceneNode_RemoveDecal(void* manager, BSDFDecal* payload);
+extern "C" void ShadowSceneNode_RemoveDecal(void* manager, NiRefObject* payload);
 extern "C" void BSTempEffect_dtor(void* self);
 
 // Releases the decal's payload and then destroys the base object.
 void BSTempEffectScreenSpaceDecal_dtor(BSTempEffectScreenSpaceDecal* self)
 {
-    BSDFDecal* payload = self->payload;
+    NiRefObject* payload = self->payload;
     self->vtable = BSTempEffectScreenSpaceDecal_vftable;
     if (payload != NULL)
         ShadowSceneNode_RemoveDecal(BSShaderManager_St, payload);
 
-    BSDFDecal* current = self->payload;
+    NiRefObject* current = self->payload;
     if (current != NULL) {
         long count = _InterlockedDecrement(&current->refCount);
         if (count == 0)
@@ -4296,29 +4296,29 @@ namespace ns_NiPointer_BSDeferredDecal_BSDFDecal_operator_assign {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+struct NiRefObject {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
+    long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* held;              // 0x00
+    NiRefObject* held;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSDeferredDecal_BSDFDecal_operator_assign(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_BSDeferredDecal_BSDFDecal_operator_assign(RefCell42a* self, NiRefObject* apObject)
 {
-    RefCounted42a* prev = self->held;
+    NiRefObject* prev = self->held;
 
     if (prev != apObject) {
         if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->count);
+            _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
         if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
+            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
                 prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
@@ -4350,29 +4350,29 @@ namespace ns_NiPointer_BSTempEffect_operator_assign_BGSDecalManager_2 {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+struct NiRefObject {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
+    long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* held;              // 0x00
+    NiRefObject* held;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSTempEffect_operator_assign_BGSDecalManager_2(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_BSTempEffect_operator_assign_BGSDecalManager_2(RefCell42a* self, NiRefObject* apObject)
 {
-    RefCounted42a* prev = self->held;
+    NiRefObject* prev = self->held;
 
     if (prev != apObject) {
         if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->count);
+            _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
         if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
+            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
                 prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
@@ -4387,29 +4387,29 @@ namespace ns_NiPointer_BSTempEffectParticle_operator_assign {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+struct NiRefObject {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
+    long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* held;              // 0x00
+    NiRefObject* held;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSTempEffectParticle_operator_assign(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_BSTempEffectParticle_operator_assign(RefCell42a* self, NiRefObject* apObject)
 {
-    RefCounted42a* prev = self->held;
+    NiRefObject* prev = self->held;
 
     if (prev != apObject) {
         if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->count);
+            _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
         if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
+            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
                 prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
@@ -4443,29 +4443,29 @@ namespace ns_NiPointer_BSTriShape_operator_assign_BGSDecalManager_2 {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+struct NiRefObject {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
+    long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* held;              // 0x00
+    NiRefObject* held;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSTriShape_operator_assign_BGSDecalManager_2(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_BSTriShape_operator_assign_BGSDecalManager_2(RefCell42a* self, NiRefObject* apObject)
 {
-    RefCounted42a* prev = self->held;
+    NiRefObject* prev = self->held;
 
     if (prev != apObject) {
         if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->count);
+            _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
         if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
+            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
                 prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
@@ -4589,7 +4589,7 @@ LocalHkVector4 LocalHkVector4::NiPoint3A_operator_sub() const
 
 // @f4 0x1401866a0
 namespace ns_BSContainer_ArrayElementDeleter_BGSDecalEmitter_operator_call {
-class RefCounted
+class NiRefObject
 {
 public:
     virtual void v0();
@@ -4599,11 +4599,11 @@ public:
 
 struct RefPtr
 {
-    RefCounted* value;
+    NiRefObject* value;
 
     void Reset() throw()
     {
-        RefCounted* old = value;
+        NiRefObject* old = value;
         if (old)
         {
             value = 0;
@@ -4613,7 +4613,7 @@ struct RefPtr
     }
     ~RefPtr() throw()
     {
-        RefCounted* old = value;
+        NiRefObject* old = value;
         if (old && _InterlockedDecrement(&old->count) == 0)
             old->Destroy();
     }
@@ -5119,7 +5119,7 @@ extern void* BSShaderManager_St;
 extern const void* const BSTempEffectScreenSpaceDecal_vftable[];
 }
 
-struct BSDFDecal
+struct NiRefObject
 {
     virtual void unk00();
     virtual void unk08();
@@ -5136,24 +5136,24 @@ struct BSTempEffectScreenSpaceDecal
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
-    BSDFDecal* effect;
+    NiRefObject* effect;
 };
 
-void ShadowSceneNode_RemoveDecal(void* manager, BSDFDecal* effect);
+void ShadowSceneNode_RemoveDecal(void* manager, NiRefObject* effect);
 void BSTempEffect_dtor(BSTempEffectScreenSpaceDecal* object);
 void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
 void MemoryManager_Deallocate(uint64_t* heap, void* object, int mode);
 
 void* BSTempEffectScreenSpaceDecal_scalar_deleting_dtor(BSTempEffectScreenSpaceDecal* object, uint32_t flags)
 {
-    BSDFDecal* effect = object->effect;
+    NiRefObject* effect = object->effect;
 
     object->vtable = BSTempEffectScreenSpaceDecal_vftable;
 
     if (effect)
         ShadowSceneNode_RemoveDecal(BSShaderManager_St, effect);
 
-    BSDFDecal* handle = object->effect;
+    NiRefObject* handle = object->effect;
     if (handle && _InterlockedDecrement(&handle->m_uiRefCount) == 0)
         handle->unk08();
 
@@ -5645,20 +5645,20 @@ ScreenSpaceDecal* CreateScreenSpaceDecal()
 
 // @f4 0x140187390
 namespace ns_BSTArray_NiPointer_BGSDecalNode_BSTArrayHeapAllocator_DestructItems {
-struct RefCounted
+struct NiRefObject
 {
 	virtual void* Dtor(unsigned int auiFlags);
 	virtual void DeleteThis();
-	long iRefCount;
+	long m_uiRefCount;
 };
 
-void BSTArray_NiPointer_BGSDecalNode_BSTArrayHeapAllocator_DestructItems(RefCounted*** apThis, unsigned int aiStartIndex, unsigned int aiCount)
+void BSTArray_NiPointer_BGSDecalNode_BSTArrayHeapAllocator_DestructItems(NiRefObject*** apThis, unsigned int aiStartIndex, unsigned int aiCount)
 {
-	RefCounted** ppEntry = *apThis + aiStartIndex;
+	NiRefObject** ppEntry = *apThis + aiStartIndex;
 	for (unsigned int i = 0; i < aiCount; ++i)
 	{
-		RefCounted* pObject = ppEntry[i];
-		if (pObject && !_InterlockedDecrement(&pObject->iRefCount))
+		NiRefObject* pObject = ppEntry[i];
+		if (pObject && !_InterlockedDecrement(&pObject->m_uiRefCount))
 			pObject->DeleteThis();
 	}
 }
@@ -5666,20 +5666,20 @@ void BSTArray_NiPointer_BGSDecalNode_BSTArrayHeapAllocator_DestructItems(RefCoun
 
 // @f4 0x1401873e0
 namespace ns_BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_DestructItems {
-struct RefCounted
+struct NiRefObject
 {
 	virtual void* Dtor(unsigned int auiFlags);
 	virtual void DeleteThis();
-	long iRefCount;
+	long m_uiRefCount;
 };
 
-void BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_DestructItems(RefCounted*** apThis, unsigned int aiStartIndex, unsigned int aiCount)
+void BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_DestructItems(NiRefObject*** apThis, unsigned int aiStartIndex, unsigned int aiCount)
 {
-	RefCounted** ppEntry = *apThis + aiStartIndex;
+	NiRefObject** ppEntry = *apThis + aiStartIndex;
 	for (unsigned int i = 0; i < aiCount; ++i)
 	{
-		RefCounted* pObject = ppEntry[i];
-		if (pObject && !_InterlockedDecrement(&pObject->iRefCount))
+		NiRefObject* pObject = ppEntry[i];
+		if (pObject && !_InterlockedDecrement(&pObject->m_uiRefCount))
 			pObject->DeleteThis();
 	}
 }
@@ -7700,7 +7700,7 @@ namespace ns_BGSDecalManager_RemoveAllPermanentDecals {
 struct BGSDecalManager;
 struct Object2;
 struct Object3;
-struct Object4;
+struct NiRefObject;
 
 struct BGSDecalManager
 {
@@ -7718,14 +7718,14 @@ struct Object2
 
 struct Object3
 {
-    Object4* m0; // +0x0
+    NiRefObject* m0; // +0x0
 };
 
-struct Object4
+struct NiRefObject
 {
     virtual void vf0();
     virtual void vf1();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -7748,8 +7748,8 @@ void BGSDecalManager::RemoveAllPermanentDecals()
             {
                 if (cur->m0 != 0)
                 {
-                    Object4* value6 = cur->m0;
-                    long count0 = _InterlockedDecrement((long*)&cur->m0->m8);
+                    NiRefObject* value6 = cur->m0;
+                    long count0 = _InterlockedDecrement((long*)&cur->m0->m_uiRefCount);
                     if (count0 == 0)
                     {
                         value6->vf1();

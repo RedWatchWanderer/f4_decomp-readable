@@ -92,17 +92,17 @@ namespace ns_BGSEntryPointFunction_CheckFunctionArguments {
 class TESObjectREFR;
 struct InputArgument;
 
-class ValidationRule
+class BGSEntryPointFunctionData
 {
 public:
-    virtual ~ValidationRule();
+    virtual ~BGSEntryPointFunctionData();
     virtual uint32_t Category() const;
 };
 
 extern uint32_t BGSEntryPointFunction_EntryPointFunctionTypeArgumentCount[];
 
 bool BGSEntryPointFunction_CheckFunctionArguments(int32_t aeExpectedFunctionType, uint8_t acExpectedFunctionData, TESObjectREFR* apPerkOwner, int32_t aeFunctionType,
-                   uint8_t acArgumentCount, InputArgument* const* apFunctionArgument, const ValidationRule* apData)
+                   uint8_t acArgumentCount, InputArgument* const* apFunctionArgument, const BGSEntryPointFunctionData* apData)
 {
     if (aeExpectedFunctionType != aeFunctionType)
         return false;
@@ -248,8 +248,8 @@ void SendPerkEntryRun(void* object, int unused, void* context);
 
 struct SourceObject {
     virtual void unk00();
-    virtual int unk08();
-    uint64_t field08;
+    virtual int GetType();
+    uint64_t pParent;
     uint64_t unk10;
     float unk18;
     float unk1c;
@@ -269,7 +269,7 @@ void BGSEntryPointFunction_AddRangeToValueFunction(TESObjectREFR* apPerkOwner, i
     }
 
     if (apData != 0) {
-        if (apData->unk08() != 2)
+        if (apData->GetType() != 2)
             return;
     }
 
@@ -1429,7 +1429,7 @@ uint8_t BGSEntryPointFunctionDataSpellItem_LoadImpl(Object* object, Object* sour
 // @f4 0x140562780
 namespace ns_BGSEntryPointFunctionDataBooleanGraphVariable_ApplyOnAdd {
 // src: modding community (NiRefObject: reference count at 0x08)
-struct LocalNiRefObject
+struct BSAnimationGraphManager
 {
     virtual void DeleteThis(uint32_t flags); // slot 0, deleting destructor
 
@@ -1444,14 +1444,14 @@ struct LocalNiPointer
     // Drops the reference (written out by hand at the end of the scope).
     void Release()
     {
-        LocalNiRefObject* released = object;
+        BSAnimationGraphManager* released = object;
         if (released && _InterlockedDecrement(&released->refCount) == 0)
         {
             released->DeleteThis(1);
         }
     }
 
-    LocalNiRefObject* object;
+    BSAnimationGraphManager* object;
 };
 
 struct Actor;
@@ -1463,11 +1463,11 @@ struct Arguments
     uint32_t         value; // 0x08
 };
 
-void BSAnimationGraphManager_ForEachAnimationGraph_ApplyOnAddAnimationGraphVisitor(LocalNiRefObject* object, const Arguments* arguments) throw();
+void BSAnimationGraphManager_ForEachAnimationGraph_ApplyOnAddAnimationGraphVisitor(BSAnimationGraphManager* object, const Arguments* arguments) throw();
 
-struct Lookup
+struct IAnimationGraphManagerHolder
 {
-    virtual void unk00(); virtual void unk01(); virtual void unk02(); virtual void unk03();
+    virtual void unk00(); virtual void NotifyAnimationGraphImpl(); virtual void EventSuccessfullyProcessed(); virtual void ModifyInitialAnimationStateImpl();
     virtual bool Find(LocalNiPointer* result) throw(); // slot 4
 };
 
@@ -1476,7 +1476,7 @@ struct Actor
     uint8_t          unk00[0x1A];
     uint8_t          formType; // 0x1A
     uint8_t          unk1B[0x2D];
-    Lookup lookup;   // 0x48
+    IAnimationGraphManagerHolder lookup;   // 0x48
 };
 
 struct Data
@@ -1779,11 +1779,11 @@ int BGSEntryPointFunction_lambda_ba46875e_helper_func_cdecl(Closable221* self)
 
 // @f4 0x140562b90
 namespace ns_SendPerkEntryRun {
-struct RefBase {
+struct NiRefObject {
     virtual void Slot0() throw();
     virtual void ReleaseThis() throw();
 
-    long refCount;
+    long m_uiRefCount;
 };
 
 struct TESObjectREFR {
@@ -1791,7 +1791,7 @@ struct TESObjectREFR {
     uint64_t SourceFiles;
     uint64_t c;
     uint64_t d;
-    RefBase refBase;
+    NiRefObject refBase;
 };
 
 struct SmartPtr {
@@ -1799,14 +1799,14 @@ struct SmartPtr {
 
     SmartPtr(TESObjectREFR* p) throw() : ptr(p) {
         if (p) {
-            _InterlockedIncrement(&p->refBase.refCount);
+            _InterlockedIncrement(&p->refBase.m_uiRefCount);
         }
     }
 
     ~SmartPtr() throw() {
         if (ptr) {
-            RefBase* base = &ptr->refBase;
-            if (((_InterlockedExchangeAdd(&base->refCount, -1) - 1) & 0x3ff) == 0) {
+            NiRefObject* base = &ptr->refBase;
+            if (((_InterlockedExchangeAdd(&base->m_uiRefCount, -1) - 1) & 0x3ff) == 0) {
                 base->ReleaseThis();
             }
         }
@@ -2011,14 +2011,14 @@ namespace ns_IAnimationGraphManagerHolder_ForEachAnimationGraph_ApplyOnAddAnimat
 // gives one, hands it with a_arg to BSAnimationGraphManager_ForEachAnimationGraph_ApplyOnAddAnimationGraphVisitor, then drops the reference (deleting the result at zero).
 // src: reasoned (the shape of a smart pointer local; name unknown)
 
-class Result {
+class BSAnimationGraphManager {
 public:
-    virtual ~Result();
+    virtual ~BSAnimationGraphManager();
 
     volatile long refCount;  // 08
 };
 
-void BSAnimationGraphManager_ForEachAnimationGraph_ApplyOnAddAnimationGraphVisitor(Result* a_result, void* a_arg);
+void BSAnimationGraphManager_ForEachAnimationGraph_ApplyOnAddAnimationGraphVisitor(BSAnimationGraphManager* a_result, void* a_arg);
 
 class IAnimationGraphManagerHolder {
 public:
@@ -2026,18 +2026,18 @@ public:
     virtual void NotifyAnimationGraphImpl();
     virtual void EventSuccessfullyProcessed();
     virtual void ModifyInitialAnimationStateImpl();
-    virtual bool GetAnimationGraphManagerImpl(Result** a_result);  // 20
+    virtual bool GetAnimationGraphManagerImpl(BSAnimationGraphManager** a_result);  // 20
 
     void IAnimationGraphManagerHolder_ForEachAnimationGraph_ApplyOnAddAnimationGraphVisitor(void* a_arg);
 };
 
 void IAnimationGraphManagerHolder::IAnimationGraphManagerHolder_ForEachAnimationGraph_ApplyOnAddAnimationGraphVisitor(void* arFunctor)
 {
-    Result* spmanager = 0;
+    BSAnimationGraphManager* spmanager = 0;
     if (GetAnimationGraphManagerImpl(&spmanager)) {
         BSAnimationGraphManager_ForEachAnimationGraph_ApplyOnAddAnimationGraphVisitor(spmanager, arFunctor);
     }
-    Result* held = spmanager;
+    BSAnimationGraphManager* held = spmanager;
     if (held && _InterlockedDecrement(&held->refCount) == 0) {
         delete held;
     }

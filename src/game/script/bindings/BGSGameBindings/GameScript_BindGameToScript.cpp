@@ -43,15 +43,15 @@ struct AllocationContext
 };
 
 // Reference-counted description of a script object type.
-struct ObjectType
+struct ObjectTypeInfo
 {
-    virtual ~ObjectType();
-    long references;
+    virtual ~ObjectTypeInfo();
+    long uiRefCount;
 };
 
-inline void ReleaseObjectType(ObjectType* type)
+inline void ReleaseObjectType(ObjectTypeInfo* type)
 {
-    if (type && _InterlockedDecrement(&type->references) == 0)
+    if (type && _InterlockedDecrement(&type->uiRefCount) == 0)
         delete type;
 }
 
@@ -102,33 +102,33 @@ struct IFunction
     virtual void Unused();
 };
 
-struct VirtualMachine
+struct IVirtualMachine
 {
     virtual void Method00();
-    virtual void Method01();
-    virtual void Method02();
-    virtual void Method03();
-    virtual void Method04();
-    virtual void Method05();
-    virtual void Method06();
-    virtual void Method07();
+    virtual void SetLoader();
+    virtual void SetLinkedCallback();
+    virtual void Update();
+    virtual void UpdateTasklets();
+    virtual void SetOverstressed();
+    virtual void IsCompletelyFrozen();
+    virtual void RegisterObjectType();
     virtual void Method08();
-    virtual bool GetObjectType(uint32_t formType, ObjectType*& type);
+    virtual bool GetObjectType(uint32_t formType, ObjectTypeInfo*& type);
     virtual void Method10();
     virtual void Method11();
-    virtual void Method12();
-    virtual void Method13();
-    virtual void Method14();
-    virtual void Method15();
-    virtual void Method16();
-    virtual void Method17();
-    virtual void Method18();
-    virtual void Method19();
-    virtual void Method20();
-    virtual void Method21();
+    virtual void GetTypeIDForScriptObject();
+    virtual void GetScriptObjectsWithATypeID();
+    virtual void GetParentNativeType();
+    virtual void TypeIsValid();
+    virtual void ReloadType();
+    virtual void TasksToJobs();
+    virtual void CalculateFullReloadList();
+    virtual void GetScriptStructType();
+    virtual void GetScriptStructTypeNoLoad();
+    virtual void GetChildStructTypes();
     virtual void Method22();
     virtual void Method23();
-    virtual void Method24();
+    virtual void CreateStruct();
     virtual void Method25();
     virtual void Method26();
     virtual void BindNativeMethod(IFunction* function);
@@ -136,8 +136,8 @@ struct VirtualMachine
     virtual void SetCallableFromTasklets(const char* scriptClass, const char* name, bool callable);
 };
 
-ScriptType BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(ObjectType*& type, bool constant);
-ScriptType BSScript_ArrayWrapper_Actor_QTypeInfo(VirtualMachine* machine);
+ScriptType BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(ObjectTypeInfo*& type, bool constant);
+ScriptType BSScript_ArrayWrapper_Actor_QTypeInfo(IVirtualMachine* machine);
 
 namespace BSScript
 {
@@ -145,14 +145,14 @@ namespace BSScript
     template <class T> class ArrayWrapper;
 
     template <class T> struct TypeOf;
-    template <> struct TypeOf<void> { static ScriptType Get(VirtualMachine*&) { return ScriptType(ScriptType::kNone); } };
-    template <> struct TypeOf<const BSFixedString&> { static ScriptType Get(VirtualMachine*&) { return ScriptType(ScriptType::kString); } };
-    template <> struct TypeOf<BSFixedString> { static ScriptType Get(VirtualMachine*&) { return ScriptType(ScriptType::kString); } };
-    template <> struct TypeOf<int32_t> { static ScriptType Get(VirtualMachine*&) { return ScriptType(ScriptType::kInteger); } };
-    template <> struct TypeOf<uint32_t> { static ScriptType Get(VirtualMachine*&) { return ScriptType(ScriptType::kInteger); } };
-    template <> struct TypeOf<float> { static ScriptType Get(VirtualMachine*&) { return ScriptType(ScriptType::kFloat); } };
-    template <> struct TypeOf<bool> { static ScriptType Get(VirtualMachine*&) { return ScriptType(ScriptType::kBoolean); } };
-    template <> struct TypeOf<ArrayWrapper<Actor*> > { static ScriptType Get(VirtualMachine*& machine) { return BSScript_ArrayWrapper_Actor_QTypeInfo(machine); } };
+    template <> struct TypeOf<void> { static ScriptType Get(IVirtualMachine*&) { return ScriptType(ScriptType::kNone); } };
+    template <> struct TypeOf<const BSFixedString&> { static ScriptType Get(IVirtualMachine*&) { return ScriptType(ScriptType::kString); } };
+    template <> struct TypeOf<BSFixedString> { static ScriptType Get(IVirtualMachine*&) { return ScriptType(ScriptType::kString); } };
+    template <> struct TypeOf<int32_t> { static ScriptType Get(IVirtualMachine*&) { return ScriptType(ScriptType::kInteger); } };
+    template <> struct TypeOf<uint32_t> { static ScriptType Get(IVirtualMachine*&) { return ScriptType(ScriptType::kInteger); } };
+    template <> struct TypeOf<float> { static ScriptType Get(IVirtualMachine*&) { return ScriptType(ScriptType::kFloat); } };
+    template <> struct TypeOf<bool> { static ScriptType Get(IVirtualMachine*&) { return ScriptType(ScriptType::kBoolean); } };
+    template <> struct TypeOf<ArrayWrapper<Actor*> > { static ScriptType Get(IVirtualMachine*& machine) { return BSScript_ArrayWrapper_Actor_QTypeInfo(machine); } };
 
     struct NoReturnType {};
 
@@ -182,7 +182,7 @@ namespace BSScript
     template <class Tag, class R> class NativeFunction0 : public NativeFunctionBase
     {
     public:
-        NativeFunction0(const char* name, const char* scriptClass, NativeCallback function, VirtualMachine*& machine)
+        NativeFunction0(const char* name, const char* scriptClass, NativeCallback function, IVirtualMachine*& machine)
             : NativeFunctionBase(name, scriptClass, true, 0), callback(function)
         {
             AllocationContext context;
@@ -201,7 +201,7 @@ namespace BSScript
     template <class Tag, class R, class A> class NativeFunction1 : public NativeFunctionBase
     {
     public:
-        NativeFunction1(const char* name, const char* scriptClass, NativeCallback function, VirtualMachine*& machine)
+        NativeFunction1(const char* name, const char* scriptClass, NativeCallback function, IVirtualMachine*& machine)
             : NativeFunctionBase(name, scriptClass, true, 1), callback(function)
         {
             AllocationContext context;
@@ -217,7 +217,7 @@ namespace BSScript
     template <class Tag, class R, class A, class B> class NativeFunction2 : public NativeFunctionBase
     {
     public:
-        NativeFunction2(const char* name, const char* scriptClass, NativeCallback function, VirtualMachine*& machine)
+        NativeFunction2(const char* name, const char* scriptClass, NativeCallback function, IVirtualMachine*& machine)
             : NativeFunctionBase(name, scriptClass, true, 2), callback(function)
         {
             AllocationContext context;
@@ -234,7 +234,7 @@ namespace BSScript
     template <class Tag, class R, class A, class B, class C> class NativeFunction3 : public NativeFunctionBase
     {
     public:
-        NativeFunction3(const char* name, const char* scriptClass, NativeCallback function, VirtualMachine*& machine)
+        NativeFunction3(const char* name, const char* scriptClass, NativeCallback function, IVirtualMachine*& machine)
             : NativeFunctionBase(name, scriptClass, true, 3), callback(function)
         {
             AllocationContext context;
@@ -253,7 +253,7 @@ namespace BSScript
     class BSScript_NativeFunction6_ctor_StaticFunctionTag_ : public NativeFunctionBase
     {
     public:
-        BSScript_NativeFunction6_ctor_StaticFunctionTag_(const char* name, const char* scriptClass, NativeCallback function, VirtualMachine*& machine);
+        BSScript_NativeFunction6_ctor_StaticFunctionTag_(const char* name, const char* scriptClass, NativeCallback function, IVirtualMachine*& machine);
         NativeCallback callback;
     };
 
@@ -261,7 +261,7 @@ namespace BSScript
     class NativeLatentFunction6 : public BSScript_NativeFunction6_ctor_StaticFunctionTag_
     {
     public:
-        NativeLatentFunction6(const char* name, const char* scriptClass, NativeCallback function, VirtualMachine*& machine)
+        NativeLatentFunction6(const char* name, const char* scriptClass, NativeCallback function, IVirtualMachine*& machine)
             : BSScript_NativeFunction6_ctor_StaticFunctionTag_(name, scriptClass, function, machine)
         {
             returnType = TypeOf<R>::Get(machine);
@@ -377,44 +377,44 @@ void GameScript_st_Game_GetCharismaAV();
 void GameScript_st_Game_GetIntelligenceAV();
 void GameScript_st_Game_GetAgilityAV();
 void GameScript_st_Game_GetLuckAV();
-IFunction* BSScript_NativeFunction5_ctor_StaticFunctionTag_bool(void*, const char*, const char*, NativeCallback, VirtualMachine*&);
-IFunction* BSScript_NativeFunction1_ctor_StaticFunctionTag_TESObjectREFR(void*, const char*, const char*, NativeCallback, VirtualMachine*&);
-IFunction* BSScript_NativeFunction5_ctor_StaticFunctionTag_TESForm(void*, const char*, const char*, NativeCallback, VirtualMachine*&);
-IFunction* BSScript_NativeFunction5_ctor_BGSListForm(void*, const char*, const char*, NativeCallback, VirtualMachine*&);
-IFunction* BSScript_NativeFunction4_ctor_StaticFunctionTag(void*, const char*, const char*, NativeCallback, VirtualMachine*&);
-IFunction* BSScript_NativeFunction1_BSScript_StaticFunctionTag_TESForm_int_ctor(void*, const char*, const char*, NativeCallback, VirtualMachine*&);
-IFunction* BSScript_NativeFunction2_ctor_StaticFunctionTag_TESForm(void*, const char*, const char*, NativeCallback, VirtualMachine*&);
-IFunction* BSScript_NativeFunction0_BSScript_StaticFunctionTag_TESObjectREFR_ctor(void*, const char*, const char*, NativeCallback, VirtualMachine*&);
-IFunction* BSScript_NativeFunction0_BSScript_StaticFunctionTag_Actor_ctor(void*, const char*, const char*, NativeCallback, VirtualMachine*&);
-IFunction* BSScript_NativeFunction2_ctor_StaticFunctionTag_ActorValueInfo(void*, const char*, const char*, NativeCallback, VirtualMachine*&);
-IFunction* BSScript_NativeFunction1_BSScript_StaticFunctionTag_bool_float_ctor(void*, const char*, const char*, NativeCallback, VirtualMachine*&);
-IFunction* BSScript_NativeFunction1_ctor_bool_BSFixedString(void*, const char*, const char*, NativeCallback, VirtualMachine*&);
-IFunction* BSScript_NativeFunction1_ctor_StaticFunctionTag_BGSGameBindings_2(void*, const char*, const char*, NativeCallback, VirtualMachine*&);
-IFunction* BSScript_NativeFunction1_ctor_int(void*, const char*, const char*, NativeCallback, VirtualMachine*&);
-IFunction* BSScript_NativeFunction1_ctor_BGSBGSMessageBindings(void*, const char*, const char*, NativeCallback, VirtualMachine*&);
-IFunction* BSScript_NativeFunction2_ctor_StaticFunctionTag_bool(void*, const char*, const char*, NativeCallback, VirtualMachine*&);
-IFunction* BSScript_NativeFunction1_BSScript_StaticFunctionTag_void_Actor_ctor(void*, const char*, const char*, NativeCallback, VirtualMachine*&);
-IFunction* BSScript_NativeFunction3_ctor_StaticFunctionTag_bool(void*, const char*, const char*, NativeCallback, VirtualMachine*&);
-IFunction* BSScript_NativeFunction2_ctor_BGSSoundDescriptorForm(void*, const char*, const char*, NativeCallback, VirtualMachine*&);
-IFunction* BSScript_NativeFunction1_BSScript_StaticFunctionTag_void_bool_ctor(void*, const char*, const char*, NativeCallback, VirtualMachine*&);
-IFunction* BSScript_NativeFunction1_BSScript_StaticFunctionTag_void_float_ctor(void*, const char*, const char*, NativeCallback, VirtualMachine*&);
-IFunction* BSScript_NativeFunction3_ctor_StaticFunctionTag_TESObjectREFR_float(void*, const char*, const char*, NativeCallback, VirtualMachine*&);
-IFunction* BSScript_NativeFunction3_ctor_StaticFunctionTag_float(void*, const char*, const char*, NativeCallback, VirtualMachine*&);
-IFunction* BSScript_NativeFunction0_BSScript_StaticFunctionTag_void_ctor(void*, const char*, const char*, NativeCallback, VirtualMachine*&);
-IFunction* BSScript_NativeFunction5_ctor_StaticFunctionTag_TESObjectREFR(void*, const char*, const char*, NativeCallback, VirtualMachine*&);
-IFunction* BSScript_NativeFunction2_ctor_BGSCameraShot(void*, const char*, const char*, NativeCallback, VirtualMachine*&);
-IFunction* BSScript_NativeFunction2_BSScript_StaticFunctionTag_void_bool_bool_ctor(void*, const char*, const char*, NativeCallback, VirtualMachine*&);
-IFunction* BSScript_NativeFunction0_BSScript_StaticFunctionTag_bool_ctor(void*, const char*, const char*, NativeCallback, VirtualMachine*&);
-IFunction* BSScript_NativeFunction0_BSScript_StaticFunctionTag_ActorValueInfo_ctor(void*, const char*, const char*, NativeCallback, VirtualMachine*&);
-typedef IFunction* (*FunctionConstructor)(void*, const char*, const char*, NativeCallback, VirtualMachine*&);
+IFunction* BSScript_NativeFunction5_ctor_StaticFunctionTag_bool(void*, const char*, const char*, NativeCallback, IVirtualMachine*&);
+IFunction* BSScript_NativeFunction1_ctor_StaticFunctionTag_TESObjectREFR(void*, const char*, const char*, NativeCallback, IVirtualMachine*&);
+IFunction* BSScript_NativeFunction5_ctor_StaticFunctionTag_TESForm(void*, const char*, const char*, NativeCallback, IVirtualMachine*&);
+IFunction* BSScript_NativeFunction5_ctor_BGSListForm(void*, const char*, const char*, NativeCallback, IVirtualMachine*&);
+IFunction* BSScript_NativeFunction4_ctor_StaticFunctionTag(void*, const char*, const char*, NativeCallback, IVirtualMachine*&);
+IFunction* BSScript_NativeFunction1_BSScript_StaticFunctionTag_TESForm_int_ctor(void*, const char*, const char*, NativeCallback, IVirtualMachine*&);
+IFunction* BSScript_NativeFunction2_ctor_StaticFunctionTag_TESForm(void*, const char*, const char*, NativeCallback, IVirtualMachine*&);
+IFunction* BSScript_NativeFunction0_BSScript_StaticFunctionTag_TESObjectREFR_ctor(void*, const char*, const char*, NativeCallback, IVirtualMachine*&);
+IFunction* BSScript_NativeFunction0_BSScript_StaticFunctionTag_Actor_ctor(void*, const char*, const char*, NativeCallback, IVirtualMachine*&);
+IFunction* BSScript_NativeFunction2_ctor_StaticFunctionTag_ActorValueInfo(void*, const char*, const char*, NativeCallback, IVirtualMachine*&);
+IFunction* BSScript_NativeFunction1_BSScript_StaticFunctionTag_bool_float_ctor(void*, const char*, const char*, NativeCallback, IVirtualMachine*&);
+IFunction* BSScript_NativeFunction1_ctor_bool_BSFixedString(void*, const char*, const char*, NativeCallback, IVirtualMachine*&);
+IFunction* BSScript_NativeFunction1_ctor_StaticFunctionTag_BGSGameBindings_2(void*, const char*, const char*, NativeCallback, IVirtualMachine*&);
+IFunction* BSScript_NativeFunction1_ctor_int(void*, const char*, const char*, NativeCallback, IVirtualMachine*&);
+IFunction* BSScript_NativeFunction1_ctor_BGSBGSMessageBindings(void*, const char*, const char*, NativeCallback, IVirtualMachine*&);
+IFunction* BSScript_NativeFunction2_ctor_StaticFunctionTag_bool(void*, const char*, const char*, NativeCallback, IVirtualMachine*&);
+IFunction* BSScript_NativeFunction1_BSScript_StaticFunctionTag_void_Actor_ctor(void*, const char*, const char*, NativeCallback, IVirtualMachine*&);
+IFunction* BSScript_NativeFunction3_ctor_StaticFunctionTag_bool(void*, const char*, const char*, NativeCallback, IVirtualMachine*&);
+IFunction* BSScript_NativeFunction2_ctor_BGSSoundDescriptorForm(void*, const char*, const char*, NativeCallback, IVirtualMachine*&);
+IFunction* BSScript_NativeFunction1_BSScript_StaticFunctionTag_void_bool_ctor(void*, const char*, const char*, NativeCallback, IVirtualMachine*&);
+IFunction* BSScript_NativeFunction1_BSScript_StaticFunctionTag_void_float_ctor(void*, const char*, const char*, NativeCallback, IVirtualMachine*&);
+IFunction* BSScript_NativeFunction3_ctor_StaticFunctionTag_TESObjectREFR_float(void*, const char*, const char*, NativeCallback, IVirtualMachine*&);
+IFunction* BSScript_NativeFunction3_ctor_StaticFunctionTag_float(void*, const char*, const char*, NativeCallback, IVirtualMachine*&);
+IFunction* BSScript_NativeFunction0_BSScript_StaticFunctionTag_void_ctor(void*, const char*, const char*, NativeCallback, IVirtualMachine*&);
+IFunction* BSScript_NativeFunction5_ctor_StaticFunctionTag_TESObjectREFR(void*, const char*, const char*, NativeCallback, IVirtualMachine*&);
+IFunction* BSScript_NativeFunction2_ctor_BGSCameraShot(void*, const char*, const char*, NativeCallback, IVirtualMachine*&);
+IFunction* BSScript_NativeFunction2_BSScript_StaticFunctionTag_void_bool_bool_ctor(void*, const char*, const char*, NativeCallback, IVirtualMachine*&);
+IFunction* BSScript_NativeFunction0_BSScript_StaticFunctionTag_bool_ctor(void*, const char*, const char*, NativeCallback, IVirtualMachine*&);
+IFunction* BSScript_NativeFunction0_BSScript_StaticFunctionTag_ActorValueInfo_ctor(void*, const char*, const char*, NativeCallback, IVirtualMachine*&);
+typedef IFunction* (*FunctionConstructor)(void*, const char*, const char*, NativeCallback, IVirtualMachine*&);
 
 inline IFunction* Make(void* memory, FunctionConstructor construct, const char* name, const char* scriptClass,
-                       NativeCallback function, VirtualMachine*& machine)
+                       NativeCallback function, IVirtualMachine*& machine)
 {
     return memory ? construct(memory, name, scriptClass, function, machine) : 0;
 }
 
-void GameScript_BindGameToScript(VirtualMachine*& machine)
+void GameScript_BindGameToScript(IVirtualMachine*& machine)
 {
     AllocationContext context;
     context.Enter(0x17);
@@ -447,7 +447,7 @@ void GameScript_BindGameToScript(VirtualMachine*& machine)
     machine->BindNativeMethod(new (AllocA(0x58)) NativeFunction1<StaticFunctionTag, int32_t, const BSFixedString&>("GetGameSettingInt", "Game", GameScript_st_Game_GetGameSettingInt, machine));
     machine->BindNativeMethod(new (AllocA(0x58)) NativeFunction1<StaticFunctionTag, BSFixedString, const BSFixedString&>("GetGameSettingString", "Game", GameScript_st_Game_GetGameSettingString, machine));
     {
-        ObjectType* playerType;
+        ObjectTypeInfo* playerType;
         NativeFunction0<StaticFunctionTag, Actor*>* player;
         void* memory = AllocA(0x58);
         if (memory) {

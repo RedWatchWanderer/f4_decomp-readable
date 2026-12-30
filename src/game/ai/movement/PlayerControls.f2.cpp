@@ -366,41 +366,41 @@ public:
 class PlayerCamera {
 public:
     virtual void V00(); virtual void SetCameraRoot(); virtual void SetEnabled(); virtual void Update();
-    virtual void V04(); virtual void V05(); virtual void V06(); virtual void V07();
-    virtual void V08(); virtual void V09(); virtual void V0a(); virtual void V0b();
-    virtual void V0c(); virtual void V0d(); virtual void V0e(); virtual void V0f();
-    virtual void V10(); virtual void V11(); virtual void V12(); virtual void V13();
-    virtual void V14(); virtual void V15(); virtual void V16(); virtual void V17();
-    virtual void V18(); virtual void V19(); virtual void V1a(); virtual void V1b();
-    virtual void V1c(); virtual void V1d(); virtual void V1e(); virtual void V1f();
-    virtual void V20(); virtual void V21(); virtual void V22(); virtual void V23();
-    virtual void V24(); virtual void V25(); virtual void V26(); virtual void V27();
-    virtual void V28(); virtual void V29(); virtual void V2a(); virtual void V2b();
-    virtual void V2c(); virtual void V2d(); virtual void V2e(); virtual void V2f();
-    virtual void V30(); virtual void V31(); virtual void V32(); virtual void V33();
-    virtual void V34(); virtual void V35(); virtual void V36(); virtual void V37();
-    virtual void V38(); virtual void V39(); virtual void V3a(); virtual void V3b();
-    virtual void V3c(); virtual void V3d(); virtual void V3e(); virtual void V3f();
-    virtual void V40(); virtual void V41(); virtual void V42(); virtual void V43();
-    virtual void V44(); virtual void V45(); virtual void V46(); virtual void V47();
-    virtual void V48(); virtual void V49(); virtual void V4a(); virtual void V4b();
-    virtual void V4c(); virtual void V4d(); virtual void V4e(); virtual void V4f();
-    virtual void V50(); virtual void V51(); virtual void V52(); virtual void V53();
-    virtual void V54(); virtual void V55(); virtual void V56(); virtual void V57();
-    virtual void V58(); virtual void V59(); virtual void V5a(); virtual void V5b();
-    virtual void V5c(); virtual void V5d(); virtual void V5e(); virtual void V5f();
-    virtual void V60(); virtual void V61(); virtual void V62(); virtual void V63();
-    virtual void V64(); virtual void V65(); virtual void V66(); virtual void V67();
-    virtual void V68(); virtual void V69(); virtual void V6a(); virtual void V6b();
-    virtual void V6c(); virtual void V6d(); virtual void V6e(); virtual void V6f();
-    virtual void V70(); virtual void V71(); virtual void V72(); virtual void V73();
-    virtual void V74(); virtual void V75(); virtual void V76(); virtual void V77();
-    virtual void V78(); virtual void V79(); virtual void V7a(); virtual void V7b();
-    virtual void V7c(); virtual void V7d(); virtual void V7e(); virtual void V7f();
-    virtual void V80(); virtual void V81(); virtual void V82(); virtual void V83();
-    virtual void V84(); virtual void V85(); virtual void V86(); virtual void V87();
-    virtual void V88(); virtual void V89(); virtual void V8a(); virtual void V8b();
-    virtual void V8c(); virtual void V8d();
+    virtual void InitComponent(); virtual void V05(); virtual void V06(); virtual void InitializeData();
+    virtual void ClearData(); virtual void Load(); virtual void LoadPartial(); virtual void LoadEdit();
+    virtual void CreateDuplicateForm(); virtual void AddChange(); virtual void RemoveChange(); virtual void FindInFileFast();
+    virtual void CheckSaveGame(); virtual void SaveGame(); virtual void LoadGame(); virtual void InitLoadGame();
+    virtual void FinishLoadGame(); virtual void Revert(); virtual void InitItemImpl(); virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile(); virtual void GetSavedFormType(); virtual void GetFormDetailedString(); virtual void GetKnown();
+    virtual void GetRandomAnim(); virtual void GetPlayable(); virtual void IsHeadingMarker(); virtual void IsHeadtrackMarker();
+    virtual void GetDangerous(); virtual void QHasCurrents(); virtual void GetObstacle(); virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap(); virtual void GetMustUpdate(); virtual void SetOnLocalMap(); virtual void GetIgnoredBySandbox();
+    virtual void SetDelete(); virtual void SetAltered(); virtual void SaveObjectBound(); virtual void LoadObjectBound();
+    virtual void SavePreviewTransform(); virtual void LoadPreviewTransform(); virtual void IsBoundObject(); virtual void IsObject();
+    virtual void IsMagicItem(); virtual void IsWater(); virtual void V32(); virtual void V33();
+    virtual void GetRefCount(); virtual void GetTextForParsedSubTag(); virtual void Copy(); virtual void BelongsInGroup();
+    virtual void CreateGroupData(); virtual void GetFormEditorIDLength(); virtual void GetFormEditorID(); virtual void SetFormEditorID();
+    virtual void IsParentForm(); virtual void IsParentFormTree(); virtual void IsFormTypeChild(); virtual void LoopingActivate();
+    virtual void Activate(); virtual void SetFormID(); virtual void GetObjectTypeName(); virtual void QAvailableInGame();
+    virtual void GetObjectTemplate(); virtual void GetPreviewTransform(); virtual void GetSoundTagComponent(); virtual void GetFilledSlots();
+    virtual void GetFilledSlotsImpl(); virtual void GetDesirability(); virtual void Predestroy(); virtual void PreModelLoaderQueueing();
+    virtual void V4c(); virtual void V4d(); virtual void IsTalking(); virtual void ForceEditorLocation();
+    virtual void Update3DPosition(); virtual void UpdateSoundCallBack(); virtual void SetDialoguewithPlayer(); virtual void AddDynamicIdleCRC();
+    virtual void GetPreviousDynamicIdleCRCS(); virtual void GetFullLODRef(); virtual void SetFullLODRef(); virtual void GetSequencer();
+    virtual void QCanUpdateSync(); virtual void GetAllowPromoteToPersistent(); virtual void DoesFloat(); virtual void CheckForCurrentAliasPackage();
+    virtual void GetCurrentScene(); virtual void SetCurrentScene(); virtual void UpdateInDialogue(); virtual void GetExclusiveBranch();
+    virtual void SetExclusiveBranch(); virtual void StopCurrentDialogue(); virtual void FadeCurrentDialogue(); virtual void PauseCurrentDialogue();
+    virtual void ResumeCurrentDialogue(); virtual void SetActorCause(); virtual void GetActorCause(); virtual void GetActorWidthOrRefDiameter();
+    virtual void GetActorHeightOrRefBound(); virtual void GetStartingAngle(); virtual void GetStartingLocation(); virtual void SetStartingPosition();
+    virtual void UpdateRefLight(); virtual void RemoveItem(); virtual void AddWornOutfitImpl(); virtual void AddWornItem();
+    virtual void V70(); virtual void V71(); virtual void SetEquipStateLocked(); virtual void SendContainerChangedEvent();
+    virtual void UnequipArmorFromSlot(); virtual void RemoveAllObjectsWorn(); virtual void PostRemoveWornObject(); virtual void Set3DUpdateFlag();
+    virtual void ClearAll3DUpdateFlags(); virtual void AdjustItemWeight(); virtual void AddObjecttoContainer(); virtual void GetLookingAtLocation();
+    virtual void GetMagicCaster(); virtual void GetMagicTarget(); virtual void IsChild(); virtual void GetTemplateActorBase();
+    virtual void SetTemplateActorBase(); virtual void GetFaceNodeSkinned(); virtual void GetFaceNode(); virtual void ClampToGround();
+    virtual void DetachHavok(); virtual void InitHavok(); virtual void Load3D(); virtual void Release3DRelatedData();
+    virtual void Set3D(); virtual void ShouldBackgroundClone(); virtual void IsReadyForAttach(); virtual void V8b();
+    virtual void V8c(); virtual void GetFullyLoaded3D();
     virtual bool IsMovementBlocked();
 };
 
@@ -1827,14 +1827,14 @@ struct WeaponObject {
     uint8_t unk2cf;
 };
 
-struct RefCounted {
+struct TBO_InstanceData {
     virtual void Release(uint32_t flags) = 0;
-    long refCount;
+    long uiRefCount;
 };
 
 struct ObjectInstance {
     WeaponObject* object;
-    RefCounted* refCounted;
+    TBO_InstanceData* refCounted;
 };
 
 class ActorValueInfo;
@@ -2005,8 +2005,8 @@ void HandleEvent(MeleeThrowHandler* self, const ButtonEvent* apEvent)
                 self->bButtonHoldDebounce = PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, DO_ACTION_MELEE, ActionInput::AP_TRY);
         }
 
-        RefCounted* ref = thrownWeapon.refCounted;
-        if (ref && _InterlockedDecrement(&ref->refCount) == 0)
+        TBO_InstanceData* ref = thrownWeapon.refCounted;
+        if (ref && _InterlockedDecrement(&ref->uiRefCount) == 0)
             ref->Release(1);
     }
 

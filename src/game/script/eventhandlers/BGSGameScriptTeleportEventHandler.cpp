@@ -80,7 +80,7 @@ namespace ns_GameScript_TeleportEventHandler_dtor {
 uint64_t BSTArray_Clear_BSScript_Object(uint64_t, uint8_t);
 uint64_t BSTArrayBase_dtor(uint64_t);
 uint64_t BSTArrayHeapAllocator_dtor(uint64_t);
-class DispatchInterface_4b {
+class IVirtualMachine {
 public:
 
     virtual uint64_t Invoke(uint32_t) = 0;
@@ -105,7 +105,7 @@ uint64_t GameScript_TeleportEventHandler_dtor(uint64_t self)
         BSTSingletonSDMBase_pinstanceS_TeleportEventHandler = 0;
         return callResult3;
     }
-    const uint64_t callResult4 = reinterpret_cast<DispatchInterface_4b*>(value5)->Invoke(1);
+    const uint64_t callResult4 = reinterpret_cast<IVirtualMachine*>(value5)->Invoke(1);
     BSTSingletonSDMBase_pinstanceS_TeleportEventHandler = 0;
     return callResult4;
 }

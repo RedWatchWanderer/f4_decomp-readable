@@ -62,7 +62,7 @@ public:
     uint32_t size;
 };
 
-class HandleSource {
+class IVirtualMachine {
 public:
     virtual void Unk_00();
     virtual void Unk_01();
@@ -125,7 +125,7 @@ public:
 
     uint64_t unk00;
     uint64_t unk08;
-    HandleSource* source;     // +0x10
+    IVirtualMachine* source;     // +0x10
     BSSpinLock lock;                    // +0x18
     BSTArray<BSTSmartPointer<GameScript::Internal::DistanceEventData, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> events;   // +0x20
 };

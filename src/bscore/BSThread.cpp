@@ -139,11 +139,11 @@ void BSThreadEvent_UnregisterSink(void* apSink)
 
 // @f4 0x141b1d0a0
 namespace ns_BSThreadEvent_KillSDM {
-class SharedObjectForShutdown {
+class Source {
 public:
     virtual void Destroy(bool releaseStorage);
 };
-extern SharedObjectForShutdown* BSTSingletonSDMBase_pinstanceS_BSThreadEvent;
+extern Source* BSTSingletonSDMBase_pinstanceS_BSThreadEvent;
 
 // src: REASONED; Runs the virtual destructor and clears the static pointer.
 void BSThreadEvent_KillSDM() {
@@ -545,12 +545,12 @@ void BSTSingletonSDMBase_InitSDM_BSThreadEvent()
 // @f4 0x141b1d7a0
 namespace ns_BSTSingletonSDM_KillSDM_BSThreadEvent {
 // BSThreadEvent::`anonymous_namespace'::Source: the singleton object (destroyed through its virtual destructor).
-class BSThreadEvent_Anonymous_namespace_Source {
+class Source {
 public:
-    virtual ~BSThreadEvent_Anonymous_namespace_Source();
+    virtual ~Source();
 };
 
-extern BSThreadEvent_Anonymous_namespace_Source* BSTSingletonSDMBase_pinstanceS_BSThreadEvent_global;  // the singleton, constructed in a static buffer
+extern Source* BSTSingletonSDMBase_pinstanceS_BSThreadEvent_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDM<BSThreadEvent::`anonymous_namespace'::Source,BSTSingletonSDMOpStaticBuffer>
 struct BSThreadEvent_Anonymous_namespace_SourceSDM {
@@ -562,7 +562,7 @@ struct BSThreadEvent_Anonymous_namespace_SourceSDM {
 void BSThreadEvent_Anonymous_namespace_SourceSDM::KillSDM()
 {
     if (BSTSingletonSDMBase_pinstanceS_BSThreadEvent_global) {
-        BSTSingletonSDMBase_pinstanceS_BSThreadEvent_global->~BSThreadEvent_Anonymous_namespace_Source();
+        BSTSingletonSDMBase_pinstanceS_BSThreadEvent_global->~Source();
         BSTSingletonSDMBase_pinstanceS_BSThreadEvent_global = nullptr;
     }
 }
@@ -571,12 +571,12 @@ void BSThreadEvent_Anonymous_namespace_SourceSDM::KillSDM()
 // @f4 0x141b1d7d0
 namespace ns_BSTSingletonSDMBase_KillSDM_BSThreadEvent {
 // BSThreadEvent::`anonymous_namespace'::Source: the singleton object (destroyed through its virtual destructor).
-class BSThreadEvent_Anonymous_namespace_Source {
+class Source {
 public:
-    virtual ~BSThreadEvent_Anonymous_namespace_Source();
+    virtual ~Source();
 };
 
-extern BSThreadEvent_Anonymous_namespace_Source* BSTSingletonSDMBase_pinstanceS_BSThreadEvent_global;  // the singleton, constructed in a static buffer
+extern Source* BSTSingletonSDMBase_pinstanceS_BSThreadEvent_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<BSThreadEvent::`anonymous_namespace'::Source,BSTSingletonSDMOpStaticBuffer<BSThreadEvent::`anonymous_namespace'::Source>>>
 struct BSThreadEvent_Anonymous_namespace_SourceSDMBase {
@@ -588,7 +588,7 @@ struct BSThreadEvent_Anonymous_namespace_SourceSDMBase {
 void BSThreadEvent_Anonymous_namespace_SourceSDMBase::KillSDM()
 {
     if (BSTSingletonSDMBase_pinstanceS_BSThreadEvent_global) {
-        BSTSingletonSDMBase_pinstanceS_BSThreadEvent_global->~BSThreadEvent_Anonymous_namespace_Source();
+        BSTSingletonSDMBase_pinstanceS_BSThreadEvent_global->~Source();
         BSTSingletonSDMBase_pinstanceS_BSThreadEvent_global = nullptr;
     }
 }

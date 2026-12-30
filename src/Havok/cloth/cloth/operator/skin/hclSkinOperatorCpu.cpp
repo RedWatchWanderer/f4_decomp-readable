@@ -995,7 +995,7 @@ struct ScrapHeap
 };
 
 // The heap allocator the large blocks come from.  src: reasoned name
-struct MainAllocator
+struct hkMemoryAllocator
 {
     virtual void Unused00();
     virtual void Unused08();
@@ -1043,7 +1043,7 @@ void ScrapBuffer_Release(ScrapBuffer* self)
     self->m_uiSize = 0;
 
     if ((int32_t)self->m_uiCapacity >= 0)
-        ((MainAllocator*)hkContainerHeapAllocator_s_alloc)->Free(self->m_pLarge, (uint32_t)((uint64_t)(self->m_uiCapacity & 0x3fffffff) * 64));
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->Free(self->m_pLarge, (uint32_t)((uint64_t)(self->m_uiCapacity & 0x3fffffff) * 64));
 
     self->m_pLarge = 0;
     self->m_uiCapacity = 0x80000000;

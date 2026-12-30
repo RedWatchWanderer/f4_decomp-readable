@@ -110,73 +110,73 @@ public:
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
 // The handle policy of the script virtual machine.  src: PC_PDB_2019 BSScript::IObjectHandlePolicy
-class Unknown_HandlePolicy {
+class IObjectHandlePolicy {
 public:
     virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual void Unk20();
-    virtual void Unk28();
+    virtual void HandleIsType();
+    virtual void GetHandleType();
+    virtual void IsHandleLoaded();
+    virtual void IsHandleObjectAvailable();
+    virtual void ShouldAttemptToCleanHandle();
     virtual uint64_t EmptyHandle();
     virtual uint64_t GetHandleForObject(uint32_t auiType, const void* apObject);
 };
 
 // The script virtual machine, an intrusively ref-counted object.  src: PC_PDB_2019 BSScript::IVirtualMachine
-class Unknown_VirtualMachine {
+class IVirtualMachine {
 public:
-    virtual ~Unknown_VirtualMachine();
-    virtual void Unk008();
-    virtual void Unk010();
-    virtual void Unk018();
-    virtual void Unk020();
-    virtual void Unk028();
-    virtual void Unk030();
-    virtual void Unk038();
+    virtual ~IVirtualMachine();
+    virtual void SetLoader();
+    virtual void SetLinkedCallback();
+    virtual void Update();
+    virtual void UpdateTasklets();
+    virtual void SetOverstressed();
+    virtual void IsCompletelyFrozen();
+    virtual void RegisterObjectType();
     virtual void Unk040();
     virtual void Unk048();
     virtual void Unk050();
     virtual void Unk058();
-    virtual void Unk060();
-    virtual void Unk068();
-    virtual void Unk070();
-    virtual void Unk078();
-    virtual void Unk080();
-    virtual void Unk088();
-    virtual void Unk090();
-    virtual void Unk098();
-    virtual void Unk0a0();
-    virtual void Unk0a8();
+    virtual void GetTypeIDForScriptObject();
+    virtual void GetScriptObjectsWithATypeID();
+    virtual void GetParentNativeType();
+    virtual void TypeIsValid();
+    virtual void ReloadType();
+    virtual void TasksToJobs();
+    virtual void CalculateFullReloadList();
+    virtual void GetScriptStructType();
+    virtual void GetScriptStructTypeNoLoad();
+    virtual void GetChildStructTypes();
     virtual void Unk0b0();
     virtual void Unk0b8();
-    virtual void Unk0c0();
+    virtual void CreateStruct();
     virtual void Unk0c8();
     virtual void Unk0d0();
-    virtual void Unk0d8();
+    virtual void BindNativeMethod();
     virtual void Unk0e0();
     virtual void Unk0e8();
-    virtual void Unk0f0();
-    virtual void Unk0f8();
-    virtual void Unk100();
-    virtual void Unk108();
-    virtual void Unk110();
-    virtual void Unk118();
-    virtual void Unk120();
+    virtual void ForEachBoundObject();
+    virtual void FindBoundObject();
+    virtual void MoveBoundObjects();
+    virtual void ResetAllBoundObjects();
+    virtual void CastObject();
+    virtual void SetPropertyValue();
+    virtual void GetPropertyValue();
     virtual void Unk128();
     virtual void Unk130();
-    virtual void Unk138();
-    virtual void Unk140();
-    virtual void Unk148();
-    virtual void Unk150();
-    virtual void Unk158();
-    virtual void Unk160();
+    virtual void HandleImplementsEvent();
+    virtual void AddEventRelay();
+    virtual void RemoveEventRelay();
+    virtual void RemoveAllEventRelays();
+    virtual void SendEvent();
+    virtual void DispatchStaticCall();
     virtual void Unk168();
     virtual void Unk170();
-    virtual void Unk178();
-    virtual void Unk180();
-    virtual void Unk188();
-    virtual void Unk190();
-    virtual Unknown_HandlePolicy& GetObjectHandlePolicy();
+    virtual void DispatchUnboundMethodCall();
+    virtual void IsWaitingOnLatent();
+    virtual void ReturnFromLatent();
+    virtual void GetErrorLogger();
+    virtual IObjectHandlePolicy& GetObjectHandlePolicy();
 
     uint32_t uiRefCount;
 };
@@ -184,7 +184,7 @@ public:
 // BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount>.
 class Unknown_VMPtr {
 public:
-    Unknown_VMPtr(Unknown_VirtualMachine* apObject) : pObject(nullptr)
+    Unknown_VMPtr(IVirtualMachine* apObject) : pObject(nullptr)
     {
         if (apObject) {
             pObject = apObject;
@@ -198,9 +198,9 @@ public:
         }
     }
 
-    Unknown_VirtualMachine* operator->() const { return pObject; }
+    IVirtualMachine* operator->() const { return pObject; }
 
-    Unknown_VirtualMachine* pObject;
+    IVirtualMachine* pObject;
 };
 
 // The game's script machine holder; its virtual machine at 0xb0.  src: PC_PDB_2019 GameVM
@@ -227,7 +227,7 @@ struct Unknown_GameVM {
     uint64_t unk98;
     uint64_t unka0;
     uint64_t unka8;
-    Unknown_VirtualMachine* spVirtualMachine;
+    IVirtualMachine* spVirtualMachine;
 };
 
 extern Unknown_GameVM* BSTSingletonSDMBase_pinstanceS_GameVM;
@@ -358,73 +358,73 @@ public:
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
 // The handle policy of the script virtual machine.  src: PC_PDB_2019 BSScript::IObjectHandlePolicy
-class Unknown_HandlePolicy {
+class IObjectHandlePolicy {
 public:
     virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual void Unk20();
-    virtual void Unk28();
+    virtual void HandleIsType();
+    virtual void GetHandleType();
+    virtual void IsHandleLoaded();
+    virtual void IsHandleObjectAvailable();
+    virtual void ShouldAttemptToCleanHandle();
     virtual uint64_t EmptyHandle();
     virtual uint64_t GetHandleForObject(uint32_t auiType, const void* apObject);
 };
 
 // The script virtual machine, an intrusively ref-counted object.  src: PC_PDB_2019 BSScript::IVirtualMachine
-class Unknown_VirtualMachine {
+class IVirtualMachine {
 public:
-    virtual ~Unknown_VirtualMachine();
-    virtual void Unk008();
-    virtual void Unk010();
-    virtual void Unk018();
-    virtual void Unk020();
-    virtual void Unk028();
-    virtual void Unk030();
-    virtual void Unk038();
+    virtual ~IVirtualMachine();
+    virtual void SetLoader();
+    virtual void SetLinkedCallback();
+    virtual void Update();
+    virtual void UpdateTasklets();
+    virtual void SetOverstressed();
+    virtual void IsCompletelyFrozen();
+    virtual void RegisterObjectType();
     virtual void Unk040();
     virtual void Unk048();
     virtual void Unk050();
     virtual void Unk058();
-    virtual void Unk060();
-    virtual void Unk068();
-    virtual void Unk070();
-    virtual void Unk078();
-    virtual void Unk080();
-    virtual void Unk088();
-    virtual void Unk090();
-    virtual void Unk098();
-    virtual void Unk0a0();
-    virtual void Unk0a8();
+    virtual void GetTypeIDForScriptObject();
+    virtual void GetScriptObjectsWithATypeID();
+    virtual void GetParentNativeType();
+    virtual void TypeIsValid();
+    virtual void ReloadType();
+    virtual void TasksToJobs();
+    virtual void CalculateFullReloadList();
+    virtual void GetScriptStructType();
+    virtual void GetScriptStructTypeNoLoad();
+    virtual void GetChildStructTypes();
     virtual void Unk0b0();
     virtual void Unk0b8();
-    virtual void Unk0c0();
+    virtual void CreateStruct();
     virtual void Unk0c8();
     virtual void Unk0d0();
-    virtual void Unk0d8();
+    virtual void BindNativeMethod();
     virtual void Unk0e0();
     virtual void Unk0e8();
-    virtual void Unk0f0();
-    virtual void Unk0f8();
-    virtual void Unk100();
-    virtual void Unk108();
-    virtual void Unk110();
-    virtual void Unk118();
-    virtual void Unk120();
+    virtual void ForEachBoundObject();
+    virtual void FindBoundObject();
+    virtual void MoveBoundObjects();
+    virtual void ResetAllBoundObjects();
+    virtual void CastObject();
+    virtual void SetPropertyValue();
+    virtual void GetPropertyValue();
     virtual void Unk128();
     virtual void Unk130();
-    virtual void Unk138();
-    virtual void Unk140();
-    virtual void Unk148();
-    virtual void Unk150();
-    virtual void Unk158();
-    virtual void Unk160();
+    virtual void HandleImplementsEvent();
+    virtual void AddEventRelay();
+    virtual void RemoveEventRelay();
+    virtual void RemoveAllEventRelays();
+    virtual void SendEvent();
+    virtual void DispatchStaticCall();
     virtual void Unk168();
     virtual void Unk170();
-    virtual void Unk178();
-    virtual void Unk180();
-    virtual void Unk188();
-    virtual void Unk190();
-    virtual Unknown_HandlePolicy& GetObjectHandlePolicy();
+    virtual void DispatchUnboundMethodCall();
+    virtual void IsWaitingOnLatent();
+    virtual void ReturnFromLatent();
+    virtual void GetErrorLogger();
+    virtual IObjectHandlePolicy& GetObjectHandlePolicy();
 
     uint32_t uiRefCount;
 };
@@ -432,7 +432,7 @@ public:
 // BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount>.
 class Unknown_VMPtr {
 public:
-    Unknown_VMPtr(Unknown_VirtualMachine* apObject) : pObject(nullptr)
+    Unknown_VMPtr(IVirtualMachine* apObject) : pObject(nullptr)
     {
         if (apObject) {
             pObject = apObject;
@@ -446,9 +446,9 @@ public:
         }
     }
 
-    Unknown_VirtualMachine* operator->() const { return pObject; }
+    IVirtualMachine* operator->() const { return pObject; }
 
-    Unknown_VirtualMachine* pObject;
+    IVirtualMachine* pObject;
 };
 
 // The game's script machine holder; its virtual machine at 0xb0.  src: PC_PDB_2019 GameVM
@@ -475,7 +475,7 @@ struct Unknown_GameVM {
     uint64_t unk98;
     uint64_t unka0;
     uint64_t unka8;
-    Unknown_VirtualMachine* spVirtualMachine;
+    IVirtualMachine* spVirtualMachine;
 };
 
 extern Unknown_GameVM* BSTSingletonSDMBase_pinstanceS_GameVM;
@@ -619,72 +619,72 @@ public:
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
 // The handle policy of the script virtual machine.  src: PC_PDB_2019 BSScript::IObjectHandlePolicy
-class Unknown_HandlePolicy {
+class IObjectHandlePolicy {
 public:
     virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual void Unk20();
-    virtual void Unk28();
+    virtual void HandleIsType();
+    virtual void GetHandleType();
+    virtual void IsHandleLoaded();
+    virtual void IsHandleObjectAvailable();
+    virtual void ShouldAttemptToCleanHandle();
     virtual uint64_t EmptyHandle();
 };
 
 // The script virtual machine, an intrusively ref-counted object.  src: PC_PDB_2019 BSScript::IVirtualMachine
-class Unknown_VirtualMachine {
+class IVirtualMachine {
 public:
-    virtual ~Unknown_VirtualMachine();
-    virtual void Unk008();
-    virtual void Unk010();
-    virtual void Unk018();
-    virtual void Unk020();
-    virtual void Unk028();
-    virtual void Unk030();
-    virtual void Unk038();
+    virtual ~IVirtualMachine();
+    virtual void SetLoader();
+    virtual void SetLinkedCallback();
+    virtual void Update();
+    virtual void UpdateTasklets();
+    virtual void SetOverstressed();
+    virtual void IsCompletelyFrozen();
+    virtual void RegisterObjectType();
     virtual void Unk040();
     virtual void Unk048();
     virtual void Unk050();
     virtual void Unk058();
-    virtual void Unk060();
-    virtual void Unk068();
-    virtual void Unk070();
-    virtual void Unk078();
-    virtual void Unk080();
-    virtual void Unk088();
-    virtual void Unk090();
-    virtual void Unk098();
-    virtual void Unk0a0();
-    virtual void Unk0a8();
+    virtual void GetTypeIDForScriptObject();
+    virtual void GetScriptObjectsWithATypeID();
+    virtual void GetParentNativeType();
+    virtual void TypeIsValid();
+    virtual void ReloadType();
+    virtual void TasksToJobs();
+    virtual void CalculateFullReloadList();
+    virtual void GetScriptStructType();
+    virtual void GetScriptStructTypeNoLoad();
+    virtual void GetChildStructTypes();
     virtual void Unk0b0();
     virtual void Unk0b8();
-    virtual void Unk0c0();
+    virtual void CreateStruct();
     virtual void Unk0c8();
     virtual void Unk0d0();
-    virtual void Unk0d8();
+    virtual void BindNativeMethod();
     virtual void Unk0e0();
     virtual void Unk0e8();
-    virtual void Unk0f0();
-    virtual void Unk0f8();
-    virtual void Unk100();
-    virtual void Unk108();
-    virtual void Unk110();
-    virtual void Unk118();
-    virtual void Unk120();
+    virtual void ForEachBoundObject();
+    virtual void FindBoundObject();
+    virtual void MoveBoundObjects();
+    virtual void ResetAllBoundObjects();
+    virtual void CastObject();
+    virtual void SetPropertyValue();
+    virtual void GetPropertyValue();
     virtual void Unk128();
     virtual void Unk130();
-    virtual void Unk138();
-    virtual void Unk140();
-    virtual void Unk148();
-    virtual void Unk150();
-    virtual void Unk158();
-    virtual void Unk160();
+    virtual void HandleImplementsEvent();
+    virtual void AddEventRelay();
+    virtual void RemoveEventRelay();
+    virtual void RemoveAllEventRelays();
+    virtual void SendEvent();
+    virtual void DispatchStaticCall();
     virtual void Unk168();
     virtual void Unk170();
-    virtual void Unk178();
-    virtual void Unk180();
-    virtual void Unk188();
-    virtual void Unk190();
-    virtual Unknown_HandlePolicy& GetObjectHandlePolicy();
+    virtual void DispatchUnboundMethodCall();
+    virtual void IsWaitingOnLatent();
+    virtual void ReturnFromLatent();
+    virtual void GetErrorLogger();
+    virtual IObjectHandlePolicy& GetObjectHandlePolicy();
 
     uint32_t uiRefCount;
 };
@@ -692,7 +692,7 @@ public:
 // BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount>.
 class Unknown_VMPtr {
 public:
-    Unknown_VMPtr(Unknown_VirtualMachine* apObject) : pObject(nullptr)
+    Unknown_VMPtr(IVirtualMachine* apObject) : pObject(nullptr)
     {
         if (apObject) {
             pObject = apObject;
@@ -706,15 +706,15 @@ public:
         }
     }
 
-    Unknown_VirtualMachine* operator->() const { return pObject; }
+    IVirtualMachine* operator->() const { return pObject; }
 
-    Unknown_VirtualMachine* pObject;
+    IVirtualMachine* pObject;
 };
 
 // The game's script machine holder; its virtual machine at 0xb0.  src: PC_PDB_2019 GameVM
 struct Unknown_GameVM {
     uint64_t unk00[22];
-    Unknown_VirtualMachine* spVirtualMachine;
+    IVirtualMachine* spVirtualMachine;
 };
 
 extern Unknown_GameVM* BSTSingletonSDMBase_pinstanceS_GameVM;

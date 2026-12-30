@@ -39,9 +39,9 @@ public:
     virtual void ReservedSlot19() = 0;
     virtual void ReservedSlot20() = 0;
     virtual void ReservedSlot21() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t IncRefLines(uint64_t) = 0;
 };
-class DispatchInterface1429765f0_2b {
+class IRendererResourceManager {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -66,7 +66,7 @@ public:
     virtual void ReservedSlot20() = 0;
     virtual void ReservedSlot21() = 0;
     virtual void ReservedSlot22() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t DecRefLines(uint64_t) = 0;
 };
 
 extern uint64_t IRendererResourceManager_pInstance;
@@ -78,13 +78,13 @@ uint32_t BSLines_CopyMembers(BSLines* self, BSLines* pkDest)
     if (!(value211 == 0)) {
         const uint64_t value331 = IRendererResourceManager_pInstance;
         const uint64_t value401 = *reinterpret_cast<const uint64_t*>(value331);
-        reinterpret_cast<DispatchInterface1429765f0_2b*>(value331)->Invoke(value211);
+        reinterpret_cast<IRendererResourceManager*>(value331)->DecRefLines(value211);
     }
     const uint64_t value491 = reinterpret_cast<uint64_t>(self->pRendererData);
     if (!(value491 == 0)) {
         const uint64_t value611 = IRendererResourceManager_pInstance;
         const uint64_t value681 = *reinterpret_cast<const uint64_t*>(value611);
-        reinterpret_cast<DispatchInterface1429765f0_47*>(value611)->Invoke(value491);
+        reinterpret_cast<DispatchInterface1429765f0_47*>(value611)->IncRefLines(value491);
     }
     const uint64_t value771 = reinterpret_cast<uint64_t>(self->pRendererData);
     BSGeometry_SetRendererData(reinterpret_cast<uint64_t>(pkDest), value771);
@@ -195,7 +195,7 @@ extern "C" void BSLines_dtor(void* self)
 // @f4 0x142976760
 namespace ns_BSLines_scalar_deleting_dtor {
 struct BSLines;
-struct Object2;
+struct IRendererResourceManager;
 
 struct BSLines
 {
@@ -204,35 +204,35 @@ struct BSLines
     void* pRendererData; // +0x148
 };
 
-struct Object2
+struct IRendererResourceManager
 {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
     virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
+    virtual void CreateTriShapeRendererData();
+    virtual void CreateSubIndexTriShape();
+    virtual void IncRefTriShape();
+    virtual void DecRefTriShape();
     virtual void vf8();
     virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
+    virtual void IncRefDynamicTriShape();
+    virtual void DecRefDynamicTriShape();
+    virtual void ConvertBSTriShapeToBSDynamicTriShape();
+    virtual void ApplyMaterials();
+    virtual void SetTriShapeStreamDynamicFlags();
+    virtual void CreateParticleShape();
+    virtual void IncRefParticleShape();
+    virtual void DecRefParticleShape();
+    virtual void CreateLineShape();
     virtual void vf19();
     virtual void vf20();
     virtual void vf21();
-    virtual void vf22();
-    virtual void* vf23(void*);
+    virtual void IncRefLines();
+    virtual void* DecRefLines(void*);
 };
 
-extern Object2* IRendererResourceManager_pInstance;
+extern IRendererResourceManager* IRendererResourceManager_pInstance;
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BSLines_vftable[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -247,7 +247,7 @@ BSLines* BSLines_scalar_deleting_dtor(BSLines* apArg1, int apArg2)
     apArg1->m0 = BSLines_vftable;
     if (value != 0)
     {
-        IRendererResourceManager_pInstance->vf23(value);
+        IRendererResourceManager_pInstance->DecRefLines(value);
         BSGeometry_SetRendererData(apArg1, 0);
     }
     BSGeometry_dtor(apArg1);

@@ -599,14 +599,14 @@ Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestClosePoint(Fa
 // @f4 0x14078ebd0
 namespace ns_BSTSmartPointer_operator_assign_PathingRequestClosePoint {
 // A reference-counted object; slot 0 is its deleting destructor.
-struct RefCounted {
+struct IValidateGoalFunctor {
     virtual void DeleteThis(uint32_t flags);
-    long refCount;  // 08
+    long uiRefCount;  // 08
 };
 
 // NiPointer / BSTSmartPointer.
 struct SmartPointer {
-    RefCounted* object;
+    IValidateGoalFunctor* object;
 
     SmartPointer* BSTSmartPointer_operator_assign_PathingRequestClosePoint(const SmartPointer& other);
 };
@@ -614,16 +614,16 @@ struct SmartPointer {
 // operator=: take a reference to the other pointer's object and release the old one.
 SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_PathingRequestClosePoint(const SmartPointer& aRhs)
 {
-    RefCounted* newObject = aRhs.object;
-    RefCounted* oldObject = object;
+    IValidateGoalFunctor* newObject = aRhs.object;
+    IValidateGoalFunctor* oldObject = object;
     if (newObject != oldObject)
     {
         if (newObject != NULL)
         {
-            _InterlockedIncrement(&newObject->refCount);
+            _InterlockedIncrement(&newObject->uiRefCount);
         }
         object = newObject;
-        if (oldObject != NULL && _InterlockedDecrement(&oldObject->refCount) == 0)
+        if (oldObject != NULL && _InterlockedDecrement(&oldObject->uiRefCount) == 0)
         {
             oldObject->DeleteThis(1);
         }

@@ -32,29 +32,29 @@
 // @f4 0x1417f4f70
 namespace ns_hkVersionPatchManager_dtor {
 struct Object2;
-struct Object3;
+struct hkMemoryAllocator;
 struct Object4;
 
 struct Object2
 {
     uint8_t pad0[0x58];
-    Object3* m58;
+    hkMemoryAllocator* m58;
 };
 
-struct Object3
+struct hkMemoryAllocator
 {
     virtual void vf0() throw();
-    virtual void vf1() throw();
-    virtual void vf2(void*, int) throw();
+    virtual void blockAlloc() throw();
+    virtual void blockFree(void*, int) throw();
 };
 
 struct Object4
 {
     virtual void vf0() throw();
-    virtual void vf1() throw();
-    virtual void vf2() throw();
-    virtual void vf3() throw();
-    virtual void vf4(void*, int) throw();
+    virtual void blockAlloc() throw();
+    virtual void blockFree() throw();
+    virtual void bufAlloc() throw();
+    virtual void bufFree(void*, int) throw();
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
@@ -90,7 +90,7 @@ struct hkArray
         m_size = 0;
         if (cap >= 0)
         {
-            ((Object4*)hkContainerHeapAllocator_s_alloc)->vf4(m_data, (cap & 0x3fffffff) * 8);
+            ((Object4*)hkContainerHeapAllocator_s_alloc)->bufFree(m_data, (cap & 0x3fffffff) * 8);
         }
         m_data = 0;
         m_capacityAndFlags = 0x80000000;
@@ -136,7 +136,7 @@ hkVersionPatchManager::~hkVersionPatchManager() throw()
     {
         hkVersionPatchManager_UidFromClassVersion_dtor(value);
         Object2* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        result2->m58->vf2(value, 0x40);
+        result2->m58->blockFree(value, 0x40);
     }
 }
 }   // namespace ns_hkVersionPatchManager_dtor
@@ -583,17 +583,17 @@ struct ThreadState
     void* currentObject;
 };
 
-struct Provider
+struct hkMemoryAllocator
 {
     virtual void unk00();
-    virtual void* unk08(uint32_t index);
+    virtual void* blockAlloc(uint32_t index);
 };
 
 void hkVersionPatchManagercreate()
 {
     ThreadState* state = (ThreadState*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    Provider* provider = *(Provider**)((uint8_t*)state + 0x58);
-    void* object = provider->unk08(0x60);
+    hkMemoryAllocator* provider = *(hkMemoryAllocator**)((uint8_t*)state + 0x58);
+    void* object = provider->blockAlloc(0x60);
     if (object != 0)
         hkVersionPatchManager_ctor(object);
 }
@@ -1219,7 +1219,7 @@ void hkPointerMap_char_int_hkContainerHeapAllocator_dtor(void* apArg1)
 
 // @f4 0x1417f8450
 namespace ns_hkSerializeMultiMap_dtor_hkVersionPatchManager {
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -1251,7 +1251,7 @@ void hkSerializeMultiMap_dtor_hkVersionPatchManager(BufferOwner* buffer)
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        Allocator* allocator = reinterpret_cast<Allocator*>(reinterpret_cast<uint8_t*>(&hkContainerHeapAllocator_s_alloc));
+        hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(reinterpret_cast<uint8_t*>(&hkContainerHeapAllocator_s_alloc));
         allocator->Deallocate(buffer->data, bytes);
     }
     buffer->data = 0;
@@ -1261,7 +1261,7 @@ void hkSerializeMultiMap_dtor_hkVersionPatchManager(BufferOwner* buffer)
 
 // @f4 0x1417f84c0
 namespace ns_hkSerializeMultiMap_dtor_char {
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -1293,7 +1293,7 @@ void hkSerializeMultiMap_dtor_char(BufferOwner* buffer)
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        Allocator* allocator = reinterpret_cast<Allocator*>(reinterpret_cast<uint8_t*>(&hkContainerHeapAllocator_s_alloc));
+        hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(reinterpret_cast<uint8_t*>(&hkContainerHeapAllocator_s_alloc));
         allocator->Deallocate(buffer->data, bytes);
     }
     buffer->data = 0;
@@ -1303,7 +1303,7 @@ void hkSerializeMultiMap_dtor_char(BufferOwner* buffer)
 
 // @f4 0x1417f8530
 namespace ns_hkSerializeMultiMap_dtor_uint64 {
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -1335,7 +1335,7 @@ void hkSerializeMultiMap_dtor_uint64(BufferOwner* buffer)
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        Allocator* allocator = reinterpret_cast<Allocator*>(reinterpret_cast<uint8_t*>(&hkContainerHeapAllocator_s_alloc));
+        hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(reinterpret_cast<uint8_t*>(&hkContainerHeapAllocator_s_alloc));
         allocator->Deallocate(buffer->data, bytes);
     }
     buffer->data = 0;
@@ -1369,7 +1369,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -1379,7 +1379,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hkVersionPatchManager_operator_new(unsigned long long nbytes)
@@ -1458,15 +1458,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void* hkBaseObject_vftable;
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -1487,15 +1487,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkVersionPatchManager_UidFromClassVersion_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 void* target(void* self, uint32_t flags) {
@@ -1516,15 +1516,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void* hkBaseObject_vftable;
 
-struct Heap {
+struct hkMemoryAllocator {
     virtual void V0() = 0;
-    virtual void V1() = 0;
+    virtual void blockAlloc() = 0;
     virtual void blockFree(void* p, int numBytes) = 0;
 };
 
 struct Router {
     uint64_t f0[11];
-    Heap* m_heap;
+    hkMemoryAllocator* m_heap;
 };
 
 struct hkRefObj {
@@ -1585,15 +1585,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkVersionPatchManager_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {

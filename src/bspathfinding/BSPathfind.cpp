@@ -893,7 +893,7 @@ namespace ns_BSPathing_UnlockExpiredNavMeshesForRead {
 struct BSPathing;
 struct Object2;
 struct Object3;
-struct Object4;
+struct BSNavmesh;
 
 struct BSPathing
 {
@@ -914,13 +914,13 @@ struct Object2
 
 struct Object3
 {
-    Object4* m0; // +0x0
+    BSNavmesh* m0; // +0x0
 };
 
-struct Object4
+struct BSNavmesh
 {
     virtual void vf0(int);
-    int m8; // +0x8
+    int uiRefCount; // +0x8
 };
 
 
@@ -951,8 +951,8 @@ void BSPathing::UnlockExpiredNavMeshesForRead()
                 {
                     if (cur->m0 != 0)
                     {
-                        Object4* value6 = cur->m0;
-                        if (_InterlockedDecrement((long*)&cur->m0->m8) == 0)
+                        BSNavmesh* value6 = cur->m0;
+                        if (_InterlockedDecrement((long*)&cur->m0->uiRefCount) == 0)
                         {
                             value6->vf0(1);
                         }
@@ -2142,7 +2142,7 @@ struct EdgeFilterFunctor_NoLedgesNoWater
     }
 };
 
-class NavmeshEdgeValidator
+class CheckLineOfSightFilter
 {
 public:
     virtual void Unk00();
@@ -2151,7 +2151,7 @@ public:
 
 struct CheckLineOfSightFilterAdapter
 {
-    NavmeshEdgeValidator* pValidator;
+    CheckLineOfSightFilter* pValidator;
 
     bool operator()(const BSFastNavmeshEdgeLocation& arEdge, const BSFastNavmeshEdgeHandle& arMatch)
     {
@@ -2549,19 +2549,19 @@ struct Unknown_Functor {
 bool BSTArrayBase_SetAllocSize(BSTArrayBase* base, Unknown_Functor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // A reference-counted object whose count sits at 0x08.
-class Unknown_Object {
+class BSPathingDoor {
 public:
-    virtual ~Unknown_Object();
+    virtual ~BSPathingDoor();
 
-    void IncRef() { _InterlockedIncrement(reinterpret_cast<long*>(&refCount)); }
+    void IncRef() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
     void DecRef()
     {
-        if (!_InterlockedDecrement(reinterpret_cast<long*>(&refCount))) {
+        if (!_InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount))) {
             delete this;
         }
     }
 
-    uint32_t refCount;
+    uint32_t uiRefCount;
 };
 
 // Holds a reference to an Unknown_Object.
@@ -2574,8 +2574,8 @@ struct Unknown_Ptr {
     }
     Unknown_Ptr& operator=(const Unknown_Ptr& other)
     {
-        Unknown_Object* held = other.object;
-        Unknown_Object* old = object;
+        BSPathingDoor* held = other.object;
+        BSPathingDoor* old = object;
         if (held != old) {
             if (held) {
                 held->IncRef();
@@ -2588,7 +2588,7 @@ struct Unknown_Ptr {
         return *this;
     }
 
-    Unknown_Object* object;
+    BSPathingDoor* object;
 };
 
 // A BSScrapArray of references.
@@ -4203,21 +4203,21 @@ struct EdgeFilter;
 
 bool EdgeFilterFunctor_NoLedgesNoWater_operator_call(EdgeFilter*, const BSFastNavmeshEdgeLocation&, const BSFastNavmeshEdgeHandle&, EDGE_EXTRA_INFO_TYPE);
 
-struct LineOfSightCheck {
+struct CheckLineOfSightFilter {
     virtual void unk00();
-    virtual bool unk08(const BSFastNavmeshEdgeLocation& arSource, const BSFastNavmeshEdgeHandle& arDest);
+    virtual bool CanCrossEdge(const BSFastNavmeshEdgeLocation& arSource, const BSFastNavmeshEdgeHandle& arDest);
 };
 
 struct LineOfSightAdapter {
     bool operator()(const BSFastNavmeshEdgeLocation& arSource, const BSFastNavmeshEdgeHandle& arDest, EDGE_EXTRA_INFO_TYPE aEdgeType) {
         bool bResult = false;
-        if (!pCheck || pCheck->unk08(arSource, arDest)) {
+        if (!pCheck || pCheck->CanCrossEdge(arSource, arDest)) {
             bResult = aEdgeType != 1;
         }
         return bResult;
     }
 
-    LineOfSightCheck* pCheck;
+    CheckLineOfSightFilter* pCheck;
 };
 
 struct Wrapper {
@@ -4239,7 +4239,7 @@ bool EdgeTraversal3FunctorWrapper_operator_call(Wrapper* apThis, const BSFastNav
 
 // @f4 0x142499ed0
 namespace ns_CheckLineOfSightFilterAdapter_operator_call {
-class Inner {
+class CheckLineOfSightFilter {
 public:
     virtual void Slot0();
     virtual bool Check();
@@ -4249,12 +4249,12 @@ class Holder {
 public:
     bool Test(void* a, void* b, int mode);
 
-    Inner* obj;
+    CheckLineOfSightFilter* obj;
 };
 
 bool Holder::Test(void* arSourceEdge, void* arDestEdge, int aEdgeType)
 {
-    Inner* o = obj;
+    CheckLineOfSightFilter* o = obj;
     bool result = true;
     if (o) {
         result = o->Check();
@@ -5259,7 +5259,7 @@ bool PathSmootherRayCastBuildNodesForLargeZDelta::CheckSegmentAgainstNavMesh(voi
 // @f4 0x14249af40
 namespace ns_BSNavmeshInfoPathBase_BSScrapArrayAllocator_Clear {
 
-struct RefObj {
+struct BSPathingDoor {
     virtual void* Delete(uint32_t flags);
     volatile long refCount;
 };
@@ -5285,13 +5285,13 @@ void BSNavmeshInfoPathBase_BSScrapArrayAllocator_Clear(Holder* self, bool abFree
         self->firstSize = 0;
     }
     PtrArray* arr = &self->second;
-    RefObj** e = (RefObj**)arr->data;
+    BSPathingDoor** e = (BSPathingDoor**)arr->data;
     if (e) {
         uint32_t n = arr->size;
         if (n) {
             uint64_t i = n;
             do {
-                RefObj* p = *e;
+                BSPathingDoor* p = *e;
                 if (p && _InterlockedDecrement(&p->refCount) == 0)
                     p->Delete(1);
                 ++e;
@@ -5733,7 +5733,7 @@ struct TableEntry {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSPathfind_2(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)

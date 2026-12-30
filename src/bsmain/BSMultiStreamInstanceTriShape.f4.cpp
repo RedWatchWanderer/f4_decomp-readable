@@ -316,7 +316,7 @@ public:
 };
 
 // The global attachment manager; its detach method sits at vtable slot 41.
-struct AttachManager {
+struct IRendererResourceManager {
     virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
     virtual void s04(); virtual void s05(); virtual void s06(); virtual void s07();
     virtual void s08(); virtual void s09(); virtual void s10(); virtual void s11();
@@ -330,7 +330,7 @@ struct AttachManager {
     virtual void s40();
     virtual void DetachInstance(void*);
 };
-extern "C" AttachManager* IRendererResourceManager_pInstance;
+extern "C" IRendererResourceManager* IRendererResourceManager_pInstance;
 
 struct InstanceGroup : NiRefObject {
     char reserved[0x38];

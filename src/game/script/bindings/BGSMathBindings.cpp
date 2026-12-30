@@ -129,7 +129,7 @@ struct NativeFunction
     NativeCallback callback;
 };
 
-struct VirtualMachine
+struct IVirtualMachine
 {
     virtual void Method00();
     virtual void Method01();
@@ -231,7 +231,7 @@ inline NativeFunction* NewFunction2(const char* name, const char* scriptClass, N
 }
 
 // Registers the native Math functions and enables each for tasklets.
-void GameScript_BindMathToScript(VirtualMachine*& apVM)
+void GameScript_BindMathToScript(IVirtualMachine*& apVM)
 {
     AllocationContext context;
     context.Enter(0x12);

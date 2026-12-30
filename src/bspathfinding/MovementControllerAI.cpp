@@ -238,13 +238,13 @@ MovementState* MovementControllerNPC::MovementControllerAI_GetInterface_2(Moveme
 
 // @f4 0x1424ee480
 namespace ns_MovementControllerAI_GetMovementArbiterForStage {
-class Target {
+class MovementArbiter {
 public:
     virtual void Destroy(uint32_t flags) throw();
-    long count;
+    long uiRefCount;
 };
 
-bool FindArbiterByStageFunctor(Target* t, void* key) throw();
+bool FindArbiterByStageFunctor(MovementArbiter* t, void* key) throw();
 
 struct Array {
     uint32_t capacityAndFlags;      // 0x10
@@ -264,26 +264,26 @@ struct MovementControllerAI {
     uint8_t pad00[0x10];
     Array array;
 
-    bool MovementControllerAI_GetMovementArbiterForStage(void* key, Target** out);
+    bool MovementControllerAI_GetMovementArbiterForStage(void* key, MovementArbiter** out);
 };
 
-bool MovementControllerAI::MovementControllerAI_GetMovementArbiterForStage(void* arStageIdentifier, Target** arRetManager)
+bool MovementControllerAI::MovementControllerAI_GetMovementArbiterForStage(void* arStageIdentifier, MovementArbiter** arRetManager)
 {
     uint32_t n = array.size;
     uint32_t found = 0xffffffff;
     for (uint32_t i = 0; i < n && found == 0xffffffff; ++i) {
-        if (FindArbiterByStageFunctor((Target*)(array.Base()[i] & ~1ULL), arStageIdentifier))
+        if (FindArbiterByStageFunctor((MovementArbiter*)(array.Base()[i] & ~1ULL), arStageIdentifier))
             found = i;
     }
     bool ok = found != 0xffffffff;
     if (ok) {
-        Target* newVal = (Target*)(array.Base()[found] & ~1ULL);
-        Target* old = *arRetManager;
+        MovementArbiter* newVal = (MovementArbiter*)(array.Base()[found] & ~1ULL);
+        MovementArbiter* old = *arRetManager;
         if (newVal != old) {
             if (newVal)
-                _InterlockedIncrement(&newVal->count);
+                _InterlockedIncrement(&newVal->uiRefCount);
             *arRetManager = newVal;
-            if (old && _InterlockedDecrement(&old->count) == 0)
+            if (old && _InterlockedDecrement(&old->uiRefCount) == 0)
                 old->Destroy(1);
         }
     }
@@ -460,41 +460,41 @@ public:
     volatile long uiRefCount;
 };
 
-class IMovementArbiter : public BSIntrusiveRefCounted {
+class MovementArbiter : public BSIntrusiveRefCounted {
 public:
-    virtual ~IMovementArbiter();
-    virtual void VFunc01();
-    virtual void VFunc02();
-    virtual void VFunc03();
-    virtual void VFunc04();
-    virtual void VFunc05();
-    virtual void VFunc06();
-    virtual void VFunc07();
-    virtual void VFunc08();
-    virtual void VFunc09();
-    virtual void VFunc10(); // +0x50
-    virtual void VFunc11(); // +0x58
-    virtual void VFunc12(); // +0x60
-    virtual void VFunc13();
-    virtual void VFunc14();
-    virtual void VFunc15();
-    virtual void VFunc16();
-    virtual void VFunc17(); // +0x88
+    virtual ~MovementArbiter();
+    virtual void GetPipelineStage();
+    virtual void GetArbiterType();
+    virtual void GetArbiterSaveType();
+    virtual void RegisterWithController();
+    virtual void GetDebugRenderingInterface();
+    virtual void Activate();
+    virtual void Init();
+    virtual void UpdateSmallDelta();
+    virtual void UpdateLargeDelta();
+    virtual void Kill(); // +0x50
+    virtual void Deactivate(); // +0x58
+    virtual void UnregisterWithController(); // +0x60
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void AddAgent();
+    virtual void RemoveAgent();
+    virtual void RemoveAllAgents(); // +0x88
 };
 
-class IMovementAgent : public BSIntrusiveRefCounted {
+class MovementAgent : public BSIntrusiveRefCounted {
 public:
-    virtual ~IMovementAgent();
-    virtual void VFunc01();
-    virtual void VFunc02();
-    virtual void VFunc03();
-    virtual void VFunc04();
-    virtual void VFunc05();
-    virtual void VFunc06();
-    virtual void VFunc07();
-    virtual void VFunc08(); // +0x40
-    virtual void VFunc09(); // +0x48
-    virtual void VFunc10(); // +0x50
+    virtual ~MovementAgent();
+    virtual void GetAgentType();
+    virtual void GetAgentSaveType();
+    virtual void GetPipelineStageInterface();
+    virtual void RegisterWithController();
+    virtual void GetDebugRenderingInterface();
+    virtual void Activate();
+    virtual void Init();
+    virtual void Kill(); // +0x40
+    virtual void Deactivate(); // +0x48
+    virtual void UnregisterWithController(); // +0x50
 };
 
 template <class T>
@@ -567,8 +567,8 @@ public:
 
 class MovementControllerAI : public IMovementControllerRegisterInterface, public BSIntrusiveRefCounted {
 public:
-    typedef ActiveSmartPtr<IMovementArbiter> ActiveArbiterSmartPtr;
-    typedef ActiveSmartPtr<IMovementAgent> ActiveAgentSmartPtr;
+    typedef ActiveSmartPtr<MovementArbiter> ActiveArbiterSmartPtr;
+    typedef ActiveSmartPtr<MovementAgent> ActiveAgentSmartPtr;
 
 private:
     void DestroyAllAgents();
@@ -580,17 +580,17 @@ private:
 // src: PC_PDB_2019 0x1424ee750
 void MovementControllerAI::DestroyAllAgents() {
     for (uint32_t i = 0; i < spArbitersA.size; ++i) {
-        spArbitersA[i]->VFunc17();
-        spArbitersA[i]->VFunc10();
-        spArbitersA[i]->VFunc11();
-        spArbitersA[i]->VFunc12();
+        spArbitersA[i]->RemoveAllAgents();
+        spArbitersA[i]->Kill();
+        spArbitersA[i]->Deactivate();
+        spArbitersA[i]->UnregisterWithController();
     }
     spArbitersA.Clear();
 
     for (uint32_t i = 0; i < spAgentsA.size; ++i) {
-        spAgentsA[i]->VFunc08();
-        spAgentsA[i]->VFunc09();
-        spAgentsA[i]->VFunc10();
+        spAgentsA[i]->Kill();
+        spAgentsA[i]->Deactivate();
+        spAgentsA[i]->UnregisterWithController();
     }
     spAgentsA.Clear();
 }
@@ -695,14 +695,14 @@ void IMovementQueryDesiredDeltas_dtor(void* self)
 
 // @f4 0x1424ef1a0
 namespace ns_FindArbiterByNameFunctor {
-struct Self {
+struct MovementArbiter {
     virtual void Unused0();
     virtual void Unused1();
     virtual void** GetKey();
 };
 
 // Answers whether the object exists and the key its third virtual function reports equals the key given.
-bool FindArbiterByNameFunctor(Self* apArbiter, void* const* arName)
+bool FindArbiterByNameFunctor(MovementArbiter* apArbiter, void* const* arName)
 {
     if (apArbiter && *apArbiter->GetKey() == *arName) {
         return true;
@@ -718,13 +718,13 @@ struct ObjectKey
     uint64_t value;
 };
 
-struct KeyedObject
+struct MovementArbiter
 {
-    virtual ~KeyedObject();
+    virtual ~MovementArbiter();
     virtual const ObjectKey& GetKey() const;
 };
 
-bool FindArbiterByStageFunctor(const KeyedObject* apArbiter, const ObjectKey& arStage)
+bool FindArbiterByStageFunctor(const MovementArbiter* apArbiter, const ObjectKey& arStage)
 {
     return apArbiter && apArbiter->GetKey().value == arStage.value;
 }
@@ -733,7 +733,7 @@ bool FindArbiterByStageFunctor(const KeyedObject* apArbiter, const ObjectKey& ar
 // @f4 0x1424ef220
 namespace ns_FindAgentByNameFunctor {
 // src: reasoned (an object whose key is returned by slot 1)
-class Keyed
+class MovementAgent
 {
 public:
     virtual void         Unk00();
@@ -741,7 +741,7 @@ public:
 };
 
 // Whether the object exists and its key equals the given key.
-bool FindAgentByNameFunctor(Keyed* apAgent, const void* const* arName)
+bool FindAgentByNameFunctor(MovementAgent* apAgent, const void* const* arName)
 {
     if (apAgent && *apAgent->GetKey() == *arName)
         return true;
@@ -751,7 +751,7 @@ bool FindAgentByNameFunctor(Keyed* apAgent, const void* const* arName)
 
 // @f4 0x1424ef290
 namespace ns_MovementControllerAI_Activate_MovementControllerAI_ActiveAgentSmartPtr {
-struct Tagged {
+struct MovementAgent {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -764,14 +764,14 @@ struct Tagged {
 // Calls the seventh virtual function of the object the tagged pointer refers to (bit 0 masked off); returns 1.
 uint32_t MovementControllerAI_Activate_MovementControllerAI_ActiveAgentSmartPtr(uintptr_t* arAgentOrArbiter)
 {
-    reinterpret_cast<Tagged*>(*arAgentOrArbiter & ~static_cast<uintptr_t>(1))->Notify();
+    reinterpret_cast<MovementAgent*>(*arAgentOrArbiter & ~static_cast<uintptr_t>(1))->Notify();
     return BSContainer::Continue;
 }
 }   // namespace ns_MovementControllerAI_Activate_MovementControllerAI_ActiveAgentSmartPtr
 
 // @f4 0x1424ef2b0
 namespace ns_MovementControllerAI_Activate_MovementControllerAI_ActiveArbiterSmartPtr {
-struct Tagged {
+struct MovementArbiter {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -784,7 +784,7 @@ struct Tagged {
 // Masks bit 0 off the tagged pointer, calls the seventh virtual function of the object it refers to, and returns 1.
 uint32_t MovementControllerAI_Activate_MovementControllerAI_ActiveArbiterSmartPtr(uintptr_t* arAgentOrArbiter)
 {
-    reinterpret_cast<Tagged*>(*arAgentOrArbiter & ~static_cast<uintptr_t>(1))->Notify();
+    reinterpret_cast<MovementArbiter*>(*arAgentOrArbiter & ~static_cast<uintptr_t>(1))->Notify();
     return BSContainer::Continue;
 }
 }   // namespace ns_MovementControllerAI_Activate_MovementControllerAI_ActiveArbiterSmartPtr
@@ -1306,12 +1306,12 @@ template bool MovementControllerAI::ForEachAgentMapping<MappingFn, ModifyFn,
 
 // @f4 0x1424efdd0
 namespace ns_MovementControllerAI_ForEachAgentMapping_RegisterWithController {
-struct Handler {
+struct MovementAgent {
     virtual void unk00() = 0;
-    virtual void unk08() = 0;
-    virtual void unk10() = 0;
-    virtual void unk18() = 0;
-    virtual void unk20(uint64_t value) = 0;
+    virtual void GetAgentType() = 0;
+    virtual void GetAgentSaveType() = 0;
+    virtual void GetPipelineStageInterface() = 0;
+    virtual void RegisterWithController(uint64_t value) = 0;
 };
 
 struct DispatchContext {
@@ -1323,7 +1323,7 @@ struct DispatchContext {
 struct ItemArray {
     uint8_t unk00[0x08];
     uint64_t* items;
-    uint8_t unk10[0x08];
+    uint8_t GetAgentSaveType[0x08];
     uint32_t count;
 };
 
@@ -1338,9 +1338,9 @@ bool MovementControllerAI_ForEachAgentMapping_RegisterWithController(DispatchCon
         uintptr_t* table = (context->flags & 0x80000000)
             ? reinterpret_cast<uintptr_t*>(&context->handlers)
             : context->handlers;
-        Handler* handler =
-            reinterpret_cast<Handler*>(table[index] & ~uintptr_t(1));
-        handler->unk20(*arModifyFunctor);
+        MovementAgent* handler =
+            reinterpret_cast<MovementAgent*>(table[index] & ~uintptr_t(1));
+        handler->RegisterWithController(*arModifyFunctor);
     }
     return true;
 }
@@ -1476,12 +1476,12 @@ bool MovementControllerAI_ForEachArbiterMapping_BSContainer(MovementControllerAI
 
 // @f4 0x1424f0010
 namespace ns_MovementControllerAI_ForEachArbiterMapping_RegisterWithController {
-struct TaggedObject {
+struct MovementArbiter {
     virtual void unk00() = 0;
-    virtual void unk08() = 0;
-    virtual void unk10() = 0;
-    virtual void unk18() = 0;
-    virtual void unk20(void* arg) = 0;
+    virtual void GetPipelineStage() = 0;
+    virtual void GetArbiterType() = 0;
+    virtual void GetArbiterSaveType() = 0;
+    virtual void RegisterWithController(void* arg) = 0;
 };
 
 struct HandleTable {
@@ -1493,7 +1493,7 @@ struct HandleTable {
 struct ElementSource {
     uint8_t unk00[0x08];
     uint64_t* elements;
-    uint8_t unk10[0x08];
+    uint8_t GetArbiterType[0x08];
     uint32_t count;
 };
 
@@ -1511,8 +1511,8 @@ bool MovementControllerAI_ForEachArbiterMapping_RegisterWithController(HandleTab
         else
             table = reinterpret_cast<uint64_t*>(context->handles);
         uint64_t bits = table[index] & ~uint64_t(1);
-        TaggedObject* object = reinterpret_cast<TaggedObject*>(bits);
-        object->unk20(*arModifyFunctor);
+        MovementArbiter* object = reinterpret_cast<MovementArbiter*>(bits);
+        object->RegisterWithController(*arModifyFunctor);
     }
     return true;
 }
@@ -2381,9 +2381,9 @@ void NamedEntryArray::BSTArray_dtor_IMovementInterface()
 // @f4 0x1424f0ec0
 namespace ns_BSTArray_dtor_MovementArbiter {
 // A refcounted object: vtable at +0, refcount at +8.
-struct RefObject {
+struct MovementArbiter {
     virtual void Release(int flags);
-    long refCount;
+    long uiRefCount;
 };
 
 // The owning structure: an 8-byte lock, then the heap allocator block, then the element count.
@@ -2398,15 +2398,15 @@ extern void* BSTArrayBase_dtor(void* sizeField);
 
 void* BSTArray_dtor_MovementArbiter(BSTRefArray* self)
 {
-    RefObject** data = static_cast<RefObject**>(self->allocator.data);
+    MovementArbiter** data = static_cast<MovementArbiter**>(self->allocator.data);
     if (data) {
         unsigned int count = self->base.size;
         if (count != 0) {
-            RefObject** it = data;
+            MovementArbiter** it = data;
             size_t n = count;
             do {
-                RefObject* object = *it;
-                if (object && _InterlockedDecrement(&object->refCount) == 0) {
+                MovementArbiter* object = *it;
+                if (object && _InterlockedDecrement(&object->uiRefCount) == 0) {
                     object->Release(1);
                 }
                 ++it;
@@ -2504,10 +2504,10 @@ template class BSTArray<MovementControllerAI::ActiveAgentSmartPtr, BSTSmallArray
 
 // @f4 0x1424f0fc0
 namespace ns_BSTArray_dtor_ActiveArbiterSmartPtr {
-struct RefCounted
+struct MovementArbiter
 {
     virtual void Destroy(uint32_t flags);
-    long references;
+    long uiRefCount;
 };
 
 struct TaggedReference
@@ -2518,8 +2518,8 @@ struct TaggedReference
     {
         if (value &= ~uintptr_t(1))
         {
-            RefCounted* object = reinterpret_cast<RefCounted*>(value);
-            if (_InterlockedDecrement(&object->references) == 0)
+            MovementArbiter* object = reinterpret_cast<MovementArbiter*>(value);
+            if (_InterlockedDecrement(&object->uiRefCount) == 0)
             {
                 object->Destroy(1);
             }
@@ -2814,7 +2814,7 @@ uint32_t StageContextVisitor::RegisterWithController_MovementAgent_operator_call
 
 // @f4 0x1424f16f0
 namespace ns_RegisterWithController_MovementArbiter_operator_call {
-struct Visitor {
+struct MovementArbiter {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -2824,7 +2824,7 @@ struct Visitor {
 
 // Lets the visitor it is given visit the pointer the object holds in its first field (the visitor's fifth virtual
 // function); returns 1.
-uint32_t RegisterWithController_MovementArbiter_operator_call(void** object, Visitor* apItem)
+uint32_t RegisterWithController_MovementArbiter_operator_call(void** object, MovementArbiter* apItem)
 {
     apItem->Visit(*object);
     return BSContainer::Continue;
@@ -2833,7 +2833,7 @@ uint32_t RegisterWithController_MovementArbiter_operator_call(void** object, Vis
 
 // @f4 0x1424f1710
 namespace ns_AddAgentToArbiters_AddAgentToArbiter_operator_call {
-struct Visitor {
+struct MovementArbiter {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -2853,7 +2853,7 @@ struct Visitor {
 };
 
 // Lets the visitor it is given visit the object (the visitor's sixteenth virtual function); returns 1.
-uint32_t AddAgentToArbiters_AddAgentToArbiter_operator_call(void* object, Visitor* apArbiter)
+uint32_t AddAgentToArbiters_AddAgentToArbiter_operator_call(void* object, MovementArbiter* apArbiter)
 {
     apArbiter->Visit(object);
     return BSContainer::Continue;
@@ -2968,32 +2968,32 @@ BSContainer::ForEachResult AddAgentToArbiters::operator()(MovementAgent* apAgent
 
 // @f4 0x1424f17f0
 namespace ns_MovementControllerAI_KillAgentFunctor_DetachAgentFromArbiter_operator_call {
-class Node
+class MovementArbiter
 {
 public:
     virtual void v0();
     virtual void* GetKey();
-    virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
-    virtual void v14(); virtual void v15();
+    virtual void GetArbiterType(); virtual void GetArbiterSaveType(); virtual void RegisterWithController(); virtual void GetDebugRenderingInterface(); virtual void Activate(); virtual void Init();
+    virtual void UpdateSmallDelta(); virtual void UpdateLargeDelta(); virtual void Kill(); virtual void Deactivate(); virtual void UnregisterWithController(); virtual void SaveGame();
+    virtual void LoadGame(); virtual void AddAgent();
     virtual void Visit(void* context);
 };
 
-class Lookup
+class MovementAgent
 {
 public:
-    virtual void v0(); virtual void v1(); virtual void v2();
+    virtual void v0(); virtual void GetAgentType(); virtual void GetAgentSaveType();
     virtual void* Find(void* key);
 };
 
 struct Context
 {
-    Lookup* lookup;
+    MovementAgent* lookup;
 };
 
-uint64_t MovementControllerAI_KillAgentFunctor_DetachAgentFromArbiter_operator_call(Context* context, Node* apArbiter)
+uint64_t MovementControllerAI_KillAgentFunctor_DetachAgentFromArbiter_operator_call(Context* context, MovementArbiter* apArbiter)
 {
-    Lookup* lookup = context->lookup;
+    MovementAgent* lookup = context->lookup;
     if (lookup->Find(apArbiter->GetKey()))
         apArbiter->Visit(context);
     return BSContainer::Continue;
@@ -3776,9 +3776,9 @@ void SmallArr::ClearElements(bool freeMem) {
 namespace ns_BSTArray_Clear_MovementArbiter {
 
 // A reference-counted object deleted through its virtual destructor.
-class ScrapArrayRefObject {
+class MovementArbiter {
 public: // members
-    virtual ~ScrapArrayRefObject();
+    virtual ~MovementArbiter();
 
     volatile long refCount;
 };
@@ -3794,12 +3794,12 @@ void BSScrapArrayAllocator_Deallocate(RefObjectScrapArray* array);  // frees the
 // src: reasoned name (releases every item, optionally frees the block, and empties the array)
 void BSTArray_Clear_MovementArbiter(RefObjectScrapArray* array, bool abFreeMemory)
 {
-    ScrapArrayRefObject** entry = static_cast<ScrapArrayRefObject**>(array->allocator.data);
+    MovementArbiter** entry = static_cast<MovementArbiter**>(array->allocator.data);
     if (entry) {
         if (array->base.size) {
             uint64_t remaining = array->base.size;
             do {
-                ScrapArrayRefObject* object = *entry;
+                MovementArbiter* object = *entry;
                 if (object && _InterlockedDecrement(&object->refCount) == 0)
                     delete object;
                 ++entry;
@@ -3850,10 +3850,10 @@ void PtrArray::BSTArray_Clear_ActiveAgentSmartPtr(bool freeStorage)
 
 // @f4 0x1424f2370
 namespace ns_BSTArray_Clear_ActiveArbiterSmartPtr {
-struct RefCounted
+struct MovementArbiter
 {
     virtual void Destroy(uint32_t flags);
-    long references;
+    long uiRefCount;
 };
 
 struct TaggedReference
@@ -3864,8 +3864,8 @@ struct TaggedReference
     {
         if (value &= ~uintptr_t(1))
         {
-            RefCounted* object = reinterpret_cast<RefCounted*>(value);
-            if (_InterlockedDecrement(&object->references) == 0)
+            MovementArbiter* object = reinterpret_cast<MovementArbiter*>(value);
+            if (_InterlockedDecrement(&object->uiRefCount) == 0)
             {
                 object->Destroy(1);
             }

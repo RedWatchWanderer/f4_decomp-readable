@@ -47,14 +47,14 @@ void finishLoadedObjecthkpPointToPathConstraintData(ConstraintData* p, int finis
 namespace ns_cleanupLoadedObjecthkpPointToPathConstraintData {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkpPointToPathConstraintData;
 
-struct Object
+struct hkpPointToPathConstraintData
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkpPointToPathConstraintData(Object* p)
+void cleanupLoadedObjecthkpPointToPathConstraintData(hkpPointToPathConstraintData* p)
 {
     p->vf0(0);
 }

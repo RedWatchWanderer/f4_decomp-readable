@@ -211,7 +211,7 @@ bool FutBinaryFileC::readHeader(void* data, unsigned int size, unsigned int num)
 
 // @f4 0x14292eb90
 namespace ns_FutBinaryFileC_write {
-struct vc0 {
+struct FutBinaryFileC {
     virtual void s0();
     virtual void s1();
     virtual void s2();
@@ -224,14 +224,14 @@ struct vc0 {
 void FutBinaryFileC_write(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->s5();
+    ((FutBinaryFileC*)((__int64)(self)))->s5();
     return;
 }
 }   // namespace ns_FutBinaryFileC_write
 
 // @f4 0x14292eba0
 namespace ns_FutBinaryFileC_read {
-struct vc0 {
+struct FutBinaryFileC {
     virtual void s0();
     virtual void s1();
     virtual void s2();
@@ -245,7 +245,7 @@ struct vc0 {
 void FutBinaryFileC_read(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->s6();
+    ((FutBinaryFileC*)((__int64)(self)))->s6();
     return;
 }
 }   // namespace ns_FutBinaryFileC_read

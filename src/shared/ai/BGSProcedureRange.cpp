@@ -580,13 +580,13 @@ void BGSProcedureRange::ProcessLow(BGSProcessContext& arContext) const
 
 // @f4 0x1400151e0
 namespace ns_BGSProcedureRange_UpdateStartIdlingCooldown {
-struct Subobject128 {
+struct IMovementState {
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual float Slot5();
+    virtual void DoGetNumericID();
+    virtual void DoGetPathingLocation();
+    virtual void DoGetLocation();
+    virtual void DoGetEulerAngles();
+    virtual float DoGetMovementSpeed();
 };
 
 struct Actor;
@@ -598,7 +598,7 @@ struct Actor {
     uint8_t pad08[0x12];
     uint8_t cFormType;
     uint8_t pad1B[0x10D];
-    Subobject128 subobject;
+    IMovementState subobject;
     uint8_t pad130[0x1D0];
     AIProcess* pCurrentProcess;
 };
@@ -627,7 +627,7 @@ void BGSProcedureRange_UpdateStartIdlingCooldown(void*, const Arguments* arConte
     if (target) {
         Actor* source = *arContext->source;
         if (source->pCurrentProcess) {
-            if (target->subobject.Slot5() > real_40a00000 ||
+            if (target->subobject.DoGetMovementSpeed() > real_40a00000 ||
                 source->vtable[0xFE](source) ||
                 target->vtable[0xFE](target) ||
                 PlayerCharacter_GetActorDoingPlayerCommand(pPlayer_2) == source) {
@@ -1987,10 +1987,10 @@ public:
 };
 
 // A reference-counted object as NiPointer sees it: the low ten bits of the count record changes since the last one
-class BSRefObject
+class NiRefObject
 {
 public:
-    virtual ~BSRefObject();
+    virtual ~NiRefObject();
     virtual void OnRefCountChanged();   // slot 1
 
     void Release()
@@ -2010,7 +2010,7 @@ public:
     void Release() { refCounted.Release(); }
 
     unsigned char unused000[0x20];
-    BSRefObject refCounted;   // 0x20
+    NiRefObject refCounted;   // 0x20
 };
 
 // A handle to an actor, and the smart pointer the handle manager resolves it into
@@ -3669,9 +3669,9 @@ class SettingTester
 {
 public:
     virtual void vf00();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
+    virtual void Add();
+    virtual void Remove();
+    virtual void WriteSetting();
     virtual bool Test(SettingRef* apSetting);
 };
 
@@ -3727,8 +3727,8 @@ namespace ns_BSTBTreePolicy_IterateNode_lambda_b4f61d57 {
 class KeyChecker {
 public:
     virtual void Unknown0();
-    virtual void Unknown1();
-    virtual void Unknown2();
+    virtual void Add();
+    virtual void Remove();
     virtual bool Check(void* key);
 };
 
@@ -3754,7 +3754,7 @@ struct TreeEntry {
 struct TreeNode {
     uint32_t BSTBTreePolicy_IterateNode_lambda_b4f61d57(AllKeysPass& visitor);
 
-    uint64_t unk00;
+    uint64_t pChange;
     TreeEntry entries[3];
     uint64_t unk38;
     TreeNode* children[4];
@@ -4050,7 +4050,7 @@ namespace ns_BGSSaveGameBuffer_SaveFormID_Actor_BSUntypedPointerHandle_21_5 {
 // addr: 0x140c5e2b0
 // src: reasoned (BGSSaveGameBuffer::SaveFormID for a Hazard handle; BSHandleRefObject refcount)
 
-struct LocalBSHandleRefObject {
+struct NiRefObject {
     virtual void V00() throw();
     virtual void DeleteThis() throw();
     long m_uiRefCount;                          // 0x08
@@ -4058,7 +4058,7 @@ struct LocalBSHandleRefObject {
 
 struct LocalHazard {
     char pad00[0x20];
-    LocalBSHandleRefObject handleRefObject; // 0x20
+    NiRefObject handleRefObject; // 0x20
 };
 
 struct LocalBGSSaveGameBuffer;
@@ -4073,7 +4073,7 @@ void BGSSaveGameBuffer_SaveFormID_Actor_BSUntypedPointerHandle_21_5(LocalBGSSave
     BGSSaveGameBuffer_SaveFormID_TESForm(buffer, spForm, aiUnusuedMetaDataArg);
     if (spForm)
     {
-        LocalBSHandleRefObject* ref = &spForm->handleRefObject;
+        NiRefObject* ref = &spForm->handleRefObject;
         if ((_InterlockedDecrement(&ref->m_uiRefCount) & 0x3ff) == 0)
             ref->DeleteThis();
     }
@@ -5640,17 +5640,17 @@ void BSAutoLockReadLockPolicy_BSReadWriteLock_dtor()
 
 // @f4 0x14001fba0
 namespace ns_BSPointerHandleSmartPointer_dtor {
-struct Counted
+struct NiRefObject
 {
     virtual void unknown000();
-    virtual void unknown008();
-    long refCount;
+    virtual void DeleteThis();
+    long m_uiRefCount;
 };
 
 struct Actor
 {
     uint8_t unknown000[0x20];
-    Counted counted;
+    NiRefObject counted;
 };
 
 struct RefPtr
@@ -5663,10 +5663,10 @@ void BSPointerHandleSmartPointer_dtor(RefPtr* reference)
     Actor* object = reference->object;
     if (object != NULL)
     {
-        Counted* counted = &object->counted;
-        long newCount = _InterlockedDecrement(&counted->refCount);
+        NiRefObject* counted = &object->counted;
+        long newCount = _InterlockedDecrement(&counted->m_uiRefCount);
         if ((newCount & 0x3ff) == 0)
-            counted->unknown008();
+            counted->DeleteThis();
     }
 }
 }   // namespace ns_BSPointerHandleSmartPointer_dtor
@@ -5883,16 +5883,16 @@ void BSTBTreePolicy_dtor_Setting(BTreeOwner* owner)  // src: reasoned name (tree
 
 // @f4 0x14001fe60
 namespace ns_BSTObjectArena_dtor_BSNavmesh {
-class RefCountedItem
+class BSNavmesh
 {
 public:
     virtual void Destroy(uint32_t flags);
 
-    long refCount;  // 08
+    long uiRefCount;  // 08
 
     void DecRef()
     {
-        if (_InterlockedDecrement(&refCount) == 0) {
+        if (_InterlockedDecrement(&uiRefCount) == 0) {
             Destroy(1);
         }
     }
@@ -5939,7 +5939,7 @@ public:
 void ItemQueue::BSTObjectArena_dtor_BSNavmesh()
 {
     while (count != 0) {
-        RefCountedItem* item = static_cast<RefCountedItem*>(*front);
+        BSNavmesh* item = static_cast<BSNavmesh*>(*front);
         if (item) {
             item->DecRef();
         }
@@ -6365,7 +6365,7 @@ struct FirstBase {
 };
 
 // Reference-counted base; the count keeps its own 10-bit field, so dropping to zero is a masked test.
-struct CountedBase {
+struct NiRefObject {
     virtual void unk00();
     virtual void release();
 
@@ -6379,7 +6379,7 @@ struct CountedBase {
     }
 };
 
-struct RefObject : FirstBase, CountedBase {
+struct RefObject : FirstBase, NiRefObject {
 };
 
 struct PtrHolder {
@@ -6406,17 +6406,17 @@ PtrHolder* PtrHolder::NiPointer_Actor_operator_assign_BGSProcedureRange(RefObjec
 
 // @f4 0x1400206a0
 namespace ns_NiPointer_TESObjectREFR_operator_assign_BGSProcedureRange {
-struct Counted
+struct NiRefObject
 {
     virtual void unknown000();
-    virtual void unknown008();
-    long refCount;
+    virtual void DeleteThis();
+    long m_uiRefCount;
 };
 
 struct RefObject
 {
     uint8_t unknown000[0x20];
-    Counted counted;
+    NiRefObject counted;
 };
 
 struct RefPtr
@@ -6431,14 +6431,14 @@ RefPtr& NiPointer_TESObjectREFR_operator_assign_BGSProcedureRange(RefPtr* self, 
     if (previous != next)
     {
         if (next != NULL)
-            _InterlockedIncrement(&next->counted.refCount);
+            _InterlockedIncrement(&next->counted.m_uiRefCount);
         self->object = next;
         if (previous != NULL)
         {
-            Counted* oldCounted = &previous->counted;
-            long newCount = _InterlockedDecrement(&oldCounted->refCount);
+            NiRefObject* oldCounted = &previous->counted;
+            long newCount = _InterlockedDecrement(&oldCounted->m_uiRefCount);
             if ((newCount & 0x3ff) == 0)
-                oldCounted->unknown008();
+                oldCounted->DeleteThis();
         }
     }
     return *self;
@@ -9016,7 +9016,7 @@ float MovementParameters::GetMaxSpeed() {
 
 // @f4 0x140023570
 namespace ns_IMovementState_GetMovementSpeed {
-struct vc0 {
+struct IMovementState {
     virtual void s0();
     virtual void s1();
     virtual void s2();
@@ -9029,7 +9029,7 @@ struct vc0 {
 void IMovementState_GetMovementSpeed(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->s5();
+    ((IMovementState*)((__int64)(self)))->s5();
     return;
 }
 }   // namespace ns_IMovementState_GetMovementSpeed
@@ -9135,7 +9135,7 @@ uint8_t TableOwner::BGSProcedureTyped_GetParamRequired_kProcedureRangeParamTypes
 
 // @f4 0x1400236e0
 namespace ns_IMovementState_GetPathingLocation {
-struct vc0 {
+struct IMovementState {
     virtual void s0();
     virtual void s1();
     virtual void s2();
@@ -9145,7 +9145,7 @@ struct vc0 {
 void IMovementState_GetPathingLocation(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->s2();
+    ((IMovementState*)((__int64)(self)))->s2();
     return;
 }
 }   // namespace ns_IMovementState_GetPathingLocation
@@ -10099,15 +10099,15 @@ void* BGSProcedureTyped_QExpectedParamType_kProcedureRangeParamTypes(void* self,
 
 // @f4 0x1400249e0
 namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureRangeParamTypes {
-struct ProcedureParameterType
+struct IPackageDataTypeCheck
 {
-    virtual ~ProcedureParameterType();
+    virtual ~IPackageDataTypeCheck();
     virtual const void* GetTypeInfo() const;
 };
 
 struct ProcedureParameterInfo
 {
-    const ProcedureParameterType* type;
+    const IPackageDataTypeCheck* type;
     const char* name;
     const void* defaultValue;
 };
@@ -10450,7 +10450,7 @@ float RandomFloatTwoPi()
 
 // @f4 0x140024da0
 namespace ns_BSPathingStream_Trait_float_Read {
-struct vc0 {
+struct BSPathingStreamRead {
     virtual void s0();
     virtual void s1();
 };
@@ -10459,14 +10459,14 @@ struct vc0 {
 void BSPathingStream_Trait_float_Read(__int64 arStream)
 {
     (*(__int64*)((char*)((__int64)(arStream))));
-    ((vc0*)((__int64)(arStream)))->s1();
+    ((BSPathingStreamRead*)((__int64)(arStream)))->s1();
     return;
 }
 }   // namespace ns_BSPathingStream_Trait_float_Read
 
 // @f4 0x140024db0
 namespace ns_BSPathingStream_Trait_Read_BSPathingRequest {
-struct vc0 {
+struct BSPathingStreamRead {
     virtual void s0();
     virtual void s1();
     virtual void s2();
@@ -10487,7 +10487,7 @@ struct vc0 {
 void BSPathingStream_Trait_Read_BSPathingRequest(__int64 arStream)
 {
     (*(__int64*)((char*)((__int64)(arStream))));
-    ((vc0*)((__int64)(arStream)))->s13();
+    ((BSPathingStreamRead*)((__int64)(arStream)))->s13();
     return;
 }
 }   // namespace ns_BSPathingStream_Trait_Read_BSPathingRequest

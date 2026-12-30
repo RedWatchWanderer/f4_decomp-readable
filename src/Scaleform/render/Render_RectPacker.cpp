@@ -474,15 +474,15 @@ void* Scaleform_ArrayPagedBase_acquireDataPtr_PackType(Scaleform_ArrayPagedBase_
 namespace ns_Scaleform_ArrayPagedBase_allocatePage_NodeType {
 // src: reasoned
 struct AllocInfo { int flags; };
-struct Heap {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10();
+struct MemoryHeap {
+    virtual void v0(); virtual void CreateArena(); virtual void DestroyArena(); virtual void ArenaIsEmpty();
+    virtual void CreateHeap(); virtual void SetLimitHandler(); virtual void SetLimit(); virtual void AddRef();
+    virtual void Release(); virtual void v9(); virtual void v10();
     virtual void* Realloc(void* p, size_t sz);
-    virtual void v12(); virtual void v13();
+    virtual void Free(); virtual void v13();
     virtual void* Alloc(void* owner, size_t sz, AllocInfo* info);
 };
-extern Heap* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 struct PagedArr {
     void* pad;
     unsigned __int64 Size;
@@ -513,7 +513,7 @@ void Scaleform_ArrayPagedBase_allocatePage_NodeType(PagedArr* a, unsigned __int6
 // @f4 0x142451850
 namespace ns_Scaleform_ArrayPagedBase_allocatePage_PackType {
 // src: reasoned names for the allocator interface and its observed operations.
-struct BlockAllocator {
+struct MemoryHeap {
     virtual void Operation00() = 0;
     virtual void Operation01() = 0;
     virtual void Operation02() = 0;
@@ -532,7 +532,7 @@ struct BlockAllocator {
 };
 
 // src: reasoned name for the global allocator used for blocks and their table.
-extern "C" BlockAllocator* Scaleform_Memory_pGlobalHeap;
+extern "C" MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // src: reasoned names from the block table's count, capacity, and storage accesses.
 struct BlockTable {

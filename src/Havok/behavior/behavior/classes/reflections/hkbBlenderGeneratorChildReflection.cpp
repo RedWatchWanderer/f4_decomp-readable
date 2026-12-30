@@ -27,14 +27,14 @@ void finishLoadedObjecthkbBlenderGeneratorChild(uint64_t *p)
 namespace ns_cleanupLoadedObjecthkbBlenderGeneratorChild {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkbBlenderGeneratorChild;
 
-struct Object
+struct hkbBlenderGeneratorChild
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbBlenderGeneratorChild(Object* p)
+void cleanupLoadedObjecthkbBlenderGeneratorChild(hkbBlenderGeneratorChild* p)
 {
     p->vf0(0);
 }

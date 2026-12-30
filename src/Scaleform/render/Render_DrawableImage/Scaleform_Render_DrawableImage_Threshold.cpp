@@ -22,8 +22,8 @@ struct RefCounted {
     virtual void v0() = 0;
     virtual void AddRef() = 0;
     virtual void Release() = 0;
-    virtual void v3() = 0;
-    virtual void v4() = 0;
+    virtual void GetImageType() = 0;
+    virtual void GetFormat() = 0;
     virtual LocalSize GetSize() const = 0;
 };
 
@@ -36,14 +36,14 @@ struct Point {
     __forceinline Point(const Point& o) { SetPoint(o.x, o.y); }
 };
 
-struct ContextNotify {
+struct Context {
     uint8_t pad00[0x93];
-    uint8_t flag93;
+    uint8_t DIChangesRequired;
 };
 
 struct DrawableImageContext {
     uint8_t pad00[0x148];
-    ContextNotify* pControlContext;
+    Context* pControlContext;
 };
 
 struct DrawableImage : public RefCounted {
@@ -58,7 +58,7 @@ struct DrawableImage : public RefCounted {
     template <class C>
     __forceinline void addCommand(const C& cmd) {
         if (pContext && pContext->pControlContext) {
-            pContext->pControlContext->flag93 = 1;
+            pContext->pControlContext->DIChangesRequired = 1;
         }
         if (!Scaleform_Render_DICommand_ExecuteSWOnAddCommand(&cmd, this)) {
             void* mem = Scaleform_Render_DICommandQueue_allocCommandFromPage(pCmdQueue, sizeof(C), pCmdQueue + 0x70);

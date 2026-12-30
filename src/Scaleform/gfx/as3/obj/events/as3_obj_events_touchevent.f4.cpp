@@ -2914,9 +2914,9 @@ typedef DefArgs5 DefArgs;
 
 struct BaseA { uint64_t a; };
 struct BaseB { uint64_t b; };
-struct Target : BaseA, BaseB {};
+struct EventDispatcher : BaseA, BaseB {};
 
-typedef void (Target::*MethodPtr)(Value&, const ASString&, const Value&, bool, int32_t, bool);
+typedef void (EventDispatcher::*MethodPtr)(Value&, const ASString&, const Value&, bool, int32_t, bool);
 extern MethodPtr Scaleform_GFx_AS3_ThunkFunc5_Method_fl_events;
 
 struct UnboxBase {
@@ -2985,7 +2985,7 @@ struct ThunkInfo {
 
 // src: PC_PDB_2019 0x14220c6a0
 void ThunkInfo::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
-    Target* obj = (Target*)_this.value.vptr.p1;
+    EventDispatcher* obj = (EventDispatcher*)_this.value.vptr.p1;
     StringMgrHolder& sm = *vm.strHolder;
     DefArgs def_ags(ASString(&sm.stringMgr->emptyNode, 0), Value(Scaleform_GFx_AS3_Value_GetUndefined()), false, 0, false);
     UnboxArgV5 args(vm, result, argc, argv, def_ags);
@@ -6070,9 +6070,9 @@ struct DefArgs {
 
 struct BaseA { uint64_t a; };
 struct BaseB { uint64_t b; };
-struct Target : BaseA, BaseB {};
+struct EventDispatcher : BaseA, BaseB {};
 
-typedef void (Target::*MethodPtr)(Value&, const ASString&, const Value&, bool);
+typedef void (EventDispatcher::*MethodPtr)(Value&, const ASString&, const Value&, bool);
 extern MethodPtr Scaleform_GFx_AS3_ThunkFunc3_Method_fl_events;
 
 struct UnboxBase {
@@ -6121,7 +6121,7 @@ struct ThunkInfo {
 
 // src: PC_PDB_2019 0x14220d8f0
 void ThunkInfo::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
-    Target* obj = (Target*)_this.value.vptr.p1;
+    EventDispatcher* obj = (EventDispatcher*)_this.value.vptr.p1;
     StringMgrHolder& sm = *vm.strHolder;
     DefArgs def_ags(ASString(&sm.stringMgr->emptyNode, 0), Value(Scaleform_GFx_AS3_Value_GetUndefined()), false);
     UnboxArgV3 args(vm, result, argc, argv, def_ags);
@@ -26850,28 +26850,28 @@ struct TempSPtr {
 
 class ErrorEvent {
 public:
-	virtual void Slot0();
+	virtual void ForEachChild_GC();
 	virtual void Slot1();
-	virtual void Slot2();
-	virtual void Slot3();
-	virtual void Slot4();
-	virtual void Slot5();
-	virtual void Slot6();
-	virtual void Slot7();
-	virtual void Slot8();
-	virtual void Slot9();
-	virtual void Slot10();
-	virtual void Slot11();
-	virtual void Slot12();
-	virtual void Slot13();
-	virtual void Slot14();
-	virtual void Slot15();
-	virtual void Slot16();
-	virtual void Slot17();
-	virtual void Slot18();
-	virtual void Slot19();
-	virtual void Slot20();
-	virtual void Slot21();
+	virtual void Finalize_GC();
+	virtual void SetProperty();
+	virtual void GetProperty();
+	virtual void GetDynamicProperty();
+	virtual void HasProperty();
+	virtual void GetDescendants();
+	virtual void DeleteProperty();
+	virtual void Call();
+	virtual void ExecutePropertyUnsafe();
+	virtual void AS3Constructor();
+	virtual void Construct();
+	virtual void InitInstance();
+	virtual void AddDynamicSlotValuePair();
+	virtual void GetNextPropertyName();
+	virtual void GetNextDynPropIndex();
+	virtual void GetNextPropertyValue();
+	virtual void FindDynamicSlot();
+	virtual void InitializeOnDemand();
+	virtual void GetEventName();
+	virtual void GetEventClass();
 	virtual SPtrStub *MakeEvent(TempSPtr *out) throw();
 public:
     void clone(SPtrStub *result);
@@ -27011,34 +27011,34 @@ struct TempSPtr {
 	}
 };
 
-class EventOwner {
+class FocusEvent {
 public:
-	virtual void Slot0();
+	virtual void ForEachChild_GC();
 	virtual void Slot1();
-	virtual void Slot2();
-	virtual void Slot3();
-	virtual void Slot4();
-	virtual void Slot5();
-	virtual void Slot6();
-	virtual void Slot7();
-	virtual void Slot8();
-	virtual void Slot9();
-	virtual void Slot10();
-	virtual void Slot11();
-	virtual void Slot12();
-	virtual void Slot13();
-	virtual void Slot14();
-	virtual void Slot15();
-	virtual void Slot16();
-	virtual void Slot17();
-	virtual void Slot18();
-	virtual void Slot19();
-	virtual void Slot20();
-	virtual void Slot21();
+	virtual void Finalize_GC();
+	virtual void SetProperty();
+	virtual void GetProperty();
+	virtual void GetDynamicProperty();
+	virtual void HasProperty();
+	virtual void GetDescendants();
+	virtual void DeleteProperty();
+	virtual void Call();
+	virtual void ExecutePropertyUnsafe();
+	virtual void AS3Constructor();
+	virtual void Construct();
+	virtual void InitInstance();
+	virtual void AddDynamicSlotValuePair();
+	virtual void GetNextPropertyName();
+	virtual void GetNextDynPropIndex();
+	virtual void GetNextPropertyValue();
+	virtual void FindDynamicSlot();
+	virtual void InitializeOnDemand();
+	virtual void GetEventName();
+	virtual void GetEventClass();
 	virtual SPtrStub *MakeEvent(TempSPtr *out) throw();
 };
 
-SPtrStub *Scaleform_GFx_AS3_Instances_fl_events_FocusEvent_clone_AS3_Obj_Events_All(EventOwner *self, SPtrStub *result)
+SPtrStub *Scaleform_GFx_AS3_Instances_fl_events_FocusEvent_clone_AS3_Obj_Events_All(FocusEvent *self, SPtrStub *result)
 {
 	result->pObject = 0;
 	TempSPtr temp;
@@ -27088,28 +27088,28 @@ struct TempSPtr {
 
 class FocusEvent {
 public:
-	virtual void Slot0();
+	virtual void ForEachChild_GC();
 	virtual void Slot1();
-	virtual void Slot2();
-	virtual void Slot3();
-	virtual void Slot4();
-	virtual void Slot5();
-	virtual void Slot6();
-	virtual void Slot7();
-	virtual void Slot8();
-	virtual void Slot9();
-	virtual void Slot10();
-	virtual void Slot11();
-	virtual void Slot12();
-	virtual void Slot13();
-	virtual void Slot14();
-	virtual void Slot15();
-	virtual void Slot16();
-	virtual void Slot17();
-	virtual void Slot18();
-	virtual void Slot19();
-	virtual void Slot20();
-	virtual void Slot21();
+	virtual void Finalize_GC();
+	virtual void SetProperty();
+	virtual void GetProperty();
+	virtual void GetDynamicProperty();
+	virtual void HasProperty();
+	virtual void GetDescendants();
+	virtual void DeleteProperty();
+	virtual void Call();
+	virtual void ExecutePropertyUnsafe();
+	virtual void AS3Constructor();
+	virtual void Construct();
+	virtual void InitInstance();
+	virtual void AddDynamicSlotValuePair();
+	virtual void GetNextPropertyName();
+	virtual void GetNextDynPropIndex();
+	virtual void GetNextPropertyValue();
+	virtual void FindDynamicSlot();
+	virtual void InitializeOnDemand();
+	virtual void GetEventName();
+	virtual void GetEventClass();
 	virtual SPtrStub *MakeEvent(TempSPtr *out) throw();
 public:
     void clone(SPtrStub *result);
@@ -27161,34 +27161,34 @@ struct TempSPtr {
 	}
 };
 
-class EventOwner {
+class GestureEvent {
 public:
-	virtual void Slot0();
+	virtual void ForEachChild_GC();
 	virtual void Slot1();
-	virtual void Slot2();
-	virtual void Slot3();
-	virtual void Slot4();
-	virtual void Slot5();
-	virtual void Slot6();
-	virtual void Slot7();
-	virtual void Slot8();
-	virtual void Slot9();
-	virtual void Slot10();
-	virtual void Slot11();
-	virtual void Slot12();
-	virtual void Slot13();
-	virtual void Slot14();
-	virtual void Slot15();
-	virtual void Slot16();
-	virtual void Slot17();
-	virtual void Slot18();
-	virtual void Slot19();
-	virtual void Slot20();
-	virtual void Slot21();
+	virtual void Finalize_GC();
+	virtual void SetProperty();
+	virtual void GetProperty();
+	virtual void GetDynamicProperty();
+	virtual void HasProperty();
+	virtual void GetDescendants();
+	virtual void DeleteProperty();
+	virtual void Call();
+	virtual void ExecutePropertyUnsafe();
+	virtual void AS3Constructor();
+	virtual void Construct();
+	virtual void InitInstance();
+	virtual void AddDynamicSlotValuePair();
+	virtual void GetNextPropertyName();
+	virtual void GetNextDynPropIndex();
+	virtual void GetNextPropertyValue();
+	virtual void FindDynamicSlot();
+	virtual void InitializeOnDemand();
+	virtual void GetEventName();
+	virtual void GetEventClass();
 	virtual SPtrStub *MakeEvent(TempSPtr *out) throw();
 };
 
-SPtrStub *Scaleform_GFx_AS3_Instances_fl_events_GestureEvent_clone_AS3_Obj_Events_All(EventOwner *self, SPtrStub *result)
+SPtrStub *Scaleform_GFx_AS3_Instances_fl_events_GestureEvent_clone_AS3_Obj_Events_All(GestureEvent *self, SPtrStub *result)
 {
 	result->pObject = 0;
 	TempSPtr temp;
@@ -27238,28 +27238,28 @@ struct TempSPtr {
 
 class GestureEvent {
 public:
-	virtual void Slot0();
+	virtual void ForEachChild_GC();
 	virtual void Slot1();
-	virtual void Slot2();
-	virtual void Slot3();
-	virtual void Slot4();
-	virtual void Slot5();
-	virtual void Slot6();
-	virtual void Slot7();
-	virtual void Slot8();
-	virtual void Slot9();
-	virtual void Slot10();
-	virtual void Slot11();
-	virtual void Slot12();
-	virtual void Slot13();
-	virtual void Slot14();
-	virtual void Slot15();
-	virtual void Slot16();
-	virtual void Slot17();
-	virtual void Slot18();
-	virtual void Slot19();
-	virtual void Slot20();
-	virtual void Slot21();
+	virtual void Finalize_GC();
+	virtual void SetProperty();
+	virtual void GetProperty();
+	virtual void GetDynamicProperty();
+	virtual void HasProperty();
+	virtual void GetDescendants();
+	virtual void DeleteProperty();
+	virtual void Call();
+	virtual void ExecutePropertyUnsafe();
+	virtual void AS3Constructor();
+	virtual void Construct();
+	virtual void InitInstance();
+	virtual void AddDynamicSlotValuePair();
+	virtual void GetNextPropertyName();
+	virtual void GetNextDynPropIndex();
+	virtual void GetNextPropertyValue();
+	virtual void FindDynamicSlot();
+	virtual void InitializeOnDemand();
+	virtual void GetEventName();
+	virtual void GetEventClass();
 	virtual SPtrStub *MakeEvent(TempSPtr *out) throw();
 public:
     void clone(SPtrStub *result);
@@ -27311,34 +27311,34 @@ struct TempSPtr {
 	}
 };
 
-class EventOwner {
+class IOErrorEvent {
 public:
-	virtual void Slot0();
+	virtual void ForEachChild_GC();
 	virtual void Slot1();
-	virtual void Slot2();
-	virtual void Slot3();
-	virtual void Slot4();
-	virtual void Slot5();
-	virtual void Slot6();
-	virtual void Slot7();
-	virtual void Slot8();
-	virtual void Slot9();
-	virtual void Slot10();
-	virtual void Slot11();
-	virtual void Slot12();
-	virtual void Slot13();
-	virtual void Slot14();
-	virtual void Slot15();
-	virtual void Slot16();
-	virtual void Slot17();
-	virtual void Slot18();
-	virtual void Slot19();
-	virtual void Slot20();
-	virtual void Slot21();
+	virtual void Finalize_GC();
+	virtual void SetProperty();
+	virtual void GetProperty();
+	virtual void GetDynamicProperty();
+	virtual void HasProperty();
+	virtual void GetDescendants();
+	virtual void DeleteProperty();
+	virtual void Call();
+	virtual void ExecutePropertyUnsafe();
+	virtual void AS3Constructor();
+	virtual void Construct();
+	virtual void InitInstance();
+	virtual void AddDynamicSlotValuePair();
+	virtual void GetNextPropertyName();
+	virtual void GetNextDynPropIndex();
+	virtual void GetNextPropertyValue();
+	virtual void FindDynamicSlot();
+	virtual void InitializeOnDemand();
+	virtual void GetEventName();
+	virtual void GetEventClass();
 	virtual SPtrStub *MakeEvent(TempSPtr *out) throw();
 };
 
-SPtrStub *Scaleform_GFx_AS3_Instances_fl_events_IOErrorEvent_clone_AS3_Obj_Events_All(EventOwner *self, SPtrStub *result)
+SPtrStub *Scaleform_GFx_AS3_Instances_fl_events_IOErrorEvent_clone_AS3_Obj_Events_All(IOErrorEvent *self, SPtrStub *result)
 {
 	result->pObject = 0;
 	TempSPtr temp;
@@ -27388,28 +27388,28 @@ struct TempSPtr {
 
 class IOErrorEvent {
 public:
-	virtual void Slot0();
+	virtual void ForEachChild_GC();
 	virtual void Slot1();
-	virtual void Slot2();
-	virtual void Slot3();
-	virtual void Slot4();
-	virtual void Slot5();
-	virtual void Slot6();
-	virtual void Slot7();
-	virtual void Slot8();
-	virtual void Slot9();
-	virtual void Slot10();
-	virtual void Slot11();
-	virtual void Slot12();
-	virtual void Slot13();
-	virtual void Slot14();
-	virtual void Slot15();
-	virtual void Slot16();
-	virtual void Slot17();
-	virtual void Slot18();
-	virtual void Slot19();
-	virtual void Slot20();
-	virtual void Slot21();
+	virtual void Finalize_GC();
+	virtual void SetProperty();
+	virtual void GetProperty();
+	virtual void GetDynamicProperty();
+	virtual void HasProperty();
+	virtual void GetDescendants();
+	virtual void DeleteProperty();
+	virtual void Call();
+	virtual void ExecutePropertyUnsafe();
+	virtual void AS3Constructor();
+	virtual void Construct();
+	virtual void InitInstance();
+	virtual void AddDynamicSlotValuePair();
+	virtual void GetNextPropertyName();
+	virtual void GetNextDynPropIndex();
+	virtual void GetNextPropertyValue();
+	virtual void FindDynamicSlot();
+	virtual void InitializeOnDemand();
+	virtual void GetEventName();
+	virtual void GetEventClass();
 	virtual SPtrStub *MakeEvent(TempSPtr *out) throw();
 public:
     void clone(SPtrStub *result);
@@ -27461,34 +27461,34 @@ struct TempSPtr {
 	}
 };
 
-class EventOwner {
+class KeyboardEvent {
 public:
-	virtual void Slot0();
+	virtual void ForEachChild_GC();
 	virtual void Slot1();
-	virtual void Slot2();
-	virtual void Slot3();
-	virtual void Slot4();
-	virtual void Slot5();
-	virtual void Slot6();
-	virtual void Slot7();
-	virtual void Slot8();
-	virtual void Slot9();
-	virtual void Slot10();
-	virtual void Slot11();
-	virtual void Slot12();
-	virtual void Slot13();
-	virtual void Slot14();
-	virtual void Slot15();
-	virtual void Slot16();
-	virtual void Slot17();
-	virtual void Slot18();
-	virtual void Slot19();
-	virtual void Slot20();
-	virtual void Slot21();
+	virtual void Finalize_GC();
+	virtual void SetProperty();
+	virtual void GetProperty();
+	virtual void GetDynamicProperty();
+	virtual void HasProperty();
+	virtual void GetDescendants();
+	virtual void DeleteProperty();
+	virtual void Call();
+	virtual void ExecutePropertyUnsafe();
+	virtual void AS3Constructor();
+	virtual void Construct();
+	virtual void InitInstance();
+	virtual void AddDynamicSlotValuePair();
+	virtual void GetNextPropertyName();
+	virtual void GetNextDynPropIndex();
+	virtual void GetNextPropertyValue();
+	virtual void FindDynamicSlot();
+	virtual void InitializeOnDemand();
+	virtual void GetEventName();
+	virtual void GetEventClass();
 	virtual SPtrStub *MakeEvent(TempSPtr *out) throw();
 };
 
-SPtrStub *Scaleform_GFx_AS3_Instances_fl_events_KeyboardEvent_clone_AS3_Obj_Events_All(EventOwner *self, SPtrStub *result)
+SPtrStub *Scaleform_GFx_AS3_Instances_fl_events_KeyboardEvent_clone_AS3_Obj_Events_All(KeyboardEvent *self, SPtrStub *result)
 {
 	result->pObject = 0;
 	TempSPtr temp;
@@ -27538,28 +27538,28 @@ struct TempSPtr {
 
 class KeyboardEvent {
 public:
-	virtual void Slot0();
+	virtual void ForEachChild_GC();
 	virtual void Slot1();
-	virtual void Slot2();
-	virtual void Slot3();
-	virtual void Slot4();
-	virtual void Slot5();
-	virtual void Slot6();
-	virtual void Slot7();
-	virtual void Slot8();
-	virtual void Slot9();
-	virtual void Slot10();
-	virtual void Slot11();
-	virtual void Slot12();
-	virtual void Slot13();
-	virtual void Slot14();
-	virtual void Slot15();
-	virtual void Slot16();
-	virtual void Slot17();
-	virtual void Slot18();
-	virtual void Slot19();
-	virtual void Slot20();
-	virtual void Slot21();
+	virtual void Finalize_GC();
+	virtual void SetProperty();
+	virtual void GetProperty();
+	virtual void GetDynamicProperty();
+	virtual void HasProperty();
+	virtual void GetDescendants();
+	virtual void DeleteProperty();
+	virtual void Call();
+	virtual void ExecutePropertyUnsafe();
+	virtual void AS3Constructor();
+	virtual void Construct();
+	virtual void InitInstance();
+	virtual void AddDynamicSlotValuePair();
+	virtual void GetNextPropertyName();
+	virtual void GetNextDynPropIndex();
+	virtual void GetNextPropertyValue();
+	virtual void FindDynamicSlot();
+	virtual void InitializeOnDemand();
+	virtual void GetEventName();
+	virtual void GetEventClass();
 	virtual SPtrStub *MakeEvent(TempSPtr *out) throw();
 public:
     void clone(SPtrStub *result);
@@ -27611,7 +27611,7 @@ struct TempSPtr {
 	}
 };
 
-class EventOwner {
+class MouseEvent {
 public:
 	virtual void Slot0();
 	virtual void Slot1();
@@ -27638,7 +27638,7 @@ public:
 	virtual SPtrStub *MakeEvent(TempSPtr *out) throw();
 };
 
-SPtrStub *Scaleform_GFx_AS3_Instances_fl_events_MouseEvent_clone_AS3_Obj_Events_All(EventOwner *self, SPtrStub *result)
+SPtrStub *Scaleform_GFx_AS3_Instances_fl_events_MouseEvent_clone_AS3_Obj_Events_All(MouseEvent *self, SPtrStub *result)
 {
 	result->pObject = 0;
 	TempSPtr temp;
@@ -27770,34 +27770,34 @@ struct TempSPtr {
 	}
 };
 
-class EventOwner {
+class NetStatusEvent {
 public:
-	virtual void Slot0();
+	virtual void ForEachChild_GC();
 	virtual void Slot1();
-	virtual void Slot2();
-	virtual void Slot3();
-	virtual void Slot4();
-	virtual void Slot5();
-	virtual void Slot6();
-	virtual void Slot7();
-	virtual void Slot8();
-	virtual void Slot9();
-	virtual void Slot10();
-	virtual void Slot11();
-	virtual void Slot12();
-	virtual void Slot13();
-	virtual void Slot14();
-	virtual void Slot15();
-	virtual void Slot16();
-	virtual void Slot17();
-	virtual void Slot18();
-	virtual void Slot19();
-	virtual void Slot20();
-	virtual void Slot21();
+	virtual void Finalize_GC();
+	virtual void SetProperty();
+	virtual void GetProperty();
+	virtual void GetDynamicProperty();
+	virtual void HasProperty();
+	virtual void GetDescendants();
+	virtual void DeleteProperty();
+	virtual void Call();
+	virtual void ExecutePropertyUnsafe();
+	virtual void AS3Constructor();
+	virtual void Construct();
+	virtual void InitInstance();
+	virtual void AddDynamicSlotValuePair();
+	virtual void GetNextPropertyName();
+	virtual void GetNextDynPropIndex();
+	virtual void GetNextPropertyValue();
+	virtual void FindDynamicSlot();
+	virtual void InitializeOnDemand();
+	virtual void GetEventName();
+	virtual void GetEventClass();
 	virtual SPtrStub *MakeEvent(TempSPtr *out) throw();
 };
 
-SPtrStub *Scaleform_GFx_AS3_Instances_fl_events_NetStatusEvent_clone_AS3_Obj_Events_All(EventOwner *self, SPtrStub *result)
+SPtrStub *Scaleform_GFx_AS3_Instances_fl_events_NetStatusEvent_clone_AS3_Obj_Events_All(NetStatusEvent *self, SPtrStub *result)
 {
 	result->pObject = 0;
 	TempSPtr temp;
@@ -27920,34 +27920,34 @@ struct TempSPtr {
 	}
 };
 
-class EventOwner {
+class PressAndTapGestureEvent {
 public:
-	virtual void Slot0();
+	virtual void ForEachChild_GC();
 	virtual void Slot1();
-	virtual void Slot2();
-	virtual void Slot3();
-	virtual void Slot4();
-	virtual void Slot5();
-	virtual void Slot6();
-	virtual void Slot7();
-	virtual void Slot8();
-	virtual void Slot9();
-	virtual void Slot10();
-	virtual void Slot11();
-	virtual void Slot12();
-	virtual void Slot13();
-	virtual void Slot14();
-	virtual void Slot15();
-	virtual void Slot16();
-	virtual void Slot17();
-	virtual void Slot18();
-	virtual void Slot19();
-	virtual void Slot20();
-	virtual void Slot21();
+	virtual void Finalize_GC();
+	virtual void SetProperty();
+	virtual void GetProperty();
+	virtual void GetDynamicProperty();
+	virtual void HasProperty();
+	virtual void GetDescendants();
+	virtual void DeleteProperty();
+	virtual void Call();
+	virtual void ExecutePropertyUnsafe();
+	virtual void AS3Constructor();
+	virtual void Construct();
+	virtual void InitInstance();
+	virtual void AddDynamicSlotValuePair();
+	virtual void GetNextPropertyName();
+	virtual void GetNextDynPropIndex();
+	virtual void GetNextPropertyValue();
+	virtual void FindDynamicSlot();
+	virtual void InitializeOnDemand();
+	virtual void GetEventName();
+	virtual void GetEventClass();
 	virtual SPtrStub *MakeEvent(TempSPtr *out) throw();
 };
 
-SPtrStub *Scaleform_GFx_AS3_Instances_fl_events_PressAndTapGestureEvent_clone_AS3_Obj_Events_All(EventOwner *self, SPtrStub *result)
+SPtrStub *Scaleform_GFx_AS3_Instances_fl_events_PressAndTapGestureEvent_clone_AS3_Obj_Events_All(PressAndTapGestureEvent *self, SPtrStub *result)
 {
 	result->pObject = 0;
 	TempSPtr temp;
@@ -27997,28 +27997,28 @@ struct TempSPtr {
 
 class PressAndTapGestureEvent {
 public:
-	virtual void Slot0();
+	virtual void ForEachChild_GC();
 	virtual void Slot1();
-	virtual void Slot2();
-	virtual void Slot3();
-	virtual void Slot4();
-	virtual void Slot5();
-	virtual void Slot6();
-	virtual void Slot7();
-	virtual void Slot8();
-	virtual void Slot9();
-	virtual void Slot10();
-	virtual void Slot11();
-	virtual void Slot12();
-	virtual void Slot13();
-	virtual void Slot14();
-	virtual void Slot15();
-	virtual void Slot16();
-	virtual void Slot17();
-	virtual void Slot18();
-	virtual void Slot19();
-	virtual void Slot20();
-	virtual void Slot21();
+	virtual void Finalize_GC();
+	virtual void SetProperty();
+	virtual void GetProperty();
+	virtual void GetDynamicProperty();
+	virtual void HasProperty();
+	virtual void GetDescendants();
+	virtual void DeleteProperty();
+	virtual void Call();
+	virtual void ExecutePropertyUnsafe();
+	virtual void AS3Constructor();
+	virtual void Construct();
+	virtual void InitInstance();
+	virtual void AddDynamicSlotValuePair();
+	virtual void GetNextPropertyName();
+	virtual void GetNextDynPropIndex();
+	virtual void GetNextPropertyValue();
+	virtual void FindDynamicSlot();
+	virtual void InitializeOnDemand();
+	virtual void GetEventName();
+	virtual void GetEventClass();
 	virtual SPtrStub *MakeEvent(TempSPtr *out) throw();
 public:
     void clone(SPtrStub *result);
@@ -28158,28 +28158,28 @@ struct TempSPtr {
 
 class ProgressEvent {
 public:
-	virtual void Slot0();
+	virtual void ForEachChild_GC();
 	virtual void Slot1();
-	virtual void Slot2();
-	virtual void Slot3();
-	virtual void Slot4();
-	virtual void Slot5();
-	virtual void Slot6();
-	virtual void Slot7();
-	virtual void Slot8();
-	virtual void Slot9();
-	virtual void Slot10();
-	virtual void Slot11();
-	virtual void Slot12();
-	virtual void Slot13();
-	virtual void Slot14();
-	virtual void Slot15();
-	virtual void Slot16();
-	virtual void Slot17();
-	virtual void Slot18();
-	virtual void Slot19();
-	virtual void Slot20();
-	virtual void Slot21();
+	virtual void Finalize_GC();
+	virtual void SetProperty();
+	virtual void GetProperty();
+	virtual void GetDynamicProperty();
+	virtual void HasProperty();
+	virtual void GetDescendants();
+	virtual void DeleteProperty();
+	virtual void Call();
+	virtual void ExecutePropertyUnsafe();
+	virtual void AS3Constructor();
+	virtual void Construct();
+	virtual void InitInstance();
+	virtual void AddDynamicSlotValuePair();
+	virtual void GetNextPropertyName();
+	virtual void GetNextDynPropIndex();
+	virtual void GetNextPropertyValue();
+	virtual void FindDynamicSlot();
+	virtual void InitializeOnDemand();
+	virtual void GetEventName();
+	virtual void GetEventClass();
 	virtual SPtrStub *MakeEvent(TempSPtr *out) throw();
 public:
     void clone(SPtrStub *result);
@@ -28231,34 +28231,34 @@ struct TempSPtr {
 	}
 };
 
-class EventOwner {
+class StageOrientationEvent {
 public:
-	virtual void Slot0();
+	virtual void ForEachChild_GC();
 	virtual void Slot1();
-	virtual void Slot2();
-	virtual void Slot3();
-	virtual void Slot4();
-	virtual void Slot5();
-	virtual void Slot6();
-	virtual void Slot7();
-	virtual void Slot8();
-	virtual void Slot9();
-	virtual void Slot10();
-	virtual void Slot11();
-	virtual void Slot12();
-	virtual void Slot13();
-	virtual void Slot14();
-	virtual void Slot15();
-	virtual void Slot16();
-	virtual void Slot17();
-	virtual void Slot18();
-	virtual void Slot19();
-	virtual void Slot20();
-	virtual void Slot21();
+	virtual void Finalize_GC();
+	virtual void SetProperty();
+	virtual void GetProperty();
+	virtual void GetDynamicProperty();
+	virtual void HasProperty();
+	virtual void GetDescendants();
+	virtual void DeleteProperty();
+	virtual void Call();
+	virtual void ExecutePropertyUnsafe();
+	virtual void AS3Constructor();
+	virtual void Construct();
+	virtual void InitInstance();
+	virtual void AddDynamicSlotValuePair();
+	virtual void GetNextPropertyName();
+	virtual void GetNextDynPropIndex();
+	virtual void GetNextPropertyValue();
+	virtual void FindDynamicSlot();
+	virtual void InitializeOnDemand();
+	virtual void GetEventName();
+	virtual void GetEventClass();
 	virtual SPtrStub *MakeEvent(TempSPtr *out) throw();
 };
 
-SPtrStub *Scaleform_GFx_AS3_Instances_fl_events_StageOrientationEvent_clone_AS3_Obj_Events_All(EventOwner *self, SPtrStub *result)
+SPtrStub *Scaleform_GFx_AS3_Instances_fl_events_StageOrientationEvent_clone_AS3_Obj_Events_All(StageOrientationEvent *self, SPtrStub *result)
 {
 	result->pObject = 0;
 	TempSPtr temp;
@@ -28308,28 +28308,28 @@ struct TempSPtr {
 
 class StageOrientationEvent {
 public:
-	virtual void Slot0();
+	virtual void ForEachChild_GC();
 	virtual void Slot1();
-	virtual void Slot2();
-	virtual void Slot3();
-	virtual void Slot4();
-	virtual void Slot5();
-	virtual void Slot6();
-	virtual void Slot7();
-	virtual void Slot8();
-	virtual void Slot9();
-	virtual void Slot10();
-	virtual void Slot11();
-	virtual void Slot12();
-	virtual void Slot13();
-	virtual void Slot14();
-	virtual void Slot15();
-	virtual void Slot16();
-	virtual void Slot17();
-	virtual void Slot18();
-	virtual void Slot19();
-	virtual void Slot20();
-	virtual void Slot21();
+	virtual void Finalize_GC();
+	virtual void SetProperty();
+	virtual void GetProperty();
+	virtual void GetDynamicProperty();
+	virtual void HasProperty();
+	virtual void GetDescendants();
+	virtual void DeleteProperty();
+	virtual void Call();
+	virtual void ExecutePropertyUnsafe();
+	virtual void AS3Constructor();
+	virtual void Construct();
+	virtual void InitInstance();
+	virtual void AddDynamicSlotValuePair();
+	virtual void GetNextPropertyName();
+	virtual void GetNextDynPropIndex();
+	virtual void GetNextPropertyValue();
+	virtual void FindDynamicSlot();
+	virtual void InitializeOnDemand();
+	virtual void GetEventName();
+	virtual void GetEventClass();
 	virtual SPtrStub *MakeEvent(TempSPtr *out) throw();
 public:
     void clone(SPtrStub *result);
@@ -28381,34 +28381,34 @@ struct TempSPtr {
 	}
 };
 
-class EventOwner {
+class StatusEvent {
 public:
-	virtual void Slot0();
+	virtual void ForEachChild_GC();
 	virtual void Slot1();
-	virtual void Slot2();
-	virtual void Slot3();
-	virtual void Slot4();
-	virtual void Slot5();
-	virtual void Slot6();
-	virtual void Slot7();
-	virtual void Slot8();
-	virtual void Slot9();
-	virtual void Slot10();
-	virtual void Slot11();
-	virtual void Slot12();
-	virtual void Slot13();
-	virtual void Slot14();
-	virtual void Slot15();
-	virtual void Slot16();
-	virtual void Slot17();
-	virtual void Slot18();
-	virtual void Slot19();
-	virtual void Slot20();
-	virtual void Slot21();
+	virtual void Finalize_GC();
+	virtual void SetProperty();
+	virtual void GetProperty();
+	virtual void GetDynamicProperty();
+	virtual void HasProperty();
+	virtual void GetDescendants();
+	virtual void DeleteProperty();
+	virtual void Call();
+	virtual void ExecutePropertyUnsafe();
+	virtual void AS3Constructor();
+	virtual void Construct();
+	virtual void InitInstance();
+	virtual void AddDynamicSlotValuePair();
+	virtual void GetNextPropertyName();
+	virtual void GetNextDynPropIndex();
+	virtual void GetNextPropertyValue();
+	virtual void FindDynamicSlot();
+	virtual void InitializeOnDemand();
+	virtual void GetEventName();
+	virtual void GetEventClass();
 	virtual SPtrStub *MakeEvent(TempSPtr *out) throw();
 };
 
-SPtrStub *Scaleform_GFx_AS3_Instances_fl_events_StatusEvent_clone_AS3_Obj_Events_All(EventOwner *self, SPtrStub *result)
+SPtrStub *Scaleform_GFx_AS3_Instances_fl_events_StatusEvent_clone_AS3_Obj_Events_All(StatusEvent *self, SPtrStub *result)
 {
 	result->pObject = 0;
 	TempSPtr temp;
@@ -28456,34 +28456,34 @@ struct TempSPtr {
 	}
 };
 
-class EventOwner {
+class TextEvent {
 public:
-	virtual void Slot0();
+	virtual void ForEachChild_GC();
 	virtual void Slot1();
-	virtual void Slot2();
-	virtual void Slot3();
-	virtual void Slot4();
-	virtual void Slot5();
-	virtual void Slot6();
-	virtual void Slot7();
-	virtual void Slot8();
-	virtual void Slot9();
-	virtual void Slot10();
-	virtual void Slot11();
-	virtual void Slot12();
-	virtual void Slot13();
-	virtual void Slot14();
-	virtual void Slot15();
-	virtual void Slot16();
-	virtual void Slot17();
-	virtual void Slot18();
-	virtual void Slot19();
-	virtual void Slot20();
-	virtual void Slot21();
+	virtual void Finalize_GC();
+	virtual void SetProperty();
+	virtual void GetProperty();
+	virtual void GetDynamicProperty();
+	virtual void HasProperty();
+	virtual void GetDescendants();
+	virtual void DeleteProperty();
+	virtual void Call();
+	virtual void ExecutePropertyUnsafe();
+	virtual void AS3Constructor();
+	virtual void Construct();
+	virtual void InitInstance();
+	virtual void AddDynamicSlotValuePair();
+	virtual void GetNextPropertyName();
+	virtual void GetNextDynPropIndex();
+	virtual void GetNextPropertyValue();
+	virtual void FindDynamicSlot();
+	virtual void InitializeOnDemand();
+	virtual void GetEventName();
+	virtual void GetEventClass();
 	virtual SPtrStub *MakeEvent(TempSPtr *out) throw();
 };
 
-SPtrStub *Scaleform_GFx_AS3_Instances_fl_events_TextEvent_clone_AS3_Obj_Events_All(EventOwner *self, SPtrStub *result)
+SPtrStub *Scaleform_GFx_AS3_Instances_fl_events_TextEvent_clone_AS3_Obj_Events_All(TextEvent *self, SPtrStub *result)
 {
 	result->pObject = 0;
 	TempSPtr temp;
@@ -28533,28 +28533,28 @@ struct TempSPtr {
 
 class TextEvent {
 public:
-	virtual void Slot0();
+	virtual void ForEachChild_GC();
 	virtual void Slot1();
-	virtual void Slot2();
-	virtual void Slot3();
-	virtual void Slot4();
-	virtual void Slot5();
-	virtual void Slot6();
-	virtual void Slot7();
-	virtual void Slot8();
-	virtual void Slot9();
-	virtual void Slot10();
-	virtual void Slot11();
-	virtual void Slot12();
-	virtual void Slot13();
-	virtual void Slot14();
-	virtual void Slot15();
-	virtual void Slot16();
-	virtual void Slot17();
-	virtual void Slot18();
-	virtual void Slot19();
-	virtual void Slot20();
-	virtual void Slot21();
+	virtual void Finalize_GC();
+	virtual void SetProperty();
+	virtual void GetProperty();
+	virtual void GetDynamicProperty();
+	virtual void HasProperty();
+	virtual void GetDescendants();
+	virtual void DeleteProperty();
+	virtual void Call();
+	virtual void ExecutePropertyUnsafe();
+	virtual void AS3Constructor();
+	virtual void Construct();
+	virtual void InitInstance();
+	virtual void AddDynamicSlotValuePair();
+	virtual void GetNextPropertyName();
+	virtual void GetNextDynPropIndex();
+	virtual void GetNextPropertyValue();
+	virtual void FindDynamicSlot();
+	virtual void InitializeOnDemand();
+	virtual void GetEventName();
+	virtual void GetEventClass();
 	virtual SPtrStub *MakeEvent(TempSPtr *out) throw();
 public:
     void clone(SPtrStub *result);

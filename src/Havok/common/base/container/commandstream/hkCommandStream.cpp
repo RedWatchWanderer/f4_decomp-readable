@@ -202,24 +202,24 @@ struct Message {
     unsigned char kind;  // 03
 };
 
-class Handler {
+class hkSecondaryCommandDispatcher {
 public:
     virtual void Slot00();
     virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void* Slot04(const Message* message);
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void* exec(const Message* message);
 };
 
 struct hkPrimaryCommandDispatcher {
-    Handler* handlers[1];
+    hkSecondaryCommandDispatcher* handlers[1];
     void* exec(const Message* message) const;
 };
 
 // src: reasoned; passes the message to slot 4 of the handler its kind selects. Name unknown.
 void* hkPrimaryCommandDispatcher::exec(const Message* command) const
 {
-    return handlers[command->kind]->Slot04(command);
+    return handlers[command->kind]->exec(command);
 }
 }   // namespace ns_hkPrimaryCommandDispatcher_exec
 
@@ -231,25 +231,25 @@ struct Message {
     unsigned char kind;  // 03
 };
 
-class Handler {
+class hkSecondaryCommandDispatcher {
 public:
     virtual void Slot00();
     virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void* Slot04(const Message* message);
-    virtual void* Slot05(const Message* message);
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void* exec(const Message* message);
+    virtual void* print(const Message* message);
 };
 
 struct hkPrimaryCommandDispatcher {
-    Handler* handlers[1];
+    hkSecondaryCommandDispatcher* handlers[1];
     void* print(const Message* message) const;
 };
 
 // src: reasoned; passes the message to slot 5 of the handler its kind selects. Name unknown.
 void* hkPrimaryCommandDispatcher::print(const Message* command) const
 {
-    return handlers[command->kind]->Slot05(command);
+    return handlers[command->kind]->print(command);
 }
 }   // namespace ns_hkPrimaryCommandDispatcher_print
 
@@ -373,15 +373,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void* hkBaseObject_vftable;
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {

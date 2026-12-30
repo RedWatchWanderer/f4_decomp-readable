@@ -84,15 +84,15 @@ void finishLoadedObjecthkMemoryResourceContainer(void* p, hkFinishLoadedObjectFl
 
 // @f4 0x141de9020
 namespace ns_cleanupLoadedObjecthkMemoryResourceContainer {
-struct Object;
+struct hkMemoryResourceContainer;
 
-struct Object
+struct hkMemoryResourceContainer
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthkMemoryResourceContainer(Object* p)
+void cleanupLoadedObjecthkMemoryResourceContainer(hkMemoryResourceContainer* p)
 {
     p->vf0(0);
 }
@@ -189,14 +189,14 @@ void finishLoadedObjecthkMemoryResourceHandle(void* p)
 namespace ns_cleanupLoadedObjecthkMemoryResourceHandle {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkMemoryResourceHandle;
 
-struct Object
+struct hkMemoryResourceHandle
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkMemoryResourceHandle(Object* p)
+void cleanupLoadedObjecthkMemoryResourceHandle(hkMemoryResourceHandle* p)
 {
     p->vf0(0);
 }
@@ -291,7 +291,7 @@ void hkStringPtr_dtor(void* object);
 
 struct ThreadContext
 {
-    uint64_t unk00;
+    uint64_t m_data;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;

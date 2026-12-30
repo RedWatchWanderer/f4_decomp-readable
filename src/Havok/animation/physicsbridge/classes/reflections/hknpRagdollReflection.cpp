@@ -23,15 +23,15 @@ void finishLoadedObjecthknpRagdollData(void* object)
 
 // @f4 0x1418baa60
 namespace ns_cleanupLoadedObjecthknpRagdollData {
-struct Object;
+struct hknpRagdollData;
 
-struct Object
+struct hknpRagdollData
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthknpRagdollData(Object* p)
+void cleanupLoadedObjecthknpRagdollData(hknpRagdollData* p)
 {
     p->vf0(0);
 }

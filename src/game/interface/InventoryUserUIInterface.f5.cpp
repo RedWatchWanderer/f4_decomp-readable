@@ -358,8 +358,8 @@ float CombatFormulas_GetWeaponDisplayAccuracy(Instance*,unsigned);
 namespace detail {template<class C, bool CaseSensitive> class BSFixedString { public: const char* text; };}
 const char* GetTextAfterLocalizationId(const detail::BSFixedString<char,true>&);
 
-struct KeywordList {
-    virtual ~KeywordList();
+struct MagicItem {
+    virtual ~MagicItem();
     virtual bool Has(TESForm*,void*);
 };
 inline InstanceData* DefaultData(TESForm* form) {
@@ -405,7 +405,7 @@ void PopulateItemCardInfo_Helper(Scaleform::GFx::Value& arMenuObj, const BGSInve
             BSScrapArray<Stat> itemResistInfo;
             const Stack* stack=arItem.GetStackAt(aItemStackID);
             PipboyInventoryUtils_FillResistTypeInfo(&arItem, stack, &itemResistInfo, unitScale);
-            bool powered=Field<KeywordList>(form,0x210).Has(PowerArmor_GetArmorKeyword(),0);
+            bool powered=Field<MagicItem>(form,0x210).Has(PowerArmor_GetArmorKeyword(),0);
             bool wearing=PowerArmor_QActorInPowerArmor(pPlayer_2) || IsPowerArmorModMenuOpen();
             bool ignoreComparison=powered!=wearing;
             BSScrapArray<Stat> previous;
@@ -438,7 +438,7 @@ void PopulateItemCardInfo_Helper(Scaleform::GFx::Value& arMenuObj, const BGSInve
                 newEntryParam.Set(BSFixedString_QString(&PipboyInventoryData_DamageTypeKeySC), MovieValue(kind));
             }
             const Stack* selected=arItem.GetStackAt(aItemStackID);
-            if (Field<KeywordList>(form,0x210).Has(PowerArmor_GetArmorKeyword(),0) && selected) {
+            if (Field<MagicItem>(form,0x210).Has(PowerArmor_GetArmorKeyword(),0) && selected) {
                 float health=ExtraDataList_GetHealth(selected->extra,form);
                 if (health>=0) {
                     unsigned maximum=TESHealthForm_GetFormHealth(form,ExtraDataList_GetInstanceData(selected->extra));
@@ -612,7 +612,7 @@ void PopulateItemCardInfo_Helper(Scaleform::GFx::Value& arMenuObj, const BGSInve
             break;
         }
         case 0x2c:
-            if (Field<KeywordList>(form,0x138).Has(PowerArmor_GetBatteryKeyword(),0)) {
+            if (Field<MagicItem>(form,0x138).Has(PowerArmor_GetBatteryKeyword(),0)) {
                 char text[260]="\0";
                 const Stack* stack=arItem.GetStackAt(aItemStackID);
                 float charge;
@@ -631,7 +631,7 @@ void PopulateItemCardInfo_Helper(Scaleform::GFx::Value& arMenuObj, const BGSInve
         case 0x30: {
             BSScrapArray<BSString> keywordElementsA;
             TESForm* palchItem=form;
-            bool isSyringerAmmo=Field<KeywordList>(palchItem,0x80).Has(ObjectTypeSyringerAmmo_DO_pForm,0);
+            bool isSyringerAmmo=Field<MagicItem>(palchItem,0x80).Has(ObjectTypeSyringerAmmo_DO_pForm,0);
             EffectContext effectItemLambda={&isSyringerAmmo,&pmovie.value,&newEntryParam,&palchItem,&itemCardArray};
             BSTArray<Effect*>& list=Field<BSTArray<Effect*> >(palchItem,0x98);
             for (auto it=list.QBegin(),end=list.QEnd();it!=end;it++)

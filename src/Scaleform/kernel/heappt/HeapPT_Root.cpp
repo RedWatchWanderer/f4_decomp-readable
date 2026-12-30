@@ -202,7 +202,7 @@ struct SysAllocGranulator
     uint64_t SysDirectFootprint;
 };
 
-struct Inner
+struct SysAllocPaged
 {
     virtual void unk00();
     virtual void unk08();
@@ -233,7 +233,7 @@ void Scaleform_HeapPT_SysAllocGranulator_AllocSysDirect(SysAllocGranulator* allo
 
     void** innerPtr = allocator->pGranulator;
     allocator->SysDirectFootprint += size;
-    Inner* inner = (Inner*)*innerPtr;
+    SysAllocPaged* inner = (SysAllocPaged*)*innerPtr;
     inner->unk20((void*)size, clamped);
 }
 }   // namespace ns_Scaleform_HeapPT_SysAllocGranulator_AllocSysDirect
@@ -505,21 +505,21 @@ struct Granulator
 struct SysAllocPaged
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
+    virtual void initHeapEngine();
+    virtual void shutdownHeapEngine();
+    virtual void GetInfo();
+    virtual void Alloc();
+    virtual void Free();
+    virtual void ReallocInPlace();
+    virtual void AllocSysDirect();
+    virtual void FreeSysDirect();
+    virtual void GetBase();
 };
 
 
 void Granulator::GetBase()
 {
-    pSysAlloc->vf9();
+    pSysAlloc->GetBase();
 }
 }   // namespace ns_Scaleform_HeapPT_Granulator_GetBase
 
@@ -543,21 +543,21 @@ struct Granulator
 struct SysAllocPaged
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
+    virtual void initHeapEngine();
+    virtual void shutdownHeapEngine();
+    virtual void GetInfo();
+    virtual void Alloc();
+    virtual void Free();
+    virtual void ReallocInPlace();
+    virtual void AllocSysDirect();
+    virtual void FreeSysDirect();
+    virtual void GetBase();
 };
 
 
 void Scaleform_HeapPT_SysAllocGranulator_GetBase(SysAllocGranulator* apArg1)
 {
-    apArg1->pGranulator->pSysAlloc->vf9();
+    apArg1->pGranulator->pSysAlloc->GetBase();
 }
 }   // namespace ns_Scaleform_HeapPT_SysAllocGranulator_GetBase
 
@@ -651,9 +651,9 @@ struct SysAllocWrapper
 struct SysAllocPaged
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
+    virtual void initHeapEngine();
+    virtual void shutdownHeapEngine();
+    virtual void GetInfo();
     virtual void vf4();
     virtual void vf5();
     virtual void vf6();
@@ -732,9 +732,9 @@ struct SysAllocWrapper
 struct SysAllocPaged
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3(Info*);
+    virtual void initHeapEngine();
+    virtual void shutdownHeapEngine();
+    virtual void GetInfo(Info*);
 };
 
 
@@ -746,7 +746,7 @@ void Scaleform_HeapPT_SysAllocWrapper_GetInfo(SysAllocWrapper* apArg1, Info* i)
     i->SysDirectThreshold = 0;
     i->MaxHeapGranularity = 0;
     i->m28 = 0;
-    apArg1->m148->vf3(i);
+    apArg1->m148->GetInfo(i);
 }
 }   // namespace ns_Scaleform_HeapPT_SysAllocWrapper_GetInfo
 
@@ -764,22 +764,22 @@ struct Granulator
 struct SysAllocPaged
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
+    virtual void initHeapEngine();
+    virtual void shutdownHeapEngine();
+    virtual void GetInfo();
+    virtual void Alloc();
+    virtual void Free();
+    virtual void ReallocInPlace();
+    virtual void AllocSysDirect();
+    virtual void FreeSysDirect();
+    virtual void GetBase();
+    virtual void GetSize();
 };
 
 
 void Granulator::GetSize()
 {
-    pSysAlloc->vf10();
+    pSysAlloc->GetSize();
 }
 }   // namespace ns_Scaleform_HeapPT_Granulator_GetSize
 
@@ -992,25 +992,25 @@ struct SysAllocWrapper
 struct SysAllocPaged
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
+    virtual void initHeapEngine();
+    virtual void shutdownHeapEngine();
+    virtual void GetInfo();
+    virtual void Alloc();
+    virtual void Free();
+    virtual void ReallocInPlace();
+    virtual void AllocSysDirect();
+    virtual void FreeSysDirect();
+    virtual void GetBase();
+    virtual void GetSize();
+    virtual void GetFootprint();
+    virtual void GetUsedSpace();
+    virtual void VisitMem();
 };
 
 
 void Scaleform_HeapPT_SysAllocWrapper_VisitMem(SysAllocWrapper* apArg1)
 {
-    apArg1->pSysAlloc->vf13();
+    apArg1->pSysAlloc->VisitMem();
 }
 }   // namespace ns_Scaleform_HeapPT_SysAllocWrapper_VisitMem
 
@@ -1046,25 +1046,25 @@ struct SysAllocWrapper
 struct SysAllocPaged
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
+    virtual void initHeapEngine();
+    virtual void shutdownHeapEngine();
+    virtual void GetInfo();
+    virtual void Alloc();
+    virtual void Free();
+    virtual void ReallocInPlace();
+    virtual void AllocSysDirect();
+    virtual void FreeSysDirect();
+    virtual void GetBase();
+    virtual void GetSize();
+    virtual void GetFootprint();
+    virtual void GetUsedSpace();
+    virtual void VisitMem();
+    virtual void VisitSegments();
 };
 
 
 void Scaleform_HeapPT_SysAllocWrapper_VisitSegments(SysAllocWrapper* apArg1)
 {
-    apArg1->pSysAlloc->vf14();
+    apArg1->pSysAlloc->VisitSegments();
 }
 }   // namespace ns_Scaleform_HeapPT_SysAllocWrapper_VisitSegments

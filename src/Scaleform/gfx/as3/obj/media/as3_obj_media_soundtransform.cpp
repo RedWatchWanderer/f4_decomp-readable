@@ -2744,7 +2744,7 @@ struct VM {
     uint64_t unk28;
     uint64_t MHeap;
     uint64_t XMLSupport_;
-    uint64_t unk40;
+    uint64_t OpStack_pCurrent;
     uint64_t OpStack_pStack;
     uint64_t OpStack_pCurrentPage;
     uint64_t OpStack_pReserved;
@@ -3735,25 +3735,25 @@ struct Camera {
     int64_t ITraits;
 };
 
-struct Allocator {
+struct MemoryHeap {
     virtual void slot_00();
-    virtual void slot_01();
-    virtual void slot_02();
-    virtual void slot_03();
-    virtual void slot_04();
-    virtual void slot_05();
-    virtual void slot_06();
-    virtual void slot_07();
-    virtual void slot_08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void slot_09();
     virtual void slot_0a();
-    virtual void slot_0b();
+    virtual void Realloc();
     virtual void Free(void* memory);
 };
 
 void Scaleform_GFx_AS3_Traits_dtor(Camera* object);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Counted* counted);
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // Drops a tagged reference held by the object, runs the base teardown and optionally frees the object.
 Camera* Scaleform_GFx_AS3_ClassTraits_fl_media_Camera_scalar_deleting_dtor(Camera* object, uint32_t flags)
@@ -3899,20 +3899,20 @@ ID3Info* ID3Info::Scaleform_GFx_AS3_ClassTraits_fl_media_ID3Info_scalar_deleting
 // @f4 0x1423bb480
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_media_ID3Info_scalar_deleting_dtor {
 // The global heap; slot 12 frees a block.
-class ScaleformMemoryHeap {
+class MemoryHeap {
 public:
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Unknown07();
-    virtual void Unknown08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void Unknown09();
     virtual void Unknown0A();
-    virtual void Unknown0B();
+    virtual void Realloc();
     virtual void Free(void* block);
 };
 
@@ -3921,7 +3921,7 @@ public:
     void ReleaseResources();
 };
 
-extern ScaleformMemoryHeap* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
 void* Owner_Destroy(Owner* object, unsigned int flags)
@@ -3972,25 +3972,25 @@ struct Microphone {
     int64_t ITraits;
 };
 
-struct Allocator {
+struct MemoryHeap {
     virtual void slot_00();
-    virtual void slot_01();
-    virtual void slot_02();
-    virtual void slot_03();
-    virtual void slot_04();
-    virtual void slot_05();
-    virtual void slot_06();
-    virtual void slot_07();
-    virtual void slot_08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void slot_09();
     virtual void slot_0a();
-    virtual void slot_0b();
+    virtual void Realloc();
     virtual void Free(void* memory);
 };
 
 void Scaleform_GFx_AS3_Traits_dtor(Microphone* object);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Counted* counted);
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // Drops a tagged reference held by the object, runs the base teardown and optionally frees the object.
 Microphone* Scaleform_GFx_AS3_ClassTraits_fl_media_Microphone_scalar_deleting_dtor(Microphone* object, uint32_t flags)
@@ -4054,25 +4054,25 @@ struct Sound {
     int64_t ITraits;
 };
 
-struct Allocator {
+struct MemoryHeap {
     virtual void slot_00();
-    virtual void slot_01();
-    virtual void slot_02();
-    virtual void slot_03();
-    virtual void slot_04();
-    virtual void slot_05();
-    virtual void slot_06();
-    virtual void slot_07();
-    virtual void slot_08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void slot_09();
     virtual void slot_0a();
-    virtual void slot_0b();
+    virtual void Realloc();
     virtual void Free(void* memory);
 };
 
 void Scaleform_GFx_AS3_Traits_dtor(Sound* object);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Counted* counted);
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // Drops a tagged reference held by the object, runs the base teardown and optionally frees the object.
 Sound* Scaleform_GFx_AS3_ClassTraits_fl_media_Sound_scalar_deleting_dtor(Sound* object, uint32_t flags)
@@ -4100,20 +4100,20 @@ Sound* Scaleform_GFx_AS3_ClassTraits_fl_media_Sound_scalar_deleting_dtor(Sound* 
 // @f4 0x1423bb620
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_media_Sound_scalar_deleting_dtor {
 // The global heap; slot 12 frees a block.
-class ScaleformMemoryHeap {
+class MemoryHeap {
 public:
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Unknown07();
-    virtual void Unknown08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void Unknown09();
     virtual void Unknown0A();
-    virtual void Unknown0B();
+    virtual void Realloc();
     virtual void Free(void* block);
 };
 
@@ -4122,7 +4122,7 @@ public:
     void ReleaseResources();
 };
 
-extern ScaleformMemoryHeap* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
 void* Owner_Destroy(Owner* object, unsigned int flags)
@@ -4159,24 +4159,24 @@ void *ObjectStub::Destroy(unsigned int flag)
 
 // @f4 0x1423bb6a0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_media_SoundChannel_scalar_deleting_dtor {
-struct Allocator
+struct MemoryHeap
 {
     virtual void unk00();
-    virtual void unk01();
-    virtual void unk02();
-    virtual void unk03();
-    virtual void unk04();
-    virtual void unk05();
-    virtual void unk06();
-    virtual void unk07();
-    virtual void unk08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void unk09();
     virtual void unk0A();
-    virtual void unk0B();
+    virtual void Realloc();
     virtual void Free(void* block); // slot 12
 };
 
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct Traits
 {
@@ -4229,20 +4229,20 @@ SoundChannel* SoundChannel::Scaleform_GFx_AS3_ClassTraits_fl_media_SoundChannel_
 // @f4 0x1423bb710
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_media_SoundChannel_scalar_deleting_dtor {
 // The global heap; slot 12 frees a block.
-class ScaleformMemoryHeap {
+class MemoryHeap {
 public:
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Unknown07();
-    virtual void Unknown08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void Unknown09();
     virtual void Unknown0A();
-    virtual void Unknown0B();
+    virtual void Realloc();
     virtual void Free(void* block);
 };
 
@@ -4251,7 +4251,7 @@ public:
     void ReleaseResources();
 };
 
-extern ScaleformMemoryHeap* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
 void* Owner_Destroy(Owner* object, unsigned int flags)
@@ -4268,24 +4268,24 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_scalar_deleting_d
 struct Deletable;
 
 // The allocator singleton: a virtual interface whose Free slot the deleting destructor uses.  src: reasoned name
-class HeapManager {
+class MemoryHeap {
 public:
     virtual void unknown00();
-    virtual void unknown08();
-    virtual void unknown10();
-    virtual void unknown18();
-    virtual void unknown20();
-    virtual void unknown28();
-    virtual void unknown30();
-    virtual void unknown38();
-    virtual void unknown40();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void unknown48();
     virtual void unknown50();
-    virtual void unknown58();
+    virtual void Realloc();
     virtual void Free(void* object);  // 0x60
 };
 
-extern "C" HeapManager* Scaleform_Memory_pGlobalHeap;
+extern "C" MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_dtor(Deletable* self);
 
 // Destroys the object and releases its storage through the allocator when the low flag asks for it.
@@ -4306,25 +4306,25 @@ struct SoundLoaderContext {
     int64_t ITraits;
 };
 
-struct Allocator {
+struct MemoryHeap {
     virtual void slot_00();
-    virtual void slot_01();
-    virtual void slot_02();
-    virtual void slot_03();
-    virtual void slot_04();
-    virtual void slot_05();
-    virtual void slot_06();
-    virtual void slot_07();
-    virtual void slot_08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void slot_09();
     virtual void slot_0a();
-    virtual void slot_0b();
+    virtual void Realloc();
     virtual void Free(void* memory);
 };
 
 void Scaleform_GFx_AS3_Traits_dtor(SoundLoaderContext* object);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Counted* counted);
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // Drops a tagged reference held by the object, runs the base teardown and optionally frees the object.
 SoundLoaderContext* Scaleform_GFx_AS3_ClassTraits_fl_media_SoundLoaderContext_scalar_deleting_dtor(SoundLoaderContext* object, uint32_t flags)
@@ -4352,20 +4352,20 @@ SoundLoaderContext* Scaleform_GFx_AS3_ClassTraits_fl_media_SoundLoaderContext_sc
 // @f4 0x1423bb800
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_media_SoundLoaderContext_scalar_deleting_dtor {
 // The global heap; slot 12 frees a block.
-class ScaleformMemoryHeap {
+class MemoryHeap {
 public:
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Unknown07();
-    virtual void Unknown08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void Unknown09();
     virtual void Unknown0A();
-    virtual void Unknown0B();
+    virtual void Realloc();
     virtual void Free(void* block);
 };
 
@@ -4374,7 +4374,7 @@ public:
     void ReleaseResources();
 };
 
-extern ScaleformMemoryHeap* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
 void* Owner_Destroy(Owner* object, unsigned int flags)
@@ -4425,25 +4425,25 @@ struct SoundMixer {
     int64_t ITraits;
 };
 
-struct Allocator {
+struct MemoryHeap {
     virtual void slot_00();
-    virtual void slot_01();
-    virtual void slot_02();
-    virtual void slot_03();
-    virtual void slot_04();
-    virtual void slot_05();
-    virtual void slot_06();
-    virtual void slot_07();
-    virtual void slot_08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void slot_09();
     virtual void slot_0a();
-    virtual void slot_0b();
+    virtual void Realloc();
     virtual void Free(void* memory);
 };
 
 void Scaleform_GFx_AS3_Traits_dtor(SoundMixer* object);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Counted* counted);
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // Drops a tagged reference held by the object, runs the base teardown and optionally frees the object.
 SoundMixer* Scaleform_GFx_AS3_ClassTraits_fl_media_SoundMixer_scalar_deleting_dtor(SoundMixer* object, uint32_t flags)
@@ -4503,20 +4503,20 @@ void* Scaleform_GFx_AS3_Classes_fl_media_SoundMixer_scalar_deleting_dtor(void* a
 // @f4 0x1423bb9a0
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_media_SoundTransform_scalar_deleting_dtor {
 // The global heap; slot 12 frees a block.
-class ScaleformMemoryHeap {
+class MemoryHeap {
 public:
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Unknown07();
-    virtual void Unknown08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void Unknown09();
     virtual void Unknown0A();
-    virtual void Unknown0B();
+    virtual void Realloc();
     virtual void Free(void* block);
 };
 
@@ -4525,7 +4525,7 @@ public:
     void ReleaseResources();
 };
 
-extern ScaleformMemoryHeap* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
 void* Owner_Destroy(Owner* object, unsigned int flags)
@@ -4817,12 +4817,12 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_media_SoundTransform_MakeObject(void* 
 
 // @f4 0x1423bbef0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_media_Sound_bytesLoadedGet {
-struct Log
+struct FlashUI
 {
-    virtual ~Log();
+    virtual ~FlashUI();
     virtual void Write(unsigned level, const char* message);
 };
-struct Services { unsigned char unknown[0x20]; Log* log; };
+struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct Sound { unsigned char unknown[0x28]; Runtime* runtime;
     void bytesLoadedGet() const;
@@ -4837,12 +4837,12 @@ void Sound::bytesLoadedGet() const
 
 // @f4 0x1423bbf20
 namespace ns_Scaleform_GFx_AS3_Instances_fl_media_Sound_bytesTotalGet {
-struct Log
+struct FlashUI
 {
-    virtual ~Log();
+    virtual ~FlashUI();
     virtual void Write(unsigned level, const char* message);
 };
-struct Services { unsigned char unknown[0x20]; Log* log; };
+struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct Sound { unsigned char unknown[0x28]; Runtime* runtime;
     void bytesTotalGet() const;
@@ -4857,12 +4857,12 @@ void Sound::bytesTotalGet() const
 
 // @f4 0x1423bbf50
 namespace ns_Scaleform_GFx_AS3_Instances_fl_media_Sound_close {
-struct Log
+struct FlashUI
 {
-    virtual ~Log();
+    virtual ~FlashUI();
     virtual void Write(unsigned level, const char* message);
 };
-struct Services { unsigned char unknown[0x20]; Log* log; };
+struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct Sound { unsigned char unknown[0x28]; Runtime* runtime;
     void close() const;
@@ -4877,12 +4877,12 @@ void Sound::close() const
 
 // @f4 0x1423bbfc0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_media_Sound_id3Get_SPtr {
-struct Log
+struct FlashUI
 {
-    virtual ~Log();
+    virtual ~FlashUI();
     virtual void Write(unsigned level, const char* message);
 };
-struct Services { unsigned char unknown[0x20]; Log* log; };
+struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct Sound { unsigned char unknown[0x28]; Runtime* runtime;
     void id3Get() const;
@@ -4897,12 +4897,12 @@ void Sound::id3Get() const
 
 // @f4 0x1423bbff0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_media_Sound_isBufferingGet {
-struct Log
+struct FlashUI
 {
-    virtual ~Log();
+    virtual ~FlashUI();
     virtual void Write(unsigned level, const char* message);
 };
-struct Services { unsigned char unknown[0x20]; Log* log; };
+struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct Sound { unsigned char unknown[0x28]; Runtime* runtime;
     void isBufferingGet() const;
@@ -4917,12 +4917,12 @@ void Sound::isBufferingGet() const
 
 // @f4 0x1423bc020
 namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_leftPeakGet {
-struct Log
+struct FlashUI
 {
-    virtual ~Log();
+    virtual ~FlashUI();
     virtual void Write(unsigned level, const char* message);
 };
-struct Services { unsigned char unknown[0x20]; Log* log; };
+struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct SoundChannel { unsigned char unknown[0x28]; Runtime* runtime;
     void leftPeakGet() const;
@@ -4937,12 +4937,12 @@ void SoundChannel::leftPeakGet() const
 
 // @f4 0x1423bc050
 namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_leftToLeftGet {
-struct Log
+struct FlashUI
 {
-    virtual ~Log();
+    virtual ~FlashUI();
     virtual void Write(unsigned level, const char* message);
 };
-struct Services { unsigned char unknown[0x20]; Log* log; };
+struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct SoundTransform { unsigned char unknown[0x28]; Runtime* runtime;
     void leftToLeftGet() const;
@@ -4957,12 +4957,12 @@ void SoundTransform::leftToLeftGet() const
 
 // @f4 0x1423bc080
 namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_leftToLeftSet {
-struct Log
+struct FlashUI
 {
-    virtual ~Log();
+    virtual ~FlashUI();
     virtual void Write(unsigned level, const char* message);
 };
-struct Services { unsigned char unknown[0x20]; Log* log; };
+struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct SoundTransform { unsigned char unknown[0x28]; Runtime* runtime;
     void leftToLeftSet() const;
@@ -4977,12 +4977,12 @@ void SoundTransform::leftToLeftSet() const
 
 // @f4 0x1423bc0b0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_leftToRightGet {
-struct Log
+struct FlashUI
 {
-    virtual ~Log();
+    virtual ~FlashUI();
     virtual void Write(unsigned level, const char* message);
 };
-struct Services { unsigned char unknown[0x20]; Log* log; };
+struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct SoundTransform { unsigned char unknown[0x28]; Runtime* runtime;
     void leftToRightGet() const;
@@ -4997,12 +4997,12 @@ void SoundTransform::leftToRightGet() const
 
 // @f4 0x1423bc0e0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_leftToRightSet {
-struct Log
+struct FlashUI
 {
-    virtual ~Log();
+    virtual ~FlashUI();
     virtual void Write(unsigned level, const char* message);
 };
-struct Services { unsigned char unknown[0x20]; Log* log; };
+struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct SoundTransform { unsigned char unknown[0x28]; Runtime* runtime;
     void leftToRightSet() const;
@@ -5017,12 +5017,12 @@ void SoundTransform::leftToRightSet() const
 
 // @f4 0x1423bc110
 namespace ns_Scaleform_GFx_AS3_Instances_fl_media_Sound_lengthGet {
-struct Log
+struct FlashUI
 {
-    virtual ~Log();
+    virtual ~FlashUI();
     virtual void Write(unsigned level, const char* message);
 };
-struct Services { unsigned char unknown[0x20]; Log* log; };
+struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct Sound { unsigned char unknown[0x28]; Runtime* runtime;
     void lengthGet() const;
@@ -5037,12 +5037,12 @@ void Sound::lengthGet() const
 
 // @f4 0x1423bc140
 namespace ns_Scaleform_GFx_AS3_Instances_fl_media_Sound_load {
-struct Log
+struct FlashUI
 {
-    virtual ~Log();
+    virtual ~FlashUI();
     virtual void Write(unsigned level, const char* message);
 };
-struct Services { unsigned char unknown[0x20]; Log* log; };
+struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct Sound { unsigned char unknown[0x28]; Runtime* runtime;
     void load() const;
@@ -5057,12 +5057,12 @@ void Sound::load() const
 
 // @f4 0x1423bc170
 namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_panGet {
-struct Log
+struct FlashUI
 {
-    virtual ~Log();
+    virtual ~FlashUI();
     virtual void Write(unsigned level, const char* message);
 };
-struct Services { unsigned char unknown[0x20]; Log* log; };
+struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct SoundTransform { unsigned char unknown[0x28]; Runtime* runtime;
     void panGet() const;
@@ -5077,12 +5077,12 @@ void SoundTransform::panGet() const
 
 // @f4 0x1423bc1a0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_panSet {
-struct Log
+struct FlashUI
 {
-    virtual ~Log();
+    virtual ~FlashUI();
     virtual void Write(unsigned level, const char* message);
 };
-struct Services { unsigned char unknown[0x20]; Log* log; };
+struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct SoundTransform { unsigned char unknown[0x28]; Runtime* runtime;
     void panSet() const;
@@ -5097,12 +5097,12 @@ void SoundTransform::panSet() const
 
 // @f4 0x1423bc1d0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_media_Sound_play {
-struct Log
+struct FlashUI
 {
-    virtual ~Log();
+    virtual ~FlashUI();
     virtual void Write(unsigned level, const char* message);
 };
-struct Services { unsigned char unknown[0x20]; Log* log; };
+struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct Sound { unsigned char unknown[0x28]; Runtime* runtime;
     void play() const;
@@ -5117,12 +5117,12 @@ void Sound::play() const
 
 // @f4 0x1423bc200
 namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_positionGet {
-struct Log
+struct FlashUI
 {
-    virtual ~Log();
+    virtual ~FlashUI();
     virtual void Write(unsigned level, const char* message);
 };
-struct Services { unsigned char unknown[0x20]; Log* log; };
+struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct SoundChannel { unsigned char unknown[0x28]; Runtime* runtime;
     void positionGet() const;
@@ -5137,12 +5137,12 @@ void SoundChannel::positionGet() const
 
 // @f4 0x1423bc230
 namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_rightPeakGet {
-struct Log
+struct FlashUI
 {
-    virtual ~Log();
+    virtual ~FlashUI();
     virtual void Write(unsigned level, const char* message);
 };
-struct Services { unsigned char unknown[0x20]; Log* log; };
+struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct SoundChannel { unsigned char unknown[0x28]; Runtime* runtime;
     void rightPeakGet() const;
@@ -5157,12 +5157,12 @@ void SoundChannel::rightPeakGet() const
 
 // @f4 0x1423bc260
 namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_rightToLeftGet {
-struct Log
+struct FlashUI
 {
-    virtual ~Log();
+    virtual ~FlashUI();
     virtual void Write(unsigned level, const char* message);
 };
-struct Services { unsigned char unknown[0x20]; Log* log; };
+struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct SoundTransform { unsigned char unknown[0x28]; Runtime* runtime;
     void rightToLeftGet() const;
@@ -5177,12 +5177,12 @@ void SoundTransform::rightToLeftGet() const
 
 // @f4 0x1423bc290
 namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_rightToLeftSet {
-struct Log
+struct FlashUI
 {
-    virtual ~Log();
+    virtual ~FlashUI();
     virtual void Write(unsigned level, const char* message);
 };
-struct Services { unsigned char unknown[0x20]; Log* log; };
+struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct SoundTransform { unsigned char unknown[0x28]; Runtime* runtime;
     void rightToLeftSet() const;
@@ -5197,12 +5197,12 @@ void SoundTransform::rightToLeftSet() const
 
 // @f4 0x1423bc2c0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_rightToRightGet {
-struct Log
+struct FlashUI
 {
-    virtual ~Log();
+    virtual ~FlashUI();
     virtual void Write(unsigned level, const char* message);
 };
-struct Services { unsigned char unknown[0x20]; Log* log; };
+struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct SoundTransform { unsigned char unknown[0x28]; Runtime* runtime;
     void rightToRightGet() const;
@@ -5217,12 +5217,12 @@ void SoundTransform::rightToRightGet() const
 
 // @f4 0x1423bc2f0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_rightToRightSet {
-struct Log
+struct FlashUI
 {
-    virtual ~Log();
+    virtual ~FlashUI();
     virtual void Write(unsigned level, const char* message);
 };
-struct Services { unsigned char unknown[0x20]; Log* log; };
+struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct SoundTransform { unsigned char unknown[0x28]; Runtime* runtime;
     void rightToRightSet() const;
@@ -5285,12 +5285,12 @@ ResultHandle SoundChannel::Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_sou
 
 // @f4 0x1423bc360
 namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_soundTransformGet_SPtr {
-struct Log
+struct FlashUI
 {
-    virtual ~Log();
+    virtual ~FlashUI();
     virtual void Write(unsigned level, const char* message);
 };
-struct Services { unsigned char unknown[0x20]; Log* log; };
+struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct SoundChannel { unsigned char unknown[0x28]; Runtime* runtime;
     void soundTransformGet() const;
@@ -5305,12 +5305,12 @@ void SoundChannel::soundTransformGet() const
 
 // @f4 0x1423bc390
 namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_soundTransformSet {
-struct Log
+struct FlashUI
 {
-    virtual ~Log();
+    virtual ~FlashUI();
     virtual void Write(unsigned level, const char* message);
 };
-struct Services { unsigned char unknown[0x20]; Log* log; };
+struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct SoundChannel { unsigned char unknown[0x28]; Runtime* runtime;
     void soundTransformSet() const;
@@ -5325,12 +5325,12 @@ void SoundChannel::soundTransformSet() const
 
 // @f4 0x1423bc3c0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_stop {
-struct Log
+struct FlashUI
 {
-    virtual ~Log();
+    virtual ~FlashUI();
     virtual void Write(unsigned level, const char* message);
 };
-struct Services { unsigned char unknown[0x20]; Log* log; };
+struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct SoundChannel { unsigned char unknown[0x28]; Runtime* runtime;
     void stop() const;
@@ -5345,12 +5345,12 @@ void SoundChannel::stop() const
 
 // @f4 0x1423bc3f0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_media_Sound_urlGet {
-struct Log
+struct FlashUI
 {
-    virtual ~Log();
+    virtual ~FlashUI();
     virtual void Write(unsigned level, const char* message);
 };
-struct Services { unsigned char unknown[0x20]; Log* log; };
+struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct Sound { unsigned char unknown[0x28]; Runtime* runtime;
     void urlGet() const;
@@ -5365,12 +5365,12 @@ void Sound::urlGet() const
 
 // @f4 0x1423bc420
 namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_volumeGet {
-struct Log
+struct FlashUI
 {
-    virtual ~Log();
+    virtual ~FlashUI();
     virtual void Write(unsigned level, const char* message);
 };
-struct Services { unsigned char unknown[0x20]; Log* log; };
+struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct SoundTransform { unsigned char unknown[0x28]; Runtime* runtime;
     void volumeGet() const;
@@ -5385,12 +5385,12 @@ void SoundTransform::volumeGet() const
 
 // @f4 0x1423bc450
 namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_volumeSet {
-struct Log
+struct FlashUI
 {
-    virtual ~Log();
+    virtual ~FlashUI();
     virtual void Write(unsigned level, const char* message);
 };
-struct Services { unsigned char unknown[0x20]; Log* log; };
+struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct SoundTransform { unsigned char unknown[0x28]; Runtime* runtime;
     void volumeSet() const;

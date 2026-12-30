@@ -134,8 +134,8 @@ public:
     void* unk38;
 };
 
-struct RefHandleObject {
-    virtual ~RefHandleObject();
+struct NiRefObject {
+    virtual ~NiRefObject();
     virtual void DeleteThis();
     volatile long uiRefCount;
     void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
@@ -262,8 +262,8 @@ public:
     virtual ObjectRefHandle RemoveItem(RemoveItemData& arData);
 
     ObjectRefHandle Actor_GetActorHandle();
-    void IncRefCount() { At<RefHandleObject>(this, 0x20).IncRefCount(); }
-    void DecRefCount() { At<RefHandleObject>(this, 0x20).DecRefCount(); }
+    void IncRefCount() { At<NiRefObject>(this, 0x20).IncRefCount(); }
+    void DecRefCount() { At<NiRefObject>(this, 0x20).DecRefCount(); }
 };
 
 class PlayerCharacter : public TESObjectREFR {
@@ -272,7 +272,7 @@ class PlayerCharacter : public TESObjectREFR {
 struct HandleEntry {
     uint32_t uiFlags;
     uint32_t pad;
-    RefHandleObject* pObj;
+    NiRefObject* pObj;
 };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
@@ -289,11 +289,11 @@ public:
         uint32_t idx = bits & 0x1fffff;
         uint32_t age = bits & 0x3e00000;
         HandleEntry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[idx];
-        RefHandleObject* hobj = entry.pObj;
+        NiRefObject* hobj = entry.pObj;
         T* ptr = hobj ? (T*)(hobj - 0x20) : 0;
         arOut = ptr;
         if (!(entry.uiFlags & 0x4000000) || (entry.uiFlags & 0x3e00000) != age ||
-            ((uint32_t)At<RefHandleObject>(arOut, 0x20).uiRefCount >> 11) != idx) {
+            ((uint32_t)At<NiRefObject>(arOut, 0x20).uiRefCount >> 11) != idx) {
             arOut = 0;
         }
         return arOut != 0;

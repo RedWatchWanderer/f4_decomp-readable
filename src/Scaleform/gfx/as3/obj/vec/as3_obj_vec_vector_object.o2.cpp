@@ -7761,7 +7761,7 @@ struct ArrayData
     uint64_t unknown010;
 };
 
-struct Allocator
+struct MemoryHeap
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -7778,7 +7778,7 @@ struct Allocator
     virtual void unknown060(void* pointer);
 };
 
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void memmove_2(void* destination, const void* source, uint64_t count);
 
@@ -7792,7 +7792,7 @@ void Scaleform_ArrayBase_RemoveAt_long(ArrayData* object, uint64_t index)
             uint32_t* elements = object->elements;
             if (elements != NULL)
             {
-                Allocator* allocator = Scaleform_Memory_pGlobalHeap;
+                MemoryHeap* allocator = Scaleform_Memory_pGlobalHeap;
                 allocator->unknown060(elements);
                 object->elements = NULL;
             }
@@ -7818,7 +7818,7 @@ struct ArrayData
     uint64_t unknown010;
 };
 
-struct Allocator
+struct MemoryHeap
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -7835,7 +7835,7 @@ struct Allocator
     virtual void unknown060(void* pointer);
 };
 
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void memmove_2(void* destination, const void* source, uint64_t count);
 
@@ -7849,7 +7849,7 @@ void Scaleform_ArrayBase_RemoveAt_ulong(ArrayData* object, uint64_t index)
             uint32_t* elements = object->elements;
             if (elements != NULL)
             {
-                Allocator* allocator = Scaleform_Memory_pGlobalHeap;
+                MemoryHeap* allocator = Scaleform_Memory_pGlobalHeap;
                 allocator->unknown060(elements);
                 object->elements = NULL;
             }
@@ -7868,7 +7868,7 @@ void Scaleform_ArrayBase_RemoveAt_ulong(ArrayData* object, uint64_t index)
 
 // @f4 0x1422ccba0
 namespace ns_Scaleform_ArrayBase_RemoveAt_double {
-struct Allocator
+struct MemoryHeap
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -7885,7 +7885,7 @@ struct Allocator
     virtual void unknown060(void* pointer);
 };
 
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern void* memmove_2(void* destination, const void* source, uint64_t size);
 
 void Scaleform_ArrayBase_RemoveAt_double(ArrayData* object, uint64_t index)
@@ -7898,7 +7898,7 @@ void Scaleform_ArrayBase_RemoveAt_double(ArrayData* object, uint64_t index)
             uint64_t* elements = object->elements;
             if (elements != NULL)
             {
-                Allocator* allocator = Scaleform_Memory_pGlobalHeap;
+                MemoryHeap* allocator = Scaleform_Memory_pGlobalHeap;
                 allocator->unknown060(elements);
                 object->elements = NULL;
             }
@@ -8284,7 +8284,7 @@ void* Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint_RemoveAt(Object* __restrict
 
 // @f4 0x1422ccf20
 namespace ns_Scaleform_ArrayBase_RemoveMultipleAt_long {
-struct vc0 {
+struct MemoryHeap {
     virtual void s0();
     virtual void s1();
     virtual void s2();
@@ -8337,7 +8337,7 @@ void Scaleform_ArrayBase_RemoveMultipleAt_long(__int64 self, __int64 index, __in
                 if (v1009 != (__int64)0) {
                     v1010 = (__int64)((__int64)(*(__int64*)Scaleform_Memory_pGlobalHeap));
                     v1011 = (__int64)(*(__int64*)((char*)(v1010)));
-                    v1001 = (__int64)((vc0*)(v1010))->s12((__int64)(v1009), (__int64)(v1005), (__int64)(v1006));
+                    v1001 = (__int64)((MemoryHeap*)(v1010))->s12((__int64)(v1009), (__int64)(v1005), (__int64)(v1006));
                     *(__int64*)((char*)(v1007)) = (__int64)(v1008);
                 }
                 *(__int64*)((char*)(v1007) + 16) = (__int64)(v1008);
@@ -8366,7 +8366,7 @@ void Scaleform_ArrayBase_RemoveMultipleAt_long(__int64 self, __int64 index, __in
 
 // @f4 0x1422ccfb0
 namespace ns_Scaleform_ArrayBase_RemoveMultipleAt_ulong {
-struct vc0 {
+struct MemoryHeap {
     virtual void s0();
     virtual void s1();
     virtual void s2();
@@ -8419,7 +8419,7 @@ void Scaleform_ArrayBase_RemoveMultipleAt_ulong(__int64 self, __int64 index, __i
                 if (v1009 != (__int64)0) {
                     v1010 = (__int64)((__int64)(*(__int64*)Scaleform_Memory_pGlobalHeap));
                     v1011 = (__int64)(*(__int64*)((char*)(v1010)));
-                    v1001 = (__int64)((vc0*)(v1010))->s12((__int64)(v1009), (__int64)(v1005), (__int64)(v1006));
+                    v1001 = (__int64)((MemoryHeap*)(v1010))->s12((__int64)(v1009), (__int64)(v1005), (__int64)(v1006));
                     *(__int64*)((char*)(v1007)) = (__int64)(v1008);
                 }
                 *(__int64*)((char*)(v1007) + 16) = (__int64)(v1008);
@@ -8454,7 +8454,7 @@ struct Object {
     uint64_t capacity;
 };
 
-struct Allocator {
+struct MemoryHeap {
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
@@ -8470,7 +8470,7 @@ struct Allocator {
     virtual void unk60(void* block);
 };
 
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void* memmove_2(void*, const void*, uint64_t);
 
 void Scaleform_ArrayBase_RemoveMultipleAt_double(Object* array, uint64_t index, uint64_t num)

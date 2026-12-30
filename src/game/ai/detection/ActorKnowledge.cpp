@@ -1310,16 +1310,16 @@ void ScrapArr::BSTArray_NiPointer_DetectionListener_BSTArrayHeapAllocator_Clear(
 // @f4 0x140f5f020
 namespace ns_BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_DestructItems {
 // Object with an intrusive reference count at 0x08.
-struct RefCounted
+struct NiRefObject
 {
-    virtual ~RefCounted();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
 
-    long refCount;  // 0x08
+    long m_uiRefCount;  // 0x08
 
     void DecRef()
     {
-        if (_InterlockedDecrement(&refCount) == 0)
+        if (_InterlockedDecrement(&m_uiRefCount) == 0)
             DeleteThis();
     }
 };
@@ -1327,13 +1327,13 @@ struct RefCounted
 // Array of counted pointers.
 struct RefArray
 {
-    RefCounted** items;
+    NiRefObject** items;
 };
 
 // Drops the references held by count entries starting at first.
 void BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_DestructItems(RefArray* array, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    RefCounted** item = &array->items[aiStartIndex];
+    NiRefObject** item = &array->items[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i, ++item) {
         if (*item)
             (*item)->DecRef();
@@ -1343,20 +1343,20 @@ void BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_DestructItems(RefAr
 
 // @f4 0x140f5f070
 namespace ns_BSTArray_NiPointer_DetectionListener_BSTArrayHeapAllocator_DestructItems {
-struct RefCounted
+struct NiRefObject
 {
 	virtual void* Dtor(unsigned int auiFlags);
 	virtual void DeleteThis();
-	long iRefCount;
+	long m_uiRefCount;
 };
 
-void BSTArray_NiPointer_DetectionListener_BSTArrayHeapAllocator_DestructItems(RefCounted*** apThis, unsigned int aiStartIndex, unsigned int aiCount)
+void BSTArray_NiPointer_DetectionListener_BSTArrayHeapAllocator_DestructItems(NiRefObject*** apThis, unsigned int aiStartIndex, unsigned int aiCount)
 {
-	RefCounted** ppEntry = *apThis + aiStartIndex;
+	NiRefObject** ppEntry = *apThis + aiStartIndex;
 	for (unsigned int i = 0; i < aiCount; ++i)
 	{
-		RefCounted* pObject = ppEntry[i];
-		if (pObject && !_InterlockedDecrement(&pObject->iRefCount))
+		NiRefObject* pObject = ppEntry[i];
+		if (pObject && !_InterlockedDecrement(&pObject->m_uiRefCount))
 			pObject->DeleteThis();
 	}
 }
@@ -1821,18 +1821,18 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorKnowledge()
 // @f4 0x142be6cc0
 namespace ns_atexit_ActorKnowledge_QueuedDetectionListenerArray {
 struct Object;
-struct Object2;
+struct NiRefObject;
 
 struct Object
 {
-    Object2* m0; // +0x0
+    NiRefObject* m0; // +0x0
 };
 
-struct Object2
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1();
-    int m8; // +0x8
+    virtual void DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -1858,11 +1858,11 @@ void atexit_ActorKnowledge_QueuedDetectionListenerArray()
             {
                 if (cur->m0 != 0)
                 {
-                    Object2* value5 = cur->m0;
-                    long count0 = _InterlockedDecrement((long*)&cur->m0->m8);
+                    NiRefObject* value5 = cur->m0;
+                    long count0 = _InterlockedDecrement((long*)&cur->m0->m_uiRefCount);
                     if (count0 == 0)
                     {
-                        value5->vf1();
+                        value5->DeleteThis();
                     }
                 }
                 cur = (Object*)((uint8_t*)cur + 0x8);

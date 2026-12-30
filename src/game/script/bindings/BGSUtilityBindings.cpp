@@ -497,7 +497,7 @@ float GameScript_st_Utility_GetAverageFrameRate(IVirtualMachine* apVM, unsigned 
 // @f4 0x1414526f0
 namespace ns_GameScript_st_Utility_GetMinFrameRate {
 // Stand-in for the script VM. Virtual slots 0-59 are not used by this function.
-struct VirtualMachine {
+struct IVirtualMachine {
     virtual void Slot00() {}
     virtual void Slot01() {}
     virtual void Slot02() {}
@@ -579,7 +579,7 @@ void BSFixedString_ctor(BSFixedString* name);
 void BSFixedString_dtor(BSFixedString* name);
 
 // Papyrus native: returns zero after reporting the error message.
-float GameScript_st_Utility_GetMinFrameRate(VirtualMachine* apVM, unsigned int auiStackID)
+float GameScript_st_Utility_GetMinFrameRate(IVirtualMachine* apVM, unsigned int auiStackID)
 {
     CachedErrorMessageImpl errorMessage;
     BSScript_ICachedErrorMessage_ctor(&errorMessage);
@@ -596,7 +596,7 @@ float GameScript_st_Utility_GetMinFrameRate(VirtualMachine* apVM, unsigned int a
 // @f4 0x141452770
 namespace ns_GameScript_st_Utility_GetMaxFrameRate {
 // Stand-in for the script VM. Virtual slots 0-59 are not used by this function.
-struct VirtualMachine {
+struct IVirtualMachine {
     virtual void Slot00() {}
     virtual void Slot01() {}
     virtual void Slot02() {}
@@ -678,7 +678,7 @@ void BSFixedString_ctor(BSFixedString* name);
 void BSFixedString_dtor(BSFixedString* name);
 
 // Papyrus native: returns zero after reporting the error message.
-float GameScript_st_Utility_GetMaxFrameRate(VirtualMachine* apVM, unsigned int auiStackID)
+float GameScript_st_Utility_GetMaxFrameRate(IVirtualMachine* apVM, unsigned int auiStackID)
 {
     CachedErrorMessageImpl errorMessage;
     BSScript_ICachedErrorMessage_ctor(&errorMessage);
@@ -1107,7 +1107,7 @@ struct NativeFunction
     NativeCallback callback;
 };
 
-struct VirtualMachine
+struct IVirtualMachine
 {
     virtual void Method00();
     virtual void Method01();
@@ -1145,10 +1145,10 @@ NativeFunction* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_
                               uint32_t parameterCount);
 
 void GameScript_latentST_Utility_CallGlobalFunction();
-NativeFunction* BSScript_NativeFunction3_ctor_StaticFunctionTag_bool_BSFixedString(NativeFunction*, const char*, const char*, NativeCallback, VirtualMachine*&);
+NativeFunction* BSScript_NativeFunction3_ctor_StaticFunctionTag_bool_BSFixedString(NativeFunction*, const char*, const char*, NativeCallback, IVirtualMachine*&);
 extern const void* const BSScript_NativeLatentFunction3_vftable_StaticFunctionTag[];
 void GameScript_st_Utility_CallGlobalFunctionNoWait();
-NativeFunction* BSScript_NativeFunction3_ctor_StaticFunctionTag_BSFixedString_ArrayWrapper(NativeFunction*, const char*, const char*, NativeCallback, VirtualMachine*&);
+NativeFunction* BSScript_NativeFunction3_ctor_StaticFunctionTag_BSFixedString_ArrayWrapper(NativeFunction*, const char*, const char*, NativeCallback, IVirtualMachine*&);
 void GameScript_st_Utility_GameTimeToString();
 extern const void* const BSScript_NativeFunction1_vftable_BSFixedString_float[];
 void GameScript_BindUtilityToScript_st_Utility_GetCurrentGameTime_Utility_GetCurrentGameTime();
@@ -1185,7 +1185,7 @@ void GameScript_st_Utility_GetAverageFrameRate();
 void GameScript_st_Utility_GetMinFrameRate();
 void GameScript_st_Utility_GetMaxFrameRate();
 void GameScript_st_Utility_EnterTestData();
-NativeFunction* BSScript_NativeFunction5_ctor_StaticFunctionTag_BSFixedString(NativeFunction*, const char*, const char*, NativeCallback, VirtualMachine*&);
+NativeFunction* BSScript_NativeFunction5_ctor_StaticFunctionTag_BSFixedString(NativeFunction*, const char*, const char*, NativeCallback, IVirtualMachine*&);
 void GameScript_st_Utility_PostStartUpTimes();
 void GameScript_st_Utility_GetCurrentMemory();
 extern const void* const BSScript_NativeFunction0_vftable[];
@@ -1285,10 +1285,10 @@ inline NativeFunction* NewFunction2(const char* name, const char* scriptClass, N
 
 typedef NativeFunction* (*ObjectFunctionConstructor)(NativeFunction* function, const char* name,
                                                      const char* scriptClass, NativeCallback callback,
-                                                     VirtualMachine*& machine);
+                                                     IVirtualMachine*& machine);
 
 inline NativeFunction* NewObjectFunction(ObjectFunctionConstructor construct, const char* name,
-                                         const char* scriptClass, NativeCallback callback, VirtualMachine*& machine)
+                                         const char* scriptClass, NativeCallback callback, IVirtualMachine*& machine)
 {
     NativeFunction* function = static_cast<NativeFunction*>(AllocateScriptMemory(sizeof(NativeFunction)));
     return function ? construct(function, name, scriptClass, callback, machine) : 0;
@@ -1296,7 +1296,7 @@ inline NativeFunction* NewObjectFunction(ObjectFunctionConstructor construct, co
 
 
 inline NativeFunction* ConstructLatentObjectFunction(NativeFunction *function, ObjectFunctionConstructor construct, const char* name,
-    const char* scriptClass, NativeCallback callback, VirtualMachine*& machine, const void *dispatch, ScriptType::Kind result)
+    const char* scriptClass, NativeCallback callback, IVirtualMachine*& machine, const void *dispatch, ScriptType::Kind result)
 {
     construct(function, name, scriptClass, callback, machine);
         function->dispatch = dispatch;
@@ -1306,13 +1306,13 @@ inline NativeFunction* ConstructLatentObjectFunction(NativeFunction *function, O
 }
 
 inline NativeFunction* NewLatentObjectFunction(ObjectFunctionConstructor construct, const char *name, const char *scriptClass,
-    NativeCallback callback, VirtualMachine*& machine, const void *dispatch, ScriptType::Kind result)
+    NativeCallback callback, IVirtualMachine*& machine, const void *dispatch, ScriptType::Kind result)
 {
     NativeFunction *function = static_cast<NativeFunction*>(AllocateScriptMemory(sizeof(NativeFunction)));
     return function ? ConstructLatentObjectFunction(function, construct, name, scriptClass, callback, machine, dispatch, result) : 0;
 }
 
-void GameScript_BindUtilityToScript(VirtualMachine*& apVM)
+void GameScript_BindUtilityToScript(IVirtualMachine*& apVM)
 {
     AllocationContext context;
     context.Enter(0x17);

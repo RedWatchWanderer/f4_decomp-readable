@@ -19,15 +19,15 @@ void cleanupLoadedObjecthkxVertexAnimationUsageMap() {
 
 // @f4 0x141a989a0
 namespace ns_cleanupLoadedObjecthkxVertexAnimation {
-struct Object;
+struct hkxVertexAnimation;
 
-struct Object
+struct hkxVertexAnimation
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthkxVertexAnimation(Object* p)
+void cleanupLoadedObjecthkxVertexAnimation(hkxVertexAnimation* p)
 {
     p->vf0(0);
 }
@@ -117,9 +117,9 @@ class hkContainerHeapAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 
@@ -168,7 +168,7 @@ template hkArray<Elem, hkContainerHeapAllocator>::~hkArray();
 // @f4 0x141a98b10
 namespace ns_hkArray_hkxVertexAnimation_UsageMap_hkContainerHeapAllocator_dtor {
 // The heap every buffer's block comes from: an object with a virtual free entry.
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -177,7 +177,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-extern Allocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 // Frees the buffer's block and marks the buffer empty.
 void hkArray_hkxVertexAnimation_UsageMap_hkContainerHeapAllocator_dtor(ValueBuffer* buffer)
@@ -187,7 +187,7 @@ void hkArray_hkxVertexAnimation_UsageMap_hkContainerHeapAllocator_dtor(ValueBuff
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
-        Allocator* allocator = &hkContainerHeapAllocator_s_alloc;
+        hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
         allocator->Deallocate(buffer->data, bytes);
     }
     buffer->data = 0;
@@ -198,7 +198,7 @@ void hkArray_hkxVertexAnimation_UsageMap_hkContainerHeapAllocator_dtor(ValueBuff
 // @f4 0x141a98ba0
 namespace ns_hkxVertexAnimation_dtor {
 struct hkxVertexAnimation;
-struct Object2;
+struct hkMemoryAllocator;
 
 struct hkxVertexAnimation
 {
@@ -218,13 +218,13 @@ struct hkxVertexAnimation
     int m_componentMap_m_capacityAndFlags; // +0xbc
 };
 
-struct Object2
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4(void*, int);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void*, int);
 };
 
 extern unsigned char hkBaseObject_vftable[];
@@ -238,7 +238,7 @@ void* hkxVertexAnimation_dtor(hkxVertexAnimation* apArg1)
     apArg1->m_componentMap_m_size = 0;
     if (value >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_componentMap_m_data, (value & 0x3fffffff) * 4);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_componentMap_m_data, (value & 0x3fffffff) * 4);
     }
     apArg1->m_componentMap_m_data = 0;
     apArg1->m_componentMap_m_capacityAndFlags = 0x80000000;
@@ -246,7 +246,7 @@ void* hkxVertexAnimation_dtor(hkxVertexAnimation* apArg1)
     apArg1->m_vertexIndexMap_m_size = 0;
     if (value2 >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_vertexIndexMap_m_data, (value2 & 0x3fffffff) * 4);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_vertexIndexMap_m_data, (value2 & 0x3fffffff) * 4);
     }
     apArg1->m_vertexIndexMap_m_data = 0;
     apArg1->m_vertexIndexMap_m_capacityAndFlags = 0x80000000;
@@ -291,9 +291,9 @@ class hkContainerHeapAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 
@@ -426,15 +426,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkxVertexAnimation_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -570,9 +570,9 @@ class hkContainerHeapAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 

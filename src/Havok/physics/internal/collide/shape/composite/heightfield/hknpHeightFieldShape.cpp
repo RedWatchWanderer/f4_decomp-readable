@@ -3110,7 +3110,7 @@ struct hknpHeightFieldShape
     uint8_t unkB0[0x40];
 };
 
-struct Allocator
+struct hkMemoryAllocator
 {
     virtual void unk00();
     virtual void unk08();
@@ -3133,7 +3133,7 @@ hknpHeightFieldShape* hknpHeightFieldShape_scalar_deleting_dtor(hknpHeightFieldS
         unsigned int size = 0xf0;
         if (object->allocSize != 0xffff)
             size = object->allocSize;
-        Allocator* allocator = *(Allocator**)((uint8_t*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58);
+        hkMemoryAllocator* allocator = *(hkMemoryAllocator**)((uint8_t*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58);
         allocator->unk10(object, size);
     }
     return object;

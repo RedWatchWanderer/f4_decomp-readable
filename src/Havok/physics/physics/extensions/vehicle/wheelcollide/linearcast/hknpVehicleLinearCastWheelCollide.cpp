@@ -828,8 +828,8 @@ class hknpShapeTagCodec
 	public:
 		virtual ~hknpShapeTagCodec();
 		virtual void reserved1();
-		virtual void reserved2();
-		virtual void reserved3();
+		virtual void getClassType();
+		virtual void deleteThisReferencedObject();
 		virtual void overrideInitialFilterData(hknpShapeTagCodecQueryType queryType, const hknpBody* body, const hknpShape* shape, hknpQueryFilterData* filterData);
 };
 

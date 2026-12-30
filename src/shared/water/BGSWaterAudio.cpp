@@ -608,9 +608,9 @@ extern void MemoryManager_Deallocate(BSSpinLock*, void*, int);
 
 // Stand-in for the collection class (Q5 flagged until include/ has the class).
 struct StoreItem {
-    uint64_t unk00;     // +0x00
-    uint64_t unk08;     // +0x08
-    void* field10;      // +0x10
+    uint64_t m_itemId_m_dynamicBuffer__Myfirst;     // +0x00
+    uint64_t m_itemId_m_dynamicBuffer__Mylast;     // +0x08
+    void* m_itemId_m_dynamicBuffer__Myend;      // +0x10
 };
 
 class CollectionStore {
@@ -633,9 +633,9 @@ void CollectionStore::BSTScatterTableBase_KillTable_NiNode_BSSoundHandle(void (*
         uint32_t count = m_items.size;
         while (count != 0) {
             count--;
-            if (items->field10) {
-                aFunctor(items, &items->unk08);
-                items->field10 = NULL;
+            if (items->m_itemId_m_dynamicBuffer__Myend) {
+                aFunctor(items, &items->m_itemId_m_dynamicBuffer__Mylast);
+                items->m_itemId_m_dynamicBuffer__Myend = NULL;
             }
             items++;
         }

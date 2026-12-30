@@ -927,9 +927,9 @@ private:
     const char* m_data;
 };
 
-class MessageSource {
+class ICachedErrorMessage {
 public:
-    virtual ~MessageSource();
+    virtual ~ICachedErrorMessage();
     virtual void GetMessage(BSFixedString& message) = 0;
 };
 
@@ -953,7 +953,7 @@ enum Severity {
 
 struct lambda_96ccd3487d363b9ff44245908443dff5 {
     const char* sourceName;
-    MessageSource* source;
+    ICachedErrorMessage* source;
     Severity severity;
 
     void operator()(BSFixedString& arsMessage) const;

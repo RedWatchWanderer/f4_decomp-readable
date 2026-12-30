@@ -4712,15 +4712,15 @@ void NiCamera::BSTArray_Clear_BSTTuple_float(bool abFreeMemory)
 
 // @f4 0x14054e080
 namespace ns_BSTArray_Clear_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_Actor_HandleManager {
-struct RefCountedObject {
+struct NiRefObject {
     virtual void vslot_0();
     virtual void vslot_1();
-    uint32_t refCount;
+    uint32_t m_uiRefCount;
 };
 
 struct ContainedItem {
     uint8_t field_000[0x20];
-    RefCountedObject ref;
+    NiRefObject ref;
 };
 
 struct ItemContainer {
@@ -4739,8 +4739,8 @@ void BSTArray_Clear_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_
             for (uint64_t remaining = container->count; remaining != 0; --remaining, ++item) {
                 ContainedItem* contained = *item;
                 if (contained != nullptr) {
-                    RefCountedObject* ref = &contained->ref;
-                    uint32_t remainingReferences = static_cast<uint32_t>(_InterlockedExchangeAdd(reinterpret_cast<long*>(&ref->refCount), -1)) - 1;
+                    NiRefObject* ref = &contained->ref;
+                    uint32_t remainingReferences = static_cast<uint32_t>(_InterlockedExchangeAdd(reinterpret_cast<long*>(&ref->m_uiRefCount), -1)) - 1;
                     if ((remainingReferences & 0x3ff) == 0) {
                         ref->vslot_1();
                     }
@@ -5324,14 +5324,14 @@ void BSTArray<HkxHandleEntry, BSTSmallArrayHeapAllocator<48> >::DestructItems(ui
 
 // @f4 0x14054e940
 namespace ns_BSTArray_DestructItems_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_Actor {
-struct NiRef {
+struct NiRefObject {
     virtual void Vfn0();
     virtual void Vfn8();
-    long refCount;
+    long m_uiRefCount;
 };
 struct Elem {
     uint64_t u00, u08, u10, u18;
-    NiRef ref;
+    NiRefObject ref;
 };
 struct Container {
     uint64_t unk00;
@@ -5344,8 +5344,8 @@ void Container::BSTArray_DestructItems_BSPointerHandleSmartPointer_BSPointerHand
     for (uint32_t i = 0; i < aiCount; ++i) {
         Elem* obj = p[i];
         if (obj) {
-            NiRef* r = &obj->ref;
-            if (((_InterlockedExchangeAdd(&r->refCount, -1) - 1) & 0x3FF) == 0) {
+            NiRefObject* r = &obj->ref;
+            if (((_InterlockedExchangeAdd(&r->m_uiRefCount, -1) - 1) & 0x3FF) == 0) {
                 r->Vfn8();
             }
         }

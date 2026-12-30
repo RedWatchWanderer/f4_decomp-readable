@@ -98,11 +98,11 @@ void InitActionI_OnFinishLoadGame()
 namespace ns_InitActionI_Prepend {
 struct Object;
 struct Object2;
-struct Object3;
+struct InitActionI;
 
 struct Object
 {
-    Object3* m0; // +0x0
+    InitActionI* m0; // +0x0
 };
 
 struct Object2
@@ -110,7 +110,7 @@ struct Object2
     void* m0; // +0x0
 };
 
-struct Object3
+struct InitActionI
 {
     virtual void vf0(int);
 };
@@ -668,7 +668,7 @@ bool ExtraInitActions_lambda_1cdaeed7_operator_call(void* a, void* b) {
 namespace ns_ExtraInitActions_lambda_0d0705f6_operator_call {
 // A reference-counted object: the vtable slot 0 deletes it, the count is at +0x08.
 // src: reasoned name
-class RefObject {
+class InitActionI {
 public:
     virtual void Delete(uint32_t uiFlags);   // +0x00
     long m_iRefCount;                        // +0x08
@@ -689,8 +689,8 @@ public:
     {
         if (this != &other)
         {
-            RefObject* pOld = m_pObject;
-            RefObject* pNew = other.m_pObject;
+            InitActionI* pOld = m_pObject;
+            InitActionI* pNew = other.m_pObject;
             other.m_pObject = NULL;
             if (pNew != pOld)
             {
@@ -702,7 +702,7 @@ public:
         return *this;
     }
 
-    RefObject* m_pObject;   // +0x00
+    InitActionI* m_pObject;   // +0x00
 };
 
 // The source holder: the slot the pointer is taken from.  src: reasoned name
@@ -1096,15 +1096,15 @@ void BSTScatterTableBase_dtor_InitActionI(Table* table)
 
 // @f4 0x140045b90
 namespace ns_std_unique_ptr_operator_assign_InitActionI_unique_ptr {
-struct I { virtual void vf0(uint32_t); };
-struct S { I* ptr; };
+struct InitActionI { virtual void vf0(uint32_t); };
+struct S { InitActionI* ptr; };
 
 S* std_unique_ptr_operator_assign_InitActionI_unique_ptr(S* self, S* _Right)
 {
     if (self != _Right) {
-        I* p = _Right->ptr;
+        InitActionI* p = _Right->ptr;
         _Right->ptr = nullptr;
-        I* q = self->ptr;
+        InitActionI* q = self->ptr;
         if (p != q) {
             if (q)
                 q->vf0(1);
@@ -1117,8 +1117,8 @@ S* std_unique_ptr_operator_assign_InitActionI_unique_ptr(S* self, S* _Right)
 
 // @f4 0x140045be0
 namespace ns_std_unique_ptr_operator_assign_InitActionI_nullptr_t {
-struct I { virtual void vf0(uint32_t); };
-struct S { I* obj; };
+struct InitActionI { virtual void vf0(uint32_t); };
+struct S { InitActionI* obj; };
 
 S* std_unique_ptr_operator_assign_InitActionI_nullptr_t(S* self)
 {

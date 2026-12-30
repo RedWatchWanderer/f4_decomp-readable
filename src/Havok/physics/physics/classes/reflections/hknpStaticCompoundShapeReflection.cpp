@@ -17,14 +17,14 @@ void finishLoadedObjecthknpStaticCompoundShape(void* apThis)
 namespace ns_cleanupLoadedObjecthknpStaticCompoundShape {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hknpStaticCompoundShape;
 
-struct Object
+struct hknpStaticCompoundShape
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthknpStaticCompoundShape(Object* p)
+void cleanupLoadedObjecthknpStaticCompoundShape(hknpStaticCompoundShape* p)
 {
     p->vf0(0);
 }

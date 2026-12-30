@@ -22,22 +22,22 @@ struct hkbCharacterControllerModifierInternalState : hkReferencedObject
 };
 
 
-struct Allocator
+struct hkMemoryAllocator
 {
     virtual void unknown000();
-    virtual void* unknown008(uint32_t size);
+    virtual void* blockAlloc(uint32_t size);
 };
 
 struct ThreadData
 {
     uint8_t unknown000[0x58];
-    Allocator* allocator;
+    hkMemoryAllocator* allocator;
 };
 
 hkReferencedObject* hkbCharacterControllerModifier_createInternalState(hkbCharacterControllerModifier* object)
 {
     ThreadData* threadData = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    void* memory = threadData->allocator->unknown008(0x30);
+    void* memory = threadData->allocator->blockAlloc(0x30);
     if (memory != NULL)
     {
         hkbCharacterControllerModifierInternalState* state = (hkbCharacterControllerModifierInternalState*)memory;
@@ -145,7 +145,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -155,7 +155,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hkbCharacterControllerModifierInternalState_operator_new_2(unsigned long long nbytes)

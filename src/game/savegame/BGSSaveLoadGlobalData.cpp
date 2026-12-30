@@ -1228,9 +1228,9 @@ struct WorldManager {
 };
 struct SaveGameManager { char state[0x360]; unsigned flags; };
 struct CellEvent { unsigned playerHandle, cellId, flags; };
-struct EventQueue {
+struct BGSPlayerMusicChanger {
     virtual void Destroy();
-    virtual void Dispatch(CellEvent* event, unsigned flags);
+    virtual void ProcessEvent(CellEvent* event, unsigned flags);
 };
 struct LoadBuffer;
 struct DataHandler;
@@ -1260,7 +1260,7 @@ TESObjectCELL* TESDataHandler_GetCellFromCellCoord(DataHandler*, int x, int y, T
 void* TESObjectCELL_Get3D(TESObjectCELL*);
 void TESObjectCELL_RemoveReference(TESObjectCELL*, TESObjectREFR*);
 void TES_LeaveInterior(WorldManager*, Position*);
-EventQueue* BSTSingletonImplicit_BGSPlayerMusicChanger_QInstance();
+BGSPlayerMusicChanger* BSTSingletonImplicit_BGSPlayerMusicChanger_QInstance();
 void BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(unsigned* handle, TESObjectREFR*);
 void TES_ClearAllCells(WorldManager*, bool enable, bool force);
 TESWorldSpace* TESObjectREFR_GetWorldSpace(TESObjectREFR*);
@@ -1330,7 +1330,7 @@ void BGSSaveLoadGlobalData_LoadLocationData(LoadBuffer* apLoadGameBuffer)
                     cell = TESDataHandler_GetCellFromCellCoord(BSTSingletonSDMBase_pinstanceS_TESDataHandler, x, y, world, true);
                 }
                 if (cell) {
-                    EventQueue* queue = BSTSingletonImplicit_BGSPlayerMusicChanger_QInstance();
+                    BGSPlayerMusicChanger* queue = BSTSingletonImplicit_BGSPlayerMusicChanger_QInstance();
                     unsigned cellId = cell->formId;
                     unsigned handle;
                     if (pPlayer_2 && !(pPlayer_2->handleCount & 0x3ff))
@@ -1341,7 +1341,7 @@ void BGSSaveLoadGlobalData_LoadLocationData(LoadBuffer* apLoadGameBuffer)
                         handle = playerHandle;
                     }
                     CellEvent event = { handle, cellId, 0 };
-                    queue->Dispatch(&event, 0);
+                    queue->ProcessEvent(&event, 0);
                     pSaveLoadGame->flags |= 0x20;
                     PlayerCharacter_PositionPlayer(pPlayer_2, &playerLocation, &pPlayer_2->rotation, cell, false);
                     pSaveLoadGame->flags &= ~0x20;

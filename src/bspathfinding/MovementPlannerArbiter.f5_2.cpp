@@ -209,15 +209,15 @@ public:
   virtual void Track(IMovementPlannerAgent *apAgent,
                      MovementPlannerAgentReturnDataSmallDelta &arReturnData);
 };
-class IPathTangentInterface {
+class IMovementQueryPathFollowing {
 public:
-  virtual void vf0(); virtual void vf1(); virtual void vf2(); virtual void vf3();
-  virtual void vf4(); virtual void vf5(); virtual void vf6(); virtual void vf7();
-  virtual void vf8(); virtual void vf9(); virtual void vf10(); virtual void vf11();
-  virtual void vf12(); virtual void vf13(); virtual void vf14(); virtual void vf15();
-  virtual void vf16(); virtual void vf17(); virtual void vf18(); virtual void vf19();
-  virtual void vf20(); virtual void vf21(); virtual void vf22(); virtual void vf23();
-  virtual void vf24(); virtual void vf25();
+  virtual void vf0(); virtual void QLastGoalReached(); virtual void QLastPathInterrupted(); virtual void QCurrentPathParameter();
+  virtual void IsPathing(); virtual void IsMoving(); virtual void GetCurrentRequest(); virtual void GetCurrentPath();
+  virtual void GetCurrentGoalAndRadius(); virtual void GetDistanceToCurrentGoal(); virtual void HasCurrentGoalAngle(); virtual void CalculateAnticipatedLocation();
+  virtual void CalculateAnticipatedLocationAndDirection(); virtual void CalculateMaximumSpeedToFollowPath(); virtual void vf14(); virtual void vf15();
+  virtual void FindClosestPointOnPath(); virtual void GetDistanceToParameter(); virtual void GetDistanceToStoppingPoint(); virtual void GetStoppingPoint();
+  virtual void GetNextAction(); virtual void GetNumNodesRemaining(); virtual void GetNextNode(); virtual void GetLastNode();
+  virtual void GetLastNodeIndex(); virtual void IterateOverNextNodes();
   virtual bool GetPathTangent(NiPoint3 &arTangent);
 };
 struct InterfaceID { char id; };
@@ -225,7 +225,7 @@ extern InterfaceID IMovementQueryPathFollowing_TypeString;
 class IMovementControllerRegisterInterface {
 public:
   virtual void vf0(); virtual void RegisterInterface(); virtual void vf2();
-  virtual IPathTangentInterface *QueryInterface(const InterfaceID &arID);
+  virtual IMovementQueryPathFollowing *QueryInterface(const InterfaceID &arID);
 };
 
 // The three calls use slots 4, 19 and 22, whose argument types are absent from the interface.
@@ -322,7 +322,7 @@ void MovementPlannerArbiter::UpdateSmallDelta(const MovementPlannerUpdateDataSma
       if (Queries(pMovementState).IsPathFollowing(pMovementState)) {
         MovementVector pathVector = arRetUpdateData.Translation;
         if (pRegisterInterface) {
-          IPathTangentInterface *path = pRegisterInterface->QueryInterface(IMovementQueryPathFollowing_TypeString);
+          IMovementQueryPathFollowing *path = pRegisterInterface->QueryInterface(IMovementQueryPathFollowing_TypeString);
           NiPoint3A pathTangent;
           if (path && path->GetPathTangent(pathTangent))
             ComputeEulerAngles(pathTangent, pathVector.Angle);

@@ -30,14 +30,14 @@ extern "C" void finishLoadedObjecthclStaticShadowBufferDefinition(hclStaticShado
 namespace ns_cleanupLoadedObjecthclStaticShadowBufferDefinition {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hclStaticShadowBufferDefinition;
 
-struct Object
+struct hclStaticShadowBufferDefinition
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthclStaticShadowBufferDefinition(Object* p)
+void cleanupLoadedObjecthclStaticShadowBufferDefinition(hclStaticShadowBufferDefinition* p)
 {
     p->vf0(0);
 }
@@ -111,9 +111,9 @@ struct Heap;struct HeapVtable{void* v0;void* v1;void* v2;void* v3;void (*Free)(H
 namespace ns_hclStaticShadowBufferDefinition_operator_delete {
 
 // src: PDB 1.10.155 hkMemoryAllocator
-struct Alloc
+struct hkMemoryAllocator
 {
-    virtual ~Alloc();
+    virtual ~hkMemoryAllocator();
     virtual void* blockAlloc(int numBytes);
     virtual void blockFree(void* p, unsigned int numBytes);
 };
@@ -122,7 +122,7 @@ struct Alloc
 // src: PDB 1.10.155 hkMemoryRouter
 struct Router
 {
-    Alloc* m_allocators[12];
+    hkMemoryAllocator* m_allocators[12];
 };
 
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long dwTlsIndex);

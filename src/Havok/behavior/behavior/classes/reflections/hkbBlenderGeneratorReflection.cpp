@@ -27,15 +27,15 @@ void finishLoadedObjecthkbBlenderGenerator(void* object)
 
 // @f4 0x1419bdab0
 namespace ns_cleanupLoadedObjecthkbBlenderGenerator {
-struct Object;
+struct hkbBlenderGenerator;
 
-struct Object
+struct hkbBlenderGenerator
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthkbBlenderGenerator(Object* p)
+void cleanupLoadedObjecthkbBlenderGenerator(hkbBlenderGenerator* p)
 {
     p->vf0(0);
 }

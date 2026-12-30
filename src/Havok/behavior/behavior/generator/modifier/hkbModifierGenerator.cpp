@@ -382,7 +382,7 @@ struct hkbContext;
 struct hkbCharacter;
 struct hkbModifierGenerator;
 struct Object4;
-struct Object5;
+struct hkMemoryAllocator;
 struct Object6;
 struct hkbGeneratorSyncInfo;
 struct hkbBehaviorGraph;
@@ -411,45 +411,45 @@ struct hkbModifierGenerator
 struct Object4
 {
     uint8_t pad0[0x58];
-    Object5* m58;
+    hkMemoryAllocator* m58;
 };
 
-struct Object5
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void* vf1(int);
+    virtual void* blockAlloc(int);
 };
 
 struct Object6
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual unsigned char vf13(void*, void*);
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
-    virtual void vf21();
-    virtual void vf22();
-    virtual void vf23();
-    virtual void vf24();
-    virtual void* vf25(hkbContext*, void*);
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void collectBindables();
+    virtual void copyVariablesToMembers();
+    virtual void copyVariableToEnable();
+    virtual void activate();
+    virtual void update();
+    virtual void handleEvent();
+    virtual void deactivate();
+    virtual void getMaxNumChildren();
+    virtual void getChildren();
+    virtual unsigned char isValid(void*, void*);
+    virtual void precompute();
+    virtual void cloneNode();
+    virtual void createInternalState();
+    virtual void getInternalState();
+    virtual void getInternalStateUser();
+    virtual void setInternalState();
+    virtual void setInternalStateUser();
+    virtual void getActiveEvents();
+    virtual void getActiveVariablesSpecial();
+    virtual void modify();
+    virtual void predictiveModify();
+    virtual void* modifySyncInfo(hkbContext*, void*);
     uint8_t pad8[0x48];
-    unsigned char m50;
+    unsigned char m_enable_m_bool;
     uint8_t pad51[0x27];
     void* m78;
 };
@@ -502,7 +502,7 @@ void hkbModifierGenerator_updateSync(hkbModifierGenerator* apArg1, hkbContext* c
     if (apArg1->m78 == 0)
     {
         result = (Object4*)imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        result2 = result->m58->vf1(0xa8);
+        result2 = result->m58->blockAlloc(0xa8);
         value5 = result2;
         if (result2 != 0)
         {
@@ -524,19 +524,19 @@ void hkbModifierGenerator_updateSync(hkbModifierGenerator* apArg1, hkbContext* c
             value9 = context->m_character->m_behaviorGraph;
         }
         result6 = (Object6*)(hkbBehaviorGraph_getNodeClone(value9, apArg1->m_modifier));
-        if (result6->m50 != 0)
+        if (result6->m_enable_m_bool != 0)
         {
             result7 = hkStringPtr_ctor(&tmp);
             value12 = context->m_rootBehavior ? context->m_rootBehavior : context->m_character->m_behaviorGraph;
             if (value12->m_checkNodeValidity != 0)
             {
-                result8 = result6->vf13(context->m_character, &tmp);
+                result8 = result6->isValid(context->m_character, &tmp);
                 if (result8 == 0)
                 {
                     goto L_106;
                 }
             }
-            result9 = result6->vf25(context, value6);
+            result9 = result6->modifySyncInfo(context, value6);
             L_106: ;
             result10 = hkStringPtr_dtor(&tmp);
         }
@@ -552,7 +552,7 @@ struct hkbModifierGenerator;
 struct Object3;
 struct Object4;
 struct Object5;
-struct Object6;
+struct hkbModifier;
 struct hkbContext;
 struct hkbCharacter;
 struct hkbBehaviorGraph;
@@ -575,7 +575,7 @@ struct Object3
     uint8_t pad0[0x8];
     Object4* m8; // +0x8
     uint8_t pad10[0x10];
-    Object6* m20; // +0x20
+    hkbModifier* m20; // +0x20
 };
 
 struct Object4
@@ -607,37 +607,37 @@ struct Object5
     int m24; // +0x24
 };
 
-struct Object6
+struct hkbModifier
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual unsigned char vf13(void*, void*);
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
-    virtual void vf21();
-    virtual void vf22();
-    virtual void vf23();
-    virtual void vf24();
-    virtual void vf25();
-    virtual void* vf26(void*, Object5*);
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void collectBindables();
+    virtual void copyVariablesToMembers();
+    virtual void copyVariableToEnable();
+    virtual void activate();
+    virtual void update();
+    virtual void handleEvent();
+    virtual void deactivate();
+    virtual void getMaxNumChildren();
+    virtual void getChildren();
+    virtual unsigned char isValid(void*, void*);
+    virtual void precompute();
+    virtual void cloneNode();
+    virtual void createInternalState();
+    virtual void getInternalState();
+    virtual void getInternalStateUser();
+    virtual void setInternalState();
+    virtual void setInternalStateUser();
+    virtual void getActiveEvents();
+    virtual void getActiveVariablesSpecial();
+    virtual void modify();
+    virtual void predictiveModify();
+    virtual void modifySyncInfo();
+    virtual void* modifyPartitionInfo(void*, Object5*);
     uint8_t pad8[0x48];
-    unsigned char m50; // +0x50
+    unsigned char m_enable; // +0x50
 };
 
 struct hkbContext
@@ -667,7 +667,7 @@ void hkbModifierGenerator_computePartitionInfo(hkbModifierGenerator* apArg1, Obj
     Object5* sub;
     Object4* value2;
     void* value9;
-    Object6* value3;
+    hkbModifier* value3;
     void* result;
     hkbBehaviorGraph* value5;
     unsigned char result2;
@@ -688,7 +688,7 @@ void hkbModifierGenerator_computePartitionInfo(hkbModifierGenerator* apArg1, Obj
     if (apArg1->m88 != 0)
     {
         value9 = activeChildren->m0->m20;
-        if (activeChildren->m0->m20->m50 != 0)
+        if (activeChildren->m0->m20->m_enable != 0)
         {
             value3 = activeChildren->m0->m20;
             result = hkStringPtr_ctor(&tmp, activeChildren, context, value2);
@@ -699,13 +699,13 @@ void hkbModifierGenerator_computePartitionInfo(hkbModifierGenerator* apArg1, Obj
             }
             if (value5->m_checkNodeValidity != 0)
             {
-                result2 = value3->vf13(context->m_character, &tmp);
+                result2 = value3->isValid(context->m_character, &tmp);
                 if (result2 == 0)
                 {
                     goto L_c6;
                 }
             }
-            result3 = value3->vf26(context, sub);
+            result3 = value3->modifyPartitionInfo(context, sub);
             L_c6: ;
             result4 = hkStringPtr_dtor(&tmp);
             value9 = value3;
@@ -846,7 +846,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -856,7 +856,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hkbModifierGenerator_operator_new(unsigned long long nbytes)
@@ -912,15 +912,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkbModifierGenerator_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {

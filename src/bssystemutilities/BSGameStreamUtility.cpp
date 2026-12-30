@@ -71,15 +71,15 @@ namespace ns_BSGameStreamUtility_doGetAllGameDataAvailable {
 struct Interface
 {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual float unknown020();
+    virtual void IsChunkInstalled();
+    virtual void doInitialize();
+    virtual void doDestroy();
+    virtual float doGetInstallProgress();
 };
 
 struct BSGameStreamUtility : Interface
 {
-    uint8_t unknown008[1];
+    uint8_t IsChunkInstalled[1];
     uint8_t SkipStreamInstall;
 };
 
@@ -89,6 +89,6 @@ uint8_t BSGameStreamUtility_doGetAllGameDataAvailable(BSGameStreamUtility* objec
 {
     if (object->SkipStreamInstall != 0)
         return 1;
-    return object->unknown020() >= real_3f800000;
+    return object->doGetInstallProgress() >= real_3f800000;
 }
 }   // namespace ns_BSGameStreamUtility_doGetAllGameDataAvailable

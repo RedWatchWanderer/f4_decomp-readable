@@ -512,16 +512,16 @@ bool BSAttachRefController_lambda_04756931_helper_func_cdecl(void* const& aHandl
 // @f4 0x1401c96e0
 namespace ns_BSAttachRefController_dtor {
 // A reference-counted engine object: vtable pointer at offset 0, count at offset 8.
-struct RefCounted {
+struct NiRefObject {
     virtual void deconstruct() = 0;   // vtable slot 0
     virtual void release() = 0;       // vtable slot 1
-    long refCount;                    // offset 8
+    long m_uiRefCount;                    // offset 8
 };
 
 struct BSAttachRefController {
     char before[0x90];
-    RefCounted* spParentRef;              // offset 0x90
-    RefCounted* spParentNode;            // offset 0x98
+    NiRefObject* spParentRef;              // offset 0x90
+    NiRefObject* spParentNode;            // offset 0x98
 };
 
 extern "C" void NiTimeController_dtor(BSAttachRefController* self);
@@ -540,15 +540,15 @@ inline long addRefCount(volatile long* count, long amount) {
 
 void BSAttachRefController_dtor(BSAttachRefController* self) {
     long adjustment = -1;
-    RefCounted* strong = self->spParentNode;
+    NiRefObject* strong = self->spParentNode;
     if (strong) {
-        if (decRefCount(&strong->refCount) == 0)
+        if (decRefCount(&strong->m_uiRefCount) == 0)
             strong->release();
     }
-    RefCounted* weak = self->spParentRef;
+    NiRefObject* weak = self->spParentRef;
     if (weak) {
-        RefCounted* object = (RefCounted*)((char*)weak + 0x20);
-        if (((addRefCount(&object->refCount, adjustment) - 1) & 0x3ff) == 0)
+        NiRefObject* object = (NiRefObject*)((char*)weak + 0x20);
+        if (((addRefCount(&object->m_uiRefCount, adjustment) - 1) & 0x3ff) == 0)
             object->release();
     }
     NiTimeController_dtor(self);
@@ -560,7 +560,7 @@ namespace ns_BSAttachRefController_scalar_deleting_dtor {
 struct BSAttachRefController;
 struct NiAVObject;
 struct TESObjectREFR;
-struct Object4;
+struct NiRefObject;
 
 struct BSAttachRefController
 {
@@ -582,11 +582,11 @@ struct TESObjectREFR
     unsigned char m20; // +0x20
 };
 
-struct Object4
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8; // +0x8
+    virtual void* DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -610,11 +610,11 @@ void* BSAttachRefController_scalar_deleting_dtor(BSAttachRefController* apArg1, 
     int value6 = -1;
     if (apArg1->spParentRef != 0)
     {
-        Object4* sub = (Object4*)&apArg1->spParentRef->m20;
-        long result2 = _InterlockedDecrement((long*)&sub->m8);
+        NiRefObject* sub = (NiRefObject*)&apArg1->spParentRef->m20;
+        long result2 = _InterlockedDecrement((long*)&sub->m_uiRefCount);
         if (((result2) & 0x3ff) == 0)
         {
-            sub->vf1();
+            sub->DeleteThis();
         }
         value6 = result2;
     }

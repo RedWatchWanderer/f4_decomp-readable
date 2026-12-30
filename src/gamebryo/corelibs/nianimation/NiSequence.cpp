@@ -115,7 +115,7 @@ void NiSequence::LoadBinary(NiStream& kStream)
 
 // @f4 0x141c44db0
 namespace ns_NiSequence_LinkObject {
-struct vc0 {
+struct NiRefObject {
     virtual void s0();
     virtual void s1();
 };
@@ -191,7 +191,7 @@ void NiSequence_LinkObject(__int64 self, __int64 kStream)
             t10 = (int)_InterlockedDecrement((long*)(t8));
             if (t10 == (int)0) {
                 v1039 = (__int64)(*(__int64*)((char*)(v1038)));
-                ((vc0*)(v1038))->s1();
+                ((NiRefObject*)(v1038))->s1();
             }
         }
     }
@@ -331,30 +331,30 @@ struct Frame {
     NiStream context;
 };
 
-struct RefObject {
+struct NiRefObject {
     virtual void unk00() = 0;
-    virtual void unk08() = 0;
-    long refCount;
+    virtual void DeleteThis() = 0;
+    long m_uiRefCount;
 };
 
 void NiStream_ctor(NiStream* context);
 bool NiStream_Load_char(NiStream* context, void* arg1);
-void NiSequence_CreateFromKFFile_NiStream(NiStream* context, uint32_t arg2, RefObject** arg3, void* arg4);
+void NiSequence_CreateFromKFFile_NiStream(NiStream* context, uint32_t arg2, NiRefObject** arg3, void* arg4);
 void NiStream_dtor(NiStream* context);
 
-void NiSequence_CreateFromKFFile(void* pcSequenceFile, uint32_t uiIndex, RefObject** aspSequence, void* pcSequenceName)
+void NiSequence_CreateFromKFFile(void* pcSequenceFile, uint32_t uiIndex, NiRefObject** aspSequence, void* pcSequenceName)
 {
     Frame frame;
     NiStream_ctor(&frame.context);
 
     if (!NiStream_Load_char(&frame.context, pcSequenceFile))
     {
-        RefObject* object = *aspSequence;
+        NiRefObject* object = *aspSequence;
         if (object != 0)
         {
             *aspSequence = 0;
-            if (_InterlockedDecrement(&object->refCount) == 0)
-                object->unk08();
+            if (_InterlockedDecrement(&object->m_uiRefCount) == 0)
+                object->DeleteThis();
         }
     }
     else
@@ -980,10 +980,10 @@ void* NiSequence_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x141c45c10
 namespace ns_NiTNewInterface_NiPointer_NiTransformController_Deallocate {
-struct RefCounted {
+struct NiRefObject {
     virtual void Slot0();
     virtual void DeleteThis();
-    uint32_t field_08;
+    uint32_t m_uiRefCount;
 };
 
 struct ArrayHeader {
@@ -997,16 +997,16 @@ void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, bool flag);
 
 // Releases every reference held in a counted array of objects and frees the array block.
-void NiTNewInterface_NiPointer_NiTransformController_Deallocate(RefCounted** items)
+void NiTNewInterface_NiPointer_NiTransformController_Deallocate(NiRefObject** items)
 {
     if (items) {
         ArrayHeader* header = reinterpret_cast<ArrayHeader*>(items) - 1;
         int count = header->count;
-        RefCounted** cursor = items + count;
+        NiRefObject** cursor = items + count;
         while (--count >= 0) {
-            RefCounted* object = *--cursor;
+            NiRefObject* object = *--cursor;
             if (object) {
-                uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&object->field_08));
+                uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&object->m_uiRefCount));
                 if (newRefCount == 0)
                     object->DeleteThis();
             }
@@ -1423,17 +1423,17 @@ void init_NiSequence_ms_RTTI()
 
 // @f4 0x142bfe220
 namespace ns_atexit_NiTArray_tcmp_NiTransformController {
-struct RefObject
+struct NiRefObject
 {
-    virtual ~RefObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
     volatile long refs;
 };
-extern RefObject* NiTArray_tcmp_NiTransformController;
+extern NiRefObject* NiTArray_tcmp_NiTransformController;
 
 void atexit_NiTArray_tcmp_NiTransformController()
 {
-    RefObject* object = NiTArray_tcmp_NiTransformController;
+    NiRefObject* object = NiTArray_tcmp_NiTransformController;
     if (object && _InterlockedDecrement(&object->refs) == 0)
         object->DeleteThis();
 }

@@ -1625,9 +1625,9 @@ public:
 
 typedef BSTSmartPointer<BSPrecomputedVisibility::TomeCollection, BSTSmartPointerIntrusiveRefCount> TomePointer;
 
-class Loader {
+class IOTask {
 public:
-    virtual ~Loader();
+    virtual ~IOTask();
 
     uint8_t unk08[0x28];
     volatile long refCount;           // +0x30
@@ -1644,7 +1644,7 @@ public:
     uint8_t unk00[0x30];
     BSSpinLock lock;                  // +0x30
     uint8_t unk38[0xd0 - 0x38];
-    Loader* loader;         // +0xd0
+    IOTask* loader;         // +0xd0
     uint8_t unkd8[0x10];
     TomePointer tomes;      // +0xe8
 };
@@ -1660,7 +1660,7 @@ void BSPrecomputedVisibility::MultiCellVisibilityData::StageTomeBuildJobResult()
             tomes = loader->tomes;
         }
     }
-    Loader* old = this->loader;
+    IOTask* old = this->loader;
     if (old) {
         this->loader = 0;
         const long count = _InterlockedDecrement(&old->refCount);

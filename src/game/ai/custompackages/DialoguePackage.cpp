@@ -327,16 +327,16 @@ void DialoguePackage_InitLoadGame(void)
 
 // @f4 0x140f52d20
 namespace ns_DialoguePackage_IsPackageOwner {
-struct HandleRefObject
+struct NiRefObject
 {
-    virtual ~HandleRefObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
 
-    long packedRefCount;
+    long m_uiRefCount;
 
     void Release()
     {
-        if ((_InterlockedDecrement(&packedRefCount) & 0x3ff) == 0)
+        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
         {
             DeleteThis();
         }
@@ -352,7 +352,7 @@ struct Actor
     uint32_t iFormID;
     uint16_t sInGameFormFlags;
     uint8_t cFormType;
-    HandleRefObject handleRef;
+    NiRefObject handleRef;
 };
 
 struct DialoguePackage

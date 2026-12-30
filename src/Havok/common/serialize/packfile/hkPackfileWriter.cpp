@@ -753,14 +753,14 @@ hkArray<char*, hkContainerHeapAllocator>::~hkArray()
 // @f4 0x1417c78e0
 namespace ns_hkArray_hkRelocationInfo_Finish_hkContainerHeapAllocator_dtor {
 // The heap every array's block comes from: an object with a virtual free entry.
-class Object
+class hkMemoryAllocator
 {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, int bytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, int bytes);
 };
 
 extern uint8_t hkContainerHeapAllocator_s_alloc;
@@ -788,8 +788,8 @@ void hkArray_hkRelocationInfo_Finish_hkContainerHeapAllocator_dtor(Object2* arra
     if (capacityAndFlags >= 0)
     {
         int bytes = (capacityAndFlags & 0x3fffffff) * (int)sizeof(Finish);
-        Object* allocator = reinterpret_cast<Object*>(&hkContainerHeapAllocator_s_alloc);
-        allocator->unk20(array->data, bytes);
+        hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc);
+        allocator->bufFree(array->data, bytes);
     }
     array->data = 0;
     array->capacityAndFlags = (int)0x80000000;
@@ -803,9 +803,9 @@ class hkContainerHeapAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 
@@ -869,9 +869,9 @@ class hkContainerHeapAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 
@@ -917,13 +917,13 @@ template hkArray<hkRelocationInfo::Import, hkContainerHeapAllocator>::~hkArray()
 // @f4 0x1417c7a00
 namespace ns_hkArray_hkRelocationInfo_Local_hkContainerHeapAllocator_dtor {
 // The heap every array's block comes from: an object with a virtual free entry.
-class Object {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 extern uint8_t hkContainerHeapAllocator_s_alloc;
@@ -943,8 +943,8 @@ void hkArray_hkRelocationInfo_Local_hkContainerHeapAllocator_dtor(PointerArray* 
     if (capacityAndFlags >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(capacityAndFlags & 0x3fffffff) * sizeof(void*);
-        Object* allocator = reinterpret_cast<Object*>(&hkContainerHeapAllocator_s_alloc);
-        allocator->unk20(array->data, bytes);
+        hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc);
+        allocator->bufFree(array->data, bytes);
     }
     array->data = 0;
     array->capacityAndFlags = static_cast<int32_t>(0x80000000u);
@@ -995,13 +995,13 @@ hkArray<hkPackfileWriter::PendingWrite, hkContainerHeapAllocator>::~hkArray()
 // @f4 0x1417c7ac0
 namespace ns_hkArray_dtor_hkPackfileWriter {
 // The heap every array's block comes from: an object with a virtual free entry.
-class Object {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 extern uint8_t hkContainerHeapAllocator_s_alloc;
@@ -1021,8 +1021,8 @@ void hkArray_dtor_hkSerializeMultiMap_hkPointerMap(PointerArray* array)
     if (capacityAndFlags >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(capacityAndFlags & 0x3fffffff) * sizeof(void*);
-        Object* allocator = reinterpret_cast<Object*>(&hkContainerHeapAllocator_s_alloc);
-        allocator->unk20(array->data, bytes);
+        hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc);
+        allocator->bufFree(array->data, bytes);
     }
     array->data = 0;
     array->capacityAndFlags = static_cast<int32_t>(0x80000000u);
@@ -1075,7 +1075,7 @@ void hkPointerMap_void_void_hkContainerHeapAllocator_dtor_hkPackfileWriter(void*
 
 // @f4 0x1417c7c50
 namespace ns_hkSerializeMultiMap_dtor_hkPackfileWriter {
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -1107,7 +1107,7 @@ void hkSerializeMultiMap_dtor_hkPackfileWriter(BufferOwner* buffer)
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        Allocator* allocator = reinterpret_cast<Allocator*>(&hkContainerHeapAllocator_s_alloc);
+        hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc);
         allocator->Deallocate(buffer->data, bytes);
     }
     buffer->data = 0;
@@ -1150,11 +1150,11 @@ struct TlsContext
     void* unk58;
 };
 
-struct TlsDispatcher
+struct hkMemoryAllocator
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10(void* object, uint32_t value);
+    virtual void blockAlloc();
+    virtual void blockFree(void* object, uint32_t value);
 };
 
 struct hkPackfileWriter
@@ -1177,8 +1177,8 @@ hkPackfileWriter* hkPackfileWriter_scalar_deleting_dtor(hkPackfileWriter* object
             value = object->unk0a;
 
         TlsContext* context = (TlsContext*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        TlsDispatcher* dispatcher = (TlsDispatcher*)context->unk58;
-        dispatcher->unk10(object, value);
+        hkMemoryAllocator* dispatcher = (hkMemoryAllocator*)context->unk58;
+        dispatcher->blockFree(object, value);
     }
 
     return object;
@@ -1563,13 +1563,13 @@ void hkArrayBase_hkPackfileWriter_PendingWrite_pushBack(EntryArray* array, void*
 // @f4 0x1417c8200
 namespace ns_hkArray_char_hkContainerHeapAllocator_clearAndDeallocate_hkPackfileWriter {
 // The heap every array's block comes from: an object with a virtual free entry.
-class Object {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 extern uint8_t hkContainerHeapAllocator_s_alloc;
@@ -1589,8 +1589,8 @@ void hkArray_char_hkContainerHeapAllocator_clearAndDeallocate_hkPackfileWriter(P
     if (capacityAndFlags >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(capacityAndFlags & 0x3fffffff) * sizeof(void*);
-        Object* allocator = reinterpret_cast<Object*>(&hkContainerHeapAllocator_s_alloc);
-        allocator->unk20(array->data, bytes);
+        hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc);
+        allocator->bufFree(array->data, bytes);
     }
     array->data = 0;
     array->capacityAndFlags = static_cast<int32_t>(0x80000000u);
@@ -1604,9 +1604,9 @@ class hkContainerHeapAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 
@@ -1656,9 +1656,9 @@ class hkContainerHeapAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 
@@ -1720,7 +1720,7 @@ namespace ns_hkArray_clearAndDeallocate_Import {
 // generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
 
 struct Object;
-struct Object2;
+struct hkMemoryAllocator;
 
 struct Object
 {
@@ -1729,13 +1729,13 @@ struct Object
     int mc; // +0xc
 };
 
-struct Object2
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4(void*, int);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void*, int);
 };
 
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
@@ -1747,7 +1747,7 @@ void hkArray_clearAndDeallocate_Import(Object* apArg1)
     apArg1->m8 = 0;
     if (value >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m0, (value & 0x3fffffff) * 0x10);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m0, (value & 0x3fffffff) * 0x10);
     }
     apArg1->m0 = 0;
     apArg1->mc = 0x80000000;
@@ -1757,13 +1757,13 @@ void hkArray_clearAndDeallocate_Import(Object* apArg1)
 // @f4 0x1417c8380
 namespace ns_hkArray_clearAndDeallocate_Local {
 // The heap every array's block comes from: an object with a virtual free entry.
-class Object {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 extern uint8_t hkContainerHeapAllocator_s_alloc;
@@ -1783,8 +1783,8 @@ void hkArray_clearAndDeallocate_Local(PointerArray* array)
     if (capacityAndFlags >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(capacityAndFlags & 0x3fffffff) * sizeof(void*);
-        Object* allocator = reinterpret_cast<Object*>(&hkContainerHeapAllocator_s_alloc);
-        allocator->unk20(array->data, bytes);
+        hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc);
+        allocator->bufFree(array->data, bytes);
     }
     array->data = 0;
     array->capacityAndFlags = static_cast<int32_t>(0x80000000u);
@@ -1837,13 +1837,13 @@ void hkArray<hkPackfileWriter::PendingWrite, hkContainerHeapAllocator>::clearAnd
 // @f4 0x1417c8440
 namespace ns_hkArray_clearAndDeallocate_hkSerializeMultiMap_hkPackfileWriter {
 // The heap every array's block comes from: an object with a virtual free entry.
-class Object {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 extern uint8_t hkContainerHeapAllocator_s_alloc;
@@ -1863,8 +1863,8 @@ void hkArray_clearAndDeallocate_hkSerializeMultiMap_int(PointerArray* array)
     if (capacityAndFlags >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(capacityAndFlags & 0x3fffffff) * sizeof(void*);
-        Object* allocator = reinterpret_cast<Object*>(&hkContainerHeapAllocator_s_alloc);
-        allocator->unk20(array->data, bytes);
+        hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc);
+        allocator->bufFree(array->data, bytes);
     }
     array->data = 0;
     array->capacityAndFlags = static_cast<int32_t>(0x80000000u);

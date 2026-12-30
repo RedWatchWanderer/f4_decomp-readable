@@ -1001,12 +1001,12 @@ class MemberHandler
 {
 public:
     virtual ~MemberHandler();
-    virtual void Unk01();
+    virtual void GetObjectSize();
     virtual void Unk02();
     virtual void Unk03();
     virtual void Destroy(void* member);
 
-    uint64_t unk08;
+    uint64_t Name_pData;
     uint32_t offset;
 };
 

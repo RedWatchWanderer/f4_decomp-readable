@@ -936,12 +936,12 @@ bool BSScript_Internal_ReadableStringTable_ReadString(StringTable* strings, BSSt
 
 class IVMSaveLoadInterface {
 public:
-    virtual void V00(); virtual void V01(); virtual void V02(); virtual void V03();
-    virtual void V04(); virtual void V05(); virtual void V06(); virtual void V07();
-    virtual void V08(); virtual void V09(); virtual void V0a();
+    virtual void V00(); virtual void SaveGame(); virtual void LoadGame(); virtual void MarkSaveInvalid();
+    virtual void GetSaveGameVersion(); virtual void CleanupSave(); virtual void CleanupLoad(); virtual void DropAllRunningData();
+    virtual void GetSaveHandleForObject(); virtual void SetSaveHandleForObject(); virtual void V0a();
     virtual bool GetTypeInfo(uint64_t typeID, TypePtr* out);
-    virtual void V0c(); virtual void V0d(); virtual void V0e(); virtual void V0f();
-    virtual void V10(); virtual void V11(); virtual void V12(); virtual void V13();
+    virtual void GetSaveHandleForStruct(); virtual void SetSaveHandleForStruct(); virtual void GetStructBySaveHandle(); virtual void GetSaveHandleForArray();
+    virtual void SetSaveHandleForArray(); virtual void GetArrayBySaveHandle(); virtual void GetStackByID(); virtual void V13();
     virtual void V14();
     virtual StringTable* GetStrings();
 };

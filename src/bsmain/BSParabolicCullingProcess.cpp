@@ -863,19 +863,19 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 
 // A reference-counted object released through its second virtual.
-struct RefCountedObject
+struct NiRefObject
 {
-    virtual ~RefCountedObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
 
-    long refCount;  // 08
+    long m_uiRefCount;  // 08
 };
 
-inline void ReleaseReference(RefCountedObject* object)
+inline void ReleaseReference(NiRefObject* object)
 {
     if (object)
     {
-        long count = _InterlockedDecrement(&object->refCount);
+        long count = _InterlockedDecrement(&object->m_uiRefCount);
         if (count == 0)
             object->DeleteThis();
     }
@@ -892,7 +892,7 @@ struct BSParabolicCullingProcess
     const void* const* vtable;  // 000
 
     // A held reference at a byte offset into the object (the members between are not modelled).
-    RefCountedObject*& GetMember(uint32_t offset) { return *reinterpret_cast<RefCountedObject**>(reinterpret_cast<uint8_t*>(this) + offset); }
+    NiRefObject*& GetMember(uint32_t offset) { return *reinterpret_cast<NiRefObject**>(reinterpret_cast<uint8_t*>(this) + offset); }
 
     BSParabolicCullingProcess* BSParabolicCullingProcess_scalar_deleting_dtor(uint32_t flags);
 };

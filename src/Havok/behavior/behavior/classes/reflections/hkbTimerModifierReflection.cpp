@@ -22,15 +22,15 @@ void finishLoadedObjecthkbTimerModifier(void* object)
 
 // @f4 0x141de78d0
 namespace ns_cleanupLoadedObjecthkbTimerModifier {
-struct Object;
+struct hkbTimerModifier;
 
-struct Object
+struct hkbTimerModifier
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthkbTimerModifier(Object* p)
+void cleanupLoadedObjecthkbTimerModifier(hkbTimerModifier* p)
 {
     p->vf0(0);
 }

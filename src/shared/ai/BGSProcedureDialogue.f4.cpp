@@ -14,7 +14,7 @@ namespace ns_BGSProcedureDialogueExecState_ProcessLow {
 class Actor;
 class BGSProcessContext;
 
-class HandleRefObject {
+class NiRefObject {
 public:
     virtual void release();
     virtual void DeleteThis();
@@ -24,7 +24,7 @@ public:
 class Actor {
 public:
     char m_padding[0x20];
-    HandleRefObject m_handleRef;
+    NiRefObject m_handleRef;
 };
 
 template <class T>
@@ -34,7 +34,7 @@ public:
     NiPointer() : m_pObject(nullptr) {}
     ~NiPointer() {
         if (m_pObject != nullptr) {
-            HandleRefObject* ref = &m_pObject->m_handleRef;
+            NiRefObject* ref = &m_pObject->m_handleRef;
             if ((_InterlockedDecrement(&ref->m_uiRefCount) & 0x3ff) == 0)
                 ref->DeleteThis();
         }
@@ -62,7 +62,7 @@ static inline void ReleaseRefObject(Actor* actor)
 {
     if (actor == nullptr)
         return;
-    HandleRefObject* ref = &actor->m_handleRef;
+    NiRefObject* ref = &actor->m_handleRef;
     if ((_InterlockedDecrement(&ref->m_uiRefCount) & 0x3ff) == 0)
         ref->DeleteThis();
 }

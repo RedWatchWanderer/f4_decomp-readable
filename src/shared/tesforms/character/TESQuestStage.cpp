@@ -1524,7 +1524,7 @@ public:
     virtual void StageItemFinishedCallback_operator_call();  // vtable slot 1
 
     uint64_t unk08;
-    uint32_t unk10;  // 10
+    uint32_t uiQuestFormID;  // 10
     uint16_t unk14;  // 14
     uint8_t unk16;   // 16
 };
@@ -1532,7 +1532,7 @@ public:
 // Passes the stored stage data on.
 void StageItemFinishedCallback::StageItemFinishedCallback_operator_call()
 {
-    TESObjectREFR_Events_SendQuestStageItemDone(unk10, unk14, unk16);
+    TESObjectREFR_Events_SendQuestStageItemDone(uiQuestFormID, unk14, unk16);
 }
 }   // namespace ns_StageItemFinishedCallback_operator_call
 
@@ -1866,9 +1866,9 @@ struct BSStorage
 struct StageItemFinishedCallback
 {
     uint8_t pad0[0x10];
-    int m10; // +0x10
-    unsigned short m14; // +0x14
-    unsigned char m16; // +0x16
+    int uiQuestFormID; // +0x10
+    unsigned short usStageID; // +0x14
+    unsigned char ucItemID; // +0x16
     bool Load(BSStorage* akStorage);
 };
 
@@ -1913,17 +1913,17 @@ bool StageItemFinishedCallback::Load(BSStorage* akStorage)
         value5 = 0;
     }
     result3 = BGSNumericIDIndex_GetNumericID(&formIDIndex);
-    m10 = result3;
+    uiQuestFormID = result3;
     if (value5 != 0)
     {
         result4 = akStorage->Read(2, &tmp2);
         if (result4 == 0)
         {
-            m14 = tmp2;
+            usStageID = tmp2;
             result5 = akStorage->Read(1, &tmp2);
             if (result5 == 0)
             {
-                m16 = (*(unsigned char*)&tmp2);
+                ucItemID = (*(unsigned char*)&tmp2);
                 return true;
             }
         }

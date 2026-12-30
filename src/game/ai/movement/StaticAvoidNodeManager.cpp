@@ -1413,7 +1413,7 @@ namespace ns_BSTScatterTableKernel_GetAt_StaticAvoidNodeManager_2 {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_StaticAvoidNodeManager_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)

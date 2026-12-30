@@ -3400,7 +3400,7 @@ namespace ns_CombatBehaviorFlee_lambda_6f261b38_operator_call {
 // addr: 0x14070dfe0
 // src: reasoned; PC_PDB_2019 0x14070dfe0 (lambda operator() in BGSProcedureUseMagic, params __formal, ahRef, local spref)
 
-struct BSHandleRefObject_14070dfe0 {
+struct NiRefObject {
     virtual void V00();
     virtual void DeleteThis();
     long m_uiRefCount;
@@ -3408,7 +3408,7 @@ struct BSHandleRefObject_14070dfe0 {
 
 struct TESObjectREFR_14070dfe0 {
     char pad00[0x20];
-    BSHandleRefObject_14070dfe0 handleRef;
+    NiRefObject handleRef;
 };
 
 template <class T>
@@ -3417,7 +3417,7 @@ struct NiPointer_14070dfe0 {
 
     ~NiPointer_14070dfe0() throw() {
         if (m_pObject) {
-            BSHandleRefObject_14070dfe0* ref = &m_pObject->handleRef;
+            NiRefObject* ref = &m_pObject->handleRef;
             if ((_InterlockedDecrement(&ref->m_uiRefCount) & 0x3ff) == 0) {
                 ref->DeleteThis();
             }
@@ -3992,16 +3992,16 @@ struct Flags {
     int64_t val;
 };
 
-struct RefObj {
+struct CombatPathingRequest {
     virtual void Destroy(uint32_t flags);
-    long refCount;
+    long uiRefCount;
 };
 
 struct SmartPtr {
-    RefObj* ptr;
+    CombatPathingRequest* ptr;
     SmartPtr() : ptr(0) {}
     ~SmartPtr() {
-        if (ptr && _InterlockedDecrement(&ptr->refCount) == 0) {
+        if (ptr && _InterlockedDecrement(&ptr->uiRefCount) == 0) {
             ptr->Destroy(1);
         }
     }
@@ -4278,26 +4278,26 @@ void* MemoryManager_Allocate(uint64_t* heap, size_t size, uint32_t alignment, bo
 void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);                      // src: symbol map (MemoryManager::Deallocate)
 
 // Reference-counted object (count at 0x08), released through its first virtual function.
-class Shared {
+class BSPathingRequest {
 public:
     virtual void Unk00(uint32_t flags);     // called with 1 when the last reference goes
 
     // Drops one reference; the last one releases the object.
     void DecRef()
     {
-        if (_InterlockedDecrement(reinterpret_cast<long*>(&unk08)) == 0)
+        if (_InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)) == 0)
             Unk00(1);
     }
 
-    uint32_t unk08;                 // 0x08  reference count
+    uint32_t uiRefCount;                 // 0x08  reference count
 };
 
 // Owning reference to a Shared.
 struct SharedRef {
-    SharedRef(Shared* target) : object(target)
+    SharedRef(BSPathingRequest* target) : object(target)
     {
         if (object)
-            _InterlockedIncrement(reinterpret_cast<long*>(&object->unk08));
+            _InterlockedIncrement(reinterpret_cast<long*>(&object->uiRefCount));
     }
     ~SharedRef()
     {
@@ -4305,7 +4305,7 @@ struct SharedRef {
             object->DecRef();
     }
 
-    Shared* object;
+    BSPathingRequest* object;
 };
 
 
@@ -4335,7 +4335,7 @@ struct RequestRef {
 
 // The object whose first field the request is made for.
 struct Source {
-    Shared* target;       // 0x00
+    BSPathingRequest* target;       // 0x00
 };
 
 struct Queue;

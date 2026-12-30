@@ -2074,9 +2074,9 @@ void Hazard::StartSounds()
 
 // @f4 0x140fbc540
 namespace ns_Hazard_FindTargets {
-struct ReferenceCount
+struct NiRefObject
 {
-    virtual ~ReferenceCount();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
 
     volatile long packedCount;
@@ -2091,7 +2091,7 @@ struct ReferenceCount
 struct Reference
 {
     uint8_t formHeader[0x20];
-    ReferenceCount count;
+    NiRefObject count;
 };
 
 struct QueryTemplate;
@@ -2252,7 +2252,7 @@ namespace ns_Hazard_KillNow {
 extern char FixedStrings_strStopEffect;
 extern float fHazardMaxWaitTime_uValue_str;
 
-struct Provider {
+struct IAnimationGraphManagerHolder {
 	virtual void Dummy0();
 	virtual bool Query(const void* key);
 };
@@ -2263,7 +2263,7 @@ struct BSSoundHandle {
 
 struct Hazard {
 	char pad0[0x48];
-	Provider provider;
+	IAnimationGraphManagerHolder provider;
 	char pad1[0x11c - 0x50];
 	float fAge;
 	float fLifetime;
@@ -3302,7 +3302,7 @@ namespace ns_BSPointerHandleManagerInterface_Hazard_HandleManager_Destroy {
 extern "C" void BSReadWriteLock_LockForWrite(void* lock);
 extern "C" void BSReadWriteLock_UnlockWrite(void* lock);
 
-struct RefObj {
+struct NiRefObject {
     union {
         volatile long refCountRaw;
         struct {
@@ -3310,7 +3310,7 @@ struct RefObj {
             uint32_t flags : 22;
         };
     };
-    virtual ~RefObj();
+    virtual ~NiRefObject();
     virtual void Destroy();
 };
 
@@ -3319,7 +3319,7 @@ struct PoolEntry {
     uint32_t gen : 5;
     uint32_t valid : 1;
     uint32_t pad : 5;
-    RefObj* obj;
+    NiRefObject* obj;
 };
 
 struct Handle {
@@ -3342,7 +3342,7 @@ void Handle::Release() {
         PoolEntry* entry = &BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[idx];
         if (entry->valid && ((entry->gen ^ (h >> 21)) & 0x1f) == 0) {
             entry->obj->flags = 0;
-            RefObj* obj = entry->obj;
+            NiRefObject* obj = entry->obj;
             if (obj) {
                 entry->obj = NULL;
                 if ((_InterlockedDecrement(&obj->refCountRaw) & 0x3ff) == 0) {

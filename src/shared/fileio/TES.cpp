@@ -2088,10 +2088,10 @@ namespace ns_TES_CreateTextureImage {
 // bool abArchiveOnly, bool abSRGB): loads a texture through the texture database.
 
 // src: PC_PDB_2019 (NiRefObject)
-class LocalNiRefObject
+class NiRefObject
 {
 public:
-    virtual ~LocalNiRefObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
 
     void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
@@ -2105,7 +2105,7 @@ public:
 };
 
 // src: PC_PDB_2019 (NiTexture, reduced)
-class NiTexture final : public LocalNiRefObject
+class NiTexture final : public NiRefObject
 {
 };
 
@@ -4368,7 +4368,7 @@ void TES::UpdateFadeNodesForAttachedCells() {
 
 // @f4 0x1400fd350
 namespace ns_TES_UnloadAddonNodes {
-class DispatchInterface_28 {
+class IOTask {
 public:
 
     virtual uint64_t Invoke(uint32_t) = 0;
@@ -4385,7 +4385,7 @@ void TES_UnloadAddonNodes(uint64_t self)
     if (atomicValue3 != 0) {
         return;
     }
-    reinterpret_cast<DispatchInterface_28*>(value1)->Invoke(1);
+    reinterpret_cast<IOTask*>(value1)->Invoke(1);
     return;
 }
 }   // namespace ns_TES_UnloadAddonNodes
@@ -4396,16 +4396,16 @@ struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
 };
-class DispatchInterface_54 {
+class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 struct InterlockedWord4At30 {
     uint8_t precedingFields[48];
     volatile long value;
 };
-class DispatchInterface_32 {
+class IOTask {
 public:
 
     virtual uint64_t Invoke(uint32_t) = 0;
@@ -4419,7 +4419,7 @@ void TES_UnloadDefaultModels(uint64_t self)
         const uint32_t atomicValue361 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At30*>(value131)->value));
         if (!(atomicValue361 != 0)) {
             const uint64_t value421 = *reinterpret_cast<const uint64_t*>(value131);
-            reinterpret_cast<DispatchInterface_32*>(value131)->Invoke(1);
+            reinterpret_cast<IOTask*>(value131)->Invoke(1);
         }
     }
     const uint64_t value521 = *reinterpret_cast<const uint64_t*>(self + 0x100);
@@ -4428,7 +4428,7 @@ void TES_UnloadDefaultModels(uint64_t self)
         const uint32_t atomicValue751 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value521)->value));
         if (!(atomicValue751 != 0)) {
             const uint64_t value811 = *reinterpret_cast<const uint64_t*>(value521);
-            reinterpret_cast<DispatchInterface_54*>(value521)->Invoke();
+            reinterpret_cast<NiRefObject*>(value521)->DeleteThis();
         }
     }
 }
@@ -4436,7 +4436,7 @@ void TES_UnloadDefaultModels(uint64_t self)
 
 // @f4 0x1400fd940
 namespace ns_TES_UnPreloadForms {
-class DispatchInterface_28 {
+class IOTask {
 public:
 
     virtual uint64_t Invoke(uint32_t) = 0;
@@ -4453,7 +4453,7 @@ void TES_UnPreloadForms(uint64_t self)
     if (atomicValue3 != 0) {
         return;
     }
-    reinterpret_cast<DispatchInterface_28*>(value1)->Invoke(1);
+    reinterpret_cast<IOTask*>(value1)->Invoke(1);
     return;
 }
 }   // namespace ns_TES_UnPreloadForms
@@ -4845,16 +4845,16 @@ struct Point3 {
     Point3 operator+(const Point3& o) const { return Point3(x + o.x, y + o.y, z + o.z); }
 };
 
-struct RefObject {
+struct NiRefObject {
     virtual void Destroy();
     virtual void DeleteThis();
-    long refCount;
+    long m_uiRefCount;
 };
 
 struct CollisionFilter { uint8_t data[0x10]; uint32_t layer; };
 struct CollisionData { uint8_t data[0x18]; CollisionFilter* filter; };
 
-struct BSMultiBoundRoom : RefObject {
+struct BSMultiBoundRoom : NiRefObject {
     virtual void GetRTTI();
     virtual void V003();
     virtual void V004();
@@ -4934,7 +4934,7 @@ struct NodeArray {
     NodeArray* GetAt(uint16_t index) const { return index < count ? (NodeArray*)children[index] : 0; }
 };
 
-struct BSPortalGraph : RefObject {
+struct BSPortalGraph : NiRefObject {
     uint8_t data10[0x30];
     BSMultiBoundRoom** lMultiBoundRoomList_pBuffer;
     uint8_t data48[8];
@@ -5032,9 +5032,9 @@ static inline void* GetGridRoot(void* grid, const uint32_t& x, const uint32_t& y
     return *GridCellArray_Get(grid, x, y);
 }
 
-static inline void ReleaseObject(RefObject* object)
+static inline void ReleaseObject(NiRefObject* object)
 {
-    if (!_InterlockedDecrement(&object->refCount))
+    if (!_InterlockedDecrement(&object->m_uiRefCount))
         object->DeleteThis();
 }
 
@@ -5043,13 +5043,13 @@ struct ObjectPtr {
     explicit ObjectPtr(BSMultiBoundRoom* object) : p(object)
     {
         if (object)
-            _InterlockedIncrement(&object->refCount);
+            _InterlockedIncrement(&object->m_uiRefCount);
     }
     ObjectPtr& operator=(BSMultiBoundRoom* object)
     {
         if (p != object) {
             if (object)
-                _InterlockedIncrement(&object->refCount);
+                _InterlockedIncrement(&object->m_uiRefCount);
             BSMultiBoundRoom* old = p;
             p = object;
             if (old)
@@ -5885,14 +5885,14 @@ public:
     uint32_t capacity;
 };
 
-struct RefCounted {
+struct NiRefObject {
     virtual void Slot0();
     virtual void DeleteThis();
-    long refCount;
-    void IncRef() { _InterlockedIncrement(&refCount); }
+    long m_uiRefCount;
+    void IncRef() { _InterlockedIncrement(&m_uiRefCount); }
     void DecRef()
     {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
+        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
             DeleteThis();
     }
 };
@@ -5902,7 +5902,7 @@ struct TESObjectREFR {
     uint64_t SourceFiles;
     uint64_t field_10;
     uint64_t field_18;
-    RefCounted counted;
+    NiRefObject counted;
 
 };
 
@@ -6180,14 +6180,14 @@ public:
     uint32_t capacity;
 };
 
-struct RefCounted {
+struct NiRefObject {
     virtual void Slot0();
     virtual void DeleteThis();
-    long refCount;
-    void IncRef() { _InterlockedIncrement(&refCount); }
+    long m_uiRefCount;
+    void IncRef() { _InterlockedIncrement(&m_uiRefCount); }
     void DecRef()
     {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
+        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
             DeleteThis();
     }
 };
@@ -6197,7 +6197,7 @@ struct TESObjectREFR {
     uint64_t SourceFiles;
     uint64_t field_10;
     uint64_t field_18;
-    RefCounted counted;
+    NiRefObject counted;
 
 };
 
@@ -7704,7 +7704,7 @@ void UpdateFlagAcrossFourEntries(unsigned char* self, void* aiGridX, void* aiGri
 // @f4 0x140100d40
 namespace ns_TES_lambda_e4dbd311_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -7715,7 +7715,7 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int TES_lambda_e4dbd311_operator_call(void* self, Closable21e* apAlias)
+int TES_lambda_e4dbd311_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->close();

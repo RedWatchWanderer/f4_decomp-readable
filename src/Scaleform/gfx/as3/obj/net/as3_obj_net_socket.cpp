@@ -7924,9 +7924,9 @@ namespace ns_Scaleform_GFx_AS3_DefArgs3_ctor_ASString_AS3_Obj_Net_All {
 struct LocalSource;
 
 struct ASStringNode {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pData;
+    uint64_t pManager;
+    uint64_t pNextAlloc;
     long refCount;
 };
 
@@ -11969,9 +11969,9 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_net_URLVariables_ctor(URLVariables* ap
 
 // @f4 0x1421c33c0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_net_URLVariables_ctor {
-struct Object;
+struct URLVariables;
 
-struct Object
+struct URLVariables
 {
     void* m0; // +0x0
 };
@@ -11979,7 +11979,7 @@ struct Object
 extern unsigned char Scaleform_GFx_AS3_Instances_fl_net_URLVariables_vftable[];
 void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(void*);
 
-void* Scaleform_GFx_AS3_Instances_fl_net_URLVariables_ctor(Object* apArg1)
+void* Scaleform_GFx_AS3_Instances_fl_net_URLVariables_ctor(URLVariables* apArg1)
 {
     Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(apArg1);
     apArg1->m0 = Scaleform_GFx_AS3_Instances_fl_net_URLVariables_vftable;
@@ -12263,7 +12263,7 @@ namespace ns_Scaleform_Hash_dtor_Object {
 struct Element
 {
     int64_t unknown000;
-    uint8_t unknown008[0x10];
+    uint8_t CreateArena[0x10];
 };
 
 struct Buffer
@@ -12278,24 +12278,24 @@ struct Object
     Buffer* buffer;
 };
 
-struct Allocator
+struct MemoryHeap
 {
     virtual void unknown000() = 0;
-    virtual void unknown008() = 0;
-    virtual void unknown010() = 0;
-    virtual void unknown018() = 0;
-    virtual void unknown020() = 0;
-    virtual void unknown028() = 0;
-    virtual void unknown030() = 0;
-    virtual void unknown038() = 0;
-    virtual void unknown040() = 0;
+    virtual void CreateArena() = 0;
+    virtual void DestroyArena() = 0;
+    virtual void ArenaIsEmpty() = 0;
+    virtual void CreateHeap() = 0;
+    virtual void SetLimitHandler() = 0;
+    virtual void SetLimit() = 0;
+    virtual void AddRef() = 0;
+    virtual void Release() = 0;
     virtual void unknown048() = 0;
     virtual void unknown050() = 0;
-    virtual void unknown058() = 0;
-    virtual void unknown060(Buffer* buffer) = 0;
+    virtual void Realloc() = 0;
+    virtual void Free(Buffer* buffer) = 0;
 };
 
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_Hash_dtor_Instances(Object* object)
 {
@@ -12308,7 +12308,7 @@ void Scaleform_Hash_dtor_Instances(Object* object)
                 object->buffer->elements[i].unknown000 = -2;
         }
         if (object->buffer != NULL)
-            Scaleform_Memory_pGlobalHeap->unknown060(object->buffer);
+            Scaleform_Memory_pGlobalHeap->Free(object->buffer);
         object->buffer = NULL;
     }
 }
@@ -12319,7 +12319,7 @@ namespace ns_Scaleform_HashIdentity_dtor {
 struct Element
 {
     int64_t unknown000;
-    uint8_t unknown008[0x10];
+    uint8_t CreateArena[0x10];
 };
 
 struct Buffer
@@ -12334,24 +12334,24 @@ struct Object
     Buffer* buffer;
 };
 
-struct Allocator
+struct MemoryHeap
 {
     virtual void unknown000() = 0;
-    virtual void unknown008() = 0;
-    virtual void unknown010() = 0;
-    virtual void unknown018() = 0;
-    virtual void unknown020() = 0;
-    virtual void unknown028() = 0;
-    virtual void unknown030() = 0;
-    virtual void unknown038() = 0;
-    virtual void unknown040() = 0;
+    virtual void CreateArena() = 0;
+    virtual void DestroyArena() = 0;
+    virtual void ArenaIsEmpty() = 0;
+    virtual void CreateHeap() = 0;
+    virtual void SetLimitHandler() = 0;
+    virtual void SetLimit() = 0;
+    virtual void AddRef() = 0;
+    virtual void Release() = 0;
     virtual void unknown048() = 0;
     virtual void unknown050() = 0;
-    virtual void unknown058() = 0;
-    virtual void unknown060(Buffer* buffer) = 0;
+    virtual void Realloc() = 0;
+    virtual void Free(Buffer* buffer) = 0;
 };
 
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_HashIdentity_dtor(Object* object)
 {
@@ -12364,7 +12364,7 @@ void Scaleform_HashIdentity_dtor(Object* object)
                 object->buffer->elements[i].unknown000 = -2;
         }
         if (object->buffer != NULL)
-            Scaleform_Memory_pGlobalHeap->unknown060(object->buffer);
+            Scaleform_Memory_pGlobalHeap->Free(object->buffer);
         object->buffer = NULL;
     }
 }
@@ -12444,7 +12444,7 @@ struct Object
     Buffer* buffer;
 };
 
-struct Allocator
+struct MemoryHeap
 {
     virtual void unknown000() = 0;
     virtual void unknown008() = 0;
@@ -12461,7 +12461,7 @@ struct Allocator
     virtual void unknown060(Buffer* buffer) = 0;
 };
 
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_HashSet_dtor_Object(Object* object)
 {
@@ -12485,7 +12485,7 @@ namespace ns_Scaleform_HashSetBase_dtor_fl_Object {
 struct Element
 {
     int64_t unknown000;
-    uint8_t unknown008[0x10];
+    uint8_t CreateArena[0x10];
 };
 
 struct Buffer
@@ -12500,24 +12500,24 @@ struct Object
     Buffer* buffer;
 };
 
-struct Allocator
+struct MemoryHeap
 {
     virtual void unknown000() = 0;
-    virtual void unknown008() = 0;
-    virtual void unknown010() = 0;
-    virtual void unknown018() = 0;
-    virtual void unknown020() = 0;
-    virtual void unknown028() = 0;
-    virtual void unknown030() = 0;
-    virtual void unknown038() = 0;
-    virtual void unknown040() = 0;
+    virtual void CreateArena() = 0;
+    virtual void DestroyArena() = 0;
+    virtual void ArenaIsEmpty() = 0;
+    virtual void CreateHeap() = 0;
+    virtual void SetLimitHandler() = 0;
+    virtual void SetLimit() = 0;
+    virtual void AddRef() = 0;
+    virtual void Release() = 0;
     virtual void unknown048() = 0;
     virtual void unknown050() = 0;
-    virtual void unknown058() = 0;
-    virtual void unknown060(Buffer* buffer) = 0;
+    virtual void Realloc() = 0;
+    virtual void Free(Buffer* buffer) = 0;
 };
 
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_HashSetBase_dtor_fl_Object(Object* object)
 {
@@ -12530,7 +12530,7 @@ void Scaleform_HashSetBase_dtor_fl_Object(Object* object)
                 object->buffer->elements[i].unknown000 = -2;
         }
         if (object->buffer != NULL)
-            Scaleform_Memory_pGlobalHeap->unknown060(object->buffer);
+            Scaleform_Memory_pGlobalHeap->Free(object->buffer);
         object->buffer = NULL;
     }
 }
@@ -12556,7 +12556,7 @@ struct Object
     Buffer* buffer;
 };
 
-struct Allocator
+struct MemoryHeap
 {
     virtual void unknown000() = 0;
     virtual void unknown008() = 0;
@@ -12573,7 +12573,7 @@ struct Allocator
     virtual void unknown060(Buffer* buffer) = 0;
 };
 
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_HashUncached_dtor(Object* object)
 {
@@ -12799,7 +12799,7 @@ extern "C" void Scaleform_GFx_AS3_UnboxArgV3_dtor_SPtr(UnboxArgV2Shape* self)
 // @f4 0x1421c3fa0
 namespace ns_Scaleform_GFx_AS3_ASSharedObjectLoader_dtor {
 struct ASSharedObjectLoader;
-struct Object2;
+struct MemoryHeap;
 
 struct ASSharedObjectLoader
 {
@@ -12807,31 +12807,31 @@ struct ASSharedObjectLoader
     void* m20; // +0x20
 };
 
-struct Object2
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object2* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountNTSImplCore_dtor(ASSharedObjectLoader*);
 
 void Scaleform_GFx_AS3_ASSharedObjectLoader_dtor(ASSharedObjectLoader* apArg1)
 {
     if (apArg1->m20 != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1->m20);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1->m20);
     }
     Scaleform_RefCountNTSImplCore_dtor(apArg1);
 }
@@ -12857,7 +12857,7 @@ struct DataWriter
     Buffer* VisitedObjects;
 };
 
-struct Allocator
+struct MemoryHeap
 {
     virtual void unknown000() = 0;
     virtual void unknown008() = 0;
@@ -12874,7 +12874,7 @@ struct Allocator
     virtual void unknown060(Buffer* buffer) = 0;
 };
 
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_GFx_AS3_Instances_fl_net_SharedObject_FlushImpl_DataWriter_dtor(DataWriter* object)
 {
@@ -14724,9 +14724,9 @@ extern "C" void* Scaleform_HashNode_scalar_deleting_dtor_fl_net(Node* p, unsigne
 
 // @f4 0x1421c5000
 namespace ns_Scaleform_RefCountBaseNTS_scalar_deleting_dtor_SharedObjectVisitor {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -14743,7 +14743,7 @@ struct Object
     virtual void vf12(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountNTSImplCore_dtor(void*, int);
 
 void* Scaleform_RefCountBaseNTS_scalar_deleting_dtor_SharedObjectVisitor(void* apArg1, int apArg2)
@@ -14759,7 +14759,7 @@ void* Scaleform_RefCountBaseNTS_scalar_deleting_dtor_SharedObjectVisitor(void* a
 
 // @f4 0x1421c5040
 namespace ns_Scaleform_GFx_AS3_ASSharedObjectLoader_scalar_deleting_dtor {
-struct Manager
+struct MemoryHeap
 {
     virtual void unk00();
     virtual void unk08();
@@ -14776,7 +14776,7 @@ struct Manager
     virtual void unk60(void* arg);
 };
 
-extern Manager* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct ASSharedObjectLoader
 {
@@ -14811,7 +14811,7 @@ namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_net_FileFilter_scalar_deleting_dto
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(const void* obj);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* obj);
 
-struct ScaleformMemoryHeap {
+struct MemoryHeap {
     virtual void Slot00() = 0;
     virtual void Slot01() = 0;
     virtual void Slot02() = 0;
@@ -14827,7 +14827,7 @@ struct ScaleformMemoryHeap {
     virtual void Free(void* ptr) = 0;
 };
 
-extern "C" ScaleformMemoryHeap* Scaleform_Memory_pGlobalHeap;
+extern "C" MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct Traits {
     uint8_t pad00[0x20];
@@ -15008,26 +15008,26 @@ Traits* target(Traits* self, uint32_t flags) {
 
 // @f4 0x1421c53b0
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_net_NetConnection_scalar_deleting_dtor {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_GFx_AS3_InstanceTraits_CTraits_dtor(void*, int);
 
 void* Scaleform_GFx_AS3_InstanceTraits_fl_net_NetConnection_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -15035,7 +15035,7 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_net_NetConnection_scalar_deleting_dtor
     Scaleform_GFx_AS3_InstanceTraits_CTraits_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -15043,26 +15043,26 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_net_NetConnection_scalar_deleting_dtor
 
 // @f4 0x1421c53f0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_net_NetConnection_scalar_deleting_dtor {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_dtor(void*, int);
 
 void* Scaleform_GFx_AS3_Instances_fl_net_NetConnection_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -15070,7 +15070,7 @@ void* Scaleform_GFx_AS3_Instances_fl_net_NetConnection_scalar_deleting_dtor(void
     Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -15107,26 +15107,26 @@ Traits* target(Traits* self, uint32_t flags) {
 
 // @f4 0x1421c54a0
 namespace ns_Scaleform_GFx_AS3_Classes_fl_net_ObjectEncoding_scalar_deleting_dtor {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_GFx_AS3_Class_dtor(void*, int);
 
 void* Scaleform_GFx_AS3_Classes_fl_net_ObjectEncoding_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -15134,7 +15134,7 @@ void* Scaleform_GFx_AS3_Classes_fl_net_ObjectEncoding_scalar_deleting_dtor(void*
     Scaleform_GFx_AS3_Class_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -15201,7 +15201,7 @@ Traits* target(Traits* self, uint32_t flags) {
 // @f4 0x1421c55c0
 namespace ns_Scaleform_GFx_AS3_Classes_fl_net_SharedObject_scalar_deleting_dtor {
 struct SharedObject;
-struct Object2;
+struct MemoryHeap;
 
 struct SharedObject
 {
@@ -15209,24 +15209,24 @@ struct SharedObject
     unsigned char m50; // +0x50
 };
 
-struct Object2
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object2* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_GFx_AS3_Class_dtor(void*);
 void Scaleform_HashSetBase_dtor_fl_net(void*, int);
 
@@ -15236,7 +15236,7 @@ void* Scaleform_GFx_AS3_Classes_fl_net_SharedObject_scalar_deleting_dtor(SharedO
     Scaleform_GFx_AS3_Class_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -15244,26 +15244,26 @@ void* Scaleform_GFx_AS3_Classes_fl_net_SharedObject_scalar_deleting_dtor(SharedO
 
 // @f4 0x1421c5610
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_net_SharedObject_scalar_deleting_dtor {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_GFx_AS3_InstanceTraits_CTraits_dtor(void*, int);
 
 void* Scaleform_GFx_AS3_InstanceTraits_fl_net_SharedObject_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -15271,7 +15271,7 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_net_SharedObject_scalar_deleting_dtor(
     Scaleform_GFx_AS3_InstanceTraits_CTraits_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -15279,26 +15279,26 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_net_SharedObject_scalar_deleting_dtor(
 
 // @f4 0x1421c5650
 namespace ns_Scaleform_GFx_AS3_Instances_fl_net_SharedObject_scalar_deleting_dtor {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_GFx_AS3_Instances_fl_net_SharedObject_dtor(void*, int);
 
 void* Scaleform_GFx_AS3_Instances_fl_net_SharedObject_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -15306,7 +15306,7 @@ void* Scaleform_GFx_AS3_Instances_fl_net_SharedObject_scalar_deleting_dtor(void*
     Scaleform_GFx_AS3_Instances_fl_net_SharedObject_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -15343,26 +15343,26 @@ Traits* target(Traits* self, uint32_t flags) {
 
 // @f4 0x1421c5700
 namespace ns_Scaleform_GFx_AS3_Classes_fl_net_SharedObjectFlushStatus_scalar_deleting_dtor {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_GFx_AS3_Class_dtor(void*, int);
 
 void* Scaleform_GFx_AS3_Classes_fl_net_SharedObjectFlushStatus_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -15370,7 +15370,7 @@ void* Scaleform_GFx_AS3_Classes_fl_net_SharedObjectFlushStatus_scalar_deleting_d
     Scaleform_GFx_AS3_Class_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -15378,26 +15378,26 @@ void* Scaleform_GFx_AS3_Classes_fl_net_SharedObjectFlushStatus_scalar_deleting_d
 
 // @f4 0x1421c5740
 namespace ns_Scaleform_GFx_SharedObjectVisitor_scalar_deleting_dtor {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountNTSImplCore_dtor(void*, int);
 
 void* Scaleform_GFx_SharedObjectVisitor_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -15405,7 +15405,7 @@ void* Scaleform_GFx_SharedObjectVisitor_scalar_deleting_dtor(void* apArg1, int a
     Scaleform_RefCountNTSImplCore_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -15442,9 +15442,9 @@ Traits* target(Traits* self, uint32_t flags) {
 
 // @f4 0x1421c57f0
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_net_Socket_scalar_deleting_dtor {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -15461,7 +15461,7 @@ struct Object
     virtual void vf12(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_GFx_AS3_InstanceTraits_CTraits_dtor(void*, int);
 
 void* Scaleform_GFx_AS3_InstanceTraits_fl_net_Socket_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -15477,26 +15477,26 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_net_Socket_scalar_deleting_dtor(void* 
 
 // @f4 0x1421c5830
 namespace ns_Scaleform_GFx_AS3_Instances_fl_net_Socket_scalar_deleting_dtor {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_dtor(void*, int);
 
 void* Scaleform_GFx_AS3_Instances_fl_net_Socket_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -15504,7 +15504,7 @@ void* Scaleform_GFx_AS3_Instances_fl_net_Socket_scalar_deleting_dtor(void* apArg
     Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -15583,7 +15583,7 @@ struct LocalRefCounted;
 
 struct URLLoader;
 
-struct LocalManager {
+struct MemoryHeap {
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
@@ -15653,7 +15653,7 @@ URLLoader* Scaleform_GFx_AS3_Instances_fl_net_URLLoader_scalar_deleting_dtor(URL
 
     if (release & 1)
     {
-        LocalManager* manager = (*reinterpret_cast<LocalManager**>(&Scaleform_Memory_pGlobalHeap));
+        MemoryHeap* manager = (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap));
         manager->unk60(object);
     }
 
@@ -15692,26 +15692,26 @@ Traits* target(Traits* self, uint32_t flags) {
 
 // @f4 0x1421c5a10
 namespace ns_Scaleform_GFx_AS3_Classes_fl_net_URLLoaderDataFormat_scalar_deleting_dtor {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_GFx_AS3_Class_dtor(void*, int);
 
 void* Scaleform_GFx_AS3_Classes_fl_net_URLLoaderDataFormat_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -15719,7 +15719,7 @@ void* Scaleform_GFx_AS3_Classes_fl_net_URLLoaderDataFormat_scalar_deleting_dtor(
     Scaleform_GFx_AS3_Class_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -15756,26 +15756,26 @@ Traits* target(Traits* self, uint32_t flags) {
 
 // @f4 0x1421c5ac0
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_net_URLRequest_scalar_deleting_dtor {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_GFx_AS3_InstanceTraits_CTraits_dtor(void*, int);
 
 void* Scaleform_GFx_AS3_InstanceTraits_fl_net_URLRequest_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -15783,7 +15783,7 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_net_URLRequest_scalar_deleting_dtor(vo
     Scaleform_GFx_AS3_InstanceTraits_CTraits_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -15791,26 +15791,26 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_net_URLRequest_scalar_deleting_dtor(vo
 
 // @f4 0x1421c5b00
 namespace ns_Scaleform_GFx_AS3_Instances_fl_net_URLRequest_scalar_deleting_dtor {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_GFx_AS3_Instances_fl_net_URLRequest_dtor(void*, int);
 
 void* Scaleform_GFx_AS3_Instances_fl_net_URLRequest_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -15818,7 +15818,7 @@ void* Scaleform_GFx_AS3_Instances_fl_net_URLRequest_scalar_deleting_dtor(void* a
     Scaleform_GFx_AS3_Instances_fl_net_URLRequest_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -15855,26 +15855,26 @@ Traits* target(Traits* self, uint32_t flags) {
 
 // @f4 0x1421c5bb0
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_net_URLRequestHeader_scalar_deleting_dtor {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_GFx_AS3_InstanceTraits_CTraits_dtor(void*, int);
 
 void* Scaleform_GFx_AS3_InstanceTraits_fl_net_URLRequestHeader_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -15882,7 +15882,7 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_net_URLRequestHeader_scalar_deleting_d
     Scaleform_GFx_AS3_InstanceTraits_CTraits_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -15893,7 +15893,7 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_net_URLRequestHeader_scalar_deleting
 struct URLRequestHeader;
 struct Object2;
 struct Object3;
-struct Object4;
+struct MemoryHeap;
 
 struct URLRequestHeader
 {
@@ -15914,24 +15914,24 @@ struct Object3
     int m18; // +0x18
 };
 
-struct Object4
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object4* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_GFx_AS3_Instance_dtor(void*);
 void Scaleform_GFx_ASStringNode_ReleaseNode(void*);
 
@@ -15950,7 +15950,7 @@ void* Scaleform_GFx_AS3_Instances_fl_net_URLRequestHeader_scalar_deleting_dtor(U
     Scaleform_GFx_AS3_Instance_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -15987,26 +15987,26 @@ Traits* target(Traits* self, uint32_t flags) {
 
 // @f4 0x1421c5cc0
 namespace ns_Scaleform_GFx_AS3_Classes_fl_net_URLRequestMethod_scalar_deleting_dtor {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_GFx_AS3_Class_dtor(void*, int);
 
 void* Scaleform_GFx_AS3_Classes_fl_net_URLRequestMethod_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -16014,7 +16014,7 @@ void* Scaleform_GFx_AS3_Classes_fl_net_URLRequestMethod_scalar_deleting_dtor(voi
     Scaleform_GFx_AS3_Class_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -16051,9 +16051,9 @@ Traits* target(Traits* self, uint32_t flags) {
 
 // @f4 0x1421c5de0
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_net_URLVariables_scalar_deleting_dtor {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -16070,7 +16070,7 @@ struct Object
     virtual void vf12(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_GFx_AS3_InstanceTraits_CTraits_dtor(void*, int);
 
 void* Scaleform_GFx_AS3_InstanceTraits_fl_net_URLVariables_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -16086,9 +16086,9 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_net_URLVariables_scalar_deleting_dtor(
 
 // @f4 0x1421c5e20
 namespace ns_Scaleform_GFx_AS3_Instances_fl_net_URLVariables_scalar_deleting_dtor {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -16105,7 +16105,7 @@ struct Object
     virtual void vf12(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_GFx_AS3_Instance_dtor(void*, int);
 
 void* Scaleform_GFx_AS3_Instances_fl_net_URLVariables_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -16908,21 +16908,21 @@ void Scaleform_HashSetBase_CheckExpand_fl_net(Container* object, void* pmemAddr)
 
 // @f4 0x1421c68b0
 namespace ns_Scaleform_ArrayBase_Clear_Object {
-struct Manager
+struct MemoryHeap
 {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void unknown048();
     virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060(void* pointer);
+    virtual void Realloc();
+    virtual void Free(void* pointer);
 };
 
 struct Object
@@ -16932,7 +16932,7 @@ struct Object
     uint64_t unknown010;
 };
 
-extern Manager* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ArrayBase_Clear_Object(Object* object)
 {
@@ -16943,7 +16943,7 @@ void Scaleform_ArrayBase_Clear_Object(Object* object)
     }
     if (object->pointer != NULL)
     {
-        Scaleform_Memory_pGlobalHeap->unknown060(object->pointer);
+        Scaleform_Memory_pGlobalHeap->Free(object->pointer);
         object->pointer = NULL;
     }
     object->unknown010 = 0ull;
@@ -16971,7 +16971,7 @@ struct Object
     Buffer* buffer;
 };
 
-struct Allocator
+struct MemoryHeap
 {
     virtual void unknown000() = 0;
     virtual void unknown008() = 0;
@@ -16988,7 +16988,7 @@ struct Allocator
     virtual void unknown060(Buffer* buffer) = 0;
 };
 
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_HashSetBase_Clear_Object(Object* object)
 {
@@ -18219,9 +18219,9 @@ LoadedInfo* Hash<MovieDefKey, LoadedInfo, IdentityHash<MovieDefKey>, AllocatorGH
 // @f4 0x1421c7410
 namespace ns_Scaleform_Hash_Get_fl_net {
 struct ASStringNode {
-    void* unk00;
-    void* unk08;
-    void* unk10;
+    void* pData;
+    void* pManager;
+    void* pNextAlloc;
     unsigned long unk18;
     unsigned long m_hash; // hash value of the string
 };
@@ -19792,7 +19792,7 @@ struct RefObject {
 
 struct StringManager {
     uint8_t unk00[0x208];
-    void* unk208;
+    void* pStringManager;
 };
 
 struct VM {
@@ -19841,7 +19841,7 @@ inline void Value::Release()
 
 void URLLoader::SetTextString(void* pdata)
 {
-    void* chainValue = unk28->unk80->StringManagerRef->unk208;
+    void* chainValue = unk28->unk80->StringManagerRef->pStringManager;
     RefObject* object = Scaleform_GFx_ASStringManager_CreateStringNode_char(chainValue, pdata);
 
     RefObject* dataStr = object;
@@ -21656,7 +21656,7 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_net_URLRequest_followRedirectsGet {
 struct URLRequest;
 struct Traits;
 struct VM;
-struct Object4;
+struct FlashUI;
 
 struct URLRequest
 {
@@ -21674,10 +21674,10 @@ struct Traits
 struct VM
 {
     uint8_t pad0[0x20];
-    Object4* m20; // +0x20
+    FlashUI* m20; // +0x20
 };
 
-struct Object4
+struct FlashUI
 {
     virtual void vf0();
     virtual void vf1(int, const char*);
@@ -21695,7 +21695,7 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_net_URLRequest_followRedirectsSet {
 struct URLRequest;
 struct Object2;
 struct Object3;
-struct Object4;
+struct FlashUI;
 
 struct URLRequest
 {
@@ -21713,10 +21713,10 @@ struct Object2
 struct Object3
 {
     uint8_t pad0[0x20];
-    Object4* m20; // +0x20
+    FlashUI* m20; // +0x20
 };
 
-struct Object4
+struct FlashUI
 {
     virtual void vf0();
     virtual void vf1(int, const char*);
@@ -21734,7 +21734,7 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_net_SharedObject_fpsSet {
 struct SharedObject;
 struct Object2;
 struct Object3;
-struct Object4;
+struct FlashUI;
 
 struct SharedObject
 {
@@ -21752,10 +21752,10 @@ struct Object2
 struct Object3
 {
     uint8_t pad0[0x20];
-    Object4* m20; // +0x20
+    FlashUI* m20; // +0x20
 };
 
-struct Object4
+struct FlashUI
 {
     virtual void vf0();
     virtual void vf1(int, const char*);

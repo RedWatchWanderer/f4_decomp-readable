@@ -356,7 +356,7 @@ struct InventoryItem
     ItemObject* object;   // 00
 };
 
-class StackHandler
+class BGSKeywordForm
 {
 public:
     virtual void Unk00();
@@ -366,7 +366,7 @@ public:
 struct HandlerHolder
 {
     void* unk00;
-    StackHandler handler;   // 08
+    BGSKeywordForm handler;   // 08
 };
 
 struct InventoryUserUIInterfaceEntry
@@ -1148,9 +1148,9 @@ public:
 };
 
 
-class BGSKeywordHolder {
+class BGSKeywordForm {
 public:
-	virtual ~BGSKeywordHolder();
+	virtual ~BGSKeywordForm();
 	virtual bool Check(void* apKeyword, TBO_InstanceData* apInstance);
 };
 
@@ -1163,7 +1163,7 @@ public:
 class TESObjectARMO : public TESBoundObject {
 public:
 	uint8_t pad[0x138 - sizeof(TESBoundObject)];
-	BGSKeywordHolder Keywords;
+	BGSKeywordForm Keywords;
 	uint8_t pad2[0x16C - 0x140];
 	uint8_t ucFlags;
 };
@@ -1492,7 +1492,7 @@ skip:
 
 // @f4 0x140af0250
 namespace ns_InventoryUserUIUtils_FindDroppedItemReference_ExtraDataList {
-struct HandleRefObject
+struct NiRefObject
 {
     virtual void v0();
     virtual void DeleteThis();
@@ -1502,7 +1502,7 @@ struct HandleRefObject
 struct TESObjectREFR
 {
     char pad00[0x20];
-    HandleRefObject handleRefObject;   // 0x20
+    NiRefObject handleRefObject;   // 0x20
     char pad30[0x100 - 0x30];
     ExtraDataList* parent;                     // 0x100
 };
@@ -1548,12 +1548,12 @@ bool Owner::InventoryUserUIUtils_FindDroppedItemReference_ExtraDataList(void* ar
                 *arspDroppedItem = sp.ptr;
                 if (old)
                 {
-                    HandleRefObject* o = &old->handleRefObject;
+                    NiRefObject* o = &old->handleRefObject;
                     if (((_InterlockedExchangeAdd(&o->count, -1) - 1) & 0x3ff) == 0)
                         o->DeleteThis();
                 }
             }
-            HandleRefObject* o = &sp.ptr->handleRefObject;
+            NiRefObject* o = &sp.ptr->handleRefObject;
             if (((_InterlockedExchangeAdd(&o->count, -1) - 1) & 0x3ff) == 0)
                 o->DeleteThis();
             break;
@@ -1561,7 +1561,7 @@ bool Owner::InventoryUserUIUtils_FindDroppedItemReference_ExtraDataList(void* ar
         node = node->next;
         if (refr)
         {
-            HandleRefObject* o = &refr->handleRefObject;
+            NiRefObject* o = &refr->handleRefObject;
             if (((_InterlockedExchangeAdd(&o->count, -1) - 1) & 0x3ff) == 0)
                 o->DeleteThis();
         }
@@ -1904,7 +1904,7 @@ struct TESObjectWEAP : TESForm
 };
 
 
-struct KeywordForm
+struct BGSKeywordForm
 {
     virtual void Function00();
     virtual bool HasKeyword(BGSKeyword* keyword, ExtraDataList* extra);
@@ -1913,7 +1913,7 @@ struct KeywordForm
 struct KeywordHolder
 {
     uint64_t header;
-    KeywordForm keywords;
+    BGSKeywordForm keywords;
 };
 
 struct BGSInventoryItem
@@ -2180,16 +2180,16 @@ struct Object
     signed char weaponType;
 };
 
-struct Object3
+struct BGSBipedObjectForm
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void vf5();
     virtual void vf6();
-    virtual unsigned char vf7(int);
+    virtual unsigned char FillsBipedSlot(int);
 };
 
 extern void* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
@@ -2242,8 +2242,8 @@ int TheBestFunctor::InventoryUserUIUtils_TheBestFunctor_operator_call(InventoryU
             int slot = 0;
             do
             {
-                Object3* bipedModel = reinterpret_cast<Object3*>(&object->bipedModel);
-                if (bipedModel->vf7(slot) != 0)
+                BGSBipedObjectForm* bipedModel = reinterpret_cast<BGSBipedObjectForm*>(&object->bipedModel);
+                if (bipedModel->FillsBipedSlot(slot) != 0)
                     goto foundSlot;
                 ++slot;
             } while (slot < 0x20);
@@ -2886,96 +2886,96 @@ namespace ns_InventoryUserUIInterface_lambda_e1ea9bd4_operator_call {
 
 struct ValueObject;
 
-class ValueActor
+class TESObjectWEAP
 {
 public:
     virtual void Unk_00();
-    virtual void Unk_01();
-    virtual void Unk_02();
-    virtual void Unk_03();
-    virtual void Unk_04();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void Unk_05();
     virtual void Unk_06();
-    virtual void Unk_07();
-    virtual void Unk_08();
-    virtual void Unk_09();
-    virtual void Unk_0A();
-    virtual void Unk_0B();
-    virtual void Unk_0C();
-    virtual void Unk_0D();
-    virtual void Unk_0E();
-    virtual void Unk_0F();
-    virtual void Unk_10();
-    virtual void Unk_11();
-    virtual void Unk_12();
-    virtual void Unk_13();
-    virtual void Unk_14();
-    virtual void Unk_15();
-    virtual void Unk_16();
-    virtual void Unk_17();
-    virtual void Unk_18();
-    virtual void Unk_19();
-    virtual void Unk_1A();
-    virtual void Unk_1B();
-    virtual void Unk_1C();
-    virtual void Unk_1D();
-    virtual void Unk_1E();
-    virtual void Unk_1F();
-    virtual void Unk_20();
-    virtual void Unk_21();
-    virtual void Unk_22();
-    virtual void Unk_23();
-    virtual void Unk_24();
-    virtual void Unk_25();
-    virtual void Unk_26();
-    virtual void Unk_27();
-    virtual void Unk_28();
-    virtual void Unk_29();
-    virtual void Unk_2A();
-    virtual void Unk_2B();
-    virtual void Unk_2C();
-    virtual void Unk_2D();
-    virtual void Unk_2E();
-    virtual void Unk_2F();
-    virtual void Unk_30();
-    virtual void Unk_31();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange();
+    virtual void RemoveChange();
+    virtual void FindInFileFast();
+    virtual void CheckSaveGame();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void InitItemImpl();
+    virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType();
+    virtual void GetFormDetailedString();
+    virtual void GetKnown();
+    virtual void GetRandomAnim();
+    virtual void GetPlayable();
+    virtual void IsHeadingMarker();
+    virtual void IsHeadtrackMarker();
+    virtual void GetDangerous();
+    virtual void QHasCurrents();
+    virtual void GetObstacle();
+    virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap();
+    virtual void GetMustUpdate();
+    virtual void SetOnLocalMap();
+    virtual void GetIgnoredBySandbox();
+    virtual void SetDelete();
+    virtual void SetAltered();
+    virtual void SaveObjectBound();
+    virtual void LoadObjectBound();
+    virtual void SavePreviewTransform();
+    virtual void LoadPreviewTransform();
+    virtual void IsBoundObject();
+    virtual void IsObject();
+    virtual void IsMagicItem();
+    virtual void IsWater();
     virtual void Unk_32();
     virtual void Unk_33();
-    virtual void Unk_34();
-    virtual void Unk_35();
-    virtual void Unk_36();
-    virtual void Unk_37();
-    virtual void Unk_38();
-    virtual void Unk_39();
-    virtual void Unk_3A();
-    virtual void Unk_3B();
-    virtual void Unk_3C();
-    virtual void Unk_3D();
-    virtual void Unk_3E();
-    virtual void Unk_3F();
-    virtual void Unk_40();
-    virtual void Unk_41();
-    virtual void Unk_42();
-    virtual void Unk_43();
-    virtual void Unk_44();
-    virtual void Unk_45();
-    virtual void Unk_46();
-    virtual void Unk_47();
-    virtual void Unk_48();
-    virtual void Unk_49();
-    virtual void Unk_4A();
-    virtual void Unk_4B();
-    virtual void Unk_4C();
-    virtual void Unk_4D();
+    virtual void GetRefCount();
+    virtual void GetTextForParsedSubTag();
+    virtual void Copy();
+    virtual void BelongsInGroup();
+    virtual void CreateGroupData();
+    virtual void GetFormEditorIDLength();
+    virtual void GetFormEditorID();
+    virtual void SetFormEditorID();
+    virtual void IsParentForm();
+    virtual void IsParentFormTree();
+    virtual void IsFormTypeChild();
+    virtual void LoopingActivate();
+    virtual void Activate();
+    virtual void SetFormID();
+    virtual void GetObjectTypeName();
+    virtual void QAvailableInGame();
+    virtual void GetObjectTemplate();
+    virtual void GetPreviewTransform();
+    virtual void GetSoundTagComponent();
+    virtual void GetFilledSlots();
+    virtual void GetFilledSlotsImpl();
+    virtual void GetDesirability();
+    virtual void IsBoundAnimObject();
+    virtual void GetWaterType();
+    virtual void IsAutoCalc();
+    virtual void SetAutoCalc();
     virtual void Unk_4E();
-    virtual void Unk_4F();
-    virtual void Unk_50();
-    virtual void Unk_51();
+    virtual void UnClone3D();
+    virtual void IsMarker();
+    virtual void IsOcclusionMarker();
     virtual void Unk_52();
-    virtual void Unk_53();
-    virtual void Unk_54();
-    virtual void Unk_55();
-    virtual void Unk_56();
+    virtual void IncRef();
+    virtual void DecRef();
+    virtual void LoadGraphics();
+    virtual void CreateInstanceData();
     virtual ValueObject* GetDefaultObject();
 };
 
@@ -2988,16 +2988,16 @@ struct ValueItem
 extern float real_3f800000;
 
 ValueObject* ExtraDataList_GetInstanceData(void* a_base);
-float CombatFormulas_GetWeaponDisplayRateOfFire(ValueActor* a_actor, ValueObject* a_object);
+float CombatFormulas_GetWeaponDisplayRateOfFire(TESObjectWEAP* a_actor, ValueObject* a_object);
 
 struct ValueEvaluator
 {
-    float InventoryUserUIInterface_lambda_e1ea9bd4_operator_call(ValueActor** a_actor, ValueItem* a_item);
+    float InventoryUserUIInterface_lambda_e1ea9bd4_operator_call(TESObjectWEAP** a_actor, ValueItem* a_item);
 };
 
-float ValueEvaluator::InventoryUserUIInterface_lambda_e1ea9bd4_operator_call(ValueActor** apItem, ValueItem* apStack)
+float ValueEvaluator::InventoryUserUIInterface_lambda_e1ea9bd4_operator_call(TESObjectWEAP** apItem, ValueItem* apStack)
 {
-    ValueActor* actor = *apItem;
+    TESObjectWEAP* actor = *apItem;
     if (actor) {
         ValueObject* object = 0;
         if (apStack) {
@@ -3070,16 +3070,16 @@ float InventoryUserUIInterface_lambda_e1ea9bd4_helper_func_cdecl(BGSInventoryIte
 
 // @f4 0x140af1fe0
 namespace ns_InventoryUserUIInterface_lambda_6e506556_operator_call {
-struct RefObj
+struct TBO_InstanceData
 {
-    virtual ~RefObj() throw();
-    long refCount;      // 0x8
+    virtual ~TBO_InstanceData() throw();
+    long uiRefCount;      // 0x8
 };
 
 struct Holder
 {
     void* first;                // 0x0
-    RefObj* obj;      // 0x8
+    TBO_InstanceData* obj;      // 0x8
 };
 
 struct Target;
@@ -3101,8 +3101,8 @@ Holder* Lambda::InventoryUserUIInterface_lambda_6e506556_operator_call(Holder* o
     Target* t = **src;
     Holder* h = BGSObjectInstance_ctor_TESForm(&tmp, t, BGSInventoryItem_GetInstanceData(*src, *index));
     BGSObjectInstance_ctor_TESForm(out, h->first, h->obj);
-    RefObj* o = tmp.obj;
-    if (o && _InterlockedDecrement(&o->refCount) == 0)
+    TBO_InstanceData* o = tmp.obj;
+    if (o && _InterlockedDecrement(&o->uiRefCount) == 0)
         delete o;
     return out;
 }
@@ -3297,17 +3297,17 @@ struct Context
     Wrapper* target;
 };
 
-struct SubObject
+struct TESFullName
 {
     virtual void unk00() {}
-    virtual void unk08() {}
-    virtual void unk10() {}
-    virtual void unk18() {}
-    virtual void unk20() {}
+    virtual void GetFormComponentType() {}
+    virtual void InitializeDataComponent() {}
+    virtual void ClearDataComponent() {}
+    virtual void InitComponent() {}
     virtual void unk28() {}
     virtual void unk30() {}
-    virtual void unk38() {}
-    virtual void* unk40() { return 0; }
+    virtual void GetFullNameLength() {}
+    virtual void* GetFullName() { return 0; }
 };
 
 struct BoundObject
@@ -3315,7 +3315,7 @@ struct BoundObject
     uint8_t unk00[0x1a];
     uint8_t kind;
     uint8_t unk1b[0x4d];
-    SubObject sub;
+    TESFullName sub;
 };
 
 struct FavoriteManager;
@@ -3349,7 +3349,7 @@ int InventoryUserUIInterface_lambda_ca715b8d_operator_call(Context* context, Bou
     Scaleform_GFx_Movie_CreateObject(context->source->interface, &elemObj, 0, 0, 0);
 
     {
-        Value text(object->sub.unk40());
+        Value text(object->sub.GetFullName());
         Scaleform_GFx_Value_ObjectInterface_SetMember(elemObj.interface, elemObj.payload.object, "text", text, IsObjectType(elemObj));
         ReleaseValue(text);
     }
@@ -7373,17 +7373,17 @@ void BSTArray_dtor_BSStringT_char_1_DynamicMemoryManagementPol_BSScrapArrayAlloc
 namespace ns_BSTCachedCalculation_lambda_6e506556_dtor {
 // src: modding community (BSIntrusiveRefCounted: a reference count at +8 of an object deleted through its virtual
 // destructor when the count reaches zero)
-class IntrusiveCountedObject {
+class TBO_InstanceData {
 public:
-    virtual ~IntrusiveCountedObject();
+    virtual ~TBO_InstanceData();
 
-    long refCount;  // 08
+    long uiRefCount;  // 08
 };
 
 // src: reasoned name. An optional intrusively counted pointer at +8 with its flag at +0x10.
 struct OptionalIntrusivePtrF10 {
     char unk00[8];
-    IntrusiveCountedObject* object;  // 08
+    TBO_InstanceData* object;  // 08
     bool present;                    // 10
 };
 
@@ -7392,8 +7392,8 @@ struct OptionalIntrusivePtrF10 {
 void BSTCachedCalculation_lambda_6e506556_dtor(OptionalIntrusivePtrF10* optional)
 {
     if (optional->present) {
-        IntrusiveCountedObject* object = optional->object;
-        if (object && _InterlockedDecrement(&object->refCount) == 0) {
+        TBO_InstanceData* object = optional->object;
+        if (object && _InterlockedDecrement(&object->uiRefCount) == 0) {
             delete object;
         }
         optional->present = false;
@@ -7405,17 +7405,17 @@ void BSTCachedCalculation_lambda_6e506556_dtor(OptionalIntrusivePtrF10* optional
 namespace ns_BSTOptional_BGSObjectInstanceT_TESObjectWEAP_dtor {
 // src: modding community (BSIntrusiveRefCounted: a reference count at +8 of an object deleted through its virtual
 // destructor when the count reaches zero)
-class IntrusiveCountedObject {
+class TBO_InstanceData {
 public:
-    virtual ~IntrusiveCountedObject();
+    virtual ~TBO_InstanceData();
 
-    long refCount;  // 08
+    long uiRefCount;  // 08
 };
 
 // src: reasoned name. An optional intrusively counted pointer at +8 with its flag at +0x10.
 struct OptionalIntrusivePtrF10 {
     char unk00[8];
-    IntrusiveCountedObject* object;  // 08
+    TBO_InstanceData* object;  // 08
     bool present;                    // 10
 };
 
@@ -7424,8 +7424,8 @@ struct OptionalIntrusivePtrF10 {
 void BSTOptional_BGSObjectInstanceT_TESObjectWEAP_dtor(OptionalIntrusivePtrF10* optional)
 {
     if (optional->present) {
-        IntrusiveCountedObject* object = optional->object;
-        if (object && _InterlockedDecrement(&object->refCount) == 0) {
+        TBO_InstanceData* object = optional->object;
+        if (object && _InterlockedDecrement(&object->uiRefCount) == 0) {
             delete object;
         }
         optional->present = false;
@@ -7449,16 +7449,16 @@ void MainStatusHandler_dtor_InventoryUserUIInterface(void** apThis)
 
 // @f4 0x140af78f0
 namespace ns_BSTCachedCalculation_lambda_6e506556_operator_call {
-struct RefObj
+struct TBO_InstanceData
 {
-    virtual ~RefObj() throw();
-    long refCount;      // 0x8
+    virtual ~TBO_InstanceData() throw();
+    long uiRefCount;      // 0x8
 };
 
 struct Holder
 {
     void* first;                // 0x0
-    RefObj* obj;      // 0x8
+    TBO_InstanceData* obj;      // 0x8
 };
 
 struct Target;
@@ -7478,9 +7478,9 @@ struct LazyHolder
     LazyHolder* BSTCachedCalculation_lambda_6e506556_operator_call();
 };
 
-static inline void Release(RefObj* o)
+static inline void Release(TBO_InstanceData* o)
 {
-    if (o && _InterlockedDecrement(&o->refCount) == 0)
+    if (o && _InterlockedDecrement(&o->uiRefCount) == 0)
         delete o;
 }
 
@@ -7759,17 +7759,17 @@ void BSTArray_Clear_BSStringT_char_1_DynamicMemoryManagementPol_BSScrapArrayAllo
 namespace ns_BSTOptional_BGSObjectInstanceT_TESObjectWEAP_ClearValue {
 // src: modding community (BSIntrusiveRefCounted: a reference count at +8 of an object deleted through its virtual
 // destructor when the count reaches zero)
-class IntrusiveCountedObject {
+class TBO_InstanceData {
 public:
-    virtual ~IntrusiveCountedObject();
+    virtual ~TBO_InstanceData();
 
-    long refCount;  // 08
+    long uiRefCount;  // 08
 };
 
 // src: reasoned name. An optional intrusively counted pointer at +8 with its flag at +0x10.
 struct OptionalIntrusivePtrF10 {
     char unk00[8];
-    IntrusiveCountedObject* object;  // 08
+    TBO_InstanceData* object;  // 08
     bool present;                    // 10
 };
 
@@ -7778,8 +7778,8 @@ struct OptionalIntrusivePtrF10 {
 void BSTOptional_BGSObjectInstanceT_TESObjectWEAP_ClearValue(OptionalIntrusivePtrF10* optional)
 {
     if (optional->present) {
-        IntrusiveCountedObject* object = optional->object;
-        if (object && _InterlockedDecrement(&object->refCount) == 0) {
+        TBO_InstanceData* object = optional->object;
+        if (object && _InterlockedDecrement(&object->uiRefCount) == 0) {
             delete object;
         }
         optional->present = false;

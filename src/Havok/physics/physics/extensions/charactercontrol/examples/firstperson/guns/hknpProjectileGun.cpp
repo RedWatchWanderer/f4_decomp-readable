@@ -408,16 +408,16 @@ void* hknpProjectileGun_ctor(hknpProjectileGun* apArg1)
 
 // @f4 0x141f8cb90
 namespace ns_hknpProjectileGun_dtor {
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
-extern Allocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 extern void* hknpProjectileGun_vftable;
 
 void hknpProjectileGun_clearProjectiles(void* self);
@@ -456,8 +456,8 @@ void hknpProjectileGun_dtor(hknpProjectileGun* self)
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        Allocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->unk20(self->m_projectiles_m_data, bytes);
+        hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
+        allocator->bufFree(self->m_projectiles_m_data, bytes);
     }
     self->m_projectiles_m_data = 0;
     self->m_projectiles_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
@@ -573,14 +573,14 @@ class hknpWorld;
 
 template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlags; };
 
-class hknpProjectile
+class hknpGunProjectile
 {
 public:
 	virtual void Unk00();
 	virtual void Unk01();
-	virtual void Unk02();
-	virtual void Unk03();
-	virtual void Unk04();
+	virtual void getClassType();
+	virtual void deleteThisReferencedObject();
+	virtual void onDestroy();
 	virtual void onHit(hknpWorld* world, const hknpEvent& event);  // 28
 	uint8_t unk08[8];
 	unsigned char m_flags;   // 10
@@ -593,7 +593,7 @@ class hknpProjectileGun
 public:
 	void onContactImpulseEvent(const hknpEventHandlerInput& input, const hknpEvent& event);
 	uint8_t unk00[0x50];
-	hkArray<hknpProjectile*> m_projectiles;  // 50
+	hkArray<hknpGunProjectile*> m_projectiles;  // 50
 	hknpWorld* m_world;                      // 60
 };
 
@@ -603,7 +603,7 @@ void hknpProjectileGun::onContactImpulseEvent(const hknpEventHandlerInput&, cons
 	const hknpBodyId bodyIdA = event.m_bodyIds[0];
 	const hknpBodyId bodyIdB = event.m_bodyIds[1];
 	for (int i = m_projectiles.m_size - 1; i >= 0; i--) {
-		hknpProjectile* projectile = m_projectiles.m_data[i];
+		hknpGunProjectile* projectile = m_projectiles.m_data[i];
 		const unsigned int id = projectile->m_bodyId.m_serialAndIndex;
 		if (!(projectile->m_flags & 1) && (id == bodyIdA.m_serialAndIndex || id == bodyIdB.m_serialAndIndex))
 			projectile->onHit(m_world, event);
@@ -1204,15 +1204,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hknpGunProjectile_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -1233,15 +1233,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hknpProjectileGun_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {

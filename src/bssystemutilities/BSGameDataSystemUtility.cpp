@@ -18,7 +18,7 @@ namespace ns_BSGameDataSystemUtility_dtor {
 
 struct BSGameDataSystemUtility;
 struct Object2;
-struct Object3;
+struct LooseFileLocation;
 struct Object4;
 struct Object5;
 struct Object6;
@@ -39,12 +39,12 @@ struct BSGameDataSystemUtility
 
 struct Object2
 {
-    Object3* m0; // +0x0
+    LooseFileLocation* m0; // +0x0
     uint8_t pad8[0x30];
     unsigned char m38; // +0x38
 };
 
-struct Object3
+struct LooseFileLocation
 {
     virtual void* vf0(int);
 };
@@ -183,23 +183,23 @@ public:
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
     virtual void ReservedSlot5() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DoDestroy() = 0;
 };
-class DispatchInterface_15 {
+class BSGameDataSystemUtility {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DoInitialize() = 0;
 };
 uint64_t ReadInCCList();
 
 uint64_t BSGameDataSystemUtility_Initialize(uint64_t self)
 {
-    reinterpret_cast<DispatchInterface_c*>(self)->Invoke();
-    reinterpret_cast<DispatchInterface_15*>(self)->Invoke();
+    reinterpret_cast<DispatchInterface_c*>(self)->DoDestroy();
+    reinterpret_cast<BSGameDataSystemUtility*>(self)->DoInitialize();
     return ReadInCCList();
 }
 }   // namespace ns_BSGameDataSystemUtility_Initialize
@@ -570,10 +570,10 @@ struct Stream
 {
     virtual void dtr_StreamBase(int flags) = 0;
     virtual int DoOpen() = 0;
-    virtual void reserved2() = 0;
-    virtual void reserved3() = 0;
-    virtual void reserved4() = 0;
-    virtual void reserved5() = 0;
+    virtual void DoClose() = 0;
+    virtual void DoGetKey() = 0;
+    virtual void DoGetInfo() = 0;
+    virtual void DoClone() = 0;
     virtual int DoRead(void* buffer, uint32_t size, uint64_t* bytesRead) = 0;
 
     uint32_t uiTotalSize;

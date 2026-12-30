@@ -105,35 +105,35 @@ public:
 
 class IVirtualMachine {
 public:
-    virtual void V00(); virtual void V01(); virtual void V02(); virtual void V03();
-    virtual void V04(); virtual void V05(); virtual void V06(); virtual void V07();
+    virtual void V00(); virtual void SetLoader(); virtual void SetLinkedCallback(); virtual void Update();
+    virtual void UpdateTasklets(); virtual void SetOverstressed(); virtual void IsCompletelyFrozen(); virtual void RegisterObjectType();
     virtual void V08(); virtual void V09(); virtual void V0a(); virtual void V0b();
-    virtual void V0c(); virtual void V0d(); virtual void V0e(); virtual void V0f();
-    virtual void V10(); virtual void V11(); virtual void V12(); virtual void V13();
-    virtual void V14(); virtual void V15(); virtual void V16(); virtual void V17();
-    virtual void V18(); virtual void V19(); virtual void V1a(); virtual void V1b();
-    virtual void V1c(); virtual void V1d(); virtual void V1e(); virtual void V1f();
-    virtual void V20(); virtual void V21(); virtual void V22(); virtual void V23();
-    virtual void V24(); virtual void V25(); virtual void V26(); virtual void V27();
-    virtual void V28(); virtual void V29(); virtual void V2a(); virtual void V2b();
-    virtual void V2c(); virtual void V2d(); virtual void V2e(); virtual void V2f();
-    virtual void V30(); virtual void V31(); virtual void V32(); virtual void V33();
-    virtual void V34(); virtual void V35(); virtual void V36(); virtual void V37();
-    virtual void V38(); virtual void V39(); virtual void V3a(); virtual void V3b();
+    virtual void GetTypeIDForScriptObject(); virtual void GetScriptObjectsWithATypeID(); virtual void GetParentNativeType(); virtual void TypeIsValid();
+    virtual void ReloadType(); virtual void TasksToJobs(); virtual void CalculateFullReloadList(); virtual void GetScriptStructType();
+    virtual void GetScriptStructTypeNoLoad(); virtual void GetChildStructTypes(); virtual void V16(); virtual void V17();
+    virtual void CreateStruct(); virtual void V19(); virtual void V1a(); virtual void BindNativeMethod();
+    virtual void V1c(); virtual void V1d(); virtual void ForEachBoundObject(); virtual void FindBoundObject();
+    virtual void MoveBoundObjects(); virtual void ResetAllBoundObjects(); virtual void CastObject(); virtual void SetPropertyValue();
+    virtual void GetPropertyValue(); virtual void V25(); virtual void V26(); virtual void HandleImplementsEvent();
+    virtual void AddEventRelay(); virtual void RemoveEventRelay(); virtual void RemoveAllEventRelays(); virtual void SendEvent();
+    virtual void DispatchStaticCall(); virtual void V2d(); virtual void V2e(); virtual void DispatchUnboundMethodCall();
+    virtual void IsWaitingOnLatent(); virtual void ReturnFromLatent(); virtual void GetErrorLogger(); virtual void V33();
+    virtual void V34(); virtual void V35(); virtual void V36(); virtual void GetSavePatcherInterface();
+    virtual void RegisterForLogEvent(); virtual void UnregisterForLogEvent(); virtual void RegisterForStatsEvent(); virtual void UnregisterForStatsEvent();
     virtual void V3c();
     virtual void PostError(ErrorText& error, int severity);   // +0x1e8
 };
 
-class ObjectHandlePolicy {
+class IObjectHandlePolicy {
 public:
-    virtual void V00(); virtual void V01(); virtual void V02(); virtual void V03();
-    virtual void V04(); virtual void V05(); virtual void V06(); virtual void V07();
-    virtual void V08(); virtual void V09(); virtual void V0a(); virtual void V0b();
-    virtual void V0c(); virtual void V0d(); virtual void V0e();
+    virtual void V00(); virtual void HandleIsType(); virtual void GetHandleType(); virtual void IsHandleLoaded();
+    virtual void IsHandleObjectAvailable(); virtual void ShouldAttemptToCleanHandle(); virtual void EmptyHandle(); virtual void GetHandleForObject();
+    virtual void HasParent(); virtual void GetParentHandle(); virtual void GetHandleScriptsMovedFrom(); virtual void GetSaveRemappedHandle();
+    virtual void GetObjectForHandle(); virtual void PersistHandle(); virtual void ReleaseHandle();
     virtual void GetTypeName(uint64_t handle, BSFixedString* out);   // +0x78
 };
 
-extern ObjectHandlePolicy* BSScript_Object_pHandlePolicy;
+extern IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 
 class IVMSaveLoadInterface {
 public:

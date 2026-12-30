@@ -368,30 +368,30 @@ struct GroundIntersectCollector;
 struct GroundIntersectCollector
 {
     void* m0;
-    int m8;
+    int m_hints;
     uint8_t padc[0x4];
     __m128 m10;
     __m128 m20;
     __m128 m30;
-    int m40;
+    int m_hit_m_fraction_m_storage;
     uint8_t pad44[0x4];
-    int m48;
-    unsigned short m4c;
+    int m_hit_m_queryBodyInfo_m_bodyId_m_value;
+    unsigned short m_hit_m_queryBodyInfo_m_shapeMaterialId_m_value;
     uint8_t pad4e[0x2];
-    unsigned int m50;
-    int m54;
-    void* m58;
-    int m60;
-    unsigned short m64;
+    unsigned int m_hit_m_queryBodyInfo_m_shapeKey_m_storage;
+    int m_hit_m_queryBodyInfo_m_shapeCollisionFilterInfo_m_storage;
+    void* m_hit_m_queryBodyInfo_m_shapeUserData_m_storage;
+    int m_hit_m_hitBodyInfo_m_bodyId_m_value;
+    unsigned short m_hit_m_hitBodyInfo_m_shapeMaterialId_m_value;
     uint8_t pad66[0x2];
-    unsigned int m68;
-    int m6c;
-    void* m70;
+    unsigned int m_hit_m_hitBodyInfo_m_shapeKey_m_storage;
+    int m_hit_m_hitBodyInfo_m_shapeCollisionFilterInfo_m_storage;
+    void* m_hit_m_hitBodyInfo_m_shapeUserData_m_storage;
     void* m78;
-    unsigned char m80;
+    unsigned char m_hasHit_m_bool;
     uint8_t pad81[0xf];
-    void* m90;
-    void* m98;
+    void* pPhysicsWorld;
+    void* pIgnore;
 };
 
 extern __m128 g_vectorfConstants_34_m128_f32_0;
@@ -402,43 +402,43 @@ extern unsigned char Workshop_GroundIntersectCollector_vftable[];
 GroundIntersectCollector* Workshop_GroundIntersectCollector_ctor(GroundIntersectCollector* apThis, void* arWorld, void* apIgnore)
 {
     apThis->m0 = hknpCollisionQueryCollector_vftable;
-    apThis->m8 = 0;
+    apThis->m_hints = 0;
     apThis->m10 = g_vectorfConstants_34_m128_f32_0;
     apThis->m0 = hknpClosestHitCollector_vftable;
     apThis->m78 = 0;
-    (&apThis->m40)[0] = 0x7f7fffee;
+    (&apThis->m_hit_m_fraction_m_storage)[0] = 0x7f7fffee;
     apThis->m20 = _mm_setzero_ps();
     apThis->m30 = _mm_setzero_ps();
-    (&apThis->m48)[0] = 0x7fffffff;
-    apThis->m50 = 0xffffffff;
-    (&apThis->m4c)[0] = 0xffff;
-    apThis->m54 = 0;
-    apThis->m58 = 0;
-    apThis->m60 = 0x7fffffff;
-    apThis->m68 = 0xffffffff;
-    (&apThis->m64)[0] = 0xffff;
-    apThis->m6c = 0;
-    apThis->m70 = 0;
+    (&apThis->m_hit_m_queryBodyInfo_m_bodyId_m_value)[0] = 0x7fffffff;
+    apThis->m_hit_m_queryBodyInfo_m_shapeKey_m_storage = 0xffffffff;
+    (&apThis->m_hit_m_queryBodyInfo_m_shapeMaterialId_m_value)[0] = 0xffff;
+    apThis->m_hit_m_queryBodyInfo_m_shapeCollisionFilterInfo_m_storage = 0;
+    apThis->m_hit_m_queryBodyInfo_m_shapeUserData_m_storage = 0;
+    apThis->m_hit_m_hitBodyInfo_m_bodyId_m_value = 0x7fffffff;
+    apThis->m_hit_m_hitBodyInfo_m_shapeKey_m_storage = 0xffffffff;
+    (&apThis->m_hit_m_hitBodyInfo_m_shapeMaterialId_m_value)[0] = 0xffff;
+    apThis->m_hit_m_hitBodyInfo_m_shapeCollisionFilterInfo_m_storage = 0;
+    apThis->m_hit_m_hitBodyInfo_m_shapeUserData_m_storage = 0;
     apThis->m10 = g_vectorfConstants_34_m128_f32_0;
     (&apThis->m78)[0] = 0;
     apThis->m20 = _mm_setzero_ps();
-    (&apThis->m40)[0] = 0x7f7fffee;
+    (&apThis->m_hit_m_fraction_m_storage)[0] = 0x7f7fffee;
     apThis->m30 = _mm_setzero_ps();
-    (&apThis->m48)[0] = 0x7fffffff;
-    apThis->m50 = 0xffffffff;
-    (&apThis->m4c)[0] = 0xffff;
-    apThis->m54 = 0;
-    apThis->m58 = 0;
-    apThis->m60 = 0x7fffffff;
-    apThis->m68 = 0xffffffff;
-    (&apThis->m64)[0] = 0xffff;
-    apThis->m6c = 0;
-    apThis->m70 = 0;
-    apThis->m80 = 0;
-    (&apThis->m8)[0] |= 1;
-    (&apThis->m90)[0] = arWorld;
+    (&apThis->m_hit_m_queryBodyInfo_m_bodyId_m_value)[0] = 0x7fffffff;
+    apThis->m_hit_m_queryBodyInfo_m_shapeKey_m_storage = 0xffffffff;
+    (&apThis->m_hit_m_queryBodyInfo_m_shapeMaterialId_m_value)[0] = 0xffff;
+    apThis->m_hit_m_queryBodyInfo_m_shapeCollisionFilterInfo_m_storage = 0;
+    apThis->m_hit_m_queryBodyInfo_m_shapeUserData_m_storage = 0;
+    apThis->m_hit_m_hitBodyInfo_m_bodyId_m_value = 0x7fffffff;
+    apThis->m_hit_m_hitBodyInfo_m_shapeKey_m_storage = 0xffffffff;
+    (&apThis->m_hit_m_hitBodyInfo_m_shapeMaterialId_m_value)[0] = 0xffff;
+    apThis->m_hit_m_hitBodyInfo_m_shapeCollisionFilterInfo_m_storage = 0;
+    apThis->m_hit_m_hitBodyInfo_m_shapeUserData_m_storage = 0;
+    apThis->m_hasHit_m_bool = 0;
+    (&apThis->m_hints)[0] |= 1;
+    (&apThis->pPhysicsWorld)[0] = arWorld;
     (&apThis->m0)[0] = Workshop_GroundIntersectCollector_vftable;
-    (&apThis->m98)[0] = apIgnore;
+    (&apThis->pIgnore)[0] = apIgnore;
     return apThis;
 }
 }   // namespace ns_Workshop_GroundIntersectCollector_ctor
@@ -3180,9 +3180,9 @@ void AllocatorArray::BSTArray_dtor_BSPointerHandle_TESObjectREFR_BSUntypedPointe
 
 // @f4 0x140238870
 namespace ns_BSTArray_dtor_BSPointerHandleSmartPointer {
-struct HandleRefCount
+struct NiRefObject
 {
-    virtual ~HandleRefCount();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
     volatile long count;
 };
@@ -3190,7 +3190,7 @@ struct HandleRefCount
 struct ObjectReference
 {
     uint8_t formState[0x20];
-    HandleRefCount handle;
+    NiRefObject handle;
 };
 
 struct ReferenceArray
@@ -3221,7 +3221,7 @@ void ReferenceArray::BSTArray_dtor_BSPointerHandleSmartPointer()
                 ObjectReference* object = *entry;
                 if (object)
                 {
-                    HandleRefCount& handle = object->handle;
+                    NiRefObject& handle = object->handle;
                     if (!(_InterlockedDecrement(&handle.count) & 0x3ff))
                         handle.DeleteThis();
                 }
@@ -4660,20 +4660,20 @@ inline void FreeStackBlock(StackAllocator* allocator, void* block, int32_t size)
 }
 
 // Heap allocator used for array storage.
-class HeapAllocator
+class hkMemoryAllocator
 {
 public:
-    virtual ~HeapAllocator();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
+    virtual ~hkMemoryAllocator();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void FreeBuffer(void* buffer, int32_t size);
 };
 
 extern unsigned long hkMemoryRouter_s_memoryRouter; // thread slot of the memory router
-extern HeapAllocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-inline HeapAllocator* Heap() { return &hkContainerHeapAllocator_s_alloc; }
+inline hkMemoryAllocator* Heap() { return &hkContainerHeapAllocator_s_alloc; }
 
 // Array that starts in a block of the thread stack allocator.
 struct LocalElementArray
@@ -4786,13 +4786,13 @@ namespace ns_hkRefPtr_hknpShape_dtor_Workshop {
 // count reaches zero. The count lives in a dword at +0x08 that is really two 16-bit fields:
 // the low word counts references, the high word marks the object's sharing state, and the
 // atomic updates work on the whole dword while only the low word ever changes.
-struct RefObj {
+struct hkReferencedObject {
     virtual void v0();
     virtual void v1();
-    virtual void v2();
+    virtual void getClassType();
     virtual void Release();
     union {
-        long refCount;   // +0x08 as a dword, for the interlocked update
+        long m_memSizeAndRefCount;   // +0x08 as a dword, for the interlocked update
         struct {
             unsigned short count;   // +0x08
             unsigned short state;   // +0x0A
@@ -4803,15 +4803,15 @@ struct RefObj {
 // Releases a held reference: clears the pointer, and when the object is shared, drops one
 // from its reference count with an interlocked exchange; the object's Release runs once the
 // low word of the count reaches zero.
-void hkRefPtr_hknpShape_dtor(RefObj** pp) {
-    RefObj* p = *pp;
+void hkRefPtr_hknpShape_dtor(hkReferencedObject** pp) {
+    hkReferencedObject* p = *pp;
     if (p != 0 && p->state != 0) {
         long cur;
         long newVal;
         do {
-            cur = p->refCount;
+            cur = p->m_memSizeAndRefCount;
             newVal = cur ^ (((cur - 1) ^ cur) & 0xFFFF);
-        } while (_InterlockedCompareExchange(&p->refCount, newVal, cur) != cur);
+        } while (_InterlockedCompareExchange(&p->m_memSizeAndRefCount, newVal, cur) != cur);
         if ((unsigned short)newVal == 0) {
             p->Release();
         }
@@ -4998,8 +4998,8 @@ void Workshop_GroundInfo_dtor(GroundInfo* self)
 
 // @f4 0x14023a540
 namespace ns_Workshop_ItemDestroyedEvent_dtor {
-struct Ref {
-    virtual ~Ref();
+struct NiRefObject {
+    virtual ~NiRefObject();
     virtual void Destroy();
     volatile long refCount;
 };
@@ -5008,7 +5008,7 @@ struct TESObjectREFR {
     uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
-    Ref r;
+    NiRefObject r;
 };
 struct ItemDestroyedEvent {
     TESObjectREFR* spWorkshop;
@@ -5016,7 +5016,7 @@ struct ItemDestroyedEvent {
 };
 static inline void DecRef(TESObjectREFR* s) {
     if (s) {
-        Ref* r = &s->r;
+        NiRefObject* r = &s->r;
         if (((_InterlockedExchangeAdd(&r->refCount, -1) - 1) & 0x3ff) == 0) {
             r->Destroy();
         }
@@ -5030,8 +5030,8 @@ void Workshop_ItemDestroyedEvent_dtor(ItemDestroyedEvent* p) {
 
 // @f4 0x14023a5a0
 namespace ns_Workshop_ItemGrabbedEvent_dtor {
-struct Ref {
-    virtual ~Ref();
+struct NiRefObject {
+    virtual ~NiRefObject();
     virtual void Destroy();
     volatile long refCount;
 };
@@ -5040,7 +5040,7 @@ struct TESObjectREFR {
     uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
-    Ref r;
+    NiRefObject r;
 };
 struct ItemGrabbedEvent {
     TESObjectREFR* spWorkshop;
@@ -5048,7 +5048,7 @@ struct ItemGrabbedEvent {
 };
 static inline void DecRef(TESObjectREFR* s) {
     if (s) {
-        Ref* r = &s->r;
+        NiRefObject* r = &s->r;
         if (((_InterlockedExchangeAdd(&r->refCount, -1) - 1) & 0x3ff) == 0) {
             r->Destroy();
         }
@@ -5062,8 +5062,8 @@ void Workshop_ItemGrabbedEvent_dtor(ItemGrabbedEvent* p) {
 
 // @f4 0x14023a600
 namespace ns_Workshop_ItemMovedEvent_dtor {
-struct Ref {
-    virtual ~Ref();
+struct NiRefObject {
+    virtual ~NiRefObject();
     virtual void Destroy();
     volatile long refCount;
 };
@@ -5072,7 +5072,7 @@ struct TESObjectREFR {
     uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
-    Ref r;
+    NiRefObject r;
 };
 struct ItemMovedEvent {
     TESObjectREFR* spWorkshop;
@@ -5080,7 +5080,7 @@ struct ItemMovedEvent {
 };
 static inline void DecRef(TESObjectREFR* s) {
     if (s) {
-        Ref* r = &s->r;
+        NiRefObject* r = &s->r;
         if (((_InterlockedExchangeAdd(&r->refCount, -1) - 1) & 0x3ff) == 0) {
             r->Destroy();
         }
@@ -5094,8 +5094,8 @@ void Workshop_ItemMovedEvent_dtor(ItemMovedEvent* p) {
 
 // @f4 0x14023a660
 namespace ns_Workshop_ItemPlacedEvent_dtor {
-struct Ref {
-    virtual ~Ref();
+struct NiRefObject {
+    virtual ~NiRefObject();
     virtual void Destroy();
     volatile long refCount;
 };
@@ -5104,7 +5104,7 @@ struct TESObjectREFR {
     uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
-    Ref r;
+    NiRefObject r;
 };
 struct ItemPlacedEvent {
     TESObjectREFR* spWorkshop;
@@ -5112,7 +5112,7 @@ struct ItemPlacedEvent {
 };
 static inline void DecRef(TESObjectREFR* s) {
     if (s) {
-        Ref* r = &s->r;
+        NiRefObject* r = &s->r;
         if (((_InterlockedExchangeAdd(&r->refCount, -1) - 1) & 0x3ff) == 0) {
             r->Destroy();
         }
@@ -5126,16 +5126,16 @@ void Workshop_ItemPlacedEvent_dtor(ItemPlacedEvent* p) {
 
 // @f4 0x14023a6c0
 namespace ns_Workshop_ItemRepairedEvent_dtor {
-struct HandleReference
+struct NiRefObject
 {
-    virtual ~HandleReference();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
 
-    long referenceCount;
+    long m_uiRefCount;
 
     void Release()
     {
-        if ((_InterlockedDecrement(&referenceCount) & 0x3ff) == 0)
+        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
         {
             DeleteThis();
         }
@@ -5151,7 +5151,7 @@ struct TESObjectREFR
     uint32_t iFormID;
     uint16_t sInGameFormFlags;
     uint8_t cFormType;
-    HandleReference reference;
+    NiRefObject reference;
 };
 
 struct ItemRepairedEvent
@@ -5325,8 +5325,8 @@ void Workshop_PlacementItemData_dtor(PlacementItemData* apThis)
 
 // @f4 0x14023aa60
 namespace ns_Workshop_PowerOnEvent_dtor {
-struct Ref {
-    virtual ~Ref();
+struct NiRefObject {
+    virtual ~NiRefObject();
     virtual void Destroy();
     volatile long refCount;
 };
@@ -5335,7 +5335,7 @@ struct TESObjectREFR {
     uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
-    Ref r;
+    NiRefObject r;
 };
 struct PowerOnEvent {
     TESObjectREFR* spItem;
@@ -5343,7 +5343,7 @@ struct PowerOnEvent {
 };
 static inline void DecRef(TESObjectREFR* s) {
     if (s) {
-        Ref* r = &s->r;
+        NiRefObject* r = &s->r;
         if (((_InterlockedExchangeAdd(&r->refCount, -1) - 1) & 0x3ff) == 0) {
             r->Destroy();
         }
@@ -5398,7 +5398,7 @@ namespace ns_Workshop_RequestStoreCallback_dtor {
 extern void* IMessageBoxCallback_vftable[]; // ??_7IMessageBoxCallback@@6B@
 
 // The callback's reference-counted interface (count in the low 10 bits).
-struct RefCounted
+struct NiRefObject
 {
     virtual void unk00();
     virtual void DeleteThis(); // slot 1
@@ -5409,7 +5409,7 @@ struct RefCounted
 struct TESObjectREFR
 {
     uint8_t              unk00[0x20];
-    RefCounted ref; // 0x20
+    NiRefObject ref; // 0x20
 };
 
 struct RequestStoreCallback
@@ -5425,7 +5425,7 @@ void RequestStoreCallback::Workshop_RequestStoreCallback_dtor()
 {
     if (owner)
     {
-        RefCounted* ref = &owner->ref;
+        NiRefObject* ref = &owner->ref;
         if ((_InterlockedDecrement(&ref->refCount) & 0x3ff) == 0)
         {
             ref->DeleteThis();
@@ -5897,11 +5897,11 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
 // Stand-ins (Q5 flagged until include/ has the classes).
-class DispatchTarget {
+class hkMemoryAllocator {
 public:
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2(void*, uint32_t);
+    virtual void blockAlloc();
+    virtual void blockFree(void*, uint32_t);
 };
 
 class Cls {
@@ -5921,8 +5921,8 @@ void Cls::hknpCapsuleShape_operator_delete(uint64_t nbytes)
         idx = w;
     }
     void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    DispatchTarget* tgt = *(DispatchTarget**)((char*)tls + 0x58);
-    tgt->Slot2(this, (uint32_t)idx);
+    hkMemoryAllocator* tgt = *(hkMemoryAllocator**)((char*)tls + 0x58);
+    tgt->blockFree(this, (uint32_t)idx);
 }
 }   // namespace ns_hknpCapsuleShape_operator_delete
 
@@ -6335,27 +6335,27 @@ uint64_t BSFile_operator_shr(uint64_t arg1, uint64_t arg2)
 
 // @f4 0x14023b6f0
 namespace ns_BSFile_operator_shl_uint {
-struct ObjectBase
+struct NiBinaryStream
 {
     virtual uint64_t unknown000(void* context, uint32_t value);
     virtual uint64_t unknown008(void* context, uint32_t value);
-    virtual uint64_t unknown010(void* context, uint32_t value);
-    virtual uint64_t unknown018(void* context, uint32_t value);
-    virtual uint64_t unknown020(void* context, uint32_t value);
-    virtual uint64_t unknown028(void* context, uint32_t value);
-    virtual uint64_t unknown030(void* context, uint32_t value);
+    virtual uint64_t Seek(void* context, uint32_t value);
+    virtual uint64_t GetPosition(void* context, uint32_t value);
+    virtual uint64_t GetBufferInfo(void* context, uint32_t value);
+    virtual uint64_t DoRead(void* context, uint32_t value);
+    virtual uint64_t DoWrite(void* context, uint32_t value);
 };
 
-struct Object : ObjectBase
+struct Object : NiBinaryStream
 {
     uint64_t unknown008;
-    uint8_t unknown010[0x160];
+    uint8_t Seek[0x160];
     uint64_t unknown170;
 };
 
 Object* BSFile_operator_shl_uint(Object* object, void* arVal)
 {
-    uint64_t result = object->unknown030(arVal, 4);
+    uint64_t result = object->DoWrite(arVal, 4);
     object->unknown008 += result;
     object->unknown170 = result;
     return object;
@@ -6364,27 +6364,27 @@ Object* BSFile_operator_shl_uint(Object* object, void* arVal)
 
 // @f4 0x14023b720
 namespace ns_BSFile_operator_shl_float {
-struct ObjectBase
+struct NiBinaryStream
 {
     virtual uint64_t unknown000(void* context, uint32_t value);
     virtual uint64_t unknown008(void* context, uint32_t value);
-    virtual uint64_t unknown010(void* context, uint32_t value);
-    virtual uint64_t unknown018(void* context, uint32_t value);
-    virtual uint64_t unknown020(void* context, uint32_t value);
-    virtual uint64_t unknown028(void* context, uint32_t value);
-    virtual uint64_t unknown030(void* context, uint32_t value);
+    virtual uint64_t Seek(void* context, uint32_t value);
+    virtual uint64_t GetPosition(void* context, uint32_t value);
+    virtual uint64_t GetBufferInfo(void* context, uint32_t value);
+    virtual uint64_t DoRead(void* context, uint32_t value);
+    virtual uint64_t DoWrite(void* context, uint32_t value);
 };
 
-struct Object : ObjectBase
+struct Object : NiBinaryStream
 {
     uint64_t unknown008;
-    uint8_t unknown010[0x160];
+    uint8_t Seek[0x160];
     uint64_t unknown170;
 };
 
 Object* BSFile_operator_shl_float(Object* object, void* arVal)
 {
-    uint64_t result = object->unknown030(arVal, 4);
+    uint64_t result = object->DoWrite(arVal, 4);
     object->unknown008 += result;
     object->unknown170 = result;
     return object;
@@ -6507,7 +6507,7 @@ class DispatchInterface_21 {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t _Do_call() = 0;
 };
 
 uint64_t BSTSetBase_SetForEachConstShimFunctor_lambda_0befc65d_operator_call(uint64_t self)
@@ -6518,7 +6518,7 @@ uint64_t BSTSetBase_SetForEachConstShimFunctor_lambda_0befc65d_operator_call(uin
     if (!(value3 != 0)) {
         std::_Xbad_function_call();
     }
-    return reinterpret_cast<DispatchInterface_21*>(value3)->Invoke();
+    return reinterpret_cast<DispatchInterface_21*>(value3)->_Do_call();
 }
 }   // namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_0befc65d_operator_call
 
@@ -6767,9 +6767,9 @@ namespace std
 }
 struct Virtual3
 {
-	virtual void F0();
-	virtual void F1();
-	virtual void F2();
+	virtual void _Copy();
+	virtual void _Move();
+	virtual void _Do_call();
 };
 
 void std_Func_class_operator_call_GridAdjacencyMapNode(char* apThis)
@@ -6777,7 +6777,7 @@ void std_Func_class_operator_call_GridAdjacencyMapNode(char* apThis)
 	Virtual3* pImpl = *reinterpret_cast<Virtual3**>(apThis + 0x18);
 	if (!pImpl)
 		std::_Xbad_function_call();
-	pImpl->F2();
+	pImpl->_Do_call();
 }
 }   // namespace ns_std_Func_class_operator_call_GridAdjacencyMapNode
 
@@ -6789,9 +6789,9 @@ namespace std
 }
 struct Virtual3
 {
-	virtual void F0();
-	virtual void F1();
-	virtual void F2();
+	virtual void _Copy();
+	virtual void _Move();
+	virtual void _Do_call();
 };
 
 void std_Func_class_operator_call_GridConnection(char* apThis)
@@ -6799,7 +6799,7 @@ void std_Func_class_operator_call_GridConnection(char* apThis)
 	Virtual3* pImpl = *reinterpret_cast<Virtual3**>(apThis + 0x18);
 	if (!pImpl)
 		std::_Xbad_function_call();
-	pImpl->F2();
+	pImpl->_Do_call();
 }
 }   // namespace ns_std_Func_class_operator_call_GridConnection
 
@@ -6807,7 +6807,7 @@ void std_Func_class_operator_call_GridConnection(char* apThis)
 namespace ns_Workshop_FindWorkshopEditItem_operator_call {
 struct Object;
 struct Object2;
-struct Object3;
+struct NiRefObject;
 
 struct Object
 {
@@ -6820,11 +6820,11 @@ struct Object2
     unsigned char m20; // +0x20
 };
 
-struct Object3
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8; // +0x8
+    virtual void* DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 struct StackObj38
@@ -6874,11 +6874,11 @@ void Workshop_FindWorkshopEditItem_operator_call(void* apThis, Object* ahRef, vo
     }
     if (value3 != 0)
     {
-        Object3* sub = (Object3*)&value3->m20;
-        long result6 = _InterlockedExchangeAdd((long*)&sub->m8, -1);
+        NiRefObject* sub = (NiRefObject*)&value3->m20;
+        long result6 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
         if (((result6 - 1) & 0x3ff) == 0)
         {
-            sub->vf1();
+            sub->DeleteThis();
         }
     }
 }
@@ -8254,7 +8254,7 @@ public:
     virtual ~hkBaseObject();
 };
 
-struct ObjectRegisterer {
+struct hkMemoryAllocator {
     virtual void open();
     virtual void close();
     virtual void registerObject(void* object, unsigned int size);   // vft[2] = +0x10
@@ -8270,7 +8270,7 @@ hkBaseObject* Workshop_CheckBuildRadiusCollector_scalar_deleting_dtor(hkBaseObje
 
     if ((flags & 1) != 0) {
         void* threadBlock = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        ObjectRegisterer* registrar = *reinterpret_cast<ObjectRegisterer**>(
+        hkMemoryAllocator* registrar = *reinterpret_cast<hkMemoryAllocator**>(
             static_cast<char*>(threadBlock) + 0x58);
         registrar->registerObject(self, 0xA0);
     }
@@ -8290,7 +8290,7 @@ public:
     virtual ~hkBaseObject();
 };
 
-struct ObjectRegisterer {
+struct hkMemoryAllocator {
     virtual void open();
     virtual void close();
     virtual void registerObject(void* object, unsigned int size);   // vft[2] = +0x10
@@ -8305,7 +8305,7 @@ hkBaseObject* Workshop_ForwardCastCollector_scalar_deleting_dtor(hkBaseObject* s
 
     if ((flags & 1) != 0) {
         void* threadBlock = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        ObjectRegisterer* registrar = *reinterpret_cast<ObjectRegisterer**>(
+        hkMemoryAllocator* registrar = *reinterpret_cast<hkMemoryAllocator**>(
             static_cast<char*>(threadBlock) + 0x58);
         registrar->registerObject(self, 0xA0);
     }
@@ -8325,7 +8325,7 @@ public:
     virtual ~hkBaseObject();
 };
 
-struct ObjectRegisterer {
+struct hkMemoryAllocator {
     virtual void open();
     virtual void close();
     virtual void registerObject(void* object, unsigned int size);   // vft[2] = +0x10
@@ -8340,7 +8340,7 @@ hkBaseObject* Workshop_GroundIntersectCollector_scalar_deleting_dtor(hkBaseObjec
 
     if ((flags & 1) != 0) {
         void* threadBlock = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        ObjectRegisterer* registrar = *reinterpret_cast<ObjectRegisterer**>(
+        hkMemoryAllocator* registrar = *reinterpret_cast<hkMemoryAllocator**>(
             static_cast<char*>(threadBlock) + 0x58);
         registrar->registerObject(self, 0xA0);
     }
@@ -8526,7 +8526,7 @@ void* Workshop_RequestScrapCallback_scalar_deleting_dtor(PolymorphicObject* obje
 namespace ns_Workshop_RequestStoreCallback_scalar_deleting_dtor {
 struct RequestStoreCallback;
 struct TESObjectREFR;
-struct Object3;
+struct NiRefObject;
 
 struct RequestStoreCallback
 {
@@ -8541,11 +8541,11 @@ struct TESObjectREFR
     unsigned char m20; // +0x20
 };
 
-struct Object3
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void* vf1(int);
-    int m8; // +0x8
+    virtual void* DeleteThis(int);
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -8559,11 +8559,11 @@ void* Workshop_RequestStoreCallback_scalar_deleting_dtor(RequestStoreCallback* a
 {
     if (apArg1->hStoreRef != 0)
     {
-        Object3* sub = (Object3*)&apArg1->hStoreRef->m20;
-        long result = _InterlockedExchangeAdd((long*)&sub->m8, -1);
+        NiRefObject* sub = (NiRefObject*)&apArg1->hStoreRef->m20;
+        long result = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
         if (((result - 1) & 0x3ff) == 0)
         {
-            sub->vf1(apArg2);
+            sub->DeleteThis(apArg2);
         }
     }
     apArg1->m0 = IMessageBoxCallback_vftable;
@@ -8686,15 +8686,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hknpShape_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -8715,15 +8715,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void Workshop_hknpCheckShelterHitsCollector_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 void* target(void* self, uint32_t flags) {
@@ -8807,15 +8807,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void Workshop_hknpCountIntersectingRefsCollector_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 void* target(void* self, uint32_t flags) {
@@ -8839,11 +8839,11 @@ struct hknpFlippedShapeCastQueryCollector
     void** vfptr;
 };
 
-struct Tracker
+struct hkMemoryAllocator
 {
     virtual void unk00() = 0;
-    virtual void unk08() = 0;
-    virtual void unk10(void* object, uint32_t flags) = 0;
+    virtual void blockAlloc() = 0;
+    virtual void blockFree(void* object, uint32_t flags) = 0;
 };
 
 struct TlsData
@@ -8859,7 +8859,7 @@ struct TlsData
     void* unk40;
     void* unk48;
     void* unk50;
-    Tracker* tracker;
+    hkMemoryAllocator* tracker;
 };
 
 hknpFlippedShapeCastQueryCollector* hknpFlippedShapeCastQueryCollector_scalar_deleting_dtor(hknpFlippedShapeCastQueryCollector* object, uint8_t flag)
@@ -8868,8 +8868,8 @@ hknpFlippedShapeCastQueryCollector* hknpFlippedShapeCastQueryCollector_scalar_de
 
     if (flag & 1)
     {
-        Tracker* tracker = ((TlsData*)imp_TlsGetValue(hkMemoryRouter_s_memoryRouter))->tracker;
-        tracker->unk10(object, 0x40);
+        hkMemoryAllocator* tracker = ((TlsData*)imp_TlsGetValue(hkMemoryRouter_s_memoryRouter))->tracker;
+        tracker->blockFree(object, 0x40);
     }
 
     return object;
@@ -8880,7 +8880,7 @@ hknpFlippedShapeCastQueryCollector* hknpFlippedShapeCastQueryCollector_scalar_de
 namespace ns_hknpShapeInstance_scalar_deleting_dtor {
 struct hknpShapeInstance;
 struct Object2;
-struct Object3;
+struct hkMemoryAllocator;
 
 struct hknpShapeInstance
 {
@@ -8891,14 +8891,14 @@ struct hknpShapeInstance
 struct Object2
 {
     uint8_t pad0[0x58];
-    Object3* m58; // +0x58
+    hkMemoryAllocator* m58; // +0x58
 };
 
-struct Object3
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2(hknpShapeInstance*, int);
+    virtual void blockAlloc();
+    virtual void blockFree(hknpShapeInstance*, int);
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
@@ -8932,7 +8932,7 @@ hknpShapeInstance* hknpShapeInstance_scalar_deleting_dtor(hknpShapeInstance* apA
     apArg1->m_shape = 0;
     if ((apArg2 & 1) != 0)
     {
-        TlsGetValue(hkMemoryRouter_s_memoryRouter)->m58->vf2(apArg1, 0x80);
+        TlsGetValue(hkMemoryRouter_s_memoryRouter)->m58->blockFree(apArg1, 0x80);
     }
     return apArg1;
 }
@@ -8944,15 +8944,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hknpUniqueBodyIdHitCollector_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 void* target(void* self, uint32_t flags) {
@@ -8976,11 +8976,11 @@ struct hknpWorkshopCastCollector
     void* vtable;
 };
 
-struct HeapManager
+struct hkMemoryAllocator
 {
     virtual void unk00() = 0;
-    virtual void unk08() = 0;
-    virtual void unk10(void* object, uint32_t size) = 0;
+    virtual void blockAlloc() = 0;
+    virtual void blockFree(void* object, uint32_t size) = 0;
 };
 
 struct ThreadData
@@ -8996,7 +8996,7 @@ struct ThreadData
     void* unk40;
     void* unk48;
     void* unk50;
-    HeapManager* heapManager;
+    hkMemoryAllocator* heapManager;
 };
 
 hknpWorkshopCastCollector* Workshop_hknpWorkshopCastCollector_scalar_deleting_dtor(hknpWorkshopCastCollector* object, uint8_t flags)
@@ -9006,7 +9006,7 @@ hknpWorkshopCastCollector* Workshop_hknpWorkshopCastCollector_scalar_deleting_dt
     if (flags & 1)
     {
         ThreadData* threadData = (ThreadData*)imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        threadData->heapManager->unk10(object, 0xb0);
+        threadData->heapManager->blockFree(object, 0xb0);
     }
 
     return object;
@@ -11282,15 +11282,15 @@ void NiCamera::BSTArray_Clear_BSPointerHandle_TESObjectREFR(bool abFreeMemory)
 
 // @f4 0x1402409d0
 namespace ns_BSTArray_Clear_BSPointerHandleSmartPointer {
-struct BSTArray_Clear_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_HandleManager_Counter {
+struct NiRefObject {
     virtual void Unknown00();
     virtual void Destroy();
-    uint32_t refCount;
+    uint32_t m_uiRefCount;
 };
 
 struct BSTArray_Clear_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_HandleManager_Object {
     uint8_t base[0x20];
-    BSTArray_Clear_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_HandleManager_Counter counter;
+    NiRefObject counter;
 };
 
 struct BSTArray_Clear_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_HandleManager_Array {
@@ -11313,8 +11313,8 @@ void BSTArray_Clear_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_
             do {
                 BSTArray_Clear_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_HandleManager_Object* object = *item;
                 if (object) {
-                    BSTArray_Clear_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_HandleManager_Counter* counter = &object->counter;
-                    if ((_InterlockedDecrement((long*)&counter->refCount) & 0x3ff) == 0) {
+                    NiRefObject* counter = &object->counter;
+                    if ((_InterlockedDecrement((long*)&counter->m_uiRefCount) & 0x3ff) == 0) {
                         counter->Destroy();
                     }
                 }
@@ -12050,11 +12050,11 @@ struct PowerGrid
 
 struct Object2
 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void* vf4(bool);
+    virtual void _Copy();
+    virtual void _Move();
+    virtual void _Do_call();
+    virtual void _Target_type();
+    virtual void* _Delete_this(bool);
 };
 
 struct StackObj20
@@ -12079,7 +12079,7 @@ void PowerGrid::CollectGridSaveArray(void* arOutArray)
     BSTScatterTableBase_ForEachImpl_BSTSet(&m8, &tmp2);
     if (tmp.m18 != 0)
     {
-        tmp.m18->vf4((tmp.m18 != (void*)&tmp));
+        tmp.m18->_Delete_this((tmp.m18 != (void*)&tmp));
     }
 }
 }   // namespace ns_PowerUtils_PowerGrid_CollectGridSaveArray
@@ -12467,14 +12467,14 @@ void BSTArray_DestructItems_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle
 
 // @f4 0x140241ce0
 namespace ns_BSTArray_DestructItems_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_TESObjectREFR {
-struct NiRef {
+struct NiRefObject {
     virtual void Vfn0();
     virtual void Vfn8();
-    long refCount;
+    long m_uiRefCount;
 };
 struct Elem {
     uint64_t u00, u08, u10, u18;
-    NiRef ref;
+    NiRefObject ref;
 };
 struct Container {
     uint64_t unk00;
@@ -12487,8 +12487,8 @@ void Container::BSTArray_DestructItems_BSPointerHandleSmartPointer_BSPointerHand
     for (uint32_t i = 0; i < aiCount; ++i) {
         Elem* obj = p[i];
         if (obj) {
-            NiRef* r = &obj->ref;
-            if (((_InterlockedExchangeAdd(&r->refCount, -1) - 1) & 0x3FF) == 0) {
+            NiRefObject* r = &obj->ref;
+            if (((_InterlockedExchangeAdd(&r->m_uiRefCount, -1) - 1) & 0x3FF) == 0) {
                 r->Vfn8();
             }
         }
@@ -12547,10 +12547,10 @@ __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
 
 struct FuncVt
 {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
+    virtual void _Copy();
+    virtual void _Move();
+    virtual void _Do_call();
+    virtual void _Target_type();
     virtual void destroy(bool del);
 };
 
@@ -12798,7 +12798,7 @@ struct TableEntry {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSet_PowerUtils_Workshop_2(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
@@ -12828,7 +12828,7 @@ namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESObjectREFR_BST
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESObjectREFR_BSTArray_Workshop_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
@@ -13031,10 +13031,10 @@ struct FuncImpl
 
 struct FuncVt
 {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
+    virtual void _Copy();
+    virtual void _Move();
+    virtual void _Do_call();
+    virtual void _Target_type();
     virtual void destroy(bool del);
 };
 
@@ -14055,7 +14055,7 @@ namespace ns_Workshop_FindWorkshopEditItem_IsValid {
 // src: PC_PDB_2019 0x140244ce0 (Workshop::FindWorkshopEditItem::IsValid)
 // src: reasoned from the call sequence
 
-struct WorkshopRefCount {
+struct NiRefObject {
     virtual void Reserved();
     virtual void DeleteThis();
     volatile long value;
@@ -14260,7 +14260,7 @@ public:
 
 struct WorkshopReference {
     unsigned char reserved00[0x20];
-    WorkshopRefCount count;
+    NiRefObject count;
 };
 
 template <class T>
@@ -14306,7 +14306,7 @@ bool Workshop_FindWorkshopEditItem_IsValid(const void* self, TESObjectREFR& arRe
     else
         result = false;
     if (spworkshop.m_pObject) {
-        WorkshopRefCount* count = &spworkshop.m_pObject->count;
+        NiRefObject* count = &spworkshop.m_pObject->count;
         if ((_InterlockedDecrement(&count->value) & 0x3ff) == 0)
             count->DeleteThis();
     }
@@ -14476,11 +14476,11 @@ struct PowerGrid
 
 struct Object2
 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void* vf4(bool);
+    virtual void _Copy();
+    virtual void _Move();
+    virtual void _Do_call();
+    virtual void _Target_type();
+    virtual void* _Delete_this(bool);
 };
 
 struct Object3
@@ -14529,7 +14529,7 @@ void PowerUtils_PowerGrid_Merge(void* apArg1, PowerGrid* arGrid)
 
     if (tmp.m18 != 0)
     {
-        result2 = tmp.m18->vf4((tmp.m18 != (void*)&tmp));
+        result2 = tmp.m18->_Delete_this((tmp.m18 != (void*)&tmp));
     }
 
     sub = (Object3*)&arGrid->m8;

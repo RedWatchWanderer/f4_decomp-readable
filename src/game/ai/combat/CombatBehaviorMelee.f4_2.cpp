@@ -77,7 +77,7 @@ class CombatBehaviorStaticBlackboardMember
 {
 public:
     virtual ~CombatBehaviorStaticBlackboardMember();
-    virtual void Unk01();
+    virtual void GetObjectSize();
     virtual void Unk02();
     virtual void Unk03();
     virtual void Destroy(void* apMember);

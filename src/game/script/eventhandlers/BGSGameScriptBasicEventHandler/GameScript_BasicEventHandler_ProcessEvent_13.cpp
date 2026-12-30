@@ -222,12 +222,12 @@ class HandlePolicy
 {
 public:
 	virtual void v00();
-	virtual void v01();
-	virtual void v02();
-	virtual void v03();
-	virtual void v04();
-	virtual void v05();
-	virtual void v06();
+	virtual void HandleIsType();
+	virtual void GetHandleType();
+	virtual void IsHandleLoaded();
+	virtual void IsHandleObjectAvailable();
+	virtual void ShouldAttemptToCleanHandle();
+	virtual void EmptyHandle();
 	virtual unsigned __int64 GetHandleForObject(unsigned int auiType, const void* apObject);
 };
 

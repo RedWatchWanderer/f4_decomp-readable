@@ -267,13 +267,13 @@ int BSString::Format(char* apFormat, va_list aList) {
 namespace ns_SettingCollection_Setting_WriteSettingsToFile_char {
 struct NamedObject {
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
+    virtual void Add();
+    virtual void Remove();
+    virtual void WriteSetting();
+    virtual void ReadSetting();
     virtual bool Begin(bool flag);
     virtual void End();
-    virtual void Slot7();
+    virtual void ReadSettingsFromProfile();
     virtual bool Run();
 
     char name[0x104];

@@ -710,15 +710,15 @@ namespace BSContainer
 // src: reasoned name (the range answer of the receiver; only the in-range flag at 3c is used here)
 struct RangeInfo
 {
-    uint32_t unk00;             // 00
-    uint32_t unk04;             // 04
+    uint32_t LastTransLoc_x;             // 00
+    uint32_t LastTransLoc_y;             // 04
     uint64_t unk08;             // 08
     uint64_t unk10;             // 10
-    uint64_t unk18;             // 18
+    uint64_t spPathMessageQueue_pPtr;             // 18
     uint64_t unk20;             // 20
     uint64_t unk28;             // 28
     uint64_t unk30;             // 30
-    uint32_t unk38;             // 38
+    uint32_t BestSignalLevel;             // 38
     bool bInRange;              // 3c
 };
 
@@ -729,10 +729,10 @@ struct TransmitterData
     uint64_t unk00;                         // 00
     uint64_t unk08;                         // 08
     uint64_t unk10;                         // 10
-    uint64_t unk18;                         // 18
+    uint64_t SceneMap_pTerminator;                         // 18
     uint64_t unk20;                         // 20
-    uint64_t unk28;                         // 28
-    uint32_t unk30;                         // 30
+    uint64_t SceneMap_pTable;                         // 28
+    uint32_t hRef_iBits;                         // 30
     BSPointerHandle<TESObjectREFR> hOwner;  // 34
     float fFrequency;                       // 38
 };
@@ -747,13 +747,13 @@ struct ReceiverData
     uint64_t unk00;             // 00
     uint64_t unk08;             // 08
     uint64_t unk10;             // 10
-    uint64_t unk18;             // 18
+    uint64_t RangeMap_pTerminator;             // 18
     uint64_t unk20;             // 20
-    uint64_t unk28;             // 28
+    uint64_t RangeMap_pTable;             // 28
     uint64_t unk30;             // 30
     uint64_t unk38;             // 38
-    uint64_t unk40;             // 40
-    uint32_t unk48;             // 48
+    uint64_t pOutputModel;             // 40
+    uint32_t fTunedFreq;             // 48
     float fFrequency;           // 4c
 };
 
@@ -934,15 +934,15 @@ public:
 // src: reasoned name (the range answer of the receiver; only the in-range flag at 3c is used here)
 struct RangeInfo
 {
-    uint32_t unk00;             // 00
-    uint32_t unk04;             // 04
+    uint32_t LastTransLoc_x;             // 00
+    uint32_t LastTransLoc_y;             // 04
     uint64_t unk08;             // 08
     uint64_t unk10;             // 10
-    uint64_t unk18;             // 18
+    uint64_t spPathMessageQueue_pPtr;             // 18
     uint64_t unk20;             // 20
     uint64_t unk28;             // 28
     uint64_t unk30;             // 30
-    uint32_t unk38;             // 38
+    uint32_t BestSignalLevel;             // 38
     bool bInRange;              // 3c
 };
 
@@ -953,13 +953,13 @@ struct TransmitterData
     uint64_t unk00;                         // 00
     IterScatterTable channels;    // 08
     uint64_t unk10;                         // 10
-    uint64_t unk18;                         // 18
+    uint64_t SceneMap_pTerminator;                         // 18
     uint64_t unk20;                         // 20
-    uint64_t unk28;                         // 28
-    uint32_t unk30;                         // 30
+    uint64_t SceneMap_pTable;                         // 28
+    uint32_t hRef_iBits;                         // 30
     BSPointerHandle<TESObjectREFR> hOwner;  // 34
-    uint32_t unk38;                         // 38
-    uint16_t unk3c;                         // 3c
+    uint32_t fFreq;                         // 38
+    uint16_t usRegCount;                         // 3c
     bool bDetected;                         // 3e
 };
 

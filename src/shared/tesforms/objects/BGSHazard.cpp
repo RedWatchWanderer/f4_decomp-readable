@@ -673,18 +673,18 @@ struct Primary {
     uint64_t unk18;
 };
 
-struct Secondary {
+struct BGSPreloadable {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void unk28();
     virtual void unk30();
-    virtual void unk38(void* arg, uint32_t flags, void* data, void* extra);
+    virtual void QueueModelsImpl(void* arg, uint32_t flags, void* data, void* extra);
 };
 
-struct Handler : Primary, Secondary {
+struct Handler : Primary, BGSPreloadable {
 };
 
 struct Owner {
@@ -729,7 +729,7 @@ void BGSHazard_QueueModelsImpl(uint8_t* self, void* arQueued, uint32_t aePriorit
 
     Handler* handler = ((Owner*)self)->handler;
     if (handler != 0) {
-        handler->unk38(arQueued, aePriority, apParent, 0);
+        handler->QueueModelsImpl(arQueued, aePriority, apParent, 0);
     }
 }
 }   // namespace ns_BGSHazard_QueueModelsImpl

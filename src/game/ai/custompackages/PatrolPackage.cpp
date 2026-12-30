@@ -968,19 +968,19 @@ bool PatrolActorPackageData::BuildReferenceArray(RefHandle ahCurrentReference,
 namespace ns_PatrolActorPackageData_StartAtNearestPoint {
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 class ExtraDataList;
-struct HandleBase {
-  virtual ~HandleBase();
+struct NiRefObject {
+  virtual ~NiRefObject();
   virtual void deleteThis();
-  long refs;
+  long m_uiRefCount;
   void release() {
-    if (!(_InterlockedDecrement(&refs) & 0x3ff))
+    if (!(_InterlockedDecrement(&m_uiRefCount) & 0x3ff))
       deleteThis();
   }
 };
 class TESObjectREFR {
 public:
   char form[0x20];
-  HandleBase handle;
+  NiRefObject handle;
   char objectData[0xa0];
   NiPoint3 position;
   char referenceData[0x24];
@@ -998,7 +998,7 @@ struct ObjectPtr {
     if (ptr != incoming) {
       TESObjectREFR *old = ptr;
       if (incoming)
-        _InterlockedIncrement(&incoming->handle.refs);
+        _InterlockedIncrement(&incoming->handle.m_uiRefCount);
       ptr = rhs.ptr;
       if (old)
         old->handle.release();

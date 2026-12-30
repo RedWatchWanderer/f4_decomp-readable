@@ -291,7 +291,7 @@ ViewCaster::ViewCaster()
 
 // @f4 0x1409de300
 namespace ns_ViewCaster_dtor {
-struct Ref { virtual void Delete(unsigned);virtual void slot1();virtual void slot2();virtual void Release();
+struct hkReferencedObject { virtual void Delete(unsigned);virtual void slot1();virtual void getClassType();virtual void Release();
  union {long refs;struct {unsigned short count,flags;};};unsigned unk0c;
  void Add(){if(flags){long old,next;do{old=refs;next=(old&0xffff0000)|((old+1)&0xffff);}while(_InterlockedCompareExchange(&refs,next,old)!=old);}}
  void Drop(){if(flags){long old,next;do{old=refs;next=(old&0xffff0000)|((old-1)&0xffff);}while(_InterlockedCompareExchange(&refs,next,old)!=old);if((unsigned short)next==0)Release();}}
@@ -299,7 +299,7 @@ struct Ref { virtual void Delete(unsigned);virtual void slot1();virtual void slo
 
 extern __declspec(thread) unsigned etMemContextS;struct Tag{unsigned old;Tag(unsigned n):old(etMemContextS){etMemContextS=n;}~Tag(){etMemContextS=old;}};
 struct EventSource{void BSTEventSource_BSTValueRequestEvent_ViewCasterUpdateEvent_UnregisterSink(void*);};struct Manager{unsigned long long unk00,unk08;EventSource source;};extern Manager* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ViewCasterUpdateEvent;extern void* BSTSingletonSDMBase_pinstanceS_ViewCaster;extern void* BSTValueEventSource_ViewCasterUpdateEvent_vftable[];extern void* BSTEventSink_BSTValueRequestEvent_ViewCasterUpdateEvent_vftable[];
-struct ViewCaster{void** vtable;unsigned long long unk08,unk10,unk18,unk20,unk28,unk30;bool pending;unsigned char unk39;unsigned short unk3a;unsigned unk3c;bool active;unsigned char unk41;unsigned short unk42;unsigned unk44;unsigned long long unk48,unk50;unsigned unk58;bool registered;unsigned char unk5d;unsigned short unk5e;unsigned long long unk60,unk68;Ref* shape;void BSTValueEventSource_ViewCasterUpdateEvent_ClearValue();void ViewCaster_dtor();};
+struct ViewCaster{void** vtable;unsigned long long unk08,unk10,unk18,unk20,unk28,unk30;bool pending;unsigned char unk39;unsigned short unk3a;unsigned unk3c;bool active;unsigned char unk41;unsigned short unk42;unsigned unk44;unsigned long long unk48,unk50;unsigned unk58;bool registered;unsigned char unk5d;unsigned short unk5e;unsigned long long unk60,unk68;hkReferencedObject* shape;void BSTValueEventSource_ViewCasterUpdateEvent_ClearValue();void ViewCaster_dtor();};
 // src: PC_PDB_2019 0x1409de300
 void ViewCaster::ViewCaster_dtor(){{Tag tag(0x32);if(shape)shape->Drop();shape=0;}if(shape)shape->Drop();shape=0;BSTSingletonSDMBase_pinstanceS_ViewCaster=0;if(registered)registered=false;vtable=BSTValueEventSource_ViewCasterUpdateEvent_vftable;if(BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ViewCasterUpdateEvent)BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ViewCasterUpdateEvent->source.BSTEventSource_BSTValueRequestEvent_ViewCasterUpdateEvent_UnregisterSink(this);BSTValueEventSource_ViewCasterUpdateEvent_ClearValue();if(active){if(pending)pending=false;active=false;}vtable=BSTEventSink_BSTValueRequestEvent_ViewCasterUpdateEvent_vftable;}
 }   // namespace ns_ViewCaster_dtor

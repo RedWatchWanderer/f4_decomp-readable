@@ -494,12 +494,12 @@ namespace ns_hkInplaceArray_dtor_hknpHybridAabbTree_hkAabb16_Node_128 {
 
 extern char hkContainerHeapAllocator_s_alloc[];
 
-class GlobalAllocator {
+class hkMemoryAllocator {
 public:
     virtual void Method0();
-    virtual void Method1();
-    virtual void Method2();
-    virtual void Method3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void Free(void* p, int size);
 };
 
@@ -513,7 +513,7 @@ public:
 void hkInplaceArray_dtor_hknpHybridAabbTree(InplaceArray* self) {
     self->m_size = 0;
     if (self->m_capacityAndFlags >= 0) {
-        GlobalAllocator* allocator = reinterpret_cast<GlobalAllocator*>(hkContainerHeapAllocator_s_alloc);
+        hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc);
         allocator->Free(self->m_data,
             (self->m_capacityAndFlags & 0x3fffffff) * static_cast<int>(sizeof(void*)));
         self->m_data = 0;
@@ -592,11 +592,11 @@ namespace ns_hkLocalArray_hkAabb16_dtor {
 // src: placeholder name for hkLocalArray destructor hkLocalArray_hkAabb16_dtor (hkLifoAllocator inline blockFree; shape from local disassembly)
 extern "C" __declspec(dllimport) void *__stdcall TlsGetValue(unsigned long index);
 extern unsigned int hkMemoryRouter_s_memoryRouter;
-struct hkMemoryAllocatorStub {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+struct hkMemoryAllocator {
+    virtual void v0(); virtual void blockAlloc(); virtual void blockFree(); virtual void bufAlloc();
     virtual void bufFree(void *p, int numBytes);
 };
-struct hkContainerHeapAllocatorStub : hkMemoryAllocatorStub { };
+struct hkContainerHeapAllocatorStub : hkMemoryAllocator { };
 extern hkContainerHeapAllocatorStub hkContainerHeapAllocator_s_alloc;
 class hkLifoAllocator {
 public:
@@ -626,7 +626,7 @@ hkLocalArrayStub::~hkLocalArrayStub()
     ((hkLifoAllocator *)TlsGetValue(hkMemoryRouter_s_memoryRouter))->blockFree(m_localMemory, numBytes);
     m_size = 0;
     if (m_capacityAndFlags >= 0)
-        static_cast<hkMemoryAllocatorStub &>(hkContainerHeapAllocator_s_alloc).bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * (1 << 4));
+        static_cast<hkMemoryAllocator &>(hkContainerHeapAllocator_s_alloc).bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * (1 << 4));
     m_data = 0;
     m_capacityAndFlags = 0x80000000;
 }

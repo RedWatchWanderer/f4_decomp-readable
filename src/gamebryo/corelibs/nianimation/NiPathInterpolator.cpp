@@ -350,7 +350,7 @@ namespace ns_NiPathInterpolator_LinkObject {
 struct SharedObject_141c214a0
 {
     virtual void unk00();
-    virtual void unk08();
+    virtual void DeleteThis();
     long refCount;
     uint32_t unk0c;
     int32_t unk10;
@@ -400,7 +400,7 @@ void NiPathInterpolator_LinkObject(NiPathInterpolator* object, void* kStream)
         {
             long remaining = _InterlockedDecrement(&oldFirst->refCount);
             if (remaining == 0)
-                oldFirst->unk08();
+                oldFirst->DeleteThis();
         }
     }
 
@@ -415,7 +415,7 @@ void NiPathInterpolator_LinkObject(NiPathInterpolator* object, void* kStream)
         {
             long remaining = _InterlockedDecrement(&oldSecond->refCount);
             if (remaining == 0)
-                oldSecond->unk08();
+                oldSecond->DeleteThis();
         }
     }
 
@@ -792,7 +792,7 @@ namespace ns_NiPathInterpolator_dtor {
 // A reference-counted payload held by the intrusive pointers below.
 // The second virtual slot frees the object when the count drops to zero.
 // src: reasoned name (count at +0x08, release hook at vtable slot 1).
-struct Counted {
+struct NiRefObject {
     virtual void UnusedSlot() = 0;   // vtable slot 0
     virtual void Destroy() = 0;      // vtable slot 1
     volatile long count;             // +0x08
@@ -806,8 +806,8 @@ struct NiPathInterpolator {
     uint64_t unk10;          // +0x10
     uint64_t unk18;          // +0x18
     uint64_t unk20;          // +0x20
-    Counted* path;           // +0x28
-    Counted* keys;           // +0x30
+    NiRefObject* path;           // +0x28
+    NiRefObject* keys;           // +0x30
     void* buffer;            // +0x38
 };
 
@@ -823,7 +823,7 @@ void NiPathInterpolator_Destroy(NiPathInterpolator* self)
 {
     self->vtable = NiPathInterpolator_vftable;
 
-    Counted* old = self->path;
+    NiRefObject* old = self->path;
     if (old)
     {
         self->path = nullptr;

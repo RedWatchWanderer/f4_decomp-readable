@@ -1873,18 +1873,18 @@ Image* std_Allocate_DirectX_Image(size_t _Count)
 
 // @f4 0x141d53cc0
 namespace ns_ScopedObject_IWICBitmapLock_dtor {
-struct Virtual3
+struct IUnknown
 {
-	virtual void F0();
-	virtual void F1();
-	virtual void F2();
+	virtual void QueryInterface();
+	virtual void AddRef();
+	virtual void Release();
 };
 
-void ScopedObject_IWICBitmapLock_dtor(Virtual3** apObject)
+void ScopedObject_IWICBitmapLock_dtor(IUnknown** apObject)
 {
 	if (*apObject)
 	{
-		(*apObject)->F2();
+		(*apObject)->Release();
 		*apObject = 0;
 	}
 }
@@ -1892,18 +1892,18 @@ void ScopedObject_IWICBitmapLock_dtor(Virtual3** apObject)
 
 // @f4 0x141d53cf0
 namespace ns_ScopedObject_IWICPixelFormatInfo2_dtor {
-struct Virtual3
+struct IUnknown
 {
-	virtual void F0();
-	virtual void F1();
-	virtual void F2();
+	virtual void QueryInterface();
+	virtual void AddRef();
+	virtual void Release();
 };
 
-void ScopedObject_IWICPixelFormatInfo2_dtor(Virtual3** apObject)
+void ScopedObject_IWICPixelFormatInfo2_dtor(IUnknown** apObject)
 {
 	if (*apObject)
 	{
-		(*apObject)->F2();
+		(*apObject)->Release();
 		*apObject = 0;
 	}
 }

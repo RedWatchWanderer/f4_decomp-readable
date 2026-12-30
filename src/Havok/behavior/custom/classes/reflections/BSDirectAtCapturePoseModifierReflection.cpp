@@ -30,7 +30,7 @@ void finishLoadedObjectBSDirectAtCapturePoseModifier(void* apThis)
 
 // @f4 0x141df10b0
 namespace ns_cleanupLoadedObjectBSDirectAtCapturePoseModifier {
-struct Object
+struct BSDirectAtCapturePoseModifier
 {
     virtual void Call(uint32_t flags); // slot 0
 
@@ -38,7 +38,7 @@ struct Object
 };
 
 // Calls virtual function 0 with 0.
-void Object::cleanupLoadedObjectBSDirectAtCapturePoseModifier()
+void BSDirectAtCapturePoseModifier::cleanupLoadedObjectBSDirectAtCapturePoseModifier()
 {
     Call(0);
 }

@@ -2394,17 +2394,17 @@ unsigned int CombatCoverSearchData::QVeryLowCoverHeight() {
 
 // @f4 0x141020c40
 namespace ns_CombatPathRequest_Queue_CombatPathingGoalPolicyFindCover {
-struct Ref {
+struct BSPathingRequest {
     virtual void Destroy(int);
     volatile long refCount;
 };
 struct SmartPtr {
-    Ref* ptr;
-    SmartPtr(Ref* p) : ptr(p) {
+    BSPathingRequest* ptr;
+    SmartPtr(BSPathingRequest* p) : ptr(p) {
         if (ptr) _InterlockedIncrement(&ptr->refCount);
     }
     ~SmartPtr() {
-        Ref* r = ptr;
+        BSPathingRequest* r = ptr;
         if (r && _InterlockedDecrement(&r->refCount) == 0) {
             r->Destroy(1);
         }
@@ -2412,7 +2412,7 @@ struct SmartPtr {
 };
 extern "C" void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
 extern "C" bool CombatPathManager_QueuePath(void*, void*, const SmartPtr& p);
-bool CombatPathRequest_Queue_CombatPathingGoalPolicyFindCover(Ref** self, void* apPath) {
+bool CombatPathRequest_Queue_CombatPathingGoalPolicyFindCover(BSPathingRequest** self, void* apPath) {
     return CombatPathManager_QueuePath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, SmartPtr(*self));
 }
 }   // namespace ns_CombatPathRequest_Queue_CombatPathingGoalPolicyFindCover
@@ -2524,14 +2524,14 @@ struct BSPathingStreamRead
     virtual uint8_t unknown060(uint32_t* outValue);
 };
 
-struct Manager
+struct BSNavmeshInfoMap
 {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void* unknown010(uint32_t value);
+    virtual void GetNavMeshInfoFixID();
+    virtual void* GetNavmeshInfo(uint32_t value);
 };
 
-extern Manager* BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
+extern BSNavmeshInfoMap* BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
 
 uint8_t BSPathingStream_Trait_BSNavmeshInfo_Read_CombatCoverUtilities(BSPathingStreamRead* object, void** arpVal)
 {
@@ -2539,7 +2539,7 @@ uint8_t BSPathingStream_Trait_BSNavmeshInfo_Read_CombatCoverUtilities(BSPathingS
     uint8_t success = object->unknown060(&value);
     if (value != 0)
     {
-        *arpVal = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS->unknown010(value);
+        *arpVal = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS->GetNavmeshInfo(value);
     }
     else
     {
@@ -2551,7 +2551,7 @@ uint8_t BSPathingStream_Trait_BSNavmeshInfo_Read_CombatCoverUtilities(BSPathingS
 
 // @f4 0x141020e80
 namespace ns_BSPathingStream_Trait_BSNavmeshEdgeHandle_Read {
-class DispatchInterface_20 {
+class BSPathingStreamRead {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -2586,11 +2586,11 @@ public:
     virtual void ReservedSlot4() = 0;
     virtual uint64_t Invoke(uint64_t) = 0;
 };
-class DispatchInterface_35 {
+class BSNavmeshInfoMap {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual uint64_t GetNavmeshInfo(uint32_t) = 0;
 };
 
 extern uint64_t BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
@@ -2599,12 +2599,12 @@ uint8_t BSPathingStream_Trait_BSNavmeshEdgeHandle_Read(uint64_t arStream, uint64
 {
     uint32_t outputValue1;
     outputValue1 = 0;
-    reinterpret_cast<DispatchInterface_20*>(arStream)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1));
+    reinterpret_cast<BSPathingStreamRead*>(arStream)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1));
     const uint32_t value4 = outputValue1;
     if (!(value4 == 0)) {
         const uint64_t value5 = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
         const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value5);
-        const uint64_t callResult2 = reinterpret_cast<DispatchInterface_35*>(value5)->Invoke(value4);
+        const uint64_t callResult2 = reinterpret_cast<BSNavmeshInfoMap*>(value5)->GetNavmeshInfo(value4);
         *reinterpret_cast<uint64_t*>(arVal) = callResult2;
         const uint64_t value9 = *reinterpret_cast<const uint64_t*>(arStream);
         const uint64_t callResult3 = reinterpret_cast<DispatchInterface_4e*>(arStream)->Invoke(arVal + 0x8);
@@ -2622,7 +2622,7 @@ uint8_t BSPathingStream_Trait_BSNavmeshEdgeHandle_Read(uint64_t arStream, uint64
 
 // @f4 0x141020ef0
 namespace ns_BSPathingStream_Trait_BSNavmeshTriHandle_Read {
-class DispatchInterface_20 {
+class BSPathingStreamRead {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -2648,11 +2648,11 @@ public:
     virtual void ReservedSlot5() = 0;
     virtual uint64_t Invoke(uint64_t) = 0;
 };
-class DispatchInterface_35 {
+class BSNavmeshInfoMap {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual uint64_t GetNavmeshInfo(uint32_t) = 0;
 };
 
 extern uint64_t BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
@@ -2661,12 +2661,12 @@ uint8_t BSPathingStream_Trait_BSNavmeshTriHandle_Read(uint64_t arStream, uint64_
 {
     uint32_t outputValue1;
     outputValue1 = 0;
-    reinterpret_cast<DispatchInterface_20*>(arStream)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1));
+    reinterpret_cast<BSPathingStreamRead*>(arStream)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1));
     const uint32_t value4 = outputValue1;
     if (!(value4 == 0)) {
         const uint64_t value5 = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
         const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value5);
-        const uint64_t callResult2 = reinterpret_cast<DispatchInterface_35*>(value5)->Invoke(value4);
+        const uint64_t callResult2 = reinterpret_cast<BSNavmeshInfoMap*>(value5)->GetNavmeshInfo(value4);
         *reinterpret_cast<uint64_t*>(arVal) = callResult2;
         const uint64_t value9 = *reinterpret_cast<const uint64_t*>(arStream);
         reinterpret_cast<DispatchInterface_4e*>(arStream)->Invoke(arVal + 0x8);
@@ -4485,7 +4485,7 @@ void init_bhkConvert_vHk2BSScaleSC_CombatCoverUtilities()
 
 // @f4 0x142bea030
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatCoverUtilities {
-class HandleObject
+class NiRefObject
 {
 public:
     virtual void ReleaseResources();
@@ -4496,7 +4496,7 @@ public:
 
 struct HandleEntry
 {
-    HandleObject* object;
+    NiRefObject* object;
     uint64_t slotState;
 };
 
@@ -4509,7 +4509,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
     HandleEntry* entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + handleCount;
     do
     {
-        HandleObject* object = (--entry)->object;
+        NiRefObject* object = (--entry)->object;
         if (object && !(_InterlockedDecrement(&object->referenceFlags) & 0x3ff))
         {
             object->DeleteThis();

@@ -2685,17 +2685,17 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_LoadingMen
 
 // @f4 0x142bf33c0
 namespace ns_atexit_LoadingMenu_spModel {
-struct RefObject
+struct NiRefObject
 {
-    virtual ~RefObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
     volatile long refs;
 };
-extern RefObject* LoadingMenu_spModel;
+extern NiRefObject* LoadingMenu_spModel;
 
 void atexit_LoadingMenu_spModel()
 {
-    RefObject* object = LoadingMenu_spModel;
+    NiRefObject* object = LoadingMenu_spModel;
     if (object && _InterlockedDecrement(&object->refs) == 0)
         object->DeleteThis();
 }

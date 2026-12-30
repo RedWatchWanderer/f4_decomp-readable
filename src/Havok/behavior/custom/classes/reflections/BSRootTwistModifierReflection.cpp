@@ -17,14 +17,14 @@ void finishLoadedObjectBSRootTwistModifier(void* apThis)
 namespace ns_cleanupLoadedObjectBSRootTwistModifier {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct BSRootTwistModifier;
 
-struct Object
+struct BSRootTwistModifier
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjectBSRootTwistModifier(Object* p)
+void cleanupLoadedObjectBSRootTwistModifier(BSRootTwistModifier* p)
 {
     p->vf0(0);
 }

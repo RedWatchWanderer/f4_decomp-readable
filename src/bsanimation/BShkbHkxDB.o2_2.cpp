@@ -345,12 +345,12 @@ template void hkArrayBase<uint64_t>::_pushBack(hkMemoryAllocator& alloc, const u
 
 // @f4 0x1414ae690
 namespace ns_hkArray_hkResource_hkContainerHeapAllocator_clearAndDeallocate {
-struct AllocatorStub
+struct hkMemoryAllocator
 {
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void Free(void *block, unsigned int bytes);
 };
 
@@ -372,7 +372,7 @@ void BufferStub::hkArray_hkResource_hkContainerHeapAllocator_clearAndDeallocate(
     this->size = 0;
 
     if ((int)cap >= 0) {
-        AllocatorStub *allocator = (AllocatorStub *)&hkContainerHeapAllocator_s_alloc;
+        hkMemoryAllocator *allocator = (hkMemoryAllocator *)&hkContainerHeapAllocator_s_alloc;
         allocator->Free(this->data, (cap & 0x3fffffff) * 8);
         this->data = 0;
         this->capacity = 0x80000000;

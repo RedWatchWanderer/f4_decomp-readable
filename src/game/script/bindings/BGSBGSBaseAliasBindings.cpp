@@ -65,31 +65,31 @@ struct CachedErrorMessage
 	void* m_converted;
 };
 
-struct ProfileTarget
+struct IObjectHandlePolicy
 {
-	virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-	virtual void v04(); virtual void v05(); virtual void v06();
+	virtual void v00(); virtual void HandleIsType(); virtual void GetHandleType(); virtual void IsHandleLoaded();
+	virtual void IsHandleObjectAvailable(); virtual void ShouldAttemptToCleanHandle(); virtual void EmptyHandle();
 	virtual void* Query(unsigned int a_kind, void* a_name);
 };
 
-struct ProfileSource
+struct IVirtualMachine
 {
-	virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-	virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+	virtual void v00(); virtual void SetLoader(); virtual void SetLinkedCallback(); virtual void Update();
+	virtual void UpdateTasklets(); virtual void SetOverstressed(); virtual void IsCompletelyFrozen(); virtual void RegisterObjectType();
 	virtual void v08(); virtual void v09(); virtual void v0A(); virtual void v0B();
-	virtual void v0C(); virtual void v0D(); virtual void v0E(); virtual void v0F();
-	virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
-	virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
-	virtual void v18(); virtual void v19(); virtual void v1A(); virtual void v1B();
-	virtual void v1C(); virtual void v1D(); virtual void v1E(); virtual void v1F();
-	virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
-	virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
-	virtual void v28(); virtual void v29(); virtual void v2A(); virtual void v2B();
-	virtual void v2C(); virtual void v2D(); virtual void v2E(); virtual void v2F();
-	virtual void v30(); virtual void v31(); virtual void v32();
-	virtual ProfileTarget* GetTarget();
-	virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37();
-	virtual void v38(); virtual void v39(); virtual void v3A(); virtual void v3B();
+	virtual void GetTypeIDForScriptObject(); virtual void GetScriptObjectsWithATypeID(); virtual void GetParentNativeType(); virtual void TypeIsValid();
+	virtual void ReloadType(); virtual void TasksToJobs(); virtual void CalculateFullReloadList(); virtual void GetScriptStructType();
+	virtual void GetScriptStructTypeNoLoad(); virtual void GetChildStructTypes(); virtual void v16(); virtual void v17();
+	virtual void CreateStruct(); virtual void v19(); virtual void v1A(); virtual void BindNativeMethod();
+	virtual void v1C(); virtual void v1D(); virtual void ForEachBoundObject(); virtual void FindBoundObject();
+	virtual void MoveBoundObjects(); virtual void ResetAllBoundObjects(); virtual void CastObject(); virtual void SetPropertyValue();
+	virtual void GetPropertyValue(); virtual void v25(); virtual void v26(); virtual void HandleImplementsEvent();
+	virtual void AddEventRelay(); virtual void RemoveEventRelay(); virtual void RemoveAllEventRelays(); virtual void SendEvent();
+	virtual void DispatchStaticCall(); virtual void v2D(); virtual void v2E(); virtual void DispatchUnboundMethodCall();
+	virtual void IsWaitingOnLatent(); virtual void ReturnFromLatent(); virtual void GetErrorLogger();
+	virtual IObjectHandlePolicy* GetTarget();
+	virtual void v34(); virtual void v35(); virtual void v36(); virtual void GetSavePatcherInterface();
+	virtual void RegisterForLogEvent(); virtual void UnregisterForLogEvent(); virtual void RegisterForStatsEvent(); virtual void UnregisterForStatsEvent();
 	virtual void TraceError(const CachedErrorMessage& a_message, unsigned int a_stack, int a_severity);
 
 	void GameScript_mem_Alias_StartObjectProfiling(unsigned int a_stack, void* a_name);
@@ -104,7 +104,7 @@ void BSFixedString_ctor(void** a_string);
 void BSFixedString_dtor(void** a_string);
 extern void* BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
 
-void ProfileSource::GameScript_mem_Alias_StartObjectProfiling(unsigned int auiStackID, void* apSelf)
+void IVirtualMachine::GameScript_mem_Alias_StartObjectProfiling(unsigned int auiStackID, void* apSelf)
 {
 	void* entry = GameVM_GetProfiler(BSTSingletonSDMBase_pinstanceS_GameVM);
 	if (entry) {
@@ -133,31 +133,31 @@ struct CachedErrorMessage
 	void* m_converted;
 };
 
-struct ProfileTarget
+struct IObjectHandlePolicy
 {
-	virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-	virtual void v04(); virtual void v05(); virtual void v06();
+	virtual void v00(); virtual void HandleIsType(); virtual void GetHandleType(); virtual void IsHandleLoaded();
+	virtual void IsHandleObjectAvailable(); virtual void ShouldAttemptToCleanHandle(); virtual void EmptyHandle();
 	virtual void* Query(unsigned int a_kind, void* a_name);
 };
 
-struct ProfileSource
+struct IVirtualMachine
 {
-	virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-	virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+	virtual void v00(); virtual void SetLoader(); virtual void SetLinkedCallback(); virtual void Update();
+	virtual void UpdateTasklets(); virtual void SetOverstressed(); virtual void IsCompletelyFrozen(); virtual void RegisterObjectType();
 	virtual void v08(); virtual void v09(); virtual void v0A(); virtual void v0B();
-	virtual void v0C(); virtual void v0D(); virtual void v0E(); virtual void v0F();
-	virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
-	virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
-	virtual void v18(); virtual void v19(); virtual void v1A(); virtual void v1B();
-	virtual void v1C(); virtual void v1D(); virtual void v1E(); virtual void v1F();
-	virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
-	virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
-	virtual void v28(); virtual void v29(); virtual void v2A(); virtual void v2B();
-	virtual void v2C(); virtual void v2D(); virtual void v2E(); virtual void v2F();
-	virtual void v30(); virtual void v31(); virtual void v32();
-	virtual ProfileTarget* GetTarget();
-	virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37();
-	virtual void v38(); virtual void v39(); virtual void v3A(); virtual void v3B();
+	virtual void GetTypeIDForScriptObject(); virtual void GetScriptObjectsWithATypeID(); virtual void GetParentNativeType(); virtual void TypeIsValid();
+	virtual void ReloadType(); virtual void TasksToJobs(); virtual void CalculateFullReloadList(); virtual void GetScriptStructType();
+	virtual void GetScriptStructTypeNoLoad(); virtual void GetChildStructTypes(); virtual void v16(); virtual void v17();
+	virtual void CreateStruct(); virtual void v19(); virtual void v1A(); virtual void BindNativeMethod();
+	virtual void v1C(); virtual void v1D(); virtual void ForEachBoundObject(); virtual void FindBoundObject();
+	virtual void MoveBoundObjects(); virtual void ResetAllBoundObjects(); virtual void CastObject(); virtual void SetPropertyValue();
+	virtual void GetPropertyValue(); virtual void v25(); virtual void v26(); virtual void HandleImplementsEvent();
+	virtual void AddEventRelay(); virtual void RemoveEventRelay(); virtual void RemoveAllEventRelays(); virtual void SendEvent();
+	virtual void DispatchStaticCall(); virtual void v2D(); virtual void v2E(); virtual void DispatchUnboundMethodCall();
+	virtual void IsWaitingOnLatent(); virtual void ReturnFromLatent(); virtual void GetErrorLogger();
+	virtual IObjectHandlePolicy* GetTarget();
+	virtual void v34(); virtual void v35(); virtual void v36(); virtual void GetSavePatcherInterface();
+	virtual void RegisterForLogEvent(); virtual void UnregisterForLogEvent(); virtual void RegisterForStatsEvent(); virtual void UnregisterForStatsEvent();
 	virtual void TraceError(const CachedErrorMessage& a_message, unsigned int a_stack, int a_severity);
 
 	void GameScript_mem_Alias_StopObjectProfiling(unsigned int a_stack, void* a_name);
@@ -172,7 +172,7 @@ void BSFixedString_ctor(void** a_string);
 void BSFixedString_dtor(void** a_string);
 extern void* BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
 
-void ProfileSource::GameScript_mem_Alias_StopObjectProfiling(unsigned int auiStackID, void* apSelf)
+void IVirtualMachine::GameScript_mem_Alias_StopObjectProfiling(unsigned int auiStackID, void* apSelf)
 {
 	void* entry = GameVM_GetProfiler(BSTSingletonSDMBase_pinstanceS_GameVM);
 	if (entry) {
@@ -504,12 +504,12 @@ void BSScript_Variable_FromObject_BSScriptVariable(Variable* variable, const Obj
 struct IObjectHandlePolicy
 {
     virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual void Unk20();
-    virtual void Unk28();
-    virtual void Unk30();
+    virtual void HandleIsType();
+    virtual void GetHandleType();
+    virtual void IsHandleLoaded();
+    virtual void IsHandleObjectAvailable();
+    virtual void ShouldAttemptToCleanHandle();
+    virtual void EmptyHandle();
     virtual uint64_t GetHandleForObject(uint32_t formType, const void* object);
 };
 
@@ -517,56 +517,56 @@ struct IObjectHandlePolicy
 struct IVirtualMachine
 {
     virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual void Unk20();
-    virtual void Unk28();
-    virtual void Unk30();
-    virtual void Unk38();
+    virtual void SetLoader();
+    virtual void SetLinkedCallback();
+    virtual void Update();
+    virtual void UpdateTasklets();
+    virtual void SetOverstressed();
+    virtual void IsCompletelyFrozen();
+    virtual void RegisterObjectType();
     virtual void Unk40();
     virtual bool GetScriptObjectType(uint32_t formType, ObjectTypeInfoPointer& typeInfo);
     virtual void Unk50();
     virtual void Unk58();
-    virtual void Unk60();
-    virtual void Unk68();
-    virtual void Unk70();
-    virtual void Unk78();
-    virtual void Unk80();
-    virtual void Unk88();
-    virtual void Unk90();
-    virtual void Unk98();
-    virtual void UnkA0();
-    virtual void UnkA8();
+    virtual void GetTypeIDForScriptObject();
+    virtual void GetScriptObjectsWithATypeID();
+    virtual void GetParentNativeType();
+    virtual void TypeIsValid();
+    virtual void ReloadType();
+    virtual void TasksToJobs();
+    virtual void CalculateFullReloadList();
+    virtual void GetScriptStructType();
+    virtual void GetScriptStructTypeNoLoad();
+    virtual void GetChildStructTypes();
     virtual void UnkB0();
     virtual bool CreateObject(const BSFixedString& className, ObjectPointer& object);
-    virtual void UnkC0();
+    virtual void CreateStruct();
     virtual void UnkC8();
     virtual void UnkD0();
-    virtual void UnkD8();
+    virtual void BindNativeMethod();
     virtual void UnkE0();
     virtual void UnkE8();
-    virtual void UnkF0();
+    virtual void ForEachBoundObject();
     virtual bool FindBoundObject(uint64_t handle, const char* className, bool allowConstructed, ObjectPointer& object, bool exactMatch);
-    virtual void Unk100();
-    virtual void Unk108();
-    virtual void Unk110();
-    virtual void Unk118();
-    virtual void Unk120();
+    virtual void MoveBoundObjects();
+    virtual void ResetAllBoundObjects();
+    virtual void CastObject();
+    virtual void SetPropertyValue();
+    virtual void GetPropertyValue();
     virtual void Unk128();
     virtual void Unk130();
-    virtual void Unk138();
-    virtual void Unk140();
-    virtual void Unk148();
-    virtual void Unk150();
-    virtual void Unk158();
-    virtual void Unk160();
+    virtual void HandleImplementsEvent();
+    virtual void AddEventRelay();
+    virtual void RemoveEventRelay();
+    virtual void RemoveAllEventRelays();
+    virtual void SendEvent();
+    virtual void DispatchStaticCall();
     virtual void Unk168();
     virtual void Unk170();
-    virtual void Unk178();
-    virtual void Unk180();
-    virtual void Unk188();
-    virtual void Unk190();
+    virtual void DispatchUnboundMethodCall();
+    virtual void IsWaitingOnLatent();
+    virtual void ReturnFromLatent();
+    virtual void GetErrorLogger();
     virtual IObjectHandlePolicy* GetObjectHandlePolicy();
 };
 
@@ -1125,12 +1125,12 @@ extern "C" {
     void* __fastcall BSScript_Object_GetHandle(void* sub);
 }
 
-struct Mgr {
+struct IObjectHandlePolicy {
     virtual void v0();
     virtual bool __fastcall Check(uint32_t id, void* val);
 };
 
-extern "C" Mgr* BSScript_Object_pHandlePolicy;
+extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name

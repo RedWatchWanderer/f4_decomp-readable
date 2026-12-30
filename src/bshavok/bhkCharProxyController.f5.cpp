@@ -571,12 +571,12 @@ public:
     virtual void OnSupportContact(const hknpCharacterProxy::Contact& arContact);
 };
 
-class bhkCharacterBumpListener {
+class bhkCharacterCollisionHandler {
 public:
-    virtual ~bhkCharacterBumpListener();
+    virtual ~bhkCharacterCollisionHandler();
     virtual void OnCharacterBumped(bhkCharacterController* apController, bhkCharacterController* apOther);
 };
-extern bhkCharacterBumpListener* BSTSingletonExplicit_pInstanceS_bhkCharacterCollisionHandler;
+extern bhkCharacterCollisionHandler* BSTSingletonExplicit_pInstanceS_bhkCharacterCollisionHandler;
 
 class bhkCharProxyManager {
 public:

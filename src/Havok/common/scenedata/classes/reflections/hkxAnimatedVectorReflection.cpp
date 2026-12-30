@@ -31,15 +31,15 @@ void finishLoadedObjecthkxAnimatedVector(void* p)
 
 // @f4 0x141ab9540
 namespace ns_cleanupLoadedObjecthkxAnimatedVector {
-struct Object;
+struct hkxAnimatedVector;
 
-struct Object
+struct hkxAnimatedVector
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthkxAnimatedVector(Object* p)
+void cleanupLoadedObjecthkxAnimatedVector(hkxAnimatedVector* p)
 {
     p->vf0(0);
 }
@@ -78,16 +78,16 @@ namespace ns_hkxAnimatedVector_dtor {
 // addr: 0x1415d86a0
 // src: reasoned from RTTI (hkBaseObject-derived array holder destructor)
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
-extern Allocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 extern const void* const hkBaseObject_vftable[];
 
 struct hkxAnimatedVector {
@@ -105,8 +105,8 @@ void hkxAnimatedVector_dtor(hkxAnimatedVector* buffer)
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
-        Allocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->unk20(buffer->m_vectors_m_data, bytes);
+        hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
+        allocator->bufFree(buffer->m_vectors_m_data, bytes);
     }
     buffer->m_vectors_m_data = 0;
     buffer->m_vectors_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
@@ -132,7 +132,7 @@ void hkxAnimatedVector_operator_delete(GameObject* object, uint64_t index)
 // @f4 0x141ab9630
 namespace ns_hkxAnimatedVector_scalar_deleting_dtor {
 struct hkxAnimatedVector;
-struct Object2;
+struct hkMemoryAllocator;
 struct Object3;
 struct Object4;
 
@@ -147,13 +147,13 @@ struct hkxAnimatedVector
     int m_vectors_m_capacityAndFlags; // +0x1c
 };
 
-struct Object2
+struct hkMemoryAllocator
 {
     virtual void unk0();
-    virtual void unk8();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void* unk20(void*, int);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void* bufFree(void*, int);
 };
 
 struct Object3
@@ -165,8 +165,8 @@ struct Object3
 struct Object4
 {
     virtual void unk0();
-    virtual void unk8();
-    virtual void* unk10(hkxAnimatedVector*, int);
+    virtual void blockAlloc();
+    virtual void* blockFree(hkxAnimatedVector*, int);
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
@@ -179,7 +179,7 @@ hkxAnimatedVector* hkxAnimatedVector_scalar_deleting_dtor(hkxAnimatedVector* apA
     apArg1->m_vectors_m_size = 0;
     if (value >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->unk20(apArg1->m_vectors_m_data, (value & 0x3fffffff) * 4);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_vectors_m_data, (value & 0x3fffffff) * 4);
     }
     apArg1->m_vectors_m_data = 0;
     apArg1->m_vectors_m_capacityAndFlags = 0x80000000;
@@ -193,7 +193,7 @@ hkxAnimatedVector* hkxAnimatedVector_scalar_deleting_dtor(hkxAnimatedVector* apA
             value3 = apArg1->ma;
         }
         Object3* result2 = (Object3*)(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        result2->m58->unk10(apArg1, value3);
+        result2->m58->blockFree(apArg1, value3);
         value6 = value3;
     }
     return apArg1;

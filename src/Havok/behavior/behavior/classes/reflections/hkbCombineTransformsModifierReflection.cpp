@@ -23,15 +23,15 @@ void finishLoadedObjecthkbCombineTransformsModifier(void* object)
 
 // @f4 0x141de0d00
 namespace ns_cleanupLoadedObjecthkbCombineTransformsModifier {
-struct Object;
+struct hkbCombineTransformsModifier;
 
-struct Object
+struct hkbCombineTransformsModifier
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthkbCombineTransformsModifier(Object* p)
+void cleanupLoadedObjecthkbCombineTransformsModifier(hkbCombineTransformsModifier* p)
 {
     p->vf0(0);
 }

@@ -790,13 +790,13 @@ struct Variable {
     uint64_t value;
 };
 
-struct Policy {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6();
+struct IObjectHandlePolicy {
+    virtual void v0(); virtual void HandleIsType(); virtual void GetHandleType(); virtual void IsHandleLoaded();
+    virtual void IsHandleObjectAvailable(); virtual void ShouldAttemptToCleanHandle(); virtual void EmptyHandle();
     virtual void* GetHandle(uint32_t kind, void* obj);
 };
 
-struct LocalVM {
+struct IVirtualMachine {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
     virtual void v8();
@@ -814,7 +814,7 @@ struct LocalVM {
     virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
     virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47();
     virtual void v48(); virtual void v49(); virtual void v50();
-    virtual Policy* GetPolicy();
+    virtual IObjectHandlePolicy* GetPolicy();
 };
 
 extern "C" {
@@ -823,7 +823,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 VarType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(VarType* out, TypePtr* ptr, bool arr);
 uint8_t* BSScript_TypeInfo_GetObjectTypeInfo(VarType* vt);
 const char* BSFixedString_QString(void* p);
-void BSScript_Internal_BindCObject_TESForm_BGSGameBindings(void** objPtr, void* obj, Policy* pol, LocalVM* vm);
+void BSScript_Internal_BindCObject_TESForm_BGSGameBindings(void** objPtr, void* obj, IObjectHandlePolicy* pol, IVirtualMachine* vm);
 VarType* BSScript_TypeInfo_ctor_ObjectTypeInfo(VarType* out, uint8_t* info, bool arr);
 void BSScript_Variable_Cleanup(Variable* v);
 void BSScript_Variable_FromObject_BSScriptVariable(Variable* dst, void** objPtr);
@@ -868,7 +868,7 @@ static inline void ResetVar(Variable* v, const VarType& t) {
 
 // Binds a script object of VM type 0x0 and stores it in the output variable.
 // src: reasoned name
-Variable* BindScriptObject(Variable* out, void* obj, LocalVM* arVM) {
+Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
     InitType(&out->type);
     out->value = 0;
     if (obj) {
@@ -929,13 +929,13 @@ struct Variable {
     uint64_t value;
 };
 
-struct Policy {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6();
+struct IObjectHandlePolicy {
+    virtual void v0(); virtual void HandleIsType(); virtual void GetHandleType(); virtual void IsHandleLoaded();
+    virtual void IsHandleObjectAvailable(); virtual void ShouldAttemptToCleanHandle(); virtual void EmptyHandle();
     virtual void* GetHandle(uint32_t kind, void* obj);
 };
 
-struct LocalVM {
+struct IVirtualMachine {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
     virtual void v8();
@@ -953,7 +953,7 @@ struct LocalVM {
     virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
     virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47();
     virtual void v48(); virtual void v49(); virtual void v50();
-    virtual Policy* GetPolicy();
+    virtual IObjectHandlePolicy* GetPolicy();
 };
 
 extern "C" {
@@ -962,7 +962,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 VarType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(VarType* out, TypePtr* ptr, bool arr);
 uint8_t* BSScript_TypeInfo_GetObjectTypeInfo(VarType* vt);
 const char* BSFixedString_QString(void* p);
-void BSScript_Internal_BindCObject_ActorValueInfo_BGSGameBindings(void** objPtr, void* obj, Policy* pol, LocalVM* vm);
+void BSScript_Internal_BindCObject_ActorValueInfo_BGSGameBindings(void** objPtr, void* obj, IObjectHandlePolicy* pol, IVirtualMachine* vm);
 VarType* BSScript_TypeInfo_ctor_ObjectTypeInfo(VarType* out, uint8_t* info, bool arr);
 void BSScript_Variable_Cleanup(Variable* v);
 void BSScript_Variable_FromObject_BSScriptVariable(Variable* dst, void** objPtr);
@@ -1007,7 +1007,7 @@ static inline void ResetVar(Variable* v, const VarType& t) {
 
 // Binds a script object of VM type 0x62 and stores it in the output variable.
 // src: reasoned name
-Variable* BindScriptObject(Variable* out, void* obj, LocalVM* arVM) {
+Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
     InitType(&out->type);
     out->value = 0;
     if (obj) {
@@ -5880,15 +5880,15 @@ struct TypePtr {
     }
 };
 
-struct LocalVM {
+struct IVirtualMachine {
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
+    virtual void SetLoader();
+    virtual void SetLinkedCallback();
+    virtual void Update();
+    virtual void UpdateTasklets();
+    virtual void SetOverstressed();
+    virtual void IsCompletelyFrozen();
+    virtual void RegisterObjectType();
     virtual void v8();
     virtual bool ResolveType(uint32_t kind, ObjectTypeInfo** out);
 };
@@ -5898,7 +5898,7 @@ extern "C" VarType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(VarTyp
 
 // Resolves script object type 0x63 with fallback to raw type 1.
 // src: reasoned name
-VarType* ResolveScriptVarType(VarType* out, LocalVM* vm) {
+VarType* ResolveScriptVarType(VarType* out, IVirtualMachine* vm) {
     TypePtr tp;
     VarType tmp;
     VarType def;
@@ -5933,15 +5933,15 @@ struct TypePtr {
     }
 };
 
-struct LocalVM {
+struct IVirtualMachine {
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
+    virtual void SetLoader();
+    virtual void SetLinkedCallback();
+    virtual void Update();
+    virtual void UpdateTasklets();
+    virtual void SetOverstressed();
+    virtual void IsCompletelyFrozen();
+    virtual void RegisterObjectType();
     virtual void v8();
     virtual bool ResolveType(uint32_t kind, ObjectTypeInfo** out);
 };
@@ -5951,7 +5951,7 @@ extern "C" VarType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(VarTyp
 
 // Resolves script object type 0x5e with fallback to raw type 1.
 // src: reasoned name
-VarType* ResolveScriptVarType(VarType* out, LocalVM* vm) {
+VarType* ResolveScriptVarType(VarType* out, IVirtualMachine* vm) {
     TypePtr tp;
     VarType tmp;
     VarType def;
@@ -5986,15 +5986,15 @@ struct TypePtr {
     }
 };
 
-struct LocalVM {
+struct IVirtualMachine {
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
+    virtual void SetLoader();
+    virtual void SetLinkedCallback();
+    virtual void Update();
+    virtual void UpdateTasklets();
+    virtual void SetOverstressed();
+    virtual void IsCompletelyFrozen();
+    virtual void RegisterObjectType();
     virtual void v8();
     virtual bool ResolveType(uint32_t kind, ObjectTypeInfo** out);
 };
@@ -6004,7 +6004,7 @@ extern "C" VarType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(VarTyp
 
 // Resolves script object type 0x84 with fallback to raw type 1.
 // src: reasoned name
-VarType* ResolveScriptVarType(VarType* out, LocalVM* vm) {
+VarType* ResolveScriptVarType(VarType* out, IVirtualMachine* vm) {
     TypePtr tp;
     VarType tmp;
     VarType def;
@@ -6039,15 +6039,15 @@ struct TypePtr {
     }
 };
 
-struct LocalVM {
+struct IVirtualMachine {
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
+    virtual void SetLoader();
+    virtual void SetLinkedCallback();
+    virtual void Update();
+    virtual void UpdateTasklets();
+    virtual void SetOverstressed();
+    virtual void IsCompletelyFrozen();
+    virtual void RegisterObjectType();
     virtual void v8();
     virtual bool ResolveType(uint32_t kind, ObjectTypeInfo** out);
 };
@@ -6057,7 +6057,7 @@ extern "C" VarType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(VarTyp
 
 // Resolves script object type 0x62 with fallback to raw type 1.
 // src: reasoned name
-VarType* ResolveScriptVarType(VarType* out, LocalVM* vm) {
+VarType* ResolveScriptVarType(VarType* out, IVirtualMachine* vm) {
     TypePtr tp;
     VarType tmp;
     VarType def;

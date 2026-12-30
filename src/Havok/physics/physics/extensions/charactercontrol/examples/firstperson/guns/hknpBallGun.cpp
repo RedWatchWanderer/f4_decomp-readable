@@ -87,23 +87,23 @@ namespace ns_hkAllocateChunk_hknpBodyId {
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
-class ChunkAllocator
+class hkMemoryAllocator
 {
 public:
     virtual void unknown000();
-    virtual int* unknown008(int size);
+    virtual int* blockAlloc(int size);
 };
 
 struct ThreadLocalStorage
 {
     uint8_t unknown000[0x58];
-    ChunkAllocator* unknown058;
+    hkMemoryAllocator* Pool_staminaPair_pPrev;
 };
 
 int* hkAllocateChunk_hknpBodyId(int numberOfObjects, int cl)
 {
     ThreadLocalStorage* storage = (ThreadLocalStorage*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    return storage->unknown058->unknown008(numberOfObjects * 4);
+    return storage->Pool_staminaPair_pPrev->blockAlloc(numberOfObjects * 4);
 }
 }   // namespace ns_hkAllocateChunk_hknpBodyId
 
@@ -111,25 +111,25 @@ int* hkAllocateChunk_hknpBodyId(int numberOfObjects, int cl)
 namespace ns_hkDeallocateChunk_hknpBodyId {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
-class Allocator
+class hkMemoryAllocator
 {
 public:
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010(int* address, uint32_t size);
+    virtual void blockAlloc();
+    virtual void blockFree(int* address, uint32_t size);
 };
 
 struct ThreadData
 {
     uint8_t unknown000[0x58];
-    Allocator* allocator;
+    hkMemoryAllocator* allocator;
 };
 
 void hkDeallocateChunk_hknpBodyId(int* ptr, int numberOfObjects, int cl)
 {
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    Allocator* allocator = data->allocator;
-    allocator->unknown010(ptr, numberOfObjects * 4);
+    hkMemoryAllocator* allocator = data->allocator;
+    allocator->blockFree(ptr, numberOfObjects * 4);
 }
 }   // namespace ns_hkDeallocateChunk_hknpBodyId
 
@@ -259,15 +259,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkQueue_hknpBodyId_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 void* target(void* self, uint32_t flags) {
@@ -286,15 +286,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hknpBallGun_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -395,7 +395,7 @@ Object2* hkQueue_hknpBodyId_isEmpty(Object* apArg1, Object2* apArg2)
 namespace ns_hkQueue_hknpBodyId_releaseMemory {
 struct Object;
 struct Object2;
-struct Object3;
+struct hkMemoryAllocator;
 
 struct Object
 {
@@ -406,14 +406,14 @@ struct Object
 struct Object2
 {
     uint8_t pad0[0x58];
-    Object3* m58; // +0x58
+    hkMemoryAllocator* m58; // +0x58
 };
 
-struct Object3
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2(void*, int);
+    virtual void blockAlloc();
+    virtual void blockFree(void*, int);
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
@@ -426,7 +426,7 @@ void hkQueue_hknpBodyId_releaseMemory(Object* apArg1)
     {
         int value = apArg1->m8;
         void* value2 = apArg1->m0;
-        TlsGetValue(hkMemoryRouter_s_memoryRouter)->m58->vf2(value2, value * 4);
+        TlsGetValue(hkMemoryRouter_s_memoryRouter)->m58->blockFree(value2, value * 4);
         value3 = value;
     }
 }
@@ -434,14 +434,14 @@ void hkQueue_hknpBodyId_releaseMemory(Object* apArg1)
 
 // @f4 0x141f8b780
 namespace ns_hkQueue_hknpBodyId_setCapacity {
-struct VObject {
+struct hkMemoryAllocator {
     virtual void Unk_00();
-    virtual __int64 Unk_01(int);
+    virtual __int64 blockAlloc(int);
 };
 struct VObject2 {
     virtual void Unk_00();
-    virtual void Unk_01();
-    virtual void Unk_02(__int64, int);
+    virtual void blockAlloc();
+    virtual void blockFree(__int64, int);
 };
 typedef __int64 (*Callback)(int);
 
@@ -472,7 +472,7 @@ void hkQueue_hknpBodyId_setCapacity(__int64 obj, int n)
         value3 = *(int*)hkMemoryRouter_s_memoryRouter;
         value4 = value2 + value2;
         value5 = (int)value4 >= (int)(unsigned int)n ? value4 : n;
-        value6 = ((VObject*)*(__int64*)((char*)((Callback)*(__int64*)imp_TlsGetValue)((int)value3) + 0x58))->Unk_01((int)(value5 << 2));
+        value6 = ((hkMemoryAllocator*)*(__int64*)((char*)((Callback)*(__int64*)imp_TlsGetValue)((int)value3) + 0x58))->blockAlloc((int)(value5 << 2));
         if (value6 != 0) {
             value7 = *(__int64*)obj;
             if (value7 != 0) {
@@ -502,7 +502,7 @@ void hkQueue_hknpBodyId_setCapacity(__int64 obj, int n)
         if (value16 != 0) {
             value17 = *(int*)hkMemoryRouter_s_memoryRouter;
             value18 = *(__int64*)obj;
-            ((VObject2*)*(__int64*)((char*)((Callback)*(__int64*)imp_TlsGetValue)((int)value17) + 0x58))->Unk_02(value18, (int)(value16 << 2));
+            ((VObject2*)*(__int64*)((char*)((Callback)*(__int64*)imp_TlsGetValue)((int)value17) + 0x58))->blockFree(value18, (int)(value16 << 2));
         }
         *(__int64*)obj = value6;
         *(int*)(obj + 8) = value5;

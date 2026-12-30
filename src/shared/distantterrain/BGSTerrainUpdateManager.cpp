@@ -1419,19 +1419,19 @@ bool BGSTerrainUpdateManager::RequestTerrainExistence(
 
 // @f4 0x1407c99d0
 namespace ns_BGSTerrainUpdateManager_CheckForRedundantUpdates {
-struct Entry {
+struct BGSQueuedTerrainUpdate {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual int unk28();
-    uint64_t field08;
-    uint32_t field10;
+    virtual void QReady();
+    virtual void Perform();
+    virtual void CheckValid();
+    virtual void Cancel();
+    virtual int QUpdateType();
+    uint64_t pNode;
+    uint32_t eContentType;
 };
 
 struct BGSTerrainUpdateManager {
-    Entry** PendingUpdates_pBuffer;
+    BGSQueuedTerrainUpdate** PendingUpdates_pBuffer;
     uint64_t field08;
     uint32_t PendingUpdates_iSize;
 };
@@ -1440,14 +1440,14 @@ struct BGSTerrainUpdateManager {
 bool BGSTerrainUpdateManager_CheckForRedundantUpdates(BGSTerrainUpdateManager* list, BGSTerrainNode* apNode, uint32_t* eContentType)
 {
     for (uint32_t i = 0; i < list->PendingUpdates_iSize; ++i) {
-        Entry* entry = list->PendingUpdates_pBuffer[i];
-        if (entry->field10 != *eContentType)
+        BGSQueuedTerrainUpdate* entry = list->PendingUpdates_pBuffer[i];
+        if (entry->eContentType != *eContentType)
             continue;
-        if (entry->unk28() != 0 && entry->unk28() != 3) {
-            if (entry->field08 == (uint64_t)apNode)
+        if (entry->QUpdateType() != 0 && entry->QUpdateType() != 3) {
+            if (entry->pNode == (uint64_t)apNode)
                 return true;
         } else {
-            uint64_t v = entry->field08;
+            uint64_t v = entry->pNode;
             if (v == (uint64_t)apNode->pParent || v == (uint64_t)apNode)
                 return true;
         }

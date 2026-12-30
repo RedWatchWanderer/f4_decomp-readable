@@ -1851,7 +1851,7 @@ struct HashTable {
 	uint32_t limit;     // 08
 	uint32_t unk0C;     // 0C
 	void* end;          // 10
-	int unk18;
+	int m_version;
 	HashEntry* buckets; // 20
 };
 
@@ -1989,7 +1989,7 @@ struct HashTable {
 	uint32_t limit;     // 08
 	uint32_t unk0C;     // 0C
 	void* end;          // 10
-	int unk18;
+	int m_version;
 	HashEntry* buckets; // 20
 };
 
@@ -2049,7 +2049,7 @@ struct HashTable {
 	uint32_t limit;     // 08
 	uint32_t unk0C;     // 0C
 	void* end;          // 10
-	int unk18;
+	int m_version;
 	HashEntry* buckets; // 20
 };
 
@@ -2186,7 +2186,7 @@ struct HashTable {
 	uint32_t limit;     // 08
 	uint32_t unk0C;     // 0C
 	void* end;          // 10
-	int unk18;
+	int m_version;
 	HashEntry* buckets; // 20
 };
 
@@ -2245,7 +2245,7 @@ struct HashTable {
 	uint32_t limit;     // 08
 	uint32_t unk0C;     // 0C
 	void* end;          // 10
-	int unk18;
+	int m_version;
 	HashEntry* buckets; // 20
 };
 
@@ -2303,7 +2303,7 @@ struct HashTable {
 	uint32_t limit;     // 08
 	uint32_t unk0C;     // 0C
 	void* end;          // 10
-	int unk18;
+	int m_version;
 	HashEntry* buckets; // 20
 };
 
@@ -2361,7 +2361,7 @@ struct HashTable {
 	uint32_t limit;     // 08
 	uint32_t unk0C;     // 0C
 	void* end;          // 10
-	int unk18;
+	int m_version;
 	HashEntry* buckets; // 20
 };
 
@@ -3593,7 +3593,7 @@ struct TableEntry {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_BSShader_3(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
@@ -3630,7 +3630,7 @@ struct TableEntry {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_BSShader_4(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)

@@ -153,7 +153,7 @@ struct Object;
 struct Object2;
 struct Object3;
 struct Object4;
-struct Object5;
+struct NiRefObject;
 
 struct Object
 {
@@ -179,11 +179,11 @@ struct Object4
     void* m100; // +0x100
 };
 
-struct Object5
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8; // +0x8
+    virtual void* DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 struct StackObj20
@@ -223,11 +223,11 @@ int Workshop_lambda_e4fa9703_operator_call(Object* apArg1, void* arhItem)
                 ExtraDataList_ForEachLinkedRefChild_lambda_e4fa9703(value6, &tmp3, WorkshopStackedItemParentObject_pForm);
             }
         }
-        Object5* sub = (Object5*)&value2->m20;
-        long result5 = _InterlockedExchangeAdd((long*)&sub->m8, -1);
+        NiRefObject* sub = (NiRefObject*)&value2->m20;
+        long result5 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
         if (((result5 - 1) & 0x3ff) == 0)
         {
-            sub->vf1();
+            sub->DeleteThis();
         }
         value11 = value2;
     }
@@ -256,16 +256,16 @@ struct FormHeader
     uint8_t formType;
 };
 
-struct HandleReference
+struct NiRefObject
 {
-    virtual ~HandleReference();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
 
-    long referenceBits;
+    long m_uiRefCount;
 
     void Release()
     {
-        if (((_InterlockedExchangeAdd(&referenceBits, -1) - 1) & 0x3ff) == 0)
+        if (((_InterlockedExchangeAdd(&m_uiRefCount, -1) - 1) & 0x3ff) == 0)
             DeleteThis();
     }
 };
@@ -298,7 +298,7 @@ struct ReferenceTransform
 struct TESObjectREFR
 {
     FormHeader form;
-    HandleReference handle;
+    NiRefObject handle;
     void* activeGraphSink;
     void* animationGraphSink;
     void* inventorySink;
@@ -427,19 +427,19 @@ int32_t Workshop_lambda_19e96a0f_operator_call(Manager* manager, void* arhItem)
 
 // @f4 0x14021d6e0
 namespace ns_Workshop_lambda_3425b214_operator_call {
-class HandleRefObject
+class NiRefObject
 {
 public:
-	virtual ~HandleRefObject();
+	virtual ~NiRefObject();
 	virtual void DeleteThis();
 
 	void DecRefHandle()
 	{
-		if ((_InterlockedDecrement(&refCount) & 0x3FF) == 0)
+		if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0)
 			DeleteThis();
 	}
 
-	long refCount;
+	long m_uiRefCount;
 };
 
 struct HandleTarget
@@ -449,7 +449,7 @@ struct HandleTarget
 	uint32_t flags;
 	uint32_t unk14;
 	uint64_t unk18;
-	HandleRefObject handle;
+	NiRefObject handle;
 	uint8_t unk30[0xd0];
 	void* extraData;
 
@@ -507,10 +507,10 @@ uint32_t Workshop_lambda_3425b214_operator_call(HandleVisitContext* context, voi
 
 // @f4 0x14021d7d0
 namespace ns_Workshop_lambda_6cf27b34_operator_call {
-struct RefBase {
+struct NiRefObject {
     virtual void v0();
     virtual void Destroy();
-    uint32_t ref;
+    uint32_t m_uiRefCount;
 };
 
 struct Head {
@@ -521,7 +521,7 @@ struct Head {
     char pad2[0xc];
 };
 
-struct Form : Head, RefBase {
+struct Form : Head, NiRefObject {
     char pad3[0xd0];
     void* component;        // 0x100
 };
@@ -560,8 +560,8 @@ int Workshop_lambda_6cf27b34_operator_call(Owner* self, void* arhItem)
                 ExtraDataList_ForEachLinkedRefChild_lambda_6cf27b34(form->component, &args, dat);
             }
         }
-        RefBase* b = form;
-        if (((_InterlockedExchangeAdd((long*)&b->ref, -1) - 1) & 0x3ff) == 0)
+        NiRefObject* b = form;
+        if (((_InterlockedExchangeAdd((long*)&b->m_uiRefCount, -1) - 1) & 0x3ff) == 0)
             b->Destroy();
     }
     return BSContainer::Continue;
@@ -589,16 +589,16 @@ struct FormHeader
     uint8_t formType;
 };
 
-struct HandleReference
+struct NiRefObject
 {
-    virtual ~HandleReference();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
 
-    long referenceBits;
+    long m_uiRefCount;
 
     void Release()
     {
-        if ((_InterlockedDecrement(&referenceBits) & 0x3ff) == 0)
+        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
             DeleteThis();
     }
 };
@@ -631,7 +631,7 @@ struct ReferenceTransform
 struct TESObjectREFR
 {
     FormHeader form;
-    HandleReference handle;
+    NiRefObject handle;
     void* activeGraphSink;
     void* animationGraphSink;
     void* inventorySink;
@@ -696,7 +696,7 @@ struct Object2;
 struct Object3;
 struct Object4;
 struct Object5;
-struct Object6;
+struct NiRefObject;
 
 struct Object
 {
@@ -728,11 +728,11 @@ struct Object5
     void* m100; // +0x100
 };
 
-struct Object6
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8; // +0x8
+    virtual void* DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 struct StackObj20
@@ -772,11 +772,11 @@ int Workshop_lambda_2babbac5_operator_call(Object* apArg1, void* arhItem)
                 ExtraDataList_ForEachLinkedRefChild_lambda_2babbac5(value6, &tmp3, WorkshopStackedItemParentObject_pForm);
             }
         }
-        Object6* sub = (Object6*)&value2->m20;
-        long result5 = _InterlockedExchangeAdd((long*)&sub->m8, -1);
+        NiRefObject* sub = (NiRefObject*)&value2->m20;
+        long result5 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
         if (((result5 - 1) & 0x3ff) == 0)
         {
-            sub->vf1();
+            sub->DeleteThis();
         }
         value11 = value2;
     }
@@ -1448,10 +1448,10 @@ struct ScrapHeap;
 
 
 // Handle-counted part of a tracked object: reference count in the low ten bits of a flags word.
-class HandleRefObject
+class NiRefObject
 {
 public:
-    virtual ~HandleRefObject();    // vtable slot 0
+    virtual ~NiRefObject();    // vtable slot 0
     virtual void DeleteThis();     // vtable slot 1
 
     volatile long refCountAndFlags;    // +0x08
@@ -1472,7 +1472,7 @@ public:
     void* unknown08;             // +0x08
     void* unknown10;             // +0x10
     void* unknown18;             // +0x18
-    HandleRefObject counted;     // +0x20
+    NiRefObject counted;     // +0x20
 };
 
 // BSTArray<TrackedObject*, BSScrapArrayAllocator>: allocator at +0, element count at +0x18.
@@ -10750,17 +10750,17 @@ struct Object
 };
 
 // The filtered part of an element, at +0x50.  src: reasoned name
-struct ElementFilter
+struct TESObjectREFR
 {
     virtual void slot0();
-    virtual bool slot1(void* owner, bool flag) throw();
+    virtual bool GetFormComponentType(void* owner, bool flag) throw();
 };
 
 // One element of the list.  src: reasoned name
 struct Element
 {
     uint8_t       pad000[0x50];
-    ElementFilter filter;   // +0x50
+    TESObjectREFR filter;   // +0x50
 };
 
 // The argument carrying the target container.  src: reasoned name
@@ -10815,7 +10815,7 @@ int32_t TESObjectCELL_ForEachReference_lambda_1ffa9604(Object* self, Argument* a
 
         if (Workshop_WorkshopKeyword_pForm != NULL)
         {
-            if (element->filter.slot1(Workshop_WorkshopKeyword_pForm, false))
+            if (element->filter.GetFormComponentType(Workshop_WorkshopKeyword_pForm, false))
             {
                 void** slot = (void**)BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Reserve_Workshop(aFunc->container);
                 if (slot != NULL)
@@ -12362,148 +12362,148 @@ namespace BSContainer
 
 class TargetRef;
 
-class ScrapValue
+class TESObjectREFR
 {
 public:
     virtual void vf000();
-    virtual void vf001();
-    virtual void vf002();
-    virtual void vf003();
-    virtual void vf004();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void vf005();
     virtual void vf006();
-    virtual void vf007();
-    virtual void vf008();
-    virtual void vf009();
-    virtual void vf010();
-    virtual void vf011();
-    virtual void vf012();
-    virtual void vf013();
-    virtual void vf014();
-    virtual void vf015();
-    virtual void vf016();
-    virtual void vf017();
-    virtual void vf018();
-    virtual void vf019();
-    virtual void vf020();
-    virtual void vf021();
-    virtual void vf022();
-    virtual void vf023();
-    virtual void vf024();
-    virtual void vf025();
-    virtual void vf026();
-    virtual void vf027();
-    virtual void vf028();
-    virtual void vf029();
-    virtual void vf030();
-    virtual void vf031();
-    virtual void vf032();
-    virtual void vf033();
-    virtual void vf034();
-    virtual void vf035();
-    virtual void vf036();
-    virtual void vf037();
-    virtual void vf038();
-    virtual void vf039();
-    virtual void vf040();
-    virtual void vf041();
-    virtual void vf042();
-    virtual void vf043();
-    virtual void vf044();
-    virtual void vf045();
-    virtual void vf046();
-    virtual void vf047();
-    virtual void vf048();
-    virtual void vf049();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange();
+    virtual void RemoveChange();
+    virtual void FindInFileFast();
+    virtual void CheckSaveGame();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void InitItemImpl();
+    virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType();
+    virtual void GetFormDetailedString();
+    virtual void GetKnown();
+    virtual void GetRandomAnim();
+    virtual void GetPlayable();
+    virtual void IsHeadingMarker();
+    virtual void IsHeadtrackMarker();
+    virtual void GetDangerous();
+    virtual void QHasCurrents();
+    virtual void GetObstacle();
+    virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap();
+    virtual void GetMustUpdate();
+    virtual void SetOnLocalMap();
+    virtual void GetIgnoredBySandbox();
+    virtual void SetDelete();
+    virtual void SetAltered();
+    virtual void SaveObjectBound();
+    virtual void LoadObjectBound();
+    virtual void SavePreviewTransform();
+    virtual void LoadPreviewTransform();
+    virtual void IsBoundObject();
+    virtual void IsObject();
+    virtual void IsMagicItem();
+    virtual void IsWater();
     virtual void vf050();
     virtual void vf051();
-    virtual void vf052();
-    virtual void vf053();
-    virtual void vf054();
-    virtual void vf055();
-    virtual void vf056();
-    virtual void vf057();
-    virtual void vf058();
-    virtual void vf059();
-    virtual void vf060();
-    virtual void vf061();
-    virtual void vf062();
-    virtual void vf063();
-    virtual void vf064();
-    virtual void vf065();
-    virtual void vf066();
-    virtual void vf067();
-    virtual void vf068();
-    virtual void vf069();
-    virtual void vf070();
-    virtual void vf071();
-    virtual void vf072();
-    virtual void vf073();
-    virtual void vf074();
-    virtual void vf075();
+    virtual void GetRefCount();
+    virtual void GetTextForParsedSubTag();
+    virtual void Copy();
+    virtual void BelongsInGroup();
+    virtual void CreateGroupData();
+    virtual void GetFormEditorIDLength();
+    virtual void GetFormEditorID();
+    virtual void SetFormEditorID();
+    virtual void IsParentForm();
+    virtual void IsParentFormTree();
+    virtual void IsFormTypeChild();
+    virtual void LoopingActivate();
+    virtual void Activate();
+    virtual void SetFormID();
+    virtual void GetObjectTypeName();
+    virtual void QAvailableInGame();
+    virtual void GetObjectTemplate();
+    virtual void GetPreviewTransform();
+    virtual void GetSoundTagComponent();
+    virtual void GetFilledSlots();
+    virtual void GetFilledSlotsImpl();
+    virtual void GetDesirability();
+    virtual void Predestroy();
+    virtual void PreModelLoaderQueueing();
     virtual void vf076();
     virtual void vf077();
-    virtual void vf078();
-    virtual void vf079();
-    virtual void vf080();
-    virtual void vf081();
-    virtual void vf082();
-    virtual void vf083();
-    virtual void vf084();
-    virtual void vf085();
-    virtual void vf086();
-    virtual void vf087();
-    virtual void vf088();
-    virtual void vf089();
-    virtual void vf090();
-    virtual void vf091();
-    virtual void vf092();
-    virtual void vf093();
-    virtual void vf094();
-    virtual void vf095();
-    virtual void vf096();
-    virtual void vf097();
-    virtual void vf098();
-    virtual void vf099();
-    virtual void vf100();
-    virtual void vf101();
-    virtual void vf102();
-    virtual void vf103();
-    virtual void vf104();
-    virtual void vf105();
-    virtual void vf106();
-    virtual void vf107();
-    virtual void vf108();
-    virtual void vf109();
-    virtual void vf110();
-    virtual void vf111();
+    virtual void IsTalking();
+    virtual void ForceEditorLocation();
+    virtual void Update3DPosition();
+    virtual void UpdateSoundCallBack();
+    virtual void SetDialoguewithPlayer();
+    virtual void AddDynamicIdleCRC();
+    virtual void GetPreviousDynamicIdleCRCS();
+    virtual void GetFullLODRef();
+    virtual void SetFullLODRef();
+    virtual void GetSequencer();
+    virtual void QCanUpdateSync();
+    virtual void GetAllowPromoteToPersistent();
+    virtual void DoesFloat();
+    virtual void CheckForCurrentAliasPackage();
+    virtual void GetCurrentScene();
+    virtual void SetCurrentScene();
+    virtual void UpdateInDialogue();
+    virtual void GetExclusiveBranch();
+    virtual void SetExclusiveBranch();
+    virtual void StopCurrentDialogue();
+    virtual void FadeCurrentDialogue();
+    virtual void PauseCurrentDialogue();
+    virtual void ResumeCurrentDialogue();
+    virtual void SetActorCause();
+    virtual void GetActorCause();
+    virtual void GetActorWidthOrRefDiameter();
+    virtual void GetActorHeightOrRefBound();
+    virtual void GetStartingAngle();
+    virtual void GetStartingLocation();
+    virtual void SetStartingPosition();
+    virtual void UpdateRefLight();
+    virtual void RemoveItem();
+    virtual void AddWornOutfitImpl();
+    virtual void AddWornItem();
     virtual void vf112();
     virtual void vf113();
-    virtual void vf114();
-    virtual void vf115();
-    virtual void vf116();
-    virtual void vf117();
-    virtual void vf118();
-    virtual void vf119();
-    virtual void vf120();
-    virtual void vf121();
-    virtual void vf122();
-    virtual void vf123();
-    virtual void vf124();
-    virtual void vf125();
-    virtual void vf126();
-    virtual void vf127();
-    virtual void vf128();
-    virtual void vf129();
-    virtual void vf130();
-    virtual void vf131();
-    virtual void vf132();
-    virtual void vf133();
-    virtual void vf134();
-    virtual void vf135();
-    virtual void vf136();
-    virtual void vf137();
-    virtual void vf138();
+    virtual void SetEquipStateLocked();
+    virtual void SendContainerChangedEvent();
+    virtual void UnequipArmorFromSlot();
+    virtual void RemoveAllObjectsWorn();
+    virtual void PostRemoveWornObject();
+    virtual void Set3DUpdateFlag();
+    virtual void ClearAll3DUpdateFlags();
+    virtual void AdjustItemWeight();
+    virtual void AddObjecttoContainer();
+    virtual void GetLookingAtLocation();
+    virtual void GetMagicCaster();
+    virtual void GetMagicTarget();
+    virtual void IsChild();
+    virtual void GetTemplateActorBase();
+    virtual void SetTemplateActorBase();
+    virtual void GetFaceNodeSkinned();
+    virtual void GetFaceNode();
+    virtual void ClampToGround();
+    virtual void DetachHavok();
+    virtual void InitHavok();
+    virtual void Load3D();
+    virtual void Release3DRelatedData();
+    virtual void Set3D();
+    virtual void ShouldBackgroundClone();
+    virtual void IsReadyForAttach();
     virtual void vf139();
     virtual TargetRef* GetTarget();
 };
@@ -12520,7 +12520,7 @@ struct ScrapShim
 
 struct ScrapNode
 {
-    ScrapValue* entries[6];
+    TESObjectREFR* entries[6];
     ScrapNode* children[7];
     uint32_t count;
 };
@@ -12534,7 +12534,7 @@ BSContainer::ForEachResult BSTBTreePolicy_IterateNode_lambda_0dd64cbf(const Scra
     if (count != 0)
     {
         ScrapNode* const* child = apNode->children;
-        ScrapValue* const* entry = apNode->entries;
+        TESObjectREFR* const* entry = apNode->entries;
         do
         {
             if (*child)
@@ -12543,7 +12543,7 @@ BSContainer::ForEachResult BSTBTreePolicy_IterateNode_lambda_0dd64cbf(const Scra
                 if (result != BSContainer::kContinue)
                     return result;
             }
-            ScrapValue* e = *entry;
+            TESObjectREFR* e = *entry;
             if (e)
             {
                 void* captured = arFunctor.lambda->captured;
@@ -14685,7 +14685,7 @@ public:
     virtual void SaveBinary(); virtual void IsEqual(); virtual void ProcessClone(); virtual void PostLinkObject();
     virtual void StreamCanSkip(); virtual void GetStreamableRTTI(); virtual void GetBlockAllocationSize(); virtual void GetGroup();
     virtual void SetGroup(); virtual void IsNiControllerManager(); virtual void SetSceneGraphObject(); virtual void UpdateWorldData();
-    virtual void Initialize(); virtual void Convert(); virtual void vf44();
+    virtual void Initialize(); virtual void Convert(); virtual void LockMotionImpl();
     virtual void Apply(void* apData);         // slot 45
 };
 
@@ -15061,46 +15061,46 @@ BSVisit::BSVisitControl BSVisit_TraverseScenegraphNPCollision_lambda_df449300(Ni
 
 // @f4 0x14022b6f0
 namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_e42b014b {
-struct Node;
+struct NiAVObject;
 struct Context;
 
 struct NodeVtable {
     void* slots_00_1f[4];
-    Node* (*getOwner)(Node* self);
+    NiAVObject* (*getOwner)(NiAVObject* self);
     void* slots_28_c7[20];
-    void* (*queryChild)(Node* self);
+    void* (*queryChild)(NiAVObject* self);
 };
 
-struct Node {
+struct NiAVObject {
     NodeVtable* vtable;
     char pad_08[0xf8];
-    Node* child;
+    NiAVObject* m_spCollisionObject;
     char pad_108[0x20];
-    Node** items;
+    NiAVObject** items;
     char pad_130[2];
     unsigned short itemCount;
 };
 
-int Workshop_lambda_e42b014b_operator_call(Context* context, Node* node);
+int Workshop_lambda_e42b014b_operator_call(Context* context, NiAVObject* node);
 
 // Visits a node's child, then recurses through the items of its owner.
-int BSVisit_TraverseScenegraphNPCollision_lambda_e42b014b(Node* apAVObject, Context* visitor)
+int BSVisit_TraverseScenegraphNPCollision_lambda_e42b014b(NiAVObject* apAVObject, Context* visitor)
 {
     unsigned int index = 0;
     int result = 0;
     if (apAVObject) {
-        Node* child = apAVObject->child;
+        NiAVObject* child = apAVObject->m_spCollisionObject;
         if (child && child->vtable->queryChild(child)) {
             result = Workshop_lambda_e42b014b_operator_call(visitor, child);
         }
         if (result == 2) {
             result = 0;
         } else {
-            Node* owner = apAVObject->vtable->getOwner(apAVObject);
+            NiAVObject* owner = apAVObject->vtable->getOwner(apAVObject);
             if (owner) {
                 unsigned int count = owner->itemCount;
                 for (; index < count && result != 1; ++index) {
-                    Node* item = owner->items[index];
+                    NiAVObject* item = owner->items[index];
                     result = BSVisit_TraverseScenegraphNPCollision_lambda_e42b014b(item, visitor);
                 }
             }
@@ -16046,14 +16046,14 @@ struct Message
     void* extra;
 };
 
-class Target
+class hknpCollisionFilter
 {
 public:
     virtual void unknown000();
     virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void filterBodyPairs();
     virtual bool unknown028(int kind, bool flag, Message* first, Message* second);
 };
 
@@ -16061,9 +16061,9 @@ struct Sender
 {
     bool isCollisionEnabled_2_hknpShapeCastQuery_Workshop(const MessageData& data, void* otherExtra, const MessageKey& otherKey, const MessageData& otherData, bool flag);
 
-    Target* target;
+    hknpCollisionFilter* target;
     MessageKey key;
-    uint8_t unknown018[0x8];
+    uint8_t deleteThisReferencedObject[0x8];
     void* extra;
 };
 
@@ -16087,11 +16087,11 @@ struct Localm78;
 struct Arg1;
 struct Arg3;
 struct Arg4;
-class Type5_0;
+class hknpCollisionFilter;
 
 struct Object
 {
-	Type5_0* p0;
+	hknpCollisionFilter* p0;
 	unsigned short u8;
 	char pad0a[0x2];
 	unsigned int uc;
@@ -16148,22 +16148,22 @@ struct Arg4
 	unsigned int u18;
 };
 
-class Type5_0
+class hknpCollisionFilter
 {
 
 public:
 	virtual void V0();
 	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
+	virtual void getClassType();
+	virtual void deleteThisReferencedObject();
+	virtual void filterBodyPairs();
 	virtual unsigned char V5(unsigned int, unsigned char, void*, void*);
 };
 
 unsigned char isCollisionEnabled_4_hknpClosestPointsQuery_Workshop(Object* query, Arg1* queryShapeInfo, unsigned __int64 targetShape, Arg3* targetShapeFilterData, Arg4* targetShapeInfo, unsigned char queryAndTargetSwapped)
 {
 	Localm78 shapeFilterInputB;
-	Type5_0* v0 = query->p0;
+	hknpCollisionFilter* v0 = query->p0;
 	if (v0)
 	{
 	shapeFilterInputB.u38 = (unsigned short)query->u8;

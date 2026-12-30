@@ -145,7 +145,7 @@ Object* Scaleform_ArrayLH_ctor_Button(Object* apArg1)
 // @f4 0x1422736c0
 namespace ns_Scaleform_ArrayDataBase_dtor_Button {
 // src: PC_PDB_2019 0x1422736c0
-class MemMgr
+class MemoryHeap
 {
 public:
 	virtual void Unknown00();
@@ -163,7 +163,7 @@ public:
 	virtual void Free(void* p);
 };
 
-extern MemMgr* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 namespace Scaleform
 {
@@ -210,16 +210,16 @@ Array::~Array()
 		} while (--uiCount != 0);
 	}
 
-	MemMgr& mgr = *Scaleform_Memory_pGlobalHeap;
+	MemoryHeap& mgr = *Scaleform_Memory_pGlobalHeap;
 	mgr.Free(m_pData);
 }
 }   // namespace ns_Scaleform_ArrayDataBase_dtor_Button
 
 // @f4 0x142273840
 namespace ns_Scaleform_GFx_Button_scalar_deleting_dtor {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -236,7 +236,7 @@ struct Object
     virtual void vf12(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_GFx_Button_dtor(void*, int);
 
 void* Scaleform_GFx_Button_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1126,45 +1126,45 @@ void Button::ClearRenderTreeForState(ButtonState state)
 namespace ns_Scaleform_GFx_Button_CreateCharacters {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
-struct CharacterState
+struct AvmButtonBase
 {
     virtual void unknown000() = 0;
-    virtual void unknown008() = 0;
-    virtual void unknown010() = 0;
-    virtual void unknown018() = 0;
-    virtual void unknown020() = 0;
-    virtual void unknown028() = 0;
-    virtual void unknown030() = 0;
-    virtual void unknown038() = 0;
-    virtual void unknown040() = 0;
-    virtual void unknown048() = 0;
-    virtual void unknown050() = 0;
-    virtual void unknown058() = 0;
-    virtual void unknown060() = 0;
-    virtual void unknown068() = 0;
-    virtual void unknown070() = 0;
-    virtual void unknown078() = 0;
-    virtual void unknown080() = 0;
-    virtual void unknown088() = 0;
-    virtual void unknown090() = 0;
-    virtual void unknown098() = 0;
-    virtual void unknown0a0() = 0;
-    virtual void unknown0a8() = 0;
-    virtual void unknown0b0() = 0;
+    virtual void ToAvmInteractiveObjBase() = 0;
+    virtual void ToAvmSpriteBase() = 0;
+    virtual void ToAvmButttonBase() = 0;
+    virtual void ToAvmTextFieldBase() = 0;
+    virtual void ToAvmDispContainerBase() = 0;
+    virtual void GetAbsolutePath() = 0;
+    virtual void HasEventHandler() = 0;
+    virtual void OnEvent() = 0;
+    virtual void OnEventLoad() = 0;
+    virtual void OnEventUnload() = 0;
+    virtual void OnUnloading() = 0;
+    virtual void ActsAsButton() = 0;
+    virtual void GetCursorType() = 0;
+    virtual void CloneInternalData() = 0;
+    virtual void CopyPhysicalProperties() = 0;
+    virtual void OnFocus() = 0;
+    virtual void OnGettingKeyboardFocus() = 0;
+    virtual void OnKeyEvent() = 0;
+    virtual void OnLosingKeyboardFocus() = 0;
+    virtual void IsFocusEnabled() = 0;
+    virtual void IsTabable() = 0;
+    virtual void CreateCharacters() = 0;
 };
 
-struct CharacterObject
+struct AvmDisplayObjBase
 {
     virtual void unknown000() = 0;
-    virtual void unknown008() = 0;
-    virtual void unknown010() = 0;
-    virtual CharacterState* unknown018() = 0;
+    virtual void ToAvmInteractiveObjBase() = 0;
+    virtual void ToAvmSpriteBase() = 0;
+    virtual AvmButtonBase* unknown018() = 0;
 };
 
 struct Button
 {
     uint8_t unknown000[16][4];
-    uint8_t unknown040[0x2d];
+    uint8_t OnEvent[0x2d];
     uint8_t unknown06d;
     void CreateCharacters();
 };
@@ -1173,9 +1173,9 @@ void Button::CreateCharacters()
 {
     if (unknown06d)
     {
-        CharacterObject* character = (CharacterObject*)&unknown000[unknown06d];
-        CharacterState* state = character->unknown018();
-        state->unknown0b0();
+        AvmDisplayObjBase* character = (AvmDisplayObjBase*)&unknown000[unknown06d];
+        AvmButtonBase* state = character->unknown018();
+        state->CreateCharacters();
     }
 }
 }   // namespace ns_Scaleform_GFx_Button_CreateCharacters
@@ -2454,14 +2454,14 @@ struct Args
     uint8_t unk12_hi;
 };
 
-struct DataTable
+struct ASMovieRootBase
 {
     uint64_t unk00;
     uint64_t unk08;
     uint8_t* entries;
 };
 
-struct Subject
+struct Button
 {
     virtual void unk000();
     virtual void unk008();
@@ -2568,10 +2568,10 @@ struct Subject
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    DataTable* table;
+    ASMovieRootBase* table;
 };
 
-bool Scaleform_GFx_Button_OnLosingKeyboardFocus(Subject* subject, void*, uint32_t controllerIdx)
+bool Scaleform_GFx_Button_OnLosingKeyboardFocus(Button* subject, void*, uint32_t controllerIdx)
 {
     uint8_t* entries = subject->table->entries;
     uint64_t value = entries[(uint64_t)controllerIdx + 0x2f54];
@@ -3434,11 +3434,11 @@ void Scaleform::GFx::Button::RemoveDisplayObject(Scaleform::GFx::DisplayObjectBa
 
 // @f4 0x142275100
 namespace ns_Scaleform_GFx_Button_Restart {
-struct Character;
+struct DisplayObjectBase;
 
 struct Entry
 {
-    Character* pCharacter;
+    DisplayObjectBase* pCharacter;
     void* unk8;
 };
 
@@ -3448,7 +3448,7 @@ struct StateGroup
     unsigned __int64 size;
 };
 
-struct Character
+struct DisplayObjectBase
 {
     virtual void vf0();
     virtual void vf1();
@@ -3540,7 +3540,7 @@ void Button::Restart()
     {
         for (unsigned __int64 i = 0; i < group->size; i++)
         {
-            Character* c = group->data[i].pCharacter;
+            DisplayObjectBase* c = group->data[i].pCharacter;
             if (c != 0)
             {
                 c->vf70();
@@ -3553,7 +3553,7 @@ void Button::Restart()
 
 // @f4 0x142275270
 namespace ns_Scaleform_GFx_Button_SetStateChangeFlags {
-struct Object {
+struct DisplayObjectBase {
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
@@ -3637,7 +3637,7 @@ struct Object {
 };
 
 struct Slot {
-    Object* entry;
+    DisplayObjectBase* entry;
     uint64_t unk08;
 };
 
@@ -3664,7 +3664,7 @@ void Scaleform_GFx_Button_SetStateChangeFlags(Button* owner, uint8_t flag)
         Group* group = &owner->groups[g];
         for (uint64_t i = 0; i < group->count; ++i)
         {
-            Object* entry = group->slots[i].entry;
+            DisplayObjectBase* entry = group->slots[i].entry;
             if (entry)
                 entry->unk278(flag);
         }
@@ -3859,42 +3859,42 @@ void Button::SetVisible(bool visible)
 
 // @f4 0x1422753b0
 namespace ns_Scaleform_GFx_Button_SwitchState {
-struct Result
+struct AvmButtonBase
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual void unk50();
-    virtual void unk58();
-    virtual void unk60();
-    virtual void unk68();
-    virtual void unk70();
-    virtual void unk78();
-    virtual void unk80();
-    virtual void unk88();
-    virtual void unk90();
-    virtual void unk98();
-    virtual void unka0();
-    virtual void unka8();
-    virtual void unkb0();
-    virtual void unkb8();
-    virtual void unkc0();
-    virtual void unkc8(uint32_t value);
+    virtual void ToAvmInteractiveObjBase();
+    virtual void ToAvmSpriteBase();
+    virtual void ToAvmButttonBase();
+    virtual void ToAvmTextFieldBase();
+    virtual void ToAvmDispContainerBase();
+    virtual void GetAbsolutePath();
+    virtual void HasEventHandler();
+    virtual void OnEvent();
+    virtual void OnEventLoad();
+    virtual void OnEventUnload();
+    virtual void OnUnloading();
+    virtual void ActsAsButton();
+    virtual void GetCursorType();
+    virtual void CloneInternalData();
+    virtual void CopyPhysicalProperties();
+    virtual void OnFocus();
+    virtual void OnGettingKeyboardFocus();
+    virtual void OnKeyEvent();
+    virtual void OnLosingKeyboardFocus();
+    virtual void IsFocusEnabled();
+    virtual void IsTabable();
+    virtual void CreateCharacters();
+    virtual void OnMouseEvent();
+    virtual void OnButtonKeyEvent();
+    virtual void SwitchState(uint32_t value);
 };
 
-struct Object
+struct AvmDisplayObjBase
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual Result *unk18();
+    virtual void ToAvmInteractiveObjBase();
+    virtual void ToAvmSpriteBase();
+    virtual AvmButtonBase *ToAvmButttonBase();
 };
 
 struct Button
@@ -3912,9 +3912,9 @@ void Button::SwitchState()
     if (index)
     {
         uint64_t slotIndex = index;
-        Object *object = (Object *)((uint8_t *)this + slotIndex * 4);
-        Result *result = object->unk18();
-        result->unkc8(value);
+        AvmDisplayObjBase *object = (AvmDisplayObjBase *)((uint8_t *)this + slotIndex * 4);
+        AvmButtonBase *result = object->ToAvmButttonBase();
+        result->SwitchState(value);
     }
 }
 }   // namespace ns_Scaleform_GFx_Button_SwitchState

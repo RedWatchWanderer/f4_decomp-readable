@@ -1234,49 +1234,49 @@ void BGSScene::InitItemImpl()
 
 // @f4 0x14058c480
 namespace ns_BGSScene_SetAltered {
-class Controller {
+class TESForm {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void Unk05();
     virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0A();
-    virtual void Unk0B();
-    virtual void Unk0C();
-    virtual void Unk0D();
-    virtual void Unk0E();
-    virtual void Unk0F();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void Unk13();
-    virtual void Unk14();
-    virtual void Unk15();
-    virtual void Unk16();
-    virtual void Unk17();
-    virtual void Unk18();
-    virtual void Unk19();
-    virtual void Unk1A();
-    virtual void Unk1B();
-    virtual void Unk1C();
-    virtual void Unk1D();
-    virtual void Unk1E();
-    virtual void Unk1F();
-    virtual void Unk20();
-    virtual void Unk21();
-    virtual void Unk22();
-    virtual void Unk23();
-    virtual void Unk24();
-    virtual void Unk25();
-    virtual void Unk26();
-    virtual void Unk27();
-    virtual void Unk28();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange();
+    virtual void RemoveChange();
+    virtual void FindInFileFast();
+    virtual void CheckSaveGame();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void InitItemImpl();
+    virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType();
+    virtual void GetFormDetailedString();
+    virtual void GetKnown();
+    virtual void GetRandomAnim();
+    virtual void GetPlayable();
+    virtual void IsHeadingMarker();
+    virtual void IsHeadtrackMarker();
+    virtual void GetDangerous();
+    virtual void QHasCurrents();
+    virtual void GetObstacle();
+    virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap();
+    virtual void GetMustUpdate();
+    virtual void SetOnLocalMap();
+    virtual void GetIgnoredBySandbox();
+    virtual void SetDelete();
     virtual void SetActive(bool active);
 };
 
@@ -1288,7 +1288,7 @@ public:
     uint8_t unk00[0x10];
     uint32_t formFlags;
     uint8_t unk14[0x94];
-    Controller* controller;
+    TESForm* controller;
 };
 
 void TESForm_SetAltered(TESObjectREFR* ref, bool enable);
@@ -2540,37 +2540,37 @@ bool BGSScene::BGSScene_GetSceneActionComplete()
 
 // @f4 0x14058e4f0
 namespace ns_BGSScene_GetSceneActionPercent {
-struct LookupResult;
+struct BGSSceneAction;
 
-LookupResult* BGSScene_GetActionFromID(void* object);
+BGSSceneAction* BGSScene_GetActionFromID(void* object);
 
-struct LookupResult
+struct BGSSceneAction
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual void unk50();
-    virtual void unk58();
-    virtual void unk60();
-    virtual void unk68();
-    virtual void unk70();
-    virtual void unk78();
-    virtual void unk80();
-    virtual float unk88(void* object);
+    virtual void Load();
+    virtual void InitItem();
+    virtual void OnDelete();
+    virtual void ClearData();
+    virtual void Copy();
+    virtual void QIsLooping();
+    virtual void QFaceHeadTrackTarget();
+    virtual void GetActionType();
+    virtual void QActionCanEnd();
+    virtual void IsPackageActive();
+    virtual void LoadGame();
+    virtual void SaveGame();
+    virtual void Revert();
+    virtual void InitLoadGame();
+    virtual void ResetActionData();
+    virtual void SetInput();
+    virtual float GetActionPercentDone(void* object);
 };
 
 float BGSScene_GetSceneActionPercent(void* object)
 {
-    LookupResult* result = BGSScene_GetActionFromID(object);
+    BGSSceneAction* result = BGSScene_GetActionFromID(object);
     if (result)
-        return result->unk88(object);
+        return result->GetActionPercentDone(object);
     return 0.0f;
 }
 }   // namespace ns_BGSScene_GetSceneActionPercent
@@ -2791,7 +2791,7 @@ bool BGSScene::BGSScene_IsScenePackageActionActive(TESPackage* apPackage, Actor*
 namespace ns_BGSScene_Revert {
 class BGSLoadFormBuffer;
 struct BGSScene;
-struct Object2;
+struct BGSSceneAction;
 
 struct BGSScene
 {
@@ -2815,22 +2815,22 @@ struct BGSScene
     unsigned char bShouldNotRotateToTrack;
 };
 
-struct Object2
+struct BGSSceneAction
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void* vf13(void*);
+    virtual void Load();
+    virtual void InitItem();
+    virtual void OnDelete();
+    virtual void ClearData();
+    virtual void Copy();
+    virtual void QIsLooping();
+    virtual void QFaceHeadTrackTarget();
+    virtual void GetActionType();
+    virtual void QActionCanEnd();
+    virtual void IsPackageActive();
+    virtual void LoadGame();
+    virtual void SaveGame();
+    virtual void* Revert(void*);
 };
 
 extern "C" float fAnotherRandomSceneTimer;
@@ -2850,8 +2850,8 @@ void BGSScene_Revert(BGSScene* apThis, BGSLoadFormBuffer* apLoadGameBuffer)
     {
         do
         {
-            Object2* action = (Object2*)(((void**)apThis->ActionsA_pBuffer)[actionIndex]);
-            action->vf13(apLoadGameBuffer);
+            BGSSceneAction* action = (BGSSceneAction*)(((void**)apThis->ActionsA_pBuffer)[actionIndex]);
+            action->Revert(apLoadGameBuffer);
             ++actionIndex;
         } while (actionIndex < apThis->ActionsA_iSize);
     }
@@ -2881,22 +2881,22 @@ namespace ns_BGSScene_InitLoadGame {
 
 class BGSScene;
 
-class SceneObject {
+class BGSSceneAction {
 public:
     virtual void slot00() = 0;
-    virtual void slot01() = 0;
-    virtual void slot02() = 0;
-    virtual void slot03() = 0;
-    virtual void slot04() = 0;
-    virtual void slot05() = 0;
-    virtual void slot06() = 0;
-    virtual void slot07() = 0;
-    virtual void slot08() = 0;
-    virtual void slot09() = 0;
-    virtual void slot10() = 0;
-    virtual void slot11() = 0;
-    virtual void slot12() = 0;
-    virtual void slot13() = 0;
+    virtual void Load() = 0;
+    virtual void InitItem() = 0;
+    virtual void OnDelete() = 0;
+    virtual void ClearData() = 0;
+    virtual void Copy() = 0;
+    virtual void QIsLooping() = 0;
+    virtual void QFaceHeadTrackTarget() = 0;
+    virtual void GetActionType() = 0;
+    virtual void QActionCanEnd() = 0;
+    virtual void IsPackageActive() = 0;
+    virtual void LoadGame() = 0;
+    virtual void SaveGame() = 0;
+    virtual void Revert() = 0;
     virtual void visit(BGSScene* scene, void* arg) = 0;
 };
 
@@ -2908,7 +2908,7 @@ public:
 
 private:
     char reserved[0x90];
-    SceneObject** objects;
+    BGSSceneAction** objects;
     char reserved2[8];
     unsigned int objectCount;
 };
@@ -4356,7 +4356,7 @@ uint32_t ProcessOperationThreeObject(void *context, void *object) {
 
 // @f4 0x14058ffa0
 namespace ns_BGSScene_RestartAllCurrentPhaseActionsFunctor_operator_call {
-class DispatchInterface_27 {
+class BGSSceneAction {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -4366,7 +4366,7 @@ public:
     virtual void ReservedSlot5() = 0;
     virtual void ReservedSlot6() = 0;
     virtual void ReservedSlot7() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t GetActionType() = 0;
 };
 class DispatchInterface_34 {
 public:
@@ -4378,7 +4378,7 @@ public:
     virtual void ReservedSlot5() = 0;
     virtual void ReservedSlot6() = 0;
     virtual void ReservedSlot7() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t GetActionType() = 0;
 };
 class DispatchInterface_42 {
 public:
@@ -4390,7 +4390,7 @@ public:
     virtual void ReservedSlot5() = 0;
     virtual void ReservedSlot6() = 0;
     virtual void ReservedSlot7() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t GetActionType() = 0;
 };
 class DispatchInterface_53 {
 public:
@@ -4412,7 +4412,7 @@ public:
     virtual void ReservedSlot15() = 0;
     virtual void ReservedSlot16() = 0;
     virtual void ReservedSlot17() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t StartAction(uint64_t) = 0;
 };
 
 struct ObservedLayout2 {
@@ -4428,17 +4428,17 @@ uint32_t BGSScene_RestartAllCurrentPhaseActionsFunctor_operator_call(uint64_t ar
         if (!((static_cast<uint8_t>(static_cast<uint32_t>(value211)) & 1) == 0)) {
             if (!((static_cast<uint8_t>(static_cast<uint32_t>(value211)) & 2) != 0)) {
                 const uint64_t value331 = apAction->field0;
-                const uint64_t callResult391 = reinterpret_cast<DispatchInterface_27*>(reinterpret_cast<uintptr_t>(apAction))->Invoke();
+                const uint64_t callResult391 = reinterpret_cast<BGSSceneAction*>(reinterpret_cast<uintptr_t>(apAction))->GetActionType();
                 if (!(static_cast<uint32_t>(callResult391) == 0)) {
                     const uint64_t value461 = apAction->field0;
-                    const uint64_t callResult521 = reinterpret_cast<DispatchInterface_34*>(reinterpret_cast<uintptr_t>(apAction))->Invoke();
+                    const uint64_t callResult521 = reinterpret_cast<DispatchInterface_34*>(reinterpret_cast<uintptr_t>(apAction))->GetActionType();
                     if (!(static_cast<uint32_t>(callResult521) == 3)) {
                         const uint64_t value601 = apAction->field0;
-                        const uint64_t callResult661 = reinterpret_cast<DispatchInterface_42*>(reinterpret_cast<uintptr_t>(apAction))->Invoke();
+                        const uint64_t callResult661 = reinterpret_cast<DispatchInterface_42*>(reinterpret_cast<uintptr_t>(apAction))->GetActionType();
                         if (!(static_cast<uint32_t>(callResult661) == 5)) {
                             const uint64_t value741 = apAction->field0;
                             const uint64_t value771 = *reinterpret_cast<const uint64_t*>(arg1);
-                            reinterpret_cast<DispatchInterface_53*>(reinterpret_cast<uintptr_t>(apAction))->Invoke(value771);
+                            reinterpret_cast<DispatchInterface_53*>(reinterpret_cast<uintptr_t>(apAction))->StartAction(value771);
                         }
                     }
                 }
@@ -4510,25 +4510,25 @@ struct Owner
 struct Node
 {
     virtual void v00();
-    virtual void v01();
-    virtual void v02();
-    virtual void v03();
-    virtual void v04();
-    virtual void v05();
-    virtual void v06();
-    virtual void v07();
+    virtual void Load();
+    virtual void InitItem();
+    virtual void OnDelete();
+    virtual void ClearData();
+    virtual void Copy();
+    virtual void QIsLooping();
+    virtual void QFaceHeadTrackTarget();
     virtual int GetType();
-    virtual void v09();
-    virtual void v0A();
-    virtual void v0B();
-    virtual void v0C();
-    virtual void v0D();
-    virtual void v0E();
-    virtual void v0F();
+    virtual void QActionCanEnd();
+    virtual void IsPackageActive();
+    virtual void LoadGame();
+    virtual void SaveGame();
+    virtual void Revert();
+    virtual void InitLoadGame();
+    virtual void ResetActionData();
     virtual void OnReject();
 
     uint8_t pad08[8];
-    uint32_t unk10;
+    uint32_t iFlags;
     uint8_t unk14;
     uint8_t pad15[0x83];
     void* unk98;
@@ -4551,7 +4551,7 @@ int Visitor::BGSScene_SetInputActionsFunctor_operator_call(Node* apAction)
     if (apAction->GetType() == 3)
     {
         if ((keepGoing & apAction->unk14) && !(apAction->unk14 & 2) &&
-            (!(keepGoing & static_cast<uint8_t>(apAction->unk10 >> 25)) || !apAction->unk98))
+            (!(keepGoing & static_cast<uint8_t>(apAction->iFlags >> 25)) || !apAction->unk98))
         {
             first = apAction;
             keepGoing = 0;
@@ -4890,7 +4890,7 @@ BSContainer::ForEachResult BGSScene::DisplaySpeechChallengeFunctor::operator()(B
 
 // @f4 0x1405910c0
 namespace ns_BGSScene_StartSceneActionsOnEarlyExit_operator_call {
-class DispatchInterface_1b {
+class BGSSceneAction {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -4900,9 +4900,9 @@ public:
     virtual void ReservedSlot5() = 0;
     virtual void ReservedSlot6() = 0;
     virtual void ReservedSlot7() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t GetActionType() = 0;
 };
-class DispatchInterface_42 {
+class BGSSceneActionStartScene {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -4922,7 +4922,7 @@ public:
     virtual void ReservedSlot15() = 0;
     virtual void ReservedSlot16() = 0;
     virtual void ReservedSlot17() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t StartAction(uint64_t) = 0;
 };
 
 uint32_t BGSScene_StartSceneActionsOnEarlyExit_operator_call(uint64_t arg1, uint64_t apAction)
@@ -4930,7 +4930,7 @@ uint32_t BGSScene_StartSceneActionsOnEarlyExit_operator_call(uint64_t arg1, uint
     if (apAction == 0) {
         return BSContainer::Continue;
     }
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_1b*>(apAction)->Invoke();
+    const uint64_t callResult1 = reinterpret_cast<BGSSceneAction*>(apAction)->GetActionType();
     if (static_cast<uint32_t>(callResult1) != 4) {
         return BSContainer::Continue;
     }
@@ -4946,7 +4946,7 @@ uint32_t BGSScene_StartSceneActionsOnEarlyExit_operator_call(uint64_t arg1, uint
         return BSContainer::Continue;
     }
     const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arg1);
-    reinterpret_cast<DispatchInterface_42*>(apAction)->Invoke(value6);
+    reinterpret_cast<BGSSceneActionStartScene*>(apAction)->StartAction(value6);
     return BSContainer::Continue;
 }
 }   // namespace ns_BGSScene_StartSceneActionsOnEarlyExit_operator_call
@@ -4968,13 +4968,13 @@ class Item
 {
 public:
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
+    virtual void Load();
+    virtual void InitItem();
+    virtual void OnDelete();
+    virtual void ClearData();
+    virtual void Copy();
+    virtual void QIsLooping();
+    virtual void QFaceHeadTrackTarget();
     virtual int GetKind();      // 0x40
 
     uint32_t id;                // 0x08
@@ -5871,30 +5871,30 @@ enum SCENE_ACTION_TYPE
     SCENE_ACTION_TYPE_DIALOGUE = 0
 };
 
-class LocalBGSSceneAction
+class BGSSceneAction
 {
 public:
     virtual void v00();
-    virtual void v01();
-    virtual void v02();
-    virtual void v03();
-    virtual void v04();
-    virtual void Copy(LocalBGSSceneAction* apSource);     // 0x28
-    virtual void v06();
-    virtual void v07();
+    virtual void Load();
+    virtual void InitItem();
+    virtual void OnDelete();
+    virtual void ClearData();
+    virtual void Copy(BGSSceneAction* apSource);     // 0x28
+    virtual void QIsLooping();
+    virtual void QFaceHeadTrackTarget();
     virtual SCENE_ACTION_TYPE GetActionType();      // 0x40
 
-    uint32_t uiUniqueID;                                        // 0x08
-    uint16_t usStartPhase;                                      // 0x0c
-    uint16_t usEndPhase;                                        // 0x0e
+    uint32_t iActorID;                                        // 0x08
+    uint16_t iStartPhase;                                      // 0x0c
+    uint16_t iEndPhase;                                        // 0x0e
 };
 
 class LocalBGSScene;
 
 // BGSSceneAction::CreateAction
-LocalBGSSceneAction* BGSSceneAction_CreateAction(SCENE_ACTION_TYPE aeType);
+BGSSceneAction* BGSSceneAction_CreateAction(SCENE_ACTION_TYPE aeType);
 // BGSScene::AddAction
-void BGSScene_AddAction(LocalBGSScene* apScene, LocalBGSSceneAction* apAction);
+void BGSScene_AddAction(LocalBGSScene* apScene, BGSSceneAction* apAction);
 
 enum ForEachResult
 {
@@ -5909,15 +5909,15 @@ struct DuplicatePhaseLambda
     LocalBGSScene* pScene;
     uint16_t* pusNewPhase;
 
-    ForEachResult operator()(LocalBGSSceneAction* apAction) const
+    ForEachResult operator()(BGSSceneAction* apAction) const
     {
-        if (apAction->usStartPhase <= *puiPhase && *puiPhase <= apAction->usEndPhase)
+        if (apAction->iStartPhase <= *puiPhase && *puiPhase <= apAction->iEndPhase)
         {
-            LocalBGSSceneAction* pNew = BGSSceneAction_CreateAction(apAction->GetActionType());
+            BGSSceneAction* pNew = BGSSceneAction_CreateAction(apAction->GetActionType());
             pNew->Copy(apAction);
             BGSScene_AddAction(pScene, pNew);
-            pNew->usStartPhase = *pusNewPhase;
-            pNew->usEndPhase = *pusNewPhase;
+            pNew->iStartPhase = *pusNewPhase;
+            pNew->iEndPhase = *pusNewPhase;
         }
         return kContinue;
     }
@@ -5927,13 +5927,13 @@ struct ActionArray : BSTArrayHeapAllocator, BSTArrayBase
 {
     struct iterator
     {
-        LocalBGSSceneAction** p;
-        LocalBGSSceneAction*& operator*() const { return *p; }
+        BGSSceneAction** p;
+        BGSSceneAction*& operator*() const { return *p; }
         iterator& operator++() { ++p; return *this; }
-        bool operator!=(LocalBGSSceneAction** o) const { return p != o; }
+        bool operator!=(BGSSceneAction** o) const { return p != o; }
     };
-    iterator begin() { iterator r; r.p = 0; if (size) r.p = static_cast<LocalBGSSceneAction**>(data); return r; }
-    LocalBGSSceneAction** end() { LocalBGSSceneAction** r = 0; if (size) r = static_cast<LocalBGSSceneAction**>(data) + size; return r; }
+    iterator begin() { iterator r; r.p = 0; if (size) r.p = static_cast<BGSSceneAction**>(data); return r; }
+    BGSSceneAction** end() { BGSSceneAction** r = 0; if (size) r = static_cast<BGSSceneAction**>(data) + size; return r; }
 
     ForEachResult BSTArray_BGSSceneAction_BSTArrayHeapAllocator_ForEach_lambda_d9ad01da(DuplicatePhaseLambda& arFunctor);
 };
@@ -5941,7 +5941,7 @@ struct ActionArray : BSTArrayHeapAllocator, BSTArrayBase
 ForEachResult ActionArray::BSTArray_BGSSceneAction_BSTArrayHeapAllocator_ForEach_lambda_d9ad01da(DuplicatePhaseLambda& functor)
 {
     iterator it = begin();
-    LocalBGSSceneAction** itEnd = end();
+    BGSSceneAction** itEnd = end();
     for (; it != itEnd; ++it)
     {
         if (functor(*it) == kStop)
@@ -6678,23 +6678,23 @@ template BSContainer::ForEachResult BSTArray<BGSSceneAction*, BSTArrayHeapAlloca
 
 // @f4 0x140592d60
 namespace ns_BSTArray_ForEach_ResetAllSceneActionsFunctor {
-class Entry
+class BGSSceneAction
 {
 public:
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068(void* context);
+    virtual void Load();
+    virtual void InitItem();
+    virtual void OnDelete();
+    virtual void ClearData();
+    virtual void Copy();
+    virtual void QIsLooping();
+    virtual void QFaceHeadTrackTarget();
+    virtual void GetActionType();
+    virtual void QActionCanEnd();
+    virtual void IsPackageActive();
+    virtual void LoadGame();
+    virtual void SaveGame();
+    virtual void Revert(void* context);
 };
 
 class EntryArray
@@ -6702,20 +6702,20 @@ class EntryArray
 public:
     uint32_t BSTArray_ForEach_ResetAllSceneActionsFunctor();
 
-    Entry** entries;
-    uint8_t unknown008[0x8];
+    BGSSceneAction** entries;
+    uint8_t Load[0x8];
     uint32_t count;
 };
 
 uint32_t EntryArray::BSTArray_ForEach_ResetAllSceneActionsFunctor()
 {
-    Entry** current = count == 0 ? 0 : entries;
-    Entry** end = count == 0 ? 0 : entries + count;
+    BGSSceneAction** current = count == 0 ? 0 : entries;
+    BGSSceneAction** end = count == 0 ? 0 : entries + count;
     for (; current != end; ++current)
     {
-        Entry* entry = *current;
+        BGSSceneAction* entry = *current;
         if (entry != 0)
-            entry->unknown068(0);
+            entry->Revert(0);
     }
     return BSContainer::Continue;
 }
@@ -6727,25 +6727,25 @@ class BGSScene;
 
 extern "C" int BSTArray_ForEach_ResetSpeechChallengeInfosFunctor(BGSScene* object, BGSScene* functor);
 
-class BGSSceneActionBase
+class BGSSceneAction
 {
 public:
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual uint32_t unknown040();
+    virtual void Load();
+    virtual void InitItem();
+    virtual void OnDelete();
+    virtual void ClearData();
+    virtual void Copy();
+    virtual void QIsLooping();
+    virtual void QFaceHeadTrackTarget();
+    virtual uint32_t GetActionType();
 };
 
 class BGSSceneActionArray
 {
 public:
     BGSSceneAction** data;
-    uint8_t unknown008[0x8];
+    uint8_t Load[0x8];
     uint32_t count;
 };
 
@@ -6753,7 +6753,7 @@ class BGSScene
 {
 public:
     BGSSceneActionArray actions;
-    uint8_t unknown018[0x58];
+    uint8_t OnDelete[0x58];
 };
 
 
@@ -6763,8 +6763,8 @@ int BSTArray_ForEach_ResetSpeechChallengeInfosFunctor(BGSScene* object, BGSScene
     BGSSceneAction** end = object->actions.count == 0 ? 0 : object->actions.data + object->actions.count;
     for (; current != end; ++current)
     {
-        BGSSceneActionBase* action = (BGSSceneActionBase*)*current;
-        if (action->unknown040() == 3)
+        BGSSceneAction* action = (BGSSceneAction*)*current;
+        if (action->GetActionType() == 3)
             ((BGSSceneActionPlayerDialogue*)action)->ResetSpeechChallengeInfo();
     }
     return BSContainer::Continue;

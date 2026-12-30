@@ -601,10 +601,10 @@ extern "C" LipSynchAnimEntryQueue* BSTSingletonSDMBase_pinstanceS_LipSynchAnimDB
 extern "C" bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(LipSynchAnimEntryBase* entry);
 extern "C" void BSResource_EntryQueue_Push_LipSynchAnim(EntryQueue* queue, LipSynchAnimEntryBase* entry);
 
-struct RefCountedOwner
+struct BSAnimationGraphManager
 {
     virtual void Destroy(unsigned int arg) = 0;
-    long refCount;
+    long uiRefCount;
 };
 
 namespace {
@@ -612,7 +612,7 @@ namespace {
 struct NMFM_InternalInstanceData
 {
     char pad00[8];
-    RefCountedOwner* owner;
+    BSAnimationGraphManager* owner;
     char pad10[8];
     BSFixedString* names;
     LipSynchAnimEntryBase* target;
@@ -642,8 +642,8 @@ NMFM_InternalInstanceData::~NMFM_InternalInstanceData()
         }
     }
 
-    RefCountedOwner* ownerRef = owner;
-    if (ownerRef && _InterlockedDecrement(&ownerRef->refCount) == 0)
+    BSAnimationGraphManager* ownerRef = owner;
+    if (ownerRef && _InterlockedDecrement(&ownerRef->uiRefCount) == 0)
         ownerRef->Destroy(1);
 }
 

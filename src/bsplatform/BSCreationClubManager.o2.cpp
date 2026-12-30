@@ -2200,7 +2200,7 @@ namespace ns_std_Func_class_Resetm_uint {
 class Impl
 {
 public:
-    virtual void Unknown00();
+    virtual void _Copy();
     virtual Impl* Copy(void* buffer);                 // slot 1 (0x08)
     virtual Impl* CopyHeap();
     virtual void Move(void* buffer);

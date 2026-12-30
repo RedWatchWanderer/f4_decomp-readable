@@ -763,53 +763,53 @@ DispatchObject* BSInstanceTriShape_ctor_BSMultiStreamInstanceTriShape(DispatchOb
 
 // @f4 0x141cc5110
 namespace ns_BSMultiStreamInstanceTriShape_InstanceGroup_ctor_ushort {
-class RendererResourceManager
+class IRendererResourceManager
 {
 public:
     virtual void slot00() {}
     virtual void slot01() {}
     virtual void slot02() {}
     virtual void slot03() {}
-    virtual void slot04() {}
-    virtual void slot05() {}
-    virtual void slot06() {}
-    virtual void slot07() {}
+    virtual void CreateTriShapeRendererData() {}
+    virtual void CreateSubIndexTriShape() {}
+    virtual void IncRefTriShape() {}
+    virtual void DecRefTriShape() {}
     virtual void slot08() {}
     virtual void slot09() {}
-    virtual void slot0a() {}
-    virtual void slot0b() {}
-    virtual void slot0c() {}
-    virtual void slot0d() {}
-    virtual void slot0e() {}
-    virtual void slot0f() {}
-    virtual void slot10() {}
-    virtual void slot11() {}
-    virtual void slot12() {}
+    virtual void IncRefDynamicTriShape() {}
+    virtual void DecRefDynamicTriShape() {}
+    virtual void ConvertBSTriShapeToBSDynamicTriShape() {}
+    virtual void ApplyMaterials() {}
+    virtual void SetTriShapeStreamDynamicFlags() {}
+    virtual void CreateParticleShape() {}
+    virtual void IncRefParticleShape() {}
+    virtual void DecRefParticleShape() {}
+    virtual void CreateLineShape() {}
     virtual void slot13() {}
     virtual void slot14() {}
     virtual void slot15() {}
-    virtual void slot16() {}
-    virtual void slot17() {}
-    virtual void slot18() {}
-    virtual void slot19() {}
-    virtual void slot1a() {}
-    virtual void slot1b() {}
-    virtual void slot1c() {}
-    virtual void slot1d() {}
-    virtual void slot1e() {}
-    virtual void slot1f() {}
-    virtual void slot20() {}
-    virtual void slot21() {}
-    virtual void slot22() {}
-    virtual void slot23() {}
-    virtual void slot24() {}
-    virtual void slot25() {}
-    virtual void slot26() {}
-    virtual void slot27() {}
+    virtual void IncRefLines() {}
+    virtual void DecRefLines() {}
+    virtual void IncRefDynamicLines() {}
+    virtual void DecRefDynamicLines() {}
+    virtual void LoadTexture() {}
+    virtual void CreateStreamingTexture() {}
+    virtual void ReadStreamingTextureData() {}
+    virtual void CreateStreamingTextureArraySlice() {}
+    virtual void ReadStreamingTextureDataToArraySlice() {}
+    virtual void FinishStreamingTexture() {}
+    virtual void IncRefTexture() {}
+    virtual void DecRefTexture() {}
+    virtual void GetTextureWidthHeight() {}
+    virtual void GetTextureFormat() {}
+    virtual void UpdateTextureToDesiredMipLevel() {}
+    virtual void LoadUpgradeTextureData() {}
+    virtual void UpdateStreamingTextureToDesiredMipLevel() {}
+    virtual void FinishStreamingTextureUpgade() {}
     virtual void* CreateVertexBuffer(unsigned int* size, void* source, unsigned int flags, void* reserved);
 };
 
-extern RendererResourceManager* IRendererResourceManager_pInstance;
+extern IRendererResourceManager* IRendererResourceManager_pInstance;
 extern const unsigned char BSMultiBoundAABB_vftable[];
 
 void BSMultiBoundShape_ctor(void* object);
@@ -973,53 +973,53 @@ void* BSMultiStreamInstanceTriShape_scalar_deleting_dtor(void* apArg1, int apArg
 
 // @f4 0x141cc5590
 namespace ns_BSMultiStreamInstanceTriShape_InstanceGroup_scalar_deleting_dtor {
-struct Object;
+struct IRendererResourceManager;
 struct InstanceGroup;
 
-struct Object
+struct IRendererResourceManager
 {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
     virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
+    virtual void CreateTriShapeRendererData();
+    virtual void CreateSubIndexTriShape();
+    virtual void IncRefTriShape();
+    virtual void DecRefTriShape();
     virtual void vf8();
     virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
+    virtual void IncRefDynamicTriShape();
+    virtual void DecRefDynamicTriShape();
+    virtual void ConvertBSTriShapeToBSDynamicTriShape();
+    virtual void ApplyMaterials();
+    virtual void SetTriShapeStreamDynamicFlags();
+    virtual void CreateParticleShape();
+    virtual void IncRefParticleShape();
+    virtual void DecRefParticleShape();
+    virtual void CreateLineShape();
     virtual void vf19();
     virtual void vf20();
     virtual void vf21();
-    virtual void vf22();
-    virtual void vf23();
-    virtual void vf24();
-    virtual void vf25();
-    virtual void vf26();
-    virtual void vf27();
-    virtual void vf28();
-    virtual void vf29();
-    virtual void vf30();
-    virtual void vf31();
-    virtual void vf32();
-    virtual void vf33();
-    virtual void vf34();
-    virtual void vf35();
-    virtual void vf36();
-    virtual void vf37();
-    virtual void vf38();
-    virtual void vf39();
-    virtual void vf40();
-    virtual void* vf41(void*);
+    virtual void IncRefLines();
+    virtual void DecRefLines();
+    virtual void IncRefDynamicLines();
+    virtual void DecRefDynamicLines();
+    virtual void LoadTexture();
+    virtual void CreateStreamingTexture();
+    virtual void ReadStreamingTextureData();
+    virtual void CreateStreamingTextureArraySlice();
+    virtual void ReadStreamingTextureDataToArraySlice();
+    virtual void FinishStreamingTexture();
+    virtual void IncRefTexture();
+    virtual void DecRefTexture();
+    virtual void GetTextureWidthHeight();
+    virtual void GetTextureFormat();
+    virtual void UpdateTextureToDesiredMipLevel();
+    virtual void LoadUpgradeTextureData();
+    virtual void UpdateStreamingTextureToDesiredMipLevel();
+    virtual void FinishStreamingTextureUpgade();
+    virtual void CreateVertexBuffer();
+    virtual void* DecRefVertexBuffer(void*);
 };
 
 struct InstanceGroup
@@ -1030,7 +1030,7 @@ struct InstanceGroup
 };
 
 
-extern Object* IRendererResourceManager_pInstance;
+extern IRendererResourceManager* IRendererResourceManager_pInstance;
 extern int MemoryManager_Instance_uiinitFence;
 extern int NiRefObject_ms_uiObjects;
 extern unsigned char NiRefObject_vftable[];
@@ -1040,7 +1040,7 @@ void* MemoryManager_UpdateInitState(void*, void*);
 
 void* BSMultiStreamInstanceTriShape_InstanceGroup_scalar_deleting_dtor(InstanceGroup* apArg1, int apArg2)
 {
-    IRendererResourceManager_pInstance->vf41(apArg1->pVertexStream);
+    IRendererResourceManager_pInstance->DecRefVertexBuffer(apArg1->pVertexStream);
     apArg1->m0 = NiRefObject_vftable;
     _InterlockedDecrement((long*)&NiRefObject_ms_uiObjects);
     if ((apArg2 & 1) != 0)

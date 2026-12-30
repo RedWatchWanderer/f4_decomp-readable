@@ -114,16 +114,16 @@ template struct hkArray<Elem>;
 
 // @f4 0x1417f1f60
 namespace ns_Context_dtor {
-class Object {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
-extern "C" Object hkContainerHeapAllocator_s_alloc;
+extern "C" hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 void SeenObjects_dtor(uint64_t* object);
 
@@ -144,8 +144,8 @@ void Context_dtor(Context* buffer)
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff);
-        Object* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->unk20(buffer->m_indenter_m_indent_m_data, bytes);
+        hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
+        allocator->bufFree(buffer->m_indenter_m_indent_m_data, bytes);
     }
     buffer->m_indenter_m_indent_m_data = 0;
     buffer->m_indenter_m_indent_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
@@ -157,16 +157,16 @@ namespace ns_Indenter_dtor_hkXmlTagfileWriter {
 // addr: 0x1416dd8e0
 // src: reasoned from disassembly
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
-extern Allocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 void Indenter_dtor_hkXmlTagfileWriter(ByteBuffer* buffer)
 {
@@ -175,8 +175,8 @@ void Indenter_dtor_hkXmlTagfileWriter(ByteBuffer* buffer)
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff);
-        Allocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->unk20(buffer->data, bytes);
+        hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
+        allocator->bufFree(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);

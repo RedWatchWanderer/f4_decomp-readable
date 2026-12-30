@@ -19,14 +19,14 @@ void finishLoadedObjecthkbLookAtModifier(void* apThis)
 namespace ns_cleanupLoadedObjecthkbLookAtModifier {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkbLookAtModifier;
 
-struct Object
+struct hkbLookAtModifier
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbLookAtModifier(Object* p)
+void cleanupLoadedObjecthkbLookAtModifier(hkbLookAtModifier* p)
 {
     p->vf0(0);
 }

@@ -149,68 +149,68 @@ struct Settings
     bool IsBit8() const { return (flags >> 8) & 1; }
 };
 
-struct Owner
+struct NiNode
 {
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void Slot3();
     virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
-    virtual void Slot8();
-    virtual void Slot9();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
-    virtual void Slot16();
-    virtual void Slot17();
-    virtual void Slot18();
-    virtual void Slot19();
-    virtual void Slot20();
-    virtual void Slot21();
-    virtual void Slot22();
-    virtual void Slot23();
-    virtual void Slot24();
-    virtual void Slot25();
-    virtual void Slot26();
-    virtual void Slot27();
-    virtual void Slot28();
-    virtual void Slot29();
-    virtual void Slot30();
-    virtual void Slot31();
-    virtual void Slot32();
-    virtual void Slot33();
-    virtual void Slot34();
-    virtual void Slot35();
-    virtual void Slot36();
-    virtual void Slot37();
-    virtual void Slot38();
-    virtual void Slot39();
-    virtual void Slot40();
-    virtual void Slot41();
-    virtual void Slot42();
-    virtual void Slot43();
-    virtual void Slot44();
-    virtual void Slot45();
-    virtual void Slot46();
-    virtual void Slot47();
-    virtual void Slot48();
-    virtual void Slot49();
-    virtual void Slot50();
-    virtual void Slot51();
-    virtual void Slot52();
-    virtual void Slot53();
-    virtual void Slot54();
-    virtual void Slot55();
-    virtual void Slot56();
-    virtual void Slot57();
-    virtual void Slot58();
-    virtual void Slot59();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
+    virtual void UpdateControllers();
+    virtual void PerformOp();
+    virtual void AttachProperty();
+    virtual void SetMaterialNeedsUpdate();
+    virtual void SetDefaultMaterialNeedsUpdateFlag();
+    virtual void SetAppCulled();
+    virtual void GetObjectByName();
+    virtual void SetSelectiveUpdateFlags();
+    virtual void UpdateDownwardPass();
+    virtual void UpdateSelectedDownwardPass();
+    virtual void UpdateRigidDownwardPass();
+    virtual void UpdateWorldBound();
+    virtual void UpdateWorldData();
+    virtual void UpdateTransformAndBounds();
+    virtual void UpdateTransforms();
+    virtual void PreAttachUpdate();
+    virtual void PostAttachUpdate();
+    virtual void OnVisible();
+    virtual void AttachChild();
+    virtual void InsertChildAt();
     virtual void Slot60();
     virtual void Notify(void* item);    // 0x1e8
 };
@@ -218,7 +218,7 @@ struct Owner
 struct Item
 {
     char pad00[0x28];
-    Owner* owner;             // 0x28
+    NiNode* owner;             // 0x28
 };
 
 class MissileProjectile;
@@ -1139,72 +1139,72 @@ int MissileProjectile_lambda_f64e8a9a_operator_call(Target** slot)
 // @f4 0x140fc6440
 namespace ns_MissileProjectile_lambda_818033a2_operator_call {
 // src: reasoned (a save stream with a 32-bit writer in slot 48)
-class Stream
+class bhkNPCollisionObject
 {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void Unk03();
     virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void Unk13();
-    virtual void Unk14();
-    virtual void Unk15();
-    virtual void Unk16();
-    virtual void Unk17();
-    virtual void Unk18();
-    virtual void Unk19();
-    virtual void Unk20();
-    virtual void Unk21();
-    virtual void Unk22();
-    virtual void Unk23();
-    virtual void Unk24();
-    virtual void Unk25();
-    virtual void Unk26();
-    virtual void Unk27();
-    virtual void Unk28();
-    virtual void Unk29();
-    virtual void Unk30();
-    virtual void Unk31();
-    virtual void Unk32();
-    virtual void Unk33();
-    virtual void Unk34();
-    virtual void Unk35();
-    virtual void Unk36();
-    virtual void Unk37();
-    virtual void Unk38();
-    virtual void Unk39();
-    virtual void Unk40();
-    virtual void Unk41();
-    virtual void Unk42();
-    virtual void Unk43();
-    virtual void Unk44();
-    virtual void Unk45();
-    virtual void Unk46();
-    virtual void Unk47();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
+    virtual void SetSceneGraphObject();
+    virtual void UpdateWorldData();
+    virtual void Initialize();
+    virtual void Convert();
+    virtual void LockMotionImpl();
+    virtual void CreateInstance();
+    virtual void AddToWorld();
+    virtual void RemoveFromWorld();
     virtual void WriteUInt32(uint32_t value); // slot 48
 };
 
-void bhkNPCollisionObject_GetCollisionFilterInfo(Stream* stream, uint16_t* version); // reads the stream's version
+void bhkNPCollisionObject_GetCollisionFilterInfo(bhkNPCollisionObject* stream, uint16_t* version); // reads the stream's version
 
 // src: reasoned
 struct Record
 {
-    int32_t MissileProjectile_lambda_818033a2_operator_call(Stream* stream);
+    int32_t MissileProjectile_lambda_818033a2_operator_call(bhkNPCollisionObject* stream);
 
     uint32_t id; // 0x00
 };
 
 // Writes the id in the high half and the stream version in the low half.
-int32_t Record::MissileProjectile_lambda_818033a2_operator_call(Stream* apColObj)
+int32_t Record::MissileProjectile_lambda_818033a2_operator_call(bhkNPCollisionObject* apColObj)
 {
     uint32_t filter;
     bhkNPCollisionObject_GetCollisionFilterInfo(apColObj, reinterpret_cast<uint16_t*>(&filter));

@@ -344,10 +344,10 @@ void VATSCamera_BaseState_PreUpdate()
 
 // @f4 0x14083ec50
 namespace ns_VATSCamera_BaseState_Update {
-class Element
+class ModifierBase
 {
 public:
-    virtual void unknown000(void* object);
+    virtual void Call(void* object);
 };
 
 class BaseState
@@ -355,20 +355,20 @@ class BaseState
 public:
     void VATSCamera_BaseState_Update(void* object);
 
-    uint8_t unknown000[0x8];
-    Element** items;
+    uint8_t Call[0x8];
+    ModifierBase** items;
     uint8_t unknown010[0x8];
     uint32_t count;
 };
 
 void BaseState::VATSCamera_BaseState_Update(void* arCurrentData)
 {
-    Element** begin = count == 0 ? 0 : items;
-    Element** end = count == 0 ? 0 : items + count;
-    for (Element** element = begin; element != end; ++element)
+    ModifierBase** begin = count == 0 ? 0 : items;
+    ModifierBase** end = count == 0 ? 0 : items + count;
+    for (ModifierBase** element = begin; element != end; ++element)
     {
-        Element* item = *element;
-        item->unknown000(arCurrentData);
+        ModifierBase* item = *element;
+        item->Call(arCurrentData);
     }
 }
 }   // namespace ns_VATSCamera_BaseState_Update
@@ -609,7 +609,7 @@ namespace ns_VATSCamera_LookAtCameraState_dtor {
 struct LookAtCameraState;
 struct NiAVObject;
 struct TESObjectREFR;
-struct Object4;
+struct NiRefObject;
 
 struct LookAtCameraState
 {
@@ -635,11 +635,11 @@ struct TESObjectREFR
     unsigned char m20; // +0x20
 };
 
-struct Object4
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8; // +0x8
+    virtual void* DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -665,11 +665,11 @@ void VATSCamera_LookAtCameraState_dtor(LookAtCameraState* apArg1)
     int value6 = -1;
     if (apArg1->m20 != 0)
     {
-        Object4* __restrict sub = (Object4*)&apArg1->m20->m20;
-        long result2 = _InterlockedDecrement((long*)&sub->m8);
+        NiRefObject* __restrict sub = (NiRefObject*)&apArg1->m20->m20;
+        long result2 = _InterlockedDecrement((long*)&sub->m_uiRefCount);
         if (0 == ((result2) & 0x3ff))
         {
-            sub->vf1();
+            sub->DeleteThis();
         }
         value6 = result2;
     }
@@ -1607,7 +1607,7 @@ uint32_t BSTArray_Add_ModFuncStateCopy(PointerArray* array, void* aP0)
 namespace ns_BSTArray_ForEach_VATSCamera {
 class Element;
 
-class Target
+class ModifierBase
 {
 public:
     virtual void unknown000(Element* element);
@@ -1618,18 +1618,18 @@ class ElementArray
 public:
     uint32_t BSTArray_ForEach_VATSCamera(Element** source);
 
-    Target** items;
+    ModifierBase** items;
     uint8_t unknown008[0x8];
     uint32_t count;
 };
 
 uint32_t ElementArray::BSTArray_ForEach_VATSCamera(Element** functor)
 {
-    Target** current = count == 0 ? 0 : items;
-    Target** end = count == 0 ? 0 : items + count;
+    ModifierBase** current = count == 0 ? 0 : items;
+    ModifierBase** end = count == 0 ? 0 : items + count;
     for (; current != end; ++current)
     {
-        Target* item = *current;
+        ModifierBase* item = *current;
         Element* element = *functor;
         item->unknown000(element);
     }

@@ -213,7 +213,7 @@ hkbRagdollDriver::hkbRagdollDriver(hkbCharacter * owner, bool autoAddRemoveRagdo
 namespace ns_hkbRagdollDriver_dtor {
 struct hkbRagdollDriver;
 struct Result1;
-class Type2_58;
+class hkMemoryAllocator;
 struct Result3;
 
 struct Member58_Object
@@ -234,16 +234,16 @@ struct hkbRagdollDriver
 struct Result1
 {
 	char pad00[0x58];
-	Type2_58* p58;
+	hkMemoryAllocator* p58;
 };
 
-class Type2_58
+class hkMemoryAllocator
 {
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2(unsigned __int64, unsigned int);
+	virtual void blockAlloc();
+	virtual void blockFree(unsigned __int64, unsigned int);
 };
 
 struct Result3
@@ -271,7 +271,7 @@ void hkbRagdollDriver_dtor(hkbRagdollDriver* apThis)
 	{
 	unsigned int ua02 = apThis->ua0;
 	Result1* r1 = (Result1*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-	r1->p58->V2(u982, (ua02 * 3) << 4);
+	r1->p58->blockFree(u982, (ua02 * 3) << 4);
 	apThis->u98 = 0;
 	}
 	unsigned __int64 u902 = apThis->u90;
@@ -1186,22 +1186,22 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Slot00();
-    virtual void* Slot01(unsigned int size);
+    virtual void* blockAlloc(unsigned int size);
 };
 
 struct ThreadContext {
     char unk00[0x58];
-    Allocator* allocator;  // 58
+    hkMemoryAllocator* allocator;  // 58
 };
 
 // src: Windows import (TlsGetValue); allocates count 48-byte items from this thread allocator (slot 1). Name unknown.
 void* hkAllocateChunk_hkQsTransformf(unsigned int numberOfObjects)
 {
     ThreadContext* context = static_cast<ThreadContext*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    return context->allocator->Slot01(numberOfObjects * 48);
+    return context->allocator->blockAlloc(numberOfObjects * 48);
 }
 }   // namespace ns_hkAllocateChunk_hkQsTransformf
 
@@ -1327,23 +1327,23 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02(void* block, unsigned int size);
+    virtual void blockAlloc();
+    virtual void blockFree(void* block, unsigned int size);
 };
 
 struct ThreadContext {
     char unk00[0x58];
-    Allocator* allocator;  // 58
+    hkMemoryAllocator* allocator;  // 58
 };
 
 // src: Windows import (TlsGetValue); returns count 48-byte items to this thread allocator (slot 2). Name unknown.
 void hkDeallocateChunk_hkQsTransformf(void* ptr, unsigned int numberOfObjects)
 {
     ThreadContext* context = static_cast<ThreadContext*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    context->allocator->Slot02(ptr, numberOfObjects * 48);
+    context->allocator->blockFree(ptr, numberOfObjects * 48);
 }
 }   // namespace ns_hkDeallocateChunk_hkQsTransformf
 
@@ -2363,15 +2363,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkbRagdollDriver_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {

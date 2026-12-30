@@ -3665,7 +3665,7 @@ void BSTArray_DestructItems_BSTEventSink_QuickContainerStateEvent()
 
 // @f4 0x140a8de90
 namespace ns_BSTArray_BSGFxObject_BSTSmallArrayHeapAllocator_280_DestructItems {
-struct VObject {
+struct BSGFxFunctionBase {
     virtual void Unk_00(int);
 };
 
@@ -3701,7 +3701,7 @@ void BSTArray_BSGFxObject_BSTSmallArrayHeapAllocator_280_DestructItems(__int64 o
                     do {
                         ptr = *(__int64*)cursor3;
                         if (ptr != 0) {
-                            ((VObject*)ptr)->Unk_00(1);
+                            ((BSGFxFunctionBase*)ptr)->Unk_00(1);
                         }
                         cursor3 += 8;
                         --count2;

@@ -104,7 +104,7 @@ public:
 class BSNavmeshInfoMap {
 public:
     virtual void reserved0();
-    virtual void reserved1();
+    virtual void GetFormComponentType();
     virtual NavMeshInfo* GetNavMeshInfo(unsigned);
 };
 

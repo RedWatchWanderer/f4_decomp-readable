@@ -81,14 +81,14 @@ struct StackAllocator {
     }
 };
 
-struct HeapAllocator {
+struct hkMemoryAllocator {
     virtual void Destroy();
     virtual void* BlockAlloc(int byteCount);
     virtual void BlockFree(void* block, int byteCount);
     virtual void* BufAlloc(int& byteCount);
     virtual void BufFree(void* block, int byteCount);
 };
-struct ContainerHeapAllocator : HeapAllocator {
+struct ContainerHeapAllocator : hkMemoryAllocator {
     virtual void Destroy();
     virtual void* BlockAlloc(int byteCount);
     virtual void BlockFree(void* block, int byteCount);
@@ -96,7 +96,7 @@ struct ContainerHeapAllocator : HeapAllocator {
     virtual void BufFree(void* block, int byteCount);
 };
 extern ContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
-inline HeapAllocator& GetContainerHeap() { return hkContainerHeapAllocator_s_alloc; }
+inline hkMemoryAllocator& GetContainerHeap() { return hkContainerHeapAllocator_s_alloc; }
 
 template <class T>
 struct Array {
@@ -127,11 +127,11 @@ struct hclSimClothData {
 
 struct hclSimClothInstance;
 
-struct ClothAction {
+struct hclAction {
     virtual void Destroy();
     virtual void Reserved1();
-    virtual void Reserved2();
-    virtual void Reserved3();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
     virtual void Apply(hclSimClothInstance* instance, float timeStep, __m128* forces);
 };
 
@@ -148,7 +148,7 @@ struct hclSimClothInstance {
     float m_effectiveGlobalDampingInv;
     Array<void*> constraintStates[5];   // not read here; purpose unconfirmed
     hkVector4f* m_forceAccumulator;
-    Array<ClothAction*> actions;
+    Array<hclAction*> actions;
 };
 
 // Four vectors processed together, one lane per particle.
@@ -259,7 +259,7 @@ void hclSimulateOperator_integrateTaskCpu(const hclSimulateOperator* job, hclClo
 
     static_cast<MonitorStream*>(TlsGetValue(hkMonitorStream_m_instance))->Mark("TtActions");
     for (int i = 0; i < simClothInstance->actions.count; ++i) {
-        ClothAction* action = simClothInstance->actions.data[i];
+        hclAction* action = simClothInstance->actions.data[i];
         if (action)
             action->Apply(simClothInstance, timeStep, forces);
     }

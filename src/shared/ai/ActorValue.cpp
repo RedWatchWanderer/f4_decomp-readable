@@ -1547,20 +1547,20 @@ struct Object2
 
 struct Object3
 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void* vf4(bool);
+    virtual void _Copy();
+    virtual void _Move();
+    virtual void _Do_call();
+    virtual void _Target_type();
+    virtual void* _Delete_this(bool);
 };
 
 struct Object4
 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void* vf4(bool);
+    virtual void _Copy();
+    virtual void _Move();
+    virtual void _Do_call();
+    virtual void _Target_type();
+    virtual void* _Delete_this(bool);
 };
 
 struct Object5
@@ -1571,11 +1571,11 @@ struct Object5
 
 struct Object6
 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void* vf4(bool);
+    virtual void _Copy();
+    virtual void _Move();
+    virtual void _Do_call();
+    virtual void _Target_type();
+    virtual void* _Delete_this(bool);
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -1599,12 +1599,12 @@ ActorValueInfo::~ActorValueInfo()
     Object2* sub = (Object2*)&this->mf0;
     if (sub->m18 != 0)
     {
-        sub->m18->vf4((sub->m18 != (void*)sub));
+        sub->m18->_Delete_this((sub->m18 != (void*)sub));
         sub->m18 = 0;
     }
     if (sub->m18 != 0)
     {
-        sub->m18->vf4((sub->m18 != (void*)sub));
+        sub->m18->_Delete_this((sub->m18 != (void*)sub));
         sub->m18 = 0;
     }
     void* value9 = this->cFormEditorID_pString;
@@ -1624,14 +1624,14 @@ ActorValueInfo::~ActorValueInfo()
     Object5* value12 = (Object5*)&this->m48;
     if (this->pModifiedCallback__Impl != 0)
     {
-        this->pModifiedCallback__Impl->vf4((this->pModifiedCallback__Impl != (void*)&this->m48));
+        this->pModifiedCallback__Impl->_Delete_this((this->pModifiedCallback__Impl != (void*)&this->m48));
         Object5* sub2 = (Object5*)&this->m48;
         sub2->m18 = 0;
         value12 = sub2;
     }
     if (value12->m18 != 0)
     {
-        value12->m18->vf4(((void*)value12->m18 != value12));
+        value12->m18->_Delete_this(((void*)value12->m18 != value12));
         value12->m18 = 0;
     }
     this->m30 = BaseFormComponent_vftable;
@@ -1668,16 +1668,16 @@ void ActorValueInfo_AddEnumeration(uint64_t self, uint64_t acName)
 
 // @f4 0x14069f620
 namespace ns_ActorValueInfo_GetActorValueName {
-class NameSource {
+class TESFullName {
 public:
     virtual void v00();
-    virtual void v01();
-    virtual void v02();
-    virtual void v03();
-    virtual void v04();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void v05();
     virtual void v06();
-    virtual void v07();
+    virtual void GetFullNameLength();
     virtual const char* GetName();
 };
 
@@ -1746,7 +1746,7 @@ public:
     const char* ActorValueInfo_GetActorValueName();
 
     uint8_t unk08[0x18];
-    NameSource name;
+    TESFullName name;
 };
 
 // Returns the custom name when set, else the default name.
@@ -1867,20 +1867,20 @@ struct AutoScrapBuffer
 class AVFormPart
 {
 public:
-    virtual void V00(); virtual void V01(); virtual void V02(); virtual void V03(); virtual void V04();
-    virtual void V05(); virtual void V06(); virtual void V07(); virtual void V08(); virtual void V09();
-    virtual void V10(); virtual void V11(); virtual void V12(); virtual void V13(); virtual void V14();
-    virtual void V15(); virtual void V16(); virtual void V17(); virtual void V18(); virtual void V19();
-    virtual void V20(); virtual void V21(); virtual void V22(); virtual void V23(); virtual void V24();
-    virtual void V25(); virtual void V26(); virtual void V27(); virtual void V28(); virtual void V29();
-    virtual void V30(); virtual void V31(); virtual void V32(); virtual void V33(); virtual void V34();
-    virtual void V35(); virtual void V36(); virtual void V37(); virtual void V38(); virtual void V39();
-    virtual void V40(); virtual void V41(); virtual void V42(); virtual void LoadBounds(TESFile* file); virtual void V44();
-    virtual void LoadPattern(TESFile* file); virtual void V46(); virtual void V47(); virtual void V48(); virtual void V49();
-    virtual void V50(); virtual void V51(); virtual void V52(); virtual void V53(); virtual void V54();
-    virtual void V55(); virtual void V56(); virtual void V57(); virtual const char* GetFormEditorID(); virtual bool SetFormEditorID(const char* id);
-    virtual void V60(); virtual void V61(); virtual void V62(); virtual void V63(); virtual void V64();
-    virtual void V65(); virtual void V66(); virtual void V67(); virtual void* GetObjectTemplate();
+    virtual void V00(); virtual void GetFormComponentType(); virtual void InitializeDataComponent(); virtual void ClearDataComponent(); virtual void InitComponent();
+    virtual void V05(); virtual void V06(); virtual void InitializeData(); virtual void ClearData(); virtual void Load();
+    virtual void LoadPartial(); virtual void LoadEdit(); virtual void CreateDuplicateForm(); virtual void AddChange(); virtual void RemoveChange();
+    virtual void FindInFileFast(); virtual void CheckSaveGame(); virtual void SaveGame(); virtual void LoadGame(); virtual void InitLoadGame();
+    virtual void FinishLoadGame(); virtual void Revert(); virtual void InitItemImpl(); virtual void GetRevertFile(); virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType(); virtual void GetFormDetailedString(); virtual void GetKnown(); virtual void GetRandomAnim(); virtual void GetPlayable();
+    virtual void IsHeadingMarker(); virtual void IsHeadtrackMarker(); virtual void GetDangerous(); virtual void QHasCurrents(); virtual void GetObstacle();
+    virtual void QIsLODLandObject(); virtual void GetOnLocalMap(); virtual void GetMustUpdate(); virtual void SetOnLocalMap(); virtual void GetIgnoredBySandbox();
+    virtual void SetDelete(); virtual void SetAltered(); virtual void SaveObjectBound(); virtual void LoadBounds(TESFile* file); virtual void SavePreviewTransform();
+    virtual void LoadPattern(TESFile* file); virtual void IsBoundObject(); virtual void IsObject(); virtual void IsMagicItem(); virtual void IsWater();
+    virtual void V50(); virtual void V51(); virtual void GetRefCount(); virtual void GetTextForParsedSubTag(); virtual void Copy();
+    virtual void BelongsInGroup(); virtual void CreateGroupData(); virtual void GetFormEditorIDLength(); virtual const char* GetFormEditorID(); virtual bool SetFormEditorID(const char* id);
+    virtual void IsParentForm(); virtual void IsParentFormTree(); virtual void IsFormTypeChild(); virtual void LoopingActivate(); virtual void Activate();
+    virtual void SetFormID(); virtual void GetObjectTypeName(); virtual void QAvailableInGame(); virtual void* GetObjectTemplate();
 
     uint64_t unk08[3];
 };
@@ -3285,9 +3285,9 @@ namespace std {
 
 struct Target
 {
-    virtual void unk00() = 0;
-    virtual void unk08() = 0;
-    virtual void unk10(void* arg1, void* arg2, void* arg3, void* arg4, void* arg5) = 0;
+    virtual void _Copy() = 0;
+    virtual void _Move() = 0;
+    virtual void _Do_call(void* arg1, void* arg2, void* arg3, void* arg4, void* arg5) = 0;
 };
 
 struct Wrapper
@@ -3303,7 +3303,7 @@ void std_Func_class_operator_call_Actor(Wrapper* wrapper, uint64_t _Vx0, void* _
     Target* target = wrapper->target;
     if (!target)
         std::_Xbad_function_call();
-    target->unk10(&_Vx0, _Vx1, &_Vx2, &_Vx3, &_Vx4);
+    target->_Do_call(&_Vx0, _Vx1, &_Vx2, &_Vx3, &_Vx4);
 }
 }   // namespace ns_std_Func_class_operator_call_Actor
 
@@ -4157,7 +4157,7 @@ CopyableBlock* std_Func_impl_Move_Actor(CopyableBlock* source, CopyableBlock* _W
 namespace ns_std_Func_class_Reset_ActorValueOwner {
 struct Node
 {
-    virtual Node* unknown000(Node* other) = 0;
+    virtual Node* _Copy(Node* other) = 0;
     uint8_t unknown008[0x10];
     Node* unknown018;
 };
@@ -4171,9 +4171,9 @@ void std_Func_class_Reset_ActorValueOwner(Node* object, Node* _Right)
         return;
     }
     if (owner == _Right)
-        object->unknown018 = owner->unknown000(object);
+        object->unknown018 = owner->_Copy(object);
     else
-        object->unknown018 = owner->unknown000(NULL);
+        object->unknown018 = owner->_Copy(NULL);
 }
 }   // namespace ns_std_Func_class_Reset_ActorValueOwner
 
@@ -4181,7 +4181,7 @@ void std_Func_class_Reset_ActorValueOwner(Node* object, Node* _Right)
 namespace ns_std_Func_class_Reset_Actor {
 struct Node
 {
-    virtual Node* unknown000(Node* other) = 0;
+    virtual Node* _Copy(Node* other) = 0;
     uint8_t unknown008[0x10];
     Node* unknown018;
 };
@@ -4195,9 +4195,9 @@ void std_Func_class_Reset_Actor(Node* object, Node* _Right)
         return;
     }
     if (owner == _Right)
-        object->unknown018 = owner->unknown000(object);
+        object->unknown018 = owner->_Copy(object);
     else
-        object->unknown018 = owner->unknown000(NULL);
+        object->unknown018 = owner->_Copy(NULL);
 }
 }   // namespace ns_std_Func_class_Reset_Actor
 

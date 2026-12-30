@@ -23,14 +23,14 @@ void finishLoadedObjecthkaReferencePoseAnimation(void* p)
 namespace ns_cleanupLoadedObjecthkaReferencePoseAnimation {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkaReferencePoseAnimation;
 
-struct Object
+struct hkaReferencePoseAnimation
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkaReferencePoseAnimation(Object* p)
+void cleanupLoadedObjecthkaReferencePoseAnimation(hkaReferencePoseAnimation* p)
 {
     p->vf0(0);
 }

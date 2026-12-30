@@ -115,10 +115,10 @@ struct Item;
 class Checker {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual bool Unk04(Item* a_item);  // 20
+    virtual void Add();
+    virtual void Remove();
+    virtual void WriteSetting();
+    virtual bool ReadSetting(Item* a_item);  // 20
 };
 
 struct Callback {
@@ -131,7 +131,7 @@ struct Callback {
 uint32_t Callback::BGSInteractionUtils_lambda_8070c6ed_operator_call(void* a_key, Item* apSetting)
 {
     if (apSetting) {
-        *result &= checker->Unk04(apSetting);
+        *result &= checker->ReadSetting(apSetting);
     }
     return BSContainer::Continue;
 }
@@ -3951,11 +3951,11 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
 // Stand-ins (Q5 flagged until include/ has the classes).
-class DispatchTarget {
+class hkMemoryAllocator {
 public:
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2(void*, uint32_t);
+    virtual void blockAlloc();
+    virtual void blockFree(void*, uint32_t);
 };
 
 class Cls {
@@ -3975,8 +3975,8 @@ void Cls::hknpConvexShape_operator_delete(uint64_t nbytes)
         idx = w;
     }
     void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    DispatchTarget* tgt = *(DispatchTarget**)((char*)tls + 0x58);
-    tgt->Slot2(this, (uint32_t)idx);
+    hkMemoryAllocator* tgt = *(hkMemoryAllocator**)((char*)tls + 0x58);
+    tgt->blockFree(this, (uint32_t)idx);
 }
 }   // namespace ns_hknpConvexShape_operator_delete
 
@@ -3988,11 +3988,11 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
 // Stand-ins (Q5 flagged until include/ has the classes).
-class DispatchTarget {
+class hkMemoryAllocator {
 public:
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2(void*, uint32_t);
+    virtual void blockAlloc();
+    virtual void blockFree(void*, uint32_t);
 };
 
 class Cls {
@@ -4012,8 +4012,8 @@ void Cls::hknpShape_operator_delete(uint64_t nbytes)
         idx = w;
     }
     void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    DispatchTarget* tgt = *(DispatchTarget**)((char*)tls + 0x58);
-    tgt->Slot2(this, (uint32_t)idx);
+    hkMemoryAllocator* tgt = *(hkMemoryAllocator**)((char*)tls + 0x58);
+    tgt->blockFree(this, (uint32_t)idx);
 }
 }   // namespace ns_hknpShape_operator_delete
 
@@ -4025,11 +4025,11 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
 // Stand-ins (Q5 flagged until include/ has the classes).
-class DispatchTarget {
+class hkMemoryAllocator {
 public:
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2(void*, uint32_t);
+    virtual void blockAlloc();
+    virtual void blockFree(void*, uint32_t);
 };
 
 class Cls {
@@ -4049,8 +4049,8 @@ void Cls::hknpSphereShape_operator_delete(uint64_t nbytes)
         idx = w;
     }
     void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    DispatchTarget* tgt = *(DispatchTarget**)((char*)tls + 0x58);
-    tgt->Slot2(this, (uint32_t)idx);
+    hkMemoryAllocator* tgt = *(hkMemoryAllocator**)((char*)tls + 0x58);
+    tgt->blockFree(this, (uint32_t)idx);
 }
 }   // namespace ns_hknpSphereShape_operator_delete
 
@@ -4309,15 +4309,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hknpShape_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -4338,15 +4338,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hknpShape_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -4370,17 +4370,17 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 extern int hkMemoryRouter_s_memoryRouter;
 extern void hknpShape_dtor(void* self);
 
-class MemoryAllocator {
+class hkMemoryAllocator {
 public:
     virtual void Method0();
-    virtual void Method1();
+    virtual void blockAlloc();
     virtual void Free(void* p, unsigned int size);
 };
 
 class MemoryRouter {
 public:
     char m_pad[0x58];
-    MemoryAllocator* m_allocator;
+    hkMemoryAllocator* m_allocator;
 };
 
 class hknpSphereShape {

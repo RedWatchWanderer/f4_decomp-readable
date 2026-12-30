@@ -16,14 +16,14 @@ void cleanupLoadedObjecthclMeshBoneDeformOperatorTriangleBonePair()
 namespace ns_cleanupLoadedObjecthclMeshBoneDeformOperator {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hclMeshBoneDeformOperator;
 
-struct Object
+struct hclMeshBoneDeformOperator
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthclMeshBoneDeformOperator(Object* p)
+void cleanupLoadedObjecthclMeshBoneDeformOperator(hclMeshBoneDeformOperator* p)
 {
     p->vf0(0);
 }

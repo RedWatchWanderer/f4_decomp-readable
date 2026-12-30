@@ -1209,7 +1209,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -1219,7 +1219,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hkbParametricMotionGenerator_operator_new(unsigned long long nbytes)
@@ -1498,15 +1498,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkbParametricMotionGenerator_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -1826,25 +1826,25 @@ void hkArray<hkRefPtr<hkbGenerator>, hkContainerHeapAllocator>::clearAndDealloca
 namespace ns_hkArrayBase_hkRefPtr_hkbGenerator_copy {
 // src: PC_PDB_2019 0x1419b2ed0
 
-struct hkRefObj {
+struct hkReferencedObject {
     virtual void v0();
     virtual void v1();
-    virtual void v2();
+    virtual void getClassType();
     virtual void destroy();
     union {
         struct {
             uint16_t refCount;
             uint16_t memSizeAndFlags;
         };
-        long combined;
+        long m_memSizeAndRefCount;
     };
 
     void addReference() const {
         if (memSizeAndFlags != 0) {
             for (;;) {
-                long oldVal = combined;
+                long oldVal = m_memSizeAndRefCount;
                 long newVal = (oldVal & 0xFFFF0000) | ((oldVal + 1) & 0xFFFF);
-                if (_InterlockedCompareExchange(const_cast<long*>(&combined), newVal, oldVal) == oldVal) {
+                if (_InterlockedCompareExchange(const_cast<long*>(&m_memSizeAndRefCount), newVal, oldVal) == oldVal) {
                     break;
                 }
             }
@@ -1854,11 +1854,11 @@ struct hkRefObj {
     void removeReference() const {
         if (memSizeAndFlags != 0) {
             for (;;) {
-                long oldVal = combined;
+                long oldVal = m_memSizeAndRefCount;
                 long newVal = (oldVal & 0xFFFF0000) | ((oldVal - 1) & 0xFFFF);
-                if (_InterlockedCompareExchange(const_cast<long*>(&combined), newVal, oldVal) == oldVal) {
+                if (_InterlockedCompareExchange(const_cast<long*>(&m_memSizeAndRefCount), newVal, oldVal) == oldVal) {
                     if (static_cast<uint16_t>(newVal) == 0) {
-                        const_cast<hkRefObj*>(this)->destroy();
+                        const_cast<hkReferencedObject*>(this)->destroy();
                     }
                     break;
                 }
@@ -1868,7 +1868,7 @@ struct hkRefObj {
 };
 
 struct hkRefPtr {
-    const hkRefObj* m_pntr;
+    const hkReferencedObject* m_pntr;
     void operator=(const hkRefPtr& other) {
         if (other.m_pntr) {
             other.m_pntr->addReference();

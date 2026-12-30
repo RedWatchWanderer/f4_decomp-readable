@@ -73,7 +73,7 @@ public:
     virtual void SetLight();
     virtual bool GetIsShadowLight();
     virtual void GetProjection(unsigned int uiSplit, DirectX::XMMATRIX& aOut);
-    virtual void VFunc28();
+    virtual void GetIsFrustumLight();
     virtual bool HasSplitDistances();
 };
 

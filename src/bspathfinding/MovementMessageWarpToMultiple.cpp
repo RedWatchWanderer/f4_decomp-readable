@@ -125,12 +125,12 @@ public:
     virtual void WriteCount(uint32_t count);
 };
 
-class WarpTarget
+class MovementMessageWarpToLocation
 {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
+    virtual void GetMessageType();
+    virtual void GetType();
     virtual void Write(BSPathingStreamWrite& stream);
 
     char unk08[0x50 - 0x08];
@@ -163,7 +163,7 @@ void MovementMessageWarpToMultiple::Write(BSPathingStreamWrite& arStream)
     uint32_t count = targetCount.size;
     arStream.WriteCount(count);
     for (uint32_t i = 0; i < count; ++i) {
-        WarpTarget& target = ((WarpTarget*)targets.data)[i];
+        MovementMessageWarpToLocation& target = ((MovementMessageWarpToLocation*)targets.data)[i];
         target.Write(arStream);
     }
 }
@@ -396,10 +396,10 @@ void* BSTArray_MovementMessageWarpToLocation_BSTArrayHeapAllocator_ctor(void* ar
 
 // @f4 0x142536240
 namespace ns_BSTArray_MovementMessageWarpToLocation_BSTArrayHeapAllocator_dtor {
-class Element
+class MovementMessageWarpToLocation
 {
 public:
-    virtual ~Element();
+    virtual ~MovementMessageWarpToLocation();
 
     char data[0x48];
 };
@@ -415,16 +415,16 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);   // BSTArray
 
 void BSTArray_MovementMessageWarpToLocation_BSTArrayHeapAllocator_dtor(Array* array)
 {
-    Element* data = (Element*)array->allocator.data;
+    MovementMessageWarpToLocation* data = (MovementMessageWarpToLocation*)array->allocator.data;
     if (data)
     {
         uint32_t count = array->base.size;
         if (count)
         {
-            Element* p = data;
+            MovementMessageWarpToLocation* p = data;
             for (uint64_t n = count; n; --n)
             {
-                p->~Element();
+                p->~MovementMessageWarpToLocation();
                 ++p;
             }
         }
@@ -698,7 +698,7 @@ void BSTDerivedCreator_MovementMessageWarpToMultiple_MovementMessage_Destroy(voi
 
 // @f4 0x142536620
 namespace ns_BSTArray_DestructItems_MovementMessageWarpToLocation {
-struct Element
+struct MovementMessageWarpToLocation
 {
     virtual void unk00(int flags);
 
@@ -707,12 +707,12 @@ struct Element
 
 struct ElementArray
 {
-    Element* elements;
+    MovementMessageWarpToLocation* elements;
 };
 
 void BSTArray_DestructItems_MovementMessageWarpToLocation(ElementArray* array, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Element* element = &array->elements[aiStartIndex];
+    MovementMessageWarpToLocation* element = &array->elements[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
     {
         element->unk00(0);

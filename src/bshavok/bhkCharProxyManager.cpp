@@ -1022,7 +1022,7 @@ ThreadLocalCharRBDeferredCmds* ThreadLocalCharRBDeferredCmds::bhkCharProxyManage
 namespace ns_CharProxyBeforeWholePhysicsUpdateTask_scalar_deleting_dtor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
-struct HavokAllocator
+struct hkMemoryAllocator
 {
     virtual void* Allocate(int32_t size);
     virtual void* AllocateAligned(int32_t size);
@@ -1034,10 +1034,10 @@ struct HavokMemoryRouter
     struct AllocatorState { void* allocator; void* start; void* cursor; void* end; };
     AllocatorState stack;
     AllocatorState temporary;
-    HavokAllocator* debugAllocator;
-    HavokAllocator* solverAllocator;
-    HavokAllocator* timerAllocator;
-    HavokAllocator* heap;
+    hkMemoryAllocator* debugAllocator;
+    hkMemoryAllocator* solverAllocator;
+    hkMemoryAllocator* timerAllocator;
+    hkMemoryAllocator* heap;
 };
 
 struct CharProxyBeforeWholePhysicsUpdateTask
@@ -1190,7 +1190,7 @@ namespace ns_BSTScatterTableKernel_GetAt_bhkCharProxyController_BSTScatterTableH
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_bhkCharProxyController_BSTScatterTableHeapAllocator(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)

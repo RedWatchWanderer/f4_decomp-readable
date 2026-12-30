@@ -1826,23 +1826,23 @@ public:
 class IAIWorldLocation {
 public:
   virtual void Method0();
-  virtual void Method1();
-  virtual void Method2();
-  virtual void Method3();
-  virtual void Method4();
-  virtual void Method5();
-  virtual void Method6();
-  virtual void Method7();
-  virtual void Method8();
-  virtual void Method9();
-  virtual void Method10();
+  virtual void Clone();
+  virtual void RecycleChildren();
+  virtual void IsInSameSpaceAs();
+  virtual void GetRefDistanceSqFrom();
+  virtual void IsRefAt();
+  virtual void GetOrientation();
+  virtual void GetLocationCoord();
+  virtual void GetParentCell();
+  virtual void GetWorldSpace();
+  virtual void GetOuterBoundRadius();
   virtual float GetRadius() const;
-  virtual void Method12();
-  virtual void Method13();
-  virtual void Method14();
-  virtual void Method15();
-  virtual void Method16();
-  virtual void Method17();
+  virtual void IsMobile();
+  virtual void GetPathingShouldOrientAtEnd();
+  virtual void GetPreferSoftPathing();
+  virtual void GetPathingOrientAtEndTolerance();
+  virtual void GetWorldLocation();
+  virtual void IsSpherical();
   virtual ObjectRefHandle GetRefHandle() const;
 };
 class BGSAIWorldLocationPrimitive : public IAIWorldLocation {
@@ -2066,14 +2066,14 @@ class IAIWorldLocation
 {
 public:
     virtual ~IAIWorldLocation();
-    virtual void Virtual01() const; virtual void Virtual02() const; virtual void Virtual03() const;
-    virtual void Virtual04() const;
+    virtual void Clone() const; virtual void RecycleChildren() const; virtual void IsInSameSpaceAs() const;
+    virtual void GetRefDistanceSqFrom() const;
     virtual bool IsRefAtLocation(const TESObjectREFR* apRef) const;     // 05
-    virtual void Virtual06() const;
+    virtual void GetOrientation() const;
     virtual const NiPoint3& GetLocation() const;                        // 07
-    virtual void Virtual08() const; virtual void Virtual09() const; virtual void Virtual0A() const;
+    virtual void GetParentCell() const; virtual void GetWorldSpace() const; virtual void Virtual0A() const;
     virtual void Virtual0B() const; virtual void Virtual0C() const; virtual void Virtual0D() const;
-    virtual void Virtual0E() const; virtual void Virtual0F() const; virtual void Virtual10() const;
+    virtual void Virtual0E() const; virtual void Virtual0F() const; virtual void GetWorldLocation() const;
     virtual bool UseHeightLimits() const;                               // 11
 };
 
@@ -2519,7 +2519,7 @@ public:
 
     void* form;
     void* reserved08;
-    TESForm* reserved10;
+    TESForm* pForm;
     void* reserved18;
     uint16_t flags;
 
@@ -2553,7 +2553,7 @@ class BGSPackageDataRef : public IAITarget
 {
 public:
     void* reserved08;
-    void* reserved10;
+    void* NameAndFlags;
     PackageTarget* target;
 };
 
@@ -2561,25 +2561,25 @@ class IAIWorldLocation
 {
 public:
     virtual void Reserved00();
-    virtual void Reserved08();
-    virtual void Reserved10();
-    virtual void Reserved18();
-    virtual void Reserved20();
-    virtual void Reserved28();
-    virtual void Reserved30();
-    virtual void Reserved38();
+    virtual void Clone();
+    virtual void RecycleChildren();
+    virtual void IsInSameSpaceAs();
+    virtual void GetRefDistanceSqFrom();
+    virtual void IsRefAt();
+    virtual void GetOrientation();
+    virtual void GetLocationCoord();
     virtual void* GetSecondaryLocation() const;
     virtual void* GetPrimaryLocation() const;
-    virtual void Reserved50();
-    virtual void Reserved58();
-    virtual void Reserved60();
-    virtual void Reserved68();
-    virtual void Reserved70();
-    virtual void Reserved78();
-    virtual void Reserved80();
-    virtual void Reserved88();
-    virtual void Reserved90();
-    virtual void Reserved98();
+    virtual void GetOuterBoundRadius();
+    virtual void GetRadius();
+    virtual void IsMobile();
+    virtual void GetPathingShouldOrientAtEnd();
+    virtual void GetPreferSoftPathing();
+    virtual void GetPathingOrientAtEndTolerance();
+    virtual void GetWorldLocation();
+    virtual void IsSpherical();
+    virtual void GetAsRef();
+    virtual void IsValid();
     virtual void ReservedA0();
     virtual void ReservedA8();
     virtual void ReservedB0();
@@ -2675,9 +2675,9 @@ struct SandBoxTarget
 {
     uint32_t kind;
     uint32_t type;
-    uint32_t reserved08;
+    uint32_t iBaseScore;
     uint32_t reserved0C;
-    uint32_t reserved10;
+    uint32_t iCachedScore;
 };
 
 struct SandBoxTargetArray : BSTArrayHeapAllocator, BSTArrayBase

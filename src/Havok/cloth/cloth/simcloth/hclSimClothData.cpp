@@ -81,10 +81,10 @@ hclSimClothData::LandscapeCollisionData::LandscapeCollisionData()
 
 // @f4 0x141ec29a0
 namespace ns_hclSimClothData_createInstance {
-class DispatchInterface_28 {
+class hkMemoryAllocator {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual uint64_t blockAlloc(uint32_t) = 0;
 };
 uint64_t hclSimClothInstance_ctor(uint64_t, uint64_t, uint64_t);
 
@@ -95,7 +95,7 @@ uint64_t hclSimClothData_createInstance(uint64_t self, uint64_t initTransform)
     const uint32_t value1 = hkMemoryRouter_s_memoryRouter;
     const uint64_t callResult1 = reinterpret_cast<uintptr_t>(TlsGetValue(static_cast<DWORD>(value1)));
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(callResult1 + 0x58);
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_28*>(value3)->Invoke(0x1e0);
+    const uint64_t callResult2 = reinterpret_cast<hkMemoryAllocator*>(value3)->blockAlloc(0x1e0);
     if (!(callResult2 == 0)) {
         return hclSimClothInstance_ctor(callResult2, self, initTransform);
     }

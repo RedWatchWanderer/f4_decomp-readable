@@ -122,7 +122,7 @@ namespace ns_Sun_dtor {
 struct Sun;
 struct NiNode;
 struct NiBillboardNode;
-struct Object4;
+struct NiRefObject;
 struct BSTriShape;
 struct Object6;
 struct Object7;
@@ -135,7 +135,7 @@ struct Sun
     void* m0; // +0x0
     NiNode* spRoot_m_pObject; // +0x8
     NiBillboardNode* spSunBaseNode_m_pObject; // +0x10
-    Object4* spSunGlareNode_m_pObject; // +0x18
+    NiRefObject* spSunGlareNode_m_pObject; // +0x18
     BSTriShape* spSunBase_m_pObject; // +0x20
     Object6* spSunQuery_m_pObject; // +0x28
     Object7* spSunGlare_m_pObject; // +0x30
@@ -159,11 +159,11 @@ struct NiBillboardNode
     int m_uiRefCount; // +0x8
 };
 
-struct Object4
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8; // +0x8
+    virtual void* DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 struct BSTriShape
@@ -176,15 +176,15 @@ struct BSTriShape
 struct Object6
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8; // +0x8
+    virtual void* DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 struct Object7
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8; // +0x8
+    virtual void* DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 struct NiDirectionalLight
@@ -197,8 +197,8 @@ struct NiDirectionalLight
 struct Object9
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8; // +0x8
+    virtual void* DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 struct BSShaderAccumulator
@@ -236,11 +236,11 @@ void Sun_dtor(Sun* apThis)
     }
     if (apThis->spSunGlareNode_m_pObject != 0)
     {
-        Object4* value5 = apThis->spSunGlareNode_m_pObject;
+        NiRefObject* value5 = apThis->spSunGlareNode_m_pObject;
         apThis->spSunGlareNode_m_pObject = 0;
-        if (_InterlockedDecrement((long*)&value5->m8) == 0)
+        if (_InterlockedDecrement((long*)&value5->m_uiRefCount) == 0)
         {
-            value5->vf1();
+            value5->DeleteThis();
         }
     }
     if (apThis->spSunBase_m_pObject != 0)
@@ -256,18 +256,18 @@ void Sun_dtor(Sun* apThis)
     {
         Object6* value9 = apThis->spSunQuery_m_pObject;
         apThis->spSunQuery_m_pObject = 0;
-        if (_InterlockedDecrement((long*)&value9->m8) == 0)
+        if (_InterlockedDecrement((long*)&value9->m_uiRefCount) == 0)
         {
-            value9->vf1();
+            value9->DeleteThis();
         }
     }
     if (apThis->spSunGlare_m_pObject != 0)
     {
         Object7* value11 = apThis->spSunGlare_m_pObject;
         apThis->spSunGlare_m_pObject = 0;
-        if (_InterlockedDecrement((long*)&value11->m8) == 0)
+        if (_InterlockedDecrement((long*)&value11->m_uiRefCount) == 0)
         {
-            value11->vf1();
+            value11->DeleteThis();
         }
     }
     if (apThis->spLight_m_pObject != 0)
@@ -283,9 +283,9 @@ void Sun_dtor(Sun* apThis)
     {
         Object9* value15 = apThis->spCloudLight_m_pObject;
         apThis->spCloudLight_m_pObject = 0;
-        if (_InterlockedDecrement((long*)&value15->m8) == 0)
+        if (_InterlockedDecrement((long*)&value15->m_uiRefCount) == 0)
         {
-            value15->vf1();
+            value15->DeleteThis();
         }
     }
     if (apThis->spSunAccumulator_m_pObject != 0)
@@ -308,9 +308,9 @@ void Sun_dtor(Sun* apThis)
     if (apThis->spCloudLight_m_pObject != 0)
     {
         Object9* value21 = apThis->spCloudLight_m_pObject;
-        if (_InterlockedDecrement((long*)&apThis->spCloudLight_m_pObject->m8) == 0)
+        if (_InterlockedDecrement((long*)&apThis->spCloudLight_m_pObject->m_uiRefCount) == 0)
         {
-            value21->vf1();
+            value21->DeleteThis();
         }
     }
     if (apThis->spLight_m_pObject != 0)
@@ -324,17 +324,17 @@ void Sun_dtor(Sun* apThis)
     if (apThis->spSunGlare_m_pObject != 0)
     {
         Object7* value25 = apThis->spSunGlare_m_pObject;
-        if (_InterlockedDecrement((long*)&apThis->spSunGlare_m_pObject->m8) == 0)
+        if (_InterlockedDecrement((long*)&apThis->spSunGlare_m_pObject->m_uiRefCount) == 0)
         {
-            value25->vf1();
+            value25->DeleteThis();
         }
     }
     if (apThis->spSunQuery_m_pObject != 0)
     {
         Object6* value27 = apThis->spSunQuery_m_pObject;
-        if (_InterlockedDecrement((long*)&apThis->spSunQuery_m_pObject->m8) == 0)
+        if (_InterlockedDecrement((long*)&apThis->spSunQuery_m_pObject->m_uiRefCount) == 0)
         {
-            value27->vf1();
+            value27->DeleteThis();
         }
     }
     if (apThis->spSunBase_m_pObject != 0)
@@ -347,10 +347,10 @@ void Sun_dtor(Sun* apThis)
     }
     if (apThis->spSunGlareNode_m_pObject != 0)
     {
-        Object4* value31 = apThis->spSunGlareNode_m_pObject;
-        if (_InterlockedDecrement((long*)&apThis->spSunGlareNode_m_pObject->m8) == 0)
+        NiRefObject* value31 = apThis->spSunGlareNode_m_pObject;
+        if (_InterlockedDecrement((long*)&apThis->spSunGlareNode_m_pObject->m_uiRefCount) == 0)
         {
-            value31->vf1();
+            value31->DeleteThis();
         }
     }
     if (apThis->spSunBaseNode_m_pObject != 0)
@@ -375,14 +375,14 @@ struct TypeDescriptor {
 extern TypeDescriptor BSSkyShaderProperty_ms_RTTI;
 
 // Interface whose third virtual slot answers the type query.
-struct IQueryable {
+struct NiObject {
     virtual void slotZero() = 0;
     virtual void slotOne() = 0;
     virtual TypeDescriptor* getType() = 0;
 };
 
 // Object with the interface vtable at offset zero and a float payload.
-struct QueryObject : IQueryable {
+struct QueryObject : NiObject {
     char padding[0x74];
     float value;
 };
@@ -428,14 +428,14 @@ void BSFixedString_ctor_char(FixedString* destination, const char* text);
 void atexit_atonexit(void* target);
 void BSFixedString_operator_assign(void* destination, const FixedString* string);
 
-struct RefObject {
+struct NiRefObject {
     virtual void LocalUnk00() = 0;
     virtual void release() = 0;
-    long refCount;
+    long m_uiRefCount;
 
     __forceinline void DecRef()
     {
-        uint32_t newRefCount = _InterlockedDecrement(&refCount);
+        uint32_t newRefCount = _InterlockedDecrement(&m_uiRefCount);
         if (newRefCount == 0)
             release();
     }
@@ -443,10 +443,10 @@ struct RefObject {
 
 struct Holder {
     virtual void LocalUnk00() = 0;
-    virtual void unk08() = 0;
-    virtual TypeNode* unk10() = 0;
+    virtual void DeleteThis() = 0;
+    virtual TypeNode* GetRTTI() = 0;
     uint8_t unk08Data[0x78];
-    RefObject* ref;
+    NiRefObject* ref;
     uint8_t unk88[0x10];
     uint64_t unk98;
 };
@@ -466,7 +466,7 @@ struct Sun {
 
 static __forceinline bool IsMatchingType(Holder* holder)
 {
-    TypeNode* node = holder->unk10();
+    TypeNode* node = holder->GetRTTI();
     while (node != 0) {
         if (node == &BSSkyShaderProperty_ms_RTTI)
             return true;
@@ -489,7 +489,7 @@ static __forceinline void ProcessHolder(Holder* holder)
     if (holder != 0) {
         Holder* selected = IsMatchingType(holder) ? holder : 0;
         if (selected != 0) {
-            RefObject* ref = selected->ref;
+            NiRefObject* ref = selected->ref;
             if (ref != 0) {
                 selected->ref = 0;
                 ref->DecRef();
@@ -1152,9 +1152,9 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_Sun()
 
 // @f4 0x142b71730
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_2 {
-struct ObjectReference
+struct NiRefObject
 {
-    virtual ~ObjectReference();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
 
     volatile long handleAndReferences;
@@ -1162,7 +1162,7 @@ struct ObjectReference
 
 struct HandleEntry
 {
-    ObjectReference* reference;
+    NiRefObject* reference;
     uint32_t generation;
 };
 
@@ -1174,7 +1174,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_2()
     HandleEntry* cursor = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (index + 1);
     do
     {
-        ObjectReference* reference = (--cursor)->reference;
+        NiRefObject* reference = (--cursor)->reference;
         if (reference)
         {
             const long count = _InterlockedExchangeAdd(&reference->handleAndReferences, -1) - 1;
@@ -1229,7 +1229,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -1354,7 +1354,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -1383,7 +1383,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -1412,7 +1412,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -1441,7 +1441,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -1470,7 +1470,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -1499,7 +1499,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -1528,7 +1528,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;

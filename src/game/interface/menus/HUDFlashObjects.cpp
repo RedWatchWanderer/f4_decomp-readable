@@ -1008,9 +1008,9 @@ BSTValueEventSink_ConditionBoyEvent::BSTValueEventSink_ConditionBoyEvent()
 
 // @f4 0x140b36550
 namespace ns_BSTArray_dtor_FlashDirectionalHitIndicators {
-struct Object
+struct SingleDirectionalHitIndicator
 {
-    virtual ~Object();
+    virtual ~SingleDirectionalHitIndicator();
 };
 
 void BSTArrayBase_dtor(BSTArrayBase* base);               // destructor
@@ -1027,7 +1027,7 @@ void Array::BSTArray_dtor_FlashDirectionalHitIndicators()
 {
     if (data)
     {
-        Object** element = static_cast<Object**>(data);
+        SingleDirectionalHitIndicator** element = static_cast<SingleDirectionalHitIndicator**>(data);
         uint32_t count = size;
         if (count)
         {
@@ -1054,8 +1054,8 @@ namespace ns_BSTArray_dtor_FlashExplosiveIndicators {
 // One element of the released array: a heap object with a virtual deleting
 // destructor (the loop calls its vtable slot 0 with the delete flag).
 // src: reasoned name
-struct ArrayElement {
-    virtual ~ArrayElement();
+struct SingleExplosiveIndicator {
+    virtual ~SingleExplosiveIndicator();
 };
 
 // The array object: the heap allocator followed by the element count.
@@ -1074,7 +1074,7 @@ extern "C" void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* alloc);
 // base and the allocator.  src: reasoned name (array teardown at +0xF8 of its owner)
 void BSTArray_dtor_FlashExplosiveIndicators(ArrayOwner* self)
 {
-    ArrayElement** data = static_cast<ArrayElement**>(self->alloc.data);
+    SingleExplosiveIndicator** data = static_cast<SingleExplosiveIndicator**>(self->alloc.data);
     if (data)
     {
         if (self->base.size)
@@ -1957,22 +1957,22 @@ BSTValueEventSink<ConditionBoyEvent>::CopyEventData(CopyEventDataAction eActionF
 
 // @f4 0x140b371d0
 namespace ns_BSTArray_DestructItems_FlashDirectionalHitIndicators {
-struct VirtualObject
+struct SingleDirectionalHitIndicator
 {
     virtual void unknown000(int value) = 0;
 };
 
 struct PointerArray
 {
-    VirtualObject** elements;
+    SingleDirectionalHitIndicator** elements;
 };
 
 void BSTArray_DestructItems_FlashDirectionalHitIndicators(PointerArray* array, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    VirtualObject** current = array->elements + aiStartIndex;
+    SingleDirectionalHitIndicator** current = array->elements + aiStartIndex;
     for (uint32_t i = 0; i < aiCount; ++i)
     {
-        VirtualObject* object = *current;
+        SingleDirectionalHitIndicator* object = *current;
         if (object)
             object->unknown000(1);
         ++current;
@@ -1982,22 +1982,22 @@ void BSTArray_DestructItems_FlashDirectionalHitIndicators(PointerArray* array, u
 
 // @f4 0x140b37220
 namespace ns_BSTArray_DestructItems_FlashExplosiveIndicators {
-struct VirtualObject
+struct SingleExplosiveIndicator
 {
     virtual void unknown000(int value) = 0;
 };
 
 struct PointerArray
 {
-    VirtualObject** elements;
+    SingleExplosiveIndicator** elements;
 };
 
 void BSTArray_DestructItems_FlashExplosiveIndicators(PointerArray* array, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    VirtualObject** current = array->elements + aiStartIndex;
+    SingleExplosiveIndicator** current = array->elements + aiStartIndex;
     for (uint32_t i = 0; i < aiCount; ++i)
     {
-        VirtualObject* object = *current;
+        SingleExplosiveIndicator* object = *current;
         if (object)
             object->unknown000(1);
         ++current;

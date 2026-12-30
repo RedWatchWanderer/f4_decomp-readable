@@ -88,13 +88,13 @@ struct Handle {
 struct Process { Handle AIProcess_GetOccupiedFurniture(); };
 class Actor { public: char actorState[0x300]; Process* process; };
 struct Form { virtual ~Form(); char formState[24]; };
-struct RefBase {
-    virtual ~RefBase(); virtual void DeleteThis();
+struct NiRefObject {
+    virtual ~NiRefObject(); virtual void DeleteThis();
     volatile long count;
     void Release() { if ((_InterlockedDecrement(&count)&1023)==0) DeleteThis(); }
 };
-struct KeywordInterface { virtual ~KeywordInterface(); virtual bool HasKeyword(void*, unsigned); };
-struct Furniture : Form, RefBase { char referenceState[32]; KeywordInterface keywords; };
+struct TESObjectREFR { virtual ~TESObjectREFR(); virtual bool HasKeyword(void*, unsigned); };
+struct Furniture : Form, NiRefObject { char referenceState[32]; TESObjectREFR keywords; };
 struct FurniturePtr {
     Furniture* value;
     ~FurniturePtr() { if (value) value->Release(); }
@@ -220,10 +220,10 @@ public:
 extern void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 // src: PC_PDB_2019 (IKeywordFormBase, slot 1)
-class KeywordFormInterface
+class BGSKeywordForm
 {
 public:
-    virtual ~KeywordFormInterface();
+    virtual ~BGSKeywordForm();
     virtual bool HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* apData) const;
 };
 
@@ -232,7 +232,7 @@ struct ArmorKeywordView : public TESForm
 {
     void* unk20[0x3d];
     void* pKeywordForm;   // BGSKeywordForm
-    KeywordFormInterface kKeywords;
+    BGSKeywordForm kKeywords;
 };
 
 // The reference's virtual slots past TESForm's.  src: PC_PDB_2019 (TESObjectREFR vtable)
@@ -2893,175 +2893,175 @@ public:
     virtual void SetActorValue(const ActorValueInfo& arInfo, float afValue);
 };
 
-class TESObjectREFRBase {
+class PlayerCharacter {
 public:
     virtual void Slot000();
-    virtual void Slot001();
-    virtual void Slot002();
-    virtual void Slot003();
-    virtual void Slot004();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void Slot005();
     virtual void Slot006();
-    virtual void Slot007();
-    virtual void Slot008();
-    virtual void Slot009();
-    virtual void Slot010();
-    virtual void Slot011();
-    virtual void Slot012();
-    virtual void Slot013();
-    virtual void Slot014();
-    virtual void Slot015();
-    virtual void Slot016();
-    virtual void Slot017();
-    virtual void Slot018();
-    virtual void Slot019();
-    virtual void Slot020();
-    virtual void Slot021();
-    virtual void Slot022();
-    virtual void Slot023();
-    virtual void Slot024();
-    virtual void Slot025();
-    virtual void Slot026();
-    virtual void Slot027();
-    virtual void Slot028();
-    virtual void Slot029();
-    virtual void Slot030();
-    virtual void Slot031();
-    virtual void Slot032();
-    virtual void Slot033();
-    virtual void Slot034();
-    virtual void Slot035();
-    virtual void Slot036();
-    virtual void Slot037();
-    virtual void Slot038();
-    virtual void Slot039();
-    virtual void Slot040();
-    virtual void Slot041();
-    virtual void Slot042();
-    virtual void Slot043();
-    virtual void Slot044();
-    virtual void Slot045();
-    virtual void Slot046();
-    virtual void Slot047();
-    virtual void Slot048();
-    virtual void Slot049();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange();
+    virtual void RemoveChange();
+    virtual void FindInFileFast();
+    virtual void CheckSaveGame();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void InitItemImpl();
+    virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType();
+    virtual void GetFormDetailedString();
+    virtual void GetKnown();
+    virtual void GetRandomAnim();
+    virtual void GetPlayable();
+    virtual void IsHeadingMarker();
+    virtual void IsHeadtrackMarker();
+    virtual void GetDangerous();
+    virtual void QHasCurrents();
+    virtual void GetObstacle();
+    virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap();
+    virtual void GetMustUpdate();
+    virtual void SetOnLocalMap();
+    virtual void GetIgnoredBySandbox();
+    virtual void SetDelete();
+    virtual void SetAltered();
+    virtual void SaveObjectBound();
+    virtual void LoadObjectBound();
+    virtual void SavePreviewTransform();
+    virtual void LoadPreviewTransform();
+    virtual void IsBoundObject();
+    virtual void IsObject();
+    virtual void IsMagicItem();
+    virtual void IsWater();
     virtual void Slot050();
     virtual void Slot051();
-    virtual void Slot052();
-    virtual void Slot053();
-    virtual void Slot054();
-    virtual void Slot055();
-    virtual void Slot056();
-    virtual void Slot057();
-    virtual void Slot058();
-    virtual void Slot059();
-    virtual void Slot060();
-    virtual void Slot061();
-    virtual void Slot062();
-    virtual void Slot063();
-    virtual void Slot064();
-    virtual void Slot065();
-    virtual void Slot066();
-    virtual void Slot067();
-    virtual void Slot068();
-    virtual void Slot069();
-    virtual void Slot070();
-    virtual void Slot071();
-    virtual void Slot072();
-    virtual void Slot073();
-    virtual void Slot074();
-    virtual void Slot075();
+    virtual void GetRefCount();
+    virtual void GetTextForParsedSubTag();
+    virtual void Copy();
+    virtual void BelongsInGroup();
+    virtual void CreateGroupData();
+    virtual void GetFormEditorIDLength();
+    virtual void GetFormEditorID();
+    virtual void SetFormEditorID();
+    virtual void IsParentForm();
+    virtual void IsParentFormTree();
+    virtual void IsFormTypeChild();
+    virtual void LoopingActivate();
+    virtual void Activate();
+    virtual void SetFormID();
+    virtual void GetObjectTypeName();
+    virtual void QAvailableInGame();
+    virtual void GetObjectTemplate();
+    virtual void GetPreviewTransform();
+    virtual void GetSoundTagComponent();
+    virtual void GetFilledSlots();
+    virtual void GetFilledSlotsImpl();
+    virtual void GetDesirability();
+    virtual void Predestroy();
+    virtual void PreModelLoaderQueueing();
     virtual void Slot076();
     virtual void Slot077();
-    virtual void Slot078();
-    virtual void Slot079();
-    virtual void Slot080();
-    virtual void Slot081();
-    virtual void Slot082();
-    virtual void Slot083();
-    virtual void Slot084();
-    virtual void Slot085();
-    virtual void Slot086();
-    virtual void Slot087();
-    virtual void Slot088();
-    virtual void Slot089();
-    virtual void Slot090();
-    virtual void Slot091();
-    virtual void Slot092();
-    virtual void Slot093();
-    virtual void Slot094();
-    virtual void Slot095();
-    virtual void Slot096();
-    virtual void Slot097();
-    virtual void Slot098();
-    virtual void Slot099();
-    virtual void Slot100();
-    virtual void Slot101();
-    virtual void Slot102();
-    virtual void Slot103();
-    virtual void Slot104();
-    virtual void Slot105();
-    virtual void Slot106();
-    virtual void Slot107();
-    virtual void Slot108();
-    virtual void Slot109();
-    virtual void Slot110();
-    virtual void Slot111();
+    virtual void IsTalking();
+    virtual void ForceEditorLocation();
+    virtual void Update3DPosition();
+    virtual void UpdateSoundCallBack();
+    virtual void SetDialoguewithPlayer();
+    virtual void AddDynamicIdleCRC();
+    virtual void GetPreviousDynamicIdleCRCS();
+    virtual void GetFullLODRef();
+    virtual void SetFullLODRef();
+    virtual void GetSequencer();
+    virtual void QCanUpdateSync();
+    virtual void GetAllowPromoteToPersistent();
+    virtual void DoesFloat();
+    virtual void CheckForCurrentAliasPackage();
+    virtual void GetCurrentScene();
+    virtual void SetCurrentScene();
+    virtual void UpdateInDialogue();
+    virtual void GetExclusiveBranch();
+    virtual void SetExclusiveBranch();
+    virtual void StopCurrentDialogue();
+    virtual void FadeCurrentDialogue();
+    virtual void PauseCurrentDialogue();
+    virtual void ResumeCurrentDialogue();
+    virtual void SetActorCause();
+    virtual void GetActorCause();
+    virtual void GetActorWidthOrRefDiameter();
+    virtual void GetActorHeightOrRefBound();
+    virtual void GetStartingAngle();
+    virtual void GetStartingLocation();
+    virtual void SetStartingPosition();
+    virtual void UpdateRefLight();
+    virtual void RemoveItem();
+    virtual void AddWornOutfitImpl();
+    virtual void AddWornItem();
     virtual void Slot112();
     virtual void Slot113();
-    virtual void Slot114(TESBoundObject* apObject, bool abValue);
-    virtual void Slot115();
-    virtual void Slot116();
-    virtual void Slot117();
-    virtual void Slot118();
-    virtual void Slot119();
-    virtual void Slot120();
-    virtual void Slot121();
-    virtual void Slot122();
-    virtual void Slot123();
-    virtual void Slot124();
-    virtual void Slot125();
-    virtual void Slot126();
-    virtual void Slot127();
-    virtual void Slot128();
-    virtual void Slot129();
-    virtual void Slot130();
-    virtual void Slot131();
-    virtual void Slot132();
-    virtual void Slot133();
-    virtual void Slot134();
-    virtual void Slot135();
-    virtual void Slot136();
-    virtual void Slot137();
-    virtual void Slot138();
+    virtual void SetEquipStateLocked(TESBoundObject* apObject, bool abValue);
+    virtual void SendContainerChangedEvent();
+    virtual void UnequipArmorFromSlot();
+    virtual void RemoveAllObjectsWorn();
+    virtual void PostRemoveWornObject();
+    virtual void Set3DUpdateFlag();
+    virtual void ClearAll3DUpdateFlags();
+    virtual void AdjustItemWeight();
+    virtual void AddObjecttoContainer();
+    virtual void GetLookingAtLocation();
+    virtual void GetMagicCaster();
+    virtual void GetMagicTarget();
+    virtual void IsChild();
+    virtual void GetTemplateActorBase();
+    virtual void SetTemplateActorBase();
+    virtual void GetFaceNodeSkinned();
+    virtual void GetFaceNode();
+    virtual void ClampToGround();
+    virtual void DetachHavok();
+    virtual void InitHavok();
+    virtual void Load3D();
+    virtual void Release3DRelatedData();
+    virtual void Set3D();
+    virtual void ShouldBackgroundClone();
+    virtual void IsReadyForAttach();
     virtual void Slot139();
     virtual void Slot140();
-    virtual void Slot141();
-    virtual bool Slot142();
-    virtual void Slot143();
-    virtual void Slot144();
-    virtual void Slot145();
-    virtual void Slot146();
-    virtual void Slot147();
-    virtual void Slot148();
-    virtual void Slot149();
-    virtual void Slot150();
-    virtual void Slot151();
-    virtual void Slot152();
-    virtual void Slot153();
-    virtual void Slot154();
-    virtual void Slot155();
-    virtual void Slot156();
-    virtual void Slot157();
-    virtual void Slot158();
-    virtual void Slot159();
-    virtual void Slot160();
+    virtual void GetFullyLoaded3D();
+    virtual bool Is3rdPersonVisible();
+    virtual void PopulateGraphProjectsToLoad();
+    virtual void GetTESModel();
+    virtual void GetVisualsRace();
+    virtual void GetPhysicsTransform();
+    virtual void GetBoundMin();
+    virtual void GetBoundMax();
+    virtual void GetBehaviorRootNameOverrides();
+    virtual void GetBehaviorRootNameReplacement();
+    virtual void GetBehaviorRootData();
+    virtual void OnHeadInitialized();
+    virtual void InitNonNPCAnimation();
+    virtual void CheckAndFixSkinAndBoneOrder();
+    virtual void ModifyAnimationUpdateData();
+    virtual void ShouldSaveAnimationOnUnloading();
+    virtual void ShouldSaveAnimationOnSaving();
+    virtual void ShouldPerformRevert();
+    virtual void UpdateAnimation();
+    virtual void CollectPickNodes();
     virtual const BSTSmartPointer<BipedAnim>& GetBiped(bool abFirstPerson) const;
     virtual const BSTSmartPointer<BipedAnim>& GetCurrentBiped() const;
     char pad08[0x50];
 };
 
-class TESObjectREFR : public TESObjectREFRBase, public ActorValueOwner {
+class TESObjectREFR : public PlayerCharacter, public ActorValueOwner {
 public:
     void FindAndWriteStackDataForInventoryItem(TESBoundObject* apObject, BGSInventoryItem::StackDataCompareFunctor& arCompareFunc,
         BGSInventoryItem::StackDataWriteFunctor& arWriteFunc, bool (*apCompare)(TESBoundObject*, TESBoundObject*), bool abArg);
@@ -3099,7 +3099,7 @@ public:
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern ActorEquipManager* BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
 extern Actor* TESObjectREFR_pPlayerRefr;
-extern TESObjectREFRBase* pPlayer_2;
+extern PlayerCharacter* pPlayer_2;
 
 namespace PowerArmor {
 TESAmmo* GetDefaultBatteryObject();
@@ -3126,10 +3126,10 @@ void PowerArmor::AddRemoveBatteryMod(Actor& arWearer, bool abAdd)
             BGSInventoryItem::CheckStackIDFunctor compareFunc(0);
             BGSInventoryItem::ModifyModDataFunctor recreateFunc(pbatteryMod, 0xff, abAdd, 0, false);
             arWearer.FindAndWriteStackDataForInventoryItem(parmor, compareFunc, recreateFunc, &BGSInventoryList::StandardObjectCompareCallbackFn, false);
-            arWearer.Slot114(parmor, false);
+            arWearer.SetEquipStateLocked(parmor, false);
             BSTSingletonSDMBase_pinstanceS_ActorEquipManager->UnequipObject(&arWearer, BGSObjectInstanceT<TESObjectARMO>(parmor, 0), 1, 0, 0xffffffff, false, false, false, false, 0);
             BSTSingletonSDMBase_pinstanceS_ActorEquipManager->EquipObject(&arWearer, BGSObjectInstanceT<TESObjectARMO>(parmor, 0), 0, 1, 0, false, false, false, false, false);
-            arWearer.Slot114(parmor, true);
+            arWearer.SetEquipStateLocked(parmor, true);
             const BSTSmartPointer<BipedAnim>* pref = &arWearer.GetCurrentBiped();
             BipedAnim* pbiped = pref->pObject;
             if (pref->pObject)
@@ -3141,7 +3141,7 @@ void PowerArmor::AddRemoveBatteryMod(Actor& arWearer, bool abAdd)
                 }
             }
             if (&arWearer == TESObjectREFR_pPlayerRefr) {
-                pref = &arWearer.GetBiped(pPlayer_2->Slot142());
+                pref = &arWearer.GetBiped(pPlayer_2->Is3rdPersonVisible());
                 if (pref->pObject != pbiped) {
                     BipedAnim* pold = pbiped;
                     pbiped = pref->pObject;

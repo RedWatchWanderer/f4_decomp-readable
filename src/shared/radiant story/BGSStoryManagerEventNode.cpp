@@ -117,27 +117,27 @@ class BGSStoryManagerNodeBase
 {
 public:
     virtual ~BGSStoryManagerNodeBase();
-    virtual void Dummy1();
-    virtual void Dummy2();
-    virtual void Dummy3();
-    virtual void Dummy4();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void Dummy5();
     virtual void Dummy6();
-    virtual void Dummy7();
-    virtual void Dummy8();
-    virtual void Dummy9();
-    virtual void Dummy10();
-    virtual void Dummy11();
-    virtual void Dummy12();
-    virtual void Dummy13();
-    virtual void Dummy14();
-    virtual void Dummy15();
-    virtual void Dummy16();
-    virtual void Dummy17();
-    virtual void Dummy18();
-    virtual void Dummy19();
-    virtual void Dummy20();
-    virtual void Dummy21();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange();
+    virtual void RemoveChange();
+    virtual void FindInFileFast();
+    virtual void CheckSaveGame();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
     virtual void InitItemImpl();
 
     bool IsInitialized() const { return (flags >> 3) & 1; }

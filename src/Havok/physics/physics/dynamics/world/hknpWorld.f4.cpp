@@ -5854,15 +5854,15 @@ public:
     };
 
     virtual void reserved0();
-    virtual void reserved1();
-    virtual void reserved2();
-    virtual void reserved3();
-    virtual void reserved4();
-    virtual void reserved5();
-    virtual void reserved6();
-    virtual void reserved7();
-    virtual void reserved8();
-    virtual void reserved9();
+    virtual void addBodies();
+    virtual void removeBodies();
+    virtual void markBodiesDirty();
+    virtual void update();
+    virtual void optimize();
+    virtual void buildTaskGraph();
+    virtual void getExtents();
+    virtual void findAllPairs();
+    virtual void findNewPairs();
     virtual void queryAabb(const AabbQuery& query, hknpBodyIdList& bodyIds);
 };
 
@@ -5950,12 +5950,12 @@ struct __declspec(align(16)) hkAabb16 {
 class Allocator;
 extern Allocator hkContainerHeapAllocator_s_alloc;
 
-struct HeapAllocator {
+struct hkMemoryAllocator {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* p, int numBytes) throw();   // frees a buffer
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* p, int numBytes) throw();   // frees a buffer
 };
 
 struct BodyIdArray {
@@ -5964,7 +5964,7 @@ struct BodyIdArray {
     {
         size = 0;
         if (capacityAndFlags >= 0)
-            reinterpret_cast<HeapAllocator*>(&hkContainerHeapAllocator_s_alloc)->unk20(data,(capacityAndFlags & 0x3fffffff) * 4);
+            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(data,(capacityAndFlags & 0x3fffffff) * 4);
         data = 0;
         capacityAndFlags = 0x80000000;
     }

@@ -492,22 +492,22 @@ bool CombatSharedPath_lambda_41e2b80d_helper_func_cdecl(ManagedObject* const& ob
 
 // @f4 0x1409b47d0
 namespace ns_CombatSharedPath_lambda_7592e58a_operator_call {
-struct Object {
+struct NiRefObject {
     virtual void unk00();
-    virtual void unk08();
+    virtual void DeleteThis();
 
     void Release()
     {
-        if ((_InterlockedDecrement(&packedRefCount) & 0x3ff) == 0)
-            unk08();
+        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
+            DeleteThis();
     }
 
-    long packedRefCount;
+    long m_uiRefCount;
 };
 
 struct LocalReference {
-    uint64_t field00; uint64_t unk08; uint64_t unk10; uint64_t unk18;
-    Object handleRef;
+    uint64_t field00; uint64_t DeleteThis; uint64_t unk10; uint64_t unk18;
+    NiRefObject handleRef;
 };
 
 struct Filter {
@@ -558,22 +558,22 @@ namespace ns_CombatSharedPath_lambda_01ec114c_operator_call {
 struct LocalReference;
 struct Reference;
 
-struct Object {
+struct NiRefObject {
     virtual void unk00();
-    virtual void unk08();
+    virtual void DeleteThis();
 
     void Release()
     {
-        if ((_InterlockedDecrement(&packedRefCount) & 0x3ff) == 0)
-            unk08();
+        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
+            DeleteThis();
     }
 
-    long packedRefCount;
+    long m_uiRefCount;
 };
 
 struct ReferenceCopy {
-    uint64_t field00; uint64_t unk08; uint64_t unk10; uint64_t unk18;
-    Object handleRef;
+    uint64_t field00; uint64_t DeleteThis; uint64_t unk10; uint64_t unk18;
+    NiRefObject handleRef;
 };
 
 struct Params {

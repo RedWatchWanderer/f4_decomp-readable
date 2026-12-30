@@ -48,7 +48,7 @@ public:
 class hkbSymbolIdMap : public hkReferencedObject
 {
 public:
-    virtual void reserved4();
+    virtual void getExternal();
     virtual int getInternal(int externalId);
 };
 

@@ -96,7 +96,7 @@ bool BGSGameScriptHandlePolicy_lambda_4b841932_operator_call(void* context, Entr
 // @f4 0x1412e1d60
 namespace ns_BGSGameScriptHandlePolicy_lambda_4d1c0899_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -107,7 +107,7 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int BGSGameScriptHandlePolicy_lambda_4d1c0899_operator_call(void* self, Closable21e* apAlias)
+int BGSGameScriptHandlePolicy_lambda_4d1c0899_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->close();
@@ -559,7 +559,7 @@ void GameScript_HandlePolicy_HasParent(char* self, void* ahChildHandle)
 
 // @f4 0x1412e2730
 namespace ns_GameScript_HandlePolicy_GetHandleScriptsMovedFrom {
-class DispatchInterface_10 {
+class HandlePolicy {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -573,7 +573,7 @@ uint64_t GameScript_GetInventoryObjectRefr(uint64_t, uint32_t);
 
 uint64_t GameScript_HandlePolicy_GetHandleScriptsMovedFrom(uint64_t self, uint64_t ahNewHandle)
 {
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_10*>(self)->Invoke();
+    const uint64_t callResult1 = reinterpret_cast<HandlePolicy*>(self)->Invoke();
     if (!(static_cast<uint32_t>((ahNewHandle >> 0x30)) != 1)) {
         const uint64_t callResult2 = GameScript_GetInventoryObjectRefr((ahNewHandle >> 0x20), static_cast<uint32_t>(ahNewHandle));
         if (!(callResult2 == 0)) {
@@ -3685,7 +3685,7 @@ struct Object;
 struct Object2;
 struct Object3;
 struct Object4;
-struct Object5;
+struct NiRefObject;
 
 struct Object
 {
@@ -3712,11 +3712,11 @@ struct Object4
     unsigned char m20; // +0x20
 };
 
-struct Object5
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8; // +0x8
+    virtual void* DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -3744,12 +3744,12 @@ int GameScript_FindUniqueIDVisitor_operator_call(Object* apArg1, void* arExtra)
     int value11 = apArg1->m8;
     if (value6 != 0)
     {
-        Object5* sub = (Object5*)&value6->m20;
+        NiRefObject* sub = (NiRefObject*)&value6->m20;
         int value8 = apArg1->m8;
-        long result4 = _InterlockedExchangeAdd((long*)&sub->m8, -1);
+        long result4 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
         if (((result4 - 1) & 0x3ff) == 0)
         {
-            sub->vf1();
+            sub->DeleteThis();
         }
         value11 = value8;
     }
@@ -4315,7 +4315,7 @@ namespace ns_BSTScatterTableKernel_GetAt_BGSGameScriptHandlePolicy_2 {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BGSGameScriptHandlePolicy_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
@@ -4345,7 +4345,7 @@ namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_bool_BGSGa
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_bool_BGSGameScriptHandlePolicy_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)

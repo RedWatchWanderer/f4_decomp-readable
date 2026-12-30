@@ -182,7 +182,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -192,7 +192,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hknpBreakableConstraintData_operator_new(unsigned long long nbytes)
@@ -225,15 +225,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void* hkBaseObject_vftable;
 
-struct Heap {
+struct hkMemoryAllocator {
     virtual void V0() = 0;
-    virtual void V1() = 0;
+    virtual void blockAlloc() = 0;
     virtual void blockFree(void* p, int numBytes) = 0;
 };
 
 struct Router {
     uint64_t f0[11];
-    Heap* m_heap;
+    hkMemoryAllocator* m_heap;
 };
 
 struct hkRefObj {

@@ -149,7 +149,7 @@ void SetByteAt400To0(uint8_t* fields) {
 
 // @f4 0x140a0ddb0
 namespace ns_HUDActorValueMeterBase_onBarFlashedDark {
-class DispatchInterface_c {
+class HUDActorValueMeterBase {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -166,7 +166,7 @@ public:
     virtual void ReservedSlot12() = 0;
     virtual void ReservedSlot13() = 0;
     virtual void ReservedSlot14() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t CanPlaySoundEffects() = 0;
 };
 uint64_t BSFixedString_QLength(uint64_t);
 uint64_t BSFixedString_QString(uint64_t);
@@ -174,7 +174,7 @@ uint64_t UIUtils_PlayMenuSound_char(uint64_t);
 
 uint64_t HUDActorValueMeterBase_onBarFlashedDark(uint64_t self)
 {
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_c*>(self)->Invoke();
+    const uint64_t callResult1 = reinterpret_cast<HUDActorValueMeterBase*>(self)->CanPlaySoundEffects();
     if (static_cast<uint8_t>(callResult1) == 0) {
         return callResult1;
     }
@@ -229,7 +229,7 @@ void HUDActorValueMeterBase::HUDActorValueMeterBase_onBarFlashedBright()
 // @f4 0x140a0de50
 namespace ns_HUDActorValueMeterBase_onBarFlashingDone {
 // Same code as 0x140024db0 (matched). Original name unknown.
-struct vc0 {
+struct HUDActorValueMeterBase {
     virtual void s0();
     virtual void s1();
     virtual void s2();
@@ -249,7 +249,7 @@ struct vc0 {
 void HUDActorValueMeterBase_onBarFlashingDone(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->s13();
+    ((HUDActorValueMeterBase*)((__int64)(self)))->s13();
     return;
 }
 }   // namespace ns_HUDActorValueMeterBase_onBarFlashingDone
@@ -267,7 +267,7 @@ public:
     virtual void v00(); virtual void AppendShaderFXInfos(); virtual void v02(); virtual void Reinitialize(); virtual void UpdateDisplayObject();
     virtual void UpdateHUDMode(); virtual void SetColor(); virtual void CanBeVisible(); virtual void IsValidHUDMode();
     virtual void SetFlag(bool b);
-    virtual void SetForceVisible(); virtual void CalculatePercent(); virtual void v0c(); virtual void v0d();
+    virtual void SetForceVisible(); virtual void CalculatePercent(); virtual void OnBeginFlashingMeter(); virtual void OnFinishedFlashingMeter();
     virtual FormLike* GetForm();
 protected:
     virtual bool ProcessHUDMessage(const HUDDataBase& d);
@@ -326,7 +326,7 @@ void* HUDActorValueMeterBase_GetValueInfo(const FieldHolder_ptr_3f8* holder)
 
 // @f4 0x140a0df50
 namespace ns_HUDActorValueMeterBase_CanPlaySoundEffects {
-struct vc0 {
+struct HUDComponentBase {
     virtual void s0();
     virtual void s1();
     virtual void s2();
@@ -341,7 +341,7 @@ struct vc0 {
 void HUDActorValueMeterBase_CanPlaySoundEffects(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->s7();
+    ((HUDComponentBase*)((__int64)(self)))->s7();
     return;
 }
 }   // namespace ns_HUDActorValueMeterBase_CanPlaySoundEffects

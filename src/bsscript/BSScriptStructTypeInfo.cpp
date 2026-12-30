@@ -1756,8 +1756,8 @@ struct HashEntry {
 struct HashTable {
     uint32_t field_00;
     uint32_t capacity;
-    uint64_t field_08;
-    uint64_t field_10;
+    uint64_t m_next;
+    uint64_t m_meta;
     uint64_t field_18;
     HashEntry* entries;
 };
@@ -2242,14 +2242,14 @@ int BSTHashMapBase_CopyKV_operator_call_BSFixedString_BSTDefaultScrapScatterTabl
 // @f4 0x14271b110
 namespace ns_BSScript_StructTypeInfo_scalar_deleting_dtor {
 // Reference: saved FNV nimaterialcolorcontroller.cpp scalar-deleting retained-member teardown; target member sequence independently resolved.
-struct Child {virtual ~Child();long count;};inline void Release(Child* p){if(p && !_InterlockedDecrement(&p->count))delete p;}
+struct ObjectTypeInfo {virtual ~ObjectTypeInfo();long count;};inline void Release(ObjectTypeInfo* p){if(p && !_InterlockedDecrement(&p->count))delete p;}
 struct BSFixedString {void* data;~BSFixedString();};
 struct Member20 {void* field0;void* field8;void* field10;void* field18;void BSTArray_BSScript_StructTypeInfo_StructVar_BSTArrayHeapAllocator_dtor();};
 struct Member40 {void* field0;void BSTScatterTableBase_dtor_BSFixedString_uint();};
 struct MemoryManager {void MemoryManager_UpdateInitState(int*);void Deallocate(void*,bool);};extern MemoryManager MemoryManager_Instance_cbuffer;extern int MemoryManager_Instance_uiinitFence;extern const unsigned char BSScript_StructTypeInfo_vftable[];
 namespace BSScript {
 // src: original RTTI StructTypeInfo under BSScript. ABI storage prefix; member40 extent not asserted.
-struct StructTypeInfo {const void* vtable;void* field8;BSFixedString name;Child* child;Member20 member20;Member40 member40;void BSScript_IComplexType_dtor();StructTypeInfo* BSScript_StructTypeInfo_scalar_deleting_dtor(unsigned);};
+struct StructTypeInfo {const void* vtable;void* field8;BSFixedString name;ObjectTypeInfo* child;Member20 member20;Member40 member40;void BSScript_IComplexType_dtor();StructTypeInfo* BSScript_StructTypeInfo_scalar_deleting_dtor(unsigned);};
 StructTypeInfo* StructTypeInfo::BSScript_StructTypeInfo_scalar_deleting_dtor(unsigned flags){vtable=BSScript_StructTypeInfo_vftable;member40.BSTScatterTableBase_dtor_BSFixedString_uint();member20.BSTArray_BSScript_StructTypeInfo_StructVar_BSTArrayHeapAllocator_dtor();Release(child);name.~BSFixedString();BSScript_IComplexType_dtor();if(flags&1){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.Deallocate(this,false);}return this;}
 }
 }   // namespace ns_BSScript_StructTypeInfo_scalar_deleting_dtor
@@ -2289,10 +2289,10 @@ struct Variable {
 
 struct StructVar {
     Variable value;
-    void* unk10;
+    void* VarType_uData;
     BSFixedString name;
-    int unk20;
-    uint8_t unk24;
+    int uiUserFlags;
+    uint8_t bIsConst;
 };
 
 class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -2326,10 +2326,10 @@ uint32_t BSTArray_BSScript_StructTypeInfo_StructVar_BSTArrayHeapAllocator_Add(Ar
         *(void**)((uint8_t*)var + 8) = 0;
         *(uint32_t*)var = 0;
         BSScript_Variable_Assign(var, &amValue->value);
-        item->unk10 = amValue->unk10;
+        item->VarType_uData = amValue->VarType_uData;
         BSFixedString_ctor_2(&item->name, &amValue->name);
-        item->unk20 = amValue->unk20;
-        item->unk24 = amValue->unk24;
+        item->uiUserFlags = amValue->uiUserFlags;
+        item->bIsConst = amValue->bIsConst;
     }
     return index;
 }

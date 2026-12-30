@@ -13,15 +13,15 @@ void* hkbSetWorldFromModelModifier_staticClass()
 
 // @f4 0x141de7120
 namespace ns_cleanupLoadedObjecthkbSetWorldFromModelModifier {
-struct Object;
+struct hkbSetWorldFromModelModifier;
 
-struct Object
+struct hkbSetWorldFromModelModifier
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthkbSetWorldFromModelModifier(Object* p)
+void cleanupLoadedObjecthkbSetWorldFromModelModifier(hkbSetWorldFromModelModifier* p)
 {
     p->vf0(0);
 }

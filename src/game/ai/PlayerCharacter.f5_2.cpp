@@ -2133,7 +2133,7 @@ public:
     virtual const BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount>& GetBiped(
         bool abFirstPerson) const = 0;
 
-    uint64_t unk008;
+    uint64_t SourceFiles_pArray;
     uint64_t unk010;
     uint64_t unk018;
     uint64_t unk020;

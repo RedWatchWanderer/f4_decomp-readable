@@ -142,7 +142,7 @@ uint32_t BGSProcedureOrbit::GetNumParamsExpected()
 
 // @f4 0x1406ea220
 namespace ns_BGSProcedureOrbit_InitExecState {
-class Mover {
+class IAIWorldLocation {
 public:
     virtual void s0();
     virtual void s1();
@@ -168,7 +168,7 @@ public:
 
 struct Inner {
     uint64_t unk00;
-    Mover* mover;
+    IAIWorldLocation* mover;
 };
 
 struct ActorPackage {
@@ -208,7 +208,7 @@ struct BGSProcessContext {
 void BGSProcessContext_SetNodeFailed(BGSProcessContext* context);
 
 struct BGSProcedureOrbit {
-    void BGSProcedureBase_AllocateLocation(BGSProcessContext* context, void* unused, Mover** mover);
+    void BGSProcedureBase_AllocateLocation(BGSProcessContext* context, void* unused, IAIWorldLocation** mover);
     void BGSProcedureOrbit_InitExecState(BGSProcessContext& context);
 };
 
@@ -668,19 +668,19 @@ template <class T> struct RequestPtr {
       delete old;
   }
 };
-struct MovementPathing {
+struct IMovementQueryPathingState {
   virtual void reserved();
   virtual void GetCurrentRequest(RequestPtr<BSPathingRequest> &);
-  virtual void reserved2();
+  virtual void GetCurrentPath();
   virtual unsigned GoalReached(const RequestPtr<BSPathingRequest> &);
   virtual unsigned GoalFailed(const RequestPtr<BSPathingRequest> &);
 };
 class MovementControllerNPC {
 public:
   virtual ~MovementControllerNPC();
-  virtual void reserved1();
+  virtual void RegisterInterface();
   virtual void reserved2();
-  virtual MovementPathing *QueryInterface(const void *);
+  virtual IMovementQueryPathingState *QueryInterface(const void *);
   long refCount;
 };
 extern char IMovementQueryPathingState_TypeString;
@@ -688,12 +688,12 @@ class TESWorldSpace;
 class IAIWorldLocation {
 public:
   virtual ~IAIWorldLocation();
-  virtual void reserved1();
-  virtual void reserved2();
-  virtual void reserved3();
-  virtual void reserved4();
-  virtual void reserved5();
-  virtual void reserved6();
+  virtual void Clone();
+  virtual void RecycleChildren();
+  virtual void IsInSameSpaceAs();
+  virtual void GetRefDistanceSqFrom();
+  virtual void IsRefAt();
+  virtual void GetOrientation();
   virtual const NiPoint3 &GetLocation() const;
   virtual TESObjectCELL *GetCell() const;
   virtual TESWorldSpace *GetWorldSpace() const;
@@ -745,14 +745,14 @@ struct ParameterArray {
 class BGSProcedureOrbit {
 public:
   virtual ~BGSProcedureOrbit();
-  virtual void reserved1();
-  virtual void reserved2();
-  virtual void reserved3();
-  virtual void reserved4();
-  virtual void reserved5();
-  virtual void reserved6();
-  virtual void reserved7();
-  virtual void reserved8();
+  virtual void Copy();
+  virtual void Compare();
+  virtual void Save();
+  virtual void Load();
+  virtual void InitItem();
+  virtual void Validate();
+  virtual void ValidateExecState();
+  virtual void CreateExecState();
   virtual void InitExecState(BGSProcessContext &) const;
   ParameterArray Parameters;
   void ProcessLow(BGSProcessContext &) const throw();
@@ -784,7 +784,7 @@ void BGSProcedureOrbit::ProcessLow(BGSProcessContext &arContext) const
     if (state->request.ptr) {
       RequestPtr<MovementControllerNPC> controller(actor->QMovementControllerNPC());
       if (controller) {
-        MovementPathing *pathing =
+        IMovementQueryPathingState *pathing =
             controller.ptr->QueryInterface(&IMovementQueryPathingState_TypeString);
         if (pathing) {
           RequestPtr<BSPathingRequest> current;
@@ -2039,14 +2039,14 @@ extern "C" void* BGSProcedureTyped_QExpectedParamType_kProcedureOrbitParamTypes(
 namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureOrbitParamTypes {
 // BGSProcedureTyped_QExpectedParamTypeName_kProcedureOrbitParamTypes: calls virtual function 1 of the object in entry a_index of the table kProcedureOrbitParamTypes_0_pTypeCheck.
 // src: reasoned (name unknown)
-class Inner {
+class IPackageDataTypeCheck {
 public:
     virtual void Unk00();
-    virtual void Unk01();  // 08
+    virtual void GetTypeName();  // 08
 };
 
 struct Entry {
-    Inner* object;  // 00
+    IPackageDataTypeCheck* object;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
 };
@@ -2061,7 +2061,7 @@ struct Object {
 
 void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedureOrbitParamTypes(uint32_t iparamIndex)
 {
-    kProcedureOrbitParamTypes_0_pTypeCheck[iparamIndex].object->Unk01();
+    kProcedureOrbitParamTypes_0_pTypeCheck[iparamIndex].object->GetTypeName();
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureOrbitParamTypes
 

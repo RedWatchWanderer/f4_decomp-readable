@@ -659,7 +659,7 @@ struct TLSAutoTag {
     }
 };
 
-struct IRefObj {
+struct IVirtualMachine {
     virtual void v0(int);
     volatile long refCount;
 };
@@ -667,7 +667,7 @@ struct IRefObj {
 struct Entry {
     uint64_t m_00;
     uint64_t m_08;
-    IRefObj* m_10;
+    IVirtualMachine* m_10;
     uint64_t m_18;
 };
 
@@ -699,7 +699,7 @@ void PathingCallbackMgr::DropAllRunningData() {
             --n;
             if (e->m_18) {
                 BSTScatterTableKernel_NoOpFunctor_LatentPathingCallback(e, &e->m_08);
-                IRefObj* r = e->m_10;
+                IVirtualMachine* r = e->m_10;
                 e->m_18 = 0;
                 if (r && _InterlockedDecrement(&r->refCount) == 0) {
                     r->v0(1);

@@ -165,31 +165,31 @@ public:
     virtual void GetGroup();
     virtual void SetGroup();
     virtual void IsNiControllerManager();
-    virtual void unknown140();
-    virtual void unknown148();
+    virtual void UpdateControllers();
+    virtual void PerformOp();
     virtual void SetEffectState(NiObject* apEffect);   // slot 42 (+0x150)
-    virtual void unknown158();
-    virtual void unknown160();
-    virtual void unknown168();
-    virtual void unknown170();
-    virtual void unknown178();
-    virtual void unknown180();
-    virtual void unknown188();
-    virtual void unknown190();
-    virtual void unknown198();
+    virtual void SetMaterialNeedsUpdate();
+    virtual void SetDefaultMaterialNeedsUpdateFlag();
+    virtual void SetAppCulled();
+    virtual void GetObjectByName();
+    virtual void SetSelectiveUpdateFlags();
+    virtual void UpdateDownwardPass();
+    virtual void UpdateSelectedDownwardPass();
+    virtual void UpdateRigidDownwardPass();
+    virtual void UpdateWorldBound();
     virtual void UpdateWorldData(void* apData);   // slot 52 (+0x1a0)
-    virtual void unknown1a8();
-    virtual void unknown1b0();
-    virtual void unknown1b8();
-    virtual void unknown1c0();
-    virtual void unknown1c8();
-    virtual void unknown1d0();
-    virtual void unknown1d8();
-    virtual void unknown1e0();
-    virtual void unknown1e8();
-    virtual void unknown1f0();
-    virtual void unknown1f8();
-    virtual void unknown200();
+    virtual void UpdateTransformAndBounds();
+    virtual void UpdateTransforms();
+    virtual void PreAttachUpdate();
+    virtual void PostAttachUpdate();
+    virtual void OnVisible();
+    virtual void UpdatePropertyControllers();
+    virtual void GetSegmentData();
+    virtual void SetSegmentData();
+    virtual void GetCustomIndexBuffer();
+    virtual void IsBSCombinedTriShape();
+    virtual void IsBSMergeInstancedTriShape();
+    virtual void IsMultiIndexTriShape();
 };
 
 class NiExtraDataContainer;
@@ -299,17 +299,17 @@ public:
     uint64_t unk90;            // 0x90
     uint64_t unk98;            // 0x98
     uint64_t unka0;            // 0xa0
-    uint64_t unka8;            // 0xa8
-    uint64_t unkb0;            // 0xb0
+    uint64_t pDepthRenderPass;            // 0xa8
+    uint64_t kForwardPassList_pPassList;            // 0xb0
     NiPoint3* pFadeColor;      // 0xb8
-    uint64_t unkc0;            // 0xc0
-    unsigned int unkc8;        // 0xc8
-    unsigned int unkcc;        // 0xcc
+    uint64_t rootName_pData;            // 0xc0
+    unsigned int fEmitColorScale;        // 0xc8
+    unsigned int fForcedDarkness;        // 0xcc
     uint64_t unkd0;            // 0xd0
     uint64_t unkd8;            // 0xd8
     uint64_t unke0;            // 0xe0
-    uint64_t unke8;            // 0xe8
-    unsigned int unkf0;        // 0xf0
+    uint64_t TextureFilename_pData;            // 0xe8
+    unsigned int TextureClampMode;        // 0xf0
     float fWavePeriod;         // 0xf4
     uint64_t unkf8;            // 0xf8
 };
@@ -762,7 +762,7 @@ BSInstanceTriShape* BGSGrassManager::LoadGrassType(GrassParam* apParam, int aiGr
                     pShader->SetMaterial(pSourceShader->pMaterial, false);
                     pShader->uiFlags = pSourceShader->uiFlags;
                     *pShader->pFadeColor = *pSourceShader->pFadeColor;
-                    pShader->unkc8 = pSourceShader->unkc8;
+                    pShader->fEmitColorScale = pSourceShader->fEmitColorScale;
                     spShape->AttachProperty(pShader);
                     spShape->SetEffectState(pEffect);
                     pNode->SetAt(0, spShape);

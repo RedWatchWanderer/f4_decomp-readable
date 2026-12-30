@@ -5,7 +5,7 @@
 // @f4 0x140294920
 extern int MemoryManager_Instance_uiinitFence;struct Allocator{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Allocator MemoryManager_Instance_cbuffer;
 inline void* Allocate(size_t n){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer.MemoryManager_Allocate(n,0,false);}
-struct Form{void* TESForm_GetFile(int);};struct Source{virtual void Unknown();virtual Form* Current();};
+struct Form{void* TESForm_GetFile(int);};struct TESRegionDataManager{virtual void Unknown();virtual Form* Current();};
 struct Handler{
 unsigned long long unk0000;
 unsigned long long unk0008;
@@ -522,7 +522,7 @@ unsigned long long unk0ff8;
 unsigned long long unk1000;
 unsigned long long unk1008;
 unsigned long long unk1010;
-Source* source;};extern Handler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
+TESRegionDataManager* source;};extern Handler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern void TESForm_AddCompileIndex(unsigned*,void*);extern Form* TESForm_GetFormByNumericID(unsigned);
 class TESRegionObject;struct TESRegionObjectList{void* vtable;BSSimpleList<TESRegionObject*> list;unsigned long long state;TESRegionObjectList(bool);static void* operator new(size_t n){return Allocate(n);}};
 extern void* TESRegionObject_vftable;

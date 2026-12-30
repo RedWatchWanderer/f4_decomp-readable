@@ -227,7 +227,7 @@ extern "C" {
 }
 
 // src: Havok hkAllocator vtable - deallocate is the third virtual method.
-struct hkAllocator {
+struct hkMemoryAllocator {
     virtual void reserve0() = 0;
     virtual void reserve1() = 0;
     virtual void deallocate(void* block, unsigned long size) = 0;
@@ -246,7 +246,7 @@ struct hkThreadMemory {
     void* unk40;
     void* unk48;
     void* unk50;
-    hkAllocator* allocator;
+    hkMemoryAllocator* allocator;
 };
 
 // Releases one tracked element and frees its 0x58-byte block.
@@ -263,8 +263,8 @@ struct hknpConstraintSolver {
     virtual void deleteThisReferencedObject() = 0;
     virtual void allocateTemps() = 0;
     virtual void solveJacobians() = 0;
-    virtual void slot6() = 0;
-    virtual void slot7() = 0;
+    virtual void getContactSolverType() = 0;
+    virtual void createInjectors() = 0;
     virtual void unregister(void* list, int flags) = 0;
 };
 

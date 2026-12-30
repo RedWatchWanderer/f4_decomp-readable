@@ -1194,20 +1194,20 @@ int BGSProcedureHover_lambda_69c2e783_operator_call(TypeMatcher* matcher, Form**
 
 // @f4 0x1406e6780
 namespace ns_BSTSmartPointer_operator_assign_PathingRequestFlyHover {
-struct RefCounted
+struct PathingRequest
 {
 	virtual void* Dtor(unsigned int auiFlags);
-	long iRefCount;
+	long uiRefCount;
 };
 
-RefCounted** BSTSmartPointer_operator_assign_PathingRequestFlyHover(RefCounted** apThis, RefCounted* const* aRhs)
+PathingRequest** BSTSmartPointer_operator_assign_PathingRequestFlyHover(PathingRequest** apThis, PathingRequest* const* aRhs)
 {
-	RefCounted* pNew = *aRhs;
-	RefCounted* pOld = *apThis;
+	PathingRequest* pNew = *aRhs;
+	PathingRequest* pOld = *apThis;
 	if (pNew)
-		_InterlockedIncrement(&pNew->iRefCount);
+		_InterlockedIncrement(&pNew->uiRefCount);
 	*apThis = pNew;
-	if (pOld && !_InterlockedDecrement(&pOld->iRefCount))
+	if (pOld && !_InterlockedDecrement(&pOld->uiRefCount))
 		pOld->Dtor(1);
 	return apThis;
 }
@@ -1751,14 +1751,14 @@ extern "C" void* BGSProcedureTyped_QExpectedParamType_kProcedureHoverParamTypes(
 namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureHoverParamTypes {
 // BGSProcedureTyped_QExpectedParamTypeName_kProcedureHoverParamTypes: calls virtual function 1 of the object in entry a_index of the table kProcedureHoverParamTypes_0_pTypeCheck.
 // src: reasoned (name unknown)
-class Inner {
+class IPackageDataTypeCheck {
 public:
     virtual void Unk00();
-    virtual void Unk01();  // 08
+    virtual void GetTypeName();  // 08
 };
 
 struct Entry {
-    Inner* object;  // 00
+    IPackageDataTypeCheck* object;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
 };
@@ -1773,7 +1773,7 @@ struct Object {
 
 void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedureHoverParamTypes(uint32_t iparamIndex)
 {
-    kProcedureHoverParamTypes_0_pTypeCheck[iparamIndex].object->Unk01();
+    kProcedureHoverParamTypes_0_pTypeCheck[iparamIndex].object->GetTypeName();
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureHoverParamTypes
 

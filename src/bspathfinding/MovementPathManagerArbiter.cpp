@@ -477,7 +477,7 @@ bool MovementPathManagerArbiter_QClassArbiterSaveType()
 namespace ns_MovementPathManagerArbiter_Activate {
 class MovementPathManagerArbiter;
 
-struct Source {
+struct IMovementState {
     virtual void Unused0();
     virtual uint32_t GetValue();
 };
@@ -487,7 +487,7 @@ struct Source {
 void MovementPathManagerArbiter_Activate(MovementPathManagerArbiter* object)
 {
     char* bytes = reinterpret_cast<char*>(object);
-    *reinterpret_cast<uint32_t*>(bytes + 0x70) = (*reinterpret_cast<Source**>(bytes + 0x10))->GetValue();
+    *reinterpret_cast<uint32_t*>(bytes + 0x70) = (*reinterpret_cast<IMovementState**>(bytes + 0x10))->GetValue();
 }
 }   // namespace ns_MovementPathManagerArbiter_Activate
 
@@ -497,7 +497,7 @@ extern "C" void* IMovementSetGoal_TypeString;
 extern "C" void* IMovementQueryPathingState_TypeString;
 
 struct VTable {
-    void* unk00;
+    void* pTraits;
     void (*func08)(void* self, void* key, void* out);
 };
 
@@ -527,13 +527,13 @@ extern "C" void MovementPathManagerArbiter_RegisterWithController(MovementPathMa
 namespace ns_MovementPathManagerArbiter_UnregisterWithController {
 uint64_t BSReadWriteLock_LockForWrite(uint64_t);
 uint64_t BSReadWriteLock_UnlockWrite(uint64_t);
-class DispatchInterface_2c {
+class IMovementControllerRegisterInterface {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t UnregisterInterface(uint64_t) = 0;
 };
 class DispatchInterface_3d {
 public:
@@ -541,7 +541,7 @@ public:
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t UnregisterInterface(uint64_t) = 0;
 };
 
 extern unsigned char IMovementSetGoal_TypeString[];
@@ -558,9 +558,9 @@ uint64_t MovementPathManagerArbiter_UnregisterWithController(uint64_t self)
         const uint64_t callResult2 = BSReadWriteLock_UnlockWrite(self + 0x68);
         return callResult2;
     }
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_2c*>(value2)->Invoke(reinterpret_cast<uintptr_t>(IMovementSetGoal_TypeString));
+    const uint64_t callResult2 = reinterpret_cast<IMovementControllerRegisterInterface*>(value2)->UnregisterInterface(reinterpret_cast<uintptr_t>(IMovementSetGoal_TypeString));
     const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self + 0x40);
-    const uint64_t callResult3 = reinterpret_cast<DispatchInterface_3d*>(value5)->Invoke(reinterpret_cast<uintptr_t>(IMovementQueryPathingState_TypeString));
+    const uint64_t callResult3 = reinterpret_cast<DispatchInterface_3d*>(value5)->UnregisterInterface(reinterpret_cast<uintptr_t>(IMovementQueryPathingState_TypeString));
     *reinterpret_cast<uint64_t*>(self + 0x40) = 0;
     if (self + 0x68 == 0) {
         return callResult3;
@@ -605,13 +605,13 @@ struct BSAutoWriteLock {
     }
 };
 
-struct Listener {
+struct IMovementPathManagerAgent {
     virtual void v00();
-    virtual void v08();
+    virtual void GetPathManagerAgentType();
     virtual void OnState2(void* a, void* b);
-    virtual void v18();
-    virtual void v20();
-    virtual void v28();
+    virtual void PathManagerUpdate();
+    virtual void AddRestrictionsForRepath();
+    virtual void OnPathComplete();
     virtual void OnStateOther();
 };
 
@@ -619,7 +619,7 @@ struct MovementAgent {
     virtual void v00();
     virtual void GetAgentType();
     virtual void GetAgentSaveType();
-    virtual Listener* Create(void* arg);
+    virtual IMovementPathManagerAgent* Create(void* arg);
 };
 
 struct FactoryHolder {
@@ -645,7 +645,7 @@ struct MovementPathManagerArbiter {
     virtual void v00();
     virtual void* GetArg();
     char pad08[0x20];
-    ListenerArray<Listener*> listeners;
+    ListenerArray<IMovementPathManagerAgent*> listeners;
     char pad40[0x08];
     int32_t eState;
     uint32_t pad4C;
@@ -660,7 +660,7 @@ extern "C" bool MovementPathManagerArbiter_AddAgent(MovementPathManagerArbiter* 
     MovementAgent* factory = aspAgent->factory;
     bool ok = false;
     if (factory) {
-        Listener* item = factory->Create(self->GetArg());
+        IMovementPathManagerAgent* item = factory->Create(self->GetArg());
         ok = (item != nullptr);
         if (ok) {
             self->listeners.Add(item);
@@ -698,10 +698,10 @@ struct BSWriteLocker {
 
 struct MovementPathAgentEntry;
 
-struct MovementPathAgent {
+struct MovementAgent {
     virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
+    virtual void GetAgentType();
+    virtual void GetAgentSaveType();
     virtual MovementPathAgentEntry* GetEntry(void* arbiterType);
 };
 
@@ -720,7 +720,7 @@ class MovementPathManagerArbiter {
 public:
     virtual void Unk00();
     virtual void* GetType();
-    bool RemoveAgent(MovementPathAgent* const& agent) throw();
+    bool RemoveAgent(MovementAgent* const& agent) throw();
 
     char unk08[0x20];
     MovementPathAgentArray agents;
@@ -729,11 +729,11 @@ public:
 };
 
 // src: reasoned name (MovementPathManagerArbiter virtual slot 16; removes the agent's entry from the list)
-bool MovementPathManagerArbiter::RemoveAgent(MovementPathAgent* const& aspAgent) throw()
+bool MovementPathManagerArbiter::RemoveAgent(MovementAgent* const& aspAgent) throw()
 {
     BSWriteLocker locker(&lock);
     bool removed = false;
-    MovementPathAgent* current = aspAgent;
+    MovementAgent* current = aspAgent;
     if (current) {
         MovementPathAgentEntry* entry = current->GetEntry(GetType());
         removed = entry != 0;
@@ -1643,7 +1643,7 @@ extern "C" void MovementPathManagerArbiter_UpdateBuildingPath(MovementPathManage
 
 // @f4 0x1425004f0
 namespace ns_MovementPathManagerArbiter_UpdateProcessingPath {
-struct vc0 {
+struct IMovementPathManagerAgent {
     virtual void s0();
     virtual void s1();
     virtual void s2();
@@ -1653,7 +1653,7 @@ struct vc1 {
     virtual void s0();
     virtual void s1(__int64, __int64);
 };
-struct vc2 {
+struct IStaticAvoidNodeManager {
     virtual void s0();
     virtual void s1(__int64, float, int);
 };
@@ -1788,7 +1788,7 @@ struct U_lframe { __int64 q[6]; U_lframe() {} }; void MovementPathManagerArbiter
             v1074 = (__int64)(*(__int64*)((char*)(v1071)));
             v1075 = (__int64)(v1069 + v1072);
             v1076 = (__int64)(v1071);
-            ((vc0*)(v1076))->s3((__int64)(v1073), (__int64)(v1075));
+            ((IMovementPathManagerAgent*)(v1076))->s3((__int64)(v1073), (__int64)(v1075));
             v1090 = (__int64)(*(__int64*)((char*)((__int64)&lframe) + 24));
             v1091 = (__int64)((__int64)&v_lh0);
             v1092 = (unsigned int)(*(int*)((char*)(v1072) + v1090));
@@ -1828,7 +1828,7 @@ struct U_lframe { __int64 q[6]; U_lframe() {} }; void MovementPathManagerArbiter
                         v1136 = (__int64)(v1133 + (__int64)8);
                         v1137 = (__int64)(*(__int64*)((char*)(v1134)));
                         v1138 = (unsigned int)((unsigned int)0);
-                        ((vc2*)(v1134))->s1((__int64)(v1136), (float)(v1135), (int)((int)(v1138)));
+                        ((IStaticAvoidNodeManager*)(v1134))->s1((__int64)(v1136), (float)(v1135), (int)((int)(v1138)));
                     }
                 }
                 v1130 = (unsigned int)(v1130 + (unsigned int)1);
@@ -1908,7 +1908,7 @@ class Listener
 {
 public:
     virtual void v00();
-    virtual void v01();
+    virtual void GetPipelineStage();
     virtual void Notify(BSPathingRequest** target);  // 0x10
 };
 
@@ -2003,10 +2003,10 @@ void MovementPathManagerArbiter::MovementPathManagerArbiter_ProcessAgentResult(i
 namespace ns_MovementPathManagerArbiter_SetStaticPathState {
 struct MovementPathManagerArbiter;
 class IMovementControllerRegisterInterface;
-class Result3;
+class MovementMessageSetStaticPath;
 struct Local8;
-class Type4_0;
-class Result0;
+class MovementMessage;
+class IMovementMessageInterface;
 
 struct MovementPathManagerArbiter
 {
@@ -2022,10 +2022,10 @@ public:
 	virtual void V0();
 	virtual void RegisterInterface();
 	virtual void V2();
-	virtual Result0* V3(void*);
+	virtual IMovementMessageInterface* V3(void*);
 };
 
-class Result3
+class MovementMessageSetStaticPath
 {
 
 public:
@@ -2035,10 +2035,10 @@ public:
 
 struct Local8
 {
-	Type4_0* p0;
+	MovementMessage* p0;
 };
 
-class Type4_0
+class MovementMessage
 {
 
 public:
@@ -2046,20 +2046,20 @@ public:
 	volatile long u8;
 };
 
-class Result0
+class IMovementMessageInterface
 {
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2(void*);
+	virtual void PostWarpToMessage();
+	virtual void PostMessageA(void*);
 };
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern char IMovementMessageInterface_TypeString[];
 void MemoryManager_UpdateInitState(void*, void*);
-Result3* MovementMessageSetStaticPath_ctor_bool(unsigned __int64, unsigned int);
+MovementMessageSetStaticPath* MovementMessageSetStaticPath_ctor_bool(unsigned __int64, unsigned int);
 
 void MovementPathManagerArbiter::SetStaticPathState(bool abState)
 {
@@ -2067,7 +2067,7 @@ void MovementPathManagerArbiter::SetStaticPathState(bool abState)
 	IMovementControllerRegisterInterface* p402 = pRegisterInterface;
 	if (p402)
 	{
-	Result0* r0 = p402->V3(IMovementMessageInterface_TypeString);
+	IMovementMessageInterface* r0 = p402->V3(IMovementMessageInterface_TypeString);
 	if (r0)
 	{
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -2075,10 +2075,10 @@ void MovementPathManagerArbiter::SetStaticPathState(bool abState)
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
 	unsigned __int64 r2 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x18, 0, false);
-	Result3* v1;
+	MovementMessageSetStaticPath* v1;
 	if (r2)
 	{
-	Result3* r3 = MovementMessageSetStaticPath_ctor_bool(r2, (unsigned char)((unsigned char)abState));
+	MovementMessageSetStaticPath* r3 = MovementMessageSetStaticPath_ctor_bool(r2, (unsigned char)((unsigned char)abState));
 	if (r3)
 	{
 	_InterlockedIncrement(&r3->u8);
@@ -2089,13 +2089,13 @@ void MovementPathManagerArbiter::SetStaticPathState(bool abState)
 	{
 	v1 = 0;
 	}
-	kLocal8.p0 = (Type4_0*)v1;
+	kLocal8.p0 = (MovementMessage*)v1;
 	if (v1)
 	{
 	_InterlockedIncrement(&v1->u8);
 	}
-	r0->V2(&kLocal8);
-	Type4_0* v2 = kLocal8.p0;
+	r0->PostMessageA(&kLocal8);
+	MovementMessage* v2 = kLocal8.p0;
 	if (v2)
 	{
 	if (!_InterlockedDecrement(&v2->u8))

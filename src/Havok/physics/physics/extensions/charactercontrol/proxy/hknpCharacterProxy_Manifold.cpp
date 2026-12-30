@@ -1279,11 +1279,11 @@ namespace ns_hkLocalArray_hknpCharacterProxy_Contact_dtor {
 // src: placeholder name for hkLocalArray destructor hkLocalArray_hknpCharacterProxy_Contact_dtor (hkLifoAllocator inline blockFree; shape from local disassembly)
 extern "C" __declspec(dllimport) void *__stdcall TlsGetValue(unsigned long index);
 extern unsigned int hkMemoryRouter_s_memoryRouter;
-struct hkMemoryAllocatorStub {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+struct hkMemoryAllocator {
+    virtual void v0(); virtual void blockAlloc(); virtual void blockFree(); virtual void bufAlloc();
     virtual void bufFree(void *p, int numBytes);
 };
-struct hkContainerHeapAllocatorStub : hkMemoryAllocatorStub { };
+struct hkContainerHeapAllocatorStub : hkMemoryAllocator { };
 extern hkContainerHeapAllocatorStub hkContainerHeapAllocator_s_alloc;
 class hkLifoAllocator {
 public:
@@ -1313,7 +1313,7 @@ hkLocalArrayStub::~hkLocalArrayStub()
     ((hkLifoAllocator *)TlsGetValue(hkMemoryRouter_s_memoryRouter))->blockFree(m_localMemory, numBytes);
     m_size = 0;
     if (m_capacityAndFlags >= 0)
-        static_cast<hkMemoryAllocatorStub &>(hkContainerHeapAllocator_s_alloc).bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * (1 << 6));
+        static_cast<hkMemoryAllocator &>(hkContainerHeapAllocator_s_alloc).bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * (1 << 6));
     m_data = 0;
     m_capacityAndFlags = 0x80000000;
 }

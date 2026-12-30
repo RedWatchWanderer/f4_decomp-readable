@@ -2348,12 +2348,12 @@ struct Wrapper
 
 struct NodeStorage
 {
-    NodeStorage() : f0(0), f1(0), f2(0) {}
+    NodeStorage() : f0(0), f1(0), m_storage_m_data(0) {}
     ~NodeStorage();
 
     void* f0;
     void* f1;
-    void* f2;
+    void* m_storage_m_data;
 };
 struct Node : NodeStorage
 {

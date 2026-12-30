@@ -124,21 +124,21 @@ void DoorTeleportData_dtor()
 
 // @f4 0x1400dfef0
 namespace ns_DoorTeleportData_GetLinkedDoorPtr {
-struct ReferenceCounter
+struct NiRefObject
 {
     virtual void Destroy();
     virtual void DeleteThis();
 
-    long references;
+    long m_uiRefCount;
 
     void Acquire()
     {
-        _InterlockedIncrement(&references);
+        _InterlockedIncrement(&m_uiRefCount);
     }
 
     void Release()
     {
-        if ((_InterlockedDecrement(&references) & 0x3ff) == 0)
+        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
             DeleteThis();
     }
 };
@@ -152,7 +152,7 @@ struct TESObjectREFR
     uint32_t iFormID;
     uint16_t sInGameFormFlags;
     uint8_t cFormType;
-    ReferenceCounter handle;
+    NiRefObject handle;
 };
 
 struct ReferencePtr

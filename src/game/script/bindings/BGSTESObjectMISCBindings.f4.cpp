@@ -219,7 +219,7 @@ struct MemoryContextScope
 extern const char str_GetObjectComponentCount[]; // "GetObjectComponentCount"
 extern const char str_MiscObject[]; // "MiscObject"
 
-class VirtualMachine;
+class IVirtualMachine;
 class NativeFunction;
 
 void GameScript_mem_MiscObject_GetObjectComponentCount(); // the native: MiscObject.GetObjectComponentCount
@@ -229,12 +229,12 @@ class NativeFunction
 {
 public:
     NativeFunction* BSScript_NativeFunction1_TESObjectMISC_unsigned_int_BGSComponent_ctor(const char* name, const char* className, void (*callback)(),
-                                             VirtualMachine** vm) throw();
+                                             IVirtualMachine** vm) throw();
     uint8_t data[0x58];
 };
 
 // src: Papyrus virtual machine interface (RegisterFunction is virtual 0xd8)
-class VirtualMachine
+class IVirtualMachine
 {
 public:
     virtual void Unk00(); virtual void Unk01(); virtual void Unk02(); virtual void Unk03();
@@ -248,7 +248,7 @@ public:
 };
 
 // Reasoned: registers MiscObject.GetObjectComponentCount with the virtual machine.
-void GameScript_BindTESObjectMISCToScript(VirtualMachine** apVM)
+void GameScript_BindTESObjectMISCToScript(IVirtualMachine** apVM)
 {
     MemoryContextScope context(0x17);
     void* memory = MemoryManager::GetSingleton().Allocate(sizeof(NativeFunction), 0, false);

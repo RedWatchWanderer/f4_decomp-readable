@@ -1218,10 +1218,10 @@ struct hknpAllHitsCollector
 struct QueryCollector
 {
     void* vfptr;
-    uint32_t unk08;
+    uint32_t m_hints;
     __m128 unk10;
     void* items;
-    uint32_t unk28;
+    uint32_t m_triggerHits_m_size;
     uint32_t unk2c;
     uint64_t storage[8];
     const hknpAllHitsCollector* source;
@@ -1235,16 +1235,16 @@ QueryCollector* hknpCharacterProxyInternals_QueryCollector_ctor(QueryCollector* 
                                          bool collectTriggerHits)
 {
     self->vfptr = (void*)hknpCollisionQueryCollector_vftable;
-    self->unk08 = 0;
+    self->m_hints = 0;
     (&self->unk10)[0] = g_vectorfConstants_34_m128_f32_0;
     self->vfptr = (void*)hknpCharacterProxyInternals_QueryCollector_vftable;
-    self->unk28 = 0;
+    self->m_triggerHits_m_size = 0;
     self->unk2c = 0x80000004;
     (&self->items)[0] = self->storage;
     self->source = collector;
     (&self->context)[0] = materialLibrary;
     (&self->flags)[0] = collectTriggerHits;
-    self->unk08 = self->source->m_hints;
+    self->m_hints = self->source->m_hints;
     return self;
 }
 }   // namespace ns_hknpCharacterProxyInternals_QueryCollector_ctor
@@ -2555,16 +2555,16 @@ void hkArray_hknpCharacterProxy_Contact_hkContainerHeapAllocator_dtor(CharacterP
 
 // @f4 0x141a6fb10
 namespace ns_hkArray_dtor_hknpCharacterProxyInternals {
-struct HeapAllocator
+struct hkMemoryAllocator
 {
-    virtual ~HeapAllocator();
+    virtual ~hkMemoryAllocator();
     virtual void* BlockAllocate(int32_t bytes);
     virtual void BlockFree(void* memory, int32_t bytes);
     virtual void* BufferAllocate(int32_t& bytes);
     virtual void BufferFree(void* memory, int32_t bytes);
 };
 
-extern HeapAllocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 struct HavokArray
 {
@@ -2582,7 +2582,7 @@ void HavokArray::hkArray_dtor_hknpCharacterProxyInternals()
     count = 0;
     if (capacity >= 0)
     {
-        HeapAllocator* heap = &hkContainerHeapAllocator_s_alloc;
+        hkMemoryAllocator* heap = &hkContainerHeapAllocator_s_alloc;
         heap->BufferFree(elements, (capacity & 0x3fffffff) * elementSize);
     }
     elements = 0;
@@ -2650,11 +2650,11 @@ void hkArray_hkSurfaceConstraintInfo_hkContainerHeapAllocator_dtor(Target* self)
 // @f4 0x141a6fc30
 namespace ns_hkArray_hkSurfaceConstraintInteraction_hkContainerHeapAllocator_dtor {
 // The Havok container heap allocator; slot 4 frees a buffer.
-struct HeapAllocator {
+struct hkMemoryAllocator {
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void BufFree(void* buffer, int32_t bytes);
 };
 // The allocator instance (hkContainerHeapAllocator::s_alloc).
@@ -2676,7 +2676,7 @@ void HavokArray::hkArray_hkSurfaceConstraintInteraction_hkContainerHeapAllocator
     size = 0;
     if (capacity >= 0)
     {
-        reinterpret_cast<HeapAllocator*>(hkContainerHeapAllocator_s_alloc)->BufFree(data, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(hkSurfaceConstraintInteraction)));
+        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->BufFree(data, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(hkSurfaceConstraintInteraction)));
     }
     data = NULL;
     capacity = static_cast<int32_t>(0x80000000);
@@ -2686,11 +2686,11 @@ void HavokArray::hkArray_hkSurfaceConstraintInteraction_hkContainerHeapAllocator
 // @f4 0x141a6fcf0
 namespace ns_hkInplaceArray_dtor_hknpCharacterProxyInternals {
 // The Havok container heap allocator; slot 4 frees a buffer.
-struct HeapAllocator {
+struct hkMemoryAllocator {
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void BufFree(void* buffer, int32_t bytes);
 };
 // The allocator instance (hkContainerHeapAllocator::s_alloc).
@@ -2716,7 +2716,7 @@ void HavokArray::hkInplaceArray_dtor_hknpCharacterProxyInternals()
     size = 0;
     if (capacity >= 0)
     {
-        reinterpret_cast<HeapAllocator*>(hkContainerHeapAllocator_s_alloc)->BufFree(data, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(TriggerHit)));
+        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->BufFree(data, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(TriggerHit)));
     }
     data = NULL;
     capacity = static_cast<int32_t>(0x80000000);
@@ -2837,16 +2837,16 @@ template class LocalHkLocalArray<Element>;
 
 // @f4 0x141a6ff90
 namespace ns_hknpCharacterProxyInternals_QueryCollector_dtor {
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
-extern Allocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 extern const void* const hkBaseObject_vftable[];
 
 
@@ -2867,8 +2867,8 @@ void hknpCharacterProxyInternals_QueryCollector_dtor(QueryCollector* buffer)
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 16;
-        Allocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->unk20(buffer->m_triggerHits_m_data, bytes);
+        hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
+        allocator->bufFree(buffer->m_triggerHits_m_data, bytes);
     }
     buffer->m_triggerHits_m_data = 0;
     buffer->m_triggerHits_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
@@ -3021,15 +3021,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hknpCharacterProxy_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -3621,11 +3621,11 @@ void hkArray_clearAndDeallocate_Contact(PhysicsArrayStorage* array) {
 // @f4 0x141a70990
 namespace ns_hkArray_clearAndDeallocate_hknpCharacterProxyInternals {
 // The Havok container heap allocator; slot 4 frees a buffer.
-struct HeapAllocator {
+struct hkMemoryAllocator {
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void BufFree(void* buffer, int32_t bytes);
 };
 // The allocator instance (hkContainerHeapAllocator::s_alloc).
@@ -3651,7 +3651,7 @@ void HavokArray::hkArray_clearAndDeallocate_hknpCharacterProxyInternals()
     size = 0;
     if (capacity >= 0)
     {
-        reinterpret_cast<HeapAllocator*>(hkContainerHeapAllocator_s_alloc)->BufFree(data, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(TriggerHit)));
+        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->BufFree(data, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(TriggerHit)));
     }
     data = NULL;
     capacity = static_cast<int32_t>(0x80000000);

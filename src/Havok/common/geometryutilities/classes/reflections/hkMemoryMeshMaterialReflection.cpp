@@ -18,14 +18,14 @@ void finishLoadedObjecthkMemoryMeshMaterial(void* apThis)
 namespace ns_cleanupLoadedObjecthkMemoryMeshMaterial {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkMemoryMeshMaterial;
 
-struct Object
+struct hkMemoryMeshMaterial
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkMemoryMeshMaterial(Object* p)
+void cleanupLoadedObjecthkMemoryMeshMaterial(hkMemoryMeshMaterial* p)
 {
     p->vf0(0);
 }

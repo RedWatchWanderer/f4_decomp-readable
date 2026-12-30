@@ -17,14 +17,14 @@ void finishLoadedObjecthkbDetectCloseToGroundModifier(void* apThis)
 namespace ns_cleanupLoadedObjecthkbDetectCloseToGroundModifier {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkbDetectCloseToGroundModifier;
 
-struct Object
+struct hkbDetectCloseToGroundModifier
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbDetectCloseToGroundModifier(Object* p)
+void cleanupLoadedObjecthkbDetectCloseToGroundModifier(hkbDetectCloseToGroundModifier* p)
 {
     p->vf0(0);
 }

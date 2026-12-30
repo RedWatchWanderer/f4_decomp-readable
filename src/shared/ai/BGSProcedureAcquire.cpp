@@ -125,7 +125,7 @@ uint32_t BGSProcedureAcquire::GetNumParamsExpected()
 
 // @f4 0x1406c1d80
 namespace ns_BGSProcedureAcquire_Process {
-class DispatchInterface_1c {
+class BGSProcedureAcquire {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -136,7 +136,7 @@ public:
     virtual void ReservedSlot6() = 0;
     virtual void ReservedSlot7() = 0;
     virtual void ReservedSlot8() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t InitExecState() = 0;
 };
 uint64_t BGSProcessContext_SetNodeFailed(uint64_t);
 uint64_t BGSProcedureAcquire_ProcessHigh(uint64_t, uint64_t, uint64_t);
@@ -144,7 +144,7 @@ uint64_t BGSProcedureAcquire_ProcessHigh(uint64_t, uint64_t, uint64_t);
 uint64_t BGSProcedureAcquire_Process(uint64_t self, uint64_t arContext)
 {
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arContext + 0x8);
-    reinterpret_cast<DispatchInterface_1c*>(self)->Invoke();
+    reinterpret_cast<BGSProcedureAcquire*>(self)->InitExecState();
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value2 + 0x18);
     if (!(value4 == 0)) {
         const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arContext);
@@ -701,8 +701,8 @@ struct BGSProcedureActivateExecState
 struct Object3
 {
     virtual void unk0();
-    virtual void unk8();
-    virtual void* unk10(void*);
+    virtual void Create();
+    virtual void* Destroy(void*);
 };
 
 Object3* BSTFactoryManager_GetFactory_IProcedureTreeExecState(void*, void*);
@@ -719,7 +719,7 @@ void BGSProcedureAcquireExecState_RecycleChildren(BGSProcedureAcquireExecState* 
         Object3* result3 = (Object3*)(BSTFactoryManager_GetFactory_IProcedureTreeExecState(result2, result));
         if (result3 != 0)
         {
-            result3->unk10(value);
+            result3->Destroy(value);
         }
     }
     apArg1->pActivateExecState = 0;
@@ -1877,14 +1877,14 @@ extern "C" void* BGSProcedureTyped_QExpectedParamType_kProcedureAcquireParamType
 namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureAcquireParamTypes {
 // BGSProcedureTyped_QExpectedParamTypeName_kProcedureAcquireParamTypes: calls virtual function 1 of the object in entry a_index of the table kProcedureAcquireParamTypes_0_pTypeCheck.
 // src: reasoned (name unknown)
-class Inner {
+class IPackageDataTypeCheck {
 public:
     virtual void Unk00();
-    virtual void Unk01();  // 08
+    virtual void GetTypeName();  // 08
 };
 
 struct Entry {
-    Inner* object;  // 00
+    IPackageDataTypeCheck* object;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
 };
@@ -1899,7 +1899,7 @@ struct Object {
 
 void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedureAcquireParamTypes(uint32_t iparamIndex)
 {
-    kProcedureAcquireParamTypes_0_pTypeCheck[iparamIndex].object->Unk01();
+    kProcedureAcquireParamTypes_0_pTypeCheck[iparamIndex].object->GetTypeName();
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureAcquireParamTypes
 

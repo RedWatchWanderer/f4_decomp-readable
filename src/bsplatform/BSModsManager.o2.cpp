@@ -697,12 +697,12 @@ Holder* Holder::std_unique_ptr_operator_assign_uchar(Holder* _Right)
 
 // @f4 0x142592690
 namespace ns_std_unique_ptr_BSStorage_std_default_delete_BSStorage_operator_assign_BSModsManager {
-struct Base {
+struct BSStorage {
     virtual void* ScalarDtor(uint32_t flags) = 0;
 };
 
 struct Ptr {
-    Base* p;
+    BSStorage* p;
 
     // src: reasoned name
     Ptr* __fastcall MoveAssign(Ptr* rhs);
@@ -710,9 +710,9 @@ struct Ptr {
 
 Ptr* __fastcall Ptr::MoveAssign(Ptr* _Right) {
     if (this != _Right) {
-        Base* np = _Right->p;
+        BSStorage* np = _Right->p;
         _Right->p = 0;
-        Base* cur = p;
+        BSStorage* cur = p;
         if (np != cur) {
             if (cur) {
                 cur->ScalarDtor(1);
@@ -766,9 +766,9 @@ namespace std
 }
 struct Virtual3
 {
-	virtual void F0();
-	virtual void F1();
-	virtual void F2(void* apA, void* apB);
+	virtual void _Copy();
+	virtual void _Move();
+	virtual void _Do_call(void* apA, void* apB);
 };
 
 void std_Func_class_operator_call_BSStringT(char* apThis, int _Vx0, void* _Vx1)
@@ -776,7 +776,7 @@ void std_Func_class_operator_call_BSStringT(char* apThis, int _Vx0, void* _Vx1)
 	Virtual3* pImpl = *reinterpret_cast<Virtual3**>(apThis + 0x18);
 	if (!pImpl)
 		std::_Xbad_function_call();
-	pImpl->F2(&_Vx0, &_Vx1);
+	pImpl->_Do_call(&_Vx0, &_Vx1);
 }
 }   // namespace ns_std_Func_class_operator_call_BSStringT
 
@@ -788,9 +788,9 @@ namespace std
 }
 struct Virtual3
 {
-	virtual void F0();
-	virtual void F1();
-	virtual void F2(void* apA, void* apB);
+	virtual void _Copy();
+	virtual void _Move();
+	virtual void _Do_call(void* apA, void* apB);
 };
 
 void std_Func_class_operator_call_BSTArray_BSUserContent(char* apThis, int _Vx0, void* _Vx1)
@@ -798,7 +798,7 @@ void std_Func_class_operator_call_BSTArray_BSUserContent(char* apThis, int _Vx0,
 	Virtual3* pImpl = *reinterpret_cast<Virtual3**>(apThis + 0x18);
 	if (!pImpl)
 		std::_Xbad_function_call();
-	pImpl->F2(&_Vx0, &_Vx1);
+	pImpl->_Do_call(&_Vx0, &_Vx1);
 }
 }   // namespace ns_std_Func_class_operator_call_BSTArray_BSUserContent
 
@@ -810,9 +810,9 @@ namespace std
 }
 struct Virtual3
 {
-	virtual void F0();
-	virtual void F1();
-	virtual void F2(void* apA, void* apB);
+	virtual void _Copy();
+	virtual void _Move();
+	virtual void _Do_call(void* apA, void* apB);
 };
 
 void std_Func_class_operator_call_BSPlatform_BSUserContent(char* apThis, int _Vx0, void* _Vx1)
@@ -820,7 +820,7 @@ void std_Func_class_operator_call_BSPlatform_BSUserContent(char* apThis, int _Vx
 	Virtual3* pImpl = *reinterpret_cast<Virtual3**>(apThis + 0x18);
 	if (!pImpl)
 		std::_Xbad_function_call();
-	pImpl->F2(&_Vx0, &_Vx1);
+	pImpl->_Do_call(&_Vx0, &_Vx1);
 }
 }   // namespace ns_std_Func_class_operator_call_BSPlatform_BSUserContent
 
@@ -859,9 +859,9 @@ namespace std
 }
 struct Virtual3
 {
-	virtual void F0();
-	virtual void F1();
-	virtual void F2(void* apA, void* apB);
+	virtual void _Copy();
+	virtual void _Move();
+	virtual void _Do_call(void* apA, void* apB);
 };
 
 void std_Func_class_operator_call_BSPlatform_BNetResult(char* apThis, int _Vx0, void* _Vx1)
@@ -869,7 +869,7 @@ void std_Func_class_operator_call_BSPlatform_BNetResult(char* apThis, int _Vx0, 
 	Virtual3* pImpl = *reinterpret_cast<Virtual3**>(apThis + 0x18);
 	if (!pImpl)
 		std::_Xbad_function_call();
-	pImpl->F2(&_Vx0, &_Vx1);
+	pImpl->_Do_call(&_Vx0, &_Vx1);
 }
 }   // namespace ns_std_Func_class_operator_call_BSPlatform_BNetResult
 
@@ -4125,17 +4125,17 @@ struct Result {
 class Object {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual Result Unk04(void* a_arg1, void* a_arg2, uint32_t a_arg3);  // 20
+    virtual void Call();
+    virtual void BaseClone();
+    virtual void GetError();
+    virtual Result Clone(void* a_arg1, void* a_arg2, uint32_t a_arg3);  // 20
 
     Result bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_MakePtr(void* a_arg1, void* a_arg2);
 };
 
 Result Object::bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_MakePtr(void* a_arg1, void* a_arg2)
 {
-    return Unk04(a_arg1, a_arg2, 0);
+    return Clone(a_arg1, a_arg2, 0);
 }
 }   // namespace ns_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_MakePtr
 
@@ -4153,17 +4153,17 @@ struct Result {
 class Object {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual Result Unk04(void* a_arg1, void* a_arg2, uint32_t a_arg3);  // 20
+    virtual void Call();
+    virtual void BaseClone();
+    virtual void GetError();
+    virtual Result Clone(void* a_arg1, void* a_arg2, uint32_t a_arg3);  // 20
 
     Result bnet_Callback_MakePtr_10_16(void* a_arg1, void* a_arg2);
 };
 
 Result Object::bnet_Callback_MakePtr_10_16(void* a_arg1, void* a_arg2)
 {
-    return Unk04(a_arg1, a_arg2, 0);
+    return Clone(a_arg1, a_arg2, 0);
 }
 }   // namespace ns_bnet_Callback_MakePtr_10_16
 
@@ -4199,17 +4199,17 @@ struct Result {
 class Object {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual Result Unk04(void* a_arg1, void* a_arg2, uint32_t a_arg3);  // 20
+    virtual void Call();
+    virtual void BaseClone();
+    virtual void GetError();
+    virtual Result Clone(void* a_arg1, void* a_arg2, uint32_t a_arg3);  // 20
 
     Result bnet_Callback_MakePtr_FileChunk(void* a_arg1, void* a_arg2);
 };
 
 Result Object::bnet_Callback_MakePtr_FileChunk(void* a_arg1, void* a_arg2)
 {
-    return Unk04(a_arg1, a_arg2, 0);
+    return Clone(a_arg1, a_arg2, 0);
 }
 }   // namespace ns_bnet_Callback_MakePtr_FileChunk
 
@@ -4227,17 +4227,17 @@ struct Result {
 class Object {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual Result Unk04(void* a_arg1, void* a_arg2, uint32_t a_arg3);  // 20
+    virtual void Call();
+    virtual void BaseClone();
+    virtual void GetError();
+    virtual Result Clone(void* a_arg1, void* a_arg2, uint32_t a_arg3);  // 20
 
     Result bnet_Callback_MakePtr_UgcChunkUploadResult(void* a_arg1, void* a_arg2);
 };
 
 Result Object::bnet_Callback_MakePtr_UgcChunkUploadResult(void* a_arg1, void* a_arg2)
 {
-    return Unk04(a_arg1, a_arg2, 0);
+    return Clone(a_arg1, a_arg2, 0);
 }
 }   // namespace ns_bnet_Callback_MakePtr_UgcChunkUploadResult
 
@@ -4255,17 +4255,17 @@ struct Result {
 class Object {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual Result Unk04(void* a_arg1, void* a_arg2, uint32_t a_arg3);  // 20
+    virtual void Call();
+    virtual void BaseClone();
+    virtual void GetError();
+    virtual Result Clone(void* a_arg1, void* a_arg2, uint32_t a_arg3);  // 20
 
     Result bnet_Callback_MakePtr_UniquePtr_UgcContent(void* a_arg1, void* a_arg2);
 };
 
 Result Object::bnet_Callback_MakePtr_UniquePtr_UgcContent(void* a_arg1, void* a_arg2)
 {
-    return Unk04(a_arg1, a_arg2, 0);
+    return Clone(a_arg1, a_arg2, 0);
 }
 }   // namespace ns_bnet_Callback_MakePtr_UniquePtr_UgcContent
 
@@ -4283,17 +4283,17 @@ struct Result {
 class Object {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual Result Unk04(void* a_arg1, void* a_arg2, uint32_t a_arg3);  // 20
+    virtual void Call();
+    virtual void BaseClone();
+    virtual void GetError();
+    virtual Result Clone(void* a_arg1, void* a_arg2, uint32_t a_arg3);  // 20
 
     Result bnet_Callback_MakePtr_UgcCreationResult(void* a_arg1, void* a_arg2);
 };
 
 Result Object::bnet_Callback_MakePtr_UgcCreationResult(void* a_arg1, void* a_arg2)
 {
-    return Unk04(a_arg1, a_arg2, 0);
+    return Clone(a_arg1, a_arg2, 0);
 }
 }   // namespace ns_bnet_Callback_MakePtr_UgcCreationResult
 
@@ -4311,17 +4311,17 @@ struct Result {
 class Object {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual Result Unk04(void* a_arg1, void* a_arg2, uint32_t a_arg3);  // 20
+    virtual void Call();
+    virtual void BaseClone();
+    virtual void GetError();
+    virtual Result Clone(void* a_arg1, void* a_arg2, uint32_t a_arg3);  // 20
 
     Result bnet_Callback_MakePtr_UgcListCategoriesResult(void* a_arg1, void* a_arg2);
 };
 
 Result Object::bnet_Callback_MakePtr_UgcListCategoriesResult(void* a_arg1, void* a_arg2)
 {
-    return Unk04(a_arg1, a_arg2, 0);
+    return Clone(a_arg1, a_arg2, 0);
 }
 }   // namespace ns_bnet_Callback_MakePtr_UgcListCategoriesResult
 
@@ -4339,17 +4339,17 @@ struct Result {
 class Object {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual Result Unk04(void* a_arg1, void* a_arg2, uint32_t a_arg3);  // 20
+    virtual void Call();
+    virtual void BaseClone();
+    virtual void GetError();
+    virtual Result Clone(void* a_arg1, void* a_arg2, uint32_t a_arg3);  // 20
 
     Result bnet_Callback_MakePtr_UgcPagedContentListResult(void* a_arg1, void* a_arg2);
 };
 
 Result Object::bnet_Callback_MakePtr_UgcPagedContentListResult(void* a_arg1, void* a_arg2)
 {
-    return Unk04(a_arg1, a_arg2, 0);
+    return Clone(a_arg1, a_arg2, 0);
 }
 }   // namespace ns_bnet_Callback_MakePtr_UgcPagedContentListResult
 

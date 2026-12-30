@@ -937,7 +937,7 @@ namespace ns_BGSProcedurePatrol_ClearBuildQueueAndRequests {
 struct Arg1;
 struct Type1_8;
 struct Type2_58;
-class Type3_50;
+class PathingRequest;
 class Type4_60;
 class Type5_68;
 struct Type6_70;
@@ -951,7 +951,7 @@ struct Arg1
 struct Type1_8
 {
 	char pad00[0x50];
-	Type3_50* p50;
+	PathingRequest* p50;
 	Type2_58* p58;
 	Type4_60* p60;
 	Type5_68* p68;
@@ -963,7 +963,7 @@ struct Type2_58
 	volatile long u0;
 };
 
-class Type3_50
+class PathingRequest
 {
 
 public:
@@ -1015,7 +1015,7 @@ void BGSProcedurePatrol_ClearBuildQueueAndRequests(void*, Arg1* arContext)
 	MemoryManager_Instance_cbuffer.Deallocate(p582, false);
 	}
 	}
-	Type3_50* p502 = v0->p50;
+	PathingRequest* p502 = v0->p50;
 	if (p502)
 	{
 	v0->p50 = 0;
@@ -1580,7 +1580,7 @@ struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
 };
-class DispatchInterface_63 {
+class PathingRequest {
 public:
 
     virtual uint64_t Invoke(uint32_t) = 0;
@@ -1604,7 +1604,7 @@ void BGSProcedurePatrolExecState_CleanUp(uint64_t self, uint64_t arCleanUpContex
                     const uint32_t atomicValue851 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value681)->value));
                     if (!(atomicValue851 != 0)) {
                         const uint64_t value911 = *reinterpret_cast<const uint64_t*>(value681);
-                        reinterpret_cast<DispatchInterface_63*>(value681)->Invoke(1);
+                        reinterpret_cast<PathingRequest*>(value681)->Invoke(1);
                     }
                 }
             }
@@ -1753,10 +1753,10 @@ struct PatrolActorPackageData {
     struct Handle* PatrolActorPackageData_GetCurrentReference(struct Handle* out);
 };
 
-struct RefCounter {
+struct NiRefObject {
     virtual void unk00();
     virtual void unk08();
-    long refCount;
+    long m_uiRefCount;
 };
 
 struct Result {
@@ -1764,7 +1764,7 @@ struct Result {
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    RefCounter counter;
+    NiRefObject counter;
 };
 
 struct NiPointer {
@@ -1850,8 +1850,8 @@ void BGSProcedurePatrolExecState_InitLoadGame(BGSProcedurePatrolExecState* task,
 
         if (held.ptr != 0)
         {
-            RefCounter* counter = &held.ptr->counter;
-            if ((_InterlockedDecrement(&counter->refCount) & 0x3ff) == 0)
+            NiRefObject* counter = &held.ptr->counter;
+            if ((_InterlockedDecrement(&counter->m_uiRefCount) & 0x3ff) == 0)
                 counter->unk08();
         }
     }
@@ -2412,7 +2412,7 @@ namespace ns_BuildPathingLocationArrayFromRefs_operator_call {
 struct BuildPathingLocationArrayFromRefs;
 struct Object2;
 struct Object3;
-struct Object4;
+struct NiRefObject;
 
 struct BuildPathingLocationArrayFromRefs
 {
@@ -2434,11 +2434,11 @@ struct Object3
     unsigned char m20;
 };
 
-struct Object4
+struct NiRefObject
 {
     virtual void vf0();
     virtual void* vf1();
-    int m8;
+    int m_uiRefCount;
 };
 
 struct StackObj20
@@ -2486,8 +2486,8 @@ int BuildPathingLocationArrayFromRefs_operator_call(BuildPathingLocationArrayFro
         BSPathingLocation_ctor_2(rloc, (uint8_t*)apThis->m0->m8 + ((((unsigned __int64)(unsigned int)(apThis->m0->m18 - 1)) * 3) << 4));
         BSPathingLocation_dtor(rloc);
         BSPathingLocation_dtor(loc);
-        Object4* sub = (Object4*)&value2->m20;
-        long result8 = _InterlockedExchangeAdd((long*)&sub->m8, -1);
+        NiRefObject* sub = (NiRefObject*)&value2->m20;
+        long result8 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
         if (((result8 - 1) & 0x3ff) == 0)
         {
             sub->vf1();
@@ -2934,14 +2934,14 @@ const char* BGSProcedureTyped_QExpectedParamType_kProcedurePatrolParamTypes(cons
 namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedurePatrolParamTypes {
 // BGSProcedureTyped_QExpectedParamTypeName_kProcedurePatrolParamTypes: calls virtual function 1 of the object in entry a_index of the table kProcedurePatrolParamTypes_0_pTypeCheck.
 // src: reasoned (name unknown)
-class Inner {
+class IPackageDataTypeCheck {
 public:
     virtual void Unk00();
     virtual void Unk01();  // 08
 };
 
 struct Entry {
-    Inner* object;  // 00
+    IPackageDataTypeCheck* object;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
 };

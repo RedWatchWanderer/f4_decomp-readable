@@ -29,14 +29,14 @@ void finishLoadedObjecthkxSparselyAnimatedBool(void* p)
 namespace ns_cleanupLoadedObjecthkxSparselyAnimatedBool {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkxSparselyAnimatedBool;
 
-struct Object
+struct hkxSparselyAnimatedBool
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkxSparselyAnimatedBool(Object* p)
+void cleanupLoadedObjecthkxSparselyAnimatedBool(hkxSparselyAnimatedBool* p)
 {
     p->vf0(0);
 }
@@ -93,7 +93,7 @@ hkxSparselyAnimatedBool* hkxSparselyAnimatedBool_ctor(hkxSparselyAnimatedBool* a
 // @f4 0x141ab8690
 namespace ns_hkxSparselyAnimatedBool_dtor {
 struct hkxSparselyAnimatedBool;
-struct Object2;
+struct hkMemoryAllocator;
 
 class hkBool;
 struct hkxSparselyAnimatedBool
@@ -108,13 +108,13 @@ struct hkxSparselyAnimatedBool
     int m_times_m_capacityAndFlags; // +0x2c
 };
 
-struct Object2
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4(void*, int);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void*, int);
 };
 
 extern unsigned char hkBaseObject_vftable[];
@@ -126,7 +126,7 @@ void* hkxSparselyAnimatedBool_dtor(hkxSparselyAnimatedBool* apArg1)
     apArg1->m_times_m_size = 0;
     if (value >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_times_m_data, (value & 0x3fffffff) * 4);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_times_m_data, (value & 0x3fffffff) * 4);
     }
     apArg1->m_times_m_data = 0;
     apArg1->m_times_m_capacityAndFlags = 0x80000000;
@@ -134,7 +134,7 @@ void* hkxSparselyAnimatedBool_dtor(hkxSparselyAnimatedBool* apArg1)
     apArg1->m_bools_m_size = 0;
     if (value2 >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_bools_m_data, value2 & 0x3fffffff);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_bools_m_data, value2 & 0x3fffffff);
     }
     apArg1->m_bools_m_data = 0;
     (&apArg1->m_bools_m_capacityAndFlags)[0] = 0x80000000;

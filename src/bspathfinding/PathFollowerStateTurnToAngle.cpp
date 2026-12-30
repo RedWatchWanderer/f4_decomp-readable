@@ -141,7 +141,7 @@ public:
 // The state interface omits these two nonvirtual methods from its declaration.
 extern bool IMovementState_RequestedMoving(const IMovementState *self);
 extern float IMovementState_DenormalizeSpeed(const IMovementState *self, float fSpeed);
-class IMovementFaceTargetInterface : public IMovementInterface {
+class IMovementQueryState : public IMovementInterface {
 public:
   virtual const BSPathingFaceTarget *GetFaceTarget() const;
   virtual bool IsFaceTargetDone() const;
@@ -151,7 +151,7 @@ public:
   virtual ~IMovementControllerRegisterInterface();
   virtual void RegisterInterface();
   virtual void UnregisterInterface();
-  virtual IMovementFaceTargetInterface *GetInterfaceByName(const BSFixedString &name);
+  virtual IMovementQueryState *GetInterfaceByName(const BSFixedString &name);
 };
 extern const BSFixedString IMovementQueryState_TypeString;
 
@@ -215,7 +215,7 @@ PathFollowerStateTurnToAngle::Update(const PathFollowerStateUpdateData &arData,
                                      MovementPlannerAgentReturnDataSmallDelta &arReturnPlannerData,
                                      MovementTweenerAgentOutputData &) {
   PATH_FOLLOWER_STATE_RESULT result = PFSR_CONTINUE;
-  IMovementFaceTargetInterface *pInterface = arData.pRegisterInterface
+  IMovementQueryState *pInterface = arData.pRegisterInterface
       ? arData.pRegisterInterface->GetInterfaceByName(IMovementQueryState_TypeString) : 0;
   if ((pInterface && !pInterface->IsFaceTargetDone()) || FaceTarget.IsWithinTolerance(arData.rMovementState))
     result = PFSR_FINISHED;

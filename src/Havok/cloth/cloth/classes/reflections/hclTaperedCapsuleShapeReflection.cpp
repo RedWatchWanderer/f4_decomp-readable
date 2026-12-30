@@ -36,14 +36,14 @@ void finishLoadedObjecthclTaperedCapsuleShape(Object* p)
 namespace ns_cleanupLoadedObjecthclTaperedCapsuleShape {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hclTaperedCapsuleShape;
 
-struct Object
+struct hclTaperedCapsuleShape
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthclTaperedCapsuleShape(Object* p)
+void cleanupLoadedObjecthclTaperedCapsuleShape(hclTaperedCapsuleShape* p)
 {
     p->vf0(0);
 }

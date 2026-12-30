@@ -518,15 +518,15 @@ void init_bhkConvert_vHk2BSScaleSC_BGSBipedObjectForm()
 // @f4 0x142b57110
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSBipedObjectForm {
 // A refcounted entry: dispatch table in front, the shared count behind it.
-struct TheType {
+struct NiRefObject {
     virtual void v0();
     virtual void Destroy();
-    long field08;
+    long m_uiRefCount;
 };
 
 // One slot of the global entry table: the entry pointer plus its padding.
 struct Slot {
-    TheType* node;
+    NiRefObject* node;
     void* pad08;
 };
 
@@ -539,9 +539,9 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
     int i = 0x1fffff;
     Slot* it = (Slot*)&BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
-        TheType* node = (--it)->node;
+        NiRefObject* node = (--it)->node;
         if (node != 0) {
-            if ((_InterlockedDecrement(&node->field08) & 0x3ff) == 0) {
+            if ((_InterlockedDecrement(&node->m_uiRefCount) & 0x3ff) == 0) {
                 node->Destroy();
             }
         }

@@ -321,14 +321,14 @@ struct DXGI_ADAPTER_DESC {
   _LUID AdapterLuid;
 };
 
-struct IUnknown_ {
+struct IUnknown {
   virtual HRESULT_ __stdcall QueryInterface(const GUID_ &riid, void **ppvObject) = 0;
   virtual unsigned long __stdcall AddRef() = 0;
   virtual unsigned long __stdcall Release() = 0;
 };
-struct IDXGIObject : IUnknown_ {
+struct IDXGIObject : IUnknown {
   virtual HRESULT_ __stdcall SetPrivateData(const GUID_ &Name, unsigned DataSize, const void *pData) = 0;
-  virtual HRESULT_ __stdcall SetPrivateDataInterface(const GUID_ &Name, const IUnknown_ *pUnknown) = 0;
+  virtual HRESULT_ __stdcall SetPrivateDataInterface(const GUID_ &Name, const IUnknown *pUnknown) = 0;
   virtual HRESULT_ __stdcall GetPrivateData(const GUID_ &Name, unsigned *pDataSize, void *pData) = 0;
   virtual HRESULT_ __stdcall GetParent(const GUID_ &riid, void **ppParent) = 0;
 };

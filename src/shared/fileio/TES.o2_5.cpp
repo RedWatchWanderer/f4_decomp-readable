@@ -420,7 +420,7 @@ class Type
 
 public:
 	virtual void V0();
-	virtual void V1(Object*);
+	virtual void Add(Object*);
 };
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -436,7 +436,7 @@ Object* SettingT_INIPrefSettingCollection_ctor_float(Object* apThis, unsigned __
 	unsigned int v0 = etMemContextS;
 	etMemContextS = 0x63;
 	SettingT_INIPrefSettingCollection_InitCollection();
-	SettingT_INIPrefSettingCollection_pCollection->V1(apThis);
+	SettingT_INIPrefSettingCollection_pCollection->Add(apThis);
 	etMemContextS = v0;
 	return apThis;
 }

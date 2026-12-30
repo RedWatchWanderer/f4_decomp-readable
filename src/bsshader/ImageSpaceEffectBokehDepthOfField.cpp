@@ -12,7 +12,7 @@ namespace ns_ImageSpaceEffectBokehDepthOfField_dtor {
 
 struct ImageSpaceEffectBokehDepthOfField;
 struct Object2;
-struct Object3;
+struct ImageSpaceEffectParam;
 struct Object4;
 struct Object5;
 struct Object6;
@@ -34,14 +34,14 @@ struct ImageSpaceEffectBokehDepthOfField
 
 struct Object2
 {
-    Object3* m0; // +0x0
+    ImageSpaceEffectParam* m0; // +0x0
     Object4* m8; // +0x8
     Object5* m10; // +0x10
     Object6* m18; // +0x18
     Object7* m20; // +0x20
 };
 
-struct Object3
+struct ImageSpaceEffectParam
 {
     virtual void vf0(int);
 };

@@ -564,61 +564,61 @@ public:
     virtual void GetDecalGroup();
     virtual void InitDefaultWornImpl();
     virtual void HasKeywordHelper();
-    virtual void vf630();
-    virtual void vf638();
-    virtual void vf640();
-    virtual void vf648();
-    virtual void vf650();
-    virtual void vf658();
-    virtual void vf660();
-    virtual void vf668();
-    virtual void vf670();
-    virtual void vf678();
-    virtual void vf680();
-    virtual void vf688();
-    virtual void vf690();
-    virtual void vf698();
-    virtual void vf6a0();
-    virtual void vf6a8();
-    virtual void vf6b0();
-    virtual void vf6b8();
-    virtual void vf6c0();
-    virtual void vf6c8();
-    virtual void vf6d0();
-    virtual void vf6d8();
-    virtual void vf6e0();
-    virtual void vf6e8();
-    virtual void vf6f0();
-    virtual void vf6f8();
-    virtual void vf700();
-    virtual void vf708();
-    virtual void vf710();
-    virtual void vf718();
-    virtual void vf720();
-    virtual void vf728();
-    virtual void vf730();
-    virtual void vf738();
-    virtual void vf740(bool enable, float refraction);  // 740: sets the refraction shader
-    virtual void vf748();
-    virtual void vf750();
-    virtual void vf758();
-    virtual void vf760();
-    virtual void vf768();
-    virtual void vf770();
-    virtual void vf778();
-    virtual void vf780();
-    virtual void vf788();
-    virtual void vf790();
-    virtual void vf798();
-    virtual void vf7a0();
-    virtual void vf7a8();
-    virtual void vf7b0();
-    virtual void vf7b8();
-    virtual void vf7c0();
-    virtual void vf7c8();
-    virtual void vf7d0();
-    virtual void vf7d8();               // 7d8: clears the refraction shader
-    virtual void vf7e0(float alpha);    // 7e0
+    virtual void PlayPickUpSound();
+    virtual void GetHeading();
+    virtual void SetAvoidanceDisabled();
+    virtual void DrawWeaponMagicHands();
+    virtual void SetPosition();
+    virtual void KillDying();
+    virtual void Resurrect();
+    virtual void PutActorInChairBedQuick();
+    virtual void PutActorOnMountQuick();
+    virtual void Update();
+    virtual void UpdateNoAI();
+    virtual void UpdateMotionDrivenState();
+    virtual void UpdateCharacterControllerSimulationSettings();
+    virtual void PotentiallyFixRagdollState();
+    virtual void UpdateNonRenderSafe();
+    virtual void ShouldHandleEquipNow();
+    virtual void SetCrimeGoldValue();
+    virtual void ModCrimeGoldValue();
+    virtual void RemoveCrimeGoldValue();
+    virtual void GetCrimeGoldValue();
+    virtual void GoToPrison();
+    virtual void ServePrisonTime();
+    virtual void PayFine();
+    virtual void GetCurrentEyeLevel();
+    virtual void SetInDialoguewithPlayer();
+    virtual void GetCannibal();
+    virtual void SetCannibal();
+    virtual void GetVampireFeed();
+    virtual void SetVampireFeed();
+    virtual void InitiateVampireFeedPackage();
+    virtual void InitiateCannibalPackage();
+    virtual void GetEyeHeading();
+    virtual void GetEyeAngles();
+    virtual void GetEyeVector();
+    virtual void SetRefraction(bool enable, float refraction);  // 740: sets the refraction shader
+    virtual void GetAcrobatics();
+    virtual void Get3DUpdateFlag();
+    virtual void DropObject();
+    virtual void PickUpObject();
+    virtual void AttachArrow();
+    virtual void DetachArrow();
+    virtual void ReloadWeapon();
+    virtual void UseAmmo();
+    virtual void CalculateCachedOwnerIsInCombatantFaction();
+    virtual void GetCombatGroup();
+    virtual void SetCombatGroup();
+    virtual void CheckValidTarget();
+    virtual void InitiateDialogue();
+    virtual void EndDialogue();
+    virtual void SetUpTalkingActivatorActor();
+    virtual void InitiateFlee();
+    virtual void InitiateGetUpPackage();
+    virtual void PutCreatedPackage();
+    virtual void UpdateAlpha();               // 7d8: clears the refraction shader
+    virtual void SetAlpha(float alpha);    // 7e0
 
     const char* GetBaseFullName();        // the reference's name
 
@@ -667,15 +667,15 @@ bool Cmd_SetActorRefraction_Execute(const SCRIPT_PARAMETER* apParameters, const 
         const float floored = chameleon < 0.0f ? 0.0f : chameleon;
         chameleon = floored > 1.0f ? 1.0f : floored;
         if (chameleon > 0.0f && actor == pPlayer_2) {
-            actor->vf7e0(1.0f);
+            actor->SetAlpha(1.0f);
             const float high = MagicSystem_GetInvisibilityMaxRefraction();
             const float low = MagicSystem_GetInvisibilityMinRefraction();
-            actor->vf740(true, (1.0f - chameleon * 0.01f) * (high - low) + low);
+            actor->SetRefraction(true, (1.0f - chameleon * 0.01f) * (high - low) + low);
         } else if (famount > 0.0f) {
-            actor->vf740(true, famount);
+            actor->SetRefraction(true, famount);
         } else {
-            actor->vf740(false, 0.0f);
-            actor->vf7d8();
+            actor->SetRefraction(false, 0.0f);
+            actor->UpdateAlpha();
         }
         if (Script_m_bSystemOutput) {
             ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;

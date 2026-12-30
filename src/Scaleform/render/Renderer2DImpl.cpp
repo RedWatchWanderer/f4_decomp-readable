@@ -417,24 +417,24 @@ struct TreeCacheRoot
     Object2 pairs[16];
 };
 
-struct Manager
+struct MemoryHeap
 {
     virtual void unk00() = 0;
-    virtual void unk08() = 0;
-    virtual void unk10() = 0;
-    virtual void unk18() = 0;
-    virtual void unk20() = 0;
-    virtual void unk28() = 0;
-    virtual void unk30() = 0;
-    virtual void unk38() = 0;
-    virtual void unk40() = 0;
+    virtual void CreateArena() = 0;
+    virtual void DestroyArena() = 0;
+    virtual void ArenaIsEmpty() = 0;
+    virtual void CreateHeap() = 0;
+    virtual void SetLimitHandler() = 0;
+    virtual void SetLimit() = 0;
+    virtual void AddRef() = 0;
+    virtual void Release() = 0;
     virtual void unk48() = 0;
     virtual void unk50() = 0;
-    virtual void unk58() = 0;
-    virtual void unk60() = 0;
+    virtual void Realloc() = 0;
+    virtual void Free() = 0;
     virtual void unk68() = 0;
     virtual void unk70() = 0;
-    virtual void* unk78(TreeCacheRoot* object) = 0;
+    virtual void* GetAllocHeap(TreeCacheRoot* object) = 0;
 };
 
 extern void* Scaleform_Render_TreeCacheContainer_vftable;
@@ -463,7 +463,7 @@ TreeCacheRoot* Scaleform_Render_TreeCacheRoot_ctor(TreeCacheRoot* object, void* 
     object->pUpdateList = 0;
     object->DepthUpdatesChained = 0;
 
-    void* result = (*reinterpret_cast<Manager**>(&Scaleform_Memory_pGlobalHeap))->unk78(object);
+    void* result = (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->GetAllocHeap(object);
 
     object->DepthUpdates_DepthUsed = 0;
     object->DepthUpdates_pDepth = object->pairs;
@@ -487,25 +487,25 @@ TreeCacheRoot* Scaleform_Render_TreeCacheRoot_ctor(TreeCacheRoot* object, void* 
 
 // @f4 0x142323cc0
 namespace ns_Scaleform_HashSet_dtor_GradientImage {
-class HeapAllocator
+class MemoryHeap
 {
 public:
     virtual void Func00();
-    virtual void Func01();
-    virtual void Func02();
-    virtual void Func03();
-    virtual void Func04();
-    virtual void Func05();
-    virtual void Func06();
-    virtual void Func07();
-    virtual void Func08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void Func09();
     virtual void Func10();
-    virtual void Func11();
+    virtual void Realloc();
     virtual void Deallocate(void* block);
 };
 
-extern HeapAllocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 
 struct TableData
@@ -540,25 +540,25 @@ void Scaleform_HashSet_dtor_GradientImage(TableOwner* owner)
 
 // @f4 0x142323d20
 namespace ns_Scaleform_HashSet_dtor_PrimitiveFill {
-class HeapAllocator
+class MemoryHeap
 {
 public:
     virtual void Func00();
-    virtual void Func01();
-    virtual void Func02();
-    virtual void Func03();
-    virtual void Func04();
-    virtual void Func05();
-    virtual void Func06();
-    virtual void Func07();
-    virtual void Func08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void Func09();
     virtual void Func10();
-    virtual void Func11();
+    virtual void Realloc();
     virtual void Deallocate(void* block);
 };
 
-extern HeapAllocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 
 struct TableData
@@ -593,25 +593,25 @@ void Scaleform_HashSet_dtor_PrimitiveFill(TableOwner* owner)
 
 // @f4 0x142323d80
 namespace ns_Scaleform_HashSetBase_dtor_GradientImage {
-class HeapAllocator
+class MemoryHeap
 {
 public:
     virtual void Func00();
-    virtual void Func01();
-    virtual void Func02();
-    virtual void Func03();
-    virtual void Func04();
-    virtual void Func05();
-    virtual void Func06();
-    virtual void Func07();
-    virtual void Func08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void Func09();
     virtual void Func10();
-    virtual void Func11();
+    virtual void Realloc();
     virtual void Deallocate(void* block);
 };
 
-extern HeapAllocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 
 struct TableData
@@ -646,25 +646,25 @@ void Scaleform_HashSetBase_dtor_GradientImage(TableOwner* owner)
 
 // @f4 0x142323de0
 namespace ns_Scaleform_HashSetBase_dtor_PrimitiveFill {
-class HeapAllocator
+class MemoryHeap
 {
 public:
     virtual void Func00();
-    virtual void Func01();
-    virtual void Func02();
-    virtual void Func03();
-    virtual void Func04();
-    virtual void Func05();
-    virtual void Func06();
-    virtual void Func07();
-    virtual void Func08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void Func09();
     virtual void Func10();
-    virtual void Func11();
+    virtual void Realloc();
     virtual void Deallocate(void* block);
 };
 
-extern HeapAllocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 
 struct TableData
@@ -699,25 +699,25 @@ void Scaleform_HashSetBase_dtor_PrimitiveFill(TableOwner* owner)
 
 // @f4 0x142323e40
 namespace ns_Scaleform_HashSetLH_dtor_GradientImage {
-class HeapAllocator
+class MemoryHeap
 {
 public:
     virtual void Func00();
-    virtual void Func01();
-    virtual void Func02();
-    virtual void Func03();
-    virtual void Func04();
-    virtual void Func05();
-    virtual void Func06();
-    virtual void Func07();
-    virtual void Func08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void Func09();
     virtual void Func10();
-    virtual void Func11();
+    virtual void Realloc();
     virtual void Deallocate(void* block);
 };
 
-extern HeapAllocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 
 struct TableData
@@ -752,25 +752,25 @@ void Scaleform_HashSetLH_dtor_GradientImage(TableOwner* owner)
 
 // @f4 0x142323ea0
 namespace ns_Scaleform_HashSetLH_dtor_PrimitiveFill {
-class HeapAllocator
+class MemoryHeap
 {
 public:
     virtual void Func00();
-    virtual void Func01();
-    virtual void Func02();
-    virtual void Func03();
-    virtual void Func04();
-    virtual void Func05();
-    virtual void Func06();
-    virtual void Func07();
-    virtual void Func08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void Func09();
     virtual void Func10();
-    virtual void Func11();
+    virtual void Realloc();
     virtual void Deallocate(void* block);
 };
 
-extern HeapAllocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 
 struct TableData
@@ -887,22 +887,22 @@ void Scaleform_Render_MeshKeyManager_dtor(MeshKeyManager* self)
 // @f4 0x142323ff0
 namespace ns_Scaleform_Render_PrimitiveFillManager_dtor {
 
-class Manager
+class MemoryHeap
 {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void unk48();
     virtual void unk50();
-    virtual void unk58();
-    virtual void unk60(void* block);
+    virtual void Realloc();
+    virtual void Free(void* block);
 };
 
 extern HandleManager* Scaleform_Memory_pGlobalHeap;
@@ -930,7 +930,7 @@ struct TableRef
                     table->entries[index].key = -2;
             }
 
-            ((Manager*)Scaleform_Memory_pGlobalHeap)->unk60(table);
+            ((MemoryHeap*)Scaleform_Memory_pGlobalHeap)->Free(table);
             table = 0;
         }
     }
@@ -1438,11 +1438,11 @@ namespace ns_Scaleform_Render_Renderer2DImpl_EndFrame {
 struct HAL
 {
     virtual void unk00();
-    virtual void unk01();
-    virtual void unk02();
-    virtual void unk03();
-    virtual void unk04();
-    virtual void unk05();
+    virtual void initHAL();
+    virtual void initMatrices();
+    virtual void shutdownHAL();
+    virtual void IsInitialized();
+    virtual void BeginFrame();
     virtual void Shutdown(); // slot 6
 };
 
@@ -1554,13 +1554,13 @@ namespace ns_Scaleform_Render_Renderer2DImpl_FinishFrame {
 class HAL {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();  // 38
+    virtual void initHAL();
+    virtual void initMatrices();
+    virtual void shutdownHAL();
+    virtual void IsInitialized();
+    virtual void BeginFrame();
+    virtual void EndFrame();
+    virtual void FinishFrame();  // 38
 };
 
 struct Renderer2DImpl {
@@ -1581,7 +1581,7 @@ struct Renderer2DImpl {
 
 void Renderer2DImpl::Scaleform_Render_Renderer2DImpl_FinishFrame()
 {
-    inner->Unk07();
+    inner->FinishFrame();
 }
 }   // namespace ns_Scaleform_Render_Renderer2DImpl_FinishFrame
 
@@ -1596,7 +1596,7 @@ struct ListLinks {
 };
 
 // The polymorphic part of a listed object.
-struct ListedObjectBase {
+struct TreeCacheContainer {
     virtual void Function0();
     virtual void Function1();
     virtual void Function2();
@@ -1613,7 +1613,7 @@ struct ListedObjectBase {
 };
 
 // An object kept in the owner's list: vtable, list links, then its source.
-struct TreeCacheRoot : ListedObjectBase, ListLinks {
+struct TreeCacheRoot : TreeCacheContainer, ListLinks {
     void* pRoot;
     void* pNode;
 };
@@ -2124,13 +2124,13 @@ void Scaleform_Render_Renderer2DImpl_OnHALEvent(Renderer2DImpl* self, int type) 
 
 // @f4 0x142325400
 namespace ns_Scaleform_Render_Renderer2DImpl_SetGlyphCacheParam {
-class DispatchInterface_8d {
+class HAL {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t IsInitialized() = 0;
 };
 uint64_t Scaleform_Render_GlyphCache_Initialize(uint64_t, uint64_t, uint64_t);
 
@@ -2165,7 +2165,7 @@ uint64_t Scaleform_Render_Renderer2DImpl_SetGlyphCacheParam(uint64_t self, uint6
     const uint32_t value27 = *reinterpret_cast<const uint32_t*>(param + 0x34);
     *reinterpret_cast<uint32_t*>(self + 0xe14) = value27;
     const uint64_t value29 = *reinterpret_cast<const uint64_t*>(self + 0x50);
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_8d*>(value29)->Invoke();
+    const uint64_t callResult1 = reinterpret_cast<HAL*>(value29)->IsInitialized();
     if (static_cast<uint8_t>(callResult1) == 0) {
         return callResult1;
     }

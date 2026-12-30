@@ -303,8 +303,8 @@ public:
     virtual void PreAttachUpdate();
     virtual void PostAttachUpdate();
     virtual void OnVisible();
-    virtual void unknown1D0();
-    virtual void unknown1D8();
+    virtual void AttachChild();
+    virtual void InsertChildAt();
     virtual void unknown1E0();
     virtual void unknown1E8(NiAVObject* object);
 
@@ -571,13 +571,13 @@ public:
 
 extern ViewCaster* BSTSingletonSDMBase_pinstanceS_ViewCaster;
 
-class SingletonObject
+class PlayerCamera
 {
 public:
-    virtual ~SingletonObject();
+    virtual ~PlayerCamera();
 };
 
-extern SingletonObject* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
+extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 
 class UIManager
 {
@@ -657,33 +657,33 @@ typedef BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSText
 extern TextureEntry* hPipBoyLightGoboTexture;
 extern BSResource::EntryDB<BSTextureDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 
-class RefCountedEntry
+class IOTask
 {
 public:
-    virtual ~RefCountedEntry();
+    virtual ~IOTask();
     uint8_t unknown008[0x28];
-    long unknown030;
+    long iRefCount;
 };
 
 class RefCountedEntryPtr
 {
 public:
-    RefCountedEntryPtr& operator=(RefCountedEntry* ptr)
+    RefCountedEntryPtr& operator=(IOTask* ptr)
     {
         if (m_ptr != ptr)
         {
-            RefCountedEntry* oldPtr = m_ptr;
+            IOTask* oldPtr = m_ptr;
             if (ptr)
-                _InterlockedIncrement(&ptr->unknown030);
+                _InterlockedIncrement(&ptr->iRefCount);
             m_ptr = ptr;
-            if (oldPtr && _InterlockedDecrement(&oldPtr->unknown030) == 0)
+            if (oldPtr && _InterlockedDecrement(&oldPtr->iRefCount) == 0)
                 delete oldPtr;
         }
         return *this;
     }
 
 private:
-    RefCountedEntry* m_ptr;
+    IOTask* m_ptr;
 };
 
 extern RefCountedEntryPtr PerkUtilities_spGrenadeTrajectoryPreload;
@@ -1071,7 +1071,7 @@ PlayerCharacter::~PlayerCharacter()
     }
     if (BSTSingletonSDMBase_pinstanceS_PlayerCamera)
     {
-        BSTSingletonSDMBase_pinstanceS_PlayerCamera->~SingletonObject();
+        BSTSingletonSDMBase_pinstanceS_PlayerCamera->~PlayerCamera();
         BSTSingletonSDMBase_pinstanceS_PlayerCamera = nullptr;
     }
     if (BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)

@@ -324,8 +324,8 @@ extern char *BSTSingletonSDMBase_pinstanceS_AnimationDataSetupEvent, *BSTSinglet
 extern void BSTEventSource_AnimationDataSetupEvent_UnregisterSink(void *, void *), BSTEventSource_AnimationDataCleanupEvent_UnregisterSink(void *, void *);
 extern void BSTArrayBase_dtor(BSTArrayBase *),
     BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator *);
-struct Instance {
-  virtual ~Instance();
+struct BGSSynchronizedAnimationInstance {
+  virtual ~BGSSynchronizedAnimationInstance();
   volatile long refs;
   void Release() {
     if (!_InterlockedDecrement(&refs))
@@ -333,16 +333,16 @@ struct Instance {
   }
 };
 struct InstancePtr {
-  Instance *ptr;
+  BGSSynchronizedAnimationInstance *ptr;
   void Reset() {
-    Instance *old = ptr;
+    BGSSynchronizedAnimationInstance *old = ptr;
     if (old) {
       ptr = 0;
       old->Release();
     }
   }
   ~InstancePtr() {
-    Instance *old = ptr;
+    BGSSynchronizedAnimationInstance *old = ptr;
     if (old)
       old->Release();
   }

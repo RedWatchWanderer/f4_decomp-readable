@@ -6916,12 +6916,12 @@ hknpStaticCompoundShapeKeyMask::hknpStaticCompoundShapeKeyMask(
 
 // @f4 0x141570680
 namespace ns_hknpCompoundShapeInternalsKeyMask_dtor {
-class ScrapAllocator {
+class hkMemoryAllocator {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void Deallocate(void* memory, uint32_t size);
 };
 
@@ -6933,7 +6933,7 @@ struct hkArray {
         size = 0;
         int32_t current = capacityAndFlags;
         if (current >= 0) {
-            reinterpret_cast<ScrapAllocator*>(&hkContainerHeapAllocator_s_alloc)->Deallocate(data, (current & 0x3fffffff) * static_cast<uint32_t>(sizeof(T)));
+            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->Deallocate(data, (current & 0x3fffffff) * static_cast<uint32_t>(sizeof(T)));
         }
         data = 0;
         capacityAndFlags = 0x80000000;
@@ -6956,9 +6956,9 @@ public:
     uint32_t unk0c;
 };
 
-class hknpShapeKeyMaskEntry {
+class hknpShapeKeyMask {
 public:
-    virtual ~hknpShapeKeyMaskEntry();
+    virtual ~hknpShapeKeyMask();
 };
 
 // src: RTTI
@@ -6972,7 +6972,7 @@ public:
         }
     }
 
-    hkArray<hknpShapeKeyMaskEntry*> instanceMasks;
+    hkArray<hknpShapeKeyMask*> instanceMasks;
     hkArray<uint32_t> filter;
 };
 

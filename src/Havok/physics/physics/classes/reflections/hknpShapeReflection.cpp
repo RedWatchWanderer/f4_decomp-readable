@@ -42,14 +42,14 @@ void finishLoadedObjecthknpShape(void* apThis)
 namespace ns_cleanupLoadedObjecthknpShape {
 // cleanupLoadedObjecthknpShape: calls the object's first virtual function with 0.
 // src: reasoned (name unknown)
-class Object {
+class hknpShape {
 public:
     virtual void Unk00(uint32_t a_arg);
 
     void cleanupLoadedObjecthknpShape();
 };
 
-void Object::cleanupLoadedObjecthknpShape()
+void hknpShape::cleanupLoadedObjecthknpShape()
 {
     Unk00(0);
 }
@@ -91,14 +91,14 @@ void finishLoadedObjecthknpShapeMassProperties(void* p)
 namespace ns_cleanupLoadedObjecthknpShapeMassProperties {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hknpShapeMassProperties;
 
-struct Object
+struct hknpShapeMassProperties
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthknpShapeMassProperties(Object* p)
+void cleanupLoadedObjecthknpShapeMassProperties(hknpShapeMassProperties* p)
 {
     p->vf0(0);
 }

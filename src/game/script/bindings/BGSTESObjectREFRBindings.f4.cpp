@@ -156,7 +156,7 @@ struct CachedErrorMessageText : ScriptErrorMessage
 };
 
 // The script virtual machine: slot 0x3C reports an error on a stack with a severity.
-struct ScriptMachine
+struct IVirtualMachine
 {
 	virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
 	virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
@@ -179,31 +179,31 @@ struct ScriptMachine
 int FormatTextBuffer(char* a_buffer, size_t a_size, const char* a_format, ...);
 
 // The actor value the error is about: slot 0x3A gives its editor name.
-struct ActorValueForm
+struct ActorValueInfo
 {
-	virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-	virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-	virtual void v08(); virtual void v09(); virtual void v0A(); virtual void v0B();
-	virtual void v0C(); virtual void v0D(); virtual void v0E(); virtual void v0F();
-	virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
-	virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
-	virtual void v18(); virtual void v19(); virtual void v1A(); virtual void v1B();
-	virtual void v1C(); virtual void v1D(); virtual void v1E(); virtual void v1F();
-	virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
-	virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
-	virtual void v28(); virtual void v29(); virtual void v2A(); virtual void v2B();
-	virtual void v2C(); virtual void v2D(); virtual void v2E(); virtual void v2F();
-	virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33();
-	virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37();
-	virtual void v38(); virtual void v39();
+	virtual void v00(); virtual void GetFormComponentType(); virtual void InitializeDataComponent(); virtual void ClearDataComponent();
+	virtual void InitComponent(); virtual void v05(); virtual void v06(); virtual void InitializeData();
+	virtual void ClearData(); virtual void Load(); virtual void LoadPartial(); virtual void LoadEdit();
+	virtual void CreateDuplicateForm(); virtual void AddChange(); virtual void RemoveChange(); virtual void FindInFileFast();
+	virtual void CheckSaveGame(); virtual void SaveGame(); virtual void LoadGame(); virtual void InitLoadGame();
+	virtual void FinishLoadGame(); virtual void Revert(); virtual void InitItemImpl(); virtual void GetRevertFile();
+	virtual void GetDescriptionOwnerFile(); virtual void GetSavedFormType(); virtual void GetFormDetailedString(); virtual void GetKnown();
+	virtual void GetRandomAnim(); virtual void GetPlayable(); virtual void IsHeadingMarker(); virtual void IsHeadtrackMarker();
+	virtual void GetDangerous(); virtual void QHasCurrents(); virtual void GetObstacle(); virtual void QIsLODLandObject();
+	virtual void GetOnLocalMap(); virtual void GetMustUpdate(); virtual void SetOnLocalMap(); virtual void GetIgnoredBySandbox();
+	virtual void SetDelete(); virtual void SetAltered(); virtual void SaveObjectBound(); virtual void LoadObjectBound();
+	virtual void SavePreviewTransform(); virtual void LoadPreviewTransform(); virtual void IsBoundObject(); virtual void IsObject();
+	virtual void IsMagicItem(); virtual void IsWater(); virtual void v32(); virtual void v33();
+	virtual void GetRefCount(); virtual void GetTextForParsedSubTag(); virtual void Copy(); virtual void BelongsInGroup();
+	virtual void CreateGroupData(); virtual void GetFormEditorIDLength();
 	virtual const char* GetEditorName();
 
-	void GameScript_LogOPError(const char* a_problem, ScriptMachine* a_machine, unsigned int a_stack);
+	void GameScript_LogOPError(const char* a_problem, IVirtualMachine* a_machine, unsigned int a_stack);
 };
 
 // Reports a script error about this actor value: 'Actor Value "<name>" <problem>.', both parts cut to 79
 // characters, as a severity-2 error on the given stack.
-void ActorValueForm::GameScript_LogOPError(const char* asError, ScriptMachine* apVM, unsigned int auiStackID)
+void ActorValueInfo::GameScript_LogOPError(const char* asError, IVirtualMachine* apVM, unsigned int auiStackID)
 {
 	char snameBuffer[80];
 	strncpy_s(snameBuffer, GetEditorName(), 79);
@@ -1511,12 +1511,12 @@ public:
 struct IMovementInterface
 {
     virtual ~IMovementInterface();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual void Unk20();
-    virtual void Unk28();
-    virtual void Unk30();
+    virtual void OnPathFailed();
+    virtual void OnNewPath();
+    virtual void OnPathComplete();
+    virtual void OnCommandModeTravel();
+    virtual void AllowPlayerDialogueWarping();
+    virtual void ResetStateToIdle();
 };
 
 // src: PC_PDB_2019 (MovementControllerNPC)
@@ -1639,7 +1639,7 @@ void MoveObjectTo(TESObjectREFR& aObj, const BSPointerHandle<TESObjectREFR, BSUn
         {
             IMovementInterface* pInterface = pActor->QMovementControllerNPC()->GetInterface(IMovementSetWarp_TypeString);
             if (pInterface)
-                pInterface->Unk30();
+                pInterface->ResetStateToIdle();
         }
         pActor->WarpTo(aTargetPosition, aTargetRotation.z, 0.0f, apTargetCell, apTargetWorldSpace, true, false, true);
     }
@@ -4757,70 +4757,70 @@ public:
     virtual void GetFilledSlotsImpl();  // 0x240
     virtual void GetDesirability();  // 0x248
     virtual void Predestroy();  // 0x250
-    virtual void Unk258();  // 0x258
+    virtual void PreModelLoaderQueueing();  // 0x258
     virtual void GetEditorLocation();  // 0x260
     virtual void Unk268();  // 0x268
-    virtual void Unk270();  // 0x270
-    virtual void Unk278();  // 0x278
+    virtual void IsTalking();  // 0x270
+    virtual void ForceEditorLocation();  // 0x278
     virtual void Update3DPosition();  // 0x280
     virtual void UpdateSoundCallBack();  // 0x288
-    virtual void Unk290();  // 0x290
-    virtual void Unk298();  // 0x298
-    virtual void Unk2A0();  // 0x2a0
-    virtual void Unk2A8();  // 0x2a8
-    virtual void Unk2B0();  // 0x2b0
+    virtual void SetDialoguewithPlayer();  // 0x290
+    virtual void AddDynamicIdleCRC();  // 0x298
+    virtual void GetPreviousDynamicIdleCRCS();  // 0x2a0
+    virtual void GetFullLODRef();  // 0x2a8
+    virtual void SetFullLODRef();  // 0x2b0
     virtual void GetExtraValue();  // 0x2b8
-    virtual void Unk2C0();  // 0x2c0
-    virtual void Unk2C8();  // 0x2c8
-    virtual void Unk2D0();  // 0x2d0
-    virtual void Unk2D8();  // 0x2d8
-    virtual void Unk2E0();  // 0x2e0
-    virtual void Unk2E8();  // 0x2e8
+    virtual void QCanUpdateSync();  // 0x2c0
+    virtual void GetAllowPromoteToPersistent();  // 0x2c8
+    virtual void DoesFloat();  // 0x2d0
+    virtual void CheckForCurrentAliasPackage();  // 0x2d8
+    virtual void GetCurrentScene();  // 0x2e0
+    virtual void SetCurrentScene();  // 0x2e8
     virtual void UpdateInDialogue();  // 0x2f0
-    virtual void Unk2F8();  // 0x2f8
-    virtual void Unk300();  // 0x300
+    virtual void GetExclusiveBranch();  // 0x2f8
+    virtual void SetExclusiveBranch();  // 0x300
     virtual void StopCurrentDialogue();  // 0x308
     virtual void FadeCurrentDialogue();  // 0x310
-    virtual void Unk318();  // 0x318
-    virtual void Unk320();  // 0x320
+    virtual void PauseCurrentDialogue();  // 0x318
+    virtual void ResumeCurrentDialogue();  // 0x320
     virtual void SetActorCause();  // 0x328
-    virtual void Unk330();  // 0x330
+    virtual void GetActorCause();  // 0x330
     virtual void GetActorWidthOrRefDiameter();  // 0x338
     virtual void GetActorHeightOrRefBound();  // 0x340
-    virtual void Unk348();  // 0x348
-    virtual void Unk350();  // 0x350
+    virtual void GetStartingAngle();  // 0x348
+    virtual void GetStartingLocation();  // 0x350
     virtual void SetStartingPosition();  // 0x358
     virtual void UpdateRefLight();  // 0x360
     virtual void RemoveItem();  // 0x368
-    virtual void Unk370();  // 0x370
-    virtual void Unk378();  // 0x378
+    virtual void AddWornOutfitImpl();  // 0x370
+    virtual void AddWornItem();  // 0x378
     virtual void Unk380();  // 0x380
     virtual void Unk388();  // 0x388
     virtual void DispatchToOptionalChild();  // 0x390
     virtual void SendContainerChangedEvent();  // 0x398
-    virtual void Unk3A0();  // 0x3a0
+    virtual void UnequipArmorFromSlot();  // 0x3a0
     virtual void RemoveAllObjectsWorn();  // 0x3a8
     virtual void PostRemoveWornObject();  // 0x3b0
-    virtual void Unk3B8();  // 0x3b8
-    virtual void Unk3C0();  // 0x3c0
-    virtual void Unk3C8();  // 0x3c8
+    virtual void Set3DUpdateFlag();  // 0x3b8
+    virtual void ClearAll3DUpdateFlags();  // 0x3c0
+    virtual void AdjustItemWeight();  // 0x3c8
     virtual void AddObjecttoContainer();  // 0x3d0
     virtual void GetLookingAtLocation();  // 0x3d8
     virtual void GetMagicCaster();  // 0x3e0
     virtual void GetMagicTarget();  // 0x3e8
-    virtual void Unk3F0();  // 0x3f0
-    virtual void Unk3F8();  // 0x3f8
-    virtual void Unk400();  // 0x400
-    virtual void Unk408();  // 0x408
-    virtual void Unk410();  // 0x410
-    virtual void Unk418();  // 0x418
+    virtual void IsChild();  // 0x3f0
+    virtual void GetTemplateActorBase();  // 0x3f8
+    virtual void SetTemplateActorBase();  // 0x400
+    virtual void GetFaceNodeSkinned();  // 0x408
+    virtual void GetFaceNode();  // 0x410
+    virtual void ClampToGround();  // 0x418
     virtual void DetachHavok();  // 0x420
     virtual void InitHavok();  // 0x428
     virtual void Load3D();  // 0x430
     virtual void Release3DRelatedData();  // 0x438
     virtual void Set3D();  // 0x440
     virtual void ShouldBackgroundClone();  // 0x448
-    virtual void Unk450();  // 0x450
+    virtual void IsReadyForAttach();  // 0x450
     virtual void Unk458();  // 0x458
     virtual NiAVObject* Get3D() const;  // 0x460
 
@@ -11395,123 +11395,123 @@ public:
     virtual void GetFilledSlots();
     virtual void GetFilledSlotsImpl();
     virtual void GetDesirability();
-    virtual void Unk250();
-    virtual void Unk258();
+    virtual void Predestroy();
+    virtual void PreModelLoaderQueueing();
     virtual void Unk260();
     virtual void Unk268();
-    virtual void Unk270();
-    virtual void Unk278();
-    virtual void Unk280();
-    virtual void Unk288();
-    virtual void Unk290();
-    virtual void Unk298();
-    virtual void Unk2A0();
-    virtual void Unk2A8();
-    virtual void Unk2B0();
-    virtual void Unk2B8();
-    virtual void Unk2C0();
-    virtual void Unk2C8();
-    virtual void Unk2D0();
-    virtual void Unk2D8();
-    virtual void Unk2E0();
-    virtual void Unk2E8();
-    virtual void Unk2F0();
-    virtual void Unk2F8();
-    virtual void Unk300();
-    virtual void Unk308();
-    virtual void Unk310();
-    virtual void Unk318();
-    virtual void Unk320();
-    virtual void Unk328();
-    virtual void Unk330();
-    virtual void Unk338();
-    virtual void Unk340();
-    virtual void Unk348();
-    virtual void Unk350();
-    virtual void Unk358();
-    virtual void Unk360();
-    virtual void Unk368();
-    virtual void Unk370();
-    virtual void Unk378();
+    virtual void IsTalking();
+    virtual void ForceEditorLocation();
+    virtual void Update3DPosition();
+    virtual void UpdateSoundCallBack();
+    virtual void SetDialoguewithPlayer();
+    virtual void AddDynamicIdleCRC();
+    virtual void GetPreviousDynamicIdleCRCS();
+    virtual void GetFullLODRef();
+    virtual void SetFullLODRef();
+    virtual void GetSequencer();
+    virtual void QCanUpdateSync();
+    virtual void GetAllowPromoteToPersistent();
+    virtual void DoesFloat();
+    virtual void CheckForCurrentAliasPackage();
+    virtual void GetCurrentScene();
+    virtual void SetCurrentScene();
+    virtual void UpdateInDialogue();
+    virtual void GetExclusiveBranch();
+    virtual void SetExclusiveBranch();
+    virtual void StopCurrentDialogue();
+    virtual void FadeCurrentDialogue();
+    virtual void PauseCurrentDialogue();
+    virtual void ResumeCurrentDialogue();
+    virtual void SetActorCause();
+    virtual void GetActorCause();
+    virtual void GetActorWidthOrRefDiameter();
+    virtual void GetActorHeightOrRefBound();
+    virtual void GetStartingAngle();
+    virtual void GetStartingLocation();
+    virtual void SetStartingPosition();
+    virtual void UpdateRefLight();
+    virtual void RemoveItem();
+    virtual void AddWornOutfitImpl();
+    virtual void AddWornItem();
     virtual void Unk380();
     virtual void Unk388();
-    virtual void Unk390();
-    virtual void Unk398();
-    virtual void Unk3A0();
-    virtual void Unk3A8();
-    virtual void Unk3B0();
-    virtual void Unk3B8();
-    virtual void Unk3C0();
-    virtual void Unk3C8();
-    virtual void Unk3D0();
-    virtual void Unk3D8();
-    virtual void Unk3E0();
-    virtual void Unk3E8();
-    virtual void Unk3F0();
-    virtual void Unk3F8();
-    virtual void Unk400();
-    virtual void Unk408();
-    virtual void Unk410();
-    virtual void Unk418();
-    virtual void Unk420();
-    virtual void Unk428();
-    virtual void Unk430();
-    virtual void Unk438();
-    virtual void Unk440();
-    virtual void Unk448();
-    virtual void Unk450();
+    virtual void SetEquipStateLocked();
+    virtual void SendContainerChangedEvent();
+    virtual void UnequipArmorFromSlot();
+    virtual void RemoveAllObjectsWorn();
+    virtual void PostRemoveWornObject();
+    virtual void Set3DUpdateFlag();
+    virtual void ClearAll3DUpdateFlags();
+    virtual void AdjustItemWeight();
+    virtual void AddObjecttoContainer();
+    virtual void GetLookingAtLocation();
+    virtual void GetMagicCaster();
+    virtual void GetMagicTarget();
+    virtual void IsChild();
+    virtual void GetTemplateActorBase();
+    virtual void SetTemplateActorBase();
+    virtual void GetFaceNodeSkinned();
+    virtual void GetFaceNode();
+    virtual void ClampToGround();
+    virtual void DetachHavok();
+    virtual void InitHavok();
+    virtual void Load3D();
+    virtual void Release3DRelatedData();
+    virtual void Set3D();
+    virtual void ShouldBackgroundClone();
+    virtual void IsReadyForAttach();
     virtual void Unk458();
     virtual void Unk460();
-    virtual void Unk468();
-    virtual void Unk470();
-    virtual void Unk478();
-    virtual void Unk480();
-    virtual void Unk488();
-    virtual void Unk490();
-    virtual void Unk498();
-    virtual void Unk4A0();
-    virtual void Unk4A8();
-    virtual void Unk4B0();
-    virtual void Unk4B8();
-    virtual void Unk4C0();
-    virtual void Unk4C8();
-    virtual void Unk4D0();
-    virtual void Unk4D8();
-    virtual void Unk4E0();
-    virtual void Unk4E8();
-    virtual void Unk4F0();
-    virtual void Unk4F8();
-    virtual void Unk500();
+    virtual void GetFullyLoaded3D();
+    virtual void Is3rdPersonVisible();
+    virtual void PopulateGraphProjectsToLoad();
+    virtual void GetTESModel();
+    virtual void GetVisualsRace();
+    virtual void GetPhysicsTransform();
+    virtual void GetBoundMin();
+    virtual void GetBoundMax();
+    virtual void GetBehaviorRootNameOverrides();
+    virtual void GetBehaviorRootNameReplacement();
+    virtual void GetBehaviorRootData();
+    virtual void OnHeadInitialized();
+    virtual void InitNonNPCAnimation();
+    virtual void CheckAndFixSkinAndBoneOrder();
+    virtual void ModifyAnimationUpdateData();
+    virtual void ShouldSaveAnimationOnUnloading();
+    virtual void ShouldSaveAnimationOnSaving();
+    virtual void ShouldPerformRevert();
+    virtual void UpdateAnimation();
+    virtual void CollectPickNodes();
     virtual void Unk508();
     virtual void Unk510();
-    virtual void Unk518();
-    virtual void Unk520();
-    virtual void Unk528();
-    virtual void Unk530();
-    virtual void Unk538();
-    virtual void Unk540();
-    virtual void Unk548();
+    virtual void GetCurrentBiped();
+    virtual void SetBiped();
+    virtual void AttachWeapon();
+    virtual void RemoveWeapon();
+    virtual void CreateInventoryList();
+    virtual void DestroyInventoryList();
+    virtual void SetRunsInLow();
     virtual void SetObjectReference(TESBoundObject* apObject);
-    virtual void Unk558();
-    virtual void Unk560();
-    virtual void Unk568();
-    virtual void Unk570();
-    virtual void Unk578();
-    virtual void Unk580();
-    virtual void Unk588();
-    virtual void Unk590();
+    virtual void MoveHavok();
+    virtual void GetLinearVelocity();
+    virtual void ApplyMovementDelta();
+    virtual void SetActionComplete();
+    virtual void SetMovementComplete();
+    virtual void Disable();
+    virtual void ResetInventory();
+    virtual void GetCurrent3D();
     virtual void Unk598();
     virtual void Unk5A0();
     virtual void Unk5A8();
     virtual void Unk5B0();
-    virtual void Unk5B8();
-    virtual void Unk5C0();
-    virtual void Unk5C8();
-    virtual void Unk5D0();
-    virtual void Unk5D8();
-    virtual void Unk5E0();
-    virtual void Unk5E8();
-    virtual void Unk5F0();
+    virtual void OnAddCellPerformQueueReference();
+    virtual void DoMoveToHigh();
+    virtual void TryMoveToMiddleLow();
+    virtual void TryChangeSkyCellActorsProcessLevel();
+    virtual void SetDisplayGeometry();
+    virtual void TryUpdateActorLastSeenTime();
+    virtual void SaveGameTest();
+    virtual void GetSaveParentCell();
     virtual void SetParentCell(TESObjectCELL* apCell);
 
     TESFileArray* SourceFiles;
@@ -13378,12 +13378,12 @@ struct DependentManagerPtr {
     BSAnimationGraphManager* manager;
 };
 
-struct AnimGraphHolder {
+struct IAnimationGraphManagerHolder {
     virtual void unk00() {}
-    virtual void unk08() {}
-    virtual void unk10() {}
-    virtual void unk18() {}
-    virtual bool unk20(void* out) { return false; }
+    virtual void NotifyAnimationGraphImpl() {}
+    virtual void EventSuccessfullyProcessed() {}
+    virtual void ModifyInitialAnimationStateImpl() {}
+    virtual bool GetAnimationGraphManagerImpl(void* out) { return false; }
 };
 
 
@@ -13397,7 +13397,7 @@ struct ObjectRef {
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
-    AnimGraphHolder graphHolder;
+    IAnimationGraphManagerHolder graphHolder;
     uint64_t unk50;
     uint64_t unk58;
     uint64_t unk60;
@@ -13438,11 +13438,11 @@ bool GameScript_mem_ObjectReference_RemoveDependentAnimatedObjectReference(IVirt
     DependentManagerPtr dependentManager;
     bool result = false;
 
-    if (self->graphHolder.unk20(&spselfManager))
+    if (self->graphHolder.GetAnimationGraphManagerImpl(&spselfManager))
     {
         if (arg1 != nullptr)
         {
-            if (arg1->graphHolder.unk20(&dependentManager))
+            if (arg1->graphHolder.GetAnimationGraphManagerImpl(&dependentManager))
             {
                 result = BSAnimationGraphManager_RemoveDependentManager(spselfManager.manager, dependentManager);
                 ExtraDataList_RemoveScriptedAnimDependentRefr(self->extraData, *arg1);
@@ -13902,9 +13902,9 @@ namespace ns_GameScript_latentMem_ObjectReference_Reset {
 struct ResetFunctor {
     void **vtbl;
     long refCount;
-    int32_t unk0C;
-    int32_t unk10;
-    int32_t unk14;
+    int32_t uiStackID;
+    int32_t hkObjectToReset_iBits;
+    int32_t hkTargetObject_iBits;
     RefObject *object;
 };
 
@@ -13964,10 +13964,10 @@ bool GameScript_latentMem_ObjectReference_Reset(RefObject *apVM, int32_t auiStac
 
         int32_t *result = TESObjectREFR_GetHandle(apSelf, &secondOut);
         functor->refCount = 0;
-        functor->unk0C = auiStackID;
+        functor->uiStackID = auiStackID;
         functor->vtbl = (void **)&GameScript_ResetFunctor_vftable;
-        functor->unk10 = *result;
-        (&functor->unk14)[0] = *selected;
+        functor->hkObjectToReset_iBits = *result;
+        (&functor->hkTargetObject_iBits)[0] = *selected;
         functor->object = apVM;
 
         if (apVM != 0)
@@ -14273,124 +14273,124 @@ public:
     virtual void GetFilledSlots();
     virtual void GetFilledSlotsImpl();
     virtual void GetDesirability();
-    virtual void Unk250();
-    virtual void Unk258();
+    virtual void Predestroy();
+    virtual void PreModelLoaderQueueing();
     virtual void Unk260();
     virtual void Unk268();
-    virtual void Unk270();
-    virtual void Unk278();
-    virtual void Unk280();
+    virtual void IsTalking();
+    virtual void ForceEditorLocation();
+    virtual void Update3DPosition();
     virtual void UpdateSoundCallBack(bool abEndLoop);
-    virtual void Unk290();
-    virtual void Unk298();
-    virtual void Unk2A0();
-    virtual void Unk2A8();
-    virtual void Unk2B0();
-    virtual void Unk2B8();
-    virtual void Unk2C0();
-    virtual void Unk2C8();
-    virtual void Unk2D0();
-    virtual void Unk2D8();
-    virtual void Unk2E0();
-    virtual void Unk2E8();
-    virtual void Unk2F0();
-    virtual void Unk2F8();
-    virtual void Unk300();
+    virtual void SetDialoguewithPlayer();
+    virtual void AddDynamicIdleCRC();
+    virtual void GetPreviousDynamicIdleCRCS();
+    virtual void GetFullLODRef();
+    virtual void SetFullLODRef();
+    virtual void GetSequencer();
+    virtual void QCanUpdateSync();
+    virtual void GetAllowPromoteToPersistent();
+    virtual void DoesFloat();
+    virtual void CheckForCurrentAliasPackage();
+    virtual void GetCurrentScene();
+    virtual void SetCurrentScene();
+    virtual void UpdateInDialogue();
+    virtual void GetExclusiveBranch();
+    virtual void SetExclusiveBranch();
     virtual void StopCurrentDialogue(bool abForce);
-    virtual void Unk310();
-    virtual void Unk318();
-    virtual void Unk320();
-    virtual void Unk328();
-    virtual void Unk330();
-    virtual void Unk338();
-    virtual void Unk340();
-    virtual void Unk348();
-    virtual void Unk350();
-    virtual void Unk358();
-    virtual void Unk360();
-    virtual void Unk368();
-    virtual void Unk370();
-    virtual void Unk378();
+    virtual void FadeCurrentDialogue();
+    virtual void PauseCurrentDialogue();
+    virtual void ResumeCurrentDialogue();
+    virtual void SetActorCause();
+    virtual void GetActorCause();
+    virtual void GetActorWidthOrRefDiameter();
+    virtual void GetActorHeightOrRefBound();
+    virtual void GetStartingAngle();
+    virtual void GetStartingLocation();
+    virtual void SetStartingPosition();
+    virtual void UpdateRefLight();
+    virtual void RemoveItem();
+    virtual void AddWornOutfitImpl();
+    virtual void AddWornItem();
     virtual void Unk380();
     virtual void Unk388();
-    virtual void Unk390();
-    virtual void Unk398();
-    virtual void Unk3A0();
-    virtual void Unk3A8();
-    virtual void Unk3B0();
-    virtual void Unk3B8();
-    virtual void Unk3C0();
-    virtual void Unk3C8();
-    virtual void Unk3D0();
-    virtual void Unk3D8();
-    virtual void Unk3E0();
-    virtual void Unk3E8();
-    virtual void Unk3F0();
-    virtual void Unk3F8();
-    virtual void Unk400();
-    virtual void Unk408();
-    virtual void Unk410();
-    virtual void Unk418();
-    virtual void Unk420();
-    virtual void Unk428();
-    virtual void Unk430();
-    virtual void Unk438();
-    virtual void Unk440();
-    virtual void Unk448();
-    virtual void Unk450();
+    virtual void SetEquipStateLocked();
+    virtual void SendContainerChangedEvent();
+    virtual void UnequipArmorFromSlot();
+    virtual void RemoveAllObjectsWorn();
+    virtual void PostRemoveWornObject();
+    virtual void Set3DUpdateFlag();
+    virtual void ClearAll3DUpdateFlags();
+    virtual void AdjustItemWeight();
+    virtual void AddObjecttoContainer();
+    virtual void GetLookingAtLocation();
+    virtual void GetMagicCaster();
+    virtual void GetMagicTarget();
+    virtual void IsChild();
+    virtual void GetTemplateActorBase();
+    virtual void SetTemplateActorBase();
+    virtual void GetFaceNodeSkinned();
+    virtual void GetFaceNode();
+    virtual void ClampToGround();
+    virtual void DetachHavok();
+    virtual void InitHavok();
+    virtual void Load3D();
+    virtual void Release3DRelatedData();
+    virtual void Set3D();
+    virtual void ShouldBackgroundClone();
+    virtual void IsReadyForAttach();
     virtual void Unk458();
     virtual void Unk460();
-    virtual void Unk468();
-    virtual void Unk470();
-    virtual void Unk478();
-    virtual void Unk480();
-    virtual void Unk488();
-    virtual void Unk490();
-    virtual void Unk498();
-    virtual void Unk4A0();
-    virtual void Unk4A8();
-    virtual void Unk4B0();
-    virtual void Unk4B8();
-    virtual void Unk4C0();
-    virtual void Unk4C8();
-    virtual void Unk4D0();
-    virtual void Unk4D8();
-    virtual void Unk4E0();
-    virtual void Unk4E8();
-    virtual void Unk4F0();
-    virtual void Unk4F8();
-    virtual void Unk500();
+    virtual void GetFullyLoaded3D();
+    virtual void Is3rdPersonVisible();
+    virtual void PopulateGraphProjectsToLoad();
+    virtual void GetTESModel();
+    virtual void GetVisualsRace();
+    virtual void GetPhysicsTransform();
+    virtual void GetBoundMin();
+    virtual void GetBoundMax();
+    virtual void GetBehaviorRootNameOverrides();
+    virtual void GetBehaviorRootNameReplacement();
+    virtual void GetBehaviorRootData();
+    virtual void OnHeadInitialized();
+    virtual void InitNonNPCAnimation();
+    virtual void CheckAndFixSkinAndBoneOrder();
+    virtual void ModifyAnimationUpdateData();
+    virtual void ShouldSaveAnimationOnUnloading();
+    virtual void ShouldSaveAnimationOnSaving();
+    virtual void ShouldPerformRevert();
+    virtual void UpdateAnimation();
+    virtual void CollectPickNodes();
     virtual void Unk508();
     virtual void Unk510();
-    virtual void Unk518();
-    virtual void Unk520();
-    virtual void Unk528();
-    virtual void Unk530();
-    virtual void Unk538();
-    virtual void Unk540();
-    virtual void Unk548();
-    virtual void Unk550();
-    virtual void Unk558();
-    virtual void Unk560();
-    virtual void Unk568();
-    virtual void Unk570();
-    virtual void Unk578();
-    virtual void Unk580();
-    virtual void Unk588();
-    virtual void Unk590();
+    virtual void GetCurrentBiped();
+    virtual void SetBiped();
+    virtual void AttachWeapon();
+    virtual void RemoveWeapon();
+    virtual void CreateInventoryList();
+    virtual void DestroyInventoryList();
+    virtual void SetRunsInLow();
+    virtual void SetObjectReference();
+    virtual void MoveHavok();
+    virtual void GetLinearVelocity();
+    virtual void ApplyMovementDelta();
+    virtual void SetActionComplete();
+    virtual void SetMovementComplete();
+    virtual void Disable();
+    virtual void ResetInventory();
+    virtual void GetCurrent3D();
     virtual void Unk598();
     virtual void Unk5A0();
     virtual void Unk5A8();
     virtual void Unk5B0();
-    virtual void Unk5B8();
-    virtual void Unk5C0();
-    virtual void Unk5C8();
-    virtual void Unk5D0();
-    virtual void Unk5D8();
-    virtual void Unk5E0();
-    virtual void Unk5E8();
-    virtual void Unk5F0();
-    virtual void Unk5F8();
+    virtual void OnAddCellPerformQueueReference();
+    virtual void DoMoveToHigh();
+    virtual void TryMoveToMiddleLow();
+    virtual void TryChangeSkyCellActorsProcessLevel();
+    virtual void SetDisplayGeometry();
+    virtual void TryUpdateActorLastSeenTime();
+    virtual void SaveGameTest();
+    virtual void GetSaveParentCell();
+    virtual void SetParentCell();
     virtual bool IsDead(bool abNotEssential) const;
 
     TESFileArray* SourceFiles;
@@ -18243,16 +18243,16 @@ bool LoadTESObjectREFRBindingData(const BSStorage& akStorage)
 
 // @f4 0x141416f20
 namespace ns_BSScript_Internal_CreateVarFromValue_TESForm_BGSTESObjectREFRBindings {
-struct TypeInfo {
+struct ObjectTypeInfo {
     virtual void DeleteThis(uint32_t flags);
     long refCount;
 };
 
 struct TypePtr {
-    TypeInfo* ptr;
+    ObjectTypeInfo* ptr;
     TypePtr() : ptr(0) {}
     ~TypePtr() {
-        TypeInfo* p = ptr;
+        ObjectTypeInfo* p = ptr;
         if (p && _InterlockedDecrement(&p->refCount) == 0) {
             p->DeleteThis(1);
         }
@@ -18264,17 +18264,17 @@ struct Variable {
     uint64_t value;
 };
 
-struct Policy {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6();
+struct IObjectHandlePolicy {
+    virtual void v0(); virtual void HandleIsType(); virtual void GetHandleType(); virtual void IsHandleLoaded();
+    virtual void IsHandleObjectAvailable(); virtual void ShouldAttemptToCleanHandle(); virtual void EmptyHandle();
     virtual void* GetHandle(uint32_t kind, void* obj);
 };
 
-struct LocalVM {
+struct IVirtualMachine {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
     virtual void v8();
-    virtual bool ResolveType(uint32_t kind, TypeInfo** out);
+    virtual bool ResolveType(uint32_t kind, ObjectTypeInfo** out);
     virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
     virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
     virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21();
@@ -18288,7 +18288,7 @@ struct LocalVM {
     virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
     virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47();
     virtual void v48(); virtual void v49(); virtual void v50();
-    virtual Policy* GetPolicy();
+    virtual IObjectHandlePolicy* GetPolicy();
 };
 
 extern "C" {
@@ -18297,7 +18297,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 VarType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(VarType* out, TypePtr* ptr, bool arr);
 uint8_t* BSScript_TypeInfo_GetObjectTypeInfo(VarType* vt);
 const char* BSFixedString_QString(void* p);
-void BSScript_Internal_BindCObject_TESForm_BGSTESObjectREFRBindings(void** objPtr, void* obj, Policy* pol, LocalVM* vm);
+void BSScript_Internal_BindCObject_TESForm_BGSTESObjectREFRBindings(void** objPtr, void* obj, IObjectHandlePolicy* pol, IVirtualMachine* vm);
 VarType* BSScript_TypeInfo_ctor_ObjectTypeInfo(VarType* out, uint8_t* info, bool arr);
 void BSScript_Variable_Cleanup(Variable* v);
 void BSScript_Variable_FromObject_BSScriptVariable(Variable* dst, void** objPtr);
@@ -18342,7 +18342,7 @@ static inline void ResetVar(Variable* v, const VarType& t) {
 
 // Binds a script object of VM type 0x0 and stores it in the output variable.
 // src: reasoned name
-Variable* BindScriptObject(Variable* out, void* obj, LocalVM* arVM) {
+Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
     InitType(&out->type);
     out->value = 0;
     if (obj) {
@@ -18382,16 +18382,16 @@ Variable* BindScriptObject(Variable* out, void* obj, LocalVM* arVM) {
 
 // @f4 0x141417380
 namespace ns_BSScript_Internal_CreateVarFromValue_TESNPC_BGSTESObjectREFRBindings {
-struct TypeInfo {
+struct ObjectTypeInfo {
     virtual void DeleteThis(uint32_t flags);
     long refCount;
 };
 
 struct TypePtr {
-    TypeInfo* ptr;
+    ObjectTypeInfo* ptr;
     TypePtr() : ptr(0) {}
     ~TypePtr() {
-        TypeInfo* p = ptr;
+        ObjectTypeInfo* p = ptr;
         if (p && _InterlockedDecrement(&p->refCount) == 0) {
             p->DeleteThis(1);
         }
@@ -18403,17 +18403,17 @@ struct Variable {
     uint64_t value;
 };
 
-struct Policy {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6();
+struct IObjectHandlePolicy {
+    virtual void v0(); virtual void HandleIsType(); virtual void GetHandleType(); virtual void IsHandleLoaded();
+    virtual void IsHandleObjectAvailable(); virtual void ShouldAttemptToCleanHandle(); virtual void EmptyHandle();
     virtual void* GetHandle(uint32_t kind, void* obj);
 };
 
-struct LocalVM {
+struct IVirtualMachine {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
     virtual void v8();
-    virtual bool ResolveType(uint32_t kind, TypeInfo** out);
+    virtual bool ResolveType(uint32_t kind, ObjectTypeInfo** out);
     virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
     virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
     virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21();
@@ -18427,7 +18427,7 @@ struct LocalVM {
     virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
     virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47();
     virtual void v48(); virtual void v49(); virtual void v50();
-    virtual Policy* GetPolicy();
+    virtual IObjectHandlePolicy* GetPolicy();
 };
 
 extern "C" {
@@ -18436,7 +18436,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 VarType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(VarType* out, TypePtr* ptr, bool arr);
 uint8_t* BSScript_TypeInfo_GetObjectTypeInfo(VarType* vt);
 const char* BSFixedString_QString(void* p);
-void BSScript_Internal_BindCObject_TESNPC_BGSTESObjectREFRBindings(void** objPtr, void* obj, Policy* pol, LocalVM* vm);
+void BSScript_Internal_BindCObject_TESNPC_BGSTESObjectREFRBindings(void** objPtr, void* obj, IObjectHandlePolicy* pol, IVirtualMachine* vm);
 VarType* BSScript_TypeInfo_ctor_ObjectTypeInfo(VarType* out, uint8_t* info, bool arr);
 void BSScript_Variable_Cleanup(Variable* v);
 void BSScript_Variable_FromObject_BSScriptVariable(Variable* dst, void** objPtr);
@@ -18481,7 +18481,7 @@ static inline void ResetVar(Variable* v, const VarType& t) {
 
 // Binds a script object of VM type 0x2d and stores it in the output variable.
 // src: reasoned name
-Variable* BindScriptObject(Variable* out, void* obj, LocalVM* arVM) {
+Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
     InitType(&out->type);
     out->value = 0;
     if (obj) {
@@ -18521,16 +18521,16 @@ Variable* BindScriptObject(Variable* out, void* obj, LocalVM* arVM) {
 
 // @f4 0x1414177e0
 namespace ns_BSScript_Internal_CreateVarFromValue_BGSScene {
-struct TypeInfo {
+struct ObjectTypeInfo {
     virtual void DeleteThis(uint32_t flags);
     long refCount;
 };
 
 struct TypePtr {
-    TypeInfo* ptr;
+    ObjectTypeInfo* ptr;
     TypePtr() : ptr(0) {}
     ~TypePtr() {
-        TypeInfo* p = ptr;
+        ObjectTypeInfo* p = ptr;
         if (p && _InterlockedDecrement(&p->refCount) == 0) {
             p->DeleteThis(1);
         }
@@ -18542,17 +18542,17 @@ struct Variable {
     uint64_t value;
 };
 
-struct Policy {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6();
+struct IObjectHandlePolicy {
+    virtual void v0(); virtual void HandleIsType(); virtual void GetHandleType(); virtual void IsHandleLoaded();
+    virtual void IsHandleObjectAvailable(); virtual void ShouldAttemptToCleanHandle(); virtual void EmptyHandle();
     virtual void* GetHandle(uint32_t kind, void* obj);
 };
 
-struct LocalVM {
+struct IVirtualMachine {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
     virtual void v8();
-    virtual bool ResolveType(uint32_t kind, TypeInfo** out);
+    virtual bool ResolveType(uint32_t kind, ObjectTypeInfo** out);
     virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
     virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
     virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21();
@@ -18566,7 +18566,7 @@ struct LocalVM {
     virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
     virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47();
     virtual void v48(); virtual void v49(); virtual void v50();
-    virtual Policy* GetPolicy();
+    virtual IObjectHandlePolicy* GetPolicy();
 };
 
 extern "C" {
@@ -18575,7 +18575,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 VarType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(VarType* out, TypePtr* ptr, bool arr);
 uint8_t* BSScript_TypeInfo_GetObjectTypeInfo(VarType* vt);
 const char* BSFixedString_QString(void* p);
-void BSScript_Internal_BindCObject_BGSScene(void** objPtr, void* obj, Policy* pol, LocalVM* vm);
+void BSScript_Internal_BindCObject_BGSScene(void** objPtr, void* obj, IObjectHandlePolicy* pol, IVirtualMachine* vm);
 VarType* BSScript_TypeInfo_ctor_ObjectTypeInfo(VarType* out, uint8_t* info, bool arr);
 void BSScript_Variable_Cleanup(Variable* v);
 void BSScript_Variable_FromObject_BSScriptVariable(Variable* dst, void** objPtr);
@@ -18620,7 +18620,7 @@ static inline void ResetVar(Variable* v, const VarType& t) {
 
 // Binds a script object of VM type 0x7e and stores it in the output variable.
 // src: reasoned name
-Variable* BindScriptObject(Variable* out, void* obj, LocalVM* arVM) {
+Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
     InitType(&out->type);
     out->value = 0;
     if (obj) {
@@ -18660,16 +18660,16 @@ Variable* BindScriptObject(Variable* out, void* obj, LocalVM* arVM) {
 
 // @f4 0x141417a10
 namespace ns_BSScript_Internal_CreateVarFromValue_BGSEncounterZone {
-struct TypeInfo {
+struct ObjectTypeInfo {
     virtual void DeleteThis(uint32_t flags);
     long refCount;
 };
 
 struct TypePtr {
-    TypeInfo* ptr;
+    ObjectTypeInfo* ptr;
     TypePtr() : ptr(0) {}
     ~TypePtr() {
-        TypeInfo* p = ptr;
+        ObjectTypeInfo* p = ptr;
         if (p && _InterlockedDecrement(&p->refCount) == 0) {
             p->DeleteThis(1);
         }
@@ -18681,17 +18681,17 @@ struct Variable {
     uint64_t value;
 };
 
-struct Policy {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6();
+struct IObjectHandlePolicy {
+    virtual void v0(); virtual void HandleIsType(); virtual void GetHandleType(); virtual void IsHandleLoaded();
+    virtual void IsHandleObjectAvailable(); virtual void ShouldAttemptToCleanHandle(); virtual void EmptyHandle();
     virtual void* GetHandle(uint32_t kind, void* obj);
 };
 
-struct LocalVM {
+struct IVirtualMachine {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
     virtual void v8();
-    virtual bool ResolveType(uint32_t kind, TypeInfo** out);
+    virtual bool ResolveType(uint32_t kind, ObjectTypeInfo** out);
     virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
     virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
     virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21();
@@ -18705,7 +18705,7 @@ struct LocalVM {
     virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
     virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47();
     virtual void v48(); virtual void v49(); virtual void v50();
-    virtual Policy* GetPolicy();
+    virtual IObjectHandlePolicy* GetPolicy();
 };
 
 extern "C" {
@@ -18714,7 +18714,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 VarType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(VarType* out, TypePtr* ptr, bool arr);
 uint8_t* BSScript_TypeInfo_GetObjectTypeInfo(VarType* vt);
 const char* BSFixedString_QString(void* p);
-void BSScript_Internal_BindCObject_BGSEncounterZone(void** objPtr, void* obj, Policy* pol, LocalVM* vm);
+void BSScript_Internal_BindCObject_BGSEncounterZone(void** objPtr, void* obj, IObjectHandlePolicy* pol, IVirtualMachine* vm);
 VarType* BSScript_TypeInfo_ctor_ObjectTypeInfo(VarType* out, uint8_t* info, bool arr);
 void BSScript_Variable_Cleanup(Variable* v);
 void BSScript_Variable_FromObject_BSScriptVariable(Variable* dst, void** objPtr);
@@ -18759,7 +18759,7 @@ static inline void ResetVar(Variable* v, const VarType& t) {
 
 // Binds a script object of VM type 0x6a and stores it in the output variable.
 // src: reasoned name
-Variable* BindScriptObject(Variable* out, void* obj, LocalVM* arVM) {
+Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
     InitType(&out->type);
     out->value = 0;
     if (obj) {
@@ -18799,16 +18799,16 @@ Variable* BindScriptObject(Variable* out, void* obj, LocalVM* arVM) {
 
 // @f4 0x141417c40
 namespace ns_BSScript_Internal_CreateVarFromValue_TESFaction_BGSTESObjectREFRBindings {
-struct TypeInfo {
+struct ObjectTypeInfo {
     virtual void DeleteThis(uint32_t flags);
     long refCount;
 };
 
 struct TypePtr {
-    TypeInfo* ptr;
+    ObjectTypeInfo* ptr;
     TypePtr() : ptr(0) {}
     ~TypePtr() {
-        TypeInfo* p = ptr;
+        ObjectTypeInfo* p = ptr;
         if (p && _InterlockedDecrement(&p->refCount) == 0) {
             p->DeleteThis(1);
         }
@@ -18820,17 +18820,17 @@ struct Variable {
     uint64_t value;
 };
 
-struct Policy {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6();
+struct IObjectHandlePolicy {
+    virtual void v0(); virtual void HandleIsType(); virtual void GetHandleType(); virtual void IsHandleLoaded();
+    virtual void IsHandleObjectAvailable(); virtual void ShouldAttemptToCleanHandle(); virtual void EmptyHandle();
     virtual void* GetHandle(uint32_t kind, void* obj);
 };
 
-struct LocalVM {
+struct IVirtualMachine {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
     virtual void v8();
-    virtual bool ResolveType(uint32_t kind, TypeInfo** out);
+    virtual bool ResolveType(uint32_t kind, ObjectTypeInfo** out);
     virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
     virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
     virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21();
@@ -18844,7 +18844,7 @@ struct LocalVM {
     virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
     virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47();
     virtual void v48(); virtual void v49(); virtual void v50();
-    virtual Policy* GetPolicy();
+    virtual IObjectHandlePolicy* GetPolicy();
 };
 
 extern "C" {
@@ -18853,7 +18853,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 VarType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(VarType* out, TypePtr* ptr, bool arr);
 uint8_t* BSScript_TypeInfo_GetObjectTypeInfo(VarType* vt);
 const char* BSFixedString_QString(void* p);
-void BSScript_Internal_BindCObject_TESFaction_BGSTESObjectREFRBindings(void** objPtr, void* obj, Policy* pol, LocalVM* vm);
+void BSScript_Internal_BindCObject_TESFaction_BGSTESObjectREFRBindings(void** objPtr, void* obj, IObjectHandlePolicy* pol, IVirtualMachine* vm);
 VarType* BSScript_TypeInfo_ctor_ObjectTypeInfo(VarType* out, uint8_t* info, bool arr);
 void BSScript_Variable_Cleanup(Variable* v);
 void BSScript_Variable_FromObject_BSScriptVariable(Variable* dst, void** objPtr);
@@ -18898,7 +18898,7 @@ static inline void ResetVar(Variable* v, const VarType& t) {
 
 // Binds a script object of VM type 0xe and stores it in the output variable.
 // src: reasoned name
-Variable* BindScriptObject(Variable* out, void* obj, LocalVM* arVM) {
+Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
     InitType(&out->type);
     out->value = 0;
     if (obj) {
@@ -18938,16 +18938,16 @@ Variable* BindScriptObject(Variable* out, void* obj, LocalVM* arVM) {
 
 // @f4 0x141417e70
 namespace ns_BSScript_Internal_CreateVarFromValue_TESKey {
-struct TypeInfo {
+struct ObjectTypeInfo {
     virtual void DeleteThis(uint32_t flags);
     long refCount;
 };
 
 struct TypePtr {
-    TypeInfo* ptr;
+    ObjectTypeInfo* ptr;
     TypePtr() : ptr(0) {}
     ~TypePtr() {
-        TypeInfo* p = ptr;
+        ObjectTypeInfo* p = ptr;
         if (p && _InterlockedDecrement(&p->refCount) == 0) {
             p->DeleteThis(1);
         }
@@ -18959,17 +18959,17 @@ struct Variable {
     uint64_t value;
 };
 
-struct Policy {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6();
+struct IObjectHandlePolicy {
+    virtual void v0(); virtual void HandleIsType(); virtual void GetHandleType(); virtual void IsHandleLoaded();
+    virtual void IsHandleObjectAvailable(); virtual void ShouldAttemptToCleanHandle(); virtual void EmptyHandle();
     virtual void* GetHandle(uint32_t kind, void* obj);
 };
 
-struct LocalVM {
+struct IVirtualMachine {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
     virtual void v8();
-    virtual bool ResolveType(uint32_t kind, TypeInfo** out);
+    virtual bool ResolveType(uint32_t kind, ObjectTypeInfo** out);
     virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
     virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
     virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21();
@@ -18983,7 +18983,7 @@ struct LocalVM {
     virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
     virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47();
     virtual void v48(); virtual void v49(); virtual void v50();
-    virtual Policy* GetPolicy();
+    virtual IObjectHandlePolicy* GetPolicy();
 };
 
 extern "C" {
@@ -18992,7 +18992,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 VarType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(VarType* out, TypePtr* ptr, bool arr);
 uint8_t* BSScript_TypeInfo_GetObjectTypeInfo(VarType* vt);
 const char* BSFixedString_QString(void* p);
-void BSScript_Internal_BindCObject_TESKey(void** objPtr, void* obj, Policy* pol, LocalVM* vm);
+void BSScript_Internal_BindCObject_TESKey(void** objPtr, void* obj, IObjectHandlePolicy* pol, IVirtualMachine* vm);
 VarType* BSScript_TypeInfo_ctor_ObjectTypeInfo(VarType* out, uint8_t* info, bool arr);
 void BSScript_Variable_Cleanup(Variable* v);
 void BSScript_Variable_FromObject_BSScriptVariable(Variable* dst, void** objPtr);
@@ -19037,7 +19037,7 @@ static inline void ResetVar(Variable* v, const VarType& t) {
 
 // Binds a script object of VM type 0x2f and stores it in the output variable.
 // src: reasoned name
-Variable* BindScriptObject(Variable* out, void* obj, LocalVM* arVM) {
+Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
     InitType(&out->type);
     out->value = 0;
     if (obj) {
@@ -19077,16 +19077,16 @@ Variable* BindScriptObject(Variable* out, void* obj, LocalVM* arVM) {
 
 // @f4 0x1414180a0
 namespace ns_BSScript_Internal_CreateVarFromValue_TESObjectCELL {
-struct TypeInfo {
+struct ObjectTypeInfo {
     virtual void DeleteThis(uint32_t flags);
     long refCount;
 };
 
 struct TypePtr {
-    TypeInfo* ptr;
+    ObjectTypeInfo* ptr;
     TypePtr() : ptr(0) {}
     ~TypePtr() {
-        TypeInfo* p = ptr;
+        ObjectTypeInfo* p = ptr;
         if (p && _InterlockedDecrement(&p->refCount) == 0) {
             p->DeleteThis(1);
         }
@@ -19098,17 +19098,17 @@ struct Variable {
     uint64_t value;
 };
 
-struct Policy {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6();
+struct IObjectHandlePolicy {
+    virtual void v0(); virtual void HandleIsType(); virtual void GetHandleType(); virtual void IsHandleLoaded();
+    virtual void IsHandleObjectAvailable(); virtual void ShouldAttemptToCleanHandle(); virtual void EmptyHandle();
     virtual void* GetHandle(uint32_t kind, void* obj);
 };
 
-struct LocalVM {
+struct IVirtualMachine {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
     virtual void v8();
-    virtual bool ResolveType(uint32_t kind, TypeInfo** out);
+    virtual bool ResolveType(uint32_t kind, ObjectTypeInfo** out);
     virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
     virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
     virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21();
@@ -19122,7 +19122,7 @@ struct LocalVM {
     virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
     virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47();
     virtual void v48(); virtual void v49(); virtual void v50();
-    virtual Policy* GetPolicy();
+    virtual IObjectHandlePolicy* GetPolicy();
 };
 
 extern "C" {
@@ -19131,7 +19131,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 VarType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(VarType* out, TypePtr* ptr, bool arr);
 uint8_t* BSScript_TypeInfo_GetObjectTypeInfo(VarType* vt);
 const char* BSFixedString_QString(void* p);
-void BSScript_Internal_BindCObject_TESObjectCELL(void** objPtr, void* obj, Policy* pol, LocalVM* vm);
+void BSScript_Internal_BindCObject_TESObjectCELL(void** objPtr, void* obj, IObjectHandlePolicy* pol, IVirtualMachine* vm);
 VarType* BSScript_TypeInfo_ctor_ObjectTypeInfo(VarType* out, uint8_t* info, bool arr);
 void BSScript_Variable_Cleanup(Variable* v);
 void BSScript_Variable_FromObject_BSScriptVariable(Variable* dst, void** objPtr);
@@ -19176,7 +19176,7 @@ static inline void ResetVar(Variable* v, const VarType& t) {
 
 // Binds a script object of VM type 0x3f and stores it in the output variable.
 // src: reasoned name
-Variable* BindScriptObject(Variable* out, void* obj, LocalVM* arVM) {
+Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
     InitType(&out->type);
     out->value = 0;
     if (obj) {
@@ -19216,17 +19216,17 @@ Variable* BindScriptObject(Variable* out, void* obj, LocalVM* arVM) {
 
 // @f4 0x1414182d0
 namespace ns_BSScript_Internal_CreateVarFromValue_BGSVoiceType {
-struct TypeInfo {
+struct ObjectTypeInfo {
     virtual void DeleteThis(uint32_t flags);
-    long refCount;
+    long uiRefCount;
 };
 
 struct TypePtr {
-    TypeInfo* ptr;
+    ObjectTypeInfo* ptr;
     TypePtr() : ptr(0) {}
     ~TypePtr() {
-        TypeInfo* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+        ObjectTypeInfo* p = ptr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             p->DeleteThis(1);
         }
     }
@@ -19237,17 +19237,17 @@ struct Variable {
     uint64_t value;
 };
 
-struct Policy {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6();
+struct IObjectHandlePolicy {
+    virtual void v0(); virtual void HandleIsType(); virtual void GetHandleType(); virtual void IsHandleLoaded();
+    virtual void IsHandleObjectAvailable(); virtual void ShouldAttemptToCleanHandle(); virtual void EmptyHandle();
     virtual void* GetHandle(uint32_t kind, void* obj);
 };
 
-struct LocalVM {
+struct IVirtualMachine {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
     virtual void v8();
-    virtual bool ResolveType(uint32_t kind, TypeInfo** out);
+    virtual bool ResolveType(uint32_t kind, ObjectTypeInfo** out);
     virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
     virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
     virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21();
@@ -19261,7 +19261,7 @@ struct LocalVM {
     virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
     virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47();
     virtual void v48(); virtual void v49(); virtual void v50();
-    virtual Policy* GetPolicy();
+    virtual IObjectHandlePolicy* GetPolicy();
 };
 
 extern "C" {
@@ -19270,7 +19270,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 VarType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(VarType* out, TypePtr* ptr, bool arr);
 uint8_t* BSScript_TypeInfo_GetObjectTypeInfo(VarType* vt);
 const char* BSFixedString_QString(void* p);
-void BSScript_Internal_BindCObject_BGSVoiceType(void** objPtr, void* obj, Policy* pol, LocalVM* vm);
+void BSScript_Internal_BindCObject_BGSVoiceType(void** objPtr, void* obj, IObjectHandlePolicy* pol, IVirtualMachine* vm);
 VarType* BSScript_TypeInfo_ctor_ObjectTypeInfo(VarType* out, uint8_t* info, bool arr);
 void BSScript_Variable_Cleanup(Variable* v);
 void BSScript_Variable_FromObject_BSScriptVariable(Variable* dst, void** objPtr);
@@ -19315,7 +19315,7 @@ static inline void ResetVar(Variable* v, const VarType& t) {
 
 // Binds a script object of VM type 0x65 and stores it in the output variable.
 // src: reasoned name
-Variable* BindScriptObject(Variable* out, void* obj, LocalVM* arVM) {
+Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
     InitType(&out->type);
     out->value = 0;
     if (obj) {
@@ -19355,17 +19355,17 @@ Variable* BindScriptObject(Variable* out, void* obj, LocalVM* arVM) {
 
 // @f4 0x141418500
 namespace ns_BSScript_Internal_CreateVarFromValue_TESWorldSpace {
-struct TypeInfo {
+struct ObjectTypeInfo {
     virtual void DeleteThis(uint32_t flags);
-    long refCount;
+    long uiRefCount;
 };
 
 struct TypePtr {
-    TypeInfo* ptr;
+    ObjectTypeInfo* ptr;
     TypePtr() : ptr(0) {}
     ~TypePtr() {
-        TypeInfo* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+        ObjectTypeInfo* p = ptr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             p->DeleteThis(1);
         }
     }
@@ -19376,17 +19376,17 @@ struct Variable {
     uint64_t value;
 };
 
-struct Policy {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6();
+struct IObjectHandlePolicy {
+    virtual void v0(); virtual void HandleIsType(); virtual void GetHandleType(); virtual void IsHandleLoaded();
+    virtual void IsHandleObjectAvailable(); virtual void ShouldAttemptToCleanHandle(); virtual void EmptyHandle();
     virtual void* GetHandle(uint32_t kind, void* obj);
 };
 
-struct LocalVM {
+struct IVirtualMachine {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
     virtual void v8();
-    virtual bool ResolveType(uint32_t kind, TypeInfo** out);
+    virtual bool ResolveType(uint32_t kind, ObjectTypeInfo** out);
     virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
     virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
     virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21();
@@ -19400,7 +19400,7 @@ struct LocalVM {
     virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
     virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47();
     virtual void v48(); virtual void v49(); virtual void v50();
-    virtual Policy* GetPolicy();
+    virtual IObjectHandlePolicy* GetPolicy();
 };
 
 extern "C" {
@@ -19409,7 +19409,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 VarType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(VarType* out, TypePtr* ptr, bool arr);
 uint8_t* BSScript_TypeInfo_GetObjectTypeInfo(VarType* vt);
 const char* BSFixedString_QString(void* p);
-void BSScript_Internal_BindCObject_TESWorldSpace(void** objPtr, void* obj, Policy* pol, LocalVM* vm);
+void BSScript_Internal_BindCObject_TESWorldSpace(void** objPtr, void* obj, IObjectHandlePolicy* pol, IVirtualMachine* vm);
 VarType* BSScript_TypeInfo_ctor_ObjectTypeInfo(VarType* out, uint8_t* info, bool arr);
 void BSScript_Variable_Cleanup(Variable* v);
 void BSScript_Variable_FromObject_BSScriptVariable(Variable* dst, void** objPtr);
@@ -19454,7 +19454,7 @@ static inline void ResetVar(Variable* v, const VarType& t) {
 
 // Binds a script object of VM type 0x4a and stores it in the output variable.
 // src: reasoned name
-Variable* BindScriptObject(Variable* out, void* obj, LocalVM* arVM) {
+Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
     InitType(&out->type);
     out->value = 0;
     if (obj) {
@@ -19494,16 +19494,16 @@ Variable* BindScriptObject(Variable* out, void* obj, LocalVM* arVM) {
 
 // @f4 0x141419710
 namespace ns_BSScript_Internal_CreateVarFromValue_BGSLocationRefType {
-struct TypeInfo {
+struct ObjectTypeInfo {
     virtual void DeleteThis(uint32_t flags);
     long refCount;
 };
 
 struct TypePtr {
-    TypeInfo* ptr;
+    ObjectTypeInfo* ptr;
     TypePtr() : ptr(0) {}
     ~TypePtr() {
-        TypeInfo* p = ptr;
+        ObjectTypeInfo* p = ptr;
         if (p && _InterlockedDecrement(&p->refCount) == 0) {
             p->DeleteThis(1);
         }
@@ -19515,17 +19515,17 @@ struct Variable {
     uint64_t value;
 };
 
-struct Policy {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6();
+struct IObjectHandlePolicy {
+    virtual void v0(); virtual void HandleIsType(); virtual void GetHandleType(); virtual void IsHandleLoaded();
+    virtual void IsHandleObjectAvailable(); virtual void ShouldAttemptToCleanHandle(); virtual void EmptyHandle();
     virtual void* GetHandle(uint32_t kind, void* obj);
 };
 
-struct LocalVM {
+struct IVirtualMachine {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
     virtual void v8();
-    virtual bool ResolveType(uint32_t kind, TypeInfo** out);
+    virtual bool ResolveType(uint32_t kind, ObjectTypeInfo** out);
     virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
     virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
     virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21();
@@ -19539,7 +19539,7 @@ struct LocalVM {
     virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
     virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47();
     virtual void v48(); virtual void v49(); virtual void v50();
-    virtual Policy* GetPolicy();
+    virtual IObjectHandlePolicy* GetPolicy();
 };
 
 extern "C" {
@@ -19548,7 +19548,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 VarType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(VarType* out, TypePtr* ptr, bool arr);
 uint8_t* BSScript_TypeInfo_GetObjectTypeInfo(VarType* vt);
 const char* BSFixedString_QString(void* p);
-void BSScript_Internal_BindCObject_BGSLocationRefType(void** objPtr, void* obj, Policy* pol, LocalVM* vm);
+void BSScript_Internal_BindCObject_BGSLocationRefType(void** objPtr, void* obj, IObjectHandlePolicy* pol, IVirtualMachine* vm);
 VarType* BSScript_TypeInfo_ctor_ObjectTypeInfo(VarType* out, uint8_t* info, bool arr);
 void BSScript_Variable_Cleanup(Variable* v);
 void BSScript_Variable_FromObject_BSScriptVariable(Variable* dst, void** objPtr);
@@ -19593,7 +19593,7 @@ static inline void ResetVar(Variable* v, const VarType& t) {
 
 // Binds a script object of VM type 0x5 and stores it in the output variable.
 // src: reasoned name
-Variable* BindScriptObject(Variable* out, void* obj, LocalVM* arVM) {
+Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
     InitType(&out->type);
     out->value = 0;
     if (obj) {

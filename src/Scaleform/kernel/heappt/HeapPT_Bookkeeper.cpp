@@ -466,14 +466,14 @@ Scaleform::Heap::HeapSegment* Scaleform::HeapPT::Bookkeeper::allocSegment(unsign
 namespace ns_Scaleform_HeapPT_Bookkeeper_freeSegment {
 uint64_t Scaleform_HeapPT_AllocBitSet1_ReleaseSegment(uint64_t);
 uint64_t Scaleform_HeapPT_PageTable_UnmapRange(uint64_t, uint64_t, uint64_t);
-class DispatchInterface_69 {
+class SysAllocPaged {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke(uint64_t, uint64_t, uint32_t) = 0;
+    virtual uint64_t Free(uint64_t, uint64_t, uint32_t) = 0;
 };
 
 extern uint64_t Scaleform_HeapPT_GlobalPageTable;
@@ -494,6 +494,6 @@ uint64_t Scaleform_HeapPT_Bookkeeper_freeSegment(uint64_t self, uint64_t seg)
     const uint64_t value12 = *reinterpret_cast<const uint64_t*>(self);
     *reinterpret_cast<uint64_t*>(self + 0x650) = (*reinterpret_cast<const uint64_t*>(self + 0x650) - value11);
     const uint64_t value15 = *reinterpret_cast<const uint64_t*>(seg + 0x10);
-    return reinterpret_cast<DispatchInterface_69*>(value12)->Invoke(seg, value15, 0x1000);
+    return reinterpret_cast<SysAllocPaged*>(value12)->Free(seg, value15, 0x1000);
 }
 }   // namespace ns_Scaleform_HeapPT_Bookkeeper_freeSegment

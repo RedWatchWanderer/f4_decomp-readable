@@ -1879,7 +1879,7 @@ bool IsDogmeatFetching(Actor& arActor, TESObjectREFR* apTarget, TESBoundObject* 
 namespace ns_NeedToExitPowerArmorToUseTarget {
 extern "C" long _InterlockedExchangeAdd(volatile long* Addend, long Value);
 
-struct LocalActor;
+struct Actor;
 struct RefInterface;
 
 struct BGSKeyword {
@@ -1922,13 +1922,13 @@ struct ActorRef {
 
 struct ActorVtable {
     unsigned char unk00[0x488];
-    TESRace* (*getRace)(LocalActor* self);
+    TESRace* (*getRace)(Actor* self);
 };
 
-struct LocalActor {
+struct Actor {
     ActorVtable* vtable;
     unsigned char unk08[0x410];
-    TESRace* raceCache;
+    TESRace* pRace;
 };
 
 
@@ -1976,16 +1976,16 @@ struct EVENT_COLLECT_FILTER {
 
 extern unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
 
-bool PowerArmor_QActorInPowerArmor(LocalActor& actor);
+bool PowerArmor_QActorInPowerArmor(Actor& actor);
 BGSKeyword* PowerArmor_GetPreventCoreStealingKeyword();
-bool TESObjectREFR_WornHasKeyword(LocalActor* actor, BGSKeyword* keyword);
+bool TESObjectREFR_WornHasKeyword(Actor* actor, BGSKeyword* keyword);
 bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(Handle& handle, ActorRef& pointer);
 TESRace* PowerArmor_GetPowerArmorRace();
 void BSTArrayBase_ctor(BSTArrayBase* base);
 bool BSTArrayBase_InitialReserve(BSTArrayBase* base, AllocatorFunctor& functor, unsigned int itemSize, unsigned int count);
 void EVENT_COLLECT_FILTER_ctor_TESIdleManager(EVENT_COLLECT_FILTER* filter);
-unsigned int Actor_GetAnimationSex(LocalActor* actor);
-void InteractionUtils_CollectInteractionData(TESRace* race, unsigned int sex, bool useAlt, unsigned int role, unsigned int id, LocalActor* actor, const NiPointerHolder& target, const EVENT_COLLECT_FILTER* filter, Array* array);
+unsigned int Actor_GetAnimationSex(Actor* actor);
+void InteractionUtils_CollectInteractionData(TESRace* race, unsigned int sex, bool useAlt, unsigned int role, unsigned int id, Actor* actor, const NiPointerHolder& target, const EVENT_COLLECT_FILTER* filter, Array* array);
 void AnimationSystemUtils_UtilsClipData_dtor(SubInteraction* item);
 void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator* allocator);
 void BSTArrayBase_dtor(BSTArrayBase* base);
@@ -1993,7 +1993,7 @@ void BSTArrayBase_dtor(BSTArrayBase* base);
 // `anonymous namespace'::NeedToExitPowerArmorToUseTarget(Actor& arActor,
 // BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > ahTarget)
 // src: PC_PDB_2019 0x1406c7010
-bool NeedToExitPowerArmorToUseTarget(LocalActor* arActor, Handle* ahTarget)
+bool NeedToExitPowerArmorToUseTarget(Actor* arActor, Handle* ahTarget)
 {
     bool result = false;
 
@@ -2013,7 +2013,7 @@ bool NeedToExitPowerArmorToUseTarget(LocalActor* arActor, Handle* ahTarget)
             TESRace* powerRace = PowerArmor_GetPowerArmorRace();
             TESRace* race;
             if (actorRace == powerRace)
-                race = arActor->raceCache;
+                race = arActor->pRace;
             else
                 race = PowerArmor_GetPowerArmorRace();
 
@@ -2961,14 +2961,14 @@ extern "C" void* BGSProcedureTyped_QExpectedParamType_kProcedureActivateParamTyp
 namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureActivateParamTypes {
 // BGSProcedureTyped_QExpectedParamTypeName_kProcedureActivateParamTypes: calls virtual function 1 of the object in entry a_index of the table kProcedureActivateParamTypes_0_pTypeCheck.
 // src: reasoned (name unknown)
-class Inner {
+class IPackageDataTypeCheck {
 public:
     virtual void Unk00();
-    virtual void Unk01();  // 08
+    virtual void GetTypeName();  // 08
 };
 
 struct Entry {
-    Inner* object;  // 00
+    IPackageDataTypeCheck* object;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
 };
@@ -2983,7 +2983,7 @@ struct Object {
 
 void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedureActivateParamTypes(uint32_t iparamIndex)
 {
-    kProcedureActivateParamTypes_0_pTypeCheck[iparamIndex].object->Unk01();
+    kProcedureActivateParamTypes_0_pTypeCheck[iparamIndex].object->GetTypeName();
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureActivateParamTypes
 

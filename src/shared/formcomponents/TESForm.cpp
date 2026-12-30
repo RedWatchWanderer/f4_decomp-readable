@@ -165,10 +165,10 @@ void IFormFactory::UnregisterFormFactory(uint8_t formType)
 
 // @f4 0x140151c90
 namespace ns_IFormFactory_VisitFormFactories {
-class DispatchInterface_43 {
+class IFactoryVisitor {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t VisitFactory(uint64_t) = 0;
 };
 
 extern uint8_t bFormFactoriesInitialized;
@@ -191,7 +191,7 @@ void IFormFactory_VisitFormFactories(uint64_t arVisitor)
                 if (!(value531 == 0)) {
                     const uint64_t value611 = *reinterpret_cast<const uint64_t*>(arVisitor);
                     loopValue1 = value611;
-                    const uint64_t callResult671 = reinterpret_cast<DispatchInterface_43*>(arVisitor)->Invoke(value531);
+                    const uint64_t callResult671 = reinterpret_cast<IFactoryVisitor*>(arVisitor)->VisitFactory(value531);
                     loopValue1 = callResult671;
                 }
                 loopValue2 = (loopValue2 + 1);
@@ -342,11 +342,11 @@ void TESForm_dtor(uint8_t *self)
 
 // @f4 0x1401520b0
 namespace ns_TESForm_GetFormTypeName {
-class DispatchInterface_52 {
+class IFormFactory {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t GetFormName() = 0;
 };
 uint64_t memset_2(uint64_t, uint32_t, uint32_t);
 
@@ -365,7 +365,7 @@ uint64_t TESForm_GetFormTypeName(uint8_t acFormID)
         const uint64_t value601 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uintptr_t>(pFormFactoriesA) + (static_cast<uint64_t>(static_cast<uint32_t>(static_cast<uint8_t>(static_cast<uint32_t>(acFormID)))) * 8));
         if (!(value601 == 0)) {
             const uint64_t value691 = *reinterpret_cast<const uint64_t*>(value601);
-            return reinterpret_cast<DispatchInterface_52*>(value601)->Invoke();
+            return reinterpret_cast<IFormFactory*>(value601)->GetFormName();
         } else {
             return reinterpret_cast<uintptr_t>(str_UNKNOWN);
         }

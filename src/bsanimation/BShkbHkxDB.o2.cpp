@@ -193,7 +193,7 @@ namespace ns_BShkbHkxDB_StreamAdaptor_scalar_deleting_dtor {
 // destructor, then, when the delete flag is set, release the object through the
 // per-thread memory manager with the size recorded in the object header.
 
-class Manager;
+class hkMemoryAllocator;
 
 class StreamAdaptor {
 public:
@@ -202,15 +202,15 @@ public:
     unsigned short size;   // +0x0a
 };
 
-class Manager {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
+    virtual void blockAlloc();
     virtual void Free(void* block, unsigned int size);  // +0x10
 };
 
 struct ThreadContext {
-    void* unk00;
+    void* m_data;
     void* unk08;
     void* unk10;
     void* unk18;
@@ -221,7 +221,7 @@ struct ThreadContext {
     void* unk40;
     void* unk48;
     void* unk50;
-    Manager* manager;  // +0x58
+    hkMemoryAllocator* manager;  // +0x58
 };
 
 void BShkbHkxDB_StreamAdaptor_dtor(StreamAdaptor* self);
@@ -288,20 +288,20 @@ extern uint8_t* hkMemoryRouter_s_memoryRouter;
 extern void* BShkbHkxDB_hkxDBData_vftable;
 extern void* BSAnimationDBData_vftable;
 
-struct Deleter {
+struct hkMemoryAllocator {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10(void* object, uint32_t size);
+    virtual void blockAlloc();
+    virtual void blockFree(void* object, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Deleter* deleter;
+    hkMemoryAllocator* deleter;
 };
 
 struct hkxDBData {
     void* vtable;
-    uint8_t unk08[2];
+    uint8_t blockAlloc[2];
     uint16_t size;
     uint8_t unk0c[0x14];
     void* vtable20;
@@ -323,8 +323,8 @@ hkxDBData* BShkbHkxDB_hkxDBData_scalar_deleting_dtor(hkxDBData* object, uint32_t
             size = stored;
 
         TlsBlock* tls = (TlsBlock*)TlsGetValue((DWORD)(uintptr_t)hkMemoryRouter_s_memoryRouter);
-        Deleter* deleter = tls->deleter;
-        deleter->unk10(object, size);
+        hkMemoryAllocator* deleter = tls->deleter;
+        deleter->blockFree(object, size);
     }
 
     return object;
@@ -1133,7 +1133,7 @@ void* CreateByName(const BSFixedString& name)
 namespace ns_BSTDerivedCreator_BShkbHkxDB_ProjectDBData_BSAnimationDBData_Create {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
-struct ProjectAllocator
+struct hkMemoryAllocator
 {
     virtual void Release();
     virtual void* Allocate(unsigned size);
@@ -1152,7 +1152,7 @@ struct ProjectThreadContext
     void* animationContext;
     void* behaviorContext;
     void* projectContext;
-    ProjectAllocator* projectAllocator;
+    hkMemoryAllocator* projectAllocator;
 };
 
 struct AnimationDBData;

@@ -96,9 +96,9 @@ struct Task {
 
 struct TaskQueue {
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
+    virtual void Push();
+    virtual void TryPush();
+    virtual void Pop();
     virtual bool GetTask(Task* task);
 };
 

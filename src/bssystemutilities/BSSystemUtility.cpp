@@ -197,7 +197,7 @@ void BSSystemUtility::BSSystemUtility_Destroy()
 
 // @f4 0x14292c6c0
 namespace ns_BSSystemUtility_Update {
-struct vc0 {
+struct BSSystemUtility {
     virtual void s0();
     virtual void s1();
     virtual void s2();
@@ -210,14 +210,14 @@ struct vc0 {
 void BSSystemUtility_Update(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->s5();
+    ((BSSystemUtility*)((__int64)(self)))->s5();
     return;
 }
 }   // namespace ns_BSSystemUtility_Update
 
 // @f4 0x14292c6d0
 namespace ns_BSSystemUtility_GetUserSignedIn {
-struct vc0 {
+struct BSSystemUtility {
     virtual void s0();
     virtual void s1();
     virtual void s2();
@@ -231,14 +231,14 @@ struct vc0 {
 void BSSystemUtility_GetUserSignedIn(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->s6();
+    ((BSSystemUtility*)((__int64)(self)))->s6();
     return;
 }
 }   // namespace ns_BSSystemUtility_GetUserSignedIn
 
 // @f4 0x14292c6e0
 namespace ns_BSSystemUtility_GetUserNameA {
-struct vc0 {
+struct BSSystemUtility {
     virtual void s0();
     virtual void s1();
     virtual void s2();
@@ -253,14 +253,14 @@ struct vc0 {
 void BSSystemUtility_GetUserNameA(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->s7();
+    ((BSSystemUtility*)((__int64)(self)))->s7();
     return;
 }
 }   // namespace ns_BSSystemUtility_GetUserNameA
 
 // @f4 0x14292c6f0
 namespace ns_BSSystemUtility_GetUserIcon {
-struct vc0 {
+struct BSSystemUtility {
     virtual void s0();
     virtual void s1();
     virtual void s2();
@@ -276,7 +276,7 @@ struct vc0 {
 void BSSystemUtility_GetUserIcon(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->s8();
+    ((BSSystemUtility*)((__int64)(self)))->s8();
     return;
 }
 }   // namespace ns_BSSystemUtility_GetUserIcon
@@ -352,7 +352,7 @@ void BSSystemUtility::DisplayNoUserWarningDialog()
 
 // @f4 0x14292c720
 namespace ns_BSSystemUtility_DisplaySelectUserDialogAsync {
-struct vc0 {
+struct BSSystemUtility {
     virtual void s0();
     virtual void s1();
     virtual void s2();
@@ -371,14 +371,14 @@ struct vc0 {
 void BSSystemUtility_DisplaySelectUserDialogAsync(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->s11();
+    ((BSSystemUtility*)((__int64)(self)))->s11();
     return;
 }
 }   // namespace ns_BSSystemUtility_DisplaySelectUserDialogAsync
 
 // @f4 0x14292c730
 namespace ns_BSSystemUtility_DisplayNoUserWarningDialog {
-struct vc0 {
+struct BSSystemUtility {
     virtual void s0();
     virtual void s1();
     virtual void s2();
@@ -396,14 +396,14 @@ struct vc0 {
 void BSSystemUtility_DisplayNoUserWarningDialog(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->s10();
+    ((BSSystemUtility*)((__int64)(self)))->s10();
     return;
 }
 }   // namespace ns_BSSystemUtility_DisplayNoUserWarningDialog
 
 // @f4 0x14292c740
 namespace ns_BSSystemUtility_DisplayMarketplaceDialog {
-struct vc0 {
+struct BSSystemUtility {
     virtual void s0();
     virtual void s1();
     virtual void s2();
@@ -423,14 +423,14 @@ struct vc0 {
 void BSSystemUtility_DisplayMarketplaceDialog(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->s12();
+    ((BSSystemUtility*)((__int64)(self)))->s12();
     return;
 }
 }   // namespace ns_BSSystemUtility_DisplayMarketplaceDialog
 
 // @f4 0x14292c750
 namespace ns_BSSystemUtility_GetAdditionalContentIsOwned {
-struct vc0 {
+struct BSSystemUtility {
     virtual void s0();
     virtual void s1();
     virtual void s2();
@@ -451,14 +451,14 @@ struct vc0 {
 void BSSystemUtility_GetAdditionalContentIsOwned(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->s13();
+    ((BSSystemUtility*)((__int64)(self)))->s13();
     return;
 }
 }   // namespace ns_BSSystemUtility_GetAdditionalContentIsOwned
 
 // @f4 0x14292c760
 namespace ns_BSSystemUtility_GetAdditionalContentIsAvailable {
-struct vc0 {
+struct BSSystemUtility {
     virtual void s0();
     virtual void s1();
     virtual void s2();
@@ -481,7 +481,7 @@ struct vc0 {
 void BSSystemUtility_GetAdditionalContentIsAvailable(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->s15();
+    ((BSSystemUtility*)((__int64)(self)))->s15();
     return;
 }
 }   // namespace ns_BSSystemUtility_GetAdditionalContentIsAvailable
@@ -798,11 +798,11 @@ struct Object2
 
 struct Object3
 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void* vf4(bool);
+    virtual void _Copy();
+    virtual void _Move();
+    virtual void _Do_call();
+    virtual void _Target_type();
+    virtual void* _Delete_this(bool);
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -817,12 +817,12 @@ BSSystemUtility* BSSystemUtility_scalar_deleting_dtor(BSSystemUtility* apArg1, i
     Object2* sub = (Object2*)&apArg1->mc0;
     if (sub->m18 != 0)
     {
-        sub->m18->vf4((sub->m18 != (void*)sub));
+        sub->m18->_Delete_this((sub->m18 != (void*)sub));
         sub->m18 = 0;
     }
     if (sub->m18 != 0)
     {
-        sub->m18->vf4((sub->m18 != (void*)sub));
+        sub->m18->_Delete_this((sub->m18 != (void*)sub));
         sub->m18 = 0;
     }
     if ((apArg2 & 1) != 0)

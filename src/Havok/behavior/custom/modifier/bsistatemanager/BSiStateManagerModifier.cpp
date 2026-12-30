@@ -332,11 +332,11 @@ void BSIStateManagerModifier::OnStateEntry(const hkbContext& arContext, hkbState
 // @f4 0x141f68330
 namespace ns_hkArray_dtor_BSIStateManagerModifier {
 // The Havok container heap allocator; slot 4 frees a buffer.
-struct HeapAllocator {
+struct hkMemoryAllocator {
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void BufFree(void* buffer, int32_t bytes);
 };
 // The allocator instance (hkContainerHeapAllocator::s_alloc).
@@ -362,7 +362,7 @@ void HavokArray::hkArray_dtor_BSIStateManagerModifier()
     size = 0;
     if (capacity >= 0)
     {
-        reinterpret_cast<HeapAllocator*>(hkContainerHeapAllocator_s_alloc)->BufFree(data, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(BSiStateData)));
+        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->BufFree(data, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(BSiStateData)));
     }
     data = NULL;
     capacity = static_cast<int32_t>(0x80000000);

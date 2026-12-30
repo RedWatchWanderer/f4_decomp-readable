@@ -10,14 +10,14 @@
 namespace ns_cleanupLoadedObjecthclOutputConvertOperator {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hclOutputConvertOperator;
 
-struct Object
+struct hclOutputConvertOperator
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthclOutputConvertOperator(Object* p)
+void cleanupLoadedObjecthclOutputConvertOperator(hclOutputConvertOperator* p)
 {
     p->vf0(0);
 }

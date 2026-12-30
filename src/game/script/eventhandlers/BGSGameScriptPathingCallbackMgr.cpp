@@ -1025,10 +1025,10 @@ class BSStorage
 {
 public:
     virtual ~BSStorage();
-    virtual void Fn01();
-    virtual void Fn02();
-    virtual void Fn03();
-    virtual void Fn04();
+    virtual void GetSize();
+    virtual void GetPosition();
+    virtual void Seek();
+    virtual void Read();
     virtual BSStorageDefs::ErrorCode Write(unsigned __int64 auiNumBytes, const char* apBytes); // slot 5
     template <class T> __forceinline bool Save(T aValue)
     {

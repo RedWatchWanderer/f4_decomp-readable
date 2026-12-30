@@ -275,13 +275,13 @@ int BSScript_TypeInfo_GetRawType(const Variable* value);
 Object** BSScript_Variable_AsObjectReference(Variable* value);
 TypeInfo* BSScript_Object_GetHandle(Object* object);
 
-struct TypeRegistry
+struct IObjectHandlePolicy
 {
-    virtual ~TypeRegistry();
+    virtual ~IObjectHandlePolicy();
     virtual bool IsType(uint32_t typeId, TypeInfo* info);
 };
 
-extern TypeRegistry* BSScript_Object_pHandlePolicy;
+extern IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 
 // True when the value holds an object (raw type 1).
 inline bool IsObject(const Variable* value)

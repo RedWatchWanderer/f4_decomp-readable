@@ -2182,11 +2182,11 @@ int BSSkinInstance_lambda_f297fe0b_operator_call(LookupRequest* request, const u
 namespace ns_BSSkinInstance_lambda_32029d05_operator_call {
 struct Object;
 struct Arg1;
-class Type2_0;
+class NiStream;
 
 struct Object
 {
-	Type2_0* p0;
+	NiStream* p0;
 };
 
 struct Arg1
@@ -2194,7 +2194,7 @@ struct Arg1
 	unsigned __int64 u0;
 };
 
-class Type2_0
+class NiStream
 {
 
 public:
@@ -2205,16 +2205,16 @@ public:
 	virtual void V4();
 	virtual void V5();
 	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11(unsigned __int64);
+	virtual void RegisterFixedString();
+	virtual void RegisterSaveObject();
+	virtual void ChangeObject();
+	virtual void GetLinkIDFromObject();
+	virtual void SaveLinkID(unsigned __int64);
 };
 
 unsigned int BSSkinInstance_lambda_32029d05_operator_call(Object* apThis, Arg1* arObject)
 {
-	apThis->p0->V11(arObject->u0);
+	apThis->p0->SaveLinkID(arObject->u0);
 	return BSContainer::Continue;
 }
 }   // namespace ns_BSSkinInstance_lambda_32029d05_operator_call
@@ -2246,49 +2246,49 @@ unsigned int BSSkinInstance_lambda_da81797c_operator_call(Object* apThis, Arg1* 
 
 // @f4 0x141bb4140
 namespace ns_BSSkinInstance_lambda_9ad5cb3a_operator_call {
-class BSSkinInstance_lambda_9ad5cb3a_operator_call_Target
+class NiAVObject
 {
 public:
     virtual void Unk000();
-    virtual void Unk001();
-    virtual void Unk002();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void Unk003();
     virtual void Unk004();
-    virtual void Unk005();
-    virtual void Unk006();
-    virtual void Unk007();
-    virtual void Unk008();
-    virtual void Unk009();
-    virtual void Unk00A();
-    virtual void Unk00B();
-    virtual void Unk00C();
-    virtual void Unk00D();
-    virtual void Unk00E();
-    virtual void Unk00F();
-    virtual void Unk010();
-    virtual void Unk011();
-    virtual void Unk012();
-    virtual void Unk013();
-    virtual void Unk014();
-    virtual void Unk015();
-    virtual void Unk016();
-    virtual void Unk017();
-    virtual void Unk018();
-    virtual void Unk019();
-    virtual void Unk01A();
-    virtual void Unk01B();
-    virtual void Unk01C();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
     virtual void Apply(void* value); // 0xe8
 };
 
 // Reasoned: functor; applies the value to the target if any; continues.
 struct BSSkinInstance_lambda_9ad5cb3a_operator_call_Functor
 {
-    int32_t BSSkinInstance_lambda_9ad5cb3a_operator_call(BSSkinInstance_lambda_9ad5cb3a_operator_call_Target** target);
+    int32_t BSSkinInstance_lambda_9ad5cb3a_operator_call(NiAVObject** target);
     void* value; // 0x00
 };
 
-int32_t BSSkinInstance_lambda_9ad5cb3a_operator_call_Functor::BSSkinInstance_lambda_9ad5cb3a_operator_call(BSSkinInstance_lambda_9ad5cb3a_operator_call_Target** arObject)
+int32_t BSSkinInstance_lambda_9ad5cb3a_operator_call_Functor::BSSkinInstance_lambda_9ad5cb3a_operator_call(NiAVObject** arObject)
 {
     if (*arObject)
         (*arObject)->Apply(value);
@@ -2381,7 +2381,7 @@ void BoneData::ForEach(void* const& arFunctor)
 
 // @f4 0x141bb43e0
 namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_ForEach_lambda_32029d05 {
-class Visitor
+class NiStream
 {
 public:
     virtual void Slot0();
@@ -2391,10 +2391,10 @@ public:
     virtual void Slot4();
     virtual void Slot5();
     virtual void Slot6();
-    virtual void Slot7();
-    virtual void Slot8();
-    virtual void Slot9();
-    virtual void Slot10();
+    virtual void RegisterFixedString();
+    virtual void RegisterSaveObject();
+    virtual void ChangeObject();
+    virtual void GetLinkIDFromObject();
     virtual void Visit(void* item);
 };
 
@@ -2409,7 +2409,7 @@ struct ItemList
     void** end() { return size == 0 ? 0 : data + size; }
 };
 
-int BSTArray_NiAVObject_BSTArrayHeapAllocator_ForEach_lambda_32029d05(ItemList* list, Visitor** functor)
+int BSTArray_NiAVObject_BSTArrayHeapAllocator_ForEach_lambda_32029d05(ItemList* list, NiStream** functor)
 {
     void** it = list->begin();
     void** last = list->end();
@@ -2500,50 +2500,50 @@ namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_ForEach_lambda_9ad5cb3a {
 // Calls virtual slot 29 with the captured argument on every non-null object in the array; returns 1. Real name
 // unknown.
 
-class Element
+class NiAVObject
 {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void Unk03();
     virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void Unk13();
-    virtual void Unk14();
-    virtual void Unk15();
-    virtual void Unk16();
-    virtual void Unk17();
-    virtual void Unk18();
-    virtual void Unk19();
-    virtual void Unk20();
-    virtual void Unk21();
-    virtual void Unk22();
-    virtual void Unk23();
-    virtual void Unk24();
-    virtual void Unk25();
-    virtual void Unk26();
-    virtual void Unk27();
-    virtual void Unk28();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
     virtual void Apply(void* argument);   // slot 29
 };
 
 struct ElementArray : BSTArrayHeapAllocator, BSTArrayBase
 {
-    Element** begin() { Element** p = 0; if (size) p = (Element**)data; return p; }
-    Element** end() { Element** p = 0; if (size) p = (Element**)data + size; return p; }
+    NiAVObject** begin() { NiAVObject** p = 0; if (size) p = (NiAVObject**)data; return p; }
+    NiAVObject** end() { NiAVObject** p = 0; if (size) p = (NiAVObject**)data + size; return p; }
 };
 
 int BSTArray_NiAVObject_BSTArrayHeapAllocator_ForEach_lambda_9ad5cb3a(ElementArray& elements, void* const& functor)
 {
-    for (Element** it = elements.begin(), **last = elements.end(); it != last; ++it) {
+    for (NiAVObject** it = elements.begin(), **last = elements.end(); it != last; ++it) {
         if (*it)
             (*it)->Apply(functor);
     }
@@ -2812,17 +2812,17 @@ void BSTArray_dtor_BSSkin(void* array) {
 
 // @f4 0x141bb4b00
 namespace ns_NiPointer_BSSkin_BoneData_dtor {
-struct RefCounted
+struct NiRefObject
 {
 	virtual void* Dtor(unsigned int auiFlags);
 	virtual void DeleteThis();
-	long iRefCount;
+	long m_uiRefCount;
 };
 
-void NiPointer_BSSkin_BoneData_dtor(RefCounted** apObject)
+void NiPointer_BSSkin_BoneData_dtor(NiRefObject** apObject)
 {
-	RefCounted* pObject = *apObject;
-	if (pObject && _InterlockedDecrement(&pObject->iRefCount) == 0)
+	NiRefObject* pObject = *apObject;
+	if (pObject && _InterlockedDecrement(&pObject->m_uiRefCount) == 0)
 		pObject->DeleteThis();
 }
 }   // namespace ns_NiPointer_BSSkin_BoneData_dtor
@@ -2887,29 +2887,29 @@ namespace ns_NiPointer_BSSkin_BoneData_operator_assign_BSSkinInstance_2 {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+struct NiRefObject {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
+    long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* held;              // 0x00
+    NiRefObject* held;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSSkin_BoneData_operator_assign_BSSkinInstance_2(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_BSSkin_BoneData_operator_assign_BSSkinInstance_2(RefCell42a* self, NiRefObject* apObject)
 {
-    RefCounted42a* prev = self->held;
+    NiRefObject* prev = self->held;
 
     if (prev != apObject) {
         if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->count);
+            _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
         if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
+            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
                 prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }

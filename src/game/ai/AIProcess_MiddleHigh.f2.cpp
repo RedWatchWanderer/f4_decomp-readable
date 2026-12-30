@@ -354,12 +354,12 @@ struct AnimationGraph
     }
 };
 
-struct GraphHolder
+struct IAnimationGraphManagerHolder
 {
-    virtual ~GraphHolder();
-    virtual void Reserved1();
-    virtual void Reserved2();
-    virtual void Reserved3();
+    virtual ~IAnimationGraphManagerHolder();
+    virtual void NotifyAnimationGraphImpl();
+    virtual void EventSuccessfullyProcessed();
+    virtual void ModifyInitialAnimationStateImpl();
     virtual bool GetGraph(AnimationGraph** graph);
 };
 
@@ -379,7 +379,7 @@ struct ActorHead
 {
     const ActorOperations* operations;
     unsigned char formFields[0x40];
-    GraphHolder graph;
+    IAnimationGraphManagerHolder graph;
     unsigned char actorState[0xb0];
     ActionQueue* queue;
     unsigned char transitionFields[0x20];

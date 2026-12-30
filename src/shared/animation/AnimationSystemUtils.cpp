@@ -1711,8 +1711,8 @@ public:
     }
 };
 
-struct RefCounted {
-    virtual ~RefCounted();
+struct IOTask {
+    virtual ~IOTask();
     char pad[0x28];
     volatile long refCount;
 };
@@ -1724,7 +1724,7 @@ public:
     ~BGSAnimationSubGraphDataSingleton() throw();
 };
 
-extern RefCounted* spQueuedAnimationTextData;
+extern IOTask* spQueuedAnimationTextData;
 extern char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 extern Singleton* BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton;
 extern Singleton* BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager;
@@ -1757,8 +1757,8 @@ template<class T> static inline void Kill(T*& p) throw() {
     }
 }
 
-static inline void Release(RefCounted*& p) throw() {
-    if (RefCounted* old = p) {
+static inline void Release(IOTask*& p) throw() {
+    if (IOTask* old = p) {
         p = 0;
         if (_InterlockedDecrement(&old->refCount) == 0)
             delete old;
@@ -1956,23 +1956,23 @@ void PreloadAnimationData() {
 // @f4 0x1408035f0
 namespace ns_AnimationSystemUtils_ClearPreloadedAnimationData {
 // src: reasoned name. A counted object (count at +0x30, deleted through its virtual destructor at zero).
-class CountedAt30_5F0 {
+class IOTask {
 public:
-    virtual ~CountedAt30_5F0();
+    virtual ~IOTask();
 
     char unk08[0x28];  // 08
-    long refCount;     // 30
+    long iRefCount;     // 30
 };
 
-extern CountedAt30_5F0* spQueuedAnimationTextData;  // the held object
+extern IOTask* spQueuedAnimationTextData;  // the held object
 
 // src: reasoned name (a global reset). Forgets the global object, drops its reference and deletes it at zero.
 void AnimationSystemUtils_ClearPreloadedAnimationData()
 {
-    CountedAt30_5F0* held = spQueuedAnimationTextData;
+    IOTask* held = spQueuedAnimationTextData;
     if (held) {
         spQueuedAnimationTextData = 0;
-        if (_InterlockedDecrement(&held->refCount) == 0) {
+        if (_InterlockedDecrement(&held->iRefCount) == 0) {
             delete held;
         }
     }
@@ -5062,17 +5062,17 @@ void BSiStateTaggingListenerSingletonSDMBase::KillSDM()
 
 // @f4 0x140806fc0
 namespace ns_BGSGamebryoSequenceGeneratorHolderSingleton_KillSDM {
-struct Service
+struct BGSGamebryoSequenceGeneratorHolderSingleton
 {
     virtual void unknown000(bool releaseMemory) = 0;
 };
 
-extern Service* BSTSingletonSDMBase_pinstanceS_BGSGamebryoSequenceGeneratorHolderSingleton;
+extern BGSGamebryoSequenceGeneratorHolderSingleton* BSTSingletonSDMBase_pinstanceS_BGSGamebryoSequenceGeneratorHolderSingleton;
 extern void* IGamebryoSequenceGeneratorHolderSingleton_pInstance;
 
 void BGSGamebryoSequenceGeneratorHolderSingleton_KillSDM()
 {
-    Service* object = BSTSingletonSDMBase_pinstanceS_BGSGamebryoSequenceGeneratorHolderSingleton;
+    BGSGamebryoSequenceGeneratorHolderSingleton* object = BSTSingletonSDMBase_pinstanceS_BGSGamebryoSequenceGeneratorHolderSingleton;
     IGamebryoSequenceGeneratorHolderSingleton_pInstance = NULL;
     if (object != NULL)
     {
@@ -5088,8 +5088,8 @@ struct LazyStatic;
 struct LazyResult;
 
 // src: reasoned name. Any object with a virtual destructor in vtable slot 0.
-struct VirtualDestructible {
-    virtual ~VirtualDestructible();
+struct BSLimbIKModifierUtility {
+    virtual ~BSLimbIKModifierUtility();
 };
 
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_BSLimbIKModifierUtility;  // the cached result
@@ -5102,7 +5102,7 @@ void BSLimbIKModifierUtility_KillSDM()
     LazyResult* result = BSTSingletonSDMBase_pinstanceS_BSLimbIKModifierUtility;
     BSILimbIKModifierSingleton_pInstanceS = 0;
     if (result) {
-        reinterpret_cast<VirtualDestructible*>(result)->~VirtualDestructible();
+        reinterpret_cast<BSLimbIKModifierUtility*>(result)->~BSLimbIKModifierUtility();
         BSTSingletonSDMBase_pinstanceS_BSLimbIKModifierUtility = 0;
     }
 }
@@ -5114,8 +5114,8 @@ struct LazyStatic;
 struct LazyResult;
 
 // src: reasoned name. Any object with a virtual destructor in vtable slot 0.
-struct VirtualDestructible {
-    virtual ~VirtualDestructible();
+struct BSiStateTaggingListenerSingleton {
+    virtual ~BSiStateTaggingListenerSingleton();
 };
 
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_BSiStateTaggingListenerSingleton;  // the cached result
@@ -5128,7 +5128,7 @@ void BSiStateTaggingListenerSingleton_KillSDM()
     LazyResult* result = BSTSingletonSDMBase_pinstanceS_BSiStateTaggingListenerSingleton;
     IiStateTaggingListenerSingleton_pInstance = 0;
     if (result) {
-        reinterpret_cast<VirtualDestructible*>(result)->~VirtualDestructible();
+        reinterpret_cast<BSiStateTaggingListenerSingleton*>(result)->~BSiStateTaggingListenerSingleton();
         BSTSingletonSDMBase_pinstanceS_BSiStateTaggingListenerSingleton = 0;
     }
 }
@@ -6063,7 +6063,7 @@ extern "C" char SettingT_INISettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_INISettingCollection_pCollection;
@@ -6092,7 +6092,7 @@ extern "C" char SettingT_INISettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_INISettingCollection_pCollection;
@@ -6130,17 +6130,17 @@ int atexit_AnimationSystemUtils_QMotionDrivenEvent_motionDrivenEventSC()
 
 // @f4 0x142bc26f0
 namespace ns_atexit_spQueuedAnimationTextData {
-struct Object
+struct IOTask
 {
-    virtual ~Object();
+    virtual ~IOTask();
     unsigned char unknown[0x28];
     volatile long refs;
 };
-extern Object* spQueuedAnimationTextData;
+extern IOTask* spQueuedAnimationTextData;
 
 void atexit_spQueuedAnimationTextData()
 {
-    Object* object = spQueuedAnimationTextData;
+    IOTask* object = spQueuedAnimationTextData;
     if (object && _InterlockedDecrement(&object->refs) == 0)
         delete object;
 }

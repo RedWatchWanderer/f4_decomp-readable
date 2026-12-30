@@ -1336,11 +1336,11 @@ public:
 	virtual void GetWaterType();
 	virtual void IsAutoCalc();
 	virtual void SetAutoCalc();
-	virtual void V78();
+	virtual void Clone3D();
 	virtual void UnClone3D();
 	virtual void IsMarker();
 	virtual void IsOcclusionMarker();
-	virtual void V82();
+	virtual void ReplaceModel();
 	virtual void IncRef();
 	virtual void DecRef();
 	virtual unsigned __int64 LoadGraphics();

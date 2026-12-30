@@ -26,16 +26,16 @@ namespace ns_BGSProcedureUseMagic_ProcessHigh {
 // Combat caster/attack step for one actor: picks the item to use, equips it, then runs the attack phase machine
 // (draw, aim, fire, cooldown, reload) and finally refreshes the process target.
 
-struct HandleRefObject
+struct NiRefObject
 {
     virtual void V00();
     virtual void DeleteThis();
-    uint32_t refCount;
+    uint32_t m_uiRefCount;
 
-    void IncRef() { _InterlockedIncrement((long*)&refCount); }
+    void IncRef() { _InterlockedIncrement((long*)&m_uiRefCount); }
     void DecRef()
     {
-        if ((((uint32_t)_InterlockedExchangeAdd((long*)&refCount, -1) - 1) & 0x3ff) == 0)
+        if ((((uint32_t)_InterlockedExchangeAdd((long*)&m_uiRefCount, -1) - 1) & 0x3ff) == 0)
             DeleteThis();
     }
 };
@@ -131,7 +131,7 @@ public:
     uint8_t unk08[0x12];
     uint8_t formType;
     uint8_t unk1b[5];
-    HandleRefObject handleRef;
+    NiRefObject handleRef;
 
     void IncRefCount() { handleRef.IncRef(); }
     void DecRefCount() { handleRef.DecRef(); }

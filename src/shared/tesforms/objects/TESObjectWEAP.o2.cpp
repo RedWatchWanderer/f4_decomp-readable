@@ -26,15 +26,15 @@
 
 // @f4 0x1403592e0
 namespace ns_BSTArray_NiPointer_Projectile_BSScrapArrayAllocator_Clear {
-struct RefCountedObject {
+struct NiRefObject {
     virtual void vslot_0();
     virtual void vslot_1();
-    uint32_t refCount;
+    uint32_t m_uiRefCount;
 };
 
 struct ContainedItem {
     uint8_t field_000[0x20];
-    RefCountedObject ref;
+    NiRefObject ref;
 };
 
 struct ItemContainer {
@@ -53,8 +53,8 @@ void BSTArray_NiPointer_Projectile_BSScrapArrayAllocator_Clear(ItemContainer* co
             for (uint64_t remaining = container->count; remaining != 0; --remaining, ++item) {
                 ContainedItem* contained = *item;
                 if (contained != nullptr) {
-                    RefCountedObject* ref = &contained->ref;
-                    uint32_t remainingReferences = static_cast<uint32_t>(_InterlockedExchangeAdd(reinterpret_cast<long*>(&ref->refCount), -1)) - 1;
+                    NiRefObject* ref = &contained->ref;
+                    uint32_t remainingReferences = static_cast<uint32_t>(_InterlockedExchangeAdd(reinterpret_cast<long*>(&ref->m_uiRefCount), -1)) - 1;
                     if ((remainingReferences & 0x3ff) == 0) {
                         ref->vslot_1();
                     }
@@ -187,30 +187,30 @@ extern "C" void BSTBTreePolicy_SetAtIfNotPresentImpl_SubgraphIdentifier_BSTScrap
 
 struct CollectCalculationIdentifiers {
     uint8_t unk00[8];
-    void* unk08;
-    void* unk10;
+    void* rImportantIdentifiersA;
+    void* rRaceKeywordBaseA;
 };
 
 struct SubGraphData {
     uint8_t unk00[8];
-    uint8_t unk08[0x48];
+    uint8_t rImportantIdentifiersA[0x48];
     uint32_t eRole;
 };
 
 extern "C" uint32_t WeaponUtils_CollectCalculationIdentifiers_ForEachOperator(CollectCalculationIdentifiers* self, SubGraphData* arg)
 {
     if (arg->eRole <= BGSAnimationSubGraphDataSingleton::SGR_WEAPON) {
-        if (SubGraphDataUtils_GetAllKeywordsMatch(self->unk10, &arg->unk08)) {
-            BSTBTreePolicy_SetAtIfNotPresentImpl_SubgraphIdentifier_BSTScrapSet(self->unk08, arg, arg);
+        if (SubGraphDataUtils_GetAllKeywordsMatch(self->rRaceKeywordBaseA, &arg->rImportantIdentifiersA)) {
+            BSTBTreePolicy_SetAtIfNotPresentImpl_SubgraphIdentifier_BSTScrapSet(self->rImportantIdentifiersA, arg, arg);
             return BSContainer::Continue;
         }
     }
     if (arg->eRole == BGSAnimationSubGraphDataSingleton::SGR_WEAPON) {
         uint8_t flag = 0;
         void* ptr = &flag;
-        BSTArray_BGSKeyword_BSTSmallArrayHeapAllocator_8_ForEach_lambda_ebd8bfbe(&arg->unk08, &ptr);
+        BSTArray_BGSKeyword_BSTSmallArrayHeapAllocator_8_ForEach_lambda_ebd8bfbe(&arg->rImportantIdentifiersA, &ptr);
         if (flag == 0) {
-            BSTBTreePolicy_SetAtIfNotPresentImpl_SubgraphIdentifier_BSTScrapSet(self->unk08, arg, arg);
+            BSTBTreePolicy_SetAtIfNotPresentImpl_SubgraphIdentifier_BSTScrapSet(self->rImportantIdentifiersA, arg, arg);
         }
     }
     return BSContainer::Continue;
@@ -6158,7 +6158,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -6217,7 +6217,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -6246,7 +6246,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -6275,7 +6275,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -6353,7 +6353,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -6382,7 +6382,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -6411,7 +6411,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -6440,7 +6440,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -6469,7 +6469,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -6498,7 +6498,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -6527,7 +6527,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -6588,7 +6588,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -6617,7 +6617,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -6646,7 +6646,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -6675,7 +6675,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -6704,7 +6704,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -6733,7 +6733,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -6762,7 +6762,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -6791,7 +6791,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -6820,7 +6820,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -6849,7 +6849,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -6878,7 +6878,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -6907,7 +6907,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -6936,7 +6936,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -6997,7 +6997,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -7026,7 +7026,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -7055,7 +7055,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -7084,7 +7084,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -7113,7 +7113,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -7142,7 +7142,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -7171,7 +7171,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -7200,7 +7200,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -7229,7 +7229,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -7290,7 +7290,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -7319,7 +7319,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -7348,7 +7348,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -7377,7 +7377,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -7406,7 +7406,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -7435,7 +7435,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -7464,7 +7464,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -7493,7 +7493,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -7522,7 +7522,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -7551,7 +7551,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -7580,7 +7580,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -7609,7 +7609,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -7638,7 +7638,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -7667,7 +7667,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -7696,7 +7696,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -7757,7 +7757,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -7786,7 +7786,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -7815,7 +7815,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -7893,7 +7893,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -7922,7 +7922,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -7951,7 +7951,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -7980,7 +7980,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -8009,7 +8009,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -8038,7 +8038,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -8099,7 +8099,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -8128,7 +8128,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -8157,7 +8157,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -8186,7 +8186,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -8215,7 +8215,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -8244,7 +8244,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -8273,7 +8273,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -8302,7 +8302,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -8331,7 +8331,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -8360,7 +8360,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -8389,7 +8389,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -8418,7 +8418,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -8447,7 +8447,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -8476,7 +8476,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -8505,7 +8505,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -8534,7 +8534,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -8563,7 +8563,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -8592,7 +8592,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -8621,7 +8621,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -8650,7 +8650,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -8679,7 +8679,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -8708,7 +8708,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -8737,7 +8737,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -8766,7 +8766,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -8827,7 +8827,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -8856,7 +8856,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -8885,7 +8885,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -8914,7 +8914,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -8943,7 +8943,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -8972,7 +8972,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -9001,7 +9001,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -9030,7 +9030,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -9059,7 +9059,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -9088,7 +9088,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -9117,7 +9117,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -9146,7 +9146,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -9175,7 +9175,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -9204,7 +9204,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -9361,7 +9361,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -9390,7 +9390,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -9419,7 +9419,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -9448,7 +9448,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -9477,7 +9477,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -9506,7 +9506,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -9535,7 +9535,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -9564,7 +9564,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -9593,7 +9593,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -9622,7 +9622,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -9651,7 +9651,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -9680,7 +9680,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -9709,7 +9709,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -9738,7 +9738,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -9767,7 +9767,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;

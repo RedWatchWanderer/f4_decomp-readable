@@ -258,36 +258,36 @@ struct hkbRagdollInterface {
   virtual hkaSkeleton *getSkeleton();
 };
 
-struct hkLocalFrame_s {
+struct hkLocalFrame {
   virtual void v00();
   virtual void v08();
-  virtual void v10();
-  virtual void v18();
-  virtual void v20();
-  virtual void v28();
-  virtual void v30();
+  virtual void getClassType();
+  virtual void deleteThisReferencedObject();
+  virtual void getLocalTransform();
+  virtual void setLocalTransform();
+  virtual void getLocalPosition();
   virtual void getNearbyFrames(const __m128 *target, float maxDist, void *collector);
 };
 
-struct hkbPhysicsInterface_s {
+struct hkbPhysicsInterface {
   virtual void v00();
   virtual void v08();
-  virtual void v10();
-  virtual void v18();
-  virtual void v20();
-  virtual void v28();
-  virtual void v30();
-  virtual void v38();
-  virtual void v40();
-  virtual void v48();
-  virtual void v50();
-  virtual void v58();
-  virtual void v60();
-  virtual void v68();
+  virtual void getClassType();
+  virtual void deleteThisReferencedObject();
+  virtual void createRagdollInterface();
+  virtual void createCharacterController();
+  virtual void createRagdollController();
+  virtual void isRigidBodyInWorld();
+  virtual void isCollisionEnabled();
+  virtual void getGravity();
+  virtual void step();
+  virtual void endFrame();
+  virtual void getRigidBodyCenterOfMassImpl();
+  virtual void setRigidBodyTransformImpl();
   virtual void getRigidBodyTransform(void *rb, void *transformOut);
-  virtual void v78();
-  virtual hkLocalFrame_s *getLocalFrame(void *rb);
-  virtual void v88();
+  virtual void getRigidBodyFutureTransformImpl();
+  virtual hkLocalFrame *getLocalFrame(void *rb);
+  virtual void setRigidBodyLinearVelocityImpl();
   virtual void getRigidBodyLinearVelocity(void *rb, __m128 *velOut);
 };
 
@@ -339,7 +339,7 @@ struct __declspec(align(16)) hkbClosestLocalFrameCollector_s {
 extern float real_7f7fffee;
 extern void hkVector4f_setTransformedPos_hkTransformf(__m128 *, const hkTransform_s *, const __m128 *);
 extern void hkVector4f_setTransformedPos_hkQsTransformf(__m128 *, const void *, const __m128 *);
-extern hkbPhysicsInterface_s *hkbContext_getPhysicsInterface(const hkbContext *);
+extern hkbPhysicsInterface *hkbContext_getPhysicsInterface(const hkbContext *);
 extern void hkbLodUtils_transformLocalBoneToModelBone(int, const hkbGeneratorOutput *, const hkaSkeleton *, hkQsTransform_s *);
 extern void hkLocalFrame_getTransformToRoot(void *, hkTransform_s *);
 extern void hkbClosestLocalFrameCollector_dtor(hkbClosestLocalFrameCollector_s *);
@@ -360,7 +360,7 @@ void hkbSenseHandleModifier::computeSensorPosWS(const hkbContext& context, hkbGe
   else {
     if (m_sensorRagdollBoneIndex >= 0) {
       hkbRagdollInterface *ragdoll = context.getRagdollInterface();
-      hkbPhysicsInterface_s *physics = hkbContext_getPhysicsInterface(&context);
+      hkbPhysicsInterface *physics = hkbContext_getPhysicsInterface(&context);
       if (physics && ragdoll) {
         hkaSkeleton *ragdollSkel = ragdoll->getSkeleton();
         if ((m_sensorRagdollBoneIndex < (int16_t)ragdollSkel->m_bones_m_size) &&
@@ -369,7 +369,7 @@ void hkbSenseHandleModifier::computeSensorPosWS(const hkbContext& context, hkbGe
           physics->getRigidBodyTransform(rb, &transform);
           hkVector4f_setTransformedPos_hkQsTransformf(sensorPosWS, &transform, &sensorLocalOffset);
           if ((m_sensorLocalFrameName & 0xfffffffffffffffeULL) != 0) {
-            hkLocalFrame_s *localFrame = physics->getLocalFrame(rb);
+            hkLocalFrame *localFrame = physics->getLocalFrame(rb);
             if (localFrame != 0) {
               hkbClosestLocalFrameCollector_s collector;
               hkbClosestLocalFrameCollector_ctor(&collector, (const char *)(m_sensorLocalFrameName & 0xfffffffffffffffeULL));
@@ -714,7 +714,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -724,7 +724,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hkbSenseHandleModifier_operator_new(unsigned long long nbytes)
@@ -829,15 +829,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkbSenseHandleModifier_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -1163,7 +1163,7 @@ struct hkQsTransformf {
     uint64_t unk28;
 };
 
-struct Result;
+struct hkLocalFrame;
 struct Arg6;
 
 struct hkbPhysicsInterface {
@@ -1183,18 +1183,18 @@ struct hkbPhysicsInterface {
     virtual void setRigidBodyTransformImpl();
     virtual void getRigidBodyTransformImpl(void* arg, hkQsTransformf* out);
     virtual void getRigidBodyFutureTransformImpl();
-    virtual Result* getRigidBodyLocalFrameImpl(void* arg);
+    virtual hkLocalFrame* getRigidBodyLocalFrameImpl(void* arg);
 };
 
-struct Result {
+struct hkLocalFrame {
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38(hkVector4f* out, float value, Arg6* extra);
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void getLocalTransform();
+    virtual void setLocalTransform();
+    virtual void getLocalPosition();
+    virtual void getNearbyFrames(hkVector4f* out, float value, Arg6* extra);
 };
 
 void hkVector4f_setTransformedInversePos_hkQsTransformf(hkVector4f* out, hkQsTransformf* in, void* context);
@@ -1206,11 +1206,11 @@ void hkbSenseHandleModifier_senseInRigidBody(hkbSenseHandleModifier* self, hkbPh
     hkQsTransformf transform;
     if (rb != 0) {
         physicsInterface->getRigidBodyTransformImpl(rb, &transform);
-        Result* result = physicsInterface->getRigidBodyLocalFrameImpl(rb);
+        hkLocalFrame* result = physicsInterface->getRigidBodyLocalFrameImpl(rb);
         hkVector4f_setTransformedInversePos_hkQsTransformf(&sensorPosLS, &transform, sensorPosWS);
         if (result != 0) {
             hkbClosestLocalFrameCollector_setRigidBody(collector, rb);
-            result->unk38(&sensorPosLS, maxDistance, collector);
+            result->getNearbyFrames(&sensorPosLS, maxDistance, collector);
         }
     }
 }

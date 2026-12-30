@@ -4724,7 +4724,7 @@ struct SourceStorage
 	void* unk08;
 };
 
-struct ISource
+struct BSPathingStreamRead
 {
 	virtual void Unk00();
 	virtual void Unk01();
@@ -4789,7 +4789,7 @@ void ObjectHolder::CombatPathRequest_LoadGame_CombatPathingGoalPolicySearchWande
 	PathingStreamLoadGame_ctor(&stream);
 	{
 		ObjectPtr sprequest;
-		reinterpret_cast<ISource*>(&stream)->GetObject(&sprequest.ptr);
+		reinterpret_cast<BSPathingStreamRead*>(&stream)->GetObject(&sprequest.ptr);
 		object = sprequest;
 	}
 	PathingStreamLoadGame_dtor(&stream);

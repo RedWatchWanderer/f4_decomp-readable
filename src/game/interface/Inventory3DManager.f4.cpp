@@ -596,7 +596,7 @@ public:
     virtual void GetWaterType();
     virtual void IsAutoCalc();
     virtual void SetAutoCalc();
-    virtual void Unk_4E();
+    virtual void Clone3D();
     virtual void UnClone3D(TESObjectREFR* apRequester);
 };
 

@@ -19,10 +19,10 @@ struct SourceFile;
 
 
 // Loader of the file currently being read.
-class FileLoader
+class TESRegionDataManager
 {
 public:
-    virtual ~FileLoader();
+    virtual ~TESRegionDataManager();
     virtual SourceFile* GetCurrentFile();
 };
 
@@ -30,7 +30,7 @@ public:
 struct DataHandler
 {
     char unk0000[0x1018];
-    FileLoader* loader;
+    TESRegionDataManager* loader;
 };
 
 extern DataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;

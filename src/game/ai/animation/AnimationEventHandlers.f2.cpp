@@ -39,16 +39,16 @@ struct AVHolder
     void* m68;
 };
 
-struct RefObj
+struct TBO_InstanceData
 {
     virtual void dtor(int flags);
-    long mRefCount;
+    long uiRefCount;
 };
 
 struct EquipInst
 {
     uint64_t m0;
-    RefObj* mRef;
+    TBO_InstanceData* mRef;
     uint64_t m10;
 };
 
@@ -98,10 +98,10 @@ bool BowZoomStartHandler::executeHandler(Actor& arActor, const BSFixedString& ar
                 PlayerCharacter_AddPlayerAction(pPlayer_2, PLAYER_ACTION_IRON_SIGHTS, 0);
             }
         }
-        RefObj* ref = inst.mRef;
+        TBO_InstanceData* ref = inst.mRef;
         if (ref != 0)
         {
-            if (_InterlockedExchangeAdd(&ref->mRefCount, -1) - 1 == 0)
+            if (_InterlockedExchangeAdd(&ref->uiRefCount, -1) - 1 == 0)
             {
                 ref->dtor(1);
             }

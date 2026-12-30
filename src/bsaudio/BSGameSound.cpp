@@ -180,8 +180,8 @@ struct Actor {
   virtual void InitializeDataComponent();
   virtual void ClearDataComponent();
   virtual float GetDefault();
-  virtual void v5();
-  virtual void v6();
+  virtual void SetCategoryFrequency();
+  virtual void GetCategoryAttenuation();
   virtual void InitializeData();
   virtual void ClearData();
   virtual void Load();
@@ -369,10 +369,10 @@ namespace ns_BSGameSound_dtor {
 // SoundMessageList::Clear), BSTSmallArrayHeapAllocatorCore::Deallocate, BSTArrayBase::~BSTArrayBase
 
 // reference counted at +8, deleted through its virtual destructor
-class RefCounted
+class BSAudioDataSrcBase
 {
 public:
-    virtual ~RefCounted() throw();
+    virtual ~BSAudioDataSrcBase() throw();
 
     volatile long refCount;  // 08
 };
@@ -459,7 +459,7 @@ public:
     LocalBSTSmallArray<void*> unk08;               // 08
     uint8_t unk30[0x28];                               // 30
     SoundMessageList unk58;                   // 58
-    SmartPointer<RefCounted> unk68;  // 68
+    SmartPointer<BSAudioDataSrcBase> unk68;  // 68
 };
 
 BSGameSound::~BSGameSound()
@@ -931,10 +931,10 @@ void BSGameSound::StopSyncedPlayback()
 namespace ns_BSGameSound_Update {
 extern float real_7f7fffff;
 
-struct ValueSource
+struct BSIAttenuationCharacteristics
 {
     virtual void unk00();
-    virtual float unk08();
+    virtual float GetMaxDistance();
 };
 
 struct BSISoundOutputModel
@@ -948,7 +948,7 @@ struct BSISoundOutputModel
     virtual void DoGetUseSoSDelay();
     virtual void DoGetAudibility();
     virtual void DoGetSupportedInputChannels();
-    virtual ValueSource* DoGetAttenuation();
+    virtual BSIAttenuationCharacteristics* DoGetAttenuation();
 };
 
 struct BSGameSound
@@ -994,7 +994,7 @@ bool BSGameSound_Update(BSGameSound* state)
 
     float value = real_7f7fffff;
     if (state->pOutputModel && state->pOutputModel->DoGetAttenuatesWithDistance())
-        value = state->pOutputModel->DoGetAttenuation()->unk08();
+        value = state->pOutputModel->DoGetAttenuation()->GetMaxDistance();
 
     bool alt = (state->uiSoundTypeFlags & 1) != 0;
     if (state->pOutputModel)
@@ -1136,10 +1136,10 @@ void BSGameSound::GetEmitterPosition()
 
 // @f4 0x141aef730
 namespace ns_BSGameSound_GetMaxDistance {
-struct Result
+struct BSIAttenuationCharacteristics
 {
     virtual void unknown000();
-    virtual float unknown008();
+    virtual float GetMaxDistance();
 };
 
 struct BSISoundOutputModel
@@ -1153,7 +1153,7 @@ struct BSISoundOutputModel
     virtual void DoGetUseSoSDelay();
     virtual void DoGetAudibility();
     virtual void DoGetSupportedInputChannels();
-    virtual Result* DoGetAttenuation();
+    virtual BSIAttenuationCharacteristics* DoGetAttenuation();
 };
 
 struct BSGameSound
@@ -1168,7 +1168,7 @@ extern float real_7f7fffff;
 float BSGameSound::GetMaxDistance()
 {
     if (pOutputModel != NULL && pOutputModel->DoGetAttenuatesWithDistance())
-        return pOutputModel->DoGetAttenuation()->unknown008();
+        return pOutputModel->DoGetAttenuation()->GetMaxDistance();
     return real_7f7fffff;
 }
 }   // namespace ns_BSGameSound_GetMaxDistance
@@ -1430,11 +1430,11 @@ namespace BSAudioUtil {
     short AmplitudeToMillibels(float amplitude);
 }
 
-class SoundCurve {
+class BSIAttenuationCharacteristics {
 public:
     virtual void v0();
     virtual float GetMax();                 // 0x08
-    virtual void v2();
+    virtual void GetAttenCurve();
     virtual float Evaluate(float distance); // 0x18
 };
 
@@ -1449,7 +1449,7 @@ public:
     virtual void DoGetUseSoSDelay();
     virtual void DoGetAudibility();
     virtual void DoGetSupportedInputChannels();
-    virtual SoundCurve* GetCurve() const; // 0x48
+    virtual BSIAttenuationCharacteristics* GetCurve() const; // 0x48
 };
 
 class BSGameSound {
@@ -1627,7 +1627,7 @@ void BSGameSound_DoApplyFrequency(BSGameSound*)
 
 // @f4 0x141aefce0
 namespace ns_BSISoundOutputModel_GetAttenuatesWithDistance {
-struct vc0 {
+struct BSISoundOutputModel {
     virtual void s0();
     virtual void s1();
     virtual void s2();
@@ -1639,14 +1639,14 @@ struct vc0 {
 void BSISoundOutputModel_GetAttenuatesWithDistance(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->s4();
+    ((BSISoundOutputModel*)((__int64)(self)))->s4();
     return;
 }
 }   // namespace ns_BSISoundOutputModel_GetAttenuatesWithDistance
 
 // @f4 0x141aefcf0
 namespace ns_BSISoundOutputModel_GetEffectChain {
-struct vc0 {
+struct BSISoundOutputModel {
     virtual void s0();
     virtual void s1();
     virtual void s2();
@@ -1667,7 +1667,7 @@ struct vc0 {
 void BSISoundOutputModel_GetEffectChain(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->s13();
+    ((BSISoundOutputModel*)((__int64)(self)))->s13();
     return;
 }
 }   // namespace ns_BSISoundOutputModel_GetEffectChain
@@ -1712,7 +1712,7 @@ uint32_t* BSTArray_unsigned_int_BSTArrayHeapAllocator_GetLast_Array::BSTArray_un
 
 // @f4 0x141aefd20
 namespace ns_BSISoundOutputModel_GetStaticAttenuation {
-struct vc0 {
+struct BSISoundOutputModel {
     virtual void s0();
     virtual void s1();
     virtual void s2();
@@ -1732,14 +1732,14 @@ struct vc0 {
 void BSISoundOutputModel_GetStaticAttenuation(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->s12();
+    ((BSISoundOutputModel*)((__int64)(self)))->s12();
     return;
 }
 }   // namespace ns_BSISoundOutputModel_GetStaticAttenuation
 
 // @f4 0x141aefd30
 namespace ns_BSISoundOutputModel_GetUsesHRTF {
-struct vc0 {
+struct BSISoundOutputModel {
     virtual void s0();
     virtual void s1();
 };
@@ -1748,7 +1748,7 @@ struct vc0 {
 void BSISoundOutputModel_GetUsesHRTF(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->s1();
+    ((BSISoundOutputModel*)((__int64)(self)))->s1();
     return;
 }
 }   // namespace ns_BSISoundOutputModel_GetUsesHRTF

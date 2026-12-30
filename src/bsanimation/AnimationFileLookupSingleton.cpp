@@ -51,11 +51,11 @@ void AnimationFileLookupSingleton_InitSDM()
 
 // @f4 0x1416e87a0
 namespace ns_AnimationFileLookupSingleton_KillSDM {
-class SharedObjectForShutdown {
+class AnimationFileLookupSingletonHelper {
 public:
     virtual void Destroy(bool releaseStorage);
 };
-extern SharedObjectForShutdown* BSTSingletonSDMBase_pinstanceS_AnimationFileLookupSingletonHelper;
+extern AnimationFileLookupSingletonHelper* BSTSingletonSDMBase_pinstanceS_AnimationFileLookupSingletonHelper;
 
 // src: REASONED; Runs the virtual destructor and clears the static pointer.
 void AnimationFileLookupSingleton_KillSDM() {
@@ -1007,7 +1007,7 @@ struct HashTable
     uint32_t limit;      // 0x08
     uint32_t unk0C;      // 0x0C
     void* end;           // 0x10
-    int unk18;
+    int m_version;
     HashEntry* buckets;   // 0x20
 };
 
@@ -1823,7 +1823,7 @@ namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_BST
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_BSTArray_AnimationFileLookupSingleton_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
@@ -2038,11 +2038,11 @@ void BSTSingletonSDMBase_InitSDM_AnimationFileLookupSingletonHelper()
 
 // @f4 0x1416eace0
 namespace ns_BSTSingletonSDM_KillSDM_AnimationFileLookupSingletonHelper {
-class SharedObjectForShutdown {
+class AnimationFileLookupSingletonHelper {
 public:
     virtual void Destroy(bool releaseStorage);
 };
-extern SharedObjectForShutdown* BSTSingletonSDMBase_pinstanceS_AnimationFileLookupSingletonHelper;
+extern AnimationFileLookupSingletonHelper* BSTSingletonSDMBase_pinstanceS_AnimationFileLookupSingletonHelper;
 
 // src: REASONED; Runs the virtual destructor and clears the static pointer.
 void BSTSingletonSDM_KillSDM_AnimationFileLookupSingletonHelper() {
@@ -2056,12 +2056,12 @@ void BSTSingletonSDM_KillSDM_AnimationFileLookupSingletonHelper() {
 // @f4 0x1416ead10
 namespace ns_BSTSingletonSDMBase_KillSDM_AnimationFileLookupSingletonHelper {
 // `anonymous_namespace'::AnimationFileLookupSingletonHelper: the singleton object (destroyed through its virtual destructor).
-class Anonymous_namespace_AnimationFileLookupSingletonHelper {
+class AnimationFileLookupSingletonHelper {
 public:
-    virtual ~Anonymous_namespace_AnimationFileLookupSingletonHelper();
+    virtual ~AnimationFileLookupSingletonHelper();
 };
 
-extern Anonymous_namespace_AnimationFileLookupSingletonHelper* BSTSingletonSDMBase_pinstanceS_AnimationFileLookupSingletonHelper_global;  // the singleton, constructed in a static buffer
+extern AnimationFileLookupSingletonHelper* BSTSingletonSDMBase_pinstanceS_AnimationFileLookupSingletonHelper_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<`anonymous_namespace'::AnimationFileLookupSingletonHelper,BSTSingletonSDMOpStaticBuffer<`anonymous_namespace'::AnimationFileLookupSingletonHelper>>>
 struct Anonymous_namespace_AnimationFileLookupSingletonHelperSDMBase {
@@ -2073,7 +2073,7 @@ struct Anonymous_namespace_AnimationFileLookupSingletonHelperSDMBase {
 void Anonymous_namespace_AnimationFileLookupSingletonHelperSDMBase::KillSDM()
 {
     if (BSTSingletonSDMBase_pinstanceS_AnimationFileLookupSingletonHelper_global) {
-        BSTSingletonSDMBase_pinstanceS_AnimationFileLookupSingletonHelper_global->~Anonymous_namespace_AnimationFileLookupSingletonHelper();
+        BSTSingletonSDMBase_pinstanceS_AnimationFileLookupSingletonHelper_global->~AnimationFileLookupSingletonHelper();
         BSTSingletonSDMBase_pinstanceS_AnimationFileLookupSingletonHelper_global = nullptr;
     }
 }

@@ -75,12 +75,12 @@ struct CombatCoverLocation {
                                                   : CoverLocation;
   }
 };
-struct HandleBase {
-  virtual ~HandleBase();
+struct NiRefObject {
+  virtual ~NiRefObject();
   virtual void DeleteThis();
-  long count;
+  long m_uiRefCount;
   void Release() {
-    long remaining = _InterlockedDecrement(&count);
+    long remaining = _InterlockedDecrement(&m_uiRefCount);
     if (!(remaining & 0x3ff))
       DeleteThis();
   }
@@ -109,7 +109,7 @@ struct MovementState {
 class TESObjectREFR {
 public:
   char form[0x20];
-  HandleBase handle;
+  NiRefObject handle;
 };
 class Actor : public TESObjectREFR {
 public:

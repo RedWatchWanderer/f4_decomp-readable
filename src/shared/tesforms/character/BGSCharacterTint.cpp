@@ -1120,11 +1120,11 @@ class Arg1
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
+	virtual void GetIsIdentical();
+	virtual void CopyData();
+	virtual void SetFromTemplateDefault();
+	virtual void GetMatchesTemplateDefault();
+	virtual void GetType();
 	char pad08[0xa];
 	unsigned char u12;
 };
@@ -1145,7 +1145,7 @@ public:
 
 void BGSCharacterTint_Entry_CopyData(Entry* apThis, Arg1* arCopy)
 {
-	arCopy->V5();
+	arCopy->GetType();
 	apThis->V5();
 	unsigned char u122 = arCopy->u12;
 	apThis->u12 = (unsigned char)u122;
@@ -1165,12 +1165,12 @@ struct Entry
 struct BGSCharacterTint_Entry_SetFromTemplateDefault_Source
 {
     virtual void unknown000();
-    virtual float unknown008();
+    virtual float GetDefaultValue();
 };
 
 void BGSCharacterTint_Entry_SetFromTemplateDefault(Entry* object, BGSCharacterTint_Entry_SetFromTemplateDefault_Source* arTemplate)
 {
-    object->unknown012 = static_cast<uint8_t>(static_cast<int64_t>(arTemplate->unknown008() * real_42c80000));
+    object->unknown012 = static_cast<uint8_t>(static_cast<int64_t>(arTemplate->GetDefaultValue() * real_42c80000));
 }
 }   // namespace ns_BGSCharacterTint_Entry_SetFromTemplateDefault
 
@@ -1423,7 +1423,7 @@ struct TintSlot_1402a59d0
 struct TemplateEntry_1402a59d0
 {
     virtual void V0();
-    virtual float V1();
+    virtual float GetDefaultValue();
     uint8_t pad08[0x10];
     int type;
     uint8_t pad1C[0xC];
@@ -1460,7 +1460,7 @@ void BGSCharacterTint_PaletteEntry_SetFromTemplateDefault(PaletteEntry* self, Te
     }
     if (self->V5() != kind) return;
 
-    self->alpha = (uint8_t)(uint32_t)(arTemplate.V1() * real_42c80000);
+    self->alpha = (uint8_t)(uint32_t)(arTemplate.GetDefaultValue() * real_42c80000);
 
     uint32_t color = 0xffffff;
     if (arTemplate.index < arTemplate.count) {
@@ -2821,7 +2821,7 @@ BSContainer::ForEachResult AddMissingEntries::BGSCharacterTint_lambda_9143ac06_o
 namespace ns_BGSCharacterTint_lambda_40579570_operator_call {
 // A tint entry of a character; slot 4 asks whether the entry no longer fits a tint template.
 // src: reasoned (the code reads the template index at +0x10 and calls slot 4 with the found template)
-struct TintEntry
+struct Entry
 {
     virtual void VFunc0();
     virtual void VFunc1();
@@ -2829,7 +2829,7 @@ struct TintEntry
     virtual void VFunc3();
     virtual bool VFunc4(void* apTemplate);
 
-    uint64_t unk08;
+    uint64_t pTemplate;
     uint16_t usIndex;
 };
 
@@ -2867,7 +2867,7 @@ struct TintCleanupFunctor
 {
     GroupHolder* pHolder;
 
-    int BGSCharacterTint_lambda_40579570_operator_call(TintEntry* apEntry, bool& arbRemove) const;
+    int BGSCharacterTint_lambda_40579570_operator_call(Entry* apEntry, bool& arbRemove) const;
 };
 
 // Finds the tint template with the given index in the groups, or 0.
@@ -2881,7 +2881,7 @@ static inline void* FindTemplate(GroupArray* apGroups, uint16_t ausIndex)
 
 // Marks a tint entry for removal when its template is gone or rejects it; always continues.
 // src: PC_PDB_2019 0x1402a7070
-int TintCleanupFunctor::BGSCharacterTint_lambda_40579570_operator_call(TintEntry* apEntry, bool& arbRemove) const
+int TintCleanupFunctor::BGSCharacterTint_lambda_40579570_operator_call(Entry* apEntry, bool& arbRemove) const
 {
     void* pFound = FindTemplate(pHolder->pGroups, apEntry->usIndex);
     arbRemove = !pFound || apEntry->VFunc4(pFound);
@@ -3012,7 +3012,7 @@ struct TemplateGroups;
 struct GetEntryByIDFunctor;
 struct ForEachEntryFunctor;
 struct ScrapStreamer;
-struct TintEntry;
+struct Entry;
 struct PaletteEntry;
 
 void BSTArray_ForEach_lambda_e19177ee(const TemplateGroups* groups, const ForEachEntryFunctor* functor);
@@ -3062,10 +3062,10 @@ struct TemplateGroups {
 };
 
 // BGSCharacterTint::Entry  // src: PDB 1.10.155
-struct TintEntry {
+struct Entry {
     virtual void dtr_Entry();                                       // vtable slot 0
-    virtual bool GetIsIdentical(const TintEntry* apEntry);          // slot 1
-    virtual void CopyData(const TintEntry* apEntry);                // slot 2
+    virtual bool GetIsIdentical(const Entry* apEntry);          // slot 1
+    virtual void CopyData(const Entry* apEntry);                // slot 2
     virtual void SetFromTemplateDefault(const TemplateEntry* apEntry);  // slot 3
     virtual bool GetMatchesTemplateDefault(const TemplateEntry* apEntry); // slot 4
     virtual BGSCharacterTint_EntryType GetType();                   // slot 5
@@ -3077,7 +3077,7 @@ struct TintEntry {
 };
 
 // BGSCharacterTint::PaletteEntry  // src: PDB 1.10.155
-struct PaletteEntry : TintEntry {
+struct PaletteEntry : Entry {
     uint32_t uiTintingColor;    // +0x18
     uint16_t usSwatchID;        // +0x1C
 };
@@ -3087,10 +3087,10 @@ struct SaveToBufferFunctor {
     const TemplateGroups* arTemplate;   // +0x00
     ScrapStreamer* arStreamer;          // +0x08
 
-    BSContainer::ForEachResult operator()(TintEntry* apEntry);
+    BSContainer::ForEachResult operator()(Entry* apEntry);
 };
 
-BSContainer::ForEachResult SaveToBufferFunctor::operator()(TintEntry* apEntry)
+BSContainer::ForEachResult SaveToBufferFunctor::operator()(Entry* apEntry)
 {
     const TemplateEntry* pTemplateEntry = arTemplate->GetEntryByID(apEntry->usIDLink);
     if (pTemplateEntry != nullptr)
@@ -3814,7 +3814,7 @@ uint32_t Find_BGSCharacterTint_Entry_BSTArrayHeapAllocator_BGSCharacterTint_Entr
 
 // @f4 0x1402a8610
 namespace ns_BSTArray_ForEach_BGSCharacterTint_Entry {
-class Item
+class Entry
 {
 public:
     virtual void unknown000(int value);
@@ -3824,19 +3824,19 @@ class ItemArray
 {
 public:
     bool empty() const { return count == 0; }
-    Item** begin() const { return empty() ? 0 : data; }
-    Item** end() const { return empty() ? 0 : data + count; }
+    Entry** begin() const { return empty() ? 0 : data; }
+    Entry** end() const { return empty() ? 0 : data + count; }
 
     uint32_t BSTArray_ForEach_BGSCharacterTint_Entry();
 
-    Item** data;
+    Entry** data;
     uint8_t unknown010[0x8];
     uint32_t count;
 };
 
 uint32_t ItemArray::BSTArray_ForEach_BGSCharacterTint_Entry()
 {
-    for (Item* item : *this)
+    for (Entry* item : *this)
     {
         if (item != 0)
             item->unknown000(1);
@@ -5633,15 +5633,15 @@ extern "C" void TESCondition_dtor(void* self);
 extern "C" void BSFixedStringCS_dtor(void* self);
 extern "C" void* BGSCharacterTint_Template_Entry_vftable;
 
-struct Entry {
+struct Mask {
     void* vtable;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t Name;
+    uint64_t ChargenConditions;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t cMaskTextureName;
 };
 
-extern "C" void BGSCharacterTint_Template_Mask_dtor(Entry* self)
+extern "C" void BGSCharacterTint_Template_Mask_dtor(Mask* self)
 {
     BSFixedString_dtor(reinterpret_cast<uint8_t*>(self) + 0x20);
     self->vtable = &BGSCharacterTint_Template_Entry_vftable;
@@ -6361,15 +6361,15 @@ void BGSCharacterTint_Template_Palette_ColorValueArray::Clear(bool abFreeMemory)
 // @f4 0x1402aa9c0
 namespace ns_BGSCharacterTint_Entries_Clear {
 // An object the array owns.
-struct OwnedItem {
-    virtual ~OwnedItem();
+struct Entry {
+    virtual ~Entry();
 };
 
 // An array of owned pointers, laid out as the engine's dynamic array.
 struct Entries : BSTArrayHeapAllocator, BSTArrayBase {
     bool empty() const { return size == 0; }
-    OwnedItem** begin() { return empty() ? 0 : static_cast<OwnedItem**>(data); }
-    OwnedItem** end() { return empty() ? 0 : static_cast<OwnedItem**>(data) + size; }
+    Entry** begin() { return empty() ? 0 : static_cast<Entry**>(data); }
+    Entry** end() { return empty() ? 0 : static_cast<Entry**>(data) + size; }
 
     void BGSCharacterTint_Entries_Clear();
 };
@@ -6377,8 +6377,8 @@ struct Entries : BSTArrayHeapAllocator, BSTArrayBase {
 // Deletes every item the array points to, then frees the array's storage.
 void Entries::BGSCharacterTint_Entries_Clear()
 {
-    OwnedItem** item = begin();
-    OwnedItem** last = end();
+    Entry** item = begin();
+    Entry** last = end();
     for (; item != last; ++item) {
         delete *item;
     }
@@ -6486,7 +6486,7 @@ namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSCharacterTint_
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSCharacterTint_Entry_BGSCharacterTint_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)

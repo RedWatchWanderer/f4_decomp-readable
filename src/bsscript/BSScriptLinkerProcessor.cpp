@@ -42,12 +42,12 @@ struct LinkedType;
 struct Object2;
 struct Object3;
 struct Object4;
-struct Object5;
+struct ObjectTypeInfo;
 
 struct LinkedType
 {
     uint8_t pad0[0x8];
-    Object5* m8;
+    ObjectTypeInfo* m8;
     uint8_t pad10[0x8];
     unsigned char m18;
     uint8_t pad19[0x27];
@@ -102,7 +102,7 @@ struct Object4
     unsigned char m10;
 };
 
-struct Object5
+struct ObjectTypeInfo
 {
     virtual void* vf0(int);
     int m8;
@@ -181,7 +181,7 @@ void BSScript_Internal_LinkedType_dtor(LinkedType* apArg1)
     BSTScatterTableBase_dtor_uchar_BSTScatterTableScrapAllocator((uint8_t*)apArg1 + 0x18);
     if (apArg1->m8 != 0)
     {
-        Object5* value28 = apArg1->m8;
+        ObjectTypeInfo* value28 = apArg1->m8;
         if (_InterlockedDecrement((long*)&apArg1->m8->m8) == 0)
         {
             value28->vf0(1);
@@ -1910,12 +1910,12 @@ struct Object {
 struct Slot;
 
 struct HashTable {
-    uint64_t unk00;
+    uint64_t m_flags;
     uint32_t unk08;
     uint32_t size;
-    uint64_t unk10;
+    uint64_t m_meta;
     Slot* end;
-    uint64_t unk20;
+    uint64_t m_hashPart;
     Slot* slots;
 };
 
@@ -2129,8 +2129,8 @@ int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 const char* BSFixedString_QString(BSFixedString* s);
 
 struct CallImpl {
-    virtual void Slot0();
-    virtual void Slot1();
+    virtual void _Copy();
+    virtual void _Move();
     virtual void Call(BSFixedString* result);
 };
 
@@ -2180,8 +2180,8 @@ int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 const char* BSFixedString_QString(BSFixedString* s);
 
 struct CallImpl {
-    virtual void Slot0();
-    virtual void Slot1();
+    virtual void _Copy();
+    virtual void _Move();
     virtual void Call(BSFixedString* result);
 };
 
@@ -2226,9 +2226,9 @@ struct Object
 
 struct Callable
 {
-    virtual void unk00();
-    virtual void unk08();
-    virtual void unk10(Object& result);
+    virtual void _Copy();
+    virtual void _Move();
+    virtual void _Do_call(Object& result);
 };
 
 struct Impl
@@ -2265,7 +2265,7 @@ void BSScriptLinkerProcessor_lambda_4c8747d9_operator_call(Holder* holder, Objec
 
     Object temp;
     char errorString[0x400];
-    callable->unk10(temp);
+    callable->_Do_call(temp);
     BSsprintf_char_uint64(errorString, 0x400, &str_Error_Initial_value_for_variable_s_does, BSFixedString_QString(&temp));
     BSFixedString_dtor((String*)&temp);
     BSFixedString_operator_shl(&arError, errorString);
@@ -2419,7 +2419,7 @@ struct ScriptObjectRef
 
 // A script function descriptor; its declared name is fetched virtually.
 // src: reasoned name
-class ScriptFunction
+class IFunction
 {
 public:
     virtual void reservedSlot();
@@ -2431,7 +2431,7 @@ public:
 // src: reasoned name
 struct SignatureMismatchContext
 {
-    ScriptFunction** overrideFunction;  // 0x00
+    IFunction** overrideFunction;  // 0x00
     ScriptObjectInfo* thisObject;       // 0x08
     ScriptObjectRef* parentObject;      // 0x10
 };
@@ -2523,7 +2523,7 @@ int BSScriptLinkerProcessor_lambda_38be3886_operator_call(Capture* self, const I
 // @f4 0x14279fc00
 namespace ns_BSScriptLinkerProcessor_lambda_dbe18e55_operator_call {
 
-struct Inner {
+struct IFunction {
     virtual void Unk00();
     virtual void* GetA();
     virtual void Unk02();
@@ -2531,7 +2531,7 @@ struct Inner {
 };
 
 struct Outer {
-    Inner** unk00;
+    IFunction** unk00;
     void* unk08;
 };
 
@@ -2545,10 +2545,10 @@ void BSScriptLinkerProcessor_lambda_dbe18e55_operator_call(Outer* outer, BSFixed
 {
     void* a = BSFixedString_QString((char*)outer->unk08 + 0x10);
 
-    Inner* inner = *outer->unk00;
+    IFunction* inner = *outer->unk00;
     void* b = BSFixedString_QString(inner->GetB());
 
-    Inner* inner2 = *outer->unk00;
+    IFunction* inner2 = *outer->unk00;
     void* c = BSFixedString_QString(inner2->GetA());
 
     char serrorText[0x400];
@@ -3084,8 +3084,8 @@ struct HashEntry {
 struct HashTable {
     uint32_t field_00;
     uint32_t capacity;
-    uint64_t field_08;
-    uint64_t field_10;
+    uint64_t m_next;
+    uint64_t m_meta;
     uint64_t field_18;
     HashEntry* entries;
 };
@@ -9011,7 +9011,7 @@ struct IFunction
 // One chained hash-table slot.  src: reasoned name
 struct MapEntry
 {
-    uint64_t unk00;                  // 0x00
+    uint64_t Name_HeapTypeBits;                  // 0x00
     IFunction* value;   // 0x08
     MapEntry* next;        // 0x10
 };
@@ -9144,10 +9144,10 @@ void Holder::BSTScatterTableDefaultKVStorage_dtor_IFunction()
 
 // @f4 0x1427a6aa0
 namespace ns_BSTScatterTableEntry_dtor_IFunction {
-struct RefCounted
+struct IFunction
 {
 	virtual void* Dtor(unsigned int auiFlags);
-	long iRefCount;
+	long uiRefCount;
 };
 
 class BSFixedString
@@ -9165,8 +9165,8 @@ inline void* operator new(unsigned __int64, void* apWhere) throw()
 void BSTScatterTableEntry_dtor_IFunction(void** apThis)
 {
 	apThis[2] = 0;
-	RefCounted* pObject = static_cast<RefCounted*>(apThis[1]);
-	if (pObject && !_InterlockedDecrement(&pObject->iRefCount))
+	IFunction* pObject = static_cast<IFunction*>(apThis[1]);
+	if (pObject && !_InterlockedDecrement(&pObject->uiRefCount))
 		pObject->Dtor(1);
 	reinterpret_cast<BSFixedString*>(apThis)->~BSFixedString();
 }
@@ -9867,8 +9867,8 @@ struct CallResult {
 // The callable stored by a std::function-style wrapper.
 class CallableImpl {
 public:
-    virtual void Unk00();
-    virtual void Unk01();
+    virtual void _Copy();
+    virtual void _Move();
     virtual CallResult DoCall();
 };
 
@@ -11826,10 +11826,10 @@ void BSTScatterTableKernel_ConstructEntry_TypeInfo(int64_t apEntry, uint64_t apN
 
 // @f4 0x1427a88e0
 namespace ns_BSTScatterTableKernel_DestructEntry_IFunction {
-struct RefCounted
+struct IFunction
 {
 	virtual void* Dtor(unsigned int auiFlags);
-	long iRefCount;
+	long uiRefCount;
 };
 
 class BSFixedString
@@ -11847,8 +11847,8 @@ inline void* operator new(unsigned __int64, void* apWhere) throw()
 void BSTScatterTableKernel_DestructEntry_IFunction(void** apEntry)
 {
 	apEntry[2] = 0;
-	RefCounted* pObject = static_cast<RefCounted*>(apEntry[1]);
-	if (pObject && !_InterlockedDecrement(&pObject->iRefCount))
+	IFunction* pObject = static_cast<IFunction*>(apEntry[1]);
+	if (pObject && !_InterlockedDecrement(&pObject->uiRefCount))
 		pObject->Dtor(1);
 	reinterpret_cast<BSFixedString*>(apEntry)->~BSFixedString();
 }
@@ -11977,7 +11977,7 @@ namespace ns_BSTScatterTableKernel_GetAt_BSScriptLinkerProcessor_2 {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSScriptLinkerProcessor_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)

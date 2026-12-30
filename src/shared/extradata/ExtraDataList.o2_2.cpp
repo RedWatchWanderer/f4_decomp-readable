@@ -6020,10 +6020,10 @@ struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
 };
-class DispatchInterface_23 {
+class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 
 void ExtraAttachedArrows3D_DataItem_Clear(uint64_t self)
@@ -6034,7 +6034,7 @@ void ExtraAttachedArrows3D_DataItem_Clear(uint64_t self)
         const uint32_t atomicValue261 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value131)->value));
         if (!(atomicValue261 != 0)) {
             const uint64_t value321 = *reinterpret_cast<const uint64_t*>(value131);
-            reinterpret_cast<DispatchInterface_23*>(value131)->Invoke();
+            reinterpret_cast<NiRefObject*>(value131)->DeleteThis();
         }
     }
     *reinterpret_cast<uint64_t*>(self + 0x8) = static_cast<uint64_t>(0);
@@ -6837,8 +6837,8 @@ void BSFixedStringArray::DestructItems(uint32_t aiStartIndex, uint32_t aiCount)
 
 // @f4 0x1400b2c60
 namespace ns_BSTArray_DestructItems_ExtraAttachedArrows3D {
-struct Ref { virtual void f0(); virtual void f1(); long refs; };
-struct Entry { Ref* obj; void* pad8; void* pad10; };
+struct NiRefObject { virtual void f0(); virtual void DeleteThis(); long refs; };
+struct Entry { NiRefObject* obj; void* pad8; void* pad10; };
 struct Arr { Entry* data; };
 void BSTArray_DestructItems_ExtraAttachedArrows3D(Arr* arr, unsigned int aiStartIndex, unsigned int aiCount)
 {
@@ -6846,8 +6846,8 @@ void BSTArray_DestructItems_ExtraAttachedArrows3D(Arr* arr, unsigned int aiStart
     if (!aiCount) return;
     unsigned __int64 n = aiCount;
     do {
-        Ref* o = e->obj;
-        if (o && _InterlockedDecrement(&o->refs) == 0) o->f1();
+        NiRefObject* o = e->obj;
+        if (o && _InterlockedDecrement(&o->refs) == 0) o->DeleteThis();
         ++e;
     } while (--n);
 }
@@ -8910,21 +8910,21 @@ void BSTArray<ExtraLinkedRefChildren::LinkedRefChild, BSTSmallArrayHeapAllocator
 
 // @f4 0x1400b4800
 namespace ns_BSTArray_Remove_RefrInteraction {
-struct RefCounted {
+struct RefrInteraction {
     virtual void* Destroy(uint32_t flags) = 0;
-    uint32_t refCount;
+    uint32_t uiRefCount;
 };
 
 struct RefArray {
-    RefCounted** data;
+    RefrInteraction** data;
     uint32_t capacity;
     uint32_t pad_0c;
     BSTArrayBase base;
 };
 
-static inline void Release(RefCounted* object)
+static inline void Release(RefrInteraction* object)
 {
-    if (object && _InterlockedDecrement(reinterpret_cast<long*>(&object->refCount)) == 0)
+    if (object && _InterlockedDecrement(reinterpret_cast<long*>(&object->uiRefCount)) == 0)
         object->Destroy(1);
 }
 
@@ -8932,7 +8932,7 @@ static inline void Release(RefCounted* object)
 void BSTArray_Remove_RefrInteraction(RefArray* array, uint32_t aiIndex, uint32_t aiHowMany)
 {
     if (aiHowMany == array->base.size) {
-        RefCounted** item = array->data;
+        RefrInteraction** item = array->data;
         if (item) {
             if (array->base.size != 0) {
                 for (uint64_t remaining = array->base.size; remaining != 0; ++item, --remaining)
@@ -8941,7 +8941,7 @@ void BSTArray_Remove_RefrInteraction(RefArray* array, uint32_t aiIndex, uint32_t
             array->base.size = 0;
         }
     } else {
-        RefCounted** item = array->data + aiIndex;
+        RefrInteraction** item = array->data + aiIndex;
         if (aiHowMany != 0) {
             for (uint64_t remaining = aiHowMany; remaining != 0; ++item, --remaining)
                 Release(*item);

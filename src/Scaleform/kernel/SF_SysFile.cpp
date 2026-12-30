@@ -445,19 +445,19 @@ namespace ns_Scaleform_DelegatedFile_Flush {
 class File {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0A();
-    virtual void Unk0B();
-    virtual void Unk0C();
-    virtual void Unk0D();  // 68
+    virtual void GetFilePath();
+    virtual void IsValid();
+    virtual void IsWritable();
+    virtual void Tell();
+    virtual void LTell();
+    virtual void GetLength();
+    virtual void LGetLength();
+    virtual void GetErrorCode();
+    virtual void Write();
+    virtual void Read();
+    virtual void SkipBytes();
+    virtual void BytesAvailable();
+    virtual void Flush();  // 68
 };
 
 struct DelegatedFile {
@@ -470,7 +470,7 @@ struct DelegatedFile {
 
 void DelegatedFile::Scaleform_DelegatedFile_Flush()
 {
-    inner->Unk0D();
+    inner->Flush();
 }
 }   // namespace ns_Scaleform_DelegatedFile_Flush
 
@@ -488,14 +488,14 @@ namespace ns_Scaleform_DelegatedFile_GetErrorCode {
 class File {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();  // 40
+    virtual void GetFilePath();
+    virtual void IsValid();
+    virtual void IsWritable();
+    virtual void Tell();
+    virtual void LTell();
+    virtual void GetLength();
+    virtual void LGetLength();
+    virtual void GetErrorCode();  // 40
 };
 
 struct DelegatedFile {
@@ -508,7 +508,7 @@ struct DelegatedFile {
 
 void DelegatedFile::Scaleform_DelegatedFile_GetErrorCode()
 {
-    inner->Unk08();
+    inner->GetErrorCode();
 }
 }   // namespace ns_Scaleform_DelegatedFile_GetErrorCode
 
@@ -554,7 +554,7 @@ namespace ns_Scaleform_DelegatedFile_GetFilePath {
 class File {
 public:
     virtual void Unk00();
-    virtual void Unk01();  // 08
+    virtual void GetFilePath();  // 08
 };
 
 struct DelegatedFile {
@@ -567,7 +567,7 @@ struct DelegatedFile {
 
 void DelegatedFile::Scaleform_DelegatedFile_GetFilePath()
 {
-    inner->Unk01();
+    inner->GetFilePath();
 }
 }   // namespace ns_Scaleform_DelegatedFile_GetFilePath
 
@@ -584,7 +584,7 @@ namespace ns_Scaleform_DelegatedFile_IsValid {
 // Answers a yes/no question.  src: reasoned name
 struct File {
     virtual void Unknown00();
-    virtual void Unknown01();
+    virtual void GetFilePath();
     virtual bool Check() = 0;  // vtable +0x10
 };
 
@@ -608,7 +608,7 @@ namespace ns_Scaleform_SysFile_IsValid {
 // Answers a yes/no question.  src: reasoned name
 struct File {
     virtual void Unknown00();
-    virtual void Unknown01();
+    virtual void GetFilePath();
     virtual bool Check() = 0;  // vtable +0x10
 };
 
@@ -641,9 +641,9 @@ namespace ns_Scaleform_DelegatedFile_IsWritable {
 class File {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();  // 18
+    virtual void GetFilePath();
+    virtual void IsValid();
+    virtual void IsWritable();  // 18
 };
 
 struct DelegatedFile {
@@ -656,7 +656,7 @@ struct DelegatedFile {
 
 void DelegatedFile::Scaleform_DelegatedFile_IsWritable()
 {
-    inner->Unk03();
+    inner->IsWritable();
 }
 }   // namespace ns_Scaleform_DelegatedFile_IsWritable
 
@@ -678,21 +678,21 @@ namespace ns_Scaleform_DelegatedFile_LSeek {
 class File {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0A();
-    virtual void Unk0B();
-    virtual void Unk0C();
-    virtual void Unk0D();
-    virtual void Unk0E();
-    virtual void Unk0F();  // 78
+    virtual void GetFilePath();
+    virtual void IsValid();
+    virtual void IsWritable();
+    virtual void Tell();
+    virtual void LTell();
+    virtual void GetLength();
+    virtual void LGetLength();
+    virtual void GetErrorCode();
+    virtual void Write();
+    virtual void Read();
+    virtual void SkipBytes();
+    virtual void BytesAvailable();
+    virtual void Flush();
+    virtual void Seek();
+    virtual void LSeek();  // 78
 };
 
 struct DelegatedFile {
@@ -705,7 +705,7 @@ struct DelegatedFile {
 
 void DelegatedFile::Scaleform_DelegatedFile_LSeek()
 {
-    inner->Unk0F();
+    inner->LSeek();
 }
 }   // namespace ns_Scaleform_DelegatedFile_LSeek
 
@@ -723,11 +723,11 @@ namespace ns_Scaleform_DelegatedFile_LTell {
 class File {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();  // 28
+    virtual void GetFilePath();
+    virtual void IsValid();
+    virtual void IsWritable();
+    virtual void Tell();
+    virtual void LTell();  // 28
 };
 
 struct DelegatedFile {
@@ -740,7 +740,7 @@ struct DelegatedFile {
 
 void DelegatedFile::Scaleform_DelegatedFile_LTell()
 {
-    inner->Unk05();
+    inner->LTell();
 }
 }   // namespace ns_Scaleform_DelegatedFile_LTell
 
@@ -790,7 +790,7 @@ public:
 class File {
 public:
     virtual void v00();
-    virtual void v01();
+    virtual void GetFilePath();
     virtual bool IsValid();
 };
 
@@ -842,20 +842,20 @@ namespace ns_Scaleform_DelegatedFile_Seek {
 class File {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0A();
-    virtual void Unk0B();
-    virtual void Unk0C();
-    virtual void Unk0D();
-    virtual void Unk0E();  // 70
+    virtual void GetFilePath();
+    virtual void IsValid();
+    virtual void IsWritable();
+    virtual void Tell();
+    virtual void LTell();
+    virtual void GetLength();
+    virtual void LGetLength();
+    virtual void GetErrorCode();
+    virtual void Write();
+    virtual void Read();
+    virtual void SkipBytes();
+    virtual void BytesAvailable();
+    virtual void Flush();
+    virtual void Seek();  // 70
 };
 
 struct DelegatedFile {
@@ -868,7 +868,7 @@ struct DelegatedFile {
 
 void DelegatedFile::Scaleform_DelegatedFile_Seek()
 {
-    inner->Unk0E();
+    inner->Seek();
 }
 }   // namespace ns_Scaleform_DelegatedFile_Seek
 
@@ -886,17 +886,17 @@ namespace ns_Scaleform_DelegatedFile_SkipBytes {
 class File {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0A();
-    virtual void Unk0B();  // 58
+    virtual void GetFilePath();
+    virtual void IsValid();
+    virtual void IsWritable();
+    virtual void Tell();
+    virtual void LTell();
+    virtual void GetLength();
+    virtual void LGetLength();
+    virtual void GetErrorCode();
+    virtual void Write();
+    virtual void Read();
+    virtual void SkipBytes();  // 58
 };
 
 struct DelegatedFile {
@@ -909,7 +909,7 @@ struct DelegatedFile {
 
 void DelegatedFile::Scaleform_DelegatedFile_SkipBytes()
 {
-    inner->Unk0B();
+    inner->SkipBytes();
 }
 }   // namespace ns_Scaleform_DelegatedFile_SkipBytes
 
@@ -924,10 +924,10 @@ namespace ns_Scaleform_DelegatedFile_Tell {
 class File {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();  // 20
+    virtual void GetFilePath();
+    virtual void IsValid();
+    virtual void IsWritable();
+    virtual void Tell();  // 20
 };
 
 struct DelegatedFile {
@@ -940,7 +940,7 @@ struct DelegatedFile {
 
 void DelegatedFile::Scaleform_DelegatedFile_Tell()
 {
-    inner->Unk04();
+    inner->Tell();
 }
 }   // namespace ns_Scaleform_DelegatedFile_Tell
 

@@ -1202,7 +1202,7 @@ public:
 extern const char str_Cannot_check_location_against_a_None_loc[];
 
 // The script machine; slot 60 reports an error on a stack.
-class VirtualMachine {
+class IVirtualMachine {
 public:
     virtual void Slot00() throw();
     virtual void Slot01() throw();
@@ -1284,7 +1284,7 @@ struct BGSLocation {
 
 // Script function: whether the location is one of the other location's parents; reports an error for a missing one.
 // src: STRING "Cannot check location against a None location" (reasoned name)
-bool GameScript_mem_Location_IsChild(VirtualMachine* apVM, uint32_t auiStackID, BGSLocation* apSelf, BGSLocation* arg1)
+bool GameScript_mem_Location_IsChild(IVirtualMachine* apVM, uint32_t auiStackID, BGSLocation* apSelf, BGSLocation* arg1)
 {
     bool result = false;
     if (arg1) {

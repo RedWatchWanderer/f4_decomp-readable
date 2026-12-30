@@ -33,10 +33,10 @@ public:
 };
 
 // the reference-counted target of a VMReference
-class VMReferenceTarget
+class IVirtualMachine
 {
 public:
-    virtual ~VMReferenceTarget();
+    virtual ~IVirtualMachine();
 
     uint32_t uiRefCount;
 };
@@ -51,12 +51,12 @@ struct VMReference
     }
     ~VMReference()
     {
-        VMReferenceTarget* p = pTarget;
+        IVirtualMachine* p = pTarget;
         if (p && _InterlockedDecrement(reinterpret_cast<long*>(&p->uiRefCount)) == 0)
             delete p;
     }
 
-    VMReferenceTarget* pTarget;
+    IVirtualMachine* pTarget;
 };
 
 // std::_Func_base<BSContainer::ForEachResult, BSScript::Object*>

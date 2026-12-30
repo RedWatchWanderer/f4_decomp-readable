@@ -20,14 +20,14 @@ void finishLoadedObjecthkbMirrorModifier(void* apThis)
 namespace ns_cleanupLoadedObjecthkbMirrorModifier {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkbMirrorModifier;
 
-struct Object
+struct hkbMirrorModifier
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbMirrorModifier(Object* p)
+void cleanupLoadedObjecthkbMirrorModifier(hkbMirrorModifier* p)
 {
     p->vf0(0);
 }

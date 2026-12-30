@@ -4682,27 +4682,27 @@ struct ObjB1c8c0VT {
 };
 
 // Wait: use proper virtual functions!
-struct BaseB1c8c0 {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
-    virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
-    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
-    virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
-    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24();
-    virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29();
-    virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34();
-    virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
-    virtual void v40(); virtual void v41();
+struct ExamineMenu {
+    virtual void v0(); virtual void Call(); virtual void MapCodeObjectFunctions(); virtual void ProcessMessage(); virtual void AdvanceMovie();
+    virtual void PreDisplay(); virtual void PostDisplay(); virtual void PassesRenderConditionText(); virtual void SetIsTopButtonBar(); virtual void OnMenuStackChanged();
+    virtual void OnMenuDisplayStateChanged(); virtual void OnAddedToMenuStack(); virtual void OnRemovedFromMenuStack(); virtual void CanAdvanceMovie(); virtual void CanHandleWhenDisabled();
+    virtual void OnButtonEventRelease(); virtual void CacheShaderFXQuadsForRenderer_Impl(); virtual void TransferCachedShaderFXQuadsForRenderer(); virtual void SetViewportRect(); virtual void AppendShaderFXInfos();
+    virtual void OnHideMenu(); virtual void UpdateMenu(); virtual void BuildCanceled(); virtual void BuildConfirmed(); virtual void GetWorkbenchHasInventory();
+    virtual void QCurrentModChoiceData(); virtual void ShowBuildFailureMessage(); virtual void TryCreate(); virtual void GetInventoryEntryEquipState(); virtual void ShowCurrent3D();
+    virtual void GetCurrentObj(); virtual void FindWeaponMods(); virtual void BuildPossibleModList(); virtual void SwitchMod(); virtual void NextItemPart();
+    virtual void PreviousItemPart(); virtual void AttachModToPreview(); virtual void GetInitialObjectInstanceExtra(); virtual void GetObjectInstanceExtra(); virtual void GetItemExtraDataList();
+    virtual void HighlightWeaponPart(); virtual void ResetHighlight();
     virtual void vfn150();
     uint8_t unk08[0x540];
-    void* ptr548;
+    void* ModdedInventoryItem_pObject;
 };
 
 // src: PC_PDB_2019 0x140b1c8c0
-void* LocalFn(BaseB1c8c0* self) {
-    if (!self->ptr548) {
+void* LocalFn(ExamineMenu* self) {
+    if (!self->ModdedInventoryItem_pObject) {
         self->vfn150();
     }
-    void** pp = self->ptr548 ? &self->ptr548 : 0;
+    void** pp = self->ModdedInventoryItem_pObject ? &self->ModdedInventoryItem_pObject : 0;
     if (pp) {
         ExtraDataList* inner = BGSInventoryItem_GetExtraDataAt(pp, 0);
         if (inner) {
@@ -8714,24 +8714,24 @@ namespace Scaleform
 
 using Scaleform::GFx::Value;
 
-class ITextSource
+class TESFullName
 {
 public:
 	virtual void Unk00();
-	virtual void Unk01();
-	virtual void Unk02();
-	virtual void Unk03();
-	virtual void Unk04();
+	virtual void GetFormComponentType();
+	virtual void InitializeDataComponent();
+	virtual void ClearDataComponent();
+	virtual void InitComponent();
 	virtual void Unk05();
 	virtual void Unk06();
-	virtual void Unk07();
+	virtual void GetFullNameLength();
 	virtual const char* GetText();  // 40
 };
 
 struct TextOwner
 {
 	uint8_t     unk00[0x68];
-	ITextSource text;  // 68
+	TESFullName text;  // 68
 };
 
 struct TextEntry
@@ -9751,15 +9751,15 @@ public:
 struct NamedPart
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void unk28();
     virtual void unk30();
-    virtual void unk38();
-    virtual const char* unk40();   // 0x40
-    void* field08;
+    virtual void GetFullNameLength();
+    virtual const char* GetFullName();   // 0x40
+    void* strFullName_StringData_pData;
     uint64_t field10;
     uint64_t field18;
 };
@@ -9800,77 +9800,77 @@ struct AttachSlot
     void* point;                     // 0x08
 };
 
-struct ModMenu
+struct ExamineMenu
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual void unk50();
-    virtual void unk58();
-    virtual void unk60();
-    virtual void unk68();
-    virtual void unk70();
-    virtual void unk78();
-    virtual void unk80();
-    virtual void unk88();
-    virtual void unk90();
-    virtual void unk98();
-    virtual void unka0();
-    virtual void unka8();
-    virtual void unkb0();
-    virtual void unkb8();
-    virtual void unkc0();
-    virtual void unkc8();
-    virtual void unkd0();
-    virtual void unkd8();
-    virtual void unke0();
-    virtual void unke8();
-    virtual void* unkf0();
-    virtual void unkf8();
-    virtual void unk100();
-    virtual void unk108();
-    virtual void unk110();
-    virtual void unk118();
-    virtual void unk120();
-    virtual void unk128();
-    virtual void unk130();
-    virtual void* unk138();
-    virtual void unk140();
-    virtual void unk148();
-    virtual void unk150();
-    virtual void unk158();
-    virtual void unk160();
-    virtual void unk168();
-    virtual void unk170();
-    virtual void unk178();
-    virtual void unk180();
-    virtual void unk188();
-    virtual void unk190();
-    virtual void unk198();
-    virtual void unk1a0();
-    virtual void unk1a8();
-    virtual void unk1b0();
-    virtual void unk1b8();
-    virtual void unk1c0();
-    virtual void unk1c8();
-    virtual void unk1d0();
-    virtual void unk1d8();
-    virtual void unk1e0();
-    virtual void unk1e8();
-    virtual void unk1f0();
-    virtual void unk1f8();
-    virtual const char* unk200(uint32_t rank);
-    virtual void unk208();
-    virtual void unk210();
-    virtual void unk218();
-    virtual bool unk220(Mod* mod, uint8_t rank);
+    virtual void Call();
+    virtual void MapCodeObjectFunctions();
+    virtual void ProcessMessage();
+    virtual void AdvanceMovie();
+    virtual void PreDisplay();
+    virtual void PostDisplay();
+    virtual void PassesRenderConditionText();
+    virtual void SetIsTopButtonBar();
+    virtual void OnMenuStackChanged();
+    virtual void OnMenuDisplayStateChanged();
+    virtual void OnAddedToMenuStack();
+    virtual void OnRemovedFromMenuStack();
+    virtual void CanAdvanceMovie();
+    virtual void CanHandleWhenDisabled();
+    virtual void OnButtonEventRelease();
+    virtual void CacheShaderFXQuadsForRenderer_Impl();
+    virtual void TransferCachedShaderFXQuadsForRenderer();
+    virtual void SetViewportRect();
+    virtual void AppendShaderFXInfos();
+    virtual void OnHideMenu();
+    virtual void UpdateMenu();
+    virtual void BuildCanceled();
+    virtual void BuildConfirmed();
+    virtual void GetWorkbenchHasInventory();
+    virtual void QCurrentModChoiceData();
+    virtual void ShowBuildFailureMessage();
+    virtual void TryCreate();
+    virtual void GetInventoryEntryEquipState();
+    virtual void ShowCurrent3D();
+    virtual void* GetCurrentObj();
+    virtual void FindWeaponMods();
+    virtual void BuildPossibleModList();
+    virtual void SwitchMod();
+    virtual void NextItemPart();
+    virtual void PreviousItemPart();
+    virtual void AttachModToPreview();
+    virtual void GetInitialObjectInstanceExtra();
+    virtual void GetObjectInstanceExtra();
+    virtual void* GetItemExtraDataList();
+    virtual void HighlightWeaponPart();
+    virtual void ResetHighlight();
+    virtual void CreateModdedInventoryItem();
+    virtual void RevertToInventoryItem();
+    virtual void GetCurrentName();
+    virtual void RenameCurrent();
+    virtual void UpdateItemCard();
+    virtual void UpdateItemList();
+    virtual void GetBuildConfirmButtonLabel();
+    virtual void GetBuildConfirmQuestion();
+    virtual void GetCanRepairSelectedItem();
+    virtual void GetCurrent3D();
+    virtual void GetCurrent3DLoaded();
+    virtual void GetIsValidInventoryItem();
+    virtual void GetMenuName();
+    virtual void OnSwitchBaseItem();
+    virtual void PopulateInventoryItemObj();
+    virtual void RegisterMenuComponents();
+    virtual void RepairSelectedItem();
+    virtual void SetFilter();
+    virtual void SetMouseRotation();
+    virtual void ToggleItemEquipped();
+    virtual void UpdateModSlotList();
+    virtual void UpdateModChoiceList();
+    virtual const char* GetRankSuffix(uint32_t rank);
+    virtual void QIgnoreRank();
+    virtual void ShouldInitToFirstMod();
+    virtual void SetDataForConditionCheck();
+    virtual bool AddLooseModToModChoiceArray(Mod* mod, uint8_t rank);
 
     uint8_t* Base() { return reinterpret_cast<uint8_t*>(this); }
     void* View() { return *reinterpret_cast<void**>(Base() + 0x40); }
@@ -9901,7 +9901,7 @@ struct SelectVisitor
 
 struct AddLooseMod
 {
-    ModMenu* menu;         // 0x00
+    ExamineMenu* menu;         // 0x00
     ModValue* list;        // 0x08
     void** selection;                // 0x10
     uint32_t* index;                 // 0x18
@@ -9938,7 +9938,7 @@ int ExamineMenu_lambda_b7609155_operator_call(AddLooseMod* context, InventoryEnt
         void* slotPoint = context->menu->Slots()[context->menu->SlotIndex()].point;
         if (BGSKeyword_GetTypedKeywordByIndex(2, pmod->AttachPoint()) == slotPoint)
         {
-            if (BGSMod_Attachment_Mod_CanBeUsedOnForm(pmod, context->menu->unkf0(), context->menu->unk138()))
+            if (BGSMod_Attachment_Mod_CanBeUsedOnForm(pmod, context->menu->GetCurrentObj(), context->menu->GetItemExtraDataList()))
             {
                 if (FindKnownMod(context, entry) == -1)
                 {
@@ -9964,12 +9964,12 @@ int ExamineMenu_lambda_b7609155_operator_call(AddLooseMod* context, InventoryEnt
                     if (rank > 1 && !nullMod.boolean)
                     {
                         Mod* named = pmod;
-                        const char* rankName = context->menu->unk200(rank);
-                        BSsprintf_char_uint64(ptemp, sizeof(ptemp), "%s %s", named->NamePart()->unk40(), rankName);
+                        const char* rankName = context->menu->GetRankSuffix(rank);
+                        BSsprintf_char_uint64(ptemp, sizeof(ptemp), "%s %s", named->NamePart()->GetFullName(), rankName);
                     }
                     else
                     {
-                        strcpy_s(ptemp, sizeof(ptemp), pmod->NamePart()->unk40());
+                        strcpy_s(ptemp, sizeof(ptemp), pmod->NamePart()->GetFullName());
                     }
 
                     ModValue str;
@@ -9985,7 +9985,7 @@ int ExamineMenu_lambda_b7609155_operator_call(AddLooseMod* context, InventoryEnt
                     tmpObj.SetMember("hasRequired", ModValue(true));
 
                     uint8_t rankByte = static_cast<uint8_t>(rank);
-                    if (context->menu->unk220(pmod, rankByte))
+                    if (context->menu->AddLooseModToModChoiceArray(pmod, rankByte))
                         context->list->PushBack(tmpObj);
 
                     void* selection = *context->selection;
@@ -13547,62 +13547,62 @@ struct QuickContainerGroupedStack
 };
 
 // The owner the grouping lambda asks whether a stack belongs in the list (virtual slot 53).
-class InventoryStackOwner
+class ExamineMenu
 {
 public:
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
-    virtual void vf21();
-    virtual void vf22();
-    virtual void vf23();
-    virtual void vf24();
-    virtual void vf25();
-    virtual void vf26();
-    virtual void vf27();
-    virtual void vf28();
-    virtual void vf29();
-    virtual void vf30();
-    virtual void vf31();
-    virtual void vf32();
-    virtual void vf33();
-    virtual void vf34();
-    virtual void vf35();
-    virtual void vf36();
-    virtual void vf37();
-    virtual void vf38();
-    virtual void vf39();
-    virtual void vf40();
-    virtual void vf41();
-    virtual void vf42();
-    virtual void vf43();
-    virtual void vf44();
-    virtual void vf45();
-    virtual void vf46();
-    virtual void vf47();
-    virtual void vf48();
-    virtual void vf49();
-    virtual void vf50();
-    virtual void vf51();
-    virtual void vf52();
+    virtual void Call();
+    virtual void MapCodeObjectFunctions();
+    virtual void ProcessMessage();
+    virtual void AdvanceMovie();
+    virtual void PreDisplay();
+    virtual void PostDisplay();
+    virtual void PassesRenderConditionText();
+    virtual void SetIsTopButtonBar();
+    virtual void OnMenuStackChanged();
+    virtual void OnMenuDisplayStateChanged();
+    virtual void OnAddedToMenuStack();
+    virtual void OnRemovedFromMenuStack();
+    virtual void CanAdvanceMovie();
+    virtual void CanHandleWhenDisabled();
+    virtual void OnButtonEventRelease();
+    virtual void CacheShaderFXQuadsForRenderer_Impl();
+    virtual void TransferCachedShaderFXQuadsForRenderer();
+    virtual void SetViewportRect();
+    virtual void AppendShaderFXInfos();
+    virtual void OnHideMenu();
+    virtual void UpdateMenu();
+    virtual void BuildCanceled();
+    virtual void BuildConfirmed();
+    virtual void GetWorkbenchHasInventory();
+    virtual void QCurrentModChoiceData();
+    virtual void ShowBuildFailureMessage();
+    virtual void TryCreate();
+    virtual void GetInventoryEntryEquipState();
+    virtual void ShowCurrent3D();
+    virtual void GetCurrentObj();
+    virtual void FindWeaponMods();
+    virtual void BuildPossibleModList();
+    virtual void SwitchMod();
+    virtual void NextItemPart();
+    virtual void PreviousItemPart();
+    virtual void AttachModToPreview();
+    virtual void GetInitialObjectInstanceExtra();
+    virtual void GetObjectInstanceExtra();
+    virtual void GetItemExtraDataList();
+    virtual void HighlightWeaponPart();
+    virtual void ResetHighlight();
+    virtual void CreateModdedInventoryItem();
+    virtual void RevertToInventoryItem();
+    virtual void GetCurrentName();
+    virtual void RenameCurrent();
+    virtual void UpdateItemCard();
+    virtual void UpdateItemList();
+    virtual void GetBuildConfirmButtonLabel();
+    virtual void GetBuildConfirmQuestion();
+    virtual void GetCanRepairSelectedItem();
+    virtual void GetCurrent3D();
+    virtual void GetCurrent3DLoaded();
     virtual bool ShouldShowStack(const BGSInventoryItem& arItem, uint16_t auiStackIndex);
 };
 
@@ -13611,7 +13611,7 @@ struct lambda_14f0d974ff2cefe4bb17e6eb6a976d0d
 {
     BSTArray<QuickContainerGroupedStack, BSScrapArrayAllocator>& rGroupedStacks;
     uint16_t& rStackIndex;
-    InventoryStackOwner*& rpOwner;
+    ExamineMenu*& rpOwner;
     const BGSInventoryItem& rItem;
 
     BSContainer::ForEachResult operator()(const BGSInventoryItem::Stack& arStack) const

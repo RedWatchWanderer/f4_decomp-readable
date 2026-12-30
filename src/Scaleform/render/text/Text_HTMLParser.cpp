@@ -185,7 +185,7 @@ Object* Scaleform_Render_Text_SGMLStackElemDesc_wchar_t_ctor_MemoryHeap(Object* 
 
 // @f4 0x1423e2f90
 namespace ns_Scaleform_Render_Text_SGMLStackElemDesc_wchar_t_ctor_Text_HTMLParser_2 {
-struct Source
+struct MemoryHeap
 {
     virtual void v00();
     virtual void v01();
@@ -205,7 +205,7 @@ struct Source
     virtual void* FUN_slot15(void* arg);
 };
 
-extern Source* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct TextFormat
 {
@@ -459,7 +459,7 @@ struct Object
     uint64_t count;
 };
 
-struct Manager
+struct MemoryHeap
 {
     virtual void unk00();
     virtual void unk08();
@@ -476,7 +476,7 @@ struct Manager
     virtual void unk60(StackElemDesc* data);
 };
 
-extern Manager* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_Render_Text_ParagraphFormat_dtor(ParagraphFormat* paragraph);
 void Scaleform_Render_Text_TextFormat_dtor(TextFormat* text);
@@ -542,7 +542,7 @@ struct StringData {
 };
 
 // The allocator; slot 12 frees a block.
-struct Allocator {
+struct MemoryHeap {
     virtual void Slot0();
     virtual void Slot1();
     virtual void Slot2();
@@ -557,7 +557,7 @@ struct Allocator {
     virtual void Slot11();
     virtual void Free(void* block);
 };
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 inline void ReleaseString(uintptr_t tagged)
 {
@@ -568,7 +568,7 @@ inline void ReleaseString(uintptr_t tagged)
     }
 }
 
-struct Image {
+struct RefCountVImpl {
     virtual void Slot0();
     virtual void Slot1();
     virtual void Release();
@@ -576,7 +576,7 @@ struct Image {
 
 struct HTMLImageTagDesc {
     char pad00[0x10];
-    Image* object;  // 10
+    RefCountVImpl* object;  // 10
     char pad18[0x38];
     uintptr_t name;               // 50
     uintptr_t path;               // 58

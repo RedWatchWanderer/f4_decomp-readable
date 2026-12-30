@@ -334,12 +334,12 @@ extern "C" {
     void* __fastcall BSScript_Object_GetHandle(void* sub);
 }
 
-struct Mgr {
+struct IObjectHandlePolicy {
     virtual void v0();
     virtual bool __fastcall Check(uint32_t id, void* val);
 };
 
-extern "C" Mgr* BSScript_Object_pHandlePolicy;
+extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
@@ -364,12 +364,12 @@ extern "C" {
     void* __fastcall BSScript_Object_GetHandle(void* sub);
 }
 
-struct Mgr {
+struct IObjectHandlePolicy {
     virtual void v0();
     virtual bool __fastcall Check(uint32_t id, void* val);
 };
 
-extern "C" Mgr* BSScript_Object_pHandlePolicy;
+extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
@@ -394,12 +394,12 @@ extern "C" {
     void* __fastcall BSScript_Object_GetHandle(void* sub);
 }
 
-struct Mgr {
+struct IObjectHandlePolicy {
     virtual void v0();
     virtual bool __fastcall Check(uint32_t id, void* val);
 };
 
-extern "C" Mgr* BSScript_Object_pHandlePolicy;
+extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
@@ -424,12 +424,12 @@ extern "C" {
     void* __fastcall BSScript_Object_GetHandle(void* sub);
 }
 
-struct Mgr {
+struct IObjectHandlePolicy {
     virtual void v0();
     virtual bool __fastcall Check(uint32_t id, void* val);
 };
 
-extern "C" Mgr* BSScript_Object_pHandlePolicy;
+extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
@@ -454,12 +454,12 @@ extern "C" {
     void* __fastcall BSScript_Object_GetHandle(void* sub);
 }
 
-struct Mgr {
+struct IObjectHandlePolicy {
     virtual void v0();
     virtual bool __fastcall Check(uint32_t id, void* val);
 };
 
-extern "C" Mgr* BSScript_Object_pHandlePolicy;
+extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
@@ -484,12 +484,12 @@ extern "C" {
     void* __fastcall BSScript_Object_GetHandle(void* sub);
 }
 
-struct Mgr {
+struct IObjectHandlePolicy {
     virtual void v0();
     virtual bool __fastcall Check(uint32_t id, void* val);
 };
 
-extern "C" Mgr* BSScript_Object_pHandlePolicy;
+extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
@@ -510,13 +510,13 @@ bool __fastcall CheckSlot(void* akVar) {
 namespace ns_BSScript_TypeTraits_TESForm_TypeMatches_BGSTESObjectREFRBindings {
 struct ScriptObject;
 
-struct ScriptVM
+struct IObjectHandlePolicy
 {
     virtual void Unk00();
     virtual bool Call(int unk, uint64_t handle);
 };
 
-extern ScriptVM* BSScript_Object_pHandlePolicy;
+extern IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 
 int BSScript_TypeInfo_GetRawType();
 ScriptObject** BSScript_Variable_AsObjectReference(void* a1);
@@ -541,13 +541,13 @@ bool BSScript_TypeTraits_TESForm_TypeMatches_BGSTESObjectREFRBindings(void* akVa
 namespace ns_BSScript_TypeTraits_GameScript_FormOrInventoryObj_TypeMatches {
 struct ScriptObject;
 
-struct ScriptVM
+struct IObjectHandlePolicy
 {
     virtual void Unk00();
     virtual bool Call(int unk, uint64_t handle);
 };
 
-extern ScriptVM* BSScript_Object_pHandlePolicy;
+extern IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 
 int BSScript_TypeInfo_GetRawType();
 ScriptObject** BSScript_Variable_AsObjectReference(void* a1);
@@ -576,12 +576,12 @@ extern "C" {
     void* __fastcall BSScript_Object_GetHandle(void* sub);
 }
 
-struct Mgr {
+struct IObjectHandlePolicy {
     virtual void v0();
     virtual bool __fastcall Check(uint32_t id, void* val);
 };
 
-extern "C" Mgr* BSScript_Object_pHandlePolicy;
+extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
@@ -686,9 +686,9 @@ __declspec(dllimport) __declspec(noreturn) void _Xbad_function_call();
 
 class Callable {
 public:
-    virtual void Slot00();
-    virtual void Slot01();
-    virtual void* Slot02(void* argument);
+    virtual void _Copy();
+    virtual void _Move();
+    virtual void* _Do_call(void* argument);
 };
 
 struct WriteStackWrapper {
@@ -709,7 +709,7 @@ void* GameScript_WriteStackWrapper_WriteDataImpl(const WriteStackWrapper* functi
     if (!impl) {
         std::_Xbad_function_call();
     }
-    return impl->Slot02(value);
+    return impl->_Do_call(value);
 }
 }   // namespace ns_GameScript_WriteStackWrapper_WriteDataImpl
 
@@ -2170,7 +2170,7 @@ struct Callable
 {
     virtual Callable* Copy(void* storage) const = 0;
     virtual Callable* Move(void* storage) = 0;
-    virtual void Invoke() = 0;
+    virtual void _Do_call() = 0;
     virtual const void* TargetType() const = 0;
     virtual void Destroy(bool deallocate) = 0;
 };

@@ -1337,14 +1337,14 @@ extern "C" void* BGSProcedureTyped_QExpectedParamType_kProcedureForceGreetParamT
 namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureForceGreetParamTypes {
 // BGSProcedureTyped_QExpectedParamTypeName_kProcedureForceGreetParamTypes: calls virtual function 1 of the object in entry a_index of the table kProcedureForceGreetParamTypes_0_pTypeCheck.
 // src: reasoned (name unknown)
-class Inner {
+class IPackageDataTypeCheck {
 public:
     virtual void Unk00();
-    virtual void Unk01();  // 08
+    virtual void GetTypeName();  // 08
 };
 
 struct Entry {
-    Inner* object;  // 00
+    IPackageDataTypeCheck* object;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
 };
@@ -1359,7 +1359,7 @@ struct Object {
 
 void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedureForceGreetParamTypes(uint32_t iparamIndex)
 {
-    kProcedureForceGreetParamTypes_0_pTypeCheck[iparamIndex].object->Unk01();
+    kProcedureForceGreetParamTypes_0_pTypeCheck[iparamIndex].object->GetTypeName();
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureForceGreetParamTypes
 

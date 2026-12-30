@@ -756,13 +756,13 @@ namespace ns_BGSMotorAction_Action_operator_new {
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void* (*__imp_TlsGetValue)(uint32_t index);
 
-struct I { virtual void f1(uint32_t) = 0; virtual void f2(uint32_t) = 0; };
+struct hkMemoryAllocator { virtual void f1(uint32_t) = 0; virtual void blockAlloc(uint32_t) = 0; };
 
 void BGSMotorAction_Action_operator_new(uint64_t nbytes)
 {
     void* tls = __imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    I* p = *(I**)((char*)tls + 0x58);
-    p->f2((uint32_t)nbytes);
+    hkMemoryAllocator* p = *(hkMemoryAllocator**)((char*)tls + 0x58);
+    p->blockAlloc((uint32_t)nbytes);
 }
 }   // namespace ns_BGSMotorAction_Action_operator_new
 
@@ -774,11 +774,11 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
 // Stand-ins (Q5 flagged until include/ has the classes).
-class DispatchTarget {
+class hkMemoryAllocator {
 public:
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2(void*, uint32_t);
+    virtual void blockAlloc();
+    virtual void blockFree(void*, uint32_t);
 };
 
 class Cls {
@@ -798,8 +798,8 @@ void Cls::BGSMotorAction_Action_operator_delete(uint64_t nbytes)
         idx = w;
     }
     void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    DispatchTarget* tgt = *(DispatchTarget**)((char*)tls + 0x58);
-    tgt->Slot2(this, (uint32_t)idx);
+    hkMemoryAllocator* tgt = *(hkMemoryAllocator**)((char*)tls + 0x58);
+    tgt->blockFree(this, (uint32_t)idx);
 }
 }   // namespace ns_BGSMotorAction_Action_operator_delete
 
@@ -811,11 +811,11 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
 // Stand-ins (Q5 flagged until include/ has the classes).
-class DispatchTarget {
+class hkMemoryAllocator {
 public:
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2(void*, uint32_t);
+    virtual void blockAlloc();
+    virtual void blockFree(void*, uint32_t);
 };
 
 class Cls {
@@ -835,8 +835,8 @@ void Cls::hkReferencedObject_operator_delete(uint64_t nbytes)
         idx = w;
     }
     void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    DispatchTarget* tgt = *(DispatchTarget**)((char*)tls + 0x58);
-    tgt->Slot2(this, (uint32_t)idx);
+    hkMemoryAllocator* tgt = *(hkMemoryAllocator**)((char*)tls + 0x58);
+    tgt->blockFree(this, (uint32_t)idx);
 }
 }   // namespace ns_hkReferencedObject_operator_delete
 
@@ -848,11 +848,11 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
 // Stand-ins (Q5 flagged until include/ has the classes).
-class DispatchTarget {
+class hkMemoryAllocator {
 public:
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2(void*, uint32_t);
+    virtual void blockAlloc();
+    virtual void blockFree(void*, uint32_t);
 };
 
 class Cls {
@@ -872,8 +872,8 @@ void Cls::hknpAction_operator_delete(uint64_t nbytes)
         idx = w;
     }
     void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    DispatchTarget* tgt = *(DispatchTarget**)((char*)tls + 0x58);
-    tgt->Slot2(this, (uint32_t)idx);
+    hkMemoryAllocator* tgt = *(hkMemoryAllocator**)((char*)tls + 0x58);
+    tgt->blockFree(this, (uint32_t)idx);
 }
 }   // namespace ns_hknpAction_operator_delete
 
@@ -885,11 +885,11 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
 // Stand-ins (Q5 flagged until include/ has the classes).
-class DispatchTarget {
+class hkMemoryAllocator {
 public:
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2(void*, uint32_t);
+    virtual void blockAlloc();
+    virtual void blockFree(void*, uint32_t);
 };
 
 class Cls {
@@ -909,8 +909,8 @@ void Cls::hknpUnaryAction_operator_delete(uint64_t nbytes)
         idx = w;
     }
     void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    DispatchTarget* tgt = *(DispatchTarget**)((char*)tls + 0x58);
-    tgt->Slot2(this, (uint32_t)idx);
+    hkMemoryAllocator* tgt = *(hkMemoryAllocator**)((char*)tls + 0x58);
+    tgt->blockFree(this, (uint32_t)idx);
 }
 }   // namespace ns_hknpUnaryAction_operator_delete
 
@@ -1041,7 +1041,7 @@ extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void* (*__imp_TlsGetValue)(uint32_t index);
 
 struct Action { void* vtbl; char pad[2]; uint16_t idx; };
-struct I { virtual void f1() = 0; virtual void f2() = 0; virtual void f3(Action*, uint32_t) = 0; };
+struct hkMemoryAllocator { virtual void f1() = 0; virtual void blockAlloc() = 0; virtual void blockFree(Action*, uint32_t) = 0; };
 
 Action* BGSMotorAction_Action_scalar_deleting_dtor(Action* self, uint32_t flag)
 {
@@ -1052,8 +1052,8 @@ Action* BGSMotorAction_Action_scalar_deleting_dtor(Action* self, uint32_t flag)
         if (idx != 0xffff)
             key = idx;
         void* tls = __imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        I* p = *(I**)((char*)tls + 0x58);
-        p->f3(self, key);
+        hkMemoryAllocator* p = *(hkMemoryAllocator**)((char*)tls + 0x58);
+        p->blockFree(self, key);
     }
     return self;
 }

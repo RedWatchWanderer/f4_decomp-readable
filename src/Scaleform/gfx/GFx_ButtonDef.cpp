@@ -399,7 +399,7 @@ void ReleaseRefPointerArray(RefPointerArray* array)
 
 // @f4 0x14231e5d0
 namespace ns_Scaleform_GFx_ButtonDef_dtor {
-struct Allocator {
+struct MemoryHeap {
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
@@ -427,7 +427,7 @@ struct ButtonDef {
 
 extern void* Scaleform_GFx_ButtonDef_vftable;
 extern void* Scaleform_GFx_Resource_vftable;
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_RefCountImpl_Release(void* ptr);
 void Scaleform_ArrayDataBase_dtor_ButtonRecord(void* obj);

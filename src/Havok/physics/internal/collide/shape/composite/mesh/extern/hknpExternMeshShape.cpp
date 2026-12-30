@@ -920,7 +920,7 @@ struct hknpShapeKeyPath
 };
 
 // A collection of child shapes.
-struct ChildCollection
+struct hknpExternMeshShapeGeometry
 {
     virtual void Unk00();
     virtual void Unk08();
@@ -937,7 +937,7 @@ struct Shape
     char pad00[0x12];
     unsigned char keyBits;                  // 0x12
     char pad13[0x60 - 0x13];
-    ChildCollection* children;    // 0x60
+    hknpExternMeshShapeGeometry* children;    // 0x60
 };
 
 // The shape a child is unpacked into.
@@ -1034,7 +1034,7 @@ void hknpClosestPointFuncs_externMeshVsShape_hknpExternMeshShape(hknpCollisionQu
                    const hknpShape* targetShape, void* targetShapeFilterData, void* targetShapeInfo, void* queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector* collector)
 {
     Shape* queryEms = (Shape*)query.shape;
-    ChildCollection* queryEmsSource = queryEms->children;
+    hknpExternMeshShapeGeometry* queryEmsSource = queryEms->children;
     for (int i = 0; i < queryEmsSource->GetCount(); ++i)
     {
         hkVector4f triangleVertices;
@@ -2652,7 +2652,7 @@ struct hknpCollisionFilterData {
     unsigned long long m_userData;
 };
 
-struct hknpMaterialFilter {
+struct hknpShapeTagCodec {
     virtual void u0();
     virtual void u1();
     virtual void u2();
@@ -2675,7 +2675,7 @@ struct hknpFilterInput {
     __forceinline hknpFilterInput() : m_materialId(0xffff), m_collisionFilterInfo(0), m_userData(0) {}
 };
 
-struct hknpCollisionFilterObj {
+struct hknpCollisionFilter {
     virtual void u0();
     virtual void u1();
     virtual void u2();
@@ -2685,7 +2685,7 @@ struct hknpCollisionFilterObj {
 };
 
 struct hknpCollisionFilterContext {
-    hknpCollisionFilterObj* m_filter;
+    hknpCollisionFilter* m_filter;
     unsigned short m_materialId;
     unsigned short m_pad0;
     unsigned int m_collisionFilterInfo;
@@ -2741,7 +2741,7 @@ namespace hknpExternMeshShapeInternals {
         const hknpCollisionFilterContext* m_collisionFilter;
         const hknpQueryTarget* m_queryTarget;
         const hknpQueryTarget* m_hitTarget;
-        hknpMaterialFilter* m_materialFilter;
+        hknpShapeTagCodec* m_materialFilter;
         const hknpCollisionFilterData* m_defaultFilterData;
         COLLECTOR* m_collector;
 
@@ -3576,7 +3576,7 @@ int hkcdDynamicQueries64::IfProcessChildren<hknpExternMeshShapeInternals::ShapeC
 
 // @f4 0x14167c180
 namespace ns_hkArrayUtil_destruct_DynamicStorage32_SAHBin {
-class Allocator_14167c180b {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
     virtual void unk08();
@@ -3605,7 +3605,7 @@ extern uint8_t hkContainerHeapAllocator_s_alloc[];
 
 void hkArrayUtil_destruct_DynamicStorage32_SAHBin(Item_14167c180b* t, uint32_t n)
 {
-    Allocator_14167c180b* allocator = reinterpret_cast<Allocator_14167c180b*>(hkContainerHeapAllocator_s_alloc);
+    hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc);
     int i = (int)n - 1;
     while (i >= 0) {
         Inner_14167c180b& item = t[i].inner;
@@ -17429,7 +17429,7 @@ template struct hkArray<Elem>;
 // @f4 0x14168da80
 namespace ns_hkInplaceArray_unsigned_int_64_hkContainerHeapAllocator_dtor {
 // The heap every buffer's block comes from: an object with a virtual free entry.
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -17438,7 +17438,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-extern Allocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 
 // Frees the buffer's block and marks the buffer empty.
@@ -17449,7 +17449,7 @@ void hkInplaceArray_unsigned_int_64_hkContainerHeapAllocator_dtor(ValueBuffer* b
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
-        Allocator* allocator = &hkContainerHeapAllocator_s_alloc;
+        hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
         allocator->Deallocate(buffer->data, bytes);
     }
     buffer->data = 0;
@@ -17460,7 +17460,7 @@ void hkInplaceArray_unsigned_int_64_hkContainerHeapAllocator_dtor(ValueBuffer* b
 // @f4 0x14168dae0
 namespace ns_hkcdSimdTree_BuildContext_dtor {
 struct BuildContext;
-struct Object2;
+struct hkMemoryAllocator;
 
 struct BuildContext
 {
@@ -17471,7 +17471,7 @@ struct BuildContext
     int m2c; // +0x2c
 };
 
-struct Object2
+struct hkMemoryAllocator
 {
     virtual void vf0();
     virtual void vf1();
@@ -17490,7 +17490,7 @@ void hkcdSimdTree_BuildContext_dtor(BuildContext* apArg1)
     apArg1->m28 = 0;
     if (value >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m20, (value & 0x3fffffff) * 0x10);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m20, (value & 0x3fffffff) * 0x10);
         apArg1->m20 = 0;
         apArg1->m2c = 0x80000000;
         return;
@@ -17626,7 +17626,7 @@ struct hknpExternMeshShapeBuildContext
     virtual void vf0(int);
 };
 
-struct Object3
+struct hkMemoryAllocator
 {
     virtual void vf0();
     virtual void vf1();
@@ -17657,7 +17657,7 @@ struct hkArray
         m_size = 0;
         if (m_capacityAndFlags >= 0)
         {
-            ((Object3*)hkContainerHeapAllocator_s_alloc)->vf4(m_data, (m_capacityAndFlags & 0x3fffffff) * Stride);
+            ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->vf4(m_data, (m_capacityAndFlags & 0x3fffffff) * Stride);
         }
         m_data = 0;
         m_capacityAndFlags = 0x80000000;
@@ -17726,7 +17726,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -17736,7 +17736,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hknpExternMeshShapeData_operator_new(unsigned long long nbytes)
@@ -17859,15 +17859,15 @@ struct GameObject
     uint16_t storedIndex;
 };
 
-struct Handler;
+struct hkMemoryAllocator;
 
 struct ThreadData
 {
     uint8_t unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
-struct Handler
+struct hkMemoryAllocator
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -17880,7 +17880,7 @@ void hknpExternMeshShapeData_operator_delete(GameObject* p, uint64_t nbytes)
     if (stored != 0xffff)
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    Handler* handler = data->handler;
+    hkMemoryAllocator* handler = data->handler;
     handler->unknown010(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hknpExternMeshShapeData_operator_delete
@@ -17888,17 +17888,17 @@ void hknpExternMeshShapeData_operator_delete(GameObject* p, uint64_t nbytes)
 // @f4 0x14168df70
 namespace ns_hkArray_unsigned_int_hkContainerHeapAllocator_operator_assign {
 // Havok container allocator: a hkMemoryAllocator with buffer helpers.
-struct hkContainerHeapAllocatorAllocator {
-    virtual ~hkContainerHeapAllocatorAllocator();
+struct hkMemoryAllocator {
+    virtual ~hkMemoryAllocator();
     virtual void* blockAlloc(int numBytes);
     virtual void blockFree(void* p, int numBytes);
     virtual void* bufAlloc(int& reqNumBytesInOut);
     virtual void bufFree(void* p, int numBytes);
 };
 
-extern "C" hkContainerHeapAllocatorAllocator hkContainerHeapAllocator_s_alloc;
+extern "C" hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-inline hkContainerHeapAllocatorAllocator& ContainerHeapAllocator() { return hkContainerHeapAllocator_s_alloc; }
+inline hkMemoryAllocator& ContainerHeapAllocator() { return hkContainerHeapAllocator_s_alloc; }
 
 template <typename T>
 inline void hkArrayUtilCopy(T* dst, const T* src, int n)
@@ -17948,7 +17948,7 @@ class LocalObject;
 
 extern LocalObject hkContainerHeapAllocator_s_alloc;
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
     virtual void unk08();
@@ -17957,9 +17957,9 @@ public:
     virtual void unk20(void* block, int32_t byteSize);
 };
 
-static inline Allocator* GlobalAllocator()
+static inline hkMemoryAllocator* GlobalAllocator()
 {
-    return reinterpret_cast<Allocator*>(reinterpret_cast<uint8_t*>(&hkContainerHeapAllocator_s_alloc));
+    return reinterpret_cast<hkMemoryAllocator*>(reinterpret_cast<uint8_t*>(&hkContainerHeapAllocator_s_alloc));
 }
 
 struct Object {
@@ -18000,7 +18000,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkcdSimdTree_BuildContext_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
     virtual void v1();
     virtual void Free(void* p, uint32_t size);
@@ -18008,7 +18008,7 @@ struct Allocator {
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 void* target(void* self, uint32_t flags) {
@@ -18026,7 +18026,7 @@ namespace ns_hkcdDynamicTree_Tree_SAHBin_scalar_deleting_dtor_DynamicStorage32 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
-struct HeapAlloc {
+struct hkMemoryAllocator {
     virtual void v0();
     virtual void v1();
     virtual void v2();
@@ -18057,7 +18057,7 @@ hkArr* target(hkArr* self, uint32_t flags) {
     uint32_t cap = self->capAndFlags;
     self->size = 0;
     if ((cap & 0x80000000u) == 0) {
-        reinterpret_cast<HeapAlloc*>(hkContainerHeapAllocator_s_alloc)->Free(self->data, static_cast<uint32_t>((cap & 0x3fffffffu) * static_cast<size_t>(4)));
+        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->Free(self->data, static_cast<uint32_t>((cap & 0x3fffffffu) * static_cast<size_t>(4)));
     }
     self->data = nullptr;
     self->capAndFlags = 0x80000000u;
@@ -18077,7 +18077,7 @@ extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
 extern "C" void* hkContainerHeapAllocator_s_alloc[];
 
-struct TlsAlloc {
+struct hkMemoryAllocator {
     virtual void v0();
     virtual void v1();
     virtual void Free(void* p, uint32_t size);
@@ -18085,7 +18085,7 @@ struct TlsAlloc {
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    TlsAlloc* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 
@@ -18111,7 +18111,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hknpExternMeshShapeBuildContext_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
     virtual void v1();
     virtual void Free(void* p, uint32_t size);
@@ -18119,7 +18119,7 @@ struct Allocator {
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 void* target(void* self, uint32_t flags) {
@@ -18138,7 +18138,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hknpExternMeshShapeData_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
     virtual void v1();
     virtual void Free(void* p, uint32_t size);
@@ -18146,7 +18146,7 @@ struct Allocator {
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 struct hkObj {
@@ -18828,7 +18828,7 @@ uint32_t hkcdDynamicTree::DynamicStorage<0, hkcdDynamicTree::AnisotropicMetric, 
 
 // @f4 0x14168eb90
 namespace ns_hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage32_clear {
-class LocalObject {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
     virtual void unk08();
@@ -18837,7 +18837,7 @@ public:
     virtual void unk20(void* block, uint32_t bytes);
 };
 
-extern LocalObject hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 struct RecordBuffer {
     void* data;
@@ -18857,7 +18857,7 @@ void hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage32_clear(RecordBuffer* b
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 48;
-        LocalObject* allocator = &hkContainerHeapAllocator_s_alloc;
+        hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
         allocator->unk20(buffer->data, bytes);
     }
     buffer->data = 0;
@@ -24031,7 +24031,7 @@ Result* hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage32_rebuildSAH(Owner* 
 
 // @f4 0x141696a00
 namespace ns_hkcdDynamicTree_DynamicStorage_releaseAll_CodecRawUint {
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -24040,7 +24040,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-extern Allocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 struct RecordBuffer {
     void* data;
@@ -24057,7 +24057,7 @@ void hkcdDynamicTree_DynamicStorage_releaseAll_CodecRawUint(RecordBuffer* buffer
     {
         uint32_t records = static_cast<uint32_t>(count & 0x3fffffff);
         uint32_t bytes = records * 3 * 16;
-        Allocator* allocator = &hkContainerHeapAllocator_s_alloc;
+        hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
         allocator->Deallocate(buffer->data, bytes);
     }
     buffer->data = 0;
@@ -24478,7 +24478,7 @@ int64_t hkcdDynamicTree_DynamicStorage_tryAllocateNode_CodecRawUint(int64_t *sel
 // @f4 0x141696eb0
 namespace ns_hkArray_trySetSize_DynamicStorage32 {
 // The Havok heap allocator used by the arrays below.
-class LocalUnknown {
+class hkMemoryAllocator {
 public:
     virtual void Unk00();
     virtual void Unk08();
@@ -24487,9 +24487,9 @@ public:
     virtual void BufFree(void* data, int numBytes);
 };
 
-extern LocalUnknown hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-inline LocalUnknown& GetArrayAllocator()
+inline hkMemoryAllocator& GetArrayAllocator()
 {
     return hkContainerHeapAllocator_s_alloc;
 }
@@ -24527,7 +24527,7 @@ struct Unknown_Item {
     uint64_t unk38;
 };
 
-void hkArrayUtil_reserve(Unknown_Result* result, LocalUnknown* allocator, void* array, int capacity, int itemSize);
+void hkArrayUtil_reserve(Unknown_Result* result, hkMemoryAllocator* allocator, void* array, int capacity, int itemSize);
 
 // An array of 0x40-byte items.
 class Unknown {

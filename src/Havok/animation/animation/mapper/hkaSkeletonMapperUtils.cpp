@@ -1190,13 +1190,13 @@ template struct hkArray<Elem>;
 
 // @f4 0x1419aa570
 namespace ns_hkaSkeletonMapperUtils_Params_dtor {
-class MemoryAllocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t size);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t size);
 };
 
 struct List {
@@ -1215,9 +1215,9 @@ struct Params {
 
 extern uint32_t hkContainerHeapAllocator_s_alloc;
 
-static inline MemoryAllocator* Allocator()
+static inline hkMemoryAllocator* Allocator()
 {
-    return reinterpret_cast<MemoryAllocator*>(reinterpret_cast<uint8_t*>(&hkContainerHeapAllocator_s_alloc));
+    return reinterpret_cast<hkMemoryAllocator*>(reinterpret_cast<uint8_t*>(&hkContainerHeapAllocator_s_alloc));
 }
 
 static inline void FreeList(List& list)
@@ -1225,7 +1225,7 @@ static inline void FreeList(List& list)
     uint32_t capacity = list.capacity;
     list.size = 0;
     if ((int)capacity >= 0)
-        Allocator()->unk20(list.data, (capacity & 0x3fffffff) * 16);
+        Allocator()->bufFree(list.data, (capacity & 0x3fffffff) * 16);
     list.data = 0;
     list.capacity = 0x80000000;
 }

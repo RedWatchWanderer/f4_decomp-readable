@@ -175,10 +175,10 @@ struct Object4
 struct Object5
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void GetObjectSize();
     virtual void vf2();
     virtual void vf3();
-    virtual void vf4(void*);
+    virtual void DestroyObject(void*);
     uint8_t pad8[0x8];
     unsigned int m10;
 };
@@ -210,7 +210,7 @@ void CombatBehaviorContextMagic_dtor(CombatBehaviorContextMagic* apArg1)
         for (unsigned int cur = 0; cur < result3->m10; cur = cur + 1)
         {
             Object5* sub = ((Object5**)result3->m0)[cur];
-            sub->vf4((uint8_t*)apArg1 + sub->m10);
+            sub->DestroyObject((uint8_t*)apArg1 + sub->m10);
         }
     }
 }
@@ -3460,7 +3460,7 @@ namespace ns_CombatStaticBlackboard_ctor_CombatBehaviorContextMagic {
 class LayoutField {
 public:
     virtual void Unk00();
-    virtual void Unk01();
+    virtual void GetObjectSize();
     virtual void Unk02();
     virtual void Construct(void* part);  // 03 (reasoned name)
 
@@ -3594,7 +3594,7 @@ struct CombatStaticBlackboard_dtor_CombatBehaviorContextMagic_Owner;
 
 struct CombatStaticBlackboard_dtor_CombatBehaviorContextMagic_Member {
     virtual void Unknown00();
-    virtual void Unknown01();
+    virtual void GetObjectSize();
     virtual void Unknown02();
     virtual void Unknown03();
     virtual void Visit(void* target);
@@ -6169,10 +6169,10 @@ struct TableEntry {
 };
 
 // Registered objects carry an atomic reference count and a virtual table.
-struct RegisteredObject {
+struct NiRefObject {
     virtual void unk00();
     virtual void onReleased();
-    long refcount;
+    long m_uiRefCount;
 };
 
 extern char BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -6183,9 +6183,9 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
     TableEntry* cursor = reinterpret_cast<TableEntry*>(&BSTSingletonSDMBase_pinstanceS_Pathing);
     for (; i >= 0; --i) {
         TableEntry* entry = --cursor;
-        RegisteredObject* object = reinterpret_cast<RegisteredObject*>(entry->obj);
+        NiRefObject* object = reinterpret_cast<NiRefObject*>(entry->obj);
         if (object) {
-            if ((_InterlockedDecrement(&object->refcount) & 0x3ff) == 0)
+            if ((_InterlockedDecrement(&object->m_uiRefCount) & 0x3ff) == 0)
                 object->onReleased();
         }
     }

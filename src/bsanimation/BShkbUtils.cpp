@@ -5617,9 +5617,9 @@ union ReferenceState
     } fields;
 };
 
-struct HavokObject
+struct hkReferencedObject
 {
-    virtual ~HavokObject();
+    virtual ~hkReferencedObject();
     virtual const HavokClass* GetClassType() const;
     virtual void CalculateContentStatistics(StatisticsCollector* collector) const;
     virtual void DeleteThisReferencedObject() const;
@@ -5671,15 +5671,15 @@ struct HavokObject
 
 struct HavokReference
 {
-    HavokObject* object;
-    void hkRefPtr_hkbCharacterSetup_operator_assign(HavokObject* replacement);
+    hkReferencedObject* object;
+    void hkRefPtr_hkbCharacterSetup_operator_assign(hkReferencedObject* replacement);
 };
 
-void HavokReference::hkRefPtr_hkbCharacterSetup_operator_assign(HavokObject* e)
+void HavokReference::hkRefPtr_hkbCharacterSetup_operator_assign(hkReferencedObject* e)
 {
     if (e)
         e->AddReference();
-    HavokObject* previous = object;
+    hkReferencedObject* previous = object;
     if (previous)
         previous->RemoveReference();
     object = e;
@@ -6266,15 +6266,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void* hkBaseObject_vftable;
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -7054,9 +7054,9 @@ namespace ns_BSTArray_hkRefPtr_hkbBehaviorGraph_BSScrapArrayAllocator_DestructIt
 struct HavokClass;
 struct StatisticsCollector;
 
-struct HavokObject
+struct hkReferencedObject
 {
-    virtual ~HavokObject();
+    virtual ~hkReferencedObject();
     virtual const HavokClass* GetClassType() const;
     virtual void CalculateContentStatistics(StatisticsCollector*) const;
     virtual void DeleteThisReferencedObject() const;
@@ -7102,14 +7102,14 @@ struct HavokObject
 struct ReferenceArray
 {
     void* allocator;
-    HavokObject** entries;
+    hkReferencedObject** entries;
 
     void BSTArray_hkRefPtr_hkbBehaviorGraph_BSScrapArrayAllocator_DestructItems(uint32_t start, uint32_t count);
 };
 
 void ReferenceArray::BSTArray_hkRefPtr_hkbBehaviorGraph_BSScrapArrayAllocator_DestructItems(uint32_t aiStartIndex, uint32_t aiCount)
 {
-    HavokObject** entry = entries + aiStartIndex;
+    hkReferencedObject** entry = entries + aiStartIndex;
     if (!aiCount)
         return;
 
@@ -7130,7 +7130,7 @@ namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_sho
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_short_BShkbUtils_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
@@ -7160,7 +7160,7 @@ namespace ns_BSTScatterTableKernel_GetAt_BShkbUtils_2 {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BShkbUtils_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
@@ -7288,7 +7288,7 @@ namespace ns_BSTScatterTableBase_GetAtImpl_BSFixedString_BSTScatterTableScrapAll
 struct HashTable {
     uint32_t field_00;
     uint32_t capacity;
-    uint64_t field_08;
+    uint64_t m_next;
     HashEntry* sentinel;
     uint64_t field_18;
     HashEntry* entries;
@@ -9045,9 +9045,9 @@ void BSCRC32_GenerateCRC_2(unsigned int* a_hash, unsigned short a_key, unsigned 
 
 struct HashTable
 {
-    void* unk00;    // 0x00
-    void* unk08;    // 0x08
-    void* unk10;    // 0x10
+    void* m_flags;    // 0x00
+    void* m_next;    // 0x08
+    void* m_meta;    // 0x10
     void* unk18;    // 0x18
     void* entries;  // 0x20
 
@@ -9299,11 +9299,11 @@ void hkArrayElement170Array::pushBack(hkMemoryAllocator& alloc, const hkArrayEle
 // @f4 0x14170fbd0
 namespace ns_hkArray_clearAndDeallocate_ProspectiveTransitionInfo {
 // The Havok container heap allocator; slot 4 frees a buffer.
-struct HeapAllocator {
+struct hkMemoryAllocator {
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void BufFree(void* buffer, int32_t bytes);
 };
 // The allocator instance (hkContainerHeapAllocator::s_alloc).
@@ -9329,7 +9329,7 @@ void HavokArray::hkArray_clearAndDeallocate_ProspectiveTransitionInfo()
     size = 0;
     if (capacity >= 0)
     {
-        reinterpret_cast<HeapAllocator*>(hkContainerHeapAllocator_s_alloc)->BufFree(data, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(ProspectiveTransitionInfo)));
+        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->BufFree(data, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(ProspectiveTransitionInfo)));
     }
     data = NULL;
     capacity = static_cast<int32_t>(0x80000000);

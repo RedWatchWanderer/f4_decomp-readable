@@ -256,7 +256,7 @@ namespace ns_NiColorData_GetSequenceData {
 struct Object;
 struct NiColorData;
 struct Object3;
-struct Object4;
+struct NiRefObject;
 struct Object5;
 
 struct Object
@@ -282,18 +282,18 @@ struct Object3
     Object5* m0;
 };
 
-struct Object4
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8;
+    virtual void* DeleteThis();
+    int m_uiRefCount;
 };
 
 struct Object5
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8;
+    virtual void* DeleteThis();
+    int m_uiRefCount;
 };
 
 extern "C" void NiObject_CreateDeepCopy(void*, void*, float, void*);
@@ -307,7 +307,7 @@ void NiColorData::GetSequenceData(float fStartTime, float fEndTime, Object3* apA
     void* pkNewKeys;
     spDeepCopy = 0;
     NiObject_CreateDeepCopy(this, &spDeepCopy, fEndTime, apArg4);
-    Object4* value8 = (Object4*)spDeepCopy;
+    NiRefObject* value8 = (NiRefObject*)spDeepCopy;
     if (spDeepCopy != 0)
     {
         _InterlockedIncrement((long*)&spDeepCopy->m8);
@@ -328,32 +328,32 @@ void NiColorData::GetSequenceData(float fStartTime, float fEndTime, Object3* apA
         if (value8 != 0)
         {
             void* value9 = apArg4->m0;
-            _InterlockedIncrement((long*)&value8->m8);
+            _InterlockedIncrement((long*)&value8->m_uiRefCount);
             value10 = (Object5*)value9;
         }
         apArg4->m0 = (Object5*)value8;
         if (value10 != 0)
         {
-            long count0 = _InterlockedDecrement((long*)&value10->m8);
+            long count0 = _InterlockedDecrement((long*)&value10->m_uiRefCount);
             if (count0 == 0)
             {
-                value10->vf1();
+                value10->DeleteThis();
             }
         }
     }
     if (value8 != 0)
     {
-        if (_InterlockedDecrement((long*)&value8->m8) == 0)
+        if (_InterlockedDecrement((long*)&value8->m_uiRefCount) == 0)
         {
-            value8->vf1();
+            value8->DeleteThis();
         }
     }
     if (spDeepCopy != 0)
     {
-        Object4* value12 = (Object4*)spDeepCopy;
+        NiRefObject* value12 = (NiRefObject*)spDeepCopy;
         if (_InterlockedDecrement((long*)&spDeepCopy->m8) == 0)
         {
-            value12->vf1();
+            value12->DeleteThis();
         }
     }
 }

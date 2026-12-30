@@ -25,15 +25,15 @@ void cleanupLoadedObjecthkbEvaluateExpressionModifierInternalExpressionData() {
 
 // @f4 0x141de1da0
 namespace ns_cleanupLoadedObjecthkbEvaluateExpressionModifier {
-struct Object;
+struct hkbEvaluateExpressionModifier;
 
-struct Object
+struct hkbEvaluateExpressionModifier
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthkbEvaluateExpressionModifier(Object* p)
+void cleanupLoadedObjecthkbEvaluateExpressionModifier(hkbEvaluateExpressionModifier* p)
 {
     p->vf0(0);
 }
@@ -91,15 +91,15 @@ void finishLoadedObjecthkbExpressionDataArray(void* p)
 
 // @f4 0x141de1e30
 namespace ns_cleanupLoadedObjecthkbExpressionDataArray {
-struct Object;
+struct hkbExpressionDataArray;
 
-struct Object
+struct hkbExpressionDataArray
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthkbExpressionDataArray(Object* p)
+void cleanupLoadedObjecthkbExpressionDataArray(hkbExpressionDataArray* p)
 {
     p->vf0(0);
 }
@@ -152,9 +152,9 @@ class hkContainerHeapAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 
@@ -334,15 +334,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkStringPtr_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 void* target(void* self, uint32_t flags) {
@@ -485,9 +485,9 @@ class hkContainerHeapAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 

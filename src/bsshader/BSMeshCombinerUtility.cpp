@@ -204,15 +204,15 @@ extern BSGraphics::Renderer BSGraphics_gRenderer;                           // t
 extern unsigned int BSMeshCombinerComputeShader_Threads2ExponentS;                                   // log2 of the copy shader's group size
 
 // The compute shader that copies index ranges.
-class IndexCopyShader {
+class BSComputeShader {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Dispatch(unsigned int uiTechnique, unsigned int uiGroupsX, unsigned int uiGroupsY,
+    virtual void DeleteThis();
+    virtual void Run(unsigned int uiTechnique, unsigned int uiGroupsX, unsigned int uiGroupsY,
                           unsigned int uiGroupsZ);  // 10
 };
 
-extern IndexCopyShader* BSMeshCombinerComputeShader_pIndexBufferOffsetCS;
+extern BSComputeShader* BSMeshCombinerComputeShader_pIndexBufferOffsetCS;
 
 class BSMeshCombinerUtility {
 public:
@@ -249,7 +249,7 @@ void BSMeshCombinerUtility::CopyIndexBuffer(BSGraphics::IndexBuffer* apSrc, BSGr
     BSGraphics_gRenderer.CSSetBufferSR(0, apSrc);
     BSGraphics_gRenderer.SetComputeConstants(reinterpret_cast<unsigned char*>(&arConstantBuffer),
                                       sizeof(IBOffsetConstantBuffer));
-    BSMeshCombinerComputeShader_pIndexBufferOffsetCS->Dispatch(uiTechnique, uiGroups, 1, 1);
+    BSMeshCombinerComputeShader_pIndexBufferOffsetCS->Run(uiTechnique, uiGroups, 1, 1);
     if (!bAlreadyLocked && !BSGraphics_pCurContext->pLockedContext)
         BSGraphics_gRenderer.BSGraphics_Renderer_Unlock();
 }

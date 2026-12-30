@@ -659,7 +659,7 @@ bool ConditionTree::WalkToLeaf(TreeContext* context)
 
 // @f4 0x141cf1260
 namespace ns_BSCompoundFrustum_ProcessOcclusionShape {
-class DispatchInterface_16 {
+class BSOcclusionShape {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -701,7 +701,7 @@ public:
     virtual void ReservedSlot37() = 0;
     virtual void ReservedSlot38() = 0;
     virtual void ReservedSlot39() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t GetIsPlane() = 0;
 };
 uint64_t BSOcclusionBox_UpdateVertices(uint64_t);
 uint64_t BSCompoundFrustum_ProcessMultiBound(uint64_t, uint64_t);
@@ -709,7 +709,7 @@ uint64_t BSCompoundFrustum_ProcessPlane(uint64_t, uint64_t);
 
 uint64_t BSCompoundFrustum_ProcessOcclusionShape(uint64_t self, uint64_t apShape)
 {
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_16*>(apShape)->Invoke();
+    const uint64_t callResult1 = reinterpret_cast<BSOcclusionShape*>(apShape)->GetIsPlane();
     if (!(static_cast<uint8_t>(callResult1) == 0)) {
         return BSCompoundFrustum_ProcessPlane(self, apShape);
     }
@@ -885,45 +885,45 @@ class Object
 {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void Unk03();
     virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void Unk13();
-    virtual void Unk14();
-    virtual void Unk15();
-    virtual void Unk16();
-    virtual void Unk17();
-    virtual void Unk18();
-    virtual void Unk19();
-    virtual void Unk20();
-    virtual void Unk21();
-    virtual void Unk22();
-    virtual void Unk23();
-    virtual void Unk24();
-    virtual void Unk25();
-    virtual void Unk26();
-    virtual void Unk27();
-    virtual void Unk28();
-    virtual void Unk29();
-    virtual void Unk30();
-    virtual void Unk31();
-    virtual void Unk32();
-    virtual void Unk33();
-    virtual void Unk34();
-    virtual void Unk35();
-    virtual void Unk36();
-    virtual void Unk37();
-    virtual void Unk38();
-    virtual void Unk39();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
 
     virtual bool IsReady(); // slot 40
 

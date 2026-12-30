@@ -305,7 +305,7 @@ template struct hkArray<Elem>;
 
 // @f4 0x141774bd0
 namespace ns_hknpEventMergeAndDispatcher_dtor {
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -342,7 +342,7 @@ void hknpEventMergeAndDispatcher_dtor(hknpEventMergeAndDispatcher* buffer)
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 32;
-        Allocator* allocator = reinterpret_cast<Allocator*>(&hkContainerHeapAllocator_s_alloc);
+        hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc);
         allocator->Deallocate(buffer->m_triggerEvents_m_data, bytes);
     }
     buffer->m_triggerEvents_m_data = 0;

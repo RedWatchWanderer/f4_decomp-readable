@@ -1856,23 +1856,23 @@ struct Unknown_Array {
 };
 
 // The key of a node.
-struct Unknown_Key {
-    Unknown_Key(const Unknown_Key& other) : unk00(other.unk00), unk08(other.unk08) {}
+struct BSPathSmootherPOVNode {
+    BSPathSmootherPOVNode(const BSPathSmootherPOVNode& other) : unk00(other.unk00), unk08(other.unk08) {}
 
     void* unk00;
     uint32_t unk08;
 };
 
 // The value of a node (0x60 bytes).
-struct Unknown_Value {
+struct BSPathSmootherPOVLink {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t ExitLocation_pNavMesh;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
-    uint64_t unk38;
+    uint64_t EntryLocation_pNavMesh;
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
@@ -1882,16 +1882,16 @@ struct Unknown_Value {
 // A node of a singly linked list.
 struct Unknown_Node {
     uint64_t unk00;
-    Unknown_Key key;
-    Unknown_Value value;
+    BSPathSmootherPOVNode key;
+    BSPathSmootherPOVLink value;
     uint64_t unk78;
     Unknown_Node* next;
 };
 
-typedef Unknown_Array<Unknown_Key> Unknown_Keys;
-typedef Unknown_Array<Unknown_Value> Unknown_Values;
+typedef Unknown_Array<BSPathSmootherPOVNode> Unknown_Keys;
+typedef Unknown_Array<BSPathSmootherPOVLink> Unknown_Values;
 
-void BSTArray_ConstructItems_BSPathSmootherPOVLink(Unknown_Values* values, uint32_t index, uint32_t count, const Unknown_Value* source);
+void BSTArray_ConstructItems_BSPathSmootherPOVLink(Unknown_Values* values, uint32_t index, uint32_t count, const BSPathSmootherPOVLink* source);
 void Reverse_BSPathSmootherPOVNode_BSScrapArrayAllocator(Unknown_Keys* keys);
 void ArrayReverse_BSPathSmootherPOVLink_BSScrapArrayAllocator(Unknown_Values* values, uint32_t first, uint32_t last);
 

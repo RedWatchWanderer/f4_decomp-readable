@@ -88,17 +88,17 @@ public:
     static TESForm* GetFormByNumericID(uint32_t id);
 };
 
-class SubObj {
+class IMovementMotionDrivenControl {
 public:
-    virtual void V0(); virtual void V1(); virtual void V2(); virtual void V3();
-    virtual void V4(); virtual void V5(); virtual void V6(); virtual void V7();
+    virtual void V0(); virtual void SetAnimationDriven(); virtual void SetMotionDriven(); virtual void SetAnimationDrivenAllowRotation();
+    virtual void GetMotionDriven(); virtual void GetAnimationDriven(); virtual void GetAllowRotation(); virtual void GetGraphDriven();
     virtual void Reset(uint32_t arg);
 };
 
 class IMovementControllerRegisterInterface {
 public:
     virtual void V0(); virtual void RegisterInterface(); virtual void V2();
-    virtual SubObj* Find(void* key);
+    virtual IMovementMotionDrivenControl* Find(void* key);
 };
 
 class IMovementState {
@@ -123,7 +123,7 @@ struct MovementHandlerAgentGraphDrivenAnimationDriven {
 void MovementHandlerAgentGraphDrivenAnimationDriven_Activate(MovementHandlerAgentGraphDrivenAnimationDriven* self) {
     self->state20 = 0;
     if (self->container28) {
-        SubObj* sub = self->container28->Find(IMovementMotionDrivenControl_TypeString);
+        IMovementMotionDrivenControl* sub = self->container28->Find(IMovementMotionDrivenControl_TypeString);
         if (sub) {
             sub->Reset(0);
             self->state20 = 1;
@@ -143,16 +143,16 @@ namespace ns_MovementHandlerAgentGraphDrivenAnimationDriven_Deactivate {
 struct AnimationEventName;
 extern AnimationEventName IMovementMotionDrivenControl_TypeString;
 
-class MovementAnimationControl {
+class IMovementMotionDrivenControl {
 public:
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
+    virtual void SetAnimationDriven();
+    virtual void SetMotionDriven();
+    virtual void SetAnimationDrivenAllowRotation();
+    virtual void GetMotionDriven();
+    virtual void GetAnimationDriven();
+    virtual void GetAllowRotation();
+    virtual void GetGraphDriven();
     virtual void SetActive(bool active);
 };
 
@@ -161,7 +161,7 @@ public:
     virtual void Slot0();
     virtual void RegisterInterface();
     virtual void Slot2();
-    virtual MovementAnimationControl* FindControl(const AnimationEventName* name);
+    virtual IMovementMotionDrivenControl* FindControl(const AnimationEventName* name);
 };
 
 struct MovementHandlerAgentGraphDrivenAnimationDriven {
@@ -174,7 +174,7 @@ void MovementHandlerAgentGraphDrivenAnimationDriven_Deactivate(MovementHandlerAg
 {
     if (handler->mode == 1) {
         if (handler->graph) {
-            MovementAnimationControl* control = handler->graph->FindControl(&IMovementMotionDrivenControl_TypeString);
+            IMovementMotionDrivenControl* control = handler->graph->FindControl(&IMovementMotionDrivenControl_TypeString);
             if (control)
                 control->SetActive(true);
         }
@@ -301,16 +301,16 @@ class Unknown_InterfaceID;
 extern const Unknown_InterfaceID IMovementMotionDrivenControl_TypeString;
 
 // A movement interface that can be turned on and off.
-class Unknown_Interface {
+class IMovementMotionDrivenControl {
 public:
-    virtual ~Unknown_Interface();
-    virtual void Unknown08();
-    virtual void Unknown10();
-    virtual void Unknown18();
-    virtual void Unknown20();
-    virtual void Unknown28();
-    virtual void Unknown30();
-    virtual void Unknown38();
+    virtual ~IMovementMotionDrivenControl();
+    virtual void SetAnimationDriven();
+    virtual void SetMotionDriven();
+    virtual void SetAnimationDrivenAllowRotation();
+    virtual void GetMotionDriven();
+    virtual void GetAnimationDriven();
+    virtual void GetAllowRotation();
+    virtual void GetGraphDriven();
     virtual void SetEnabled(bool abEnabled);
 };
 
@@ -320,7 +320,7 @@ public:
     virtual ~IMovementControllerRegisterInterface();
     virtual void RegisterInterface();
     virtual void Unknown10();
-    virtual Unknown_Interface* QueryInterface(const Unknown_InterfaceID& arID);
+    virtual IMovementMotionDrivenControl* QueryInterface(const Unknown_InterfaceID& arID);
 };
 
 
@@ -374,7 +374,7 @@ void MovementHandlerAgentGraphDrivenAnimationDriven::LoadGame(BSPathingStreamRea
 {
     State.Read(arStream);
     if (State.eTransitionState != 1 && pRegisterInterface) {
-        Unknown_Interface* pInterface = pRegisterInterface->QueryInterface(IMovementMotionDrivenControl_TypeString);
+        IMovementMotionDrivenControl* pInterface = pRegisterInterface->QueryInterface(IMovementMotionDrivenControl_TypeString);
         if (pInterface) {
             pInterface->SetEnabled(true);
         }
@@ -846,7 +846,7 @@ void MovementHandlerAgentGraphDrivenAnimationDrivenCreator::BSTDerivedCreator_De
 
 // @f4 0x140283580
 namespace ns_IMovementState_GetMovementRotation {
-struct vc0 {
+struct IMovementState {
     virtual void s0();
     virtual void s1();
     virtual void s2();
@@ -863,14 +863,14 @@ struct vc0 {
 void IMovementState_GetMovementRotation(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->s9();
+    ((IMovementState*)((__int64)(self)))->s9();
     return;
 }
 }   // namespace ns_IMovementState_GetMovementRotation
 
 // @f4 0x140283590
 namespace ns_IMovementState_GetRotationSpeed {
-struct vc0 {
+struct IMovementState {
     virtual void s0();
     virtual void s1();
     virtual void s2();
@@ -886,7 +886,7 @@ struct vc0 {
 void IMovementState_GetRotationSpeed(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->s8();
+    ((IMovementState*)((__int64)(self)))->s8();
     return;
 }
 }   // namespace ns_IMovementState_GetRotationSpeed

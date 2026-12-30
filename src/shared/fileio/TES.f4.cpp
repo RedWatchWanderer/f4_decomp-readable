@@ -3593,8 +3593,8 @@ public:
     virtual void InitializeDataComponent();
     virtual void ClearDataComponent();
     virtual void InitComponent();
-    virtual void Unk_05();
-    virtual void Unk_06();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
     virtual void InitializeData();
     virtual void ClearData();
     virtual void Load();

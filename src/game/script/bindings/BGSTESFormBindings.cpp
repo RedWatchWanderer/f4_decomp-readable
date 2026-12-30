@@ -242,61 +242,61 @@ namespace ns_GameScript_mem_Form_GetGoldValue {
 struct Inner_1413edf20 {
     uint8_t unk00[0xe0];
     void* unkE0;
-    uint8_t unkE8[0x18];
+    uint8_t GetPlayable[0x18];
     void* unk100;
 };
 
-struct Source_1413edf20 {
+struct TESForm {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void unk28();
     virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual void unk50();
-    virtual void unk58();
-    virtual void unk60();
-    virtual void unk68();
-    virtual void unk70();
-    virtual void unk78();
-    virtual void unk80();
-    virtual void unk88();
-    virtual void unk90();
-    virtual void unk98();
-    virtual void unka0();
-    virtual void unka8();
-    virtual void unkb0();
-    virtual void unkb8();
-    virtual void unkc0();
-    virtual void unkc8();
-    virtual void unkd0();
-    virtual void unkd8();
-    virtual void unkE0();
-    virtual void unkE8();
-    virtual void unkf0();
-    virtual void unkf8();
-    virtual void unk100();
-    virtual void unk108();
-    virtual void unk110();
-    virtual void unk118();
-    virtual void unk120();
-    virtual void unk128();
-    virtual void unk130();
-    virtual void unk138();
-    virtual void unk140();
-    virtual void unk148();
-    virtual void unk150();
-    virtual void unk158();
-    virtual void unk160();
-    virtual void unk168();
-    virtual void unk170();
-    virtual void unk178();
-    virtual void unk180();
-    virtual void unk188();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange();
+    virtual void RemoveChange();
+    virtual void FindInFileFast();
+    virtual void CheckSaveGame();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void InitItemImpl();
+    virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType();
+    virtual void GetFormDetailedString();
+    virtual void GetKnown();
+    virtual void GetRandomAnim();
+    virtual void GetPlayable();
+    virtual void IsHeadingMarker();
+    virtual void IsHeadtrackMarker();
+    virtual void GetDangerous();
+    virtual void QHasCurrents();
+    virtual void GetObstacle();
+    virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap();
+    virtual void GetMustUpdate();
+    virtual void SetOnLocalMap();
+    virtual void GetIgnoredBySandbox();
+    virtual void SetDelete();
+    virtual void SetAltered();
+    virtual void SaveObjectBound();
+    virtual void LoadObjectBound();
+    virtual void SavePreviewTransform();
+    virtual void LoadPreviewTransform();
+    virtual void IsBoundObject();
+    virtual void IsObject();
+    virtual void IsMagicItem();
+    virtual void IsWater();
     virtual void unk190();
     virtual Inner_1413edf20* unk198();
 };
@@ -304,7 +304,7 @@ struct Source_1413edf20 {
 void* ExtraDataList_GetInstanceData(void* value);
 void TESValueForm_GetFormValue(void* target, void* value);
 
-void GameScript_mem_Form_GetGoldValue(void* apVM, void* auiStackID, Source_1413edf20* apSelf)
+void GameScript_mem_Form_GetGoldValue(void* apVM, void* auiStackID, TESForm* apSelf)
 {
     void* target = apSelf;
     void* value = 0;
@@ -482,20 +482,20 @@ class IVirtualMachine
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7(unsigned int, void*);
+	virtual void SetLoader();
+	virtual void SetLinkedCallback();
+	virtual void Update();
+	virtual void UpdateTasklets();
+	virtual void SetOverstressed();
+	virtual void IsCompletelyFrozen();
+	virtual void RegisterObjectType(unsigned int, void*);
 };
 
 extern char str_Form[];
 
 void GameScript_BindTESFormTypeToScript(Object* apVM)
 {
-	apVM->p0->V7(0, str_Form);
+	apVM->p0->RegisterObjectType(0, str_Form);
 }
 }   // namespace ns_GameScript_BindTESFormTypeToScript
 
@@ -585,33 +585,33 @@ struct NativeFunction
     NativeCallback callback;
 };
 
-struct VirtualMachine
+struct IVirtualMachine
 {
     virtual void Method00();
-    virtual void Method01();
-    virtual void Method02();
-    virtual void Method03();
-    virtual void Method04();
-    virtual void Method05();
-    virtual void Method06();
-    virtual void Method07();
+    virtual void SetLoader();
+    virtual void SetLinkedCallback();
+    virtual void Update();
+    virtual void UpdateTasklets();
+    virtual void SetOverstressed();
+    virtual void IsCompletelyFrozen();
+    virtual void RegisterObjectType();
     virtual void Method08();
     virtual void Method09();
     virtual void Method10();
     virtual void Method11();
-    virtual void Method12();
-    virtual void Method13();
-    virtual void Method14();
-    virtual void Method15();
-    virtual void Method16();
-    virtual void Method17();
-    virtual void Method18();
-    virtual void Method19();
-    virtual void Method20();
-    virtual void Method21();
+    virtual void GetTypeIDForScriptObject();
+    virtual void GetScriptObjectsWithATypeID();
+    virtual void GetParentNativeType();
+    virtual void TypeIsValid();
+    virtual void ReloadType();
+    virtual void TasksToJobs();
+    virtual void CalculateFullReloadList();
+    virtual void GetScriptStructType();
+    virtual void GetScriptStructTypeNoLoad();
+    virtual void GetChildStructTypes();
     virtual void Method22();
     virtual void Method23();
-    virtual void Method24();
+    virtual void CreateStruct();
     virtual void Method25();
     virtual void Method26();
     virtual void BindNativeMethod(NativeFunction* function);
@@ -625,9 +625,9 @@ extern const void* const BSScript_NativeFunction0_TESForm_unsigned_int_vftable[]
 void GameScript_BindTESFormToScript_mem_Form_GetFormID_Form_GetFormID_address();
 extern const void* const BSScript_NativeFunction0_TESForm_int_vftable[];
 void GameScript_mem_Form_GetGoldValue();
-NativeFunction* BSScript_NativeFunction1_TESForm_bool_BGSKeyword_ctor(NativeFunction*, const char* name, const char* scriptClass, NativeCallback callback, VirtualMachine*& machine);
+NativeFunction* BSScript_NativeFunction1_TESForm_bool_BGSKeyword_ctor(NativeFunction*, const char* name, const char* scriptClass, NativeCallback callback, IVirtualMachine*& machine);
 void GameScript_mem_Form_HasKeyword();
-NativeFunction* BSScript_NativeFunction1_TESForm_bool_BGSListForm_ctor(NativeFunction*, const char* name, const char* scriptClass, NativeCallback callback, VirtualMachine*& machine);
+NativeFunction* BSScript_NativeFunction1_TESForm_bool_BGSListForm_ctor(NativeFunction*, const char* name, const char* scriptClass, NativeCallback callback, IVirtualMachine*& machine);
 void GameScript_mem_Form_HasKeywordInFormList();
 extern const void* const BSScript_NativeFunction0_TESForm_bool_vftable[];
 void GameScript_BindTESFormToScript_mem_Form_PlayerKnows_Form_PlayerKnows_address();
@@ -657,16 +657,16 @@ inline NativeFunction* NewFunction0(const char* name, const char* scriptClass, b
 
 typedef NativeFunction* (*ObjectFunctionConstructor)(NativeFunction* function, const char* name,
                                                      const char* scriptClass, NativeCallback callback,
-                                                     VirtualMachine*& machine);
+                                                     IVirtualMachine*& machine);
 
 inline NativeFunction* NewObjectFunction(ObjectFunctionConstructor construct, const char* name,
-                                         const char* scriptClass, NativeCallback callback, VirtualMachine*& machine)
+                                         const char* scriptClass, NativeCallback callback, IVirtualMachine*& machine)
 {
     NativeFunction* function = static_cast<NativeFunction*>(AllocateScriptMemory(sizeof(NativeFunction)));
     return function ? construct(function, name, scriptClass, callback, machine) : 0;
 }
 
-void GameScript_BindTESFormToScript(VirtualMachine*& apVM)
+void GameScript_BindTESFormToScript(IVirtualMachine*& apVM)
 {
     AllocationContext context;
     context.Enter(0x17);

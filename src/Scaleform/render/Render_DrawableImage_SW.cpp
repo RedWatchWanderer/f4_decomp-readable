@@ -125,7 +125,7 @@ float CosineInterpolator::Interpolate(float from, float to, float t) const
 namespace ns_Scaleform_Render_DICommand_Clear_ExecuteSW {
 struct Ctx;
 
-struct Writer
+struct ImageSwizzler
 {
     virtual void v0();
     virtual void Begin(Ctx* ctx);
@@ -147,17 +147,17 @@ struct ImageData
 
 struct Ctx
 {
-    Writer* writer;         // 0x00
+    ImageSwizzler* writer;         // 0x00
     void* a;                          // 0x08
     ImageData* grid;             // 0x10
     uint32_t n;                       // 0x18
     void* b;                          // 0x20
     void* c;                          // 0x28
 
-    Ctx(Writer* w, ImageData* g) throw() : writer(w), a(0), grid(g), n(0), b(0), c(0) {}
+    Ctx(ImageSwizzler* w, ImageData* g) throw() : writer(w), a(0), grid(g), n(0), b(0), c(0) {}
 };
 
-struct Provider
+struct TextureManager
 {
     virtual void v0();
     virtual void v1();
@@ -174,7 +174,7 @@ struct Provider
     virtual void v12();
     virtual void v13();
     virtual void v14();
-    virtual Writer* GetWriter();
+    virtual ImageSwizzler* GetWriter();
 };
 
 struct HAL
@@ -240,7 +240,7 @@ struct HAL
     virtual void v58();
     virtual void v59();
     virtual void v60();
-    virtual Provider* GetProvider();
+    virtual TextureManager* GetProvider();
 };
 
 struct DICommandContext
@@ -259,7 +259,7 @@ struct DICommand_Clear
 
 void DICommand_Clear::Scaleform_Render_DICommand_Clear_ExecuteSW(DICommandContext* context, ImageData* dest)
 {
-    Writer* writer = context->source->GetProvider()->GetWriter();
+    ImageSwizzler* writer = context->source->GetProvider()->GetWriter();
     Ctx dstSwiz(writer, dest);
     writer->Begin(&dstSwiz);
     uint32_t v = FillColor;
@@ -1340,8 +1340,8 @@ void Scaleform_Render_DICommand_GetPixel32_ExecuteSW(DrawOperation* operation, c
 namespace ns_Scaleform_Render_DICommand_GetPixels_ExecuteSW {
 struct DICommandContext;
 struct HAL;
-struct Object3;
-struct Object4;
+struct TextureManager;
+struct ImageSwizzler;
 struct DICommand_GetPixels;
 struct Object6;
 struct DIPixelProvider;
@@ -1415,10 +1415,10 @@ struct HAL
     virtual void vf58();
     virtual void vf59();
     virtual void vf60();
-    virtual Object3* vf61(DICommandContext*, void*);
+    virtual TextureManager* vf61(DICommandContext*, void*);
 };
 
-struct Object3
+struct TextureManager
 {
     virtual void vf0();
     virtual void vf1();
@@ -1435,10 +1435,10 @@ struct Object3
     virtual void vf12();
     virtual void vf13();
     virtual void vf14();
-    virtual Object4* vf15();
+    virtual ImageSwizzler* vf15();
 };
 
-struct Object4
+struct ImageSwizzler
 {
     virtual void vf0();
     virtual void* vf1(void*);
@@ -1449,27 +1449,27 @@ struct DICommand_GetPixels
     uint8_t pad0[0x10];
     int SourceRect_x1; // +0x10
     int SourceRect_y1; // +0x14
-    int m18; // +0x18
+    int SourceRect_x2; // +0x18
     int SourceRect_y2; // +0x1c
-    DIPixelProvider* m20; // +0x20
+    DIPixelProvider* Provider; // +0x20
 };
 
 struct Object6
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void* vf2(void*, int);
+    virtual void Initialize();
+    virtual void* CacheScanline(void*, int);
     virtual void vf3();
     virtual void vf4();
-    virtual void* vf5(void*, void*, int);
+    virtual void* GetPixelInScanline(void*, void*, int);
 };
 
 struct DIPixelProvider
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void* vf3(int);
+    virtual void GetLength();
+    virtual void ReadNextPixel();
+    virtual void* WriteNextPixel(int);
 };
 
 struct StackObj20
@@ -1488,8 +1488,8 @@ void Scaleform_Render_DICommand_GetPixels_ExecuteSW(DICommand_GetPixels* apArg1,
 {
     StackObj20 mappedSwizzler;
     int tmp2;
-    Object3* result = (Object3*)(context->m8->vf61(context, dest));
-    Object4* result2 = result->vf15();
+    TextureManager* result = (TextureManager*)(context->m8->vf61(context, dest));
+    ImageSwizzler* result2 = result->vf15();
     mappedSwizzler.m10 = dest;
     mappedSwizzler.m8 = 0;
     mappedSwizzler.m18 = 0;
@@ -1506,13 +1506,13 @@ void Scaleform_Render_DICommand_GetPixels_ExecuteSW(DICommand_GetPixels* apArg1,
         int cur2;
         do
         {
-            mappedSwizzler.m0->vf2(&mappedSwizzler, cur);
+            mappedSwizzler.m0->CacheScanline(&mappedSwizzler, cur);
             int value7 = apArg1->SourceRect_x1;
             cur2 = value7;
-            while ((cur2) < apArg1->m18)
+            while ((cur2) < apArg1->SourceRect_x2)
             {
-                mappedSwizzler.m0->vf5(&tmp2, &mappedSwizzler, cur2);
-                apArg1->m20->vf3(tmp2);
+                mappedSwizzler.m0->GetPixelInScanline(&tmp2, &mappedSwizzler, cur2);
+                apArg1->Provider->WriteNextPixel(tmp2);
                 cur2 = cur2 + 1;
             }
             cur = cur + 1;
@@ -2890,70 +2890,70 @@ public:
 };
 
 // The provider the request holds at +0x08.  src: reasoned name
-class Provider
+class HAL
 {
 public:
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Unknown07();
-    virtual void Unknown08();
-    virtual void Unknown09();
-    virtual void Unknown10();
-    virtual void Unknown11();
-    virtual void Unknown12();
+    virtual void initHAL();
+    virtual void initMatrices();
+    virtual void shutdownHAL();
+    virtual void IsInitialized();
+    virtual void BeginFrame();
+    virtual void EndFrame();
+    virtual void FinishFrame();
+    virtual void Flush();
+    virtual void BeginScene();
+    virtual void EndScene();
+    virtual void beginDisplay();
+    virtual void endDisplay();
     virtual void Unknown13();
     virtual void Unknown14();
-    virtual void Unknown15();
-    virtual void Unknown16();
-    virtual void Unknown17();
-    virtual void Unknown18();
-    virtual void Unknown19();
-    virtual void Unknown20();
-    virtual void Unknown21();
-    virtual void Unknown22();
-    virtual void Unknown23();
-    virtual void Unknown24();
-    virtual void Unknown25();
-    virtual void Unknown26();
-    virtual void Unknown27();
-    virtual void Unknown28();
-    virtual void Unknown29();
-    virtual void Unknown30();
-    virtual void Unknown31();
-    virtual void Unknown32();
-    virtual void Unknown33();
-    virtual void Unknown34();
-    virtual void Unknown35();
-    virtual void Unknown36();
-    virtual void Unknown37();
-    virtual void Unknown38();
-    virtual void Unknown39();
-    virtual void Unknown40();
-    virtual void Unknown41();
-    virtual void Unknown42();
-    virtual void Unknown43();
-    virtual void Unknown44();
-    virtual void Unknown45();
-    virtual void Unknown46();
-    virtual void Unknown47();
-    virtual void Unknown48();
-    virtual void Unknown49();
-    virtual void Unknown50();
-    virtual void Unknown51();
-    virtual void Unknown52();
-    virtual void Unknown53();
-    virtual void Unknown54();
-    virtual void Unknown55();
-    virtual void Unknown56();
-    virtual void Unknown57();
-    virtual void Unknown58();
-    virtual void Unknown59();
-    virtual void Unknown60();
+    virtual void CalcHWViewMatrix();
+    virtual void GetOrientationMatrix();
+    virtual void updateViewport();
+    virtual void clearSolidRectangle();
+    virtual void GetRenderBufferManager();
+    virtual void GetDefaultRenderTarget();
+    virtual void CreateRenderTarget();
+    virtual void CreateTempRenderTarget();
+    virtual void SetRenderTarget();
+    virtual void PushRenderTarget();
+    virtual void PopRenderTarget();
+    virtual void createDefaultRenderBuffer();
+    virtual void destroyRenderBuffers();
+    virtual void CreatePrimitiveFill();
+    virtual void IsPrepassRequired();
+    virtual void SetDisplayPass();
+    virtual void GetDisplayPass();
+    virtual void DrawBundleEntries();
+    virtual void Draw();
+    virtual void DrawProcessedPrimitive();
+    virtual void DrawProcessedComplexMeshes();
+    virtual void PushMask_BeginSubmit();
+    virtual void EndMaskSubmit();
+    virtual void PopMask();
+    virtual void PushBlendMode();
+    virtual void PopBlendMode();
+    virtual void applyBlendModeEnable();
+    virtual void applyBlendModeImpl();
+    virtual void applyBlendModeEnableImpl();
+    virtual void shouldRenderTargetBlend();
+    virtual void IsRasterModeSupported();
+    virtual void PrepareCacheable();
+    virtual void PushFilters();
+    virtual void PopFilters();
+    virtual void drawUncachedFilter();
+    virtual void drawCachedFilter();
+    virtual void DrawableCommandGetFlags();
+    virtual void DrawableCxform();
+    virtual void DrawableCompare();
+    virtual void DrawableCopyChannel();
+    virtual void DrawableMerge();
+    virtual void DrawableCopyPixels();
+    virtual void DrawablePaletteMap();
+    virtual void DrawableCopyback();
+    virtual void GetStats();
+    virtual void GetEvent();
     virtual ProviderResult* CreateResult();  // 0x1E8
 };
 
@@ -2961,7 +2961,7 @@ public:
 struct ProviderRequest
 {
     uint8_t m_uiUnk000[0x08];
-    Provider* m_pProvider;  // 0x08
+    HAL* m_pProvider;  // 0x08
 };
 
 // The per-call context block the result's methods receive.  src: reasoned name
@@ -3020,7 +3020,7 @@ namespace ns_Scaleform_Render_DICommand_SetPixels_ExecuteSW {
 struct PixelAccess;
 
 // Writes pixels into a surface; every call gets the access state.
-struct PixelWriter {
+struct ImageSwizzler {
     virtual void v00();
     virtual void Begin(PixelAccess* access);
     virtual void SetRow(PixelAccess* access, int y);
@@ -3028,7 +3028,7 @@ struct PixelWriter {
 };
 
 struct PixelAccess {
-    PixelWriter* writer;
+    ImageSwizzler* writer;
     void* data;
     void* image;
     int pitch;
@@ -3036,44 +3036,44 @@ struct PixelAccess {
     void* extra;
 };
 
-struct Format {
+struct TextureManager {
     virtual void v00();
-    virtual void v08();
-    virtual void v10();
-    virtual void v18();
-    virtual void v20();
-    virtual void v28();
-    virtual void v30();
-    virtual void v38();
-    virtual void v40();
-    virtual void v48();
-    virtual void v50();
-    virtual void v58();
-    virtual void v60();
-    virtual void v68();
-    virtual void v70();
-    virtual PixelWriter* GetWriter();
+    virtual void CreateTexture();
+    virtual void GetTextureFormatSupport();
+    virtual void GetTextureUseCaps();
+    virtual void IsNonPow2Supported();
+    virtual void CreateDepthStencilSurface();
+    virtual void CreateDSBuffer();
+    virtual void CanCreateTextureCurrentThread();
+    virtual void ProcessQueues();
+    virtual void BeginFrame();
+    virtual void EndFrame();
+    virtual void BeginScene();
+    virtual void EndScene();
+    virtual void GetDrawableImageFormat();
+    virtual void IsDrawableImageFormat();
+    virtual ImageSwizzler* GetWriter();
 };
 
 // Only slot 0x1e8 / 8 = 61 is used: it returns the pixel format.
 struct HAL {
-    virtual void v000(); virtual void v008(); virtual void v010(); virtual void v018();
-    virtual void v020(); virtual void v028(); virtual void v030(); virtual void v038();
-    virtual void v040(); virtual void v048(); virtual void v050(); virtual void v058();
-    virtual void v060(); virtual void v068(); virtual void v070(); virtual void v078();
-    virtual void v080(); virtual void v088(); virtual void v090(); virtual void v098();
-    virtual void v0a0(); virtual void v0a8(); virtual void v0b0(); virtual void v0b8();
-    virtual void v0c0(); virtual void v0c8(); virtual void v0d0(); virtual void v0d8();
-    virtual void v0e0(); virtual void v0e8(); virtual void v0f0(); virtual void v0f8();
-    virtual void v100(); virtual void v108(); virtual void v110(); virtual void v118();
-    virtual void v120(); virtual void v128(); virtual void v130(); virtual void v138();
-    virtual void v140(); virtual void v148(); virtual void v150(); virtual void v158();
-    virtual void v160(); virtual void v168(); virtual void v170(); virtual void v178();
-    virtual void v180(); virtual void v188(); virtual void v190(); virtual void v198();
-    virtual void v1a0(); virtual void v1a8(); virtual void v1b0(); virtual void v1b8();
-    virtual void v1c0(); virtual void v1c8(); virtual void v1d0(); virtual void v1d8();
-    virtual void v1e0();
-    virtual Format* GetFormat();
+    virtual void v000(); virtual void initHAL(); virtual void initMatrices(); virtual void shutdownHAL();
+    virtual void IsInitialized(); virtual void BeginFrame(); virtual void EndFrame(); virtual void FinishFrame();
+    virtual void Flush(); virtual void BeginScene(); virtual void EndScene(); virtual void beginDisplay();
+    virtual void endDisplay(); virtual void v068(); virtual void v070(); virtual void CalcHWViewMatrix();
+    virtual void GetOrientationMatrix(); virtual void updateViewport(); virtual void clearSolidRectangle(); virtual void GetRenderBufferManager();
+    virtual void GetDefaultRenderTarget(); virtual void CreateRenderTarget(); virtual void CreateTempRenderTarget(); virtual void SetRenderTarget();
+    virtual void PushRenderTarget(); virtual void PopRenderTarget(); virtual void createDefaultRenderBuffer(); virtual void destroyRenderBuffers();
+    virtual void CreatePrimitiveFill(); virtual void IsPrepassRequired(); virtual void SetDisplayPass(); virtual void GetDisplayPass();
+    virtual void DrawBundleEntries(); virtual void Draw(); virtual void DrawProcessedPrimitive(); virtual void DrawProcessedComplexMeshes();
+    virtual void PushMask_BeginSubmit(); virtual void EndMaskSubmit(); virtual void PopMask(); virtual void PushBlendMode();
+    virtual void PopBlendMode(); virtual void applyBlendModeEnable(); virtual void applyBlendModeImpl(); virtual void applyBlendModeEnableImpl();
+    virtual void shouldRenderTargetBlend(); virtual void IsRasterModeSupported(); virtual void PrepareCacheable(); virtual void PushFilters();
+    virtual void PopFilters(); virtual void drawUncachedFilter(); virtual void drawCachedFilter(); virtual void DrawableCommandGetFlags();
+    virtual void DrawableCxform(); virtual void DrawableCompare(); virtual void DrawableCopyChannel(); virtual void DrawableMerge();
+    virtual void DrawableCopyPixels(); virtual void DrawablePaletteMap(); virtual void DrawableCopyback(); virtual void GetStats();
+    virtual void GetEvent();
+    virtual TextureManager* GetFormat();
 };
 
 struct DICommandContext {

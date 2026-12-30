@@ -426,10 +426,10 @@ extern "C" void AddUnique_BSNavmeshInfo_BSTArrayHeapAllocator(void* set, void** 
 
 // The embedded sub-object whose vtable lives at 0x20.
 // src: reasoned name
-class SubObject {
+class NavMeshInfoMap {
 public:
     virtual void unknown00();
-    virtual void unknown08();
+    virtual void GetFormComponentType();
     virtual void* Acquire(int32_t type);  // 0x10
 };
 
@@ -437,7 +437,7 @@ public:
 // src: reasoned name
 struct Owner {
     uint8_t pad00[0x20];
-    SubObject sub;      // 0x20
+    NavMeshInfoMap sub;      // 0x20
     uint8_t pad28[0x58];
     uint8_t set80[1];   // 0x80
 };
@@ -588,7 +588,7 @@ bool NavMeshInfoMap::CheckAllNavmeshBoundingBoxes()
 
 // @f4 0x140750a30
 namespace ns_NavMeshInfoMap_ClearAllPrecomputedPathFlags {
-class DispatchInterface_1c {
+class NavMeshInfoMap {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -604,7 +604,7 @@ uint64_t NavMeshInfoMap_ClearAllPrecomputedPathFlags(uint64_t self)
 {
     uint64_t outputValue1;
     outputValue1 = reinterpret_cast<uintptr_t>(ClearPrecomputedPathFlag_vftable);
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_1c*>((self + 0x20))->Invoke(reinterpret_cast<uintptr_t>(&outputValue1));
+    const uint64_t callResult1 = reinterpret_cast<NavMeshInfoMap*>((self + 0x20))->Invoke(reinterpret_cast<uintptr_t>(&outputValue1));
     return callResult1;
 }
 }   // namespace ns_NavMeshInfoMap_ClearAllPrecomputedPathFlags

@@ -51,7 +51,7 @@ struct Object2;
 struct Object3;
 struct Object4;
 struct Object5;
-struct Object6;
+struct IOTask;
 struct Object7;
 
 struct TESModel
@@ -82,24 +82,24 @@ struct Object5
     unsigned char m80;
 };
 
-struct Object6
+struct IOTask
 {
     virtual void* vf0(int);
     uint8_t pad8[0x28];
-    int m30;
+    int iRefCount;
 };
 
 struct Object7
 {
     virtual void* vf0(int);
     uint8_t pad8[0x28];
-    int m30;
+    int iRefCount;
 };
 
 struct StackObj20
 {
     void* m0;
-    Object6* m8;
+    IOTask* m8;
     void* m10;
     int m18;
 };
@@ -147,7 +147,7 @@ void TESModelDB_QueueTextureSet(TESModel* apThis, TESModel* apParent, unsigned i
     Object4* result3 = BSAutoQueuedResourceCollection_BSMaterialDB_QueuedHandles_operator_arrow(&queuedmat);
     (&result3->m0->m80)[0] = 0;
     TESModel_QueueMaterials(db, &queuedmat);
-    Object6* ptr = queuedmat.m8;
+    IOTask* ptr = queuedmat.m8;
     (&queuedmat.m0)[0] = BSAutoQueuedResourceCollection_BSMaterialDB_QueuedHandles_vftable;
     if (ptr != 0)
     {
@@ -155,10 +155,10 @@ void TESModelDB_QueueTextureSet(TESModel* apThis, TESModel* apParent, unsigned i
         ptr = queuedmat.m8;
         if (ptr != 0)
         {
-            long count0 = _InterlockedDecrement((long*)&ptr->m30);
+            long count0 = _InterlockedDecrement((long*)&ptr->iRefCount);
             if (count0 == 0)
             {
-                Object6* obj = ptr;
+                IOTask* obj = ptr;
                 obj->vf0(1);
             }
         }
@@ -171,7 +171,7 @@ void TESModelDB_QueueTextureSet(TESModel* apThis, TESModel* apParent, unsigned i
         ptr2 = queuedtex.m8;
         if (ptr2 != 0)
         {
-            if (_InterlockedDecrement((long*)&ptr2->m30) == 0)
+            if (_InterlockedDecrement((long*)&ptr2->iRefCount) == 0)
             {
                 Object7* obj2 = ptr2;
                 obj2->vf0(1);
@@ -346,7 +346,7 @@ void TESModelDB::InitSDM()
 // @f4 0x140137680
 namespace ns_TESModelDB_KillSDM {
 uint64_t BSModelDB_KillSDM();
-class DispatchInterface_21 {
+class BSModelProcessor {
 public:
 
     virtual uint64_t Invoke(uint32_t) = 0;
@@ -361,7 +361,7 @@ uint64_t TESModelDB_KillSDM()
     if (value2 == 0) {
         return callResult1;
     }
-    return reinterpret_cast<DispatchInterface_21*>(value2)->Invoke(1);
+    return reinterpret_cast<BSModelProcessor*>(value2)->Invoke(1);
 }
 }   // namespace ns_TESModelDB_KillSDM
 
@@ -638,7 +638,7 @@ public:
 
 // A reference-counted object with its count at +0x30 that deletes itself through its first virtual (the deleting
 // destructor, flag 1 = free the memory) when the count reaches zero; DecRefCount returns the new count.
-class RefObjectCountAt30
+class IOTask
 {
 public:
 	virtual void* DeletingDestructor(unsigned int a_flags);
@@ -652,11 +652,11 @@ public:
 		return count;
 	}
 
-	void*         unk08;       // 08
-	void*         unk10;       // 10
-	void*         unk18;       // 18
-	void*         unk20;       // 20
-	void*         unk28;       // 28
+	void*         iKey;       // 08
+	void*         pLeft;       // 10
+	void*         pRight;       // 18
+	void*         ppRoot;       // 20
+	void*         uiParentAndBlack;       // 28
 	volatile long m_refCount;  // 30
 };
 
@@ -666,29 +666,29 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(MemoryManager* a_manager, int* a_state);
 
 // The constructor of the object created here (0xd0 bytes): takes the owner's word at +0x18 and pointer at +0x10.
-RefObjectCountAt30* BSMaterialDB_QueuedHandles_ctor(void* a_memory, unsigned int a_value, void* a_pointer);
+IOTask* BSMaterialDB_QueuedHandles_ctor(void* a_memory, unsigned int a_value, void* a_pointer);
 
 // An owner of a lazily created reference-counted object: the object pointer at +8, then the two values its
 // constructor is given.
 struct LazyObjectOwner137c20
 {
 	void*                         unk00;     // 00
-	NiPointer<RefObjectCountAt30> m_object;  // 08
+	NiPointer<IOTask> m_object;  // 08
 	void*                         m_pointer; // 10
 	unsigned int                  m_value;   // 18
 
-	NiPointer<RefObjectCountAt30>& BSAutoQueuedResourceCollection_BSMaterialDB_QueuedHandles_operator_arrow();
+	NiPointer<IOTask>& BSAutoQueuedResourceCollection_BSMaterialDB_QueuedHandles_operator_arrow();
 };
 
 // Returns the object, creating it on first use from the game's memory manager (set up first if needed).
-NiPointer<RefObjectCountAt30>& LazyObjectOwner137c20::BSAutoQueuedResourceCollection_BSMaterialDB_QueuedHandles_operator_arrow()
+NiPointer<IOTask>& LazyObjectOwner137c20::BSAutoQueuedResourceCollection_BSMaterialDB_QueuedHandles_operator_arrow()
 {
 	if (!m_object.m_object) {
 		if (MemoryManager_Instance_uiinitFence != 2)
 			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 		void* memory = MemoryManager_Instance_cbuffer.Allocate(0xd0, 0, false);
-		RefObjectCountAt30* object = memory ? BSMaterialDB_QueuedHandles_ctor(memory, m_value, m_pointer) : 0;
-		RefObjectCountAt30* old = m_object.m_object;
+		IOTask* object = memory ? BSMaterialDB_QueuedHandles_ctor(memory, m_value, m_pointer) : 0;
+		IOTask* old = m_object.m_object;
 		if (object != old) {
 			if (object) {
 				_InterlockedIncrement(&object->m_refCount);
@@ -712,7 +712,7 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" char MemoryManager_Instance_cbuffer;
 
-struct QueuedHandles {
+struct IOTask {
     virtual void Release(int flag);
     uint8_t unk08[0x28];
     volatile long refCount;
@@ -720,17 +720,17 @@ struct QueuedHandles {
 
 struct Cls {
     void* vtable;
-    QueuedHandles* unk08;
+    IOTask* unk08;
 };
 
 extern "C" Cls* BSAutoQueuedResourceCollection_scalar_deleting_dtor_BSMaterialDB(Cls* self, uint32_t flags)
 {
     self->vtable = &BSAutoQueuedResourceCollection_BSMaterialDB_QueuedHandles_vftable;
-    QueuedHandles* p = self->unk08;
+    IOTask* p = self->unk08;
     if (p != nullptr) {
         QueuedFile_QueueMe(p);
     }
-    QueuedHandles* q = self->unk08;
+    IOTask* q = self->unk08;
     if (q != nullptr) {
         if (_InterlockedDecrement(&q->refCount) == 0) {
             q->Release(1);
@@ -791,7 +791,7 @@ namespace ns_TESModelDB_TESProcessor_PostCreate {
 struct Object;
 struct Object2;
 struct NiNode;
-struct Object4;
+struct NiAVObjectPalette;
 struct ArgsType;
 struct Object6;
 struct Object7;
@@ -804,7 +804,7 @@ struct Object
 struct Object2
 {
     uint8_t pad0[0xc0];
-    Object4* mc0; // +0xc0
+    NiAVObjectPalette* mc0; // +0xc0
 };
 
 struct NiNode
@@ -821,50 +821,50 @@ struct NiNode
     unsigned char m10; // +0x10
 };
 
-struct Object4
+struct NiAVObjectPalette
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void vf3();
     virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
-    virtual void vf21();
-    virtual void vf22();
-    virtual void vf23();
-    virtual void vf24();
-    virtual void vf25();
-    virtual void vf26();
-    virtual void vf27();
-    virtual void vf28();
-    virtual void vf29();
-    virtual void vf30();
-    virtual void vf31();
-    virtual void vf32();
-    virtual void vf33();
-    virtual void vf34();
-    virtual void vf35();
-    virtual void vf36();
-    virtual void vf37();
-    virtual void vf38();
-    virtual void vf39();
-    virtual void vf40();
-    virtual void* vf41(void*, int);
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
+    virtual void GetAVObject();
+    virtual void* SetAVObject(void*, int);
 };
 
 struct ArgsType
@@ -917,7 +917,7 @@ void TESModelDB_TESProcessor_PostCreate(void* apThis, ArgsType* arArgs, void* ap
     void* result;
     Object2* result2;
     void* value6;
-    Object4* value3;
+    NiAVObjectPalette* value3;
     void* result3;
     void* result4;
     void* result5;
@@ -944,7 +944,7 @@ void TESModelDB_TESProcessor_PostCreate(void* apThis, ArgsType* arArgs, void* ap
             result3 = BSFixedString_QString(&arNode->m0->m10);
             if (result3 != 0)
             {
-                result4 = value3->vf41(&arNode->m0->m10, 0);
+                result4 = value3->SetAVObject(&arNode->m0->m10, 0);
             }
             value6 = value3;
         }

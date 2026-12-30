@@ -39,14 +39,14 @@ void finishLoadedObjecthkpLinearClearanceConstraintData(uint64_t *p,uint32_t fin
 namespace ns_cleanupLoadedObjecthkpLinearClearanceConstraintData {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkpLinearClearanceConstraintData;
 
-struct Object
+struct hkpLinearClearanceConstraintData
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkpLinearClearanceConstraintData(Object* p)
+void cleanupLoadedObjecthkpLinearClearanceConstraintData(hkpLinearClearanceConstraintData* p)
 {
     p->vf0(0);
 }
@@ -99,15 +99,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkpLinearClearanceConstraintData_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {

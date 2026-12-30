@@ -346,25 +346,25 @@ public:
 };
 
 // stand-in for the animation graph holder base at +0x48
-class AnimationGraphHolder
+class IAnimationGraphManagerHolder
 {
 public:
     virtual void vfunc000();   // slot 0
-    virtual void vfunc008();   // slot 1
-    virtual void vfunc010();   // slot 2
-    virtual void vfunc018();   // slot 3
-    virtual void vfunc020();   // slot 4
-    virtual void vfunc028();   // slot 5
-    virtual void vfunc030();   // slot 6
-    virtual void vfunc038();   // slot 7
-    virtual void vfunc040();   // slot 8
-    virtual void vfunc048();   // slot 9
-    virtual void vfunc050();   // slot 10
-    virtual void vfunc058();   // slot 11
-    virtual void vfunc060();   // slot 12
-    virtual void vfunc068();   // slot 13
-    virtual void vfunc070();   // slot 14
-    virtual void vfunc078();   // slot 15
+    virtual void NotifyAnimationGraphImpl();   // slot 1
+    virtual void EventSuccessfullyProcessed();   // slot 2
+    virtual void ModifyInitialAnimationStateImpl();   // slot 3
+    virtual void GetAnimationGraphManagerImpl();   // slot 4
+    virtual void SetAnimationGraphManagerImpl();   // slot 5
+    virtual void PopulateGraphNodesToTarget();   // slot 6
+    virtual void ConstructAnimationGraph();   // slot 7
+    virtual void InitializeAnimationGraphVariables();   // slot 8
+    virtual void SetupAnimEventSinks();   // slot 9
+    virtual void DoFailedToLoadGraph();   // slot 10
+    virtual void CreateAnimationChannels();   // slot 11
+    virtual void PostCreateAnimationGraphManager();   // slot 12
+    virtual void PostChangeAnimationManager();   // slot 13
+    virtual void ShouldUpdateAnimation();   // slot 14
+    virtual void GetGraphVariableCacheSize();   // slot 15
     virtual void vfunc080();   // slot 16
     virtual void vfunc088();   // slot 17
     virtual void vfunc090();   // slot 18
@@ -380,7 +380,7 @@ public:
     uint64_t unknown030;   // 0x30
     uint64_t unknown038;   // 0x38
     uint64_t unknown040;   // 0x40
-    AnimationGraphHolder kGraphHolder;   // 0x48
+    IAnimationGraphManagerHolder kGraphHolder;   // 0x48
     uint64_t unknown050;   // 0x50
     uint64_t unknown058;   // 0x58
     uint64_t unknown060;   // 0x60

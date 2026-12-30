@@ -8,14 +8,14 @@
 namespace ns_cleanupLoadedObjecthclBoneSpaceSkinPNTOperator {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hclBoneSpaceSkinPNTOperator;
 
-struct Object
+struct hclBoneSpaceSkinPNTOperator
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthclBoneSpaceSkinPNTOperator(Object* p)
+void cleanupLoadedObjecthclBoneSpaceSkinPNTOperator(hclBoneSpaceSkinPNTOperator* p)
 {
     p->vf0(0);
 }

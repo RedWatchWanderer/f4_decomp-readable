@@ -233,7 +233,7 @@ extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;
 
 class BSNavmeshInfoMap {
 public:
-    virtual void V0();
+    virtual void GetExteriorCellWidth();
     virtual void GetNavMeshInfoFixID();
     virtual void GetNavmeshInfo();
     virtual void GetAllNavMeshInfo();

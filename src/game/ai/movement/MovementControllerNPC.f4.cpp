@@ -1126,7 +1126,7 @@ public:
 
 void BSFixedString_ctor(BSFixedString* string);
 
-class Unknown_Arg {
+class BSPathingStreamRead {
 public:
     virtual void Unk00();
     virtual void Unk08();
@@ -1158,7 +1158,7 @@ public:
     virtual void Deactivate();
     virtual void UnregisterWithController();
     virtual void SaveGame();
-    virtual void LoadGame(Unknown_Arg* arg);
+    virtual void LoadGame(BSPathingStreamRead* arg);
 
     uint32_t uiRefCount;
 };
@@ -1195,7 +1195,7 @@ public:
 class Unknown_Value {
 public:
     virtual void Unk00();
-    virtual MovementArbiter* Unk08();
+    virtual MovementArbiter* Create();
 };
 
 struct Unknown_Entry {
@@ -1248,12 +1248,12 @@ class Unknown {
 public:
     UnknownCopy* unk00;
 
-    int LoadArbiter_operator_call(Unknown_Arg* arg);
+    int LoadArbiter_operator_call(BSPathingStreamRead* arg);
 };
 
 // Reads a flag from the argument and builds a name from it, then looks the object up by that name, first through the
 // owner and then through the manager's table, and lets the object found read the argument.
-int Unknown::LoadArbiter_operator_call(Unknown_Arg* arReadBuffer)
+int Unknown::LoadArbiter_operator_call(BSPathingStreamRead* arReadBuffer)
 {
     int result = 1;
     BSFixedString arbiterType;
@@ -1268,7 +1268,7 @@ int Unknown::LoadArbiter_operator_call(Unknown_Arg* arReadBuffer)
         if (entry) {
             Unknown_Value* value = entry->value;
             if (value) {
-                found = value->Unk08();
+                found = value->Create();
             }
         }
         sparbiter = found;

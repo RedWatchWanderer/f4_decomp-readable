@@ -657,7 +657,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -667,7 +667,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hkcdConvexCellsTree2D_operator_new(unsigned long long nbytes)
@@ -691,11 +691,11 @@ struct ThreadData
     void* unk58;
 };
 
-struct Allocator
+struct hkMemoryAllocator
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10(void* object, uint32_t size);
+    virtual void blockAlloc();
+    virtual void blockFree(void* object, uint32_t size);
 };
 
 void hkcdBspBooleanImpl_operator_delete(void* p)
@@ -704,8 +704,8 @@ void hkcdBspBooleanImpl_operator_delete(void* p)
     {
         void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         ThreadData* threadData = (ThreadData*)tls;
-        Allocator* allocator = (Allocator*)threadData->unk58;
-        allocator->unk10(p, 0x30);
+        hkMemoryAllocator* allocator = (hkMemoryAllocator*)threadData->unk58;
+        allocator->blockFree(p, 0x30);
     }
 }
 }   // namespace ns_hkcdBspBooleanImpl_operator_delete
@@ -1069,15 +1069,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkcdBspBooleanImpl_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 void* target(void* self, uint32_t flags) {

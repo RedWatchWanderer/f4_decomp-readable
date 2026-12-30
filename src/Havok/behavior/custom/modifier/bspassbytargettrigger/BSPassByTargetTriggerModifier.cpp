@@ -156,17 +156,17 @@ protected:
     unsigned char _modReserved[7];
 };
 
-struct RefCountedObject {
+struct hkReferencedObject {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
+    virtual void getClassType();
     virtual void releaseRef();
     vu16 m_count;
     uint16_t m_flags;
 };
 
 struct SmartPtr {
-    RefCountedObject* m_ptr;
+    hkReferencedObject* m_ptr;
 };
 
 class BSPassByTargetTriggerModifier : public hkbModifier {
@@ -193,7 +193,7 @@ BSPassByTargetTriggerModifier::BSPassByTargetTriggerModifier(const BSPassByTarge
     m_dword90 = mod.m_dword90;
     m_ptr98.m_ptr = 0;
 
-    RefCountedObject* src = mod.m_ptr98.m_ptr;
+    hkReferencedObject* src = mod.m_ptr98.m_ptr;
     if (src && src->m_flags != 0) {
         for (;;) {
             uint32_t oldVal = *(vlong*)&src->m_count;
@@ -202,7 +202,7 @@ BSPassByTargetTriggerModifier::BSPassByTargetTriggerModifier(const BSPassByTarge
                 break;
         }
     }
-    RefCountedObject* dst = m_ptr98.m_ptr;
+    hkReferencedObject* dst = m_ptr98.m_ptr;
     if (dst && dst->m_flags) {
         for (;;) {
             uint32_t oldVal = *(vlong*)&dst->m_count;

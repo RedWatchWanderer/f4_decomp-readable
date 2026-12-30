@@ -169,7 +169,7 @@ namespace ns_CombatSuppressiveFireBehavior_ClearSuppressor {
 // addr: 0x1409b4f20
 // src: RTTI (CombatSuppressiveFireBehavior); PC_PDB_2019 0x1409b4f20 (CombatSuppressiveFireBehavior::ClearSuppressor); Gamebryo (NiPointer<T>)
 
-struct HandleRef {
+struct NiRefObject {
     virtual void V00();
     virtual void DeleteThis();
     volatile long m_uiRefCount;
@@ -183,8 +183,8 @@ struct CombatController {
 
 struct Actor {
     char pad00[0x20];
-    HandleRef handleRef;
-    char pad01[0x328 - 0x20 - sizeof(HandleRef)];
+    NiRefObject handleRef;
+    char pad01[0x328 - 0x20 - sizeof(NiRefObject)];
     CombatController* controller;
 };
 
@@ -222,7 +222,7 @@ void CombatSuppressiveFireBehavior::ClearSuppressor() {
         }
         hSuppressor = BSUntypedPointerHandle_21_5_hNull;
         if (actor) {
-            HandleRef* ref = &actor->handleRef;
+            NiRefObject* ref = &actor->handleRef;
             if ((_InterlockedDecrement(&ref->m_uiRefCount) & 0x3ff) == 0) {
                 ref->DeleteThis();
             }

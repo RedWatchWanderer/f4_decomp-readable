@@ -31,65 +31,65 @@ namespace ns_GameScript_mem_LeveledActor_AddForm {
 // Stand-in for the script VM. Virtual slots 0-59 are not used by this function.
 struct IVirtualMachine {
     virtual void Slot00() {}
-    virtual void Slot01() {}
-    virtual void Slot02() {}
-    virtual void Slot03() {}
-    virtual void Slot04() {}
-    virtual void Slot05() {}
-    virtual void Slot06() {}
-    virtual void Slot07() {}
+    virtual void SetLoader() {}
+    virtual void SetLinkedCallback() {}
+    virtual void Update() {}
+    virtual void UpdateTasklets() {}
+    virtual void SetOverstressed() {}
+    virtual void IsCompletelyFrozen() {}
+    virtual void RegisterObjectType() {}
     virtual void Slot08() {}
     virtual void Slot09() {}
     virtual void Slot10() {}
     virtual void Slot11() {}
-    virtual void Slot12() {}
-    virtual void Slot13() {}
-    virtual void Slot14() {}
-    virtual void Slot15() {}
-    virtual void Slot16() {}
-    virtual void Slot17() {}
-    virtual void Slot18() {}
-    virtual void Slot19() {}
-    virtual void Slot20() {}
-    virtual void Slot21() {}
+    virtual void GetTypeIDForScriptObject() {}
+    virtual void GetScriptObjectsWithATypeID() {}
+    virtual void GetParentNativeType() {}
+    virtual void TypeIsValid() {}
+    virtual void ReloadType() {}
+    virtual void TasksToJobs() {}
+    virtual void CalculateFullReloadList() {}
+    virtual void GetScriptStructType() {}
+    virtual void GetScriptStructTypeNoLoad() {}
+    virtual void GetChildStructTypes() {}
     virtual void Slot22() {}
     virtual void Slot23() {}
-    virtual void Slot24() {}
+    virtual void CreateStruct() {}
     virtual void Slot25() {}
     virtual void Slot26() {}
-    virtual void Slot27() {}
+    virtual void BindNativeMethod() {}
     virtual void Slot28() {}
     virtual void Slot29() {}
-    virtual void Slot30() {}
-    virtual void Slot31() {}
-    virtual void Slot32() {}
-    virtual void Slot33() {}
-    virtual void Slot34() {}
-    virtual void Slot35() {}
-    virtual void Slot36() {}
+    virtual void ForEachBoundObject() {}
+    virtual void FindBoundObject() {}
+    virtual void MoveBoundObjects() {}
+    virtual void ResetAllBoundObjects() {}
+    virtual void CastObject() {}
+    virtual void SetPropertyValue() {}
+    virtual void GetPropertyValue() {}
     virtual void Slot37() {}
     virtual void Slot38() {}
-    virtual void Slot39() {}
-    virtual void Slot40() {}
-    virtual void Slot41() {}
-    virtual void Slot42() {}
-    virtual void Slot43() {}
-    virtual void Slot44() {}
+    virtual void HandleImplementsEvent() {}
+    virtual void AddEventRelay() {}
+    virtual void RemoveEventRelay() {}
+    virtual void RemoveAllEventRelays() {}
+    virtual void SendEvent() {}
+    virtual void DispatchStaticCall() {}
     virtual void Slot45() {}
     virtual void Slot46() {}
-    virtual void Slot47() {}
-    virtual void Slot48() {}
-    virtual void Slot49() {}
-    virtual void Slot50() {}
+    virtual void DispatchUnboundMethodCall() {}
+    virtual void IsWaitingOnLatent() {}
+    virtual void ReturnFromLatent() {}
+    virtual void GetErrorLogger() {}
     virtual void Slot51() {}
     virtual void Slot52() {}
     virtual void Slot53() {}
     virtual void Slot54() {}
-    virtual void Slot55() {}
-    virtual void Slot56() {}
-    virtual void Slot57() {}
-    virtual void Slot58() {}
-    virtual void Slot59() {}
+    virtual void GetSavePatcherInterface() {}
+    virtual void RegisterForLogEvent() {}
+    virtual void UnregisterForLogEvent() {}
+    virtual void RegisterForStatsEvent() {}
+    virtual void UnregisterForStatsEvent() {}
     virtual void LogError(void* errorMessage, unsigned int stackId, int severity) {}
 };
 
@@ -690,12 +690,12 @@ extern "C" {
     void* __fastcall BSScript_Object_GetHandle(void* sub);
 }
 
-struct Mgr {
+struct IObjectHandlePolicy {
     virtual void v0();
     virtual bool __fastcall Check(uint32_t id, void* val);
 };
 
-extern "C" Mgr* BSScript_Object_pHandlePolicy;
+extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name

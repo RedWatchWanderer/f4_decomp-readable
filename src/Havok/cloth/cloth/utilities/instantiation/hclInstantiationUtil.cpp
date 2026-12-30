@@ -23,7 +23,7 @@ class RefObject {
 public:
     virtual ~RefObject();
     virtual void Unk01();
-    virtual void Unk02();
+    virtual void getClassType();
     virtual void DeleteThis();
     union {
         uint32_t sizeAndCount;  // +0x08
@@ -43,12 +43,12 @@ class BufferDef {
 public:
     virtual ~BufferDef();
     virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
     virtual void Unk04();
     virtual ResultFlag Accept(RefObject* buffer);  // +0x28
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_name_m_stringAndFlag;
     int32_t type;    // +0x18
     int32_t index;   // +0x1c
 };
@@ -74,15 +74,15 @@ struct ClothData {
     SourceArray sources;   // +0x20
 };
 
-class BlockAllocator {
+class hkMemoryAllocator {
 public:
-    virtual ~BlockAllocator();
+    virtual ~hkMemoryAllocator();
     virtual void* BlockAlloc(int size);
 };
 
 struct ThreadMemory {
     uint8_t unk00[0x58];
-    BlockAllocator* allocator;  // +0x58
+    hkMemoryAllocator* allocator;  // +0x58
 };
 
 class hclInstantiationUtil {

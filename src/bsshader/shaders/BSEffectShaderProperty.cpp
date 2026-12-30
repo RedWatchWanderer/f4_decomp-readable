@@ -666,10 +666,10 @@ public:
     virtual void IsNiTriShape();
     virtual void* IsParticlesGeom();
 };
-struct BSGeometryTypeView
+struct NiObject
 {
     virtual void unk00();
-    virtual void unk08();
+    virtual void DeleteThis();
     virtual void* type();
 };
 
@@ -707,7 +707,7 @@ BSRenderPass* BSEffectShaderProperty::CreateVatsMaskRenderPass(BSGeometry* apGeo
     if (apGeom == 0)
         isTagType = false;
     else
-        isTagType = ((BSGeometryTypeView*)apGeom)->type() == &BSStripParticleSystem_ms_RTTI;
+        isTagType = ((NiObject*)apGeom)->type() == &BSStripParticleSystem_ms_RTTI;
 
     if (differentType || isTagType || property->alpha <= 0.0f)
         return 0;
@@ -1219,7 +1219,7 @@ int BSVisit_TraverseScenegraphAVObjects_DoSetColorAlpha(TraversalNode* node, Tra
 
 // @f4 0x1427cbe60
 namespace ns_DoSetColor_operator_call {
-class DispatchInterface_16 {
+class NiObject {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -1229,13 +1229,13 @@ public:
     virtual void ReservedSlot5() = 0;
     virtual void ReservedSlot6() = 0;
     virtual void ReservedSlot7() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t IsGeometry() = 0;
 };
 class DispatchInterface_2d {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t GetRTTI() = 0;
 };
 uint64_t BSShaderProperty_SetMaterial(uint64_t, uint64_t, uint8_t);
 
@@ -1243,12 +1243,12 @@ extern unsigned char BSEffectShaderProperty_ms_RTTI[];
 
 uint32_t DoSetColor_operator_call(uint64_t arg1, uint64_t apAVObject)
 {
-    const uint64_t callResult221 = reinterpret_cast<DispatchInterface_16*>(apAVObject)->Invoke();
+    const uint64_t callResult221 = reinterpret_cast<NiObject*>(apAVObject)->IsGeometry();
     if (!(callResult221 == 0)) {
         const uint64_t value301 = *reinterpret_cast<const uint64_t*>(apAVObject + 0x138);
         if (!(value301 == 0)) {
             const uint64_t value421 = *reinterpret_cast<const uint64_t*>(value301);
-            const uint64_t callResult451 = reinterpret_cast<DispatchInterface_2d*>(value301)->Invoke();
+            const uint64_t callResult451 = reinterpret_cast<DispatchInterface_2d*>(value301)->GetRTTI();
             if (!(callResult451 != reinterpret_cast<uintptr_t>(BSEffectShaderProperty_ms_RTTI))) {
                 const uint64_t value601 = *reinterpret_cast<const uint64_t*>(apAVObject + 0x138);
                 if (!(value601 == 0)) {
@@ -1277,7 +1277,7 @@ uint32_t DoSetColor_operator_call(uint64_t arg1, uint64_t apAVObject)
 
 // @f4 0x1427cbef0
 namespace ns_DoSetColorAlpha_operator_call {
-class DispatchInterface_16 {
+class NiObject {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -1287,13 +1287,13 @@ public:
     virtual void ReservedSlot5() = 0;
     virtual void ReservedSlot6() = 0;
     virtual void ReservedSlot7() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t IsGeometry() = 0;
 };
 class DispatchInterface_2d {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t GetRTTI() = 0;
 };
 uint64_t BSShaderProperty_SetMaterial(uint64_t, uint64_t, uint8_t);
 
@@ -1301,12 +1301,12 @@ extern unsigned char BSEffectShaderProperty_ms_RTTI[];
 
 uint32_t DoSetColorAlpha_operator_call(uint64_t arg1, uint64_t apAVObject)
 {
-    const uint64_t callResult221 = reinterpret_cast<DispatchInterface_16*>(apAVObject)->Invoke();
+    const uint64_t callResult221 = reinterpret_cast<NiObject*>(apAVObject)->IsGeometry();
     if (!(callResult221 == 0)) {
         const uint64_t value301 = *reinterpret_cast<const uint64_t*>(apAVObject + 0x138);
         if (!(value301 == 0)) {
             const uint64_t value421 = *reinterpret_cast<const uint64_t*>(value301);
-            const uint64_t callResult451 = reinterpret_cast<DispatchInterface_2d*>(value301)->Invoke();
+            const uint64_t callResult451 = reinterpret_cast<DispatchInterface_2d*>(value301)->GetRTTI();
             if (!(callResult451 != reinterpret_cast<uintptr_t>(BSEffectShaderProperty_ms_RTTI))) {
                 const uint64_t value601 = *reinterpret_cast<const uint64_t*>(apAVObject + 0x138);
                 if (!(value601 == 0)) {

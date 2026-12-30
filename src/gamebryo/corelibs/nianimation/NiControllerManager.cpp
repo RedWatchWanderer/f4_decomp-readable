@@ -91,10 +91,10 @@ void* NiControllerManager_CreateClone(NiControllerManager* self, void* kCloning)
 namespace ns_NiControllerManager_CopyMembers {
 struct NiControllerManager;
 struct Object2;
-struct Object3;
+struct NiControllerSequence;
 struct NiAVObjectPalette;
 struct Object5;
-struct Object6;
+struct NiRefObject;
 
 struct NiControllerManager
 {
@@ -114,38 +114,38 @@ struct Object2
     uint8_t pad0[0xa8];
     unsigned char ma8; // +0xa8
     uint8_t pada9[0x17];
-    Object6* mc0; // +0xc0
+    NiRefObject* mc0; // +0xc0
 };
 
-struct Object3
+struct NiControllerSequence
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void vf3();
     virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
-    virtual void vf21();
-    virtual void vf22();
-    virtual void vf23();
-    virtual void vf24();
-    virtual void vf25();
-    virtual void* vf26(void*);
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void* CreateClone(void*);
 };
 
 struct NiAVObjectPalette
@@ -185,11 +185,11 @@ struct Object5
     int m8; // +0x8
 };
 
-struct Object6
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1();
-    int m8; // +0x8
+    virtual void DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -214,8 +214,8 @@ void NiControllerManager::CopyMembers(Object2* pkDest, void* kCloning)
         {
             if ((((void**)m_kSequenceArray_m_pBase)[(unsigned int)cur]) != 0)
             {
-                Object3* sub = (Object3*)(((void**)m_kSequenceArray_m_pBase)[(unsigned int)cur]);
-                void* result2 = sub->vf26(kCloning);
+                NiControllerSequence* sub = (NiControllerSequence*)(((void**)m_kSequenceArray_m_pBase)[(unsigned int)cur]);
+                void* result2 = sub->CreateClone(kCloning);
                 if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
                 {
                     BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
@@ -233,20 +233,20 @@ void NiControllerManager::CopyMembers(Object2* pkDest, void* kCloning)
         Object5* result6 = m_spObjectPalette_m_pObject->CreateClone(kCloning);
         if (pkDest->mc0 != (void*)result6)
         {
-            Object6* value12 = pkDest->mc0;
+            NiRefObject* value12 = pkDest->mc0;
             if (result6 != 0)
             {
                 void* value11 = pkDest->mc0;
                 _InterlockedIncrement((long*)&result6->m8);
-                value12 = (Object6*)value11;
+                value12 = (NiRefObject*)value11;
             }
-            pkDest->mc0 = (Object6*)result6;
+            pkDest->mc0 = (NiRefObject*)result6;
             if (value12 != 0)
             {
-                long count0 = _InterlockedDecrement((long*)&value12->m8);
+                long count0 = _InterlockedDecrement((long*)&value12->m_uiRefCount);
                 if (count0 == 0)
                 {
-                    value12->vf1();
+                    value12->DeleteThis();
                     return;
                 }
             }
@@ -1491,54 +1491,54 @@ bool NiControllerManager::StopBlendFromSequence(const BSFixedString& kSourceSequ
 
 // @f4 0x141c0e340
 namespace ns_NiControllerManager_StopBlendFromSequence_NiControllerSequence {
-class Arg1;
+class NiControllerSequence;
 class Arg2;
 
-class Arg1
+class NiControllerSequence
 {
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
+	virtual void DeleteThis();
+	virtual void GetRTTI();
 	virtual void V3();
 	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11();
-	virtual void V12();
-	virtual void V13();
-	virtual void V14();
-	virtual void V15();
-	virtual void V16();
-	virtual void V17();
-	virtual void V18();
-	virtual void V19();
-	virtual void V20();
-	virtual void V21();
-	virtual void V22();
-	virtual void V23();
-	virtual void V24();
-	virtual void V25();
-	virtual void V26();
-	virtual void V27();
-	virtual void V28();
-	virtual void V29();
-	virtual void V30();
-	virtual void V31();
-	virtual void V32();
-	virtual void V33();
-	virtual void V34();
-	virtual void V35();
-	virtual void V36();
-	virtual void V37();
-	virtual void V38();
-	virtual void V39();
-	virtual void V40(float, unsigned char);
+	virtual void IsSwitchNode();
+	virtual void IsFadeNode();
+	virtual void IsMultiBoundNode();
+	virtual void IsGeometry();
+	virtual void IsTriStrips();
+	virtual void IsTriShape();
+	virtual void IsDynamicTriShape();
+	virtual void IsSegmentedTriShape();
+	virtual void IsSubIndexTriShape();
+	virtual void IsNiGeometry();
+	virtual void IsNiTriBasedGeom();
+	virtual void IsNiTriShape();
+	virtual void IsParticlesGeom();
+	virtual void IsParticleSystem();
+	virtual void IsLinesGeom();
+	virtual void IsLight();
+	virtual void IsBhkNiCollisionObject();
+	virtual void IsBhkBlendCollisionObject();
+	virtual void IsBhkRigidBody();
+	virtual void IsBhkLimitedHingeConstraint();
+	virtual void IsbhkNPCollisionObject();
+	virtual void CreateClone();
+	virtual void LoadBinary();
+	virtual void LinkObject();
+	virtual void RegisterStreamables();
+	virtual void SaveBinary();
+	virtual void IsEqual();
+	virtual void ProcessClone();
+	virtual void PostLinkObject();
+	virtual void StreamCanSkip();
+	virtual void GetStreamableRTTI();
+	virtual void GetBlockAllocationSize();
+	virtual void GetGroup();
+	virtual void SetGroup();
+	virtual void IsNiControllerManager();
+	virtual void Deactivate(float, unsigned char);
 };
 
 class Arg2
@@ -1546,52 +1546,52 @@ class Arg2
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
+	virtual void DeleteThis();
+	virtual void GetRTTI();
 	virtual void V3();
 	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11();
-	virtual void V12();
-	virtual void V13();
-	virtual void V14();
-	virtual void V15();
-	virtual void V16();
-	virtual void V17();
-	virtual void V18();
-	virtual void V19();
-	virtual void V20();
-	virtual void V21();
-	virtual void V22();
-	virtual void V23();
-	virtual void V24();
-	virtual void V25();
-	virtual void V26();
-	virtual void V27();
-	virtual void V28();
-	virtual void V29();
-	virtual void V30();
-	virtual void V31();
-	virtual void V32();
-	virtual void V33();
-	virtual void V34();
-	virtual void V35();
-	virtual void V36();
-	virtual void V37();
-	virtual void V38();
-	virtual void V39();
-	virtual void V40(float, unsigned char);
+	virtual void IsSwitchNode();
+	virtual void IsFadeNode();
+	virtual void IsMultiBoundNode();
+	virtual void IsGeometry();
+	virtual void IsTriStrips();
+	virtual void IsTriShape();
+	virtual void IsDynamicTriShape();
+	virtual void IsSegmentedTriShape();
+	virtual void IsSubIndexTriShape();
+	virtual void IsNiGeometry();
+	virtual void IsNiTriBasedGeom();
+	virtual void IsNiTriShape();
+	virtual void IsParticlesGeom();
+	virtual void IsParticleSystem();
+	virtual void IsLinesGeom();
+	virtual void IsLight();
+	virtual void IsBhkNiCollisionObject();
+	virtual void IsBhkBlendCollisionObject();
+	virtual void IsBhkRigidBody();
+	virtual void IsBhkLimitedHingeConstraint();
+	virtual void IsbhkNPCollisionObject();
+	virtual void CreateClone();
+	virtual void LoadBinary();
+	virtual void LinkObject();
+	virtual void RegisterStreamables();
+	virtual void SaveBinary();
+	virtual void IsEqual();
+	virtual void ProcessClone();
+	virtual void PostLinkObject();
+	virtual void StreamCanSkip();
+	virtual void GetStreamableRTTI();
+	virtual void GetBlockAllocationSize();
+	virtual void GetGroup();
+	virtual void SetGroup();
+	virtual void IsNiControllerManager();
+	virtual void Deactivate(float, unsigned char);
 };
 
-unsigned char NiControllerManager_StopBlendFromSequence(void*, Arg1* pkSourceSequence, Arg2* pkDestSequence, float fEaseOutTime)
+unsigned char NiControllerManager_StopBlendFromSequence(void*, NiControllerSequence* pkSourceSequence, Arg2* pkDestSequence, float fEaseOutTime)
 {
-	pkSourceSequence->V40(fEaseOutTime, 1);
-	pkDestSequence->V40(fEaseOutTime, 1);
+	pkSourceSequence->Deactivate(fEaseOutTime, 1);
+	pkDestSequence->Deactivate(fEaseOutTime, 1);
 	return 1;
 }
 }   // namespace ns_NiControllerManager_StopBlendFromSequence_NiControllerSequence
@@ -1937,10 +1937,10 @@ public:
     virtual void OnPreDisplay();
     virtual void IsStreamable();
     virtual void TargetIsRequiredType();
-    virtual void Slot50();
-    virtual void Slot51();
-    virtual void Slot52();
-    virtual void Slot53();
+    virtual void GetInterpolatorCount();
+    virtual void GetInterpolatorID();
+    virtual void GetInterpolatorIndex();
+    virtual void GetInterpolatorIndexFx();
     virtual NiInterpolator* GetInterpolator(unsigned short usIndex) const;
 };
 
@@ -2333,20 +2333,20 @@ public:
 	virtual void GetGroup();
 	virtual void SetGroup();
 	virtual void IsNiControllerManager();
-	virtual void Unk28();
-	virtual void Unk29();
-	virtual void Unk2A();
-	virtual void Unk2B();
-	virtual void Unk2C();
-	virtual void Unk2D();
-	virtual void Unk2E();
-	virtual void Unk2F();
-	virtual void Unk30();
-	virtual void Unk31();
-	virtual void Unk32();
-	virtual void Unk33();
-	virtual void Unk34();
-	virtual void Unk35();
+	virtual void Start();
+	virtual void Stop();
+	virtual void Update();
+	virtual void SetTarget();
+	virtual void IsTransformController();
+	virtual void IsVertexController();
+	virtual void ComputeScaledTime();
+	virtual void OnPreDisplay();
+	virtual void IsStreamable();
+	virtual void TargetIsRequiredType();
+	virtual void GetInterpolatorCount();
+	virtual void GetInterpolatorID();
+	virtual void GetInterpolatorIndex();
+	virtual void GetInterpolatorIndexFx();
 	virtual NiObject* GetController(uint32_t a_index);  // slot 54
 
 	bool IsKindOf(const NiRTTI& a_rtti)
@@ -3087,54 +3087,54 @@ bool NiControllerManager::StopSum(const BSFixedString& kSourceSequenceName, cons
 
 // @f4 0x141c0f320
 namespace ns_NiControllerManager_StopSum_NiControllerSequence {
-class Arg1;
+class NiControllerSequence;
 class Arg2;
 
-class Arg1
+class NiControllerSequence
 {
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
+	virtual void DeleteThis();
+	virtual void GetRTTI();
 	virtual void V3();
 	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11();
-	virtual void V12();
-	virtual void V13();
-	virtual void V14();
-	virtual void V15();
-	virtual void V16();
-	virtual void V17();
-	virtual void V18();
-	virtual void V19();
-	virtual void V20();
-	virtual void V21();
-	virtual void V22();
-	virtual void V23();
-	virtual void V24();
-	virtual void V25();
-	virtual void V26();
-	virtual void V27();
-	virtual void V28();
-	virtual void V29();
-	virtual void V30();
-	virtual void V31();
-	virtual void V32();
-	virtual void V33();
-	virtual void V34();
-	virtual void V35();
-	virtual void V36();
-	virtual void V37();
-	virtual void V38();
-	virtual void V39();
-	virtual void V40(float, unsigned int);
+	virtual void IsSwitchNode();
+	virtual void IsFadeNode();
+	virtual void IsMultiBoundNode();
+	virtual void IsGeometry();
+	virtual void IsTriStrips();
+	virtual void IsTriShape();
+	virtual void IsDynamicTriShape();
+	virtual void IsSegmentedTriShape();
+	virtual void IsSubIndexTriShape();
+	virtual void IsNiGeometry();
+	virtual void IsNiTriBasedGeom();
+	virtual void IsNiTriShape();
+	virtual void IsParticlesGeom();
+	virtual void IsParticleSystem();
+	virtual void IsLinesGeom();
+	virtual void IsLight();
+	virtual void IsBhkNiCollisionObject();
+	virtual void IsBhkBlendCollisionObject();
+	virtual void IsBhkRigidBody();
+	virtual void IsBhkLimitedHingeConstraint();
+	virtual void IsbhkNPCollisionObject();
+	virtual void CreateClone();
+	virtual void LoadBinary();
+	virtual void LinkObject();
+	virtual void RegisterStreamables();
+	virtual void SaveBinary();
+	virtual void IsEqual();
+	virtual void ProcessClone();
+	virtual void PostLinkObject();
+	virtual void StreamCanSkip();
+	virtual void GetStreamableRTTI();
+	virtual void GetBlockAllocationSize();
+	virtual void GetGroup();
+	virtual void SetGroup();
+	virtual void IsNiControllerManager();
+	virtual void Deactivate(float, unsigned int);
 };
 
 class Arg2
@@ -3142,52 +3142,52 @@ class Arg2
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
+	virtual void DeleteThis();
+	virtual void GetRTTI();
 	virtual void V3();
 	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11();
-	virtual void V12();
-	virtual void V13();
-	virtual void V14();
-	virtual void V15();
-	virtual void V16();
-	virtual void V17();
-	virtual void V18();
-	virtual void V19();
-	virtual void V20();
-	virtual void V21();
-	virtual void V22();
-	virtual void V23();
-	virtual void V24();
-	virtual void V25();
-	virtual void V26();
-	virtual void V27();
-	virtual void V28();
-	virtual void V29();
-	virtual void V30();
-	virtual void V31();
-	virtual void V32();
-	virtual void V33();
-	virtual void V34();
-	virtual void V35();
-	virtual void V36();
-	virtual void V37();
-	virtual void V38();
-	virtual void V39();
-	virtual void V40(float, unsigned int);
+	virtual void IsSwitchNode();
+	virtual void IsFadeNode();
+	virtual void IsMultiBoundNode();
+	virtual void IsGeometry();
+	virtual void IsTriStrips();
+	virtual void IsTriShape();
+	virtual void IsDynamicTriShape();
+	virtual void IsSegmentedTriShape();
+	virtual void IsSubIndexTriShape();
+	virtual void IsNiGeometry();
+	virtual void IsNiTriBasedGeom();
+	virtual void IsNiTriShape();
+	virtual void IsParticlesGeom();
+	virtual void IsParticleSystem();
+	virtual void IsLinesGeom();
+	virtual void IsLight();
+	virtual void IsBhkNiCollisionObject();
+	virtual void IsBhkBlendCollisionObject();
+	virtual void IsBhkRigidBody();
+	virtual void IsBhkLimitedHingeConstraint();
+	virtual void IsbhkNPCollisionObject();
+	virtual void CreateClone();
+	virtual void LoadBinary();
+	virtual void LinkObject();
+	virtual void RegisterStreamables();
+	virtual void SaveBinary();
+	virtual void IsEqual();
+	virtual void ProcessClone();
+	virtual void PostLinkObject();
+	virtual void StreamCanSkip();
+	virtual void GetStreamableRTTI();
+	virtual void GetBlockAllocationSize();
+	virtual void GetGroup();
+	virtual void SetGroup();
+	virtual void IsNiControllerManager();
+	virtual void Deactivate(float, unsigned int);
 };
 
-unsigned char NiControllerManager_StopSum(void*, Arg1* pkSourceSequence, Arg2* pkDestSequence, float fEaseOutTime)
+unsigned char NiControllerManager_StopSum(void*, NiControllerSequence* pkSourceSequence, Arg2* pkDestSequence, float fEaseOutTime)
 {
-	pkSourceSequence->V40(fEaseOutTime, 0);
-	pkDestSequence->V40(fEaseOutTime, 0);
+	pkSourceSequence->Deactivate(fEaseOutTime, 0);
+	pkDestSequence->Deactivate(fEaseOutTime, 0);
 	return 1;
 }
 }   // namespace ns_NiControllerManager_StopSum_NiControllerSequence
@@ -3689,7 +3689,7 @@ bool NiControllerManager_TargetIsRequiredType(const NiControllerManager* object)
 
 // @f4 0x141c0f9e0
 namespace ns_NiControllerManager_CreateTempBlendSequence {
-struct vc0 {
+struct NiRefObject {
     virtual void s0();
     virtual void s1(__int64);
 };
@@ -3876,7 +3876,7 @@ __int64 NiControllerManager_CreateTempBlendSequence(__int64 self, __int64 pkSequ
                 t41 = (int)_InterlockedDecrement((long*)(t39));
                 if (t41 == (int)0) {
                     v1123 = (__int64)(*(__int64*)((char*)(v1122)));
-                    ((vc0*)(v1122))->s1((__int64)(v1120));
+                    ((NiRefObject*)(v1122))->s1((__int64)(v1120));
                 }
             }
         }
@@ -4351,7 +4351,7 @@ struct HashTable
     uint32_t limit;    // 08
     uint32_t unk0C;    // 0C
     void* end;         // 10
-    int unk18;
+    int m_version;
     HashEntry* buckets;  // 20
 };
 
@@ -4691,7 +4691,7 @@ namespace ns_NiTSet_Add {
 struct Object;
 struct Object2;
 struct Object3;
-struct Object5;
+struct NiRefObject;
 
 struct Object
 {
@@ -4702,7 +4702,7 @@ struct Object
 
 struct Object2
 {
-    Object5* m0; // +0x0
+    NiRefObject* m0; // +0x0
 };
 
 struct Object3
@@ -4711,11 +4711,11 @@ struct Object3
 };
 
 
-struct Object5
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1(void*);
-    int m8; // +0x8
+    virtual void DeleteThis(void*);
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -4732,7 +4732,7 @@ void NiTSet_Add(Object* apArg1, Object3* element)
     apArg1->mc = t1 + 1;
     if ((void*)value4->m0 != element->m0)
     {
-        Object5* value8;
+        NiRefObject* value8;
         void* value7 = (&element->m0)[0];
 
         value8 = value4->m0;
@@ -4742,15 +4742,15 @@ void NiTSet_Add(Object* apArg1, Object3* element)
             void* value6 = element->m0;
             _InterlockedIncrement((long*)&element->m0->m_uiRefCount);
             value7 = value6;
-            value8 = (Object5*)value5;
+            value8 = (NiRefObject*)value5;
         }
-        value4->m0 = (Object5*)value7;
+        value4->m0 = (NiRefObject*)value7;
         if (0 != value8)
         {
-            unsigned long count0 = _InterlockedDecrement((long*)&value8->m8);
+            unsigned long count0 = _InterlockedDecrement((long*)&value8->m_uiRefCount);
             if (count0 == 0)
             {
-                value8->vf1(value4);
+                value8->DeleteThis(value4);
             }
         }
     }
@@ -4971,10 +4971,10 @@ void BSTScatterTableHeapAllocator_Deallocate_NiControllerSequence(void*, void* a
 
 // @f4 0x141c10ee0
 namespace ns_NiTNewInterface_NiPointer_NiControllerSequence_Deallocate {
-struct RefCounted {
+struct NiRefObject {
     virtual void Slot0();
     virtual void DeleteThis();
-    uint32_t field_08;
+    uint32_t m_uiRefCount;
 };
 
 struct ArrayHeader {
@@ -4988,16 +4988,16 @@ void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, bool flag);
 
 // Releases every reference held in a counted array of objects and frees the array block.
-void NiTNewInterface_NiPointer_NiControllerSequence_Deallocate(RefCounted** items)
+void NiTNewInterface_NiPointer_NiControllerSequence_Deallocate(NiRefObject** items)
 {
     if (items) {
         ArrayHeader* header = reinterpret_cast<ArrayHeader*>(items) - 1;
         int count = header->count;
-        RefCounted** cursor = items + count;
+        NiRefObject** cursor = items + count;
         while (--count >= 0) {
-            RefCounted* object = *--cursor;
+            NiRefObject* object = *--cursor;
             if (object) {
-                uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&object->field_08));
+                uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&object->m_uiRefCount));
                 if (newRefCount == 0)
                     object->DeleteThis();
             }
@@ -5927,17 +5927,17 @@ void init_NiControllerManager_ms_RTTI()
 
 // @f4 0x142bfe1c0
 namespace ns_atexit_NiTArray_tcmp_NiControllerSequence {
-struct RefObject
+struct NiRefObject
 {
-    virtual ~RefObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
     volatile long refs;
 };
-extern RefObject* NiTArray_tcmp_NiControllerSequence;
+extern NiRefObject* NiTArray_tcmp_NiControllerSequence;
 
 void atexit_NiTArray_tcmp_NiControllerSequence()
 {
-    RefObject* object = NiTArray_tcmp_NiControllerSequence;
+    NiRefObject* object = NiTArray_tcmp_NiControllerSequence;
     if (object && _InterlockedDecrement(&object->refs) == 0)
         object->DeleteThis();
 }

@@ -362,7 +362,7 @@ void AddChildInfo(int64_t *arChildrenInfo,int64_t apGenerator)
 
 // @f4 0x141f72f40
 namespace ns_BSRetargetBodyBlend_operator_new {
-struct ThreadAllocator
+struct hkMemoryAllocator
 {
     virtual void Destroy();
     virtual void* Allocate(int32_t size);
@@ -376,7 +376,7 @@ struct ThreadMemoryRouter
     void* solverAllocator;
     void* frameAllocator;
     uint64_t allocationState[6];
-    ThreadAllocator* activeAllocator;
+    hkMemoryAllocator* activeAllocator;
 };
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;

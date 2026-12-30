@@ -639,9 +639,9 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 struct MovementInterfaceID;
 extern "C" const MovementInterfaceID ITweenerNodeFollowerSetup_TypeString;
 
-class MovementNodeFollowing {
+class ITweenerNodeFollowerSetup {
 public:
-    virtual ~MovementNodeFollowing();
+    virtual ~ITweenerNodeFollowerSetup();
     virtual void SetFollowNode(const NiPointer<NiAVObject>& node);
 };
 
@@ -650,7 +650,7 @@ public:
     virtual ~MovementControllerNPC();
     virtual void ReservedSlot1();
     virtual void ReservedSlot2();
-    virtual MovementNodeFollowing* QueryInterface(const MovementInterfaceID& id);
+    virtual ITweenerNodeFollowerSetup* QueryInterface(const MovementInterfaceID& id);
 
     void SetNodeFollowing();
 
@@ -724,7 +724,7 @@ void BSTerrainEffect::SetFollowNode(NiAVObject* apFollowNode)
             BSTSmartPointer<MovementControllerNPC> spController(actor->QMovementControllerNPC());
             if (spController.get()) {
                 spController->SetNodeFollowing();
-                MovementNodeFollowing* following = spController->QueryInterface(ITweenerNodeFollowerSetup_TypeString);
+                ITweenerNodeFollowerSetup* following = spController->QueryInterface(ITweenerNodeFollowerSetup_TypeString);
                 if (following)
                     following->SetFollowNode(spFollowNode);
             }
@@ -1074,11 +1074,11 @@ struct FileID {
 struct ID : FileID {
   unsigned uiDir;
 };
-struct ResourceStream;
+struct Stream;
 struct ModelEntry {
   ID NameID;
   volatile unsigned Ctrl;
-  ResourceStream *pStream;
+  Stream *pStream;
   ModelEntry *pNext;
   NiPointer<NiNode> Data;
   unsigned UserFlags;
@@ -1217,8 +1217,8 @@ struct ResourceInfo;
 struct StreamHandle;
 enum ResourceError : int;
 enum SeekMode : int;
-struct ResourceStream {
-  virtual ~ResourceStream();
+struct Stream {
+  virtual ~Stream();
   virtual ResourceError DoOpen() = 0;
   virtual void DoClose() = 0;
   virtual unsigned __int64 DoGetKey() const;
@@ -1243,7 +1243,7 @@ struct ResourceStream {
                                    BSEventFlag *) const;
   virtual ResourceError DoPrefetchAll(unsigned) const;
   virtual bool DoGetName(BSFixedString &) const;
-  unsigned totalSize;
+  unsigned uiTotalSize;
   volatile long flags;
   unsigned DecRef() {
     long observed = flags;
@@ -1257,10 +1257,10 @@ struct ResourceStream {
   }
 };
 struct StreamHandle {
-  ResourceStream *ptr;
+  Stream *ptr;
   StreamHandle() : ptr(0) {}
   ~StreamHandle() {
-    ResourceStream *old = ptr;
+    Stream *old = ptr;
     if (old && old->DecRef() == 0)
       delete old;
   }

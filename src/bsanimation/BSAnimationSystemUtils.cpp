@@ -37,11 +37,11 @@ void AnimationSystemUtils_BSAnimationInitSDM()
 
 // @f4 0x1414aeb10
 namespace ns_AnimationSystemUtils_BSAnimationKillSDM {
-class SharedObjectForShutdown {
+class AnimationFileListener {
 public:
     virtual void Destroy(bool releaseStorage);
 };
-extern SharedObjectForShutdown* BSTSingletonSDMBase_pinstanceS_AnimationFileListener;
+extern AnimationFileListener* BSTSingletonSDMBase_pinstanceS_AnimationFileListener;
 
 // src: REASONED; Runs the virtual destructor and clears the static pointer.
 void AnimationSystemUtils_BSAnimationKillSDM() {
@@ -711,12 +711,12 @@ void BSTSingletonSDMBase_InitSDM_AnimationFileListener()
 // @f4 0x1414af660
 namespace ns_BSTSingletonSDM_KillSDM_AnimationFileListener {
 // `anonymous_namespace'::AnimationFileListener: the singleton object (destroyed through its virtual destructor).
-class Anonymous_namespace_AnimationFileListener {
+class AnimationFileListener {
 public:
-    virtual ~Anonymous_namespace_AnimationFileListener();
+    virtual ~AnimationFileListener();
 };
 
-extern Anonymous_namespace_AnimationFileListener* BSTSingletonSDMBase_pinstanceS_AnimationFileListener_global;  // the singleton, constructed in a static buffer
+extern AnimationFileListener* BSTSingletonSDMBase_pinstanceS_AnimationFileListener_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDM<`anonymous_namespace'::AnimationFileListener,BSTSingletonSDMOpStaticBuffer>
 struct Anonymous_namespace_AnimationFileListenerSDM {
@@ -728,7 +728,7 @@ struct Anonymous_namespace_AnimationFileListenerSDM {
 void Anonymous_namespace_AnimationFileListenerSDM::KillSDM()
 {
     if (BSTSingletonSDMBase_pinstanceS_AnimationFileListener_global) {
-        BSTSingletonSDMBase_pinstanceS_AnimationFileListener_global->~Anonymous_namespace_AnimationFileListener();
+        BSTSingletonSDMBase_pinstanceS_AnimationFileListener_global->~AnimationFileListener();
         BSTSingletonSDMBase_pinstanceS_AnimationFileListener_global = nullptr;
     }
 }
@@ -737,12 +737,12 @@ void Anonymous_namespace_AnimationFileListenerSDM::KillSDM()
 // @f4 0x1414af690
 namespace ns_BSTSingletonSDMBase_KillSDM_AnimationFileListener {
 // `anonymous_namespace'::AnimationFileListener: the singleton object (destroyed through its virtual destructor).
-class Anonymous_namespace_AnimationFileListener {
+class AnimationFileListener {
 public:
-    virtual ~Anonymous_namespace_AnimationFileListener();
+    virtual ~AnimationFileListener();
 };
 
-extern Anonymous_namespace_AnimationFileListener* BSTSingletonSDMBase_pinstanceS_AnimationFileListener_global;  // the singleton, constructed in a static buffer
+extern AnimationFileListener* BSTSingletonSDMBase_pinstanceS_AnimationFileListener_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<`anonymous_namespace'::AnimationFileListener,BSTSingletonSDMOpStaticBuffer<`anonymous_namespace'::AnimationFileListener>>>
 struct Anonymous_namespace_AnimationFileListenerSDMBase {
@@ -754,7 +754,7 @@ struct Anonymous_namespace_AnimationFileListenerSDMBase {
 void Anonymous_namespace_AnimationFileListenerSDMBase::KillSDM()
 {
     if (BSTSingletonSDMBase_pinstanceS_AnimationFileListener_global) {
-        BSTSingletonSDMBase_pinstanceS_AnimationFileListener_global->~Anonymous_namespace_AnimationFileListener();
+        BSTSingletonSDMBase_pinstanceS_AnimationFileListener_global->~AnimationFileListener();
         BSTSingletonSDMBase_pinstanceS_AnimationFileListener_global = nullptr;
     }
 }

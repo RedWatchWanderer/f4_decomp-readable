@@ -154,30 +154,30 @@ public:
 	struct Array : BSTArrayHeapAllocator, BSTArrayBase {} Sinks;
 };
 
-class IDeferredQueue
+class IGCQueue
 {
 public:
-	virtual ~IDeferredQueue();
-	virtual void F08();
+	virtual ~IGCQueue();
+	virtual void PumpQueue();
 	virtual const char* GetName() const;
-	virtual void F18();
+	virtual void HasItems();
 	virtual uint32_t GetB() const;
 	virtual uint32_t GetA() const;
 };
 
 struct QueueIter
 {
-	IDeferredQueue** p;
-	QueueIter(IDeferredQueue** ap) : p(ap) {}
+	IGCQueue** p;
+	QueueIter(IGCQueue** ap) : p(ap) {}
 	bool operator!=(const QueueIter& r) const { return p != r.p; }
 	void operator++() { ++p; }
-	IDeferredQueue* operator*() const { return *p; }
+	IGCQueue* operator*() const { return *p; }
 };
 
 struct QueueArray : BSTArrayHeapAllocator, BSTArrayBase
 {
-	QueueIter begin() const { return !size ? 0 : (IDeferredQueue**)data; }
-	QueueIter end() const { return !size ? 0 : (IDeferredQueue**)data + size; }
+	QueueIter begin() const { return !size ? 0 : (IGCQueue**)data; }
+	QueueIter end() const { return !size ? 0 : (IGCQueue**)data + size; }
 };
 
 class DDQueueCollection
@@ -198,7 +198,7 @@ void DDQueueCollection::SendQueueUpdates()
 	{
 		for (QueueIter it = Queues.begin(), e = Queues.end(); it != e; ++it)
 		{
-			IDeferredQueue* q = *it;
+			IGCQueue* q = *it;
 			StatusSource.Notify(DeferredDeleter::QueueStatusEvent(BSFixedString(q->GetName()), q->GetA(), q->GetB()));
 		}
 	}
@@ -219,7 +219,7 @@ struct ScopedMemoryContext
     uint32_t saved;
 };
 
-class RefObject
+class NiRefObject
 {
 public:
     virtual void Slot0();
@@ -233,16 +233,16 @@ struct Target
     char field80[0x10];
 };
 
-void QueueWithOverflow_NiPointer_BSCloneReserver_64_Push(void* self, RefObject** p) throw();
+void QueueWithOverflow_NiPointer_BSCloneReserver_64_Push(void* self, NiRefObject** p) throw();
 
 class IDDQueueCollection
 {
 public:
     virtual bool Check();
-    void IDDQueueCollection_AddToQueue_BSCloneReserver(RefObject** p, Target* target);
+    void IDDQueueCollection_AddToQueue_BSCloneReserver(NiRefObject** p, Target* target);
 };
 
-void IDDQueueCollection::IDDQueueCollection_AddToQueue_BSCloneReserver(RefObject** aObject, Target* aQueue)
+void IDDQueueCollection::IDDQueueCollection_AddToQueue_BSCloneReserver(NiRefObject** aObject, Target* aQueue)
 {
     if (Check())
     {
@@ -252,7 +252,7 @@ void IDDQueueCollection::IDDQueueCollection_AddToQueue_BSCloneReserver(RefObject
     else
     {
         ScopedMemoryContext scope(0x56);
-        RefObject* o = *aObject;
+        NiRefObject* o = *aObject;
         if (o)
         {
             _InterlockedIncrement(&o->refCount);
@@ -333,7 +333,7 @@ struct ScopedMemoryContext
     uint32_t saved;
 };
 
-class RefObject
+class IOTask
 {
 public:
     virtual void Destroy(uint32_t flags);
@@ -347,16 +347,16 @@ struct Target
     char field80[0x10];
 };
 
-void QueueWithOverflow_NiPointer_QueuedFile_64_Push(void* self, RefObject** p) throw();
+void QueueWithOverflow_NiPointer_QueuedFile_64_Push(void* self, IOTask** p) throw();
 
 class IDDQueueCollection
 {
 public:
     virtual bool Check();
-    void IDDQueueCollection_AddToQueue_QueuedFile(RefObject** p, Target* target);
+    void IDDQueueCollection_AddToQueue_QueuedFile(IOTask** p, Target* target);
 };
 
-void IDDQueueCollection::IDDQueueCollection_AddToQueue_QueuedFile(RefObject** aObject, Target* aQueue)
+void IDDQueueCollection::IDDQueueCollection_AddToQueue_QueuedFile(IOTask** aObject, Target* aQueue)
 {
     if (Check())
     {
@@ -366,7 +366,7 @@ void IDDQueueCollection::IDDQueueCollection_AddToQueue_QueuedFile(RefObject** aO
     else
     {
         ScopedMemoryContext scope(0x56);
-        RefObject* o = *aObject;
+        IOTask* o = *aObject;
         if (o)
         {
             _InterlockedIncrement(&o->refCount);
@@ -2233,9 +2233,9 @@ void CleanupQueue_CleanupNow_ReferenceQueuePolicy(int64_t self,uint64_t aItem)
 
 // @f4 0x140d2d630
 namespace ns_CleanupQueue_CleanupNow_TempEffectQueuePolicy {
-class RefObject {
+class NiRefObject {
 public:
-    virtual ~RefObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
     long m_uiRefCount;
 };
@@ -2258,7 +2258,7 @@ public:
 
 class Source {
 public:
-    virtual void Get(void* apArg, NiPointer<RefObject>& arResult);
+    virtual void Get(void* apArg, NiPointer<NiRefObject>& arResult);
 };
 
 struct ContextGuard {
@@ -2276,7 +2276,7 @@ struct Owner {
 void CleanupQueue_CleanupNow_TempEffectQueuePolicy(Owner* apOwner, void* aItem)
 {
     ContextGuard guard(0x56);
-    NiPointer<RefObject> aprocessedItem;
+    NiPointer<NiRefObject> aprocessedItem;
     apOwner->source.Get(aItem, aprocessedItem);
 }
 }   // namespace ns_CleanupQueue_CleanupNow_TempEffectQueuePolicy
@@ -4976,7 +4976,7 @@ struct ScopedMemoryContext_140d33590
     uint32_t saved;
 };
 
-class QueuedFile_140d33590
+class IOTask
 {
 public:
     virtual void* DeleteThis(unsigned int flags);
@@ -5000,7 +5000,7 @@ public:
 };
 
 struct Queue_140d33590 { char data[0xf00]; };
-bool QueueWithOverflow_NiPointer_QueuedFile_64_Pop(Queue_140d33590* q, NiPointer_140d33590<QueuedFile_140d33590>& out) throw();
+bool QueueWithOverflow_NiPointer_QueuedFile_64_Pop(Queue_140d33590* q, NiPointer_140d33590<IOTask>& out) throw();
 
 struct CleanupQueue_140d33590
 {
@@ -5010,7 +5010,7 @@ struct CleanupQueue_140d33590
     // Pops one queued entry; the entry is released when it leaves scope.
     bool PopItem()
     {
-        NiPointer_140d33590<QueuedFile_140d33590> item;
+        NiPointer_140d33590<IOTask> item;
         return QueueWithOverflow_NiPointer_QueuedFile_64_Pop(&ItemQueue, item);
     }
 

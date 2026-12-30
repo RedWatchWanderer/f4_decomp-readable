@@ -368,7 +368,7 @@ struct BSAutoWriteLock
     BSReadWriteLock* lock;
 };
 
-struct RefObj
+struct NiRefObject
 {
     virtual void v0();
     virtual void DeleteThis();
@@ -382,18 +382,18 @@ inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecreme
 struct MovementTweenerAgentNodeFollower
 {
     virtual void v0();
-    virtual void SetFollowNode(RefObj** pNew);
+    virtual void SetFollowNode(NiRefObject** pNew);
 
     uint8_t pad08[0x10];
-    RefObj* target;       // 0x18
+    NiRefObject* target;       // 0x18
     BSReadWriteLock lock;           // 0x20
 };
 
-void MovementTweenerAgentNodeFollower::SetFollowNode(RefObj** aspNodeToFollow)
+void MovementTweenerAgentNodeFollower::SetFollowNode(NiRefObject** aspNodeToFollow)
 {
     BSAutoWriteLock guard(&lock);
-    RefObj* old = target;
-    RefObj* neu = *aspNodeToFollow;
+    NiRefObject* old = target;
+    NiRefObject* neu = *aspNodeToFollow;
     if (old != neu)
     {
         if (neu)

@@ -1329,10 +1329,10 @@ void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // An object kept alive by an intrusive reference count.
-struct RefCountedItem {
-    virtual ~RefCountedItem();
+struct IMultiActivateUser {
+    virtual ~IMultiActivateUser();
 
-    long refCount;  // 08
+    long uiRefCount;  // 08
 };
 
 // A BSTArray of reference-counted pointers.
@@ -1343,13 +1343,13 @@ struct RefCountedItemArray {
 
 void BSTArray_dtor_IMultiActivateUser(RefCountedItemArray* array)
 {
-    RefCountedItem** items = static_cast<RefCountedItem**>(array->allocator.data);
+    IMultiActivateUser** items = static_cast<IMultiActivateUser**>(array->allocator.data);
     if (items) {
         uint32_t count = array->base.size;
         if (count) {
             for (uint64_t i = count; i != 0; --i) {
-                RefCountedItem* item = *items;
-                if (item && _InterlockedDecrement(&item->refCount) == 0) {
+                IMultiActivateUser* item = *items;
+                if (item && _InterlockedDecrement(&item->uiRefCount) == 0) {
                     delete item;
                 }
                 ++items;

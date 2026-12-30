@@ -430,7 +430,7 @@ struct Membere0
 };
 
 
-struct Member150
+struct LoadedReferenceMap
 {
 	char data[0x38];
 };
@@ -473,7 +473,7 @@ struct BGSLoadedReferenceCollection
 	Membera8 ContainersMap;
 	Membere0 ActorsMap;
 	LoadedReferenceMap AttractionMap;
-	Member150 TeleportDoorMap;
+	LoadedReferenceMap TeleportDoorMap;
 	Member188 FurnitureMap;
 	Member1c0 IdleMarkerMap;
 	Member1f8 MovableStaticsMap;
@@ -1067,8 +1067,8 @@ class Sub : public Base
 {
 public:
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
     virtual float Query(void* key);
 };
 
@@ -2270,17 +2270,17 @@ void AllocatorArray::BSTArray_LoadedReferenceMap_BSScrapArrayAllocator_dtor()
 
 // @f4 0x14037c320
 namespace ns_BSTArray_FindObjectIterator_ObjectData_BSScrapArrayAllocator_dtor {
-class RefCounted
+class TBO_InstanceData
 {
 public:
     virtual void Destroy(uint32_t flags);
-    uint32_t refCount;              // 0x08
+    uint32_t uiRefCount;              // 0x08
 };
 
 struct Entry
 {
     char pad00[0x10];
-    RefCounted* object;   // 0x10
+    TBO_InstanceData* object;   // 0x10
     char pad18[8];
 };
 
@@ -2309,8 +2309,8 @@ void BSTArray_FindObjectIterator_ObjectData_BSScrapArrayAllocator_dtor(Owner* ow
         uint32_t count = owner->base.size;
         for (uint32_t i = 0; i < count; ++i)
         {
-            RefCounted* object = entry[i].object;
-            if (object && _InterlockedDecrement((long*)&object->refCount) == 0)
+            TBO_InstanceData* object = entry[i].object;
+            if (object && _InterlockedDecrement((long*)&object->uiRefCount) == 0)
                 object->Destroy(1);
         }
         BSScrapArrayAllocator_Deallocate(owner);
@@ -2575,23 +2575,23 @@ void NiCamera::BSTArray_LoadedReferenceMap_BSScrapArrayAllocator_Clear(bool abFr
 
 // @f4 0x14037cac0
 namespace ns_BSTArray_FindObjectIterator_ObjectData_BSScrapArrayAllocator_Clear {
-struct RefCounted
+struct TBO_InstanceData
 {
-    virtual ~RefCounted();
-    long references;
+    virtual ~TBO_InstanceData();
+    long uiRefCount;
 };
 
 struct Entry
 {
     uint64_t key;
     uint64_t state;
-    RefCounted* object;
+    TBO_InstanceData* object;
     uint64_t metadata;
 
     void Release() const
     {
-        RefCounted* reference = object;
-        if (reference && !_InterlockedDecrement(&reference->references))
+        TBO_InstanceData* reference = object;
+        if (reference && !_InterlockedDecrement(&reference->uiRefCount))
             delete reference;
     }
 };
@@ -2656,12 +2656,12 @@ namespace ns_BSTArray_DestructItems_FindObjectIterator {
 // intrusive smart pointer (+0x10) drops its reference, and the last reference deletes the object through its
 // virtual destructor.
 
-class SharedObject
+class TBO_InstanceData
 {
 public:
-    virtual ~SharedObject();
+    virtual ~TBO_InstanceData();
 
-    long refCount;   // 08
+    long uiRefCount;   // 08
 };
 
 template <class T>
@@ -2670,7 +2670,7 @@ struct BSTSmartPointer
     ~BSTSmartPointer()
     {
         T* object = ptr;
-        if (object && _InterlockedDecrement(&object->refCount) == 0)
+        if (object && _InterlockedDecrement(&object->uiRefCount) == 0)
             delete object;
     }
 
@@ -2681,7 +2681,7 @@ struct SmartEntry20
 {
     void* unk00;                            // 00
     void* unk08;                            // 08
-    BSTSmartPointer<SharedObject> object;   // 10
+    BSTSmartPointer<TBO_InstanceData> object;   // 10
     void* unk18;                            // 18
 };
 

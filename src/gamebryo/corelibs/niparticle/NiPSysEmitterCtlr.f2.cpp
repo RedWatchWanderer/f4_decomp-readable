@@ -34,35 +34,35 @@ public:
     volatile long refCount;           // 0x08
 };
 
-class Source
+class NiObject
 {
 public:
     virtual void v00();
-    virtual void v01();
-    virtual void v02();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void v03();
     virtual void v04();
-    virtual void v05();
-    virtual void v06();
-    virtual void v07();
-    virtual void v08();
-    virtual void v09();
-    virtual void v0a();
-    virtual void v0b();
-    virtual void v0c();
-    virtual void v0d();
-    virtual void v0e();
-    virtual void v0f();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
-    virtual void v13();
-    virtual void v14();
-    virtual void v15();
-    virtual void v16();
-    virtual void v17();
-    virtual void v18();
-    virtual void v19();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
     virtual NiInterpolator* Get(void* arg);   // 0xd0
 };
 
@@ -81,7 +81,7 @@ class Owner
 {
 public:
     char pad00[0x60];
-    Source* source;         // 0x60
+    NiObject* source;         // 0x60
 
     void NiPSysEmitterCtlr_CopyMembers(NiPSysEmitterCtlr* dst, void* arg);
     void NiPSysModifierCtlr_CopyMembers(NiPSysEmitterCtlr* dst, void* arg);

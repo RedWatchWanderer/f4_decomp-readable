@@ -69,25 +69,25 @@ public:
   BSTArrayBase base;
   T const &operator[](unsigned i) const { return Data()[i]; }
 };
-class Door {
+class BSPathingDoor {
 public:
-  virtual ~Door();
-  long refs;
+  virtual ~BSPathingDoor();
+  long uiRefCount;
 };
 extern void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator *);
 struct BSScrapNavmeshInfoPath {
   BSScrapArray<const BSNavmeshInfo *> meshes;
-  BSScrapArray<Door *> doors;
+  BSScrapArray<BSPathingDoor *> doors;
   BSScrapNavmeshInfoPath();
   __forceinline ~BSScrapNavmeshInfoPath() {
     if (doors.Data()) {
-      Door **p = doors.Data();
+      BSPathingDoor **p = doors.Data();
       unsigned count = doors.base.size;
       if (count) {
         size_t remaining = count;
         do {
-          Door *door = *p;
-          if (door && !_InterlockedDecrement(&door->refs))
+          BSPathingDoor *door = *p;
+          if (door && !_InterlockedDecrement(&door->uiRefCount))
             delete door;
           ++p;
         } while (--remaining);

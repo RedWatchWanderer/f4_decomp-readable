@@ -27,14 +27,14 @@ void finishLoadedObjecthkbManualSelectorGeneratorInternalState(void* p)
 namespace ns_cleanupLoadedObjecthkbManualSelectorGeneratorInternalState {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkbManualSelectorGeneratorInternalState;
 
-struct Object
+struct hkbManualSelectorGeneratorInternalState
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbManualSelectorGeneratorInternalState(Object* p)
+void cleanupLoadedObjecthkbManualSelectorGeneratorInternalState(hkbManualSelectorGeneratorInternalState* p)
 {
     p->vf0(0);
 }
@@ -113,13 +113,13 @@ struct hkbManualSelectorGeneratorInternalState {
     uint32_t m_activeTransitions_m_capacityAndFlags;
 };
 
-class MemoryAllocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t byteSize);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t byteSize);
 };
 
 extern Object hkContainerHeapAllocator_s_alloc;
@@ -127,9 +127,9 @@ extern char hkBaseObject_vftable;
 
 void hkbStateMachine_ActiveTransitionInfo_dtor(ActiveTransitionInfo* item);
 
-static inline MemoryAllocator* Allocator()
+static inline hkMemoryAllocator* Allocator()
 {
-    return reinterpret_cast<MemoryAllocator*>(reinterpret_cast<uint8_t*>(&hkContainerHeapAllocator_s_alloc));
+    return reinterpret_cast<hkMemoryAllocator*>(reinterpret_cast<uint8_t*>(&hkContainerHeapAllocator_s_alloc));
 }
 
 void hkbManualSelectorGeneratorInternalState_dtor(hkbManualSelectorGeneratorInternalState* array)
@@ -141,7 +141,7 @@ void hkbManualSelectorGeneratorInternalState_dtor(hkbManualSelectorGeneratorInte
     uint32_t capacity = array->m_activeTransitions_m_capacityAndFlags;
     array->m_activeTransitions_m_size = 0;
     if ((int)capacity >= 0)
-        Allocator()->unk20(array->m_activeTransitions_m_data, (capacity & 0x3fffffff) * 40);
+        Allocator()->bufFree(array->m_activeTransitions_m_data, (capacity & 0x3fffffff) * 40);
     array->m_activeTransitions_m_data = 0;
     (&array->m_activeTransitions_m_capacityAndFlags)[0] = 0x80000000;
     array->vptr = &hkBaseObject_vftable;
@@ -171,15 +171,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkbManualSelectorGeneratorInternalState_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {

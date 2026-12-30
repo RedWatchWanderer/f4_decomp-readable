@@ -200,13 +200,13 @@ uint64_t IPipelineStageInterface_dtor(uint64_t);
 uint64_t IMovementQueryDesiredDeltas_dtor(uint64_t);
 uint64_t IMovementInterface_dtor(uint64_t);
 uint64_t MovementHandlerAgent_dtor(uint64_t);
-class DispatchInterface_61 {
+class IMovementControllerRegisterInterface {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t UnregisterInterface(uint64_t) = 0;
 };
 class DispatchInterface_72 {
 public:
@@ -214,7 +214,7 @@ public:
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t UnregisterInterface(uint64_t) = 0;
 };
 
 extern unsigned char MovementHandlerAgentPlayerControls_vftable_MovementAgent[];
@@ -239,9 +239,9 @@ uint64_t MovementHandlerAgentPlayerControls_dtor(uint64_t self)
         const uint64_t callResult3 = IMovementInterface_dtor(self + 0x20);
         return MovementHandlerAgent_dtor(self);
     }
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_61*>(value6)->Invoke(reinterpret_cast<uintptr_t>(IMovementSetPlayerControls_TypeString));
+    const uint64_t callResult1 = reinterpret_cast<IMovementControllerRegisterInterface*>(value6)->UnregisterInterface(reinterpret_cast<uintptr_t>(IMovementSetPlayerControls_TypeString));
     const uint64_t value9 = *reinterpret_cast<const uint64_t*>(self + 0x58);
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_72*>(value9)->Invoke(reinterpret_cast<uintptr_t>(IMovementQueryDesiredDeltas_TypeString));
+    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_72*>(value9)->UnregisterInterface(reinterpret_cast<uintptr_t>(IMovementQueryDesiredDeltas_TypeString));
     *reinterpret_cast<uint64_t*>(self + 0x58) = 0;
     const uint64_t callResult3 = IPipelineStageInterface_dtor(self + 0x30);
     IMovementQueryDesiredDeltas_dtor(self + 0x28);
@@ -451,15 +451,15 @@ void MovementHandlerAgentPlayerControls_UpdateLargeDelta()
 // @f4 0x1402845c0
 namespace ns_MovementHandlerAgentPlayerControls_SaveGame {
 struct VTable {
-    void* unk00;
-    void* unk08;
-    void* unk10;
-    void* unk18;
+    void* pTraits;
+    void* VTMethods_Data_Data;
+    void* VTMethods_Data_Size;
+    void* VTMethods_Data_Policy_Capacity;
     void (*unk20)(void*, uint32_t);
 };
 
 struct MovementHandlerAgentPlayerControls {
-    uint8_t unk00[0x68];
+    uint8_t pTraits[0x68];
     uint32_t eInputType;
     uint8_t unk6c[0x8];
     float DampenAccelerationMultiplier;
@@ -472,7 +472,7 @@ extern "C" void MovementHandlerAgentPlayerControls_SaveGame(const MovementHandle
     VTable* vtable2 = *arStream;
     float value = self->DampenAccelerationMultiplier;
     typedef void (*Func08)(void*, float);
-    Func08 func = reinterpret_cast<Func08>(vtable2->unk08);
+    Func08 func = reinterpret_cast<Func08>(vtable2->VTMethods_Data_Data);
     func(arStream, value);
 }
 }   // namespace ns_MovementHandlerAgentPlayerControls_SaveGame
@@ -737,14 +737,14 @@ void MovementHandlerAgentPlayerControls_GetDesiredAngle(void*, Arg1* arOutEuler)
 
 // @f4 0x140284cb0
 namespace ns_MovementHandlerAgentPlayerControls_CheckIdleState {
-class IMovementIdleAnimation
+class IMovementSelectIdle
 {
 public:
-    virtual ~IMovementIdleAnimation();
-    virtual void Unk_01();
-    virtual void Unk_02();
-    virtual void Unk_03();
-    virtual void Unk_04();
+    virtual ~IMovementSelectIdle();
+    virtual void SelectIdle();
+    virtual void RetrieveIdleData();
+    virtual void PlayIdle();
+    virtual void StopIdle();
     virtual void ResetIdleState();      // 0x28
     virtual bool IsIdlePlaying();       // 0x30
     virtual bool TrySelectIdle();       // 0x38
@@ -756,7 +756,7 @@ public:
     virtual ~IMovementControllerRegisterInterface();
     virtual void RegisterInterface();
     virtual void Unk_02();
-    virtual IMovementIdleAnimation* QueryInterface(const void* id);   // 0x18
+    virtual IMovementSelectIdle* QueryInterface(const void* id);   // 0x18
 };
 
 extern const char IMovementSelectIdle_TypeString[];
@@ -785,7 +785,7 @@ bool MovementHandlerAgentPlayerControls::CheckIdleState()
     bool result = false;
     if (pRegisterInterface)
     {
-        IMovementIdleAnimation* idle = QueryMovementInterface<IMovementIdleAnimation>(pRegisterInterface);
+        IMovementSelectIdle* idle = QueryMovementInterface<IMovementSelectIdle>(pRegisterInterface);
         if (idle)
         {
             if (WaitingForAnimation && !idle->IsIdlePlaying())
@@ -1350,7 +1350,7 @@ void MovementHandlerAgentPlayerControlsCreator::BSTDerivedCreator_Destroy_Moveme
 
 // @f4 0x1402859b0
 namespace ns_IMovementState_GetCurrentMaxSpeeds {
-struct vc0 {
+struct IMovementState {
     virtual void s0();
     virtual void s1();
     virtual void s2();
@@ -1368,14 +1368,14 @@ struct vc0 {
 void IMovementState_GetCurrentMaxSpeeds(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->s10();
+    ((IMovementState*)((__int64)(self)))->s10();
     return;
 }
 }   // namespace ns_IMovementState_GetCurrentMaxSpeeds
 
 // @f4 0x1402859c0
 namespace ns_IMovementState_GetEulerAngles {
-struct vc0 {
+struct IMovementState {
     virtual void s0();
     virtual void s1();
     virtual void s2();
@@ -1387,7 +1387,7 @@ struct vc0 {
 void IMovementState_GetEulerAngles(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->s4();
+    ((IMovementState*)((__int64)(self)))->s4();
     return;
 }
 }   // namespace ns_IMovementState_GetEulerAngles
@@ -1554,7 +1554,7 @@ void* IMovementTweenerAgent_QPipelineStage()
 
 // @f4 0x140285a80
 namespace ns_BSPathingStream_Trait_bool_Read {
-struct vc0 {
+struct BSPathingStreamRead {
     virtual void s0();
     virtual void s1();
     virtual void s2();
@@ -1572,7 +1572,7 @@ struct vc0 {
 void BSPathingStream_Trait_bool_Read(__int64 arStream)
 {
     (*(__int64*)((char*)((__int64)(arStream))));
-    ((vc0*)((__int64)(arStream)))->s10();
+    ((BSPathingStreamRead*)((__int64)(arStream)))->s10();
     return;
 }
 }   // namespace ns_BSPathingStream_Trait_bool_Read

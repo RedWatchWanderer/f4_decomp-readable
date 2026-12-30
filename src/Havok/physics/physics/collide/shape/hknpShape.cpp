@@ -35,7 +35,7 @@ extern "C" {
 }
 
 // src: Havok allocator vtable - deallocate is the third virtual method.
-struct hkAllocator {
+struct hkMemoryAllocator {
     virtual void reserve0() = 0;
     virtual void reserve1() = 0;
     virtual void deallocate(void* block, unsigned long size) = 0;
@@ -54,7 +54,7 @@ struct hkThreadMemory {
     void* unk40;
     void* unk48;
     void* unk50;
-    hkAllocator* allocator;
+    hkMemoryAllocator* allocator;
 };
 
 // The owned object released by this destructor.
@@ -417,7 +417,7 @@ void hkErrStream_dtor(StringBuffer*);
 
 struct Frame
 {
-    uint64_t unk00;
+    uint64_t pTagPtrList;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
@@ -777,7 +777,7 @@ struct Object
 struct GetShapeKeysConfig
 {
     void* m0; // +0x0
-    void* m8; // +0x8
+    void* m_mask; // +0x8
     void* m10; // +0x10
 };
 
@@ -825,7 +825,7 @@ Object* hknpShapeKeyIterator_256_ctor(Object* apArg1, void* shape, GetShapeKeysC
     Object3* sub;
     sub = (Object3*)&apArg1->m8;
     sub->m0 = config->m0;
-    sub->m8 = config->m8;
+    sub->m8 = config->m_mask;
     Object4* sub2 = (Object4*)&apArg1->m20;
     sub->m10 = (&config->m10)[0];
     (&sub2->m0)[0] = 0xffffffff;
@@ -903,11 +903,11 @@ struct TlsHolder
     void* unk58;
 };
 
-struct TlsTarget
+struct hkMemoryAllocator
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10(void* object, int size);
+    virtual void blockAlloc();
+    virtual void blockFree(void* object, int size);
 };
 
 void* hkRefCountedProperties_scalar_deleting_dtor(void* object, int flags)
@@ -917,8 +917,8 @@ void* hkRefCountedProperties_scalar_deleting_dtor(void* object, int flags)
     if ((flags & 1) && object != 0)
     {
         TlsHolder* holder = (TlsHolder*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        TlsTarget* target = (TlsTarget*)holder->unk58;
-        target->unk10(object, 0x10);
+        hkMemoryAllocator* target = (hkMemoryAllocator*)holder->unk58;
+        target->blockFree(object, 0x10);
     }
 
     return object;

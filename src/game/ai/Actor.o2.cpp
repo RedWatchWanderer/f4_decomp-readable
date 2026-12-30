@@ -176,7 +176,7 @@ struct Guard {
 
 // A member at +0x110 that hands out the guarded object.
 struct Holder {
-    virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005();
+    virtual void v000(); virtual void GetFormComponentType(); virtual void InitializeDataComponent(); virtual void ClearDataComponent(); virtual void InitComponent(); virtual void v005();
     virtual void v006();
     virtual struct Guard* Get();
 };
@@ -642,7 +642,7 @@ void Actor::SetRunOnceExtraPackage() {
 namespace ns_Actor_AddFollower {
 uint64_t BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(uint64_t);
 uint64_t ExtraDataList_AddFollower(uint64_t, uint64_t, float);
-class DispatchInterface_53 {
+class TESForm {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -657,7 +657,7 @@ public:
     virtual void ReservedSlot10() = 0;
     virtual void ReservedSlot11() = 0;
     virtual void ReservedSlot12() = 0;
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual uint64_t AddChange(uint32_t) = 0;
 };
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
@@ -676,7 +676,7 @@ void Actor_AddFollower(uint64_t self, Actor* apFollower, float afIntendedDistanc
         const uint64_t value521 = *reinterpret_cast<const uint64_t*>(self + 0x100);
         ExtraDataList_AddFollower(value521, reinterpret_cast<uintptr_t>(&outputValue1), afIntendedDistance);
         const uint64_t value721 = *reinterpret_cast<const uint64_t*>(self);
-        reinterpret_cast<DispatchInterface_53*>(self)->Invoke(0x800);
+        reinterpret_cast<TESForm*>(self)->AddChange(0x800);
     }
 }
 }   // namespace ns_Actor_AddFollower
@@ -1747,293 +1747,293 @@ struct Owner_140da99e0 {
     uint64_t unk00;
 };
 
-struct Object_140da99e0 {
+struct Actor {
     virtual void unk00() = 0;
-    virtual void unk08() = 0;
-    virtual void unk10() = 0;
-    virtual void unk18() = 0;
-    virtual void unk20() = 0;
+    virtual void GetFormComponentType() = 0;
+    virtual void InitializeDataComponent() = 0;
+    virtual void ClearDataComponent() = 0;
+    virtual void InitComponent() = 0;
     virtual void unk28() = 0;
     virtual void unk30() = 0;
-    virtual void unk38() = 0;
-    virtual void unk40() = 0;
-    virtual void unk48() = 0;
-    virtual void unk50() = 0;
-    virtual void unk58() = 0;
-    virtual void unk60() = 0;
-    virtual void unk68() = 0;
-    virtual void unk70() = 0;
-    virtual void unk78() = 0;
-    virtual void unk80() = 0;
-    virtual void unk88() = 0;
-    virtual void unk90() = 0;
-    virtual void unk98() = 0;
-    virtual void unka0() = 0;
-    virtual void unka8() = 0;
-    virtual void unkb0() = 0;
-    virtual void unkb8() = 0;
-    virtual void unkc0() = 0;
-    virtual void unkc8() = 0;
-    virtual void unkd0() = 0;
-    virtual void unkd8() = 0;
-    virtual void unke0() = 0;
-    virtual void unke8() = 0;
-    virtual void unkf0() = 0;
-    virtual void unkf8() = 0;
-    virtual void unk100() = 0;
-    virtual void unk108() = 0;
-    virtual void unk110() = 0;
-    virtual void unk118() = 0;
-    virtual void unk120() = 0;
-    virtual void unk128() = 0;
-    virtual void unk130() = 0;
-    virtual void unk138() = 0;
-    virtual void unk140() = 0;
-    virtual void unk148() = 0;
-    virtual void unk150() = 0;
-    virtual void unk158() = 0;
-    virtual void unk160() = 0;
-    virtual void unk168() = 0;
-    virtual void unk170() = 0;
-    virtual void unk178() = 0;
-    virtual void unk180() = 0;
-    virtual void unk188() = 0;
+    virtual void InitializeData() = 0;
+    virtual void ClearData() = 0;
+    virtual void Load() = 0;
+    virtual void LoadPartial() = 0;
+    virtual void LoadEdit() = 0;
+    virtual void CreateDuplicateForm() = 0;
+    virtual void AddChange() = 0;
+    virtual void RemoveChange() = 0;
+    virtual void FindInFileFast() = 0;
+    virtual void CheckSaveGame() = 0;
+    virtual void SaveGame() = 0;
+    virtual void LoadGame() = 0;
+    virtual void InitLoadGame() = 0;
+    virtual void FinishLoadGame() = 0;
+    virtual void Revert() = 0;
+    virtual void InitItemImpl() = 0;
+    virtual void GetRevertFile() = 0;
+    virtual void GetDescriptionOwnerFile() = 0;
+    virtual void GetSavedFormType() = 0;
+    virtual void GetFormDetailedString() = 0;
+    virtual void GetKnown() = 0;
+    virtual void GetRandomAnim() = 0;
+    virtual void GetPlayable() = 0;
+    virtual void IsHeadingMarker() = 0;
+    virtual void IsHeadtrackMarker() = 0;
+    virtual void GetDangerous() = 0;
+    virtual void QHasCurrents() = 0;
+    virtual void GetObstacle() = 0;
+    virtual void QIsLODLandObject() = 0;
+    virtual void GetOnLocalMap() = 0;
+    virtual void GetMustUpdate() = 0;
+    virtual void SetOnLocalMap() = 0;
+    virtual void GetIgnoredBySandbox() = 0;
+    virtual void SetDelete() = 0;
+    virtual void SetAltered() = 0;
+    virtual void SaveObjectBound() = 0;
+    virtual void LoadObjectBound() = 0;
+    virtual void SavePreviewTransform() = 0;
+    virtual void LoadPreviewTransform() = 0;
+    virtual void IsBoundObject() = 0;
+    virtual void IsObject() = 0;
+    virtual void IsMagicItem() = 0;
+    virtual void IsWater() = 0;
     virtual void unk190() = 0;
     virtual void unk198() = 0;
-    virtual void unk1a0() = 0;
-    virtual void unk1a8() = 0;
-    virtual void unk1b0() = 0;
-    virtual void unk1b8() = 0;
-    virtual void unk1c0() = 0;
-    virtual void unk1c8() = 0;
-    virtual void unk1d0() = 0;
-    virtual void unk1d8() = 0;
-    virtual void unk1e0() = 0;
-    virtual void unk1e8() = 0;
-    virtual void unk1f0() = 0;
-    virtual void unk1f8() = 0;
-    virtual void unk200() = 0;
-    virtual void unk208() = 0;
-    virtual void unk210() = 0;
-    virtual void unk218() = 0;
-    virtual void unk220() = 0;
-    virtual void unk228() = 0;
-    virtual void unk230() = 0;
-    virtual void unk238() = 0;
-    virtual void unk240() = 0;
-    virtual void unk248() = 0;
-    virtual void unk250() = 0;
-    virtual void unk258() = 0;
+    virtual void GetRefCount() = 0;
+    virtual void GetTextForParsedSubTag() = 0;
+    virtual void Copy() = 0;
+    virtual void BelongsInGroup() = 0;
+    virtual void CreateGroupData() = 0;
+    virtual void GetFormEditorIDLength() = 0;
+    virtual void GetFormEditorID() = 0;
+    virtual void SetFormEditorID() = 0;
+    virtual void IsParentForm() = 0;
+    virtual void IsParentFormTree() = 0;
+    virtual void IsFormTypeChild() = 0;
+    virtual void LoopingActivate() = 0;
+    virtual void Activate() = 0;
+    virtual void SetFormID() = 0;
+    virtual void GetObjectTypeName() = 0;
+    virtual void QAvailableInGame() = 0;
+    virtual void GetObjectTemplate() = 0;
+    virtual void GetPreviewTransform() = 0;
+    virtual void GetSoundTagComponent() = 0;
+    virtual void GetFilledSlots() = 0;
+    virtual void GetFilledSlotsImpl() = 0;
+    virtual void GetDesirability() = 0;
+    virtual void Predestroy() = 0;
+    virtual void PreModelLoaderQueueing() = 0;
     virtual void unk260() = 0;
     virtual void unk268() = 0;
-    virtual void unk270() = 0;
-    virtual void unk278() = 0;
-    virtual void unk280() = 0;
-    virtual void unk288() = 0;
-    virtual void unk290() = 0;
-    virtual void unk298() = 0;
-    virtual void unk2a0() = 0;
-    virtual void unk2a8() = 0;
-    virtual void unk2b0() = 0;
-    virtual void unk2b8() = 0;
-    virtual void unk2c0() = 0;
-    virtual void unk2c8() = 0;
-    virtual void unk2d0() = 0;
-    virtual void unk2d8() = 0;
-    virtual void unk2e0() = 0;
-    virtual void unk2e8() = 0;
-    virtual void unk2f0() = 0;
-    virtual void unk2f8() = 0;
-    virtual void unk300() = 0;
-    virtual void unk308() = 0;
-    virtual void unk310() = 0;
-    virtual void unk318() = 0;
-    virtual void unk320() = 0;
-    virtual void unk328() = 0;
-    virtual void unk330() = 0;
-    virtual void unk338() = 0;
-    virtual void unk340() = 0;
-    virtual void unk348() = 0;
-    virtual void unk350() = 0;
-    virtual void unk358() = 0;
-    virtual void unk360() = 0;
-    virtual void unk368() = 0;
-    virtual void unk370() = 0;
-    virtual void unk378() = 0;
+    virtual void IsTalking() = 0;
+    virtual void ForceEditorLocation() = 0;
+    virtual void Update3DPosition() = 0;
+    virtual void UpdateSoundCallBack() = 0;
+    virtual void SetDialoguewithPlayer() = 0;
+    virtual void AddDynamicIdleCRC() = 0;
+    virtual void GetPreviousDynamicIdleCRCS() = 0;
+    virtual void GetFullLODRef() = 0;
+    virtual void SetFullLODRef() = 0;
+    virtual void GetSequencer() = 0;
+    virtual void QCanUpdateSync() = 0;
+    virtual void GetAllowPromoteToPersistent() = 0;
+    virtual void DoesFloat() = 0;
+    virtual void CheckForCurrentAliasPackage() = 0;
+    virtual void GetCurrentScene() = 0;
+    virtual void SetCurrentScene() = 0;
+    virtual void UpdateInDialogue() = 0;
+    virtual void GetExclusiveBranch() = 0;
+    virtual void SetExclusiveBranch() = 0;
+    virtual void StopCurrentDialogue() = 0;
+    virtual void FadeCurrentDialogue() = 0;
+    virtual void PauseCurrentDialogue() = 0;
+    virtual void ResumeCurrentDialogue() = 0;
+    virtual void SetActorCause() = 0;
+    virtual void GetActorCause() = 0;
+    virtual void GetActorWidthOrRefDiameter() = 0;
+    virtual void GetActorHeightOrRefBound() = 0;
+    virtual void GetStartingAngle() = 0;
+    virtual void GetStartingLocation() = 0;
+    virtual void SetStartingPosition() = 0;
+    virtual void UpdateRefLight() = 0;
+    virtual void RemoveItem() = 0;
+    virtual void AddWornOutfitImpl() = 0;
+    virtual void AddWornItem() = 0;
     virtual void unk380() = 0;
     virtual void unk388() = 0;
-    virtual void unk390() = 0;
-    virtual void unk398() = 0;
-    virtual void unk3a0() = 0;
-    virtual void unk3a8() = 0;
-    virtual void unk3b0() = 0;
-    virtual void unk3b8() = 0;
-    virtual void unk3c0() = 0;
-    virtual void unk3c8() = 0;
-    virtual void unk3d0() = 0;
-    virtual void unk3d8() = 0;
-    virtual void unk3e0() = 0;
-    virtual void unk3e8() = 0;
-    virtual void unk3f0() = 0;
-    virtual void unk3f8() = 0;
-    virtual void unk400() = 0;
-    virtual void unk408() = 0;
-    virtual void unk410() = 0;
-    virtual void unk418() = 0;
-    virtual void unk420() = 0;
-    virtual void unk428() = 0;
-    virtual void unk430() = 0;
-    virtual void unk438() = 0;
-    virtual void unk440() = 0;
-    virtual void unk448() = 0;
-    virtual void unk450() = 0;
+    virtual void SetEquipStateLocked() = 0;
+    virtual void SendContainerChangedEvent() = 0;
+    virtual void UnequipArmorFromSlot() = 0;
+    virtual void RemoveAllObjectsWorn() = 0;
+    virtual void PostRemoveWornObject() = 0;
+    virtual void Set3DUpdateFlag() = 0;
+    virtual void ClearAll3DUpdateFlags() = 0;
+    virtual void AdjustItemWeight() = 0;
+    virtual void AddObjecttoContainer() = 0;
+    virtual void GetLookingAtLocation() = 0;
+    virtual void GetMagicCaster() = 0;
+    virtual void GetMagicTarget() = 0;
+    virtual void IsChild() = 0;
+    virtual void GetTemplateActorBase() = 0;
+    virtual void SetTemplateActorBase() = 0;
+    virtual void GetFaceNodeSkinned() = 0;
+    virtual void GetFaceNode() = 0;
+    virtual void ClampToGround() = 0;
+    virtual void DetachHavok() = 0;
+    virtual void InitHavok() = 0;
+    virtual void Load3D() = 0;
+    virtual void Release3DRelatedData() = 0;
+    virtual void Set3D() = 0;
+    virtual void ShouldBackgroundClone() = 0;
+    virtual void IsReadyForAttach() = 0;
     virtual void unk458() = 0;
     virtual void unk460() = 0;
-    virtual void unk468() = 0;
-    virtual void unk470() = 0;
-    virtual void unk478() = 0;
-    virtual void unk480() = 0;
-    virtual void unk488() = 0;
-    virtual void unk490() = 0;
-    virtual void unk498() = 0;
-    virtual void unk4a0() = 0;
-    virtual void unk4a8() = 0;
-    virtual void unk4b0() = 0;
-    virtual void unk4b8() = 0;
-    virtual void unk4c0() = 0;
-    virtual void unk4c8() = 0;
-    virtual void unk4d0() = 0;
-    virtual void unk4d8() = 0;
-    virtual void unk4e0() = 0;
-    virtual void unk4e8() = 0;
-    virtual void unk4f0() = 0;
-    virtual void unk4f8() = 0;
-    virtual void unk500() = 0;
+    virtual void GetFullyLoaded3D() = 0;
+    virtual void Is3rdPersonVisible() = 0;
+    virtual void PopulateGraphProjectsToLoad() = 0;
+    virtual void GetTESModel() = 0;
+    virtual void GetVisualsRace() = 0;
+    virtual void GetPhysicsTransform() = 0;
+    virtual void GetBoundMin() = 0;
+    virtual void GetBoundMax() = 0;
+    virtual void GetBehaviorRootNameOverrides() = 0;
+    virtual void GetBehaviorRootNameReplacement() = 0;
+    virtual void GetBehaviorRootData() = 0;
+    virtual void OnHeadInitialized() = 0;
+    virtual void InitNonNPCAnimation() = 0;
+    virtual void CheckAndFixSkinAndBoneOrder() = 0;
+    virtual void ModifyAnimationUpdateData() = 0;
+    virtual void ShouldSaveAnimationOnUnloading() = 0;
+    virtual void ShouldSaveAnimationOnSaving() = 0;
+    virtual void ShouldPerformRevert() = 0;
+    virtual void UpdateAnimation() = 0;
+    virtual void CollectPickNodes() = 0;
     virtual void unk508() = 0;
     virtual void unk510() = 0;
-    virtual void unk518() = 0;
-    virtual void unk520() = 0;
-    virtual void unk528() = 0;
-    virtual void unk530() = 0;
-    virtual void unk538() = 0;
-    virtual void unk540() = 0;
-    virtual void unk548() = 0;
-    virtual void unk550() = 0;
-    virtual void unk558() = 0;
-    virtual void unk560() = 0;
-    virtual void unk568() = 0;
-    virtual void unk570() = 0;
-    virtual void unk578() = 0;
-    virtual void unk580() = 0;
-    virtual void unk588() = 0;
-    virtual void unk590() = 0;
+    virtual void GetCurrentBiped() = 0;
+    virtual void SetBiped() = 0;
+    virtual void AttachWeapon() = 0;
+    virtual void RemoveWeapon() = 0;
+    virtual void CreateInventoryList() = 0;
+    virtual void DestroyInventoryList() = 0;
+    virtual void SetRunsInLow() = 0;
+    virtual void SetObjectReference() = 0;
+    virtual void MoveHavok() = 0;
+    virtual void GetLinearVelocity() = 0;
+    virtual void ApplyMovementDelta() = 0;
+    virtual void SetActionComplete() = 0;
+    virtual void SetMovementComplete() = 0;
+    virtual void Disable() = 0;
+    virtual void ResetInventory() = 0;
+    virtual void GetCurrent3D() = 0;
     virtual void unk598() = 0;
     virtual void unk5a0() = 0;
     virtual void unk5a8() = 0;
     virtual void unk5b0() = 0;
-    virtual void unk5b8() = 0;
-    virtual void unk5c0() = 0;
-    virtual void unk5c8() = 0;
-    virtual void unk5d0() = 0;
-    virtual void unk5d8() = 0;
-    virtual void unk5e0() = 0;
-    virtual void unk5e8() = 0;
-    virtual void unk5f0() = 0;
-    virtual void unk5f8() = 0;
-    virtual void unk600() = 0;
-    virtual void unk608() = 0;
-    virtual void unk610() = 0;
-    virtual void unk618() = 0;
-    virtual void unk620() = 0;
-    virtual void unk628() = 0;
-    virtual void unk630() = 0;
-    virtual void unk638() = 0;
-    virtual void unk640() = 0;
-    virtual void unk648() = 0;
-    virtual void unk650() = 0;
-    virtual void unk658() = 0;
-    virtual void unk660() = 0;
-    virtual void unk668() = 0;
-    virtual void unk670() = 0;
-    virtual void unk678() = 0;
-    virtual void unk680() = 0;
-    virtual void unk688() = 0;
-    virtual void unk690() = 0;
-    virtual void unk698() = 0;
-    virtual void unk6a0() = 0;
-    virtual void unk6a8() = 0;
-    virtual void unk6b0() = 0;
-    virtual void unk6b8() = 0;
-    virtual void unk6c0() = 0;
-    virtual void unk6c8() = 0;
-    virtual void unk6d0() = 0;
-    virtual void unk6d8() = 0;
-    virtual void unk6e0() = 0;
-    virtual void unk6e8() = 0;
-    virtual void unk6f0() = 0;
-    virtual void unk6f8() = 0;
-    virtual void unk700() = 0;
-    virtual void unk708() = 0;
-    virtual void unk710() = 0;
-    virtual void unk718() = 0;
-    virtual void unk720() = 0;
-    virtual void unk728() = 0;
-    virtual void unk730() = 0;
-    virtual void unk738() = 0;
-    virtual void unk740() = 0;
-    virtual void unk748() = 0;
-    virtual void unk750() = 0;
-    virtual void unk758() = 0;
-    virtual void unk760() = 0;
-    virtual void unk768() = 0;
-    virtual void unk770() = 0;
-    virtual void unk778() = 0;
-    virtual void unk780() = 0;
-    virtual void unk788() = 0;
-    virtual void unk790() = 0;
-    virtual void unk798() = 0;
-    virtual void unk7a0() = 0;
-    virtual void unk7a8() = 0;
-    virtual void unk7b0() = 0;
-    virtual void unk7b8() = 0;
-    virtual void unk7c0() = 0;
-    virtual void unk7c8() = 0;
-    virtual void unk7d0() = 0;
-    virtual void unk7d8() = 0;
-    virtual void unk7e0() = 0;
-    virtual void unk7e8() = 0;
-    virtual void unk7f0() = 0;
-    virtual void unk7f8() = 0;
-    virtual void unk800() = 0;
-    virtual void unk808() = 0;
-    virtual void unk810() = 0;
-    virtual void unk818() = 0;
-    virtual void unk820() = 0;
-    virtual void unk828() = 0;
-    virtual void unk830() = 0;
-    virtual void unk838() = 0;
-    virtual void unk840() = 0;
-    virtual void unk848() = 0;
-    virtual void unk850() = 0;
-    virtual void unk858() = 0;
-    virtual void unk860() = 0;
-    virtual void unk868() = 0;
-    virtual void unk870() = 0;
-    virtual void unk878() = 0;
-    virtual void unk880() = 0;
-    virtual void unk888() = 0;
-    virtual void unk890(bool enable) = 0;
+    virtual void OnAddCellPerformQueueReference() = 0;
+    virtual void DoMoveToHigh() = 0;
+    virtual void TryMoveToMiddleLow() = 0;
+    virtual void TryChangeSkyCellActorsProcessLevel() = 0;
+    virtual void SetDisplayGeometry() = 0;
+    virtual void TryUpdateActorLastSeenTime() = 0;
+    virtual void SaveGameTest() = 0;
+    virtual void GetSaveParentCell() = 0;
+    virtual void SetParentCell() = 0;
+    virtual void IsDead() = 0;
+    virtual void ProcessInWater() = 0;
+    virtual void ApplyCurrent() = 0;
+    virtual void GetDecalGroup() = 0;
+    virtual void InitDefaultWornImpl() = 0;
+    virtual void HasKeywordHelper() = 0;
+    virtual void PlayPickUpSound() = 0;
+    virtual void GetHeading() = 0;
+    virtual void SetAvoidanceDisabled() = 0;
+    virtual void DrawWeaponMagicHands() = 0;
+    virtual void SetPosition() = 0;
+    virtual void KillDying() = 0;
+    virtual void Resurrect() = 0;
+    virtual void PutActorInChairBedQuick() = 0;
+    virtual void PutActorOnMountQuick() = 0;
+    virtual void Update() = 0;
+    virtual void UpdateNoAI() = 0;
+    virtual void UpdateMotionDrivenState() = 0;
+    virtual void UpdateCharacterControllerSimulationSettings() = 0;
+    virtual void PotentiallyFixRagdollState() = 0;
+    virtual void UpdateNonRenderSafe() = 0;
+    virtual void ShouldHandleEquipNow() = 0;
+    virtual void SetCrimeGoldValue() = 0;
+    virtual void ModCrimeGoldValue() = 0;
+    virtual void RemoveCrimeGoldValue() = 0;
+    virtual void GetCrimeGoldValue() = 0;
+    virtual void GoToPrison() = 0;
+    virtual void ServePrisonTime() = 0;
+    virtual void PayFine() = 0;
+    virtual void GetCurrentEyeLevel() = 0;
+    virtual void SetInDialoguewithPlayer() = 0;
+    virtual void GetCannibal() = 0;
+    virtual void SetCannibal() = 0;
+    virtual void GetVampireFeed() = 0;
+    virtual void SetVampireFeed() = 0;
+    virtual void InitiateVampireFeedPackage() = 0;
+    virtual void InitiateCannibalPackage() = 0;
+    virtual void GetEyeHeading() = 0;
+    virtual void GetEyeAngles() = 0;
+    virtual void GetEyeVector() = 0;
+    virtual void SetRefraction() = 0;
+    virtual void GetAcrobatics() = 0;
+    virtual void Get3DUpdateFlag() = 0;
+    virtual void DropObject() = 0;
+    virtual void PickUpObject() = 0;
+    virtual void AttachArrow() = 0;
+    virtual void DetachArrow() = 0;
+    virtual void ReloadWeapon() = 0;
+    virtual void UseAmmo() = 0;
+    virtual void CalculateCachedOwnerIsInCombatantFaction() = 0;
+    virtual void GetCombatGroup() = 0;
+    virtual void SetCombatGroup() = 0;
+    virtual void CheckValidTarget() = 0;
+    virtual void InitiateDialogue() = 0;
+    virtual void EndDialogue() = 0;
+    virtual void SetUpTalkingActivatorActor() = 0;
+    virtual void InitiateFlee() = 0;
+    virtual void InitiateGetUpPackage() = 0;
+    virtual void PutCreatedPackage() = 0;
+    virtual void UpdateAlpha() = 0;
+    virtual void SetAlpha() = 0;
+    virtual void GetAlpha() = 0;
+    virtual void IsInCombat() = 0;
+    virtual void UpdateCombat() = 0;
+    virtual void StopCombat() = 0;
+    virtual void GetUsesAttackPercents() = 0;
+    virtual void GetPowerAttackPercent() = 0;
+    virtual void WeaponSwingCallBack() = 0;
+    virtual void SetActorStartingPosition() = 0;
+    virtual void SetLifeState() = 0;
+    virtual void HasBeenAttacked() = 0;
+    virtual void SetBeenAttacked() = 0;
+    virtual void UseSkill() = 0;
+    virtual void IsAtPoint() = 0;
+    virtual void IsInFaction() = 0;
+    virtual void HasPerkEntries() = 0;
+    virtual void ForEachPerkEntry() = 0;
+    virtual void ApplyPerksFromBase() = 0;
+    virtual void StartPowerAttackCoolDown() = 0;
+    virtual void IsPowerAttackCoolingDown() = 0;
+    virtual void HandleHealthDamage() = 0;
+    virtual void QSpeakingDone() = 0;
+    virtual void SetSpeakingDone(bool enable) = 0;
 
     uint8_t fill08[0x12];
-    uint8_t tag;
+    uint8_t cFormType;
     uint8_t unk1b[0x115];
     uint32_t flags;
     uint8_t unk134[0x19c];
-    uint32_t flags2;
+    uint32_t m_uFlags;
     uint8_t unk2d4[0x2c];
-    void* linked;
+    void* pCurrentProcess;
     uint8_t fill308[0x181];
-    uint8_t flag489;
+    uint8_t cSoundCallBackSet;
 };
 
 struct Target_140da99e0 {
@@ -2043,25 +2043,25 @@ struct Target_140da99e0 {
     float value;
 };
 
-Object_140da99e0* TESForm_GetFormByNumericID(Owner_140da99e0* owner);
+Actor* TESForm_GetFormByNumericID(Owner_140da99e0* owner);
 Target_140da99e0* AIProcess_GetPackageThatIsRunning_2(void* linked);
 
 void Actor_SoundFileCallBack(Owner_140da99e0* apContext, bool abSucceeded)
 {
-    Object_140da99e0* object = TESForm_GetFormByNumericID(apContext);
+    Actor* object = TESForm_GetFormByNumericID(apContext);
     if (object == 0)
         return;
-    Object_140da99e0* form = object->tag == 0x41 ? object : 0;
+    Actor* form = object->cFormType == 0x41 ? object : 0;
     if (form == 0)
         return;
     uint8_t flagBit = (uint8_t)(form->flags >> 28);
     if (flagBit & 1)
-        form->unk890(true);
-    void* linked = form->linked;
+        form->SetSpeakingDone(true);
+    void* linked = form->pCurrentProcess;
     if (linked != 0) {
         Target_140da99e0* target = AIProcess_GetPackageThatIsRunning_2(linked);
         if (target != 0 && target->type == 0x1c) {
-            uint8_t valueBit = (uint8_t)(form->flags2 >> 7);
+            uint8_t valueBit = (uint8_t)(form->m_uFlags >> 7);
             if (valueBit & 1)
                 target->value = 0.3f;
             else
@@ -2069,10 +2069,10 @@ void Actor_SoundFileCallBack(Owner_140da99e0* apContext, bool abSucceeded)
         }
     }
     if (abSucceeded) {
-        (&form->flag489)[0] = 1;
-        form->flags2 |= 0x10000000;
+        (&form->cSoundCallBackSet)[0] = 1;
+        form->m_uFlags |= 0x10000000;
     } else {
-        form->flags2 &= 0xefffffff;
+        form->m_uFlags &= 0xefffffff;
     }
 }
 }   // namespace ns_Actor_SoundFileCallBack
@@ -5165,16 +5165,16 @@ void Actor_ClearPath(Actor* self)
 namespace ns_Actor_ForceRepath {
 extern char IMovementSetGoal_TypeString;
 
-struct Result
+struct IMovementSetGoal
 {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+    virtual void v0(); virtual void SetGoal(); virtual void SetRequestRestrictions(); virtual void SetPath(); virtual void ClearGoal();
     virtual void Notify();     // slot 5 (0x28)
 };
 
 struct MovementControllerNPC
 {
     virtual void v0(); virtual void RegisterInterface(); virtual void v2();
-    virtual Result* Find(void* key);    // slot 3 (0x18)
+    virtual IMovementSetGoal* Find(void* key);    // slot 3 (0x18)
 };
 
 struct Target
@@ -5198,7 +5198,7 @@ void Actor::Actor_ForceRepath()
     Target* t = Actor_GetCurrentActorMover();
     if (t->ActorMover_IsPathValid() && !t->ActorMover_IsStopping())
     {
-        Result* r = provider->Find(&IMovementSetGoal_TypeString);
+        IMovementSetGoal* r = provider->Find(&IMovementSetGoal_TypeString);
         if (r)
             r->Notify();
     }
@@ -6006,7 +6006,7 @@ struct Result
     uint32_t field0c;
 };
 
-struct InterfaceB
+struct IMovementQueryState
 {
     virtual void unk00();
     virtual Result* resolve();
@@ -6017,7 +6017,7 @@ struct MovementControllerNPC
     virtual void unk00();
     virtual void RegisterInterface();
     virtual void unk10();
-    virtual InterfaceB* find(uint8_t* key);
+    virtual IMovementQueryState* find(uint8_t* key);
 };
 
 struct Actor
@@ -6039,7 +6039,7 @@ bool Actor_GetLookAtTarget(const Actor* self, NiPoint3& arPoint)
     bool result = false;
     if (component != 0)
     {
-        InterfaceB* source = component->find(&IMovementQueryState_TypeString);
+        IMovementQueryState* source = component->find(&IMovementQueryState_TypeString);
         if (source != 0)
         {
             Result* value = source->resolve();
@@ -6069,45 +6069,45 @@ struct FaceTargetInfo {
     float heading;
 };
 
-struct FaceTargetProvider {
+struct IMovementQueryState {
     virtual void unk00();
     virtual FaceTargetInfo* GetFaceTargetInfo() const;
 };
 
 struct CombatController {
     virtual void unk00();
-    virtual void unk08();
+    virtual void RegisterInterface();
     virtual void unk10();
-    virtual FaceTargetProvider* GetFaceTargetProvider(void* arg) const;
+    virtual IMovementQueryState* GetFaceTargetProvider(void* arg) const;
 };
 
-struct PositionSource {
+struct IMovementState {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual void unk50();
-    virtual void unk58();
-    virtual void unk60();
-    virtual void unk68();
-    virtual void unk70();
-    virtual void unk78();
-    virtual void unk80();
-    virtual void unk88();
-    virtual void unk90();
-    virtual void unk98();
-    virtual void unka0();
-    virtual void unka8();
-    virtual void unkb0();
-    virtual void unkb8();
-    virtual void unkc0();
-    virtual void unkc8();
+    virtual void DoGetNumericID();
+    virtual void DoGetPathingLocation();
+    virtual void DoGetLocation();
+    virtual void DoGetEulerAngles();
+    virtual void DoGetMovementSpeed();
+    virtual void DoGetAnimationSpeed();
+    virtual void DoGetCurrentSpeed();
+    virtual void DoGetRotationSpeed();
+    virtual void DoGetMovementRotation();
+    virtual void DoGetCurrentMaxSpeeds();
+    virtual void DoGetMovementRadius();
+    virtual void DoGetMovementWidth();
+    virtual void DoGetMovementLength();
+    virtual void DoGetMovementHeight();
+    virtual void DoGetMovementPitch();
+    virtual void DoGetLookingHeight();
+    virtual void DoGetPathingRadius();
+    virtual void DoMakeDefaultMovementParameters();
+    virtual void DoGetDefaultMovementParameters();
+    virtual void DoGetFlightAngleGain();
+    virtual void DoGetCharacterState();
+    virtual void DoGetUseVelocityObstacles();
+    virtual void DoGetCollisionFilter();
+    virtual void DoCanRotate();
+    virtual void DoUpdatePathingRequest();
     virtual void GetFaceTargetInfo(NiPoint3& source, NiPoint3& orientation) const;
 };
 
@@ -6116,7 +6116,7 @@ public:
     bool GetLookAtVector(NiPoint3& arVector) const;
 
     char pad00[0x128];
-    PositionSource positionSource;
+    IMovementState positionSource;
     char pad148[0x1f0];
     char pad318[8];
     CombatController* faceTargetLink;
@@ -6130,7 +6130,7 @@ bool Actor::GetLookAtVector(NiPoint3& arVector) const
     CombatController* link = *(CombatController**)((uint8_t*)this + 0x318);
     bool result = false;
     if (link) {
-        FaceTargetProvider* provider = link->GetFaceTargetProvider(IMovementQueryState_TypeString);
+        IMovementQueryState* provider = link->GetFaceTargetProvider(IMovementQueryState_TypeString);
         if (provider) {
             FaceTargetInfo* info = provider->GetFaceTargetInfo();
             int32_t type = info->type;
@@ -6175,23 +6175,23 @@ void Actor_ClearLookAtTarget(Arg* arg)
 
 // @f4 0x140dafef0
 namespace ns_Actor_GetAnimationMovementState {
-struct Inventory
+struct BSAnimationGraphManager
 {
     virtual void Destroy(uint32_t deleteFlags);
-    long references;
+    long uiRefCount;
 };
-struct InventorySource
+struct IAnimationGraphManagerHolder
 {
     virtual void Destroy();
     virtual void Load();
     virtual void Save();
     virtual void Reset();
-    virtual bool GetInventory(Inventory** inventory);
+    virtual bool GetInventory(BSAnimationGraphManager** inventory);
 };
 struct Actor
 {
     uint8_t objectState[0x48];
-    InventorySource inventorySource;
+    IAnimationGraphManagerHolder inventorySource;
     bool GetAnimationMovementState(const void* item);
 };
 struct ItemQuery
@@ -6200,21 +6200,21 @@ struct ItemQuery
     bool found;
 };
 
-void BSAnimationGraphManager_VisitActiveGraph_GetMotionStateFunctor(Inventory* inventory, ItemQuery* query);
+void BSAnimationGraphManager_VisitActiveGraph_GetMotionStateFunctor(BSAnimationGraphManager* inventory, ItemQuery* query);
 
 bool Actor::GetAnimationMovementState(const void* arState)
 {
     bool found = false;
-    Inventory* spgraphManager = 0;
-    InventorySource* source = &inventorySource;
+    BSAnimationGraphManager* spgraphManager = 0;
+    IAnimationGraphManagerHolder* source = &inventorySource;
     if (source->GetInventory(&spgraphManager))
     {
         ItemQuery motionStateFunctor = { arState, false };
         BSAnimationGraphManager_VisitActiveGraph_GetMotionStateFunctor(spgraphManager, &motionStateFunctor);
         found = motionStateFunctor.found;
     }
-    Inventory* shared = spgraphManager;
-    if (shared && !_InterlockedDecrement(&shared->references))
+    BSAnimationGraphManager* shared = spgraphManager;
+    if (shared && !_InterlockedDecrement(&shared->uiRefCount))
         shared->Destroy(1);
     return found;
 }
@@ -7830,7 +7830,7 @@ void Actor::DoReparentWeapon(const TESObjectWEAP* apWeapon, BGSEquipIndex aEquip
 // @f4 0x140db4840
 namespace ns_Actor_DoReset3D {
 struct Actor;
-struct Object2;
+struct PlayerCharacter;
 struct Object3;
 struct Object4;
 struct Object5;
@@ -8008,169 +8008,169 @@ struct Actor
     void DoReset3D(bool apArg2, unsigned int apArg3, unsigned int apArg4);
 };
 
-struct Object2
+struct PlayerCharacter
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void vf5();
     virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
-    virtual void vf21();
-    virtual void vf22();
-    virtual void vf23();
-    virtual void vf24();
-    virtual void vf25();
-    virtual void vf26();
-    virtual void vf27();
-    virtual void vf28();
-    virtual void vf29();
-    virtual void vf30();
-    virtual void vf31();
-    virtual void vf32();
-    virtual void vf33();
-    virtual void vf34();
-    virtual void vf35();
-    virtual void vf36();
-    virtual void vf37();
-    virtual void vf38();
-    virtual void vf39();
-    virtual void vf40();
-    virtual void vf41();
-    virtual void vf42();
-    virtual void vf43();
-    virtual void vf44();
-    virtual void vf45();
-    virtual void vf46();
-    virtual void vf47();
-    virtual void vf48();
-    virtual void vf49();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange();
+    virtual void RemoveChange();
+    virtual void FindInFileFast();
+    virtual void CheckSaveGame();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void InitItemImpl();
+    virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType();
+    virtual void GetFormDetailedString();
+    virtual void GetKnown();
+    virtual void GetRandomAnim();
+    virtual void GetPlayable();
+    virtual void IsHeadingMarker();
+    virtual void IsHeadtrackMarker();
+    virtual void GetDangerous();
+    virtual void QHasCurrents();
+    virtual void GetObstacle();
+    virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap();
+    virtual void GetMustUpdate();
+    virtual void SetOnLocalMap();
+    virtual void GetIgnoredBySandbox();
+    virtual void SetDelete();
+    virtual void SetAltered();
+    virtual void SaveObjectBound();
+    virtual void LoadObjectBound();
+    virtual void SavePreviewTransform();
+    virtual void LoadPreviewTransform();
+    virtual void IsBoundObject();
+    virtual void IsObject();
+    virtual void IsMagicItem();
+    virtual void IsWater();
     virtual void vf50();
     virtual void vf51();
-    virtual void vf52();
-    virtual void vf53();
-    virtual void vf54();
-    virtual void vf55();
-    virtual void vf56();
-    virtual void vf57();
-    virtual void vf58();
-    virtual void vf59();
-    virtual void vf60();
-    virtual void vf61();
-    virtual void vf62();
-    virtual void vf63();
-    virtual void vf64();
-    virtual void vf65();
-    virtual void vf66();
-    virtual void vf67();
-    virtual void vf68();
-    virtual void vf69();
-    virtual void vf70();
-    virtual void vf71();
-    virtual void vf72();
-    virtual void vf73();
-    virtual void vf74();
-    virtual void vf75();
+    virtual void GetRefCount();
+    virtual void GetTextForParsedSubTag();
+    virtual void Copy();
+    virtual void BelongsInGroup();
+    virtual void CreateGroupData();
+    virtual void GetFormEditorIDLength();
+    virtual void GetFormEditorID();
+    virtual void SetFormEditorID();
+    virtual void IsParentForm();
+    virtual void IsParentFormTree();
+    virtual void IsFormTypeChild();
+    virtual void LoopingActivate();
+    virtual void Activate();
+    virtual void SetFormID();
+    virtual void GetObjectTypeName();
+    virtual void QAvailableInGame();
+    virtual void GetObjectTemplate();
+    virtual void GetPreviewTransform();
+    virtual void GetSoundTagComponent();
+    virtual void GetFilledSlots();
+    virtual void GetFilledSlotsImpl();
+    virtual void GetDesirability();
+    virtual void Predestroy();
+    virtual void PreModelLoaderQueueing();
     virtual void vf76();
     virtual void vf77();
-    virtual void vf78();
-    virtual void vf79();
-    virtual void vf80();
-    virtual void vf81();
-    virtual void vf82();
-    virtual void vf83();
-    virtual void vf84();
-    virtual void vf85();
-    virtual void vf86();
-    virtual void vf87();
-    virtual void vf88();
-    virtual void vf89();
-    virtual void vf90();
-    virtual void vf91();
-    virtual void vf92();
-    virtual void vf93();
-    virtual void vf94();
-    virtual void vf95();
-    virtual void vf96();
-    virtual void vf97();
-    virtual void vf98();
-    virtual void vf99();
-    virtual void vf100();
-    virtual void vf101();
-    virtual void vf102();
-    virtual void vf103();
-    virtual void vf104();
-    virtual void vf105();
-    virtual void vf106();
-    virtual void vf107();
-    virtual void vf108();
-    virtual void vf109();
-    virtual void vf110();
-    virtual void vf111();
+    virtual void IsTalking();
+    virtual void ForceEditorLocation();
+    virtual void Update3DPosition();
+    virtual void UpdateSoundCallBack();
+    virtual void SetDialoguewithPlayer();
+    virtual void AddDynamicIdleCRC();
+    virtual void GetPreviousDynamicIdleCRCS();
+    virtual void GetFullLODRef();
+    virtual void SetFullLODRef();
+    virtual void GetSequencer();
+    virtual void QCanUpdateSync();
+    virtual void GetAllowPromoteToPersistent();
+    virtual void DoesFloat();
+    virtual void CheckForCurrentAliasPackage();
+    virtual void GetCurrentScene();
+    virtual void SetCurrentScene();
+    virtual void UpdateInDialogue();
+    virtual void GetExclusiveBranch();
+    virtual void SetExclusiveBranch();
+    virtual void StopCurrentDialogue();
+    virtual void FadeCurrentDialogue();
+    virtual void PauseCurrentDialogue();
+    virtual void ResumeCurrentDialogue();
+    virtual void SetActorCause();
+    virtual void GetActorCause();
+    virtual void GetActorWidthOrRefDiameter();
+    virtual void GetActorHeightOrRefBound();
+    virtual void GetStartingAngle();
+    virtual void GetStartingLocation();
+    virtual void SetStartingPosition();
+    virtual void UpdateRefLight();
+    virtual void RemoveItem();
+    virtual void AddWornOutfitImpl();
+    virtual void AddWornItem();
     virtual void vf112();
     virtual void vf113();
-    virtual void vf114();
-    virtual void vf115();
-    virtual void vf116();
-    virtual void vf117();
-    virtual void vf118();
-    virtual void vf119();
-    virtual void vf120();
-    virtual void vf121();
-    virtual void vf122();
-    virtual void vf123();
-    virtual void vf124();
-    virtual void vf125();
-    virtual void vf126();
-    virtual void vf127();
-    virtual void vf128();
-    virtual void vf129();
-    virtual void vf130();
-    virtual void vf131();
-    virtual void vf132();
-    virtual void vf133();
-    virtual void vf134();
-    virtual void vf135();
-    virtual void vf136();
-    virtual void vf137();
-    virtual void vf138();
+    virtual void SetEquipStateLocked();
+    virtual void SendContainerChangedEvent();
+    virtual void UnequipArmorFromSlot();
+    virtual void RemoveAllObjectsWorn();
+    virtual void PostRemoveWornObject();
+    virtual void Set3DUpdateFlag();
+    virtual void ClearAll3DUpdateFlags();
+    virtual void AdjustItemWeight();
+    virtual void AddObjecttoContainer();
+    virtual void GetLookingAtLocation();
+    virtual void GetMagicCaster();
+    virtual void GetMagicTarget();
+    virtual void IsChild();
+    virtual void GetTemplateActorBase();
+    virtual void SetTemplateActorBase();
+    virtual void GetFaceNodeSkinned();
+    virtual void GetFaceNode();
+    virtual void ClampToGround();
+    virtual void DetachHavok();
+    virtual void InitHavok();
+    virtual void Load3D();
+    virtual void Release3DRelatedData();
+    virtual void Set3D();
+    virtual void ShouldBackgroundClone();
+    virtual void IsReadyForAttach();
     virtual void vf139();
     virtual void vf140();
-    virtual void vf141();
-    virtual void vf142();
-    virtual void vf143();
-    virtual void vf144();
-    virtual void vf145();
-    virtual void vf146();
-    virtual void vf147();
-    virtual void vf148();
-    virtual void vf149();
-    virtual void vf150();
-    virtual void vf151();
-    virtual void vf152();
-    virtual void vf153();
-    virtual void vf154();
-    virtual void vf155();
-    virtual void vf156();
-    virtual void vf157();
-    virtual void vf158();
-    virtual void vf159();
-    virtual void vf160();
+    virtual void GetFullyLoaded3D();
+    virtual void Is3rdPersonVisible();
+    virtual void PopulateGraphProjectsToLoad();
+    virtual void GetTESModel();
+    virtual void GetVisualsRace();
+    virtual void GetPhysicsTransform();
+    virtual void GetBoundMin();
+    virtual void GetBoundMax();
+    virtual void GetBehaviorRootNameOverrides();
+    virtual void GetBehaviorRootNameReplacement();
+    virtual void GetBehaviorRootData();
+    virtual void OnHeadInitialized();
+    virtual void InitNonNPCAnimation();
+    virtual void CheckAndFixSkinAndBoneOrder();
+    virtual void ModifyAnimationUpdateData();
+    virtual void ShouldSaveAnimationOnUnloading();
+    virtual void ShouldSaveAnimationOnSaving();
+    virtual void ShouldPerformRevert();
+    virtual void UpdateAnimation();
+    virtual void CollectPickNodes();
     virtual Object3* vf161(unsigned char);
 };
 
@@ -8205,7 +8205,7 @@ struct AIProcess
     unsigned char ucProcessLevel;
 };
 
-extern Object2* pPlayer_2;
+extern PlayerCharacter* pPlayer_2;
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern void* TESObjectREFR_pPlayerRefr;
@@ -8488,7 +8488,7 @@ bool Actor::QMountCanEnterCombat() {
 // @f4 0x140db4f80
 namespace ns_Actor_IsOnFlyingMount {
 class Actor;
-struct RefCountSub {
+struct NiRefObject {
     virtual void Slot0();
     virtual void Destroy();
     volatile long refCount;
@@ -8514,7 +8514,7 @@ bool Actor_IsOnFlyingMount(void* object)
     }
 
     if (spmount) {
-        RefCountSub* rc = (RefCountSub*)((char*)spmount + 0x20);
+        NiRefObject* rc = (NiRefObject*)((char*)spmount + 0x20);
         long old = _InterlockedExchangeAdd(&rc->refCount, -1) - 1;
         if ((old & 0x3FF) == 0) {
             rc->Destroy();
@@ -8914,7 +8914,7 @@ struct BGSDefaultObjectManager {
     TESForm* undeadKeyword;
 };
 
-struct KeywordHolder {
+struct TESObjectREFR {
     virtual void Slot0();
     virtual bool HasKeyword(TESForm* keyword, void* context);
 };
@@ -8936,7 +8936,7 @@ extern "C" BGSDefaultObjectManager& BSTSingletonImplicit_BGSDefaultObjectManager
 struct Actor {
     virtual void Slot0();
     char pad08[0x48];
-    KeywordHolder keywords;
+    TESObjectREFR keywords;
     char pad58[0x300 - 0x58];
     AIProcess* pCurrentProcess;
 
@@ -8946,7 +8946,7 @@ struct Actor {
 bool Actor::CalculateCachedOwnerIsUndead() const
 {
     TESForm* kw = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance().undeadKeyword;
-    bool undead = kw && kw->formType == 4 && const_cast<KeywordHolder&>(keywords).HasKeyword(kw, 0);
+    bool undead = kw && kw->formType == 4 && const_cast<TESObjectREFR&>(keywords).HasKeyword(kw, 0);
     CachedValues* flags = pCurrentProcess ? pCurrentProcess->GetFlags() : 0;
     if (flags) {
         if (undead) flags->uiBooleanValues |= 4; else flags->uiBooleanValues &= ~4u;
@@ -8960,9 +8960,9 @@ bool Actor::CalculateCachedOwnerIsUndead() const
 namespace ns_Actor_CalculateCachedOwnerIsNPC {
 
 // The interface a reference carries at +0x50.
-struct KeywordHolder
+struct TESObjectREFR
 {
-	virtual ~KeywordHolder();
+	virtual ~TESObjectREFR();
 	virtual bool HasKeyword(Form* a_keyword, unsigned int a_data);
 };
 
@@ -9239,7 +9239,7 @@ struct Actor
 	void* unk38;
 	void* unk40;
 	void* unk48;
-	KeywordHolder keywords;
+	TESObjectREFR keywords;
 	void* unk58;
 	void* unk60;
 	void* unk68;
@@ -9372,7 +9372,7 @@ struct BSAutoWriteLock
     BSReadWriteLock* lock;
 };
 
-struct Inner
+struct BaseExtraList
 {
     bool BaseExtraList_HasExtra(uint8_t id) throw();
 };
@@ -9380,7 +9380,7 @@ struct Inner
 struct ExtraDataList
 {
     char pad00[8];
-    Inner ExtraData;            // 0x08
+    BaseExtraList ExtraData;            // 0x08
     char pad09[0x20 - 0x9];
     BSReadWriteLock ExtraRWLock;   // 0x20
 };
@@ -9960,20 +9960,20 @@ void Actor_InitValues(char* self)
 namespace ns_Actor_SwitchRace {
 struct Actor;
 struct Object2;
-struct Object4;
+struct TESNPC;
 struct Object6;
 
 
-struct Object4
+struct TESNPC
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void vf5();
     virtual void vf6();
-    virtual unsigned char vf7(TESRace*);
+    virtual unsigned char InitializeData(TESRace*);
 };
 
 struct Object6
@@ -10255,7 +10255,7 @@ struct Actor
 struct Object2
 {
     uint8_t pad0[0x1b0];
-    Object4 m1b0;
+    TESNPC m1b0;
     TESRace* m1b8;
     uint8_t pad1c0[0xa8];
     TESRace* m268;
@@ -10292,7 +10292,7 @@ void Actor::SwitchRace(TESRace* apRace, bool abTemporary, bool abCastPermanentMa
                 }
                 Object2* pRaceData = data_pObjectReference;
                 m488 |= 1;
-                if (pRaceData->m1b0.vf7(apRace) != 0)
+                if (pRaceData->m1b0.InitializeData(apRace) != 0)
                 {
                     AIProcess_Set3DUpdateFlag(pCurrentProcess, 0x24);
                     ActorState_Revert((uint8_t*)this + 0x128, 0);
@@ -10659,7 +10659,7 @@ public:
     virtual void GetDecalGroup();
     virtual void InitDefaultWornImpl();
     virtual void HasKeywordHelper();
-    virtual void Slot198();
+    virtual void PlayPickUpSound();
     virtual float GetAimPitch() const;
 
     NiMatrix3& GetOrientation(NiMatrix3& arOrientation) const;
@@ -10679,147 +10679,147 @@ class PlayerControls
 {
 public:
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void Slot5();
     virtual void Slot6();
-    virtual void Slot7();
-    virtual void Slot8();
-    virtual void Slot9();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
-    virtual void Slot16();
-    virtual void Slot17();
-    virtual void Slot18();
-    virtual void Slot19();
-    virtual void Slot20();
-    virtual void Slot21();
-    virtual void Slot22();
-    virtual void Slot23();
-    virtual void Slot24();
-    virtual void Slot25();
-    virtual void Slot26();
-    virtual void Slot27();
-    virtual void Slot28();
-    virtual void Slot29();
-    virtual void Slot30();
-    virtual void Slot31();
-    virtual void Slot32();
-    virtual void Slot33();
-    virtual void Slot34();
-    virtual void Slot35();
-    virtual void Slot36();
-    virtual void Slot37();
-    virtual void Slot38();
-    virtual void Slot39();
-    virtual void Slot40();
-    virtual void Slot41();
-    virtual void Slot42();
-    virtual void Slot43();
-    virtual void Slot44();
-    virtual void Slot45();
-    virtual void Slot46();
-    virtual void Slot47();
-    virtual void Slot48();
-    virtual void Slot49();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange();
+    virtual void RemoveChange();
+    virtual void FindInFileFast();
+    virtual void CheckSaveGame();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void InitItemImpl();
+    virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType();
+    virtual void GetFormDetailedString();
+    virtual void GetKnown();
+    virtual void GetRandomAnim();
+    virtual void GetPlayable();
+    virtual void IsHeadingMarker();
+    virtual void IsHeadtrackMarker();
+    virtual void GetDangerous();
+    virtual void QHasCurrents();
+    virtual void GetObstacle();
+    virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap();
+    virtual void GetMustUpdate();
+    virtual void SetOnLocalMap();
+    virtual void GetIgnoredBySandbox();
+    virtual void SetDelete();
+    virtual void SetAltered();
+    virtual void SaveObjectBound();
+    virtual void LoadObjectBound();
+    virtual void SavePreviewTransform();
+    virtual void LoadPreviewTransform();
+    virtual void IsBoundObject();
+    virtual void IsObject();
+    virtual void IsMagicItem();
+    virtual void IsWater();
     virtual void Slot50();
     virtual void Slot51();
-    virtual void Slot52();
-    virtual void Slot53();
-    virtual void Slot54();
-    virtual void Slot55();
-    virtual void Slot56();
-    virtual void Slot57();
-    virtual void Slot58();
-    virtual void Slot59();
-    virtual void Slot60();
-    virtual void Slot61();
-    virtual void Slot62();
-    virtual void Slot63();
-    virtual void Slot64();
-    virtual void Slot65();
-    virtual void Slot66();
-    virtual void Slot67();
-    virtual void Slot68();
-    virtual void Slot69();
-    virtual void Slot70();
-    virtual void Slot71();
-    virtual void Slot72();
-    virtual void Slot73();
-    virtual void Slot74();
-    virtual void Slot75();
+    virtual void GetRefCount();
+    virtual void GetTextForParsedSubTag();
+    virtual void Copy();
+    virtual void BelongsInGroup();
+    virtual void CreateGroupData();
+    virtual void GetFormEditorIDLength();
+    virtual void GetFormEditorID();
+    virtual void SetFormEditorID();
+    virtual void IsParentForm();
+    virtual void IsParentFormTree();
+    virtual void IsFormTypeChild();
+    virtual void LoopingActivate();
+    virtual void Activate();
+    virtual void SetFormID();
+    virtual void GetObjectTypeName();
+    virtual void QAvailableInGame();
+    virtual void GetObjectTemplate();
+    virtual void GetPreviewTransform();
+    virtual void GetSoundTagComponent();
+    virtual void GetFilledSlots();
+    virtual void GetFilledSlotsImpl();
+    virtual void GetDesirability();
+    virtual void Predestroy();
+    virtual void PreModelLoaderQueueing();
     virtual void Slot76();
     virtual void Slot77();
-    virtual void Slot78();
-    virtual void Slot79();
-    virtual void Slot80();
-    virtual void Slot81();
-    virtual void Slot82();
-    virtual void Slot83();
-    virtual void Slot84();
-    virtual void Slot85();
-    virtual void Slot86();
-    virtual void Slot87();
-    virtual void Slot88();
-    virtual void Slot89();
-    virtual void Slot90();
-    virtual void Slot91();
-    virtual void Slot92();
-    virtual void Slot93();
-    virtual void Slot94();
-    virtual void Slot95();
-    virtual void Slot96();
-    virtual void Slot97();
-    virtual void Slot98();
-    virtual void Slot99();
-    virtual void Slot100();
-    virtual void Slot101();
-    virtual void Slot102();
-    virtual void Slot103();
-    virtual void Slot104();
-    virtual void Slot105();
-    virtual void Slot106();
-    virtual void Slot107();
-    virtual void Slot108();
-    virtual void Slot109();
-    virtual void Slot110();
-    virtual void Slot111();
+    virtual void IsTalking();
+    virtual void ForceEditorLocation();
+    virtual void Update3DPosition();
+    virtual void UpdateSoundCallBack();
+    virtual void SetDialoguewithPlayer();
+    virtual void AddDynamicIdleCRC();
+    virtual void GetPreviousDynamicIdleCRCS();
+    virtual void GetFullLODRef();
+    virtual void SetFullLODRef();
+    virtual void GetSequencer();
+    virtual void QCanUpdateSync();
+    virtual void GetAllowPromoteToPersistent();
+    virtual void DoesFloat();
+    virtual void CheckForCurrentAliasPackage();
+    virtual void GetCurrentScene();
+    virtual void SetCurrentScene();
+    virtual void UpdateInDialogue();
+    virtual void GetExclusiveBranch();
+    virtual void SetExclusiveBranch();
+    virtual void StopCurrentDialogue();
+    virtual void FadeCurrentDialogue();
+    virtual void PauseCurrentDialogue();
+    virtual void ResumeCurrentDialogue();
+    virtual void SetActorCause();
+    virtual void GetActorCause();
+    virtual void GetActorWidthOrRefDiameter();
+    virtual void GetActorHeightOrRefBound();
+    virtual void GetStartingAngle();
+    virtual void GetStartingLocation();
+    virtual void SetStartingPosition();
+    virtual void UpdateRefLight();
+    virtual void RemoveItem();
+    virtual void AddWornOutfitImpl();
+    virtual void AddWornItem();
     virtual void Slot112();
     virtual void Slot113();
-    virtual void Slot114();
-    virtual void Slot115();
-    virtual void Slot116();
-    virtual void Slot117();
-    virtual void Slot118();
-    virtual void Slot119();
-    virtual void Slot120();
-    virtual void Slot121();
-    virtual void Slot122();
-    virtual void Slot123();
-    virtual void Slot124();
-    virtual void Slot125();
-    virtual void Slot126();
-    virtual void Slot127();
-    virtual void Slot128();
-    virtual void Slot129();
-    virtual void Slot130();
-    virtual void Slot131();
-    virtual void Slot132();
-    virtual void Slot133();
-    virtual void Slot134();
-    virtual void Slot135();
-    virtual void Slot136();
-    virtual void Slot137();
-    virtual void Slot138();
+    virtual void SetEquipStateLocked();
+    virtual void SendContainerChangedEvent();
+    virtual void UnequipArmorFromSlot();
+    virtual void RemoveAllObjectsWorn();
+    virtual void PostRemoveWornObject();
+    virtual void Set3DUpdateFlag();
+    virtual void ClearAll3DUpdateFlags();
+    virtual void AdjustItemWeight();
+    virtual void AddObjecttoContainer();
+    virtual void GetLookingAtLocation();
+    virtual void GetMagicCaster();
+    virtual void GetMagicTarget();
+    virtual void IsChild();
+    virtual void GetTemplateActorBase();
+    virtual void SetTemplateActorBase();
+    virtual void GetFaceNodeSkinned();
+    virtual void GetFaceNode();
+    virtual void ClampToGround();
+    virtual void DetachHavok();
+    virtual void InitHavok();
+    virtual void Load3D();
+    virtual void Release3DRelatedData();
+    virtual void Set3D();
+    virtual void ShouldBackgroundClone();
+    virtual void IsReadyForAttach();
     virtual void Slot139();
     virtual void Slot140();
-    virtual void Slot141();
+    virtual void GetFullyLoaded3D();
     virtual bool IsFreeLooking();
 };
 
@@ -11422,10 +11422,10 @@ extern "C" void Actor_ResetTweenerReferenceFrame(Actor* self)
 namespace ns_Actor_InitTweeningCorrection {
 // src: PC_PDB_2019 0x140db7aa0
 
-struct RefObj {
-    virtual ~RefObj() {}
-    virtual void Slot1() {}
-    virtual void Slot2() {}
+struct IMovementSetTweener {
+    virtual ~IMovementSetTweener() {}
+    virtual void SetupTweenerForNextAnim() {}
+    virtual void ClearTweenerData() {}
     virtual void Release() {}
 };
 
@@ -11433,7 +11433,7 @@ struct MovementControllerNPC {
     virtual ~MovementControllerNPC() {}
     virtual void RegisterInterface() {}
     virtual void Slot2() {}
-    virtual RefObj* QueryTarget(const void* typeId);
+    virtual IMovementSetTweener* QueryTarget(const void* typeId);
     long refCount;
 };
 
@@ -11457,7 +11457,7 @@ public:
 void Actor::InitTweeningCorrection() {
     SmartPtr<MovementControllerNPC> controller(spMovementController);
     if (controller.ptr) {
-        RefObj* r = controller.ptr->QueryTarget(&IMovementSetTweener_TypeString);
+        IMovementSetTweener* r = controller.ptr->QueryTarget(&IMovementSetTweener_TypeString);
         if (r) r->Release();
         if (_InterlockedDecrement(&controller.ptr->refCount) == 0) delete controller.ptr;
     }
@@ -11468,7 +11468,7 @@ void Actor::InitTweeningCorrection() {
 namespace ns_Actor_IsTweenerActive {
 struct Actor;
 struct MovementControllerNPC;
-struct Object3;
+struct IMovementQueryTweener;
 
 struct Actor
 {
@@ -11482,18 +11482,18 @@ struct MovementControllerNPC
     virtual void vf0(int);
     virtual void RegisterInterface();
     virtual void vf2();
-    virtual Object3* vf3(void*);
+    virtual IMovementQueryTweener* vf3(void*);
     int uiRefCount;
 };
 
-struct Object3
+struct IMovementQueryTweener
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual uint8_t vf5();
+    virtual void GetTransform();
+    virtual void GetCCTransform();
+    virtual void GetSpeeds();
+    virtual void GetCorrection();
+    virtual uint8_t GetTweenerActive();
 };
 
 extern unsigned char IMovementQueryTweener_TypeString[];
@@ -11507,10 +11507,10 @@ uint8_t Actor::IsTweenerActive()
         _InterlockedIncrement((long*)&value->uiRefCount);
         if (value != 0)
         {
-            Object3* result = value->vf3(IMovementQueryTweener_TypeString);
+            IMovementQueryTweener* result = value->vf3(IMovementQueryTweener_TypeString);
             if (result != 0)
             {
-                value8 = result->vf5();
+                value8 = result->GetTweenerActive();
             }
             if (_InterlockedDecrement((long*)&value->uiRefCount) == 0)
             {
@@ -11525,7 +11525,7 @@ uint8_t Actor::IsTweenerActive()
 // @f4 0x140db7b70
 namespace ns_Actor_GetTweenerTimeRemaining {
 struct MovementControllerNPC;
-struct Object3;
+struct IMovementQueryTweener;
 
 struct Actor
 {
@@ -11539,19 +11539,19 @@ struct MovementControllerNPC
     virtual void vf0(int);
     virtual void RegisterInterface();
     virtual void vf2();
-    virtual Object3* vf3(void*);
+    virtual IMovementQueryTweener* vf3(void*);
     int uiRefCount; // +0x8
 };
 
-struct Object3
+struct IMovementQueryTweener
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual float vf6();
+    virtual void GetTransform();
+    virtual void GetCCTransform();
+    virtual void GetSpeeds();
+    virtual void GetCorrection();
+    virtual void GetTweenerActive();
+    virtual float GetTweenerTimeRemaining();
 };
 
 extern unsigned char IMovementQueryTweener_TypeString[];
@@ -11565,10 +11565,10 @@ float Actor::GetTweenerTimeRemaining()
         _InterlockedIncrement((long*)&value->uiRefCount);
         if (value != 0)
         {
-            Object3* obj3 = value->vf3(IMovementQueryTweener_TypeString);
+            IMovementQueryTweener* obj3 = value->vf3(IMovementQueryTweener_TypeString);
             if (obj3 != 0)
             {
-                result = obj3->vf6();
+                result = obj3->GetTweenerTimeRemaining();
             }
             if (_InterlockedDecrement((long*)&value->uiRefCount) == 0)
             {
@@ -11690,12 +11690,12 @@ namespace ns_Actor_SetFlyState {
 // Sets the 3-bit state kept in bits 14-16 of the flags at +0x130 and runs the
 // enter/leave side effects for the change.
 
-struct StateNode
+struct TESObjectCELL
 {
     uint32_t unk00;
     uint32_t unk04;
-    uint64_t unk08;
-    uint32_t flags;              // +0x10
+    uint64_t SourceFiles;
+    uint32_t iFormFlags;              // +0x10
 };
 
 struct TESRace
@@ -11735,31 +11735,31 @@ struct StateBase
     }
 };
 
-class StateFront
+class TESObjectREFR
 {
 public:
-    virtual void V00(); virtual void V01(); virtual void V02(); virtual void V03();
-    virtual void V04(); virtual void V05(); virtual void V06(); virtual void V07();
-    virtual void V08(); virtual void V09(); virtual void V10(); virtual void V11();
-    virtual void V12(); virtual void V13(); virtual void V14(); virtual void V15();
-    virtual void V16(); virtual void V17(); virtual void V18(); virtual void V19();
-    virtual void V20(); virtual void V21(); virtual void V22(); virtual void V23();
-    virtual void V24(); virtual void V25(); virtual void V26(); virtual void V27();
-    virtual void V28(); virtual void V29(); virtual void V30(); virtual void V31();
-    virtual void V32(); virtual void V33();
+    virtual void V00(); virtual void GetFormComponentType(); virtual void InitializeDataComponent(); virtual void ClearDataComponent();
+    virtual void InitComponent(); virtual void V05(); virtual void V06(); virtual void InitializeData();
+    virtual void ClearData(); virtual void Load(); virtual void LoadPartial(); virtual void LoadEdit();
+    virtual void CreateDuplicateForm(); virtual void AddChange(); virtual void RemoveChange(); virtual void FindInFileFast();
+    virtual void CheckSaveGame(); virtual void SaveGame(); virtual void LoadGame(); virtual void InitLoadGame();
+    virtual void FinishLoadGame(); virtual void Revert(); virtual void InitItemImpl(); virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile(); virtual void GetSavedFormType(); virtual void GetFormDetailedString(); virtual void GetKnown();
+    virtual void GetRandomAnim(); virtual void GetPlayable(); virtual void IsHeadingMarker(); virtual void IsHeadtrackMarker();
+    virtual void GetDangerous(); virtual void QHasCurrents();
     virtual bool CanRevive();    // +0x110
 
     uint64_t    unk08[9];
     StateSource source;          // +0x50
     uint64_t    unk58[12];
-    StateNode*  node;            // +0xb8
+    TESObjectCELL*  pParentCell;            // +0xb8
     uint64_t    unkc0;
-    float       height;          // +0xc8
+    float       data_Angle_z;          // +0xc8
     uint32_t    unkcc;
     uint64_t    unkd0[11];
 };
 
-class Actor : public StateFront, public StateBase
+class Actor : public TESObjectREFR, public StateBase
 {
 public:
     bool Actor_SetFlyState(uint32_t state);
@@ -11795,8 +11795,8 @@ bool Actor::Actor_SetFlyState(uint32_t aeState)
 
         void* pworld = TESObjectREFR_GetWorldSpace(this);
         if (pworld) {
-            StateNode* n = node;
-            bool marked = n ? (bool)((n->flags >> 13) & 1) : false;
+            TESObjectCELL* n = pParentCell;
+            bool marked = n ? (bool)((n->iFormFlags >> 13) & 1) : false;
             if (state == 0) {
                 if (marked) {
                     TESWorldSpace_RemoveFromSky(pworld, this);
@@ -11814,7 +11814,7 @@ bool Actor::Actor_SetFlyState(uint32_t aeState)
                 NiPoint3 point;
                 point.x = target->value;
                 point.y = 0.0f;
-                point.z = height;
+                point.z = data_Angle_z;
                 TESObjectREFR_SetAngleOnReference(this, &point);
             }
         }
@@ -11856,25 +11856,25 @@ extern "C" void Actor_SetWantSprinting(void* rcx, uint8_t rdx_in, uint32_t r8_in
 
 // @f4 0x140db8460
 namespace ns_Actor_GetWantSprinting {
-class SubObject
+class IAnimationGraphManagerHolder
 {
 public:
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078();
+    virtual void NotifyAnimationGraphImpl();
+    virtual void EventSuccessfullyProcessed();
+    virtual void ModifyInitialAnimationStateImpl();
+    virtual void GetAnimationGraphManagerImpl();
+    virtual void SetAnimationGraphManagerImpl();
+    virtual void PopulateGraphNodesToTarget();
+    virtual void ConstructAnimationGraph();
+    virtual void InitializeAnimationGraphVariables();
+    virtual void SetupAnimEventSinks();
+    virtual void DoFailedToLoadGraph();
+    virtual void CreateAnimationChannels();
+    virtual void PostCreateAnimationGraphManager();
+    virtual void PostChangeAnimationManager();
+    virtual void ShouldUpdateAnimation();
+    virtual void GetGraphVariableCacheSize();
     virtual void unknown080();
     virtual void unknown088();
     virtual void unknown090(int count, int* result);
@@ -11883,7 +11883,7 @@ public:
 struct Actor
 {
     uint8_t unknown000[0x48];
-    SubObject unknown048;
+    IAnimationGraphManagerHolder unknown048;
     bool GetWantSprinting();
 };
 
@@ -12045,16 +12045,16 @@ struct StandInAnimDriver {
     virtual void V0(); virtual void V1(); virtual void V2();
     virtual void* GetDriver(const void* key);   // vtable +0x18
 };
-struct StandInMovement {
-    virtual void V0(); virtual void V1(); virtual void V2();
+struct IMovementQueryDeltas {
+    virtual void V0(); virtual void GetMovementSpeed(); virtual void GetMovementDirection();
     virtual struct StandInTurnState* GetState();   // vtable +0x18
 };
 struct StandInTurnState { char pad[8]; float turn; };
-struct StandInActorHolder {
-    virtual void V0(); virtual void V1(); virtual void V2();
-    virtual StandInMovement* GetMovement(const void* key);   // vtable +0x18
+struct MovementControllerAI {
+    virtual void V0(); virtual void RegisterInterface(); virtual void V2();
+    virtual IMovementQueryDeltas* GetMovement(const void* key);   // vtable +0x18
 };
-    struct Actor { char pad[0x318]; StandInActorHolder* pHolder;
+    struct Actor { char pad[0x318]; MovementControllerAI* pHolder;
     bool GetTurning() const;
 };
 
@@ -12064,9 +12064,9 @@ extern float fSmallAngleSpeedS_Actor;
 // src: PC_PDB_2019 0x140db8730
 bool Actor::GetTurning() const {
     bool result = false;
-    StandInActorHolder* holder = pHolder;
+    MovementControllerAI* holder = pHolder;
     if (holder) {
-        StandInMovement* m = holder->GetMovement(&IMovementQueryDeltas_TypeString);
+        IMovementQueryDeltas* m = holder->GetMovement(&IMovementQueryDeltas_TypeString);
         if (m) {
             float t = m->GetState()->turn;
             float a = (t < 0.0f) ? -t : t;
@@ -12699,7 +12699,7 @@ struct TESRace {
     uint32_t flags;
 };
 
-class PackageCheck {
+class TESObjectREFR {
 public:
     virtual void v00();
     virtual bool Check(void* package, uint32_t mode);
@@ -12712,7 +12712,7 @@ struct Actor {
     bool Actor_ShouldCutNavmesh();
 
     uint8_t unk00[0x50];
-    PackageCheck check;
+    TESObjectREFR check;
     uint8_t unk58[0xd8];
     uint32_t stateFlags;
     uint8_t unk134[0x2e4];
@@ -13140,16 +13140,16 @@ struct FindItemFunctor
     uint16_t* count;
 };
 
-struct RefCounted
+struct TBO_InstanceData
 {
     virtual void Destroy(uint32_t flags);
-    long refCount;
+    long uiRefCount;
 };
 
 struct ItemHandle
 {
     void*       owner;
-    RefCounted* extra;
+    TBO_InstanceData* extra;
 };
 
 class Actor
@@ -13351,8 +13351,8 @@ void Actor::ProcessScriptedEquip(TESForm* apObj, bool abEquipLockState, bool abS
         ItemHandle handle;
         BGSObjectInstance_ctor_TESForm(&handle, apObj, 0);
         ActorEquipManager_EquipObject(BSTSingletonSDMBase_pinstanceS_ActorEquipManager, this, &handle, 0, count, 0, true, abEquipLockState, !abSilent, false, abEquipLockState);
-        RefCounted* extra = handle.extra;
-        if (extra && _InterlockedDecrement(&extra->refCount) == 0)
+        TBO_InstanceData* extra = handle.extra;
+        if (extra && _InterlockedDecrement(&extra->uiRefCount) == 0)
             extra->Destroy(1);
 
         if (this == TESObjectREFR_pPlayerRefr && !abSilent)
@@ -13658,298 +13658,298 @@ struct ActorPackagePointer {
 class ActorPackageActorView {
 public:
     virtual void v000();
-    virtual void v001();
-    virtual void v002();
-    virtual void v003();
-    virtual void v004();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void v005();
     virtual void v006();
-    virtual void v007();
-    virtual void v008();
-    virtual void v009();
-    virtual void v010();
-    virtual void v011();
-    virtual void v012();
-    virtual void v013();
-    virtual void v014();
-    virtual void v015();
-    virtual void v016();
-    virtual void v017();
-    virtual void v018();
-    virtual void v019();
-    virtual void v020();
-    virtual void v021();
-    virtual void v022();
-    virtual void v023();
-    virtual void v024();
-    virtual void v025();
-    virtual void v026();
-    virtual void v027();
-    virtual void v028();
-    virtual void v029();
-    virtual void v030();
-    virtual void v031();
-    virtual void v032();
-    virtual void v033();
-    virtual void v034();
-    virtual void v035();
-    virtual void v036();
-    virtual void v037();
-    virtual void v038();
-    virtual void v039();
-    virtual void v040();
-    virtual void v041();
-    virtual void v042();
-    virtual void v043();
-    virtual void v044();
-    virtual void v045();
-    virtual void v046();
-    virtual void v047();
-    virtual void v048();
-    virtual void v049();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange();
+    virtual void RemoveChange();
+    virtual void FindInFileFast();
+    virtual void CheckSaveGame();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void InitItemImpl();
+    virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType();
+    virtual void GetFormDetailedString();
+    virtual void GetKnown();
+    virtual void GetRandomAnim();
+    virtual void GetPlayable();
+    virtual void IsHeadingMarker();
+    virtual void IsHeadtrackMarker();
+    virtual void GetDangerous();
+    virtual void QHasCurrents();
+    virtual void GetObstacle();
+    virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap();
+    virtual void GetMustUpdate();
+    virtual void SetOnLocalMap();
+    virtual void GetIgnoredBySandbox();
+    virtual void SetDelete();
+    virtual void SetAltered();
+    virtual void SaveObjectBound();
+    virtual void LoadObjectBound();
+    virtual void SavePreviewTransform();
+    virtual void LoadPreviewTransform();
+    virtual void IsBoundObject();
+    virtual void IsObject();
+    virtual void IsMagicItem();
+    virtual void IsWater();
     virtual void v050();
     virtual void v051();
-    virtual void v052();
-    virtual void v053();
-    virtual void v054();
-    virtual void v055();
-    virtual void v056();
-    virtual void v057();
-    virtual void v058();
-    virtual void v059();
-    virtual void v060();
-    virtual void v061();
-    virtual void v062();
-    virtual void v063();
-    virtual void v064();
-    virtual void v065();
-    virtual void v066();
-    virtual void v067();
-    virtual void v068();
-    virtual void v069();
-    virtual void v070();
-    virtual void v071();
-    virtual void v072();
-    virtual void v073();
-    virtual void v074();
-    virtual void v075();
+    virtual void GetRefCount();
+    virtual void GetTextForParsedSubTag();
+    virtual void Copy();
+    virtual void BelongsInGroup();
+    virtual void CreateGroupData();
+    virtual void GetFormEditorIDLength();
+    virtual void GetFormEditorID();
+    virtual void SetFormEditorID();
+    virtual void IsParentForm();
+    virtual void IsParentFormTree();
+    virtual void IsFormTypeChild();
+    virtual void LoopingActivate();
+    virtual void Activate();
+    virtual void SetFormID();
+    virtual void GetObjectTypeName();
+    virtual void QAvailableInGame();
+    virtual void GetObjectTemplate();
+    virtual void GetPreviewTransform();
+    virtual void GetSoundTagComponent();
+    virtual void GetFilledSlots();
+    virtual void GetFilledSlotsImpl();
+    virtual void GetDesirability();
+    virtual void Predestroy();
+    virtual void PreModelLoaderQueueing();
     virtual void v076();
     virtual void v077();
-    virtual void v078();
-    virtual void v079();
-    virtual void v080();
-    virtual void v081();
-    virtual void v082();
-    virtual void v083();
-    virtual void v084();
-    virtual void v085();
-    virtual void v086();
-    virtual void v087();
-    virtual void v088();
-    virtual void v089();
-    virtual void v090();
-    virtual void v091();
-    virtual void v092();
-    virtual void v093();
-    virtual void v094();
-    virtual void v095();
-    virtual void v096();
-    virtual void v097();
-    virtual void v098();
-    virtual void v099();
-    virtual void v100();
-    virtual void v101();
-    virtual void v102();
-    virtual void v103();
-    virtual void v104();
-    virtual void v105();
-    virtual void v106();
-    virtual void v107();
-    virtual void v108();
-    virtual void v109();
-    virtual void v110();
-    virtual void v111();
+    virtual void IsTalking();
+    virtual void ForceEditorLocation();
+    virtual void Update3DPosition();
+    virtual void UpdateSoundCallBack();
+    virtual void SetDialoguewithPlayer();
+    virtual void AddDynamicIdleCRC();
+    virtual void GetPreviousDynamicIdleCRCS();
+    virtual void GetFullLODRef();
+    virtual void SetFullLODRef();
+    virtual void GetSequencer();
+    virtual void QCanUpdateSync();
+    virtual void GetAllowPromoteToPersistent();
+    virtual void DoesFloat();
+    virtual void CheckForCurrentAliasPackage();
+    virtual void GetCurrentScene();
+    virtual void SetCurrentScene();
+    virtual void UpdateInDialogue();
+    virtual void GetExclusiveBranch();
+    virtual void SetExclusiveBranch();
+    virtual void StopCurrentDialogue();
+    virtual void FadeCurrentDialogue();
+    virtual void PauseCurrentDialogue();
+    virtual void ResumeCurrentDialogue();
+    virtual void SetActorCause();
+    virtual void GetActorCause();
+    virtual void GetActorWidthOrRefDiameter();
+    virtual void GetActorHeightOrRefBound();
+    virtual void GetStartingAngle();
+    virtual void GetStartingLocation();
+    virtual void SetStartingPosition();
+    virtual void UpdateRefLight();
+    virtual void RemoveItem();
+    virtual void AddWornOutfitImpl();
+    virtual void AddWornItem();
     virtual void v112();
     virtual void v113();
-    virtual void v114();
-    virtual void v115();
-    virtual void v116();
-    virtual void v117();
-    virtual void v118();
-    virtual void v119();
-    virtual void v120();
-    virtual void v121();
-    virtual void v122();
-    virtual void v123();
-    virtual void v124();
-    virtual void v125();
-    virtual void v126();
-    virtual void v127();
-    virtual void v128();
-    virtual void v129();
-    virtual void v130();
-    virtual void v131();
-    virtual void v132();
-    virtual void v133();
-    virtual void v134();
-    virtual void v135();
-    virtual void v136();
-    virtual void v137();
-    virtual void v138();
+    virtual void SetEquipStateLocked();
+    virtual void SendContainerChangedEvent();
+    virtual void UnequipArmorFromSlot();
+    virtual void RemoveAllObjectsWorn();
+    virtual void PostRemoveWornObject();
+    virtual void Set3DUpdateFlag();
+    virtual void ClearAll3DUpdateFlags();
+    virtual void AdjustItemWeight();
+    virtual void AddObjecttoContainer();
+    virtual void GetLookingAtLocation();
+    virtual void GetMagicCaster();
+    virtual void GetMagicTarget();
+    virtual void IsChild();
+    virtual void GetTemplateActorBase();
+    virtual void SetTemplateActorBase();
+    virtual void GetFaceNodeSkinned();
+    virtual void GetFaceNode();
+    virtual void ClampToGround();
+    virtual void DetachHavok();
+    virtual void InitHavok();
+    virtual void Load3D();
+    virtual void Release3DRelatedData();
+    virtual void Set3D();
+    virtual void ShouldBackgroundClone();
+    virtual void IsReadyForAttach();
     virtual void v139();
     virtual void v140();
-    virtual void v141();
-    virtual void v142();
-    virtual void v143();
-    virtual void v144();
-    virtual void v145();
-    virtual void v146();
-    virtual void v147();
-    virtual void v148();
-    virtual void v149();
-    virtual void v150();
-    virtual void v151();
-    virtual void v152();
-    virtual void v153();
-    virtual void v154();
-    virtual void v155();
-    virtual void v156();
-    virtual void v157();
-    virtual void v158();
-    virtual void v159();
-    virtual void v160();
+    virtual void GetFullyLoaded3D();
+    virtual void Is3rdPersonVisible();
+    virtual void PopulateGraphProjectsToLoad();
+    virtual void GetTESModel();
+    virtual void GetVisualsRace();
+    virtual void GetPhysicsTransform();
+    virtual void GetBoundMin();
+    virtual void GetBoundMax();
+    virtual void GetBehaviorRootNameOverrides();
+    virtual void GetBehaviorRootNameReplacement();
+    virtual void GetBehaviorRootData();
+    virtual void OnHeadInitialized();
+    virtual void InitNonNPCAnimation();
+    virtual void CheckAndFixSkinAndBoneOrder();
+    virtual void ModifyAnimationUpdateData();
+    virtual void ShouldSaveAnimationOnUnloading();
+    virtual void ShouldSaveAnimationOnSaving();
+    virtual void ShouldPerformRevert();
+    virtual void UpdateAnimation();
+    virtual void CollectPickNodes();
     virtual void v161();
     virtual void v162();
-    virtual void v163();
-    virtual void v164();
-    virtual void v165();
-    virtual void v166();
-    virtual void v167();
-    virtual void v168();
-    virtual void v169();
-    virtual void v170();
-    virtual void v171();
-    virtual void v172();
-    virtual void v173();
-    virtual void v174();
-    virtual void v175();
-    virtual void v176();
-    virtual void v177();
-    virtual void v178();
+    virtual void GetCurrentBiped();
+    virtual void SetBiped();
+    virtual void AttachWeapon();
+    virtual void RemoveWeapon();
+    virtual void CreateInventoryList();
+    virtual void DestroyInventoryList();
+    virtual void SetRunsInLow();
+    virtual void SetObjectReference();
+    virtual void MoveHavok();
+    virtual void GetLinearVelocity();
+    virtual void ApplyMovementDelta();
+    virtual void SetActionComplete();
+    virtual void SetMovementComplete();
+    virtual void Disable();
+    virtual void ResetInventory();
+    virtual void GetCurrent3D();
     virtual void v179();
     virtual void v180();
     virtual void v181();
     virtual void v182();
-    virtual void v183();
-    virtual void v184();
-    virtual void v185();
-    virtual void v186();
-    virtual void v187();
-    virtual void v188();
-    virtual void v189();
-    virtual void v190();
-    virtual void v191();
-    virtual void v192();
-    virtual void v193();
-    virtual void v194();
-    virtual void v195();
-    virtual void v196();
-    virtual void v197();
-    virtual void v198();
-    virtual void v199();
-    virtual void v200();
-    virtual void v201();
-    virtual void v202();
-    virtual void v203();
-    virtual void v204();
-    virtual void v205();
-    virtual void v206();
-    virtual void v207();
-    virtual void v208();
-    virtual void v209();
-    virtual void v210();
-    virtual void v211();
-    virtual void v212();
-    virtual void v213();
-    virtual void v214();
-    virtual void v215();
-    virtual void v216();
-    virtual void v217();
-    virtual void v218();
-    virtual void v219();
-    virtual void v220();
-    virtual void v221();
-    virtual void v222();
-    virtual void v223();
-    virtual void v224();
-    virtual void v225();
-    virtual void v226();
-    virtual void v227();
-    virtual void v228();
-    virtual void v229();
-    virtual void v230();
-    virtual void v231();
-    virtual void v232();
-    virtual void v233();
-    virtual void v234();
-    virtual void v235();
-    virtual void v236();
-    virtual void v237();
-    virtual void v238();
-    virtual void v239();
-    virtual void v240();
-    virtual void v241();
-    virtual void v242();
-    virtual void v243();
-    virtual void v244();
-    virtual void v245();
-    virtual void v246();
-    virtual void v247();
-    virtual void v248();
-    virtual void v249();
-    virtual void v250();
-    virtual void v251();
-    virtual void v252();
-    virtual void v253();
-    virtual void v254();
-    virtual void v255();
-    virtual void v256();
-    virtual void v257();
-    virtual void v258();
-    virtual void v259();
-    virtual void v260();
-    virtual void v261();
-    virtual void v262();
-    virtual void v263();
-    virtual void v264();
-    virtual void v265();
-    virtual void v266();
-    virtual void v267();
-    virtual void v268();
-    virtual void v269();
-    virtual void v270();
-    virtual void v271();
-    virtual void v272();
-    virtual void v273();
-    virtual void v274();
-    virtual void v275();
-    virtual void v276();
-    virtual void v277();
-    virtual void v278();
-    virtual void v279();
-    virtual void v280();
-    virtual void v281();
-    virtual void v282();
-    virtual void v283();
-    virtual void v284();
-    virtual void v285();
-    virtual void v286();
-    virtual void v287();
-    virtual void v288();
-    virtual void v289();
-    virtual void v290();
-    virtual void v291();
-    virtual void* v292();
+    virtual void OnAddCellPerformQueueReference();
+    virtual void DoMoveToHigh();
+    virtual void TryMoveToMiddleLow();
+    virtual void TryChangeSkyCellActorsProcessLevel();
+    virtual void SetDisplayGeometry();
+    virtual void TryUpdateActorLastSeenTime();
+    virtual void SaveGameTest();
+    virtual void GetSaveParentCell();
+    virtual void SetParentCell();
+    virtual void IsDead();
+    virtual void ProcessInWater();
+    virtual void ApplyCurrent();
+    virtual void GetDecalGroup();
+    virtual void InitDefaultWornImpl();
+    virtual void HasKeywordHelper();
+    virtual void PlayPickUpSound();
+    virtual void GetHeading();
+    virtual void SetAvoidanceDisabled();
+    virtual void DrawWeaponMagicHands();
+    virtual void SetPosition();
+    virtual void KillDying();
+    virtual void Resurrect();
+    virtual void PutActorInChairBedQuick();
+    virtual void PutActorOnMountQuick();
+    virtual void Update();
+    virtual void UpdateNoAI();
+    virtual void UpdateMotionDrivenState();
+    virtual void UpdateCharacterControllerSimulationSettings();
+    virtual void PotentiallyFixRagdollState();
+    virtual void UpdateNonRenderSafe();
+    virtual void ShouldHandleEquipNow();
+    virtual void SetCrimeGoldValue();
+    virtual void ModCrimeGoldValue();
+    virtual void RemoveCrimeGoldValue();
+    virtual void GetCrimeGoldValue();
+    virtual void GoToPrison();
+    virtual void ServePrisonTime();
+    virtual void PayFine();
+    virtual void GetCurrentEyeLevel();
+    virtual void SetInDialoguewithPlayer();
+    virtual void GetCannibal();
+    virtual void SetCannibal();
+    virtual void GetVampireFeed();
+    virtual void SetVampireFeed();
+    virtual void InitiateVampireFeedPackage();
+    virtual void InitiateCannibalPackage();
+    virtual void GetEyeHeading();
+    virtual void GetEyeAngles();
+    virtual void GetEyeVector();
+    virtual void SetRefraction();
+    virtual void GetAcrobatics();
+    virtual void Get3DUpdateFlag();
+    virtual void DropObject();
+    virtual void PickUpObject();
+    virtual void AttachArrow();
+    virtual void DetachArrow();
+    virtual void ReloadWeapon();
+    virtual void UseAmmo();
+    virtual void CalculateCachedOwnerIsInCombatantFaction();
+    virtual void GetCombatGroup();
+    virtual void SetCombatGroup();
+    virtual void CheckValidTarget();
+    virtual void InitiateDialogue();
+    virtual void EndDialogue();
+    virtual void SetUpTalkingActivatorActor();
+    virtual void InitiateFlee();
+    virtual void InitiateGetUpPackage();
+    virtual void PutCreatedPackage();
+    virtual void UpdateAlpha();
+    virtual void SetAlpha();
+    virtual void GetAlpha();
+    virtual void IsInCombat();
+    virtual void UpdateCombat();
+    virtual void StopCombat();
+    virtual void GetUsesAttackPercents();
+    virtual void GetPowerAttackPercent();
+    virtual void WeaponSwingCallBack();
+    virtual void SetActorStartingPosition();
+    virtual void SetLifeState();
+    virtual void HasBeenAttacked();
+    virtual void SetBeenAttacked();
+    virtual void UseSkill();
+    virtual void IsAtPoint();
+    virtual void IsInFaction();
+    virtual void HasPerkEntries();
+    virtual void ForEachPerkEntry();
+    virtual void ApplyPerksFromBase();
+    virtual void StartPowerAttackCoolDown();
+    virtual void IsPowerAttackCoolingDown();
+    virtual void HandleHealthDamage();
+    virtual void QSpeakingDone();
+    virtual void SetSpeakingDone();
+    virtual void CalculateLOSLocation();
+    virtual void CreateMovementController();
+    virtual void ShouldPivotToFaceCamera();
+    virtual void GetSpeakingAnimArchType();
+    virtual void KillImpl();
+    virtual void DoReparentWeapon();
+    virtual void DrinkPotion();
+    virtual void CheckCast();
+    virtual void CheckTempModifiers();
+    virtual void SetLastRiddenMount();
+    virtual void QLastRiddenMount();
+    virtual void CalculateCachedOwnerIsUndead();
+    virtual void CalculateCachedOwnerIsNPC();
+    virtual void SetSneaking();
+    virtual void ResetHavokPhysics();
+    virtual void ShouldDoCharacterUpdate();
+    virtual void GetAnimationCanBeInterpolated();
+    virtual void* GetResponseString();
 };
 
 // src: RTTI (Actor's base at +0x48); fields from this function
@@ -13972,7 +13972,7 @@ void Actor_PostCreateAnimationGraphManager(Actor* sink, void** argument)
         ActorPackageManager* manager = BSTSingletonSDMBase_pinstanceS_BSResponse;
         ActorPackagePointer result;
         result.object = 0;
-        if (BSTObjectDictionary_getObjectDefinition_BSResponse(manager, actor->v292(), &result)) {
+        if (BSTObjectDictionary_getObjectDefinition_BSResponse(manager, actor->GetResponseString(), &result)) {
             AIProcess_SetAnimationEventResponse(sink->unk2B8, &result);
         }
         ActorPackageRefCounted* released = result.object;
@@ -14147,111 +14147,111 @@ class TESForm
 {
 public:
     virtual ~TESForm();
-    virtual void Virtual01();
-    virtual void Virtual02();
-    virtual void Virtual03();
-    virtual void Virtual04();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void Virtual05();
     virtual void Virtual06();
-    virtual void Virtual07();
-    virtual void Virtual08();
-    virtual void Virtual09();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
     virtual void Virtual0A();
     virtual void Virtual0B();
     virtual void Virtual0C();
     virtual void Virtual0D();
     virtual void Virtual0E();
     virtual void Virtual0F();
-    virtual void Virtual10();
-    virtual void Virtual11();
-    virtual void Virtual12();
-    virtual void Virtual13();
-    virtual void Virtual14();
-    virtual void Virtual15();
-    virtual void Virtual16();
-    virtual void Virtual17();
-    virtual void Virtual18();
-    virtual void Virtual19();
+    virtual void CheckSaveGame();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void InitItemImpl();
+    virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType();
     virtual void Virtual1A();
     virtual void Virtual1B();
     virtual void Virtual1C();
     virtual void Virtual1D();
     virtual void Virtual1E();
     virtual void Virtual1F();
-    virtual void Virtual20();
-    virtual void Virtual21();
-    virtual void Virtual22();
-    virtual void Virtual23();
-    virtual void Virtual24();
-    virtual void Virtual25();
-    virtual void Virtual26();
-    virtual void Virtual27();
-    virtual void Virtual28();
-    virtual void Virtual29();
+    virtual void GetDangerous();
+    virtual void QHasCurrents();
+    virtual void GetObstacle();
+    virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap();
+    virtual void GetMustUpdate();
+    virtual void SetOnLocalMap();
+    virtual void GetIgnoredBySandbox();
+    virtual void SetDelete();
+    virtual void SetAltered();
     virtual void Virtual2A();
     virtual void Virtual2B();
     virtual void Virtual2C();
     virtual void Virtual2D();
     virtual void Virtual2E();
     virtual void Virtual2F();
-    virtual void Virtual30();
-    virtual void Virtual31();
+    virtual void IsMagicItem();
+    virtual void IsWater();
     virtual void Virtual32();
     virtual void Virtual33();
-    virtual void Virtual34();
-    virtual void Virtual35();
-    virtual void Virtual36();
-    virtual void Virtual37();
-    virtual void Virtual38();
-    virtual void Virtual39();
+    virtual void GetRefCount();
+    virtual void GetTextForParsedSubTag();
+    virtual void Copy();
+    virtual void BelongsInGroup();
+    virtual void CreateGroupData();
+    virtual void GetFormEditorIDLength();
     virtual void Virtual3A();
     virtual void Virtual3B();
     virtual void Virtual3C();
     virtual void Virtual3D();
     virtual void Virtual3E();
     virtual void Virtual3F();
-    virtual void Virtual40();
-    virtual void Virtual41();
-    virtual void Virtual42();
-    virtual void Virtual43();
-    virtual void Virtual44();
-    virtual void Virtual45();
-    virtual void Virtual46();
-    virtual void Virtual47();
-    virtual void Virtual48();
-    virtual void Virtual49();
+    virtual void Activate();
+    virtual void SetFormID();
+    virtual void GetObjectTypeName();
+    virtual void QAvailableInGame();
+    virtual void GetObjectTemplate();
+    virtual void GetPreviewTransform();
+    virtual void GetSoundTagComponent();
+    virtual void GetFilledSlots();
+    virtual void GetFilledSlotsImpl();
+    virtual void GetDesirability();
     virtual void Virtual4A();
     virtual void Virtual4B();
     virtual void Virtual4C();
     virtual void Virtual4D();
     virtual void Virtual4E();
     virtual void Virtual4F();
-    virtual void Virtual50();
-    virtual void Virtual51();
-    virtual void Virtual52();
-    virtual void Virtual53();
-    virtual void Virtual54();
-    virtual void Virtual55();
-    virtual void Virtual56();
-    virtual void Virtual57();
-    virtual void Virtual58();
-    virtual void Virtual59();
+    virtual void Update3DPosition();
+    virtual void UpdateSoundCallBack();
+    virtual void SetDialoguewithPlayer();
+    virtual void AddDynamicIdleCRC();
+    virtual void GetPreviousDynamicIdleCRCS();
+    virtual void GetFullLODRef();
+    virtual void SetFullLODRef();
+    virtual void GetSequencer();
+    virtual void QCanUpdateSync();
+    virtual void GetAllowPromoteToPersistent();
     virtual void Virtual5A();
     virtual void Virtual5B();
     virtual void Virtual5C();
     virtual void Virtual5D();
     virtual void Virtual5E();
     virtual void Virtual5F();
-    virtual void Virtual60();
-    virtual void Virtual61();
-    virtual void Virtual62();
-    virtual void Virtual63();
-    virtual void Virtual64();
-    virtual void Virtual65();
-    virtual void Virtual66();
-    virtual void Virtual67();
-    virtual void Virtual68();
-    virtual void Virtual69();
+    virtual void SetExclusiveBranch();
+    virtual void StopCurrentDialogue();
+    virtual void FadeCurrentDialogue();
+    virtual void PauseCurrentDialogue();
+    virtual void ResumeCurrentDialogue();
+    virtual void SetActorCause();
+    virtual void GetActorCause();
+    virtual void GetActorWidthOrRefDiameter();
+    virtual void GetActorHeightOrRefBound();
+    virtual void GetStartingAngle();
     virtual void Virtual6A();
     virtual void Virtual6B();
     virtual void Virtual6C();
@@ -14260,46 +14260,46 @@ public:
     virtual void Virtual6F();
     virtual void Virtual70();
     virtual void Virtual71();
-    virtual void Virtual72();
-    virtual void Virtual73();
-    virtual void Virtual74();
-    virtual void Virtual75();
-    virtual void Virtual76();
-    virtual void Virtual77();
-    virtual void Virtual78();
-    virtual void Virtual79();
+    virtual void SetEquipStateLocked();
+    virtual void SendContainerChangedEvent();
+    virtual void UnequipArmorFromSlot();
+    virtual void RemoveAllObjectsWorn();
+    virtual void PostRemoveWornObject();
+    virtual void Set3DUpdateFlag();
+    virtual void ClearAll3DUpdateFlags();
+    virtual void AdjustItemWeight();
     virtual void Virtual7A();
     virtual void Virtual7B();
     virtual void Virtual7C();
     virtual void Virtual7D();
     virtual void Virtual7E();
     virtual void Virtual7F();
-    virtual void Virtual80();
-    virtual void Virtual81();
-    virtual void Virtual82();
-    virtual void Virtual83();
-    virtual void Virtual84();
-    virtual void Virtual85();
-    virtual void Virtual86();
-    virtual void Virtual87();
-    virtual void Virtual88();
-    virtual void Virtual89();
+    virtual void SetTemplateActorBase();
+    virtual void GetFaceNodeSkinned();
+    virtual void GetFaceNode();
+    virtual void ClampToGround();
+    virtual void DetachHavok();
+    virtual void InitHavok();
+    virtual void Load3D();
+    virtual void Release3DRelatedData();
+    virtual void Set3D();
+    virtual void ShouldBackgroundClone();
     virtual void Virtual8A();
     virtual void Virtual8B();
     virtual void Virtual8C();
     virtual void Virtual8D();
     virtual void Virtual8E();
     virtual void Virtual8F();
-    virtual void Virtual90();
-    virtual void Virtual91();
-    virtual void Virtual92();
-    virtual void Virtual93();
-    virtual void Virtual94();
-    virtual void Virtual95();
-    virtual void Virtual96();
-    virtual void Virtual97();
-    virtual void Virtual98();
-    virtual void Virtual99();
+    virtual void GetTESModel();
+    virtual void GetVisualsRace();
+    virtual void GetPhysicsTransform();
+    virtual void GetBoundMin();
+    virtual void GetBoundMax();
+    virtual void GetBehaviorRootNameOverrides();
+    virtual void GetBehaviorRootNameReplacement();
+    virtual void GetBehaviorRootData();
+    virtual void OnHeadInitialized();
+    virtual void InitNonNPCAnimation();
     virtual void Virtual9A();
     virtual void Virtual9B();
     virtual void Virtual9C();
@@ -17007,10 +17007,10 @@ extern float DefaultMovementParametersS_fAngleAcceleration;
 extern "C" void MemoryManager_UpdateInitState(void*, void*);
 extern "C" void* MemoryManager_Allocate(void*, int, int, int);
 
-struct SmartPtrBase
+struct IMovementParameters
 {
     virtual void Release(int);
-    long refCount;
+    long uiRefCount;
 };
 
 struct MovementParameters
@@ -17078,7 +17078,7 @@ bool Actor::DoMakeDefaultMovementParameters(SmartPtr& aspParameters)
         {
             if (_InterlockedExchangeAdd(&old->refCount, -1) - 1 == 0)
             {
-                ((SmartPtrBase*)old)->Release(1);
+                ((IMovementParameters*)old)->Release(1);
             }
         }
     }
@@ -17399,11 +17399,11 @@ uint32_t Actor::Actor_DoGetCollisionFilter() {
 
 // @f4 0x140dc3910
 namespace ns_Actor_DoCanRotate {
-struct IMovementQueryInterface {
+struct IMovementMotionDrivenControl {
     virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
+    virtual void SetAnimationDriven();
+    virtual void SetMotionDriven();
+    virtual void SetAnimationDrivenAllowRotation();
     virtual bool IsRotationBlocked() const;
 };
 
@@ -17411,7 +17411,7 @@ struct MovementControllerNPC {
     virtual void Unk00();
     virtual void RegisterInterface();
     virtual void Unk10();
-    virtual IMovementQueryInterface* QueryInterface(const void* pID) const;
+    virtual IMovementMotionDrivenControl* QueryInterface(const void* pID) const;
 };
 
 extern const char IMovementMotionDrivenControl_TypeString;
@@ -17433,7 +17433,7 @@ public:
 // src: PC_PDB_2019 0x140dc3910
 bool Actor::DoCanRotate() const
 {
-    IMovementQueryInterface* pIface;
+    IMovementMotionDrivenControl* pIface;
     unsigned int blocked =
         (IsFlag4Set() || (((uiFlags1 >> 21) & 0xf) != 0 && ((uiFlags1 >> 21) & 0xf) != 7)) &&
         (!spMovementController ||
@@ -17446,58 +17446,58 @@ bool Actor::DoCanRotate() const
 
 // @f4 0x140dc3990
 namespace ns_Actor_DoUpdatePathingRequest {
-struct PathingLocation {
+struct BSPathingStart {
     float position[3];
-    void* cell;
-    void* world;
-    void* navmesh;
-    uint16_t triangle;
+    void* Location_pNavMesh;
+    void* Location_pNavMeshes;
+    void* Location_spCell;
+    uint16_t Location_usTriangle;
     uint8_t flags, status;
 };
 
-struct Request {
+struct BSPathingRequest {
     char pad0[8];
-    PathingLocation location;           // 0x10
-    float value;                        // 0x40
+    BSPathingStart Start;           // 0x10
+    float Start_Tangent;                        // 0x40
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual bool v7();
+    virtual void GetType();
+    virtual void CopyTo();
+    virtual void Write();
+    virtual void Read();
+    virtual void CheckValid();
+    virtual void PrintDebugText();
+    virtual bool UpdateRequest();
 };
 
-void BSPathingLocation_ctor(PathingLocation*);
-void BSPathingLocation_dtor(PathingLocation*);
-void BSPathingLocation_operator_assign(PathingLocation*, const PathingLocation&);
+void BSPathingLocation_ctor(BSPathingStart*);
+void BSPathingLocation_dtor(BSPathingStart*);
+void BSPathingLocation_operator_assign(BSPathingStart*, const BSPathingStart&);
 
 class Actor {
 public:
     virtual void v0();
     virtual void GetFormComponentType();
-    virtual void GetLocation(PathingLocation* out);
-    bool Actor_DoUpdatePathingRequest(Request** request);
+    virtual void GetLocation(BSPathingStart* out);
+    bool Actor_DoUpdatePathingRequest(BSPathingRequest** request);
 };
 
 float IMovementState_GetMovementHeading(Actor* actor);
 
-bool Actor::Actor_DoUpdatePathingRequest(Request** arspRequest)
+bool Actor::Actor_DoUpdatePathingRequest(BSPathingRequest** arspRequest)
 {
-    PathingLocation actorLoc;
+    BSPathingStart actorLoc;
     BSPathingLocation_ctor(&actorLoc);
     GetLocation(&actorLoc);
-    Request* r = *arspRequest;
-    uint8_t status = r->location.status;
-    BSPathingLocation_operator_assign(&r->location, actorLoc);
-    r->location.status = status;
+    BSPathingRequest* r = *arspRequest;
+    uint8_t status = r->Start.status;
+    BSPathingLocation_operator_assign(&r->Start, actorLoc);
+    r->Start.status = status;
     r = *arspRequest;
-    PathingLocation* l = &r->location;
-    r->value = IMovementState_GetMovementHeading(this);
+    BSPathingStart* l = &r->Start;
+    r->Start_Tangent = IMovementState_GetMovementHeading(this);
     l->status &= 0xfd;
     l->status |= 1;
-    bool result = (*arspRequest)->v7();
+    bool result = (*arspRequest)->UpdateRequest();
     BSPathingLocation_dtor(&actorLoc);
     return result;
 }
@@ -18694,18 +18694,18 @@ int Actor_lambda_41e2e89f_operator_call(Target** slot)
 
 // @f4 0x140dc5a90
 namespace ns_Actor_lambda_0e9ff3fb_operator_call {
-struct Owner6 {
+struct BGSBaseAlias {
     virtual void Slot0() = 0;
-    virtual void Slot1() = 0;
-    virtual void Slot2() = 0;
-    virtual void Slot3() = 0;
-    virtual void Slot4() = 0;
-    virtual void Slot5() = 0;
+    virtual void Load() = 0;
+    virtual void InitItem() = 0;
+    virtual void QType() = 0;
+    virtual void QExternalQuest() = 0;
+    virtual void ClearExternalQuest() = 0;
     virtual void Notify() = 0;
 };
 
 // Actor_lambda_0e9ff3fb_operator_call: notify the optional object, then report success.
-int Actor_lambda_0e9ff3fb_operator_call(void* self, Owner6* apAlias)
+int Actor_lambda_0e9ff3fb_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias) apAlias->Notify();
     return BSContainer::Continue;
@@ -20252,12 +20252,12 @@ namespace ns_Actor_lambda_8fcb0e5b_operator_call {
 struct Object;
 struct Object2;
 struct Object3;
-struct Object4;
+struct RefrInteraction;
 struct Object5;
 
 struct Object
 {
-    Object4* m0;
+    RefrInteraction* m0;
 };
 
 struct Object2
@@ -20271,12 +20271,12 @@ struct Object3
     int m0;
 };
 
-struct Object4
+struct RefrInteraction
 {
     virtual void* unk0(int, int, void*);
-    int m8;
+    int uiRefCount;
     uint8_t padc[0x4];
-    int m10;
+    int hActor;
 };
 
 struct Object5
@@ -20286,14 +20286,14 @@ struct Object5
 
 int Actor_lambda_8fcb0e5b_operator_call(Object2* apArg1, Object* aspInteraction)
 {
-    if (aspInteraction->m0->m10 == apArg1->m0->m0)
+    if (aspInteraction->m0->hActor == apArg1->m0->m0)
     {
         int value3 = apArg1->m0->m0;
         apArg1->m8->m0 = 1;
-        Object4* value = aspInteraction->m0;
+        RefrInteraction* value = aspInteraction->m0;
         if (value != 0)
         {
-            if (_InterlockedDecrement((long*)&value->m8) == 0)
+            if (_InterlockedDecrement((long*)&value->uiRefCount) == 0)
             {
                 value->unk0(1, value3, apArg1);
             }
@@ -20302,9 +20302,9 @@ int Actor_lambda_8fcb0e5b_operator_call(Object2* apArg1, Object* aspInteraction)
     }
     if (aspInteraction->m0 != 0)
     {
-        Object4* value5 = aspInteraction->m0;
+        RefrInteraction* value5 = aspInteraction->m0;
         int value7 = apArg1->m0->m0;
-        if (_InterlockedDecrement((long*)&aspInteraction->m0->m8) == 0)
+        if (_InterlockedDecrement((long*)&aspInteraction->m0->uiRefCount) == 0)
         {
             value5->unk0(1, value7, apArg1);
         }
@@ -20517,7 +20517,7 @@ extern "C" uint32_t Actor_lambda_3c1d99f4_operator_call(Cls* self, Cls_arg* arEq
 
 // @f4 0x140dc72b0
 namespace ns_Actor_lambda_a33f43eb_operator_call {
-struct SharedObject
+struct TBO_InstanceData
 {
     virtual void DeleteThis(int32_t flags);
     volatile long references;
@@ -20526,7 +20526,7 @@ struct SharedObject
 struct ObjectHandle
 {
     void* object;
-    SharedObject* shared;
+    TBO_InstanceData* shared;
 };
 
 struct TargetData
@@ -20571,7 +20571,7 @@ int32_t Handler::Actor_lambda_a33f43eb_operator_call(TargetContext* arEquippedWe
         ObjectHandle handle;
         BGSObjectInstance_ctor_TESForm(&handle, expected, 0);
         ActorEquipManager_EquipObject(BSTSingletonSDMBase_pinstanceS_ActorEquipManager, unk08, &handle, 0, 1, arEquippedWeapon->extra, false, false, true, false, false);
-        SharedObject* shared = handle.shared;
+        TBO_InstanceData* shared = handle.shared;
         if (shared && !_InterlockedDecrement(&shared->references))
             shared->DeleteThis(1);
     }
@@ -20585,7 +20585,7 @@ struct Arg1;
 struct Type1_0;
 struct Localm18;
 struct Object;
-class Type4_8;
+class TBO_InstanceData;
 
 struct Arg1
 {
@@ -20603,7 +20603,7 @@ struct Type1_0
 struct Localm18
 {
 	char pad00[0x8];
-	Type4_8* p8;
+	TBO_InstanceData* p8;
 };
 
 struct Object
@@ -20611,7 +20611,7 @@ struct Object
 	unsigned __int64 u0;
 };
 
-class Type4_8
+class TBO_InstanceData
 {
 
 public:
@@ -20632,7 +20632,7 @@ unsigned int Actor_lambda_aaae007d_operator_call(Object* apThis, Arg1* arEquippe
 	{
 	BGSObjectInstance_ctor_TESForm(&kLocalm18, v0, 0);
 	ActorEquipManager_UnequipObject(BSTSingletonSDMBase_pinstanceS_ActorEquipManager, apThis->u0, &kLocalm18, 1, arEquippedItem->u10, 0xffffffff, 0, 0, 1, 0, 0);
-	Type4_8* v2 = kLocalm18.p8;
+	TBO_InstanceData* v2 = kLocalm18.p8;
 	if (v2)
 	{
 	if (!_InterlockedDecrement(&v2->u8))
@@ -20652,13 +20652,13 @@ struct Arg1;
 struct Type2_20;
 struct Type3_0;
 struct Type4_8;
-class Type5_10;
+class Actor;
 
 struct Object
 {
 	Type3_0* p0;
 	Type4_8* p8;
-	Type5_10* p10;
+	Actor* p10;
 };
 
 struct Arg1
@@ -20686,176 +20686,176 @@ struct Type4_8
 	unsigned int u0;
 };
 
-class Type5_10
+class Actor
 {
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
+	virtual void GetFormComponentType();
+	virtual void InitializeDataComponent();
+	virtual void ClearDataComponent();
+	virtual void InitComponent();
 	virtual void V5();
 	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11();
-	virtual void V12();
-	virtual void V13();
-	virtual void V14();
-	virtual void V15();
-	virtual void V16();
-	virtual void V17();
-	virtual void V18();
-	virtual void V19();
-	virtual void V20();
-	virtual void V21();
-	virtual void V22();
-	virtual void V23();
-	virtual void V24();
-	virtual void V25();
-	virtual void V26();
-	virtual void V27();
-	virtual void V28();
-	virtual void V29();
-	virtual void V30();
-	virtual void V31();
-	virtual void V32();
-	virtual void V33();
-	virtual void V34();
-	virtual void V35();
-	virtual void V36();
-	virtual void V37();
-	virtual void V38();
-	virtual void V39();
-	virtual void V40();
-	virtual void V41();
-	virtual void V42();
-	virtual void V43();
-	virtual void V44();
-	virtual void V45();
-	virtual void V46();
-	virtual void V47();
-	virtual void V48();
-	virtual void V49();
+	virtual void InitializeData();
+	virtual void ClearData();
+	virtual void Load();
+	virtual void LoadPartial();
+	virtual void LoadEdit();
+	virtual void CreateDuplicateForm();
+	virtual void AddChange();
+	virtual void RemoveChange();
+	virtual void FindInFileFast();
+	virtual void CheckSaveGame();
+	virtual void SaveGame();
+	virtual void LoadGame();
+	virtual void InitLoadGame();
+	virtual void FinishLoadGame();
+	virtual void Revert();
+	virtual void InitItemImpl();
+	virtual void GetRevertFile();
+	virtual void GetDescriptionOwnerFile();
+	virtual void GetSavedFormType();
+	virtual void GetFormDetailedString();
+	virtual void GetKnown();
+	virtual void GetRandomAnim();
+	virtual void GetPlayable();
+	virtual void IsHeadingMarker();
+	virtual void IsHeadtrackMarker();
+	virtual void GetDangerous();
+	virtual void QHasCurrents();
+	virtual void GetObstacle();
+	virtual void QIsLODLandObject();
+	virtual void GetOnLocalMap();
+	virtual void GetMustUpdate();
+	virtual void SetOnLocalMap();
+	virtual void GetIgnoredBySandbox();
+	virtual void SetDelete();
+	virtual void SetAltered();
+	virtual void SaveObjectBound();
+	virtual void LoadObjectBound();
+	virtual void SavePreviewTransform();
+	virtual void LoadPreviewTransform();
+	virtual void IsBoundObject();
+	virtual void IsObject();
+	virtual void IsMagicItem();
+	virtual void IsWater();
 	virtual void V50();
 	virtual void V51();
-	virtual void V52();
-	virtual void V53();
-	virtual void V54();
-	virtual void V55();
-	virtual void V56();
-	virtual void V57();
-	virtual void V58();
-	virtual void V59();
-	virtual void V60();
-	virtual void V61();
-	virtual void V62();
-	virtual void V63();
-	virtual void V64();
-	virtual void V65();
-	virtual void V66();
-	virtual void V67();
-	virtual void V68();
-	virtual void V69();
-	virtual void V70();
-	virtual void V71();
-	virtual void V72();
-	virtual void V73();
-	virtual void V74();
-	virtual void V75();
+	virtual void GetRefCount();
+	virtual void GetTextForParsedSubTag();
+	virtual void Copy();
+	virtual void BelongsInGroup();
+	virtual void CreateGroupData();
+	virtual void GetFormEditorIDLength();
+	virtual void GetFormEditorID();
+	virtual void SetFormEditorID();
+	virtual void IsParentForm();
+	virtual void IsParentFormTree();
+	virtual void IsFormTypeChild();
+	virtual void LoopingActivate();
+	virtual void Activate();
+	virtual void SetFormID();
+	virtual void GetObjectTypeName();
+	virtual void QAvailableInGame();
+	virtual void GetObjectTemplate();
+	virtual void GetPreviewTransform();
+	virtual void GetSoundTagComponent();
+	virtual void GetFilledSlots();
+	virtual void GetFilledSlotsImpl();
+	virtual void GetDesirability();
+	virtual void Predestroy();
+	virtual void PreModelLoaderQueueing();
 	virtual void V76();
 	virtual void V77();
-	virtual void V78();
-	virtual void V79();
-	virtual void V80();
-	virtual void V81();
-	virtual void V82();
-	virtual void V83();
-	virtual void V84();
-	virtual void V85();
-	virtual void V86();
-	virtual void V87();
-	virtual void V88();
-	virtual void V89();
-	virtual void V90();
-	virtual void V91();
-	virtual void V92();
-	virtual void V93();
-	virtual void V94();
-	virtual void V95();
-	virtual void V96();
-	virtual void V97();
-	virtual void V98();
-	virtual void V99();
-	virtual void V100();
-	virtual void V101();
-	virtual void V102();
-	virtual void V103();
-	virtual void V104();
-	virtual void V105();
-	virtual void V106();
-	virtual void V107();
-	virtual void V108();
-	virtual void V109();
-	virtual void V110();
-	virtual void V111();
+	virtual void IsTalking();
+	virtual void ForceEditorLocation();
+	virtual void Update3DPosition();
+	virtual void UpdateSoundCallBack();
+	virtual void SetDialoguewithPlayer();
+	virtual void AddDynamicIdleCRC();
+	virtual void GetPreviousDynamicIdleCRCS();
+	virtual void GetFullLODRef();
+	virtual void SetFullLODRef();
+	virtual void GetSequencer();
+	virtual void QCanUpdateSync();
+	virtual void GetAllowPromoteToPersistent();
+	virtual void DoesFloat();
+	virtual void CheckForCurrentAliasPackage();
+	virtual void GetCurrentScene();
+	virtual void SetCurrentScene();
+	virtual void UpdateInDialogue();
+	virtual void GetExclusiveBranch();
+	virtual void SetExclusiveBranch();
+	virtual void StopCurrentDialogue();
+	virtual void FadeCurrentDialogue();
+	virtual void PauseCurrentDialogue();
+	virtual void ResumeCurrentDialogue();
+	virtual void SetActorCause();
+	virtual void GetActorCause();
+	virtual void GetActorWidthOrRefDiameter();
+	virtual void GetActorHeightOrRefBound();
+	virtual void GetStartingAngle();
+	virtual void GetStartingLocation();
+	virtual void SetStartingPosition();
+	virtual void UpdateRefLight();
+	virtual void RemoveItem();
+	virtual void AddWornOutfitImpl();
+	virtual void AddWornItem();
 	virtual void V112();
 	virtual void V113();
-	virtual void V114();
-	virtual void V115();
-	virtual void V116();
-	virtual void V117();
-	virtual void V118();
-	virtual void V119();
-	virtual void V120();
-	virtual void V121();
-	virtual void V122();
-	virtual void V123();
-	virtual void V124();
-	virtual void V125();
-	virtual void V126();
-	virtual void V127();
-	virtual void V128();
-	virtual void V129();
-	virtual void V130();
-	virtual void V131();
-	virtual void V132();
-	virtual void V133();
-	virtual void V134();
-	virtual void V135();
-	virtual void V136();
-	virtual void V137();
-	virtual void V138();
+	virtual void SetEquipStateLocked();
+	virtual void SendContainerChangedEvent();
+	virtual void UnequipArmorFromSlot();
+	virtual void RemoveAllObjectsWorn();
+	virtual void PostRemoveWornObject();
+	virtual void Set3DUpdateFlag();
+	virtual void ClearAll3DUpdateFlags();
+	virtual void AdjustItemWeight();
+	virtual void AddObjecttoContainer();
+	virtual void GetLookingAtLocation();
+	virtual void GetMagicCaster();
+	virtual void GetMagicTarget();
+	virtual void IsChild();
+	virtual void GetTemplateActorBase();
+	virtual void SetTemplateActorBase();
+	virtual void GetFaceNodeSkinned();
+	virtual void GetFaceNode();
+	virtual void ClampToGround();
+	virtual void DetachHavok();
+	virtual void InitHavok();
+	virtual void Load3D();
+	virtual void Release3DRelatedData();
+	virtual void Set3D();
+	virtual void ShouldBackgroundClone();
+	virtual void IsReadyForAttach();
 	virtual void V139();
 	virtual void V140();
-	virtual void V141();
-	virtual void V142();
-	virtual void V143();
-	virtual void V144();
-	virtual void V145();
-	virtual void V146();
-	virtual void V147();
-	virtual void V148();
-	virtual void V149();
-	virtual void V150();
-	virtual void V151();
-	virtual void V152();
-	virtual void V153();
-	virtual void V154();
-	virtual void V155();
-	virtual void V156();
-	virtual void V157();
-	virtual void V158();
-	virtual void V159();
-	virtual void V160();
+	virtual void GetFullyLoaded3D();
+	virtual void Is3rdPersonVisible();
+	virtual void PopulateGraphProjectsToLoad();
+	virtual void GetTESModel();
+	virtual void GetVisualsRace();
+	virtual void GetPhysicsTransform();
+	virtual void GetBoundMin();
+	virtual void GetBoundMax();
+	virtual void GetBehaviorRootNameOverrides();
+	virtual void GetBehaviorRootNameReplacement();
+	virtual void GetBehaviorRootData();
+	virtual void OnHeadInitialized();
+	virtual void InitNonNPCAnimation();
+	virtual void CheckAndFixSkinAndBoneOrder();
+	virtual void ModifyAnimationUpdateData();
+	virtual void ShouldSaveAnimationOnUnloading();
+	virtual void ShouldSaveAnimationOnSaving();
+	virtual void ShouldPerformRevert();
+	virtual void UpdateAnimation();
+	virtual void CollectPickNodes();
 	virtual void V161();
 	virtual unsigned __int64 V162(Arg1*, unsigned __int64, unsigned int);
 };
 
-void Actor_AdjustArrowsInQuiver(Type5_10*, unsigned __int64, unsigned int, unsigned int);
+void Actor_AdjustArrowsInQuiver(Actor*, unsigned __int64, unsigned int, unsigned int);
 
 unsigned int Actor_lambda_765c7404_operator_call(Object* apThis, Arg1* arEquippedWeapon)
 {

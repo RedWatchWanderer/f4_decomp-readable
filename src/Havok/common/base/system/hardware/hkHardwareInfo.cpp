@@ -130,9 +130,9 @@ int hkHardwareInfo::calcNumHardwareThreads()
 namespace ns_hkHardwareInfocreate {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
-struct Provider1b00 {
+struct hkMemoryAllocator {
     virtual void unk00();
-    virtual void* unk08(uint32_t index);
+    virtual void* blockAlloc(uint32_t index);
 };
 
 struct ThreadData1b00 {
@@ -147,7 +147,7 @@ struct ThreadData1b00 {
     void* unk40;
     void* unk48;
     void* unk50;
-    Provider1b00* provider;
+    hkMemoryAllocator* provider;
 };
 
 void* hkHardwareInfo_ctor(void* value);
@@ -156,8 +156,8 @@ void* hkHardwareInfocreate()
 {
     void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
     ThreadData1b00* threadData = (ThreadData1b00*)((uint8_t*)tls + 0x58);
-    Provider1b00* provider = *(Provider1b00**)threadData;
-    void* result = provider->unk08(0x18);
+    hkMemoryAllocator* provider = *(hkMemoryAllocator**)threadData;
+    void* result = provider->blockAlloc(0x18);
     if (result != 0)
         return hkHardwareInfo_ctor(result);
     return 0;
@@ -187,7 +187,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -197,7 +197,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hkHardwareInfo_operator_new(unsigned long long nbytes)
@@ -228,15 +228,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void* hkBaseObject_vftable;
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {

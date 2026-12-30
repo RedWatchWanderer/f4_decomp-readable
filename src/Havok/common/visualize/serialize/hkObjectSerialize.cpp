@@ -8,17 +8,17 @@
 
 // @f4 0x141a9c9e0
 namespace ns_hkResource_getContents_hkReferencedObject {
-struct Object;
+struct hkBuiltinTypeRegistry;
 struct hkResource;
 struct Object3;
 
-struct Object
+struct hkBuiltinTypeRegistry
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void* vf4();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void* getTypeInfoRegistry();
 };
 
 struct hkResource
@@ -33,13 +33,13 @@ struct Object3
     void* m38; // +0x38
 };
 
-extern Object* hkSingleton_hkBuiltinTypeRegistry_s_instance;
+extern hkBuiltinTypeRegistry* hkSingleton_hkBuiltinTypeRegistry_s_instance;
 void* hkClass_getName(void*);
 void* hkReferencedObject_staticClass();
 
 void hkResource::getContents()
 {
-    void* result = hkSingleton_hkBuiltinTypeRegistry_s_instance->vf4();
+    void* result = hkSingleton_hkBuiltinTypeRegistry_s_instance->getTypeInfoRegistry();
     Object3* value2 = m0;
     void* result2 = hkReferencedObject_staticClass();
     void* result3 = hkClass_getName(result2);

@@ -2,7 +2,7 @@
 
 // src: PC_PDB_2019 0x141961010
 
-class PoolMemoryAllocator
+class hkMemoryAllocator
 {
 public:
     virtual void Unused0();
@@ -10,7 +10,7 @@ public:
     virtual void Deallocate(void* apData, unsigned int auiSize);
 };
 
-extern PoolMemoryAllocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 struct PoolBlock
 {
@@ -38,7 +38,7 @@ public:
             if (pNode->m_pNext)
                 pNode->m_pNext->m_pPrev = pNode->m_pPrev;
 
-            PoolMemoryAllocator& alloc = hkContainerHeapAllocator_s_alloc;
+            hkMemoryAllocator& alloc = hkContainerHeapAllocator_s_alloc;
             alloc.Deallocate(pNode, 0xC20);
         }
     }

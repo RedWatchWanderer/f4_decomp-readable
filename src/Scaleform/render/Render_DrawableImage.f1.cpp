@@ -120,18 +120,18 @@ namespace ns_Scaleform_Render_DrawableImage_PaletteMap {
 struct Object2
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
+    virtual void AddRef();
+    virtual void Release();
 };
 
 struct Object3
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
+    virtual void AddRef();
+    virtual void Release();
 };
 
-struct Object4
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -164,7 +164,7 @@ struct DrawableImage
 
 extern "C" unsigned char Scaleform_Render_DICommand_PaletteMap_vftable[];
 extern "C" unsigned char Scaleform_Render_DICommand_vftable[];
-extern "C" Object4* Scaleform_Memory_pGlobalHeap;
+extern "C" MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void* Scaleform_Render_DICommand_PaletteMap_ctor_DrawableImage(void*, void*, void*, void*, void*, void*);
 extern "C" void Scaleform_Render_DrawableImage_addCommand_DICommand_PaletteMap(void*, void*);
 
@@ -186,14 +186,14 @@ void DrawableImage::PaletteMap(DrawableImage* source, void* sourceRect, void* de
     Object2* field10 = command->field10;
     if (field10 != 0)
     {
-        field10->vf2();
+        field10->Release();
     }
 
     command->vtable = Scaleform_Render_DICommand_vftable;
     Object3* field8 = command->field8;
     if (field8 != 0)
     {
-        field8->vf2();
+        field8->Release();
     }
 }
 }   // namespace ns_Scaleform_Render_DrawableImage_PaletteMap

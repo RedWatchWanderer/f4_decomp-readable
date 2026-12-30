@@ -77,20 +77,20 @@ hkDisplayCylinder* hkDisplayCylinder_ctor(hkDisplayCylinder* apThis, const hkVec
 // @f4 0x141aabd90
 namespace ns_hkDisplayCylinder_buildGeometry {
 struct Object;
-struct Object2;
+struct hkMemoryAllocator;
 struct Object3;
 struct hkDisplayCylinder;
 
 struct Object
 {
     uint8_t pad0[0x58];
-    Object2* m58; // +0x58
+    hkMemoryAllocator* m58; // +0x58
 };
 
-struct Object2
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual Object3* vf1(int);
+    virtual Object3* blockAlloc(int);
 };
 
 struct Object3
@@ -128,7 +128,7 @@ extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int);
 void hkDisplayCylinder_buildGeometry(hkDisplayCylinder* apArg1)
 {
     Object* result = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    Object3* result2 = result->m58->vf1(0x30);
+    Object3* result2 = result->m58->blockAlloc(0x30);
     Object3* value3;
     if (result2 != 0)
     {
@@ -188,15 +188,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkDisplayGeometry_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {

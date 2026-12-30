@@ -296,21 +296,21 @@ float __cdecl CalcTimeDeltaAdjustedGain(float aGain, float aTimeStep);
 }
 
 // The game's ray cast service for behavior modifiers.
-class BSLimbIKCastInfo {
+class BSLimbIKModifierCastInfo {
 public:
-    virtual ~BSLimbIKCastInfo();
+    virtual ~BSLimbIKModifierCastInfo();
 };
 
-class BSLimbIKCastInterface {
+class BSILimbIKModifierSingleton {
 public:
-    virtual ~BSLimbIKCastInterface();
+    virtual ~BSILimbIKModifierSingleton();
     virtual hkFloat32 getWorldScale();
-    virtual hkBool beginCast(BSLimbIKCastInfo*& ci, const hkbContext& context, const hkVector4f& minWS,
+    virtual hkBool beginCast(BSLimbIKModifierCastInfo*& ci, const hkbContext& context, const hkVector4f& minWS,
                              const hkVector4f& maxWS);
-    virtual hkBool castRay(BSLimbIKCastInfo* ci, const hkVector4f& fromWS, const hkVector4f& toWS,
+    virtual hkBool castRay(BSLimbIKModifierCastInfo* ci, const hkVector4f& fromWS, const hkVector4f& toWS,
                            hkFloat32& hitFraction, hkVector4f& normalOut);
 };
-extern BSLimbIKCastInterface* BSILimbIKModifierSingleton_pInstanceS;
+extern BSILimbIKModifierSingleton* BSILimbIKModifierSingleton_pInstanceS;
 
 static __forceinline hkFloat32 getCastWorldScale()
 {
@@ -321,13 +321,13 @@ static __forceinline hkFloat32 getCastWorldScale()
     return worldScale;
 }
 
-static __forceinline bool beginCast(BSLimbIKCastInfo*& ci, const hkbContext& context, const hkVector4f& minWS,
+static __forceinline bool beginCast(BSLimbIKModifierCastInfo*& ci, const hkbContext& context, const hkVector4f& minWS,
                                       const hkVector4f& maxWS)
 {
     return BSILimbIKModifierSingleton_pInstanceS && BSILimbIKModifierSingleton_pInstanceS->beginCast(ci, context, minWS, maxWS);
 }
 
-static __forceinline bool castRay(BSLimbIKCastInfo* ci, const hkVector4f& fromWS, const hkVector4f& toWS,
+static __forceinline bool castRay(BSLimbIKModifierCastInfo* ci, const hkVector4f& fromWS, const hkVector4f& toWS,
                                     hkFloat32& hitFraction, hkVector4f& normalOut)
 {
     return BSILimbIKModifierSingleton_pInstanceS && BSILimbIKModifierSingleton_pInstanceS->castRay(ci, fromWS, toWS, hitFraction, normalOut);
@@ -403,7 +403,7 @@ void BSLimbIKModifier::modify(const hkbContext& context, hkbGeneratorOutput& inO
 
             hkFloat32 bestDistance = -3.40282e+38f;
             hkInt16 hitBone = -1;
-            BSLimbIKCastInfo* ci = 0;
+            BSLimbIKModifierCastInfo* ci = 0;
             if (beginCast(ci, context, minWS, maxWS)) {
                 hkVector4f sourceEndPoint;
                 hkVector4f sourceIntersectPos;

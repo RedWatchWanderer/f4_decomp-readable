@@ -1456,27 +1456,27 @@ struct MatchResult {
     void* key;
 };
 
-struct Item {
+struct ImageSpaceModifierInstance {
     virtual void unk00();
     virtual void Release();
-    virtual void unk10(); virtual void unk18(); virtual void unk20(); virtual void unk28();
-    virtual void unk30(); virtual void unk38(); virtual void unk40(); virtual void unk48();
-    virtual void unk50(); virtual void unk58(); virtual void unk60(); virtual void unk68();
-    virtual void unk70(); virtual void unk78(); virtual void unk80(); virtual void unk88();
-    virtual void unk90(); virtual void unk98(); virtual void unkA0(); virtual void unkA8();
-    virtual void unkB0(); virtual void unkB8(); virtual void unkC0(); virtual void unkC8();
-    virtual void unkD0(); virtual void unkD8(); virtual void unkE0(); virtual void unkE8();
-    virtual void unkF0(); virtual void unkF8(); virtual void unk100(); virtual void unk108();
-    virtual void unk110(); virtual void unk118(); virtual void unk120(); virtual void unk128();
-    virtual void unk130(); virtual void unk138(); virtual void unk140(); virtual void unk148();
-    virtual void unk150();
+    virtual void GetRTTI(); virtual void unk18(); virtual void unk20(); virtual void IsSwitchNode();
+    virtual void IsFadeNode(); virtual void IsMultiBoundNode(); virtual void IsGeometry(); virtual void IsTriStrips();
+    virtual void IsTriShape(); virtual void IsDynamicTriShape(); virtual void IsSegmentedTriShape(); virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry(); virtual void IsNiTriBasedGeom(); virtual void IsNiTriShape(); virtual void IsParticlesGeom();
+    virtual void IsParticleSystem(); virtual void IsLinesGeom(); virtual void IsLight(); virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject(); virtual void IsBhkRigidBody(); virtual void IsBhkLimitedHingeConstraint(); virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone(); virtual void LoadBinary(); virtual void LinkObject(); virtual void RegisterStreamables();
+    virtual void SaveBinary(); virtual void IsEqual(); virtual void ProcessClone(); virtual void PostLinkObject();
+    virtual void StreamCanSkip(); virtual void GetStreamableRTTI(); virtual void GetBlockAllocationSize(); virtual void GetGroup();
+    virtual void SetGroup(); virtual void IsNiControllerManager(); virtual void IsExpired(); virtual void Apply();
+    virtual void PrintInfo();
     virtual MatchResult* getKey();
 
-    long refCount;
+    long m_uiRefCount;
     uint8_t unk0C[0x1C];
 };
 
-typedef BSSimpleList<Item*> ImageSpaceList;
+typedef BSSimpleList<ImageSpaceModifierInstance*> ImageSpaceList;
 
 struct Registry {
     uint8_t unk00[0xa0];
@@ -1493,9 +1493,9 @@ public:
 
 class ImageSpaceRef {
 public:
-    Item* item;
-    ImageSpaceRef(Item* p) : item(p) { if (p) _InterlockedIncrement(&p->refCount); }
-    ~ImageSpaceRef() { if (item && !_InterlockedDecrement(&item->refCount)) item->Release(); }
+    ImageSpaceModifierInstance* item;
+    ImageSpaceRef(ImageSpaceModifierInstance* p) : item(p) { if (p) _InterlockedIncrement(&p->m_uiRefCount); }
+    ~ImageSpaceRef() { if (item && !_InterlockedDecrement(&item->m_uiRefCount)) item->Release(); }
 };
 
 // src: PC_PDB_2019 0x14050fe60

@@ -20,16 +20,16 @@ namespace ns_hclSimClothInstance_createCurrentPositionsPlug {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-class BlockAllocator {
+class hkMemoryAllocator {
 public:
-    virtual ~BlockAllocator();
+    virtual ~hkMemoryAllocator();
     virtual void* BlockAlloc(int size);
     virtual void BlockFree(void* p, int size);
 };
 
 struct ThreadMemory {
     uint8_t unk00[0x58];
-    BlockAllocator* allocator;  // +0x58
+    hkMemoryAllocator* allocator;  // +0x58
 };
 
 extern __m128 g_vectorfConstants_29_m128_f32_0;
@@ -461,11 +461,11 @@ bool hclSimClothInstance::hclSimClothInstance_isPinchDetectionRequired()
 
 // @f4 0x141ddb480
 namespace ns_hclSimClothInstance_removeLandscapeCollision {
-struct SpinLockedResource {
+struct hkReferencedObject {
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
 };
 
 struct hclCollidable {
@@ -503,7 +503,7 @@ void hclSimClothInstance::removeLandscapeCollision()
             desired = (desired & 0xffff) ^ observed;
         } while (_InterlockedCompareExchange((long*)&guard->m_memSizeAndRefCount, desired, observed) != observed);
         if ((uint16_t)desired == 0) {
-            ((SpinLockedResource*)guard)->unk18();
+            ((hkReferencedObject*)guard)->deleteThisReferencedObject();
         }
     }
 
@@ -556,11 +556,11 @@ void hkArray_hclCollidable_hkContainerHeapAllocator_dtor_hclSimClothInstance(Phy
 // @f4 0x141ddb770
 namespace ns_hkArray_dtor_hclSimClothInstance {
 // The Havok container heap allocator; slot 4 frees a buffer.
-struct HeapAllocator {
+struct hkMemoryAllocator {
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void BufFree(void* buffer, int32_t bytes);
 };
 // The allocator instance (hkContainerHeapAllocator::s_alloc).
@@ -586,7 +586,7 @@ void HavokArray::hkArray_dtor_hclSimClothInstance()
     size = 0;
     if (capacity >= 0)
     {
-        reinterpret_cast<HeapAllocator*>(hkContainerHeapAllocator_s_alloc)->BufFree(data, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(ConstraintInstanceData)));
+        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->BufFree(data, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(ConstraintInstanceData)));
     }
     data = NULL;
     capacity = static_cast<int32_t>(0x80000000);
@@ -596,7 +596,7 @@ void HavokArray::hkArray_dtor_hclSimClothInstance()
 // @f4 0x141ddb7d0
 namespace ns_hkArray_hclActionSpuDispatchId_hkContainerHeapAllocator_dtor {
 // The heap every buffer's block comes from: an object with a virtual free entry.
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -605,7 +605,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-extern Allocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 // Frees the buffer's block and marks the buffer empty.
 void hkArray_hclActionSpuDispatchId_hkContainerHeapAllocator_dtor(ValueBuffer* buffer)
@@ -615,7 +615,7 @@ void hkArray_hclActionSpuDispatchId_hkContainerHeapAllocator_dtor(ValueBuffer* b
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
-        Allocator* allocator = &hkContainerHeapAllocator_s_alloc;
+        hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
         allocator->Deallocate(buffer->data, bytes);
     }
     buffer->data = 0;
@@ -1020,11 +1020,11 @@ void hkArray_hclCollidable_hkContainerHeapAllocator_clearAndDeallocate_hclSimClo
 // @f4 0x141ddbdb0
 namespace ns_hkArray_clearAndDeallocate_hclSimClothInstance {
 // The Havok container heap allocator; slot 4 frees a buffer.
-struct HeapAllocator {
+struct hkMemoryAllocator {
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void BufFree(void* buffer, int32_t bytes);
 };
 // The allocator instance (hkContainerHeapAllocator::s_alloc).
@@ -1050,7 +1050,7 @@ void HavokArray::hkArray_clearAndDeallocate_hclSimClothInstance()
     size = 0;
     if (capacity >= 0)
     {
-        reinterpret_cast<HeapAllocator*>(hkContainerHeapAllocator_s_alloc)->BufFree(data, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(ConstraintInstanceData)));
+        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->BufFree(data, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(ConstraintInstanceData)));
     }
     data = NULL;
     capacity = static_cast<int32_t>(0x80000000);

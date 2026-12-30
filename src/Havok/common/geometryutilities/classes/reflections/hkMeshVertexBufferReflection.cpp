@@ -98,8 +98,8 @@ extern uint32_t hkMemoryRouter_s_memoryRouter;
 struct TaskContext
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10(void* task, uint32_t size);
+    virtual void blockAlloc();
+    virtual void blockFree(void* task, uint32_t size);
     void* unk08Data;
     void* field10;
     void* unk18;
@@ -118,7 +118,7 @@ void hkVertexFormat_operator_delete(void* p)
     {
         void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         TaskContext* context = *(TaskContext**)((uint8_t*)tls + 0x58);
-        context->unk10(p, 0x104);
+        context->blockFree(p, 0x104);
     }
 }
 }   // namespace ns_hkVertexFormat_operator_delete

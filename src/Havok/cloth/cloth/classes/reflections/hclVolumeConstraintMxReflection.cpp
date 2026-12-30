@@ -40,14 +40,14 @@ void cleanupLoadedObjecthclVolumeConstraintMxApplySingleData()
 namespace ns_cleanupLoadedObjecthclVolumeConstraintMx {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hclVolumeConstraintMx;
 
-struct Object
+struct hclVolumeConstraintMx
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthclVolumeConstraintMx(Object* p)
+void cleanupLoadedObjecthclVolumeConstraintMx(hclVolumeConstraintMx* p)
 {
     p->vf0(0);
 }
@@ -233,7 +233,7 @@ void hclVolumeConstraintMx_operator_delete(void* p, hk_size_t nbytes)
 namespace ns_hclVolumeConstraintMx_scalar_deleting_dtor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
-struct HavokAllocator
+struct hkMemoryAllocator
 {
     virtual void* Allocate(int32_t size);
     virtual void* AllocateAligned(int32_t size);
@@ -245,10 +245,10 @@ struct HavokMemoryRouter
     struct AllocatorState { void* allocator; void* start; void* cursor; void* end; };
     AllocatorState stack;
     AllocatorState temporary;
-    HavokAllocator* debugAllocator;
-    HavokAllocator* solverAllocator;
-    HavokAllocator* timerAllocator;
-    HavokAllocator* heap;
+    hkMemoryAllocator* debugAllocator;
+    hkMemoryAllocator* solverAllocator;
+    hkMemoryAllocator* timerAllocator;
+    hkMemoryAllocator* heap;
 };
 
 struct hclVolumeConstraintMx
@@ -284,9 +284,9 @@ class hkMemoryAllocator
 {
 public:
     virtual void Method0();
-    virtual void Method1();
-    virtual void Method2();
-    virtual void Method3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void Free(void *memory, int size);
 };
 
@@ -495,7 +495,7 @@ void Array::ClearAndDeallocate() {
 
 // @f4 0x141e05940
 namespace ns_hkArray_clearAndDeallocate_FrameSingleData {
-struct EntryAllocator
+struct hkMemoryAllocator
 {
     virtual void ReservedSlot0();
     virtual void ReservedSlot1();
@@ -504,7 +504,7 @@ struct EntryAllocator
     virtual void FreeBlock(void* block, uint32_t bytes);
 };
 
-extern EntryAllocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 struct EntryBuffer
 {
@@ -517,7 +517,7 @@ struct EntryBuffer
 
 inline void FreeEntries(void* entries, uint32_t bytes)
 {
-    EntryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
+    hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
     allocator->FreeBlock(entries, bytes);
 }
 

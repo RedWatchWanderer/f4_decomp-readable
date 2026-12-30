@@ -1176,10 +1176,10 @@ void init_bhkConvert_vHk2BSScaleSC_CombatBehaviorTreeNode()
 // @f4 0x142beb6e0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorTreeNode {
 // Handle-referenced object: the low 10 bits of the count are the reference count; slot 1 deletes it.
-class HandleObject
+class NiRefObject
 {
 public:
-    virtual ~HandleObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
 
     volatile long handleRefCount;  // 0x08
@@ -1188,12 +1188,12 @@ public:
 // One slot of the global handle table: the object and its handle bookkeeping.
 struct HandleEntry
 {
-    HandleObject* object;
+    NiRefObject* object;
     uint64_t bits;  // 0x08
 
     ~HandleEntry()
     {
-        HandleObject* held = object;
+        NiRefObject* held = object;
         if (held && (_InterlockedDecrement(&held->handleRefCount) & 0x3ff) == 0)
             held->DeleteThis();
     }

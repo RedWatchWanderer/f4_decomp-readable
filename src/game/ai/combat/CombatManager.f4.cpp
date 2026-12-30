@@ -1648,7 +1648,7 @@ void BSTArrayBase_dtor(uint8_t *);
 void BSScrapArrayAllocator_Deallocate(uint8_t *);
 void BSPathingSolution_dtor(uint8_t *);
 
-struct RefObj {
+struct BSPathingRequest {
     virtual void Delete(uint32_t);
     long refCount;
 };
@@ -1666,7 +1666,7 @@ struct ScrapAlloc {
     ScrapAlloc() : pHeap(0), pData(0), uiCapacity(0) {}
 };
 
-struct Tuple1 { void *key; RefObj *val; };
+struct Tuple1 { void *key; BSPathingRequest *val; };
 struct PathingSolution { long refCount; };
 __forceinline void DeleteSolution(PathingSolution *o)
 {
@@ -1684,7 +1684,7 @@ struct Array1 {
             {
                 Tuple1 *p = (Tuple1 *)alloc.pData;
                 for (uint32_t i = 0; i < n; ++i) {
-                    RefObj *o = p[i].val;
+                    BSPathingRequest *o = p[i].val;
                     if (o && _InterlockedDecrement(&o->refCount) == 0) {
                         o->Delete(1);
                     }

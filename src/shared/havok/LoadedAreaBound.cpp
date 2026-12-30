@@ -1339,8 +1339,8 @@ struct EntryTable {
     uint32_t count;
     uint32_t field_08;
     uint32_t field_0c;
-    uint64_t field_10;
-    uint64_t field_18;
+    uint64_t EntryPages_Root_pVoidPrev;
+    uint64_t EntryPages_Root_pVoidNext;
     Entry* entries;
 };
 
@@ -2753,11 +2753,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_LoadedAreaBound()
 
 // @f4 0x142b70510
 namespace ns_atexit_spUnitBoxShapeS {
-class RefObject {
+class hkReferencedObject {
 public:
     virtual void Unk00();
     virtual void Unk01();
-    virtual void Unk02();
+    virtual void getClassType();
     virtual void DeleteThis();  // slot 3
 
     // Drops one reference (the low 16 bits at +8), deleting the object on the last one; nothing when its size is 0.
@@ -2780,7 +2780,7 @@ public:
     uint16_t references;  // 08
     uint16_t size;        // 0A
 };
-extern RefObject* spUnitBoxShapeS;
+extern hkReferencedObject* spUnitBoxShapeS;
 
 // Releases the reference held at 0x1459db760 and clears it.
 void atexit_spUnitBoxShapeS()

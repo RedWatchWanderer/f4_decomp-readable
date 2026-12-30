@@ -499,18 +499,18 @@ class PolytopeBase
 public:
     virtual void unknown000();
     virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068(int faceIndex, FaceData* faceData, uint32_t* angle) const;
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void getType();
+    virtual void calcSize();
+    virtual void calcAabb();
+    virtual void getMutationSignals();
+    virtual void getNumberOfSupportVertices();
+    virtual void getSupportVertices();
+    virtual void getSupportingVertex();
+    virtual void convertVertexIdsToVertices();
+    virtual void getNumberOfFaces();
+    virtual void getFaceInfo(int faceIndex, FaceData* faceData, uint32_t* angle) const;
 };
 
 class hknpConvexPolytopeShape : public PolytopeBase
@@ -533,7 +533,7 @@ float hknpConvexPolytopeShape::calcMinAngleBetweenFaces() const
         FaceData plane;
         uint32_t angle;
 
-        unknown068(faceIndex, &plane, &angle);
+        getFaceInfo(faceIndex, &plane, &angle);
 
         int angleValue = (int)angle;
         minAngle = (minAngle < angleValue) ? minAngle : angleValue;
@@ -738,16 +738,16 @@ namespace ns_hkInplaceArray_unsigned_char_64_hkContainerHeapAllocator_dtor {
 // addr: 0x1416dd8e0
 // src: reasoned from disassembly
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
-extern Allocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 void hkInplaceArray_unsigned_char_64_hkContainerHeapAllocator_dtor(ByteBuffer* buffer)
 {
@@ -756,8 +756,8 @@ void hkInplaceArray_unsigned_char_64_hkContainerHeapAllocator_dtor(ByteBuffer* b
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff);
-        Allocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->unk20(buffer->data, bytes);
+        hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
+        allocator->bufFree(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);

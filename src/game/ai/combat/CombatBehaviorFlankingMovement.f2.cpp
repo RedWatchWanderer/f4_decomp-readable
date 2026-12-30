@@ -6927,10 +6927,10 @@ struct CombatEndpointQueryInput
 };
 
 struct CombatEndpointQueryContext {};
-struct CombatEndpointQueryOwner
+struct CombatPathingSearchArea
 {
     uint64_t : 64, : 64;
-    CombatEndpointQueryContext context;
+    CombatEndpointQueryContext ShapeArray;
 };
 
 // src: reasoned names from the stored goal and fallback position lookup.
@@ -6960,45 +6960,45 @@ typedef CombatNavmeshSearchT<CombatPathingGoalPolicyFlank,
     CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyFlank> > FlankTunnelSearch;
 
 // src: reasoned names from the search policy callbacks.
-class CombatPathingPolicy
+class CombatPathingRequest
 {
 public:
     virtual void Reserved0();
-    virtual void Reserved1();
-    virtual void Reserved2();
-    virtual void Reserved3();
-    virtual void Reserved4();
-    virtual void Reserved5();
-    virtual void Reserved6();
-    virtual void Reserved7();
-    virtual void Reserved8();
+    virtual void GetType();
+    virtual void CopyTo();
+    virtual void Write();
+    virtual void Read();
+    virtual void CheckValid();
+    virtual void PrintDebugText();
+    virtual void UpdateRequest();
+    virtual void SetupSearch();
     virtual bool BeginSearch(FlankTunnelSearch*);
     virtual bool AcceptResult(FlankTunnelSearch*);
 
     uint64_t : 64, : 64, : 64, : 64, : 64, : 64;
     uint16_t : 16;
     uint8_t : 8;
-    uint8_t resultFlags;
+    uint8_t Start_Location_uiClientData;
     uint32_t : 32;
-    float costLimit;
+    float Start_Tangent;
 
     uint32_t : 32;
     uint64_t : 64, : 64, : 64, : 64, : 64, : 64, : 64, : 64, : 64, : 64, : 64, : 64, : 64, : 64;
     uint16_t : 16;
     uint8_t searchFlags;
     uint32_t : 32;
-    float endpointRadius;
+    float ActorAttributes_fRadius;
     uint64_t : 64, : 64, : 64, : 64, : 64, : 64, : 64, : 64, : 64, : 64, : 64, : 64, : 64, : 64, : 64, : 64, : 64, : 64;
-    CombatEndpointQueryOwner* queryOwner;
+    CombatPathingSearchArea* spSearchArea;
 };
 
 // src: reasoned name from the endpoint validation distance.
-class CombatPathingSettings
+class CombatPathBuilder
 {
 public:
     virtual void Reserved0();
-    virtual void Reserved1();
-    virtual void Reserved2();
+    virtual void BuildPath();
+    virtual void CheckSearchFinished();
     virtual float GetEndpointTolerance();
 };
 
@@ -7011,10 +7011,10 @@ public:
     virtual void Reserved0();
     virtual void Reserved1();
     virtual void Reserved2();
-    virtual void Reserved3();
-    virtual void Reserved4();
-    virtual void Reserved5();
-    virtual void Reserved6();
+    virtual void Write();
+    virtual void Read();
+    virtual void CheckValid();
+    virtual void PrintDebugText();
     virtual SearchResult UpdatePath();
 
 
@@ -7022,8 +7022,8 @@ public:
     uint64_t : 64, : 64, : 64, : 64, : 64, : 64, : 64, : 64, : 64, : 64, : 64, : 64, : 64, : 64, : 64, : 64, : 64;
     void* activeSearch;
     uint64_t : 64, : 64, : 64, : 64, : 64, : 64, : 64, : 64, : 64;
-    CombatPathingSettings* settings;
-    CombatPathingPolicy* policy;
+    CombatPathBuilder* settings;
+    CombatPathingRequest* policy;
     CombatRoute route;
     CombatRouteLinks routeLinks;
     uint64_t : 64, : 64, : 64;
@@ -7039,7 +7039,7 @@ void AStarSearch_GetPathToNode_CombatNavmeshSearchNode(FlankTunnelSearch*, void*
 void BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_Add(CombatRoute&, CombatRoutePoint*);
 bool CombatPathingGoalPolicyFindTargetLocation_GetGoalLocation(CombatGoalSource*, NiPoint3*);
 int BSTArray_ForEach_lambda_65d78d84(CombatEndpointQueryContext*, CombatEndpointQueryInput*);
-bool CombatPathingRequest_CheckLocationBlocked(CombatPathingPolicy*, NiPoint3*, float);
+bool CombatPathingRequest_CheckLocationBlocked(CombatPathingRequest*, NiPoint3*, float);
 
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Sphere_uiShapeType;
 
@@ -7101,9 +7101,9 @@ SearchResult FlankTunnelSearch::UpdatePath()
                 if (route.size == 1)
                     BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_Add(route, static_cast<CombatRoutePoint*>(route.data));
 
-                CombatPathingPolicy* pathPolicy = policy;
+                CombatPathingRequest* pathPolicy = policy;
                 float tolerance = settings->GetEndpointTolerance();
-                CombatEndpointQueryOwner* queryOwner = pathPolicy->queryOwner;
+                CombatPathingSearchArea* queryOwner = pathPolicy->spSearchArea;
                 if (queryOwner)
                 {
                     CombatEndpointQuery query;
@@ -7114,8 +7114,8 @@ SearchResult FlankTunnelSearch::UpdatePath()
                     query.position.x = goalLocation.x;
                     query.position.y = goalLocation.y;
                     query.position.z = goalLocation.z;
-                    query.radius = pathPolicy->endpointRadius;
-                    if (BSTArray_ForEach_lambda_65d78d84(&queryOwner->context, &input) != 1)
+                    query.radius = pathPolicy->ActorAttributes_fRadius;
+                    if (BSTArray_ForEach_lambda_65d78d84(&queryOwner->ShapeArray, &input) != 1)
                         goto invalidEndpoint;
                 }
                 if (!CombatPathingRequest_CheckLocationBlocked(pathPolicy, &goalLocation, tolerance))
@@ -7137,9 +7137,9 @@ SearchResult FlankTunnelSearch::UpdatePath()
     {
         if (!policy->AcceptResult(this))
             result = SearchFailed;
-        CombatPathingPolicy* nextPolicy = nextSearch->policy;
-        nextPolicy->resultFlags &= 0xfc;
-        nextPolicy->costLimit = FLT_MAX;
+        CombatPathingRequest* nextPolicy = nextSearch->policy;
+        nextPolicy->Start_Location_uiClientData &= 0xfc;
+        nextPolicy->Start_Tangent = FLT_MAX;
     }
     return result;
 }

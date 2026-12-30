@@ -32,15 +32,15 @@ void finishLoadedObjecthknpMaterialPalette(void* p)
 
 // @f4 0x141e06710
 namespace ns_cleanupLoadedObjecthknpMaterialPalette {
-struct Object;
+struct hknpMaterialPalette;
 
-struct Object
+struct hknpMaterialPalette
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthknpMaterialPalette(Object* p)
+void cleanupLoadedObjecthknpMaterialPalette(hknpMaterialPalette* p)
 {
     p->vf0(0);
 }

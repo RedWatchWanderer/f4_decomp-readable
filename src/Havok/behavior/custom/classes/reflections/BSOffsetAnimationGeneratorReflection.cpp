@@ -17,14 +17,14 @@ void finishLoadedObjectBSOffsetAnimationGenerator(void* apThis)
 namespace ns_cleanupLoadedObjectBSOffsetAnimationGenerator {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct BSOffsetAnimationGenerator;
 
-struct Object
+struct BSOffsetAnimationGenerator
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjectBSOffsetAnimationGenerator(Object* p)
+void cleanupLoadedObjectBSOffsetAnimationGenerator(BSOffsetAnimationGenerator* p)
 {
     p->vf0(0);
 }

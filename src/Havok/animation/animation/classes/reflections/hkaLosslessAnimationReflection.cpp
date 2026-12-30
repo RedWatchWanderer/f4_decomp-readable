@@ -27,14 +27,14 @@ void finishLoadedObjecthkaLosslessCompressedAnimation(void* p)
 namespace ns_cleanupLoadedObjecthkaLosslessCompressedAnimation {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkaLosslessCompressedAnimation;
 
-struct Object
+struct hkaLosslessCompressedAnimation
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkaLosslessCompressedAnimation(Object* p)
+void cleanupLoadedObjecthkaLosslessCompressedAnimation(hkaLosslessCompressedAnimation* p)
 {
     p->vf0(0);
 }

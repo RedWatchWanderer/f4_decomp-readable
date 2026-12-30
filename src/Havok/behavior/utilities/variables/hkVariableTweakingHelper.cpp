@@ -1045,8 +1045,8 @@ struct Object2;
 struct RealVariableInfo
 {
     uint8_t pad0[0x8];
-    int m8; // +0x8
-    unsigned char mc; // +0xc
+    int m_value; // +0x8
+    unsigned char m_tweakOn_m_bool; // +0xc
 };
 
 struct Object2
@@ -1061,8 +1061,8 @@ void hkStringPtr_ctor_2(void*, void*);
 void* hkVariableTweakingHelper_RealVariableInfo_ctor(Object2* apArg1, RealVariableInfo* apArg2)
 {
     hkStringPtr_ctor_2(apArg1, apArg2);
-    apArg1->m8 = apArg2->m8;
-    apArg1->mc = apArg2->mc;
+    apArg1->m8 = apArg2->m_value;
+    apArg1->mc = apArg2->m_tweakOn_m_bool;
     return apArg1;
 }
 }   // namespace ns_hkVariableTweakingHelper_RealVariableInfo_ctor
@@ -1944,8 +1944,8 @@ struct Object
 struct RealVariableInfo
 {
     void* m_name;
-    int m8;
-    unsigned char m10;
+    int m_value;
+    unsigned char m_tweakOn_m_bool;
 };
 
 struct Object3
@@ -1969,8 +1969,8 @@ void hkArray_pushBack_RealVariableInfo(Object* apArg1, RealVariableInfo* e)
     {
         Object3* sub = (Object3*)((uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 16);
         hkStringPtr_ctor_2(sub, e);
-        sub->m8 = e->m8;
-        sub->m10 = e->m10;
+        sub->m8 = e->m_value;
+        sub->m10 = e->m_tweakOn_m_bool;
     }
     ++apArg1->m8;
 }

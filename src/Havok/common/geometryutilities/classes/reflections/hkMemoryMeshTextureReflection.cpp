@@ -28,14 +28,14 @@ void finishLoadedObjecthkMemoryMeshTexture(uint64_t p)
 namespace ns_cleanupLoadedObjecthkMemoryMeshTexture {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkMemoryMeshTexture;
 
-struct Object
+struct hkMemoryMeshTexture
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkMemoryMeshTexture(Object* p)
+void cleanupLoadedObjecthkMemoryMeshTexture(hkMemoryMeshTexture* p)
 {
     p->vf0(0);
 }
@@ -69,13 +69,13 @@ void* getVtablehkMemoryMeshTexture()
 namespace ns_hkMemoryMeshTexture_dtor {
 class Allocator;
 
-class LocalAllocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 extern Allocator hkContainerHeapAllocator_s_alloc;
@@ -99,8 +99,8 @@ void hkMemoryMeshTexture_dtor(hkMemoryMeshTexture* object)
     if (count >= 0)
     {
         uint32_t size = static_cast<uint32_t>(count) & 0x3fffffffu;
-        LocalAllocator* allocator = reinterpret_cast<LocalAllocator*>(&hkContainerHeapAllocator_s_alloc);
-        allocator->unk20(object->data, size);
+        hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc);
+        allocator->bufFree(object->data, size);
     }
     object->data = 0;
     object->m_data_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
@@ -145,15 +145,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void* hkBaseObject_vftable;
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {

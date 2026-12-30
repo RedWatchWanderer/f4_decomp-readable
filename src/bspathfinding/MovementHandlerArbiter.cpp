@@ -243,7 +243,7 @@ void MovementHandlerArbiter_UnregisterWithController(MovementHandlerArbiter* sel
 namespace ns_MovementHandlerArbiter_Activate {
 class MovementHandlerArbiter;
 
-struct Source {
+struct IMovementState {
     virtual void Unused0();
     virtual uint32_t GetValue();
 };
@@ -253,7 +253,7 @@ struct Source {
 void MovementHandlerArbiter_Activate(MovementHandlerArbiter* object)
 {
     char* bytes = reinterpret_cast<char*>(object);
-    *reinterpret_cast<uint32_t*>(bytes + 0x44) = (*reinterpret_cast<Source**>(bytes + 0x10))->GetValue();
+    *reinterpret_cast<uint32_t*>(bytes + 0x44) = (*reinterpret_cast<IMovementState**>(bytes + 0x10))->GetValue();
 }
 }   // namespace ns_MovementHandlerArbiter_Activate
 
@@ -458,10 +458,10 @@ bool MovementHandlerArbiter::AddAgent(const BSTSmartPointer<MovementAgent, BSTSm
 
 // @f4 0x1424e81e0
 namespace ns_MovementHandlerArbiter_RemoveAgent {
-struct Holder {
+struct MovementAgent {
     virtual void V0();
-    virtual void V1();
-    virtual void V2();
+    virtual void GetAgentType();
+    virtual void GetAgentSaveType();
     virtual void* GetKey(void* id);
 };
 
@@ -475,9 +475,9 @@ struct MovementHandlerArbiter {
     BSTArrayBase base;
 };
 
-bool MovementHandlerArbiter_RemoveAgent(MovementHandlerArbiter* obj, Holder** aspAgent) {
+bool MovementHandlerArbiter_RemoveAgent(MovementHandlerArbiter* obj, MovementAgent** aspAgent) {
     bool ok = false;
-    Holder* p = *aspAgent;
+    MovementAgent* p = *aspAgent;
     if (p) {
         void* key = p->GetKey(obj->GetId());
         ok = (key != 0);
@@ -866,15 +866,15 @@ struct FixedString
 };
 
 // Object that reports its name through slot 1.
-class NamedObject
+class IMovementHandlerAgent
 {
 public:
-    virtual ~NamedObject();
+    virtual ~IMovementHandlerAgent();
     virtual const FixedString* GetName();
 };
 
 // True when the object exists and carries the given name.
-bool FindAgentByType(NamedObject* apAgent, const FixedString* arType)
+bool FindAgentByType(IMovementHandlerAgent* apAgent, const FixedString* arType)
 {
     if (apAgent)
         return *apAgent->GetName() == *arType;

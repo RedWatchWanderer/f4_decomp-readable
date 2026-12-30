@@ -905,18 +905,18 @@ bool PathingStreamSaveGame_DoWritePlayIdleResult(BSPathingStreamWrite* self,
 
 // @f4 0x140f40330
 namespace ns_BSTSmartPointer_ctor_PathingStreamSaveLoadGame {
-class VirtualRefCounted
+class IMovementPlayIdleResult
 {
 public:
-    virtual ~VirtualRefCounted();
-    virtual void Unknown08();
+    virtual ~IMovementPlayIdleResult();
+    virtual void OnPlayIdleResult();
     virtual void IncRef();
 };
 
 class VirtualRefPointer
 {
 public:
-    VirtualRefCounted* ptr;
+    IMovementPlayIdleResult* ptr;
 
     VirtualRefPointer(const VirtualRefPointer& other);
 };
@@ -1143,18 +1143,18 @@ void BSTScatterTableBase_KillTable_BSPathingSolution(void* self, VisitFn fn, boo
 
 // @f4 0x140f40a60
 namespace ns_BSTSmartPointer_ctor_PathingStreamSaveLoadGame_2 {
-class VirtualRefCounted
+class IMovementPlayIdleResult
 {
 public:
-    virtual ~VirtualRefCounted();
-    virtual void Unknown08();
+    virtual ~IMovementPlayIdleResult();
+    virtual void OnPlayIdleResult();
     virtual void IncRef();
 };
 
 class VirtualRefPointer
 {
 public:
-    VirtualRefCounted* ptr;
+    IMovementPlayIdleResult* ptr;
 
     VirtualRefPointer(const VirtualRefPointer& other);
 };
@@ -1942,7 +1942,7 @@ struct BSPathingSolution {
 
 struct Creator {
     virtual void unk00();
-    virtual BSPathingSolution* unk08();
+    virtual BSPathingSolution* Create();
 };
 
 struct Entry {
@@ -2025,7 +2025,7 @@ bool BSTPathingFactoryManager_Read_BSPathingSolution(BSPathingStreamRead* arStre
                 }
                 Entry* pm = matched;
                 if (pm != nullptr && pm->creator != nullptr)
-                    found = pm->creator->unk08();
+                    found = pm->creator->Create();
             }
         }
 

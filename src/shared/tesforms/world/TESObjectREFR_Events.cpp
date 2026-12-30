@@ -132,15 +132,15 @@ namespace ns_REFREventCallbacks_IEventCallback_Save {
 // Saves the callback's event string: a 4-byte length prefix followed by its bytes.
 
 // BSStorageDefs::StreamBuffer
-struct LocalStreamBuffer
+struct StreamBuffer
 {
-    char* pBufferStart;
-    size_t uiBufferSize;
-    char* pCurrent;
+    char* Capacity;
+    size_t Buffer;
+    char* pHead;
 };
 
 // BSStorage
-struct LocalBSStorage
+struct BSStorage
 {
     virtual int FUN_slot0() = 0;
     virtual int FUN_slot1() = 0;
@@ -150,7 +150,7 @@ struct LocalBSStorage
     virtual int Write(uint64_t uiSize, const uint8_t* pData) = 0;
 
     uint64_t unk08;
-    LocalStreamBuffer* upStreamBuffer;
+    StreamBuffer* upStreamBuffer;
     bool UseStreamBuffer;
 
     // PrepareStreamBuffer
@@ -171,13 +171,13 @@ struct IEventCallback
 {
     virtual ~IEventCallback();
     virtual void func1() = 0;
-    virtual bool Save(LocalBSStorage& arkStorage) const;
+    virtual bool Save(BSStorage& arkStorage) const;
     virtual LocalBSFixedString& GetString() const;
 
-    bool REFREventCallbacks_IEventCallback_Save(LocalBSStorage& arkStorage) const throw();
+    bool REFREventCallbacks_IEventCallback_Save(BSStorage& arkStorage) const throw();
 };
 
-bool IEventCallback::REFREventCallbacks_IEventCallback_Save(LocalBSStorage& arkStorage) const throw()
+bool IEventCallback::REFREventCallbacks_IEventCallback_Save(BSStorage& arkStorage) const throw()
 {
     const char* text = GetString().BSFixedString_QString();
 
@@ -189,20 +189,20 @@ bool IEventCallback::REFREventCallbacks_IEventCallback_Save(LocalBSStorage& arkS
         eResult = arkStorage.BSStorage_PrepareStreamBuffer((size_t)length + 4);
         if (eResult == 0)
         {
-            LocalStreamBuffer* pBuffer = arkStorage.upStreamBuffer;
+            StreamBuffer* pBuffer = arkStorage.upStreamBuffer;
 
             unsigned int slen = text ? (unsigned int)strlen(text) : 0;
 
-            *reinterpret_cast<uint32_t*>(pBuffer->pCurrent) = slen;
-            pBuffer->pCurrent += 4;
+            *reinterpret_cast<uint32_t*>(pBuffer->pHead) = slen;
+            pBuffer->pHead += 4;
 
             if (slen)
             {
                 size_t n = slen;
-                memcpy_s(pBuffer->pCurrent,
-                         pBuffer->pBufferStart + pBuffer->uiBufferSize - pBuffer->pCurrent,
+                memcpy_s(pBuffer->pHead,
+                         pBuffer->Capacity + pBuffer->Buffer - pBuffer->pHead,
                          text, slen);
-                pBuffer->pCurrent += n;
+                pBuffer->pHead += n;
             }
         }
     }
@@ -322,8 +322,8 @@ namespace ns_REFREventCallbacks_IEventCallbackFactory_UnregisterFactory {
 // original routine fix the slots, so the stand-in keeps them explicit.
 struct IEventCallbackFactory {
     virtual void reserved0() = 0;
-    virtual void reserved1() = 0;
-    virtual void reserved2() = 0;
+    virtual void Create() = 0;
+    virtual void GetCallbackType() = 0;
     virtual IEventCallbackFactory* GetNext() = 0;
     virtual void SetNext(IEventCallbackFactory* next) = 0;
 };
@@ -666,30 +666,30 @@ void TESObjectREFR_Events_UnregisterForActivate(Object* apSink)
 namespace ns_TESObjectREFR_Events_SendActivate {
 // A reference-counted part of an object.  The count lives in the low bits of one word: the owner is only
 // deleted when the count reaches a multiple of 0x400.
-struct RefCounted
+struct NiRefObject
 {
     virtual void Destroy();
     virtual void DeleteThis();
 
     void IncRefCount()
     {
-        _InterlockedIncrement(&refCount);
+        _InterlockedIncrement(&m_uiRefCount);
     }
 
     void DecRefCount()
     {
-        if ((_InterlockedDecrement(&refCount) & 0x3FF) == 0)
+        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0)
             DeleteThis();
     }
 
-    long refCount;
+    long m_uiRefCount;
 };
 
-void RefCounted::Destroy()
+void NiRefObject::Destroy()
 {
 }
 
-void RefCounted::DeleteThis()
+void NiRefObject::DeleteThis()
 {
 }
 
@@ -702,7 +702,7 @@ struct TESObjectREFR
     void* data;
     uint64_t checksum;
 
-    RefCounted ref;
+    NiRefObject ref;
 };
 
 // A plain reference holder; the owner calls Release where it needs to.
@@ -779,30 +779,30 @@ void TESObjectREFR_Events_UnregisterForExitFurniture(Object* apSink)
 namespace ns_TESObjectREFR_Events_SendExitFurniture {
 // A reference-counted part of an object.  The count lives in the low bits of one word: the owner is only
 // deleted when the count reaches a multiple of 0x400.
-struct RefCounted
+struct NiRefObject
 {
     virtual void Destroy();
     virtual void DeleteThis();
 
     void IncRefCount()
     {
-        _InterlockedIncrement(&refCount);
+        _InterlockedIncrement(&m_uiRefCount);
     }
 
     void DecRefCount()
     {
-        if ((_InterlockedDecrement(&refCount) & 0x3FF) == 0)
+        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0)
             DeleteThis();
     }
 
-    long refCount;
+    long m_uiRefCount;
 };
 
-void RefCounted::Destroy()
+void NiRefObject::Destroy()
 {
 }
 
-void RefCounted::DeleteThis()
+void NiRefObject::DeleteThis()
 {
 }
 
@@ -815,7 +815,7 @@ struct TESObjectREFR
     void* data;
     uint64_t checksum;
 
-    RefCounted ref;
+    NiRefObject ref;
 };
 
 // A plain reference holder; the owner calls Release where it needs to.
@@ -924,8 +924,8 @@ struct Object5
 struct Object6
 {
     virtual void unk0();
-    virtual void* unk8();
-    int m8;
+    virtual void* DeleteThis();
+    int m_uiRefCount;
 };
 
 struct Object7
@@ -937,8 +937,8 @@ struct Object7
 struct Object8
 {
     virtual void unk0();
-    virtual void* unk8();
-    int m8;
+    virtual void* DeleteThis();
+    int m_uiRefCount;
 };
 
 struct StackObj20
@@ -981,20 +981,20 @@ void TESObjectREFR_Events_SendActiveEffectApplyRemoveEvent(Object* ahCaster, Obj
     if (tmp.m8 != 0)
     {
         Object6* sub = (Object6*)&tmp.m8->m20;
-        long result3 = _InterlockedExchangeAdd((long*)&sub->m8, -1);
+        long result3 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
         if (((result3 - 1) & 0x3ff) == 0)
         {
-            sub->unk8();
+            sub->DeleteThis();
         }
     }
     int value13 = -1;
     if (tmp.m0 != 0)
     {
         Object8* sub2 = (Object8*)&tmp.m0->m20;
-        value13 = _InterlockedExchangeAdd((long*)&sub2->m8, value13) - 1;
+        value13 = _InterlockedExchangeAdd((long*)&sub2->m_uiRefCount, value13) - 1;
         if ((value13 & 0x3ff) == 0)
         {
-            sub2->unk8();
+            sub2->DeleteThis();
         }
     }
 }
@@ -1032,17 +1032,17 @@ class BGSLocation;
 // addr: 0x140434c70
 // src: reasoned from the disassembly of the location change dispatch
 
-struct Handle
+struct NiRefObject
 {
 	virtual void Unk00();
 	virtual void DeleteThis();
-	long refCount;
+	long m_uiRefCount;
 };
 
 struct Obj
 {
 	uint8_t         pad[0x20];
-	Handle handle;
+	NiRefObject handle;
 };
 
 struct Event
@@ -1071,7 +1071,7 @@ void TESObjectREFR_Events_SendActorLocationChange(Obj** ahRef, BGSLocation* apOl
 	Obj* p = *ahRef;
 	ev.ref = p;
 	if (p)
-		_InterlockedIncrement(&p->handle.refCount);
+		_InterlockedIncrement(&p->handle.m_uiRefCount);
 	ev.ref = p;
 	ev.first = apOldLoc;
 	ev.second = apNewLoc;
@@ -1079,8 +1079,8 @@ void TESObjectREFR_Events_SendActorLocationChange(Obj** ahRef, BGSLocation* apOl
 	Obj* q = ev.ref;
 	if (q)
 	{
-		Handle* h = &q->handle;
-		if ((_InterlockedDecrement(&h->refCount) & 0x3FF) == 0)
+		NiRefObject* h = &q->handle;
+		if ((_InterlockedDecrement(&h->m_uiRefCount) & 0x3FF) == 0)
 			h->DeleteThis();
 	}
 }
@@ -1129,17 +1129,17 @@ namespace ns_TESObjectREFR_Events_SendCellAttachDetach {
 // addr: 0x140434e40
 // src: reasoned from the disassembly of the cell attach dispatch
 
-struct Handle
+struct NiRefObject
 {
 	virtual void Unk00();
 	virtual void DeleteThis();
-	long refCount;
+	long m_uiRefCount;
 };
 
 struct Obj
 {
 	uint8_t          pad[0x20];
-	Handle handle;
+	NiRefObject handle;
 };
 
 struct Event
@@ -1167,15 +1167,15 @@ void TESObjectREFR_Events_SendCellAttachDetach(Obj** ahObj, bool abAttached)
 	Obj* p = *ahObj;
 	ev.ref = p;
 	if (p)
-		_InterlockedIncrement(&p->handle.refCount);
+		_InterlockedIncrement(&p->handle.m_uiRefCount);
 	ev.ref = p;
 	ev.attached = abAttached;
 	QSource_TESCellAttachDetachEvent()->Notify(reinterpret_cast<const TESCellAttachDetachEvent&>(ev));
 	Obj* q = ev.ref;
 	if (q)
 	{
-		Handle* h = &q->handle;
-		if ((_InterlockedDecrement(&h->refCount) & 0x3FF) == 0)
+		NiRefObject* h = &q->handle;
+		if ((_InterlockedDecrement(&h->m_uiRefCount) & 0x3FF) == 0)
 			h->DeleteThis();
 	}
 }
@@ -1677,30 +1677,30 @@ void TESObjectREFR_Events_UnregisterForDeferredKill(Object* object)
 namespace ns_TESObjectREFR_Events_SendDeferredKill {
 // A reference-counted part of an object.  The count lives in the low bits of one word: the owner is only
 // deleted when the count reaches a multiple of 0x400.
-struct RefCounted
+struct NiRefObject
 {
     virtual void Destroy();
     virtual void DeleteThis();
 
     void IncRefCount()
     {
-        _InterlockedIncrement(&refCount);
+        _InterlockedIncrement(&m_uiRefCount);
     }
 
     void DecRefCount()
     {
-        if ((_InterlockedDecrement(&refCount) & 0x3FF) == 0)
+        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0)
             DeleteThis();
     }
 
-    long refCount;
+    long m_uiRefCount;
 };
 
-void RefCounted::Destroy()
+void NiRefObject::Destroy()
 {
 }
 
-void RefCounted::DeleteThis()
+void NiRefObject::DeleteThis()
 {
 }
 
@@ -1713,7 +1713,7 @@ struct TESObjectREFR
     void* data;
     uint64_t checksum;
 
-    RefCounted ref;
+    NiRefObject ref;
 };
 
 // A plain reference holder; the owner calls Release where it needs to.
@@ -1937,7 +1937,7 @@ namespace ns_TESObjectREFR_Events_SendDestructionStageChanged {
 struct Object;
 struct TESObjectREFR;
 struct Object3;
-struct Object4;
+struct NiRefObject;
 
 struct Object
 {
@@ -1956,11 +1956,11 @@ struct Object3
     unsigned char m20; // +0x20
 };
 
-struct Object4
+struct NiRefObject
 {
     virtual void unk0();
-    virtual void* unk8();
-    int m8; // +0x8
+    virtual void* DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 struct StackObj20
@@ -1992,11 +1992,11 @@ void TESObjectREFR_Events_SendDestructionStageChanged(Object* ahObject, unsigned
     BSTEventSource_TESDestructionStageChangedEvent_Notify(result, &tmp);
     if (tmp.m0 != 0)
     {
-        Object4* sub = (Object4*)&tmp.m0->m20;
-        long result3 = _InterlockedExchangeAdd((long*)&sub->m8, -1);
+        NiRefObject* sub = (NiRefObject*)&tmp.m0->m20;
+        long result3 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
         if (((result3 - 1) & 0x3ff) == 0)
         {
-            sub->unk8();
+            sub->DeleteThis();
         }
     }
 }
@@ -2295,22 +2295,22 @@ void TESObjectREFR_Events_UnregisterForFurniture(Object* apSink)
 namespace ns_TESObjectREFR_Events_SendFurniture {
 struct EventSource;
 
-class ReferenceHandle
+class NiRefObject
 {
 public:
-    virtual ~ReferenceHandle();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
 
-    long count;
+    long m_uiRefCount;
 
     void Acquire()
     {
-        _InterlockedIncrement(&count);
+        _InterlockedIncrement(&m_uiRefCount);
     }
 
     void Release()
     {
-        if (((_InterlockedExchangeAdd(&count, -1) - 1) & 0x3ff) == 0)
+        if (((_InterlockedExchangeAdd(&m_uiRefCount, -1) - 1) & 0x3ff) == 0)
             DeleteThis();
     }
 };
@@ -2321,7 +2321,7 @@ struct TESObjectREFR
     uintptr_t formData08;
     uintptr_t formData10;
     uintptr_t formData18;
-    ReferenceHandle handle;
+    NiRefObject handle;
 };
 
 struct ReferencePointer
@@ -2396,12 +2396,12 @@ void TESObjectREFR_Events_UnregisterForGrabReleaseEvent(Object* apSink)
 
 // @f4 0x140435fb0
 namespace ns_TESObjectREFR_Events_SendGrabReleaseEvent {
-struct ReferenceCount
+struct NiRefObject
 {
-    virtual ~ReferenceCount();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
 
-    long countAndFlags;
+    long m_uiRefCount;
 };
 
 class TESFileArray;
@@ -2411,7 +2411,7 @@ struct TESObjectREFR
     TESFileArray* baseForm;
     void* extraData;
     uint64_t state;
-    ReferenceCount references;
+    NiRefObject references;
 };
 
 struct ReferencePointer
@@ -2427,7 +2427,7 @@ struct ReferencePointer
     {
         if (reference)
         {
-            _InterlockedIncrement(&reference->references.countAndFlags);
+            _InterlockedIncrement(&reference->references.m_uiRefCount);
         }
         object = reference;
     }
@@ -2436,8 +2436,8 @@ struct ReferencePointer
     {
         if (object)
         {
-            ReferenceCount& references = object->references;
-            if ((_InterlockedDecrement(&references.countAndFlags) & 0x3ff) == 0)
+            NiRefObject& references = object->references;
+            if ((_InterlockedDecrement(&references.m_uiRefCount) & 0x3ff) == 0)
             {
                 references.DeleteThis();
             }
@@ -2494,7 +2494,7 @@ void TESObjectREFR_Events_UnregisterForHit(Object* apSink)
 
 // @f4 0x140436070
 namespace ns_TESObjectREFR_Events_SendHit_NiPointer {
-struct vc0 {
+struct NiRefObject {
     virtual void s0();
     virtual void s1();
 };
@@ -2593,7 +2593,7 @@ void TESObjectREFR_Events_SendHit(__int64 ahTarget, __int64 ahCause, unsigned in
         t18 = (unsigned int)(interlockedDecrement & (unsigned int)1023);
         if (t18 == (unsigned int)0) {
             v1088 = (__int64)(*(__int64*)((char*)(v1084)));
-            ((vc0*)(v1084))->s1();
+            ((NiRefObject*)(v1084))->s1();
         }
     }
     v1102 = (__int64)(*(__int64*)((char*)((__int64)&lframe) + 224));
@@ -2739,21 +2739,21 @@ void TESObjectREFR_Events_UnregisterForHolotapePlay(Object* apSink)
 
 // @f4 0x140436420
 namespace ns_TESObjectREFR_Events_SendHolotapePlay {
-struct ReferenceCounter
+struct NiRefObject
 {
     virtual void Destroy();
     virtual void DeleteThis();
 
-    long references;
+    long m_uiRefCount;
 
     void Acquire()
     {
-        _InterlockedIncrement(&references);
+        _InterlockedIncrement(&m_uiRefCount);
     }
 
     void Release()
     {
-        if ((_InterlockedDecrement(&references) & 0x3ff) == 0)
+        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
             DeleteThis();
     }
 };
@@ -2767,7 +2767,7 @@ struct TESObjectREFR
     uint32_t iFormID;
     uint16_t sInGameFormFlags;
     uint8_t cFormType;
-    ReferenceCounter handle;
+    NiRefObject handle;
 };
 
 struct ReferencePtr
@@ -2987,10 +2987,10 @@ namespace ns_TESObjectREFR_Events_SendLockChanged {
 // TESObjectREFR_Events_SendLockChanged: builds an event holding one reference, sends it through the event source,
 // then drops the reference it took.
 
-class HandleRefCounted
+class NiRefObject
 {
 public:
-    virtual ~HandleRefCounted();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
 
     volatile long refCountAndFlags;
@@ -3004,7 +3004,7 @@ public:
     unsigned char pad08[0x18];
 };
 
-class TESObjectREFR : public RefObjectBase, public HandleRefCounted
+class TESObjectREFR : public RefObjectBase, public NiRefObject
 {
 };
 
@@ -3027,7 +3027,7 @@ public:
     ~EventRefPtr() throw()
     {
         if (object) {
-            HandleRefCounted* counted = object;
+            NiRefObject* counted = object;
             if ((_InterlockedDecrement(&counted->refCountAndFlags) & 0x3ff) == 0) {
                 counted->DeleteThis();
             }
@@ -3217,7 +3217,7 @@ void TESObjectREFR_Events_UnregisterForMagicWardHit(Object* apSink)
 
 // @f4 0x140436990
 namespace ns_TESObjectREFR_Events_SendMagicWardHit {
-class Counted
+class NiRefObject
 {
 public:
     virtual void v0();
@@ -3228,7 +3228,7 @@ public:
 struct TESObjectREFR
 {
     char pad00[0x20];
-    Counted counted;  // 0x20
+    NiRefObject counted;  // 0x20
 };
 
 struct Ref
@@ -3251,7 +3251,7 @@ static void Release(TESObjectREFR* object)
 {
     if (object)
     {
-        Counted* c = &object->counted;
+        NiRefObject* c = &object->counted;
         if (((_InterlockedExchangeAdd(&c->refCount, -1) - 1) & 0x3ff) == 0)
             c->Destroy();
     }
@@ -3353,7 +3353,7 @@ void TESObjectREFR_Events_UnregisterForOpenCloseEvent(Object* apSink)
 namespace ns_TESObjectREFR_Events_SendOpenCloseEvent {
 // Reference-counted interface embedded at +0x20 of a managed object.
 // src: modding community
-struct RefCounted {
+struct NiRefObject {
     virtual void unkVirtual();
     virtual void Destroy();
     volatile long refCount;  // +0x08
@@ -3361,7 +3361,7 @@ struct RefCounted {
 
 struct TESObjectREFR {
     uint64_t unk00, unk08, unk10, unk18;
-    RefCounted refCounted;  // +0x20
+    NiRefObject refCounted;  // +0x20
 };
 
 struct TESOpenCloseEvent {
@@ -3394,13 +3394,13 @@ void TESObjectREFR_Events_SendOpenCloseEvent(TESObjectREFR** apRef, TESObjectREF
     BSTEventSource_TESOpenCloseEvent_Notify(result, &h);
 
     if (h.pActiveRef) {
-        RefCounted* rc = &h.pActiveRef->refCounted;
+        NiRefObject* rc = &h.pActiveRef->refCounted;
         long old = _InterlockedExchangeAdd(&rc->refCount, -1) - 1;
         if ((old & 0x3ff) == 0)
             rc->Destroy();
     }
     if (h.pRef) {
-        RefCounted* rc = &h.pRef->refCounted;
+        NiRefObject* rc = &h.pRef->refCounted;
         long old = _InterlockedExchangeAdd(&rc->refCount, -1) - 1;
         if ((old & 0x3ff) == 0)
             rc->Destroy();
@@ -3439,7 +3439,7 @@ namespace ns_TESObjectREFR_Events_SendPackage {
 struct Object;
 struct TESObjectREFR;
 struct Object3;
-struct Object4;
+struct NiRefObject;
 
 struct Object
 {
@@ -3458,11 +3458,11 @@ struct Object3
     unsigned char m20; // +0x20
 };
 
-struct Object4
+struct NiRefObject
 {
     virtual void unk0();
-    virtual void* unk8();
-    int m8; // +0x8
+    virtual void* DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 struct StackObj20
@@ -3494,11 +3494,11 @@ void TESObjectREFR_Events_SendPackage(unsigned int auiPackageFormID, Object* ahA
     BSTEventSource_TESPackageEvent_Notify(result, &tmp);
     if (tmp.m0 != 0)
     {
-        Object4* sub = (Object4*)&tmp.m0->m20;
-        long result3 = _InterlockedExchangeAdd((long*)&sub->m8, -1);
+        NiRefObject* sub = (NiRefObject*)&tmp.m0->m20;
+        long result3 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
         if (((result3 - 1) & 0x3ff) == 0)
         {
-            sub->unk8();
+            sub->DeleteThis();
         }
     }
 }
@@ -3537,20 +3537,20 @@ struct FirstBase {
     uint8_t unk08[0x18];
 };
 
-struct CountedBase {
+struct NiRefObject {
     virtual void unk00();
     virtual void release();
-    long refCount;
+    long m_uiRefCount;
 
     void ReleaseReference()
     {
-        if ((_InterlockedDecrement(&this->refCount) & 0x3ff) != 0)
+        if ((_InterlockedDecrement(&this->m_uiRefCount) & 0x3ff) != 0)
             return;
         release();
     }
 };
 
-struct TESObjectREFR : FirstBase, CountedBase {
+struct TESObjectREFR : FirstBase, NiRefObject {
 };
 
 struct TESPerkEntryRunEvent {
@@ -3563,7 +3563,7 @@ struct TESPerkEntryRunEvent {
 static inline TESObjectREFR* retain(TESObjectREFR* ptr)
 {
     if (ptr)
-        _InterlockedIncrement(&ptr->refCount);
+        _InterlockedIncrement(&ptr->m_uiRefCount);
     return ptr;
 }
 
@@ -3688,7 +3688,7 @@ struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
 };
-class DispatchInterface_4d {
+class IEventCallback {
 public:
 
     virtual uint64_t Invoke(uint32_t) = 0;
@@ -3722,7 +3722,7 @@ uint64_t TESObjectREFR_Events_SendQuestStage(uint64_t auiQuestFormID, uint64_t a
             return callResult481;
         } else {
             const uint64_t value691 = *reinterpret_cast<const uint64_t*>(value12);
-            const uint64_t callResult771 = reinterpret_cast<DispatchInterface_4d*>(value12)->Invoke(1);
+            const uint64_t callResult771 = reinterpret_cast<IEventCallback*>(value12)->Invoke(1);
             return callResult771;
         }
     }
@@ -3931,7 +3931,7 @@ struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
 };
-class DispatchInterface_4d {
+class IEventCallback {
 public:
 
     virtual uint64_t Invoke(uint32_t) = 0;
@@ -3965,7 +3965,7 @@ uint64_t TESObjectREFR_Events_SendScene(uint64_t auiSceneFormID, uint64_t aeType
             return callResult481;
         } else {
             const uint64_t value691 = *reinterpret_cast<const uint64_t*>(value42);
-            const uint64_t callResult771 = reinterpret_cast<DispatchInterface_4d*>(value42)->Invoke(1);
+            const uint64_t callResult771 = reinterpret_cast<IEventCallback*>(value42)->Invoke(1);
             return callResult771;
         }
     }
@@ -4006,7 +4006,7 @@ struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
 };
-class DispatchInterface_60 {
+class IEventCallback {
 public:
 
     virtual uint64_t Invoke(uint32_t) = 0;
@@ -4044,7 +4044,7 @@ uint64_t TESObjectREFR_Events_SendSceneAction(uint64_t auiSceneFormID, uint64_t 
             return callResult671;
         } else {
             const uint64_t value881 = *reinterpret_cast<const uint64_t*>(value62);
-            const uint64_t callResult961 = reinterpret_cast<DispatchInterface_60*>(value62)->Invoke(1);
+            const uint64_t callResult961 = reinterpret_cast<IEventCallback*>(value62)->Invoke(1);
             return callResult961;
         }
     }
@@ -4300,7 +4300,7 @@ void TESObjectREFR_Events_UnregisterForSleepStopEvent(Object* apSink)
 namespace ns_TESObjectREFR_Events_SendSleepStopEvent {
 struct Object;
 struct TESObjectREFR;
-struct Object3;
+struct NiRefObject;
 struct Object4;
 struct Object5;
 
@@ -4317,11 +4317,11 @@ struct TESObjectREFR
     int m_uiRefCount;
 };
 
-struct Object3
+struct NiRefObject
 {
     virtual void unk0();
-    virtual void* unk8(Object*);
-    int m8;
+    virtual void* DeleteThis(Object*);
+    int m_uiRefCount;
 };
 
 struct Object4
@@ -4333,8 +4333,8 @@ struct Object4
 struct Object5
 {
     virtual void unk0();
-    virtual void* unk8();
-    int m8;
+    virtual void* DeleteThis();
+    int m_uiRefCount;
 };
 
 struct StackObj20
@@ -4367,11 +4367,11 @@ void TESObjectREFR_Events_SendSleepStopEvent(bool abInterrupted, Object* aBed)
     tmp.m8 = (Object4*)value2;
     if (value2 != 0)
     {
-        Object3* sub = (Object3*)&value2->m20;
-        long result = _InterlockedExchangeAdd((long*)&sub->m8, -1);
+        NiRefObject* sub = (NiRefObject*)&value2->m20;
+        long result = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
         if (((result - 1) & 0x3ff) == 0)
         {
-            sub->unk8(aBed);
+            sub->DeleteThis(aBed);
         }
     }
     void* result3 = QSource_TESSleepStopEvent();
@@ -4380,10 +4380,10 @@ void TESObjectREFR_Events_SendSleepStopEvent(bool abInterrupted, Object* aBed)
     if (tmp.m8 != 0)
     {
         Object5* sub2 = (Object5*)&tmp.m8->m20;
-        value11 = _InterlockedExchangeAdd((long*)&sub2->m8, value11) - 1;
+        value11 = _InterlockedExchangeAdd((long*)&sub2->m_uiRefCount, value11) - 1;
         if ((value11 & 0x3ff) == 0)
         {
-            sub2->unk8();
+            sub2->DeleteThis();
         }
     }
 }
@@ -4495,7 +4495,7 @@ void TESObjectREFR_Events_UnregisterForTopicInfo(Object* apSink)
 namespace ns_TESObjectREFR_Events_SendTopicInfo {
 // A reference header reached through a sub-object at +0x20 of the owning
 // object; the count is eight bytes in and slot 1 of its vtable destroys it.
-struct AssetRef
+struct NiRefObject
 {
     virtual void Slot0();
     virtual void Release();          // slot 1
@@ -4505,7 +4505,7 @@ struct AssetRef
 struct TESObjectREFR
 {
     uint8_t m_auGap00[0x20];
-    AssetRef m_ref;                  // +0x20
+    NiRefObject m_ref;                  // +0x20
 };
 
 struct IEventCallback
@@ -4559,7 +4559,7 @@ void TESObjectREFR_Events_SendTopicInfo(unsigned int auiTopicInfoFormID, TESObje
 
     if (params.hSpeakerRef)
     {
-        AssetRef* pRef = &params.hSpeakerRef->m_ref;
+        NiRefObject* pRef = &params.hSpeakerRef->m_ref;
         if ((_InterlockedDecrement(&pRef->m_iCount) & 0x3ff) == 0)
             pRef->Release();
     }
@@ -4715,10 +4715,10 @@ namespace ns_TESObjectREFR_Events_SendTrapHit {
 // TESObjectREFR_Events_SendTrapHit: builds an event from the two references, the two positions and the extra
 // values, sends it through the event source, then drops the references it took.
 
-class HandleRefCounted
+class NiRefObject
 {
 public:
-    virtual ~HandleRefCounted();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
 
     volatile long refCountAndFlags;
@@ -4732,7 +4732,7 @@ public:
     unsigned char pad08[0x18];
 };
 
-class TESObjectREFR : public RefObjectBase, public HandleRefCounted
+class TESObjectREFR : public RefObjectBase, public NiRefObject
 {
 };
 
@@ -4755,7 +4755,7 @@ public:
     ~EventRefPtr() throw()
     {
         if (object) {
-            HandleRefCounted* counted = object;
+            NiRefObject* counted = object;
             if ((_InterlockedDecrement(&counted->refCountAndFlags) & 0x3ff) == 0) {
                 counted->DeleteThis();
             }
@@ -4842,30 +4842,30 @@ void TESObjectREFR_Events_UnregisterForTrigger(Object* object)
 namespace ns_TESObjectREFR_Events_SendTrigger {
 // A reference-counted part of an object.  The count lives in the low bits of one word: the owner is only
 // deleted when the count reaches a multiple of 0x400.
-struct RefCounted
+struct NiRefObject
 {
     virtual void Destroy();
     virtual void DeleteThis();
 
     void IncRefCount()
     {
-        _InterlockedIncrement(&refCount);
+        _InterlockedIncrement(&m_uiRefCount);
     }
 
     void DecRefCount()
     {
-        if ((_InterlockedDecrement(&refCount) & 0x3FF) == 0)
+        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0)
             DeleteThis();
     }
 
-    long refCount;
+    long m_uiRefCount;
 };
 
-void RefCounted::Destroy()
+void NiRefObject::Destroy()
 {
 }
 
-void RefCounted::DeleteThis()
+void NiRefObject::DeleteThis()
 {
 }
 
@@ -4878,7 +4878,7 @@ struct TESObjectREFR
     void* data;
     uint64_t checksum;
 
-    RefCounted ref;
+    NiRefObject ref;
 };
 
 // A plain reference holder; the owner calls Release where it needs to.
@@ -4955,30 +4955,30 @@ void TESObjectREFR_Events_UnregisterForTriggerEnter(Object* object)
 namespace ns_TESObjectREFR_Events_SendTriggerEnter {
 // A reference-counted part of an object.  The count lives in the low bits of one word: the owner is only
 // deleted when the count reaches a multiple of 0x400.
-struct RefCounted
+struct NiRefObject
 {
     virtual void Destroy();
     virtual void DeleteThis();
 
     void IncRefCount()
     {
-        _InterlockedIncrement(&refCount);
+        _InterlockedIncrement(&m_uiRefCount);
     }
 
     void DecRefCount()
     {
-        if ((_InterlockedDecrement(&refCount) & 0x3FF) == 0)
+        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0)
             DeleteThis();
     }
 
-    long refCount;
+    long m_uiRefCount;
 };
 
-void RefCounted::Destroy()
+void NiRefObject::Destroy()
 {
 }
 
-void RefCounted::DeleteThis()
+void NiRefObject::DeleteThis()
 {
 }
 
@@ -4991,7 +4991,7 @@ struct TESObjectREFR
     void* data;
     uint64_t checksum;
 
-    RefCounted ref;
+    NiRefObject ref;
 };
 
 // A plain reference holder; the owner calls Release where it needs to.
@@ -5068,30 +5068,30 @@ void TESObjectREFR_Events_UnregisterForTriggerLeave(Object* object)
 namespace ns_TESObjectREFR_Events_SendTriggerLeave {
 // A reference-counted part of an object.  The count lives in the low bits of one word: the owner is only
 // deleted when the count reaches a multiple of 0x400.
-struct RefCounted
+struct NiRefObject
 {
     virtual void Destroy();
     virtual void DeleteThis();
 
     void IncRefCount()
     {
-        _InterlockedIncrement(&refCount);
+        _InterlockedIncrement(&m_uiRefCount);
     }
 
     void DecRefCount()
     {
-        if ((_InterlockedDecrement(&refCount) & 0x3FF) == 0)
+        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0)
             DeleteThis();
     }
 
-    long refCount;
+    long m_uiRefCount;
 };
 
-void RefCounted::Destroy()
+void NiRefObject::Destroy()
 {
 }
 
-void RefCounted::DeleteThis()
+void NiRefObject::DeleteThis()
 {
 }
 
@@ -5104,7 +5104,7 @@ struct TESObjectREFR
     void* data;
     uint64_t checksum;
 
-    RefCounted ref;
+    NiRefObject ref;
 };
 
 // A plain reference holder; the owner calls Release where it needs to.
@@ -5341,7 +5341,7 @@ namespace ns_TESObjectREFR_Events_SendConsciousnessEvent {
 struct Object;
 struct Object2;
 struct Object3;
-struct Object4;
+struct NiRefObject;
 struct Object5;
 
 struct Object
@@ -5363,18 +5363,18 @@ struct Object3
     unsigned char m20; // +0x20
 };
 
-struct Object4
+struct NiRefObject
 {
     virtual void unk0();
-    virtual void* unk8();
-    int m8; // +0x8
+    virtual void* DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 struct Object5
 {
     virtual void unk0();
-    virtual void* unk8();
-    int m8; // +0x8
+    virtual void* DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 struct StackObj20
@@ -5402,19 +5402,19 @@ void TESObjectREFR_Events_SendConsciousnessEvent(bool abUnconscious, Object* asp
     BSTEventSource_TESConsciousnessEvent_Notify(result, &tmp);
     if (tmp.m0 != 0)
     {
-        Object4* sub = (Object4*)&tmp.m0->m20;
-        long result3 = _InterlockedExchangeAdd((long*)&sub->m8, -1);
+        NiRefObject* sub = (NiRefObject*)&tmp.m0->m20;
+        long result3 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
         if (((result3 - 1) & 0x3ff) == 0)
         {
-            sub->unk8();
+            sub->DeleteThis();
         }
     }
     if (aspActor->m0 != 0)
     {
         Object5* sub2 = (Object5*)&aspActor->m0->m20;
-        if (((_InterlockedExchangeAdd((long*)&sub2->m8, -1) - 1) & 0x3ff) == 0)
+        if (((_InterlockedExchangeAdd((long*)&sub2->m_uiRefCount, -1) - 1) & 0x3ff) == 0)
         {
-            sub2->unk8();
+            sub2->DeleteThis();
         }
     }
 }
@@ -5539,8 +5539,8 @@ struct Object3
 struct Object4
 {
     virtual void vf0();
-    virtual void vf1();
-    int m8;
+    virtual void DeleteThis();
+    int m_uiRefCount;
 };
 
 struct TESPickNewIdleEvent
@@ -5567,10 +5567,10 @@ void TESObjectREFR_Events_SendPickNewIdleEvent(Object* aspActor)
     if (value != 0)
     {
         Object4* sub = (Object4*)((uint8_t*)value + 0x20);
-        long oldValue = _InterlockedExchangeAdd((long*)&sub->m8, -1);
+        long oldValue = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
         if (((oldValue - 1) & 0x3ff) == 0)
         {
-            sub->vf1();
+            sub->DeleteThis();
         }
     }
 }
@@ -5630,7 +5630,7 @@ void TESObjectREFR_Events_UnregisterForRadiationDamage(Object* apSink)
 
 // @f4 0x140438520
 namespace ns_TESObjectREFR_Events_SendRadiationDamage {
-struct ReferenceState {
+struct NiRefObject {
     virtual void Destroy();
     virtual void DeleteThis();
     volatile long references;
@@ -5638,7 +5638,7 @@ struct ReferenceState {
 
 struct TESObjectREFR {
     unsigned char formState[0x20];
-    ReferenceState reference;
+    NiRefObject reference;
 };
 
 struct ObjectPtr {
@@ -5660,7 +5660,7 @@ struct ObjectPtr {
     {
         TESObjectREFR* retained = object;
         if (retained) {
-            ReferenceState* state = &retained->reference;
+            NiRefObject* state = &retained->reference;
             long remaining = _InterlockedExchangeAdd(&state->references, -1) - 1;
             if (!(remaining & 0x3ff))
                 state->DeleteThis();

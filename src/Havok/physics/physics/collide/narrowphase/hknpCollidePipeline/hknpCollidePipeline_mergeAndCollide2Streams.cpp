@@ -229,14 +229,14 @@ class hknpConstraintSolver {
     virtual void deleteThisReferencedObject() = 0;
     virtual void allocateTemps() = 0;
     virtual void solveJacobians() = 0;
-    virtual void unk30() = 0;
-    virtual void unk38() = 0;
-    virtual void unk40() = 0;
-    virtual void unk48() = 0;
-    virtual void unk50() = 0;
+    virtual void getContactSolverType() = 0;
+    virtual void createInjectors() = 0;
+    virtual void destroyInjectors() = 0;
+    virtual void bindInjectors() = 0;
+    virtual void flushInjectors() = 0;
     virtual void initInjector(hknpCsContactJacInjector *, const hknpMotion *, const hknpBody *,
                               const hknpMotion *, const hknpBody *) = 0;
-    virtual void unk60() = 0;
+    virtual void setMergeFriction() = 0;
     virtual void buildJacobians(hknpCsContactJacInjector *, int, const hknpSimulationThreadContext &,
                                 const hknpSolverInfo *, hknpManifoldCollisionCache *, hknpManifold *,
                                 const hknpCdBodyBase *, const hknpCdBodyBase *) = 0;

@@ -78,12 +78,12 @@ public:
     }
   }
 };
-struct RefCount {
+struct NiRefObject {
   virtual void destroy();
   virtual void DeleteThis();
-  long count;
+  long m_uiRefCount;
   void release() {
-    long remaining = _InterlockedDecrement(&count);
+    long remaining = _InterlockedDecrement(&m_uiRefCount);
     if (!(remaining & 0x3ff))
       DeleteThis();
   }
@@ -104,7 +104,7 @@ public:
   char form2[6];
   unsigned char formType;
   char form3[5];
-  RefCount references;
+  NiRefObject references;
   char services[136];
   TESObjectCELL *pParentCell;
   struct Placement {
@@ -118,7 +118,7 @@ public:
 class Actor : public TESObjectREFR {};
 extern ObjectRefHandle BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(TESObjectREFR *);
 static __forceinline ObjectRefHandle GetHandle(TESObjectREFR *apRef) {
-  if (apRef && !(apRef->references.count & 0x3ff))
+  if (apRef && !(apRef->references.m_uiRefCount & 0x3ff))
     return ObjectRefHandle();
   return BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(apRef);
 }

@@ -277,7 +277,7 @@ struct Owner
 
 void Scaleform_RefCountImpl_Release(void* ptr);
 
-struct Manager
+struct MemoryHeap
 {
     virtual void unk00();
     virtual void unk08();
@@ -310,7 +310,7 @@ void Scaleform_ArrayDataBase_dtor_StrokeStyleType_AllocatorGH(Owner* owner)
         --count;
     }
     if (owner->data)
-        (*reinterpret_cast<Manager**>(&Scaleform_Memory_pGlobalHeap))->unk60(owner->data);
+        (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->unk60(owner->data);
 }
 }   // namespace ns_Scaleform_ArrayDataBase_dtor_StrokeStyleType_AllocatorGH
 
@@ -358,7 +358,7 @@ namespace ns_Scaleform_GFx_MorphCharacterDef_scalar_deleting_dtor {
 struct ConstShapeWithStyles;
 struct ShapeBaseCharacterDef;
 struct GFxObjectInterface;
-struct GCInterface;
+struct MemoryHeap;
 
 struct ConstShapeWithStyles
 {
@@ -384,7 +384,7 @@ struct GFxObjectInterface
     void* vfptr;
 };
 
-struct GCInterface
+struct MemoryHeap
 {
     virtual void vf1();
     virtual void vf0();
@@ -404,7 +404,7 @@ struct GCInterface
 extern void* Scaleform_GFx_MorphCharacterDef_vftable;
 extern void* __restrict Scaleform_GFx_ShapeBaseCharacterDef_vftable;
 extern void* Scaleform_GFx_Resource_vftable;
-extern GCInterface* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_RefCountImpl_Release(ConstShapeWithStyles*);
 
 // src: PC_PDB_2019 0x14231fd90
@@ -442,18 +442,18 @@ class MorphCharacterDef
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
+	virtual void GetKey();
+	virtual void GetResourceTypeCode();
+	virtual void GetResourceReport();
+	virtual void GetType();
+	virtual void Display();
+	virtual void DefPointTestLocal();
+	virtual void GetBoundsLocal();
 };
 
 unsigned __int64 Scaleform_GFx_MorphCharacterDef_GetRectBoundsLocal(MorphCharacterDef* apThis, unsigned __int64 auiArg1)
 {
-	apThis->V7();
+	apThis->GetBoundsLocal();
 	return auiArg1;
 }
 }   // namespace ns_Scaleform_GFx_MorphCharacterDef_GetRectBoundsLocal

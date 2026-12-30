@@ -16,14 +16,14 @@ void finishLoadedObjectBSRandomAlarmModifier(void* apThis)
 namespace ns_cleanupLoadedObjectBSRandomAlarmModifier {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct BSRandomAlarmModifier;
 
-struct Object
+struct BSRandomAlarmModifier
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjectBSRandomAlarmModifier(Object* p)
+void cleanupLoadedObjectBSRandomAlarmModifier(BSRandomAlarmModifier* p)
 {
     p->vf0(0);
 }

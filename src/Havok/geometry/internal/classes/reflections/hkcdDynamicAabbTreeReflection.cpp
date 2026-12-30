@@ -19,14 +19,14 @@ void finishLoadedObjecthkcdDynamicAabbTree(void* apThis)
 namespace ns_cleanupLoadedObjecthkcdDynamicAabbTree {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkcdDynamicAabbTree;
 
-struct Object
+struct hkcdDynamicAabbTree
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkcdDynamicAabbTree(Object* p)
+void cleanupLoadedObjecthkcdDynamicAabbTree(hkcdDynamicAabbTree* p)
 {
     p->vf0(0);
 }

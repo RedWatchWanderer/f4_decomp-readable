@@ -24,14 +24,14 @@ void finishLoadedObjecthkbProjectStringData(void* apThis)
 namespace ns_cleanupLoadedObjecthkbProjectStringData {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkbProjectStringData;
 
-struct Object
+struct hkbProjectStringData
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbProjectStringData(Object* p)
+void cleanupLoadedObjecthkbProjectStringData(hkbProjectStringData* p)
 {
     p->vf0(0);
 }

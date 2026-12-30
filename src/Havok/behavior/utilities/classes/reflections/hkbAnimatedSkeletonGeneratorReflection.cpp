@@ -21,14 +21,14 @@ void finishLoadedObjecthkbAnimatedSkeletonGenerator(void* apThis)
 namespace ns_cleanupLoadedObjecthkbAnimatedSkeletonGenerator {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkbAnimatedSkeletonGenerator;
 
-struct Object
+struct hkbAnimatedSkeletonGenerator
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbAnimatedSkeletonGenerator(Object* p)
+void cleanupLoadedObjecthkbAnimatedSkeletonGenerator(hkbAnimatedSkeletonGenerator* p)
 {
     p->vf0(0);
 }

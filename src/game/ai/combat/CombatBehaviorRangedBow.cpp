@@ -1482,10 +1482,10 @@ struct QueryResult {
 
 struct QueryItem {
     virtual void fn0() {}
-    virtual void fn1() {}
+    virtual void GetObjectSize() {}
     virtual void fn2() {}
     virtual void apply(void* base) {}
-    uint64_t unk08;
+    uint64_t Name_pData;
     uint32_t offset;
 };
 

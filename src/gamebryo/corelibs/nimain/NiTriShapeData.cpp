@@ -17,8 +17,8 @@ struct NiBinaryStream
     virtual void Dummy0();
     virtual void Dummy1();
     virtual void Advance(uint64_t size);  // vtable +0x10
-    virtual void Dummy3();
-    virtual void Dummy4();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
     virtual uint64_t Read(void* buffer, uint64_t size);  // vtable +0x28
 
     uint64_t m_uiAbsoluteCurrentPos;  // 8

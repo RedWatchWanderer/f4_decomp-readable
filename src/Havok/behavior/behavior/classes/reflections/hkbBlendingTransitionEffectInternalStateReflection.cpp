@@ -29,14 +29,14 @@ void finishLoadedObjecthkbBlendingTransitionEffectInternalState(void* p)
 namespace ns_cleanupLoadedObjecthkbBlendingTransitionEffectInternalState {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkbBlendingTransitionEffectInternalState;
 
-struct Object
+struct hkbBlendingTransitionEffectInternalState
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbBlendingTransitionEffectInternalState(Object* p)
+void cleanupLoadedObjecthkbBlendingTransitionEffectInternalState(hkbBlendingTransitionEffectInternalState* p)
 {
     p->vf0(0);
 }
@@ -74,13 +74,13 @@ hkbBlendingTransitionEffectInternalState* hkbBlendingTransitionEffectInternalSta
 namespace ns_hkbBlendingTransitionEffectInternalState_dtor {
 class LocalObject;
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 extern LocalObject hkContainerHeapAllocator_s_alloc;
@@ -88,7 +88,7 @@ extern char hkBaseObject_vftable;
 
 struct hkbBlendingTransitionEffectInternalState {
     const void* const* vtable;
-    uint8_t unk08[0x68];
+    uint8_t blockAlloc[0x68];
     hkQsTransformf* m_characterPoseAtBeginningOfTransition_m_data;
     uint32_t m_characterPoseAtBeginningOfTransition_m_size;
     int32_t m_characterPoseAtBeginningOfTransition_m_capacityAndFlags;
@@ -101,8 +101,8 @@ void hkbBlendingTransitionEffectInternalState_dtor(hkbBlendingTransitionEffectIn
     {
         uint32_t entryCount = static_cast<uint32_t>(object->m_characterPoseAtBeginningOfTransition_m_capacityAndFlags) & 0x3fffffffu;
         uint32_t bytes = entryCount * 48;
-        Allocator* allocator = reinterpret_cast<Allocator*>(&hkContainerHeapAllocator_s_alloc);
-        allocator->unk20(object->m_characterPoseAtBeginningOfTransition_m_data, bytes);
+        hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc);
+        allocator->bufFree(object->m_characterPoseAtBeginningOfTransition_m_data, bytes);
     }
     object->m_characterPoseAtBeginningOfTransition_m_data = 0;
     object->m_characterPoseAtBeginningOfTransition_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);

@@ -1196,9 +1196,9 @@ void BSCRC32_GenerateCRC_2(unsigned int* a_hash, unsigned short a_key, unsigned 
 
 struct HashTable
 {
-    void* unk00;    // 0x00
-    void* unk08;    // 0x08
-    void* unk10;    // 0x10
+    void* m_flags;    // 0x00
+    void* m_next;    // 0x08
+    void* m_meta;    // 0x10
     void* unk18;    // 0x18
     void* entries;  // 0x20
 

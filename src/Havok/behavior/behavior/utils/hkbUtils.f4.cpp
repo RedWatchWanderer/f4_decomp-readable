@@ -47,17 +47,17 @@ class hkbNode {
 public:
     virtual void virtual00();
     virtual void virtual01();
-    virtual void virtual02();
-    virtual void virtual03();
-    virtual void virtual04();
-    virtual void virtual05();
-    virtual void virtual06();
-    virtual void virtual07();
-    virtual void virtual08();
-    virtual void virtual09();
-    virtual void virtual10();
-    virtual void virtual11();
-    virtual void virtual12();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void collectBindables();
+    virtual void copyVariablesToMembers();
+    virtual void copyVariableToEnable();
+    virtual void activate();
+    virtual void update();
+    virtual void handleEvent();
+    virtual void deactivate();
+    virtual void getMaxNumChildren();
+    virtual void getChildren();
     virtual bool isValid(const hkbCharacter* character, hkStringPtr& errorString) const;
 };
 
@@ -130,25 +130,25 @@ public:
 class hkbBehaviorGraph;
 class hkbNode;
 
-struct hkVtableClassRegistryLike {
+struct hkVtableClassRegistry {
   virtual void slot0();
   virtual void slot1();
-  virtual void slot2();
-  virtual void slot3();
-  virtual void slot4();
-  virtual void slot5();
+  virtual void getClassType();
+  virtual void deleteThisReferencedObject();
+  virtual void registerVtable();
+  virtual void getClassFromVtable();
   virtual const hkClass *getClassFromVirtualInstance(const void *obj) const;
 };
-struct hkBuiltinTypeRegistryLike {
+struct hkBuiltinTypeRegistry {
   virtual void slot0();
   virtual void slot1();
-  virtual void slot2();
-  virtual void slot3();
-  virtual void slot4();
-  virtual void slot5();
-  virtual hkVtableClassRegistryLike *getVtableClassRegistry();
+  virtual void getClassType();
+  virtual void deleteThisReferencedObject();
+  virtual void getTypeInfoRegistry();
+  virtual void getClassNameRegistry();
+  virtual hkVtableClassRegistry *getVtableClassRegistry();
 };
-extern hkBuiltinTypeRegistryLike *hkSingleton_hkBuiltinTypeRegistry_s_instance;
+extern hkBuiltinTypeRegistry *hkSingleton_hkBuiltinTypeRegistry_s_instance;
 
 extern void hkbUtils_collectNodesLeafFirst(hkbNode *rootNode, const hkbBehaviorGraph *behavior, int flags, void *nodeInfo) throw();
 
@@ -173,10 +173,10 @@ public:
   hkArray<hkbNodeInfo *> *m_templates;
 };
 
-static __forceinline hkVtableClassRegistryLike *vtableRegistry() throw() {
+static __forceinline hkVtableClassRegistry *vtableRegistry() throw() {
   return hkSingleton_hkBuiltinTypeRegistry_s_instance->getVtableClassRegistry();
 }
-static __forceinline const hkClass *getClass(hkVtableClassRegistryLike *r, hkbNode *n) throw() {
+static __forceinline const hkClass *getClass(hkVtableClassRegistry *r, hkbNode *n) throw() {
   return r->getClassFromVirtualInstance(n);
 }
 static __forceinline const hkClass *classOf(hkbNode *n) throw() {

@@ -193,7 +193,7 @@ extern bool BSActorPathingMessageQueue_Push(BSActorPathingMessageQueue* self, co
 
 struct MovementStateQueries : VPad<2, 0> {
     virtual void GetPathingLocation(BSPathingLocation* arLoc);
-    virtual void v3();
+    virtual void DoGetLocation();
     virtual void GetAngle(NiPoint3* arAngle);
 };
 // Slots two and four on the movement state take path and angle outputs.
@@ -219,12 +219,12 @@ extern const NiPoint3& Actor_GetLocationOnActor(const Actor* self);
 extern NiCamera* Main_WorldRootCamera();
 extern void NiCamera_ScreenSpaceBoundBoundNoClip(const NiCamera* self, const NiBound& kSBound, NiPoint3& kMinBound, NiPoint3& kMaxBound, float fZeroTolerance);
 
-struct IMovementWarpTarget : VPad<1, 1> {
+struct IMovementMessageInterface : VPad<1, 1> {
     virtual void Warp(const BSPathingLocation& arLoc, const NiPoint3& arAngle);
 };
 extern char IMovementMessageInterface_TypeString;
 struct IMovementControllerRegisterInterface : VPad<3, 2> {
-    virtual IMovementWarpTarget* GetInterface(const char* apId);
+    virtual IMovementMessageInterface* GetInterface(const char* apId);
 };
 struct MovementAgentOwner : VPad<11, 3> {
     virtual float GetHeight();
@@ -385,7 +385,7 @@ void MovementPlannerAgentWarp::UpdateSmallDelta(const MovementPlannerUpdateDataS
             NiPoint3 actorEuler;
             StateQueries(*pActor).GetAngle(&actorEuler);
             if (pRegisterInterface) {
-                IMovementWarpTarget* target = pRegisterInterface->GetInterface(&IMovementMessageInterface_TypeString);
+                IMovementMessageInterface* target = pRegisterInterface->GetInterface(&IMovementMessageInterface_TypeString);
                 if (target) {
                     ForceWarpBehavior = false;
                     target->Warp(WarpLocation, actorEuler);

@@ -11,15 +11,15 @@ void cleanupLoadedObjecthkaPredictiveCompressedAnimationTrackCompressionParams()
 
 // @f4 0x141e13990
 namespace ns_cleanupLoadedObjecthkaPredictiveCompressedAnimation {
-struct Object;
+struct hkaPredictiveCompressedAnimation;
 
-struct Object
+struct hkaPredictiveCompressedAnimation
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthkaPredictiveCompressedAnimation(Object* p)
+void cleanupLoadedObjecthkaPredictiveCompressedAnimation(hkaPredictiveCompressedAnimation* p)
 {
     p->vf0(0);
 }

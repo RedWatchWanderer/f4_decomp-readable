@@ -307,7 +307,7 @@ extern "C" char SettingT_INISettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_INISettingCollection_pCollection;
@@ -336,7 +336,7 @@ extern "C" char SettingT_INISettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_INISettingCollection_pCollection;
@@ -365,7 +365,7 @@ extern "C" char SettingT_INISettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_INISettingCollection_pCollection;
@@ -394,7 +394,7 @@ extern "C" char SettingT_INISettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_INISettingCollection_pCollection;
@@ -423,7 +423,7 @@ extern "C" char SettingT_INISettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_INISettingCollection_pCollection;
@@ -452,7 +452,7 @@ extern "C" char SettingT_INISettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_INISettingCollection_pCollection;

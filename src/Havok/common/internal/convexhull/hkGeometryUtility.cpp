@@ -139,7 +139,7 @@ struct StackObj20
 };
 
 struct hkGeometry;
-struct Object2;
+struct hkMemoryAllocator;
 
 struct hkGeometry
 {
@@ -149,13 +149,13 @@ struct hkGeometry
     int m_triangles_m_size;
 };
 
-struct Object2
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4(void*, int);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void*, int);
 };
 
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
@@ -188,7 +188,7 @@ void hkGeometryUtility_createGeometryFromPlaneEquations(void* planeEquationsIn, 
     verts.m8 = 0;
     if ((int)capacity >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(verts.m0, (capacity & 0x3fffffff) * 0x10);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(verts.m0, (capacity & 0x3fffffff) * 0x10);
     }
 }
 }   // namespace ns_hkGeometryUtility_createGeometryFromPlaneEquations
@@ -823,7 +823,7 @@ void hkDeallocateStack_hkVector4f(hkVector4f* ptr, int n)
 // @f4 0x1416a1e50
 namespace ns_hkInplaceArray_hkVector4f_4_hkContainerHeapAllocator_ctor {
 // Reference: saved FNV Havok typed array allocation/copy helper; target initializes an inline four-element buffer before copying.
-struct Allocator {virtual void slot0();virtual void slot1();virtual void slot2();virtual void* AllocBytes(int*);template<class T>T* AllocateArray(int& count){int bytes=count*(int)sizeof(T);T* result=(T*)AllocBytes(&bytes);count=bytes/(int)sizeof(T);return result;}};extern Allocator hkContainerHeapAllocator_s_alloc;
+struct hkMemoryAllocator {virtual void slot0();virtual void blockAlloc();virtual void blockFree();virtual void* AllocBytes(int*);template<class T>T* AllocateArray(int& count){int bytes=count*(int)sizeof(T);T* result=(T*)AllocBytes(&bytes);count=bytes/(int)sizeof(T);return result;}};extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 struct SmallArray_hkInplaceArray_hkVector4f_4_hkContainerHeapAllocator_ctor {__m128* data;int count,capacity;__m128 inlineData[4];SmallArray_hkInplaceArray_hkVector4f_4_hkContainerHeapAllocator_ctor(const SmallArray_hkInplaceArray_hkVector4f_4_hkContainerHeapAllocator_ctor&);};
 SmallArray_hkInplaceArray_hkVector4f_4_hkContainerHeapAllocator_ctor::SmallArray_hkInplaceArray_hkVector4f_4_hkContainerHeapAllocator_ctor(const SmallArray_hkInplaceArray_hkVector4f_4_hkContainerHeapAllocator_ctor& a):data(inlineData),count(0),capacity(0x80000004){if(a.count>4){int n=a.count;data=hkContainerHeapAllocator_s_alloc.AllocateArray<__m128>(n);capacity=n;}int n=a.count;count=n;__m128* d=data;const __m128* source=a.data;for(int i=0;i<n;++i)d[i]=source[i];}
 }   // namespace ns_hkInplaceArray_hkVector4f_4_hkContainerHeapAllocator_ctor
@@ -959,7 +959,7 @@ struct SimplexBoundingSphere{void* field00;void* field08;void* field10;void* fie
 // @f4 0x1416a22e0
 namespace ns_hkArray_hkVector4f_hkContainerHeapAllocator_operator_assign {
 // Reference: FNV hkpinertiatensorcomputer.cpp copyFromArray and typed allocator wrappers; target SIMD stride 16 and global allocator.
-struct Allocator {virtual void slot0();virtual void slot1();virtual void slot2();virtual void* AllocBytes(int*);virtual void Free(void*,int);template<class T>void FreeArray(T* data,int count){Free(data,count*(int)sizeof(T));}template<class T>T* AllocateArray(int& count){int bytes=count*(int)sizeof(T);T* result=(T*)AllocBytes(&bytes);count=bytes/(int)sizeof(T);return result;}};extern Allocator hkContainerHeapAllocator_s_alloc;
+struct hkMemoryAllocator {virtual void slot0();virtual void blockAlloc();virtual void blockFree();virtual void* AllocBytes(int*);virtual void Free(void*,int);template<class T>void FreeArray(T* data,int count){Free(data,count*(int)sizeof(T));}template<class T>T* AllocateArray(int& count){int bytes=count*(int)sizeof(T);T* result=(T*)AllocBytes(&bytes);count=bytes/(int)sizeof(T);return result;}};extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 struct Array {__m128* data;int count,capacity;Array& hkArray_hkVector4f_hkContainerHeapAllocator_operator_assign(const Array&);};
 Array& Array::hkArray_hkVector4f_hkContainerHeapAllocator_operator_assign(const Array& a){if((capacity&0x3fffffff)<a.count){if(capacity>=0)hkContainerHeapAllocator_s_alloc.FreeArray(data,capacity&0x3fffffff);int n=a.count;data=hkContainerHeapAllocator_s_alloc.AllocateArray<__m128>(n);capacity=n;}int n=a.count;count=n;__m128* d=data;const __m128* source=a.data;for(int i=0;i<n;++i)d[i]=source[i];return *this;}
 }   // namespace ns_hkArray_hkVector4f_hkContainerHeapAllocator_operator_assign
@@ -968,14 +968,14 @@ Array& Array::hkArray_hkVector4f_hkContainerHeapAllocator_operator_assign(const 
 namespace ns_hkInplaceArray_hkVector4f_2_hkContainerHeapAllocator_operator_assign {
 // Family reference: local matched task-0842. This target was independently reviewed; all four allocator RIP bindings resolve to 0x14382a4d0.
 // Reference: FNV hkpinertiatensorcomputer.cpp copyFromArray and typed allocator wrappers; target SIMD stride 16 and global allocator.
-struct Allocator {virtual void slot0();virtual void slot1();virtual void slot2();virtual void* AllocBytes(int*);virtual void Free(void*,int);template<class T>void FreeArray(T* data,int count){Free(data,count*(int)sizeof(T));}template<class T>T* AllocateArray(int& count){int bytes=count*(int)sizeof(T);T* result=(T*)AllocBytes(&bytes);count=bytes/(int)sizeof(T);return result;}};extern Allocator hkContainerHeapAllocator_s_alloc;
+struct hkMemoryAllocator {virtual void slot0();virtual void blockAlloc();virtual void blockFree();virtual void* AllocBytes(int*);virtual void Free(void*,int);template<class T>void FreeArray(T* data,int count){Free(data,count*(int)sizeof(T));}template<class T>T* AllocateArray(int& count){int bytes=count*(int)sizeof(T);T* result=(T*)AllocBytes(&bytes);count=bytes/(int)sizeof(T);return result;}};extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 struct Array {__m128* data;int count,capacity;Array& hkInplaceArray_hkVector4f_2_hkContainerHeapAllocator_operator_assign(const Array&);};
 Array& Array::hkInplaceArray_hkVector4f_2_hkContainerHeapAllocator_operator_assign(const Array& a){if((capacity&0x3fffffff)<a.count){if(capacity>=0)hkContainerHeapAllocator_s_alloc.FreeArray(data,capacity&0x3fffffff);int n=a.count;data=hkContainerHeapAllocator_s_alloc.AllocateArray<__m128>(n);capacity=n;}int n=a.count;count=n;__m128* d=data;const __m128* source=a.data;for(int i=0;i<n;++i)d[i]=source[i];return *this;}
 }   // namespace ns_hkInplaceArray_hkVector4f_2_hkContainerHeapAllocator_operator_assign
 
 // @f4 0x1416a2440
 namespace ns_hkInplaceArray_hkVector4f_4_hkContainerHeapAllocator_operator_assign {
-struct HavokAllocator
+struct hkMemoryAllocator
 {
     virtual void* BlockAlloc(int bytes);
     virtual void BlockFree(void* memory, int bytes);
@@ -984,7 +984,7 @@ struct HavokAllocator
     virtual void BufFree(void* memory, int bytes);
 };
 
-extern HavokAllocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 struct VectorArray
 {
@@ -997,7 +997,7 @@ struct VectorArray
 
 VectorArray& VectorArray::hkInplaceArray_hkVector4f_4_hkContainerHeapAllocator_operator_assign(const VectorArray& a)
 {
-    HavokAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
+    hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
     const int32_t capacity = capacityAndFlags & 0x3fffffff;
     if (capacity < a.size)
     {

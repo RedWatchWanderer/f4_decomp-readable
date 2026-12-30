@@ -26,7 +26,7 @@ struct ScalePoint3 {
 class NonUniformScaleExtraDataView {
 public:
     virtual void Slot00();
-    virtual void Slot01();
+    virtual void DeleteThis();
     virtual const ScaleExtraDataRTTI* GetRTTI();  // slot 2
 
     void* unk08;

@@ -163,14 +163,14 @@ public:
 };
 
 // The game's hook for ragdoll bone bookkeeping.
-class hkbRagdollBoneHook {
+class BSIRagdollDriverSingleton {
 public:
-    virtual ~hkbRagdollBoneHook();
+    virtual ~BSIRagdollDriverSingleton();
     virtual void fixupPose(const hkbContext& context, hkQsTransformf* pose, int numBones);
     virtual void unused10();
     virtual hkInt16 remapBone(const hkbContext& context, hkInt16 boneIndex);
 };
-extern hkbRagdollBoneHook* BSIRagdollDriverSingleton_pInstanceS;
+extern BSIRagdollDriverSingleton* BSIRagdollDriverSingleton_pInstanceS;
 
 static __forceinline hkInt16 remapRagdollBone(const hkbContext& context, hkInt16 boneIndex)
 {

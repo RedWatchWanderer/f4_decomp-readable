@@ -1783,7 +1783,7 @@ void hknpVehicleInstance::updateBrake(float deltaTime, const hknpVehicleDriverIn
 
 // @f4 0x141f99170
 namespace ns_hknpVehicleInstance_updateSuspension {
-struct Handler {
+struct hknpVehicleSuspension {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -1795,13 +1795,13 @@ struct Handler {
 // the value the holder points to.
 void hknpVehicleInstance_updateSuspension(char* object, float deltaTime, void* cdInfo, void* const* suspensionForces)
 {
-    (*reinterpret_cast<Handler**>(object + 0x58))->Handle(deltaTime, object, cdInfo, *suspensionForces);
+    (*reinterpret_cast<hknpVehicleSuspension**>(object + 0x58))->Handle(deltaTime, object, cdInfo, *suspensionForces);
 }
 }   // namespace ns_hknpVehicleInstance_updateSuspension
 
 // @f4 0x141f991a0
 namespace ns_hknpVehicleInstance_updateAerodynamics {
-struct Handler {
+struct hknpVehicleAerodynamics {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -1812,7 +1812,7 @@ struct Handler {
 // Passes the call on to the handler at +0x60 (its fifth virtual function) with the time, the object and the context.
 void hknpVehicleInstance_updateAerodynamics(char* object, float deltaTime, void* aerodynamicsDragInfo)
 {
-    (*reinterpret_cast<Handler**>(object + 0x60))->Handle(deltaTime, object, aerodynamicsDragInfo);
+    (*reinterpret_cast<hknpVehicleAerodynamics**>(object + 0x60))->Handle(deltaTime, object, aerodynamicsDragInfo);
 }
 }   // namespace ns_hknpVehicleInstance_updateAerodynamics
 
@@ -5454,7 +5454,7 @@ template struct hkArray<Elem>;
 // @f4 0x141f9b5c0
 namespace ns_hkInplaceArray_float_32_hkContainerHeapAllocator_dtor_hknpVehicleInstance {
 // The heap every buffer's block comes from: an object with a virtual free entry.
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -5463,7 +5463,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-extern Allocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 // Frees the buffer's block and marks the buffer empty.
 void hkInplaceArray_float_32_hkContainerHeapAllocator_dtor(ValueBuffer* buffer)
@@ -5473,7 +5473,7 @@ void hkInplaceArray_float_32_hkContainerHeapAllocator_dtor(ValueBuffer* buffer)
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
-        Allocator* allocator = &hkContainerHeapAllocator_s_alloc;
+        hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
         allocator->Deallocate(buffer->data, bytes);
     }
     buffer->data = 0;
@@ -5486,16 +5486,16 @@ namespace ns_hkInplaceArray_hkBool_32_hkContainerHeapAllocator_dtor {
 // addr: 0x1416dd8e0
 // src: reasoned from disassembly
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
-extern Allocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 void hkInplaceArray_hkBool_32_hkContainerHeapAllocator_dtor(ByteBuffer* buffer)
 {
@@ -5504,8 +5504,8 @@ void hkInplaceArray_hkBool_32_hkContainerHeapAllocator_dtor(ByteBuffer* buffer)
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff);
-        Allocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->unk20(buffer->data, bytes);
+        hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
+        allocator->bufFree(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -5517,11 +5517,11 @@ namespace ns_hkLocalArray_hknpVehicleWheelCollide_CollisionDetectionWheelOutput_
 // src: placeholder name for hkLocalArray destructor hkLocalArray_hknpVehicleWheelCollide_CollisionDetectionWheelOutput_dtor (hkLifoAllocator inline blockFree; shape from local disassembly)
 extern "C" __declspec(dllimport) void *__stdcall TlsGetValue(unsigned long index);
 extern unsigned int hkMemoryRouter_s_memoryRouter;
-struct hkMemoryAllocatorStub {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+struct hkMemoryAllocator {
+    virtual void v0(); virtual void blockAlloc(); virtual void blockFree(); virtual void bufAlloc();
     virtual void bufFree(void *p, int numBytes);
 };
-struct hkContainerHeapAllocatorStub : hkMemoryAllocatorStub { };
+struct hkContainerHeapAllocatorStub : hkMemoryAllocator { };
 extern hkContainerHeapAllocatorStub hkContainerHeapAllocator_s_alloc;
 class hkLifoAllocator {
 public:
@@ -5551,7 +5551,7 @@ hkLocalArrayStub::~hkLocalArrayStub()
     ((hkLifoAllocator *)TlsGetValue(hkMemoryRouter_s_memoryRouter))->blockFree(m_localMemory, numBytes);
     m_size = 0;
     if (m_capacityAndFlags >= 0)
-        static_cast<hkMemoryAllocatorStub &>(hkContainerHeapAllocator_s_alloc).bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * (1 << 6));
+        static_cast<hkMemoryAllocator &>(hkContainerHeapAllocator_s_alloc).bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * (1 << 6));
     m_data = 0;
     m_capacityAndFlags = 0x80000000;
 }
@@ -5559,7 +5559,7 @@ hkLocalArrayStub::~hkLocalArrayStub()
 
 // @f4 0x141f9b740
 namespace ns_hknpVehicleSteering_SteeringAnglesOutput_dtor {
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -5584,7 +5584,7 @@ void hknpVehicleSteering_SteeringAnglesOutput_dtor(SteeringAnglesOutput* buffer)
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
-        Allocator* allocator = reinterpret_cast<Allocator*>(&hkContainerHeapAllocator_s_alloc);
+        hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc);
         allocator->Deallocate(buffer->m_wheelsSteeringAngle_m_data, bytes);
     }
     buffer->m_wheelsSteeringAngle_m_data = 0;

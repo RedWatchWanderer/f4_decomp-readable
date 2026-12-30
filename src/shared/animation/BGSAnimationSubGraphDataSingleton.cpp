@@ -3863,7 +3863,7 @@ bool BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_call_uint_BST
 
 // @f4 0x140035500
 namespace ns_IRaceSubGraphDataFunctor_operator_call {
-struct vc0 {
+struct IRaceSubGraphDataFunctor {
     virtual void s0();
 };
 
@@ -3871,7 +3871,7 @@ struct vc0 {
 void IRaceSubGraphDataFunctor_operator_call(__int64 a0)
 {
     (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s0();
+    ((IRaceSubGraphDataFunctor*)((__int64)(a0)))->s0();
     return;
 }
 }   // namespace ns_IRaceSubGraphDataFunctor_operator_call

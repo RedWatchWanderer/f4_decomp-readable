@@ -109,9 +109,9 @@ namespace ns_BShkNonTransformController_Create_hkStringPtr {
 class NiAVObject;
 struct ConstructionInfo
 {
-    void* m0;
-    void* m8;
-    int m10;
+    void* rName;
+    void* pRoot;
+    int uiSource;
     char name[128];
 };
 
@@ -121,7 +121,7 @@ struct BShkNonTransformController;
 struct Object
 {
     virtual void vf0();
-    virtual BShkNonTransformController* vf1();
+    virtual BShkNonTransformController* Create();
 };
 
 struct BShkNonTransformController
@@ -139,10 +139,10 @@ void BSFixedString_dtor(BSFixedString*) throw();
 BShkNonTransformController* BShkNonTransformController_Create_hkStringPtr(void* apArg1, unsigned int auiSource, NiAVObject* apRoot)
 {
     ConstructionInfo cinfo;
-    cinfo.m0 = apArg1;
+    cinfo.rName = apArg1;
     BShkNonTransformController_ConstructionInfo_ParseName(&cinfo);
-    cinfo.m10 = auiSource;
-    cinfo.m8 = apRoot;
+    cinfo.uiSource = auiSource;
+    cinfo.pRoot = apRoot;
     BSFixedString tmp3;
     void* result2 = BSFixedString_ctor_char(&tmp3, cinfo.name);
     BShkNonTransformController* value6 = 0;
@@ -150,7 +150,7 @@ BShkNonTransformController* BShkNonTransformController_Create_hkStringPtr(void* 
     Object* result4 = BSTFactoryManager_GetFactory_BShkNonTransformController(result3, result2);
     if (result4 != 0)
     {
-        value6 = result4->vf1();
+        value6 = result4->Create();
     }
     BSFixedString_dtor(&tmp3);
     if (value6 != 0)

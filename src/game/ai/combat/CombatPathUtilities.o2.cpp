@@ -7591,9 +7591,9 @@ namespace ns_CombatPathT_dtor_CombatSharedPathT_CombatCoveredPath_CombatPathRequ
 template <class Path, class Request, class Destination> class CombatPathT;
 
 // Intrusively refcounted object held by the path (count at +8, deleted through its virtual destructor).
-struct RefCounted
+struct CombatPathingRequest
 {
-    virtual ~RefCounted();
+    virtual ~CombatPathingRequest();
     volatile long refCount;   // 08
 };
 
@@ -7614,7 +7614,7 @@ public:
     uint8_t unk18[0xd0 - 0x18];         // 18
     void* secondaryVtbl;                // d0
     uint8_t unkd8[0x110 - 0xd8];        // d8
-    RefCounted* sharedData;    // 110
+    CombatPathingRequest* sharedData;    // 110
 };
 
 // src: RTTI (??_7?$CombatPathT@V?$CombatSharedPathT@VCombatCoveredPath@@@@VCombatPathRequestFlight@@VCombatPathDestinationActor@@@@6B@ is the vtable it stores)
@@ -7624,7 +7624,7 @@ CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestFlight, Comba
     if (requestState - 1 <= 3u) {
         CombatPath_Fail(this);
     }
-    RefCounted* data = sharedData;
+    CombatPathingRequest* data = sharedData;
     if (data && _InterlockedDecrement(&data->refCount) == 0) {
         delete data;
     }
@@ -7651,7 +7651,7 @@ public:
 
 // A reference-counted object that deletes itself through its first virtual (the deleting destructor, flag 1 = free
 // the memory) when the count at +8 reaches zero.
-class DeletedRefObject
+class CombatPathingRequest
 {
 public:
 	virtual void* DeletingDestructor(unsigned int a_flags);
@@ -7683,7 +7683,7 @@ struct CombatPathFlightLocation0fc60
 	uint64_t unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50;  // 18-57
 	uint64_t unk58, unk60, unk68, unk70, unk78, unk80, unk88, unk90;  // 58-97
 	uint64_t unk98, unkA0, unkA8, unkB0, unkB8, unkC0, unkC8;  // 98-CF
-	NiPointer<DeletedRefObject> m_request;  // D0
+	NiPointer<CombatPathingRequest> m_request;  // D0
 
 	void CombatPathT_dtor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlight();
 	void CombatPath_Fail();
@@ -7756,7 +7756,7 @@ public:
 
 // A reference-counted object that deletes itself through its first virtual (the deleting destructor, flag 1 = free
 // the memory) when the count at +8 reaches zero.
-class DeletedRefObject
+class CombatPathingRequest
 {
 public:
 	virtual void* DeletingDestructor(unsigned int a_flags);
@@ -7788,7 +7788,7 @@ struct CombatPathFlyingAttackNone0fd10
 	uint64_t unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50;  // 18-57
 	uint64_t unk58, unk60, unk68, unk70, unk78, unk80, unk88, unk90;  // 58-97
 	uint64_t unk98, unkA0, unkA8, unkB0, unkB8, unkC0, unkC8;  // 98-CF
-	NiPointer<DeletedRefObject> m_request;  // D0
+	NiPointer<CombatPathingRequest> m_request;  // D0
 
 	void CombatPathT_dtor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlyingAttack();
 	void CombatPath_Fail();
@@ -7827,7 +7827,7 @@ public:
 
 // A reference-counted object that deletes itself through its first virtual (the deleting destructor, flag 1 = free
 // the memory) when the count at +8 reaches zero.
-class DeletedRefObject
+class CombatPathingRequest
 {
 public:
 	virtual void* DeletingDestructor(unsigned int a_flags);
@@ -7867,7 +7867,7 @@ struct CombatPathHoverNone0fd60
 	uint64_t unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50;  // 18-57
 	uint64_t unk58, unk60, unk68, unk70, unk78, unk80, unk88, unk90;  // 58-97
 	uint64_t unk98, unkA0, unkA8, unkB0, unkB8, unkC0, unkC8;  // 98-CF
-	NiPointer<DeletedRefObject> m_request;  // D0
+	NiPointer<CombatPathingRequest> m_request;  // D0
 	HoverPointArray m_member;  // D8
 
 	void CombatPathT_dtor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestHover();
@@ -7908,7 +7908,7 @@ public:
 
 // A reference-counted object that deletes itself through its first virtual (the deleting destructor, flag 1 = free
 // the memory) when the count at +8 reaches zero.
-class DeletedRefObject
+class CombatPathingRequest
 {
 public:
 	virtual void* DeletingDestructor(unsigned int a_flags);
@@ -7940,7 +7940,7 @@ struct CombatPathLandingLocation0fdc0
 	uint64_t unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50;  // 18-57
 	uint64_t unk58, unk60, unk68, unk70, unk78, unk80, unk88, unk90;  // 58-97
 	uint64_t unk98, unkA0, unkA8, unkB0, unkB8, unkC0, unkC8;  // 98-CF
-	NiPointer<DeletedRefObject> m_request;  // D0
+	NiPointer<CombatPathingRequest> m_request;  // D0
 
 	void CombatPathT_dtor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestLanding();
 	void CombatPath_Fail();
@@ -8084,7 +8084,7 @@ void CombatPathT_dtor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestMulti
 // @f4 0x14120ff40
 namespace ns_CombatPathT_dtor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestOrbit {
 // Intrusively counted object deleted through its first virtual (the deleting destructor).
-class RefObject
+class CombatPathingRequest
 {
 public:
     virtual void DeleteThis(uint32_t flags);
@@ -8097,12 +8097,12 @@ struct RefPointer
 {
     ~RefPointer()
     {
-        RefObject* current = object;
+        CombatPathingRequest* current = object;
         if (current && _InterlockedDecrement(&current->refCount) == 0)
             current->DeleteThis(1);
     }
 
-    RefObject* object;
+    CombatPathingRequest* object;
 };
 
 
@@ -8172,7 +8172,7 @@ public:
 
 // A reference-counted object that deletes itself through its first virtual (the deleting destructor, flag 1 = free
 // the memory) when the count at +8 reaches zero.
-class DeletedRefObject
+class CombatPathingRequest
 {
 public:
 	virtual void* DeletingDestructor(unsigned int a_flags);
@@ -8204,7 +8204,7 @@ struct CombatPathRotatePathLocation0ff90
 	uint64_t unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50;  // 18-57
 	uint64_t unk58, unk60, unk68, unk70, unk78, unk80, unk88, unk90;  // 58-97
 	uint64_t unk98, unkA0, unkA8, unkB0, unkB8, unkC0, unkC8;  // 98-CF
-	NiPointer<DeletedRefObject> m_request;  // D0
+	NiPointer<CombatPathingRequest> m_request;  // D0
 
 	void CombatPathT_dtor_CombatSharedPathT_CombatPathRequestRotatePath_CombatPathDestinationLocation();
 	void CombatPath_Fail();
@@ -8277,7 +8277,7 @@ public:
 
 // A reference-counted object that deletes itself through its first virtual (the deleting destructor, flag 1 = free
 // the memory) when the count at +8 reaches zero.
-class DeletedRefObject
+class CombatPathingRequest
 {
 public:
 	virtual void* DeletingDestructor(unsigned int a_flags);
@@ -8309,7 +8309,7 @@ struct CombatPathStandardLocation10040
 	uint64_t unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50;  // 18-57
 	uint64_t unk58, unk60, unk68, unk70, unk78, unk80, unk88, unk90;  // 58-97
 	uint64_t unk98, unkA0, unkA8, unkB0, unkB8, unkC0, unkC8;  // 98-CF
-	NiPointer<DeletedRefObject> m_request;  // D0
+	NiPointer<CombatPathingRequest> m_request;  // D0
 
 	void CombatPathT_dtor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStandard();
 	void CombatPath_Fail();
@@ -8594,7 +8594,7 @@ public:
 
 // A reference-counted object that deletes itself through its first virtual (the deleting destructor, flag 1 = free
 // the memory) when the count at +8 reaches zero.
-class DeletedRefObject
+class CombatPathingRequest
 {
 public:
 	virtual void* DeletingDestructor(unsigned int a_flags);
@@ -8625,7 +8625,7 @@ struct CombatPathFlightLocation103c0
 	unsigned int m_state;   // 14
 	uint64_t unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50;  // 18-57
 	uint64_t unk58, unk60, unk68, unk70, unk78, unk80, unk88, unk90;  // 58-97
-	NiPointer<DeletedRefObject> m_request;  // 98
+	NiPointer<CombatPathingRequest> m_request;  // 98
 
 	void CombatPathT_dtor_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationLocation();
 	void CombatPath_Fail();
@@ -8698,7 +8698,7 @@ public:
 
 // A reference-counted object that deletes itself through its first virtual (the deleting destructor, flag 1 = free
 // the memory) when the count at +8 reaches zero.
-class DeletedRefObject
+class CombatPathingRequest
 {
 public:
 	virtual void* DeletingDestructor(unsigned int a_flags);
@@ -8729,7 +8729,7 @@ struct CombatPathFlyingAttackNone10470
 	unsigned int m_state;   // 14
 	uint64_t unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50;  // 18-57
 	uint64_t unk58, unk60, unk68, unk70, unk78, unk80, unk88, unk90;  // 58-97
-	NiPointer<DeletedRefObject> m_request;  // 98
+	NiPointer<CombatPathingRequest> m_request;  // 98
 
 	void CombatPathT_dtor_CombatSharedPathT_CombatPath_CombatPathRequestFlyingAttack();
 	void CombatPath_Fail();
@@ -8768,7 +8768,7 @@ public:
 
 // A reference-counted object that deletes itself through its first virtual (the deleting destructor, flag 1 = free
 // the memory) when the count at +8 reaches zero.
-class DeletedRefObject
+class CombatPathingRequest
 {
 public:
 	virtual void* DeletingDestructor(unsigned int a_flags);
@@ -8807,7 +8807,7 @@ struct CombatPathHoverNone104c0
 	unsigned int m_state;   // 14
 	uint64_t unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50;  // 18-57
 	uint64_t unk58, unk60, unk68, unk70, unk78, unk80, unk88, unk90;  // 58-97
-	NiPointer<DeletedRefObject> m_request;  // 98
+	NiPointer<CombatPathingRequest> m_request;  // 98
 	HoverPointArray m_member;  // A0
 
 	void CombatPathT_dtor_CombatSharedPathT_CombatPath_CombatPathRequestHover_CombatPathDestinationNone();
@@ -8848,7 +8848,7 @@ public:
 
 // A reference-counted object that deletes itself through its first virtual (the deleting destructor, flag 1 = free
 // the memory) when the count at +8 reaches zero.
-class DeletedRefObject
+class CombatPathingRequest
 {
 public:
 	virtual void* DeletingDestructor(unsigned int a_flags);
@@ -8879,7 +8879,7 @@ struct CombatPathLandingLocation10520
 	unsigned int m_state;   // 14
 	uint64_t unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50;  // 18-57
 	uint64_t unk58, unk60, unk68, unk70, unk78, unk80, unk88, unk90;  // 58-97
-	NiPointer<DeletedRefObject> m_request;  // 98
+	NiPointer<CombatPathingRequest> m_request;  // 98
 
 	void CombatPathT_dtor_CombatSharedPathT_CombatPath_CombatPathRequestLanding_CombatPathDestinationLocation();
 	void CombatPath_Fail();
@@ -9037,7 +9037,7 @@ public:
 
 // A reference-counted object that deletes itself through its first virtual (the deleting destructor, flag 1 = free
 // the memory) when the count at +8 reaches zero.
-class DeletedRefObject
+class CombatPathingRequest
 {
 public:
 	virtual void* DeletingDestructor(unsigned int a_flags);
@@ -9068,7 +9068,7 @@ struct CombatPathOrbitLocation106a0
 	unsigned int m_state;   // 14
 	uint64_t unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50;  // 18-57
 	uint64_t unk58, unk60, unk68, unk70, unk78, unk80, unk88, unk90;  // 58-97
-	NiPointer<DeletedRefObject> m_request;  // 98
+	NiPointer<CombatPathingRequest> m_request;  // 98
 
 	void CombatPathT_dtor_CombatSharedPathT_CombatPath_CombatPathRequestOrbit_CombatPathDestinationLocation();
 	void CombatPath_Fail();
@@ -9092,9 +9092,9 @@ void CombatPathOrbitLocation106a0::CombatPathT_dtor_CombatSharedPathT_CombatPath
 namespace ns_CombatPathT_dtor_CombatSharedPathT_CombatPath_CombatPathRequestRotatePath {
 class SharedRotatePathToLocation;
 
-class RotatePathResource {
+class CombatPathingRequest {
 public:
-    virtual ~RotatePathResource();
+    virtual ~CombatPathingRequest();
 
     volatile long referenceCount;
 };
@@ -9115,7 +9115,7 @@ void DestroySharedRotatePathToLocation(SharedRotatePathToLocation* path)
         CombatPath_Fail(path);
     }
 
-    RotatePathResource* resource = *reinterpret_cast<RotatePathResource**>(storage + 0x98);
+    CombatPathingRequest* resource = *reinterpret_cast<CombatPathingRequest**>(storage + 0x98);
     if (resource && _InterlockedDecrement(&resource->referenceCount) == 0) {
         delete resource;
     }
@@ -9176,7 +9176,7 @@ public:
 
 // A reference-counted object that deletes itself through its first virtual (the deleting destructor, flag 1 = free
 // the memory) when the count at +8 reaches zero.
-class DeletedRefObject
+class CombatPathingRequest
 {
 public:
 	virtual void* DeletingDestructor(unsigned int a_flags);
@@ -9207,7 +9207,7 @@ struct CombatPathStandardLocation107a0
 	unsigned int m_state;   // 14
 	uint64_t unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50;  // 18-57
 	uint64_t unk58, unk60, unk68, unk70, unk78, unk80, unk88, unk90;  // 58-97
-	NiPointer<DeletedRefObject> m_request;  // 98
+	NiPointer<CombatPathingRequest> m_request;  // 98
 
 	void CombatPathT_dtor_CombatSharedPathT_CombatPath_CombatPathRequestStandard();
 	void CombatPath_Fail();
@@ -9280,7 +9280,7 @@ public:
 
 // A reference-counted object that deletes itself through its first virtual (the deleting destructor, flag 1 = free
 // the memory) when the count at +8 reaches zero.
-class DeletedRefObject
+class CombatPathingRequest
 {
 public:
 	virtual void* DeletingDestructor(unsigned int a_flags);
@@ -9311,7 +9311,7 @@ struct CombatPathStraightPathLocation10850
 	unsigned int m_state;   // 14
 	uint64_t unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50;  // 18-57
 	uint64_t unk58, unk60, unk68, unk70, unk78, unk80, unk88, unk90;  // 58-97
-	NiPointer<DeletedRefObject> m_request;  // 98
+	NiPointer<CombatPathingRequest> m_request;  // 98
 
 	void CombatPathT_dtor_CombatSharedPathT_CombatPathRequestStraightPath_CombatPathDestinationLocation();
 	void CombatPath_Fail();
@@ -9546,7 +9546,7 @@ namespace ns_CombatPathT_dtor_CombatCoveredPath_CombatPathRequestFlight_CombatPa
 extern const void* const CombatPathT_vftable_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationLocation[];
 
 // A reference-counted object (BSIntrusiveRefCounted with a virtual destructor).
-struct RefCountedObject {
+struct CombatPathingRequest {
     virtual void DeleteThis(uint32_t flags);  // scalar deleting destructor
     volatile long refCount;  // 08
 };
@@ -9556,7 +9556,7 @@ struct CombatPath {
     char pad08[0xc];
     uint32_t state;              // 14
     char pad18[0x60];
-    RefCountedObject* request;   // 78
+    CombatPathingRequest* request;   // 78
 
     void CombatPathT_dtor_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationLocation();
 };
@@ -9573,7 +9573,7 @@ void CombatPath::CombatPathT_dtor_CombatCoveredPath_CombatPathRequestFlight_Comb
     {
         CombatPath_Fail(this);
     }
-    RefCountedObject* object = request;
+    CombatPathingRequest* object = request;
     if (object != NULL && _InterlockedDecrement(&object->refCount) == 0)
     {
         object->DeleteThis(1);
@@ -9584,10 +9584,10 @@ void CombatPath::CombatPathT_dtor_CombatCoveredPath_CombatPathRequestFlight_Comb
 
 // @f4 0x141210b70
 namespace ns_CombatPathT_dtor_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationRef {
-struct SharedPathData
+struct CombatPathingRequest
 {
     virtual void Destroy(uint32_t deleteFlags);
-    long references;
+    long uiRefCount;
 };
 
 struct CombatPath
@@ -9598,7 +9598,7 @@ struct CombatPath
     uint8_t pathRequestData[0x60];
     const void* destinationVtable;
     uint8_t destinationData[0x30];
-    SharedPathData* sharedData;
+    CombatPathingRequest* sharedData;
 };
 
 extern const char CombatPathT_vftable_72;
@@ -9613,8 +9613,8 @@ void CombatPathT_dtor_CombatPathRequestFlight_CombatPathDestinationRef(CombatPat
     if (path->state - 1 <= 3)
         CombatPath_Fail(path);
 
-    SharedPathData* data = path->sharedData;
-    if (data && !_InterlockedDecrement(&data->references))
+    CombatPathingRequest* data = path->sharedData;
+    if (data && !_InterlockedDecrement(&data->uiRefCount))
         data->Destroy(1);
 
     return CombatCoveredPath_dtor(path);
@@ -9627,7 +9627,7 @@ namespace ns_CombatPathT_dtor_CombatCoveredPath_CombatPathRequestFlyingAttack_Co
 extern const void* const CombatPathT_vftable_CombatCoveredPath_CombatPathRequestFlyingAttack_CombatPathDestinationNone[];
 
 // A reference-counted object (BSIntrusiveRefCounted with a virtual destructor).
-struct RefCountedObject {
+struct CombatPathingRequest {
     virtual void DeleteThis(uint32_t flags);  // scalar deleting destructor
     volatile long refCount;  // 08
 };
@@ -9637,7 +9637,7 @@ struct CombatPath {
     char pad08[0xc];
     uint32_t state;              // 14
     char pad18[0x60];
-    RefCountedObject* request;   // 78
+    CombatPathingRequest* request;   // 78
 
     void CombatPathT_dtor_CombatCoveredPath_CombatPathRequestFlyingAttack_CombatPathDestinationNone();
 };
@@ -9654,7 +9654,7 @@ void CombatPath::CombatPathT_dtor_CombatCoveredPath_CombatPathRequestFlyingAttac
     {
         CombatPath_Fail(this);
     }
-    RefCountedObject* object = request;
+    CombatPathingRequest* object = request;
     if (object != NULL && _InterlockedDecrement(&object->refCount) == 0)
     {
         object->DeleteThis(1);
@@ -9682,7 +9682,7 @@ public:
 
 // A reference-counted object that deletes itself through its first virtual (the deleting destructor, flag 1 = free
 // the memory) when the count at +8 reaches zero.
-class DeletedRefObject
+class CombatPathingRequest
 {
 public:
 	virtual void* DeletingDestructor(unsigned int a_flags);
@@ -9728,7 +9728,7 @@ struct CombatPathHoverNone10c20
 	unsigned int m_state;   // 14
 	uint64_t unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50;  // 18-57
 	uint64_t unk58, unk60, unk68, unk70;  // 58-77
-	NiPointer<DeletedRefObject> m_request;  // 78
+	NiPointer<CombatPathingRequest> m_request;  // 78
 	HoverPointArray m_member;  // 80
 
 	void CombatPathT_dtor_CombatCoveredPath_CombatPathRequestHover_CombatPathDestinationNone();
@@ -9755,7 +9755,7 @@ namespace ns_CombatPathT_dtor_CombatCoveredPath_CombatPathRequestLanding_CombatP
 extern const void* const CombatPathT_vftable_CombatCoveredPath_CombatPathRequestLanding_CombatPathDestinationLocation[];
 
 // A reference-counted object (BSIntrusiveRefCounted with a virtual destructor).
-struct RefCountedObject {
+struct CombatPathingRequest {
     virtual void DeleteThis(uint32_t flags);  // scalar deleting destructor
     volatile long refCount;  // 08
 };
@@ -9765,7 +9765,7 @@ struct CombatPath {
     char pad08[0xc];
     uint32_t state;              // 14
     char pad18[0x60];
-    RefCountedObject* request;   // 78
+    CombatPathingRequest* request;   // 78
 
     void CombatPathT_dtor_CombatCoveredPath_CombatPathRequestLanding_CombatPathDestinationLocation();
 };
@@ -9782,7 +9782,7 @@ void CombatPath::CombatPathT_dtor_CombatCoveredPath_CombatPathRequestLanding_Com
     {
         CombatPath_Fail(this);
     }
-    RefCountedObject* object = request;
+    CombatPathingRequest* object = request;
     if (object != NULL && _InterlockedDecrement(&object->refCount) == 0)
     {
         object->DeleteThis(1);
@@ -9916,7 +9916,7 @@ namespace ns_CombatPathT_dtor_CombatCoveredPath_CombatPathRequestOrbit_CombatPat
 extern const void* const CombatPathT_vftable_CombatCoveredPath_CombatPathRequestOrbit_CombatPathDestinationLocation[];
 
 // A reference-counted object (BSIntrusiveRefCounted with a virtual destructor).
-struct RefCountedObject {
+struct CombatPathingRequest {
     virtual void DeleteThis(uint32_t flags);  // scalar deleting destructor
     volatile long refCount;  // 08
 };
@@ -9926,7 +9926,7 @@ struct CombatPath {
     char pad08[0xc];
     uint32_t state;              // 14
     char pad18[0x60];
-    RefCountedObject* request;   // 78
+    CombatPathingRequest* request;   // 78
 
     void CombatPathT_dtor_CombatCoveredPath_CombatPathRequestOrbit_CombatPathDestinationLocation();
 };
@@ -9943,7 +9943,7 @@ void CombatPath::CombatPathT_dtor_CombatCoveredPath_CombatPathRequestOrbit_Comba
     {
         CombatPath_Fail(this);
     }
-    RefCountedObject* object = request;
+    CombatPathingRequest* object = request;
     if (object != NULL && _InterlockedDecrement(&object->refCount) == 0)
     {
         object->DeleteThis(1);
@@ -9958,7 +9958,7 @@ namespace ns_CombatPathT_dtor_CombatCoveredPath_CombatPathRequestRotatePath_Comb
 extern const void* const CombatPathT_vftable_CombatCoveredPath_CombatPathRequestRotatePath_CombatPathDestinationLocation[];
 
 // A reference-counted object (BSIntrusiveRefCounted with a virtual destructor).
-struct RefCountedObject {
+struct CombatPathingRequest {
     virtual void DeleteThis(uint32_t flags);  // scalar deleting destructor
     volatile long refCount;  // 08
 };
@@ -9968,7 +9968,7 @@ struct CombatPath {
     char pad08[0xc];
     uint32_t state;              // 14
     char pad18[0x60];
-    RefCountedObject* request;   // 78
+    CombatPathingRequest* request;   // 78
 
     void CombatPathT_dtor_CombatCoveredPath_CombatPathRequestRotatePath_CombatPathDestinationLocation();
 };
@@ -9985,7 +9985,7 @@ void CombatPath::CombatPathT_dtor_CombatCoveredPath_CombatPathRequestRotatePath_
     {
         CombatPath_Fail(this);
     }
-    RefCountedObject* object = request;
+    CombatPathingRequest* object = request;
     if (object != NULL && _InterlockedDecrement(&object->refCount) == 0)
     {
         object->DeleteThis(1);
@@ -10034,7 +10034,7 @@ namespace ns_CombatPathT_dtor_CombatCoveredPath_CombatPathRequestStandard_Combat
 extern const void* const CombatPathT_vftable_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationLocation[];
 
 // A reference-counted object (BSIntrusiveRefCounted with a virtual destructor).
-struct RefCountedObject {
+struct CombatPathingRequest {
     virtual void DeleteThis(uint32_t flags);  // scalar deleting destructor
     volatile long refCount;  // 08
 };
@@ -10044,7 +10044,7 @@ struct CombatPath {
     char pad08[0xc];
     uint32_t state;              // 14
     char pad18[0x60];
-    RefCountedObject* request;   // 78
+    CombatPathingRequest* request;   // 78
 
     void CombatPathT_dtor_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationLocation();
 };
@@ -10061,7 +10061,7 @@ void CombatPath::CombatPathT_dtor_CombatCoveredPath_CombatPathRequestStandard_Co
     {
         CombatPath_Fail(this);
     }
-    RefCountedObject* object = request;
+    CombatPathingRequest* object = request;
     if (object != NULL && _InterlockedDecrement(&object->refCount) == 0)
     {
         object->DeleteThis(1);
@@ -10075,7 +10075,7 @@ namespace ns_CombatPathT_dtor_CombatCoveredPath_CombatPathRequestStandard_Combat
 extern const void* const CombatPathT_vftable_39[];
 extern const void* const CombatPathT_vftable_40[];
 
-struct PathReference
+struct CombatPathingRequest
 {
     virtual void Destroy(uint32_t flags);
     volatile long references;
@@ -10106,7 +10106,7 @@ struct CombatCoveredPath
     uint64_t field98;
     uint64_t fielda0;
     uint64_t fielda8;
-    PathReference* destination;
+    CombatPathingRequest* destination;
 };
 
 void CombatPath_Fail(CombatCoveredPath* path);
@@ -10119,7 +10119,7 @@ void CombatPathT_dtor_CombatPathRequestStandard_CombatPathDestinationRef(CombatC
     if (path->state - 1u <= 3u)
         CombatPath_Fail(path);
 
-    PathReference* destination = path->destination;
+    CombatPathingRequest* destination = path->destination;
     if (destination && !_InterlockedDecrement(&destination->references))
         destination->Destroy(1);
 
@@ -10487,7 +10487,7 @@ public:
 };
 
 // A shared object: its reference count follows the vtable and its first virtual function destroys it.
-class SharedObject {
+class CombatPathingRequest {
 public:
     virtual void Destroy(uint32_t flags) throw();
 
@@ -10510,7 +10510,7 @@ struct SharedPointer {
         }
     }
 
-    SharedObject* object;
+    CombatPathingRequest* object;
 };
 
 struct PathDestination;
@@ -10773,10 +10773,10 @@ namespace ns_CombatPathT_dtor_CombatPath_CombatPathRequestRotatePath_CombatPathD
 
 class CombatPath;
 
-struct CombatPathRefCounted
+struct CombatPathingRequest
 {
     virtual void DeleteThis(unsigned int a_flags);
-    long refCount;
+    long uiRefCount;
 };
 
 template <class Base, class Request, class Destination>
@@ -10792,7 +10792,7 @@ public:
     unsigned char pad08[0xC];
     unsigned int state;
     unsigned char pad18[0x28];
-    CombatPathRefCounted* destination;
+    CombatPathingRequest* destination;
 };
 
 typedef CombatPathT<CombatPath, CombatPathRequestRotatePath, CombatPathDestinationLocation> RotatePath;
@@ -10804,8 +10804,8 @@ void RotatePath::CombatPathT_dtor_CombatPath_CombatPathRequestRotatePath_CombatP
     if (state - 1 <= 3) {
         CombatPath_Fail();
     }
-    CombatPathRefCounted* ref = destination;
-    if (ref && _InterlockedDecrement(&ref->refCount) == 0) {
+    CombatPathingRequest* ref = destination;
+    if (ref && _InterlockedDecrement(&ref->uiRefCount) == 0) {
         ref->DeleteThis(1);
     }
     CombatPath_dtor();

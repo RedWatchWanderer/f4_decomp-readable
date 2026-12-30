@@ -4,11 +4,11 @@
 
 // @f4 0x1409b9dd0
 namespace ns_CombatTunnelPathController_ProcessEvent_CombatPathStartedEvent {
-struct vc0 {
+struct MovementMessage {
     virtual void s0();
     virtual void s1();
     virtual int s2(__int64);
-    ~vc0() throw() {}
+    ~MovementMessage() throw() {}
 };
 
 extern float real_ff7fffff;
@@ -31,7 +31,7 @@ void CombatTunnelPathController_ProcessEvent_CombatPathStartedEvent(__int64 a0, 
             uint64_t offset = (uint64_t)index * 9;
             __int64 elem = *(__int64*)(array + offset * 8 + 0x30);
             if (elem != 0) {
-                int r = ((vc0*)elem)->s2(spPath);
+                int r = ((MovementMessage*)elem)->s2(spPath);
                 unsigned int c = CombatPathMovementMessageEvent_CombatPathTeleportEvent_GetClassType();
                 if (r == c) {
                     found = 1;

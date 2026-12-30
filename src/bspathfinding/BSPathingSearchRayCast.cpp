@@ -85,7 +85,7 @@ BSPathingSearchRayCast::BSPathingSearchRayCast(float afUpdateTime)
 // @f4 0x1425556d0
 namespace ns_BSPathingSearchRayCast_dtor {
 uint64_t BSPathingLocation_dtor(uint64_t);
-class DispatchInterface_2a {
+class BSPathingRequest {
 public:
 
     virtual uint64_t Invoke(uint32_t) = 0;
@@ -106,7 +106,7 @@ uint64_t BSPathingSearchRayCast_dtor(uint64_t self)
         const uint64_t callResult1 = BSPathingLocation_dtor(self + 0x38);
         return BSPathingLocation_dtor(self + 0x8);
     }
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_2a*>(value2)->Invoke(1);
+    const uint64_t callResult1 = reinterpret_cast<BSPathingRequest*>(value2)->Invoke(1);
     BSPathingLocation_dtor(self + 0x38);
     return BSPathingLocation_dtor(self + 0x8);
 }
@@ -1414,17 +1414,17 @@ void init_bhkConvert_vHk2BSScaleSC_BSPathingSearchRayCast()
 
 // @f4 0x142c03eb0
 namespace ns_atexit_BSPathingSearchRayCast_spRootDrawNode {
-struct RefObject
+struct NiRefObject
 {
-    virtual ~RefObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
     volatile long refs;
 };
-extern RefObject* BSPathingSearchRayCast_spRootDrawNode;
+extern NiRefObject* BSPathingSearchRayCast_spRootDrawNode;
 
 void atexit_BSPathingSearchRayCast_spRootDrawNode()
 {
-    RefObject* object = BSPathingSearchRayCast_spRootDrawNode;
+    NiRefObject* object = BSPathingSearchRayCast_spRootDrawNode;
     if (object && _InterlockedDecrement(&object->refs) == 0)
         object->DeleteThis();
 }

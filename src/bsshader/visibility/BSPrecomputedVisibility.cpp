@@ -2279,8 +2279,8 @@ struct EntryTable {
     uint32_t count;
     uint32_t field_08;
     uint32_t field_0c;
-    uint64_t field_10;
-    uint64_t field_18;
+    uint64_t EntryPages_Root_pVoidPrev;
+    uint64_t EntryPages_Root_pVoidNext;
     Entry* entries;
 };
 
@@ -3369,16 +3369,16 @@ void** BSTSmartPointer_operator_assign_BSPrecomputedVisibility_2(void** self, lo
 
 // @f4 0x1427b42a0
 namespace ns_NiPointer_operator_assign_BSPrecomputedVisibility {
-struct RefCounted
+struct IOTask
 {
 	virtual void* Dtor(unsigned int auiFlags);
 	char pad08[0x28];
 	long iRefCount;
 };
 
-RefCounted** NiPointer_operator_assign_BSPrecomputedVisibility(RefCounted** apThis, RefCounted* apObject)
+IOTask** NiPointer_operator_assign_BSPrecomputedVisibility(IOTask** apThis, IOTask* apObject)
 {
-	RefCounted* pOld = *apThis;
+	IOTask* pOld = *apThis;
 	if (pOld != apObject)
 	{
 		if (apObject)
@@ -4369,7 +4369,7 @@ namespace ns_BSTArray_DestructItems_MultiCellVisibilityData {
 // Releases the intrusive reference held by each pending dynamic-object update.
 
 // Object referenced by a pending update: vtable, intrusive reference count, then payload.  // src: PDB 1.10.155
-struct PendingObject  // src: PDB 1.10.155
+struct NiRefObject  // src: PDB 1.10.155
 {
     virtual void firstVirtual();
     virtual void ReleaseRef();
@@ -4379,13 +4379,13 @@ struct PendingObject  // src: PDB 1.10.155
 void BSTArray_DestructItems_MultiCellVisibilityData(BSTArrayHeapAllocator* pArray, unsigned int aiStartIndex, unsigned int aiCount)
 {
     // One pending update is 16 bytes: an intrusive object pointer and a removal flag.  // src: PDB 1.10.155
-    PendingObject** pUpdate = reinterpret_cast<PendingObject**>((char*)pArray->data + (size_t)aiStartIndex * 16);
+    NiRefObject** pUpdate = reinterpret_cast<NiRefObject**>((char*)pArray->data + (size_t)aiStartIndex * 16);
     if (aiCount != 0)
     {
         unsigned __int64 remaining = aiCount;
         do
         {
-            PendingObject* pObject = *pUpdate;
+            NiRefObject* pObject = *pUpdate;
             if (pObject != nullptr && _InterlockedDecrement(&pObject->m_uiRefCount) == 0)
                 pObject->ReleaseRef();
             pUpdate += 2;

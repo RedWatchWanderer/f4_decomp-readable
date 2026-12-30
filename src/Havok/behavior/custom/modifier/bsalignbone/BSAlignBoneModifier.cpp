@@ -58,7 +58,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread's memory router
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void Unused0();
     virtual void* BlockAlloc(int size);
 };
@@ -72,7 +72,7 @@ void* BSAlignBoneModifier_ctor(void* memory, const LocalBSAlignBoneModifier* sou
 void* BSAlignBoneModifier_cloneNode(const LocalBSAlignBoneModifier* object)
 {
     char* router = static_cast<char*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    void* memory = (*reinterpret_cast<Allocator**>(router + 0x58))->BlockAlloc(0xE0);
+    void* memory = (*reinterpret_cast<hkMemoryAllocator**>(router + 0x58))->BlockAlloc(0xE0);
     if (memory) {
         return BSAlignBoneModifier_ctor(memory, object);
     }
@@ -176,7 +176,7 @@ void BSAlignBoneModifier_operator_delete(void* p, hk_size_t nbytes)
 namespace ns_BSAlignBoneModifier_scalar_deleting_dtor {
 struct BSAlignBoneModifier;
 struct Result2;
-class Type2_58;
+class hkMemoryAllocator;
 
 struct hkStringPtr
 {
@@ -194,16 +194,16 @@ struct BSAlignBoneModifier
 struct Result2
 {
 	char pad00[0x58];
-	Type2_58* p58;
+	hkMemoryAllocator* p58;
 };
 
-class Type2_58
+class hkMemoryAllocator
 {
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2(BSAlignBoneModifier*, unsigned int);
+	virtual void blockAlloc();
+	virtual void blockFree(BSAlignBoneModifier*, unsigned int);
 };
 
 extern unsigned int hkMemoryRouter_s_memoryRouter;
@@ -225,7 +225,7 @@ BSAlignBoneModifier* BSAlignBoneModifier_scalar_deleting_dtor(BSAlignBoneModifie
 	v1 = (unsigned short)v0;
 	}
 	Result2* r2 = (Result2*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-	r2->p58->V2(apThis, v1);
+	r2->p58->blockFree(apThis, v1);
 	}
 	return apThis;
 }

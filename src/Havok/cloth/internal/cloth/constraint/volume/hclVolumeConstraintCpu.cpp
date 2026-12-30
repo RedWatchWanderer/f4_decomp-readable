@@ -60,19 +60,19 @@ hclVolumeConstraint* hclVolumeConstraint::hclVolumeConstraint_ctor()
 // @f4 0x141f90d50
 namespace ns_hclVolumeConstraint_createInstanceData {
 struct Object;
-struct Object2;
+struct hkMemoryAllocator;
 struct Object3;
 
 struct Object
 {
     uint8_t pad0[0x58];
-    Object2* m58; // +0x58
+    hkMemoryAllocator* m58; // +0x58
 };
 
-struct Object2
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual Object3* vf1(int);
+    virtual Object3* blockAlloc(int);
 };
 
 struct Object3
@@ -100,7 +100,7 @@ extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int);
 Object3* hclVolumeConstraint_createInstanceData()
 {
     Object* result = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    Object3* result2 = result->m58->vf1(0x80);
+    Object3* result2 = result->m58->blockAlloc(0x80);
     if (result2 != 0)
     {
         result2->m8 = 0xffff0001;

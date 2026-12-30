@@ -581,13 +581,13 @@ struct LoginRequest {
     bool flag;
     LoginRequest() : text(0), callback(0), unk10(0), unk18(0), size(0x40), id(0), unk28(false), flag(false) {}
 };
-struct RequestSink {
-    virtual void V0();
-    virtual void V1();
-    virtual void V2();
-    virtual void V3();
+struct BSVirtualKeyboardDevice {
+    virtual void Initialize();
+    virtual void Poll();
+    virtual void Shutdown();
+    virtual void IsConnected();
     virtual void V4();
-    virtual void V5();
+    virtual void ClearInputState();
     virtual void Send(LoginRequest* request);
 };
 
@@ -651,7 +651,7 @@ void LoginFunctions_AttemptLogin(const char*, const char*);
 void LoginFunctions_EnterEulaScreen();
 void ControlMap_SetTextEntryMode(void*, bool);
 void LoginFunctions_VirtualKeyboardDone();
-RequestSink* BSInputDeviceManager_QVkeyboard(void*);
+BSVirtualKeyboardDevice* BSInputDeviceManager_QVkeyboard(void*);
 void LoginFunctions_CreateQuickAccount(Value*, bool, bool);
 void LoginFunctions_AcceptLegalDocument(uint32_t);
 

@@ -201,9 +201,9 @@ class IAITargetBase
 {
 public:
     virtual ~IAITargetBase();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
+    virtual void AllocateLocation();
+    virtual void GetAsPackageLocation();
+    virtual void IsRefAtLocation();
     // Reasoned: the reference the target resolves to in the given context (virtual slot 4).
     virtual ObjectRefHandle GetTargetRef(const AITargetContext& arContext) const;
 };
@@ -526,7 +526,7 @@ void BGSProcedureUseIdleMarkerExecState::Init(const ObjectHandle& ahTarget, bool
 // @f4 0x140709910
 namespace ns_BGSProcedureUseIdleMarkerExecState_dtor {
 uint64_t TESObjectREFR_Events_UnregisterForPickNewIdleEvent(uint64_t);
-class DispatchInterface_42 {
+class PathingRequest {
 public:
 
     virtual uint64_t Invoke(uint32_t) = 0;
@@ -554,7 +554,7 @@ uint64_t BGSProcedureUseIdleMarkerExecState_dtor(uint64_t self)
         *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(IProcedureTreeExecState_vftable);
         return reinterpret_cast<uintptr_t>(IProcedureTreeExecState_vftable);
     }
-    reinterpret_cast<DispatchInterface_42*>(value4)->Invoke(1);
+    reinterpret_cast<PathingRequest*>(value4)->Invoke(1);
     *reinterpret_cast<uint64_t*>(self + 0x8) = reinterpret_cast<uintptr_t>(BSTEventSink_TESPickNewIdleEvent_vftable);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(IProcedureTreeExecState_vftable);
     return reinterpret_cast<uintptr_t>(IProcedureTreeExecState_vftable);
@@ -668,15 +668,15 @@ void BGSProcedureUseIdleMarkerExecState::RecycleChildren()
 
 // @f4 0x140709a70
 namespace ns_BGSProcedureUseIdleMarkerExecState_ProcessEvent {
-struct HandleRef
+struct NiRefObject
 {
     virtual void V0();
     virtual void DeleteThis();
-    long refCount;
+    long m_uiRefCount;
 
     void Release() throw()
     {
-        if (!(_InterlockedDecrement(&refCount) & 0x3ff))
+        if (!(_InterlockedDecrement(&m_uiRefCount) & 0x3ff))
             DeleteThis();
     }
 };
@@ -692,7 +692,7 @@ struct TESObjectREFR
     char pad00[0x1a];
     uint8_t cFormType;       // 0x1a
     char pad1b[0x20 - 0x1b];
-    HandleRef handle;     // 0x20
+    NiRefObject handle;     // 0x20
     char pad30[0xe0 - 0x30];
     Process* data_pObjectReference;     // 0xe0
 };
@@ -2372,14 +2372,14 @@ extern "C" void* BGSProcedureTyped_QExpectedParamType_kProcedureUseIdleMarkerPar
 namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureUseIdleMarkerParamTypes {
 // BGSProcedureTyped_QExpectedParamTypeName_kProcedureUseIdleMarkerParamTypes: calls virtual function 1 of the object in entry a_index of the table kProcedureUseIdleMarkerParamTypes_0_pTypeCheck.
 // src: reasoned (name unknown)
-class Inner {
+class IPackageDataTypeCheck {
 public:
     virtual void Unk00();
-    virtual void Unk01();  // 08
+    virtual void GetTypeName();  // 08
 };
 
 struct Entry {
-    Inner* object;  // 00
+    IPackageDataTypeCheck* object;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
 };
@@ -2394,7 +2394,7 @@ struct Object {
 
 void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedureUseIdleMarkerParamTypes(uint32_t iparamIndex)
 {
-    kProcedureUseIdleMarkerParamTypes_0_pTypeCheck[iparamIndex].object->Unk01();
+    kProcedureUseIdleMarkerParamTypes_0_pTypeCheck[iparamIndex].object->GetTypeName();
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureUseIdleMarkerParamTypes
 

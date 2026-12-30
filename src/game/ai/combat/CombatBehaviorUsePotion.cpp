@@ -795,21 +795,21 @@ uint32_t CombatBehaviorUsePotion_lambda_c27b6f7b_operator_call(Functor* self, Fo
 // @f4 0x1411d8010
 namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorContextUsePotion_CombatInventoryItem {
 // A reference-counted object released through its deleting destructor.
-struct RefCounted {
-    virtual ~RefCounted();
+struct TBO_InstanceData {
+    virtual ~TBO_InstanceData();
 
-    long refCount;
+    long uiRefCount;
 };
 
 // A pointer together with the reference that keeps it alive.
 struct Handle {
     void* pointer;
-    RefCounted* reference;
+    TBO_InstanceData* reference;
 
     ~Handle()
     {
-        RefCounted* held = reference;
-        if (held && _InterlockedDecrement(&held->refCount) == 0)
+        TBO_InstanceData* held = reference;
+        if (held && _InterlockedDecrement(&held->uiRefCount) == 0)
             delete held;
     }
 };
@@ -1945,12 +1945,12 @@ namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEnt
 extern char BSTSingletonSDMBase_pinstanceS_Pathing;
 
 // Stand-in for the refcounted objects the table holds (Q5 flagged until include/ has the class).
-class Handle {
+class NiRefObject {
 public:
     virtual void Slot0();
-    virtual void Slot1();
+    virtual void DeleteThis();
 
-    long m_count;   // +0x08
+    long m_uiRefCount;   // +0x08
 };
 
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorUsePotion()
@@ -1959,11 +1959,11 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
     char* end = &BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; i--) {
         end -= 0x10;
-        Handle* node = *(Handle**)end;
+        NiRefObject* node = *(NiRefObject**)end;
         if (node) {
-            long count = _InterlockedDecrement(&node->m_count);
+            long count = _InterlockedDecrement(&node->m_uiRefCount);
             if ((count & 0x3ff) == 0) {
-                node->Slot1();
+                node->DeleteThis();
             }
         }
     }

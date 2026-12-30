@@ -1282,7 +1282,7 @@ namespace ns_BGSProcedureFleeExecState_dtor {
 uint64_t BGSProcedureFleeExecState_RecycleChildren();
 uint64_t BSTArrayBase_dtor(uint64_t);
 uint64_t BSTArrayHeapAllocator_dtor(uint64_t);
-class DispatchInterface_5c {
+class BSPathingRequest {
 public:
 
     virtual uint64_t Invoke(uint32_t) = 0;
@@ -1308,7 +1308,7 @@ uint64_t BGSProcedureFleeExecState_dtor(uint64_t self)
         const uint32_t atomicValue781 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value691 + 0x8)->fetch_sub(1) - 1);
         if (!(atomicValue781 != 0)) {
             const uint64_t value841 = *reinterpret_cast<const uint64_t*>(value691);
-            reinterpret_cast<DispatchInterface_5c*>(value691)->Invoke(1);
+            reinterpret_cast<BSPathingRequest*>(value691)->Invoke(1);
         }
     }
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(IProcedureTreeExecState_vftable);
@@ -1388,8 +1388,8 @@ struct IAIWorldLocation
 struct Object3
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2(void*);
+    virtual void Create();
+    virtual void Destroy(void*);
 };
 
 struct BGSProcedureTravelExecState
@@ -1405,8 +1405,8 @@ struct BGSProcedureTravelExecState
 struct Object5
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2(void*);
+    virtual void Create();
+    virtual void Destroy(void*);
 };
 
 extern int BSUntypedPointerHandle_21_5_hNull;
@@ -1425,7 +1425,7 @@ void BGSProcedureFleeExecState_RecycleChildren(BGSProcedureFleeExecState* apArg1
         Object3* result3 = (Object3*)(BSTFactoryManager_GetFactory_IAIWorldLocation(result2, result));
         if (result3 != 0)
         {
-            result3->vf2(value);
+            result3->Destroy(value);
         }
     }
     if (apArg1->pTravelExecState != 0)
@@ -1436,7 +1436,7 @@ void BGSProcedureFleeExecState_RecycleChildren(BGSProcedureFleeExecState* apArg1
         Object5* result7 = (Object5*)(BSTFactoryManager_GetFactory_IProcedureTreeExecState(result6, result5));
         if (result7 != 0)
         {
-            result7->vf2(pTravelExecState2);
+            result7->Destroy(pTravelExecState2);
         }
     }
     apArg1->pLocation = 0;
@@ -3021,27 +3021,27 @@ namespace ns_BSTSmartPointer_operator_assign_BSPathingRequest_PathingRequest {
 extern "C" long _InterlockedIncrement(long* value);
 extern "C" long _InterlockedDecrement(long* value);
 
-struct SharedObject
+struct BSPathingRequest
 {
     virtual void unknown000(int flag);
-    long refCount;
+    long uiRefCount;
 };
 
 struct SharedPointer
 {
-    SharedObject* object;
+    BSPathingRequest* object;
 };
 
 SharedPointer* BSTSmartPointer_operator_assign_BSPathingRequest_PathingRequest(SharedPointer* destination, SharedPointer* aRhs)
 {
-    SharedObject* newObject = aRhs->object;
-    SharedObject* oldObject = destination->object;
+    BSPathingRequest* newObject = aRhs->object;
+    BSPathingRequest* oldObject = destination->object;
     if (newObject)
-        _InterlockedIncrement(&newObject->refCount);
+        _InterlockedIncrement(&newObject->uiRefCount);
     destination->object = newObject;
     if (oldObject)
     {
-        if (_InterlockedDecrement(&oldObject->refCount) == 0)
+        if (_InterlockedDecrement(&oldObject->uiRefCount) == 0)
             oldObject->unknown000(1);
     }
     return destination;
@@ -3050,20 +3050,20 @@ SharedPointer* BSTSmartPointer_operator_assign_BSPathingRequest_PathingRequest(S
 
 // @f4 0x1406d7aa0
 namespace ns_BSTSmartPointer_operator_assign_BSPathingRequest_PathingRequestFlee {
-struct RefCounted
+struct BSPathingRequest
 {
 	virtual void* Dtor(unsigned int auiFlags);
-	long iRefCount;
+	long uiRefCount;
 };
 
-RefCounted** BSTSmartPointer_operator_assign_BSPathingRequest_PathingRequestFlee(RefCounted** apThis, RefCounted* const* aRhs)
+BSPathingRequest** BSTSmartPointer_operator_assign_BSPathingRequest_PathingRequestFlee(BSPathingRequest** apThis, BSPathingRequest* const* aRhs)
 {
-	RefCounted* pNew = *aRhs;
-	RefCounted* pOld = *apThis;
+	BSPathingRequest* pNew = *aRhs;
+	BSPathingRequest* pOld = *apThis;
 	if (pNew)
-		_InterlockedIncrement(&pNew->iRefCount);
+		_InterlockedIncrement(&pNew->uiRefCount);
 	*apThis = pNew;
-	if (pOld && !_InterlockedDecrement(&pOld->iRefCount))
+	if (pOld && !_InterlockedDecrement(&pOld->uiRefCount))
 		pOld->Dtor(1);
 	return apThis;
 }
@@ -3746,14 +3746,14 @@ extern "C" void* BGSProcedureTyped_QExpectedParamType_kProcedureFleeParamTypes(v
 namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureFleeParamTypes {
 // BGSProcedureTyped_QExpectedParamTypeName_kProcedureFleeParamTypes: calls virtual function 1 of the object in entry a_index of the table kProcedureFleeParamTypes_0_pTypeCheck.
 // src: reasoned (name unknown)
-class Inner {
+class IPackageDataTypeCheck {
 public:
     virtual void Unk00();
-    virtual void Unk01();  // 08
+    virtual void GetTypeName();  // 08
 };
 
 struct Entry {
-    Inner* object;  // 00
+    IPackageDataTypeCheck* object;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
 };
@@ -3768,7 +3768,7 @@ struct Object {
 
 void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedureFleeParamTypes(uint32_t iparamIndex)
 {
-    kProcedureFleeParamTypes_0_pTypeCheck[iparamIndex].object->Unk01();
+    kProcedureFleeParamTypes_0_pTypeCheck[iparamIndex].object->GetTypeName();
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureFleeParamTypes
 

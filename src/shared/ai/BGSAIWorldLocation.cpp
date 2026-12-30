@@ -193,7 +193,7 @@ bool BGSAIWorldLocation_IsValid(LocationProvider* self)
 
 // @f4 0x140001180
 namespace ns_BGSAIWorldLocation_GetOuterBoundRadius {
-struct vc0 {
+struct IAIWorldLocation {
     virtual void s0();
     virtual void s1();
     virtual void s2();
@@ -212,7 +212,7 @@ struct vc0 {
 void BGSAIWorldLocation_GetOuterBoundRadius(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->s11();
+    ((IAIWorldLocation*)((__int64)(self)))->s11();
     return;
 }
 }   // namespace ns_BGSAIWorldLocation_GetOuterBoundRadius
@@ -226,7 +226,7 @@ bool BGSAIWorldLocation_IsAirborne()
 
 // @f4 0x1400011a0
 namespace ns_BGSAIWorldLocation_GetHeight {
-struct vc0 {
+struct IAIWorldLocation {
     virtual void s0();
     virtual void s1();
     virtual void s2();
@@ -245,7 +245,7 @@ struct vc0 {
 void BGSAIWorldLocation_GetHeight(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->s11();
+    ((IAIWorldLocation*)((__int64)(self)))->s11();
     return;
 }
 }   // namespace ns_BGSAIWorldLocation_GetHeight
@@ -2865,7 +2865,7 @@ namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBS
 struct HashTable {
     uint32_t field_0;
     uint32_t bucketCount;
-    uint64_t field_8;
+    uint64_t m_next;
     HashEntry* end;
 };
 

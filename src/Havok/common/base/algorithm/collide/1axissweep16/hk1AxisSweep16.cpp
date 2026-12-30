@@ -1637,12 +1637,12 @@ extern void* hkContainerHeapAllocator_s_alloc;
 
 // The heap's interface as this function uses it: a virtual buffer request that
 // takes the wanted byte count and writes back the byte count it handed out.
-class BufferHeap {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void* unk18(int& byteCount);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void* bufAlloc(int& byteCount);
 };
 
 // A block of 32-bit items with its item count and its capacity, whose top bit
@@ -1651,10 +1651,10 @@ struct ItemArray {
     enum { kNotOwned = 0x80000000 };
 
     // Requests room for count items; count comes back as the room really given.
-    static uint32_t* Allocate(BufferHeap& heap, int& count)
+    static uint32_t* Allocate(hkMemoryAllocator& heap, int& count)
     {
         int byteCount = count * static_cast<int>(sizeof(uint32_t));
-        uint32_t* block = static_cast<uint32_t*>(heap.unk18(byteCount));
+        uint32_t* block = static_cast<uint32_t*>(heap.bufAlloc(byteCount));
         count = byteCount / static_cast<int>(sizeof(uint32_t));
         return block;
     }
@@ -1672,7 +1672,7 @@ ItemArray* hkArray_hkRadixSort_SortData16_hkContainerHeapAllocator_ctor(ItemArra
     array->capacityAndFlags = static_cast<int>(ItemArray::kNotOwned);
     int size = n;
     uint32_t* block = n != 0
-        ? ItemArray::Allocate(*reinterpret_cast<BufferHeap*>(reinterpret_cast<Allocator*>(&hkContainerHeapAllocator_s_alloc)), n)
+        ? ItemArray::Allocate(*reinterpret_cast<hkMemoryAllocator*>(reinterpret_cast<Allocator*>(&hkContainerHeapAllocator_s_alloc)), n)
         : 0;
     array->size = size;
     array->data = block;
@@ -1777,7 +1777,7 @@ Array* hkArray_hkAabb24_16_24_WithKey_hkContainerHeapAllocator_ctor(Array* array
 // @f4 0x1419e4530
 namespace ns_hkArray_hkRadixSort_SortData16_hkContainerHeapAllocator_dtor {
 // The heap every buffer's block comes from: an object with a virtual free entry.
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -1786,7 +1786,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-extern Allocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 // Frees the buffer's block and marks the buffer empty.
 void hkArray_hkRadixSort_SortData16_hkContainerHeapAllocator_dtor(ValueBuffer* buffer)
@@ -1796,7 +1796,7 @@ void hkArray_hkRadixSort_SortData16_hkContainerHeapAllocator_dtor(ValueBuffer* b
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
-        Allocator* allocator = &hkContainerHeapAllocator_s_alloc;
+        hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
         allocator->Deallocate(buffer->data, bytes);
     }
     buffer->data = 0;

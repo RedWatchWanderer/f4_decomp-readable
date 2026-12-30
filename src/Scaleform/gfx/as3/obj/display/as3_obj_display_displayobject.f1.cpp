@@ -2839,14 +2839,14 @@ struct Scaleform_GFx_ImageSize
     uint32_t bottom;
 };
 
-struct Scaleform_GFx_ImageResource
+struct ImageBase
 {
     virtual void vf00();
-    virtual void vf08();
-    virtual void vf10();
-    virtual void vf18();
-    virtual void vf20();
-    virtual void vf28();
+    virtual void AddRef();
+    virtual void Release();
+    virtual void GetImageType();
+    virtual void GetFormat();
+    virtual void GetSize();
     virtual Scaleform_GFx_ImageSize* GetImageSize(void* out);
 };
 
@@ -2865,7 +2865,7 @@ class BitmapData
 {
 public:
     uint8_t pad00[0x48];
-    Scaleform_GFx_ImageResource* pImageResource;
+    ImageBase* pImageResource;
     uint8_t pad50[8];
     uint32_t Width;
     uint32_t Height;

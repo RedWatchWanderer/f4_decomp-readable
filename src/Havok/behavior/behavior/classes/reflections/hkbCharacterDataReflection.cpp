@@ -21,14 +21,14 @@ void finishLoadedObjecthkbCharacterData(void* p)
 namespace ns_cleanupLoadedObjecthkbCharacterData {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkbCharacterData;
 
-struct Object
+struct hkbCharacterData
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbCharacterData(Object* p)
+void cleanupLoadedObjecthkbCharacterData(hkbCharacterData* p)
 {
     p->vf0(0);
 }

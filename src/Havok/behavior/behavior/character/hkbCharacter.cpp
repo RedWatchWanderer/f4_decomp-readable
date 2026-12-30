@@ -758,22 +758,22 @@ struct hkbCharacter
 void hkbRagdollDriver_setRagdollInterface(void*, void*);
 void hkbCharacter_refreshOutput(void*);
 
-struct HkReferencedObject
+struct hkReferencedObject
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    int m8; // +0x8
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    int m_memSizeAndRefCount; // +0x8
 };
 
 static inline void HkAddReference(void* p)
 {
-    HkReferencedObject* o = (HkReferencedObject*)p;
-    if (((o->m8 >> 16) & 0xffff) != 0)
+    hkReferencedObject* o = (hkReferencedObject*)p;
+    if (((o->m_memSizeAndRefCount >> 16) & 0xffff) != 0)
     {
         long* word;
-        word = (long*)&o->m8;
+        word = (long*)&o->m_memSizeAndRefCount;
         long oldVal, newVal;
         do
         {
@@ -785,10 +785,10 @@ static inline void HkAddReference(void* p)
 
 static inline void HkRemoveReference(void* p)
 {
-    HkReferencedObject* o = (HkReferencedObject*)p;
-    if (((o->m8 >> 16) & 0xffff) != 0)
+    hkReferencedObject* o = (hkReferencedObject*)p;
+    if (((o->m_memSizeAndRefCount >> 16) & 0xffff) != 0)
     {
-        long* word = (long*)&o->m8;
+        long* word = (long*)&o->m_memSizeAndRefCount;
         long oldVal, newVal;
         do
         {
@@ -797,7 +797,7 @@ static inline void HkRemoveReference(void* p)
         } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
         if ((newVal & 0xffff) == 0)
         {
-            o->vf3();
+            o->deleteThisReferencedObject();
         }
     }
 }
@@ -1208,7 +1208,7 @@ class hkbCharacter;
 
 class hkbPhysLockBase {
 public:
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v0(); virtual void v1(); virtual void getClassType(); virtual void deleteThisReferencedObject();
     virtual void lock() throw();
     virtual void unlock() throw();
 };
@@ -1979,7 +1979,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -1989,7 +1989,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hkaBoneAttachment_operator_new(unsigned long long nbytes)
@@ -2009,7 +2009,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -2019,7 +2019,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hkbCharacterControllerDriver_operator_new(unsigned long long nbytes)
@@ -2086,7 +2086,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -2096,7 +2096,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hkbFootIkDriver_operator_new(unsigned long long nbytes)
@@ -2116,7 +2116,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -2126,7 +2126,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hkbHandIkDriver_operator_new(unsigned long long nbytes)
@@ -2146,7 +2146,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -2156,7 +2156,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hkbRagdollDriver_operator_new(unsigned long long nbytes)
@@ -2470,15 +2470,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkaBoneAttachment_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -2499,15 +2499,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkbCharacter_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -2530,15 +2530,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void* hkBaseObject_vftable;
 
-struct Heap {
+struct hkMemoryAllocator {
     virtual void V0() = 0;
-    virtual void V1() = 0;
+    virtual void blockAlloc() = 0;
     virtual void blockFree(void* p, int numBytes) = 0;
 };
 
 struct Router {
     uint64_t f0[11];
-    Heap* m_heap;
+    hkMemoryAllocator* m_heap;
 };
 
 struct hkRefObj {
@@ -2708,12 +2708,12 @@ void Array::hkArrayBase_hkbCharacter_pushBack(Allocator& alloc, const Element& t
 
 // @f4 0x141880ea0
 namespace ns_hkArray_hkaBoneAttachment_hkContainerHeapAllocator_clearAndDeallocate {
-struct AllocatorStub
+struct hkMemoryAllocator
 {
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void Free(void *block, unsigned int bytes);
 };
 
@@ -2735,7 +2735,7 @@ void BufferStub::hkArray_hkaBoneAttachment_hkContainerHeapAllocator_clearAndDeal
     this->size = 0;
 
     if ((int)cap >= 0) {
-        AllocatorStub *allocator = (AllocatorStub *)&hkContainerHeapAllocator_s_alloc;
+        hkMemoryAllocator *allocator = (hkMemoryAllocator *)&hkContainerHeapAllocator_s_alloc;
         allocator->Free(this->data, (cap & 0x3fffffff) * 8);
         this->data = 0;
         this->capacity = 0x80000000;
@@ -2749,12 +2749,12 @@ void BufferStub::hkArray_hkaBoneAttachment_hkContainerHeapAllocator_clearAndDeal
 
 // @f4 0x141880f00
 namespace ns_hkArray_hkbCharacter_hkContainerHeapAllocator_clearAndDeallocate {
-struct AllocatorStub
+struct hkMemoryAllocator
 {
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void Free(void *block, unsigned int bytes);
 };
 
@@ -2776,7 +2776,7 @@ void BufferStub::hkArray_hkbCharacter_hkContainerHeapAllocator_clearAndDeallocat
     this->size = 0;
 
     if ((int)cap >= 0) {
-        AllocatorStub *allocator = (AllocatorStub *)&hkContainerHeapAllocator_s_alloc;
+        hkMemoryAllocator *allocator = (hkMemoryAllocator *)&hkContainerHeapAllocator_s_alloc;
         allocator->Free(this->data, (cap & 0x3fffffff) * 8);
         this->data = 0;
         this->capacity = 0x80000000;
@@ -2961,11 +2961,11 @@ namespace ns_hkRefPtr_hkbCharacterControllerDriver_setAndDontIncrementRefCount {
 // references in its low half and the allocation size and flags in its high half;
 // an object whose flags are zero takes part in no reference counting.
 // src: reasoned name (16-bit count above 16 bits of flags, as the atomics show)
-class RefCountedObject {
+class hkReferencedObject {
 public:
     virtual void Unknown00();   // +0x00
     virtual void Unknown08();   // +0x08
-    virtual void Unknown10();   // +0x10
+    virtual void getClassType();   // +0x10
     virtual void Destroy();     // +0x18 releases an object whose last reference goes
 
     union RefCountWord {
@@ -2984,14 +2984,14 @@ extern "C" long _InterlockedCompareExchange(long*, long, long);
 // store to [rcx] and the release of the previously held pointee.
 class RefHolder {
 public:
-    RefCountedObject* ptr;   // +0x00
+    hkReferencedObject* ptr;   // +0x00
 };
 
 // Drops the reference held by the old pointee, if any, and installs `value`
 // in the holder.  src: reasoned name (RefHolder pointer assignment that releases the previous reference)
-void AssignRefCountedPtr(RefHolder* self, RefCountedObject* e)
+void AssignRefCountedPtr(RefHolder* self, hkReferencedObject* e)
 {
-    RefCountedObject* old = self->ptr;
+    hkReferencedObject* old = self->ptr;
     if (old && old != e && old->refCount.memSizeAndFlags != 0) {
         uint32_t oldValue;
         uint32_t newValue;

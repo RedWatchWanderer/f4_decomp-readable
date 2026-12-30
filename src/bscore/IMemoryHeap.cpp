@@ -25,40 +25,40 @@ class Object
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8(unsigned __int64, unsigned int);
+	virtual void Size();
+	virtual void GetMemoryStats();
+	virtual void ContainsBlockImpl();
+	virtual void AllocateAlignImpl();
+	virtual void DeallocateAlignImpl();
+	virtual void TryAllocateImpl();
+	virtual void GetName();
+	virtual void Allocate(unsigned __int64, unsigned int);
 };
 
 void IMemoryHeap_AllocateAlignImpl(Object* apThis, unsigned __int64 auiSize)
 {
-	apThis->V8(auiSize, 0);
+	apThis->Allocate(auiSize, 0);
 }
 
 // @f4 0x141b1e0e0
 class Target {
 public:
     virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void* Slot09(void* value, void* extra);
+    virtual void Size();
+    virtual void GetMemoryStats();
+    virtual void ContainsBlockImpl();
+    virtual void AllocateAlignImpl();
+    virtual void DeallocateAlignImpl();
+    virtual void TryAllocateImpl();
+    virtual void GetName();
+    virtual void Allocate();
+    virtual void* Deallocate(void* value, void* extra);
 };
 
 // src: reasoned; vtable slot 9 with the value the argument points to and null. Name unknown.
 void* IMemoryHeap_DeallocateAlignImpl(Target* target, void* const* apFreeBlock)
 {
-    return target->Slot09(*apFreeBlock, 0);
+    return target->Deallocate(*apFreeBlock, 0);
 }
 
 // @f4 0x141b1e100

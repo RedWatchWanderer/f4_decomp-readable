@@ -123,15 +123,15 @@ void hkStringPtr_dtor(void* self);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern char hkBaseObject_vftable;
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10(void* ptr, uint32_t size);
+    virtual void blockAlloc();
+    virtual void blockFree(void* ptr, uint32_t size);
 };
 
 struct TlsBlock {
     char pad00[0x58];
-    Allocator* allocator;
+    hkMemoryAllocator* allocator;
 };
 
 struct hknpRefMaterial {
@@ -159,8 +159,8 @@ hknpRefMaterial* hknpRefMaterial_scalar_deleting_dtor(hknpRefMaterial* self, int
         size = stored;
 
     void* tls = TlsGetValue(*(DWORD*)&hkMemoryRouter_s_memoryRouter);
-    Allocator* allocator = *(Allocator**)((char*)tls + 0x58);
-    allocator->unk10(base, size);
+    hkMemoryAllocator* allocator = *(hkMemoryAllocator**)((char*)tls + 0x58);
+    allocator->blockFree(base, size);
 
     return self;
 }

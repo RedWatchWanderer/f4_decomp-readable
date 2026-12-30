@@ -21709,20 +21709,20 @@ struct DebugInstance;
 // Debugger virtual interface; the released callback is vtable slot 13 (0x68).
 class Debugger {
 public:
-    virtual void v00();
-    virtual void v01();
-    virtual void v02();
-    virtual void v03();
-    virtual void v04();
-    virtual void v05();
-    virtual void v06();
-    virtual void v07();
-    virtual void v08();
-    virtual void v09();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
-    virtual void v13(DebugInstance* instance, LuaState* s, Method* method);
+    virtual void OnRegisterCallBack();
+    virtual void OnUnRegisterCallBack();
+    virtual void OnPollCallback();
+    virtual void OnTick();
+    virtual void OnFileLoadCallback();
+    virtual void OnLoadNamedStringCallback();
+    virtual void OnPrintCallBack();
+    virtual void OnPausedCallBack();
+    virtual void OnSteppingCallBack();
+    virtual void OnCFunctionCallBack();
+    virtual void OnBreakpointCallBack();
+    virtual void OnLuaExceptionCallBack();
+    virtual void OnRuntimeProfileStatsCallBack();
+    virtual void OnMethodCreated(DebugInstance* instance, LuaState* s, Method* method);
 };
 
 struct DebugInstance {
@@ -21736,7 +21736,7 @@ struct DebugInstance {
 void DebugInstance::MethodCreated(LuaState* s, Method* method)
 {
     ++m_DebuggerLevel;
-    m_owner->v13(this, s, method);
+    m_owner->OnMethodCreated(this, s, method);
     --m_DebuggerLevel;
 }
 }   // namespace ns_hkbInternal_hks_DebugInstance_MethodCreated

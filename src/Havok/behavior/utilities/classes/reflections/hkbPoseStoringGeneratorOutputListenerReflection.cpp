@@ -31,14 +31,14 @@ void finishLoadedObjecthkbPoseStoringGeneratorOutputListenerStoredPose(void* p)
 namespace ns_cleanupLoadedObjecthkbPoseStoringGeneratorOutputListenerStoredPose {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct StoredPose;
 
-struct Object
+struct StoredPose
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbPoseStoringGeneratorOutputListenerStoredPose(Object* p)
+void cleanupLoadedObjecthkbPoseStoringGeneratorOutputListenerStoredPose(StoredPose* p)
 {
     p->vf0(0);
 }
@@ -65,15 +65,15 @@ void finishLoadedObjecthkbPoseStoringGeneratorOutputListener(void* p)
 
 // @f4 0x141deeb20
 namespace ns_cleanupLoadedObjecthkbPoseStoringGeneratorOutputListener {
-struct Object;
+struct hkbPoseStoringGeneratorOutputListener;
 
-struct Object
+struct hkbPoseStoringGeneratorOutputListener
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthkbPoseStoringGeneratorOutputListener(Object* p)
+void cleanupLoadedObjecthkbPoseStoringGeneratorOutputListener(hkbPoseStoringGeneratorOutputListener* p)
 {
     p->vf0(0);
 }
@@ -178,13 +178,13 @@ template struct hkArray<Elem>;
 namespace ns_hkbPoseStoringGeneratorOutputListener_StoredPose_dtor {
 class Object;
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 extern Object hkContainerHeapAllocator_s_alloc;
@@ -199,19 +199,19 @@ struct StoredPose {
     uint64_t unk08;
     uint64_t m_node;
     hkQsTransformf* entries;
-    uint32_t unk20;
+    uint32_t m_pose_m_size;
     int32_t m_pose_m_capacityAndFlags;
 };
 
 void hkbPoseStoringGeneratorOutputListener_StoredPose_dtor(StoredPose* object)
 {
-    object->unk20 = 0;
+    object->m_pose_m_size = 0;
     if (object->m_pose_m_capacityAndFlags >= 0)
     {
         uint32_t entryCount = static_cast<uint32_t>(object->m_pose_m_capacityAndFlags) & 0x3fffffffu;
         uint32_t bytes = entryCount * 48;
-        Allocator* allocator = reinterpret_cast<Allocator*>(&hkContainerHeapAllocator_s_alloc);
-        allocator->unk20(object->entries, bytes);
+        hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc);
+        allocator->bufFree(object->entries, bytes);
     }
     object->entries = 0;
     object->m_pose_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
@@ -296,15 +296,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void* hkBaseObject_vftable;
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {

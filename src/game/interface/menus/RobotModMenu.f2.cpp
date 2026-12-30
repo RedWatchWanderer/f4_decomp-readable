@@ -4,7 +4,7 @@
 
 // @f4 0x140bb0960
 namespace ns_RobotModMenu_lambda_544ecaf4_operator_call {
-class ValueSource {
+class TESObjectREFR {
 public:
     virtual void Unk00();
     virtual float GetValue();
@@ -12,7 +12,7 @@ public:
 
 struct ValueOwner {
     uint8_t unk00[0x58];
-    ValueSource source;
+    TESObjectREFR source;
 };
 
 struct IdAmount {

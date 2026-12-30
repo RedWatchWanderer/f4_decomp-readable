@@ -209,13 +209,13 @@ class TESFullName
 {
 public:
     virtual ~TESFullName();
-    virtual void fn01();
-    virtual void fn02();
-    virtual void fn03();
-    virtual void fn04();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void fn05();
     virtual void fn06();
-    virtual void fn07();
+    virtual void GetFullNameLength();
     virtual const char* GetFullName();                           // slot 8
     void TESFullName_LoadFullNameChunk(TESFile* file);                            // loads FULL
 
@@ -236,7 +236,7 @@ public:
     virtual void GetMusicStatus();
     virtual void DoSetDuckingAttenuation();
     virtual void DoClearDucking();
-    virtual void vf11();
+    virtual void InitItem();
     virtual void Load(TESFile* file);                             // slot 12
 };
 
@@ -403,7 +403,7 @@ public:
     virtual uint32_t GetMusicStatus() const;
     virtual void DoSetDuckingAttenuation(uint16_t ducking);
     virtual void DoClearDucking();
-    virtual void unknown058(TESForm* form);
+    virtual void InitItem(TESForm* form);
 
     unsigned char unknown008[0x8];
 };
@@ -425,7 +425,7 @@ void BGSMusicTrackFormWrapper::InitItemImpl()
 {
     if (!TestFlag(3) && trackImpl)
     {
-        trackImpl->unknown058(this);
+        trackImpl->InitItem(this);
         SetInitialized(true);
     }
 }
@@ -453,7 +453,7 @@ class Listener
 {
 public:
     virtual ~Listener();
-    virtual void Unk01();
+    virtual void Create();
     virtual void OnRelease(BGSMusicTrack* subject);
 };
 
@@ -537,23 +537,23 @@ void BGSMusicTrackFormWrapper::BGSMusicTrackFormWrapper_ClearData()
 namespace ns_BGSMusicTrackFormWrapper_DoUpdate {
 // BGSMusicTrackFormWrapper_DoUpdate: calls virtual function 1 of the object held at +0x10.
 // src: reasoned (name unknown)
-class Inner {
+class BSIMusicTrack {
 public:
     virtual void Unk00();
-    virtual void Unk01();  // 08
+    virtual void DoUpdate();  // 08
 };
 
 struct BGSMusicTrackFormWrapper {
     uint64_t unk00;  // 00
     uint64_t SourceFiles;  // 08
-    Inner* inner;  // 10
+    BSIMusicTrack* inner;  // 10
 
     void BGSMusicTrackFormWrapper_DoUpdate();
 };
 
 void BGSMusicTrackFormWrapper::BGSMusicTrackFormWrapper_DoUpdate()
 {
-    inner->Unk01();
+    inner->DoUpdate();
 }
 }   // namespace ns_BGSMusicTrackFormWrapper_DoUpdate
 
@@ -561,24 +561,24 @@ void BGSMusicTrackFormWrapper::BGSMusicTrackFormWrapper_DoUpdate()
 namespace ns_BGSMusicTrackFormWrapper_DoPlay {
 // BGSMusicTrackFormWrapper_DoPlay: calls virtual function 2 of the object held at +0x10.
 // src: reasoned (name unknown)
-class Inner {
+class BSIMusicTrack {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();  // 10
+    virtual void DoUpdate();
+    virtual void DoPlay();  // 10
 };
 
 struct BGSMusicTrackFormWrapper {
     uint64_t unk00;  // 00
     uint64_t SourceFiles;  // 08
-    Inner* inner;  // 10
+    BSIMusicTrack* inner;  // 10
 
     void BGSMusicTrackFormWrapper_DoPlay();
 };
 
 void BGSMusicTrackFormWrapper::BGSMusicTrackFormWrapper_DoPlay()
 {
-    inner->Unk02();
+    inner->DoPlay();
 }
 }   // namespace ns_BGSMusicTrackFormWrapper_DoPlay
 
@@ -586,25 +586,25 @@ void BGSMusicTrackFormWrapper::BGSMusicTrackFormWrapper_DoPlay()
 namespace ns_BGSMusicTrackFormWrapper_DoPause {
 // BGSMusicTrackFormWrapper_DoPause: calls virtual function 3 of the object held at +0x10.
 // src: reasoned (name unknown)
-class Inner {
+class BSIMusicTrack {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();  // 18
+    virtual void DoUpdate();
+    virtual void DoPlay();
+    virtual void DoPause();  // 18
 };
 
 struct BGSMusicTrackFormWrapper {
     uint64_t unk00;  // 00
     uint64_t SourceFiles;  // 08
-    Inner* inner;  // 10
+    BSIMusicTrack* inner;  // 10
 
     void BGSMusicTrackFormWrapper_DoPause();
 };
 
 void BGSMusicTrackFormWrapper::BGSMusicTrackFormWrapper_DoPause()
 {
-    inner->Unk03();
+    inner->DoPause();
 }
 }   // namespace ns_BGSMusicTrackFormWrapper_DoPause
 
@@ -612,26 +612,26 @@ void BGSMusicTrackFormWrapper::BGSMusicTrackFormWrapper_DoPause()
 namespace ns_BGSMusicTrackFormWrapper_DoFinish {
 // BGSMusicTrackFormWrapper_DoFinish: calls virtual function 4 of the object held at +0x10.
 // src: reasoned (name unknown)
-class Inner {
+class BSIMusicTrack {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();  // 20
+    virtual void DoUpdate();
+    virtual void DoPlay();
+    virtual void DoPause();
+    virtual void DoFinish();  // 20
 };
 
 struct BGSMusicTrackFormWrapper {
     uint64_t unk00;  // 00
     uint64_t SourceFiles;  // 08
-    Inner* inner;  // 10
+    BSIMusicTrack* inner;  // 10
 
     void BGSMusicTrackFormWrapper_DoFinish();
 };
 
 void BGSMusicTrackFormWrapper::BGSMusicTrackFormWrapper_DoFinish()
 {
-    inner->Unk04();
+    inner->DoFinish();
 }
 }   // namespace ns_BGSMusicTrackFormWrapper_DoFinish
 
@@ -639,27 +639,27 @@ void BGSMusicTrackFormWrapper::BGSMusicTrackFormWrapper_DoFinish()
 namespace ns_BGSMusicTrackFormWrapper_GetDurationImpl {
 // BGSMusicTrackFormWrapper_GetDurationImpl: calls virtual function 5 of the object held at +0x10.
 // src: reasoned (name unknown)
-class Inner {
+class BSIMusicTrack {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();  // 28
+    virtual void DoUpdate();
+    virtual void DoPlay();
+    virtual void DoPause();
+    virtual void DoFinish();
+    virtual void GetDurationImpl();  // 28
 };
 
 struct BGSMusicTrackFormWrapper {
     uint64_t unk00;  // 00
     uint64_t SourceFiles;  // 08
-    Inner* inner;  // 10
+    BSIMusicTrack* inner;  // 10
 
     void BGSMusicTrackFormWrapper_GetDurationImpl();
 };
 
 void BGSMusicTrackFormWrapper::BGSMusicTrackFormWrapper_GetDurationImpl()
 {
-    inner->Unk05();
+    inner->GetDurationImpl();
 }
 }   // namespace ns_BGSMusicTrackFormWrapper_GetDurationImpl
 
@@ -667,28 +667,28 @@ void BGSMusicTrackFormWrapper::BGSMusicTrackFormWrapper_GetDurationImpl()
 namespace ns_BGSMusicTrackFormWrapper_GetType {
 // BGSMusicTrackFormWrapper_GetType: calls virtual function 6 of the object held at +0x10.
 // src: reasoned (name unknown)
-class Inner {
+class BSIMusicTrack {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();  // 30
+    virtual void DoUpdate();
+    virtual void DoPlay();
+    virtual void DoPause();
+    virtual void DoFinish();
+    virtual void GetDurationImpl();
+    virtual void GetType();  // 30
 };
 
 struct BGSMusicTrackFormWrapper {
     uint64_t unk00;  // 00
     uint64_t SourceFiles;  // 08
-    Inner* inner;  // 10
+    BSIMusicTrack* inner;  // 10
 
     void BGSMusicTrackFormWrapper_GetType();
 };
 
 void BGSMusicTrackFormWrapper::BGSMusicTrackFormWrapper_GetType()
 {
-    inner->Unk06();
+    inner->GetType();
 }
 }   // namespace ns_BGSMusicTrackFormWrapper_GetType
 
@@ -696,29 +696,29 @@ void BGSMusicTrackFormWrapper::BGSMusicTrackFormWrapper_GetType()
 namespace ns_BGSMusicTrackFormWrapper_TestCanPlay {
 // BGSMusicTrackFormWrapper_TestCanPlay: calls virtual function 7 of the object held at +0x10.
 // src: reasoned (name unknown)
-class Inner {
+class BSIMusicTrack {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();  // 38
+    virtual void DoUpdate();
+    virtual void DoPlay();
+    virtual void DoPause();
+    virtual void DoFinish();
+    virtual void GetDurationImpl();
+    virtual void GetType();
+    virtual void TestCanPlay();  // 38
 };
 
 struct BGSMusicTrackFormWrapper {
     uint64_t unk00;  // 00
     uint64_t SourceFiles;  // 08
-    Inner* inner;  // 10
+    BSIMusicTrack* inner;  // 10
 
     void BGSMusicTrackFormWrapper_TestCanPlay();
 };
 
 void BGSMusicTrackFormWrapper::BGSMusicTrackFormWrapper_TestCanPlay()
 {
-    inner->Unk07();
+    inner->TestCanPlay();
 }
 }   // namespace ns_BGSMusicTrackFormWrapper_TestCanPlay
 
@@ -726,30 +726,30 @@ void BGSMusicTrackFormWrapper::BGSMusicTrackFormWrapper_TestCanPlay()
 namespace ns_BGSMusicTrackFormWrapper_GetMusicStatus {
 // BGSMusicTrackFormWrapper_GetMusicStatus: calls virtual function 8 of the object held at +0x10.
 // src: reasoned (name unknown)
-class Inner {
+class BSIMusicTrack {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();  // 40
+    virtual void DoUpdate();
+    virtual void DoPlay();
+    virtual void DoPause();
+    virtual void DoFinish();
+    virtual void GetDurationImpl();
+    virtual void GetType();
+    virtual void TestCanPlay();
+    virtual void GetMusicStatus();  // 40
 };
 
 struct BGSMusicTrackFormWrapper {
     uint64_t unk00;  // 00
     uint64_t SourceFiles;  // 08
-    Inner* inner;  // 10
+    BSIMusicTrack* inner;  // 10
 
     void BGSMusicTrackFormWrapper_GetMusicStatus();
 };
 
 void BGSMusicTrackFormWrapper::BGSMusicTrackFormWrapper_GetMusicStatus()
 {
-    inner->Unk08();
+    inner->GetMusicStatus();
 }
 }   // namespace ns_BGSMusicTrackFormWrapper_GetMusicStatus
 
@@ -757,31 +757,31 @@ void BGSMusicTrackFormWrapper::BGSMusicTrackFormWrapper_GetMusicStatus()
 namespace ns_BGSMusicTrackFormWrapper_DoSetDuckingAttenuation {
 // BGSMusicTrackFormWrapper_DoSetDuckingAttenuation: calls virtual function 9 of the object held at +0x10.
 // src: reasoned (name unknown)
-class Inner {
+class BSIMusicTrack {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();  // 48
+    virtual void DoUpdate();
+    virtual void DoPlay();
+    virtual void DoPause();
+    virtual void DoFinish();
+    virtual void GetDurationImpl();
+    virtual void GetType();
+    virtual void TestCanPlay();
+    virtual void GetMusicStatus();
+    virtual void DoSetDuckingAttenuation();  // 48
 };
 
 struct BGSMusicTrackFormWrapper {
     uint64_t unk00;  // 00
     uint64_t SourceFiles;  // 08
-    Inner* inner;  // 10
+    BSIMusicTrack* inner;  // 10
 
     void BGSMusicTrackFormWrapper_DoSetDuckingAttenuation();
 };
 
 void BGSMusicTrackFormWrapper::BGSMusicTrackFormWrapper_DoSetDuckingAttenuation()
 {
-    inner->Unk09();
+    inner->DoSetDuckingAttenuation();
 }
 }   // namespace ns_BGSMusicTrackFormWrapper_DoSetDuckingAttenuation
 
@@ -789,32 +789,32 @@ void BGSMusicTrackFormWrapper::BGSMusicTrackFormWrapper_DoSetDuckingAttenuation(
 namespace ns_BGSMusicTrackFormWrapper_DoClearDucking {
 // BGSMusicTrackFormWrapper_DoClearDucking: calls virtual function 10 of the object held at +0x10.
 // src: reasoned (name unknown)
-class Inner {
+class BSIMusicTrack {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0A();  // 50
+    virtual void DoUpdate();
+    virtual void DoPlay();
+    virtual void DoPause();
+    virtual void DoFinish();
+    virtual void GetDurationImpl();
+    virtual void GetType();
+    virtual void TestCanPlay();
+    virtual void GetMusicStatus();
+    virtual void DoSetDuckingAttenuation();
+    virtual void DoClearDucking();  // 50
 };
 
 struct BGSMusicTrackFormWrapper {
     uint64_t unk00;  // 00
     uint64_t SourceFiles;  // 08
-    Inner* inner;  // 10
+    BSIMusicTrack* inner;  // 10
 
     void BGSMusicTrackFormWrapper_DoClearDucking();
 };
 
 void BGSMusicTrackFormWrapper::BGSMusicTrackFormWrapper_DoClearDucking()
 {
-    inner->Unk0A();
+    inner->DoClearDucking();
 }
 }   // namespace ns_BGSMusicTrackFormWrapper_DoClearDucking
 
@@ -1073,7 +1073,7 @@ struct HashTable
 {
     uint32_t field00;  // +0x00
     uint32_t count;    // +0x04
-    uint64_t field08;  // +0x08
+    uint64_t m_next;  // +0x08
     HashNode* end;     // +0x10
 
     HashNode* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_IBSTCreator_BSIMusicTrack_BGSMusicTrackFormWrapper_2(HashNode* buckets, uint32_t hash, uint32_t* key);
@@ -1130,11 +1130,11 @@ struct HashTable
     uint32_t freeOffset;
     HashEntry* sentinel;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t m_hashPart;
+    uint64_t m_arrayPart;
     uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
+    uint64_t m_freeNode;
+    uint64_t m_lastNode;
     uint64_t unk48;
     uint64_t unk50;
     uint64_t unk58;

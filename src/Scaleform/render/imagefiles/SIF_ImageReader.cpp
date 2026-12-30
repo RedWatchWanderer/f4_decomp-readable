@@ -528,7 +528,7 @@ bool SIFFileImageSource::ReadHeader()
 namespace ns_Scaleform_Render_SIF_FileReader_ReadImageSource {
 struct File {
     virtual void v0();
-    virtual void v1();
+    virtual void GetFilePath();
     virtual bool IsValid();
 };
 
@@ -539,25 +539,25 @@ struct ImageCreateArgs {
 
 struct ImageSource {
     virtual void v0();
-    virtual void v1();
+    virtual void AddRef();
     virtual void Destroy();
 };
 
-struct Allocator {
+struct MemoryHeap {
     virtual void v00();
-    virtual void v01();
-    virtual void v02();
-    virtual void v03();
-    virtual void v04();
-    virtual void v05();
-    virtual void v06();
-    virtual void v07();
-    virtual void v08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void v09();
     virtual void* Allocate(uint32_t size, uint32_t align);
 };
 
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 ImageSource* Scaleform_Render_SIF_SIFFileImageSource_ctor(void* memory, File* source, uint32_t value);
 bool Scaleform_Render_SIF_SIFFileImageSource_ReadHeader(ImageSource* object);

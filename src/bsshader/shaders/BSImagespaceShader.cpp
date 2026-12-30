@@ -846,82 +846,82 @@ void* BSImagespaceShader_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x1428c9080
 namespace ns_BSGraphics_Renderer_ApplyConstantGroupCS {
-class Renderer {
+class ID3D11DeviceContext {
 public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Unk12();
+    virtual void QueryInterface();
+    virtual void AddRef();
+    virtual void Release();
+    virtual void GetDevice();
+    virtual void GetPrivateData();
+    virtual void SetPrivateData();
+    virtual void SetPrivateDataInterface();
+    virtual void VSSetConstantBuffers();
+    virtual void PSSetShaderResources();
+    virtual void PSSetShader();
+    virtual void PSSetSamplers();
+    virtual void VSSetShader();
+    virtual void DrawIndexed();
     virtual void Unk13();
-    virtual void Unk14();
-    virtual void Unk15();
-    virtual void Unk16();
-    virtual void Unk17();
-    virtual void Unk18();
-    virtual void Unk19();
-    virtual void Unk20();
-    virtual void Unk21();
-    virtual void Unk22();
-    virtual void Unk23();
-    virtual void Unk24();
-    virtual void Unk25();
-    virtual void Unk26();
-    virtual void Unk27();
-    virtual void Unk28();
-    virtual void Unk29();
-    virtual void Unk30();
-    virtual void Unk31();
-    virtual void Unk32();
-    virtual void Unk33();
-    virtual void Unk34();
-    virtual void Unk35();
-    virtual void Unk36();
-    virtual void Unk37();
-    virtual void Unk38();
-    virtual void Unk39();
-    virtual void Unk40();
-    virtual void Unk41();
-    virtual void Unk42();
-    virtual void Unk43();
-    virtual void Unk44();
-    virtual void Unk45();
-    virtual void Unk46();
-    virtual void Unk47();
-    virtual void Unk48();
-    virtual void Unk49();
-    virtual void Unk50();
-    virtual void Unk51();
-    virtual void Unk52();
-    virtual void Unk53();
-    virtual void Unk54();
-    virtual void Unk55();
-    virtual void Unk56();
-    virtual void Unk57();
-    virtual void Unk58();
-    virtual void Unk59();
-    virtual void Unk60();
-    virtual void Unk61();
-    virtual void Unk62();
-    virtual void Unk63();
-    virtual void Unk64();
-    virtual void Unk65();
-    virtual void Unk66();
-    virtual void Unk67();
-    virtual void Unk68();
-    virtual void Unk69();
-    virtual void Unk70();
+    virtual void Map();
+    virtual void Unmap();
+    virtual void PSSetConstantBuffers();
+    virtual void IASetInputLayout();
+    virtual void IASetVertexBuffers();
+    virtual void IASetIndexBuffer();
+    virtual void DrawIndexedInstanced();
+    virtual void DrawInstanced();
+    virtual void GSSetConstantBuffers();
+    virtual void GSSetShader();
+    virtual void IASetPrimitiveTopology();
+    virtual void VSSetShaderResources();
+    virtual void VSSetSamplers();
+    virtual void Begin();
+    virtual void End();
+    virtual void GetData();
+    virtual void SetPredication();
+    virtual void GSSetShaderResources();
+    virtual void GSSetSamplers();
+    virtual void OMSetRenderTargets();
+    virtual void OMSetRenderTargetsAndUnorderedAccessViews();
+    virtual void OMSetBlendState();
+    virtual void OMSetDepthStencilState();
+    virtual void SOSetTargets();
+    virtual void DrawAuto();
+    virtual void DrawIndexedInstancedIndirect();
+    virtual void DrawInstancedIndirect();
+    virtual void Dispatch();
+    virtual void DispatchIndirect();
+    virtual void RSSetState();
+    virtual void RSSetViewports();
+    virtual void RSSetScissorRects();
+    virtual void CopySubresourceRegion();
+    virtual void CopyResource();
+    virtual void UpdateSubresource();
+    virtual void CopyStructureCount();
+    virtual void ClearRenderTargetView();
+    virtual void ClearUnorderedAccessViewUint();
+    virtual void ClearUnorderedAccessViewFloat();
+    virtual void ClearDepthStencilView();
+    virtual void GenerateMips();
+    virtual void SetResourceMinLOD();
+    virtual void GetResourceMinLOD();
+    virtual void ResolveSubresource();
+    virtual void ExecuteCommandList();
+    virtual void HSSetShaderResources();
+    virtual void HSSetShader();
+    virtual void HSSetSamplers();
+    virtual void HSSetConstantBuffers();
+    virtual void DSSetShaderResources();
+    virtual void DSSetShader();
+    virtual void DSSetSamplers();
+    virtual void DSSetConstantBuffers();
+    virtual void CSSetShaderResources();
+    virtual void CSSetUnorderedAccessViews();
+    virtual void CSSetShader();
+    virtual void CSSetSamplers();
     virtual void Draw(uint32_t pass, uint32_t count, void* item);  // slot 71
 };
-extern __declspec(thread) Renderer* BSGraphics_pContext;
+extern __declspec(thread) ID3D11DeviceContext* BSGraphics_pContext;
 void BSGraphics_CheckCurrentThread(void* object, void* item);
 
 // Prepares the item (BSGraphics_CheckCurrentThread), then draws it once on this thread's renderer (slot 71).
@@ -936,7 +936,7 @@ void BSGraphics_Renderer_ApplyConstantGroupCS(void* object, void* apConstantGrou
 namespace ns_BSGraphics_Renderer_GetShaderConstantGroup_ComputeShader {
 struct ConstantGroup;
 struct Localm18;
-class Type;
+class ID3D11DeviceContext;
 
 struct ConstantGroup
 {
@@ -950,29 +950,29 @@ struct Localm18
 	char pad08[0x8];
 };
 
-class Type
+class ID3D11DeviceContext
 {
 
 public:
-	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11();
-	virtual void V12();
-	virtual void V13();
-	virtual void V14(unsigned __int64, unsigned int, unsigned int, unsigned int, void*);
+	virtual void QueryInterface();
+	virtual void AddRef();
+	virtual void Release();
+	virtual void GetDevice();
+	virtual void GetPrivateData();
+	virtual void SetPrivateData();
+	virtual void SetPrivateDataInterface();
+	virtual void VSSetConstantBuffers();
+	virtual void PSSetShaderResources();
+	virtual void PSSetShader();
+	virtual void PSSetSamplers();
+	virtual void VSSetShader();
+	virtual void DrawIndexed();
+	virtual void Draw();
+	virtual void Map(unsigned __int64, unsigned int, unsigned int, unsigned int, void*);
 };
 
 extern __declspec(thread) unsigned __int64 BSGraphics_pCurContext;
-extern __declspec(thread) Type* BSGraphics_pContext;
+extern __declspec(thread) ID3D11DeviceContext* BSGraphics_pContext;
 void BSGraphics_CheckCurrentThread();
 ConstantGroup* BSGraphics_Context_GetConstantBuffer_ComputeShader(unsigned __int64, unsigned __int64, unsigned int);
 
@@ -984,7 +984,7 @@ ConstantGroup* BSGraphics_Renderer_GetShaderConstantGroup_ComputeShader(void*, u
 	unsigned __int64 v0 = computeShader->pBuffer;
 	if (v0)
 	{
-	BSGraphics_pContext->V14(v0, 0, 4, 0, &mappedData);
+	BSGraphics_pContext->Map(v0, 0, 4, 0, &mappedData);
 	computeShader->pData = mappedData.u0;
 	}
 	return computeShader;

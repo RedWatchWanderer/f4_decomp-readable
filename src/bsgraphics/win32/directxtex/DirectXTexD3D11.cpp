@@ -1363,18 +1363,18 @@ extern "C" long DirectX_Capture(ID3D11DeviceContext* pContext, ID3D11Resource* p
 
 // @f4 0x141d487d0
 namespace ns_ScopedObject_ID3D11Resource_dtor {
-struct Virtual3
+struct IUnknown
 {
-	virtual void F0();
-	virtual void F1();
-	virtual void F2();
+	virtual void QueryInterface();
+	virtual void AddRef();
+	virtual void Release();
 };
 
-void ScopedObject_ID3D11Resource_dtor(Virtual3** apObject)
+void ScopedObject_ID3D11Resource_dtor(IUnknown** apObject)
 {
 	if (*apObject)
 	{
-		(*apObject)->F2();
+		(*apObject)->Release();
 		*apObject = 0;
 	}
 }
@@ -1382,18 +1382,18 @@ void ScopedObject_ID3D11Resource_dtor(Virtual3** apObject)
 
 // @f4 0x141d48800
 namespace ns_ScopedObject_ID3D11Texture1D_dtor {
-struct Virtual3
+struct IUnknown
 {
-	virtual void F0();
-	virtual void F1();
-	virtual void F2();
+	virtual void QueryInterface();
+	virtual void AddRef();
+	virtual void Release();
 };
 
-void ScopedObject_ID3D11Texture1D_dtor(Virtual3** apObject)
+void ScopedObject_ID3D11Texture1D_dtor(IUnknown** apObject)
 {
 	if (*apObject)
 	{
-		(*apObject)->F2();
+		(*apObject)->Release();
 		*apObject = 0;
 	}
 }
@@ -1427,18 +1427,18 @@ void Holder::ScopedObject_ID3D11Texture2D_dtor()
 
 // @f4 0x141d48860
 namespace ns_ScopedObject_ID3D11Texture3D_dtor {
-struct Virtual3
+struct IUnknown
 {
-	virtual void F0();
-	virtual void F1();
-	virtual void F2();
+	virtual void QueryInterface();
+	virtual void AddRef();
+	virtual void Release();
 };
 
-void ScopedObject_ID3D11Texture3D_dtor(Virtual3** apObject)
+void ScopedObject_ID3D11Texture3D_dtor(IUnknown** apObject)
 {
 	if (*apObject)
 	{
-		(*apObject)->F2();
+		(*apObject)->Release();
 		*apObject = 0;
 	}
 }

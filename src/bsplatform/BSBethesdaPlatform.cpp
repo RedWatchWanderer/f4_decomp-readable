@@ -4868,12 +4868,12 @@ template struct BSTSingletonSDM<BSPlatform::BSBethesdaPlatform, BSTSingletonSDMO
 // @f4 0x14257b020
 namespace ns_BSTSingletonSDM_KillSDM_BSPlatform {
 // BSPlatform::BSBethesdaPlatform: the singleton object (destroyed through its virtual destructor).
-class BSPlatform_BSBethesdaPlatform {
+class BSBethesdaPlatform {
 public:
-    virtual ~BSPlatform_BSBethesdaPlatform();
+    virtual ~BSBethesdaPlatform();
 };
 
-extern BSPlatform_BSBethesdaPlatform* BSTSingletonSDMBase_pinstanceS_BSPlatform;  // the singleton, constructed in a static buffer
+extern BSBethesdaPlatform* BSTSingletonSDMBase_pinstanceS_BSPlatform;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDM<BSPlatform::BSBethesdaPlatform,BSTSingletonSDMOpStaticBuffer>
 struct BSPlatform_BSBethesdaPlatformSDM {
@@ -4885,7 +4885,7 @@ struct BSPlatform_BSBethesdaPlatformSDM {
 void BSPlatform_BSBethesdaPlatformSDM::KillSDM()
 {
     if (BSTSingletonSDMBase_pinstanceS_BSPlatform) {
-        BSTSingletonSDMBase_pinstanceS_BSPlatform->~BSPlatform_BSBethesdaPlatform();
+        BSTSingletonSDMBase_pinstanceS_BSPlatform->~BSBethesdaPlatform();
         BSTSingletonSDMBase_pinstanceS_BSPlatform = nullptr;
     }
 }
@@ -4894,12 +4894,12 @@ void BSPlatform_BSBethesdaPlatformSDM::KillSDM()
 // @f4 0x14257b050
 namespace ns_BSTSingletonSDMBase_KillSDM_BSPlatform {
 // BSPlatform::BSBethesdaPlatform: the singleton object (destroyed through its virtual destructor).
-class BSPlatform_BSBethesdaPlatform {
+class BSBethesdaPlatform {
 public:
-    virtual ~BSPlatform_BSBethesdaPlatform();
+    virtual ~BSBethesdaPlatform();
 };
 
-extern BSPlatform_BSBethesdaPlatform* BSTSingletonSDMBase_pinstanceS_BSPlatform;  // the singleton, constructed in a static buffer
+extern BSBethesdaPlatform* BSTSingletonSDMBase_pinstanceS_BSPlatform;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<BSPlatform::BSBethesdaPlatform,BSTSingletonSDMOpStaticBuffer<BSPlatform::BSBethesdaPlatform>>>
 struct BSPlatform_BSBethesdaPlatformSDMBase {
@@ -4911,7 +4911,7 @@ struct BSPlatform_BSBethesdaPlatformSDMBase {
 void BSPlatform_BSBethesdaPlatformSDMBase::KillSDM()
 {
     if (BSTSingletonSDMBase_pinstanceS_BSPlatform) {
-        BSTSingletonSDMBase_pinstanceS_BSPlatform->~BSPlatform_BSBethesdaPlatform();
+        BSTSingletonSDMBase_pinstanceS_BSPlatform->~BSBethesdaPlatform();
         BSTSingletonSDMBase_pinstanceS_BSPlatform = nullptr;
     }
 }
@@ -4922,15 +4922,15 @@ namespace ns_bnet_Callback_bnet_BNetErrorResult_bnet_EmptyStatus_MakePtr {
 struct Object
 {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020(uint64_t value, uint64_t source, uint64_t context, uint32_t flags);
+    virtual void Call();
+    virtual void BaseClone();
+    virtual void GetError();
+    virtual void Clone(uint64_t value, uint64_t source, uint64_t context, uint32_t flags);
 };
 
 uint64_t bnet_Callback_bnet_BNetErrorResult_bnet_EmptyStatus_MakePtr(Object* object, uint64_t value, uint64_t source, uint64_t context)
 {
-    object->unknown020(value, source, context, 0);
+    object->Clone(value, source, context, 0);
     return value;
 }
 }   // namespace ns_bnet_Callback_bnet_BNetErrorResult_bnet_EmptyStatus_MakePtr
@@ -4949,17 +4949,17 @@ struct Result {
 class Object {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual Result Unk04(void* a_arg1, void* a_arg2, uint32_t a_arg3);  // 20
+    virtual void Call();
+    virtual void BaseClone();
+    virtual void GetError();
+    virtual Result Clone(void* a_arg1, void* a_arg2, uint32_t a_arg3);  // 20
 
     Result bnet_Callback_bnet_BNetError_bnet_HttpResponseInfo_MakePtr(void* a_arg1, void* a_arg2);
 };
 
 Result Object::bnet_Callback_bnet_BNetError_bnet_HttpResponseInfo_MakePtr(void* a_arg1, void* a_arg2)
 {
-    return Unk04(a_arg1, a_arg2, 0);
+    return Clone(a_arg1, a_arg2, 0);
 }
 }   // namespace ns_bnet_Callback_bnet_BNetError_bnet_HttpResponseInfo_MakePtr
 

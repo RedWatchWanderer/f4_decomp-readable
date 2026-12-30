@@ -22,15 +22,15 @@ void finishLoadedObjecthknpConvexPolytopeShape(void* object)
 
 // @f4 0x141de3e00
 namespace ns_cleanupLoadedObjecthknpConvexPolytopeShape {
-struct Object;
+struct hknpConvexPolytopeShape;
 
-struct Object
+struct hknpConvexPolytopeShape
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthknpConvexPolytopeShape(Object* p)
+void cleanupLoadedObjecthknpConvexPolytopeShape(hknpConvexPolytopeShape* p)
 {
     p->vf0(0);
 }

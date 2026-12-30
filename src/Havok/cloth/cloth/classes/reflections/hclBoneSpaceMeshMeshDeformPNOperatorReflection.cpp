@@ -10,14 +10,14 @@
 namespace ns_cleanupLoadedObjecthclBoneSpaceMeshMeshDeformPNOperator {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hclBoneSpaceMeshMeshDeformPNOperator;
 
-struct Object
+struct hclBoneSpaceMeshMeshDeformPNOperator
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthclBoneSpaceMeshMeshDeformPNOperator(Object* p)
+void cleanupLoadedObjecthclBoneSpaceMeshMeshDeformPNOperator(hclBoneSpaceMeshMeshDeformPNOperator* p)
 {
     p->vf0(0);
 }
@@ -101,18 +101,18 @@ hclBoneSpaceMeshMeshDeformPNOperator::hclBoneSpaceMeshMeshDeformPNOperator()
 
 // @f4 0x141df6080
 namespace ns_hkArray_dtor_hclBoneSpaceDeformer_FourBlendEntryBlock {
-struct ShapeAllocator
+struct hkMemoryAllocator
 {
-    virtual ~ShapeAllocator();
+    virtual ~hkMemoryAllocator();
     virtual void* Allocate(uint32_t bytes);
     virtual void Free(void* memory, uint32_t bytes);
     virtual void* AllocateBuffer(uint32_t& bytes);
     virtual void FreeBuffer(void* memory, uint32_t bytes);
 };
 
-extern ShapeAllocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-inline ShapeAllocator* ShapeHeap()
+inline hkMemoryAllocator* ShapeHeap()
 {
     return &hkContainerHeapAllocator_s_alloc;
 }
@@ -161,14 +161,14 @@ void hkArray_hclBoneSpaceDeformer_LocalBlockPN_hkContainerHeapAllocator_dtor(hkA
 
 // @f4 0x141df6140
 namespace ns_hkArray_dtor_hclBoneSpaceDeformer_LocalBlockUnpackedPN {
-class hkArray_dtor_hclBoneSpaceDeformer_LocalBlockUnpackedPN_Allocator;
+class hkMemoryAllocator;
 
-class hkArray_dtor_hclBoneSpaceDeformer_LocalBlockUnpackedPN_Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void Free(void* block, uint32_t size);
 };
 
@@ -185,7 +185,7 @@ void hkArray_dtor_hclBoneSpaceDeformer_LocalBlockUnpackedPN(hkArray_dtor_hclBone
 {
     buffer->used = 0;
     if (buffer->capacity >= 0) {
-        ((hkArray_dtor_hclBoneSpaceDeformer_LocalBlockUnpackedPN_Allocator*)&hkContainerHeapAllocator_s_alloc)->Free(buffer->data, (buffer->capacity & 0x3fffffff) * 512);
+        ((hkMemoryAllocator*)&hkContainerHeapAllocator_s_alloc)->Free(buffer->data, (buffer->capacity & 0x3fffffff) * 512);
     }
     buffer->data = 0;
     buffer->capacity = 0x80000000;
@@ -254,15 +254,15 @@ void hkArray_dtor_hclBoneSpaceDeformer_OneBlendEntryBlock(OneBlendEntryBlockArra
 
 // @f4 0x141df6200
 namespace ns_hkArray_dtor_hclBoneSpaceDeformer_ThreeBlendEntryBlock {
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void Reserved0();
-    virtual void Reserved1();
-    virtual void Reserved2();
-    virtual void Reserved3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void Free(void* memory, int32_t bytes);
 };
 
-extern Allocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 struct ArrayEntry;
 
@@ -280,7 +280,7 @@ void EntryArray::hkArray_dtor_ThreeBlendEntryBlock()
     const int32_t capacity = capacityAndFlags;
     count = 0;
     if (capacity >= 0) {
-        Allocator* allocator = &hkContainerHeapAllocator_s_alloc;
+        hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
         allocator->Free(entries, (capacity & 0x3fffffff) * entrySize);
     }
     entries = nullptr;
@@ -290,16 +290,16 @@ void EntryArray::hkArray_dtor_ThreeBlendEntryBlock()
 
 // @f4 0x141df6260
 namespace ns_hkArray_dtor_hclBoneSpaceDeformer_TwoBlendEntryBlock {
-struct ScratchAllocator
+struct hkMemoryAllocator
 {
-    virtual ~ScratchAllocator();
+    virtual ~hkMemoryAllocator();
     virtual void* Allocate(uint32_t bytes);
     virtual void Reset();
     virtual void Trim();
     virtual void Release(void* memory, uint32_t bytes);
 };
 
-extern ScratchAllocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 struct ScratchArray
 {
@@ -312,7 +312,7 @@ struct ScratchArray
 
 inline void ReleaseScratchBuffer(void* buffer, uint32_t bytes)
 {
-    ScratchAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
+    hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
     allocator->Release(buffer, bytes);
 }
 
@@ -377,9 +377,9 @@ extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned hkMemoryRouter_s_memoryRouter;
 
 // src: PDB 1.10.155
-struct Alloc
+struct hkMemoryAllocator
 {
-    virtual ~Alloc();
+    virtual ~hkMemoryAllocator();
     virtual void* blockAlloc(int numBytes);
     virtual void blockFree(void* p, unsigned int numBytes);
 };
@@ -387,7 +387,7 @@ struct Alloc
 // src: PDB 1.10.155
 struct Router
 {
-    Alloc* m_allocators[12];
+    hkMemoryAllocator* m_allocators[12];
 };
 
 // hclBoneSpaceMeshMeshDeformPNOperator::operator delete  // src: PDB 1.10.155

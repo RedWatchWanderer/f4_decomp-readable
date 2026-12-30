@@ -319,7 +319,7 @@ void GameScript_SoundCallbackMgr_SoundCompletionCallback(void* apContext, bool a
 namespace ns_GameScript_SoundMgrInternal_WaitingOnSoundScripts_ResumeAllScripts {
 struct WaitingOnSoundScripts;
 struct Object2;
-struct Object3;
+struct IVirtualMachine;
 struct Object4;
 struct Object5;
 struct Object6;
@@ -338,61 +338,61 @@ struct Object2
 {
     int m0;
     uint8_t pad4[0x4];
-    Object3* m8;
+    IVirtualMachine* m8;
 };
 
-struct Object3
+struct IVirtualMachine
 {
     virtual void unk0();
-    virtual void unk8();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
+    virtual void SetLoader();
+    virtual void SetLinkedCallback();
+    virtual void Update();
+    virtual void UpdateTasklets();
+    virtual void SetOverstressed();
+    virtual void IsCompletelyFrozen();
+    virtual void RegisterObjectType();
     virtual void unk40();
     virtual void unk48();
     virtual void unk50();
     virtual void unk58();
-    virtual void unk60();
-    virtual void unk68();
-    virtual void unk70();
-    virtual void unk78();
-    virtual void unk80();
-    virtual void unk88();
-    virtual void unk90();
-    virtual void unk98();
-    virtual void unka0();
-    virtual void unka8();
+    virtual void GetTypeIDForScriptObject();
+    virtual void GetScriptObjectsWithATypeID();
+    virtual void GetParentNativeType();
+    virtual void TypeIsValid();
+    virtual void ReloadType();
+    virtual void TasksToJobs();
+    virtual void CalculateFullReloadList();
+    virtual void GetScriptStructType();
+    virtual void GetScriptStructTypeNoLoad();
+    virtual void GetChildStructTypes();
     virtual void unkb0();
     virtual void unkb8();
-    virtual void unkc0();
+    virtual void CreateStruct();
     virtual void unkc8();
     virtual void unkd0();
-    virtual void unkd8();
+    virtual void BindNativeMethod();
     virtual void unke0();
     virtual void unke8();
-    virtual void unkf0();
-    virtual void unkf8();
-    virtual void unk100();
-    virtual void unk108();
-    virtual void unk110();
-    virtual void unk118();
-    virtual void unk120();
+    virtual void ForEachBoundObject();
+    virtual void FindBoundObject();
+    virtual void MoveBoundObjects();
+    virtual void ResetAllBoundObjects();
+    virtual void CastObject();
+    virtual void SetPropertyValue();
+    virtual void GetPropertyValue();
     virtual void unk128();
     virtual void unk130();
-    virtual void unk138();
-    virtual void unk140();
-    virtual void unk148();
-    virtual void unk150();
-    virtual void unk158();
-    virtual void unk160();
+    virtual void HandleImplementsEvent();
+    virtual void AddEventRelay();
+    virtual void RemoveEventRelay();
+    virtual void RemoveAllEventRelays();
+    virtual void SendEvent();
+    virtual void DispatchStaticCall();
     virtual void unk168();
     virtual void unk170();
-    virtual void unk178();
-    virtual void unk180();
-    virtual void unk188(int, void*);
+    virtual void DispatchUnboundMethodCall();
+    virtual void IsWaitingOnLatent();
+    virtual void ReturnFromLatent(int, void*);
 };
 
 struct Object4
@@ -415,7 +415,7 @@ struct Object6
 struct Object7
 {
     virtual void unk0(int);
-    int m8;
+    int uiRefCount;
 };
 
 
@@ -426,7 +426,7 @@ void WaitingOnSoundScripts::ResumeAllScripts(void* akRetVal)
     for (unsigned int index = 0; index < m18; ++index)
     {
         Object2* sub = (Object2*)((uint8_t*)m8 + (((unsigned __int64)index) << 4));
-        sub->m8->unk188(sub->m0, akRetVal);
+        sub->m8->ReturnFromLatent(sub->m0, akRetVal);
     }
     Object6* value12 = (Object6*)m8;
     Object4* value13 = (Object4*)&m8;
@@ -447,7 +447,7 @@ void WaitingOnSoundScripts::ResumeAllScripts(void* akRetVal)
                 if (cur2->m0 != 0)
                 {
                     Object7* value9 = cur2->m0;
-                    if (_InterlockedDecrement((long*)&cur2->m0->m8) == 0)
+                    if (_InterlockedDecrement((long*)&cur2->m0->uiRefCount) == 0)
                     {
                         value9->unk0(1);
                     }
@@ -1373,7 +1373,7 @@ struct TableEntry {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptSoundCallbackMgr_2(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)

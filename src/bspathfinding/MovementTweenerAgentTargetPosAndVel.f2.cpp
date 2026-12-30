@@ -52,7 +52,7 @@ struct MovementStateQueries {
     virtual void GetLocation(NiPoint3 &arLocation) const;
     virtual void GetEulerAngles(NiPoint3 &arAngles) const;
 };
-class IMovementFaceTargetInterface {
+class IMovementQueryState {
   public:
     virtual void unresolved_vfunc_0();
     virtual const BSPathingFaceTarget *GetFaceTarget() const;
@@ -63,7 +63,7 @@ class IMovementControllerRegisterInterface {
     virtual void unresolved_vfunc_0();
     virtual void unresolved_vfunc_1();
     virtual void unresolved_vfunc_2();
-    virtual IMovementFaceTargetInterface *QueryInterface(const void *apID) const;
+    virtual IMovementQueryState *QueryInterface(const void *apID) const;
 };
 struct MovementHandlerOutputDataSmallDelta {
     NiPoint3 translation, rotation, velocity, angularVelocity;
@@ -126,7 +126,7 @@ void MovementTweenerAgentTargetPosAndVel::Update(
     NiPoint3 currentEuler;
     reinterpret_cast<const MovementStateQueries *>(pMovementState)->GetEulerAngles(currentEuler);
     if (UpdateToFaceTarget && pRegisterInterface) {
-        IMovementFaceTargetInterface *faceTargetInterface =
+        IMovementQueryState *faceTargetInterface =
             pRegisterInterface->QueryInterface(IMovementQueryState_TypeString);
         if (faceTargetInterface && !faceTargetInterface->IsFaceTargetDone()) {
             const BSPathingFaceTarget *faceTarget = faceTargetInterface->GetFaceTarget();

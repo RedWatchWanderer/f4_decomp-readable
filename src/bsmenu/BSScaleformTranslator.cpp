@@ -51,9 +51,9 @@ class BSStream
 public:
     virtual void v0();
     virtual void v1();
-    virtual void v2();
+    virtual void Seek();
     virtual uint64_t GetRemaining();    // 0x18
-    virtual void v4();
+    virtual void GetBufferInfo();
     virtual uint64_t Read(void* apBuffer, uint64_t aSize);   // 0x28
     uint64_t uiBytesRead;               // 0x08
 };

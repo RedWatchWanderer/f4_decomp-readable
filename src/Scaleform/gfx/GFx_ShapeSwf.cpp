@@ -761,7 +761,7 @@ struct Owner
 
 void Scaleform_RefCountImpl_Release(void* ptr);
 
-struct Manager
+struct MemoryHeap
 {
     virtual void unk00();
     virtual void unk08();
@@ -794,7 +794,7 @@ void Scaleform_ArrayDataBase_dtor_StrokeStyleType_259(Owner* owner)
         --count;
     }
     if (owner->data)
-        (*reinterpret_cast<Manager**>(&Scaleform_Memory_pGlobalHeap))->unk60(owner->data);
+        (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->unk60(owner->data);
 }
 }   // namespace ns_Scaleform_ArrayDataBase_dtor_StrokeStyleType_259
 
@@ -868,7 +868,7 @@ struct Vtable {
     void* unk10;
 };
 
-struct Inner {
+struct MeshProvider_RCImpl {
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
@@ -877,7 +877,7 @@ struct Inner {
 struct ShapeMeshProvider {
     uint64_t unk00;
     uint64_t unk08;
-    Inner inner;
+    MeshProvider_RCImpl inner;
 };
 
 struct ImageShapeCharacterDef {
@@ -1050,7 +1050,7 @@ struct Object {
     ShapeDataInterface*       pShape;             // 0x28
 };
 
-struct MeshProviderSubobject {
+struct MeshProvider_RCImpl {
     virtual void Unk00() {}
     virtual void Unk01() {}
     virtual void Release() {}          // slot 2
@@ -1059,7 +1059,7 @@ struct MeshProviderSubobject {
 struct ShapeMeshProvider {
     uint64_t                unk00;          // 0x00
     uint64_t                unk08;          // 0x08
-    MeshProviderSubobject   provider;       // 0x10
+    MeshProvider_RCImpl   provider;       // 0x10
 };
 
 struct ShapeDataInterface {
@@ -1068,7 +1068,7 @@ struct ShapeDataInterface {
     virtual void Release() {}
 };
 
-struct Heap {
+struct MemoryHeap {
     virtual void Unk00() {}
     virtual void Unk01() {}
     virtual void Unk02() {}
@@ -1104,7 +1104,7 @@ void* Scaleform_GFx_ImageShapeCharacterDef_scalar_deleting_dtor(void* thisptr, i
     obj->vftable = (void*)Scaleform_GFx_Resource_vftable;      // Resource vtable
 
     if ((flags & 1) != 0)
-        ((Heap*)Scaleform_Memory_pGlobalHeap)->Free(thisptr);
+        ((MemoryHeap*)Scaleform_Memory_pGlobalHeap)->Free(thisptr);
 
     return thisptr;
 }
@@ -1118,7 +1118,7 @@ namespace ns_Scaleform_GFx_ShapeBaseCharacterDef_scalar_deleting_dtor {
 extern void* Scaleform_GFx_ShapeBaseCharacterDef_vftable; // ShapeBaseCharacterDef vftable
 extern void* Scaleform_GFx_Resource_vftable; // base vftable
 
-struct ShapeInterface {
+struct MeshProvider_RCImpl {
     virtual void Unk00();
     virtual void Unk08();
     virtual void Unk10();
@@ -1126,7 +1126,7 @@ struct ShapeInterface {
 
 struct ShapeMeshProvider {
     char pad00[0x10];
-    ShapeInterface iface; // +0x10
+    MeshProvider_RCImpl iface; // +0x10
 };
 
 struct ShapeBaseCharacterDef {
@@ -1152,7 +1152,7 @@ void* Scaleform_GFx_ShapeBaseCharacterDef_scalar_deleting_dtor(ShapeBaseCharacte
 
 // @f4 0x142319cb0
 namespace ns_Scaleform_AllocatorBaseGH_259_Alloc {
-class DispatchInterface_1b {
+class MemoryHeap {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -1174,7 +1174,7 @@ uint64_t Scaleform_AllocatorBaseGH_259_Alloc(uint64_t arg1, uint64_t size, uint6
     uint32_t outputValue1;
     const uint64_t value1 = Scaleform_Memory_pGlobalHeap;
     outputValue1 = 0x103;
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_1b*>(value1)->Invoke(size, reinterpret_cast<uintptr_t>(&outputValue1), arg4);
+    const uint64_t callResult1 = reinterpret_cast<MemoryHeap*>(value1)->Invoke(size, reinterpret_cast<uintptr_t>(&outputValue1), arg4);
     return callResult1;
 }
 }   // namespace ns_Scaleform_AllocatorBaseGH_259_Alloc
@@ -1241,7 +1241,7 @@ uint8_t * Scaleform_GFx_SwfShapeCharacterDef_BindResourcesInStyles(uint8_t *self
 
 // @f4 0x14231a0b0
 namespace ns_Scaleform_HashSetBase_Clear_uint_FixedSizeHash {
-class HeapAllocator
+class MemoryHeap
 {
 public:
     virtual void Func00();
@@ -1259,7 +1259,7 @@ public:
     virtual void Deallocate(void* block);
 };
 
-extern HeapAllocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 
 struct TableData
@@ -1294,11 +1294,11 @@ void Scaleform_HashSetBase_Clear_uint_FixedSizeHash(TableOwner* owner)
 
 // @f4 0x14231a110
 namespace ns_Scaleform_GFx_ConstShapeNoStyles_Clone {
-struct Object;
+struct MemoryHeap;
 struct ShapeDataBase;
 struct ConstShapeNoStyles;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf2();
@@ -1331,13 +1331,13 @@ struct ShapeDataBase
 struct ConstShapeNoStyles
 {
     uint8_t pad0[0x10];
-    void* m10;
-    unsigned char m18;
-    ConstShapeNoStyles& operator=(const ConstShapeNoStyles& rhs_) { m10 = rhs_.m10; m18 = rhs_.m18; memcpy(pad0, rhs_.pad0, sizeof(pad0)); return *this; }
+    void* Paths;
+    unsigned char Flags;
+    ConstShapeNoStyles& operator=(const ConstShapeNoStyles& rhs_) { Paths = rhs_.Paths; Flags = rhs_.Flags; memcpy(pad0, rhs_.pad0, sizeof(pad0)); return *this; }
     ShapeDataBase* Scaleform_GFx_ConstShapeNoStyles_Clone();
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_RefCountImplCore_vftable[];
 extern unsigned char Scaleform_GFx_ShapeDataBase_vftable[];
 extern unsigned char Scaleform_GFx_ConstShapeNoStyles_vftable[];
@@ -1352,8 +1352,8 @@ ShapeDataBase* ConstShapeNoStyles::Scaleform_GFx_ConstShapeNoStyles_Clone()
         (&result->m0)[0] = Scaleform_RefCountImplCore_vftable;
         result->m8 = 1;
         result->m0 = Scaleform_GFx_ShapeDataBase_vftable;
-        result->m10 = this->m10;
-        result->m18 = this->m18;
+        result->m10 = this->Paths;
+        result->m18 = this->Flags;
         result->m0 = Scaleform_GFx_ConstShapeNoStyles_vftable;
         return result;
     }
@@ -1363,7 +1363,7 @@ ShapeDataBase* ConstShapeNoStyles::Scaleform_GFx_ConstShapeNoStyles_Clone()
 
 // @f4 0x14231a190
 namespace ns_Scaleform_GFx_ConstShapeWithStyles_Clone {
-class DispatchInterface_29 {
+class MemoryHeap {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -1390,7 +1390,7 @@ uint64_t Scaleform_GFx_ConstShapeWithStyles_Clone(uint64_t self)
     uint32_t outputValue1;
     const uint64_t value1 = Scaleform_Memory_pGlobalHeap;
     outputValue1 = 0x47;
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_29*>(value1)->Invoke(self, 0x50, reinterpret_cast<uintptr_t>(&outputValue1));
+    const uint64_t callResult1 = reinterpret_cast<MemoryHeap*>(value1)->Invoke(self, 0x50, reinterpret_cast<uintptr_t>(&outputValue1));
     if (!(callResult1 == 0)) {
         const uint64_t callResult2 = Scaleform_GFx_ConstShapeWithStyles_ctor_GFx_ShapeSwf(callResult1, self);
         return callResult2;
@@ -1551,12 +1551,12 @@ class ImageShapeCharacterDef
 {
 public:
     virtual void V0();
-    virtual void V1();
-    virtual void V2();
-    virtual void V3();
-    virtual void V4();
-    virtual void V5();
-    virtual void V6();
+    virtual void GetKey();
+    virtual void GetResourceTypeCode();
+    virtual void GetResourceReport();
+    virtual void GetType();
+    virtual void Display();
+    virtual void DefPointTestLocal();
     virtual void Apply(void* target, float value);
 };
 
@@ -4185,20 +4185,20 @@ namespace ns_Scaleform_GFx_SwfShapeCharacterDef_SetRectBoundsLocal {
 class ShapeDataBase {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0A();
-    virtual void Unk0B();
-    virtual void Unk0C();
-    virtual void Unk0D();
-    virtual void Unk0E();  // 70
+    virtual void IsEmpty();
+    virtual void GetFillStyleCount();
+    virtual void GetStrokeStyleCount();
+    virtual void GetFillStyle();
+    virtual void GetStrokeStyle();
+    virtual void GetStartingPos();
+    virtual void Rewind();
+    virtual void ReadPathInfo();
+    virtual void ReadEdge();
+    virtual void SkipPathData();
+    virtual void GetBoundsLocal();
+    virtual void SetBoundsLocal();
+    virtual void GetRectBoundsLocal();
+    virtual void SetRectBoundsLocal();  // 70
 };
 
 struct SwfShapeCharacterDef {
@@ -4214,7 +4214,7 @@ struct SwfShapeCharacterDef {
 
 void SwfShapeCharacterDef::Scaleform_GFx_SwfShapeCharacterDef_SetRectBoundsLocal()
 {
-    inner->Unk0E();
+    inner->SetRectBoundsLocal();
 }
 }   // namespace ns_Scaleform_GFx_SwfShapeCharacterDef_SetRectBoundsLocal
 

@@ -405,7 +405,7 @@ void BSModifyOnceModifier::deactivate(const hkbContext &arContext) {
 namespace ns_BSModifyOnceModifier_precompute {
 class BSModifyOnceModifier;
 
-struct Child {
+struct hkbNode {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -428,11 +428,11 @@ struct Child {
 void BSModifyOnceModifier_precompute(BSModifyOnceModifier* object, void* arContext)
 {
     char* bytes = reinterpret_cast<char*>(object);
-    Child* first = *reinterpret_cast<Child**>(bytes + 0x60);
+    hkbNode* first = *reinterpret_cast<hkbNode**>(bytes + 0x60);
     if (first) {
         first->Run(arContext);
     }
-    Child* second = *reinterpret_cast<Child**>(bytes + 0x70);
+    hkbNode* second = *reinterpret_cast<hkbNode**>(bytes + 0x70);
     if (second) {
         second->Run(arContext);
     }
@@ -441,10 +441,10 @@ void BSModifyOnceModifier_precompute(BSModifyOnceModifier* object, void* arConte
 
 // @f4 0x141f6f760
 namespace ns_BSModifyOnceModifier_cloneNode {
-class DispatchInterface_28 {
+class hkMemoryAllocator {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual uint64_t blockAlloc(uint32_t) = 0;
 };
 uint64_t BSModifyOnceModifier_ctor_hkbBehaviorGraph(uint64_t, uint64_t, uint64_t);
 
@@ -455,7 +455,7 @@ uint64_t BSModifyOnceModifier_cloneNode(uint64_t self, uint64_t arRootBehavior)
     const uint32_t value1 = hkMemoryRouter_s_memoryRouter;
     const uint64_t callResult1 = reinterpret_cast<uintptr_t>(TlsGetValue(static_cast<DWORD>(value1)));
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(callResult1 + 0x58);
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_28*>(value3)->Invoke(0x80);
+    const uint64_t callResult2 = reinterpret_cast<hkMemoryAllocator*>(value3)->blockAlloc(0x80);
     if (!(callResult2 == 0)) {
         return BSModifyOnceModifier_ctor_hkbBehaviorGraph(callResult2, self, arRootBehavior);
     }
@@ -545,7 +545,7 @@ namespace ns_BSModifyOnceModifier_ctor_hkbBehaviorGraph {
 struct BSModifyOnceModifier;
 struct Arg1;
 class hkbModifier;
-class Type3_70;
+class hkbNode;
 
 struct BSModifyOnceModifier
 {
@@ -567,7 +567,7 @@ struct Arg1
 	char pad51[0xf];
 	hkbModifier* p60;
 	char pad68[0x8];
-	Type3_70* p70;
+	hkbNode* p70;
 };
 
 class hkbModifier
@@ -592,26 +592,26 @@ public:
 	virtual unsigned __int64 cloneNode(unsigned __int64);
 };
 
-class Type3_70
+class hkbNode
 {
 
 public:
 	virtual void V0();
 	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11();
-	virtual void V12();
-	virtual void V13();
-	virtual void V14();
-	virtual unsigned __int64 V15(unsigned __int64);
+	virtual void getClassType();
+	virtual void deleteThisReferencedObject();
+	virtual void collectBindables();
+	virtual void copyVariablesToMembers();
+	virtual void copyVariableToEnable();
+	virtual void activate();
+	virtual void update();
+	virtual void handleEvent();
+	virtual void deactivate();
+	virtual void getMaxNumChildren();
+	virtual void getChildren();
+	virtual void isValid();
+	virtual void precompute();
+	virtual unsigned __int64 cloneNode(unsigned __int64);
 };
 
 extern void* hkbModifier_vftable[];
@@ -636,12 +636,12 @@ BSModifyOnceModifier* BSModifyOnceModifier_ctor_hkbBehaviorGraph(BSModifyOnceMod
 	v1 = 0;
 	}
 	apThis->m_pOnActivateModifier = v1;
-	Type3_70* p702 = arToCopy->p70;
+	hkbNode* p702 = arToCopy->p70;
 	unsigned __int64 v3;
 	v3 = 0;
 	if (p702)
 	{
-	unsigned __int64 r2 = p702->V15(arRootBehavior);
+	unsigned __int64 r2 = p702->cloneNode(arRootBehavior);
 	v3 = r2;
 	}
 	apThis->m_userData = apThis->m_userData | 3;
@@ -710,7 +710,7 @@ void BSModifyOnceModifier_operator_delete(void* p, hk_size_t nbytes)
 namespace ns_BSModifyOnceModifier_scalar_deleting_dtor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
-struct HavokAllocator
+struct hkMemoryAllocator
 {
     virtual void* BlockAlloc(int size);
     virtual void* BufferAlloc(int& size);
@@ -719,12 +719,12 @@ struct HavokAllocator
 
 struct MemoryRouter
 {
-    HavokAllocator* stack;
-    HavokAllocator* temp;
-    HavokAllocator* debug;
-    HavokAllocator* solver;
+    hkMemoryAllocator* stack;
+    hkMemoryAllocator* temp;
+    hkMemoryAllocator* debug;
+    hkMemoryAllocator* solver;
     void* frameState[7];
-    HavokAllocator* heap;
+    hkMemoryAllocator* heap;
 };
 
 struct BSModifyOnceModifier

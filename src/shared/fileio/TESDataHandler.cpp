@@ -172,10 +172,10 @@ struct Item;
 class Checker {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual bool Unk04(Item* a_item);  // 20
+    virtual void Add();
+    virtual void Remove();
+    virtual void WriteSetting();
+    virtual bool ReadSetting(Item* a_item);  // 20
 };
 
 struct Callback {
@@ -188,7 +188,7 @@ struct Callback {
 uint32_t Callback::TESDataHandler_lambda_8070c6ed_operator_call(void* a_key, Item* apSetting)
 {
     if (apSetting) {
-        *result &= checker->Unk04(apSetting);
+        *result &= checker->ReadSetting(apSetting);
     }
     return BSContainer::Continue;
 }
@@ -4822,70 +4822,70 @@ bool IsStartsEnabledQuestID(unsigned int auiID)
 // @f4 0x14011dfb0
 namespace ns_SortScriptArray {
 // Orders two named objects by their case-insensitive name.
-struct NamedObject {
+struct TESForm {
     virtual void VFunc00();
-    virtual void VFunc01();
-    virtual void VFunc02();
-    virtual void VFunc03();
-    virtual void VFunc04();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void VFunc05();
     virtual void VFunc06();
-    virtual void VFunc07();
-    virtual void VFunc08();
-    virtual void VFunc09();
-    virtual void VFunc0A();
-    virtual void VFunc0B();
-    virtual void VFunc0C();
-    virtual void VFunc0D();
-    virtual void VFunc0E();
-    virtual void VFunc0F();
-    virtual void VFunc10();
-    virtual void VFunc11();
-    virtual void VFunc12();
-    virtual void VFunc13();
-    virtual void VFunc14();
-    virtual void VFunc15();
-    virtual void VFunc16();
-    virtual void VFunc17();
-    virtual void VFunc18();
-    virtual void VFunc19();
-    virtual void VFunc1A();
-    virtual void VFunc1B();
-    virtual void VFunc1C();
-    virtual void VFunc1D();
-    virtual void VFunc1E();
-    virtual void VFunc1F();
-    virtual void VFunc20();
-    virtual void VFunc21();
-    virtual void VFunc22();
-    virtual void VFunc23();
-    virtual void VFunc24();
-    virtual void VFunc25();
-    virtual void VFunc26();
-    virtual void VFunc27();
-    virtual void VFunc28();
-    virtual void VFunc29();
-    virtual void VFunc2A();
-    virtual void VFunc2B();
-    virtual void VFunc2C();
-    virtual void VFunc2D();
-    virtual void VFunc2E();
-    virtual void VFunc2F();
-    virtual void VFunc30();
-    virtual void VFunc31();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange();
+    virtual void RemoveChange();
+    virtual void FindInFileFast();
+    virtual void CheckSaveGame();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void InitItemImpl();
+    virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType();
+    virtual void GetFormDetailedString();
+    virtual void GetKnown();
+    virtual void GetRandomAnim();
+    virtual void GetPlayable();
+    virtual void IsHeadingMarker();
+    virtual void IsHeadtrackMarker();
+    virtual void GetDangerous();
+    virtual void QHasCurrents();
+    virtual void GetObstacle();
+    virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap();
+    virtual void GetMustUpdate();
+    virtual void SetOnLocalMap();
+    virtual void GetIgnoredBySandbox();
+    virtual void SetDelete();
+    virtual void SetAltered();
+    virtual void SaveObjectBound();
+    virtual void LoadObjectBound();
+    virtual void SavePreviewTransform();
+    virtual void LoadPreviewTransform();
+    virtual void IsBoundObject();
+    virtual void IsObject();
+    virtual void IsMagicItem();
+    virtual void IsWater();
     virtual void VFunc32();
     virtual void VFunc33();
-    virtual void VFunc34();
-    virtual void VFunc35();
-    virtual void VFunc36();
-    virtual void VFunc37();
-    virtual void VFunc38();
-    virtual void VFunc39();
+    virtual void GetRefCount();
+    virtual void GetTextForParsedSubTag();
+    virtual void Copy();
+    virtual void BelongsInGroup();
+    virtual void CreateGroupData();
+    virtual void GetFormEditorIDLength();
     virtual const char* GetName();  // vtable slot 0x3a; src: reasoned name
 };
 
 // src: reasoned name
-int CompareNamedObjects(NamedObject* apFormID1, NamedObject* apFormID2)  // SortScriptArray
+int CompareNamedObjects(TESForm* apFormID1, TESForm* apFormID2)  // SortScriptArray
 {
     const char* rightName = apFormID2->GetName();
     int cmp = _stricmp(apFormID1->GetName(), rightName);
@@ -5214,14 +5214,14 @@ namespace ns_TESDataHandler_lambda_2e7a9eb9_operator_call {
 struct ExtraList;
 
 // Component at 0xf0 of a member: slot 7 returns its extra data list.
-class ExtraOwner
+class TESObjectWEAP
 {
 public:
     virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void Slot05();
     virtual void Slot06();
     virtual ExtraList* GetExtraList(int index);
@@ -5231,7 +5231,7 @@ public:
 struct Member
 {
     uint8_t unk000[0xf0];
-    ExtraOwner extras;  // 0xf0
+    TESObjectWEAP extras;  // 0xf0
 };
 
 // BSTArray<Member*>.
@@ -5459,16 +5459,16 @@ uint32_t TESDataHandler_lambda_48af346b_helper_func_cdecl(uint64_t arCell)
 namespace ns_TESDataHandler_lambda_f1eb1234_operator_call {
 struct ActorProcess;
 
-struct HandleRefObject
+struct NiRefObject
 {
-    virtual ~HandleRefObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
 
-    long packedRefCount;
+    long m_uiRefCount;
 
     void Release()
     {
-        if ((_InterlockedDecrement(&packedRefCount) & 0x3ff) == 0)
+        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
         {
             DeleteThis();
         }
@@ -5483,7 +5483,7 @@ struct Actor
     uint32_t formFlags;
     uint32_t formId;
     uint16_t formType;
-    HandleRefObject handleRef;
+    NiRefObject handleRef;
 };
 
 bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(const ReferenceHandle* handle, Actor** actor);
@@ -6223,16 +6223,16 @@ namespace ns_ClearArray_TESForm_BSTArrayHeapAllocator {
 // ClearArray_TESForm_BSTArrayHeapAllocator: deletes every item an array points to; then, when the array has a buffer, empties it and, when asked,
 // also gives the buffer back. The items are a private polymorphic stand-in; the array uses the shared include/ types.
 
-class Item
+class TESForm
 {
 public:
-    virtual ~Item();
+    virtual ~TESForm();
 };
 
 struct ItemArray
 {
-    Item** begin() { return base.size == 0 ? 0 : static_cast<Item**>(allocator.data); }
-    Item** end() { return base.size == 0 ? 0 : static_cast<Item**>(allocator.data) + base.size; }
+    TESForm** begin() { return base.size == 0 ? 0 : static_cast<TESForm**>(allocator.data); }
+    TESForm** end() { return base.size == 0 ? 0 : static_cast<TESForm**>(allocator.data) + base.size; }
 
     void ClearArray_TESForm_BSTArrayHeapAllocator(bool release);
 
@@ -6242,7 +6242,7 @@ struct ItemArray
 
 void ItemArray::ClearArray_TESForm_BSTArrayHeapAllocator(bool abFreeMemory)
 {
-    for (Item* item : *this)
+    for (TESForm* item : *this)
         delete item;
     if (allocator.data)
     {
@@ -6592,7 +6592,7 @@ uint32_t Find_TESForm_BSTArrayHeapAllocator_TESForm_TESDataHandler(TESFormPtrArr
 
 // @f4 0x140120290
 namespace ns_BSTArray_ForEach_TESForm_ArrayElementDeleter {
-class Item
+class TESForm
 {
 public:
     virtual void unknown000(int value);
@@ -6602,19 +6602,19 @@ class ItemArray
 {
 public:
     bool empty() const { return count == 0; }
-    Item** begin() const { return empty() ? 0 : data; }
-    Item** end() const { return empty() ? 0 : data + count; }
+    TESForm** begin() const { return empty() ? 0 : data; }
+    TESForm** end() const { return empty() ? 0 : data + count; }
 
     uint32_t BSTArray_ForEach_TESForm_ArrayElementDeleter();
 
-    Item** data;
+    TESForm** data;
     uint8_t unknown010[0x8];
     uint32_t count;
 };
 
 uint32_t ItemArray::BSTArray_ForEach_TESForm_ArrayElementDeleter()
 {
-    for (Item* item : *this)
+    for (TESForm* item : *this)
     {
         if (item != 0)
             item->unknown000(1);
@@ -12175,14 +12175,14 @@ RefCountedObjectPtr* BSTSmartPointer_operator_assign_ExtraDataList_BSTSmartPoint
 // @f4 0x140125220
 namespace ns_BSTSmartPointer_operator_assign_BSScript_TESDataHandler {
 // A reference-counted object; slot 0 is its deleting destructor.
-struct RefCounted {
+struct IVirtualMachine {
     virtual void DeleteThis(uint32_t flags);
-    long refCount;  // 08
+    long uiRefCount;  // 08
 };
 
 // NiPointer / BSTSmartPointer.
 struct SmartPointer {
-    RefCounted* object;
+    IVirtualMachine* object;
 
     SmartPointer* BSTSmartPointer_operator_assign_BSScript_TESDataHandler(const SmartPointer& other);
 };
@@ -12190,16 +12190,16 @@ struct SmartPointer {
 // operator=: take a reference to the other pointer's object and release the old one.
 SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_BSScript_TESDataHandler(const SmartPointer& aRhs)
 {
-    RefCounted* newObject = aRhs.object;
-    RefCounted* oldObject = object;
+    IVirtualMachine* newObject = aRhs.object;
+    IVirtualMachine* oldObject = object;
     if (newObject != oldObject)
     {
         if (newObject != NULL)
         {
-            _InterlockedIncrement(&newObject->refCount);
+            _InterlockedIncrement(&newObject->uiRefCount);
         }
         object = newObject;
-        if (oldObject != NULL && _InterlockedDecrement(&oldObject->refCount) == 0)
+        if (oldObject != NULL && _InterlockedDecrement(&oldObject->uiRefCount) == 0)
         {
             oldObject->DeleteThis(1);
         }
@@ -12277,7 +12277,7 @@ struct FirstBase {
 };
 
 // Reference-counted base; the count keeps its own 10-bit field, so dropping to zero is a masked test.
-struct CountedBase {
+struct NiRefObject {
     virtual void unk00();
     virtual void release();
 
@@ -12291,7 +12291,7 @@ struct CountedBase {
     }
 };
 
-struct RefObject : FirstBase, CountedBase {
+struct RefObject : FirstBase, NiRefObject {
 };
 
 struct PtrHolder {
@@ -13838,18 +13838,18 @@ extern uint8_t BSTArrayBase_IAllocatorFunctor_vftable;
 void BSReadWriteLock_LockForWrite(void*);
 void BSReadWriteLock_UnlockWrite(void*);
 
-struct RefObj {
+struct NavMesh {
     virtual void Destroy(int flag);
-    uint64_t a;
+    uint64_t SourceFiles;
     uint64_t b;
     uint64_t c;
     uint64_t d;
     uint64_t e;
-    uint32_t refCount;
+    uint32_t uiRefCount;
 };
 
 struct PtrHolder {
-    RefObj* ptr;
+    NavMesh* ptr;
 };
 
 struct RawFunctor {
@@ -13871,19 +13871,19 @@ uint32_t ObjArray::Add(PtrHolder* apNavMesh)
     uint32_t index = AddUninitialized(*(IAllocatorFunctor*)&functor, capacity, 8);
     functor.vtbl = &BSTArrayBase_IAllocatorFunctor_vftable;
     if (index != (uint32_t)-1) {
-        RefObj** dest = (RefObj**)data + index;
+        NavMesh** dest = (NavMesh**)data + index;
         if (dest) {
             *dest = apNavMesh->ptr;
-            RefObj* p = apNavMesh->ptr;
+            NavMesh* p = apNavMesh->ptr;
             if (p) {
-                _InterlockedIncrement((long*)&p->refCount);
+                _InterlockedIncrement((long*)&p->uiRefCount);
             }
         }
     }
     BSReadWriteLock_UnlockWrite(&NavMeshArray_ArrayAccessLock);
-    RefObj* q = apNavMesh->ptr;
+    NavMesh* q = apNavMesh->ptr;
     if (q) {
-        if (_InterlockedDecrement((long*)&q->refCount) == 0) {
+        if (_InterlockedDecrement((long*)&q->uiRefCount) == 0) {
             q->Destroy(1);
         }
     }
@@ -14469,9 +14469,9 @@ void NiCamera::BSTArray_TESObjectWEAP_BSScrapArrayAllocator_Clear(bool abFreeMem
 
 // @f4 0x1401275e0
 namespace ns_BSTArray_Clear_BSTSmartPointer_NavMesh {
-struct RefObj {
+struct NavMesh {
     virtual void Destroy(int freeMem);
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
@@ -14480,7 +14480,7 @@ struct RefObj {
 };
 
 struct ScrapArr {
-    RefObj** data;
+    NavMesh** data;
     uint64_t cap;
     uint32_t size;
 
@@ -14490,12 +14490,12 @@ struct ScrapArr {
 
 // src: reasoned name (clear refcounted scrap array, optionally freeing buffer)
 void ScrapArr::BSTArray_Clear_BSTSmartPointer_NavMesh(bool abFreeMemory) {
-    RefObj** p = data;
+    NavMesh** p = data;
     if (p) {
         if (size) {
             size_t i = size;
             do {
-                RefObj* obj = *p;
+                NavMesh* obj = *p;
                 if (obj && _InterlockedDecrement(&obj->refCount) == 0) {
                     obj->Destroy(1);
                 }
@@ -15033,13 +15033,13 @@ struct HandleEntry
 };
 
 // Object a handle refers to: a virtual interface and a reference count word.
-class HandleObject
+class NiRefObject
 {
 public:
     virtual void unk00();
-    virtual void unk08();
+    virtual void DeleteThis();
 
-    long refcount;  // 08
+    long m_uiRefCount;  // 08
 };
 
 // The table the handles index into.
@@ -15070,16 +15070,16 @@ void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_Destroy_TESData
     uint32_t packed = entry->packed;
     if ((packed & 0x04000000) != 0 && ((packed ^ id) & 0x03E00000) == 0)
     {
-        HandleObject* first = (HandleObject*)entry->object;
+        NiRefObject* first = (NiRefObject*)entry->object;
         entry->packed = packed & ~0x04000000u;
-        first->refcount &= 0x3FF;
+        first->m_uiRefCount &= 0x3FF;
 
-        HandleObject* object = (HandleObject*)entry->object;
+        NiRefObject* object = (NiRefObject*)entry->object;
         if (object != 0)
         {
             entry->object = 0;
-            if ((_InterlockedDecrement(&object->refcount) & 0x3FF) == 0)
-                object->unk08();
+            if ((_InterlockedDecrement(&object->m_uiRefCount) & 0x3FF) == 0)
+                object->DeleteThis();
         }
 
         uint32_t head = BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListHead.freeListHead;
@@ -15147,17 +15147,17 @@ void BSTScatterTableKernel_DestructEntry_BSResource(Object* apEntry)
 
 // @f4 0x140128200
 namespace ns_BSTArray_DestructItems_TESDataHandler {
-struct NavObj {
-    virtual ~NavObj();
+struct NavMesh {
+    virtual ~NavMesh();
     uint64_t head[5];
-    long refCount;
+    long uiRefCount;
 };
 
 struct PtrElem {
-    NavObj* ptr;
+    NavMesh* ptr;
     ~PtrElem() {
-        NavObj* o = ptr;
-        if (o && _InterlockedDecrement(&o->refCount) == 0) {
+        NavMesh* o = ptr;
+        if (o && _InterlockedDecrement(&o->uiRefCount) == 0) {
             delete o;
         }
     }

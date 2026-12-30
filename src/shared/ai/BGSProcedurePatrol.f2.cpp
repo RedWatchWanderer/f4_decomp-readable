@@ -1251,7 +1251,7 @@ float BGSProcedurePatrol::AtRefLow(BGSProcessContext &arContext,
 
 // @f4 0x1406f0f30
 namespace ns_BGSProcedurePatrolExecState_GetPatrolPointRadius {
-struct HandleRefObject
+struct NiRefObject
 {
     virtual void v0();
     virtual void DeleteThis();
@@ -1299,7 +1299,7 @@ public:
 struct TESObjectREFR
 {
     char pad00[0x20];
-    HandleRefObject handleRefObject;   // 0x20
+    NiRefObject handleRefObject;   // 0x20
     char pad30[0xe0 - 0x30];
     TESBoundObject* baseObject;            // 0xe0
 };
@@ -1342,7 +1342,7 @@ float BGSProcedurePatrolExecState::GetPatrolPointRadius()
             if (!(result > BSPathingRequest_fDefaultActorRadiusC))
                 result = BSPathingRequest_fDefaultActorRadiusC;
         }
-        HandleRefObject* o = &refr->handleRefObject;
+        NiRefObject* o = &refr->handleRefObject;
         if (((_InterlockedExchangeAdd(&o->count, -1) - 1) & 0x3ff) == 0)
             o->DeleteThis();
     }

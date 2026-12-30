@@ -227,7 +227,7 @@ void MovementAgentPathFollowerFlight_UnregisterWithController(MovementAgentPathF
 namespace ns_MovementAgentPathFollowerFlight_Activate {
 class MovementAgentPathFollowerFlight;
 
-struct Source {
+struct IMovementState {
     virtual void Unused0();
     virtual uint32_t GetValue();
 };
@@ -237,7 +237,7 @@ struct Source {
 void MovementAgentPathFollowerFlight_Activate(MovementAgentPathFollowerFlight* object)
 {
     char* bytes = reinterpret_cast<char*>(object);
-    *reinterpret_cast<uint32_t*>(bytes + 0xA8) = (*reinterpret_cast<Source**>(bytes + 0x10))->GetValue();
+    *reinterpret_cast<uint32_t*>(bytes + 0xA8) = (*reinterpret_cast<IMovementState**>(bytes + 0x10))->GetValue();
 }
 }   // namespace ns_MovementAgentPathFollowerFlight_Activate
 

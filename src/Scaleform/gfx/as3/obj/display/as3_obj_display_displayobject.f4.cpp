@@ -4107,9 +4107,9 @@ struct DefArgs {
 
 struct BaseA { uint64_t a; };
 struct BaseB { uint64_t b; };
-struct Target : BaseA, BaseB {};
+struct Stage : BaseA, BaseB {};
 
-typedef void (Target::*MethodPtr)(Value&, const ASString&, const Value&, bool);
+typedef void (Stage::*MethodPtr)(Value&, const ASString&, const Value&, bool);
 extern MethodPtr Scaleform_GFx_AS3_ThunkFunc3_Method_Stage;
 
 struct UnboxBase {
@@ -4158,7 +4158,7 @@ struct ThunkInfo {
 
 // src: PC_PDB_2019 0x14222edc0
 void ThunkInfo::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
-    Target* obj = (Target*)_this.value.vptr.p1;
+    Stage* obj = (Stage*)_this.value.vptr.p1;
     StringMgrHolder& sm = *vm.strHolder;
     DefArgs def_ags(ASString(&sm.stringMgr->emptyNode, 0), Value(Scaleform_GFx_AS3_Value_GetUndefined()), false);
     UnboxArgV3 args(vm, result, argc, argv, def_ags);
@@ -14756,8 +14756,8 @@ struct Value {
 struct LocalVM { uint8_t unk00[0xA8]; bool handleException; };
 struct BaseA { uint64_t a; };
 struct BaseB { uint64_t b; };
-struct Target : BaseA, BaseB {};
-typedef void (Target::*MethodPtr)(Value&, int32_t, bool, void*);
+struct Sprite : BaseA, BaseB {};
+typedef void (Sprite::*MethodPtr)(Value&, int32_t, bool, void*);
 extern MethodPtr Scaleform_GFx_AS3_ThunkFunc3_Method_Sprite_12;
 
 struct UnboxBase {
@@ -14787,7 +14787,7 @@ struct ThunkInfo {
 };
 // src: PC_PDB_2019 0x142233ff0
 void ThunkInfo::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
-    Target* obj = (Target*)_this.value.p1;
+    Sprite* obj = (Sprite*)_this.value.p1;
     UnboxArgV3 args(vm, result, argc, argv, 0, false, 0);
     if (!vm.handleException) { (obj->*Scaleform_GFx_AS3_ThunkFunc3_Method_Sprite_12)(*args.result, args.a1, args.a2, args.a3); }
 }
@@ -16202,9 +16202,9 @@ struct VM_142234a20 {
 
 struct BaseA_142234a20 { uint64_t a; };
 struct BaseB_142234a20 { uint64_t b; };
-struct Target_142234a20 : BaseA_142234a20, BaseB_142234a20 {};
+struct DisplayObject : BaseA_142234a20, BaseB_142234a20 {};
 
-typedef void (Target_142234a20::*MethodPtr_142234a20)(bool&, double, double, bool);
+typedef void (DisplayObject::*MethodPtr_142234a20)(bool&, double, double, bool);
 extern MethodPtr_142234a20 Scaleform_GFx_AS3_ThunkFunc3_Method_DisplayObject_59;
 
 struct UnboxBase_142234a20 {
@@ -16264,7 +16264,7 @@ struct ThunkInfo {
 
 // src: PC_PDB_2019 0x142234a20
 void ThunkInfo::Func(const VM& ti, VM_142234a20& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
-    Target_142234a20* obj = (Target_142234a20*)_this.value.vptr.p1;
+    DisplayObject* obj = (DisplayObject*)_this.value.vptr.p1;
     UnboxArgV3_142234a20 args(vm, result, argc, argv, Scaleform_GFx_NumberUtil_NaN(), Scaleform_GFx_NumberUtil_NaN(), false);
     if (!vm.handleException) {
         (obj->*Scaleform_GFx_AS3_ThunkFunc3_Method_DisplayObject_59)(args.r, args.a1, args.a2, args.a3);
@@ -16347,9 +16347,9 @@ struct VM_142234b60 {
 
 struct BaseA_142234b60 { uint64_t a; };
 struct BaseB_142234b60 { uint64_t b; };
-struct Target_142234b60 : BaseA_142234b60, BaseB_142234b60 {};
+struct BitmapData : BaseA_142234b60, BaseB_142234b60 {};
 
-typedef void (Target_142234b60::*MethodPtr_142234b60)(SPtr_142234b60&, uint32_t, uint32_t, bool);
+typedef void (BitmapData::*MethodPtr_142234b60)(SPtr_142234b60&, uint32_t, uint32_t, bool);
 extern MethodPtr_142234b60 Scaleform_GFx_AS3_ThunkFunc3_Method_15_Rectangle;
 
 struct UnboxBase_142234b60 {
@@ -16396,7 +16396,7 @@ struct ThunkInfo {
 
 // src: PC_PDB_2019 0x142234b60
 void ThunkInfo::Func(const VM& ti, VM_142234b60& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
-    Target_142234b60* obj = (Target_142234b60*)_this.value.vptr.p1;
+    BitmapData* obj = (BitmapData*)_this.value.vptr.p1;
     UnboxArgV3_142234b60 args(vm, result, argc, argv, 0u, 0u, true);
     if (!vm.handleException) {
         (obj->*Scaleform_GFx_AS3_ThunkFunc3_Method_15_Rectangle)(args.r, args.a1, args.a2, args.a3);
@@ -21654,9 +21654,9 @@ struct DefArgs {
 
 struct BaseA { uint64_t a; };
 struct BaseB { uint64_t b; };
-struct Target : BaseA, BaseB {};
+struct BitmapData : BaseA, BaseB {};
 
-typedef void (Target::*MethodPtr)(bool&, void*, uint32_t, const Value&, void*, uint32_t);
+typedef void (BitmapData::*MethodPtr)(bool&, void*, uint32_t, const Value&, void*, uint32_t);
 extern MethodPtr Scaleform_GFx_AS3_ThunkFunc5_Method_20_Point;
 
 struct UnboxBase {
@@ -21723,7 +21723,7 @@ struct ThunkInfo {
 
 // src: PC_PDB_2019 0x1422371b0
 void ThunkInfo::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
-    Target* obj = (Target*)_this.value.vptr.p1;
+    BitmapData* obj = (BitmapData*)_this.value.vptr.p1;
     DefArgs def_ags(0, 0u, Value(Scaleform_GFx_AS3_Value_GetUndefined()), 0, 1u);
     UnboxArgV5 args(vm, result, argc, argv, def_ags);
     if (!vm.handleException) {
@@ -29386,9 +29386,9 @@ typedef DefArgs5 DefArgs;
 
 struct BaseA { uint64_t a; };
 struct BaseB { uint64_t b; };
-struct Target : BaseA, BaseB {};
+struct Stage : BaseA, BaseB {};
 
-typedef void (Target::*MethodPtr)(Value&, const ASString&, const Value&, bool, int32_t, bool);
+typedef void (Stage::*MethodPtr)(Value&, const ASString&, const Value&, bool, int32_t, bool);
 extern MethodPtr Scaleform_GFx_AS3_ThunkFunc5_Method_Stage;
 
 struct UnboxBase {
@@ -29457,7 +29457,7 @@ struct ThunkInfo {
 
 // src: PC_PDB_2019 0x14223c0b0
 void ThunkInfo::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
-    Target* obj = (Target*)_this.value.vptr.p1;
+    Stage* obj = (Stage*)_this.value.vptr.p1;
     StringMgrHolder& sm = *vm.strHolder;
     DefArgs def_ags(ASString(&sm.stringMgr->emptyNode, 0), Value(Scaleform_GFx_AS3_Value_GetUndefined()), false, 0, false);
     UnboxArgV5 args(vm, result, argc, argv, def_ags);

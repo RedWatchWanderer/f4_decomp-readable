@@ -393,7 +393,7 @@ extern bool VatsEffectControl_bEffectEnabled;
 extern bool VatsEffectControl_bDepthTestMask;
 
 // The shader the mod menus use.  src: reasoned
-class ModMenuShader {
+class ImageSpaceEffect {
 public:
     virtual void VirtualSlot00();
     virtual void VirtualSlot01();
@@ -405,14 +405,14 @@ public:
     virtual void VirtualSlot07();
     // Whether the shader is on.  src: reasoned
     virtual bool IsEnabled();
-    bool enabled;   // +08
+    bool bIsActive;   // +08
 };
 // The game's render state and counts of opened menus.  src: reasoned
 struct MenuCounters {
     uint8_t pad000[0x18];
     struct Shaders {
         uint8_t pad000[0x220];
-        ModMenuShader* modMenuShader;   // +220
+        ImageSpaceEffect* modMenuShader;   // +220
     }* shaders;                         // +18
     uint8_t pad020[0x190];
     unsigned int uiMenusOpened;         // +1B0
@@ -496,9 +496,9 @@ PauseMenu::PauseMenu(const UIMessage&)
         VATSWasEnabled = true;
         VATSDepthTestMask = VatsEffectControl_bDepthTestMask;
     }
-    ModMenuShader* shader = ImageSpaceManager_pInstance->shaders->modMenuShader;
+    ImageSpaceEffect* shader = ImageSpaceManager_pInstance->shaders->modMenuShader;
     ModMenuShaderWasEnabled = shader->IsEnabled();
-    shader->enabled = false;
+    shader->bIsActive = false;
     ++ImageSpaceManager_pInstance->uiMenusOpened;
     BSGFxObject::make_unique_ptr(pHelpTopicList, MenuObj, "HelpPanel_mc.HelpList_mc");
     shaderFXObjects.push_back(pHelpTopicList.get());

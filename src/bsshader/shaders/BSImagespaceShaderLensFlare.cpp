@@ -287,7 +287,7 @@ struct BSLight
     BSLensFlareRenderData* pLensFlare; // +0x188
 };
 
-struct ImageSpaceEffectParamSink
+struct BSImagespaceShader
 {
     virtual void v0();
     virtual void Render(void* geometry, void* params); // +0x08
@@ -301,7 +301,7 @@ extern void* spLensFlareSprite;
 struct BSImagespaceShaderLensFlare
 {
     uint8_t shaderData[0x118];
-    ImageSpaceEffectParamSink renderer; // +0x118
+    BSImagespaceShader renderer; // +0x118
     uint8_t moreShaderData[0x120];
     uint8_t Param;                      // +0x240
 
@@ -812,7 +812,7 @@ struct ImageSpaceShaderParam
 };
 
 
-struct Member2f8
+struct ImageSpaceTexture
 {
 	char data[0x28];
 };
@@ -827,7 +827,7 @@ struct BSImagespaceShaderLensFlare
 	char pad00[0x240];
 	ImageSpaceShaderParam Param;
 	ImageSpaceTexture RenderTarget;
-	Member2f8 LensFlareSampler;
+	ImageSpaceTexture LensFlareSampler;
 	Member320 DepthSampler;
 };
 void ImageSpaceTexture_dtor(void* apThis);
@@ -977,8 +977,8 @@ struct NiTexture
 struct Object4
 {
     virtual void vf0();
-    virtual void vf1(void*);
-    int32_t m8;
+    virtual void DeleteThis(void*);
+    int32_t m_uiRefCount;
     uint8_t padc[0xc];
     int m18;
 };
@@ -1007,9 +1007,9 @@ void* BSLensFlareSpriteRenderData::GetLoadedTexture()
                 (&spLoadedTexture)[0] = (Object4*)value4;
                 if (value5 != 0)
                 {
-                    if (_InterlockedDecrement((long*)&value5->m8) == 0)
+                    if (_InterlockedDecrement((long*)&value5->m_uiRefCount) == 0)
                     {
-                        value5->vf1(value4);
+                        value5->DeleteThis(value4);
                     }
                 }
             }
@@ -1101,18 +1101,18 @@ void init_spLensFlareSprite()
 // @f4 0x142c09010
 namespace ns_atexit_BSImagespaceShaderLensFlare_SceneLights {
 struct Object;
-struct Object2;
+struct NiRefObject;
 
 struct Object
 {
-    Object2* m0; // +0x0
+    NiRefObject* m0; // +0x0
 };
 
-struct Object2
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1();
-    int m8; // +0x8
+    virtual void DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -1138,11 +1138,11 @@ void atexit_BSImagespaceShaderLensFlare_SceneLights()
             {
                 if (cur->m0 != 0)
                 {
-                    Object2* value5 = cur->m0;
-                    long count0 = _InterlockedDecrement((long*)&cur->m0->m8);
+                    NiRefObject* value5 = cur->m0;
+                    long count0 = _InterlockedDecrement((long*)&cur->m0->m_uiRefCount);
                     if (count0 == 0)
                     {
-                        value5->vf1();
+                        value5->DeleteThis();
                     }
                 }
                 cur = (Object*)((uint8_t*)cur + 0x8);
@@ -1181,17 +1181,17 @@ void DestroyINIPrefSetting_bLensFlare_ImageSpace()
 
 // @f4 0x142c09110
 namespace ns_atexit_spLensFlareSprite {
-struct RefObject
+struct NiRefObject
 {
-    virtual ~RefObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
     volatile long refs;
 };
-extern RefObject* spLensFlareSprite;
+extern NiRefObject* spLensFlareSprite;
 
 void atexit_spLensFlareSprite()
 {
-    RefObject* object = spLensFlareSprite;
+    NiRefObject* object = spLensFlareSprite;
     if (object && _InterlockedDecrement(&object->refs) == 0)
         object->DeleteThis();
 }

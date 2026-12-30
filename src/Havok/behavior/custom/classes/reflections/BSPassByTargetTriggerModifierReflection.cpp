@@ -18,14 +18,14 @@ void finishLoadedObjectBSPassByTargetTriggerModifier(void* apThis)
 namespace ns_cleanupLoadedObjectBSPassByTargetTriggerModifier {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct BSPassByTargetTriggerModifier;
 
-struct Object
+struct BSPassByTargetTriggerModifier
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjectBSPassByTargetTriggerModifier(Object* p)
+void cleanupLoadedObjectBSPassByTargetTriggerModifier(BSPassByTargetTriggerModifier* p)
 {
     p->vf0(0);
 }

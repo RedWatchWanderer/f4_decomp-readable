@@ -490,7 +490,7 @@ extern "C" void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPoin
 
 // Refcounted subobject embedded in Actor; slot 1 deletes the object.
 // src: PDB 1.10.155
-struct RefCountedObject
+struct NiRefObject
 {
     virtual void destroying() {}
     virtual void DeleteThis() {}
@@ -501,7 +501,7 @@ struct RefCountedObject
 struct Actor
 {
     char pad0[0x20];
-    RefCountedObject handleRefObject;
+    NiRefObject handleRefObject;
     char pad30[0x134 - 0x30];
     unsigned weaponStateBits;  // ActorState bits: nWeaponState at bit 1
 };
@@ -586,7 +586,7 @@ void CombatBehaviorEquipSpell::Update()
 
     if (heldActor != nullptr)
     {
-        RefCountedObject* ref = &heldActor->handleRefObject;
+        NiRefObject* ref = &heldActor->handleRefObject;
         if ((_InterlockedDecrement(&ref->m_uiRefCount) & 0x3ff) == 0)
             ref->DeleteThis();
     }

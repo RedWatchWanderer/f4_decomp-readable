@@ -341,7 +341,7 @@ namespace ns_EquippedWeaponData_dtor {
 struct EquippedWeaponData;
 struct BSCloneReserver;
 struct QueuedFile;
-struct Object4;
+struct IOTask;
 
 class AimModel;
 class MuzzleFlash;
@@ -354,7 +354,7 @@ struct EquippedWeaponData
     uint8_t pad30[0x10];
     unsigned char m40; // +0x40
     uint8_t pad41[0x17];
-    Object4* spWeaponPreload; // +0x58
+    IOTask* spWeaponPreload; // +0x58
     QueuedFile* spProjectilePreload; // +0x60
     BSCloneReserver* spReserveProjectileClones; // +0x68
 };
@@ -373,11 +373,11 @@ struct QueuedFile
     int iRefCount; // +0x30
 };
 
-struct Object4
+struct IOTask
 {
     virtual void* vf0(int);
     uint8_t pad8[0x28];
-    int m30; // +0x30
+    int iRefCount; // +0x30
 };
 
 
@@ -452,8 +452,8 @@ void* EquippedWeaponData_dtor(EquippedWeaponData* apArg1)
     }
     if (apArg1->spWeaponPreload != 0)
     {
-        Object4* value18 = apArg1->spWeaponPreload;
-        if (_InterlockedDecrement((long*)&apArg1->spWeaponPreload->m30) == 0)
+        IOTask* value18 = apArg1->spWeaponPreload;
+        if (_InterlockedDecrement((long*)&apArg1->spWeaponPreload->iRefCount) == 0)
         {
             value18->vf0(1);
         }
@@ -2031,7 +2031,7 @@ struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
 };
-class DispatchInterface_3b {
+class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
     virtual uint64_t Invoke() = 0;
@@ -2055,7 +2055,7 @@ uint64_t AIProcess_SetCurrentAmmoCount(uint64_t self, uint64_t aEquipIndex, uint
         } else {
             const uint64_t value511 = spequippedWeaponData;
             const uint64_t value561 = *reinterpret_cast<const uint64_t*>(value511);
-            const uint64_t callResult591 = reinterpret_cast<DispatchInterface_3b*>(value511)->Invoke();
+            const uint64_t callResult591 = reinterpret_cast<NiRefObject*>(value511)->Invoke();
             return callResult591;
         }
     }
@@ -2068,8 +2068,8 @@ class Actor;
 struct AIProcess;
 struct MiddleHighProcessData;
 struct Object3;
-struct Object4;
-struct Object5;
+struct TBO_InstanceData;
+struct IOTask;
 
 struct AIProcess
 {
@@ -2098,17 +2098,17 @@ struct Object3
     unsigned char m2b;
     unsigned char m2c;
     uint8_t pad2d[0x3];
-    Object5* m30;
+    IOTask* m30;
     unsigned char m38;
 };
 
-struct Object4
+struct TBO_InstanceData
 {
     virtual void* vf0(int);
     int m8;
 };
 
-struct Object5
+struct IOTask
 {
     virtual void* vf0(int);
     uint8_t pad8[0x28];
@@ -2118,7 +2118,7 @@ struct Object5
 struct StackObj60
 {
     uint8_t pad0[0x8];
-    Object4* m8;
+    TBO_InstanceData* m8;
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -2145,7 +2145,7 @@ void AIProcess::ForceEquipmentWornQueue(Actor* apActor)
                 ActorEquipManager_EquipObject(BSTSingletonSDMBase_pinstanceS_ActorEquipManager, apActor, &tmp, cur->m10, cur->m14, cur->m18, 0, cur->m29, cur->m2a, cur->m2b, cur->m2c);
                 if (tmp.m8 != 0)
                 {
-                    Object4* value5 = tmp.m8;
+                    TBO_InstanceData* value5 = tmp.m8;
                     long count0 = _InterlockedDecrement((long*)&tmp.m8->m8);
                     if (count0 == 0)
                     {
@@ -2154,7 +2154,7 @@ void AIProcess::ForceEquipmentWornQueue(Actor* apActor)
                 }
                 if (cur->m30 != 0)
                 {
-                    Object5* value7 = cur->m30;
+                    IOTask* value7 = cur->m30;
                     if (_InterlockedDecrement((long*)&cur->m30->m30) == 0)
                     {
                         value7->vf0(1);
@@ -2268,7 +2268,7 @@ struct AIProcess;
 struct MiddleHighProcessData;
 struct Object3;
 struct Object4;
-struct Object5;
+struct IOTask;
 
 struct AIProcess
 {
@@ -2294,14 +2294,14 @@ struct Object4
     void* m8;
     int m10;
     uint8_t pad14[0x1c];
-    Object5* m30;
+    IOTask* m30;
 };
 
-struct Object5
+struct IOTask
 {
     virtual void* vf0(int);
     uint8_t pad8[0x28];
-    long m30;
+    long iRefCount;
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -2326,17 +2326,17 @@ void AIProcess::RemoveQueuedItem(TESBoundObject* apObject, unsigned int auiStack
             }
             if (cur->m8 == apObject && auiStackIndex == cur->m10)
             {
-                Object5* task = cur->m30;
+                IOTask* task = cur->m30;
                 found = true;
                 if (task != 0)
                 {
                     IOManager_TryCancelTask(pIOManager_2, task, 0);
                 }
                 list->m0 = cur->m0;
-                Object5* task2 = cur->m30;
+                IOTask* task2 = cur->m30;
                 if (task2 != 0)
                 {
-                    long count0 = _InterlockedDecrement(&task2->m30);
+                    long count0 = _InterlockedDecrement(&task2->iRefCount);
                     if (count0 == 0)
                     {
                         task2->vf0(1);
@@ -2374,7 +2374,7 @@ inline long AtomicDecrement(volatile long* v)
 	return count;
 }
 
-class RefCounted
+class IOTask
 {
 public:
 	virtual void DeleteThis(int flag);
@@ -2415,7 +2415,7 @@ void AIProcess::AIProcess_RemoveAllQueuedItems()
 		if (node->spQueuedFiles)
 			IOManager_TryCancelTask(pIOManager_2, node->spQueuedFiles, 0);
 		o->pListItemstoEquipUnequip = node->pNext;
-		RefCounted* ref = (RefCounted*)node->spQueuedFiles;
+		IOTask* ref = (IOTask*)node->spQueuedFiles;
 		if (ref && AtomicDecrement(&ref->refCount) == 0)
 			ref->DeleteThis(1);
 		if (MemoryManager_Instance_uiinitFence != 2)
@@ -4018,31 +4018,31 @@ struct Entry
     uint64_t field20;
 };
 
-struct Inner
+struct MiddleHighProcessData
 {
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t InventoryEventSource_mLock;
+    uint64_t InventoryEventSource_pSinksA_pBuffer;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t InventoryEventSource_pPendingRegistersA_pBuffer;
     uint64_t unk28;
     uint64_t unk30;
-    uint64_t unk38;
+    uint64_t InventoryEventSource_pPendingUnregistersA_pBuffer;
     uint64_t unk40;
     uint64_t unk50;
     uint64_t unk48;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
+    uint64_t spPoseBound;
+    uint64_t RunOncePackage_PackageLock;
+    uint64_t RunOncePackage_pPackage;
+    uint64_t RunOncePackage_pData;
     uint64_t unk78;
     uint64_t unk80;
     uint64_t unk88;
-    uint64_t unk90;
+    uint64_t DeadDetectList_pBuffer;
     uint64_t unk98;
     uint64_t unkA0;
-    uint64_t unkA8;
-    uint64_t unkB0;
+    uint64_t RefListChairBed_m_item;
+    uint64_t RefListChairBed_m_pkNext;
     uint64_t unkB8;
     uint64_t unkC0;
     uint64_t unkC8;
@@ -4052,8 +4052,8 @@ struct Inner
     uint64_t unkE8;
     uint64_t unkF0;
     uint64_t unkF8;
-    uint64_t unk100;
-    uint64_t unk108;
+    uint64_t spAnimResponse;
+    uint64_t CommandedActorsA_pBuffer;
     uint64_t unk110;
     uint64_t unk118;
     uint64_t unk120;
@@ -4082,60 +4082,60 @@ struct Inner
     uint64_t unk1D8;
     uint64_t unk1E0;
     uint64_t unk1E8;
-    uint64_t unk1F0;
-    uint64_t unk1F8;
-    uint64_t unk200;
-    uint64_t unk208;
-    uint64_t unk210;
-    uint64_t unk218;
-    uint64_t unk220;
-    uint64_t unk228;
-    uint64_t unk230;
-    uint64_t unk238;
+    uint64_t pWeaponBone;
+    uint64_t pHeadNode;
+    uint64_t pTorsoNode;
+    uint64_t pFaceTargetSourceNode;
+    uint64_t pFaceNodeSkinned;
+    uint64_t pLightingProperty;
+    uint64_t pListItemstoEquipUnequip;
+    uint64_t pLastHitData;
+    uint64_t pHeadDeferredHideLimb;
+    uint64_t ActiveEffects_DataA_pBuffer;
     uint64_t unk240;
     uint64_t unk248;
     uint64_t unk250;
-    uint64_t unk258;
-    uint64_t unk260;
-    uint64_t unk268;
+    uint64_t spAnimationGraphManager;
+    uint64_t pAnimationVariableCache;
+    uint64_t SubGraphIdleManagerRootA_pBuffer;
     uint64_t unk270;
     uint64_t unk278;
-    uint64_t unk280;
-    uint64_t unk288;
+    uint64_t EquippedItemsLock;
+    uint64_t EquippedItems_pBuffer;
     uint64_t unk290;
     uint64_t unk298;
-    uint64_t unk2A0;
+    uint64_t ClothExtraDataCacheA_pBuffer;
     uint64_t unk2A8;
     uint64_t unk2B0;
-    uint64_t unk2B8;
+    uint64_t SubGraphHandleA_pBuffer;
     uint64_t unk2C0;
     uint64_t unk2C8;
     uint64_t unk2D0;
-    uint64_t unk2D8;
+    uint64_t CurrentDefaultSubGraphID_ExtendedBuffer_Core_Buffer;
     uint64_t unk2E0;
     uint64_t unk2E8;
     uint64_t unk2F0;
-    uint64_t unk2F8;
+    uint64_t RequestedDefaultSubGraphID_ExtendedBuffer_Core_Buffer;
     uint64_t unk300;
     uint64_t unk308;
     uint64_t unk310;
-    uint64_t unk318;
+    uint64_t CurrentWeaponSubGraphID_ExtendedBuffer_Core_Buffer;
     uint64_t unk320;
     uint64_t unk328;
     uint64_t unk330;
-    uint64_t unk338;
+    uint64_t RequestedWeaponSubGraphID_ExtendedBuffer_Core_Buffer;
     uint64_t unk340;
     uint64_t unk348;
-    uint64_t unk350;
-    Entry* elements;
+    uint64_t spStanceData;
+    Entry* NodeLocationArray_pBuffer;
     uint64_t unk360;
-    uint32_t count;
+    uint32_t NodeLocationArray_iSize;
 };
 
 struct AIProcess
 {
     uint64_t pMiddleLow;
-    Inner* pMiddleHigh;
+    MiddleHighProcessData* pMiddleHigh;
     uint64_t pHigh;
     uint32_t* AIProcess_GetNodeLocationData(uint32_t key);
 };
@@ -4143,18 +4143,18 @@ struct AIProcess
 uint32_t* AIProcess::AIProcess_GetNodeLocationData(uint32_t auiStanceKey)
 {
     uint32_t* result = 0;
-    Inner* inner = this->pMiddleHigh;
+    MiddleHighProcessData* inner = this->pMiddleHigh;
     if (inner != 0)
     {
-        uint32_t count = inner->count;
+        uint32_t count = inner->NodeLocationArray_iSize;
         uint32_t found = UINT32_MAX;
         for (uint32_t i = 0; i < count && found == UINT32_MAX; ++i)
         {
-            if (auiStanceKey == inner->elements[i].key)
+            if (auiStanceKey == inner->NodeLocationArray_pBuffer[i].key)
                 found = i;
         }
         if (found < count)
-            result = &inner->elements[found].field04;
+            result = &inner->NodeLocationArray_pBuffer[found].field04;
     }
     return result;
 }
@@ -4324,7 +4324,7 @@ struct AIProcess;
 struct Actor;
 struct Object3;
 struct BipedAnim;
-struct Object5;
+struct NiAVObject;
 
 class MiddleHighProcessData;
 struct AIProcess
@@ -4496,7 +4496,7 @@ struct BipedAnim
     NiNode* pRoot;
 };
 
-struct Object5
+struct NiAVObject
 {
     virtual void vf0();
     virtual void vf1();
@@ -4552,15 +4552,15 @@ void* BipedAnim_GetBipedObjectEquipIndex(void*, void*, unsigned int);
 void* ActorUtils_GetWeaponBoneName(void*, int);
 void* AIProcess_GetCurrentAmmo(AIProcess*, int);
 int AIProcess_GetCurrentAmmoCount(AIProcess*, int);
-Object5* BSUtilities_GetObjectByName(void*, void*, unsigned char, bool);
+NiAVObject* BSUtilities_GetObjectByName(void*, void*, unsigned char, bool);
 
 void AIProcess::ForceWeaponDrawnSheathed(Object3* aspBiped, Actor* apActor)
 {
     int weaponEquipIndex;
     void* weaponBoneName;
-    Object5* weaponNode;
+    NiAVObject* weaponNode;
     BipedAnim* rootNode;
-    Object5* result2;
+    NiAVObject* result2;
     bool value;
 
     if (pMiddleHigh != 0)
@@ -4888,7 +4888,7 @@ namespace ns_AIProcess_SetCharController {
 struct AIProcess;
 struct MiddleHighProcessData;
 struct Object3;
-struct Object4;
+struct NiRefObject;
 struct bhkCharacterController;
 
 struct AIProcess
@@ -4906,14 +4906,14 @@ struct MiddleHighProcessData
 
 struct Object3
 {
-    Object4* m0; // +0x0
+    NiRefObject* m0; // +0x0
 };
 
-struct Object4
+struct NiRefObject
 {
     virtual void vf0();
     virtual void vf1();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 struct bhkCharacterController
@@ -4935,7 +4935,7 @@ void AIProcess::SetCharController(Object3* apControl)
             void* value = pMiddleHigh;
             void* value2 = pMiddleHigh->spCharController_m_pObject;
             void* value3 = apControl->m0;
-            _InterlockedIncrement((long*)&apControl->m0->m8);
+            _InterlockedIncrement((long*)&apControl->m0->m_uiRefCount);
             value4 = value3;
             value5 = (MiddleHighProcessData*)value;
             value6 = (bhkCharacterController*)value2;
@@ -4952,8 +4952,8 @@ void AIProcess::SetCharController(Object3* apControl)
     }
     if (apControl->m0 != 0)
     {
-        Object4* value8 = apControl->m0;
-        if (_InterlockedDecrement((long*)&apControl->m0->m8) == 0)
+        NiRefObject* value8 = apControl->m0;
+        if (_InterlockedDecrement((long*)&apControl->m0->m_uiRefCount) == 0)
         {
             value8->vf1();
         }
@@ -4963,11 +4963,11 @@ void AIProcess::SetCharController(Object3* apControl)
 
 // @f4 0x140e72de0
 namespace ns_AIProcess_SetRagdollPenetrationUtil {
-struct RefCounted
+struct bhkRagdollPenetrationUtil
 {
     virtual void unk00(int flags) = 0;
 
-    long refCount;
+    long uiRefCount;
 };
 
 class MiddleHighProcessData;
@@ -4975,32 +4975,32 @@ struct AIProcess
 {
     uint64_t pMiddleLow;
     MiddleHighProcessData* pMiddleHigh;
-    void SetRagdollPenetrationUtil(RefCounted** source);
+    void SetRagdollPenetrationUtil(bhkRagdollPenetrationUtil** source);
 };
 
 struct Container
 {
     char unk000[0x3e8];
-    RefCounted* item;
+    bhkRagdollPenetrationUtil* item;
 };
 
-void AIProcess::SetRagdollPenetrationUtil(RefCounted** arRagdollPen)
+void AIProcess::SetRagdollPenetrationUtil(bhkRagdollPenetrationUtil** arRagdollPen)
 {
     Container* container = (Container*)pMiddleHigh;
     if (container == 0)
         return;
 
-    RefCounted* incoming = *arRagdollPen;
-    RefCounted* previous = container->item;
+    bhkRagdollPenetrationUtil* incoming = *arRagdollPen;
+    bhkRagdollPenetrationUtil* previous = container->item;
     if (incoming == previous)
         return;
 
     if (incoming != 0)
-        _InterlockedIncrement(&incoming->refCount);
+        _InterlockedIncrement(&incoming->uiRefCount);
 
     container->item = incoming;
 
-    if (previous != 0 && _InterlockedDecrement(&previous->refCount) == 0)
+    if (previous != 0 && _InterlockedDecrement(&previous->uiRefCount) == 0)
         previous->unk00(1);
 }
 }   // namespace ns_AIProcess_SetRagdollPenetrationUtil
@@ -9160,7 +9160,7 @@ struct Arg2
 	unsigned int u0;
 };
 
-class Member128_Arg1
+class ActorState
 {
 public:
 	virtual void V0();
@@ -9205,7 +9205,7 @@ public:
 struct Actor
 {
 	char pad00[0x128];
-	Member128_Arg1 k128;
+	ActorState k128;
 };
 
 extern unsigned int BSUntypedPointerHandle_21_5_hNull;
@@ -10913,7 +10913,7 @@ void AIProcess_GetClothExtraDataCache(void)
 // @f4 0x140e79190
 namespace ns_AIProcess_SetWeaponIdleSound {
 uint64_t AIProcess_GetEquippedWeaponData(uint64_t, uint64_t, uint64_t, uint64_t);
-class DispatchInterface_3f {
+class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
     virtual uint64_t Invoke() = 0;
@@ -10934,7 +10934,7 @@ void AIProcess_SetWeaponIdleSound(uint64_t self, uint64_t aEquipIndex, uint64_t 
         if (!(atomicValue491 != 0)) {
             const uint64_t value551 = spequippedWeaponData;
             const uint64_t value601 = *reinterpret_cast<const uint64_t*>(value551);
-            reinterpret_cast<DispatchInterface_3f*>(value551)->Invoke();
+            reinterpret_cast<NiRefObject*>(value551)->Invoke();
         }
     }
 }
@@ -10995,7 +10995,7 @@ struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
 };
-class DispatchInterface_55 {
+class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
     virtual uint64_t Invoke() = 0;
@@ -11018,7 +11018,7 @@ uint64_t AIProcess_SetupFireSounds(uint64_t self, uint64_t arFiringActor, uint64
             } else {
                 const uint64_t value771 = spequippedWeaponData;
                 const uint64_t value821 = *reinterpret_cast<const uint64_t*>(value771);
-                const uint64_t callResult851 = reinterpret_cast<DispatchInterface_55*>(value771)->Invoke();
+                const uint64_t callResult851 = reinterpret_cast<NiRefObject*>(value771)->Invoke();
                 return callResult851;
             }
         }
@@ -11033,7 +11033,7 @@ uint64_t AIProcess_SetupFireSounds(uint64_t self, uint64_t arFiringActor, uint64
             } else {
                 const uint64_t value771 = spequippedWeaponData;
                 const uint64_t value821 = *reinterpret_cast<const uint64_t*>(value771);
-                const uint64_t callResult851 = reinterpret_cast<DispatchInterface_55*>(value771)->Invoke();
+                const uint64_t callResult851 = reinterpret_cast<NiRefObject*>(value771)->Invoke();
                 return callResult851;
             }
         }
@@ -12967,7 +12967,7 @@ public:
     bhkCharacterController* pCharController;   // +0x3e0
 };
 
-class ActorStateSub {
+class ActorState {
 public:
     virtual void VSlot0(); virtual void VSlot1(); virtual void VSlot2(); virtual void VSlot3();
     virtual void VSlot4(); virtual void VSlot5(); virtual void VSlot6(); virtual void VSlot7();
@@ -12986,7 +12986,7 @@ public:
     virtual void VSlot0();
     void SetChaseBip(bool b);
     char pad008[0x128 - 8];
-    ActorStateSub state;    // +0x128
+    ActorState state;    // +0x128
 };
 
 class Actor_V {   // vtable view of Actor for slot 90 (+0x2d0)
@@ -13735,7 +13735,7 @@ extern "C" void AIProcess_ProcessNotify(AIProcess* self, Actor* apActor)
 // @f4 0x140e7c9a0
 namespace ns_AIProcess_UpdateAnimGraphEventTimeout {
 struct MiddleHighProcessData;
-struct AnimGraphEventInterface;
+struct ActorState;
 
 struct MiddleHighProcessData
 {
@@ -13743,7 +13743,7 @@ struct MiddleHighProcessData
     float fAnimGraphEventTimeout;
 };
 
-struct AnimGraphEventInterface
+struct ActorState
 {
     virtual void vf0(); virtual void vf1(); virtual void vf2(); virtual void vf3(); virtual void vf4();
     virtual void vf5(); virtual void vf6(); virtual void vf7(); virtual void vf8(); virtual void vf9();
@@ -13759,7 +13759,7 @@ struct AnimGraphEventInterface
 struct Actor
 {
     uint8_t pad0[0x128];
-    AnimGraphEventInterface animGraphEventInterface;
+    ActorState animGraphEventInterface;
 };
 
 class AIProcess
@@ -16416,7 +16416,7 @@ void MiddleHighUtil_ClearShootingAction(MiddleHighProcessData& arData, unsigned 
 namespace ns_MiddleHighUtil_ClearDeferredHideLimbs {
 struct MiddleHighProcessData;
 struct Object2;
-struct Object3;
+struct NiRefObject;
 struct Object4;
 
 class DeferredHideLimb;
@@ -16430,15 +16430,15 @@ struct Object2
 {
     uint8_t pad0[0x8];
     Object4* m8;
-    Object3* m10;
+    NiRefObject* m10;
     Object2* m18;
 };
 
-struct Object3
+struct NiRefObject
 {
     virtual void vf0();
     virtual void vf1();
-    int m8;
+    int m_uiRefCount;
 };
 
 struct Object4
@@ -16464,8 +16464,8 @@ void MiddleHighUtil_ClearDeferredHideLimbs(MiddleHighProcessData& apArg1)
             value = cur->m18;
             if (cur->m10 != 0)
             {
-                Object3* ptr = cur->m10;
-                long count0 = _InterlockedDecrement((long*)&ptr->m8);
+                NiRefObject* ptr = cur->m10;
+                long count0 = _InterlockedDecrement((long*)&ptr->m_uiRefCount);
                 if (count0 == 0)
                 {
                     ptr->vf1();
@@ -17614,7 +17614,7 @@ extern "C" void SetupKnockOutCharController()
 // @f4 0x140e86f60
 namespace ns_AIProcess_MiddleHigh_lambda_2811bfb7_operator_call {
 struct Local10;
-class Arg1;
+class bhkNPCollisionObject;
 
 struct Local10
 {
@@ -17622,7 +17622,7 @@ struct Local10
 	char pad04[0x4];
 };
 
-class Arg1
+class bhkNPCollisionObject
 {
 
 public:
@@ -17677,10 +17677,10 @@ public:
 	virtual void V48(unsigned int);
 };
 
-void bhkNPCollisionObject_GetCollisionFilterInfo(Arg1*, void*);
-void bhkNPCollisionObject_SetMotionType(Arg1*, unsigned int);
+void bhkNPCollisionObject_GetCollisionFilterInfo(bhkNPCollisionObject*, void*);
+void bhkNPCollisionObject_SetMotionType(bhkNPCollisionObject*, unsigned int);
 
-unsigned int AIProcess_MiddleHigh_lambda_2811bfb7_operator_call(void*, Arg1* apArg1)
+unsigned int AIProcess_MiddleHigh_lambda_2811bfb7_operator_call(void*, bhkNPCollisionObject* apArg1)
 {
 	Local10 kLocal10;
 	bhkNPCollisionObject_GetCollisionFilterInfo(apArg1, &kLocal10);
@@ -17817,7 +17817,7 @@ unsigned int AIProcess_MiddleHigh_lambda_d9fb5679_operator_call(Object* apThis, 
 
 // @f4 0x140e87570
 namespace ns_EvaluateReferenceforSitSleep {
-struct Ref {
+struct Actor {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
     virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
     virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
@@ -17853,7 +17853,7 @@ struct Obj {
     __int64 location;                               // +0xe0
 };
 struct Query {
-    Ref* ref;                                       // +0x00
+    Actor* ref;                                       // +0x00
     char set[32];                                   // +0x08
     bool strict;                                    // +0x28
 };
@@ -17864,8 +17864,8 @@ bool TESFurniture_CanSleepOn(__int64);
 __int64 TESObjectREFR_GetSpace(void*);
 bool TESObjectREFR_HasFreeMarker(Obj*, int);
 bool TESObjectREFR_IsFurniture(Obj*);
-bool TESObjectREFR_IsAnOwner(Obj*, Ref*, bool, int);
-bool Actor_CanChildUseObject(Ref*, Obj*);
+bool TESObjectREFR_IsAnOwner(Obj*, Actor*, bool, int);
+bool Actor_CanChildUseObject(Actor*, Obj*);
 bool IsInArray_TESObjectREFR_BSScrapArrayAllocator_TESObjectREFR(void*, Obj**);
 
 bool EvaluateReferenceforSitSleep(Obj* apRef, Query* aiFilterData)
@@ -20610,14 +20610,14 @@ namespace ns_IAnimationGraphManagerHolder_ForEachAnimationGraph_ResetRagdollFunc
 // gives one, hands it with a_arg to BSAnimationGraphManager_ForEachAnimationGraph_ResetRagdollFunctor, then drops the reference (deleting the result at zero).
 // src: reasoned (the shape of a smart pointer local; name unknown)
 
-class Result {
+class BSAnimationGraphManager {
 public:
-    virtual ~Result();
+    virtual ~BSAnimationGraphManager();
 
     volatile long refCount;  // 08
 };
 
-void BSAnimationGraphManager_ForEachAnimationGraph_ResetRagdollFunctor(Result* a_result, void* a_arg);
+void BSAnimationGraphManager_ForEachAnimationGraph_ResetRagdollFunctor(BSAnimationGraphManager* a_result, void* a_arg);
 
 class IAnimationGraphManagerHolder {
 public:
@@ -20625,18 +20625,18 @@ public:
     virtual void NotifyAnimationGraphImpl();
     virtual void EventSuccessfullyProcessed();
     virtual void ModifyInitialAnimationStateImpl();
-    virtual bool GetAnimationGraphManagerImpl(Result** a_result);  // 20
+    virtual bool GetAnimationGraphManagerImpl(BSAnimationGraphManager** a_result);  // 20
 
     void IAnimationGraphManagerHolder_ForEachAnimationGraph_ResetRagdollFunctor(void* a_arg);
 };
 
 void IAnimationGraphManagerHolder::IAnimationGraphManagerHolder_ForEachAnimationGraph_ResetRagdollFunctor(void* arFunctor)
 {
-    Result* spmanager = 0;
+    BSAnimationGraphManager* spmanager = 0;
     if (GetAnimationGraphManagerImpl(&spmanager)) {
         BSAnimationGraphManager_ForEachAnimationGraph_ResetRagdollFunctor(spmanager, arFunctor);
     }
-    Result* held = spmanager;
+    BSAnimationGraphManager* held = spmanager;
     if (held && _InterlockedDecrement(&held->refCount) == 0) {
         delete held;
     }
@@ -20649,14 +20649,14 @@ namespace ns_IAnimationGraphManagerHolder_ForEachAnimationGraph_RestoreOriginalM
 // gives one, hands it with a_arg to BSAnimationGraphManager_ForEachAnimationGraph_RestoreOriginalMassInRagdollFunctor, then drops the reference (deleting the result at zero).
 // src: reasoned (the shape of a smart pointer local; name unknown)
 
-class Result {
+class BSAnimationGraphManager {
 public:
-    virtual ~Result();
+    virtual ~BSAnimationGraphManager();
 
     volatile long refCount;  // 08
 };
 
-void BSAnimationGraphManager_ForEachAnimationGraph_RestoreOriginalMassInRagdollFunctor(Result* a_result, void* a_arg);
+void BSAnimationGraphManager_ForEachAnimationGraph_RestoreOriginalMassInRagdollFunctor(BSAnimationGraphManager* a_result, void* a_arg);
 
 class IAnimationGraphManagerHolder {
 public:
@@ -20664,18 +20664,18 @@ public:
     virtual void NotifyAnimationGraphImpl();
     virtual void EventSuccessfullyProcessed();
     virtual void ModifyInitialAnimationStateImpl();
-    virtual bool GetAnimationGraphManagerImpl(Result** a_result);  // 20
+    virtual bool GetAnimationGraphManagerImpl(BSAnimationGraphManager** a_result);  // 20
 
     void IAnimationGraphManagerHolder_ForEachAnimationGraph_RestoreOriginalMassInRagdollFunctor(void* a_arg);
 };
 
 void IAnimationGraphManagerHolder::IAnimationGraphManagerHolder_ForEachAnimationGraph_RestoreOriginalMassInRagdollFunctor(void* arFunctor)
 {
-    Result* spmanager = 0;
+    BSAnimationGraphManager* spmanager = 0;
     if (GetAnimationGraphManagerImpl(&spmanager)) {
         BSAnimationGraphManager_ForEachAnimationGraph_RestoreOriginalMassInRagdollFunctor(spmanager, arFunctor);
     }
-    Result* held = spmanager;
+    BSAnimationGraphManager* held = spmanager;
     if (held && _InterlockedDecrement(&held->refCount) == 0) {
         delete held;
     }

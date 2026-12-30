@@ -55,7 +55,7 @@ unsigned char Actor_UpdateRegenDelay(__int64, __int64, float);
 float AIProcess_GetEssentialDownTimer(__int64);
 void AIProcess_SetEssentialDownTimer(__int64, float);
 
-struct Sink {
+struct Actor {
     virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
     virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7();
     virtual void apply(__int64 target, float amount);
@@ -74,7 +74,7 @@ void Actor_RestoreHealth(__int64 obj, float afSecondsElapsed)
                     __int64 value2 = *(__int64*)(BSTSingletonImplicit_ActorValue_QInstance((int)value) + 0xd8);
                     float f = Actor_GetRestoreActorValueRate(obj, value2);
                     if (!(f <= (float)0))
-                        ((Sink*)(obj + 0x58))->apply(value2, f * afSecondsElapsed);
+                        ((Actor*)(obj + 0x58))->apply(value2, f * afSecondsElapsed);
                 }
             }
         }

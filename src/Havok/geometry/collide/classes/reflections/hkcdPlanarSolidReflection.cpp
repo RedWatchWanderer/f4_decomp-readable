@@ -52,15 +52,15 @@ void finishLoadedObjecthkcdPlanarSolidNodeStorage(void* p)
 
 // @f4 0x141de9b40
 namespace ns_cleanupLoadedObjecthkcdPlanarSolidNodeStorage {
-struct Object;
+struct NodeStorage;
 
-struct Object
+struct NodeStorage
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthkcdPlanarSolidNodeStorage(Object* p)
+void cleanupLoadedObjecthkcdPlanarSolidNodeStorage(NodeStorage* p)
 {
     p->vf0(0);
 }
@@ -97,15 +97,15 @@ void finishLoadedObjecthkcdPlanarSolid(void* object)
 
 // @f4 0x141de9ba0
 namespace ns_cleanupLoadedObjecthkcdPlanarSolid {
-struct Object;
+struct hkcdPlanarSolid;
 
-struct Object
+struct hkcdPlanarSolid
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthkcdPlanarSolid(Object* p)
+void cleanupLoadedObjecthkcdPlanarSolid(hkcdPlanarSolid* p)
 {
     p->vf0(0);
 }
@@ -194,7 +194,7 @@ hkArray<hkcdPlanarSolid::Node, hkContainerHeapAllocator>::~hkArray()
 // @f4 0x141de9cc0
 namespace ns_hkcdPlanarSolid_NodeStorage_dtor {
 struct NodeStorage;
-struct Object2;
+struct hkMemoryAllocator;
 
 struct NodeStorage
 {
@@ -205,13 +205,13 @@ struct NodeStorage
     int m_storage_m_capacityAndFlags; // +0x1c
 };
 
-struct Object2
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4(void*, int);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void*, int);
 };
 
 extern unsigned char hkBaseObject_vftable[];
@@ -225,7 +225,7 @@ void* hkcdPlanarSolid_NodeStorage_dtor(NodeStorage* apArg1)
     apArg1->m_storage_m_size = 0;
     if (value >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_storage_m_data, (value & 0x3fffffff) * 0x1c);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_storage_m_data, (value & 0x3fffffff) * 0x1c);
     }
     apArg1->m_storage_m_data = 0;
     apArg1->m_storage_m_capacityAndFlags = 0x80000000;
@@ -254,7 +254,7 @@ void hkcdPlanarSolid_NodeStorage_operator_delete(GameObject* p, uint64_t nbytes)
 // @f4 0x141de9db0
 namespace ns_hkcdPlanarSolid_NodeStorage_scalar_deleting_dtor {
 struct NodeStorage;
-struct Object2;
+struct hkMemoryAllocator;
 struct Object3;
 struct Object4;
 
@@ -269,13 +269,13 @@ struct NodeStorage
     int m_storage_m_capacityAndFlags; // +0x1c
 };
 
-struct Object2
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4(void*, int);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void*, int);
 };
 
 struct Object3
@@ -287,8 +287,8 @@ struct Object3
 struct Object4
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2(void*, int);
+    virtual void blockAlloc();
+    virtual void blockFree(void*, int);
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
@@ -304,7 +304,7 @@ void* hkcdPlanarSolid_NodeStorage_scalar_deleting_dtor(NodeStorage* apArg1, int 
     apArg1->m_storage_m_size = 0;
     if (value >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_storage_m_data, (value & 0x3fffffff) * 0x1c);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_storage_m_data, (value & 0x3fffffff) * 0x1c);
     }
     apArg1->m_storage_m_data = 0;
     apArg1->m_storage_m_capacityAndFlags = 0x80000000;
@@ -317,7 +317,7 @@ void* hkcdPlanarSolid_NodeStorage_scalar_deleting_dtor(NodeStorage* apArg1, int 
             value3 = apArg1->ma;
         }
         Object3* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        result2->m58->vf2(apArg1, value3);
+        result2->m58->blockFree(apArg1, value3);
     }
     return apArg1;
 }
@@ -379,9 +379,9 @@ class hkContainerHeapAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 

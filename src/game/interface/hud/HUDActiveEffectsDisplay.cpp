@@ -997,31 +997,31 @@ OptionalWithByte_20_28* BSTValueEventSink_BSTEventValueData_ctor_PlayerActiveEff
 namespace ns_Scaleform_ArrayBase_dtor_MemberValue {
 void Scaleform_ConstructorCPP_Scaleform_GFx_MemberValue_DestructArray(void* first, void* second);
 
-struct VirtualObject
+struct MemoryHeap
 {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void unknown048();
     virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060(void* entry);
+    virtual void Realloc();
+    virtual void Free(void* entry);
 };
 
-extern VirtualObject* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ArrayBase_dtor_MemberValue(ObjectData* object)
 {
     Scaleform_ConstructorCPP_Scaleform_GFx_MemberValue_DestructArray(object->unknown000, object->unknown008);
     void* entry = object->unknown000;
     if (entry != NULL)
-        Scaleform_Memory_pGlobalHeap->unknown060(entry);
+        Scaleform_Memory_pGlobalHeap->Free(entry);
 }
 }   // namespace ns_Scaleform_ArrayBase_dtor_MemberValue
 
@@ -1029,24 +1029,24 @@ void Scaleform_ArrayBase_dtor_MemberValue(ObjectData* object)
 namespace ns_Scaleform_ArrayCPP_dtor_MemberValue {
 // src: reasoned name (Scaleform::MemoryHeap, seen through the global heap pointer). Free is vtable slot 12; the
 // slots before it are not modelled.
-class ScaleformMemoryHeap {
+class MemoryHeap {
 public:
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Unknown07();
-    virtual void Unknown08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void Unknown09();
     virtual void Unknown10();
-    virtual void Unknown11();
+    virtual void Realloc();
     virtual void Free(void* block);
 };
 
-extern ScaleformMemoryHeap* Scaleform_Memory_pGlobalHeap;  // Scaleform::Memory::pGlobalHeap (reasoned name)
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;  // Scaleform::Memory::pGlobalHeap (reasoned name)
 
 // src: reasoned name (Scaleform::ArrayDataBase): the block of items and how many there are.
 struct ScaleformArrayData {
@@ -1071,24 +1071,24 @@ void Scaleform_ArrayCPP_dtor_MemberValue(ScaleformArrayData* array)
 namespace ns_Scaleform_ArrayData_dtor_MemberValue {
 // src: reasoned name (Scaleform::MemoryHeap, seen through the global heap pointer). Free is vtable slot 12; the
 // slots before it are not modelled.
-class ScaleformMemoryHeap {
+class MemoryHeap {
 public:
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Unknown07();
-    virtual void Unknown08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void Unknown09();
     virtual void Unknown10();
-    virtual void Unknown11();
+    virtual void Realloc();
     virtual void Free(void* block);
 };
 
-extern ScaleformMemoryHeap* Scaleform_Memory_pGlobalHeap;  // Scaleform::Memory::pGlobalHeap (reasoned name)
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;  // Scaleform::Memory::pGlobalHeap (reasoned name)
 
 // src: reasoned name (Scaleform::ArrayDataBase): the block of items and how many there are.
 struct ScaleformArrayData {
@@ -1113,24 +1113,24 @@ void Scaleform_ArrayData_dtor_MemberValue(ScaleformArrayData* array)
 namespace ns_Scaleform_ArrayDataBase_dtor_MemberValue {
 // src: reasoned name (Scaleform::MemoryHeap, seen through the global heap pointer). Free is vtable slot 12; the
 // slots before it are not modelled.
-class ScaleformMemoryHeap {
+class MemoryHeap {
 public:
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Unknown07();
-    virtual void Unknown08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void Unknown09();
     virtual void Unknown10();
-    virtual void Unknown11();
+    virtual void Realloc();
     virtual void Free(void* block);
 };
 
-extern ScaleformMemoryHeap* Scaleform_Memory_pGlobalHeap;  // Scaleform::Memory::pGlobalHeap (reasoned name)
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;  // Scaleform::Memory::pGlobalHeap (reasoned name)
 
 // src: reasoned name (Scaleform::ArrayDataBase): the block of items and how many there are.
 struct ScaleformArrayData {
@@ -1254,9 +1254,9 @@ void AllocatorArray::BSTArray_ActiveEffectIcon_BSScrapArrayAllocator_dtor()
 // @f4 0x140a08210
 namespace ns_BSTArray_dtor_unique_ptr_BSGFxShaderFXTarget {
 // src: reasoned name. An object owned by the array and deleted through its virtual destructor.
-class OwnedArrayItem {
+class BSGFxShaderFXTarget {
 public:
-    virtual ~OwnedArrayItem();
+    virtual ~BSGFxShaderFXTarget();
 };
 
 // A BSTArray of owned object pointers on the engine heap.
@@ -1270,7 +1270,7 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);  // BSTArrayH
 // as a free function). Deletes every item, frees the block, then runs the base destructors.
 void BSTArray_dtor_unique_ptr_BSGFxShaderFXTarget(OwnedItemArray* array)
 {
-    OwnedArrayItem** items = static_cast<OwnedArrayItem**>(array->data);
+    BSGFxShaderFXTarget** items = static_cast<BSGFxShaderFXTarget**>(array->data);
     if (items) {
         uint32_t count = array->size;
         for (uint32_t i = 0; i < count; ++i, ++items) {
@@ -1415,24 +1415,24 @@ struct DisplayObjectInit;
 void Scaleform_ConstructorCPP_Scaleform_GFx_MemberValue_DestructArray(void* owner, void* pending);
 void BSFixedStringCS_dtor(void* object);
 
-struct Manager_140a08520
+struct MemoryHeap
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void unk48();
     virtual void unk50();
-    virtual void unk58();
-    virtual void unk60(void* object);
+    virtual void Realloc();
+    virtual void Free(void* object);
 };
 
-extern Manager_140a08520* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct DisplayObjectInit
 {
@@ -1448,7 +1448,7 @@ void BSGFxDisplayObject_DisplayObjectInit_dtor(DisplayObjectInit* node)
     Scaleform_ConstructorCPP_Scaleform_GFx_MemberValue_DestructArray(node->initArgs_Data_Data, node->initArgs_Data_Size);
 
     if (node->initArgs_Data_Data)
-        Scaleform_Memory_pGlobalHeap->unk60(node->initArgs_Data_Data);
+        Scaleform_Memory_pGlobalHeap->Free(node->initArgs_Data_Data);
 
     BSFixedStringCS_dtor(node->unkE8);
     BSFixedStringCS_dtor(node->unkE0);
@@ -1457,24 +1457,24 @@ void BSGFxDisplayObject_DisplayObjectInit_dtor(DisplayObjectInit* node)
 
 // @f4 0x140a08610
 namespace ns_Scaleform_GFx_MemberValue_dtor {
-class SysAllocator
+class MemoryHeap
 {
 public:
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void v9();
     virtual void v10();
-    virtual void v11();
+    virtual void Realloc();
     virtual void Free(void* apMemory);
 };
-extern SysAllocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 namespace Scaleform
 {
@@ -1556,24 +1556,24 @@ Scaleform::GFx::MemberValue::~MemberValue() throw()
 namespace ns_Scaleform_GFx_MemberValueSet_dtor {
 // src: reasoned name (Scaleform::MemoryHeap, seen through the global heap pointer). Free is vtable slot 12; the
 // slots before it are not modelled.
-class ScaleformMemoryHeap {
+class MemoryHeap {
 public:
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Unknown07();
-    virtual void Unknown08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void Unknown09();
     virtual void Unknown10();
-    virtual void Unknown11();
+    virtual void Realloc();
     virtual void Free(void* block);
 };
 
-extern ScaleformMemoryHeap* Scaleform_Memory_pGlobalHeap;  // Scaleform::Memory::pGlobalHeap (reasoned name)
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;  // Scaleform::Memory::pGlobalHeap (reasoned name)
 
 // src: reasoned name (Scaleform::ArrayDataBase): the block of items and how many there are.
 struct MemberValueSet {
@@ -2066,9 +2066,9 @@ void NiCamera::BSTArray_ActiveEffectIcon_BSScrapArrayAllocator_Clear(bool abFree
 // @f4 0x140a08d10
 namespace ns_BSTArray_Clear_unique_ptr_BSGFxShaderFXTarget {
 // src: reasoned name. An object owned by the array and deleted through its virtual destructor.
-class OwnedArrayItem {
+class BSGFxShaderFXTarget {
 public:
-    virtual ~OwnedArrayItem();
+    virtual ~BSGFxShaderFXTarget();
 };
 
 // A BSTArray of owned object pointers on the engine heap.
@@ -2079,7 +2079,7 @@ struct OwnedItemArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 // item, frees the block when asked to, and empties the array.
 void BSTArray_Clear_BSGFxShaderFXTarget(OwnedItemArray* array, bool abFreeMemory)
 {
-    OwnedArrayItem** items = static_cast<OwnedArrayItem**>(array->data);
+    BSGFxShaderFXTarget** items = static_cast<BSGFxShaderFXTarget**>(array->data);
     if (items) {
         uint32_t count = array->size;
         for (uint32_t i = 0; i < count; ++i, ++items) {
@@ -2120,20 +2120,20 @@ void BSTOptional_PlayerActiveEffectIcons_Create(PreparedObject* object)
 namespace ns_Scaleform_ConstructorCPP_Scaleform_GFx_MemberValue_DestructArray {
 // addr: 0x140a08eb0
 // src: reasoned; PC_PDB_2019 0x140a08eb0 (Scaleform::ConstructorCPP<Scaleform::GFx::MemberValue>::DestructArray, params p, count)
-class MemoryHeap_140a08eb0 {
+class MemoryHeap {
 public:
     virtual void v00();
-    virtual void v01();
-    virtual void v02();
-    virtual void v03();
-    virtual void v04();
-    virtual void v05();
-    virtual void v06();
-    virtual void v07();
-    virtual void v08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void v09();
     virtual void v0a();
-    virtual void v0b();
+    virtual void Realloc();
     virtual void Free(void* p) throw();
 };
 class Value;
@@ -2154,7 +2154,7 @@ public:
         Type = 0;
     }
 };
-extern MemoryHeap_140a08eb0* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 struct StringData_140a08eb0 {
     unsigned long long Size;
     long RefCount;
@@ -2178,22 +2178,22 @@ void Scaleform_ConstructorCPP_Scaleform_GFx_MemberValue_DestructArray(MemberValu
 
 // @f4 0x140a08f70
 namespace ns_BSTArray_DestructItems_unique_ptr_BSGFxShaderFXTarget {
-struct VirtualObject
+struct BSGFxShaderFXTarget
 {
     virtual void unknown000(int value) = 0;
 };
 
 struct PointerArray
 {
-    VirtualObject** elements;
+    BSGFxShaderFXTarget** elements;
 };
 
 void BSTArray_DestructItems_unique_ptr_BSGFxShaderFXTarget(PointerArray* array, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    VirtualObject** current = array->elements + aiStartIndex;
+    BSGFxShaderFXTarget** current = array->elements + aiStartIndex;
     for (uint32_t i = 0; i < aiCount; ++i)
     {
-        VirtualObject* object = *current;
+        BSGFxShaderFXTarget* object = *current;
         if (object)
             object->unknown000(1);
         ++current;

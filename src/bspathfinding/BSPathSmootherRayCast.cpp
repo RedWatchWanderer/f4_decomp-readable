@@ -287,7 +287,7 @@ PathSmootherRayCastUseTrianglePath::PathSmootherRayCastUseTrianglePath(
 // @f4 0x14252a410
 namespace ns_PathSmootherRayCastUseTrianglePath_dtor {
 uint64_t BSTScatterTableBase_dtor_BSNavmeshTriangle(uint64_t);
-class DispatchInterface_2a {
+class BSPathingLockData {
 public:
 
     virtual uint64_t Invoke(uint32_t) = 0;
@@ -311,7 +311,7 @@ uint64_t PathSmootherRayCastUseTrianglePath_dtor(uint64_t self)
         *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(IPathSmootherRayCast_vftable);
         return reinterpret_cast<uintptr_t>(IPathSmootherRayCast_vftable);
     }
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_2a*>(value2)->Invoke(1);
+    const uint64_t callResult1 = reinterpret_cast<BSPathingLockData*>(value2)->Invoke(1);
     BSTScatterTableBase_dtor_BSNavmeshTriangle(self + 0x18);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(IPathSmootherRayCast_vftable);
     return reinterpret_cast<uintptr_t>(IPathSmootherRayCast_vftable);

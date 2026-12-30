@@ -29,7 +29,7 @@ void Reader_ctor_hkXmlTagfileReader(__int64, __int64, __int64);
 void Reader_dtor_hkXmlTagfileReader(__int64);
 void Reader_parseRoot(__int64, __int64, __int64);
 
-struct RefObject {
+struct hkDataRefCounted {
     virtual void s0(int);
     uint16_t sizeAndFlags;
     uint16_t other;
@@ -76,13 +76,13 @@ __int64 hkXmlTagfileReader_load(__int64 a0, __int64 a1, __int64 stream, __int64 
     } else {
         *(__int64*)(v1003) = v1036;
         if (v1036 == 0) goto L;
-        int c = ((RefObject*)v1036)->refs;
-        ((RefObject*)v1036)->refs = c;
+        int c = ((hkDataRefCounted*)v1036)->refs;
+        ((hkDataRefCounted*)v1036)->refs = c;
         if (c != 0) goto L;
     }
     v1039 = *(__int64*)(v1036);
     v1040 = 1;
-    ((RefObject*)(v1036))->s0((int)v1040);
+    ((hkDataRefCounted*)(v1036))->s0((int)v1040);
 L:
     v1054 = (__int64)reader;
     Reader_dtor_hkXmlTagfileReader(v1054);
@@ -409,22 +409,22 @@ public:
     Type* m_builtInTypes[10];
 };
 
-class Registry
+class hkDataWorld
 {
 public:
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual void unk50();
-    virtual void unk58();
-    virtual hkTypeManager* unk60();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void newClass();
+    virtual void newObject();
+    virtual void newArray();
+    virtual void getType();
+    virtual void getContents();
+    virtual void findAllClasses();
+    virtual void findClass();
+    virtual void findObject();
+    virtual hkTypeManager* getTypeManager();
 };
 
 inline bool isNumber(const char* text)
@@ -450,13 +450,13 @@ protected:
 
 public:
     char pad0[0xb8];
-    Registry* unkB8;
+    hkDataWorld* unkB8;
 };
 
 // src: PC_PDB_2019 0x1417ede90
 hkTypeManager::Type* Reader::_getType(const char* name, const char* className)
 {
-    hkTypeManager* manager = unkB8->unk60();
+    hkTypeManager* manager = unkB8->getTypeManager();
     switch (name[0])
     {
     case 'b':
@@ -1171,29 +1171,29 @@ struct Context
     uint32_t mode;
 };
 
-struct Target
+struct hkDataArrayImpl
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual int unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual void unk50();
-    virtual void unk58();
-    virtual void unk60();
-    virtual void unk68();
-    virtual void unk70();
-    virtual void unk78();
-    virtual void unk80();
-    virtual void unk88();
-    virtual void unk90();
-    virtual void unk98();
-    virtual void unka0(int index, void* value);
+    virtual void getType();
+    virtual void clear();
+    virtual void reserve();
+    virtual void setSize();
+    virtual int getSize();
+    virtual void getClass();
+    virtual void getWorld();
+    virtual void asStridedBasicArray();
+    virtual void getUnderlyingIntegerSize();
+    virtual void swizzleObjectMember();
+    virtual void asVec();
+    virtual void setVec();
+    virtual void asString();
+    virtual void setString();
+    virtual void asReal();
+    virtual void setReal();
+    virtual void asInt();
+    virtual void setInt();
+    virtual void asInt64();
+    virtual void setInt64(int index, void* value);
 };
 
 struct TempValue
@@ -1207,9 +1207,9 @@ void hkXmlStreamParser_getLexeme(void*,uint64_t*);
 void hkXmlStreamParser_parseInt(int* status, TempValue* tmp, void** value);
 void hkXmlStreamParser_advance(void*);
 
-int* Reader_parseIntArray(Context* self, int* result, void* blockName, Target** target)
+int* Reader_parseIntArray(Context* self, int* result, void* blockName, hkDataArrayImpl** target)
 {
-    int count = (*target)->unk28();
+    int count = (*target)->getSize();
     int status;
     int res;
     void* out;
@@ -1227,7 +1227,7 @@ int* Reader_parseIntArray(Context* self, int* result, void* blockName, Target** 
                 *result = status;
                 return result;
             }
-            (*target)->unka0(index, out);
+            (*target)->setInt64(index, out);
         }
         else if (self->mode == 4)
         {
@@ -1238,7 +1238,7 @@ int* Reader_parseIntArray(Context* self, int* result, void* blockName, Target** 
                 *result = res;
                 return result;
             }
-            (*target)->unka0(index, out2);
+            (*target)->setInt64(index, out2);
             hkXmlStreamParser_advance(self);
         }
         else
@@ -1664,24 +1664,24 @@ hkResult Reader::_parseObjectReferenceImpl(hkDataObject_Value& valueOut)
 
 // @f4 0x1417ef990
 namespace ns_hkArrayUtil_destruct_hkDataObject {
-struct RefCounted
+struct hkDataRefCounted
 {
     virtual void unk00(int flags) = 0;
 
     uint16_t counter;
-    int32_t refCount;
+    int32_t m_count;
 };
 
-void hkArrayUtil_destruct_hkDataObject(RefCounted** t, uint32_t n)
+void hkArrayUtil_destruct_hkDataObject(hkDataRefCounted** t, uint32_t n)
 {
     int64_t index = (int64_t)((int32_t)n - 1);
     if (index >= 0) {
         for (;;) {
-            RefCounted* item = t[index];
+            hkDataRefCounted* item = t[index];
             if (item != 0) {
                 item->counter = (uint16_t)(item->counter - 1);
-                int32_t remaining = item->refCount - 1;
-                item->refCount = remaining;
+                int32_t remaining = item->m_count - 1;
+                item->m_count = remaining;
                 if (remaining == 0)
                     item->unk00(1);
             }
@@ -1861,36 +1861,36 @@ class hkContainerHeapAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
 
-class DataObject
+class hkDataRefCounted
 {
 public:
 	virtual void DeleteThis(int aFlags);
 
 	unsigned short m_refCount;
 	unsigned short m_refPad;
-	int m_uiCount;
+	int m_count;
 };
 
 class RefPtr
 {
 public:
-	DataObject* m_p;
+	hkDataRefCounted* m_p;
 
 	~RefPtr()
 	{
-		DataObject* p = m_p;
+		hkDataRefCounted* p = m_p;
 		if (p != 0)
 		{
 			--p->m_refCount;
-			if (--p->m_uiCount == 0)
+			if (--p->m_count == 0)
 				p->DeleteThis(1);
 		}
 	}
@@ -1931,16 +1931,16 @@ namespace ns_hkInplaceArray_char_128_hkContainerHeapAllocator_dtor {
 // addr: 0x1416dd8e0
 // src: reasoned from disassembly
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
-extern Allocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 void hkInplaceArray_char_128_hkContainerHeapAllocator_dtor(ByteBuffer* buffer)
 {
@@ -1949,8 +1949,8 @@ void hkInplaceArray_char_128_hkContainerHeapAllocator_dtor(ByteBuffer* buffer)
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff);
-        Allocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->unk20(buffer->data, bytes);
+        hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
+        allocator->bufFree(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -1985,7 +1985,7 @@ void hkStorageStringMap_int_hkContainerHeapAllocator_dtor(void* apArg1)
 // @f4 0x1417eff40
 namespace ns_ReferenceInfo_dtor {
 struct ReferenceInfo;
-struct Object2;
+struct hkMemoryAllocator;
 
 struct ReferenceInfo
 {
@@ -1998,13 +1998,13 @@ struct ReferenceInfo
     int m_objectRefs_m_capacityAndFlags; // +0x24
 };
 
-struct Object2
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4(void*, int);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void*, int);
 };
 
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
@@ -2015,7 +2015,7 @@ void ReferenceInfo_dtor(ReferenceInfo* apArg1)
     apArg1->m_objectRefs_m_size = 0;
     if (value >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_objectRefs_m_data, (value & 0x3fffffff) * 0x10);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_objectRefs_m_data, (value & 0x3fffffff) * 0x10);
     }
     apArg1->m_objectRefs_m_data = 0;
     apArg1->m_objectRefs_m_capacityAndFlags = 0x80000000;
@@ -2023,7 +2023,7 @@ void ReferenceInfo_dtor(ReferenceInfo* apArg1)
     apArg1->m_arrayRefs_m_size = 0;
     if (value2 >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_arrayRefs_m_data, (value2 & 0x3fffffff) * 0x10);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_arrayRefs_m_data, (value2 & 0x3fffffff) * 0x10);
     }
     (&apArg1->m_arrayRefs_m_capacityAndFlags)[0] = 0x80000000;
     apArg1->m_arrayRefs_m_data = 0;
@@ -2218,33 +2218,33 @@ void ReferenceInfo_operator_delete(void* p)
 
 // @f4 0x1417f0190
 namespace ns_hkDataObject_operator_assign {
-struct RefCounted
+struct hkDataRefCounted
 {
     virtual void unk00(int flags) = 0;
 
     uint16_t weakCount;
-    uint32_t strongCount;
+    uint32_t m_count;
 };
 
 struct Handle
 {
-    RefCounted* ptr;
+    hkDataRefCounted* ptr;
 };
 
 void hkDataObject_operator_assign(Handle* dest, Handle* o)
 {
-    RefCounted* incoming = o->ptr;
+    hkDataRefCounted* incoming = o->ptr;
     if (incoming != 0)
     {
         ++incoming->weakCount;
-        ++incoming->strongCount;
+        ++incoming->m_count;
     }
 
-    RefCounted* previous = dest->ptr;
+    hkDataRefCounted* previous = dest->ptr;
     if (previous != 0)
     {
         previous->weakCount += (uint16_t)0xffff;
-        if (--previous->strongCount == 0)
+        if (--previous->m_count == 0)
             previous->unk00(1);
     }
 
@@ -2278,25 +2278,25 @@ hkBool hkSubString::operator!=(const char* rhs) const
 // @f4 0x1417f0230
 namespace ns_hkDataObject_operator_index_hkXmlTagfileReader {
 struct Object;
-struct Object2;
+struct hkDataObjectImpl;
 
 struct Object
 {
-    Object2* m0; // +0x0
+    hkDataObjectImpl* m0; // +0x0
 };
 
-struct Object2
+struct hkDataObjectImpl
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3(void*);
+    virtual void getHandle();
+    virtual void getClass();
+    virtual void accessByName(void*);
 };
 
 
 void* hkDataObject_operator_index_hkXmlTagfileReader(Object* apArg1, void* apArg2)
 {
-    apArg1->m0->vf3(apArg2);
+    apArg1->m0->accessByName(apArg2);
     return apArg2;
 }
 }   // namespace ns_hkDataObject_operator_index_hkXmlTagfileReader
@@ -2307,15 +2307,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void ReferenceInfo_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 void* target(void* self, uint32_t flags) {
@@ -2580,9 +2580,9 @@ struct hkDataObjectImpl {
 };
 
 
-struct Entry2 {
-    void* obj;
-    uint64_t unk08;
+struct hkDataObject_Value {
+    void* m_impl;
+    uint64_t m_handle;
 };
 
 struct ReferenceInfo {
@@ -2590,7 +2590,7 @@ struct ReferenceInfo {
     hkDataArray_Value* m_arrayRefs_m_data;
     int32_t m_arrayRefs_m_size;
     uint32_t m_arrayRefs_m_capacityAndFlags;
-    Entry2* m_objectRefs_m_data;
+    hkDataObject_Value* m_objectRefs_m_data;
     int32_t m_objectRefs_m_size;
     void assign();
 };
@@ -2616,10 +2616,10 @@ void ReferenceInfo::assign()
     }
 
     for (int j = 0; j < m_objectRefs_m_size; j++) {
-        Entry2* entry = &m_objectRefs_m_data[j];
-        void* obj = entry->obj;
+        hkDataObject_Value* entry = &m_objectRefs_m_data[j];
+        void* obj = entry->m_impl;
         void** vtable = *(void***)obj;
-        ((void(__fastcall*)(void*, uint64_t, hkDataObjectImpl*))vtable[0xb8 / 8])(obj, entry->unk08, m_object);
+        ((void(__fastcall*)(void*, uint64_t, hkDataObjectImpl*))vtable[0xb8 / 8])(obj, entry->m_handle, m_object);
     }
 }
 }   // namespace ns_ReferenceInfo_assign
@@ -2797,36 +2797,36 @@ class hkContainerHeapAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
 
-class DataObject
+class hkDataRefCounted
 {
 public:
 	virtual void DeleteThis(int aFlags);
 
 	unsigned short m_refCount;
 	unsigned short m_refPad;
-	int m_uiCount;
+	int m_count;
 };
 
 class RefPtr
 {
 public:
-	DataObject* m_p;
+	hkDataRefCounted* m_p;
 
 	~RefPtr()
 	{
-		DataObject* p = m_p;
+		hkDataRefCounted* p = m_p;
 		if (p != 0)
 		{
 			--p->m_refCount;
-			if (--p->m_uiCount == 0)
+			if (--p->m_count == 0)
 				p->DeleteThis(1);
 		}
 	}

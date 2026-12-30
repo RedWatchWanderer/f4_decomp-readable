@@ -37,21 +37,21 @@ public:
   virtual void IsWater(); virtual void v049(); virtual void v050(); virtual void GetRefCount(); virtual void GetTextForParsedSubTag(); virtual void Copy(); virtual void BelongsInGroup(); virtual void CreateGroupData();
   virtual void GetFormEditorIDLength(); virtual void GetFormEditorID(); virtual void SetFormEditorID(); virtual void IsParentForm(); virtual void IsParentFormTree(); virtual void IsFormTypeChild(); virtual void LoopingActivate(); virtual void Activate();
   virtual void SetFormID(); virtual void GetObjectTypeName(); virtual void QAvailableInGame(); virtual void GetObjectTemplate(); virtual void GetPreviewTransform(); virtual void GetSoundTagComponent(); virtual void GetFilledSlots(); virtual void GetFilledSlotsImpl();
-  virtual void GetDesirability(); virtual void v073(); virtual void v074(); virtual void v075(); virtual void v076(); virtual void v077(); virtual void v078(); virtual void v079();
-  virtual void v080(); virtual void v081(); virtual void v082(); virtual void v083(); virtual void v084(); virtual void v085(); virtual void v086(); virtual void v087();
-  virtual void v088(); virtual void v089(); virtual void v090(); virtual void v091(); virtual void v092(); virtual void v093(); virtual void v094(); virtual void v095();
-  virtual void v096(); virtual void v097(); virtual void v098(); virtual void v099(); virtual void v100(); virtual void v101(); virtual void v102(); virtual void v103();
-  virtual void v104(); virtual void v105(); virtual void v106(); virtual void v107(); virtual void v108(); virtual void v109(); virtual void v110(); virtual void v111();
-  virtual void v112(); virtual void v113(); virtual void v114(); virtual void v115(); virtual void v116(); virtual void v117(); virtual void v118(); virtual void v119();
-  virtual void v120(); virtual void v121(); virtual void v122(); virtual void v123(); virtual void v124(); virtual void v125(); virtual void v126(); virtual void v127();
-  virtual void v128(); virtual void v129(); virtual void v130(); virtual void v131(); virtual void v132(); virtual void v133(); virtual void v134(); virtual void v135();
-  virtual void v136(); virtual void v137(); virtual void v138(); virtual void v139(); virtual void v140(); virtual void v141(); virtual void v142(); virtual void v143();
-  virtual void v144(); virtual void v145(); virtual void v146(); virtual void v147(); virtual void v148(); virtual void v149(); virtual void v150(); virtual void v151();
-  virtual void v152(); virtual void v153(); virtual void v154(); virtual void v155(); virtual void v156(); virtual void v157(); virtual void v158(); virtual void v159();
-  virtual void v160(); virtual void v161(); virtual void v162(); virtual void v163(); virtual void v164(); virtual void v165(); virtual void v166(); virtual void v167();
-  virtual void v168(); virtual void v169(); virtual void v170(); virtual void v171(); virtual void v172(); virtual void v173(); virtual void v174(); virtual void v175();
-  virtual void v176(); virtual void v177(); virtual void v178(); virtual void v179(); virtual void v180(); virtual void v181(); virtual void v182(); virtual void v183();
-  virtual void v184(); virtual void v185(); virtual void v186(); virtual void v187(); virtual void v188(); virtual void v189(); virtual void v190();
+  virtual void GetDesirability(); virtual void Predestroy(); virtual void PreModelLoaderQueueing(); virtual void v075(); virtual void v076(); virtual void IsTalking(); virtual void ForceEditorLocation(); virtual void Update3DPosition();
+  virtual void UpdateSoundCallBack(); virtual void SetDialoguewithPlayer(); virtual void AddDynamicIdleCRC(); virtual void GetPreviousDynamicIdleCRCS(); virtual void GetFullLODRef(); virtual void SetFullLODRef(); virtual void GetSequencer(); virtual void QCanUpdateSync();
+  virtual void GetAllowPromoteToPersistent(); virtual void DoesFloat(); virtual void CheckForCurrentAliasPackage(); virtual void GetCurrentScene(); virtual void SetCurrentScene(); virtual void UpdateInDialogue(); virtual void GetExclusiveBranch(); virtual void SetExclusiveBranch();
+  virtual void StopCurrentDialogue(); virtual void FadeCurrentDialogue(); virtual void PauseCurrentDialogue(); virtual void ResumeCurrentDialogue(); virtual void SetActorCause(); virtual void GetActorCause(); virtual void GetActorWidthOrRefDiameter(); virtual void GetActorHeightOrRefBound();
+  virtual void GetStartingAngle(); virtual void GetStartingLocation(); virtual void SetStartingPosition(); virtual void UpdateRefLight(); virtual void RemoveItem(); virtual void AddWornOutfitImpl(); virtual void AddWornItem(); virtual void v111();
+  virtual void v112(); virtual void SetEquipStateLocked(); virtual void SendContainerChangedEvent(); virtual void UnequipArmorFromSlot(); virtual void RemoveAllObjectsWorn(); virtual void PostRemoveWornObject(); virtual void Set3DUpdateFlag(); virtual void ClearAll3DUpdateFlags();
+  virtual void AdjustItemWeight(); virtual void AddObjecttoContainer(); virtual void GetLookingAtLocation(); virtual void GetMagicCaster(); virtual void GetMagicTarget(); virtual void IsChild(); virtual void GetTemplateActorBase(); virtual void SetTemplateActorBase();
+  virtual void GetFaceNodeSkinned(); virtual void GetFaceNode(); virtual void ClampToGround(); virtual void DetachHavok(); virtual void InitHavok(); virtual void Load3D(); virtual void Release3DRelatedData(); virtual void Set3D();
+  virtual void ShouldBackgroundClone(); virtual void IsReadyForAttach(); virtual void v138(); virtual void v139(); virtual void GetFullyLoaded3D(); virtual void Is3rdPersonVisible(); virtual void PopulateGraphProjectsToLoad(); virtual void GetTESModel();
+  virtual void GetVisualsRace(); virtual void GetPhysicsTransform(); virtual void GetBoundMin(); virtual void GetBoundMax(); virtual void GetBehaviorRootNameOverrides(); virtual void GetBehaviorRootNameReplacement(); virtual void GetBehaviorRootData(); virtual void OnHeadInitialized();
+  virtual void InitNonNPCAnimation(); virtual void CheckAndFixSkinAndBoneOrder(); virtual void ModifyAnimationUpdateData(); virtual void ShouldSaveAnimationOnUnloading(); virtual void ShouldSaveAnimationOnSaving(); virtual void ShouldPerformRevert(); virtual void UpdateAnimation(); virtual void CollectPickNodes();
+  virtual void v160(); virtual void v161(); virtual void GetCurrentBiped(); virtual void SetBiped(); virtual void AttachWeapon(); virtual void RemoveWeapon(); virtual void CreateInventoryList(); virtual void DestroyInventoryList();
+  virtual void SetRunsInLow(); virtual void SetObjectReference(); virtual void MoveHavok(); virtual void GetLinearVelocity(); virtual void ApplyMovementDelta(); virtual void SetActionComplete(); virtual void SetMovementComplete(); virtual void Disable();
+  virtual void ResetInventory(); virtual void GetCurrent3D(); virtual void v178(); virtual void v179(); virtual void v180(); virtual void v181(); virtual void OnAddCellPerformQueueReference(); virtual void DoMoveToHigh();
+  virtual void TryMoveToMiddleLow(); virtual void TryChangeSkyCellActorsProcessLevel(); virtual void SetDisplayGeometry(); virtual void TryUpdateActorLastSeenTime(); virtual void SaveGameTest(); virtual void GetSaveParentCell(); virtual void SetParentCell();
   virtual bool IsDead(bool abNotEssential) const;
   TESFileArray* sourceFiles;
   unsigned int formFlags;
@@ -382,12 +382,12 @@ public:
     uint8_t pad191[7];
 };
 
-class IMovementPathingQuery
+class IMovementQueryPathingState
 {
 public:
     virtual void v00();
     virtual void GetCurrentRequest(BSTSmartPointer<BSPathingRequest>& arRequest);
-    virtual void v02();
+    virtual void GetCurrentPath();
     virtual int IsRequestComplete(const BSTSmartPointer<BSPathingRequest>& arRequest);
     virtual int IsRequestValid(const BSTSmartPointer<BSPathingRequest>& arRequest);
 };
@@ -401,7 +401,7 @@ public:
     virtual ~MovementControllerNPC();
     virtual void RegisterInterface();
     virtual void v02();
-    virtual IMovementPathingQuery* QueryInterface(const void* apType);
+    virtual IMovementQueryPathingState* QueryInterface(const void* apType);
 };
 
 
@@ -613,57 +613,57 @@ public:
     virtual void GetDecalGroup();
     virtual void InitDefaultWornImpl();
     virtual void HasKeywordHelper();
-    virtual void v0c6();
-    virtual void v0c7();
-    virtual void v0c8();
-    virtual void v0c9();
-    virtual void v0ca();
-    virtual void v0cb();
-    virtual void v0cc();
-    virtual void v0cd();
-    virtual void v0ce();
-    virtual void v0cf();
-    virtual void v0d0();
-    virtual void v0d1();
-    virtual void v0d2();
-    virtual void v0d3();
-    virtual void v0d4();
-    virtual void v0d5();
-    virtual void v0d6();
-    virtual void v0d7();
-    virtual void v0d8();
-    virtual void v0d9();
-    virtual void v0da();
-    virtual void v0db();
-    virtual void v0dc();
-    virtual void v0dd();
-    virtual void v0de();
-    virtual void v0df();
-    virtual void v0e0();
-    virtual void v0e1();
-    virtual void v0e2();
-    virtual void v0e3();
-    virtual void v0e4();
-    virtual void v0e5();
-    virtual void v0e6();
-    virtual void v0e7();
-    virtual void v0e8();
-    virtual void v0e9();
-    virtual void v0ea();
-    virtual void v0eb();
-    virtual void v0ec();
-    virtual void v0ed();
-    virtual void v0ee();
-    virtual void v0ef();
-    virtual void v0f0();
-    virtual void v0f1();
+    virtual void PlayPickUpSound();
+    virtual void GetHeading();
+    virtual void SetAvoidanceDisabled();
+    virtual void DrawWeaponMagicHands();
+    virtual void SetPosition();
+    virtual void KillDying();
+    virtual void Resurrect();
+    virtual void PutActorInChairBedQuick();
+    virtual void PutActorOnMountQuick();
+    virtual void Update();
+    virtual void UpdateNoAI();
+    virtual void UpdateMotionDrivenState();
+    virtual void UpdateCharacterControllerSimulationSettings();
+    virtual void PotentiallyFixRagdollState();
+    virtual void UpdateNonRenderSafe();
+    virtual void ShouldHandleEquipNow();
+    virtual void SetCrimeGoldValue();
+    virtual void ModCrimeGoldValue();
+    virtual void RemoveCrimeGoldValue();
+    virtual void GetCrimeGoldValue();
+    virtual void GoToPrison();
+    virtual void ServePrisonTime();
+    virtual void PayFine();
+    virtual void GetCurrentEyeLevel();
+    virtual void SetInDialoguewithPlayer();
+    virtual void GetCannibal();
+    virtual void SetCannibal();
+    virtual void GetVampireFeed();
+    virtual void SetVampireFeed();
+    virtual void InitiateVampireFeedPackage();
+    virtual void InitiateCannibalPackage();
+    virtual void GetEyeHeading();
+    virtual void GetEyeAngles();
+    virtual void GetEyeVector();
+    virtual void SetRefraction();
+    virtual void GetAcrobatics();
+    virtual void Get3DUpdateFlag();
+    virtual void DropObject();
+    virtual void PickUpObject();
+    virtual void AttachArrow();
+    virtual void DetachArrow();
+    virtual void ReloadWeapon();
+    virtual void UseAmmo();
+    virtual void CalculateCachedOwnerIsInCombatantFaction();
     virtual void v0f2();
-    virtual void v0f3();
-    virtual void v0f4();
-    virtual void v0f5();
-    virtual void v0f6();
-    virtual void v0f7();
-    virtual void v0f8();
+    virtual void SetCombatGroup();
+    virtual void CheckValidTarget();
+    virtual void InitiateDialogue();
+    virtual void EndDialogue();
+    virtual void SetUpTalkingActivatorActor();
+    virtual void InitiateFlee();
     virtual void StopFlying();
     BSPointerHandle<TESObjectREFR> GetHandle();
     TESWorldSpace* GetWorldspace();
@@ -770,7 +770,7 @@ static __forceinline bool NeedsNewRequest(Actor* apActor, FlightGrabExecState& a
     if (arState.spRequest && arState.spRequest->GetClassType() == PathingRequestFlyAction_GetClassType()) {
         BSTSmartPointer<MovementControllerNPC> spcontroller(apActor->QMovementControllerNPC());
         if (spcontroller) {
-            IMovementPathingQuery* pquery = spcontroller->QueryInterface(&IMovementQueryPathingState_TypeString);
+            IMovementQueryPathingState* pquery = spcontroller->QueryInterface(&IMovementQueryPathingState_TypeString);
             if (pquery) {
                 BSTSmartPointer<BSPathingRequest> spcurrent;
                 pquery->GetCurrentRequest(spcurrent);
@@ -1025,11 +1025,11 @@ int PathingRequestFly_GetClassType();
 struct BSPathingInterfaceID;
 extern BSPathingInterfaceID IMovementQueryPathingState_TypeString;
 
-class IMovementPathAgent {
+class IMovementQueryPathingState {
 public:
-    virtual ~IMovementPathAgent();
+    virtual ~IMovementQueryPathingState();
     virtual void GetCurrentRequest(BSTSmartPointer<BSPathingRequest>& arRequest);
-    virtual void unk10();
+    virtual void GetCurrentPath();
     virtual int GetRequestState(const BSTSmartPointer<BSPathingRequest>& arRequest);
     virtual int GetRequestResult(const BSTSmartPointer<BSPathingRequest>& arRequest);
 };
@@ -1038,7 +1038,7 @@ class MovementControllerNPC : public BSIntrusiveRefCounted {
 public:
     virtual void RegisterInterface();
     virtual void unk10();
-    virtual IMovementPathAgent* QueryInterface(BSPathingInterfaceID* apID);
+    virtual IMovementQueryPathingState* QueryInterface(BSPathingInterfaceID* apID);
 };
 
 enum FLY_STATE {
@@ -1192,7 +1192,7 @@ void BGSProcedureFlightGrab::ProcessLow(BGSProcessContext& arContext) const
                 spController = pActor->QMovementControllerNPC();
                 TESObjectREFR* pTargetRef = sptarget;
                 if (spController) {
-                    IMovementPathAgent* pAgent = spController->QueryInterface(&IMovementQueryPathingState_TypeString);
+                    IMovementQueryPathingState* pAgent = spController->QueryInterface(&IMovementQueryPathingState_TypeString);
                     if (pAgent) {
                         BSTSmartPointer<BSPathingRequest> sprequest;
                         pAgent->GetCurrentRequest(sprequest);

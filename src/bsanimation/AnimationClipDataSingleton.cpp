@@ -3313,19 +3313,19 @@ void NiStreamLoadBinary_int_NiBinaryStream(NiBinaryStream* binstream, void* valu
 
 // @f4 0x1416143c0
 namespace ns_NiStreamLoadBinary_bool_NiBinaryStream {
-struct Stream {
+struct NiBinaryStream {
     virtual void v0();
     virtual void v1();
     virtual void v2();
-    virtual void v3();
-    virtual void v4();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
     virtual int64_t Seek(void* buf, uint32_t mode);
-    int64_t pos;
+    int64_t m_uiAbsoluteCurrentPos;
     void NiStreamLoadBinary_bool_NiBinaryStream(void* buf);
 };
 
-void Stream::NiStreamLoadBinary_bool_NiBinaryStream(void* value) {
-    pos += Seek(value, 1);
+void NiBinaryStream::NiStreamLoadBinary_bool_NiBinaryStream(void* value) {
+    m_uiAbsoluteCurrentPos += Seek(value, 1);
 }
 }   // namespace ns_NiStreamLoadBinary_bool_NiBinaryStream
 

@@ -374,48 +374,48 @@ struct hkbModifierList
     int m_modifiers_m_size;
 };
 
-struct Object
+struct hkbModifier
 {
     virtual void unk00() = 0;
     virtual void unk08() = 0;
-    virtual void unk10() = 0;
-    virtual void unk18() = 0;
-    virtual void unk20() = 0;
-    virtual void unk28() = 0;
-    virtual void unk30() = 0;
-    virtual void unk38() = 0;
-    virtual void unk40() = 0;
-    virtual void unk48() = 0;
-    virtual void unk50() = 0;
-    virtual void unk58() = 0;
-    virtual void unk60() = 0;
-    virtual bool unk68(hkbCharacter* inner, Local* local) = 0;
-    virtual void unk70() = 0;
-    virtual void unk78() = 0;
-    virtual void unk80() = 0;
-    virtual void unk88() = 0;
-    virtual void unk90() = 0;
-    virtual void unk98() = 0;
-    virtual void unka0() = 0;
-    virtual void unka8() = 0;
-    virtual void unkb0() = 0;
-    virtual void unkb8() = 0;
-    virtual void unkc0() = 0;
-    virtual void unkc8(hkbContext* arg2, void* third) = 0;
+    virtual void getClassType() = 0;
+    virtual void deleteThisReferencedObject() = 0;
+    virtual void collectBindables() = 0;
+    virtual void copyVariablesToMembers() = 0;
+    virtual void copyVariableToEnable() = 0;
+    virtual void activate() = 0;
+    virtual void update() = 0;
+    virtual void handleEvent() = 0;
+    virtual void deactivate() = 0;
+    virtual void getMaxNumChildren() = 0;
+    virtual void getChildren() = 0;
+    virtual bool isValid(hkbCharacter* inner, Local* local) = 0;
+    virtual void precompute() = 0;
+    virtual void cloneNode() = 0;
+    virtual void createInternalState() = 0;
+    virtual void getInternalState() = 0;
+    virtual void getInternalStateUser() = 0;
+    virtual void setInternalState() = 0;
+    virtual void setInternalStateUser() = 0;
+    virtual void getActiveEvents() = 0;
+    virtual void getActiveVariablesSpecial() = 0;
+    virtual void modify() = 0;
+    virtual void predictiveModify() = 0;
+    virtual void modifySyncInfo(hkbContext* arg2, void* third) = 0;
 
     uint64_t field08;
-    uint64_t field10;
-    uint64_t field18;
+    uint64_t m_variableBindingSet;
+    uint64_t m_cachedBindables_m_data;
     uint64_t field20;
     uint64_t field28;
-    uint64_t field30;
-    uint64_t field38;
+    uint64_t m_userData;
+    uint64_t m_name;
     uint64_t field40;
-    uint64_t field48;
-    uint8_t flag50;
+    uint64_t m_nodeInfo;
+    uint8_t m_enable;
 };
 
-Object* hkbBehaviorGraph_getNodeClone(hkbBehaviorGraph* context, void* element);
+hkbModifier* hkbBehaviorGraph_getNodeClone(hkbBehaviorGraph* context, void* element);
 void hkStringPtr_ctor(void*);
 void hkStringPtr_dtor(void*);
 
@@ -429,17 +429,17 @@ void hkbModifierList_modifySyncInfo(hkbModifierList* self, hkbContext* arg2, voi
         hkbBehaviorGraph* context = arg2->m_rootBehavior;
         if (!context)
             context = arg2->inner->m_behaviorGraph;
-        Object* object = hkbBehaviorGraph_getNodeClone(context, *slot);
+        hkbModifier* object = hkbBehaviorGraph_getNodeClone(context, *slot);
 
-        if (object->flag50 == 0)
+        if (object->m_enable == 0)
             continue;
 
         Local local;
         hkStringPtr_ctor((void*)&local);
 
         hkbBehaviorGraph* checkContext = arg2->m_rootBehavior ? arg2->m_rootBehavior : arg2->inner->m_behaviorGraph;
-        if (checkContext->flag1ae == 0 || object->unk68(arg2->inner, &local))
-            object->unkc8(arg2, syncInfo);
+        if (checkContext->flag1ae == 0 || object->isValid(arg2->inner, &local))
+            object->modifySyncInfo(arg2, syncInfo);
 
         hkStringPtr_dtor((void*)&local);
     }
@@ -581,7 +581,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -591,7 +591,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hkbModifierList_operator_new(unsigned long long nbytes)
@@ -659,15 +659,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkbModifierList_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {

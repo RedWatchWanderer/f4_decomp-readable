@@ -476,7 +476,7 @@ extern "C" void BSSubIndexTriShape_KillCustomIndexBuffer(BSSubIndexTriShape* sel
 // @f4 0x141cd5140
 namespace ns_BSSubIndexTriShape_AdjustSegmentData {
 struct BSSubIndexTriShape;
-struct Object2;
+struct NiRefObject;
 struct BSGeometrySegmentData;
 
 struct BSSubIndexTriShape
@@ -486,11 +486,11 @@ struct BSSubIndexTriShape
     void AdjustSegmentData(unsigned int apArg2, unsigned int apArg3, unsigned int apArg4, bool apArg5);
 };
 
-struct Object2
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8;
+    virtual void* DeleteThis();
+    int m_uiRefCount;
 };
 
 struct BSGeometrySegmentData
@@ -503,29 +503,29 @@ struct BSGeometrySegmentData
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned char BSSegmentDataStorage_TagS[];
-Object2* MemoryManager_Allocate(void*, int, int, int);
+NiRefObject* MemoryManager_Allocate(void*, int, int, int);
 void* MemoryManager_UpdateInitState(void*, void*, int, int);
-Object2* BSGeometrySegmentData_ctor(Object2*);
-void* BSGeometrySegmentData_CopyFrom(Object2*, void*);
-void* BSGeometrySegmentData_AdjustSegmentData(Object2*, int, int, int, unsigned char);
+NiRefObject* BSGeometrySegmentData_ctor(NiRefObject*);
+void* BSGeometrySegmentData_CopyFrom(NiRefObject*, void*);
+void* BSGeometrySegmentData_AdjustSegmentData(NiRefObject*, int, int, int, unsigned char);
 void* NiObjectNET_GetOrCreateExtraData_lambda_015c1785(BSSubIndexTriShape*, void*, void*);
 
 void BSSubIndexTriShape::AdjustSegmentData(unsigned int auiSegmentIndex, unsigned int auiSubSegmentIndex, unsigned int auiNumPrimitives, bool abDisableAllOtherSegments)
 {
-    Object2* value7;
+    NiRefObject* value7;
     if (spSegmentData != 0)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
         {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence, auiSubSegmentIndex, auiNumPrimitives);
         }
-        Object2* result2 = (Object2*)(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x40, 0, 0));
+        NiRefObject* result2 = (NiRefObject*)(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x40, 0, 0));
         if (result2 != 0)
         {
             value7 = BSGeometrySegmentData_ctor(result2);
             if (value7 != 0)
             {
-                _InterlockedIncrement((long*)&value7->m8);
+                _InterlockedIncrement((long*)&value7->m_uiRefCount);
             }
         }
         else
@@ -542,7 +542,7 @@ void BSSubIndexTriShape::AdjustSegmentData(unsigned int auiSegmentIndex, unsigne
             if (value7 != 0)
             {
                 void* value11 = spSegmentData;
-                _InterlockedIncrement((long*)&value7->m8);
+                _InterlockedIncrement((long*)&value7->m_uiRefCount);
                 value12 = (BSGeometrySegmentData*)value11;
             }
             spSegmentData = (BSGeometrySegmentData*)value7;
@@ -557,9 +557,9 @@ void BSSubIndexTriShape::AdjustSegmentData(unsigned int auiSegmentIndex, unsigne
         }
         if (value7 != 0)
         {
-            if (_InterlockedDecrement((long*)&value7->m8) == 0)
+            if (_InterlockedDecrement((long*)&value7->m_uiRefCount) == 0)
             {
-                value7->vf1();
+                value7->DeleteThis();
             }
         }
     }

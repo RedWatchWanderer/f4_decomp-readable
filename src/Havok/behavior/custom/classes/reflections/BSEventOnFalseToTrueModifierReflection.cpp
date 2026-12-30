@@ -17,14 +17,14 @@ void finishLoadedObjectBSEventOnFalseToTrueModifier(void* apThis)
 namespace ns_cleanupLoadedObjectBSEventOnFalseToTrueModifier {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct BSEventOnFalseToTrueModifier;
 
-struct Object
+struct BSEventOnFalseToTrueModifier
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjectBSEventOnFalseToTrueModifier(Object* p)
+void cleanupLoadedObjectBSEventOnFalseToTrueModifier(BSEventOnFalseToTrueModifier* p)
 {
     p->vf0(0);
 }

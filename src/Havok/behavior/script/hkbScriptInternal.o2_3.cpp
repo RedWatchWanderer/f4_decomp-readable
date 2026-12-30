@@ -12877,7 +12877,7 @@ struct Action {
 #define VPAD5(n) VPAD1(n##0); VPAD1(n##1); VPAD1(n##2); VPAD1(n##3); VPAD1(n##4)
 #define VPAD25(n) VPAD5(n##0); VPAD5(n##1); VPAD5(n##2); VPAD5(n##3); VPAD5(n##4)
 
-struct Obj {
+struct CompilerParseAcceptor {
     VPAD25(0);
     VPAD25(1);
     VPAD25(2);
@@ -12890,7 +12890,7 @@ struct Obj {
 struct Prep {
     uint8_t unk00[0x10];
     void* p10;
-    Obj* obj18;
+    CompilerParseAcceptor* obj18;
 };
 
 extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t code, void* p);
@@ -13106,7 +13106,7 @@ struct Action {
     uint8_t unk14[0x1c];
 };
 
-struct Obj {
+struct CompilerParseAcceptor {
     virtual void v_pad_0() {}
     virtual void v_pad_1() {}
     virtual void v_pad_2() {}
@@ -13238,7 +13238,7 @@ struct Obj {
 struct Prep {
     uint8_t unk00[0x10];
     void* p10;
-    Obj* obj18;
+    CompilerParseAcceptor* obj18;
 };
 
 extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t code, void* p);
@@ -13262,7 +13262,7 @@ struct Action {
     uint8_t unk14[0x1c];
 };
 
-struct Obj {
+struct CompilerParseAcceptor {
     virtual void v_pad_0() {}
     virtual void v_pad_1() {}
     virtual void v_pad_2() {}
@@ -13393,7 +13393,7 @@ struct Obj {
 struct Prep {
     uint8_t unk00[0x10];
     void* p10;
-    Obj* obj18;
+    CompilerParseAcceptor* obj18;
 };
 
 extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t code, void* p);
@@ -13604,7 +13604,7 @@ struct Action {
     uint8_t unk14[0x1c];
 };
 
-struct Obj {
+struct CompilerParseAcceptor {
     virtual void v_pad_0() {}
     virtual void v_pad_1() {}
     virtual void v_pad_2() {}
@@ -13683,7 +13683,7 @@ struct Obj {
 struct Prep {
     uint8_t unk00[0x10];
     void* p10;
-    Obj* obj18;
+    CompilerParseAcceptor* obj18;
 };
 
 extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t code, void* p);
@@ -13707,7 +13707,7 @@ struct Action {
     uint8_t unk14[0x1c];
 };
 
-struct Obj {
+struct CompilerParseAcceptor {
     virtual void v_pad_0() {}
     virtual void v_pad_1() {}
     virtual void v_pad_2() {}
@@ -13848,7 +13848,7 @@ struct Obj {
 struct Prep {
     uint8_t unk00[0x10];
     void* p10;
-    Obj* obj18;
+    CompilerParseAcceptor* obj18;
 };
 
 extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t code, void* p);
@@ -13872,7 +13872,7 @@ struct Action {
     uint8_t unk14[0x1c];
 };
 
-struct Obj {
+struct CompilerParseAcceptor {
     virtual void v_pad_0() {}
     virtual void v_pad_1() {}
     virtual void v_pad_2() {}
@@ -14012,7 +14012,7 @@ struct Obj {
 struct Prep {
     uint8_t unk00[0x10];
     void* p10;
-    Obj* obj18;
+    CompilerParseAcceptor* obj18;
 };
 
 extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t code, void* p);
@@ -14036,7 +14036,7 @@ struct Action {
     uint8_t unk14[0x1c];
 };
 
-struct Obj {
+struct CompilerParseAcceptor {
     virtual void v_pad_0() {}
     virtual void v_pad_1() {}
     virtual void v_pad_2() {}
@@ -14134,7 +14134,7 @@ struct Obj {
 struct Prep {
     uint8_t unk00[0x10];
     void* p10;
-    Obj* obj18;
+    CompilerParseAcceptor* obj18;
 };
 
 extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t code, void* p);
@@ -14158,7 +14158,7 @@ struct Action {
     uint8_t unk14[0x1c];
 };
 
-struct Obj {
+struct CompilerParseAcceptor {
     virtual void v_pad_0() {}
     virtual void v_pad_1() {}
     virtual void v_pad_2() {}
@@ -14259,7 +14259,7 @@ struct Obj {
 struct Prep {
     uint8_t unk00[0x10];
     void* p10;
-    Obj* obj18;
+    CompilerParseAcceptor* obj18;
 };
 
 extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t code, void* p);
@@ -14283,7 +14283,7 @@ struct Action {
     uint8_t unk14[0x1c];
 };
 
-struct Obj {
+struct CompilerParseAcceptor {
     virtual void v_pad_0() {}
     virtual void v_pad_1() {}
     virtual void v_pad_2() {}
@@ -14383,7 +14383,7 @@ struct Obj {
 struct Prep {
     uint8_t unk00[0x10];
     void* p10;
-    Obj* obj18;
+    CompilerParseAcceptor* obj18;
 };
 
 extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t code, void* p);
@@ -14407,7 +14407,7 @@ struct Action {
     uint8_t unk14[0x1c];
 };
 
-struct Obj {
+struct CompilerParseAcceptor {
     virtual void v_pad_0() {}
     virtual void v_pad_1() {}
     virtual void v_pad_2() {}
@@ -14506,7 +14506,7 @@ struct Obj {
 struct Prep {
     uint8_t unk00[0x10];
     void* p10;
-    Obj* obj18;
+    CompilerParseAcceptor* obj18;
 };
 
 extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t code, void* p);
@@ -14530,7 +14530,7 @@ struct Action {
     uint8_t unk14[0x1c];
 };
 
-struct Obj {
+struct CompilerParseAcceptor {
     virtual void v_pad_0() {}
     virtual void v_pad_1() {}
     virtual void v_pad_2() {}
@@ -14627,7 +14627,7 @@ struct Obj {
 struct Prep {
     uint8_t unk00[0x10];
     void* p10;
-    Obj* obj18;
+    CompilerParseAcceptor* obj18;
 };
 
 extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t code, void* p);
@@ -14855,7 +14855,7 @@ struct Action {
     uint8_t unk14[0x1c];
 };
 
-struct Obj {
+struct CompilerParseAcceptor {
     virtual void v_pad_0() {}
     virtual void v_pad_1() {}
     virtual void v_pad_2() {}
@@ -15002,7 +15002,7 @@ struct Obj {
 struct Prep {
     uint8_t unk00[0x10];
     void* p10;
-    Obj* obj18;
+    CompilerParseAcceptor* obj18;
 };
 
 extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t code, void* p);
@@ -15231,7 +15231,7 @@ struct Action {
     uint8_t unk14[0x1c];
 };
 
-struct Obj {
+struct CompilerParseAcceptor {
     virtual void v_pad_0() {}
     virtual void v_pad_1() {}
     virtual void v_pad_2() {}
@@ -15381,7 +15381,7 @@ struct Obj {
 struct Prep {
     uint8_t unk00[0x10];
     void* p10;
-    Obj* obj18;
+    CompilerParseAcceptor* obj18;
 };
 
 extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t code, void* p);
@@ -15907,7 +15907,7 @@ struct Action {
     uint8_t unk14[0x1c];
 };
 
-struct Obj {
+struct CompilerParseAcceptor {
     virtual void v_pad_0() {}
     virtual void v_pad_1() {}
     virtual void v_pad_2() {}
@@ -16021,7 +16021,7 @@ struct Obj {
 struct Prep {
     uint8_t unk00[0x10];
     void* p10;
-    Obj* obj18;
+    CompilerParseAcceptor* obj18;
 };
 
 extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t code, void* p);
@@ -16045,7 +16045,7 @@ struct Action {
     uint8_t unk14[0x1c];
 };
 
-struct Obj {
+struct CompilerParseAcceptor {
     virtual void v_pad_0() {}
     virtual void v_pad_1() {}
     virtual void v_pad_2() {}
@@ -16152,7 +16152,7 @@ struct Obj {
 struct Prep {
     uint8_t unk00[0x10];
     void* p10;
-    Obj* obj18;
+    CompilerParseAcceptor* obj18;
 };
 
 extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t code, void* p);
@@ -16176,7 +16176,7 @@ struct Action {
     uint8_t unk14[0x1c];
 };
 
-struct Obj {
+struct CompilerParseAcceptor {
     virtual void v_pad_0() {}
     virtual void v_pad_1() {}
     virtual void v_pad_2() {}
@@ -16289,7 +16289,7 @@ struct Obj {
 struct Prep {
     uint8_t unk00[0x10];
     void* p10;
-    Obj* obj18;
+    CompilerParseAcceptor* obj18;
 };
 
 extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t code, void* p);
@@ -16313,7 +16313,7 @@ struct Action {
     uint8_t unk14[0x1c];
 };
 
-struct Obj {
+struct CompilerParseAcceptor {
     virtual void v_pad_0() {}
     virtual void v_pad_1() {}
     virtual void v_pad_2() {}
@@ -16438,7 +16438,7 @@ struct Obj {
 struct Prep {
     uint8_t unk00[0x10];
     void* p10;
-    Obj* obj18;
+    CompilerParseAcceptor* obj18;
 };
 
 extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t code, void* p);
@@ -16462,7 +16462,7 @@ struct Action {
     uint8_t unk14[0x1c];
 };
 
-struct Obj {
+struct CompilerParseAcceptor {
     virtual void v_pad_0() {}
     virtual void v_pad_1() {}
     virtual void v_pad_2() {}
@@ -16586,7 +16586,7 @@ struct Obj {
 struct Prep {
     uint8_t unk00[0x10];
     void* p10;
-    Obj* obj18;
+    CompilerParseAcceptor* obj18;
 };
 
 extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t code, void* p);
@@ -16782,7 +16782,7 @@ struct Action {
     uint8_t unk14[0x1c];
 };
 
-struct Obj {
+struct CompilerParseAcceptor {
     virtual void v_pad_0() {}
     virtual void v_pad_1() {}
     virtual void v_pad_2() {}
@@ -16897,7 +16897,7 @@ struct Obj {
 struct Prep {
     uint8_t unk00[0x10];
     void* p10;
-    Obj* obj18;
+    CompilerParseAcceptor* obj18;
 };
 
 extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t code, void* p);
@@ -16921,7 +16921,7 @@ struct Action {
     uint8_t unk14[0x1c];
 };
 
-struct Obj {
+struct CompilerParseAcceptor {
     virtual void v_pad_0() {}
     virtual void v_pad_1() {}
     virtual void v_pad_2() {}
@@ -17032,7 +17032,7 @@ struct Obj {
 struct Prep {
     uint8_t unk00[0x10];
     void* p10;
-    Obj* obj18;
+    CompilerParseAcceptor* obj18;
 };
 
 extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t code, void* p);
@@ -17191,7 +17191,7 @@ struct Action {
     uint8_t unk14[0x1c];
 };
 
-struct Obj {
+struct CompilerParseAcceptor {
     virtual void v_pad_0() {}
     virtual void v_pad_1() {}
     virtual void v_pad_2() {}
@@ -17297,7 +17297,7 @@ struct Obj {
 struct Prep {
     uint8_t unk00[0x10];
     void* p10;
-    Obj* obj18;
+    CompilerParseAcceptor* obj18;
 };
 
 extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t code, void* p);
@@ -17488,7 +17488,7 @@ struct Action {
     uint8_t unk14[0x1c];
 };
 
-struct Obj {
+struct CompilerParseAcceptor {
     virtual void v_pad_0() {}
     virtual void v_pad_1() {}
     virtual void v_pad_2() {}
@@ -17600,7 +17600,7 @@ struct Obj {
 struct Prep {
     uint8_t unk00[0x10];
     void* p10;
-    Obj* obj18;
+    CompilerParseAcceptor* obj18;
 };
 
 extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t code, void* p);
@@ -17766,7 +17766,7 @@ struct Action {
     uint8_t unk14[0x1c];
 };
 
-struct Obj {
+struct CompilerParseAcceptor {
     virtual void v_pad_0() {}
     virtual void v_pad_1() {}
     virtual void v_pad_2() {}
@@ -17849,7 +17849,7 @@ struct Obj {
 struct Prep {
     uint8_t unk00[0x10];
     void* p10;
-    Obj* obj18;
+    CompilerParseAcceptor* obj18;
 };
 
 extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t code, void* p);
@@ -17873,7 +17873,7 @@ struct Action {
     uint8_t unk14[0x1c];
 };
 
-struct Obj {
+struct CompilerParseAcceptor {
     virtual void v_pad_0() {}
     virtual void v_pad_1() {}
     virtual void v_pad_2() {}
@@ -17901,7 +17901,7 @@ struct Obj {
 struct Prep {
     uint8_t unk00[0x10];
     void* p10;
-    Obj* obj18;
+    CompilerParseAcceptor* obj18;
 };
 
 extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t code, void* p);
@@ -17925,7 +17925,7 @@ struct Action {
     uint8_t unk14[0x1c];
 };
 
-struct Obj {
+struct CompilerParseAcceptor {
     virtual void v_pad_0() {}
     virtual void v_pad_1() {}
     virtual void v_pad_2() {}
@@ -17955,7 +17955,7 @@ struct Obj {
 struct Prep {
     uint8_t unk00[0x10];
     void* p10;
-    Obj* obj18;
+    CompilerParseAcceptor* obj18;
 };
 
 extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t code, void* p);
@@ -17979,7 +17979,7 @@ struct Action {
     uint8_t unk14[0x1c];
 };
 
-struct Obj {
+struct CompilerParseAcceptor {
     virtual void v_pad_0() {}
     virtual void v_pad_1() {}
     virtual void v_pad_2() {}
@@ -18008,7 +18008,7 @@ struct Obj {
 struct Prep {
     uint8_t unk00[0x10];
     void* p10;
-    Obj* obj18;
+    CompilerParseAcceptor* obj18;
 };
 
 extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t code, void* p);
@@ -18032,7 +18032,7 @@ struct Action {
     uint8_t unk14[0x1c];
 };
 
-struct Obj {
+struct CompilerParseAcceptor {
     virtual void v_pad_0() {}
     virtual void v_pad_1() {}
     virtual void v_pad_2() {}
@@ -18059,7 +18059,7 @@ struct Obj {
 struct Prep {
     uint8_t unk00[0x10];
     void* p10;
-    Obj* obj18;
+    CompilerParseAcceptor* obj18;
 };
 
 extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t code, void* p);
@@ -18083,7 +18083,7 @@ struct Action {
     uint8_t unk14[0x1c];
 };
 
-struct Obj {
+struct CompilerParseAcceptor {
     virtual void v_pad_0() {}
     virtual void v_pad_1() {}
     virtual void v_pad_2() {}
@@ -18125,7 +18125,7 @@ struct Obj {
 struct Prep {
     uint8_t unk00[0x10];
     void* p10;
-    Obj* obj18;
+    CompilerParseAcceptor* obj18;
 };
 
 extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t code, void* p);
@@ -18254,7 +18254,7 @@ struct Action {
     uint8_t unk14[0x1c];
 };
 
-struct Obj {
+struct CompilerParseAcceptor {
     virtual void v_pad_0() {}
     virtual void v_pad_1() {}
     virtual void v_pad_2() {}
@@ -18300,7 +18300,7 @@ struct Obj {
 struct Prep {
     uint8_t unk00[0x10];
     void* p10;
-    Obj* obj18;
+    CompilerParseAcceptor* obj18;
 };
 
 extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t code, void* p);
@@ -18626,7 +18626,7 @@ struct Action {
     uint8_t unk14[0x1c];
 };
 
-struct Obj {
+struct CompilerParseAcceptor {
     virtual void v_pad_0() {}
     virtual void v_pad_1() {}
     virtual void v_pad_2() {}
@@ -18670,7 +18670,7 @@ struct Obj {
 struct Prep {
     uint8_t unk00[0x10];
     void* p10;
-    Obj* obj18;
+    CompilerParseAcceptor* obj18;
 };
 
 extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t code, void* p);
@@ -18694,7 +18694,7 @@ struct Action {
     uint8_t unk14[0x1c];
 };
 
-struct Obj {
+struct CompilerParseAcceptor {
     virtual void v_pad_0() {}
     virtual void v_pad_1() {}
     virtual void v_pad_2() {}
@@ -18737,7 +18737,7 @@ struct Obj {
 struct Prep {
     uint8_t unk00[0x10];
     void* p10;
-    Obj* obj18;
+    CompilerParseAcceptor* obj18;
 };
 
 extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t code, void* p);
@@ -18761,7 +18761,7 @@ struct Action {
     uint8_t unk14[0x1c];
 };
 
-struct Obj {
+struct CompilerParseAcceptor {
     virtual void v_pad_0() {}
     virtual void v_pad_1() {}
     virtual void v_pad_2() {}
@@ -18802,7 +18802,7 @@ struct Obj {
 struct Prep {
     uint8_t unk00[0x10];
     void* p10;
-    Obj* obj18;
+    CompilerParseAcceptor* obj18;
 };
 
 extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t code, void* p);
@@ -18826,7 +18826,7 @@ struct Action {
     uint8_t unk14[0x1c];
 };
 
-struct Obj {
+struct CompilerParseAcceptor {
     virtual void v_pad_0() {}
     virtual void v_pad_1() {}
     virtual void v_pad_2() {}
@@ -18866,7 +18866,7 @@ struct Obj {
 struct Prep {
     uint8_t unk00[0x10];
     void* p10;
-    Obj* obj18;
+    CompilerParseAcceptor* obj18;
 };
 
 extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t code, void* p);
@@ -18890,7 +18890,7 @@ struct Action {
     uint8_t unk14[0x1c];
 };
 
-struct Obj {
+struct CompilerParseAcceptor {
     virtual void v_pad_0() {}
     virtual void v_pad_1() {}
     virtual void v_pad_2() {}
@@ -18922,7 +18922,7 @@ struct Obj {
 struct Prep {
     uint8_t unk00[0x10];
     void* p10;
-    Obj* obj18;
+    CompilerParseAcceptor* obj18;
 };
 
 extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t code, void* p);
@@ -18946,7 +18946,7 @@ struct Action {
     uint8_t unk14[0x1c];
 };
 
-struct Obj {
+struct CompilerParseAcceptor {
     virtual void v_pad_0() {}
     virtual void v_pad_1() {}
     virtual void v_pad_2() {}
@@ -18981,7 +18981,7 @@ struct Obj {
 struct Prep {
     uint8_t unk00[0x10];
     void* p10;
-    Obj* obj18;
+    CompilerParseAcceptor* obj18;
 };
 
 extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t code, void* p);
@@ -19005,7 +19005,7 @@ struct Action {
     uint8_t unk14[0x1c];
 };
 
-struct Obj {
+struct CompilerParseAcceptor {
     virtual void v_pad_0() {}
     virtual void v_pad_1() {}
     virtual void v_pad_2() {}
@@ -19039,7 +19039,7 @@ struct Obj {
 struct Prep {
     uint8_t unk00[0x10];
     void* p10;
-    Obj* obj18;
+    CompilerParseAcceptor* obj18;
 };
 
 extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t code, void* p);
@@ -19217,7 +19217,7 @@ struct Action {
     uint8_t unk14[0x1c];
 };
 
-struct Obj {
+struct CompilerParseAcceptor {
     virtual void v_pad_0() {}
     virtual void v_pad_1() {}
     virtual void v_pad_2() {}
@@ -19254,7 +19254,7 @@ struct Obj {
 struct Prep {
     uint8_t unk00[0x10];
     void* p10;
-    Obj* obj18;
+    CompilerParseAcceptor* obj18;
 };
 
 extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t code, void* p);
@@ -19278,7 +19278,7 @@ struct Action {
     uint8_t unk14[0x1c];
 };
 
-struct Obj {
+struct CompilerParseAcceptor {
     virtual void v_pad_0() {}
     virtual void v_pad_1() {}
     virtual void v_pad_2() {}
@@ -19314,7 +19314,7 @@ struct Obj {
 struct Prep {
     uint8_t unk00[0x10];
     void* p10;
-    Obj* obj18;
+    CompilerParseAcceptor* obj18;
 };
 
 extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t code, void* p);
@@ -19427,7 +19427,7 @@ struct Action {
     uint8_t unk14[0x1c];
 };
 
-struct Obj {
+struct CompilerParseAcceptor {
     virtual void v_pad_0() {}
     virtual void v_pad_1() {}
     virtual void v_pad_2() {}
@@ -19466,7 +19466,7 @@ struct Obj {
 struct Prep {
     uint8_t unk00[0x10];
     void* p10;
-    Obj* obj18;
+    CompilerParseAcceptor* obj18;
 };
 
 extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t code, void* p);
@@ -19490,7 +19490,7 @@ struct Action {
     uint8_t unk14[0x1c];
 };
 
-struct Obj {
+struct CompilerParseAcceptor {
     virtual void v_pad_0() {}
     virtual void v_pad_1() {}
     virtual void v_pad_2() {}
@@ -19528,7 +19528,7 @@ struct Obj {
 struct Prep {
     uint8_t unk00[0x10];
     void* p10;
-    Obj* obj18;
+    CompilerParseAcceptor* obj18;
 };
 
 extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t code, void* p);
@@ -19552,7 +19552,7 @@ struct Action {
     uint8_t unk14[0x1c];
 };
 
-struct Obj {
+struct CompilerParseAcceptor {
     virtual void v_pad_0() {}
     virtual void v_pad_1() {}
     virtual void v_pad_2() {}
@@ -19578,7 +19578,7 @@ struct Obj {
 struct Prep {
     uint8_t unk00[0x10];
     void* p10;
-    Obj* obj18;
+    CompilerParseAcceptor* obj18;
 };
 
 extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t code, void* p);
@@ -19602,7 +19602,7 @@ struct Action {
     uint8_t unk14[0x1c];
 };
 
-struct Obj {
+struct CompilerParseAcceptor {
     virtual void v_pad_0() {}
     virtual void v_pad_1() {}
     virtual void v_pad_2() {}
@@ -19665,7 +19665,7 @@ struct Obj {
 struct Prep {
     uint8_t unk00[0x10];
     void* p10;
-    Obj* obj18;
+    CompilerParseAcceptor* obj18;
 };
 
 extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t code, void* p);
@@ -19689,7 +19689,7 @@ struct Action {
     uint8_t unk14[0x1c];
 };
 
-struct Obj {
+struct CompilerParseAcceptor {
     virtual void v_pad_0() {}
     virtual void v_pad_1() {}
     virtual void v_pad_2() {}
@@ -19749,7 +19749,7 @@ struct Obj {
 struct Prep {
     uint8_t unk00[0x10];
     void* p10;
-    Obj* obj18;
+    CompilerParseAcceptor* obj18;
 };
 
 extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t code, void* p);
@@ -19773,7 +19773,7 @@ struct Action {
     uint8_t unk14[0x1c];
 };
 
-struct Obj {
+struct CompilerParseAcceptor {
     virtual void v_pad_0() {}
     virtual void v_pad_1() {}
     virtual void v_pad_2() {}
@@ -19832,7 +19832,7 @@ struct Obj {
 struct Prep {
     uint8_t unk00[0x10];
     void* p10;
-    Obj* obj18;
+    CompilerParseAcceptor* obj18;
 };
 
 extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t code, void* p);
@@ -19856,7 +19856,7 @@ struct Action {
     uint8_t unk14[0x1c];
 };
 
-struct Obj {
+struct CompilerParseAcceptor {
     virtual void v_pad_0() {}
     virtual void v_pad_1() {}
     virtual void v_pad_2() {}
@@ -19945,7 +19945,7 @@ struct Obj {
 struct Prep {
     uint8_t unk00[0x10];
     void* p10;
-    Obj* obj18;
+    CompilerParseAcceptor* obj18;
 };
 
 extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t code, void* p);
@@ -20115,7 +20115,7 @@ struct Action {
     uint8_t unk14[0x1c];
 };
 
-struct Obj {
+struct CompilerParseAcceptor {
     virtual void v_pad_0() {}
     virtual void v_pad_1() {}
     virtual void v_pad_2() {}
@@ -20208,7 +20208,7 @@ struct Obj {
 struct Prep {
     uint8_t unk00[0x10];
     void* p10;
-    Obj* obj18;
+    CompilerParseAcceptor* obj18;
 };
 
 extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t code, void* p);
@@ -20232,7 +20232,7 @@ struct Action {
     uint8_t unk14[0x1c];
 };
 
-struct Obj {
+struct CompilerParseAcceptor {
     virtual void v_pad_0() {}
     virtual void v_pad_1() {}
     virtual void v_pad_2() {}
@@ -20324,7 +20324,7 @@ struct Obj {
 struct Prep {
     uint8_t unk00[0x10];
     void* p10;
-    Obj* obj18;
+    CompilerParseAcceptor* obj18;
 };
 
 extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t code, void* p);
@@ -20497,7 +20497,7 @@ struct Action {
     uint8_t unk14[0x1c];
 };
 
-struct Obj {
+struct CompilerParseAcceptor {
     virtual void v_pad_0() {}
     virtual void v_pad_1() {}
     virtual void v_pad_2() {}
@@ -20584,7 +20584,7 @@ struct Obj {
 struct Prep {
     uint8_t unk00[0x10];
     void* p10;
-    Obj* obj18;
+    CompilerParseAcceptor* obj18;
 };
 
 extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t code, void* p);
@@ -20608,7 +20608,7 @@ struct Action {
     uint8_t unk14[0x1c];
 };
 
-struct Obj {
+struct CompilerParseAcceptor {
     virtual void v_pad_0() {}
     virtual void v_pad_1() {}
     virtual void v_pad_2() {}
@@ -20698,7 +20698,7 @@ struct Obj {
 struct Prep {
     uint8_t unk00[0x10];
     void* p10;
-    Obj* obj18;
+    CompilerParseAcceptor* obj18;
 };
 
 extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t code, void* p);
@@ -20722,7 +20722,7 @@ struct Action {
     uint8_t unk14[0x1c];
 };
 
-struct Obj {
+struct CompilerParseAcceptor {
     virtual void v_pad_0() {}
     virtual void v_pad_1() {}
     virtual void v_pad_2() {}
@@ -20787,7 +20787,7 @@ struct Obj {
 struct Prep {
     uint8_t unk00[0x10];
     void* p10;
-    Obj* obj18;
+    CompilerParseAcceptor* obj18;
 };
 
 extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t code, void* p);
@@ -20811,7 +20811,7 @@ struct Action {
     uint8_t unk14[0x1c];
 };
 
-struct Obj {
+struct CompilerParseAcceptor {
     virtual void v_pad_0() {}
     virtual void v_pad_1() {}
     virtual void v_pad_2() {}
@@ -20875,7 +20875,7 @@ struct Obj {
 struct Prep {
     uint8_t unk00[0x10];
     void* p10;
-    Obj* obj18;
+    CompilerParseAcceptor* obj18;
 };
 
 extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t code, void* p);
@@ -20899,7 +20899,7 @@ struct Action {
     uint8_t unk14[0x1c];
 };
 
-struct Obj {
+struct CompilerParseAcceptor {
     virtual void v_pad_0() {}
     virtual void v_pad_1() {}
     virtual void v_pad_2() {}
@@ -20994,7 +20994,7 @@ struct Obj {
 struct Prep {
     uint8_t unk00[0x10];
     void* p10;
-    Obj* obj18;
+    CompilerParseAcceptor* obj18;
 };
 
 extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t code, void* p);
@@ -21144,7 +21144,7 @@ struct Action {
     uint8_t unk14[0x1c];
 };
 
-struct Obj {
+struct CompilerParseAcceptor {
     virtual void v_pad_0() {}
     virtual void v_pad_1() {}
     virtual void v_pad_2() {}
@@ -21210,7 +21210,7 @@ struct Obj {
 struct Prep {
     uint8_t unk00[0x10];
     void* p10;
-    Obj* obj18;
+    CompilerParseAcceptor* obj18;
 };
 
 extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t code, void* p);
@@ -21576,7 +21576,7 @@ struct Action {
     uint8_t unk14[0x1c];
 };
 
-struct Obj {
+struct CompilerParseAcceptor {
     virtual void v_pad_0() {}
     virtual void v_pad_1() {}
     virtual void v_pad_2() {}
@@ -21672,7 +21672,7 @@ struct Obj {
 struct Prep {
     uint8_t unk00[0x10];
     void* p10;
-    Obj* obj18;
+    CompilerParseAcceptor* obj18;
 };
 
 extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t code, void* p);
@@ -21992,7 +21992,7 @@ struct Action {
     uint8_t unk14[0x1c];
 };
 
-struct Obj {
+struct CompilerParseAcceptor {
     virtual void v_pad_0() {}
     virtual void v_pad_1() {}
     virtual void v_pad_2() {}
@@ -22054,7 +22054,7 @@ struct Obj {
 struct Prep {
     uint8_t unk00[0x10];
     void* p10;
-    Obj* obj18;
+    CompilerParseAcceptor* obj18;
 };
 
 extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t code, void* p);
@@ -22078,7 +22078,7 @@ struct Action {
     uint8_t unk14[0x1c];
 };
 
-struct Obj {
+struct CompilerParseAcceptor {
     virtual void v_pad_0() {}
     virtual void v_pad_1() {}
     virtual void v_pad_2() {}
@@ -22132,7 +22132,7 @@ struct Obj {
 struct Prep {
     uint8_t unk00[0x10];
     void* p10;
-    Obj* obj18;
+    CompilerParseAcceptor* obj18;
 };
 
 extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t code, void* p);
@@ -22519,7 +22519,7 @@ struct Action {
     uint8_t unk14[0x1c];
 };
 
-struct Obj {
+struct CompilerParseAcceptor {
     virtual void v_pad_0() {}
     virtual void v_pad_1() {}
     virtual void v_pad_2() {}
@@ -22605,7 +22605,7 @@ struct Obj {
 struct Prep {
     uint8_t unk00[0x10];
     void* p10;
-    Obj* obj18;
+    CompilerParseAcceptor* obj18;
 };
 
 extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t code, void* p);
@@ -22629,7 +22629,7 @@ struct Action {
     uint8_t unk14[0x1c];
 };
 
-struct Obj {
+struct CompilerParseAcceptor {
     virtual void v_pad_0() {}
     virtual void v_pad_1() {}
     virtual void v_pad_2() {}
@@ -22714,7 +22714,7 @@ struct Obj {
 struct Prep {
     uint8_t unk00[0x10];
     void* p10;
-    Obj* obj18;
+    CompilerParseAcceptor* obj18;
 };
 
 extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t code, void* p);
@@ -23298,7 +23298,7 @@ struct Action {
     uint8_t unk14[0x1c];
 };
 
-struct Obj {
+struct CompilerParseAcceptor {
     virtual void v_pad_0() {}
     virtual void v_pad_1() {}
     virtual void v_pad_2() {}
@@ -23371,7 +23371,7 @@ struct Obj {
 struct Prep {
     uint8_t unk00[0x10];
     void* p10;
-    Obj* obj18;
+    CompilerParseAcceptor* obj18;
 };
 
 extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t code, void* p);
@@ -23395,7 +23395,7 @@ struct Action {
     uint8_t unk14[0x1c];
 };
 
-struct Obj {
+struct CompilerParseAcceptor {
     virtual void v_pad_0() {}
     virtual void v_pad_1() {}
     virtual void v_pad_2() {}
@@ -23466,7 +23466,7 @@ struct Obj {
 struct Prep {
     uint8_t unk00[0x10];
     void* p10;
-    Obj* obj18;
+    CompilerParseAcceptor* obj18;
 };
 
 extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t code, void* p);
@@ -23490,7 +23490,7 @@ struct Action {
     uint8_t unk14[0x1c];
 };
 
-struct Obj {
+struct CompilerParseAcceptor {
     virtual void v_pad_0() {}
     virtual void v_pad_1() {}
     virtual void v_pad_2() {}
@@ -23565,7 +23565,7 @@ struct Obj {
 struct Prep {
     uint8_t unk00[0x10];
     void* p10;
-    Obj* obj18;
+    CompilerParseAcceptor* obj18;
 };
 
 extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t code, void* p);
@@ -23589,7 +23589,7 @@ struct Action {
     uint8_t unk14[0x1c];
 };
 
-struct Obj {
+struct CompilerParseAcceptor {
     virtual void v_pad_0() {}
     virtual void v_pad_1() {}
     virtual void v_pad_2() {}
@@ -23659,7 +23659,7 @@ struct Obj {
 struct Prep {
     uint8_t unk00[0x10];
     void* p10;
-    Obj* obj18;
+    CompilerParseAcceptor* obj18;
 };
 
 extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t code, void* p);
@@ -23874,7 +23874,7 @@ struct Action {
     uint8_t unk14[0x1c];
 };
 
-struct Obj {
+struct CompilerParseAcceptor {
     virtual void v_pad_0() {}
     virtual void v_pad_1() {}
     virtual void v_pad_2() {}
@@ -23943,7 +23943,7 @@ struct Obj {
 struct Prep {
     uint8_t unk00[0x10];
     void* p10;
-    Obj* obj18;
+    CompilerParseAcceptor* obj18;
 };
 
 extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t code, void* p);
@@ -24093,7 +24093,7 @@ struct Action {
     uint8_t unk14[0x1c];
 };
 
-struct Obj {
+struct CompilerParseAcceptor {
     virtual void v_pad_0() {}
     virtual void v_pad_1() {}
     virtual void v_pad_2() {}
@@ -24160,7 +24160,7 @@ struct Obj {
 struct Prep {
     uint8_t unk00[0x10];
     void* p10;
-    Obj* obj18;
+    CompilerParseAcceptor* obj18;
 };
 
 extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t code, void* p);
@@ -24184,7 +24184,7 @@ struct Action {
     uint8_t unk14[0x1c];
 };
 
-struct Obj {
+struct CompilerParseAcceptor {
     virtual void v_pad_0() {}
     virtual void v_pad_1() {}
     virtual void v_pad_2() {}
@@ -24336,7 +24336,7 @@ struct Obj {
 struct Prep {
     uint8_t unk00[0x10];
     void* p10;
-    Obj* obj18;
+    CompilerParseAcceptor* obj18;
 };
 
 extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t code, void* p);
@@ -24815,7 +24815,7 @@ struct Action {
     uint8_t unk14[0x1c];
 };
 
-struct Obj {
+struct CompilerParseAcceptor {
     virtual void v_pad_0() {}
     virtual void v_pad_1() {}
     virtual void v_pad_2() {}
@@ -24896,7 +24896,7 @@ struct Obj {
 struct Prep {
     uint8_t unk00[0x10];
     void* p10;
-    Obj* obj18;
+    CompilerParseAcceptor* obj18;
 };
 
 extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t code, void* p);
@@ -25051,7 +25051,7 @@ struct Action {
     uint8_t unk14[0x1c];
 };
 
-struct Obj {
+struct CompilerParseAcceptor {
     virtual void v_pad_0() {}
     virtual void v_pad_1() {}
     virtual void v_pad_2() {}
@@ -25178,7 +25178,7 @@ struct Obj {
 struct Prep {
     uint8_t unk00[0x10];
     void* p10;
-    Obj* obj18;
+    CompilerParseAcceptor* obj18;
 };
 
 extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t code, void* p);
@@ -25202,7 +25202,7 @@ struct Action {
     uint8_t unk14[0x1c];
 };
 
-struct Obj {
+struct CompilerParseAcceptor {
     virtual void v_pad_0() {}
     virtual void v_pad_1() {}
     virtual void v_pad_2() {}
@@ -25328,7 +25328,7 @@ struct Obj {
 struct Prep {
     uint8_t unk00[0x10];
     void* p10;
-    Obj* obj18;
+    CompilerParseAcceptor* obj18;
 };
 
 extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t code, void* p);
@@ -25352,7 +25352,7 @@ struct Action {
     uint8_t unk14[0x1c];
 };
 
-struct Obj {
+struct CompilerParseAcceptor {
     virtual void v_pad_0() {}
     virtual void v_pad_1() {}
     virtual void v_pad_2() {}
@@ -25457,7 +25457,7 @@ struct Obj {
 struct Prep {
     uint8_t unk00[0x10];
     void* p10;
-    Obj* obj18;
+    CompilerParseAcceptor* obj18;
 };
 
 extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t code, void* p);
@@ -25481,7 +25481,7 @@ struct Action {
     uint8_t unk14[0x1c];
 };
 
-struct Obj {
+struct CompilerParseAcceptor {
     virtual void v_pad_0() {}
     virtual void v_pad_1() {}
     virtual void v_pad_2() {}
@@ -25584,7 +25584,7 @@ struct Obj {
 struct Prep {
     uint8_t unk00[0x10];
     void* p10;
-    Obj* obj18;
+    CompilerParseAcceptor* obj18;
 };
 
 extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t code, void* p);
@@ -25770,7 +25770,7 @@ struct Action {
     uint8_t unk14[0x1c];
 };
 
-struct Obj {
+struct CompilerParseAcceptor {
     virtual void v_pad_0() {}
     virtual void v_pad_1() {}
     virtual void v_pad_2() {}
@@ -25872,7 +25872,7 @@ struct Obj {
 struct Prep {
     uint8_t unk00[0x10];
     void* p10;
-    Obj* obj18;
+    CompilerParseAcceptor* obj18;
 };
 
 extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t code, void* p);
@@ -25896,7 +25896,7 @@ struct Action {
     uint8_t unk14[0x1c];
 };
 
-struct Obj {
+struct CompilerParseAcceptor {
     virtual void v_pad_0() {}
     virtual void v_pad_1() {}
     virtual void v_pad_2() {}
@@ -25947,7 +25947,7 @@ struct Obj {
 struct Prep {
     uint8_t unk00[0x10];
     void* p10;
-    Obj* obj18;
+    CompilerParseAcceptor* obj18;
 };
 
 extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t code, void* p);
@@ -25971,7 +25971,7 @@ struct Action {
     uint8_t unk14[0x1c];
 };
 
-struct Obj {
+struct CompilerParseAcceptor {
     virtual void v_pad_0() {}
     virtual void v_pad_1() {}
     virtual void v_pad_2() {}
@@ -26021,7 +26021,7 @@ struct Obj {
 struct Prep {
     uint8_t unk00[0x10];
     void* p10;
-    Obj* obj18;
+    CompilerParseAcceptor* obj18;
 };
 
 extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t code, void* p);
@@ -26045,7 +26045,7 @@ struct Action {
     uint8_t unk14[0x1c];
 };
 
-struct Obj {
+struct CompilerParseAcceptor {
     virtual void v_pad_0() {}
     virtual void v_pad_1() {}
     virtual void v_pad_2() {}
@@ -26098,7 +26098,7 @@ struct Obj {
 struct Prep {
     uint8_t unk00[0x10];
     void* p10;
-    Obj* obj18;
+    CompilerParseAcceptor* obj18;
 };
 
 extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t code, void* p);
@@ -26122,7 +26122,7 @@ struct Action {
     uint8_t unk14[0x1c];
 };
 
-struct Obj {
+struct CompilerParseAcceptor {
     virtual void v_pad_0() {}
     virtual void v_pad_1() {}
     virtual void v_pad_2() {}
@@ -26174,7 +26174,7 @@ struct Obj {
 struct Prep {
     uint8_t unk00[0x10];
     void* p10;
-    Obj* obj18;
+    CompilerParseAcceptor* obj18;
 };
 
 extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t code, void* p);
@@ -26198,7 +26198,7 @@ struct Action {
     uint8_t unk14[0x1c];
 };
 
-struct Obj {
+struct CompilerParseAcceptor {
     virtual void v_pad_0() {}
     virtual void v_pad_1() {}
     virtual void v_pad_2() {}
@@ -26247,7 +26247,7 @@ struct Obj {
 struct Prep {
     uint8_t unk00[0x10];
     void* p10;
-    Obj* obj18;
+    CompilerParseAcceptor* obj18;
 };
 
 extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t code, void* p);
@@ -26271,7 +26271,7 @@ struct Action {
     uint8_t unk14[0x1c];
 };
 
-struct Obj {
+struct CompilerParseAcceptor {
     virtual void v_pad_0() {}
     virtual void v_pad_1() {}
     virtual void v_pad_2() {}
@@ -26319,7 +26319,7 @@ struct Obj {
 struct Prep {
     uint8_t unk00[0x10];
     void* p10;
-    Obj* obj18;
+    CompilerParseAcceptor* obj18;
 };
 
 extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t code, void* p);
@@ -26343,7 +26343,7 @@ struct Action {
     uint8_t unk14[0x1c];
 };
 
-struct Obj {
+struct CompilerParseAcceptor {
     virtual void v_pad_0() {}
     virtual void v_pad_1() {}
     virtual void v_pad_2() {}
@@ -26419,7 +26419,7 @@ struct Obj {
 struct Prep {
     uint8_t unk00[0x10];
     void* p10;
-    Obj* obj18;
+    CompilerParseAcceptor* obj18;
 };
 
 extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t code, void* p);
@@ -26579,7 +26579,7 @@ struct Action {
     uint8_t unk14[0x1c];
 };
 
-struct Obj {
+struct CompilerParseAcceptor {
     virtual void v_pad_0() {}
     virtual void v_pad_1() {}
     virtual void v_pad_2() {}
@@ -26656,7 +26656,7 @@ struct Obj {
 struct Prep {
     uint8_t unk00[0x10];
     void* p10;
-    Obj* obj18;
+    CompilerParseAcceptor* obj18;
 };
 
 extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t code, void* p);
@@ -26866,7 +26866,7 @@ struct Action {
     uint8_t unk14[0x1c];
 };
 
-struct Obj {
+struct CompilerParseAcceptor {
     virtual void v_pad_0() {}
     virtual void v_pad_1() {}
     virtual void v_pad_2() {}
@@ -27004,7 +27004,7 @@ struct Obj {
 struct Prep {
     uint8_t unk00[0x10];
     void* p10;
-    Obj* obj18;
+    CompilerParseAcceptor* obj18;
 };
 
 extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t code, void* p);
@@ -27028,7 +27028,7 @@ struct Action {
     uint8_t unk14[0x1c];
 };
 
-struct Obj {
+struct CompilerParseAcceptor {
     virtual void v_pad_0() {}
     virtual void v_pad_1() {}
     virtual void v_pad_2() {}
@@ -27167,7 +27167,7 @@ struct Obj {
 struct Prep {
     uint8_t unk00[0x10];
     void* p10;
-    Obj* obj18;
+    CompilerParseAcceptor* obj18;
 };
 
 extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t code, void* p);
@@ -27191,7 +27191,7 @@ struct Action {
     uint8_t unk14[0x1c];
 };
 
-struct Obj {
+struct CompilerParseAcceptor {
     virtual void v_pad_0() {}
     virtual void v_pad_1() {}
     virtual void v_pad_2() {}
@@ -27328,7 +27328,7 @@ struct Obj {
 struct Prep {
     uint8_t unk00[0x10];
     void* p10;
-    Obj* obj18;
+    CompilerParseAcceptor* obj18;
 };
 
 extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t code, void* p);
@@ -27352,7 +27352,7 @@ struct Action {
     uint8_t unk14[0x1c];
 };
 
-struct Obj {
+struct CompilerParseAcceptor {
     virtual void v_pad_0() {}
     virtual void v_pad_1() {}
     virtual void v_pad_2() {}
@@ -27469,7 +27469,7 @@ struct Obj {
 struct Prep {
     uint8_t unk00[0x10];
     void* p10;
-    Obj* obj18;
+    CompilerParseAcceptor* obj18;
 };
 
 extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t code, void* p);
@@ -27493,7 +27493,7 @@ struct Action {
     uint8_t unk14[0x1c];
 };
 
-struct Obj {
+struct CompilerParseAcceptor {
     virtual void v_pad_0() {}
     virtual void v_pad_1() {}
     virtual void v_pad_2() {}
@@ -27609,7 +27609,7 @@ struct Obj {
 struct Prep {
     uint8_t unk00[0x10];
     void* p10;
-    Obj* obj18;
+    CompilerParseAcceptor* obj18;
 };
 
 extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t code, void* p);
@@ -27633,7 +27633,7 @@ struct Action {
     uint8_t unk14[0x1c];
 };
 
-struct Obj {
+struct CompilerParseAcceptor {
     virtual void v_pad_0() {}
     virtual void v_pad_1() {}
     virtual void v_pad_2() {}
@@ -27769,7 +27769,7 @@ struct Obj {
 struct Prep {
     uint8_t unk00[0x10];
     void* p10;
-    Obj* obj18;
+    CompilerParseAcceptor* obj18;
 };
 
 extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t code, void* p);
@@ -27793,7 +27793,7 @@ struct Action {
     uint8_t unk14[0x1c];
 };
 
-struct Obj {
+struct CompilerParseAcceptor {
     virtual void v_pad_0() {}
     virtual void v_pad_1() {}
     virtual void v_pad_2() {}
@@ -27928,7 +27928,7 @@ struct Obj {
 struct Prep {
     uint8_t unk00[0x10];
     void* p10;
-    Obj* obj18;
+    CompilerParseAcceptor* obj18;
 };
 
 extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t code, void* p);
@@ -27952,7 +27952,7 @@ struct Action {
     uint8_t unk14[0x1c];
 };
 
-struct Obj {
+struct CompilerParseAcceptor {
     virtual void v_pad_0() {}
     virtual void v_pad_1() {}
     virtual void v_pad_2() {}
@@ -28075,7 +28075,7 @@ struct Obj {
 struct Prep {
     uint8_t unk00[0x10];
     void* p10;
-    Obj* obj18;
+    CompilerParseAcceptor* obj18;
 };
 
 extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t code, void* p);
@@ -28099,7 +28099,7 @@ struct Action {
     uint8_t unk14[0x1c];
 };
 
-struct Obj {
+struct CompilerParseAcceptor {
     virtual void v_pad_0() {}
     virtual void v_pad_1() {}
     virtual void v_pad_2() {}
@@ -28217,7 +28217,7 @@ struct Obj {
 struct Prep {
     uint8_t unk00[0x10];
     void* p10;
-    Obj* obj18;
+    CompilerParseAcceptor* obj18;
 };
 
 extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t code, void* p);
@@ -28596,7 +28596,7 @@ struct Action {
     uint8_t unk14[0x1c];
 };
 
-struct Obj {
+struct CompilerParseAcceptor {
     virtual void v_pad_0() {}
     virtual void v_pad_1() {}
     virtual void v_pad_2() {}
@@ -28621,7 +28621,7 @@ struct Obj {
 struct Prep {
     uint8_t unk00[0x10];
     void* p10;
-    Obj* obj18;
+    CompilerParseAcceptor* obj18;
 };
 
 extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t code, void* p);
@@ -28645,7 +28645,7 @@ struct Action {
     uint8_t unk14[0x1c];
 };
 
-struct Obj {
+struct CompilerParseAcceptor {
     virtual void v_pad_0() {}
     virtual void v_pad_1() {}
     virtual void v_pad_2() {}
@@ -28669,7 +28669,7 @@ struct Obj {
 struct Prep {
     uint8_t unk00[0x10];
     void* p10;
-    Obj* obj18;
+    CompilerParseAcceptor* obj18;
 };
 
 extern "C" void hkbInternal_hks_Preprocessor_Action_init(Action* tok, uint32_t code, void* p);

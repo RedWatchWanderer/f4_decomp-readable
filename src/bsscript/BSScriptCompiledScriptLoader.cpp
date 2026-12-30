@@ -202,14 +202,14 @@ struct CompiledScriptLoader
 struct IStore
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void* vf8();
+    virtual void GetSize();
+    virtual void GetPosition();
+    virtual void Seek();
+    virtual void Read();
+    virtual void Write();
+    virtual void Open();
+    virtual void Close();
+    virtual void* StoreName();
 };
 
 struct StackObj20
@@ -236,7 +236,7 @@ int CompiledScriptLoader::ReadStringTable()
     void* value10 = this;
     if (result == 0)
     {
-        void* result2 = pScriptStore->vf8();
+        void* result2 = pScriptStore->StoreName();
         void* result3 = BSFixedString_QString(result2);
         void* value4 = rErrorHandler;
         BSScript_ICachedErrorMessage_ctor(&tmp);
@@ -8215,7 +8215,7 @@ namespace ns_BSTScatterTableKernel_GetAt_BSScriptCompiledScriptLoader_2 {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSScriptCompiledScriptLoader_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
@@ -8245,7 +8245,7 @@ namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_BSS
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_BSScript_BSScriptCompiledScriptLoader_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
@@ -11439,7 +11439,7 @@ struct Object2;
 
 struct FunctionDebugInfo
 {
-    int m0; // +0x0
+    int eFunctionType; // +0x0
     uint8_t pad4[0x4];
     unsigned char m8; // +0x8
     uint8_t pad9[0x7];
@@ -11447,11 +11447,11 @@ struct FunctionDebugInfo
     uint8_t pad11[0x7];
     unsigned char m18; // +0x18
     uint8_t pad19[0x7];
-    void* m20; // +0x20
-    void* m28; // +0x28
-    int m30; // +0x30
+    void* InstructionLineNumberA_pScrapHeap; // +0x20
+    void* InstructionLineNumberA_pBuffer; // +0x28
+    int InstructionLineNumberA_uiAllocSize; // +0x30
     uint8_t pad34[0x4];
-    int m38; // +0x38
+    int InstructionLineNumberA_iSize; // +0x38
     void Swap(Object2* apArg2);
 };
 
@@ -11480,8 +11480,8 @@ void FunctionDebugInfo::Swap(Object2* arOther)
 {
     __int64 tmp;
     int value = arOther->m0;
-    arOther->m0 = m0;
-    m0 = value;
+    arOther->m0 = eFunctionType;
+    eFunctionType = value;
     BSFixedString_ctor_3(&tmp, &arOther->m8);
     BSFixedString_operator_assign_2(&arOther->m8, &m8);
     BSFixedString_operator_assign_2(&m8, &tmp);
@@ -11495,18 +11495,18 @@ void FunctionDebugInfo::Swap(Object2* arOther)
     BSFixedString_operator_assign_2(&m18, &tmp);
     BSFixedString_dtor(&tmp);
     int value3 = arOther->m38;
-    arOther->m38 = m38;
-    m38 = value3;
+    arOther->m38 = InstructionLineNumberA_iSize;
+    InstructionLineNumberA_iSize = value3;
     void* value5 = (&arOther->m20)[0];
-    (&arOther->m20)[0] = (&m20)[0];
-    (&m20)[0] = value5;
+    (&arOther->m20)[0] = (&InstructionLineNumberA_pScrapHeap)[0];
+    (&InstructionLineNumberA_pScrapHeap)[0] = value5;
     void* value7 = arOther->m28;
-    arOther->m28 = m28;
-    m28 = value7;
+    arOther->m28 = InstructionLineNumberA_pBuffer;
+    InstructionLineNumberA_pBuffer = value7;
     int value9 = arOther->m30;
-    arOther->m30 = (&m30)[0];
-    int value10 = m30;
-    m30 = value9;
+    arOther->m30 = (&InstructionLineNumberA_uiAllocSize)[0];
+    int value10 = InstructionLineNumberA_uiAllocSize;
+    InstructionLineNumberA_uiAllocSize = value9;
 }
 }   // namespace ns_BSScript_UnlinkedTypes_FunctionDebugInfo_Swap
 

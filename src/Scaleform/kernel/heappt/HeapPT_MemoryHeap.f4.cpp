@@ -2076,16 +2076,16 @@ void MemoryHeapPT::SetLimit(UPInt newLimit)
 
 // @f4 0x142121140
 namespace ns_Scaleform_MemoryHeapPT_checkIntegrity {
-struct Item {
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
-    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
+struct MemoryHeap {
+    virtual void v00(); virtual void CreateArena(); virtual void DestroyArena(); virtual void ArenaIsEmpty(); virtual void CreateHeap(); virtual void SetLimitHandler(); virtual void SetLimit(); virtual void AddRef();
+    virtual void Release(); virtual void v09(); virtual void v10(); virtual void Realloc(); virtual void Free(); virtual void v13(); virtual void v14(); virtual void GetAllocHeap();
+    virtual void GetUsableSize(); virtual void AllocSysDirect(); virtual void FreeSysDirect(); virtual void GetStats(); virtual void GetFootprint(); virtual void GetTotalFootprint(); virtual void GetUsedSpace(); virtual void GetTotalUsedSpace();
+    virtual void GetRootStats(); virtual void VisitMem(); virtual void VisitRootSegments(); virtual void VisitHeapSegments(); virtual void SetTracer(); virtual void destroyItself(); virtual void ultimateCheck(); virtual void v31();
     virtual void v32(); virtual void Update();
 };
 struct ItemBase { void* vt; ListNode node; };
 struct Timer { char pad[0x28]; void* arg; char pad2[8]; char clock[8]; void Scaleform_HeapPT_FreeBin_CheckIntegrity(void*); };
-inline Item* ToItem(ListNode* n) { return n ? (Item*)((char*)n - 8) : 0; }
+inline MemoryHeap* ToItem(ListNode* n) { return n ? (MemoryHeap*)((char*)n - 8) : 0; }
 struct Locker {
     CRITICAL_SECTION* cs;
     Locker(CRITICAL_SECTION* c) throw() : cs(c) { EnterCriticalSection(cs); }
@@ -2099,7 +2099,7 @@ void Scaleform_HeapPT_FreeBin_CheckIntegrity(void*, void*);
 void MemoryHeapPT::Scaleform_MemoryHeapPT_checkIntegrity() {
     Locker lock(&cs);
     Scaleform_HeapPT_FreeBin_CheckIntegrity(timer->clock, timer->arg);
-    for (Item* p = (Item*)root.next; p != ToItem(&root); p = (Item*)((ItemBase*)p)->node.next) p->Update();
+    for (MemoryHeap* p = (MemoryHeap*)root.next; p != ToItem(&root); p = (MemoryHeap*)((ItemBase*)p)->node.next) p->Update();
 }
 }   // namespace ns_Scaleform_MemoryHeapPT_checkIntegrity
 

@@ -152,13 +152,13 @@ template hkbClipGenerator::Echo* hkMemoryAllocator::_bufAlloc<hkbClipGenerator::
 
 // @f4 0x1419ac5f0
 namespace ns_hkbClipGeneratorInternalState_dtor {
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 extern uint32_t hkContainerHeapAllocator_s_alloc;
@@ -185,8 +185,8 @@ void hkbClipGeneratorInternalState_dtor(hkbClipGeneratorInternalState* buffer)
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 16;
-        Allocator* allocator = reinterpret_cast<Allocator*>(&hkContainerHeapAllocator_s_alloc);
-        allocator->unk20(buffer->m_echos_m_data, bytes);
+        hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc);
+        allocator->bufFree(buffer->m_echos_m_data, bytes);
     }
     buffer->m_echos_m_data = 0;
     buffer->m_echos_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
@@ -204,7 +204,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -214,7 +214,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hkbClipGeneratorInternalState_operator_new(unsigned long long nbytes)

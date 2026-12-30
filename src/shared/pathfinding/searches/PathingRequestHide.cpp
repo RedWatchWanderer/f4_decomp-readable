@@ -108,7 +108,7 @@ class PathingRequestHide : public PathingRequestBase_PathingRequest_ctor_2
 {
 public:
     PathingRequestHide(const PathingRequestHide& other);
-    virtual void Dummy1();
+    virtual void GetType();
 
     BSPathingLocation location;     // 0x140
     uint32_t extra;                             // 0x170

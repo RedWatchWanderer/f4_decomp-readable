@@ -44,19 +44,19 @@ extern "C" bool Moon_UpdatePhase(Cls* self)
 
 // @f4 0x140646f20
 namespace ns_Moon_ctor {
-struct MoonRef {
+struct NiRefObject {
     virtual void destroy() = 0;
     virtual void deleteThis() throw() = 0;
-    long references;
+    long m_uiRefCount;
 };
 struct MoonSurface {
-    MoonRef* ref;
+    NiRefObject* ref;
     MoonSurface() : ref(0) {}
     void reset() {
-        MoonRef* previous = ref;
+        NiRefObject* previous = ref;
         if (previous) {
             ref = 0;
-            if (_InterlockedDecrement(&previous->references) == 0)
+            if (_InterlockedDecrement(&previous->m_uiRefCount) == 0)
                 previous->deleteThis();
         }
     }
@@ -130,7 +130,7 @@ Moon::Moon(const char* apMoonName,
 namespace ns_Moon_dtor {
 struct Moon;
 struct BSTriShape;
-struct Object3;
+struct NiRefObject;
 struct NiNode;
 struct Object5;
 struct Object6;
@@ -144,7 +144,7 @@ struct Moon
     NiBillboardNode* spMoonBaseNode_m_pObject;
     Object5* spMoonNode_m_pObject;
     NiNode* spShadowNode_m_pObject;
-    Object3* spMoonMesh_m_pObject;
+    NiRefObject* spMoonMesh_m_pObject;
     BSTriShape* spShadowMesh_m_pObject;
     uint8_t pad38[0x80];
     uint8_t* strTextures;
@@ -157,11 +157,11 @@ struct BSTriShape
     int m_uiRefCount;
 };
 
-struct Object3
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8;
+    virtual void* DeleteThis();
+    int m_uiRefCount;
 };
 
 struct NiNode
@@ -174,15 +174,15 @@ struct NiNode
 struct Object5
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8;
+    virtual void* DeleteThis();
+    int m_uiRefCount;
 };
 
 struct Object6
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8;
+    virtual void* DeleteThis();
+    int m_uiRefCount;
     uint8_t padc[0x1c];
     Object7* m28;
 };
@@ -190,65 +190,65 @@ struct Object6
 struct Object7
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void vf3();
     virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
-    virtual void vf21();
-    virtual void vf22();
-    virtual void vf23();
-    virtual void vf24();
-    virtual void vf25();
-    virtual void vf26();
-    virtual void vf27();
-    virtual void vf28();
-    virtual void vf29();
-    virtual void vf30();
-    virtual void vf31();
-    virtual void vf32();
-    virtual void vf33();
-    virtual void vf34();
-    virtual void vf35();
-    virtual void vf36();
-    virtual void vf37();
-    virtual void vf38();
-    virtual void vf39();
-    virtual void vf40();
-    virtual void vf41();
-    virtual void vf42();
-    virtual void vf43();
-    virtual void vf44();
-    virtual void vf45();
-    virtual void vf46();
-    virtual void vf47();
-    virtual void vf48();
-    virtual void vf49();
-    virtual void vf50();
-    virtual void vf51();
-    virtual void vf52();
-    virtual void vf53();
-    virtual void vf54();
-    virtual void vf55();
-    virtual void vf56();
-    virtual void vf57();
-    virtual void vf58();
-    virtual void vf59();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
+    virtual void UpdateControllers();
+    virtual void PerformOp();
+    virtual void AttachProperty();
+    virtual void SetMaterialNeedsUpdate();
+    virtual void SetDefaultMaterialNeedsUpdateFlag();
+    virtual void SetAppCulled();
+    virtual void GetObjectByName();
+    virtual void SetSelectiveUpdateFlags();
+    virtual void UpdateDownwardPass();
+    virtual void UpdateSelectedDownwardPass();
+    virtual void UpdateRigidDownwardPass();
+    virtual void UpdateWorldBound();
+    virtual void UpdateWorldData();
+    virtual void UpdateTransformAndBounds();
+    virtual void UpdateTransforms();
+    virtual void PreAttachUpdate();
+    virtual void PostAttachUpdate();
+    virtual void OnVisible();
+    virtual void AttachChild();
+    virtual void InsertChildAt();
     virtual void vf60();
     virtual void* vf61(void*);
 };
@@ -282,11 +282,11 @@ void Moon_dtor(Moon* apThis)
     }
     if (apThis->spMoonMesh_m_pObject != 0)
     {
-        Object3* value3 = apThis->spMoonMesh_m_pObject;
+        NiRefObject* value3 = apThis->spMoonMesh_m_pObject;
         apThis->spMoonMesh_m_pObject = 0;
-        if (_InterlockedDecrement((long*)&value3->m8) == 0)
+        if (_InterlockedDecrement((long*)&value3->m_uiRefCount) == 0)
         {
-            value3->vf1();
+            value3->DeleteThis();
         }
     }
     if (apThis->spShadowNode_m_pObject != 0)
@@ -302,9 +302,9 @@ void Moon_dtor(Moon* apThis)
     {
         Object5* value7 = apThis->spMoonNode_m_pObject;
         apThis->spMoonNode_m_pObject = 0;
-        if (_InterlockedDecrement((long*)&value7->m8) == 0)
+        if (_InterlockedDecrement((long*)&value7->m_uiRefCount) == 0)
         {
-            value7->vf1();
+            value7->DeleteThis();
         }
     }
     if (apThis->spRoot_m_pObject->m28 != 0)
@@ -315,9 +315,9 @@ void Moon_dtor(Moon* apThis)
     {
         Object6* value10 = apThis->spRoot_m_pObject;
         apThis->spRoot_m_pObject = 0;
-        if (_InterlockedDecrement((long*)&value10->m8) == 0)
+        if (_InterlockedDecrement((long*)&value10->m_uiRefCount) == 0)
         {
-            value10->vf1();
+            value10->DeleteThis();
         }
     }
     uint8_t* cur = (uint8_t*)&apThis->strTextures;
@@ -348,10 +348,10 @@ void Moon_dtor(Moon* apThis)
     }
     if (apThis->spMoonMesh_m_pObject != 0)
     {
-        Object3* value23 = apThis->spMoonMesh_m_pObject;
-        if (_InterlockedDecrement((long*)&apThis->spMoonMesh_m_pObject->m8) == 0)
+        NiRefObject* value23 = apThis->spMoonMesh_m_pObject;
+        if (_InterlockedDecrement((long*)&apThis->spMoonMesh_m_pObject->m_uiRefCount) == 0)
         {
-            value23->vf1();
+            value23->DeleteThis();
         }
     }
     if (apThis->spShadowNode_m_pObject != 0)
@@ -365,9 +365,9 @@ void Moon_dtor(Moon* apThis)
     if (apThis->spMoonNode_m_pObject != 0)
     {
         Object5* value27 = apThis->spMoonNode_m_pObject;
-        if (_InterlockedDecrement((long*)&apThis->spMoonNode_m_pObject->m8) == 0)
+        if (_InterlockedDecrement((long*)&apThis->spMoonNode_m_pObject->m_uiRefCount) == 0)
         {
-            value27->vf1();
+            value27->DeleteThis();
         }
     }
     if (apThis->spMoonBaseNode_m_pObject != 0)
@@ -401,14 +401,14 @@ void BSFixedString_ctor_char(FixedString* destination, const char* text);
 void atexit_atonexit(void* target);
 void BSFixedString_operator_assign(void* destination, const FixedString* string);
 
-struct RefObject {
+struct NiRefObject {
     virtual void LocalUnk00() = 0;
     virtual void release() = 0;
-    long refCount;
+    long m_uiRefCount;
 
     __forceinline void DecRef()
     {
-        uint32_t newRefCount = _InterlockedDecrement(&refCount);
+        uint32_t newRefCount = _InterlockedDecrement(&m_uiRefCount);
         if (newRefCount == 0)
             release();
     }
@@ -416,10 +416,10 @@ struct RefObject {
 
 struct Holder {
     virtual void LocalUnk00() = 0;
-    virtual void unk08() = 0;
-    virtual TypeNode* unk10() = 0;
+    virtual void DeleteThis() = 0;
+    virtual TypeNode* GetRTTI() = 0;
     uint8_t unk08Data[0x78];
-    RefObject* ref;
+    NiRefObject* ref;
     uint8_t unk88[0x10];
     uint64_t unk98;
 };
@@ -439,7 +439,7 @@ struct Moon {
 
 static __forceinline bool IsMatchingType(Holder* holder)
 {
-    TypeNode* node = holder->unk10();
+    TypeNode* node = holder->GetRTTI();
     while (node != 0) {
         if (node == &BSSkyShaderProperty_ms_RTTI)
             return true;
@@ -462,7 +462,7 @@ static __forceinline void ProcessHolder(Holder* holder)
     if (holder != 0) {
         Holder* selected = IsMatchingType(holder) ? holder : 0;
         if (selected != 0) {
-            RefObject* ref = selected->ref;
+            NiRefObject* ref = selected->ref;
             if (ref != 0) {
                 selected->ref = 0;
                 ref->DecRef();
@@ -609,29 +609,29 @@ namespace ns_NiPointer_NiAlphaProperty_operator_assign {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+struct NiRefObject {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
+    long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* held;              // 0x00
+    NiRefObject* held;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiAlphaProperty_operator_assign(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_NiAlphaProperty_operator_assign(RefCell42a* self, NiRefObject* apObject)
 {
-    RefCounted42a* prev = self->held;
+    NiRefObject* prev = self->held;
 
     if (prev != apObject) {
         if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->count);
+            _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
         if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
+            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
                 prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
@@ -646,29 +646,29 @@ namespace ns_NiPointer_NiBillboardNode_operator_assign {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+struct NiRefObject {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
+    long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* held;              // 0x00
+    NiRefObject* held;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiBillboardNode_operator_assign(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_NiBillboardNode_operator_assign(RefCell42a* self, NiRefObject* apObject)
 {
-    RefCounted42a* prev = self->held;
+    NiRefObject* prev = self->held;
 
     if (prev != apObject) {
         if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->count);
+            _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
         if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
+            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
                 prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }

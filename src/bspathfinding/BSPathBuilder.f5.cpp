@@ -264,14 +264,14 @@ class BSPathingRequest : public BSIntrusiveRefCounted
     MeanderSettingsData MeanderSettings;
 };
 
-class BSPathingCellFinder
+class BSPathingCellManager
 {
   public:
-    virtual ~BSPathingCellFinder();
+    virtual ~BSPathingCellManager();
     virtual void FindCell(const NiPoint3& arPoint, const BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount>& arspHintCell,
                           BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount>& arspCell);
 };
-extern BSPathingCellFinder* BSTSingletonExplicit_BSPathingCellManager_QinstancePtr_pInstanceS;
+extern BSPathingCellManager* BSTSingletonExplicit_BSPathingCellManager_QinstancePtr_pInstanceS;
 
 namespace BSRandom
 {

@@ -205,7 +205,7 @@ struct ActorVirt {
     P1(ActorVirt_s91) P1(ActorVirt_s92) P1(ActorVirt_s93) P1(ActorVirt_s94) P1(ActorVirt_s95) P1(ActorVirt_s96) P1(ActorVirt_s97) P1(ActorVirt_s98) P1(ActorVirt_s99) P10(ActorVirt_10) P10(ActorVirt_11) P10(ActorVirt_12) P10(ActorVirt_13)
     virtual NiAVObject* Get3D();   // +0x460
     P1(ActorVirt_s141) P1(ActorVirt_s142) P1(ActorVirt_s143) P1(ActorVirt_s144) P1(ActorVirt_s145) P1(ActorVirt_s146) P1(ActorVirt_s147) P1(ActorVirt_s148) P1(ActorVirt_s149) P10(ActorVirt_15) P10(ActorVirt_16) P10(ActorVirt_17) P10(ActorVirt_18) P1(ActorVirt_s190) P1(ActorVirt_s191)
-    virtual bool Unk192(int);   // +0x600
+    virtual bool IsDead(int);   // +0x600
     P1(ActorVirt_s193) P1(ActorVirt_s194) P1(ActorVirt_s195) P1(ActorVirt_s196) P1(ActorVirt_s197) P1(ActorVirt_s198)
     virtual float GetHeading();   // +0x638
     P1(ActorVirt_s200) P1(ActorVirt_s201)
@@ -221,7 +221,7 @@ struct ControllerVirt {
     P1(ControllerVirt_s59) P1(ControllerVirt_s60) P1(ControllerVirt_s61) P1(ControllerVirt_s62) P1(ControllerVirt_s63)
     virtual void* GetBody();   // +0x200
 };
-struct AVObjectVirt {
+struct NiObject {
     P1(AVObjectVirt_s0) P1(AVObjectVirt_s1) P1(AVObjectVirt_s2) P1(AVObjectVirt_s3) P1(AVObjectVirt_s4) P1(AVObjectVirt_s5)
     virtual BSFadeNode* IsFadeNode();   // +0x30
 };
@@ -234,7 +234,7 @@ struct HolderVirt {
     P1(HolderVirt_s0) P1(HolderVirt_s1) P1(HolderVirt_s2) P1(HolderVirt_s3)
     virtual bool GetAnimationGraphManagerImpl(GraphManagerPtr& arOut) const;   // +0x20
     P1(HolderVirt_s5) P1(HolderVirt_s6) P1(HolderVirt_s7) P1(HolderVirt_s8) P1(HolderVirt_s9) P1(HolderVirt_s10) P1(HolderVirt_s11) P1(HolderVirt_s12) P1(HolderVirt_s13)
-    virtual bool Unk14();   // +0x70
+    virtual bool RemoveChange();   // +0x70
 };
 struct SinkVirt {
     P1(SinkVirt_s0)
@@ -341,7 +341,7 @@ bhkCharacterController* Move(Actor* self, float afDeltaTime, const NiPoint3& arD
     Actor_ProcessDamageImpacts(self);
     int eResult = 1;
     BSTEventSource<bhkCharacterMoveFinishEvent>* pSource = 0;
-    if (!bImmobile && reinterpret_cast<HolderVirt*>(&holder)->Unk14() &&
+    if (!bImmobile && reinterpret_cast<HolderVirt*>(&holder)->RemoveChange() &&
         self != TESObjectREFR_pPlayerRefr && !ActorState_DoGetMoveModeBits(&state, 0x400) &&
         !(self->pParentCell && self->pParentCell->GetBit13()) && eSitState == 0) {
         Actor* pTarget = 0;
@@ -404,7 +404,7 @@ bhkCharacterController* Move(Actor* self, float afDeltaTime, const NiPoint3& arD
                 NiAVObject* p3D = AV(self)->Get3D();
                 BSFadeNode* pFade;
                 if (p3D && p3D->GetBit14() &&
-                    (pFade = reinterpret_cast<AVObjectVirt*>(p3D)->IsFadeNode()) != 0)
+                    (pFade = reinterpret_cast<NiObject*>(p3D)->IsFadeNode()) != 0)
                     md.bUpdate = BSFadeNode_ShouldUpdate(pFade, Main_WorldRootCamera(), 0.8f);
                 else
                     md.bUpdate = true;
@@ -493,7 +493,7 @@ bhkCharacterController* Move(Actor* self, float afDeltaTime, const NiPoint3& arD
             goto unsubscribe; // these paths always send the event (+0xa22/+0xa3a/+0xa4e -> +0xba2)
         }
     } else {
-        if (AV(self)->Unk192(0) && !bImmobile) {
+        if (AV(self)->IsDead(0) && !bImmobile) {
             AdjustPosition(&pos, AV(self)->GetHeading(), &deltaMove, 0.0f);
             eResult = 0;
         }

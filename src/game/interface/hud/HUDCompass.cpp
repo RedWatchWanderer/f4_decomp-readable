@@ -1698,9 +1698,9 @@ void AllocatorArray::BSTArray_HUDMarkerData_BSScrapArrayAllocator_dtor_HUDCompas
 // @f4 0x140a1e830
 namespace ns_BSTArray_dtor_HUDCompassDirectionMarker {
 // src: reasoned name. An object owned by the array and deleted through its virtual destructor.
-class OwnedArrayItem {
+class HUDCompassDirectionMarker {
 public:
-    virtual ~OwnedArrayItem();
+    virtual ~HUDCompassDirectionMarker();
 };
 
 // A BSTArray of owned object pointers on the engine heap.
@@ -1714,7 +1714,7 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);  // BSTArrayH
 // as a free function). Deletes every item, frees the block, then runs the base destructors.
 void BSTArray_dtor_HUDCompassDirectionMarker(OwnedItemArray* array)
 {
-    OwnedArrayItem** items = static_cast<OwnedArrayItem**>(array->data);
+    HUDCompassDirectionMarker** items = static_cast<HUDCompassDirectionMarker**>(array->data);
     if (items) {
         uint32_t count = array->size;
         for (uint32_t i = 0; i < count; ++i, ++items) {
@@ -1733,9 +1733,9 @@ void BSTArray_dtor_HUDCompassDirectionMarker(OwnedItemArray* array)
 // @f4 0x140a1e8a0
 namespace ns_BSTArray_dtor_HUDCompassMarker {
 // src: reasoned name. An object owned by the array and deleted through its virtual destructor.
-class OwnedArrayItem {
+class HUDCompassMarker {
 public:
-    virtual ~OwnedArrayItem();
+    virtual ~HUDCompassMarker();
 };
 
 // A BSTArray of owned object pointers on the engine heap.
@@ -1749,7 +1749,7 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);  // BSTArrayH
 // as a free function). Deletes every item, frees the block, then runs the base destructors.
 void BSTArray_dtor_HUDCompassMarker(OwnedItemArray* array)
 {
-    OwnedArrayItem** items = static_cast<OwnedArrayItem**>(array->data);
+    HUDCompassMarker** items = static_cast<HUDCompassMarker**>(array->data);
     if (items) {
         uint32_t count = array->size;
         for (uint32_t i = 0; i < count; ++i, ++items) {
@@ -2815,9 +2815,9 @@ void BSTArray_HUDMarkerData_BSScrapArrayAllocator_Clear_HUDCompass(ScrapBuffer* 
 // @f4 0x140a1f9d0
 namespace ns_BSTArray_Clear_HUDCompassDirectionMarker {
 // src: reasoned name. An object owned by the array and deleted through its virtual destructor.
-class OwnedArrayItem {
+class HUDCompassDirectionMarker {
 public:
-    virtual ~OwnedArrayItem();
+    virtual ~HUDCompassDirectionMarker();
 };
 
 // A BSTArray of owned object pointers on the engine heap.
@@ -2828,7 +2828,7 @@ struct OwnedItemArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 // item, frees the block when asked to, and empties the array.
 void BSTArray_Clear_HUDCompassDirectionMarker(OwnedItemArray* array, bool abFreeMemory)
 {
-    OwnedArrayItem** items = static_cast<OwnedArrayItem**>(array->data);
+    HUDCompassDirectionMarker** items = static_cast<HUDCompassDirectionMarker**>(array->data);
     if (items) {
         uint32_t count = array->size;
         for (uint32_t i = 0; i < count; ++i, ++items) {
@@ -2847,9 +2847,9 @@ void BSTArray_Clear_HUDCompassDirectionMarker(OwnedItemArray* array, bool abFree
 // @f4 0x140a1fa50
 namespace ns_BSTArray_Clear_HUDCompassMarker {
 // src: reasoned name. An object owned by the array and deleted through its virtual destructor.
-class OwnedArrayItem {
+class HUDCompassMarker {
 public:
-    virtual ~OwnedArrayItem();
+    virtual ~HUDCompassMarker();
 };
 
 // A BSTArray of owned object pointers on the engine heap.
@@ -2860,7 +2860,7 @@ struct OwnedItemArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 // item, frees the block when asked to, and empties the array.
 void BSTArray_Clear_HUDCompassMarker(OwnedItemArray* array, bool abFreeMemory)
 {
-    OwnedArrayItem** items = static_cast<OwnedArrayItem**>(array->data);
+    HUDCompassMarker** items = static_cast<HUDCompassMarker**>(array->data);
     if (items) {
         uint32_t count = array->size;
         for (uint32_t i = 0; i < count; ++i, ++items) {
@@ -3032,21 +3032,21 @@ void BSTObjectArena<HUDMarkerData, BSTObjectArenaScrapAlloc, 48>::ClearFront(boo
 // @f4 0x140a1fd10
 namespace ns_BSTArray_DestructItems_HUDCompassDirectionMarker {
 // src: reasoned name. An object owned through a pointer slot (virtual destructor in slot 0).
-class OwnedSlotObject {
+class HUDCompassDirectionMarker {
 public:
-    virtual ~OwnedSlotObject();
+    virtual ~HUDCompassDirectionMarker();
 };
 
 // src: reasoned name. An array of owning pointers whose block is at +0.
 struct OwnedSlotArray {
-    OwnedSlotObject** data;  // 00
+    HUDCompassDirectionMarker** data;  // 00
 };
 
 // src: reasoned name (one instance of a BSTArray template: destroys count items from the index on, here owning
 // pointers, so each one deletes its object).
 void BSTArray_DestructItems_HUDCompassDirectionMarker(OwnedSlotArray* array, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    OwnedSlotObject** slot = array->data + aiStartIndex;
+    HUDCompassDirectionMarker** slot = array->data + aiStartIndex;
     if (aiCount) {
         uint64_t i = aiCount;
         do {
@@ -3060,21 +3060,21 @@ void BSTArray_DestructItems_HUDCompassDirectionMarker(OwnedSlotArray* array, uin
 // @f4 0x140a1fd60
 namespace ns_BSTArray_DestructItems_HUDCompassMarker {
 // src: reasoned name. An object owned through a pointer slot (virtual destructor in slot 0).
-class OwnedSlotObject {
+class HUDCompassMarker {
 public:
-    virtual ~OwnedSlotObject();
+    virtual ~HUDCompassMarker();
 };
 
 // src: reasoned name. An array of owning pointers whose block is at +0.
 struct OwnedSlotArray {
-    OwnedSlotObject** data;  // 00
+    HUDCompassMarker** data;  // 00
 };
 
 // src: reasoned name (one instance of a BSTArray template: destroys count items from the index on, here owning
 // pointers, so each one deletes its object).
 void BSTArray_DestructItems_HUDCompassMarker(OwnedSlotArray* array, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    OwnedSlotObject** slot = array->data + aiStartIndex;
+    HUDCompassMarker** slot = array->data + aiStartIndex;
     if (aiCount) {
         uint64_t i = aiCount;
         do {

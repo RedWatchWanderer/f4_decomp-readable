@@ -117,7 +117,7 @@ extern "C" BSEffectShaderMaterial* BSEffectShaderMaterial_ctor(BSEffectShaderMat
 namespace ns_BSEffectShaderMaterial_dtor {
 struct BSEffectShaderMaterial;
 struct NiTexture;
-struct Object3;
+struct NiRefObject;
 struct Object4;
 struct Object5;
 struct Object6;
@@ -127,7 +127,7 @@ struct BSEffectShaderMaterial
     void* m0; // +0x0
     uint8_t pad8[0x50];
     NiTexture* spBaseTexture; // +0x58
-    Object3* spGrayscaleTexture; // +0x60
+    NiRefObject* spGrayscaleTexture; // +0x60
     Object4* spEnvMap; // +0x68
     Object6* spEnvMapMask; // +0x70
     Object5* spNormalMap; // +0x78
@@ -150,32 +150,32 @@ struct NiTexture
     int m_uiRefCount; // +0x8
 };
 
-struct Object3
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8; // +0x8
+    virtual void* DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 struct Object4
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8; // +0x8
+    virtual void* DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 struct Object5
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8; // +0x8
+    virtual void* DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 struct Object6
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8; // +0x8
+    virtual void* DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -198,29 +198,29 @@ void BSEffectShaderMaterial_dtor(BSEffectShaderMaterial* apArg1)
     }
     if (apArg1->spGrayscaleTexture != 0)
     {
-        Object3* value3 = apArg1->spGrayscaleTexture;
+        NiRefObject* value3 = apArg1->spGrayscaleTexture;
         apArg1->spGrayscaleTexture = 0;
-        if (_InterlockedDecrement((long*)&value3->m8) == 0)
+        if (_InterlockedDecrement((long*)&value3->m_uiRefCount) == 0)
         {
-            value3->vf1();
+            value3->DeleteThis();
         }
     }
     if (apArg1->spEnvMap != 0)
     {
         Object4* value5 = apArg1->spEnvMap;
         apArg1->spEnvMap = 0;
-        if (_InterlockedDecrement((long*)&value5->m8) == 0)
+        if (_InterlockedDecrement((long*)&value5->m_uiRefCount) == 0)
         {
-            value5->vf1();
+            value5->DeleteThis();
         }
     }
     if (apArg1->spNormalMap != 0)
     {
         Object5* value7 = apArg1->spNormalMap;
         apArg1->spNormalMap = 0;
-        if (_InterlockedDecrement((long*)&value7->m8) == 0)
+        if (_InterlockedDecrement((long*)&value7->m_uiRefCount) == 0)
         {
-            value7->vf1();
+            value7->DeleteThis();
         }
     }
     BSFixedString_dtor(&apArg1->ma8);
@@ -231,33 +231,33 @@ void BSEffectShaderMaterial_dtor(BSEffectShaderMaterial* apArg1)
     if (apArg1->spNormalMap != 0)
     {
         Object5* value14 = apArg1->spNormalMap;
-        if (_InterlockedDecrement((long*)&apArg1->spNormalMap->m8) == 0)
+        if (_InterlockedDecrement((long*)&apArg1->spNormalMap->m_uiRefCount) == 0)
         {
-            value14->vf1();
+            value14->DeleteThis();
         }
     }
     if (apArg1->spEnvMapMask != 0)
     {
         Object6* value16 = apArg1->spEnvMapMask;
-        if (_InterlockedDecrement((long*)&apArg1->spEnvMapMask->m8) == 0)
+        if (_InterlockedDecrement((long*)&apArg1->spEnvMapMask->m_uiRefCount) == 0)
         {
-            value16->vf1();
+            value16->DeleteThis();
         }
     }
     if (apArg1->spEnvMap != 0)
     {
         Object4* value18 = apArg1->spEnvMap;
-        if (_InterlockedDecrement((long*)&apArg1->spEnvMap->m8) == 0)
+        if (_InterlockedDecrement((long*)&apArg1->spEnvMap->m_uiRefCount) == 0)
         {
-            value18->vf1();
+            value18->DeleteThis();
         }
     }
     if (apArg1->spGrayscaleTexture != 0)
     {
-        Object3* value20 = apArg1->spGrayscaleTexture;
-        if (_InterlockedDecrement((long*)&apArg1->spGrayscaleTexture->m8) == 0)
+        NiRefObject* value20 = apArg1->spGrayscaleTexture;
+        if (_InterlockedDecrement((long*)&apArg1->spGrayscaleTexture->m_uiRefCount) == 0)
         {
-            value20->vf1();
+            value20->DeleteThis();
         }
     }
     if (apArg1->spBaseTexture != 0)

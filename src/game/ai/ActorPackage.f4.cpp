@@ -37,9 +37,9 @@ class ActorPackageData
 {
 public:
     virtual ~ActorPackageData();
-    virtual void Dummy1();
-    virtual void Dummy2();
-    virtual void Dummy3();
+    virtual void GetPackageType();
+    virtual void GetProcedureExecState();
+    virtual void SetProcedureExecState();
     virtual void FUN_Slot4();
 };
 

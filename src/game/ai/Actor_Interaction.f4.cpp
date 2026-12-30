@@ -1433,7 +1433,7 @@ struct Inner100 {
     BSReadWriteLock lock20;
 };
 
-struct RefObjE0efa0 {
+struct RefrInteraction {
     virtual void Release(int a);
     virtual void v1();
     virtual void v2();
@@ -1448,13 +1448,13 @@ struct ObjE0efa0 {
 };
 
 extern bool BaseExtraList_HasExtra(void* sub, uint8_t key);
-extern bool TESObjectREFR_GetInteraction(ObjE0efa0* self, RefObjE0efa0** out);
+extern bool TESObjectREFR_GetInteraction(ObjE0efa0* self, RefrInteraction** out);
 
 struct RefPtrE0efa0 {
-    RefObjE0efa0* p;
+    RefrInteraction* p;
     RefPtrE0efa0() : p(0) {}
     ~RefPtrE0efa0() {
-        RefObjE0efa0* cur = p;
+        RefrInteraction* cur = p;
         if (cur && _InterlockedDecrement(&cur->refCount) == 0) {
             cur->Release(1);
         }

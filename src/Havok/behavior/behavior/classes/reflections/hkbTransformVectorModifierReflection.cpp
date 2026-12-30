@@ -17,14 +17,14 @@ void finishLoadedObjecthkbTransformVectorModifier(void* apThis)
 namespace ns_cleanupLoadedObjecthkbTransformVectorModifier {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkbTransformVectorModifier;
 
-struct Object
+struct hkbTransformVectorModifier
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbTransformVectorModifier(Object* p)
+void cleanupLoadedObjecthkbTransformVectorModifier(hkbTransformVectorModifier* p)
 {
     p->vf0(0);
 }

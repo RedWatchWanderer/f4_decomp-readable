@@ -241,67 +241,67 @@ bool mem_Location_IsLinkedLocation(IVirtualMachine* apVM, unsigned int auiStackI
 // @f4 0x1413aae60
 namespace ns_GameScript_mem_Location_SetKeywordData {
 // Stand-in for the script VM. Virtual slots 0-59 are not used by this function.
-struct VirtualMachine {
+struct IVirtualMachine {
     virtual void Slot00() {}
-    virtual void Slot01() {}
-    virtual void Slot02() {}
-    virtual void Slot03() {}
-    virtual void Slot04() {}
-    virtual void Slot05() {}
-    virtual void Slot06() {}
-    virtual void Slot07() {}
+    virtual void SetLoader() {}
+    virtual void SetLinkedCallback() {}
+    virtual void Update() {}
+    virtual void UpdateTasklets() {}
+    virtual void SetOverstressed() {}
+    virtual void IsCompletelyFrozen() {}
+    virtual void RegisterObjectType() {}
     virtual void Slot08() {}
     virtual void Slot09() {}
     virtual void Slot10() {}
     virtual void Slot11() {}
-    virtual void Slot12() {}
-    virtual void Slot13() {}
-    virtual void Slot14() {}
-    virtual void Slot15() {}
-    virtual void Slot16() {}
-    virtual void Slot17() {}
-    virtual void Slot18() {}
-    virtual void Slot19() {}
-    virtual void Slot20() {}
-    virtual void Slot21() {}
+    virtual void GetTypeIDForScriptObject() {}
+    virtual void GetScriptObjectsWithATypeID() {}
+    virtual void GetParentNativeType() {}
+    virtual void TypeIsValid() {}
+    virtual void ReloadType() {}
+    virtual void TasksToJobs() {}
+    virtual void CalculateFullReloadList() {}
+    virtual void GetScriptStructType() {}
+    virtual void GetScriptStructTypeNoLoad() {}
+    virtual void GetChildStructTypes() {}
     virtual void Slot22() {}
     virtual void Slot23() {}
-    virtual void Slot24() {}
+    virtual void CreateStruct() {}
     virtual void Slot25() {}
     virtual void Slot26() {}
-    virtual void Slot27() {}
+    virtual void BindNativeMethod() {}
     virtual void Slot28() {}
     virtual void Slot29() {}
-    virtual void Slot30() {}
-    virtual void Slot31() {}
-    virtual void Slot32() {}
-    virtual void Slot33() {}
-    virtual void Slot34() {}
-    virtual void Slot35() {}
-    virtual void Slot36() {}
+    virtual void ForEachBoundObject() {}
+    virtual void FindBoundObject() {}
+    virtual void MoveBoundObjects() {}
+    virtual void ResetAllBoundObjects() {}
+    virtual void CastObject() {}
+    virtual void SetPropertyValue() {}
+    virtual void GetPropertyValue() {}
     virtual void Slot37() {}
     virtual void Slot38() {}
-    virtual void Slot39() {}
-    virtual void Slot40() {}
-    virtual void Slot41() {}
-    virtual void Slot42() {}
-    virtual void Slot43() {}
-    virtual void Slot44() {}
+    virtual void HandleImplementsEvent() {}
+    virtual void AddEventRelay() {}
+    virtual void RemoveEventRelay() {}
+    virtual void RemoveAllEventRelays() {}
+    virtual void SendEvent() {}
+    virtual void DispatchStaticCall() {}
     virtual void Slot45() {}
     virtual void Slot46() {}
-    virtual void Slot47() {}
-    virtual void Slot48() {}
-    virtual void Slot49() {}
-    virtual void Slot50() {}
+    virtual void DispatchUnboundMethodCall() {}
+    virtual void IsWaitingOnLatent() {}
+    virtual void ReturnFromLatent() {}
+    virtual void GetErrorLogger() {}
     virtual void Slot51() {}
     virtual void Slot52() {}
     virtual void Slot53() {}
     virtual void Slot54() {}
-    virtual void Slot55() {}
-    virtual void Slot56() {}
-    virtual void Slot57() {}
-    virtual void Slot58() {}
-    virtual void Slot59() {}
+    virtual void GetSavePatcherInterface() {}
+    virtual void RegisterForLogEvent() {}
+    virtual void UnregisterForLogEvent() {}
+    virtual void RegisterForStatsEvent() {}
+    virtual void UnregisterForStatsEvent() {}
     virtual void LogError(void* errorMessage, unsigned int stackId, int severity) {}
 };
 
@@ -327,7 +327,7 @@ void BSFixedString_ctor(BSFixedString* name);
 void BSFixedString_dtor(BSFixedString* name);
 
 // Papyrus native: sets the data of a keyword on the location, or reports a None keyword to the script VM.
-void GameScript_mem_Location_SetKeywordData(VirtualMachine* apVM, uint32_t auiStackID, Location* apSelf, BGSKeyword* arg1, float arg2)
+void GameScript_mem_Location_SetKeywordData(IVirtualMachine* apVM, uint32_t auiStackID, Location* apSelf, BGSKeyword* arg1, float arg2)
 {
     if (arg1 != 0) {
         BGSLocation_SetKeywordData(apSelf, arg1, arg2);
@@ -350,12 +350,12 @@ namespace ns_GameScript_BindBGSLocationTypeToScript {
 // Provider whose eighth virtual method reads a value by index and name.  src: vtable
 struct IVirtualMachine {
     virtual void slot0() = 0;
-    virtual void slot1() = 0;
-    virtual void slot2() = 0;
-    virtual void slot3() = 0;
-    virtual void slot4() = 0;
-    virtual void slot5() = 0;
-    virtual void slot6() = 0;
+    virtual void SetLoader() = 0;
+    virtual void SetLinkedCallback() = 0;
+    virtual void Update() = 0;
+    virtual void UpdateTasklets() = 0;
+    virtual void SetOverstressed() = 0;
+    virtual void IsCompletelyFrozen() = 0;
     virtual int getValue(int index, const char* name) = 0;   // vtable entry at +0x38
 };
 
@@ -460,33 +460,33 @@ struct NativeFunction
     NativeCallback callback;
 };
 
-struct VirtualMachine
+struct IVirtualMachine
 {
     virtual void Method00();
-    virtual void Method01();
-    virtual void Method02();
-    virtual void Method03();
-    virtual void Method04();
-    virtual void Method05();
-    virtual void Method06();
-    virtual void Method07();
+    virtual void SetLoader();
+    virtual void SetLinkedCallback();
+    virtual void Update();
+    virtual void UpdateTasklets();
+    virtual void SetOverstressed();
+    virtual void IsCompletelyFrozen();
+    virtual void RegisterObjectType();
     virtual void Method08();
     virtual void Method09();
     virtual void Method10();
     virtual void Method11();
-    virtual void Method12();
-    virtual void Method13();
-    virtual void Method14();
-    virtual void Method15();
-    virtual void Method16();
-    virtual void Method17();
-    virtual void Method18();
-    virtual void Method19();
-    virtual void Method20();
-    virtual void Method21();
+    virtual void GetTypeIDForScriptObject();
+    virtual void GetScriptObjectsWithATypeID();
+    virtual void GetParentNativeType();
+    virtual void TypeIsValid();
+    virtual void ReloadType();
+    virtual void TasksToJobs();
+    virtual void CalculateFullReloadList();
+    virtual void GetScriptStructType();
+    virtual void GetScriptStructTypeNoLoad();
+    virtual void GetChildStructTypes();
     virtual void Method22();
     virtual void Method23();
-    virtual void Method24();
+    virtual void CreateStruct();
     virtual void Method25();
     virtual void Method26();
     virtual void BindNativeMethod(NativeFunction* function);
@@ -494,24 +494,24 @@ struct VirtualMachine
     virtual void SetCallableFromTasklets(const char* scriptClass, const char* name, bool callable);
 };
 
-NativeFunction* BSScript_NativeFunction2_BGSLocation_void_BGSLocation_BGSKeyword_ctor(NativeFunction*, const char* name, const char* scriptClass, NativeCallback callback, VirtualMachine*& machine);
+NativeFunction* BSScript_NativeFunction2_BGSLocation_void_BGSLocation_BGSKeyword_ctor(NativeFunction*, const char* name, const char* scriptClass, NativeCallback callback, IVirtualMachine*& machine);
 void GameScript_mem_Location_AddLinkedLocation();
-NativeFunction* BSScript_NativeFunction1_ctor_BGSLocation_ArrayWrapper(NativeFunction*, const char* name, const char* scriptClass, NativeCallback callback, VirtualMachine*& machine);
+NativeFunction* BSScript_NativeFunction1_ctor_BGSLocation_ArrayWrapper(NativeFunction*, const char* name, const char* scriptClass, NativeCallback callback, IVirtualMachine*& machine);
 void GameScript_mem_Location_GetAllLinkedLocations();
-NativeFunction* BSScript_NativeFunction1_BGSLocation_float_BGSKeyword_ctor(NativeFunction*, const char* name, const char* scriptClass, NativeCallback callback, VirtualMachine*& machine);
+NativeFunction* BSScript_NativeFunction1_BGSLocation_float_BGSKeyword_ctor(NativeFunction*, const char* name, const char* scriptClass, NativeCallback callback, IVirtualMachine*& machine);
 void GameScript_BindBGSLocationToScript_mem_Location_GetKeywordData_Location_GetKeywordData();
-NativeFunction* BSScript_NativeFunction1_ctor_BGSLocationRefType(NativeFunction*, const char* name, const char* scriptClass, NativeCallback callback, VirtualMachine*& machine);
+NativeFunction* BSScript_NativeFunction1_ctor_BGSLocationRefType(NativeFunction*, const char* name, const char* scriptClass, NativeCallback callback, IVirtualMachine*& machine);
 void GameScript_mem_Location_GetRefTypeAliveCount();
 void GameScript_mem_Location_GetRefTypeDeadCount();
-NativeFunction* BSScript_NativeFunction2_BGSLocation_bool_BGSLocation_BGSKeyword_ctor(NativeFunction*, const char* name, const char* scriptClass, NativeCallback callback, VirtualMachine*& machine);
+NativeFunction* BSScript_NativeFunction2_BGSLocation_bool_BGSLocation_BGSKeyword_ctor(NativeFunction*, const char* name, const char* scriptClass, NativeCallback callback, IVirtualMachine*& machine);
 void GameScript_mem_Location_HasCommonParent();
 NativeFunction* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(NativeFunction* function, const char* name, const char* scriptClass, bool isStatic,
                               uint32_t parameterCount);
 extern const void* const BSScript_NativeFunction0_BGSLocation_bool_vftable[];
 void GameScript_BindBGSLocationToScript_mem_Location_HasEverBeenCleared_Location_HasEverBeenCleared();
-NativeFunction* BSScript_NativeFunction1_BGSLocation_bool_BGSLocationRefType_ctor(NativeFunction*, const char* name, const char* scriptClass, NativeCallback callback, VirtualMachine*& machine);
+NativeFunction* BSScript_NativeFunction1_BGSLocation_bool_BGSLocationRefType_ctor(NativeFunction*, const char* name, const char* scriptClass, NativeCallback callback, IVirtualMachine*& machine);
 void GameScript_BindBGSLocationToScript_mem_Location_HasRefType_Location_HasRefType();
-NativeFunction* BSScript_NativeFunction1_BGSLocation_bool_BGSLocation_ctor(NativeFunction*, const char* name, const char* scriptClass, NativeCallback callback, VirtualMachine*& machine);
+NativeFunction* BSScript_NativeFunction1_BGSLocation_bool_BGSLocation_ctor(NativeFunction*, const char* name, const char* scriptClass, NativeCallback callback, IVirtualMachine*& machine);
 void GameScript_mem_Location_IsChild();
 void GameScript_BindBGSLocationToScript_mem_Location_IsCleared_Location_IsCleared();
 void GameScript_mem_Location_IsLinkedLocation();
@@ -521,15 +521,15 @@ extern const void* const BSScript_NativeFunction0_BGSLocation_void_vftable[];
 void GameScript_BindBGSLocationToScript_mem_Location_Reset_Location_Reset();
 extern const void* const BSScript_NativeFunction1_BGSLocation_void_bool_vftable[];
 void GameScript_BindBGSLocationToScript_mem_Location_SetCleared_Location_SetCleared();
-NativeFunction* BSScript_NativeFunction2_BGSLocation_void_BGSKeyword_float_ctor(NativeFunction*, const char* name, const char* scriptClass, NativeCallback callback, VirtualMachine*& machine);
+NativeFunction* BSScript_NativeFunction2_BGSLocation_void_BGSKeyword_float_ctor(NativeFunction*, const char* name, const char* scriptClass, NativeCallback callback, IVirtualMachine*& machine);
 void GameScript_mem_Location_SetKeywordData();
 
 typedef NativeFunction* (*ObjectFunctionConstructor)(NativeFunction* function, const char* name,
                                                      const char* scriptClass, NativeCallback callback,
-                                                     VirtualMachine*& machine);
+                                                     IVirtualMachine*& machine);
 
 inline NativeFunction* NewObjectFunction(ObjectFunctionConstructor construct, const char* name,
-                                         const char* scriptClass, NativeCallback callback, VirtualMachine*& machine)
+                                         const char* scriptClass, NativeCallback callback, IVirtualMachine*& machine)
 {
     NativeFunction* function = static_cast<NativeFunction*>(AllocateScriptMemory(sizeof(NativeFunction)));
     return function ? construct(function, name, scriptClass, callback, machine) : 0;
@@ -577,7 +577,7 @@ inline NativeFunction* NewFunction1(const char* name, const char* scriptClass, b
     return function ? ConstructFunction1(function, name, scriptClass, isStatic, callback, dispatch, result, first) : 0;
 }
 
-void GameScript_BindBGSLocationToScript(VirtualMachine*& apVM)
+void GameScript_BindBGSLocationToScript(IVirtualMachine*& apVM)
 {
     AllocationContext context;
     context.Enter(0x17);
@@ -776,7 +776,7 @@ struct ObjectTypeInfo {
     uint8_t field_10[8];
 };
 
-struct Factory {
+struct IObjectHandlePolicy {
     virtual void slot_00();
     virtual void slot_01();
     virtual void slot_02();
@@ -789,57 +789,57 @@ struct Factory {
 
 struct IVirtualMachine {
     virtual void slot_00();
-    virtual void slot_01();
-    virtual void slot_02();
-    virtual void slot_03();
-    virtual void slot_04();
-    virtual void slot_05();
-    virtual void slot_06();
-    virtual void slot_07();
+    virtual void SetLoader();
+    virtual void SetLinkedCallback();
+    virtual void Update();
+    virtual void UpdateTasklets();
+    virtual void SetOverstressed();
+    virtual void IsCompletelyFrozen();
+    virtual void RegisterObjectType();
     virtual void slot_08();
     virtual bool slot_09(uint32_t code, Object** out);
     virtual void slot_0a();
     virtual void slot_0b();
-    virtual void slot_0c();
-    virtual void slot_0d();
-    virtual void slot_0e();
-    virtual void slot_0f();
-    virtual void slot_10();
-    virtual void slot_11();
-    virtual void slot_12();
-    virtual void slot_13();
-    virtual void slot_14();
-    virtual void slot_15();
+    virtual void GetTypeIDForScriptObject();
+    virtual void GetScriptObjectsWithATypeID();
+    virtual void GetParentNativeType();
+    virtual void TypeIsValid();
+    virtual void ReloadType();
+    virtual void TasksToJobs();
+    virtual void CalculateFullReloadList();
+    virtual void GetScriptStructType();
+    virtual void GetScriptStructTypeNoLoad();
+    virtual void GetChildStructTypes();
     virtual void slot_16();
     virtual bool slot_17(void* key, Object** out);
-    virtual void slot_18();
+    virtual void CreateStruct();
     virtual void slot_19();
     virtual void slot_1a();
-    virtual void slot_1b();
+    virtual void BindNativeMethod();
     virtual void slot_1c();
     virtual void slot_1d();
-    virtual void slot_1e();
-    virtual bool slot_1f(void* handle, void* key, void* arg, Object** out, bool flag);
-    virtual void slot_20();
-    virtual void slot_21();
-    virtual void slot_22();
-    virtual void slot_23();
-    virtual void slot_24();
+    virtual void ForEachBoundObject();
+    virtual bool FindBoundObject(void* handle, void* key, void* arg, Object** out, bool flag);
+    virtual void MoveBoundObjects();
+    virtual void ResetAllBoundObjects();
+    virtual void CastObject();
+    virtual void SetPropertyValue();
+    virtual void GetPropertyValue();
     virtual void slot_25();
     virtual void slot_26();
-    virtual void slot_27();
-    virtual void slot_28();
-    virtual void slot_29();
-    virtual void slot_2a();
-    virtual void slot_2b();
-    virtual void slot_2c();
+    virtual void HandleImplementsEvent();
+    virtual void AddEventRelay();
+    virtual void RemoveEventRelay();
+    virtual void RemoveAllEventRelays();
+    virtual void SendEvent();
+    virtual void DispatchStaticCall();
     virtual void slot_2d();
     virtual void slot_2e();
-    virtual void slot_2f();
-    virtual void slot_30();
-    virtual void slot_31();
-    virtual void slot_32();
-    virtual Factory* slot_33();
+    virtual void DispatchUnboundMethodCall();
+    virtual void IsWaitingOnLatent();
+    virtual void ReturnFromLatent();
+    virtual void GetErrorLogger();
+    virtual IObjectHandlePolicy* slot_33();
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -848,7 +848,7 @@ extern char MemoryManager_Instance_cbuffer;
 TypeInfo* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(TypeInfo* result, Object** object, int flag);
 ObjectTypeInfo* BSScript_TypeInfo_GetObjectTypeInfo(TypeInfo* type);
 void* BSFixedString_QString(void* key);
-void BSScript_Internal_BindCObject_BGSLocation_BGSBGSLocationBindings(Object** object, void* name, Factory* factory, IVirtualMachine* context);
+void BSScript_Internal_BindCObject_BGSLocation_BGSBGSLocationBindings(Object** object, void* name, IObjectHandlePolicy* factory, IVirtualMachine* context);
 TypeInfo* BSScript_TypeInfo_ctor_ObjectTypeInfo(TypeInfo* result, ObjectTypeInfo* info, int flag);
 void BSScript_Variable_Cleanup(VariableValue* variable);
 void BSScript_Variable_FromObject_BSScriptVariable(Variable* variable, Object** object);
@@ -891,7 +891,7 @@ Variable BSScript_Internal_CreateVarFromValue_BGSLocation_BGSBGSLocationBindings
         Object* pnewObj = 0;
         void* handle = arVM->slot_33()->slot_07(0x6b, name);
         void* key = BSFixedString_QString(&info->field_10);
-        if (!arVM->slot_1f(handle, key, 0, &pnewObj, false)) {
+        if (!arVM->FindBoundObject(handle, key, 0, &pnewObj, false)) {
             if (arVM->slot_17(&info->field_10, &pnewObj)) {
                 if (pnewObj != 0)
                     BSScript_Internal_BindCObject_BGSLocation_BGSBGSLocationBindings(&pnewObj, name, arVM->slot_33(), arVM);
@@ -2538,23 +2538,23 @@ struct ScriptObjectRef_1413ade50 {
     void* obj;
 };
 
-struct HandlePolicy_1413ade50 {
+struct IObjectHandlePolicy {
     virtual void Slot0();
     virtual bool IsHandleObjectAvailable(uint32_t typeId, uint64_t handle);
-    virtual void Slot2();
+    virtual void GetHandleType();
     virtual bool HandleIsType(uint64_t handle);
     virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
-    virtual void Slot8();
-    virtual void Slot9();
-    virtual void Slot10();
-    virtual void Slot11();
+    virtual void ShouldAttemptToCleanHandle();
+    virtual void EmptyHandle();
+    virtual void GetHandleForObject();
+    virtual void HasParent();
+    virtual void GetParentHandle();
+    virtual void GetHandleScriptsMovedFrom();
+    virtual void GetSaveRemappedHandle();
     virtual void* GetObjectForHandle(uint32_t typeId, uint64_t handle);
 };
 
-extern HandlePolicy_1413ade50* BSScript_Object_pHandlePolicy;
+extern IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 extern uint32_t BSScript_TypeInfo_GetRawType(const void* var);
 extern ScriptObjectRef_1413ade50* BSScript_Variable_AsObjectReference(const void* var);
 extern uint64_t BSScript_Object_GetHandle(void* obj);
@@ -2593,7 +2593,7 @@ namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSLocation_bool_
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSLocation_bool_BGSBGSLocationBindings_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
@@ -4008,12 +4008,12 @@ extern "C" {
     void* __fastcall BSScript_Object_GetHandle(void* sub);
 }
 
-struct Mgr {
+struct IObjectHandlePolicy {
     virtual void v0();
     virtual bool __fastcall Check(uint32_t id, void* val);
 };
 
-extern "C" Mgr* BSScript_Object_pHandlePolicy;
+extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name

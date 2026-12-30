@@ -102,8 +102,8 @@ extern "C" TESRegionDataObjects* TESRegionDataObjects_ctor(TESRegionDataObjects*
 namespace ns_TESRegionDataObjects_ctor_TESRegionData {
 struct Source {
     virtual int slot0();
-    virtual void slot1();
-    virtual void slot2();
+    virtual void LoadRegionData();
+    virtual void Initialize();
     virtual int kind();
     char pad08[8];
     void* ptr10;

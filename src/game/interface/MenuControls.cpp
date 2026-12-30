@@ -209,7 +209,7 @@ bool MenuControls::QueueScreenshot()
 namespace ns_MenuControls_ForcePauseGame {
 struct IntField { int value; };
 
-struct vc0 {
+struct MenuOpenHandler {
     virtual void s0();
     virtual void s1();
     virtual void s2();
@@ -349,7 +349,7 @@ __int64 MenuControls_ForcePauseGame(__int64 self)
             v1129 = (__int64)(*(__int64*)((char*)(self) + 80));
             v1130 = (__int64)((__int64)&pauseEvent);
             v1131 = (__int64)(*(__int64*)((char*)(v1129)));
-            ((vc0*)(v1129))->s8((__int64)(v1130));
+            ((MenuOpenHandler*)(v1129))->s8((__int64)(v1130));
             v1145 = (__int64)((__int64)&pauseEvent + (__int64)40);
             BSFixedString_dtor((__int64)(v1145));
             goto LocalL;
@@ -990,13 +990,13 @@ uint32_t MenuControls_lambda_9dd66571_operator_call(Functor* self, Form** arEqui
 namespace ns_DeleteAndClear_CameraZoomHandler {
 // DeleteAndClear_CameraZoomHandler: deletes the object it holds (through its virtual destructor) and clears the pointer.
 // src: reasoned (name unknown)
-class Inner {
+class CameraZoomHandler {
 public:
-    virtual ~Inner();
+    virtual ~CameraZoomHandler();
 };
 
 struct Object {
-    Inner* object;  // 00
+    CameraZoomHandler* object;  // 00
 
     void DeleteAndClear_CameraZoomHandler();
 };
@@ -1012,13 +1012,13 @@ void Object::DeleteAndClear_CameraZoomHandler()
 namespace ns_DeleteAndClear_ClickHandler {
 // DeleteAndClear_ClickHandler: deletes the object it holds (through its virtual destructor) and clears the pointer.
 // src: reasoned (name unknown)
-class Inner {
+class ClickHandler {
 public:
-    virtual ~Inner();
+    virtual ~ClickHandler();
 };
 
 struct Object {
-    Inner* object;  // 00
+    ClickHandler* object;  // 00
 
     void DeleteAndClear_ClickHandler();
 };
@@ -1034,13 +1034,13 @@ void Object::DeleteAndClear_ClickHandler()
 namespace ns_DeleteAndClear_DisconnectHandler {
 // DeleteAndClear_DisconnectHandler: deletes the object it holds (through its virtual destructor) and clears the pointer.
 // src: reasoned (name unknown)
-class Inner {
+class DisconnectHandler {
 public:
-    virtual ~Inner();
+    virtual ~DisconnectHandler();
 };
 
 struct Object {
-    Inner* object;  // 00
+    DisconnectHandler* object;  // 00
 
     void DeleteAndClear_DisconnectHandler();
 };
@@ -1054,16 +1054,16 @@ void Object::DeleteAndClear_DisconnectHandler()
 
 // @f4 0x1412a9060
 namespace ns_DeleteAndClear_GFxConvertHandler {
-struct Object
+struct GFxConvertHandler
 {
-    virtual ~Object();
+    virtual ~GFxConvertHandler();
 };
 
 struct Owner
 {
     void DeleteAndClear_GFxConvertHandler();
 
-    Object* object; // 0x00
+    GFxConvertHandler* object; // 0x00
 };
 
 // Deletes the owned object and clears the pointer.
@@ -1081,13 +1081,13 @@ void Owner::DeleteAndClear_GFxConvertHandler()
 namespace ns_DeleteAndClear_MenuOpenHandler {
 // DeleteAndClear_MenuOpenHandler: deletes the object it holds (through its virtual destructor) and clears the pointer.
 // src: reasoned (name unknown)
-class Inner {
+class MenuOpenHandler {
 public:
-    virtual ~Inner();
+    virtual ~MenuOpenHandler();
 };
 
 struct Object {
-    Inner* object;  // 00
+    MenuOpenHandler* object;  // 00
 
     void DeleteAndClear_MenuOpenHandler();
 };
@@ -1103,13 +1103,13 @@ void Object::DeleteAndClear_MenuOpenHandler()
 namespace ns_DeleteAndClear_PipboyHandler {
 // DeleteAndClear_PipboyHandler: deletes the object it holds (through its virtual destructor) and clears the pointer.
 // src: reasoned (name unknown)
-class Inner {
+class PipboyHandler {
 public:
-    virtual ~Inner();
+    virtual ~PipboyHandler();
 };
 
 struct Object {
-    Inner* object;  // 00
+    PipboyHandler* object;  // 00
 
     void DeleteAndClear_PipboyHandler();
 };
@@ -1125,13 +1125,13 @@ void Object::DeleteAndClear_PipboyHandler()
 namespace ns_DeleteAndClear_QuickSaveLoadHandler {
 // DeleteAndClear_QuickSaveLoadHandler: deletes the object it holds (through its virtual destructor) and clears the pointer.
 // src: reasoned (name unknown)
-class Inner {
+class QuickSaveLoadHandler {
 public:
-    virtual ~Inner();
+    virtual ~QuickSaveLoadHandler();
 };
 
 struct Object {
-    Inner* object;  // 00
+    QuickSaveLoadHandler* object;  // 00
 
     void DeleteAndClear_QuickSaveLoadHandler();
 };
@@ -1147,13 +1147,13 @@ void Object::DeleteAndClear_QuickSaveLoadHandler()
 namespace ns_DeleteAndClear_ScreenshotHandler {
 // DeleteAndClear_ScreenshotHandler: deletes the object it holds (through its virtual destructor) and clears the pointer.
 // src: reasoned (name unknown)
-class Inner {
+class ScreenshotHandler {
 public:
-    virtual ~Inner();
+    virtual ~ScreenshotHandler();
 };
 
 struct Object {
-    Inner* object;  // 00
+    ScreenshotHandler* object;  // 00
 
     void DeleteAndClear_ScreenshotHandler();
 };
@@ -2412,8 +2412,8 @@ public:
     uint32_t deviceType;
     uint32_t eventType;
     InputEvent* next;
-    uint64_t reserved18;
-    uint32_t reserved20;
+    uint64_t pNext;
+    uint32_t uiTimeCode;
     mutable uint32_t handled;
 };
 
@@ -3646,7 +3646,7 @@ bool MenuOpenHandler_ShouldHandleEvent(MenuOpenHandler* apArg1, InputEvent* apEv
 
 // @f4 0x1412acab0
 namespace ns_PipboyHandler_ShouldHandleEvent {
-struct vc0 {
+struct InputEvent {
     virtual void s0();
     virtual void s1();
     virtual __int64 s2();
@@ -3729,7 +3729,7 @@ bool PipboyHandler_ShouldHandleEvent(__int64 self, __int64 apEvent)
         if (v1014 == (unsigned char)0) {
             v1015 = (__int64)(*(__int64*)((char*)(v1003)));
             v1016 = (__int64)(v1003);
-            v1021 = (__int64)((vc0*)(v1016))->s2();
+            v1021 = (__int64)((InputEvent*)(v1016))->s2();
             v1030 = (__int64)(v1004);
             v1031 = (__int64)(v1021);
             validPipboyOpenEvent = (unsigned char)PipboyHandler_IsValidPipboyOpenEvent((__int64)(v1030), (__int64)(v1031));
@@ -3839,7 +3839,7 @@ namespace ns_ScreenshotHandler_ShouldHandleEvent {
 struct ScreenshotHandler;
 struct InputEvent;
 struct Object2;
-struct Object3;
+struct BSGameStreamUtility;
 
 struct InputEvent
 {
@@ -3853,20 +3853,20 @@ struct Object2
     void* m0; // +0x0
 };
 
-struct Object3
+struct BSGameStreamUtility
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual unsigned char vf5();
+    virtual void IsChunkInstalled();
+    virtual void doInitialize();
+    virtual void doDestroy();
+    virtual void doGetInstallProgress();
+    virtual unsigned char doGetAllGameDataAvailable();
 };
 
 extern int UserEvents_QScreenshot_local_static_guard;
 extern void* UserEvents_QScreenshot_ScreenshotStr;
 void* BSFixedString_ctor_char(void*, const char*);
-Object3* BSGameStreamUtility_QInstance(void*);
+BSGameStreamUtility* BSGameStreamUtility_QInstance(void*);
 void* atexit_atonexit(void (*)());
 void atexit_UserEvents_QScreenshot_ScreenshotStr();
 
@@ -3881,8 +3881,8 @@ bool ScreenshotHandler_ShouldHandleEvent(ScreenshotHandler* apArg1, InputEvent* 
     Object2* result3 = apEvent->QUserEvent();
     if (result3->m0 == UserEvents_QScreenshot_ScreenshotStr)
     {
-        Object3* result4 = BSGameStreamUtility_QInstance(UserEvents_QScreenshot_ScreenshotStr);
-        unsigned char result5 = result4->vf5();
+        BSGameStreamUtility* result4 = BSGameStreamUtility_QInstance(UserEvents_QScreenshot_ScreenshotStr);
+        unsigned char result5 = result4->doGetAllGameDataAvailable();
         if (result5 != 0)
         {
             return true;

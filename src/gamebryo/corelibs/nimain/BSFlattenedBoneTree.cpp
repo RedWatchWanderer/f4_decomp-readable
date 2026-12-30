@@ -39,16 +39,16 @@
 
 // @f4 0x141ba13a0
 namespace ns_BSFlattenedBoneTree_GetBoneByTransform {
-struct RefCounted
+struct NiRefObject
 {
     virtual void unk00() = 0;
-    virtual void unk08() = 0;
-    long refCount;
+    virtual void DeleteThis() = 0;
+    long m_uiRefCount;
 };
 
 struct BSFlattenedBoneRef
 {
-    RefCounted* spBaseObj;
+    NiRefObject* spBaseObj;
     int32_t iBone;
 };
 
@@ -68,13 +68,13 @@ struct NiAVObject
 bool NiAVObject::BSFlattenedBoneTree_GetBoneByTransform(void* apTrans, BSFlattenedBoneRef* arOutRef)
 {
     void* manager = this;
-    RefCounted* object = arOutRef->spBaseObj;
+    NiRefObject* object = arOutRef->spBaseObj;
     if (object != nullptr)
     {
         arOutRef->spBaseObj = nullptr;
-        long count0 = _InterlockedDecrement(&object->refCount);
+        long count0 = _InterlockedDecrement(&object->m_uiRefCount);
         if (count0 == 0)
-            object->unk08();
+            object->DeleteThis();
     }
 
     arOutRef->iBone = -1;
@@ -1022,66 +1022,66 @@ void BSFlattenedBoneTree::UpdateBoneArray() {
 
 // @f4 0x141ba2270
 namespace ns_BSFlattenedBoneTree_AttachDeferredNodes {
-class Target {
+class NiNode {
 public:
     virtual void Unk_00();
-    virtual void Unk_01();
-    virtual void Unk_02();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void Unk_03();
     virtual void Unk_04();
-    virtual void Unk_05();
-    virtual void Unk_06();
-    virtual void Unk_07();
-    virtual void Unk_08();
-    virtual void Unk_09();
-    virtual void Unk_0a();
-    virtual void Unk_0b();
-    virtual void Unk_0c();
-    virtual void Unk_0d();
-    virtual void Unk_0e();
-    virtual void Unk_0f();
-    virtual void Unk_10();
-    virtual void Unk_11();
-    virtual void Unk_12();
-    virtual void Unk_13();
-    virtual void Unk_14();
-    virtual void Unk_15();
-    virtual void Unk_16();
-    virtual void Unk_17();
-    virtual void Unk_18();
-    virtual void Unk_19();
-    virtual void Unk_1a();
-    virtual void Unk_1b();
-    virtual void Unk_1c();
-    virtual void Unk_1d();
-    virtual void Unk_1e();
-    virtual void Unk_1f();
-    virtual void Unk_20();
-    virtual void Unk_21();
-    virtual void Unk_22();
-    virtual void Unk_23();
-    virtual void Unk_24();
-    virtual void Unk_25();
-    virtual void Unk_26();
-    virtual void Unk_27();
-    virtual void Unk_28();
-    virtual void Unk_29();
-    virtual void Unk_2a();
-    virtual void Unk_2b();
-    virtual void Unk_2c();
-    virtual void Unk_2d();
-    virtual void Unk_2e();
-    virtual void Unk_2f();
-    virtual void Unk_30();
-    virtual void Unk_31();
-    virtual void Unk_32();
-    virtual void Unk_33();
-    virtual void Unk_34();
-    virtual void Unk_35();
-    virtual void Unk_36();
-    virtual void Unk_37();
-    virtual void Unk_38();
-    virtual void Unk_39();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
+    virtual void UpdateControllers();
+    virtual void PerformOp();
+    virtual void AttachProperty();
+    virtual void SetMaterialNeedsUpdate();
+    virtual void SetDefaultMaterialNeedsUpdateFlag();
+    virtual void SetAppCulled();
+    virtual void GetObjectByName();
+    virtual void SetSelectiveUpdateFlags();
+    virtual void UpdateDownwardPass();
+    virtual void UpdateSelectedDownwardPass();
+    virtual void UpdateRigidDownwardPass();
+    virtual void UpdateWorldBound();
+    virtual void UpdateWorldData();
+    virtual void UpdateTransformAndBounds();
+    virtual void UpdateTransforms();
+    virtual void PreAttachUpdate();
+    virtual void PostAttachUpdate();
+    virtual void OnVisible();
     virtual void Apply(void* data, bool flag);
 };
 
@@ -1120,7 +1120,7 @@ struct BSFlattenedBoneTree {
     void AttachDeferredNodes();
 };
 
-Target* BSFlattenedBoneTree_GetOrCreateBoneNode_int(BSFlattenedBoneTree* owner, int id, uint8_t* flag);
+NiNode* BSFlattenedBoneTree_GetOrCreateBoneNode_int(BSFlattenedBoneTree* owner, int id, uint8_t* flag);
 
 void BSFlattenedBoneTree::AttachDeferredNodes()
 {
@@ -1129,7 +1129,7 @@ void BSFlattenedBoneTree::AttachDeferredNodes()
         for (int i = 0; i < iBoneCount; i++) {
             FlattenedBone* entry = &pBoneA[i];
             if (entry->pending98) {
-                Target* target = BSFlattenedBoneTree_GetOrCreateBoneNode_int(this, entry->id80, &bdefer);
+                NiNode* target = BSFlattenedBoneTree_GetOrCreateBoneNode_int(this, entry->id80, &bdefer);
                 if (target && entry->data88)
                     target->Apply(entry->data88, true);
                 entry->pending98 = 0;
@@ -1607,8 +1607,8 @@ struct HashEntry {
 struct HashTable {
     uint32_t field_00;
     uint32_t capacity;
-    uint64_t field_08;
-    uint64_t field_10;
+    uint64_t m_next;
+    uint64_t m_meta;
     uint64_t field_18;
     HashEntry* entries;
 };
@@ -2195,21 +2195,21 @@ void Array::BSTArray_ChildBoneAccum_BSScrapArrayAllocator_InitialReserve(uint32_
 // @f4 0x141ba34e0
 namespace ns_IsCollapsibleNodeType {
 // Owner of the virtual slot that resolves the registered target object.
-class TargetOwner {
+class NiObject {
 public:
     virtual void* v00();
-    virtual void* v01();
-    virtual void* v02();
+    virtual void* DeleteThis();
+    virtual void* GetRTTI();
 };
 
 extern unsigned char NiNode_ms_RTTI;
 
-bool IsCollapsibleNodeType(TargetOwner* apObj)
+bool IsCollapsibleNodeType(NiObject* apObj)
 {
     if (apObj == nullptr) {
         return false;
     }
-    if (apObj->v02() == &NiNode_ms_RTTI) {
+    if (apObj->GetRTTI() == &NiNode_ms_RTTI) {
         return true;
     }
     return false;

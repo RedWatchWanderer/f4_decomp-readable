@@ -284,7 +284,7 @@ inline long AtomicDecrement(volatile long* value)
     return count;
 }
 
-class RefObj {
+class NiRefObject {
 public:
     virtual void FUN_slot0();
     virtual void FUN_Destroy();
@@ -292,22 +292,22 @@ public:
 };
 
 // CombatObjectT<CombatObject,CombatObjectSaveLoadManager,BGSSaveGameBuffer,BGSLoadGameBuffer>::Load
-extern RefObj* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(void* apLoadGameBuffer) throw();
+extern NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(void* apLoadGameBuffer) throw();
 
 // src: PC_PDB_2019 0x141118190
 class CombatBehaviorFlank {
 public:
-    RefObj* spPath;                       // 0x00
-    RefObj* spAimController;              // 0x08
-    RefObj* spTargetLocationSearch;       // 0x10
-    RefObj* spTargetLocationSearchResult; // 0x18
+    NiRefObject* spPath;                       // 0x00
+    NiRefObject* spAimController;              // 0x08
+    NiRefObject* spTargetLocationSearch;       // 0x10
+    NiRefObject* spTargetLocationSearchResult; // 0x18
     void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
 };
 
 void CombatBehaviorFlank::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    RefObj* n = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
-    RefObj* old = spPath;
+    NiRefObject* n = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
+    NiRefObject* old = spPath;
     if (old != n) {
         if (n) _InterlockedIncrement(&n->ref);
         spPath = n;
@@ -578,31 +578,31 @@ class BGSLoadFormBuffer;
 // Points both slots of the holder at the object the callee resolves from the source, keeping each
 // slot's reference count in step with the pointer it holds.
 
-struct RefCountedObject {
+struct NiRefObject {
     virtual void slot0();
     virtual void Destroy();
-    unsigned int refCount;                 // 0x8
+    unsigned int m_uiRefCount;                 // 0x8
 };
 
 struct CombatBehaviorFlankDistant {
-    RefCountedObject* spPath;               // 0x0
-    RefCountedObject* spAimController;              // 0x8
+    NiRefObject* spPath;               // 0x0
+    NiRefObject* spAimController;              // 0x8
     void LoadGame(BGSLoadFormBuffer* source);
 };
 
-RefCountedObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(void* source);
+NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(void* source);
 
 void CombatBehaviorFlankDistant::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    RefCountedObject* object = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
-    RefCountedObject* previous = spPath;
+    NiRefObject* object = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
+    NiRefObject* previous = spPath;
     if (previous != object) {
         if (object != nullptr) {
-            _InterlockedIncrement(reinterpret_cast<long*>(&object->refCount));
+            _InterlockedIncrement(reinterpret_cast<long*>(&object->m_uiRefCount));
         }
         spPath = object;
         if (previous != nullptr) {
-            unsigned int newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&previous->refCount));
+            unsigned int newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&previous->m_uiRefCount));
             if (newRefCount == 0) {
                 previous->Destroy();
             }
@@ -612,11 +612,11 @@ void CombatBehaviorFlankDistant::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     previous = spAimController;
     if (previous != object) {
         if (object != nullptr) {
-            _InterlockedIncrement(reinterpret_cast<long*>(&object->refCount));
+            _InterlockedIncrement(reinterpret_cast<long*>(&object->m_uiRefCount));
         }
         spAimController = object;
         if (previous != nullptr) {
-            unsigned int newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&previous->refCount));
+            unsigned int newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&previous->m_uiRefCount));
             if (newRefCount == 0) {
                 previous->Destroy();
             }
@@ -810,28 +810,28 @@ inline long AtomicDecrement(volatile long* value)
 }
 
 
-class RefObj {
+class NiRefObject {
 public:
     virtual void FUN_slot0();
     virtual void FUN_Destroy();
     volatile long ref;
 };
 
-extern RefObj* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(void* src) throw();
+extern NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(void* src) throw();
 extern void AITimer_LoadGame(void* dst, void* src) throw();
 
 struct CombatBehaviorDistract {
-    RefObj* spPath;
-    RefObj* spAimController;
-    RefObj* spSearchData;
+    NiRefObject* spPath;
+    NiRefObject* spAimController;
+    NiRefObject* spSearchData;
     char rest[1];
     void CombatBehaviorDistract_LoadGame(void* src, void* extra);
 };
 
 void CombatBehaviorDistract::CombatBehaviorDistract_LoadGame(void* apLoadGameBuffer, void* extra)
 {
-    RefObj* n = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
-    RefObj* old = spPath;
+    NiRefObject* n = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
+    NiRefObject* old = spPath;
     if (old != n) {
         if (n) _InterlockedIncrement(&n->ref);
         spPath = n;
@@ -1664,29 +1664,29 @@ void CombatPathingSearchPolicyFlank::SaveGame(unsigned __int64 apSaveGameBuffer)
 // @f4 0x14111c7b0
 namespace ns_CombatPathingSearchPolicyFlank_LoadGame {
 class BGSLoadGameBuffer;
-class RefObject {
+class NiRefObject {
 public:
     virtual void Unknown();
     virtual void Destroy();
     void DecRefCount()
     {
-        uint32_t count = _InterlockedDecrement(&refCount);
+        uint32_t count = _InterlockedDecrement(&m_uiRefCount);
         if (count == 0) {
             Destroy();
         }
     }
 
-    long refCount;
+    long m_uiRefCount;
 };
 
 struct RefPointer {
-    RefObject* object;
-    RefPointer& operator=(RefObject* value)
+    NiRefObject* object;
+    RefPointer& operator=(NiRefObject* value)
     {
-        RefObject* previous = object;
+        NiRefObject* previous = object;
         if (previous != value) {
             if (value) {
-                _InterlockedIncrement(&value->refCount);
+                _InterlockedIncrement(&value->m_uiRefCount);
             }
             object = value;
             if (previous) {
@@ -1708,7 +1708,7 @@ struct CombatPathingSearchPolicyFlank {
 };
 
 void CombatPathingSearchPolicyStandard_LoadGame(CombatPathingSearchPolicyFlank* holder, void* source);
-RefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(void* source);
+NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(void* source);
 
 void CombatPathingSearchPolicyFlank::CombatPathingSearchPolicyFlank_LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 {
@@ -1994,22 +1994,22 @@ bool CombatBehaviorFlankingMovement_lambda_01e2893c_helper_func_cdecl(ManagedObj
 
 // @f4 0x14111d6e0
 namespace ns_CombatBehaviorFlankingMovement_lambda_600aafb8_operator_call {
-struct Object {
+struct NiRefObject {
     virtual void unk00();
     virtual void unk08();
 
     void Release()
     {
-        if ((_InterlockedDecrement(&packedRefCount) & 0x3ff) == 0)
+        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
             unk08();
     }
 
-    long packedRefCount;
+    long m_uiRefCount;
 };
 
 struct LocalReference {
     uint64_t field00; uint64_t unk08; uint64_t unk10; uint64_t unk18;
-    Object handleRef;
+    NiRefObject handleRef;
 };
 
 struct Filter {
@@ -2060,22 +2060,22 @@ namespace ns_CombatBehaviorFlankingMovement_lambda_5e0c3832_operator_call {
 struct LocalReference;
 struct Reference;
 
-struct Object {
+struct NiRefObject {
     virtual void unk00();
     virtual void unk08();
 
     void Release()
     {
-        if ((_InterlockedDecrement(&packedRefCount) & 0x3ff) == 0)
+        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
             unk08();
     }
 
-    long packedRefCount;
+    long m_uiRefCount;
 };
 
 struct ReferenceCopy {
     uint64_t field00; uint64_t unk08; uint64_t unk10; uint64_t unk18;
-    Object handleRef;
+    NiRefObject handleRef;
 };
 
 struct Params {
@@ -3102,16 +3102,16 @@ struct Flags {
     int64_t val;
 };
 
-struct RefObj {
+struct CombatPathingRequest {
     virtual void Destroy(uint32_t flags);
-    long refCount;
+    long uiRefCount;
 };
 
 struct SmartPtr {
-    RefObj* ptr;
+    CombatPathingRequest* ptr;
     SmartPtr() : ptr(0) {}
     ~SmartPtr() {
-        if (ptr && _InterlockedDecrement(&ptr->refCount) == 0) {
+        if (ptr && _InterlockedDecrement(&ptr->uiRefCount) == 0) {
             ptr->Destroy(1);
         }
     }
@@ -3558,7 +3558,7 @@ void CombatBehaviorStack::Deallocate()
 namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorDistract {
 struct CombatBehaviorStack;
 struct Object2;
-struct Object3;
+struct NiRefObject;
 struct Object4;
 struct Object5;
 
@@ -3574,14 +3574,14 @@ struct Object2
 {
     Object5* m0; // +0x0
     Object4* m8; // +0x8
-    Object3* m10; // +0x10
+    NiRefObject* m10; // +0x10
 };
 
-struct Object3
+struct NiRefObject
 {
     virtual void vf0();
     virtual void vf1();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 struct Object4
@@ -3603,8 +3603,8 @@ void CombatBehaviorStack::Deallocate()
     Object2* sub = (Object2*)((uint8_t*)pBuffer + ((unsigned __int64)(unsigned int)(uiSize - 0x20)));
     if (sub->m10 != 0)
     {
-        Object3* value2 = sub->m10;
-        long count0 = _InterlockedDecrement((long*)&sub->m10->m8);
+        NiRefObject* value2 = sub->m10;
+        long count0 = _InterlockedDecrement((long*)&sub->m10->m_uiRefCount);
         if (count0 == 0)
         {
             value2->vf1();
@@ -3652,20 +3652,20 @@ void CombatBehaviorStack::Deallocate()
 // @f4 0x14111f360
 namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorFlankDistant {
 // A reference-counted object that removes itself when its last reference goes.
-struct RefObject {
-    long refCount;
+struct NiRefObject {
+    long m_uiRefCount;
     virtual void Destroy() = 0;
     virtual void DeleteThis() = 0;
 
     // Drops one reference; returns the decremented count.
     long DecRefCount() {
-        long count = _InterlockedDecrement(&refCount);
+        long count = _InterlockedDecrement(&m_uiRefCount);
         return count;
     }
 };
 
 // Releases one reference; the object deletes itself when the count reaches zero.
-static void ReleaseObject(RefObject* object) {
+static void ReleaseObject(NiRefObject* object) {
     if (object) {
         long count = object->DecRefCount();
         if (count == 0)
@@ -3674,8 +3674,8 @@ static void ReleaseObject(RefObject* object) {
 }
 
 struct StackRecord {
-    RefObject* first;
-    RefObject* second;
+    NiRefObject* first;
+    NiRefObject* second;
 };
 
 // Byte-addressed stack of 16-byte records.
@@ -3706,7 +3706,7 @@ inline long AtomicDecrement(volatile long* value)
 }
 
 
-struct RefObj
+struct NiRefObject
 {
     virtual void v0();
     virtual void DeleteThis();
@@ -3715,9 +3715,9 @@ struct RefObj
 
 struct Elem
 {
-    RefObj* first;        // 0x00
+    NiRefObject* first;        // 0x00
     uint64_t pad08;
-    RefObj* second;       // 0x10
+    NiRefObject* second;       // 0x10
 };
 
 struct CombatBehaviorStack
@@ -3732,7 +3732,7 @@ struct CombatBehaviorStack
 void CombatBehaviorStack::CombatBehaviorStack_Deallocate_CombatBehaviorStalk()
 {
     Elem* e = (Elem*)(pBuffer + (uint32_t)(uiSize - 0x18));
-    RefObj* p = e->second;
+    NiRefObject* p = e->second;
     if (p && AtomicDecrement(&p->refCount) == 0)
         p->DeleteThis();
     p = e->first;
@@ -4235,7 +4235,7 @@ unsigned int GetTypeCRC_CombatPathBuilderOpen()
 
 // @f4 0x14111f9c0
 namespace ns_CombatNavmeshSearch_GetGoalPolicy_CombatPathingGoalPolicyDistract {
-class CombatPathingTypeSink
+class CombatNavmeshSearch
 {
 public:
     virtual void Unknown00();
@@ -4254,7 +4254,7 @@ extern uint32_t CombatPathingGoalPolicyDistract_GetClassType_uiclassType;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* typeID, const char* name, void* arg3, void* arg4);
 
 // src: STRING "CombatPathingGoalPolicyDistract": hands the class's lazily registered type id to the sink
-void WriteCombatPathingGoalPolicyDistractType(CombatPathingTypeSink* sink)
+void WriteCombatPathingGoalPolicyDistractType(CombatNavmeshSearch* sink)
 {
     uint32_t typeID;
     if (!(CombatPathingGoalPolicyDistract_GetClassType_local_static_guard & 1)) {
@@ -4269,7 +4269,7 @@ void WriteCombatPathingGoalPolicyDistractType(CombatPathingTypeSink* sink)
 
 // @f4 0x14111fa30
 namespace ns_CombatNavmeshSearch_GetGoalPolicy_CombatPathingGoalPolicyFlank {
-class CombatPathingTypeSink
+class CombatNavmeshSearch
 {
 public:
     virtual void Unknown00();
@@ -4288,7 +4288,7 @@ extern uint32_t CombatPathingGoalPolicyFlank_GetClassType_uiclassType;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* typeID, const char* name, void* arg3, void* arg4);
 
 // src: STRING "CombatPathingGoalPolicyFlank": hands the class's lazily registered type id to the sink
-void WriteCombatPathingGoalPolicyFlankType(CombatPathingTypeSink* sink)
+void WriteCombatPathingGoalPolicyFlankType(CombatNavmeshSearch* sink)
 {
     uint32_t typeID;
     if (!(CombatPathingGoalPolicyFlank_GetClassType_local_static_guard & 1)) {
@@ -4303,7 +4303,7 @@ void WriteCombatPathingGoalPolicyFlankType(CombatPathingTypeSink* sink)
 
 // @f4 0x14111faa0
 namespace ns_CombatNavmeshSearch_GetGoalPolicy_CombatPathingGoalPolicyFlankDistant {
-class CombatPathingTypeSink
+class CombatNavmeshSearch
 {
 public:
     virtual void Unknown00();
@@ -4322,7 +4322,7 @@ extern uint32_t CombatPathingGoalPolicyFlankDistant_GetClassType_uiclassType;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* typeID, const char* name, void* arg3, void* arg4);
 
 // src: STRING "CombatPathingGoalPolicyFlankDistant": hands the class's lazily registered type id to the sink
-void WriteCombatPathingGoalPolicyFlankDistantType(CombatPathingTypeSink* sink)
+void WriteCombatPathingGoalPolicyFlankDistantType(CombatNavmeshSearch* sink)
 {
     uint32_t typeID;
     if (!(CombatPathingGoalPolicyFlankDistant_GetClassType_local_static_guard & 1)) {
@@ -4486,25 +4486,25 @@ void CombatPathingSearchPolicy::CombatNavmeshSearch_GetSearchPolicy_CombatPathin
 
 // @f4 0x14111fdb0
 namespace ns_CombatObjectT_Load_CombatFlankingSearchData {
-struct RefCounted
+struct NiRefObject
 {
 	virtual void* Dtor(unsigned int auiFlags);
 	virtual void DeleteThis();
-	long iRefCount;
+	long m_uiRefCount;
 };
 
-RefCounted* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(void* apThis);
+NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(void* apThis);
 
-void CombatObjectT_Load_CombatFlankingSearchData(void* apLoadGameBuffer, RefCounted** arspCombatObject)
+void CombatObjectT_Load_CombatFlankingSearchData(void* apLoadGameBuffer, NiRefObject** arspCombatObject)
 {
-	RefCounted* pNew = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
-	RefCounted* pOld = *arspCombatObject;
+	NiRefObject* pNew = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
+	NiRefObject* pOld = *arspCombatObject;
 	if (pOld != pNew)
 	{
 		if (pNew)
-			_InterlockedIncrement(&pNew->iRefCount);
+			_InterlockedIncrement(&pNew->m_uiRefCount);
 		*arspCombatObject = pNew;
-		if (pOld && !_InterlockedDecrement(&pOld->iRefCount))
+		if (pOld && !_InterlockedDecrement(&pOld->m_uiRefCount))
 			pOld->DeleteThis();
 	}
 }
@@ -12872,7 +12872,7 @@ public:
 
 // A reference-counted object that deletes itself through its first virtual (the deleting destructor, flag 1 = free
 // the memory) when the count at +8 reaches zero.
-class DeletedRefObject
+class CombatPathingRequest
 {
 public:
 	virtual void* DeletingDestructor(unsigned int a_flags);
@@ -12900,7 +12900,7 @@ void BSTScatterTableBase_dtor_BSTTuple_uchar(MemberAt30* a_member);
 // and +0 (the last one to an object deleted through its virtual destructor).
 struct FourPointersWithMember
 {
-	NiPointer<DeletedRefObject> m_first;   // 00
+	NiPointer<CombatPathingRequest> m_first;   // 00
 	void*                  unk08;     // 08
 	void*                  unk10;     // 10
 	void*                  unk18;     // 18
@@ -12947,7 +12947,7 @@ public:
 
 // A reference-counted object that deletes itself through its first virtual (the deleting destructor, flag 1 = free
 // the memory) when the count at +8 reaches zero.
-class DeletedRefObject
+class CombatPathingRequest
 {
 public:
 	virtual void* DeletingDestructor(unsigned int a_flags);
@@ -12975,7 +12975,7 @@ void BSTScatterTableBase_dtor_BSTTuple_uchar(MemberAt30* a_member);
 // and +0 (the last one to an object deleted through its virtual destructor).
 struct FivePointersWithMember
 {
-	NiPointer<DeletedRefObject> m_first;   // 00
+	NiPointer<CombatPathingRequest> m_first;   // 00
 	void*                  unk08;     // 08
 	void*                  unk10;     // 10
 	void*                  unk18;     // 18
@@ -13074,7 +13074,7 @@ void CombatPathT_SharedPathT_CoveredPath_RequestGeneric_GoalPolicyFlank_SearchPo
 // @f4 0x1411253b0
 namespace ns_CombatPathT_dtor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlankDistant {
 uint64_t CombatSharedPathT_CombatCoveredPath_dtor(uint64_t);
-class DispatchInterface_3c {
+class CombatPathingRequest {
 public:
 
     virtual uint64_t Invoke(uint32_t) = 0;
@@ -13095,7 +13095,7 @@ uint64_t CombatPathT_dtor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestG
         const uint32_t atomicValue461 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value341 + 0x8)->fetch_sub(1) - 1);
         if (!(atomicValue461 != 0)) {
             const uint64_t value521 = *reinterpret_cast<const uint64_t*>(value341);
-            reinterpret_cast<DispatchInterface_3c*>(value341)->Invoke(1);
+            reinterpret_cast<CombatPathingRequest*>(value341)->Invoke(1);
         }
     }
     return CombatSharedPathT_CombatCoveredPath_dtor(self);
@@ -13171,7 +13171,7 @@ void CombatPathT_SharedPathT_Path_RequestGeneric_GoalPolicyFlank_SearchPolicyFla
 // @f4 0x1411254a0
 namespace ns_CombatPathT_dtor_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlankDistant {
 uint64_t CombatSharedPathT_CombatPath_dtor_CombatPath(uint64_t);
-class DispatchInterface_3c {
+class CombatPathingRequest {
 public:
 
     virtual uint64_t Invoke(uint32_t) = 0;
@@ -13192,7 +13192,7 @@ uint64_t CombatPathT_dtor_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_
         const uint32_t atomicValue461 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value341 + 0x8)->fetch_sub(1) - 1);
         if (!(atomicValue461 != 0)) {
             const uint64_t value521 = *reinterpret_cast<const uint64_t*>(value341);
-            reinterpret_cast<DispatchInterface_3c*>(value341)->Invoke(1);
+            reinterpret_cast<CombatPathingRequest*>(value341)->Invoke(1);
         }
     }
     return CombatSharedPathT_CombatPath_dtor_CombatPath(self);
@@ -13283,7 +13283,7 @@ namespace ns_CombatPathT_dtor_CombatCoveredPath_CombatPathRequestGeneric_CombatP
 extern const void* const CombatPathT_vftable_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlankDistant[];
 
 // A reference-counted object (BSIntrusiveRefCounted with a virtual destructor).
-struct RefCountedObject {
+struct CombatPathingRequest {
     virtual void DeleteThis(uint32_t flags);  // scalar deleting destructor
     volatile long refCount;  // 08
 };
@@ -13293,7 +13293,7 @@ struct CombatPath {
     char pad08[0xc];
     uint32_t state;              // 14
     char pad18[0x60];
-    RefCountedObject* request;   // 78
+    CombatPathingRequest* request;   // 78
 
     void CombatPathT_dtor_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlankDistant();
 };
@@ -13310,7 +13310,7 @@ void CombatPath::CombatPathT_dtor_CombatCoveredPath_CombatPathRequestGeneric_Com
     {
         CombatPath_Fail(this);
     }
-    RefCountedObject* object = request;
+    CombatPathingRequest* object = request;
     if (object != NULL && _InterlockedDecrement(&object->refCount) == 0)
     {
         object->DeleteThis(1);
@@ -13387,10 +13387,10 @@ void CombatPathT_Path_RequestGeneric_GoalPolicyFlank_SearchPolicyFlank_Destinati
 
 // @f4 0x141125680
 namespace ns_CombatPathT_dtor_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlankDistant {
-struct PathDestination
+struct CombatPathingRequest
 {
     virtual void Delete(uint32_t flags);
-    long references;
+    long uiRefCount;
 };
 
 class CombatPathController;
@@ -13405,7 +13405,7 @@ struct CombatPath
     void* owner;
     CombatPathController* nodes;
     void* goal;
-    PathDestination* destination;
+    CombatPathingRequest* destination;
 };
 
 extern const void* CombatPathT_vftable_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlankDistant;
@@ -13418,8 +13418,8 @@ void CombatPathT_dtor_CombatPath_CombatPathingGoalPolicyFlankDistant_CombatPathD
     if (path->state - 1 <= 3)
         CombatPath_Fail(path);
 
-    PathDestination* destination = path->destination;
-    if (destination && !_InterlockedDecrement(&destination->references))
+    CombatPathingRequest* destination = path->destination;
+    if (destination && !_InterlockedDecrement(&destination->uiRefCount))
         destination->Delete(1);
 
     return CombatPath_dtor(path);
@@ -14186,10 +14186,10 @@ RefCell42a* NiPointer_CombatFlankingSearchData_operator_assign_CombatBehaviorFla
 namespace ns_CombatPathingGoalPolicyDistract_operator_assign {
 // Reference-counted object held by a record. The count sits at offset 8, after the vtable pointer; the
 // object destroys itself through its second virtual slot when the count reaches zero.
-struct RecordTarget {
+struct NiRefObject {
     virtual void Slot0();
     virtual void Destroy();
-    uint32_t refCount;
+    uint32_t m_uiRefCount;
 };
 
 // Record of two 8-byte fields, a 2-byte field, three 4-byte fields and a reference-counted target.
@@ -14203,7 +14203,7 @@ struct Record {
     uint32_t fourth;
     uint32_t fifth;
     uint32_t field_24;
-    RecordTarget* target;
+    NiRefObject* target;
 };
 
 // Copy-assigns a record: copies the value fields, then retains the new target before releasing the old one.
@@ -14214,14 +14214,14 @@ Record* CombatPathingGoalPolicyDistract_operator_assign(Record* destination, con
     destination->third = source->third;
     destination->fourth = source->fourth;
     destination->fifth = source->fifth;
-    RecordTarget* previous = destination->target;
-    RecordTarget* next = source->target;
+    NiRefObject* previous = destination->target;
+    NiRefObject* next = source->target;
     if (previous != next) {
         if (next) {
-            _InterlockedIncrement(reinterpret_cast<long*>(&next->refCount));
+            _InterlockedIncrement(reinterpret_cast<long*>(&next->m_uiRefCount));
         }
         destination->target = next;
-        if (previous && _InterlockedDecrement(reinterpret_cast<long*>(&previous->refCount)) == 0) {
+        if (previous && _InterlockedDecrement(reinterpret_cast<long*>(&previous->m_uiRefCount)) == 0) {
             previous->Destroy();
         }
     }

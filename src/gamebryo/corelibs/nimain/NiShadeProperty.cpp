@@ -221,22 +221,22 @@ extern "C" void NiShadeProperty_SDMInit()
 
 // @f4 0x141bcf5d0
 namespace ns_NiShadeProperty_SDMShutdown {
-struct RefCounted
+struct NiRefObject
 {
 	virtual void* Dtor(unsigned int auiFlags);
 	virtual void DeleteThis();
-	long iRefCount;
+	long m_uiRefCount;
 };
 
-extern RefCounted* NiShadeProperty_ms_spDefault;
+extern NiRefObject* NiShadeProperty_ms_spDefault;
 
 void NiShadeProperty_SDMShutdown()
 {
-	RefCounted* pObject = NiShadeProperty_ms_spDefault;
+	NiRefObject* pObject = NiShadeProperty_ms_spDefault;
 	if (pObject)
 	{
 		NiShadeProperty_ms_spDefault = 0;
-		if (_InterlockedDecrement(&pObject->iRefCount) == 0)
+		if (_InterlockedDecrement(&pObject->m_uiRefCount) == 0)
 			pObject->DeleteThis();
 	}
 }
@@ -405,17 +405,17 @@ void init_NiShadeProperty_ms_spDefault()
 
 // @f4 0x142bfe0e0
 namespace ns_atexit_NiShadeProperty_ms_spDefault {
-struct RefObject
+struct NiRefObject
 {
-    virtual ~RefObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
     volatile long refs;
 };
-extern RefObject* NiShadeProperty_ms_spDefault;
+extern NiRefObject* NiShadeProperty_ms_spDefault;
 
 void atexit_NiShadeProperty_ms_spDefault()
 {
-    RefObject* object = NiShadeProperty_ms_spDefault;
+    NiRefObject* object = NiShadeProperty_ms_spDefault;
     if (object && _InterlockedDecrement(&object->refs) == 0)
         object->DeleteThis();
 }

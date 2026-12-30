@@ -24,14 +24,14 @@ void finishLoadedObjecthkbBehaviorGraphData(void* p)
 namespace ns_cleanupLoadedObjecthkbBehaviorGraphData {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkbBehaviorGraphData;
 
-struct Object
+struct hkbBehaviorGraphData
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbBehaviorGraphData(Object* p)
+void cleanupLoadedObjecthkbBehaviorGraphData(hkbBehaviorGraphData* p)
 {
     p->vf0(0);
 }

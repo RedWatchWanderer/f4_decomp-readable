@@ -1201,11 +1201,11 @@ namespace ns_ClearIdleArrays {
 struct RWLock_8190 { void LockForWrite(); void UnlockWrite(); uint8_t pad0[0x10]; };
 struct LoadingIdleAnimData_8190 { uint8_t pad0[0x28]; };
 struct LoadedIdleAnimData_8190 { uint8_t pad0[0x28]; };
-struct RefCounted_8190 {
+struct hkReferencedObject {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
     volatile long m_refs;
 };
 struct EntryQueue_8190 { uint8_t pad0[0x18]; };
@@ -1264,7 +1264,7 @@ void ClearIdleArrays()
             }
         }
         void* arr2 = LoadedHandleAndBindingA;
-        RefCounted_8190* obj = *(RefCounted_8190**)((uint8_t*)arr2 + 0x10);
+        hkReferencedObject* obj = *(hkReferencedObject**)((uint8_t*)arr2 + 0x10);
         if (obj && *(uint16_t*)((uint8_t*)obj + 0xa)) {
             long oldValue;
             long newValue;
@@ -1273,7 +1273,7 @@ void ClearIdleArrays()
                 newValue = (oldValue & 0xffff0000) | ((oldValue - 1) & 0xffff);
             } while (_InterlockedCompareExchange(&obj->m_refs, newValue, oldValue) != oldValue);
             if (!(newValue & 0xffff))
-                obj->vf3();
+                obj->deleteThisReferencedObject();
         }
         *(void**)((uint8_t*)arr2 + 0x10) = (void*)zero;
         uint32_t count = LoadedHandleAndBindingA_iSize;
@@ -2268,17 +2268,17 @@ void hkRefPtr_hkaAnimationBinding_operator_assign(SharedObject** slot, SharedObj
 
 // @f4 0x1416aa3d0
 namespace ns_hkRefPtr_hkbAnimationBindingWithTriggers_operator_assign_AnimationFileManagerSingleton {
-struct RefCountedObject {
+struct hkReferencedObject {
     virtual void Unk_00();
     virtual void Unk_01();
-    virtual void Unk_02();
+    virtual void getClassType();
     virtual void DeleteThis();
 
     uint16_t refCount;
     uint16_t flags;
 };
 
-static inline void IncRef(RefCountedObject* obj)
+static inline void IncRef(hkReferencedObject* obj)
 {
     long* word = (long*)&obj->refCount;
     long oldValue;
@@ -2289,7 +2289,7 @@ static inline void IncRef(RefCountedObject* obj)
     } while (_InterlockedCompareExchange(word, newValue, oldValue) != oldValue);
 }
 
-static inline uint16_t DecRef(RefCountedObject* obj)
+static inline uint16_t DecRef(hkReferencedObject* obj)
 {
     long* word = (long*)&obj->refCount;
     long oldValue;
@@ -2302,16 +2302,16 @@ static inline uint16_t DecRef(RefCountedObject* obj)
 }
 
 struct RefPtr {
-    RefCountedObject* object;
+    hkReferencedObject* object;
 };
 
 void hkRefPtr_hkbAnimationBindingWithTriggers_operator_assign_AnimationFileManagerSingleton(RefPtr* self, RefPtr* rp)
 {
-    RefCountedObject* incoming = rp->object;
+    hkReferencedObject* incoming = rp->object;
     if (incoming && incoming->flags) {
         IncRef(incoming);
     }
-    RefCountedObject* old = self->object;
+    hkReferencedObject* old = self->object;
     if (old && old->flags) {
         if (DecRef(old) == 0) {
             old->DeleteThis();

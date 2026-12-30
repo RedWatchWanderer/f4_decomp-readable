@@ -536,7 +536,7 @@ public:
     virtual void LoadGame();
     virtual void Validate();
     virtual void GetType();
-    virtual void Unk0A();  // 50
+    virtual void GetValue();  // 50
 };
 
 struct IndexChildSelector {
@@ -547,7 +547,7 @@ struct IndexChildSelector {
 
 void IndexChildSelector::IndexChildSelector_SelectChild(CombatBehaviorTreeNode* apNode)
 {
-    apNode->Unk0A();
+    apNode->GetValue();
 }
 }   // namespace ns_IndexChildSelector_SelectChild
 
@@ -624,20 +624,20 @@ struct Match
 struct ObjectBase
 {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual Match* unknown048();
+    virtual void GetName();
+    virtual void Enter();
+    virtual void Exit();
+    virtual void Update();
+    virtual void Abort();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void Validate();
+    virtual Match* GetType();
 };
 
 struct CombatBehaviorTreeNode : ObjectBase
 {
-    uint8_t unknown008[0x18];
+    uint8_t GetName[0x18];
     uint32_t uiChildCount;
 };
 
@@ -647,7 +647,7 @@ bool RandomChoiceChildSelector_Validate(CombatBehaviorTreeNode* apNode)
 {
     bool result = true;
     Match* other = CombatBehaviorTreeValueNode_float_GetClassType(apNode);
-    Match* match = apNode->unknown048();
+    Match* match = apNode->GetType();
     if (match->unknown000 != other->unknown000)
         result = false;
     if (apNode->uiChildCount != 2)

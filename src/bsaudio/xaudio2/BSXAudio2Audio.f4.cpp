@@ -283,19 +283,19 @@ struct BSAutoMemContext {
     }
 };
 
-struct IXAudio2Stub {
-    virtual void Slot0() = 0;
-    virtual void Slot1() = 0;
-    virtual void Slot2() = 0;
-    virtual void Slot3() = 0;
-    virtual void Slot4() = 0;
-    virtual void Slot5() = 0;
-    virtual void Slot6() = 0;
-    virtual void Slot7() = 0;
-    virtual void Slot8() = 0;
-    virtual void Slot9() = 0;
-    virtual void Slot10() = 0;
-    virtual void Slot11() = 0;
+struct IXAudio2 {
+    virtual void QueryInterface() = 0;
+    virtual void AddRef() = 0;
+    virtual void Release() = 0;
+    virtual void GetDeviceCount() = 0;
+    virtual void GetDeviceDetails() = 0;
+    virtual void Initialize() = 0;
+    virtual void RegisterForCallbacks() = 0;
+    virtual void UnregisterForCallbacks() = 0;
+    virtual void CreateSourceVoice() = 0;
+    virtual void CreateSubmixVoice() = 0;
+    virtual void CreateMasteringVoice() = 0;
+    virtual void StartEngine() = 0;
     virtual void StopEngine() = 0;
 };
 
@@ -323,7 +323,7 @@ struct IXAudio2VoiceStub {
 
 struct BSXAudio2Graph {
     void* vftable;
-    IXAudio2Stub* pXAudio2;
+    IXAudio2* pXAudio2;
 };
 
 extern void BSXAudio2Graph_scalar_deleting_dtor(BSXAudio2Graph*, uint32_t);

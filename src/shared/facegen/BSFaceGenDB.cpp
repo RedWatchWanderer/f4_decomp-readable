@@ -666,7 +666,7 @@ public:
 };
 
 // Intrusively reference-counted object (count at +8, DeleteThis in slot 1).
-class RefCounted
+class NiRefObject
 {
 public:
     virtual void Unk00();
@@ -674,11 +674,11 @@ public:
 
     void DecRef()
     {
-        if (AtomicDecrement((long*)&refCount) == 0)
+        if (AtomicDecrement((long*)&m_uiRefCount) == 0)
             DeleteThis();
     }
 
-    uint32_t refCount;                  // 0x08
+    uint32_t m_uiRefCount;                  // 0x08
 };
 
 template <class T>
@@ -724,7 +724,7 @@ public:
     void* unknown00;                                    // 0x00
     BSFixedString_dtor_ name;                   // 0x08
     Contents contents;                        // 0x10
-    SmartPointer<RefCounted> object;    // 0x58
+    SmartPointer<NiRefObject> object;    // 0x58
 };
 
 Owner_BSFaceGenDB_TRI_TriData_dtor::~Owner_BSFaceGenDB_TRI_TriData_dtor() throw()
@@ -3686,17 +3686,17 @@ ResourceData* BSResource_StreamRequestGetStreamKey_CoordData(const ResourceView*
 // @f4 0x14066e9d0
 namespace ns_BSResource_StreamRequestGetStreamKey_TRI {
 // Hands out a value.  src: reasoned name
-struct Part {
+struct StreamBase {
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
+    virtual void DoOpen();
+    virtual void DoClose();
     virtual void* Get() = 0;  // vtable +0x18
 };
 
 // An object with an optional part at +0x10.  src: reasoned name
 struct Owner {
     char unknown000[0x10];
-    Part* part;
+    StreamBase* part;
 
     void* BSResource_StreamRequestGetStreamKey_TRI();
 };

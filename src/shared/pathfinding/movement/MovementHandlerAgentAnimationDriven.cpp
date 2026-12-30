@@ -158,16 +158,16 @@ namespace ns_MovementHandlerAgentAnimationDriven_Deactivate {
 struct AnimationEventName;
 extern AnimationEventName IMovementMotionDrivenControl_TypeString;
 
-class MovementAnimationControl {
+class IMovementMotionDrivenControl {
 public:
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
+    virtual void SetAnimationDriven();
+    virtual void SetMotionDriven();
+    virtual void SetAnimationDrivenAllowRotation();
+    virtual void GetMotionDriven();
+    virtual void GetAnimationDriven();
+    virtual void GetAllowRotation();
+    virtual void GetGraphDriven();
     virtual void SetActive(bool active);
 };
 
@@ -176,7 +176,7 @@ public:
     virtual void Slot0();
     virtual void RegisterInterface();
     virtual void Slot2();
-    virtual MovementAnimationControl* FindControl(const AnimationEventName* name);
+    virtual IMovementMotionDrivenControl* FindControl(const AnimationEventName* name);
 };
 
 struct MovementHandlerAgentAnimationDriven {
@@ -190,7 +190,7 @@ void MovementHandlerAgentAnimationDriven_Deactivate(MovementHandlerAgentAnimatio
 {
     if (handler->State_eTransitionState == 1) {
         if (handler->pRegisterInterface) {
-            MovementAnimationControl* control = handler->pRegisterInterface->FindControl(&IMovementMotionDrivenControl_TypeString);
+            IMovementMotionDrivenControl* control = handler->pRegisterInterface->FindControl(&IMovementMotionDrivenControl_TypeString);
             if (control)
                 control->SetActive(true);
         }
@@ -349,16 +349,16 @@ class Unknown_InterfaceID;
 extern const Unknown_InterfaceID IMovementMotionDrivenControl_TypeString;
 
 // A movement interface that can be turned on and off.
-class Unknown_Interface {
+class IMovementMotionDrivenControl {
 public:
-    virtual ~Unknown_Interface();
-    virtual void Unknown08();
-    virtual void Unknown10();
-    virtual void Unknown18();
-    virtual void Unknown20();
-    virtual void Unknown28();
-    virtual void Unknown30();
-    virtual void Unknown38();
+    virtual ~IMovementMotionDrivenControl();
+    virtual void SetAnimationDriven();
+    virtual void SetMotionDriven();
+    virtual void SetAnimationDrivenAllowRotation();
+    virtual void GetMotionDriven();
+    virtual void GetAnimationDriven();
+    virtual void GetAllowRotation();
+    virtual void GetGraphDriven();
     virtual void SetEnabled(bool abEnabled);
 };
 
@@ -368,7 +368,7 @@ public:
     virtual ~IMovementControllerRegisterInterface();
     virtual void RegisterInterface();
     virtual void Unknown10();
-    virtual Unknown_Interface* QueryInterface(const Unknown_InterfaceID& arID);
+    virtual IMovementMotionDrivenControl* QueryInterface(const Unknown_InterfaceID& arID);
 };
 
 
@@ -445,7 +445,7 @@ void MovementHandlerAgentAnimationDriven::LoadGame(BSPathingStreamRead& arStream
     BSPathingStream::Trait<NiPoint3>::Read(arStream, State.vThisDelta);
     BSPathingStream::Trait<NiPoint3>::Read(arStream, State.vThisRotationDelta);
     if (State.eTransitionState != 1 && pRegisterInterface) {
-        Unknown_Interface* pInterface = pRegisterInterface->QueryInterface(IMovementMotionDrivenControl_TypeString);
+        IMovementMotionDrivenControl* pInterface = pRegisterInterface->QueryInterface(IMovementMotionDrivenControl_TypeString);
         if (pInterface) {
             pInterface->SetEnabled(true);
         }
@@ -584,7 +584,7 @@ void BSTScatterTableBase_KillTable_MovementAgent(Table* self, void(__cdecl* aFun
 // @f4 0x140281680
 namespace ns_BSPathingStreamRead_Read_NiPoint3 {
 struct VTable {
-    void* unk00;
+    void* pTraits;
     void (*func08)(void* self, void* out);
 };
 
@@ -1643,7 +1643,7 @@ FactoryInstance& BSTSingletonImplicit<FactoryInstance>::QInstance()
 // @f4 0x1402825d0
 namespace ns_BSPathingStream_Trait_NiPoint3_Read {
 struct VTable {
-    void* unk00;
+    void* pTraits;
     void (*func08)(void* self, void* out);
 };
 

@@ -88,14 +88,14 @@ extern "C" void BSRangeNode_CopyMembers(void* self, void* other)
 // @f4 0x141cbfde0
 namespace ns_BSRangeNode_LoadBinary {
 uint64_t NiNode_LoadBinary();
-class DispatchInterface_32 {
+class NiBinaryStream {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
+    virtual uint64_t DoRead(uint64_t, uint32_t) = 0;
 };
 class DispatchInterface_5c {
 public:
@@ -104,7 +104,7 @@ public:
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
+    virtual uint64_t DoRead(uint64_t, uint32_t) = 0;
 };
 class DispatchInterface_86 {
 public:
@@ -113,7 +113,7 @@ public:
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
+    virtual uint64_t DoRead(uint64_t, uint32_t) = 0;
 };
 uint64_t BSRangeNode_SetCurrent(uint64_t, uint32_t);
 
@@ -122,17 +122,17 @@ uint64_t BSRangeNode_LoadBinary(BSRangeNode* self, NiStream* arStream)
     uint8_t outputValue1;
     NiNode_LoadBinary();
     const uint64_t value2 = reinterpret_cast<uint64_t>(arStream->m_pkIstr);
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_32*>(value2)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1), 1);
+    const uint64_t callResult2 = reinterpret_cast<NiBinaryStream*>(value2)->DoRead(reinterpret_cast<uintptr_t>(&outputValue1), 1);
     *reinterpret_cast<uint64_t*>(value2 + 0x8) = (*reinterpret_cast<const uint64_t*>(value2 + 0x8) + callResult2);
     const uint8_t value6 = outputValue1;
     self->cMin = static_cast<uint8_t>(static_cast<uint32_t>(value6));
     const uint64_t value8 = reinterpret_cast<uint64_t>(arStream->m_pkIstr);
-    const uint64_t callResult3 = reinterpret_cast<DispatchInterface_5c*>(value8)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1), 1);
+    const uint64_t callResult3 = reinterpret_cast<DispatchInterface_5c*>(value8)->DoRead(reinterpret_cast<uintptr_t>(&outputValue1), 1);
     *reinterpret_cast<uint64_t*>(value8 + 0x8) = (*reinterpret_cast<const uint64_t*>(value8 + 0x8) + callResult3);
     const uint8_t value12 = outputValue1;
     self->cMax = static_cast<uint8_t>(static_cast<uint32_t>(value12));
     const uint64_t value14 = reinterpret_cast<uint64_t>(arStream->m_pkIstr);
-    const uint64_t callResult4 = reinterpret_cast<DispatchInterface_86*>(value14)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1), 1);
+    const uint64_t callResult4 = reinterpret_cast<DispatchInterface_86*>(value14)->DoRead(reinterpret_cast<uintptr_t>(&outputValue1), 1);
     *reinterpret_cast<uint64_t*>(value14 + 0x8) = (*reinterpret_cast<const uint64_t*>(value14 + 0x8) + callResult4);
     const uint8_t value18 = outputValue1;
     const uint64_t callResult5 = BSRangeNode_SetCurrent(reinterpret_cast<uint64_t>(self), static_cast<uint32_t>(value18));

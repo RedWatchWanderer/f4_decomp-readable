@@ -1001,9 +1001,9 @@ namespace ns_Scaleform_Render_TreeText_SetUnderline {
 struct LogTarget;
 struct MovieState;
 
-struct LogProvider
+struct MemoryHeap
 {
-    virtual ~LogProvider();
+    virtual ~MemoryHeap();
     virtual void Unk01();
     virtual void Unk02();
     virtual void Unk03();
@@ -1021,7 +1021,7 @@ struct LogProvider
     virtual LogTarget* GetLog(const MovieState* state);
 };
 
-extern LogProvider* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 class TextFormat;
 void Scaleform_Render_Text_TextFormat_ctor_MemoryHeap(TextFormat* text, LogTarget* log);
@@ -1094,21 +1094,21 @@ struct MovieRoot
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t pMovieImpl;
+    uint64_t pASSupport_pObject;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
     uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
+    uint64_t MemContext_pObject;
+    uint64_t pAVM_pObject;
     uint64_t unk50;
     uint64_t unk58;
-    uint64_t unk60;
+    uint64_t ExternalIntfRetVal_Bonus;
     uint64_t unk68;
     uint64_t unk70;
     uint64_t unk78;
-    uint64_t unk80;
+    uint64_t pInvokeAliases;
     uint64_t unk88;
     ScriptVM* vm;
 };

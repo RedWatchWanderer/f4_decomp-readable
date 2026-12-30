@@ -687,8 +687,8 @@ public:
     virtual void GetFilledSlots();
     virtual void GetFilledSlotsImpl();
     virtual void GetDesirability();
-    virtual void Unk4A();
-    virtual void Unk4B();
+    virtual void QChildCount();
+    virtual void GetChild();
     virtual TESCondition* GetConditions() const;   // +0x260
     char pad08[0x10 - 0x08];
     unsigned int iFormFlags;   // +0x10

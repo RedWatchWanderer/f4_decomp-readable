@@ -1749,14 +1749,14 @@ const void* BGSProcedureTyped_QExpectedParamType_kProcedureDoneParamTypes(Contex
 namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureDoneParamTypes {
 // BGSProcedureTyped_QExpectedParamTypeName_kProcedureDoneParamTypes: calls virtual function 1 of the object in entry a_index of the table kProcedureDoneParamTypes_0_pTypeCheck.
 // src: reasoned (name unknown)
-class Inner {
+class IPackageDataTypeCheck {
 public:
     virtual void Unk00();
-    virtual void Unk01();  // 08
+    virtual void GetTypeName();  // 08
 };
 
 struct Entry {
-    Inner* object;  // 00
+    IPackageDataTypeCheck* object;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
 };
@@ -1771,7 +1771,7 @@ struct Object {
 
 void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedureDoneParamTypes(uint32_t iparamIndex)
 {
-    kProcedureDoneParamTypes_0_pTypeCheck[iparamIndex].object->Unk01();
+    kProcedureDoneParamTypes_0_pTypeCheck[iparamIndex].object->GetTypeName();
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureDoneParamTypes
 

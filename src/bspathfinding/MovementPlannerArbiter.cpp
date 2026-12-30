@@ -276,9 +276,9 @@ struct IMovementState
 struct Embedded
 {
     virtual void unk00();
-    virtual void unk08(RefObject** value);
-    virtual void unk10(RefObject** value);
-    virtual void unk18(RefObject** value);
+    virtual void GetPipelineStage(RefObject** value);
+    virtual void GetArbiterType(RefObject** value);
+    virtual void GetArbiterSaveType(RefObject** value);
     uint64_t field08;
 };
 
@@ -320,17 +320,17 @@ void MovementPlannerArbiter_Activate(MovementPlannerArbiter* context)
 
     RefObject* ref1;
     retain(&ref1, &BSTSingletonExplicit_MovementManager_QinstancePtr_pInstanceS->field00);
-    context->embedded.unk08(&ref1);
+    context->embedded.GetPipelineStage(&ref1);
     releaseRef(ref1);
 
     RefObject* ref2;
     retain(&ref2, &BSTSingletonExplicit_MovementManager_QinstancePtr_pInstanceS->field10);
-    context->embedded.unk10(&ref2);
+    context->embedded.GetArbiterType(&ref2);
     releaseRef(ref2);
 
     RefObject* ref3;
     retain(&ref3, &BSTSingletonExplicit_MovementManager_QinstancePtr_pInstanceS->field18);
-    context->embedded.unk18(&ref3);
+    context->embedded.GetArbiterSaveType(&ref3);
     releaseRef(ref3);
 }
 }   // namespace ns_MovementPlannerArbiter_Activate
@@ -372,7 +372,7 @@ class MovementPlannerArbiter;
 
 extern const void* IMovementPlannerSetArbitration_TypeString;
 
-struct Registry {
+struct IMovementControllerRegisterInterface {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -384,7 +384,7 @@ struct Registry {
 // registry kept at +0x60 (its fifth virtual function) and forgets the registry.
 void MovementPlannerArbiter_UnregisterWithController(MovementPlannerArbiter* object)
 {
-    Registry*& registry = *reinterpret_cast<Registry**>(reinterpret_cast<char*>(object) + 0x60);
+    IMovementControllerRegisterInterface*& registry = *reinterpret_cast<IMovementControllerRegisterInterface**>(reinterpret_cast<char*>(object) + 0x60);
     if (registry) {
         registry->Remove(&IMovementPlannerSetArbitration_TypeString);
         registry = 0;
@@ -414,25 +414,25 @@ struct MovementUpdateDataLargeDelta
     char data[1];               // 0x08
 };
 
-class Planner
+class IMovementPlannerAgent
 {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
+    virtual void GetPlannerAgentType();
+    virtual void UpdateSmallDelta();
     virtual void Plan(void* input);     // 0x18
 };
 
 struct PlannerArray
 {
-    Planner** data;       // 0x00
+    IMovementPlannerAgent** data;       // 0x00
     uint32_t capacity;              // 0x08
     uint32_t pad0C;
     uint32_t size;                  // 0x10
 
     bool empty() const { return !(size > 0); }
-    Planner** begin() { return size == 0 ? 0 : data; }
-    Planner** end() { return size == 0 ? 0 : data + size; }
+    IMovementPlannerAgent** begin() { return size == 0 ? 0 : data; }
+    IMovementPlannerAgent** end() { return size == 0 ? 0 : data + size; }
 };
 
 class MovementPlannerArbiter
@@ -457,8 +457,8 @@ void MovementPlannerArbiter::MovementPlannerArbiter_UpdateLargeDelta(MovementUpd
 {
     if (!planners.empty())
     {
-        Planner** it = planners.begin();
-        Planner** last = planners.end();
+        IMovementPlannerAgent** it = planners.begin();
+        IMovementPlannerAgent** last = planners.end();
         for (; it != last; ++it)
             (*it)->Plan(arUpdateData.data);
     }
@@ -548,10 +548,10 @@ bool MovementPlannerArbiter::AddAgent(const BSTSmartPointer<MovementAgent, BSTSm
 
 // @f4 0x14253b510
 namespace ns_MovementPlannerArbiter_RemoveAgent {
-struct Holder {
+struct MovementAgent {
     virtual void V0();
-    virtual void V1();
-    virtual void V2();
+    virtual void GetAgentType();
+    virtual void GetAgentSaveType();
     virtual void* GetKey(void* id);
 };
 
@@ -565,9 +565,9 @@ struct MovementPlannerArbiter {
     BSTArrayBase base;
 };
 
-bool MovementPlannerArbiter_RemoveAgent(MovementPlannerArbiter* obj, Holder** aspAgent) {
+bool MovementPlannerArbiter_RemoveAgent(MovementPlannerArbiter* obj, MovementAgent** aspAgent) {
     bool ok = false;
-    Holder* p = *aspAgent;
+    MovementAgent* p = *aspAgent;
     if (p) {
         void* key = p->GetKey(obj->GetId());
         ok = (key != 0);
@@ -923,7 +923,7 @@ MovementPlannerAgentReturnDataSmallDelta* MovementPlannerAgentReturnDataSmallDel
 
 // @f4 0x14253cdf0
 namespace ns_MovementPlannerAgentReturnDataSmallDelta_dtor {
-struct Counted {
+struct IMovementParameters {
     virtual void DeletingDestructor(uint32_t flags);
     volatile long refCount;
 };
@@ -931,7 +931,7 @@ struct Counted {
 // Drops the reference the object holds at +0x48; the last reference destroys the pointee (deleting destructor).
 void MovementPlannerAgentReturnDataSmallDelta_dtor(char* object)
 {
-    Counted* released = *reinterpret_cast<Counted**>(object + 0x48);
+    IMovementParameters* released = *reinterpret_cast<IMovementParameters**>(object + 0x48);
     if (released && _InterlockedDecrement(&released->refCount) == 0) {
         released->DeletingDestructor(1);
     }
@@ -970,16 +970,16 @@ public:
 struct IMovementInterface
 {
     virtual void unk00() = 0;
-    virtual void unk08() = 0;
-    virtual void unk10() = 0;
-    virtual void unk18() = 0;
-    virtual void unk20() = 0;
-    virtual float unk28() const = 0;
-    virtual void unk30() = 0;
-    virtual void unk38() = 0;
-    virtual void unk40(RotationData& arData) const = 0;
-    virtual void unk48() = 0;
-    virtual void unk50(Movement::MaxSpeeds& arMaxSpeeds) const = 0;
+    virtual void DoGetNumericID() = 0;
+    virtual void DoGetPathingLocation() = 0;
+    virtual void DoGetLocation() = 0;
+    virtual void DoGetEulerAngles() = 0;
+    virtual float DoGetMovementSpeed() const = 0;
+    virtual void DoGetAnimationSpeed() = 0;
+    virtual void DoGetCurrentSpeed() = 0;
+    virtual void DoGetRotationSpeed(RotationData& arData) const = 0;
+    virtual void DoGetMovementRotation() = 0;
+    virtual void DoGetCurrentMaxSpeeds(Movement::MaxSpeeds& arMaxSpeeds) const = 0;
 };
 
 struct IMovementState : IMovementInterface
@@ -1013,8 +1013,8 @@ void ComputeAccelerationDeceleration(IMovementState const& arState, IMovementPar
 
     RotationData rotationData;
 
-    arState.unk50(maxSpeeds);
-    float currentRotationSpeed = arState.unk28();
+    arState.DoGetCurrentMaxSpeeds(maxSpeeds);
+    float currentRotationSpeed = arState.DoGetMovementSpeed();
 
     float result;
     if (currentRotationSpeed > maxSpeeds.fSpeed[10])
@@ -1032,7 +1032,7 @@ void ComputeAccelerationDeceleration(IMovementState const& arState, IMovementPar
     MovementUtils::GetMaxRotationSpeedFromSpeed(arDesiredMovementVector.fSpeed, maxSpeeds, rotationData.eulerAngles);
 
     float maxRotationSpeed = rotationData.eulerAngles.z;
-    arState.unk40(rotationData);
+    arState.DoGetRotationSpeed(rotationData);
 
     float magnitude = _mm_cvtss_f32(_mm_and_ps(_mm_load_ss(&rotationData.fMagnitude), xmm_7fffffff7fffffff7fffffff7fffffff));
     float angleScale = arParameters.GetAngleAcceleration();
@@ -1689,7 +1689,7 @@ void SmallArray::BSTArray_VelocitySample_BSTSmallArrayHeapAllocator_120_dtor()
 
 // @f4 0x14253dc10
 namespace ns_BSTArray_dtor_MovementPlannerAgentReturnDataSmallDelta {
-struct Ref
+struct IMovementParameters
 {
     virtual void Delete(uint32_t flags);
     volatile long refCount;
@@ -1699,7 +1699,7 @@ struct Ref
 struct Elem
 {
     char pad[0x48];
-    Ref* ref;
+    IMovementParameters* ref;
     char pad2[0x80 - 0x50];
 };
 
@@ -1728,7 +1728,7 @@ void Container::BSTArray_dtor_MovementPlannerAgentReturnDataSmallDelta()
             uint64_t n = n0;
             do
             {
-                Ref* r = e->ref;
+                IMovementParameters* r = e->ref;
                 if (r)
                 {
                     if (_InterlockedDecrement(&r->refCount) == 0)
@@ -2689,7 +2689,7 @@ void SmallArray::BSTArray_VelocitySample_BSTSmallArrayHeapAllocator_120_Clear(bo
 
 // @f4 0x14253e8c0
 namespace ns_BSTArray_Clear_MovementPlannerAgentReturnDataSmallDelta {
-struct Ref
+struct IMovementParameters
 {
     virtual void Delete(uint32_t flags);
     volatile long refCount;
@@ -2699,7 +2699,7 @@ struct Ref
 struct Elem
 {
     char pad[0x48];
-    Ref* ref;
+    IMovementParameters* ref;
     char pad2[0x80 - 0x50];
 };
 
@@ -2728,7 +2728,7 @@ void Container::Clear(bool abFreeMemory)
             uint64_t n = n0;
             do
             {
-                Ref* r = e->ref;
+                IMovementParameters* r = e->ref;
                 if (r)
                 {
                     if (_InterlockedDecrement(&r->refCount) == 0)

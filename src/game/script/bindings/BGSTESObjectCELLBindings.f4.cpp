@@ -23,17 +23,17 @@
 
 // @f4 0x1413f8740
 namespace ns_BSScript_Internal_CreateVarFromValue_TESNPC_BGSTESObjectCELLBindings {
-struct TypeInfo {
+struct ObjectTypeInfo {
     virtual void DeleteThis(uint32_t flags);
-    long refCount;
+    long uiRefCount;
 };
 
 struct TypePtr {
-    TypeInfo* ptr;
+    ObjectTypeInfo* ptr;
     TypePtr() : ptr(0) {}
     ~TypePtr() {
-        TypeInfo* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+        ObjectTypeInfo* p = ptr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             p->DeleteThis(1);
         }
     }
@@ -44,31 +44,31 @@ struct Variable {
     uint64_t value;
 };
 
-struct Policy {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6();
+struct IObjectHandlePolicy {
+    virtual void v0(); virtual void HandleIsType(); virtual void GetHandleType(); virtual void IsHandleLoaded();
+    virtual void IsHandleObjectAvailable(); virtual void ShouldAttemptToCleanHandle(); virtual void EmptyHandle();
     virtual void* GetHandle(uint32_t kind, void* obj);
 };
 
-struct LocalVM {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+struct IVirtualMachine {
+    virtual void v0(); virtual void SetLoader(); virtual void SetLinkedCallback(); virtual void Update();
+    virtual void UpdateTasklets(); virtual void SetOverstressed(); virtual void IsCompletelyFrozen(); virtual void RegisterObjectType();
     virtual void v8();
-    virtual bool ResolveType(uint32_t kind, TypeInfo** out);
-    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
-    virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
-    virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21();
+    virtual bool ResolveType(uint32_t kind, ObjectTypeInfo** out);
+    virtual void v10(); virtual void v11(); virtual void GetTypeIDForScriptObject(); virtual void GetScriptObjectsWithATypeID();
+    virtual void GetParentNativeType(); virtual void TypeIsValid(); virtual void ReloadType(); virtual void TasksToJobs();
+    virtual void CalculateFullReloadList(); virtual void GetScriptStructType(); virtual void GetScriptStructTypeNoLoad(); virtual void GetChildStructTypes();
     virtual void v22();
     virtual bool CreateObject(void* namePtr, void** outObj);
-    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
-    virtual void v28(); virtual void v29(); virtual void v30();
+    virtual void CreateStruct(); virtual void v25(); virtual void v26(); virtual void BindNativeMethod();
+    virtual void v28(); virtual void v29(); virtual void ForEachBoundObject();
     virtual bool FindBoundObject(void* handle, const char* name, uint32_t a, void** outObj, bool b);
-    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
-    virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
-    virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
-    virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47();
-    virtual void v48(); virtual void v49(); virtual void v50();
-    virtual Policy* GetPolicy();
+    virtual void MoveBoundObjects(); virtual void ResetAllBoundObjects(); virtual void CastObject(); virtual void SetPropertyValue();
+    virtual void GetPropertyValue(); virtual void v37(); virtual void v38(); virtual void HandleImplementsEvent();
+    virtual void AddEventRelay(); virtual void RemoveEventRelay(); virtual void RemoveAllEventRelays(); virtual void SendEvent();
+    virtual void DispatchStaticCall(); virtual void v45(); virtual void v46(); virtual void DispatchUnboundMethodCall();
+    virtual void IsWaitingOnLatent(); virtual void ReturnFromLatent(); virtual void GetErrorLogger();
+    virtual IObjectHandlePolicy* GetPolicy();
 };
 
 extern "C" {
@@ -77,7 +77,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 VarType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(VarType* out, TypePtr* ptr, bool arr);
 uint8_t* BSScript_TypeInfo_GetObjectTypeInfo(VarType* vt);
 const char* BSFixedString_QString(void* p);
-void BSScript_Internal_BindCObject_TESNPC_BGSTESObjectCELLBindings(void** objPtr, void* obj, Policy* pol, LocalVM* vm);
+void BSScript_Internal_BindCObject_TESNPC_BGSTESObjectCELLBindings(void** objPtr, void* obj, IObjectHandlePolicy* pol, IVirtualMachine* vm);
 VarType* BSScript_TypeInfo_ctor_ObjectTypeInfo(VarType* out, uint8_t* info, bool arr);
 void BSScript_Variable_Cleanup(Variable* v);
 void BSScript_Variable_FromObject_BSScriptVariable(Variable* dst, void** objPtr);
@@ -122,7 +122,7 @@ static inline void ResetVar(Variable* v, const VarType& t) {
 
 // Binds a script object of VM type 0x2d and stores it in the output variable.
 // src: reasoned name
-Variable* BindScriptObject(Variable* out, void* obj, LocalVM* arVM) {
+Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
     InitType(&out->type);
     out->value = 0;
     if (obj) {
@@ -162,16 +162,16 @@ Variable* BindScriptObject(Variable* out, void* obj, LocalVM* arVM) {
 
 // @f4 0x1413f8970
 namespace ns_BSScript_Internal_CreateVarFromValue_TESFaction_BGSTESObjectCELLBindings {
-struct TypeInfo {
+struct ObjectTypeInfo {
     virtual void DeleteThis(uint32_t flags);
     long refCount;
 };
 
 struct TypePtr {
-    TypeInfo* ptr;
+    ObjectTypeInfo* ptr;
     TypePtr() : ptr(0) {}
     ~TypePtr() {
-        TypeInfo* p = ptr;
+        ObjectTypeInfo* p = ptr;
         if (p && _InterlockedDecrement(&p->refCount) == 0) {
             p->DeleteThis(1);
         }
@@ -183,17 +183,17 @@ struct Variable {
     uint64_t value;
 };
 
-struct Policy {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6();
+struct IObjectHandlePolicy {
+    virtual void v0(); virtual void HandleIsType(); virtual void GetHandleType(); virtual void IsHandleLoaded();
+    virtual void IsHandleObjectAvailable(); virtual void ShouldAttemptToCleanHandle(); virtual void EmptyHandle();
     virtual void* GetHandle(uint32_t kind, void* obj);
 };
 
-struct LocalVM {
+struct IVirtualMachine {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
     virtual void v8();
-    virtual bool ResolveType(uint32_t kind, TypeInfo** out);
+    virtual bool ResolveType(uint32_t kind, ObjectTypeInfo** out);
     virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
     virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
     virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21();
@@ -207,7 +207,7 @@ struct LocalVM {
     virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
     virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47();
     virtual void v48(); virtual void v49(); virtual void v50();
-    virtual Policy* GetPolicy();
+    virtual IObjectHandlePolicy* GetPolicy();
 };
 
 extern "C" {
@@ -216,7 +216,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 VarType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(VarType* out, TypePtr* ptr, bool arr);
 uint8_t* BSScript_TypeInfo_GetObjectTypeInfo(VarType* vt);
 const char* BSFixedString_QString(void* p);
-void BSScript_Internal_BindCObject_TESFaction_BGSTESObjectCELLBindings(void** objPtr, void* obj, Policy* pol, LocalVM* vm);
+void BSScript_Internal_BindCObject_TESFaction_BGSTESObjectCELLBindings(void** objPtr, void* obj, IObjectHandlePolicy* pol, IVirtualMachine* vm);
 VarType* BSScript_TypeInfo_ctor_ObjectTypeInfo(VarType* out, uint8_t* info, bool arr);
 void BSScript_Variable_Cleanup(Variable* v);
 void BSScript_Variable_FromObject_BSScriptVariable(Variable* dst, void** objPtr);
@@ -261,7 +261,7 @@ static inline void ResetVar(Variable* v, const VarType& t) {
 
 // Binds a script object of VM type 0xe and stores it in the output variable.
 // src: reasoned name
-Variable* BindScriptObject(Variable* out, void* obj, LocalVM* arVM) {
+Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
     InitType(&out->type);
     out->value = 0;
     if (obj) {
@@ -606,21 +606,21 @@ struct ScriptTypeInfo_1413f91a0
 ScriptTypeInfo_1413f91a0 BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(void* a_objectType, bool a_isArray);
 
 // Reference-counted script object type information.
-struct ScriptObjectTypeInfo_1413f91a0
+struct ObjectTypeInfo
 {
-	virtual ~ScriptObjectTypeInfo_1413f91a0();
+	virtual ~ObjectTypeInfo();
 	volatile long m_refCount;
 };
 
 // Smart pointer to an object type, released by hand.
 struct ScriptObjectTypePtr_1413f91a0
 {
-	ScriptObjectTypeInfo_1413f91a0* m_object;
+	ObjectTypeInfo* m_object;
 
 	ScriptObjectTypePtr_1413f91a0() : m_object(0) {}
 	~ScriptObjectTypePtr_1413f91a0()
 	{
-		ScriptObjectTypeInfo_1413f91a0* object = m_object;
+		ObjectTypeInfo* object = m_object;
 		if (object && _InterlockedDecrement(&object->m_refCount) == 0) {
 			delete object;
 		}
@@ -628,7 +628,7 @@ struct ScriptObjectTypePtr_1413f91a0
 };
 
 // The script virtual machine: looks up the object type bound to a form type.
-struct ScriptVirtualMachine_1413f91a0
+struct IVirtualMachine
 {
 	virtual void FUN_Unknown00();
 	virtual void FUN_Unknown08();
@@ -673,7 +673,7 @@ static ScriptTypeInfo_1413f91a0 RawParameterType(int a_rawType, bool a_isArray)
 	return a_isArray ? ScriptTypeInfo_1413f91a0(a_rawType + 10) : ScriptTypeInfo_1413f91a0(a_rawType);
 }
 
-static ScriptTypeInfo_1413f91a0 ObjectParameterType(ScriptVirtualMachine_1413f91a0* a_vm, unsigned int a_formType)
+static ScriptTypeInfo_1413f91a0 ObjectParameterType(IVirtualMachine* a_vm, unsigned int a_formType)
 {
 	ScriptObjectTypePtr_1413f91a0 objectType;
 	return a_vm->GetScriptObjectType(a_formType, objectType) ? BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&objectType, false) : ScriptTypeInfo_1413f91a0(1);
@@ -684,10 +684,10 @@ struct ScriptNativeFunction1_1413f91a0 : ScriptNativeFunctionBase_1413f91a0
 {
 	void* m_callback;
 
-	ScriptNativeFunction1_1413f91a0* BSScript_NativeFunction1_TESObjectCELL_void_TESNPC_ctor(const char* a_name, const char* a_objectName, void* a_callback, ScriptVirtualMachine_1413f91a0** a_vm);
+	ScriptNativeFunction1_1413f91a0* BSScript_NativeFunction1_TESObjectCELL_void_TESNPC_ctor(const char* a_name, const char* a_objectName, void* a_callback, IVirtualMachine** a_vm);
 };
 
-ScriptNativeFunction1_1413f91a0* ScriptNativeFunction1_1413f91a0::BSScript_NativeFunction1_TESObjectCELL_void_TESNPC_ctor(const char* asName, const char* asObjName, void* apStub, ScriptVirtualMachine_1413f91a0** apVM)
+ScriptNativeFunction1_1413f91a0* ScriptNativeFunction1_1413f91a0::BSScript_NativeFunction1_TESObjectCELL_void_TESNPC_ctor(const char* asName, const char* asObjName, void* apStub, IVirtualMachine** apVM)
 {
 	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(asName, asObjName, false, 1);
 	m_callback = apStub;

@@ -350,11 +350,11 @@ void NiPathController_LoadBinary(Chunk* aChunk, ChunkRecord* aRecord)
 
 // @f4 0x141c40680
 namespace ns_NiPathController_LinkObject {
-struct NiObject_141c40680
+struct NiRefObject
 {
     virtual void vf0();
     virtual void release();
-    long refCount;
+    long m_uiRefCount;
 };
 
 struct NiPosData_141c40680
@@ -373,8 +373,8 @@ struct NiPathController
     uint8_t pad0[0x48];
     uint16_t m_uFlags;
     uint8_t pad4a[0xe];
-    NiObject_141c40680* m_spPathData;
-    NiObject_141c40680* m_spPctData;
+    NiRefObject* m_spPathData;
+    NiRefObject* m_spPctData;
     uint8_t pad68[0x8];
     float m_fTotalLength;
     uint8_t pad74[0xc];
@@ -386,23 +386,23 @@ typedef float (*GetterFunc_141c40680)(void*, uint32_t);
 extern GetterFunc_141c40680 NiAnimationKey_ms_curves_6[];
 
 void NiTimeController_LinkObject(void*);
-NiObject_141c40680* NiStream_GetObjectFromLinkID(void*);
+NiRefObject* NiStream_GetObjectFromLinkID(void*);
 float NiPathController_GetTotalPathLength(const NiPathController*);
 
 void NiPathController_LinkObject(NiPathController* object, NiStream_141c40680* kStream)
 {
     NiTimeController_LinkObject(object);
 
-    NiObject_141c40680* pathData = NiStream_GetObjectFromLinkID(kStream);
-    NiObject_141c40680* oldPathData = object->m_spPathData;
+    NiRefObject* pathData = NiStream_GetObjectFromLinkID(kStream);
+    NiRefObject* oldPathData = object->m_spPathData;
     if (oldPathData != pathData)
     {
         if (pathData)
-            _InterlockedIncrement(&pathData->refCount);
+            _InterlockedIncrement(&pathData->m_uiRefCount);
         object->m_spPathData = pathData;
         if (oldPathData)
         {
-            long count0 = _InterlockedDecrement(&oldPathData->refCount);
+            long count0 = _InterlockedDecrement(&oldPathData->m_uiRefCount);
             if (count0 == 0)
             {
                 oldPathData->release();
@@ -410,16 +410,16 @@ void NiPathController_LinkObject(NiPathController* object, NiStream_141c40680* k
         }
     }
 
-    NiObject_141c40680* pctData = NiStream_GetObjectFromLinkID(kStream);
-    NiObject_141c40680* oldPctData = object->m_spPctData;
+    NiRefObject* pctData = NiStream_GetObjectFromLinkID(kStream);
+    NiRefObject* oldPctData = object->m_spPctData;
     if (oldPctData != pctData)
     {
         if (pctData)
-            _InterlockedIncrement(&pctData->refCount);
+            _InterlockedIncrement(&pctData->m_uiRefCount);
         object->m_spPctData = pctData;
         if (oldPctData)
         {
-            long count1 = _InterlockedDecrement(&oldPctData->refCount);
+            long count1 = _InterlockedDecrement(&oldPctData->m_uiRefCount);
             if (count1 == 0)
             {
                 oldPctData->release();
@@ -434,7 +434,7 @@ void NiPathController_LinkObject(NiPathController* object, NiStream_141c40680* k
         (&object->m_uFlags)[0] &= 0xfffe;
     }
 
-    NiObject_141c40680* data = object->m_spPathData;
+    NiRefObject* data = object->m_spPathData;
     if (data)
     {
         NiPosData_141c40680* posData = (NiPosData_141c40680*)data;
@@ -1066,7 +1066,7 @@ void NiPathController::GetLoc(float fTime, unsigned int& uiI1, unsigned int& uiI
 
 // @f4 0x141c40fd0
 namespace ns_NiPathController_ReplacePctData {
-struct vc0 {
+struct NiRefObject {
     virtual void s0();
     virtual void s1();
 };
@@ -1153,7 +1153,7 @@ void NiPathController_ReplacePctData(__int64 self, __int64 pkKeys, unsigned int 
                 t19 = (int)_InterlockedDecrement((long*)(t17));
                 if (t19 == (int)0) {
                     (*(__int64*)((char*)(v1060)));
-                    ((vc0*)(v1060))->s1();
+                    ((NiRefObject*)(v1060))->s1();
                 }
             }
         }

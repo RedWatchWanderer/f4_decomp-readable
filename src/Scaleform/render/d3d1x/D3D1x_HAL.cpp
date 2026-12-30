@@ -20,24 +20,24 @@
 
 // @f4 0x142145990
 namespace ns_Scaleform_Ptr_Scaleform_Render_RenderTarget_ctor_D3D1x_HAL {
-struct RenderTarget {
+struct RenderBuffer {
     virtual void unk00();
-    virtual void unk08();
+    virtual void AddRef();
 };
 
 struct Source {
-    RenderTarget* ref;
+    RenderBuffer* ref;
 };
 
 struct Holder {
-    RenderTarget* ref;
+    RenderBuffer* ref;
 };
 
 Holder* Scaleform_Ptr_Scaleform_Render_RenderTarget_ctor_D3D1x_HAL(Holder* holder, Source* src)
 {
-    RenderTarget* previous = src->ref;
+    RenderBuffer* previous = src->ref;
     if (previous != 0)
-        previous->unk08();
+        previous->AddRef();
     holder->ref = src->ref;
     return holder;
 }
@@ -45,37 +45,37 @@ Holder* Scaleform_Ptr_Scaleform_Render_RenderTarget_ctor_D3D1x_HAL(Holder* holde
 
 // @f4 0x142145a60
 namespace ns_Scaleform_Alg_Swap_Scaleform_Ptr_Scaleform_Render_RenderTarget {
-struct RefCounted {
+struct RenderBuffer {
     virtual void unk00() = 0;
-    virtual void unk08() = 0;
-    virtual void unk10() = 0;
+    virtual void AddRef() = 0;
+    virtual void Release() = 0;
 };
 
-void Scaleform_Alg_Swap_Scaleform_Ptr_Scaleform_Render_RenderTarget(RefCounted** a, RefCounted** b)
+void Scaleform_Alg_Swap_Scaleform_Ptr_Scaleform_Render_RenderTarget(RenderBuffer** a, RenderBuffer** b)
 {
     if (*a)
-        (*a)->unk08();
+        (*a)->AddRef();
 
-    RefCounted* oldFirst = *a;
+    RenderBuffer* oldFirst = *a;
 
     if (*b)
-        (*b)->unk08();
+        (*b)->AddRef();
 
     if (*a)
-        (*a)->unk10();
+        (*a)->Release();
 
     *a = *b;
 
     if (oldFirst)
-        oldFirst->unk08();
+        oldFirst->AddRef();
 
     if (*b)
-        (*b)->unk10();
+        (*b)->Release();
 
     *b = oldFirst;
 
     if (oldFirst)
-        oldFirst->unk10();
+        oldFirst->Release();
 }
 }   // namespace ns_Scaleform_Alg_Swap_Scaleform_Ptr_Scaleform_Render_RenderTarget
 
@@ -187,22 +187,22 @@ ObjectSlot* Scaleform_Ptr_Scaleform_Render_D3D1x_FenceWrapper_ctor(ObjectSlot* s
 
 // @f4 0x142145ee0
 namespace ns_Scaleform_Ptr_Scaleform_Render_RenderTarget_ctor_D3D1x_HAL_2 {
-struct RenderTarget {
+struct RenderBuffer {
     virtual void unk00();
     virtual void unk08();
 };
 
 struct Source {
-    RenderTarget* ref;
+    RenderBuffer* ref;
 };
 
 struct Holder {
-    RenderTarget* ref;
+    RenderBuffer* ref;
 };
 
 Holder* Scaleform_Ptr_Scaleform_Render_RenderTarget_ctor_D3D1x_HAL_2(Holder* holder, Source* src)
 {
-    RenderTarget* previous = src->ref;
+    RenderBuffer* previous = src->ref;
     if (previous != 0)
         previous->unk08();
     holder->ref = src->ref;
@@ -317,13 +317,13 @@ void* Scaleform_Render_ShaderHAL_ctor(void* self, Scaleform::Render::ThreadComma
 namespace ns_Scaleform_Render_HAL_BlendStackEntry_ctor {
 struct Object;
 struct BlendStackEntry;
-struct Object3;
+struct RenderBuffer;
 struct Object4;
 
 struct Object
 {
     void* m0; // +0x0
-    Object3* m8; // +0x8
+    RenderBuffer* m8; // +0x8
     Object4* m10; // +0x10
     unsigned char m18; // +0x18
     unsigned char m19; // +0x19
@@ -338,7 +338,7 @@ struct BlendStackEntry
     unsigned char m19; // +0x19
 };
 
-struct Object3
+struct RenderBuffer
 {
     virtual void vf0();
     virtual void vf1();
@@ -347,7 +347,7 @@ struct Object3
 struct Object4
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void AddRef();
 };
 
 void Scaleform_RefCountImpl_AddRef(void*, Object*);
@@ -366,7 +366,7 @@ void* Scaleform_Render_HAL_BlendStackEntry_ctor(BlendStackEntry* apArg1, Object*
     apArg1->m8 = apArg2->m8;
     if (apArg2->m10 != 0)
     {
-        apArg2->m10->vf1();
+        apArg2->m10->AddRef();
     }
     apArg1->m10 = apArg2->m10;
     apArg1->m18 = apArg2->m18;
@@ -979,7 +979,7 @@ public:
 };
 }
 
-class ReleaseInterface
+class MemoryHeap
 {
 public:
     virtual void slot0() = 0;
@@ -996,7 +996,7 @@ public:
     virtual void slot11() = 0;
     virtual void Release(Scaleform::String::DataDesc* data) = 0;
 };
-extern ReleaseInterface* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 namespace Scaleform {
 namespace Render {
@@ -1044,7 +1044,7 @@ Scaleform::Render::ScopedRenderEvent::ScopedRenderEvent(
 // @f4 0x1421472e0
 namespace ns_Scaleform_ArrayBase_dtor_HAL {
 struct Object;
-struct Object2;
+struct MemoryHeap;
 
 struct Object
 {
@@ -1052,37 +1052,37 @@ struct Object
     void* m8; // +0x8
 };
 
-struct Object2
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object2* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_ConstructorMov_DestructArray_HAL(void*, void*);
 
 void Scaleform_ArrayBase_dtor_HAL(Object* apArg1)
 {
     Scaleform_ConstructorMov_DestructArray_HAL(apArg1->m0, apArg1->m8);
-    Scaleform_Memory_pGlobalHeap->vf12(apArg1->m0);
+    Scaleform_Memory_pGlobalHeap->Free(apArg1->m0);
 }
 }   // namespace ns_Scaleform_ArrayBase_dtor_HAL
 
 // @f4 0x1421473a0
 namespace ns_Scaleform_ArrayData_dtor_HAL {
 struct Object;
-struct Object2;
+struct MemoryHeap;
 
 struct Object
 {
@@ -1090,7 +1090,7 @@ struct Object
     void* m8; // +0x8
 };
 
-struct Object2
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -1107,7 +1107,7 @@ struct Object2
     virtual void vf12(void*);
 };
 
-extern Object2* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_ConstructorMov_DestructArray_HAL(void*, void*);
 
 void Scaleform_ArrayData_dtor_HAL(Object* apArg1)
@@ -1121,17 +1121,17 @@ void Scaleform_ArrayData_dtor_HAL(Object* apArg1)
 namespace ns_Scaleform_ArrayDataBase_dtor_FilterStackEntry {
 struct Object1478a0;
 
-struct RenderTarget
+struct RenderBuffer
 {
     virtual void unk00();
-    virtual void unk08();
+    virtual void AddRef();
     virtual void unk10();
 };
 
 struct FilterStackEntry
 {
     void* pPrimitive;
-    RenderTarget* pRenderTarget;
+    RenderBuffer* pRenderTarget;
 };
 
 struct Container
@@ -1140,7 +1140,7 @@ struct Container
     uint64_t size;
 };
 
-struct Allocator
+struct MemoryHeap
 {
     virtual void unk00();
     virtual void unk08();
@@ -1168,7 +1168,7 @@ void Scaleform_ArrayDataBase_dtor_FilterStackEntry(Container* container)
 
     while (count != 0)
     {
-        RenderTarget* ref = element->pRenderTarget;
+        RenderBuffer* ref = element->pRenderTarget;
         if (ref != 0)
             ref->unk10();
 
@@ -1180,7 +1180,7 @@ void Scaleform_ArrayDataBase_dtor_FilterStackEntry(Container* container)
         --count;
     }
 
-    Allocator* allocator = (*reinterpret_cast<Allocator**>(&Scaleform_Memory_pGlobalHeap));
+    MemoryHeap* allocator = (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap));
     void* data = container->data;
     allocator->Deallocate(data);
 }
@@ -1194,7 +1194,7 @@ struct Object1478a0;
 struct MaskStackEntry
 {
     void* unk00;
-    uint8_t unk08[0x18];
+    uint8_t CreateArena[0x18];
 };
 
 struct ItemListOwner
@@ -1203,21 +1203,21 @@ struct ItemListOwner
     uint64_t count;
 };
 
-struct ItemManager
+struct MemoryHeap
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void unk48();
     virtual void unk50();
-    virtual void unk58();
-    virtual void unk60(void* owner);
+    virtual void Realloc();
+    virtual void Free(void* owner);
 };
 void Scaleform_RefCountImpl_Release(Interface*);
 
@@ -1235,14 +1235,14 @@ void Scaleform_ArrayDataBase_dtor_MaskStackEntry(ItemListOwner* owner)
         --cursor;
         --remaining;
     }
-    (*reinterpret_cast<ItemManager**>(&Scaleform_Memory_pGlobalHeap))->unk60(owner->data);
+    (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->Free(owner->data);
 }
 }   // namespace ns_Scaleform_ArrayDataBase_dtor_MaskStackEntry
 
 // @f4 0x1421475b0
 namespace ns_Scaleform_ArrayDataBase_dtor_RenderTargetEntry {
 struct Object;
-struct Object2;
+struct MemoryHeap;
 
 struct Object
 {
@@ -1250,7 +1250,7 @@ struct Object
     void* m8; // +0x8
 };
 
-struct Object2
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -1267,7 +1267,7 @@ struct Object2
     virtual void vf12(void*);
 };
 
-extern Object2* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_ConstructorMov_DestructArray_HAL(void*, void*);
 
 void Scaleform_ArrayDataBase_dtor_RenderTargetEntry(Object* apArg1)
@@ -1280,7 +1280,7 @@ void Scaleform_ArrayDataBase_dtor_RenderTargetEntry(Object* apArg1)
 // @f4 0x142147670
 namespace ns_Scaleform_ArrayLH_dtor_HAL {
 struct Object;
-struct Object2;
+struct MemoryHeap;
 
 struct Object
 {
@@ -1288,7 +1288,7 @@ struct Object
     void* m8; // +0x8
 };
 
-struct Object2
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -1305,7 +1305,7 @@ struct Object2
     virtual void vf12(void*);
 };
 
-extern Object2* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_ConstructorMov_DestructArray_HAL(void*, void*);
 
 void Scaleform_ArrayLH_dtor_HAL(Object* apArg1)
@@ -1322,23 +1322,23 @@ struct Object1478a0;
 class MemoryManager {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void unk48();
     virtual void unk50();
-    virtual void unk58();
-    virtual void unk60(void* block);
+    virtual void Realloc();
+    virtual void Free(void* block);
 };
 
 struct Slot {
     int64_t key;
-    uint8_t unk08[0x30];
+    uint8_t CreateArena[0x30];
 };
 
 struct Table {
@@ -1359,7 +1359,7 @@ void Scaleform_Hash_dtor_SourceFormatHash(Table** self)
             if (slot.key != -2)
                 slot.key = -2;
         }
-        (*reinterpret_cast<MemoryManager**>(&Scaleform_Memory_pGlobalHeap))->unk60(*self);
+        (*reinterpret_cast<MemoryManager**>(&Scaleform_Memory_pGlobalHeap))->Free(*self);
         *self = 0;
     }
 }
@@ -1367,7 +1367,7 @@ void Scaleform_Hash_dtor_SourceFormatHash(Table** self)
 
 // @f4 0x142147740
 namespace ns_Scaleform_HashLH_dtor_SourceFormatHash {
-class Allocator
+class MemoryHeap
 {
 public:
     virtual void v00();
@@ -1385,8 +1385,8 @@ public:
     virtual void Free(void* block);     // 0x60
 };
 
-extern Allocator* Scaleform_Memory_pGlobalHeap;
-inline Allocator& GetAllocator() { return *Scaleform_Memory_pGlobalHeap; }
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
+inline MemoryHeap& GetAllocator() { return *Scaleform_Memory_pGlobalHeap; }
 
 namespace Scaleform {
 
@@ -1460,23 +1460,23 @@ struct Object1478a0;
 class MemoryManager {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void unk48();
     virtual void unk50();
-    virtual void unk58();
-    virtual void unk60(void* block);
+    virtual void Realloc();
+    virtual void Free(void* block);
 };
 
 struct Slot {
     int64_t key;
-    uint8_t unk08[0x30];
+    uint8_t CreateArena[0x30];
 };
 
 struct Table {
@@ -1497,7 +1497,7 @@ void Scaleform_HashSet_dtor_SourceFormatHash(Table** self)
             if (slot.key != -2)
                 slot.key = -2;
         }
-        (*reinterpret_cast<MemoryManager**>(&Scaleform_Memory_pGlobalHeap))->unk60(*self);
+        (*reinterpret_cast<MemoryManager**>(&Scaleform_Memory_pGlobalHeap))->Free(*self);
         *self = 0;
     }
 }
@@ -1510,23 +1510,23 @@ struct Object1478a0;
 class MemoryManager {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void unk48();
     virtual void unk50();
-    virtual void unk58();
-    virtual void unk60(void* block);
+    virtual void Realloc();
+    virtual void Free(void* block);
 };
 
 struct Slot {
     int64_t key;
-    uint8_t unk08[0x30];
+    uint8_t CreateArena[0x30];
 };
 
 struct Table {
@@ -1547,7 +1547,7 @@ void Scaleform_HashSetBase_dtor_SourceFormatHash(Table** self)
             if (slot.key != -2)
                 slot.key = -2;
         }
-        (*reinterpret_cast<MemoryManager**>(&Scaleform_Memory_pGlobalHeap))->unk60(*self);
+        (*reinterpret_cast<MemoryManager**>(&Scaleform_Memory_pGlobalHeap))->Free(*self);
         *self = 0;
     }
 }
@@ -1555,15 +1555,15 @@ void Scaleform_HashSetBase_dtor_SourceFormatHash(Table** self)
 
 // @f4 0x142147860
 namespace ns_Scaleform_ListAllocBase_dtor_BeginDisplayData {
-class SysAlloc {
+class MemoryHeap {
 public:
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v0(); virtual void CreateArena(); virtual void DestroyArena(); virtual void ArenaIsEmpty();
+    virtual void CreateHeap(); virtual void SetLimitHandler(); virtual void SetLimit(); virtual void AddRef();
+    virtual void Release(); virtual void v9(); virtual void v10(); virtual void Realloc();
     virtual void Free(void* ptr);
 };
 
-extern SysAlloc* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 namespace Scaleform {
 
@@ -1603,7 +1603,7 @@ template class ListAllocBase<Render::Fence, 127, AllocatorLH<Render::Fence, 2> >
 
 // @f4 0x1421478a0
 namespace ns_Scaleform_ListAllocBase_dtor_Fence {
-struct Object1478a0 {
+struct MemoryHeap {
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
@@ -1624,7 +1624,7 @@ struct Node1478a0 {
     Node1478a0* next;
 };
 
-extern Object1478a0* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ListAllocBase_dtor_Fence(Node1478a0** handle)
 {
@@ -1642,7 +1642,7 @@ void Scaleform_ListAllocBase_dtor_Fence(Node1478a0** handle)
 
 // @f4 0x1421478e0
 namespace ns_Scaleform_ListAllocBase_dtor_FenceFrame {
-class SysAlloc {
+class MemoryHeap {
 public:
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
@@ -1650,7 +1650,7 @@ public:
     virtual void Free(void* ptr);
 };
 
-extern SysAlloc* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 namespace Scaleform {
 
@@ -1696,7 +1696,7 @@ struct Node
     Node* next;
 };
 
-struct Interface
+struct MemoryHeap
 {
     virtual void unknown000() = 0;
     virtual void unknown008() = 0;
@@ -1713,7 +1713,7 @@ struct Interface
     virtual void unknown060(Node* node) = 0;
 };
 
-extern Interface* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ListAllocBase_dtor_FenceImpl(Node** object)
 {
@@ -1723,7 +1723,7 @@ void Scaleform_ListAllocBase_dtor_FenceImpl(Node** object)
     Node* next;
     do
     {
-        Interface* iface = Scaleform_Memory_pGlobalHeap;
+        MemoryHeap* iface = Scaleform_Memory_pGlobalHeap;
         next = current->next;
         iface->unknown060(current);
         current = next;
@@ -1733,7 +1733,7 @@ void Scaleform_ListAllocBase_dtor_FenceImpl(Node** object)
 
 // @f4 0x142147960
 namespace ns_Scaleform_ListAllocLH_Scaleform_Render_Fence_127_2_dtor {
-struct Object1478a0 {
+struct MemoryHeap {
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
@@ -1754,7 +1754,7 @@ struct Node1478a0 {
     Node1478a0* next;
 };
 
-extern Object1478a0* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ListAllocLH_Scaleform_Render_Fence_127_2_dtor(Node1478a0** handle)
 {
@@ -1772,7 +1772,7 @@ void Scaleform_ListAllocLH_Scaleform_Render_Fence_127_2_dtor(Node1478a0** handle
 
 // @f4 0x1421479a0
 namespace ns_Scaleform_ListAllocLH_Scaleform_Render_FenceFrame_127_2_dtor {
-class SysAlloc {
+class MemoryHeap {
 public:
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
@@ -1780,7 +1780,7 @@ public:
     virtual void Free(void* ptr);
 };
 
-extern SysAlloc* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 namespace Scaleform {
 
@@ -1820,7 +1820,7 @@ template class ListAllocLH<Render::FenceFrame, 127, 2>;
 
 // @f4 0x1421479e0
 namespace ns_Scaleform_ListAllocLH_POD_Scaleform_Render_BeginDisplayData_127_2_dtor {
-class SysAlloc {
+class MemoryHeap {
 public:
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
@@ -1828,7 +1828,7 @@ public:
     virtual void Free(void* ptr);
 };
 
-extern SysAlloc* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 namespace Scaleform {
 
@@ -1874,7 +1874,7 @@ struct Node
     Node* next;
 };
 
-struct Interface
+struct MemoryHeap
 {
     virtual void unknown000() = 0;
     virtual void unknown008() = 0;
@@ -1891,7 +1891,7 @@ struct Interface
     virtual void unknown060(Node* node) = 0;
 };
 
-extern Interface* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ListAllocLH_POD_Scaleform_Render_FenceImpl_127_2_dtor(Node** object)
 {
@@ -1901,7 +1901,7 @@ void Scaleform_ListAllocLH_POD_Scaleform_Render_FenceImpl_127_2_dtor(Node** obje
     Node* next;
     do
     {
-        Interface* iface = Scaleform_Memory_pGlobalHeap;
+        MemoryHeap* iface = Scaleform_Memory_pGlobalHeap;
         next = current->next;
         iface->unknown060(current);
         current = next;
@@ -2142,33 +2142,33 @@ extern "C" void Scaleform_Render_StaticShaderManager_dtor(StaticShaderManager* s
 
 // @f4 0x142147d80
 namespace ns_Scaleform_Render_HAL_BlendStackEntry_dtor {
-struct Interface
+struct RenderBuffer
 {
     virtual void unk00();
-    virtual void unk08();
+    virtual void AddRef();
     virtual void unk10();
 };
 
 struct BlendStackEntry
 {
-    Interface* unk00;
-    Interface* unk08;
-    Interface* unk10;
+    RenderBuffer* unk00;
+    RenderBuffer* unk08;
+    RenderBuffer* unk10;
 };
 
-void Scaleform_RefCountImpl_Release(Interface* object);
+void Scaleform_RefCountImpl_Release(RenderBuffer* object);
 
 void Scaleform_Render_HAL_BlendStackEntry_dtor(BlendStackEntry* holder)
 {
-    Interface* first = holder->unk10;
+    RenderBuffer* first = holder->unk10;
     if (first)
         first->unk10();
 
-    Interface* second = holder->unk08;
+    RenderBuffer* second = holder->unk08;
     if (second)
         second->unk10();
 
-    Interface* third = holder->unk00;
+    RenderBuffer* third = holder->unk00;
     if (third)
         Scaleform_RefCountImpl_Release(third);
 }
@@ -2251,10 +2251,10 @@ void Scaleform_Render_D3D1x_FenceWrapper_dtor(FenceWrapper* apArg1)
 
 // @f4 0x142147e50
 namespace ns_Scaleform_Render_D3D1x_FenceWrapperList_dtor {
-struct OwnedObject {
-    virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
+struct IUnknown {
+    virtual void QueryInterface();
+    virtual void AddRef();
+    virtual void Release();
 };
 
 struct FenceWrapperList {
@@ -2262,8 +2262,8 @@ struct FenceWrapperList {
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    OwnedObject* second;
-    OwnedObject* first;
+    IUnknown* second;
+    IUnknown* first;
 };
 
 extern void* Scaleform_Render_FenceWrapperList_vftable;
@@ -2271,9 +2271,9 @@ extern void* Scaleform_Render_FenceWrapperList_vftable;
 void Scaleform_Render_D3D1x_FenceWrapperList_dtor(FenceWrapperList* self)
 {
     if (self->first != 0)
-        self->first->unk10();
+        self->first->Release();
     if (self->second != 0)
-        self->second->unk10();
+        self->second->Release();
     self->vtable = &Scaleform_Render_FenceWrapperList_vftable;
 }
 }   // namespace ns_Scaleform_Render_D3D1x_FenceWrapperList_dtor
@@ -2284,7 +2284,7 @@ namespace ns_Scaleform_Render_HAL_FilterStackEntry_dtor {
 // FilterStackEntry::~FilterStackEntry: release two reference-counted pointers.
 void Scaleform_RefCountImpl_Release(void *p);
 
-struct RenderTarget {
+struct RenderBuffer {
 	virtual void Slot0();
 	virtual void Slot1();
 	virtual void Release();
@@ -2292,7 +2292,7 @@ struct RenderTarget {
 
 struct FilterStackEntry {
 	void *pPrimitive;
-	RenderTarget *pRenderTarget;
+	RenderBuffer *pRenderTarget;
 };
 
 void Scaleform_Render_HAL_FilterStackEntry_dtor(FilterStackEntry *self)
@@ -2348,9 +2348,9 @@ void Scaleform_Render_D3D1x_MeshCache_dtor(void* p);
 void Scaleform_Render_D3D1x_ShaderManager_dtor(void* p);
 void Scaleform_Render_HAL_dtor(void* self);
 
-struct RefCounted {
-    virtual void unk00();
-    virtual void unk08();
+struct IUnknown {
+    virtual void QueryInterface();
+    virtual void AddRef();
     virtual void Release();
 };
 
@@ -2366,11 +2366,11 @@ void Scaleform_Render_D3D1x_HAL_dtor(uint8_t* self)
     Scaleform_Render_D3D1x_RenderSync_dtor((self + 0x388c8));
     Scaleform_Render_D3D1x_MeshCache_dtor(self + 0x386a8);
 
-    RefCounted* p2 = *(RefCounted**)(self + 0x386a0);
+    IUnknown* p2 = *(IUnknown**)(self + 0x386a0);
     if (p2)
         p2->Release();
 
-    RefCounted* p3 = *(RefCounted**)(self + 0x38698);
+    IUnknown* p3 = *(IUnknown**)(self + 0x38698);
     if (p3)
         p3->Release();
 
@@ -2381,25 +2381,25 @@ void Scaleform_Render_D3D1x_HAL_dtor(uint8_t* self)
 
 // @f4 0x142147f80
 namespace ns_Scaleform_Render_HAL_dtor {
-struct Object;
+struct MemoryHeap;
 struct HAL;
 struct Object3;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void* vf12(void*);
+    virtual void Realloc();
+    virtual void* Free(void*);
 };
 
 struct HAL
@@ -2438,7 +2438,7 @@ struct Object3
     void* m1fc0;
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern void* Scaleform_Render_ProfileModifier_vftable;
 extern void* Scaleform_Render_ProfileViews_vftable;
 void Scaleform_RefCountImplCore_dtor(void*);
@@ -2452,7 +2452,7 @@ void* Scaleform_Render_RenderQueueProcessor_dtor(void*);
 
 void Scaleform_Render_HAL_dtor(HAL* apArg1)
 {
-    Scaleform_Memory_pGlobalHeap->vf12(apArg1->m2d8);
+    Scaleform_Memory_pGlobalHeap->Free(apArg1->m2d8);
     if (apArg1->m2b0 != 0)
     {
         void* value2 = apArg1->m2b0;
@@ -2461,17 +2461,17 @@ void Scaleform_Render_HAL_dtor(HAL* apArg1)
         do
         {
             value4 = cur->m1fc0;
-            Scaleform_Memory_pGlobalHeap->vf12(cur);
+            Scaleform_Memory_pGlobalHeap->Free(cur);
             cur = (Object3*)value4;
         } while (cur != 0);
     }
     Scaleform_ArrayDataBase_dtor_FilterStackEntry(&apArg1->m290);
     Scaleform_ConstructorMov_DestructArray_HAL(apArg1->m278, apArg1->m280);
-    Scaleform_Memory_pGlobalHeap->vf12(apArg1->m278);
+    Scaleform_Memory_pGlobalHeap->Free(apArg1->m278);
     Scaleform_ArrayDataBase_dtor_MaskStackEntry(&apArg1->m258);
     Scaleform_ArrayDataBase_dtor_BlendStackEntry(&apArg1->m240);
-    Scaleform_Memory_pGlobalHeap->vf12(apArg1->m208);
-    Scaleform_Memory_pGlobalHeap->vf12(apArg1->m1f0);
+    Scaleform_Memory_pGlobalHeap->Free(apArg1->m208);
+    Scaleform_Memory_pGlobalHeap->Free(apArg1->m1f0);
     Scaleform_Render_RenderQueueProcessor_dtor(&apArg1->ma8);
     if (apArg1->ma0 != 0)
     {
@@ -2546,12 +2546,12 @@ void Scaleform_Render_RenderBuffer_dtor(RenderBuffer* apArg1)
 // @f4 0x142148150
 namespace ns_Scaleform_Render_D3D1x_RenderSync_dtor {
 
-class RefCounted
+class IUnknown
 {
 public:
-    virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
+    virtual void QueryInterface();
+    virtual void AddRef();
+    virtual void Release();
 };
 
 extern void* Scaleform_Render_FenceWrapperList_vftable;
@@ -2560,24 +2560,24 @@ void Scaleform_Render_RenderSync_dtor(void* object);
 
 void Scaleform_Render_D3D1x_RenderSync_dtor(unsigned char* self)
 {
-    RefCounted* a = *(RefCounted**)(self + 0xe8);
+    IUnknown* a = *(IUnknown**)(self + 0xe8);
     if (a)
-        a->unk10();
+        a->Release();
 
-    RefCounted* b = *(RefCounted**)(self + 0xe0);
+    IUnknown* b = *(IUnknown**)(self + 0xe0);
     if (b)
-        b->unk10();
+        b->Release();
 
     void** vtableSlot = (void**)(self + 0xc0);
     *vtableSlot = &Scaleform_Render_FenceWrapperList_vftable;
 
-    RefCounted* c = *(RefCounted**)(self + 0xb8);
+    IUnknown* c = *(IUnknown**)(self + 0xb8);
     if (c)
-        c->unk10();
+        c->Release();
 
-    RefCounted* d = *(RefCounted**)(self + 0xb0);
+    IUnknown* d = *(IUnknown**)(self + 0xb0);
     if (d)
-        d->unk10();
+        d->Release();
 
     void* e = *(void**)(self + 0xa8);
     if (e)
@@ -2621,20 +2621,20 @@ void Scaleform_Render_RenderTarget_dtor(RenderTarget* apArg1)
 
 // @f4 0x142148260
 namespace ns_Scaleform_Render_D3D1x_ShaderManager_dtor {
-struct VObject {
-    virtual void Unk_00();
-    virtual void Unk_01();
-    virtual void Unk_02();
+struct IUnknown {
+    virtual void QueryInterface();
+    virtual void AddRef();
+    virtual void Release();
 };
 struct VObject2 {
-    virtual void Unk_00();
-    virtual void Unk_01();
-    virtual __int64 Unk_02();
+    virtual void QueryInterface();
+    virtual void AddRef();
+    virtual __int64 Release();
 };
 struct VObject3 {
-    virtual void Unk_00();
-    virtual void Unk_01();
-    virtual void Unk_02();
+    virtual void QueryInterface();
+    virtual void AddRef();
+    virtual void Release();
 };
 
 void Scaleform_Render_StaticShaderManager_dtor(__int64);
@@ -2647,7 +2647,7 @@ void Scaleform_Render_D3D1x_ShaderManager_dtor(__int64 obj)
     __int64 ptr5;
     __int64 ptr = *(__int64*)(obj + 0x37160);
     if (ptr != 0) {
-        ((VObject*)ptr)->Unk_02();
+        ((IUnknown*)ptr)->Release();
     }
     unsigned int count = 506;
     __int64 ptr2 = obj + 225640;
@@ -2656,7 +2656,7 @@ void Scaleform_Render_D3D1x_ShaderManager_dtor(__int64 obj)
         Scaleform_Render_D3D1x_VertexShader_Shutdown(ptr2 + -8);
         ptr3 = *(__int64*)ptr2;
         if (ptr3 != 0) {
-            ((VObject2*)ptr3)->Unk_02();
+            ((VObject2*)ptr3)->Release();
         }
         --count;
     } while ((int)count >= 0);
@@ -2667,7 +2667,7 @@ void Scaleform_Render_D3D1x_ShaderManager_dtor(__int64 obj)
         Scaleform_Render_D3D1x_FragShader_Shutdown(ptr4 + -8);
         ptr5 = *(__int64*)ptr4;
         if (ptr5 != 0) {
-            ((VObject3*)ptr5)->Unk_02();
+            ((VObject3*)ptr5)->Release();
         }
         --count2;
     } while ((int)count2 >= 0);
@@ -2707,25 +2707,25 @@ void Scaleform_Render_D3D1x_VertexShader_dtor(VertexShader* const object)
 
 // @f4 0x142148370
 namespace ns_Scaleform_Ptr_ID3D11DepthStencilView_operator_assign {
-struct ManagedObject
+struct IUnknown
 {
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
+    virtual void QueryInterface();
+    virtual void AddRef();
+    virtual void Release();
 };
 
 struct ObjectSlot
 {
-    ManagedObject* object;
+    IUnknown* object;
 };
 
-ObjectSlot* Scaleform_Ptr_ID3D11DepthStencilView_operator_assign(ObjectSlot* slot, ManagedObject* psrc)
+ObjectSlot* Scaleform_Ptr_ID3D11DepthStencilView_operator_assign(ObjectSlot* slot, IUnknown* psrc)
 {
     if (psrc)
-        psrc->unknown008();
-    ManagedObject* previous = slot->object;
+        psrc->AddRef();
+    IUnknown* previous = slot->object;
     if (previous)
-        previous->unknown010();
+        previous->Release();
     slot->object = psrc;
     return slot;
 }
@@ -2733,25 +2733,25 @@ ObjectSlot* Scaleform_Ptr_ID3D11DepthStencilView_operator_assign(ObjectSlot* slo
 
 // @f4 0x1421483b0
 namespace ns_Scaleform_Ptr_ID3D11Device_operator_assign {
-struct ManagedObject
+struct IUnknown
 {
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
+    virtual void QueryInterface();
+    virtual void AddRef();
+    virtual void Release();
 };
 
 struct ObjectSlot
 {
-    ManagedObject* object;
+    IUnknown* object;
 };
 
-ObjectSlot* Scaleform_Ptr_ID3D11Device_operator_assign(ObjectSlot* slot, ManagedObject* psrc)
+ObjectSlot* Scaleform_Ptr_ID3D11Device_operator_assign(ObjectSlot* slot, IUnknown* psrc)
 {
     if (psrc)
-        psrc->unknown008();
-    ManagedObject* previous = slot->object;
+        psrc->AddRef();
+    IUnknown* previous = slot->object;
     if (previous)
-        previous->unknown010();
+        previous->Release();
     slot->object = psrc;
     return slot;
 }
@@ -2759,25 +2759,25 @@ ObjectSlot* Scaleform_Ptr_ID3D11Device_operator_assign(ObjectSlot* slot, Managed
 
 // @f4 0x1421483f0
 namespace ns_Scaleform_Ptr_ID3D11DeviceContext_operator_assign {
-struct ManagedObject
+struct IUnknown
 {
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
+    virtual void QueryInterface();
+    virtual void AddRef();
+    virtual void Release();
 };
 
 struct ObjectSlot
 {
-    ManagedObject* object;
+    IUnknown* object;
 };
 
-ObjectSlot* Scaleform_Ptr_ID3D11DeviceContext_operator_assign(ObjectSlot* slot, ManagedObject* psrc)
+ObjectSlot* Scaleform_Ptr_ID3D11DeviceContext_operator_assign(ObjectSlot* slot, IUnknown* psrc)
 {
     if (psrc)
-        psrc->unknown008();
-    ManagedObject* previous = slot->object;
+        psrc->AddRef();
+    IUnknown* previous = slot->object;
     if (previous)
-        previous->unknown010();
+        previous->Release();
     slot->object = psrc;
     return slot;
 }
@@ -2785,25 +2785,25 @@ ObjectSlot* Scaleform_Ptr_ID3D11DeviceContext_operator_assign(ObjectSlot* slot, 
 
 // @f4 0x142148430
 namespace ns_Scaleform_Ptr_ID3D11Query_operator_assign {
-struct ManagedObject
+struct IUnknown
 {
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
+    virtual void QueryInterface();
+    virtual void AddRef();
+    virtual void Release();
 };
 
 struct ObjectSlot
 {
-    ManagedObject* object;
+    IUnknown* object;
 };
 
-ObjectSlot* Scaleform_Ptr_ID3D11Query_operator_assign(ObjectSlot* slot, ManagedObject* psrc)
+ObjectSlot* Scaleform_Ptr_ID3D11Query_operator_assign(ObjectSlot* slot, IUnknown* psrc)
 {
     if (psrc)
-        psrc->unknown008();
-    ManagedObject* previous = slot->object;
+        psrc->AddRef();
+    IUnknown* previous = slot->object;
     if (previous)
-        previous->unknown010();
+        previous->Release();
     slot->object = psrc;
     return slot;
 }
@@ -2811,25 +2811,25 @@ ObjectSlot* Scaleform_Ptr_ID3D11Query_operator_assign(ObjectSlot* slot, ManagedO
 
 // @f4 0x142148470
 namespace ns_Scaleform_Ptr_ID3D11RenderTargetView_operator_assign {
-struct ManagedObject
+struct IUnknown
 {
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
+    virtual void QueryInterface();
+    virtual void AddRef();
+    virtual void Release();
 };
 
 struct ObjectSlot
 {
-    ManagedObject* object;
+    IUnknown* object;
 };
 
-ObjectSlot* Scaleform_Ptr_ID3D11RenderTargetView_operator_assign(ObjectSlot* slot, ManagedObject* psrc)
+ObjectSlot* Scaleform_Ptr_ID3D11RenderTargetView_operator_assign(ObjectSlot* slot, IUnknown* psrc)
 {
     if (psrc)
-        psrc->unknown008();
-    ManagedObject* previous = slot->object;
+        psrc->AddRef();
+    IUnknown* previous = slot->object;
     if (previous)
-        previous->unknown010();
+        previous->Release();
     slot->object = psrc;
     return slot;
 }
@@ -2837,19 +2837,19 @@ ObjectSlot* Scaleform_Ptr_ID3D11RenderTargetView_operator_assign(ObjectSlot* slo
 
 // @f4 0x1421484b0
 namespace ns_Scaleform_Ptr_Scaleform_Render_DepthStencilBuffer_operator_assign_D3D1x_HAL {
-struct RefTarget {
+struct RenderBuffer {
     virtual void unk00();
     virtual void unk08();
     virtual void Release();
 };
 
 struct RefHolder {
-    RefTarget* target;
+    RenderBuffer* target;
 };
 
-RefHolder* Scaleform_Ptr_Scaleform_Render_DepthStencilBuffer_operator_assign_D3D1x_HAL(RefHolder* holder, RefTarget* src)
+RefHolder* Scaleform_Ptr_Scaleform_Render_DepthStencilBuffer_operator_assign_D3D1x_HAL(RefHolder* holder, RenderBuffer* src)
 {
-    RefTarget* current = holder->target;
+    RenderBuffer* current = holder->target;
     if (current)
         current->Release();
     holder->target = src;
@@ -3017,19 +3017,19 @@ void* Scaleform_Ptr_Scaleform_Render_RenderBufferManager_operator_assign(Object2
 
 // @f4 0x142148640
 namespace ns_Scaleform_Ptr_Scaleform_Render_RenderTarget_operator_assign_D3D1x_HAL {
-struct RefTarget {
+struct RenderBuffer {
     virtual void unk00();
     virtual void unk08();
     virtual void Release();
 };
 
 struct RefHolder {
-    RefTarget* target;
+    RenderBuffer* target;
 };
 
-RefHolder* Scaleform_Ptr_Scaleform_Render_RenderTarget_operator_assign_D3D1x_HAL(RefHolder* holder, RefTarget* src)
+RefHolder* Scaleform_Ptr_Scaleform_Render_RenderTarget_operator_assign_D3D1x_HAL(RefHolder* holder, RenderBuffer* src)
 {
-    RefTarget* current = holder->target;
+    RenderBuffer* current = holder->target;
     if (current)
         current->Release();
     holder->target = src;
@@ -3040,19 +3040,19 @@ RefHolder* Scaleform_Ptr_Scaleform_Render_RenderTarget_operator_assign_D3D1x_HAL
 // @f4 0x142148680
 namespace ns_Scaleform_Ptr_Scaleform_Render_RenderTarget_operator_assign_D3D1x_HAL_2 {
 struct Object;
-struct Object2;
+struct RenderBuffer;
 struct Object3;
 struct Object4;
 
 struct Object
 {
-    Object2* m0; // +0x0
+    RenderBuffer* m0; // +0x0
 };
 
-struct Object2
+struct RenderBuffer
 {
     virtual void vf0();
-    virtual void vf1(Object*);
+    virtual void AddRef(Object*);
 };
 
 struct Object3
@@ -3063,8 +3063,8 @@ struct Object3
 struct Object4
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
+    virtual void AddRef();
+    virtual void Release();
 };
 
 
@@ -3072,11 +3072,11 @@ void* Scaleform_Ptr_Scaleform_Render_RenderTarget_operator_assign_D3D1x_HAL_2(Ob
 {
     if (src->m0 != 0)
     {
-        src->m0->vf1(src);
+        src->m0->AddRef(src);
     }
     if (apArg1->m0 != 0)
     {
-        apArg1->m0->vf2();
+        apArg1->m0->Release();
     }
     apArg1->m0 = (Object4*)src->m0;
     return apArg1;
@@ -3085,7 +3085,7 @@ void* Scaleform_Ptr_Scaleform_Render_RenderTarget_operator_assign_D3D1x_HAL_2(Ob
 
 // @f4 0x1421486c0
 namespace ns_Scaleform_Ptr_Scaleform_Render_RenderTarget_operator_assign_D3D1x_HAL_3 {
-struct ManagedObject
+struct RenderBuffer
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -3094,14 +3094,14 @@ struct ManagedObject
 
 struct ObjectSlot
 {
-    ManagedObject* object;
+    RenderBuffer* object;
 };
 
-ObjectSlot* Scaleform_Ptr_Scaleform_Render_RenderTarget_operator_assign_D3D1x_HAL_3(ObjectSlot* slot, ManagedObject* psrc)
+ObjectSlot* Scaleform_Ptr_Scaleform_Render_RenderTarget_operator_assign_D3D1x_HAL_3(ObjectSlot* slot, RenderBuffer* psrc)
 {
     if (psrc)
         psrc->unknown008();
-    ManagedObject* previous = slot->object;
+    RenderBuffer* previous = slot->object;
     if (previous)
         previous->unknown010();
     slot->object = psrc;
@@ -3688,26 +3688,26 @@ HAL::RenderTargetEntry& HAL::RenderTargetEntry::operator=(const RenderTargetEntr
 
 // @f4 0x142149690
 namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_FenceWrapper {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImplCore_dtor(void*, int);
 
 void* Scaleform_RefCountBase_scalar_deleting_dtor_FenceWrapper(void* apArg1, int apArg2)
@@ -3715,7 +3715,7 @@ void* Scaleform_RefCountBase_scalar_deleting_dtor_FenceWrapper(void* apArg1, int
     Scaleform_RefCountImplCore_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -3723,26 +3723,26 @@ void* Scaleform_RefCountBase_scalar_deleting_dtor_FenceWrapper(void* apArg1, int
 
 // @f4 0x1421496d0
 namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_MatrixState {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImplCore_dtor(void*, int);
 
 void* Scaleform_RefCountBase_scalar_deleting_dtor_MatrixState(void* apArg1, int apArg2)
@@ -3750,7 +3750,7 @@ void* Scaleform_RefCountBase_scalar_deleting_dtor_MatrixState(void* apArg1, int 
     Scaleform_RefCountImplCore_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -3758,26 +3758,26 @@ void* Scaleform_RefCountBase_scalar_deleting_dtor_MatrixState(void* apArg1, int 
 
 // @f4 0x142149710
 namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_RenderSync {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImplCore_dtor(void*, int);
 
 void* Scaleform_RefCountBase_scalar_deleting_dtor_RenderSync(void* apArg1, int apArg2)
@@ -3785,7 +3785,7 @@ void* Scaleform_RefCountBase_scalar_deleting_dtor_RenderSync(void* apArg1, int a
     Scaleform_RefCountImplCore_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -3809,23 +3809,23 @@ void* Scaleform_Render_StaticShaderManager_scalar_deleting_dtor(void* apArg1, in
 namespace ns_Scaleform_Render_HAL_BlendStackEntry_scalar_deleting_dtor {
 struct BlendStackEntry;
 struct RenderTarget;
-struct Object3;
+struct RenderBuffer;
 
 struct BlendStackEntry
 {
     void* m0; // +0x0
-    Object3* m8; // +0x8
+    RenderBuffer* m8; // +0x8
     RenderTarget* m10; // +0x10
 };
 
 struct RenderTarget
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2(int);
+    virtual void AddRef();
+    virtual void Release(int);
 };
 
-struct Object3
+struct RenderBuffer
 {
     virtual void vf0();
     virtual void vf1();
@@ -3839,7 +3839,7 @@ void* Scaleform_Render_HAL_BlendStackEntry_scalar_deleting_dtor(BlendStackEntry*
 {
     if (apArg1->m10 != 0)
     {
-        apArg1->m10->vf2(apArg2);
+        apArg1->m10->Release(apArg2);
     }
     if (apArg1->m8 != 0)
     {
@@ -3861,7 +3861,7 @@ void* Scaleform_Render_HAL_BlendStackEntry_scalar_deleting_dtor(BlendStackEntry*
 namespace ns_Scaleform_Render_DepthStencilBuffer_scalar_deleting_dtor {
 struct DepthStencilBuffer;
 struct RenderTargetData;
-struct Object3;
+struct MemoryHeap;
 
 struct DepthStencilBuffer
 {
@@ -3875,24 +3875,24 @@ struct RenderTargetData
     virtual void vf0(int);
 };
 
-struct Object3
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object3* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_Render_RenderBuffer_vftable[];
 void Scaleform_RefCountImplCore_dtor(void*);
 
@@ -3907,7 +3907,7 @@ void* Scaleform_Render_DepthStencilBuffer_scalar_deleting_dtor(DepthStencilBuffe
     Scaleform_RefCountImplCore_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -3918,7 +3918,7 @@ namespace ns_Scaleform_Render_D3D1x_FenceWrapper_scalar_deleting_dtor {
 struct FenceWrapper;
 struct ID3D11Query;
 struct ID3D11DeviceContext;
-struct Object4;
+struct MemoryHeap;
 
 struct FenceWrapper
 {
@@ -3941,24 +3941,24 @@ struct ID3D11DeviceContext
     virtual void Release();
 };
 
-struct Object4
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object4* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImplCore_dtor(void*);
 
 void* Scaleform_Render_D3D1x_FenceWrapper_scalar_deleting_dtor(FenceWrapper* apArg1, int apArg2)
@@ -3974,7 +3974,7 @@ void* Scaleform_Render_D3D1x_FenceWrapper_scalar_deleting_dtor(FenceWrapper* apA
     Scaleform_RefCountImplCore_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -3982,26 +3982,26 @@ void* Scaleform_Render_D3D1x_FenceWrapper_scalar_deleting_dtor(FenceWrapper* apA
 
 // @f4 0x1421498f0
 namespace ns_Scaleform_Render_FenceWrapper_scalar_deleting_dtor {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImplCore_dtor(void*, int);
 
 void* Scaleform_Render_FenceWrapper_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -4009,7 +4009,7 @@ void* Scaleform_Render_FenceWrapper_scalar_deleting_dtor(void* apArg1, int apArg
     Scaleform_RefCountImplCore_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -4088,15 +4088,15 @@ FenceWrapperList *Scaleform_Render_FenceWrapperList_scalar_deleting_dtor(FenceWr
 // @f4 0x1421499c0
 namespace ns_Scaleform_Render_HAL_FilterStackEntry_scalar_deleting_dtor {
 struct FilterStackEntry;
-struct RenderTarget;
+struct RenderBuffer;
 
 struct FilterStackEntry
 {
     void* pPrimitive; // +0x0
-    RenderTarget* pRenderTarget; // +0x8
+    RenderBuffer* pRenderTarget; // +0x8
 };
 
-struct RenderTarget
+struct RenderBuffer
 {
     virtual void vf0();
     virtual void vf1();
@@ -4126,26 +4126,26 @@ void* Scaleform_Render_HAL_FilterStackEntry_scalar_deleting_dtor(FilterStackEntr
 
 // @f4 0x142149a10
 namespace ns_Scaleform_Render_D3D1x_HAL_scalar_deleting_dtor {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_Render_D3D1x_HAL_dtor(void*, int);
 
 void* Scaleform_Render_D3D1x_HAL_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -4153,7 +4153,7 @@ void* Scaleform_Render_D3D1x_HAL_scalar_deleting_dtor(void* apArg1, int apArg2)
     Scaleform_Render_D3D1x_HAL_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -4188,7 +4188,7 @@ void* Scaleform_Render_HAL_MaskStackEntry_scalar_deleting_dtor(MaskStackEntry* a
 // @f4 0x142149a90
 namespace ns_Scaleform_Render_MatrixState_scalar_deleting_dtor {
 struct MatrixState;
-struct Object2;
+struct MemoryHeap;
 
 struct MatrixState
 {
@@ -4196,24 +4196,24 @@ struct MatrixState
     void* S3DImpl; // +0x288
 };
 
-struct Object2
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object2* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImplCore_dtor(void*);
 void Scaleform_RefCountImpl_Release(void*, int);
 
@@ -4226,7 +4226,7 @@ void* Scaleform_Render_MatrixState_scalar_deleting_dtor(MatrixState* apArg1, int
     Scaleform_RefCountImplCore_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -4235,31 +4235,31 @@ void* Scaleform_Render_MatrixState_scalar_deleting_dtor(MatrixState* apArg1, int
 // @f4 0x142149ae0
 namespace ns_Scaleform_Render_ProfileModifier_scalar_deleting_dtor {
 struct ProfileModifier;
-struct Object2;
+struct MemoryHeap;
 
 struct ProfileModifier
 {
     void* m0; // +0x0
 };
 
-struct Object2
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object2* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_Render_ProfileModifier_vftable[];
 
 void* Scaleform_Render_ProfileModifier_scalar_deleting_dtor(ProfileModifier* apArg1, unsigned char apArg2)
@@ -4267,7 +4267,7 @@ void* Scaleform_Render_ProfileModifier_scalar_deleting_dtor(ProfileModifier* apA
     apArg1->m0 = Scaleform_Render_ProfileModifier_vftable;
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -4276,7 +4276,7 @@ void* Scaleform_Render_ProfileModifier_scalar_deleting_dtor(ProfileModifier* apA
 // @f4 0x142149b20
 namespace ns_Scaleform_Render_ProfileViews_scalar_deleting_dtor {
 struct ProfileViews;
-struct Object2;
+struct MemoryHeap;
 
 struct ProfileViews
 {
@@ -4284,24 +4284,24 @@ struct ProfileViews
     void* m8; // +0x8
 };
 
-struct Object2
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object2* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_Render_ProfileModifier_vftable[];
 extern unsigned char Scaleform_Render_ProfileViews_vftable[];
 
@@ -4311,7 +4311,7 @@ void* Scaleform_Render_ProfileViews_scalar_deleting_dtor(ProfileViews* apArg1, u
     apArg1->m8 = Scaleform_Render_ProfileModifier_vftable;
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -4321,7 +4321,7 @@ void* Scaleform_Render_ProfileViews_scalar_deleting_dtor(ProfileViews* apArg1, u
 namespace ns_Scaleform_Render_RenderBuffer_scalar_deleting_dtor {
 struct RenderBuffer;
 struct RenderTargetData;
-struct Object3;
+struct MemoryHeap;
 
 struct RenderBuffer
 {
@@ -4335,7 +4335,7 @@ struct RenderTargetData
     virtual void vf0(int);
 };
 
-struct Object3
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -4352,7 +4352,7 @@ struct Object3
     virtual void vf12(void*);
 };
 
-extern Object3* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_Render_RenderBuffer_vftable[];
 void Scaleform_RefCountImplCore_dtor(void*);
 
@@ -4375,9 +4375,9 @@ void* Scaleform_Render_RenderBuffer_scalar_deleting_dtor(RenderBuffer* apArg1, i
 
 // @f4 0x142149bc0
 namespace ns_Scaleform_Render_D3D1x_RenderSync_scalar_deleting_dtor {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -4394,7 +4394,7 @@ struct Object
     virtual void vf12(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_Render_D3D1x_RenderSync_dtor(void*, int);
 
 void* Scaleform_Render_D3D1x_RenderSync_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -4410,9 +4410,9 @@ void* Scaleform_Render_D3D1x_RenderSync_scalar_deleting_dtor(void* apArg1, int a
 
 // @f4 0x142149c00
 namespace ns_Scaleform_Render_RenderSync_scalar_deleting_dtor {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -4429,7 +4429,7 @@ struct Object
     virtual void vf12(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_Render_RenderSync_dtor(void*, int);
 
 void* Scaleform_Render_RenderSync_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -4447,7 +4447,7 @@ void* Scaleform_Render_RenderSync_scalar_deleting_dtor(void* apArg1, int apArg2)
 namespace ns_Scaleform_Render_RenderTarget_scalar_deleting_dtor {
 struct RenderTarget;
 struct RenderTargetData;
-struct Object3;
+struct MemoryHeap;
 
 struct RenderTarget
 {
@@ -4461,24 +4461,24 @@ struct RenderTargetData
     virtual void vf0(int);
 };
 
-struct Object3
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object3* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_Render_RenderBuffer_vftable[];
 void Scaleform_RefCountImplCore_dtor(void*);
 
@@ -4493,7 +4493,7 @@ void* Scaleform_Render_RenderTarget_scalar_deleting_dtor(RenderTarget* apArg1, i
     Scaleform_RefCountImplCore_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -5001,12 +5001,12 @@ void Scaleform_ConstructorMov_ConstructArray_HAL(Element* p, uint64_t count)
 namespace ns_Scaleform_Render_D3D1x_HAL_CreateRenderTarget_Texture {
 struct ID3D11View;
 struct RenderBuffer;
-struct DepthStencilBuffer;
+struct RenderBuffer;
 struct Texture;
 struct Resource;
 struct ID3D11Device;
 struct ViewHolder;
-struct Device;
+struct RenderBufferManager;
 
 struct Object {
     uint32_t width;
@@ -5036,7 +5036,7 @@ struct ViewHolder {
     ID3D11View* view;
 };
 
-typedef ViewHolder* (*GetDepthViewFn)(DepthStencilBuffer*);
+typedef ViewHolder* (*GetDepthViewFn)(RenderBuffer*);
 
 struct DepthVtable {
     void* unk00;
@@ -5045,7 +5045,7 @@ struct DepthVtable {
     GetDepthViewFn getView;
 };
 
-struct DepthStencilBuffer {
+struct RenderBuffer {
     virtual void LocalUnk00();
     virtual void LocalUnk08();
     virtual void LocalRelease();
@@ -5104,8 +5104,8 @@ struct ID3D11Device {
     virtual int LocalGetView(void* resource, uint32_t index, ID3D11View** view);
 };
 
-typedef RenderBuffer* (*CreateRenderTargetFn)(Device*, Object*, uint32_t, uint32_t, Texture*);
-typedef DepthStencilBuffer* (*CreateDepthBufferFn)(Device*, Object*, bool);
+typedef RenderBuffer* (*CreateRenderTargetFn)(RenderBufferManager*, Object*, uint32_t, uint32_t, Texture*);
+typedef RenderBuffer* (*CreateDepthBufferFn)(RenderBufferManager*, Object*, bool);
 
 struct DeviceVtable {
     void* unk00;
@@ -5119,7 +5119,7 @@ struct DeviceVtable {
     CreateDepthBufferFn createDepthBuffer;
 };
 
-struct Device {
+struct RenderBufferManager {
     virtual void LocalUnk00();
     virtual void LocalUnk08();
     virtual void LocalUnk10();
@@ -5128,17 +5128,17 @@ struct Device {
     virtual void LocalUnk28();
     virtual RenderBuffer* LocalCreateRenderTarget(Object* size, uint32_t arg4, uint32_t format, Texture* texture);
     virtual void LocalUnk38();
-    virtual DepthStencilBuffer* LocalCreateDepthBuffer(Object* size, bool flag);
+    virtual RenderBuffer* LocalCreateDepthBuffer(Object* size, bool flag);
 };
 
 struct HAL {
     uint8_t unk00[0xa0];
-    Device* device;
+    RenderBufferManager* device;
     uint8_t unka8[0x385e0];
     ID3D11Device* manager;
 };
 
-void Scaleform_Render_D3D1x_RenderTargetData_UpdateData(RenderBuffer* renderBuffer, ID3D11View* renderTargetView, DepthStencilBuffer* depthBuffer, ID3D11View* depthStencilView);
+void Scaleform_Render_D3D1x_RenderTargetData_UpdateData(RenderBuffer* renderBuffer, ID3D11View* renderTargetView, RenderBuffer* depthBuffer, ID3D11View* depthStencilView);
 
 RenderBuffer* Scaleform_Render_D3D1x_HAL_CreateRenderTarget(HAL* hal, Texture* texture, bool needsStencil)
 {
@@ -5150,7 +5150,7 @@ RenderBuffer* Scaleform_Render_D3D1x_HAL_CreateRenderTarget(HAL* hal, Texture* t
     size.height = texture->height;
 
     DeviceVtable* vtable = *(DeviceVtable**)hal->device;
-    Device* device = hal->device;
+    RenderBufferManager* device = hal->device;
     uint32_t format = texture->getFormat();
     RenderBuffer* buffer = vtable->createRenderTarget(device, &size, 4, format, texture);
     if (buffer == 0)
@@ -5166,13 +5166,13 @@ RenderBuffer* Scaleform_Render_D3D1x_HAL_CreateRenderTarget(HAL* hal, Texture* t
     RenderBuffer* result = buffer;
     if (status >= 0)
     {
-        DepthStencilBuffer* depth = 0;
+        RenderBuffer* depth = 0;
         if (needsStencil)
         {
             Object depthSize;
             depthSize.width = texture->width;
             depthSize.height = texture->height;
-            DepthStencilBuffer* created = hal->device->LocalCreateDepthBuffer(&depthSize, true);
+            RenderBuffer* created = hal->device->LocalCreateDepthBuffer(&depthSize, true);
             depth = created;
             if (created != 0)
             {
@@ -5202,7 +5202,7 @@ RenderBuffer* Scaleform_Render_D3D1x_HAL_CreateRenderTarget(HAL* hal, Texture* t
 namespace ns_Scaleform_ConstructorMov_Scaleform_Render_HAL_BlendStackEntry_Destruct {
 struct Interface;
 
-struct LocalInterface
+struct RenderBuffer
 {
     virtual void unk00();
     virtual void unk08();
@@ -5211,23 +5211,23 @@ struct LocalInterface
 
 struct BlendStackEntry
 {
-    LocalInterface* pPrimitive;
-    LocalInterface* pRenderTarget;
-    LocalInterface* unk10;
+    RenderBuffer* pPrimitive;
+    RenderBuffer* pRenderTarget;
+    RenderBuffer* pLayerAlpha_pObject;
 };
 void Scaleform_RefCountImpl_Release(Interface*);
 
 void Scaleform_ConstructorMov_Scaleform_Render_HAL_BlendStackEntry_Destruct(BlendStackEntry* p)
 {
-    LocalInterface* first = p->unk10;
+    RenderBuffer* first = p->pLayerAlpha_pObject;
     if (first)
         first->unk10();
 
-    LocalInterface* second = p->pRenderTarget;
+    RenderBuffer* second = p->pRenderTarget;
     if (second)
         second->unk10();
 
-    LocalInterface* third = p->pPrimitive;
+    RenderBuffer* third = p->pPrimitive;
     if (third)
         Scaleform_RefCountImpl_Release((Interface*)third);
 }
@@ -5305,67 +5305,67 @@ struct Object;
 struct Object
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
+    virtual void initHAL();
+    virtual void initMatrices();
+    virtual void shutdownHAL();
+    virtual void IsInitialized();
+    virtual void BeginFrame();
+    virtual void EndFrame();
+    virtual void FinishFrame();
+    virtual void Flush();
+    virtual void BeginScene();
+    virtual void EndScene();
+    virtual void beginDisplay();
+    virtual void endDisplay();
     virtual void vf13();
     virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
-    virtual void vf21();
-    virtual void vf22();
-    virtual void vf23();
-    virtual void vf24();
-    virtual void vf25();
-    virtual void vf26();
-    virtual void vf27();
-    virtual void vf28();
-    virtual void vf29();
-    virtual void vf30();
-    virtual void vf31();
-    virtual void vf32();
-    virtual void vf33();
-    virtual void vf34();
-    virtual void vf35();
-    virtual void vf36();
-    virtual void vf37();
-    virtual void vf38();
-    virtual void vf39();
-    virtual void vf40();
-    virtual void vf41();
-    virtual void vf42();
-    virtual void vf43();
-    virtual void vf44();
-    virtual void vf45();
-    virtual void vf46();
-    virtual void vf47();
-    virtual void vf48();
-    virtual void vf49();
-    virtual void vf50();
-    virtual void vf51();
-    virtual void vf52();
-    virtual void vf53();
-    virtual void vf54();
-    virtual void vf55();
+    virtual void CalcHWViewMatrix();
+    virtual void GetOrientationMatrix();
+    virtual void updateViewport();
+    virtual void clearSolidRectangle();
+    virtual void GetRenderBufferManager();
+    virtual void GetDefaultRenderTarget();
+    virtual void CreateRenderTarget();
+    virtual void CreateTempRenderTarget();
+    virtual void SetRenderTarget();
+    virtual void PushRenderTarget();
+    virtual void PopRenderTarget();
+    virtual void createDefaultRenderBuffer();
+    virtual void destroyRenderBuffers();
+    virtual void CreatePrimitiveFill();
+    virtual void IsPrepassRequired();
+    virtual void SetDisplayPass();
+    virtual void GetDisplayPass();
+    virtual void DrawBundleEntries();
+    virtual void Draw();
+    virtual void DrawProcessedPrimitive();
+    virtual void DrawProcessedComplexMeshes();
+    virtual void PushMask_BeginSubmit();
+    virtual void EndMaskSubmit();
+    virtual void PopMask();
+    virtual void PushBlendMode();
+    virtual void PopBlendMode();
+    virtual void applyBlendModeEnable();
+    virtual void applyBlendModeImpl();
+    virtual void applyBlendModeEnableImpl();
+    virtual void shouldRenderTargetBlend();
+    virtual void IsRasterModeSupported();
+    virtual void PrepareCacheable();
+    virtual void PushFilters();
+    virtual void PopFilters();
+    virtual void drawUncachedFilter();
+    virtual void drawCachedFilter();
+    virtual void DrawableCommandGetFlags();
+    virtual void DrawableCxform();
+    virtual void DrawableCompare();
+    virtual void DrawableCopyChannel();
+    virtual void DrawableMerge();
 };
 
 
 void Scaleform_Render_ShaderHAL_DrawableCopyChannel(Object* apArg1)
 {
-    apArg1->vf55();
+    apArg1->DrawableMerge();
 }
 }   // namespace ns_Scaleform_Render_ShaderHAL_DrawableCopyChannel
 
@@ -9235,7 +9235,7 @@ void Scaleform_ArrayBase_PopBack_RenderTargetEntry(Container* container, uint64_
 namespace ns_Scaleform_Render_D3D1x_HAL_PrepareForReset {
 struct HALNotify {
     virtual void unk00();
-    virtual void unk08(int mode);
+    virtual void OnHALEvent(int mode);
     virtual void unk10() = 0;
 };
 
@@ -9287,7 +9287,7 @@ void HAL::PrepareForReset()
     HALNotify** self = &listHead;
     while (node != (self ? (HALNotify*)((uint8_t*)self - 8) : 0)) {
         HALNotify* next = *(HALNotify**)((uint8_t*)node + 0x10);
-        node->unk08(2);
+        node->OnHALEvent(2);
         node = next;
     }
 
@@ -9541,7 +9541,7 @@ void PrimitiveFill::RequiresBlend()
 
 // @f4 0x14214f210
 namespace ns_Scaleform_Render_PrimitiveFillData_RequiresBlend {
-struct Image {
+struct Texture {
     virtual void v00();
     virtual void v08();
     virtual void v10();
@@ -9552,9 +9552,9 @@ struct Image {
 struct PrimitiveFillData {
     int type;
     unsigned char unk04[3];
-    unsigned char unk07;
+    unsigned char SolidColor_Channels_Alpha;
     char unk08[8];
-    Image* textures[2];
+    Texture* textures[2];
 
     bool RequiresBlend() const;
 };
@@ -9566,7 +9566,7 @@ bool PrimitiveFillData::RequiresBlend() const {
     case 1:
         return false;
     case 2:
-        return unk07 != 0xff;
+        return SolidColor_Channels_Alpha != 0xff;
     case 5:
     case 9:
     case 11:
@@ -9964,7 +9964,7 @@ namespace ns_Scaleform_Render_D3D1x_HAL_RestoreAfterReset {
 struct HALNotify
 {
     virtual void unk00();
-    virtual void unk08(int code);
+    virtual void OnHALEvent(int code);
     uint64_t pPrev;
     HALNotify* pNext;
 };
@@ -10069,7 +10069,7 @@ bool HAL::RestoreAfterReset()
         while (node != End(&marker))
         {
             HALNotify* next = node->pNext;
-            node->unk08(3);
+            node->OnHALEvent(3);
             node = next;
         }
 
@@ -10255,7 +10255,7 @@ void Scaleform_Render_ShaderInterfaceBase_SetCxform(void* apArg1, void* sd, Cxfo
 namespace ns_Scaleform_Render_D3D1x_FenceWrapperList_SetDevice {
 struct ID3D11Device;
 struct FenceWrapperList;
-struct Object3;
+struct IUnknown;
 struct ID3D11DeviceContext;
 struct Object5;
 
@@ -10273,7 +10273,7 @@ struct FenceWrapperList
     uint8_t pad8[0x18];
     union {
         struct {
-            Object3* m20;
+            IUnknown* m20;
             Object5* m28;
         };
         void* slots[2];
@@ -10281,11 +10281,11 @@ struct FenceWrapperList
     void SetDevice(ID3D11Device* apArg2, ID3D11DeviceContext* apArg3);
 };
 
-struct Object3
+struct IUnknown
 {
-    virtual void unk0();
-    virtual void unk8();
-    virtual void unk10();
+    virtual void QueryInterface();
+    virtual void AddRef();
+    virtual void Release();
 };
 
 struct ID3D11DeviceContext
@@ -10296,9 +10296,9 @@ struct ID3D11DeviceContext
 
 struct Object5
 {
-    virtual void unk0();
-    virtual void unk8();
-    virtual void unk10();
+    virtual void QueryInterface();
+    virtual void AddRef();
+    virtual void Release();
 };
 
 
@@ -10310,16 +10310,16 @@ void FenceWrapperList::SetDevice(ID3D11Device* pdevice, ID3D11DeviceContext* pde
     }
     if (m20 != 0)
     {
-        m20->unk10();
+        m20->Release();
     }
-    m20 = (Object3*)pdevice;
+    m20 = (IUnknown*)pdevice;
     if (pdeviceCtx != 0)
     {
         pdeviceCtx->AddRef();
     }
     if (m28 != 0)
     {
-        m28->unk10();
+        m28->Release();
     }
     slots[1] = pdeviceCtx;
     if (m20 != 0 && pdeviceCtx != 0)
@@ -11681,9 +11681,9 @@ struct Param {
     float unk0c;
 };
 
-struct Handler {
+struct StereoImplBase {
     virtual void unk00();
-    virtual void unk08(Param* param);
+    virtual void SetParams(Param* param);
 };
 
 struct HAL {
@@ -11693,7 +11693,7 @@ struct HAL {
 
 struct Inner {
     char unk00[0x288];
-    Handler* handler;
+    StereoImplBase* handler;
 };
 
 void Scaleform_Render_HAL_SetStereoParams(HAL* owner, Param* sParams)
@@ -11707,9 +11707,9 @@ void Scaleform_Render_HAL_SetStereoParams(HAL* owner, Param* sParams)
     }
 
     Inner* inner = (Inner*)owner->unk28;
-    Handler* handler = inner->handler;
+    StereoImplBase* handler = inner->handler;
     if (handler != 0)
-        handler->unk08(sParams);
+        handler->SetParams(sParams);
 }
 }   // namespace ns_Scaleform_Render_HAL_SetStereoParams
 
@@ -11826,7 +11826,7 @@ struct HAL
 struct MatrixState
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void GetFullViewportMatrix();
     virtual void vf2();
 };
 
@@ -11851,7 +11851,7 @@ struct HAL
 struct MatrixState
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void GetFullViewportMatrix();
     virtual void vf2();
     virtual void vf3();
 };
@@ -12126,20 +12126,20 @@ void Scaleform_Render_FenceWrapperList_Shutdown(FenceWrapperList* object)
 
 // @f4 0x1421523c0
 namespace ns_Scaleform_Render_D3D1x_RenderEvent_ShutdownEvents {
-struct Object;
+struct IUnknown;
 
-struct Object
+struct IUnknown
 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
+    virtual void QueryInterface();
+    virtual void AddRef();
+    virtual void Release();
 };
 
-extern Object* Scaleform_Render_D3D1x_RenderEvent_pContext;
+extern IUnknown* Scaleform_Render_D3D1x_RenderEvent_pContext;
 
 void Scaleform_Render_D3D1x_RenderEvent_ShutdownEvents()
 {
-    Scaleform_Render_D3D1x_RenderEvent_pContext->vf2();
+    Scaleform_Render_D3D1x_RenderEvent_pContext->Release();
     Scaleform_Render_D3D1x_RenderEvent_pContext = 0;
 }
 }   // namespace ns_Scaleform_Render_D3D1x_RenderEvent_ShutdownEvents
@@ -12147,7 +12147,7 @@ void Scaleform_Render_D3D1x_RenderEvent_ShutdownEvents()
 // @f4 0x1421523f0
 namespace ns_Scaleform_Render_D3D1x_HAL_ShutdownHAL {
 struct HAL;
-struct Object2;
+struct IUnknown;
 struct ID3D11RenderTargetView;
 struct ID3D11DepthStencilView;
 struct Object5;
@@ -12204,11 +12204,11 @@ struct HAL
     void* m389b8;
 };
 
-struct Object2
+struct IUnknown
 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void* vf2();
+    virtual void QueryInterface();
+    virtual void AddRef();
+    virtual void* Release();
 };
 
 struct ID3D11RenderTargetView
@@ -12235,16 +12235,16 @@ struct Object5
 
 struct Object6
 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void* vf2();
+    virtual void QueryInterface();
+    virtual void AddRef();
+    virtual void* Release();
 };
 
 struct Object7
 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void* vf2();
+    virtual void QueryInterface();
+    virtual void AddRef();
+    virtual void* Release();
 };
 
 struct ID3D11DeviceContext
@@ -12261,7 +12261,7 @@ struct ID3D11Device
     virtual void* Release();
 };
 
-extern Object2* Scaleform_Render_D3D1x_RenderEvent_pContext;
+extern IUnknown* Scaleform_Render_D3D1x_RenderEvent_pContext;
 void* Scaleform_RefCountImpl_Release(void*);
 void* Scaleform_Render_D3D1x_TextureManager_Reset(void*);
 void* Scaleform_Render_D3D1x_FenceWrapperList_SetDevice(void*, int, int);
@@ -12282,7 +12282,7 @@ bool Scaleform_Render_D3D1x_HAL_ShutdownHAL(HAL* apArg1)
         {
             return 0;
         }
-        Scaleform_Render_D3D1x_RenderEvent_pContext->vf2();
+        Scaleform_Render_D3D1x_RenderEvent_pContext->Release();
         Scaleform_Render_D3D1x_RenderEvent_pContext = 0;
         Scaleform_Render_D3D1x_HAL_destroyBlendStates(apArg1);
         Scaleform_Render_D3D1x_HAL_destroyDepthStencilStates(apArg1);
@@ -12307,12 +12307,12 @@ bool Scaleform_Render_D3D1x_HAL_ShutdownHAL(HAL* apArg1)
         Object5* sub = (Object5*)&apArg1->m388c8;
         if (sub->mb0 != 0)
         {
-            sub->mb0->vf2();
+            sub->mb0->Release();
         }
         (&sub->mb0)[0] = 0;
         if (sub->mb8 != 0)
         {
-            sub->mb8->vf2();
+            sub->mb8->Release();
         }
         (&sub->mb8)[0] = 0;
         Scaleform_Render_RenderSync_ReleaseOutstandingFrames(sub);
@@ -12341,9 +12341,9 @@ class Texture
 {
 public:
     __declspec(nothrow) virtual void Slot0() = 0;
-    __declspec(nothrow) virtual void Slot1() = 0;
-    __declspec(nothrow) virtual void Slot2() = 0;
-    __declspec(nothrow) virtual void Slot3() = 0;
+    __declspec(nothrow) virtual void Initialize() = 0;
+    __declspec(nothrow) virtual void IsValid() = 0;
+    __declspec(nothrow) virtual void GetImage() = 0;
     __declspec(nothrow) virtual uint32_t GetFormat() = 0;
 };
 
@@ -12359,14 +12359,14 @@ class ProfileViews
 {
 public:
     __declspec(nothrow) virtual void Slot0() = 0;
-    __declspec(nothrow) virtual void Slot1() = 0;
-    __declspec(nothrow) virtual void Slot2() = 0;
-    __declspec(nothrow) virtual void Slot3() = 0;
-    __declspec(nothrow) virtual void Slot4() = 0;
+    __declspec(nothrow) virtual void GetDrawMode() = 0;
+    __declspec(nothrow) virtual void SetDrawMode() = 0;
+    __declspec(nothrow) virtual void IsFilterCachingEnabled() = 0;
+    __declspec(nothrow) virtual void IsBlendCachingEnabled() = 0;
     __declspec(nothrow) virtual void Slot5() = 0;
     __declspec(nothrow) virtual void Slot6() = 0;
-    __declspec(nothrow) virtual void Slot7() = 0;
-    __declspec(nothrow) virtual void Slot8() = 0;
+    __declspec(nothrow) virtual void GetClearColor() = 0;
+    __declspec(nothrow) virtual void GetBlendMode() = 0;
     __declspec(nothrow) virtual uint32_t GetFillType(uint32_t type) = 0;
 };
 
@@ -12593,22 +12593,22 @@ void Scaleform_Render_D3D1x_RenderSync_WaitFence(int64_t *self,uint64_t waitType
 
 // @f4 0x142152850
 namespace ns_Scaleform_Render_D3D1x_FenceWrapperList_allocateWrapper {
-struct Allocator
+struct MemoryHeap
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void unk48();
     virtual void* Allocate(uint32_t size, uint32_t align);
 };
 
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct FenceWrapperList
 {
@@ -12624,7 +12624,7 @@ void Scaleform_Render_D3D1x_FenceWrapper_ctor(void* dest, void* src1, void* src2
 
 void Scaleform_Render_D3D1x_FenceWrapperList_allocateWrapper(FenceWrapperList* source)
 {
-    Allocator* allocator = Scaleform_Memory_pGlobalHeap;
+    MemoryHeap* allocator = Scaleform_Memory_pGlobalHeap;
     void* block = allocator->Allocate(0x30, 0);
     if (block)
         Scaleform_Render_D3D1x_FenceWrapper_ctor(block, source->pDevice, source->pDeviceCtx);
@@ -12780,21 +12780,21 @@ void HAL::destroyDepthStencilStates()
 
 // @f4 0x142153880
 namespace ns_Scaleform_Render_D3D1x_HAL_destroyRasterStates {
-struct RasterState
+struct IUnknown
 {
-    virtual void unknown000() = 0;
-    virtual void unknown008() = 0;
-    virtual void unknown010() = 0;
+    virtual void QueryInterface() = 0;
+    virtual void AddRef() = 0;
+    virtual void Release() = 0;
 };
 
 struct RasterStateArray
 {
-    RasterState* states[3];
+    IUnknown* states[3];
 };
 
 struct HAL
 {
-    uint8_t unknown000[0x38b50];
+    uint8_t QueryInterface[0x38b50];
     RasterStateArray rasterStates;
     void destroyRasterStates();
 };
@@ -12804,9 +12804,9 @@ void HAL::destroyRasterStates()
     RasterStateArray* rasterStates = &this->rasterStates;
     for (uint32_t i = 0; i < 3; ++i)
     {
-        RasterState* state = rasterStates->states[i];
+        IUnknown* state = rasterStates->states[i];
         if (state)
-            state->unknown010();
+            state->Release();
     }
 
     rasterStates->states[0] = 0;
@@ -12850,99 +12850,99 @@ struct Object;
 struct Object
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
+    virtual void initHAL();
+    virtual void initMatrices();
+    virtual void shutdownHAL();
+    virtual void IsInitialized();
+    virtual void BeginFrame();
+    virtual void EndFrame();
+    virtual void FinishFrame();
+    virtual void Flush();
+    virtual void BeginScene();
+    virtual void EndScene();
+    virtual void beginDisplay();
+    virtual void endDisplay();
     virtual void vf13();
     virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
-    virtual void vf21();
-    virtual void vf22();
-    virtual void vf23();
-    virtual void vf24();
-    virtual void vf25();
-    virtual void vf26();
-    virtual void vf27();
-    virtual void vf28();
-    virtual void vf29();
-    virtual void vf30();
-    virtual void vf31();
-    virtual void vf32();
-    virtual void vf33();
-    virtual void vf34();
-    virtual void vf35();
-    virtual void vf36();
-    virtual void vf37();
-    virtual void vf38();
-    virtual void vf39();
-    virtual void vf40();
-    virtual void vf41();
-    virtual void vf42();
-    virtual void vf43();
-    virtual void vf44();
-    virtual void vf45();
-    virtual void vf46();
-    virtual void vf47();
-    virtual void vf48();
-    virtual void vf49();
-    virtual void vf50();
-    virtual void vf51();
-    virtual void vf52();
-    virtual void vf53();
-    virtual void vf54();
-    virtual void vf55();
-    virtual void vf56();
-    virtual void vf57();
-    virtual void vf58();
-    virtual void vf59();
-    virtual void vf60();
-    virtual void vf61();
-    virtual void vf62();
-    virtual void vf63();
-    virtual void vf64();
-    virtual void vf65();
-    virtual void vf66();
-    virtual void vf67();
-    virtual void vf68();
-    virtual void vf69();
-    virtual void vf70();
-    virtual void vf71();
-    virtual void vf72();
-    virtual void vf73();
-    virtual void vf74();
-    virtual void vf75();
-    virtual void vf76();
-    virtual void vf77();
-    virtual void vf78();
-    virtual void vf79();
+    virtual void CalcHWViewMatrix();
+    virtual void GetOrientationMatrix();
+    virtual void updateViewport();
+    virtual void clearSolidRectangle();
+    virtual void GetRenderBufferManager();
+    virtual void GetDefaultRenderTarget();
+    virtual void CreateRenderTarget();
+    virtual void CreateTempRenderTarget();
+    virtual void SetRenderTarget();
+    virtual void PushRenderTarget();
+    virtual void PopRenderTarget();
+    virtual void createDefaultRenderBuffer();
+    virtual void destroyRenderBuffers();
+    virtual void CreatePrimitiveFill();
+    virtual void IsPrepassRequired();
+    virtual void SetDisplayPass();
+    virtual void GetDisplayPass();
+    virtual void DrawBundleEntries();
+    virtual void Draw();
+    virtual void DrawProcessedPrimitive();
+    virtual void DrawProcessedComplexMeshes();
+    virtual void PushMask_BeginSubmit();
+    virtual void EndMaskSubmit();
+    virtual void PopMask();
+    virtual void PushBlendMode();
+    virtual void PopBlendMode();
+    virtual void applyBlendModeEnable();
+    virtual void applyBlendModeImpl();
+    virtual void applyBlendModeEnableImpl();
+    virtual void shouldRenderTargetBlend();
+    virtual void IsRasterModeSupported();
+    virtual void PrepareCacheable();
+    virtual void PushFilters();
+    virtual void PopFilters();
+    virtual void drawUncachedFilter();
+    virtual void drawCachedFilter();
+    virtual void DrawableCommandGetFlags();
+    virtual void DrawableCxform();
+    virtual void DrawableCompare();
+    virtual void DrawableCopyChannel();
+    virtual void DrawableMerge();
+    virtual void DrawableCopyPixels();
+    virtual void DrawablePaletteMap();
+    virtual void DrawableCopyback();
+    virtual void GetStats();
+    virtual void GetEvent();
+    virtual void GetTextureManager();
+    virtual void GetMeshCache();
+    virtual void GetRQCacheInterface();
+    virtual void GetRQProcessor();
+    virtual void GetRenderSync();
+    virtual void MapVertexFormat();
+    virtual void GetMaximumBatchCount();
+    virtual void SetStereoImpl();
+    virtual void SetStereoParams();
+    virtual void SetStereoDisplay();
+    virtual void GetViewportScaling();
+    virtual void PushUserData();
+    virtual void PopUserData();
+    virtual void shouldRenderFilters();
+    virtual void drawScreenQuad();
+    virtual void profilerApplyUniform();
+    virtual void profilerDrawCacheablePrimArea();
+    virtual void applyDepthStencilMode();
+    virtual void checkDepthStencilBufferCaps();
     virtual void vf80();
     virtual void vf81();
-    virtual void vf82();
-    virtual void vf83();
-    virtual void vf84();
-    virtual void vf85();
-    virtual void vf86();
-    virtual void vf87();
-    virtual void vf88();
+    virtual void beginMaskDisplay();
+    virtual void endMaskDisplay();
+    virtual void applyRasterModeImpl();
+    virtual void drawFilter();
+    virtual void drawBlendPrimitive();
+    virtual void setBatchUnitSquareVertexStream();
+    virtual void setBatchUnitSquareVertexStreamPerDraw();
     virtual void vf89();
     virtual void vf90();
-    virtual void vf91();
-    virtual void vf92();
-    virtual void vf93(int, int);
+    virtual void setLinearStreamSource();
+    virtual void setInstancedStreamSource();
+    virtual void drawPrimitive(int, int);
     uint8_t pad8[0x350];
     unsigned char m358; // +0x358
     uint8_t pad359[0x3716f];
@@ -12954,8 +12954,8 @@ void Scaleform_Render_StaticShaderManager_SetFilterFill(void*, void*, void*, voi
 void Scaleform_Render_ShaderHAL_drawFilter(Object* apArg1, void* mvp, void* cx, void* filter, void* targets, void* shaders, int pass, int passCount, void* pvf)
 {
     Scaleform_Render_StaticShaderManager_SetFilterFill(&apArg1->m358, mvp, cx, filter, targets, shaders, pass, passCount, pvf, &apArg1->m374c8);
-    apArg1->vf88();
-    apArg1->vf93(6, 6 - 5);
+    apArg1->setBatchUnitSquareVertexStreamPerDraw();
+    apArg1->drawPrimitive(6, 6 - 5);
 }
 }   // namespace ns_Scaleform_Render_ShaderHAL_drawFilter
 
@@ -13160,7 +13160,7 @@ void Scaleform_Render_D3D1x_HAL_drawScreenQuad(MainObject* object)
 namespace ns_Scaleform_ListAllocBase_freeMem_BeginDisplayData {
 struct Object;
 struct Object2;
-struct Object3;
+struct MemoryHeap;
 
 struct Object
 {
@@ -13173,24 +13173,24 @@ struct Object2
     void* m1fc0; // +0x1fc0
 };
 
-struct Object3
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object3* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ListAllocBase_freeMem_BeginDisplayData(Object* apArg1)
 {
@@ -13202,7 +13202,7 @@ void Scaleform_ListAllocBase_freeMem_BeginDisplayData(Object* apArg1)
         do
         {
             value3 = cur->m1fc0;
-            Scaleform_Memory_pGlobalHeap->vf12(cur);
+            Scaleform_Memory_pGlobalHeap->Free(cur);
             cur = (Object2*)value3;
         } while (cur != 0);
     }
@@ -13211,7 +13211,7 @@ void Scaleform_ListAllocBase_freeMem_BeginDisplayData(Object* apArg1)
 
 // @f4 0x1421550b0
 namespace ns_Scaleform_ListAllocBase_freeMem_Fence {
-struct Object1478a0 {
+struct MemoryHeap {
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
@@ -13232,7 +13232,7 @@ struct Node1478a0 {
     Node1478a0* next;
 };
 
-extern Object1478a0* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ListAllocBase_freeMem_Fence(Node1478a0** handle)
 {
@@ -13252,7 +13252,7 @@ void Scaleform_ListAllocBase_freeMem_Fence(Node1478a0** handle)
 namespace ns_Scaleform_ListAllocBase_freeMem_FenceFrame {
 struct Object;
 struct Object2;
-struct Object3;
+struct MemoryHeap;
 
 struct Object
 {
@@ -13265,7 +13265,7 @@ struct Object2
     void* m1fc0; // +0x1fc0
 };
 
-struct Object3
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -13282,7 +13282,7 @@ struct Object3
     virtual void vf12(void*);
 };
 
-extern Object3* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ListAllocBase_freeMem_FenceFrame(Object* apArg1)
 {
@@ -13309,7 +13309,7 @@ struct Node
     Node* next;
 };
 
-struct Interface
+struct MemoryHeap
 {
     virtual void unknown000() = 0;
     virtual void unknown008() = 0;
@@ -13326,7 +13326,7 @@ struct Interface
     virtual void unknown060(Node* node) = 0;
 };
 
-extern Interface* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ListAllocBase_freeMem_FenceImpl(Node** object)
 {
@@ -13336,7 +13336,7 @@ void Scaleform_ListAllocBase_freeMem_FenceImpl(Node** object)
     Node* next;
     do
     {
-        Interface* iface = Scaleform_Memory_pGlobalHeap;
+        MemoryHeap* iface = Scaleform_Memory_pGlobalHeap;
         next = current->next;
         iface->unknown060(current);
         current = next;
@@ -13690,30 +13690,30 @@ template class ShaderHAL<D3D1x::ShaderManager, D3D1x::ShaderInterface>;
 
 // @f4 0x1421553d0
 namespace ns_Scaleform_Render_HAL_notifyHandlers {
-struct ListItem
+struct HALNotify
 {
     virtual void unk00();
-    virtual void unk08(uint32_t arg);
-    uint64_t field08;
-    ListItem* next;
+    virtual void OnHALEvent(uint32_t arg);
+    uint64_t pPrev;
+    HALNotify* pNext;
 };
 
 struct HAL
 {
     uint64_t unk00;
     uint64_t field08;
-    ListItem sentinel;
+    HALNotify sentinel;
     void notifyHandlers(uint32_t arg);
 };
 
 void HAL::notifyHandlers(uint32_t type)
 {
-    ListItem* current = sentinel.next;
-    uint64_t* mark = &sentinel.field08;
-    while (current != (mark ? reinterpret_cast<ListItem*>(reinterpret_cast<char*>(mark) - 8) : 0))
+    HALNotify* current = sentinel.pNext;
+    uint64_t* mark = &sentinel.pPrev;
+    while (current != (mark ? reinterpret_cast<HALNotify*>(reinterpret_cast<char*>(mark) - 8) : 0))
     {
-        ListItem* next = current->next;
-        current->unk08(type);
+        HALNotify* next = current->pNext;
+        current->OnHALEvent(type);
         current = next;
     }
 }
@@ -13893,7 +13893,7 @@ namespace ns_Scaleform_Render_D3D1x_HAL_setVertexArray_PrimitiveBatch {
 struct Object;
 struct Object2;
 struct HAL;
-struct Object4;
+struct ID3D11DeviceContext;
 struct Object5;
 struct PrimitiveBatch;
 
@@ -13917,31 +13917,31 @@ struct HAL
 {
     unsigned __int64 setVertexArray(PrimitiveBatch* pbatch, Object* pmeshBase);
     uint8_t pad0[0x38690];
-    Object4* m38690; // +0x38690
+    ID3D11DeviceContext* m38690; // +0x38690
 };
 
-struct Object4
+struct ID3D11DeviceContext
 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18(int, int, void*, void*, void*);
-    virtual void vf19(void*, int, int);
+    virtual void QueryInterface();
+    virtual void AddRef();
+    virtual void Release();
+    virtual void GetDevice();
+    virtual void GetPrivateData();
+    virtual void SetPrivateData();
+    virtual void SetPrivateDataInterface();
+    virtual void VSSetConstantBuffers();
+    virtual void PSSetShaderResources();
+    virtual void PSSetShader();
+    virtual void PSSetSamplers();
+    virtual void VSSetShader();
+    virtual void DrawIndexed();
+    virtual void Draw();
+    virtual void Map();
+    virtual void Unmap();
+    virtual void PSSetConstantBuffers();
+    virtual void IASetInputLayout();
+    virtual void IASetVertexBuffers(int, int, void*, void*, void*);
+    virtual void IASetIndexBuffer(void*, int, int);
 };
 
 struct Object5
@@ -13964,11 +13964,11 @@ unsigned __int64 HAL::setVertexArray(PrimitiveBatch* pbatch, Object* pmeshBase)
     int offset;
     int value = pmeshBase->m68;
     Object5* value2 = pmeshBase->m60;
-    Object4* value3 = this->m38690;
+    ID3D11DeviceContext* value3 = this->m38690;
     pb = pmeshBase->m58->m40;
     offset = value;
-    value3->vf19(value2->m40, 0 + 0x39, 0);
-    this->m38690->vf18(0, 0 + 1, &pb, pbatch->pFormat, &offset);
+    value3->IASetIndexBuffer(value2->m40, 0 + 0x39, 0);
+    this->m38690->IASetVertexBuffers(0, 0 + 1, &pb, pbatch->pFormat, &offset);
     return pmeshBase->m78 >> 1;
 }
 }   // namespace ns_Scaleform_Render_D3D1x_HAL_setVertexArray_PrimitiveBatch
@@ -13977,7 +13977,7 @@ unsigned __int64 HAL::setVertexArray(PrimitiveBatch* pbatch, Object* pmeshBase)
 namespace ns_Scaleform_Render_D3D1x_HAL_shouldRenderFilters {
 struct ShaderManager {
     virtual void unk00();
-    virtual int unk08();
+    virtual int GetShaderVersion();
 };
 
 struct HAL {
@@ -14002,7 +14002,7 @@ struct FilterPrimitive {
 
 bool Scaleform_Render_D3D1x_HAL_shouldRenderFilters(HAL* obj, FilterPrimitive* prim)
 {
-    if (obj->inner.unk08() >= 2)
+    if (obj->inner.GetShaderVersion() >= 2)
         return true;
 
     List* list = prim->pFilters;

@@ -56,13 +56,13 @@ typedef BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCoun
 
 bool ContainsUntaggedKeyAt58(const unsigned __int64* apKey, const unsigned __int64* apValue);
 
-class BSAnimationGraphHolder
+class IAnimationGraphManagerHolder
 {
 public:
 	virtual bool Unk00();
-	virtual bool Unk01();
-	virtual bool Unk02();
-	virtual bool Unk03();
+	virtual bool NotifyAnimationGraphImpl();
+	virtual bool EventSuccessfullyProcessed();
+	virtual bool ModifyInitialAnimationStateImpl();
 	virtual bool GetAnimationGraphManager(BSAnimationGraphManagerPtr* apOut);
 };
 
@@ -72,7 +72,7 @@ public:
 	char pad_0000[0x1a];
 	unsigned char ucFormType;
 	char pad_001b[0x48 - 0x1b];
-	BSAnimationGraphHolder AnimGraphHolder;
+	IAnimationGraphManagerHolder AnimGraphHolder;
 	char pad_0050[0x43c - 0x50];
 	unsigned int uiFlags;
 };
@@ -81,7 +81,7 @@ class Actor
 {
 public:
 	char pad_0000[0x48];
-	BSAnimationGraphHolder AnimGraphHolder;
+	IAnimationGraphManagerHolder AnimGraphHolder;
 };
 
 class AIProcess

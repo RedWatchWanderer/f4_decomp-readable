@@ -2384,10 +2384,10 @@ namespace ns_ExtraDataList_lambda_98f8f6a6_operator_call {
 struct VisitTarget;
 
 // A visitor whose third virtual takes the target.
-struct TargetVisitor
+struct InitActionI
 {
 	virtual void Unk00();
-	virtual void Unk08();
+	virtual void OnInit();
 	virtual void Visit(VisitTarget* a_target);
 };
 
@@ -2396,10 +2396,10 @@ struct VisitTargetFunctor
 {
 	VisitTarget* m_target;
 
-	bool ExtraDataList_lambda_98f8f6a6_operator_call(TargetVisitor& a_visitor);
+	bool ExtraDataList_lambda_98f8f6a6_operator_call(InitActionI& a_visitor);
 };
 
-bool VisitTargetFunctor::ExtraDataList_lambda_98f8f6a6_operator_call(TargetVisitor& arAction)
+bool VisitTargetFunctor::ExtraDataList_lambda_98f8f6a6_operator_call(InitActionI& arAction)
 {
 	arAction.Visit(m_target);
 	return true;
@@ -2412,7 +2412,7 @@ namespace ns_ExtraDataList_lambda_6300ceb8_operator_call {
 struct VisitTarget;
 
 // A visitor whose sixth virtual takes the target.
-struct TargetVisitor
+struct InitActionI
 {
 	virtual void Unk00();
 	virtual void Unk08();
@@ -2427,10 +2427,10 @@ struct VisitTargetFunctor
 {
 	VisitTarget* m_target;
 
-	bool ExtraDataList_lambda_6300ceb8_operator_call(TargetVisitor& a_visitor);
+	bool ExtraDataList_lambda_6300ceb8_operator_call(InitActionI& a_visitor);
 };
 
-bool VisitTargetFunctor::ExtraDataList_lambda_6300ceb8_operator_call(TargetVisitor& arAction)
+bool VisitTargetFunctor::ExtraDataList_lambda_6300ceb8_operator_call(InitActionI& arAction)
 {
 	arAction.Visit(m_target);
 	return true;
@@ -2440,7 +2440,7 @@ bool VisitTargetFunctor::ExtraDataList_lambda_6300ceb8_operator_call(TargetVisit
 // @f4 0x1400a21e0
 namespace ns_ExtraDataList_lambda_cff319de_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -2451,7 +2451,7 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int ExtraDataList_lambda_cff319de_operator_call(void* self, Closable21e* apAlias)
+int ExtraDataList_lambda_cff319de_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->close();
@@ -6354,8 +6354,8 @@ struct EntryTable {
     uint32_t count;
     uint32_t field_08;
     uint32_t field_0c;
-    uint64_t field_10;
-    uint64_t field_18;
+    uint64_t EntryPages_Root_pVoidPrev;
+    uint64_t EntryPages_Root_pVoidNext;
     Entry* entries;
 };
 
@@ -6408,8 +6408,8 @@ struct EntryTable {
     uint32_t count;
     uint32_t field_08;
     uint32_t field_0c;
-    uint64_t field_10;
-    uint64_t field_18;
+    uint64_t EntryPages_Root_pVoidPrev;
+    uint64_t EntryPages_Root_pVoidNext;
     Entry* entries;
 };
 
@@ -9304,14 +9304,14 @@ void BSTArray_SubgraphHandle_BSTSmallArrayHeapAllocator_8_dtor(S* self)
 
 // @f4 0x1400aae20
 namespace ns_BSTArray_BGSObjectInstance_BSTArrayHeapAllocator_dtor {
-struct RefCountedObject {
+struct TBO_InstanceData {
     virtual void DeleteThis(uint32_t flags);
-    uint32_t refCount;
+    uint32_t uiRefCount;
 };
 
 struct RefCountedEntry {
     void* key;
-    RefCountedObject* value;
+    TBO_InstanceData* value;
 };
 
 struct RefCountedArray {
@@ -9330,8 +9330,8 @@ void BSTArray_BGSObjectInstance_BSTArrayHeapAllocator_dtor(RefCountedArray* arra
             size_t remaining = count;
             RefCountedEntry* entry = static_cast<RefCountedEntry*>(array->allocator.data);
             do {
-                RefCountedObject* object = entry->value;
-                if (object && _InterlockedDecrement(reinterpret_cast<long*>(&object->refCount)) == 0) {
+                TBO_InstanceData* object = entry->value;
+                if (object && _InterlockedDecrement(reinterpret_cast<long*>(&object->uiRefCount)) == 0) {
                     object->DeleteThis(1);
                 }
                 ++entry;
@@ -9438,10 +9438,10 @@ void BoolArray::BSTArray_bool_BSTArrayHeapAllocator_dtor()
 namespace ns_BSTBTreePolicy_dtor_BSPointerHandle {
 struct TreeNode
 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t pChange;
+    uint64_t RefCount;
+    uint64_t pNative;
+    uint64_t pRenderer;
     TreeNode* children[9];
     uint32_t keyCount;
 };
@@ -10857,7 +10857,7 @@ struct FirstBase {
 };
 
 // Reference-counted base; the count keeps its own 10-bit field, so dropping to zero is a masked test.
-struct CountedBase {
+struct NiRefObject {
     virtual void unk00();
     virtual void release();
 
@@ -10871,7 +10871,7 @@ struct CountedBase {
     }
 };
 
-struct RefObject : FirstBase, CountedBase {
+struct RefObject : FirstBase, NiRefObject {
 };
 
 struct PtrHolder {
@@ -11095,31 +11095,31 @@ Holder* NiPointer_AddCellGrassTask_operator_assign_ExtraDataList_2(Holder* self,
 
 // @f4 0x1400acc90
 namespace ns_NiPointer_BSLight_operator_assign_ExtraDataList {
-struct RefCounted
+struct NiRefObject
 {
     virtual void unknown000();
-    virtual void unknown008();
-    long refCount;
+    virtual void DeleteThis();
+    long m_uiRefCount;
 };
 
 struct RefPtr
 {
-    RefCounted* object;
+    NiRefObject* object;
 };
 
 RefPtr& NiPointer_BSLight_operator_assign_ExtraDataList(RefPtr* self, RefPtr* arPtr)
 {
-    RefCounted* next = arPtr->object;
-    RefCounted* previous = self->object;
+    NiRefObject* next = arPtr->object;
+    NiRefObject* previous = self->object;
     if (previous != next)
     {
         if (next != NULL)
-            _InterlockedIncrement(&next->refCount);
+            _InterlockedIncrement(&next->m_uiRefCount);
         self->object = next;
         if (previous != NULL)
         {
-            if (_InterlockedDecrement(&previous->refCount) == 0)
-                previous->unknown008();
+            if (_InterlockedDecrement(&previous->m_uiRefCount) == 0)
+                previous->DeleteThis();
         }
     }
     return *self;
@@ -11131,29 +11131,29 @@ namespace ns_NiPointer_BSMultiBound_operator_assign_ExtraDataList {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+struct NiRefObject {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
+    long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* held;              // 0x00
+    NiRefObject* held;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSMultiBound_operator_assign_ExtraDataList(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_BSMultiBound_operator_assign_ExtraDataList(RefCell42a* self, NiRefObject* apObject)
 {
-    RefCounted42a* prev = self->held;
+    NiRefObject* prev = self->held;
 
     if (prev != apObject) {
         if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->count);
+            _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
         if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
+            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
                 prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
@@ -11168,29 +11168,29 @@ namespace ns_NiPointer_BSMultiBoundRoom_operator_assign_ExtraDataList {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+struct NiRefObject {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
+    long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* held;              // 0x00
+    NiRefObject* held;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSMultiBoundRoom_operator_assign_ExtraDataList(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_BSMultiBoundRoom_operator_assign_ExtraDataList(RefCell42a* self, NiRefObject* apObject)
 {
-    RefCounted42a* prev = self->held;
+    NiRefObject* prev = self->held;
 
     if (prev != apObject) {
         if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->count);
+            _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
         if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
+            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
                 prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
@@ -11205,29 +11205,29 @@ namespace ns_NiPointer_BSOcclusionShape_operator_assign {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+struct NiRefObject {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
+    long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* held;              // 0x00
+    NiRefObject* held;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSOcclusionShape_operator_assign(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_BSOcclusionShape_operator_assign(RefCell42a* self, NiRefObject* apObject)
 {
-    RefCounted42a* prev = self->held;
+    NiRefObject* prev = self->held;
 
     if (prev != apObject) {
         if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->count);
+            _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
         if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
+            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
                 prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
@@ -11242,29 +11242,29 @@ namespace ns_NiPointer_BSPortal_operator_assign {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+struct NiRefObject {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
+    long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* held;              // 0x00
+    NiRefObject* held;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSPortal_operator_assign(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_BSPortal_operator_assign(RefCell42a* self, NiRefObject* apObject)
 {
-    RefCounted42a* prev = self->held;
+    NiRefObject* prev = self->held;
 
     if (prev != apObject) {
         if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->count);
+            _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
         if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
+            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
                 prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
@@ -11276,25 +11276,25 @@ RefCell42a* NiPointer_BSPortal_operator_assign(RefCell42a* self, RefCounted42a* 
 
 // @f4 0x1400acdd0
 namespace ns_NiPointer_NiLight_operator_assign_ExtraDataList {
-struct Ref {
+struct NiRefObject {
     virtual void f0();
-    virtual void f1();
-    long ref;
+    virtual void DeleteThis();
+    long m_uiRefCount;
 };
-struct S { Ref* ptr; };
+struct S { NiRefObject* ptr; };
 
-S* NiPointer_NiLight_operator_assign_ExtraDataList(S* self, Ref** arPtr)
+S* NiPointer_NiLight_operator_assign_ExtraDataList(S* self, NiRefObject** arPtr)
 {
-    Ref* p = *arPtr;
-    Ref* old = self->ptr;
+    NiRefObject* p = *arPtr;
+    NiRefObject* old = self->ptr;
     if (old == p)
         return self;
     if (p)
-        _InterlockedIncrement(&p->ref);
+        _InterlockedIncrement(&p->m_uiRefCount);
     self->ptr = p;
     if (old) {
-        if (_InterlockedDecrement(&old->ref) == 0)
-            old->f1();
+        if (_InterlockedDecrement(&old->m_uiRefCount) == 0)
+            old->DeleteThis();
     }
     return self;
 }
@@ -11305,29 +11305,29 @@ namespace ns_NiPointer_NiNode_operator_assign_ExtraDataList {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+struct NiRefObject {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
+    long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* held;              // 0x00
+    NiRefObject* held;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiNode_operator_assign_ExtraDataList(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_NiNode_operator_assign_ExtraDataList(RefCell42a* self, NiRefObject* apObject)
 {
-    RefCounted42a* prev = self->held;
+    NiRefObject* prev = self->held;
 
     if (prev != apObject) {
         if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->count);
+            _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
         if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
+            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
                 prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
@@ -11413,10 +11413,10 @@ void BSTScatterTableKernel_NoOpPreviousValueFunctor_operator_assign_uint_BSTSetK
 
 // @f4 0x1400acfa0
 namespace ns_REFR_LIGHT_operator_assign {
-struct RefCounted {
+struct NiRefObject {
     virtual void Vfn0();
     virtual void Vfn8();
-    long refCount;
+    long m_uiRefCount;
 };
 
 template <class T>
@@ -11427,11 +11427,11 @@ public:
         T* newPtr = rhs.ptr;
         if (oldPtr != newPtr) {
             if (newPtr) {
-                _InterlockedIncrement(&newPtr->refCount);
+                _InterlockedIncrement(&newPtr->m_uiRefCount);
             }
             ptr = newPtr;
             if (oldPtr) {
-                long count = _InterlockedDecrement(&oldPtr->refCount);
+                long count = _InterlockedDecrement(&oldPtr->m_uiRefCount);
                 if (count == 0)
                     oldPtr->Vfn8();
             }
@@ -11442,8 +11442,8 @@ public:
 };
 
 struct PairObj {
-    BSTSmartPointer<RefCounted> a;
-    BSTSmartPointer<RefCounted> b;
+    BSTSmartPointer<NiRefObject> a;
+    BSTSmartPointer<NiRefObject> b;
     uint32_t c;
 
     PairObj& REFR_LIGHT_operator_assign(const PairObj& rhs);

@@ -496,12 +496,12 @@ void CleanupOrphanedModifiers(Actor& actor)
 
 // @f4 0x140c73a80
 namespace ns_MagicUtilities_SendSwitchRaceComplete {
-class Part
+class NiRefObject
 {
 public:
     virtual void Unused();
     virtual void Destroy();
-    uint32_t refCount;
+    uint32_t m_uiRefCount;
 };
 
 struct TESObjectREFR
@@ -510,7 +510,7 @@ struct TESObjectREFR
     uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
-    Part part;
+    NiRefObject part;
 };
 
 struct SmartPtr
@@ -686,8 +686,8 @@ void Actor::MagicUtilities_SendSwitchRaceComplete()
         TESObjectREFR_Events_SendSwitchRaceCompleteEvent(&spthis);
         flags488 &= 0xfe;
         if (spthis.ptr) {
-            Part* part = &spthis.ptr->part;
-            uint32_t n = (uint32_t)_InterlockedExchangeAdd((long*)&part->refCount, -1) - 1;
+            NiRefObject* part = &spthis.ptr->part;
+            uint32_t n = (uint32_t)_InterlockedExchangeAdd((long*)&part->m_uiRefCount, -1) - 1;
             if ((n & 0x3ff) == 0)
                 part->Destroy();
         }
@@ -1137,113 +1137,113 @@ struct Holder {
     void* slot200;
 };
 
-class Object {
+class MagicItem {
 public:
     virtual void Reserved0();
-    virtual void Reserved1();
-    virtual void Reserved2();
-    virtual void Reserved3();
-    virtual void Reserved4();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void Reserved5();
     virtual void Reserved6();
-    virtual void Reserved7();
-    virtual void Reserved8();
-    virtual void Reserved9();
-    virtual void Reserved10();
-    virtual void Reserved11();
-    virtual void Reserved12();
-    virtual void Reserved13();
-    virtual void Reserved14();
-    virtual void Reserved15();
-    virtual void Reserved16();
-    virtual void Reserved17();
-    virtual void Reserved18();
-    virtual void Reserved19();
-    virtual void Reserved20();
-    virtual void Reserved21();
-    virtual void Reserved22();
-    virtual void Reserved23();
-    virtual void Reserved24();
-    virtual void Reserved25();
-    virtual void Reserved26();
-    virtual void Reserved27();
-    virtual void Reserved28();
-    virtual void Reserved29();
-    virtual void Reserved30();
-    virtual void Reserved31();
-    virtual void Reserved32();
-    virtual void Reserved33();
-    virtual void Reserved34();
-    virtual void Reserved35();
-    virtual void Reserved36();
-    virtual void Reserved37();
-    virtual void Reserved38();
-    virtual void Reserved39();
-    virtual void Reserved40();
-    virtual void Reserved41();
-    virtual void Reserved42();
-    virtual void Reserved43();
-    virtual void Reserved44();
-    virtual void Reserved45();
-    virtual void Reserved46();
-    virtual void Reserved47();
-    virtual void Reserved48();
-    virtual void Reserved49();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange();
+    virtual void RemoveChange();
+    virtual void FindInFileFast();
+    virtual void CheckSaveGame();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void InitItemImpl();
+    virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType();
+    virtual void GetFormDetailedString();
+    virtual void GetKnown();
+    virtual void GetRandomAnim();
+    virtual void GetPlayable();
+    virtual void IsHeadingMarker();
+    virtual void IsHeadtrackMarker();
+    virtual void GetDangerous();
+    virtual void QHasCurrents();
+    virtual void GetObstacle();
+    virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap();
+    virtual void GetMustUpdate();
+    virtual void SetOnLocalMap();
+    virtual void GetIgnoredBySandbox();
+    virtual void SetDelete();
+    virtual void SetAltered();
+    virtual void SaveObjectBound();
+    virtual void LoadObjectBound();
+    virtual void SavePreviewTransform();
+    virtual void LoadPreviewTransform();
+    virtual void IsBoundObject();
+    virtual void IsObject();
+    virtual void IsMagicItem();
+    virtual void IsWater();
     virtual void Reserved50();
     virtual void Reserved51();
-    virtual void Reserved52();
-    virtual void Reserved53();
-    virtual void Reserved54();
-    virtual void Reserved55();
-    virtual void Reserved56();
-    virtual void Reserved57();
-    virtual void Reserved58();
-    virtual void Reserved59();
-    virtual void Reserved60();
-    virtual void Reserved61();
-    virtual void Reserved62();
-    virtual void Reserved63();
-    virtual void Reserved64();
-    virtual void Reserved65();
-    virtual void Reserved66();
-    virtual void Reserved67();
-    virtual void Reserved68();
-    virtual void Reserved69();
-    virtual void Reserved70();
-    virtual void Reserved71();
-    virtual void Reserved72();
-    virtual void Reserved73();
-    virtual void Reserved74();
-    virtual void Reserved75();
-    virtual void Reserved76();
-    virtual void Reserved77();
+    virtual void GetRefCount();
+    virtual void GetTextForParsedSubTag();
+    virtual void Copy();
+    virtual void BelongsInGroup();
+    virtual void CreateGroupData();
+    virtual void GetFormEditorIDLength();
+    virtual void GetFormEditorID();
+    virtual void SetFormEditorID();
+    virtual void IsParentForm();
+    virtual void IsParentFormTree();
+    virtual void IsFormTypeChild();
+    virtual void LoopingActivate();
+    virtual void Activate();
+    virtual void SetFormID();
+    virtual void GetObjectTypeName();
+    virtual void QAvailableInGame();
+    virtual void GetObjectTemplate();
+    virtual void GetPreviewTransform();
+    virtual void GetSoundTagComponent();
+    virtual void GetFilledSlots();
+    virtual void GetFilledSlotsImpl();
+    virtual void GetDesirability();
+    virtual void IsBoundAnimObject();
+    virtual void GetWaterType();
+    virtual void IsAutoCalc();
+    virtual void SetAutoCalc();
     virtual void Reserved78();
-    virtual void Reserved79();
-    virtual void Reserved80();
-    virtual void Reserved81();
+    virtual void UnClone3D();
+    virtual void IsMarker();
+    virtual void IsOcclusionMarker();
     virtual void Reserved82();
-    virtual void Reserved83();
-    virtual void Reserved84();
-    virtual void Reserved85();
-    virtual void Reserved86();
-    virtual void Reserved87();
-    virtual void Reserved88();
-    virtual void Reserved89();
-    virtual void Reserved90();
-    virtual void Reserved91();
-    virtual void Reserved92();
-    virtual void Reserved93();
+    virtual void IncRef();
+    virtual void DecRef();
+    virtual void LoadGraphics();
+    virtual void CreateInstanceData();
+    virtual void GetBaseInstanceData();
+    virtual void GetAttachedMarkersVisible();
+    virtual void SetAttachedMarkersVisible();
+    virtual void QSupportsCountPerInstance();
+    virtual void SetObjectVoiceType();
+    virtual void GetObjectVoiceType();
+    virtual void GetSoundForTag();
     virtual void Reserved94();
     virtual void Reserved95();
-    virtual void Reserved96();
-    virtual void Reserved97();
-    virtual void Reserved98();
-    virtual void Reserved99();
-    virtual void Reserved100();
-    virtual void Reserved101();
-    virtual void Reserved102();
+    virtual void GetActivateText();
+    virtual void CalculateDoFavor();
+    virtual void HandleRemoveItemFromContainer();
+    virtual void OnRemove3D();
+    virtual void OnCheckModels();
+    virtual void OnCopyReference();
+    virtual void OnFinishScale();
     virtual int GetKind();
-    virtual void Reserved104();
+    virtual void SetCastingType();
     virtual int GetCount();
 };
 
@@ -1256,7 +1256,7 @@ struct Source {
 
 Source* BSTSingletonImplicit_ActorValue_QInstance();
 
-void* GetAssociatedResourceHelper(Object* apSpell, int aeSource, bool abForConsumption)
+void* GetAssociatedResourceHelper(MagicItem* apSpell, int aeSource, bool abForConsumption)
 {
     if (!apSpell)
         return 0;

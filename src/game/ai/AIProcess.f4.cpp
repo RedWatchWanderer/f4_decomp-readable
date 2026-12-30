@@ -2184,11 +2184,11 @@ struct TESPackage {
     virtual bool AtDestination(Actor*,int,float,bool);
     virtual bool CanUse(Reference*,Actor*,void*,float,bool);
 };
-struct HeadingForm {
-    virtual void V00(); virtual void V01(); virtual void V02(); virtual void V03(); virtual void V04(); virtual void V05(); virtual void V06(); virtual void V07();
-    virtual void V08(); virtual void V09(); virtual void V0A(); virtual void V0B(); virtual void V0C(); virtual void V0D(); virtual void V0E(); virtual void V0F();
-    virtual void V10(); virtual void V11(); virtual void V12(); virtual void V13(); virtual void V14(); virtual void V15(); virtual void V16(); virtual void V17();
-    virtual void V18(); virtual void V19(); virtual void V1A(); virtual void V1B(); virtual void V1C(); virtual void V1D();
+struct TESForm {
+    virtual void V00(); virtual void GetFormComponentType(); virtual void InitializeDataComponent(); virtual void ClearDataComponent(); virtual void InitComponent(); virtual void V05(); virtual void V06(); virtual void InitializeData();
+    virtual void ClearData(); virtual void Load(); virtual void LoadPartial(); virtual void LoadEdit(); virtual void CreateDuplicateForm(); virtual void AddChange(); virtual void RemoveChange(); virtual void FindInFileFast();
+    virtual void CheckSaveGame(); virtual void SaveGame(); virtual void LoadGame(); virtual void InitLoadGame(); virtual void FinishLoadGame(); virtual void Revert(); virtual void InitItemImpl(); virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile(); virtual void GetSavedFormType(); virtual void GetFormDetailedString(); virtual void GetKnown(); virtual void GetRandomAnim(); virtual void GetPlayable();
     virtual bool UsesHeading();
 };
 struct PackageNode {
@@ -2284,7 +2284,7 @@ static bool AtDestination(TESPackage* package,Actor* actor) {
 }
 static bool UsesHeading(Reference* target) {
     if (!target) return false;
-    return Field<HeadingForm*>(target,0xe0)->UsesHeading();
+    return Field<TESForm*>(target,0xe0)->UsesHeading();
 }
 static bool HasLocationType3(TESPackage* package) {
     void* location=Field<void*>(package,0x38);

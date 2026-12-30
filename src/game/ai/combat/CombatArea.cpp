@@ -1204,7 +1204,7 @@ struct CombatAreaHoldPosition;
 struct Object2;
 struct Object3;
 struct Object4;
-struct Object5;
+struct NiRefObject;
 struct BGSSaveGameBuffer;
 
 struct CombatAreaHoldPosition
@@ -1241,11 +1241,11 @@ struct Object4
     unsigned char m20; // +0x20
 };
 
-struct Object5
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8; // +0x8
+    virtual void* DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 struct BGSSaveGameBuffer
@@ -1317,11 +1317,11 @@ void* CombatAreaHoldPosition_SaveGame(CombatAreaHoldPosition* apArg1, BGSSaveGam
             BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, tmp.m0, 0);
             if (value13 != 0)
             {
-                __declspec(align(16)) Object5* sub2 = (Object5*)&value13->m20;
-                long result8 = _InterlockedExchangeAdd((long*)&sub2->m8, -1);
+                __declspec(align(16)) NiRefObject* sub2 = (NiRefObject*)&value13->m20;
+                long result8 = _InterlockedExchangeAdd((long*)&sub2->m_uiRefCount, -1);
                 if ((0x3ff & (result8 - 1)) == 0)
                 {
-                    sub2->vf1();
+                    sub2->DeleteThis();
                 }
             }
             cur2 = cur2 + 0xb8;
@@ -2333,9 +2333,9 @@ public:
     uint32_t unk4;
     uint32_t unk8;
     uint32_t capacity;
-    uint64_t unk10;
+    uint64_t m_meta;
     Entry* sentinel;
-    uint64_t unk20;
+    uint64_t m_hashPart;
     Entry* table;
 
     bool Find(uint64_t key, Entry** out) const
@@ -2928,7 +2928,7 @@ struct MemberArray {            // src: PDB 1.10.155 (BSTArray shape)
     unsigned int size;
 };
 
-struct HandleRefObject {        // src: PDB 1.10.155
+struct NiRefObject {        // src: PDB 1.10.155
     virtual void DestroyUnused();
     virtual void DeleteThis();
     volatile long m_uiRefCount;
@@ -2936,7 +2936,7 @@ struct HandleRefObject {        // src: PDB 1.10.155
 
 struct Actor {                  // src: PDB 1.10.155
     char pad0[0x20];
-    HandleRefObject refObject;
+    NiRefObject refObject;
     char pad1[0x2F8];
     CombatController* pCombatController;
 };
@@ -2973,7 +2973,7 @@ void CombatGroup::NotifyMembers(const T& arEvent, Actor* apIgnoreMember) const  
             void* pCombatController = m_pObject->pCombatController;
             if (pCombatController != nullptr && m_pObject != apIgnoreMember)
                 CombatEventSource_NotifyInternal_CombatHoldPositionAreaInvalidatedEvent(pCombatController, &arEvent);
-            HandleRefObject* ref = &m_pObject->refObject;
+            NiRefObject* ref = &m_pObject->refObject;
             if ((_InterlockedDecrement(&ref->m_uiRefCount) & 0x3FF) == 0)
                 ref->DeleteThis();
         }

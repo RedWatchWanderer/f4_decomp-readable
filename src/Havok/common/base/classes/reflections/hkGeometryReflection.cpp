@@ -22,15 +22,15 @@ void finishLoadedObjecthkGeometry(void* object)
 
 // @f4 0x141de5da0
 namespace ns_cleanupLoadedObjecthkGeometry {
-struct Object;
+struct hkGeometry;
 
-struct Object
+struct hkGeometry
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthkGeometry(Object* p)
+void cleanupLoadedObjecthkGeometry(hkGeometry* p)
 {
     p->vf0(0);
 }

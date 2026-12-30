@@ -21,14 +21,14 @@ void finishLoadedObjecthkbAlignBoneModifier(void* apThis)
 namespace ns_cleanupLoadedObjecthkbAlignBoneModifier {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkbAlignBoneModifier;
 
-struct Object
+struct hkbAlignBoneModifier
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbAlignBoneModifier(Object* p)
+void cleanupLoadedObjecthkbAlignBoneModifier(hkbAlignBoneModifier* p)
 {
     p->vf0(0);
 }

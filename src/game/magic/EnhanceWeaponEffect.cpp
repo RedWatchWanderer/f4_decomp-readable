@@ -264,7 +264,7 @@ public:
     virtual void vf_0B4(); virtual void vf_0B5(); virtual void vf_0B6(); virtual void OnAddCellPerformQueueReference();
     virtual void DoMoveToHigh(); virtual void TryMoveToMiddleLow(); virtual void TryChangeSkyCellActorsProcessLevel(); virtual void SetDisplayGeometry();
     virtual void TryUpdateActorLastSeenTime(); virtual void SaveGameTest(); virtual void GetSaveParentCell(); virtual void SetParentCell();
-    virtual bool fn_600(bool b);
+    virtual bool IsDead(bool b);
     int GetEnhanceSlot() { return (weaponInstance >> 1) & 7; }
     uint8_t pad_008[0x134 - 0x8];
     uint32_t weaponInstance;
@@ -285,7 +285,7 @@ bool CheckEnhanceWeaponTarget(ActiveEffectFactory::CheckTargetArgs& arArgs) {
     MagicTarget* ptarget = arArgs.target;
     if (ptarget) {
         Actor* pactor = ptarget->GetTargetAsActor();
-        if (pactor && !pactor->fn_600(false) && pactor->GetEnhanceSlot() >= 3) {
+        if (pactor && !pactor->IsDead(false) && pactor->GetEnhanceSlot() >= 3) {
             lambda_76cad91b02cd94bdcb604ac7f6bb98ce lam;
             lam.bresult = &bresult;
             lam.pactor = &pactor;

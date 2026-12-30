@@ -569,8 +569,8 @@ struct Traverser {
 
 struct DebugRenderer {
     virtual ~DebugRenderer();
-    virtual void slot1();
-    virtual void slot2();
+    virtual void addLine();
+    virtual void addPoint();
     virtual void drawBox(const Vec3 *low, const Vec3 *high, const Vec4 *color) = 0;
 };
 

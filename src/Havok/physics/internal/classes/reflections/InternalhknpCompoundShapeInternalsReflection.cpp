@@ -1364,14 +1364,14 @@ void finishLoadedObjecthknpCompoundShapeInternalsKeyMask(void* p)
 namespace ns_cleanupLoadedObjecthknpCompoundShapeInternalsKeyMask {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hknpCompoundShapeInternalsKeyMask;
 
-struct Object
+struct hknpCompoundShapeInternalsKeyMask
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthknpCompoundShapeInternalsKeyMask(Object* p)
+void cleanupLoadedObjecthknpCompoundShapeInternalsKeyMask(hknpCompoundShapeInternalsKeyMask* p)
 {
     p->vf0(0);
 }
@@ -1400,15 +1400,15 @@ void finishLoadedObjecthknpDynamicCompoundShapeData(void* p)
 
 // @f4 0x141996bc0
 namespace ns_cleanupLoadedObjecthknpDynamicCompoundShapeData {
-struct Object;
+struct hknpDynamicCompoundShapeData;
 
-struct Object
+struct hknpDynamicCompoundShapeData
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthknpDynamicCompoundShapeData(Object* p)
+void cleanupLoadedObjecthknpDynamicCompoundShapeData(hknpDynamicCompoundShapeData* p)
 {
     p->vf0(0);
 }
@@ -1490,14 +1490,14 @@ void finishLoadedObjecthknpStaticCompoundShapeData(void* p)
 namespace ns_cleanupLoadedObjecthknpStaticCompoundShapeData {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hknpStaticCompoundShapeData;
 
-struct Object
+struct hknpStaticCompoundShapeData
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthknpStaticCompoundShapeData(Object* p)
+void cleanupLoadedObjecthknpStaticCompoundShapeData(hknpStaticCompoundShapeData* p)
 {
     p->vf0(0);
 }
@@ -1769,7 +1769,7 @@ struct ThreadData
     void* unk58;
 };
 
-struct Allocator
+struct hkMemoryAllocator
 {
     virtual void unk00();
     virtual void unk08();
@@ -1782,7 +1782,7 @@ void hknpStaticCompoundShapeTree_operator_delete(void* p)
     {
         void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         ThreadData* threadData = (ThreadData*)tls;
-        Allocator* allocator = (Allocator*)threadData->unk58;
+        hkMemoryAllocator* allocator = (hkMemoryAllocator*)threadData->unk58;
         allocator->unk10(p, 0x30);
     }
 }
@@ -1793,7 +1793,7 @@ namespace ns_hknpDynamicCompoundShapeTree_scalar_deleting_dtor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
-struct HeapAlloc {
+struct hkMemoryAllocator {
     virtual void v0();
     virtual void v1();
     virtual void v2();
@@ -1824,7 +1824,7 @@ hkArr* target(hkArr* self, uint32_t flags) {
     uint32_t cap = self->capAndFlags;
     self->size = 0;
     if ((cap & 0x80000000u) == 0) {
-        reinterpret_cast<HeapAlloc*>(hkContainerHeapAllocator_s_alloc)->Free(self->data, static_cast<uint32_t>((cap & 0x3fffffffu) * static_cast<size_t>(32)));
+        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->Free(self->data, static_cast<uint32_t>((cap & 0x3fffffffu) * static_cast<size_t>(32)));
     }
     self->data = nullptr;
     self->capAndFlags = 0x80000000u;
@@ -1838,7 +1838,7 @@ hkArr* target(hkArr* self, uint32_t flags) {
 
 // @f4 0x141997170
 namespace ns_hknpStaticCompoundShapeTree_scalar_deleting_dtor {
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
     virtual void unk08();
@@ -1885,7 +1885,7 @@ hknpStaticCompoundShapeTree* hknpStaticCompoundShapeTree_scalar_deleting_dtor(hk
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 6;
-        Allocator* allocator = reinterpret_cast<Allocator*>(&hkContainerHeapAllocator_s_alloc);
+        hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc);
         allocator->unk20(buffer->m_nodes_m_data, bytes);
     }
     buffer->m_nodes_m_data = 0;

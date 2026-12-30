@@ -73,10 +73,10 @@ public:
 };
 
 class ModTreeNode;
-class RefCountedGlobal
+class TBO_InstanceData
 {
 public:
-    virtual ~RefCountedGlobal();
+    virtual ~TBO_InstanceData();
     unsigned int uiRefCount;
 };
 
@@ -132,7 +132,7 @@ extern volatile int BuildABot_SelectionExcludedMods_uiSize;
 extern int BuildABot_SelectionExcludedMods_uiFree;
 extern void* BuildABot_pPreviousMod;
 extern bool BuildABot_PreviousModSet;
-extern RefCountedGlobal* BuildABot_spOriginalInstanceData;
+extern TBO_InstanceData* BuildABot_spOriginalInstanceData;
 extern BSTArray<void*, BSTArrayHeapAllocator> BuildABot_ModAndIdxRemovedFromCurrentNodeA;
 extern float BuildABot_OriginalHealth;
 extern float BuildABot_OriginalCarryWeight;
@@ -147,7 +147,7 @@ void BuildMod(bool aGiveLooseModsToPlayer)
     BuildABot_bModSlotListDirty = 1;
     BuildABot_pPreviousMod = 0;
     BuildABot_PreviousModSet = false;
-    RefCountedGlobal* pOld = BuildABot_spOriginalInstanceData;
+    TBO_InstanceData* pOld = BuildABot_spOriginalInstanceData;
     if (pOld)
     {
         BuildABot_spOriginalInstanceData = 0;

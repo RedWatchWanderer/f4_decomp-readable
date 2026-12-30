@@ -236,7 +236,7 @@ public:
     uint16_t VertexCount;
 };
 
-class RendererFactory {
+class IRendererResourceManager {
 public:
     virtual void Slot0();
     virtual void Slot1();
@@ -244,7 +244,7 @@ public:
     virtual void* CreateTriShapeRendererData(NiStream& kStream, uint64_t auiVertexDesc, uint32_t auiVertexCount, uint32_t auiIndexCount, void** appDynData);
 };
 
-extern RendererFactory* IRendererResourceManager_pInstance;
+extern IRendererResourceManager* IRendererResourceManager_pInstance;
 
 void BSTriShape::LoadBinary(NiStream& kStream)
 {

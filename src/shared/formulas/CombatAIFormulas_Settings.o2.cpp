@@ -40,10 +40,10 @@ struct Item;
 class Checker {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual bool Unk04(Item* a_item);  // 20
+    virtual void Add();
+    virtual void Remove();
+    virtual void WriteSetting();
+    virtual bool ReadSetting(Item* a_item);  // 20
 };
 
 struct Callback {
@@ -56,7 +56,7 @@ struct Callback {
 uint32_t Callback::CombatAIFormulas_Settings_lambda_8070c6ed_operator_call(void* a_key, Item* apSetting)
 {
     if (apSetting) {
-        *result &= checker->Unk04(apSetting);
+        *result &= checker->ReadSetting(apSetting);
     }
     return BSContainer::Continue;
 }

@@ -1132,15 +1132,15 @@ void DynamicNavmesh_BuildThread_ConnectExternalPortals_ValidPortalLink_CreatePor
 // @f4 0x1424e1230
 namespace ns_BSDynamicNavmesh_lambda_04502ff3_operator_call {
 // Stand-ins for the refcounted object and its holders (Q5 flagged until include/ has them).
-struct RefObj {
+struct NavMesh {
     virtual void Slot0(int);
 
-    void* unk08;            // +0x08
+    void* SourceFiles;            // +0x08
     void* unk10;            // +0x10
     void* unk18;            // +0x18
     void* unk20;            // +0x20
     void* unk28;            // +0x28
-    long refc;              // +0x30
+    long uiRefCount;              // +0x30
 };
 
 struct Inner {
@@ -1164,18 +1164,18 @@ struct Arg2 {
     uint32_t f28;           // +0x28
 };
 
-extern bool SwapNavmesh(RefObj*, void*);
+extern bool SwapNavmesh(NavMesh*, void*);
 extern void NavMeshInfo_SetNavMesh(void*, void*);
-extern void TESForm_SetDisabled(RefObj*, bool);
+extern void TESForm_SetDisabled(NavMesh*, bool);
 
 int BSDynamicNavmesh_lambda_04502ff3_operator_call(void* self, Arg2* arReplacementRecord, bool* arbShouldRemove)
 {
     *arbShouldRemove = true;
     void* f = arReplacementRecord->f00->f40;
     if (f) {
-        RefObj* o = (RefObj*)((char*)f - 0x28);
+        NavMesh* o = (NavMesh*)((char*)f - 0x28);
         if (o) {
-            _InterlockedIncrement(&o->refc);
+            _InterlockedIncrement(&o->uiRefCount);
             if (arReplacementRecord->f28 == 0) {
                 SwapNavmesh(o, arReplacementRecord->f10);
                 NavMeshInfo_SetNavMesh(arReplacementRecord->f00, arReplacementRecord->f10);
@@ -1183,7 +1183,7 @@ int BSDynamicNavmesh_lambda_04502ff3_operator_call(void* self, Arg2* arReplaceme
             } else {
                 *arbShouldRemove = false;
             }
-            if (_InterlockedDecrement(&o->refc) == 0) {
+            if (_InterlockedDecrement(&o->uiRefCount) == 0) {
                 o->Slot0(true);
             }
         }
@@ -1408,9 +1408,9 @@ struct Unused;
 // Tests items.  src: reasoned name
 struct Checker {
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
+    virtual void Add();
+    virtual void Remove();
+    virtual void WriteSetting();
     virtual bool Check(Item* item) = 0;  // vtable +0x20
 };
 
@@ -2412,7 +2412,7 @@ InjectedNavmeshRecord* DynamicNavmesh_BuildThread_InjectedNavmeshRecord_scalar_d
 // @f4 0x1424e4580
 namespace ns_DynamicNavmesh_BuildThread_NavmeshReplacementRecord_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;struct Allocator{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};extern Allocator MemoryManager_Instance_cbuffer;
-struct Ref{virtual void DeleteThis(unsigned);void* field08;void* field10;void* field18;void* field20;void* field28;long count;};struct Part{void BSTArray_NiPointer_BSNavmeshObstacleData_BSTArrayHeapAllocator_dtor();};struct NavmeshReplacementRecord{void* field0;Ref* first;Ref* second;Part part;NavmeshReplacementRecord* DynamicNavmesh_BuildThread_NavmeshReplacementRecord_scalar_deleting_dtor(unsigned);};NavmeshReplacementRecord* NavmeshReplacementRecord::DynamicNavmesh_BuildThread_NavmeshReplacementRecord_scalar_deleting_dtor(unsigned flags){part.BSTArray_NiPointer_BSNavmeshObstacleData_BSTArrayHeapAllocator_dtor();Ref* p=second;if(p&&!_InterlockedDecrement(&p->count))p->DeleteThis(1);p=first;if(p&&!_InterlockedDecrement(&p->count))p->DeleteThis(1);if(flags&1){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(this,false);}return this;}
+struct NavMesh{virtual void DeleteThis(unsigned);void* field08;void* field10;void* field18;void* field20;void* field28;long count;};struct Part{void BSTArray_NiPointer_BSNavmeshObstacleData_BSTArrayHeapAllocator_dtor();};struct NavmeshReplacementRecord{void* field0;NavMesh* first;NavMesh* second;Part part;NavmeshReplacementRecord* DynamicNavmesh_BuildThread_NavmeshReplacementRecord_scalar_deleting_dtor(unsigned);};NavmeshReplacementRecord* NavmeshReplacementRecord::DynamicNavmesh_BuildThread_NavmeshReplacementRecord_scalar_deleting_dtor(unsigned flags){part.BSTArray_NiPointer_BSNavmeshObstacleData_BSTArrayHeapAllocator_dtor();NavMesh* p=second;if(p&&!_InterlockedDecrement(&p->count))p->DeleteThis(1);p=first;if(p&&!_InterlockedDecrement(&p->count))p->DeleteThis(1);if(flags&1){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(this,false);}return this;}
 }   // namespace ns_DynamicNavmesh_BuildThread_NavmeshReplacementRecord_scalar_deleting_dtor
 
 // @f4 0x1424e4620
@@ -3000,8 +3000,8 @@ namespace ns_BSTArray_Clear_InjectedNavmeshRecord {
 struct Object;
 struct Object2;
 struct Object3;
-struct Object4;
-struct Object5;
+struct NavMesh;
+struct BSPathingCell;
 
 struct Object
 {
@@ -3018,22 +3018,22 @@ struct Object2
 
 struct Object3
 {
-    Object5* m0; // +0x0
+    BSPathingCell* m0; // +0x0
     uint8_t pad8[0x8];
-    Object4* m10; // +0x10
+    NavMesh* m10; // +0x10
 };
 
-struct Object4
+struct NavMesh
 {
     virtual void vf0(int);
     uint8_t pad8[0x28];
-    int m30; // +0x30
+    int uiRefCount; // +0x30
 };
 
-struct Object5
+struct BSPathingCell
 {
     virtual void vf0(int);
-    int m8; // +0x8
+    int uiRefCount; // +0x8
 };
 
 
@@ -3055,16 +3055,16 @@ void BSTArray_Clear_InjectedNavmeshRecord(Object* apArg1, unsigned char abFreeMe
             {
                 if (cur->m10 != 0)
                 {
-                    Object4* value5 = cur->m10;
-                    if (_InterlockedDecrement((long*)&cur->m10->m30) == 0)
+                    NavMesh* value5 = cur->m10;
+                    if (_InterlockedDecrement((long*)&cur->m10->uiRefCount) == 0)
                     {
                         value5->vf0(1);
                     }
                 }
                 if (cur->m0 != 0)
                 {
-                    Object5* value6 = cur->m0;
-                    if (_InterlockedDecrement((long*)&cur->m0->m8) == 0)
+                    BSPathingCell* value6 = cur->m0;
+                    if (_InterlockedDecrement((long*)&cur->m0->uiRefCount) == 0)
                     {
                         value6->vf0(1);
                     }
@@ -3230,16 +3230,16 @@ void NiCamera::BSTArray_Clear_ConnectExternalPortals(bool abFreeMemory)
 // @f4 0x1424e5100
 namespace ns_BSTObjectArena_Clear_NavMesh {
 extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void* q, void* page);
-struct RefObj {
+struct NavMesh {
     virtual void ReleaseThis(uint32_t flags) = 0;
     uint8_t pad08[0x28];
-    long refCount;
+    long uiRefCount;
 };
 struct SmartPtr {
-    RefObj* ptr;
+    NavMesh* ptr;
     ~SmartPtr() {
-        RefObj* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) p->ReleaseThis(1);
+        NavMesh* p = ptr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) p->ReleaseThis(1);
     }
 };
 struct Page { SmartPtr items[32]; Page* next; };
@@ -3406,17 +3406,17 @@ void OperationArray::ConstructDefaultItems(unsigned aiStartIndex, unsigned aiCou
 
 // @f4 0x1424e5510
 namespace ns_BSTArray_DestructItems_InjectedNavmeshRecord {
-class ReferencedObject {
+class BSPathingCell {
 public:
-    virtual ~ReferencedObject() throw();
-    long refCount;
+    virtual ~BSPathingCell() throw();
+    long uiRefCount;
 };
 
-class ReferencedNavmesh {
+class NavMesh {
 public:
-    virtual ~ReferencedNavmesh() throw();
+    virtual ~NavMesh() throw();
     unsigned char navmeshState[0x28];
-    long refCount;
+    long uiRefCount;
 };
 
 template<class T>
@@ -3424,7 +3424,7 @@ class BSTSmartPointer {
 public:
     ~BSTSmartPointer() throw() {
         T* object = ptr;
-        if (object && _InterlockedDecrement(&object->refCount) == 0)
+        if (object && _InterlockedDecrement(&object->uiRefCount) == 0)
             delete object;
     }
 private:
@@ -3435,9 +3435,9 @@ struct DynamicNavmesh {
     struct BuildThread {
         struct InjectedNavmeshRecord {
             unsigned char recordState[8];
-            BSTSmartPointer<ReferencedObject> firstReference;
+            BSTSmartPointer<BSPathingCell> firstReference;
             unsigned char injectionState[8];
-            BSTSmartPointer<ReferencedNavmesh> secondReference;
+            BSTSmartPointer<NavMesh> secondReference;
         };
     };
 };
@@ -3474,7 +3474,7 @@ struct HashTable
 {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     HashEntry* sentinel;
     uint64_t unk18;
     HashEntry* entries;

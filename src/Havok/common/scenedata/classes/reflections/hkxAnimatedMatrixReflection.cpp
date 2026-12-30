@@ -28,14 +28,14 @@ void finishLoadedObjecthkxAnimatedMatrix(void* p)
 namespace ns_cleanupLoadedObjecthkxAnimatedMatrix {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkxAnimatedMatrix;
 
-struct Object
+struct hkxAnimatedMatrix
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkxAnimatedMatrix(Object* p)
+void cleanupLoadedObjecthkxAnimatedMatrix(hkxAnimatedMatrix* p)
 {
     p->vf0(0);
 }
@@ -74,16 +74,16 @@ namespace ns_hkxAnimatedMatrix_dtor {
 // addr: 0x1415d86a0
 // src: reasoned from RTTI (hkBaseObject-derived array holder destructor)
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
-extern Allocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 extern const void* const hkBaseObject_vftable[];
 
 struct hkxAnimatedMatrix {
@@ -101,8 +101,8 @@ void hkxAnimatedMatrix_dtor(hkxAnimatedMatrix* buffer)
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
-        Allocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->unk20(buffer->m_matrices_m_data, bytes);
+        hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
+        allocator->bufFree(buffer->m_matrices_m_data, bytes);
     }
     buffer->m_matrices_m_data = 0;
     buffer->m_matrices_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);

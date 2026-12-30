@@ -239,7 +239,7 @@ struct Object;
 struct hkbBehaviorGraph;
 struct Object3;
 struct NodeBehaviorPair;
-struct Object4;
+struct hkMemoryAllocator;
 struct StackObj20;
 
 struct Object
@@ -276,13 +276,13 @@ struct StackObj20
     int mc;
 };
 
-struct Object4
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4(void*, int);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void*, int);
 };
 
 extern unsigned char hkContainerTempAllocator_s_alloc[];
@@ -342,7 +342,7 @@ int hkbBehaviorQueryUtils_getReferencedAnimations(hkbBehaviorGraph* behavior, Ob
         nodeInfos.m8 = 0;
         if (cap >= 0)
         {
-            ((Object4*)hkContainerTempAllocator_s_alloc)->vf4(nodeInfos.m0, (cap & 0x3fffffff) * 0x10);
+            ((hkMemoryAllocator*)hkContainerTempAllocator_s_alloc)->bufFree(nodeInfos.m0, (cap & 0x3fffffff) * 0x10);
         }
     }
     return referencedAnimationsOut->m8;

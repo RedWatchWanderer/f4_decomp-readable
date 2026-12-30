@@ -41,14 +41,14 @@ void finishLoadedObjecthkaDefaultAnimatedReferenceFrame(Object* p)
 namespace ns_cleanupLoadedObjecthkaDefaultAnimatedReferenceFrame {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkaDefaultAnimatedReferenceFrame;
 
-struct Object
+struct hkaDefaultAnimatedReferenceFrame
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkaDefaultAnimatedReferenceFrame(Object* p)
+void cleanupLoadedObjecthkaDefaultAnimatedReferenceFrame(hkaDefaultAnimatedReferenceFrame* p)
 {
     p->vf0(0);
 }
@@ -142,13 +142,13 @@ void* hkaAnimatedReferenceFrame_dtor(hkaAnimatedReferenceFrame* apArg1)
 namespace ns_hkaDefaultAnimatedReferenceFrame_dtor {
 class Allocator;
 
-class LocalAllocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 extern Allocator hkContainerHeapAllocator_s_alloc;
@@ -177,8 +177,8 @@ void hkaDefaultAnimatedReferenceFrame_dtor(hkaDefaultAnimatedReferenceFrame* buf
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 16;
-        LocalAllocator* allocator = reinterpret_cast<LocalAllocator*>(&hkContainerHeapAllocator_s_alloc);
-        allocator->unk20(buffer->m_referenceFrameSamples_m_data, bytes);
+        hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc);
+        allocator->bufFree(buffer->m_referenceFrameSamples_m_data, bytes);
     }
     buffer->m_referenceFrameSamples_m_data = 0;
     buffer->m_referenceFrameSamples_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
@@ -222,15 +222,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void* hkBaseObject_vftable;
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {

@@ -1203,29 +1203,29 @@ RefPtr* BSTSmartPointer_operator_assign_BSActorPathingMessageQueue_BGSDeferredPa
 
 // @f4 0x14000d750
 namespace ns_BSTSmartPointer_operator_assign_BSPathingRequest_BSTSmartPointerIntrusiveRefCount_BGSDeferredPathHelper {
-struct RefObject
+struct BSPathingRequest
 {
     virtual void unknown000(uint32_t decrement) = 0;
-    long refCount;
+    long uiRefCount;
 };
 
 struct RefPointerSlot
 {
-    RefObject* pointer;
+    BSPathingRequest* pointer;
 };
 
 RefPointerSlot* BSTSmartPointer_operator_assign_BSPathingRequest_BSTSmartPointerIntrusiveRefCount_BGSDeferredPathHelper(RefPointerSlot* target, RefPointerSlot* aRhs)
 {
-    RefObject* newPointer = aRhs->pointer;
-    RefObject* oldPointer = target->pointer;
+    BSPathingRequest* newPointer = aRhs->pointer;
+    BSPathingRequest* oldPointer = target->pointer;
     if (newPointer != oldPointer)
     {
         if (newPointer != NULL)
-            _InterlockedIncrement(&newPointer->refCount);
+            _InterlockedIncrement(&newPointer->uiRefCount);
         target->pointer = newPointer;
         if (oldPointer != NULL)
         {
-            if (_InterlockedDecrement(&oldPointer->refCount) == 0)
+            if (_InterlockedDecrement(&oldPointer->uiRefCount) == 0)
                 oldPointer->unknown000(1);
         }
     }
@@ -1235,26 +1235,26 @@ RefPointerSlot* BSTSmartPointer_operator_assign_BSPathingRequest_BSTSmartPointer
 
 // @f4 0x14000d790
 namespace ns_BSTSmartPointer_operator_assign_BSPathingRequest_BSTSmartPointerIntrusiveRefCount_BGSDeferredPathHelper_2 {
-struct RefCounted
+struct BSPathingRequest
 {
     virtual void unknown000(int mode) = 0;
-    long refCount;
+    long uiRefCount;
 };
 
 struct PointerHolder
 {
-    RefCounted* value;
+    BSPathingRequest* value;
 };
 
-PointerHolder* BSTSmartPointer_operator_assign_BSPathingRequest_BSTSmartPointerIntrusiveRefCount_BGSDeferredPathHelper_2(PointerHolder* holder, RefCounted* apRhs)
+PointerHolder* BSTSmartPointer_operator_assign_BSPathingRequest_BSTSmartPointerIntrusiveRefCount_BGSDeferredPathHelper_2(PointerHolder* holder, BSPathingRequest* apRhs)
 {
-    RefCounted* oldValue = holder->value;
+    BSPathingRequest* oldValue = holder->value;
     if (apRhs != oldValue)
     {
         if (apRhs != NULL)
-            _InterlockedIncrement(&apRhs->refCount);
+            _InterlockedIncrement(&apRhs->uiRefCount);
         holder->value = apRhs;
-        if (oldValue != NULL && _InterlockedDecrement(&oldValue->refCount) == 0)
+        if (oldValue != NULL && _InterlockedDecrement(&oldValue->uiRefCount) == 0)
             oldValue->unknown000(1);
     }
     return holder;
@@ -2837,15 +2837,15 @@ void init_bhkConvert_vHk2BSScaleSC_BGSDeferredPathHelper()
 // @f4 0x142b517c0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSDeferredPathHelper {
 // Reference-counted object: virtual slots, then a 32-bit count.
-struct CountedObject {
+struct NiRefObject {
     virtual void VirtualSlot0();
     virtual void VirtualSlot1();
-    long refCount;
+    long m_uiRefCount;
 };
 
 // One table entry: an object pointer and an unused 64-bit field.
 struct CountedEntry {
-    CountedObject* object;
+    NiRefObject* object;
     uint64_t field_8;
 };
 
@@ -2857,9 +2857,9 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
     CountedEntry* cursor = &BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; index >= 0; --index) {
         --cursor;
-        CountedObject* object = cursor->object;
+        NiRefObject* object = cursor->object;
         if (object != 0) {
-            if ((_InterlockedDecrement(&object->refCount) & 0x3ff) == 0) {
+            if ((_InterlockedDecrement(&object->m_uiRefCount) & 0x3ff) == 0) {
                 object->VirtualSlot1();
             }
         }

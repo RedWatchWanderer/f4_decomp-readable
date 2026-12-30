@@ -591,38 +591,38 @@ struct Provider
     void* entries[2];
 };
 
-struct ResultShared
+struct NiRefObject
 {
     virtual void unk00() {}
     virtual void release() {}
-    long refCount;
+    long m_uiRefCount;
 };
 
-struct ResultObject
+struct Actor
 {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
-    ResultShared shared;
+    NiRefObject shared;
 };
 
 
-struct ActionData
+struct TESActionData
 {
     void* vtable;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t spRef;
+    uint64_t spTargetRef;
+    uint64_t pAction;
     uint64_t unk20;
     FixedString name1;
     FixedString name2;
-    uint32_t unk38;
+    uint32_t iResult;
     uint32_t unk3c;
     __m128i unk40;
-    uint32_t unk50;
+    uint32_t uiSequenceIndex;
     uint32_t unk54;
-    uint32_t unk58;
+    uint32_t uiFlags;
     uint32_t unk5c;
 };
 
@@ -631,13 +631,13 @@ extern void* BGSActionData_vftable;
 
 Provider* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
 void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(uint32_t* inner, void** result);
-bool Actor_GetMobilityCrippled(ResultObject* object);
+bool Actor_GetMobilityCrippled(Actor* object);
 void BSFixedString_ctor(FixedString* str);
 void BSFixedString_dtor(FixedString* str);
 struct Data { float value; };
-void ActionInput_ctor(ActionData* action, int kind, ResultObject* object, void* selected, void* unused, Data input);
-void TESActionData_DoIt(ActionData* action);
-void ActionInput_dtor(ActionData* action);
+void ActionInput_ctor(TESActionData* action, int kind, Actor* object, void* selected, void* unused, Data input);
+void TESActionData_DoIt(TESActionData* action);
+void ActionInput_dtor(TESActionData* action);
 
 // src: PC_PDB_2019 0x140f39ec0
 void MovementHandlerAgentSprintActionTrigger::DoSprintAction(bool abSprint)
@@ -648,23 +648,23 @@ void MovementHandlerAgentSprintActionTrigger::DoSprintAction(bool abSprint)
 
     void* spactor = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&hActor, &spactor);
-    ResultObject* result = (ResultObject*)spactor;
+    Actor* result = (Actor*)spactor;
 
     if (result != 0)
     {
         if (!abSprint || !Actor_GetMobilityCrippled(result))
         {
             Data input = {0.0f};
-            ActionData actionData;
+            TESActionData actionData;
 
             ActionInput_ctor(&actionData, ActionInput::AP_TRY, result, selected, 0, input);
             BSFixedString_ctor(&actionData.name1);
             BSFixedString_ctor(&actionData.name2);
 
-            actionData.unk38 = 0;
+            actionData.iResult = 0;
             actionData.unk40 = _mm_setzero_si128();
-            actionData.unk50 = 0;
-            actionData.unk58 = 0;
+            actionData.uiSequenceIndex = 0;
+            actionData.uiFlags = 0;
             actionData.vtable = &TESActionData_vftable;
 
             TESActionData_DoIt(&actionData);
@@ -675,8 +675,8 @@ void MovementHandlerAgentSprintActionTrigger::DoSprintAction(bool abSprint)
             ActionInput_dtor(&actionData);
         }
 
-        ResultShared* shared = &result->shared;
-        if ((_InterlockedExchangeAdd(&shared->refCount, -1) - 1 & 0x3ff) == 0)
+        NiRefObject* shared = &result->shared;
+        if ((_InterlockedExchangeAdd(&shared->m_uiRefCount, -1) - 1 & 0x3ff) == 0)
             shared->release();
     }
 }

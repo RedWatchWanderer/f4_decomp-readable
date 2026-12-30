@@ -648,7 +648,7 @@ struct hkLifoAllocator
     char* firstNonLifoEnd;      // 0x28
 };
 
-class hkContainerAllocator
+class hkMemoryAllocator
 {
 public:
     virtual void* blockAlloc(int bytes);
@@ -675,7 +675,7 @@ struct hkLocalArray
 };
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern hkContainerAllocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t index);
 
 void hkLifoAllocator_slowBlockFree(hkLifoAllocator* allocator, void* block, int size);
@@ -695,7 +695,7 @@ void hkLocalArray::hkBitFieldStorage_hkLocalArray_unsigned_int_dtor()
     int flags = capacityAndFlags;
     size = 0;
     if (flags >= 0) {
-        hkContainerAllocator& container = hkContainerHeapAllocator_s_alloc;
+        hkMemoryAllocator& container = hkContainerHeapAllocator_s_alloc;
         container.bufFree(data, (flags & 0x3fffffff) * (int)sizeof(Element));
     }
     data = 0;
@@ -814,16 +814,16 @@ void releaseCachedArray(CachedArray* self)
 
 // @f4 0x1416e7e30
 namespace ns_hknpMotionPropertiesLibrary_dtor {
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
-extern Allocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 extern const void* const hkBaseObject_vftable[];
 
 struct hkSignal {
@@ -851,8 +851,8 @@ void hknpMotionPropertiesLibrary_dtor(hknpMotionPropertiesLibrary* buffer)
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 64;
-        Allocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->unk20(buffer->m_entries_m_elements_m_data, bytes);
+        hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
+        allocator->bufFree(buffer->m_entries_m_elements_m_data, bytes);
     }
     buffer->m_entries_m_elements_m_data = 0;
     buffer->m_entries_m_elements_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
@@ -897,15 +897,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hknpMotionPropertiesLibrary_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {

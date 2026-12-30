@@ -443,7 +443,7 @@ extern __declspec(thread) uint32_t etMemContextS;
 struct Pool
 {
     virtual ~Pool();
-    virtual void Unk01(void* block);
+    virtual void Push(void* block);
 };
 
 struct PathManagerImpl
@@ -466,7 +466,7 @@ bool BSPathManager::BSPathManager_DrawPath_NiNode(void* aspNode, bool abDraw)
     SavedContext saved = { etMemContextS };
     etMemContextS = 8;
     Pool* pool = abDraw ? &pools->primary : &pools->secondary;
-    pool->Unk01(aspNode);
+    pool->Push(aspNode);
     etMemContextS = saved.value;
     return true;
 }

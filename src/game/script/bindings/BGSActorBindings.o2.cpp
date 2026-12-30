@@ -1499,12 +1499,12 @@ bool NiObject::BSScript_SelfTraits_Actor_IsValid()
 // @f4 0x1413a0a60
 namespace ns_BSTSingletonSDM_KillSDM_PathingCallbackMgr {
 // GameScript::PathingCallbackMgr: the singleton object (destroyed through its virtual destructor).
-class GameScript_PathingCallbackMgr {
+class PathingCallbackMgr {
 public:
-    virtual ~GameScript_PathingCallbackMgr();
+    virtual ~PathingCallbackMgr();
 };
 
-extern GameScript_PathingCallbackMgr* BSTSingletonSDMBase_pinstanceS_PathingCallbackMgr;  // the singleton, constructed in a static buffer
+extern PathingCallbackMgr* BSTSingletonSDMBase_pinstanceS_PathingCallbackMgr;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDM<GameScript::PathingCallbackMgr,BSTSingletonSDMOpStaticBuffer>
 struct GameScript_PathingCallbackMgrSDM {
@@ -1516,7 +1516,7 @@ struct GameScript_PathingCallbackMgrSDM {
 void GameScript_PathingCallbackMgrSDM::KillSDM()
 {
     if (BSTSingletonSDMBase_pinstanceS_PathingCallbackMgr) {
-        BSTSingletonSDMBase_pinstanceS_PathingCallbackMgr->~GameScript_PathingCallbackMgr();
+        BSTSingletonSDMBase_pinstanceS_PathingCallbackMgr->~PathingCallbackMgr();
         BSTSingletonSDMBase_pinstanceS_PathingCallbackMgr = nullptr;
     }
 }
@@ -1525,12 +1525,12 @@ void GameScript_PathingCallbackMgrSDM::KillSDM()
 // @f4 0x1413a0a90
 namespace ns_BSTSingletonSDMBase_KillSDM_PathingCallbackMgr {
 // GameScript::PathingCallbackMgr: the singleton object (destroyed through its virtual destructor).
-class GameScript_PathingCallbackMgr {
+class PathingCallbackMgr {
 public:
-    virtual ~GameScript_PathingCallbackMgr();
+    virtual ~PathingCallbackMgr();
 };
 
-extern GameScript_PathingCallbackMgr* BSTSingletonSDMBase_pinstanceS_PathingCallbackMgr;  // the singleton, constructed in a static buffer
+extern PathingCallbackMgr* BSTSingletonSDMBase_pinstanceS_PathingCallbackMgr;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<GameScript::PathingCallbackMgr,BSTSingletonSDMOpStaticBuffer<GameScript::PathingCallbackMgr>>>
 struct GameScript_PathingCallbackMgrSDMBase {
@@ -1542,7 +1542,7 @@ struct GameScript_PathingCallbackMgrSDMBase {
 void GameScript_PathingCallbackMgrSDMBase::KillSDM()
 {
     if (BSTSingletonSDMBase_pinstanceS_PathingCallbackMgr) {
-        BSTSingletonSDMBase_pinstanceS_PathingCallbackMgr->~GameScript_PathingCallbackMgr();
+        BSTSingletonSDMBase_pinstanceS_PathingCallbackMgr->~PathingCallbackMgr();
         BSTSingletonSDMBase_pinstanceS_PathingCallbackMgr = nullptr;
     }
 }
@@ -6681,13 +6681,13 @@ class IVirtualMachine
 {
 public:
     virtual ~IVirtualMachine();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
+    virtual void SetLoader();
+    virtual void SetLinkedCallback();
+    virtual void Update();
+    virtual void UpdateTasklets();
+    virtual void SetOverstressed();
+    virtual void IsCompletelyFrozen();
+    virtual void RegisterObjectType();
     virtual void Unk08();
     virtual bool GetObjectTypeInfo(uint32_t formType, ObjectTypePointer& type);
 };
@@ -6945,25 +6945,25 @@ uint64_t* BSScript_TypeTraits_BGSOutfit_QTypeInfo(uint64_t* out, void* obj)
 
 // @f4 0x1413a3d90
 namespace ns_BSScript_TypeTraits_BGSPerk_QTypeInfo {
-struct ObjectType
+struct ObjectTypeInfo
 {
     virtual void Destroy(uint32_t flags);
-    long referenceCount;
+    long uiRefCount;
 
     void Release()
     {
-        if (_InterlockedDecrement(&referenceCount) == 0)
+        if (_InterlockedDecrement(&uiRefCount) == 0)
             Destroy(1);
     }
 };
 
 struct ObjectTypePtr
 {
-    ObjectType* pointer;
+    ObjectTypeInfo* pointer;
 
     void Release()
     {
-        ObjectType* type = pointer;
+        ObjectTypeInfo* type = pointer;
         if (type)
             type->Release();
     }
@@ -7010,7 +7010,7 @@ ScriptType BSScript_TypeTraits_BGSPerk_QTypeInfo(IVirtualMachine* arVM)
 
 // @f4 0x1413a3e10
 namespace ns_BSScript_TypeTraits_BGSTextureSet_QTypeInfo {
-class Ref
+class ObjectTypeInfo
 {
 public:
     virtual void* DeletingDtor(uint32_t flags);
@@ -7031,26 +7031,26 @@ struct Result
     Result& operator=(const Result& o) { raw = o.raw; return *this; }
 };
 
-Result* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(Result* out, Ref** in, int flag);
+Result* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(Result* out, ObjectTypeInfo** in, int flag);
 
 class IVirtualMachine
 {
 public:
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
+    virtual void SetLoader();
+    virtual void SetLinkedCallback();
+    virtual void Update();
+    virtual void UpdateTasklets();
+    virtual void SetOverstressed();
+    virtual void IsCompletelyFrozen();
+    virtual void RegisterObjectType();
     virtual void v8();
-    virtual bool Get(uint32_t id, Ref** out);
+    virtual bool Get(uint32_t id, ObjectTypeInfo** out);
 };
 
 Result BSScript_TypeTraits_BGSTextureSet_QTypeInfo(IVirtualMachine* src)
 {
-    Ref* pobjType = 0;
+    ObjectTypeInfo* pobjType = 0;
     Result tmp;
     Result one;
     Result* p;
@@ -7063,7 +7063,7 @@ Result BSScript_TypeTraits_BGSTextureSet_QTypeInfo(IVirtualMachine* src)
         one.type = 1;
     }
     Result result(*p);
-    Ref* r = pobjType;
+    ObjectTypeInfo* r = pobjType;
     if (r && _InterlockedDecrement(&r->refCount) == 0)
         r->DeletingDtor(1);
     return result;
@@ -7184,9 +7184,9 @@ uint64_t* BSScript_TypeTraits_TESFaction_QTypeInfo_BGSActorBindings(uint64_t* ou
 
 // @f4 0x1413a4090
 namespace ns_BSScript_TypeTraits_TESIdleForm_QTypeInfo {
-class ScriptObjectType {
+class ObjectTypeInfo {
 public:
-    virtual ~ScriptObjectType();
+    virtual ~ObjectTypeInfo();
     volatile long referenceCount;
 };
 
@@ -7196,13 +7196,13 @@ union ScriptTypeInfo {
     uint32_t primitive;
 };
 
-ScriptTypeInfo* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(ScriptTypeInfo* result, ScriptObjectType** type, bool isArray);
+ScriptTypeInfo* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(ScriptTypeInfo* result, ObjectTypeInfo** type, bool isArray);
 
 // src: reasoned name from looking up an object type for form type 0x51.
 ScriptTypeInfo* ResolveScriptObjectType51(ScriptTypeInfo* result, ScriptVirtualMachine* machine)
 {
-    ScriptObjectType* objectType = nullptr;
-    typedef bool (*GetObjectType)(ScriptVirtualMachine*, uint32_t, ScriptObjectType**);
+    ObjectTypeInfo* objectType = nullptr;
+    typedef bool (*GetObjectType)(ScriptVirtualMachine*, uint32_t, ObjectTypeInfo**);
     GetObjectType* dispatch = *reinterpret_cast<GetObjectType**>(machine);
 
     ScriptTypeInfo objectInfo;
@@ -7216,7 +7216,7 @@ ScriptTypeInfo* ResolveScriptObjectType51(ScriptTypeInfo* result, ScriptVirtualM
         info = &fallback;
     }
 
-    ScriptObjectType* reference = objectType;
+    ObjectTypeInfo* reference = objectType;
     *result = *info;
     if (reference && _InterlockedDecrement(&reference->referenceCount) == 0) {
         delete reference;
@@ -7255,25 +7255,25 @@ uint64_t* BSScript_TypeTraits_TESNPC_QTypeInfo_BGSActorBindings(uint64_t* out, v
 
 // @f4 0x1413a4190
 namespace ns_BSScript_TypeTraits_TESObjectARMO_QTypeInfo_BGSActorBindings {
-struct ObjectType
+struct ObjectTypeInfo
 {
     virtual void Destroy(uint32_t flags);
-    long referenceCount;
+    long uiRefCount;
 
     void Release()
     {
-        if (_InterlockedDecrement(&referenceCount) == 0)
+        if (_InterlockedDecrement(&uiRefCount) == 0)
             Destroy(1);
     }
 };
 
 struct ObjectTypePtr
 {
-    ObjectType* pointer;
+    ObjectTypeInfo* pointer;
 
     void Release()
     {
-        ObjectType* type = pointer;
+        ObjectTypeInfo* type = pointer;
         if (type)
             type->Release();
     }
@@ -7404,25 +7404,25 @@ uint64_t* BSScript_TypeTraits_TESRace_QTypeInfo_BGSActorBindings(uint64_t* out, 
 
 // @f4 0x1413a4390
 namespace ns_BSScript_TypeTraits_SpellItem_QTypeInfo_BGSActorBindings_3 {
-struct ObjectType
+struct ObjectTypeInfo
 {
     virtual void Destroy(uint32_t flags);
-    long referenceCount;
+    long uiRefCount;
 
     void Release()
     {
-        if (_InterlockedDecrement(&referenceCount) == 0)
+        if (_InterlockedDecrement(&uiRefCount) == 0)
             Destroy(1);
     }
 };
 
 struct ObjectTypePtr
 {
-    ObjectType* pointer;
+    ObjectTypeInfo* pointer;
 
     void Release()
     {
-        ObjectType* type = pointer;
+        ObjectTypeInfo* type = pointer;
         if (type)
             type->Release();
     }
@@ -7525,10 +7525,10 @@ uint64_t* BSScript_TypeTraits_TESNPC_QTypeInfo_BGSActorBindings_2(uint64_t* out,
 
 // @f4 0x1413a4510
 namespace ns_BSScript_TypeTraits_TESObjectARMO_QTypeInfo_BGSActorBindings_2 {
-struct ReadObject
+struct ObjectTypeInfo
 {
-    virtual ~ReadObject();
-    long references;
+    virtual ~ObjectTypeInfo();
+    long uiRefCount;
 };
 
 struct ObjectSource
@@ -7536,9 +7536,9 @@ struct ObjectSource
     enum { kReadSlot = 9 };
     void** dispatch;
 
-    bool Read(unsigned property, ReadObject*& object)
+    bool Read(unsigned property, ObjectTypeInfo*& object)
     {
-        typedef bool (*ReadFunction)(ObjectSource*, unsigned, ReadObject*&);
+        typedef bool (*ReadFunction)(ObjectSource*, unsigned, ObjectTypeInfo*&);
         return reinterpret_cast<ReadFunction>(dispatch[kReadSlot])(this, property, object);
     }
 };
@@ -7564,11 +7564,11 @@ struct PropertyValue
     }
 };
 
-PropertyValue* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(PropertyValue* result, ReadObject* const& object, bool useAlternateType);
+PropertyValue* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(PropertyValue* result, ObjectTypeInfo* const& object, bool useAlternateType);
 
 PropertyValue* BSScript_TypeTraits_TESObjectARMO_QTypeInfo_BGSActorBindings_2(PropertyValue* result, ObjectSource* source)
 {
-    ReadObject* object = 0;
+    ObjectTypeInfo* object = 0;
     PropertyValue value;
     PropertyValue emptyValue;
     PropertyValue* selected;
@@ -7582,9 +7582,9 @@ PropertyValue* BSScript_TypeTraits_TESObjectARMO_QTypeInfo_BGSActorBindings_2(Pr
         selected = &emptyValue;
     }
 
-    ReadObject* retainedObject = object;
+    ObjectTypeInfo* retainedObject = object;
     *result = *selected;
-    if (retainedObject && _InterlockedDecrement(&retainedObject->references) == 0)
+    if (retainedObject && _InterlockedDecrement(&retainedObject->uiRefCount) == 0)
         delete retainedObject;
     return result;
 }
@@ -7683,12 +7683,12 @@ extern "C" {
     void* __fastcall BSScript_Object_GetHandle(void* sub);
 }
 
-struct Mgr {
+struct IObjectHandlePolicy {
     virtual void v0();
     virtual bool __fastcall Check(uint32_t id, void* val);
 };
 
-extern "C" Mgr* BSScript_Object_pHandlePolicy;
+extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
@@ -7713,12 +7713,12 @@ extern "C" {
     void* __fastcall BSScript_Object_GetHandle(void* sub);
 }
 
-struct Mgr {
+struct IObjectHandlePolicy {
     virtual void v0();
     virtual bool __fastcall Check(uint32_t id, void* val);
 };
 
-extern "C" Mgr* BSScript_Object_pHandlePolicy;
+extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
@@ -7743,12 +7743,12 @@ extern "C" {
     void* __fastcall BSScript_Object_GetHandle(void* sub);
 }
 
-struct Mgr {
+struct IObjectHandlePolicy {
     virtual void v0();
     virtual bool __fastcall Check(uint32_t id, void* val);
 };
 
-extern "C" Mgr* BSScript_Object_pHandlePolicy;
+extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
@@ -7773,12 +7773,12 @@ extern "C" {
     void* __fastcall BSScript_Object_GetHandle(void* sub);
 }
 
-struct Mgr {
+struct IObjectHandlePolicy {
     virtual void v0();
     virtual bool __fastcall Check(uint32_t id, void* val);
 };
 
-extern "C" Mgr* BSScript_Object_pHandlePolicy;
+extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
@@ -7803,12 +7803,12 @@ extern "C" {
     void* __fastcall BSScript_Object_GetHandle(void* sub);
 }
 
-struct Mgr {
+struct IObjectHandlePolicy {
     virtual void v0();
     virtual bool __fastcall Check(uint32_t id, void* val);
 };
 
-extern "C" Mgr* BSScript_Object_pHandlePolicy;
+extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
@@ -7833,12 +7833,12 @@ extern "C" {
     void* __fastcall BSScript_Object_GetHandle(void* sub);
 }
 
-struct Mgr {
+struct IObjectHandlePolicy {
     virtual void v0();
     virtual bool __fastcall Check(uint32_t id, void* val);
 };
 
-extern "C" Mgr* BSScript_Object_pHandlePolicy;
+extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
@@ -7863,14 +7863,14 @@ int BSScript_TypeInfo_GetRawType(Self* self);
 void** BSScript_Variable_AsObjectReference(Self* self);
 void* BSScript_Object_GetHandle(void* object);
 
-class Service
+class IObjectHandlePolicy
 {
 public:
     virtual void v0();
     virtual bool Query(uint32_t flags, void* arg);
 };
 
-extern Service* BSScript_Object_pHandlePolicy;
+extern IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 
 bool BSScript_TypeTraits_BGSOutfit_TypeMatches(Self* akVar)
 {
@@ -7941,12 +7941,12 @@ extern "C" {
     void* __fastcall BSScript_Object_GetHandle(void* sub);
 }
 
-struct Mgr {
+struct IObjectHandlePolicy {
     virtual void v0();
     virtual bool __fastcall Check(uint32_t id, void* val);
 };
 
-extern "C" Mgr* BSScript_Object_pHandlePolicy;
+extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
@@ -8017,12 +8017,12 @@ extern "C" {
     void* __fastcall BSScript_Object_GetHandle(void* sub);
 }
 
-struct Mgr {
+struct IObjectHandlePolicy {
     virtual void v0();
     virtual bool __fastcall Check(uint32_t id, void* val);
 };
 
-extern "C" Mgr* BSScript_Object_pHandlePolicy;
+extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
@@ -8047,12 +8047,12 @@ extern "C" {
     void* __fastcall BSScript_Object_GetHandle(void* sub);
 }
 
-struct Mgr {
+struct IObjectHandlePolicy {
     virtual void v0();
     virtual bool __fastcall Check(uint32_t id, void* val);
 };
 
-extern "C" Mgr* BSScript_Object_pHandlePolicy;
+extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
@@ -8077,12 +8077,12 @@ extern "C" {
     void* __fastcall BSScript_Object_GetHandle(void* sub);
 }
 
-struct Mgr {
+struct IObjectHandlePolicy {
     virtual void v0();
     virtual bool __fastcall Check(uint32_t id, void* val);
 };
 
-extern "C" Mgr* BSScript_Object_pHandlePolicy;
+extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
@@ -8107,12 +8107,12 @@ extern "C" {
     void* __fastcall BSScript_Object_GetHandle(void* sub);
 }
 
-struct Mgr {
+struct IObjectHandlePolicy {
     virtual void v0();
     virtual bool __fastcall Check(uint32_t id, void* val);
 };
 
-extern "C" Mgr* BSScript_Object_pHandlePolicy;
+extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
@@ -8133,13 +8133,13 @@ bool __fastcall CheckSlot(void* akVar) {
 namespace ns_BSScript_TypeTraits_TESForm_TypeMatches_BGSActorBindings {
 struct ScriptObject;
 
-struct ScriptVM
+struct IObjectHandlePolicy
 {
     virtual void Unk00();
     virtual bool Call(int unk, uint64_t handle);
 };
 
-extern ScriptVM* BSScript_Object_pHandlePolicy;
+extern IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 
 int BSScript_TypeInfo_GetRawType();
 ScriptObject** BSScript_Variable_AsObjectReference(void* a1);
@@ -8168,12 +8168,12 @@ extern "C" {
     void* __fastcall BSScript_Object_GetHandle(void* sub);
 }
 
-struct Mgr {
+struct IObjectHandlePolicy {
     virtual void v0();
     virtual bool __fastcall Check(uint32_t id, void* val);
 };
 
-extern "C" Mgr* BSScript_Object_pHandlePolicy;
+extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
@@ -8198,12 +8198,12 @@ extern "C" {
     void* __fastcall BSScript_Object_GetHandle(void* sub);
 }
 
-struct Mgr {
+struct IObjectHandlePolicy {
     virtual void v0();
     virtual bool __fastcall Check(uint32_t id, void* val);
 };
 
-extern "C" Mgr* BSScript_Object_pHandlePolicy;
+extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
@@ -8222,14 +8222,14 @@ bool __fastcall CheckSlot(void* akVar) {
 
 // @f4 0x1413a4d60
 namespace ns_BSScript_TypeTraits_TESRace_TypeMatches {
-class Service
+class IObjectHandlePolicy
 {
 public:
     virtual void Unknown00();
     virtual bool Handle(uint32_t id, void* arg);    // slot 1
 };
 
-extern Service* BSScript_Object_pHandlePolicy;
+extern IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 
 struct Item;
 

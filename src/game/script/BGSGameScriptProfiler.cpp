@@ -848,7 +848,7 @@ namespace BSScript
 
 void BSScript_Variable_Cleanup(BSScript::Variable* variable);
 
-class Source
+class IProfileCallQuery
 {
 public:
     virtual void Fill(BSScript::Variable* out);     // 0x00
@@ -869,7 +869,7 @@ public:
     void* BGSGameScriptProfiler_lambda_be08c49b_operator_call(void* out);
 
     Key** key;            // 0x00
-    Source** source;      // 0x08
+    IProfileCallQuery** source;      // 0x08
     void* target;                   // 0x10
     uint64_t* value;                // 0x18
     uint32_t* first;                // 0x20
@@ -1717,8 +1717,8 @@ struct EntryTable
     uint32_t count;
     uint32_t unk08;
     uint32_t unk0C;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t EntryPages_Root_pVoidPrev;
+    uint64_t EntryPages_Root_pVoidNext;
     Entry* entries;
 };
 
@@ -3158,7 +3158,7 @@ struct TableEntry {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BGSGameScriptProfiler_2(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
@@ -3188,7 +3188,7 @@ namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_BSL
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_BSLog_BGSGameScriptProfiler_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
@@ -3218,7 +3218,7 @@ namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSLog_BGSG
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSLog_BGSGameScriptProfiler_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)

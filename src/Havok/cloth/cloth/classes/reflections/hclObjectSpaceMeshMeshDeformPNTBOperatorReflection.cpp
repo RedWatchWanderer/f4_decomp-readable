@@ -10,14 +10,14 @@
 namespace ns_cleanupLoadedObjecthclObjectSpaceMeshMeshDeformPNTBOperator {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hclObjectSpaceMeshMeshDeformPNTBOperator;
 
-struct Object
+struct hclObjectSpaceMeshMeshDeformPNTBOperator
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthclObjectSpaceMeshMeshDeformPNTBOperator(Object* p)
+void cleanupLoadedObjecthclObjectSpaceMeshMeshDeformPNTBOperator(hclObjectSpaceMeshMeshDeformPNTBOperator* p)
 {
     p->vf0(0);
 }
@@ -128,11 +128,11 @@ extern unsigned long hkMemoryRouter_s_memoryRouter;
 struct Block;
 
 // Per-thread handler of blocks.
-class BlockHandler
+class hkMemoryAllocator
 {
 public:
     virtual void Slot00();
-    virtual void Slot01();
+    virtual void blockAlloc();
     virtual void Handle(Block* block, uint32_t tag);
 };
 
@@ -140,7 +140,7 @@ public:
 struct ThreadContext
 {
     uint8_t unk00[0x58];
-    BlockHandler* handler;  // 0x58
+    hkMemoryAllocator* handler;  // 0x58
 };
 
 // A block with an optional 16-bit tag at 0x0a (0xffff = none).

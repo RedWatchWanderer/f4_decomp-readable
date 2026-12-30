@@ -27,15 +27,15 @@ void finishLoadedObjecthkbLayerGenerator(void* object)
 
 // @f4 0x141de4d90
 namespace ns_cleanupLoadedObjecthkbLayerGenerator {
-struct Object;
+struct hkbLayerGenerator;
 
-struct Object
+struct hkbLayerGenerator
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthkbLayerGenerator(Object* p)
+void cleanupLoadedObjecthkbLayerGenerator(hkbLayerGenerator* p)
 {
     p->vf0(0);
 }

@@ -146,8 +146,8 @@ struct Object4;
 struct BGSProcessParams;
 struct Object6;
 struct Actor;
-struct Object8;
-struct Object9;
+struct PathingRequest;
+struct NiRefObject;
 
 struct BGSVisitProceduresInitActorLocation
 {
@@ -167,7 +167,7 @@ struct Object3
     uint8_t pad0[0x8];
     unsigned char m8; // +0x8
     uint8_t pad9[0x7];
-    Object8* m10; // +0x10
+    PathingRequest* m10; // +0x10
 };
 
 struct Object4
@@ -395,17 +395,17 @@ struct Actor
     virtual float GetHeading();
 };
 
-struct Object8
+struct PathingRequest
 {
     virtual void* vf0(int);
-    int m8; // +0x8
+    int uiRefCount; // +0x8
 };
 
-struct Object9
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8; // +0x8
+    virtual void* DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 struct StackObj40
@@ -459,19 +459,19 @@ void BGSProcedureFlightGrab_InitActorLocation(void* apArg1, BGSProcessContext* a
         union { Object6* value19; unsigned char pad_1[4]; }; value19 = value8;
         if (value->m10 != 0)
         {
-            Object8* value17 = value->m10;
+            PathingRequest* value17 = value->m10;
             value->m10 = 0;
-            if (_InterlockedDecrement((long*)&value17->m8) == 0)
+            if (_InterlockedDecrement((long*)&value17->uiRefCount) == 0)
             {
                 value17->vf0(-1 + 2);
             }
             value19 = (Object6*)tmp;
         }
-        Object9* sub = (Object9*)&value19->m20;
-        long result10 = _InterlockedDecrement((long*)&sub->m8);
+        NiRefObject* sub = (NiRefObject*)&value19->m20;
+        long result10 = _InterlockedDecrement((long*)&sub->m_uiRefCount);
         if (((result10) & 0x3ff) == 0)
         {
-            sub->vf1();
+            sub->DeleteThis();
         }
         value23 = result10;
         value24 = value19;
@@ -915,7 +915,7 @@ struct PathingRequest
 
 struct Stream;
 
-struct Reader
+struct BSPathingStreamRead
 {
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
     virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
@@ -945,7 +945,7 @@ void BGSProcedureFlightGrabExecState::LoadGame(Stream* apLoadGameBuffer) throw()
 {
     BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(apLoadGameBuffer, base);
     uint64_t stream[2];
-    Reader* reader = (Reader*)stream;
+    BSPathingStreamRead* reader = (BSPathingStreamRead*)stream;
     PathingStreamLoadGame_ctor(stream, apLoadGameBuffer);
     PathingRequest* sprequest = 0;
     reader->ReadObject(&sprequest);
@@ -1164,20 +1164,20 @@ int BGSProcedureFlightGrab_lambda_1a938e01_operator_call(TypeMatcher* matcher, F
 
 // @f4 0x1406d9c30
 namespace ns_BSTSmartPointer_operator_assign_PathingRequest_PathingRequestFly {
-struct RefCounted
+struct PathingRequest
 {
 	virtual void* Dtor(unsigned int auiFlags);
-	long iRefCount;
+	long uiRefCount;
 };
 
-RefCounted** BSTSmartPointer_operator_assign_PathingRequest_PathingRequestFly(RefCounted** apThis, RefCounted* const* aRhs)
+PathingRequest** BSTSmartPointer_operator_assign_PathingRequest_PathingRequestFly(PathingRequest** apThis, PathingRequest* const* aRhs)
 {
-	RefCounted* pNew = *aRhs;
-	RefCounted* pOld = *apThis;
+	PathingRequest* pNew = *aRhs;
+	PathingRequest* pOld = *apThis;
 	if (pNew)
-		_InterlockedIncrement(&pNew->iRefCount);
+		_InterlockedIncrement(&pNew->uiRefCount);
 	*apThis = pNew;
-	if (pOld && !_InterlockedDecrement(&pOld->iRefCount))
+	if (pOld && !_InterlockedDecrement(&pOld->uiRefCount))
 		pOld->Dtor(1);
 	return apThis;
 }
@@ -1185,20 +1185,20 @@ RefCounted** BSTSmartPointer_operator_assign_PathingRequest_PathingRequestFly(Re
 
 // @f4 0x1406d9c70
 namespace ns_BSTSmartPointer_operator_assign_PathingRequestFlyAction {
-struct RefCounted
+struct PathingRequest
 {
 	virtual void* Dtor(unsigned int auiFlags);
-	long iRefCount;
+	long uiRefCount;
 };
 
-RefCounted** BSTSmartPointer_operator_assign_PathingRequestFlyAction(RefCounted** apThis, RefCounted* const* aRhs)
+PathingRequest** BSTSmartPointer_operator_assign_PathingRequestFlyAction(PathingRequest** apThis, PathingRequest* const* aRhs)
 {
-	RefCounted* pNew = *aRhs;
-	RefCounted* pOld = *apThis;
+	PathingRequest* pNew = *aRhs;
+	PathingRequest* pOld = *apThis;
 	if (pNew)
-		_InterlockedIncrement(&pNew->iRefCount);
+		_InterlockedIncrement(&pNew->uiRefCount);
 	*apThis = pNew;
-	if (pOld && !_InterlockedDecrement(&pOld->iRefCount))
+	if (pOld && !_InterlockedDecrement(&pOld->uiRefCount))
 		pOld->Dtor(1);
 	return apThis;
 }
@@ -1631,14 +1631,14 @@ extern "C" void* BGSProcedureTyped_QExpectedParamType_kProcedureFlightGrabParamT
 namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureFlightGrabParamTypes {
 // BGSProcedureTyped_QExpectedParamTypeName_kProcedureFlightGrabParamTypes: calls virtual function 1 of the object in entry a_index of the table kProcedureFlightGrabParamTypes_0_pTypeCheck.
 // src: reasoned (name unknown)
-class Inner {
+class IPackageDataTypeCheck {
 public:
     virtual void Unk00();
-    virtual void Unk01();  // 08
+    virtual void GetTypeName();  // 08
 };
 
 struct Entry {
-    Inner* object;  // 00
+    IPackageDataTypeCheck* object;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
 };
@@ -1653,7 +1653,7 @@ struct Object {
 
 void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedureFlightGrabParamTypes(uint32_t iparamIndex)
 {
-    kProcedureFlightGrabParamTypes_0_pTypeCheck[iparamIndex].object->Unk01();
+    kProcedureFlightGrabParamTypes_0_pTypeCheck[iparamIndex].object->GetTypeName();
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureFlightGrabParamTypes
 

@@ -28,23 +28,23 @@ static inline void* HeapAllocate(size_t size)
     return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
 }
 
-struct RefObject {
-    virtual ~RefObject();
+struct NiRefObject {
+    virtual ~NiRefObject();
     virtual void DeleteThis();
-    long refCount;
+    long m_uiRefCount;
     uint32_t DecRefCount()
     {
-        uint32_t count = _InterlockedDecrement((long*)&refCount);
+        uint32_t count = _InterlockedDecrement((long*)&m_uiRefCount);
         if (count == 0) DeleteThis();
         return count;
     }
 };
 
-static inline void Assign(RefObject*& slot, RefObject* const& value)
+static inline void Assign(NiRefObject*& slot, NiRefObject* const& value)
 {
-    RefObject* previous = slot;
+    NiRefObject* previous = slot;
     if (previous != value) {
-        if (value) _InterlockedIncrement((long*)&value->refCount);
+        if (value) _InterlockedIncrement((long*)&value->m_uiRefCount);
         slot = value;
         if (previous) previous->DecRefCount();
     }
@@ -62,31 +62,31 @@ extern unsigned BSShaderManager_uiGlobalShaderVersion;
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 void BSIStream_ctor_char(ShaderStream*, const char*, void*, bool);
 void BSIStream_dtor(ShaderStream*);
-void BSShader_Load(RefObject*, ShaderStream*);
-RefObject* BSBloodSplatterShader_ctor(void*);
-RefObject* BSDistantTreeShader_ctor(void*);
-RefObject* BSParticleShader_ctor(void*);
-RefObject* BSSkyShader_ctor(void*);
-RefObject* BSEffectShader_ctor(void*);
-RefObject* BSLightingShader_ctor(void*);
-RefObject* BSUtilityShader_ctor(void*);
-RefObject* BSWaterShader_ctor(void*);
-RefObject* BSDFPrePassShader_ctor(void*);
-RefObject* BSDFLightShader_ctor(void*);
-RefObject* BSDFCompositeShader_ctor(void*);
-RefObject* BSFaceCustomizationShader_ctor(void*);
-extern RefObject* BSShaderManager_pspShader_9_m_pObject;
-extern RefObject* BSShaderManager_pspShader_2_m_pObject;
-extern RefObject* BSShaderManager_pspShader_3_m_pObject;
-extern RefObject* BSShaderManager_pspShader_7_m_pObject;
-extern RefObject* BSShaderManager_pspShader;
-extern RefObject* BSShaderManager_pspShader_8_m_pObject;
-extern RefObject* BSShaderManager_pspShader_1_m_pObject;
-extern RefObject* BSShaderManager_pspShader_10_m_pObject;
-extern RefObject* BSShaderManager_pspShader_4_m_pObject;
-extern RefObject* BSShaderManager_pspShader_5_m_pObject;
-extern RefObject* BSShaderManager_pspShader_6_m_pObject;
-extern RefObject* BSShaderManager_pspShader_11_m_pObject;
+void BSShader_Load(NiRefObject*, ShaderStream*);
+NiRefObject* BSBloodSplatterShader_ctor(void*);
+NiRefObject* BSDistantTreeShader_ctor(void*);
+NiRefObject* BSParticleShader_ctor(void*);
+NiRefObject* BSSkyShader_ctor(void*);
+NiRefObject* BSEffectShader_ctor(void*);
+NiRefObject* BSLightingShader_ctor(void*);
+NiRefObject* BSUtilityShader_ctor(void*);
+NiRefObject* BSWaterShader_ctor(void*);
+NiRefObject* BSDFPrePassShader_ctor(void*);
+NiRefObject* BSDFLightShader_ctor(void*);
+NiRefObject* BSDFCompositeShader_ctor(void*);
+NiRefObject* BSFaceCustomizationShader_ctor(void*);
+extern NiRefObject* BSShaderManager_pspShader_9_m_pObject;
+extern NiRefObject* BSShaderManager_pspShader_2_m_pObject;
+extern NiRefObject* BSShaderManager_pspShader_3_m_pObject;
+extern NiRefObject* BSShaderManager_pspShader_7_m_pObject;
+extern NiRefObject* BSShaderManager_pspShader;
+extern NiRefObject* BSShaderManager_pspShader_8_m_pObject;
+extern NiRefObject* BSShaderManager_pspShader_1_m_pObject;
+extern NiRefObject* BSShaderManager_pspShader_10_m_pObject;
+extern NiRefObject* BSShaderManager_pspShader_4_m_pObject;
+extern NiRefObject* BSShaderManager_pspShader_5_m_pObject;
+extern NiRefObject* BSShaderManager_pspShader_6_m_pObject;
+extern NiRefObject* BSShaderManager_pspShader_11_m_pObject;
 void BSDFTiledLighting_InitSDM(ShaderStream*);
 void BSDFDecals_Compute_InitSDM(ShaderStream*);
 void BSMeshCombinerComputeShader_InitSDM(ShaderStream*);
@@ -155,8 +155,8 @@ extern float BSTreeNode_fLeafAnimDampenDistEnd_uValue_str;
 extern float BSShaderManager_St_fLeafAnimDampenDistStartSPU;
 extern float BSShaderManager_St_fLeafAnimDampenDistEndSPU;
 int NiTexture_QLoadLevel();
-void BSTextureDB_Demand(const char*, RefObject**, bool, bool, int, bool, bool, bool);
-extern RefObject* BSGraphics_gState_pDefaultReflectionCubeMap_m_pObject;
+void BSTextureDB_Demand(const char*, NiRefObject**, bool, bool, int, bool, bool, bool);
+extern NiRefObject* BSGraphics_gState_pDefaultReflectionCubeMap_m_pObject;
 
 // One texture file name of a texture set.
 struct BSFixedString {
@@ -352,15 +352,15 @@ void BSShaderManager::Initialize()
     BSShaderManager_St_fLeafAnimDampenDistStartSPU = BSTreeNode_fLeafAnimDampenDistStart_uValue_str;
     BSShaderManager_St_fLeafAnimDampenDistEndSPU = BSTreeNode_fLeafAnimDampenDistEnd_uValue_str;
     BSGraphics_State_CreateDefaultTextures(&BSGraphics_gState);
-    RefObject* eye = 0;
+    NiRefObject* eye = 0;
     BSTextureDB_Demand("Textures\\Shared\\Cubemaps\\EyeCubeMap.dds", &eye, true, true, NiTexture_QLoadLevel(), false, true, false);
     if (!eye && BSGraphics_gState_pDefaultReflectionCubeMap_m_pObject) {
-        RefObject* fallback = BSGraphics_gState_pDefaultReflectionCubeMap_m_pObject;
-        _InterlockedIncrement((long*)&fallback->refCount);
+        NiRefObject* fallback = BSGraphics_gState_pDefaultReflectionCubeMap_m_pObject;
+        _InterlockedIncrement((long*)&fallback->m_uiRefCount);
         eye = fallback;
     }
     Assign(BSGraphics_gState_pDefaultReflectionCubeMap_m_pObject, eye);
-    RefObject* retained = eye;
+    NiRefObject* retained = eye;
     BSShaderTextureSet* textures;
     void* block = HeapAllocate(sizeof(BSShaderTextureSet));
     if (block) {
@@ -381,7 +381,7 @@ void BSShaderManager::Initialize()
         BSShaderTextureSet** slot = static_cast<BSShaderTextureSet**>(BSShaderManager_DismembermentTextureArray.data) + index;
         if (slot) *slot = textures;
     }
-    if (retained && !_InterlockedDecrement((long*)&retained->refCount)) eye->DeleteThis();
+    if (retained && !_InterlockedDecrement((long*)&retained->m_uiRefCount)) eye->DeleteThis();
     scope.Leave();
 }
 }   // namespace ns_BSShaderManager_Initialize

@@ -3385,15 +3385,15 @@ public:
 };
 
 // BSNavmesh, reference-counted with its count at 0x08.  src: PC_PDB_2019 NavMesh (bases)
-class Unknown_Navmesh {
+class BSNavmesh {
 public:
-    virtual ~Unknown_Navmesh();
+    virtual ~BSNavmesh();
 
-    uint32_t refCount;
+    uint32_t uiRefCount;
 };
 
 // NavMesh.  src: PC_PDB_2019 NavMesh (layout)
-class Unknown_NavMesh : public Unknown_Form, public Unknown_ChildCell, public Unknown_Navmesh {
+class Unknown_NavMesh : public Unknown_Form, public Unknown_ChildCell, public BSNavmesh {
 };
 
 class Unknown_NavMeshPtr;
@@ -3405,17 +3405,17 @@ public:
     Unknown_NavmeshPtr(const Unknown_NavmeshPtr& other) : object(other.object)
     {
         if (object) {
-            _InterlockedIncrement(reinterpret_cast<long*>(&object->refCount));
+            _InterlockedIncrement(reinterpret_cast<long*>(&object->uiRefCount));
         }
     }
     ~Unknown_NavmeshPtr()
     {
-        if (object && _InterlockedDecrement(reinterpret_cast<long*>(&object->refCount)) == 0) {
+        if (object && _InterlockedDecrement(reinterpret_cast<long*>(&object->uiRefCount)) == 0) {
             delete object;
         }
     }
 
-    Unknown_Navmesh* object;
+    BSNavmesh* object;
 };
 
 // BSTSmartPointer<NavMesh, BSTSmartPointerIntrusiveRefCount>.
@@ -3429,7 +3429,7 @@ public:
 inline Unknown_NavmeshPtr::Unknown_NavmeshPtr(const Unknown_NavMeshPtr& other) : object(other.get())
 {
     if (other.get()) {
-        _InterlockedIncrement(reinterpret_cast<long*>(&other.get()->refCount));
+        _InterlockedIncrement(reinterpret_cast<long*>(&other.get()->uiRefCount));
     }
 }
 

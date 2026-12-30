@@ -1403,7 +1403,7 @@ struct TESForm
     virtual void v32(), v33(), v34(), v35(), v36(), v37(), v38(), v39(), v3a(), v3b();
     virtual void IsParentForm(), v3d(), v3e(), v3f(), v40(), v41(), v42(), v43(), v44(), v45();
     virtual void GetSoundTagComponent(), v47(), v48(), v49(), v4a(), v4b(), v4c(), v4d(), v4e(), v4f();
-    virtual void v50(), v51(), v52(), v53(), v54(), v55(), v56();
+    virtual void IsMarker(), v51(), v52(), v53(), v54(), v55(), v56();
     virtual void* getTarget();
 };
 
@@ -4988,7 +4988,7 @@ struct HashEntry {
 struct HashTable {
     uint32_t unk00;
     uint32_t mask;
-    uint64_t unk08;
+    uint64_t m_next;
     HashEntry* end;
     uint64_t unk18;
     HashEntry* buckets;
@@ -5972,10 +5972,10 @@ namespace ns_BSTScatterTableBase_dtor_CombatThreat {
 // src: reasoned from PC_PDB_2019 0x140364e60 (BSTScatterTableBase destructor, BSGeometry to NiPointer of BSFadeNode)
 
 // src: reasoned from PC_PDB_2019 0x140364e60
-class RefObj
+class NiRefObject
 {
 public:
-    virtual ~RefObj();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
     volatile long m_uiRefCount;
 };
@@ -5984,7 +5984,7 @@ public:
 struct Entry
 {
     void* key;
-    RefObj* value;
+    NiRefObject* value;
     Entry* pNext;
 };
 
@@ -6002,7 +6002,7 @@ struct Table
 
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
-void BSTScatterTableKernel_NoOpFunctor_CombatThreat(Entry* apEntry, RefObj** apValue);
+void BSTScatterTableKernel_NoOpFunctor_CombatThreat(Entry* apEntry, NiRefObject** apValue);
 void MemoryManager_UpdateInitState(char* apBuffer, unsigned int* apFence);
 void MemoryManager_Deallocate(char* apMgr, void* apMemory, bool abAligned);
 
@@ -6018,7 +6018,7 @@ void BSTScatterTableBase_dtor_CombatThreat(Table* apThis)
             if (pEntry->pNext)
             {
                 BSTScatterTableKernel_NoOpFunctor_CombatThreat(pEntry, &pEntry->value);
-                RefObj* pObj = pEntry->value;
+                NiRefObject* pObj = pEntry->value;
                 pEntry->pNext = 0;
                 if (pObj)
                 {
@@ -7835,7 +7835,7 @@ struct TableEntry {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiPointer_CombatThreat_CombatThreatMap_2(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)

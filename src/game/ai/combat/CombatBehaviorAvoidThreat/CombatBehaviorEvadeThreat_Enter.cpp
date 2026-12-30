@@ -291,30 +291,30 @@ public:
   T *operator->() const { return pPtr; }
 };
 
-class IMovementQuery {
+class IMovementQueryPathFollowing {
 public:
   virtual void v0();
-  virtual void v1();
-  virtual void v2();
-  virtual void v3();
-  virtual void v4();
-  virtual void v5();
-  virtual void v6();
-  virtual void v7();
-  virtual void v8();
-  virtual void v9();
-  virtual void v10();
-  virtual void v11();
-  virtual void v12();
-  virtual void v13();
+  virtual void QLastGoalReached();
+  virtual void QLastPathInterrupted();
+  virtual void QCurrentPathParameter();
+  virtual void IsPathing();
+  virtual void IsMoving();
+  virtual void GetCurrentRequest();
+  virtual void GetCurrentPath();
+  virtual void GetCurrentGoalAndRadius();
+  virtual void GetDistanceToCurrentGoal();
+  virtual void HasCurrentGoalAngle();
+  virtual void CalculateAnticipatedLocation();
+  virtual void CalculateAnticipatedLocationAndDirection();
+  virtual void CalculateMaximumSpeedToFollowPath();
   virtual void v14();
   virtual void v15();
-  virtual void v16();
-  virtual void v17();
-  virtual void v18();
-  virtual void v19();
-  virtual void v20();
-  virtual void v21();
+  virtual void FindClosestPointOnPath();
+  virtual void GetDistanceToParameter();
+  virtual void GetDistanceToStoppingPoint();
+  virtual void GetStoppingPoint();
+  virtual void GetNextAction();
+  virtual void GetNumNodesRemaining();
   virtual const NiPoint3 *GetTarget();
 };
 class MovementControllerNPC {
@@ -322,7 +322,7 @@ public:
   virtual void v0();
   virtual void RegisterInterface();
   virtual void v2();
-  virtual IMovementQuery *GetInterface(const BSFixedString &arName);
+  virtual IMovementQueryPathFollowing *GetInterface(const BSFixedString &arName);
 };
 extern const BSFixedString IMovementQueryPathFollowing_TypeString;
 
@@ -375,7 +375,7 @@ void CombatBehaviorEvadeThreat::Enter() {
     if (Actor_IsPathing(attacker)) {
       SmartPtr<BSPathingSolution> spcurrentPath;
       Actor_GetCurrentPathingRequest(attacker, &spcurrentPath);
-      IMovementQuery *query =
+      IMovementQueryPathFollowing *query =
           Actor_QMovementControllerNPC(attacker).pPtr->GetInterface(IMovementQueryPathFollowing_TypeString);
       if (query) {
         const NiPoint3 *target = query->GetTarget();

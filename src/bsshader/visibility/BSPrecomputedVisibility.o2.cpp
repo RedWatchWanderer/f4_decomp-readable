@@ -457,8 +457,8 @@ namespace ns_BSPrecomputedVisibility_MultiCellVisibilityData_ClearAllData {
 struct MultiCellVisibilityData;
 struct Object2;
 struct Object3;
-struct Object4;
-struct TomeCollectionBuildTask;
+struct NiRefObject;
+struct IOTask;
 struct TomeCollection;
 struct Object7;
 
@@ -477,7 +477,7 @@ struct MultiCellVisibilityData
     uint8_t padc0[0x8];
     unsigned int PendingDynamicObjectUpdatesA_iSize;
     uint8_t padcc[0x4];
-    TomeCollectionBuildTask* spTomeCollectionBuildTask;
+    IOTask* spTomeCollectionBuildTask;
     uint8_t padd8[0x8];
     TomeCollection* spUmbraTomeCollection;
     Object7* spPendingUmbraTomeCollection;
@@ -492,17 +492,17 @@ struct Object2
 
 struct Object3
 {
-    Object4* m0;
+    NiRefObject* m0;
 };
 
-struct Object4
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8;
+    virtual void* DeleteThis();
+    int m_uiRefCount;
 };
 
-struct TomeCollectionBuildTask
+struct IOTask
 {
     virtual void* vf0(int);
     uint8_t pad8[0x28];
@@ -575,10 +575,10 @@ void MultiCellVisibilityData::ClearAllData()
             {
                 if (cur4->m0 != 0)
                 {
-                    Object4* value17 = cur4->m0;
-                    if (_InterlockedDecrement((long*)&cur4->m0->m8) == 0)
+                    NiRefObject* value17 = cur4->m0;
+                    if (_InterlockedDecrement((long*)&cur4->m0->m_uiRefCount) == 0)
                     {
-                        value17->vf1();
+                        value17->DeleteThis();
                     }
                 }
                 cur4 = (Object3*)((uint8_t*)cur4 + 0x10);
@@ -590,7 +590,7 @@ void MultiCellVisibilityData::ClearAllData()
     }
     if (spTomeCollectionBuildTask != 0)
     {
-        TomeCollectionBuildTask* value22 = spTomeCollectionBuildTask;
+        IOTask* value22 = spTomeCollectionBuildTask;
         (&spTomeCollectionBuildTask)[0] = 0;
         if (_InterlockedDecrement((long*)&value22->iRefCount) == 0)
         {

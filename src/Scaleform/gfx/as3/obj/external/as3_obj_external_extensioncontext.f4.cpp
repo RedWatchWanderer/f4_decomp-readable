@@ -776,9 +776,9 @@ struct DefArgs {
 
 struct BaseA { uint64_t a; };
 struct BaseB { uint64_t b; };
-struct Target : BaseA, BaseB {};
+struct ExternalInterface : BaseA, BaseB {};
 
-typedef void (Target::*MethodPtr)(Value&, const ASString&, const Value&);
+typedef void (ExternalInterface::*MethodPtr)(Value&, const ASString&, const Value&);
 extern MethodPtr Scaleform_GFx_AS3_ThunkFunc2_Method_fl_external_ExternalInterface_4;
 
 struct UnboxBase {
@@ -817,7 +817,7 @@ struct ThunkInfo {
 
 // src: PC_PDB_2019 0x142400e50
 void ThunkInfo::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
-    Target* obj = (Target*)_this.value.vptr.p1;
+    ExternalInterface* obj = (ExternalInterface*)_this.value.vptr.p1;
     StringMgrHolder& sm = *vm.strHolder;
     DefArgs def_ags(ASString(&sm.stringMgr->emptyNode, 0), Value(Scaleform_GFx_AS3_Value_GetUndefined()));
     UnboxArgV2 args(vm, result, argc, argv, def_ags);

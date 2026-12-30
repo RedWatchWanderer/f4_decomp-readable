@@ -196,7 +196,7 @@ void GameScript_BindBGSSceneTypeToScript(void** owner)
 
 // @f4 0x1413b5a90
 namespace ns_GameScript_BindBGSSceneToScript {
-struct ScriptTypeInfo { virtual ~ScriptTypeInfo(); long references; };
+struct ObjectTypeInfo { virtual ~ObjectTypeInfo(); long references; };
 
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -289,33 +289,33 @@ struct NativeFunction
     NativeCallback callback;
 };
 
-struct VirtualMachine
+struct IVirtualMachine
 {
     virtual void Method00();
-    virtual void Method01();
-    virtual void Method02();
-    virtual void Method03();
-    virtual void Method04();
-    virtual void Method05();
-    virtual void Method06();
-    virtual void Method07();
+    virtual void SetLoader();
+    virtual void SetLinkedCallback();
+    virtual void Update();
+    virtual void UpdateTasklets();
+    virtual void SetOverstressed();
+    virtual void IsCompletelyFrozen();
+    virtual void RegisterObjectType();
     virtual void Method08();
-    virtual bool GetType(unsigned formType, ScriptTypeInfo** result);
+    virtual bool GetType(unsigned formType, ObjectTypeInfo** result);
     virtual void Method10();
     virtual void Method11();
-    virtual void Method12();
-    virtual void Method13();
-    virtual void Method14();
-    virtual void Method15();
-    virtual void Method16();
-    virtual void Method17();
-    virtual void Method18();
-    virtual void Method19();
-    virtual void Method20();
-    virtual void Method21();
+    virtual void GetTypeIDForScriptObject();
+    virtual void GetScriptObjectsWithATypeID();
+    virtual void GetParentNativeType();
+    virtual void TypeIsValid();
+    virtual void ReloadType();
+    virtual void TasksToJobs();
+    virtual void CalculateFullReloadList();
+    virtual void GetScriptStructType();
+    virtual void GetScriptStructTypeNoLoad();
+    virtual void GetChildStructTypes();
     virtual void Method22();
     virtual void Method23();
-    virtual void Method24();
+    virtual void CreateStruct();
     virtual void Method25();
     virtual void Method26();
     virtual void BindNativeMethod(NativeFunction* function);
@@ -328,7 +328,7 @@ NativeFunction* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_
 extern const void* const BSScript_NativeFunction0_BGSScene_void_vftable[];
 void GameScript_mem_Scene_ForceStart();
 extern const void* const BSScript_NativeFunction0_BGSScene_TESQuest_vftable[];
-const TypeInfo* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(TypeInfo* result, ScriptTypeInfo* const* info, bool array);
+const TypeInfo* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(TypeInfo* result, ObjectTypeInfo* const* info, bool array);
 void GameScript_BindBGSSceneToScript_mem_Scene_GetOwningQuest_Scene_GetOwningQuest_address();
 extern const void* const BSScript_NativeFunction1_BGSScene_bool_unsigned_int_vftable[];
 void GameScript_BindBGSSceneToScript_mem_Scene_IsActionComplete_Scene_IsActionComplete_address();
@@ -381,8 +381,8 @@ inline NativeFunction* NewFunction1(const char* name, const char* scriptClass, b
     return function ? ConstructFunction1(function, name, scriptClass, isStatic, callback, dispatch, result, first) : 0;
 }
 
-inline TypeInfo QuestType(VirtualMachine* registry) {
-    ScriptTypeInfo* info = 0;
+inline TypeInfo QuestType(IVirtualMachine* registry) {
+    ObjectTypeInfo* info = 0;
     TypeInfo resolved;
     TypeInfo fallback;
     const TypeInfo* type;
@@ -395,13 +395,13 @@ inline TypeInfo QuestType(VirtualMachine* registry) {
     }
     TypeInfo selected;
     selected = *type;
-    ScriptTypeInfo* retained = info;
+    ObjectTypeInfo* retained = info;
     if (retained && !_InterlockedDecrement(&retained->references))
         delete retained;
     return selected;
 }
 
-void GameScript_BindBGSSceneToScript(VirtualMachine*& apVM)
+void GameScript_BindBGSSceneToScript(IVirtualMachine*& apVM)
 {
     AllocationContext context;
     context.Enter(0x17);
@@ -613,68 +613,68 @@ struct Object
 struct IObjectHandlePolicy
 {
 	virtual void Unk00();
-	virtual bool Unk01(unsigned int a_id, void* a_value);
-	virtual void Unk02();
-	virtual void Unk03();
-	virtual void Unk04();
-	virtual void Unk05();
-	virtual void* Unk06();
-	virtual void* Unk07(unsigned int a_type, void* a_arg);
+	virtual bool HandleIsType(unsigned int a_id, void* a_value);
+	virtual void GetHandleType();
+	virtual void IsHandleLoaded();
+	virtual void IsHandleObjectAvailable();
+	virtual void ShouldAttemptToCleanHandle();
+	virtual void* EmptyHandle();
+	virtual void* GetHandleForObject(unsigned int a_type, void* a_arg);
 };
 
 struct IVirtualMachine
 {
 	virtual void Unk00();
-	virtual void Unk01();
-	virtual void Unk02();
-	virtual void Unk03();
-	virtual void Unk04();
-	virtual void Unk05();
-	virtual void Unk06();
-	virtual void Unk07();
+	virtual void SetLoader();
+	virtual void SetLinkedCallback();
+	virtual void Update();
+	virtual void UpdateTasklets();
+	virtual void SetOverstressed();
+	virtual void IsCompletelyFrozen();
+	virtual void RegisterObjectType();
 	virtual void Unk08();
 	virtual void Unk09();
 	virtual void Unk0A();
 	virtual void Unk0B();
-	virtual bool Unk0C(int* a_key, unsigned int* a_out);
-	virtual void Unk0D();
-	virtual void Unk0E();
-	virtual void Unk0F();
-	virtual void Unk10();
-	virtual void Unk11();
-	virtual void Unk12();
-	virtual void Unk13();
-	virtual void Unk14();
-	virtual void Unk15();
+	virtual bool GetTypeIDForScriptObject(int* a_key, unsigned int* a_out);
+	virtual void GetScriptObjectsWithATypeID();
+	virtual void GetParentNativeType();
+	virtual void TypeIsValid();
+	virtual void ReloadType();
+	virtual void TasksToJobs();
+	virtual void CalculateFullReloadList();
+	virtual void GetScriptStructType();
+	virtual void GetScriptStructTypeNoLoad();
+	virtual void GetChildStructTypes();
 	virtual void Unk16();
 	virtual void Unk17();
-	virtual void Unk18();
+	virtual void CreateStruct();
 	virtual void Unk19();
 	virtual void Unk1A();
-	virtual void Unk1B();
+	virtual void BindNativeMethod();
 	virtual void Unk1C();
 	virtual void Unk1D();
-	virtual void Unk1E();
-	virtual void Unk1F();
-	virtual void Unk20();
-	virtual void Unk21();
-	virtual void Unk22();
-	virtual void Unk23();
-	virtual void Unk24();
+	virtual void ForEachBoundObject();
+	virtual void FindBoundObject();
+	virtual void MoveBoundObjects();
+	virtual void ResetAllBoundObjects();
+	virtual void CastObject();
+	virtual void SetPropertyValue();
+	virtual void GetPropertyValue();
 	virtual void Unk25();
 	virtual void Unk26();
-	virtual void Unk27();
-	virtual void Unk28();
-	virtual void Unk29();
-	virtual void Unk2A();
-	virtual void Unk2B();
-	virtual void Unk2C();
+	virtual void HandleImplementsEvent();
+	virtual void AddEventRelay();
+	virtual void RemoveEventRelay();
+	virtual void RemoveAllEventRelays();
+	virtual void SendEvent();
+	virtual void DispatchStaticCall();
 	virtual void Unk2D();
 	virtual void Unk2E();
-	virtual void Unk2F();
-	virtual void Unk30();
-	virtual void Unk31();
-	virtual void Unk32();
+	virtual void DispatchUnboundMethodCall();
+	virtual void IsWaitingOnLatent();
+	virtual void ReturnFromLatent();
+	virtual void GetErrorLogger();
 	virtual void Unk33();
 	virtual void Unk34();
 	virtual void* Unk35();
@@ -696,9 +696,9 @@ void Owner::BSScript_Internal_BindCObject_TESQuest_BGSBGSSceneBindings(void* akC
 		obj = holder->pType;
 		_InterlockedIncrement((long*)&obj->uiRefCount);
 	}
-	if (arVM->Unk0C(&obj->unk10, &id)) {
-		void* value = akHandlePolicy->Unk07(0x50, akCObj);
-		if (akHandlePolicy->Unk01(id, value) || value == akHandlePolicy->Unk06()) {
+	if (arVM->GetTypeIDForScriptObject(&obj->unk10, &id)) {
+		void* value = akHandlePolicy->GetHandleForObject(0x50, akCObj);
+		if (akHandlePolicy->HandleIsType(id, value) || value == akHandlePolicy->EmptyHandle()) {
 			BSScript_ObjectBindPolicy_BindObject(arVM->Unk35(), this, value);
 		}
 	}
@@ -1774,12 +1774,12 @@ extern "C" {
     void* __fastcall BSScript_Object_GetHandle(void* sub);
 }
 
-struct Mgr {
+struct IObjectHandlePolicy {
     virtual void v0();
     virtual bool __fastcall Check(uint32_t id, void* val);
 };
 
-extern "C" Mgr* BSScript_Object_pHandlePolicy;
+extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name

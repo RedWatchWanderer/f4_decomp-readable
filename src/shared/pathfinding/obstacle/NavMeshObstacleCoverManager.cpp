@@ -1272,20 +1272,20 @@ extern "C" void BSTArrayRefCounted_DecRefCount(Cls* self)
 
 // @f4 0x1402882b0
 namespace ns_BSTArray_DestructItems_BSNavmeshObstacleCoverData {
-struct RefCounted
+struct NiRefObject
 {
 	virtual void* Dtor(unsigned int auiFlags);
 	virtual void DeleteThis();
-	long iRefCount;
+	long m_uiRefCount;
 };
 
-void BSTArray_DestructItems_BSNavmeshObstacleCoverData(RefCounted*** apThis, unsigned int aiStartIndex, unsigned int aiCount)
+void BSTArray_DestructItems_BSNavmeshObstacleCoverData(NiRefObject*** apThis, unsigned int aiStartIndex, unsigned int aiCount)
 {
-	RefCounted** ppEntry = *apThis + aiStartIndex;
+	NiRefObject** ppEntry = *apThis + aiStartIndex;
 	for (unsigned int i = 0; i < aiCount; ++i)
 	{
-		RefCounted* pObject = ppEntry[i];
-		if (pObject && !_InterlockedDecrement(&pObject->iRefCount))
+		NiRefObject* pObject = ppEntry[i];
+		if (pObject && !_InterlockedDecrement(&pObject->m_uiRefCount))
 			pObject->DeleteThis();
 	}
 }
@@ -1296,7 +1296,7 @@ namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_NiP
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_NiPointer_NavMeshObstacleCoverManager_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
@@ -1326,7 +1326,7 @@ namespace ns_BSTScatterTableBase_GetAtImpl_BSNavmeshObstacleCoverDataArray {
 struct HashTable {
     uint32_t field_00;
     uint32_t capacity;
-    uint64_t field_08;
+    uint64_t m_next;
     HashEntry* sentinel;
     uint64_t field_18;
     HashEntry* entries;

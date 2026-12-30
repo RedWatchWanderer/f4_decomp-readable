@@ -583,7 +583,7 @@ void* Scaleform_GFx_AS3_Abc_Code_dtor(Code* apArg1)
 namespace ns_Scaleform_GFx_AS3_Abc_File_dtor {
 struct File;
 struct Object2;
-struct Object3;
+struct MemoryHeap;
 
 struct File
 {
@@ -612,7 +612,7 @@ struct Object2
     int m8; // +0x8
 };
 
-struct Object3
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -630,7 +630,7 @@ struct Object3
 };
 
 
-extern Object3* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_GFx_AS3_Abc_File_vftable[];
 void Scaleform_GFx_AS3_Abc_ClassTable_dtor(void*);
 void Scaleform_GFx_AS3_Abc_ConstPool_dtor(void*);
@@ -709,31 +709,31 @@ void Scaleform_GFx_AS3_Abc_MethodBodyTable_dtor(int64_t *self)
 // @f4 0x1421a8c70
 namespace ns_Scaleform_GFx_AS3_Abc_Code_scalar_deleting_dtor {
 struct Code;
-struct Object2;
+struct MemoryHeap;
 
 struct Code
 {
     void* m0; // +0x0
 };
 
-struct Object2
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object2* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_GFx_AS3_Abc_Code_vftable[];
 
 void* Scaleform_GFx_AS3_Abc_Code_scalar_deleting_dtor(Code* apArg1, unsigned char apArg2)
@@ -741,7 +741,7 @@ void* Scaleform_GFx_AS3_Abc_Code_scalar_deleting_dtor(Code* apArg1, unsigned cha
     apArg1->m0 = Scaleform_GFx_AS3_Abc_Code_vftable;
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -749,24 +749,24 @@ void* Scaleform_GFx_AS3_Abc_Code_scalar_deleting_dtor(Code* apArg1, unsigned cha
 
 // @f4 0x1421a8cb0
 namespace ns_Scaleform_GFx_AS3_Abc_MethodBodyInfo_scalar_deleting_dtor {
-struct Object;
+struct MemoryHeap;
 struct MethodBodyInfo;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
 struct MethodBodyInfo
@@ -778,18 +778,18 @@ struct MethodBodyInfo
     void* m40; // +0x40
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_GFx_AS3_Abc_Code_vftable[];
 
 void* Scaleform_GFx_AS3_Abc_MethodBodyInfo_scalar_deleting_dtor(MethodBodyInfo* apArg1, int apArg2)
 {
-    Scaleform_Memory_pGlobalHeap->vf12(apArg1->m40);
+    Scaleform_Memory_pGlobalHeap->Free(apArg1->m40);
     void* value = apArg1->m0;
     apArg1->m30 = Scaleform_GFx_AS3_Abc_Code_vftable;
-    Scaleform_Memory_pGlobalHeap->vf12(value);
+    Scaleform_Memory_pGlobalHeap->Free(value);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -797,21 +797,21 @@ void* Scaleform_GFx_AS3_Abc_MethodBodyInfo_scalar_deleting_dtor(MethodBodyInfo* 
 
 // @f4 0x1421a8d40
 namespace ns_Scaleform_ArrayBase_Clear_long_339 {
-struct Manager
+struct MemoryHeap
 {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void unknown048();
     virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060(void* pointer);
+    virtual void Realloc();
+    virtual void Free(void* pointer);
 };
 
 struct Object
@@ -821,7 +821,7 @@ struct Object
     uint64_t unknown010;
 };
 
-extern Manager* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ArrayBase_Clear_long_339(Object* object)
 {
@@ -832,7 +832,7 @@ void Scaleform_ArrayBase_Clear_long_339(Object* object)
     }
     if (object->pointer != NULL)
     {
-        Scaleform_Memory_pGlobalHeap->unknown060(object->pointer);
+        Scaleform_Memory_pGlobalHeap->Free(object->pointer);
         object->pointer = NULL;
     }
     object->unknown010 = 0ull;
@@ -842,21 +842,21 @@ void Scaleform_ArrayBase_Clear_long_339(Object* object)
 
 // @f4 0x1421a8da0
 namespace ns_Scaleform_ArrayBase_Clear_ulong_339 {
-struct Manager
+struct MemoryHeap
 {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void unknown048();
     virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060(void* pointer);
+    virtual void Realloc();
+    virtual void Free(void* pointer);
 };
 
 struct Object
@@ -866,7 +866,7 @@ struct Object
     uint64_t unknown010;
 };
 
-extern Manager* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ArrayBase_Clear_ulong_339(Object* object)
 {
@@ -877,7 +877,7 @@ void Scaleform_ArrayBase_Clear_ulong_339(Object* object)
     }
     if (object->pointer != NULL)
     {
-        Scaleform_Memory_pGlobalHeap->unknown060(object->pointer);
+        Scaleform_Memory_pGlobalHeap->Free(object->pointer);
         object->pointer = NULL;
     }
     object->unknown010 = 0ull;
@@ -887,21 +887,21 @@ void Scaleform_ArrayBase_Clear_ulong_339(Object* object)
 
 // @f4 0x1421a8e00
 namespace ns_Scaleform_ArrayBase_Clear_ClassInfo {
-struct Manager
+struct MemoryHeap
 {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void unknown048();
     virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060(void* pointer);
+    virtual void Realloc();
+    virtual void Free(void* pointer);
 };
 
 struct Object
@@ -911,7 +911,7 @@ struct Object
     uint64_t unknown010;
 };
 
-extern Manager* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ArrayBase_Clear_ClassInfo(Object* object)
 {
@@ -922,7 +922,7 @@ void Scaleform_ArrayBase_Clear_ClassInfo(Object* object)
     }
     if (object->pointer != NULL)
     {
-        Scaleform_Memory_pGlobalHeap->unknown060(object->pointer);
+        Scaleform_Memory_pGlobalHeap->Free(object->pointer);
         object->pointer = NULL;
     }
     object->unknown010 = 0ull;
@@ -932,21 +932,21 @@ void Scaleform_ArrayBase_Clear_ClassInfo(Object* object)
 
 // @f4 0x1421a8e60
 namespace ns_Scaleform_ArrayBase_Clear_MetadataInfo {
-struct Manager
+struct MemoryHeap
 {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void unknown048();
     virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060(void* pointer);
+    virtual void Realloc();
+    virtual void Free(void* pointer);
 };
 
 struct Object
@@ -956,7 +956,7 @@ struct Object
     uint64_t unknown010;
 };
 
-extern Manager* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ArrayBase_Clear_MetadataInfo(Object* object)
 {
@@ -967,7 +967,7 @@ void Scaleform_ArrayBase_Clear_MetadataInfo(Object* object)
     }
     if (object->pointer != NULL)
     {
-        Scaleform_Memory_pGlobalHeap->unknown060(object->pointer);
+        Scaleform_Memory_pGlobalHeap->Free(object->pointer);
         object->pointer = NULL;
     }
     object->unknown010 = 0ull;
@@ -977,21 +977,21 @@ void Scaleform_ArrayBase_Clear_MetadataInfo(Object* object)
 
 // @f4 0x1421a8ec0
 namespace ns_Scaleform_ArrayBase_Clear_MethodBodyInfo {
-struct Manager
+struct MemoryHeap
 {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void unknown048();
     virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060(void* pointer);
+    virtual void Realloc();
+    virtual void Free(void* pointer);
 };
 
 struct Object
@@ -1001,7 +1001,7 @@ struct Object
     uint64_t unknown010;
 };
 
-extern Manager* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ArrayBase_Clear_MethodBodyInfo(Object* object)
 {
@@ -1012,7 +1012,7 @@ void Scaleform_ArrayBase_Clear_MethodBodyInfo(Object* object)
     }
     if (object->pointer != NULL)
     {
-        Scaleform_Memory_pGlobalHeap->unknown060(object->pointer);
+        Scaleform_Memory_pGlobalHeap->Free(object->pointer);
         object->pointer = NULL;
     }
     object->unknown010 = 0ull;
@@ -1022,7 +1022,7 @@ void Scaleform_ArrayBase_Clear_MethodBodyInfo(Object* object)
 
 // @f4 0x1421a8f20
 namespace ns_Scaleform_ArrayBase_Clear_MethodInfo {
-struct Manager
+struct MemoryHeap
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -1046,7 +1046,7 @@ struct Object
     uint64_t unknown010;
 };
 
-extern Manager* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ArrayBase_Clear_MethodInfo(Object* object)
 {
@@ -1067,7 +1067,7 @@ void Scaleform_ArrayBase_Clear_MethodInfo(Object* object)
 
 // @f4 0x1421a8f80
 namespace ns_Scaleform_ArrayBase_Clear_ScriptInfo {
-struct Manager
+struct MemoryHeap
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -1091,7 +1091,7 @@ struct Object
     uint64_t unknown010;
 };
 
-extern Manager* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ArrayBase_Clear_ScriptInfo(Object* object)
 {
@@ -1224,7 +1224,7 @@ template void ArrayBase<ArrayData<GFx::AS3::Abc::TraitInfo*, AllocatorLH_POD<GFx
 
 // @f4 0x1421a9040
 namespace ns_Scaleform_ArrayBase_Clear_Multiname {
-struct Manager
+struct MemoryHeap
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -1248,7 +1248,7 @@ struct Object
     uint64_t unknown010;
 };
 
-extern Manager* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ArrayBase_Clear_Multiname(Object* object)
 {
@@ -1269,7 +1269,7 @@ void Scaleform_ArrayBase_Clear_Multiname(Object* object)
 
 // @f4 0x1421a90b0
 namespace ns_Scaleform_ArrayBase_Clear_NamespaceSetInfo {
-struct Manager
+struct MemoryHeap
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -1293,7 +1293,7 @@ struct Object
     uint64_t unknown010;
 };
 
-extern Manager* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ArrayBase_Clear_NamespaceSetInfo(Object* object)
 {
@@ -1314,7 +1314,7 @@ void Scaleform_ArrayBase_Clear_NamespaceSetInfo(Object* object)
 
 // @f4 0x1421a9120
 namespace ns_Scaleform_GFx_AS3_Abc_ClassTable_Clear {
-struct Manager
+struct MemoryHeap
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -1339,7 +1339,7 @@ struct ClassTable
     void Clear();
 };
 
-extern Manager* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void ClassTable::Clear()
 {
@@ -1363,31 +1363,31 @@ namespace ns_Scaleform_GFx_AS3_Abc_ConstPool_Clear {
 // generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
 
 struct ConstPool;
-struct Object2;
+struct MemoryHeap;
 
 struct ConstPool
 {
     void Clear();
     uint8_t pad0[0x10];
-    void* m10; // +0x10
-    void* m18; // +0x18
-    unsigned __int64 m20; // +0x20
-    void* m28; // +0x28
-    void* m30; // +0x30
-    unsigned __int64 m38; // +0x38
+    void* ConstInt_Data_Data; // +0x10
+    void* ConstInt_Data_Size; // +0x18
+    unsigned __int64 ConstInt_Data_Policy_Capacity; // +0x20
+    void* ConstUInt_Data_Data; // +0x28
+    void* ConstUInt_Data_Size; // +0x30
+    unsigned __int64 ConstUInt_Data_Policy_Capacity; // +0x38
     unsigned char m40; // +0x40
     uint8_t pad41[0x17];
     unsigned char m58; // +0x58
     uint8_t pad59[0x17];
-    void* m70; // +0x70
-    void* m78; // +0x78
-    unsigned __int64 m80; // +0x80
-    void* m88; // +0x88
-    void* m90; // +0x90
-    unsigned __int64 m98; // +0x98
+    void* const_ns_set_Data_Data; // +0x70
+    void* const_ns_set_Data_Size; // +0x78
+    unsigned __int64 const_ns_set_Data_Policy_Capacity; // +0x80
+    void* const_multiname_Data_Data; // +0x88
+    void* const_multiname_Data_Size; // +0x90
+    unsigned __int64 const_multiname_Data_Policy_Capacity; // +0x98
 };
 
-struct Object2
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -1404,55 +1404,55 @@ struct Object2
     virtual void* vf12(void*);
 };
 
-extern Object2* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void* Scaleform_ArrayData_Resize_NamespaceInfo(void*, int);
 void* Scaleform_ArrayData_Resize_StringView(void*, int);
 
 // src: PC_PDB_2019 0x1421a9180
 void ConstPool::Clear()
 {
-    if (this->m18 > 0 && (unsigned __int64)(this->m20 & -2) > 0)
+    if (this->ConstInt_Data_Size > 0 && (unsigned __int64)(this->ConstInt_Data_Policy_Capacity & -2) > 0)
     {
-        if (this->m10 != 0)
+        if (this->ConstInt_Data_Data != 0)
         {
-            Scaleform_Memory_pGlobalHeap->vf12(this->m10);
-            this->m10 = 0;
+            Scaleform_Memory_pGlobalHeap->vf12(this->ConstInt_Data_Data);
+            this->ConstInt_Data_Data = 0;
         }
-        (*(void**)&this->m20) = 0;
+        (*(void**)&this->ConstInt_Data_Policy_Capacity) = 0;
     }
-    this->m18 = 0;
-    if (this->m30 > 0 && (unsigned __int64)(this->m38 & -2) > 0)
+    this->ConstInt_Data_Size = 0;
+    if (this->ConstUInt_Data_Size > 0 && (unsigned __int64)(this->ConstUInt_Data_Policy_Capacity & -2) > 0)
     {
-        if (this->m28 != 0)
+        if (this->ConstUInt_Data_Data != 0)
         {
-            Scaleform_Memory_pGlobalHeap->vf12(this->m28);
-            this->m28 = 0;
+            Scaleform_Memory_pGlobalHeap->vf12(this->ConstUInt_Data_Data);
+            this->ConstUInt_Data_Data = 0;
         }
-        (*(void**)&this->m38) = 0;
+        (*(void**)&this->ConstUInt_Data_Policy_Capacity) = 0;
     }
-    this->m30 = 0;
+    this->ConstUInt_Data_Size = 0;
     Scaleform_ArrayData_Resize_StringView(&this->m40, 0);
     Scaleform_ArrayData_Resize_NamespaceInfo(&this->m58, 0);
-    if (this->m78 > 0 && (unsigned __int64)(this->m80 & -2) > 0)
+    if (this->const_ns_set_Data_Size > 0 && (unsigned __int64)(this->const_ns_set_Data_Policy_Capacity & -2) > 0)
     {
-        if (this->m70 != 0)
+        if (this->const_ns_set_Data_Data != 0)
         {
-            Scaleform_Memory_pGlobalHeap->vf12(this->m70);
-            this->m70 = 0;
+            Scaleform_Memory_pGlobalHeap->vf12(this->const_ns_set_Data_Data);
+            this->const_ns_set_Data_Data = 0;
         }
-        (*(void**)&this->m80) = 0;
+        (*(void**)&this->const_ns_set_Data_Policy_Capacity) = 0;
     }
-    this->m78 = 0;
-    if (this->m90 > 0 && (unsigned __int64)(this->m98 & -2) > 0)
+    this->const_ns_set_Data_Size = 0;
+    if (this->const_multiname_Data_Size > 0 && (unsigned __int64)(this->const_multiname_Data_Policy_Capacity & -2) > 0)
     {
-        if (this->m88 != 0)
+        if (this->const_multiname_Data_Data != 0)
         {
-            Scaleform_Memory_pGlobalHeap->vf12(this->m88);
-            this->m88 = 0;
+            Scaleform_Memory_pGlobalHeap->vf12(this->const_multiname_Data_Data);
+            this->const_multiname_Data_Data = 0;
         }
-        (*(void**)&this->m98) = 0;
+        (*(void**)&this->const_multiname_Data_Policy_Capacity) = 0;
     }
-    this->m90 = 0;
+    this->const_multiname_Data_Size = 0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Abc_ConstPool_Clear
 
@@ -1461,7 +1461,7 @@ namespace ns_Scaleform_GFx_AS3_Abc_File_Clear {
 // generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
 
 struct File;
-struct Object2;
+struct MemoryHeap;
 
 struct File
 {
@@ -1491,7 +1491,7 @@ struct File
     unsigned __int64 m168; // +0x168
 };
 
-struct Object2
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -1508,7 +1508,7 @@ struct Object2
     virtual void* vf12(void*);
 };
 
-extern Object2* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void* Scaleform_GFx_AS3_Abc_ConstPool_Clear(void*);
 
 // src: PC_PDB_2019 0x1421a9290
@@ -1581,7 +1581,7 @@ void File::Clear()
 
 // @f4 0x1421a9450
 namespace ns_Scaleform_GFx_AS3_Abc_MetadataTable_Clear {
-struct Manager
+struct MemoryHeap
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -1606,7 +1606,7 @@ struct MetadataTable
     void Clear();
 };
 
-extern Manager* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void MetadataTable::Clear()
 {
@@ -1627,7 +1627,7 @@ void MetadataTable::Clear()
 
 // @f4 0x1421a94b0
 namespace ns_Scaleform_GFx_AS3_Abc_MethodBodyTable_Clear {
-struct Manager
+struct MemoryHeap
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -1652,7 +1652,7 @@ struct MethodBodyTable
     void Clear();
 };
 
-extern Manager* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void MethodBodyTable::Clear()
 {
@@ -1673,7 +1673,7 @@ void MethodBodyTable::Clear()
 
 // @f4 0x1421a9510
 namespace ns_Scaleform_GFx_AS3_Abc_MethodTable_Clear {
-struct Manager
+struct MemoryHeap
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -1698,7 +1698,7 @@ struct MethodTable
     void Clear();
 };
 
-extern Manager* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void MethodTable::Clear()
 {
@@ -1719,7 +1719,7 @@ void MethodTable::Clear()
 
 // @f4 0x1421a9570
 namespace ns_Scaleform_GFx_AS3_Abc_ScriptTable_Clear {
-struct Manager
+struct MemoryHeap
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -1744,7 +1744,7 @@ struct ScriptTable
     void Clear();
 };
 
-extern Manager* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void ScriptTable::Clear()
 {
@@ -1765,7 +1765,7 @@ void ScriptTable::Clear()
 
 // @f4 0x1421a95d0
 namespace ns_Scaleform_GFx_AS3_Abc_TraitTable_Clear {
-struct Manager
+struct MemoryHeap
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -1790,7 +1790,7 @@ struct TraitTable
     void Clear();
 };
 
-extern Manager* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void TraitTable::Clear()
 {

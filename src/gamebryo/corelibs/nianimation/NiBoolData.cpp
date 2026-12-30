@@ -118,7 +118,7 @@ bool NiBoolData::RegisterStreamables(NiStream& stream)
 
 // @f4 0x141c33600
 namespace ns_NiBoolData_SaveBinary {
-struct InputStream {
+struct NiBinaryStream {
     virtual void Close();
     virtual bool IsOpen() const;
     virtual bool AtEnd() const;
@@ -127,17 +127,17 @@ struct InputStream {
     virtual void Flush();
     virtual size_t Read(void* data, size_t bytes);
 
-    size_t position;
+    size_t m_uiAbsoluteCurrentPos;
 
     void ReadUInt32(void* value)
     {
-        position += Read(value, sizeof(uint32_t));
+        m_uiAbsoluteCurrentPos += Read(value, sizeof(uint32_t));
     }
 };
 
 struct Archive {
     unsigned char archiveState[0x3a0];
-    InputStream* input;
+    NiBinaryStream* input;
 
     void ReadUInt32(void* value) { input->ReadUInt32(value); }
 };
@@ -305,17 +305,17 @@ void NiBoolData_GuaranteeKeysAtStartAndEnd(uint64_t self, float fStartTime, floa
 
 // @f4 0x141c339b0
 namespace ns_NiBoolData_GetSequenceData {
-struct Object;
+struct NiRefObject;
 struct NiBoolData;
 struct Object3;
 struct Object4;
 struct Object5;
 
-struct Object
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8;
+    virtual void* DeleteThis();
+    int m_uiRefCount;
 };
 
 struct NiBoolData
@@ -336,15 +336,15 @@ struct Object3
 struct Object4
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8;
+    virtual void* DeleteThis();
+    int m_uiRefCount;
 };
 
 struct Object5
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8;
+    virtual void* DeleteThis();
+    int m_uiRefCount;
 };
 
 extern "C" void* NiObject_CreateDeepCopy(void*, void*, float, void*);
@@ -353,7 +353,7 @@ extern "C" void* NiBoolData_ReplaceAnim(void*, void*, int, int);
 
 void NiBoolData::GetSequenceData(float fStartTime, float fEndTime, Object3* apArg4)
 {
-    Object* spDeepCopy;
+    NiRefObject* spDeepCopy;
     int uiNewNumKeys;
     void* pkNewKeys;
     (&spDeepCopy)[0] = 0;
@@ -361,7 +361,7 @@ void NiBoolData::GetSequenceData(float fStartTime, float fEndTime, Object3* apAr
     Object4* value8 = (Object4*)spDeepCopy;
     if (spDeepCopy != 0)
     {
-        _InterlockedIncrement((long*)&value8->m8);
+        _InterlockedIncrement((long*)&value8->m_uiRefCount);
     }
     if (m10 != 0)
     {
@@ -379,32 +379,32 @@ void NiBoolData::GetSequenceData(float fStartTime, float fEndTime, Object3* apAr
         if (value8 != 0)
         {
             void* value9 = apArg4->m0;
-            _InterlockedIncrement((long*)&value8->m8);
+            _InterlockedIncrement((long*)&value8->m_uiRefCount);
             value10 = (Object5*)value9;
         }
         (&apArg4->m0)[0] = (Object5*)value8;
         if (value10 != 0)
         {
-            long count0 = _InterlockedDecrement((long*)&value10->m8);
+            long count0 = _InterlockedDecrement((long*)&value10->m_uiRefCount);
             if (count0 == 0)
             {
-                value10->vf1();
+                value10->DeleteThis();
             }
         }
     }
     if (value8 != 0)
     {
-        if (_InterlockedDecrement((long*)&value8->m8) == 0)
+        if (_InterlockedDecrement((long*)&value8->m_uiRefCount) == 0)
         {
-            value8->vf1();
+            value8->DeleteThis();
         }
     }
-    Object* value12 = spDeepCopy;
+    NiRefObject* value12 = spDeepCopy;
     if (value12 != 0)
     {
-        if (_InterlockedDecrement((long*)&value12->m8) == 0)
+        if (_InterlockedDecrement((long*)&value12->m_uiRefCount) == 0)
         {
-            value12->vf1();
+            value12->DeleteThis();
         }
     }
 }

@@ -23,14 +23,14 @@ void finishLoadedObjecthkaAnimationBinding(uint64_t p)
 namespace ns_cleanupLoadedObjecthkaAnimationBinding {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkaAnimationBinding;
 
-struct Object
+struct hkaAnimationBinding
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkaAnimationBinding(Object* p)
+void cleanupLoadedObjecthkaAnimationBinding(hkaAnimationBinding* p)
 {
     p->vf0(0);
 }

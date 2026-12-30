@@ -36,14 +36,14 @@ void finishLoadedObjecthkpPrismaticConstraintData(uint64_t *p,uint32_t finishing
 namespace ns_cleanupLoadedObjecthkpPrismaticConstraintData {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkpPrismaticConstraintData;
 
-struct Object
+struct hkpPrismaticConstraintData
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkpPrismaticConstraintData(Object* p)
+void cleanupLoadedObjecthkpPrismaticConstraintData(hkpPrismaticConstraintData* p)
 {
     p->vf0(0);
 }

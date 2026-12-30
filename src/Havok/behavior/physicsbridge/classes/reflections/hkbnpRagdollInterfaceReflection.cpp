@@ -32,7 +32,7 @@ void finishLoadedObjecthkbnpRagdollInterface(void* p)
 
 // @f4 0x141df3e10
 namespace ns_cleanupLoadedObjecthkbnpRagdollInterface {
-struct Object
+struct hkbnpRagdollInterface
 {
     virtual void Call(uint32_t flags); // slot 0
 
@@ -40,7 +40,7 @@ struct Object
 };
 
 // Calls virtual function 0 with 0.
-void Object::cleanupLoadedObjecthkbnpRagdollInterface()
+void hkbnpRagdollInterface::cleanupLoadedObjecthkbnpRagdollInterface()
 {
     Call(0);
 }

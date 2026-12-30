@@ -423,7 +423,7 @@ public:
 };
 
 // Source of the direct-at target.  Name and slot meanings are guesses.
-class hkbDirectAtTargetProvider {
+class BSIDirectAtModifierSingleton {
 public:
     virtual void unusedSlot0();
     virtual void getTarget(const hkbContext& context, int targetContext, hkBool& directAtTarget, hkVector4f& targetLocation, hkQsTransformf& worldTransform);
@@ -496,7 +496,7 @@ public:
     virtual void update(const hkbContext& context, float timestep);
 };
 
-extern hkbDirectAtTargetProvider* BSIDirectAtModifierSingleton_pInstanceS;
+extern BSIDirectAtModifierSingleton* BSIDirectAtModifierSingleton_pInstanceS;
 extern const char str_s_BSDirectAtModifier_s_m_startBoneIndex[];
 
 // src: PC_PDB_2019 0x141f65c70
@@ -912,16 +912,16 @@ BSDirectAtModifier::BSDirectAtModifier(const BSDirectAtModifier& mod)
 
 // @f4 0x141f66250
 namespace ns_BSDirectAtModifier_dtor {
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
-extern Allocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 void hkbNode_dtor(void* object);
 
@@ -939,8 +939,8 @@ void BSDirectAtModifier_dtor(BSDirectAtModifier* object)
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 2;
-        Allocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->unk20(object->m_boneChainIndices_m_data, bytes);
+        hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
+        allocator->bufFree(object->m_boneChainIndices_m_data, bytes);
     }
     object->m_boneChainIndices_m_data = 0;
     object->m_boneChainIndices_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
@@ -1012,18 +1012,18 @@ struct ArrayAllocator {AllocatorVtable* vtable;void FreeArray(void* data,unsigne
 extern ArrayAllocator hkContainerHeapAllocator_s_alloc;
 struct ArrayStorage {void* data;int count;unsigned capacity;void release(unsigned elementSize){unsigned cap=capacity;count=0;if((cap&0x80000000u)==0)hkContainerHeapAllocator_s_alloc.FreeArray(data,(cap&0x3fffffffu)*elementSize);data=0;capacity=0x80000000u;}};
 extern unsigned hkMemoryRouter_s_memoryRouter;extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned);
-struct Callback{virtual void v0();virtual void v1();virtual void Notify(void*,unsigned);};struct ThreadData{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;Callback* callback;};struct BSDirectAtModifier{void* vtable;unsigned short field08,size;unsigned field0c;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* field100;void* field108;void* field110;void* field118;void* field120;void* field128;void* field130;void* field138;void* field140;void* field148;void* field150;void* field158;void* field160;void* field168;void* field170;void* field178;void* field180;void* field188;void* field190;void* field198;ArrayStorage array;void hkbNode_dtor();BSDirectAtModifier* BSDirectAtModifier_scalar_deleting_dtor(unsigned);};
+struct hkMemoryAllocator{virtual void v0();virtual void blockAlloc();virtual void Notify(void*,unsigned);};struct ThreadData{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;hkMemoryAllocator* callback;};struct BSDirectAtModifier{void* vtable;unsigned short field08,size;unsigned field0c;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* field100;void* field108;void* field110;void* field118;void* field120;void* field128;void* field130;void* field138;void* field140;void* field148;void* field150;void* field158;void* field160;void* field168;void* field170;void* field178;void* field180;void* field188;void* field190;void* field198;ArrayStorage array;void hkbNode_dtor();BSDirectAtModifier* BSDirectAtModifier_scalar_deleting_dtor(unsigned);};
 BSDirectAtModifier* BSDirectAtModifier::BSDirectAtModifier_scalar_deleting_dtor(unsigned flags){array.release(2);hkbNode_dtor();if(flags&1){unsigned bytes=size==0xffff?0x1b0:size;ThreadData* thread=(ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);thread->callback->Notify(this,bytes);}return this;}
 }   // namespace ns_BSDirectAtModifier_scalar_deleting_dtor
 
 // @f4 0x141f66410
 namespace ns_BSIDirectAtModifierSingleton_GetTargetInfo {
-struct Handler {
+struct BSIDirectAtModifierSingleton {
     virtual void Unused0();
     virtual void Handle(void* first, uint32_t second, void* third, void* fourth, void* fifth);
 };
 
-extern Handler* BSIDirectAtModifierSingleton_pInstanceS;  // the registered handler
+extern BSIDirectAtModifierSingleton* BSIDirectAtModifierSingleton_pInstanceS;  // the registered handler
 
 // Forwards the call and its five arguments to the registered handler BSIDirectAtModifierSingleton_pInstanceS, when there is one.
 void BSIDirectAtModifierSingleton_GetTargetInfo(void* arContext, uint32_t aContext, void* arHasTarget, void* arLocation, void* arWorldTransform)

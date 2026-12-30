@@ -671,7 +671,7 @@ void Array::hkArrayBase_hkTrackerTypeTreeNode_pushBack(Allocator& alloc, const E
 
 // @f4 0x141ac77c0
 namespace ns_hkArray_clearAndDeallocate_hkTrackerTypeTreeNode {
-struct PhysicsAllocator
+struct hkMemoryAllocator
 {
     virtual void* Allocate(int32_t bytes);
     virtual void* AllocateBuffer(int32_t& bytes);
@@ -679,7 +679,7 @@ struct PhysicsAllocator
     virtual void Reserve(int32_t bytes);
     virtual void FreeBuffer(void* address, int32_t bytes);
 };
-extern PhysicsAllocator hkContainerTempAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;
 
 struct HandleArray
 {
@@ -696,7 +696,7 @@ void HandleArray::hkArray_clearAndDeallocate_hkTrackerTypeTreeNode()
     count = 0;
     if (capacity >= 0)
     {
-        PhysicsAllocator* allocator = &hkContainerTempAllocator_s_alloc;
+        hkMemoryAllocator* allocator = &hkContainerTempAllocator_s_alloc;
         allocator->FreeBuffer(entries, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(*entries)));
     }
     entries = 0;

@@ -42,7 +42,7 @@ struct CachedErrorMessageImpl : ICachedErrorMessage {
 };
 
 struct TESObjectREFR;
-struct VirtualMachine {
+struct IVirtualMachine {
     virtual void Slot00();
     virtual void Slot01();
     virtual void Slot02();
@@ -262,7 +262,7 @@ struct ApplyHavokImpulseFunctor {
     float y;
     float z;
     float magnitude;
-    VirtualMachine* vm;
+    IVirtualMachine* vm;
 };
 
 struct FunctorPointer {
@@ -299,14 +299,14 @@ void BSScript_ICachedErrorMessage_ctor(ICachedErrorMessage* message) throw();
 void BSScript_ICachedErrorMessage_dtor(ICachedErrorMessage* message) throw();
 void BSFixedString_ctor(BSFixedString* name) throw();
 void BSFixedString_dtor(BSFixedString* name) throw();
-void BSScript_IVirtualMachine_PostErrorToLogger_char_50_uint(VirtualMachine* vm, const char* text, unsigned int stackId, int severity) throw();
+void BSScript_IVirtualMachine_PostErrorToLogger_char_50_uint(IVirtualMachine* vm, const char* text, unsigned int stackId, int severity) throw();
 void MemoryManager_UpdateInitState(void* heap, void* flags) throw();
 void* MemoryManager_Allocate(void* heap, size_t size, size_t align, bool flag) throw();
 void atexit_atonexit(void (*function)()) throw();
 unsigned int* TESObjectREFR_GetHandle(TESObjectREFR* self, unsigned int* handle) throw();
 bool GameVM_QueuePostRenderCall(void* gameVM, const FunctorPointer& functor) throw();
 
-bool VirtualMachine::GameScript_latentMem_ObjectReference_ApplyHavokImpulse(unsigned int auiStackID, TESObjectREFR* self, float arg1, float arg2, float arg3, float arg4)
+bool IVirtualMachine::GameScript_latentMem_ObjectReference_ApplyHavokImpulse(unsigned int auiStackID, TESObjectREFR* self, float arg1, float arg2, float arg3, float arg4)
 {
     bool failed;
     failed = true;
@@ -513,7 +513,7 @@ extern "C" float mem_ObjectReference_GetHeadingAngle(
 // @f4 0x141407970
 namespace ns_GameScript_mem_ObjectReference_GetValuePercentage {
 // Stand-in for the script VM. Virtual slots 0-59 are not used by this function.
-struct VirtualMachine {
+struct IVirtualMachine {
     virtual void Slot00() {}
     virtual void Slot01() {}
     virtual void Slot02() {}
@@ -605,7 +605,7 @@ extern char BSScript_Internal_CachedErrorMessageImpl_char_vftable;
 extern float real_3f800000;
 
 // Papyrus native: returns the current value of an actor value as a fraction of its base value.
-float GameScript_mem_ObjectReference_GetValuePercentage(VirtualMachine* apVM, unsigned int auiStackID, ObjectReferenceStandIn* apSelf, void* arg1)
+float GameScript_mem_ObjectReference_GetValuePercentage(IVirtualMachine* apVM, unsigned int auiStackID, ObjectReferenceStandIn* apSelf, void* arg1)
 {
     float result = 0.0f;
     if (arg1 != 0) {

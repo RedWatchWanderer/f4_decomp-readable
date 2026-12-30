@@ -18,14 +18,14 @@ void finishLoadedObjecthkMemoryMeshVertexBuffer(void* apThis)
 namespace ns_cleanupLoadedObjecthkMemoryMeshVertexBuffer {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkMemoryMeshVertexBuffer;
 
-struct Object
+struct hkMemoryMeshVertexBuffer
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkMemoryMeshVertexBuffer(Object* p)
+void cleanupLoadedObjecthkMemoryMeshVertexBuffer(hkMemoryMeshVertexBuffer* p)
 {
     p->vf0(0);
 }

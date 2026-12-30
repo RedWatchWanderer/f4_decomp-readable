@@ -313,20 +313,20 @@ uint64_t BSPlatform_BSDownloadRequest_ctor(uint64_t self, uint64_t rhs)
 // @f4 0x1425e6300
 namespace ns_BSPlatform_BSDownloadRequest_operator_assign {
 // A reference-counted object whose first virtual method drops one reference.
-struct Counted {
+struct BSStorage {
     virtual void Release(uint32_t count) = 0;
 };
 
 // A slot holding a counted pointer that can take the reference from another slot.
 struct CountedSlot {
-    Counted* ptr;
+    BSStorage* ptr;
 
     void takeFrom(CountedSlot& src) {
         if (this == &src)
             return;
-        Counted* incoming = src.ptr;
+        BSStorage* incoming = src.ptr;
         src.ptr = nullptr;
-        Counted* held = ptr;
+        BSStorage* held = ptr;
         if (incoming != held) {
             if (held)
                 held->Release(1);
@@ -594,11 +594,11 @@ struct Object3
 
 struct Object4
 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4(bool);
+    virtual void _Copy();
+    virtual void _Move();
+    virtual void _Do_call();
+    virtual void _Target_type();
+    virtual void _Delete_this(bool);
 };
 
 void BSFixedString_operator_assign_2(void*, void*);
@@ -620,7 +620,7 @@ Object2* BSPlatform_BSAsyncRequest_operator_assign(Object2* apArg1, Object* rhs)
             if (lhsCallback->m18 != 0)
             {
                 Object4* owner = lhsCallback->m18;
-                owner->vf4(owner != (Object4*)lhsCallback);
+                owner->_Delete_this(owner != (Object4*)lhsCallback);
                 lhsCallback->m18 = 0;
             }
             std_Func_class_Resetm_BSPlatform_BNetResult(lhsCallback, rhsCallback);
@@ -634,7 +634,7 @@ Object2* BSPlatform_BSAsyncRequest_operator_assign(Object2* apArg1, Object* rhs)
 namespace ns_BSPlatform_BSAsyncRequest_operator_assign_char {
 struct Callable
 {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void _Copy(); virtual void _Move(); virtual void _Do_call(); virtual void _Target_type();
     virtual void Release(bool isInline);        // 0x20
 };
 

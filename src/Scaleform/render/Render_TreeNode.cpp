@@ -26,14 +26,14 @@ struct Context
 struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual Object4* vf10(int, int);
 };
@@ -689,7 +689,7 @@ struct Data
     uint64_t RendererString;
 };
 
-struct Allocator
+struct MemoryHeap
 {
     virtual void unk00();
     virtual void unk08();
@@ -706,7 +706,7 @@ struct Allocator
     virtual void unk60(void* block);
 };
 
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_RefCountImplCore_dtor(Data* owner);
 
@@ -721,9 +721,9 @@ void Scaleform_Render_UserDataState_Data_dtor(Data* owner)
 
 // @f4 0x1421ccbb0
 namespace ns_Scaleform_NewOverrideBase_71_operator_new {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -742,7 +742,7 @@ struct Object
     virtual void vf14(void*, void*, void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_NewOverrideBase_71_operator_new(void* sz, void* adr)
 {
@@ -754,28 +754,28 @@ void Scaleform_NewOverrideBase_71_operator_new(void* sz, void* adr)
 
 // @f4 0x1421ccbe0
 namespace ns_Scaleform_RefCountBaseStatImpl_Scaleform_RefCountImpl_2_operator_new {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
+    virtual void Realloc();
+    virtual void Free();
     virtual void vf13();
     virtual void vf14(void*, void*, void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_RefCountBaseStatImpl_Scaleform_RefCountImpl_2_operator_new(void* sz, void* adr)
 {
@@ -787,28 +787,28 @@ void Scaleform_RefCountBaseStatImpl_Scaleform_RefCountImpl_2_operator_new(void* 
 
 // @f4 0x1421ccc10
 namespace ns_Scaleform_RefCountBaseStatImpl_Scaleform_RefCountImpl_71_operator_new {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
+    virtual void Realloc();
+    virtual void Free();
     virtual void vf13();
     virtual void vf14(void*, void*, void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_RefCountBaseStatImpl_Scaleform_RefCountImpl_71_operator_new(void* sz, void* adr)
 {
@@ -882,7 +882,7 @@ struct Object;
 struct Object2;
 struct Object3;
 struct Object4;
-struct Object5;
+struct MemoryHeap;
 
 struct Object
 {
@@ -907,7 +907,7 @@ struct Object4
     int m0;
 };
 
-struct Object5
+struct MemoryHeap
 {
     virtual void unk0();
     virtual void unk8();
@@ -943,7 +943,7 @@ void* Scaleform_Render_TreeNodeArray_operator_assign(Object* apArg1, Object2* sr
         Object4* sub2 = (Object4*)(((unsigned __int64)value6) & 0xfffffffffffffffe);
         if (_InterlockedDecrement((long*)&sub2->m0) == 0)
         {
-            (*reinterpret_cast<Object5**>(&Scaleform_Memory_pGlobalHeap))->unk60(sub2);
+            (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->unk60(sub2);
         }
     }
     void* value8 = (*(void**)&src->m0);
@@ -955,26 +955,26 @@ void* Scaleform_Render_TreeNodeArray_operator_assign(Object* apArg1, Object2* sr
 
 // @f4 0x1421ccf90
 namespace ns_Scaleform_Render_Matrix3x4Ref_float_scalar_deleting_dtor {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImplCore_dtor(void*, int);
 
 void* Scaleform_Render_Matrix3x4Ref_float_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -982,7 +982,7 @@ void* Scaleform_Render_Matrix3x4Ref_float_scalar_deleting_dtor(void* apArg1, int
     Scaleform_RefCountImplCore_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -990,26 +990,26 @@ void* Scaleform_Render_Matrix3x4Ref_float_scalar_deleting_dtor(void* apArg1, int
 
 // @f4 0x1421ccfd0
 namespace ns_Scaleform_Render_Matrix4x4Ref_float_scalar_deleting_dtor {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImplCore_dtor(void*, int);
 
 void* Scaleform_Render_Matrix4x4Ref_float_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1017,7 +1017,7 @@ void* Scaleform_Render_Matrix4x4Ref_float_scalar_deleting_dtor(void* apArg1, int
     Scaleform_RefCountImplCore_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -1025,26 +1025,26 @@ void* Scaleform_Render_Matrix4x4Ref_float_scalar_deleting_dtor(void* apArg1, int
 
 // @f4 0x1421cd010
 namespace ns_Scaleform_Render_RectRef_float_scalar_deleting_dtor {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImplCore_dtor(void*, int);
 
 void* Scaleform_Render_RectRef_float_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1052,7 +1052,7 @@ void* Scaleform_Render_RectRef_float_scalar_deleting_dtor(void* apArg1, int apAr
     Scaleform_RefCountImplCore_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -1060,26 +1060,26 @@ void* Scaleform_Render_RectRef_float_scalar_deleting_dtor(void* apArg1, int apAr
 
 // @f4 0x1421cd050
 namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_UserDataState {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImplCore_dtor(void*, int);
 
 void* Scaleform_RefCountBase_scalar_deleting_dtor_UserDataState(void* apArg1, int apArg2)
@@ -1087,7 +1087,7 @@ void* Scaleform_RefCountBase_scalar_deleting_dtor_UserDataState(void* apArg1, in
     Scaleform_RefCountImplCore_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -1095,26 +1095,26 @@ void* Scaleform_RefCountBase_scalar_deleting_dtor_UserDataState(void* apArg1, in
 
 // @f4 0x1421cd090
 namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_Scale9GridRect {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImplCore_dtor(void*, int);
 
 void* Scaleform_RefCountBase_scalar_deleting_dtor_Scale9GridRect(void* apArg1, int apArg2)
@@ -1122,7 +1122,7 @@ void* Scaleform_RefCountBase_scalar_deleting_dtor_Scale9GridRect(void* apArg1, i
     Scaleform_RefCountImplCore_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -1130,9 +1130,9 @@ void* Scaleform_RefCountBase_scalar_deleting_dtor_Scale9GridRect(void* apArg1, i
 
 // @f4 0x1421cd0d0
 namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_Matrix3x4 {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -1149,7 +1149,7 @@ struct Object
     virtual void vf12(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImplCore_dtor(void*, int);
 
 void* Scaleform_RefCountBase_scalar_deleting_dtor_Matrix3x4(void* apArg1, int apArg2)
@@ -1165,26 +1165,26 @@ void* Scaleform_RefCountBase_scalar_deleting_dtor_Matrix3x4(void* apArg1, int ap
 
 // @f4 0x1421cd110
 namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_Matrix4x4 {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImplCore_dtor(void*, int);
 
 void* Scaleform_RefCountBase_scalar_deleting_dtor_Matrix4x4(void* apArg1, int apArg2)
@@ -1192,7 +1192,7 @@ void* Scaleform_RefCountBase_scalar_deleting_dtor_Matrix4x4(void* apArg1, int ap
     Scaleform_RefCountImplCore_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -1200,26 +1200,26 @@ void* Scaleform_RefCountBase_scalar_deleting_dtor_Matrix4x4(void* apArg1, int ap
 
 // @f4 0x1421cd150
 namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_Rect {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImplCore_dtor(void*, int);
 
 void* Scaleform_RefCountBase_scalar_deleting_dtor_Rect(void* apArg1, int apArg2)
@@ -1227,7 +1227,7 @@ void* Scaleform_RefCountBase_scalar_deleting_dtor_Rect(void* apArg1, int apArg2)
     Scaleform_RefCountImplCore_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -1245,16 +1245,16 @@ struct RefObj
     long refCount;
 };
 
-struct AllocManager
+struct MemoryHeap
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
     virtual void unk40();
     virtual void unk48();
     virtual void unk50();
@@ -1277,7 +1277,7 @@ Data* Scaleform_Render_UserDataState_Data_scalar_deleting_dtor(Data* ptr, uint32
     RefObj* object = (RefObj*)(ptr->RendererString & 0xfffffffffffffffc);
     if (_InterlockedDecrement(&object->refCount) == 0)
     {
-        AllocManager* manager = (*reinterpret_cast<AllocManager**>(reinterpret_cast<Object**>(&Scaleform_Memory_pGlobalHeap)));
+        MemoryHeap* manager = (*reinterpret_cast<MemoryHeap**>(reinterpret_cast<Object**>(&Scaleform_Memory_pGlobalHeap)));
         manager->Release(object);
     }
 
@@ -1285,7 +1285,7 @@ Data* Scaleform_Render_UserDataState_Data_scalar_deleting_dtor(Data* ptr, uint32
 
     if (flags & 1)
     {
-        AllocManager* manager = (*reinterpret_cast<AllocManager**>(reinterpret_cast<Object**>(&Scaleform_Memory_pGlobalHeap)));
+        MemoryHeap* manager = (*reinterpret_cast<MemoryHeap**>(reinterpret_cast<Object**>(&Scaleform_Memory_pGlobalHeap)));
         manager->Release(ptr);
     }
 
@@ -1295,9 +1295,9 @@ Data* Scaleform_Render_UserDataState_Data_scalar_deleting_dtor(Data* ptr, uint32
 
 // @f4 0x1421cd1f0
 namespace ns_Scaleform_Render_Scale9GridRect_scalar_deleting_dtor {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -1314,7 +1314,7 @@ struct Object
     virtual void vf12(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImplCore_dtor(void*, int);
 
 void* Scaleform_Render_Scale9GridRect_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1330,9 +1330,9 @@ void* Scaleform_Render_Scale9GridRect_scalar_deleting_dtor(void* apArg1, int apA
 
 // @f4 0x1421cd230
 namespace ns_Scaleform_Render_TreeCacheContainer_scalar_deleting_dtor {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -1349,7 +1349,7 @@ struct Object
     virtual void vf12(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_Render_TreeCacheContainer_dtor(void*, int);
 
 void* Scaleform_Render_TreeCacheContainer_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1415,7 +1415,7 @@ int64_t Scaleform_Render_TreeNode_Clone(uint64_t self,uint64_t context)
 
 // @f4 0x1421cd530
 namespace ns_Scaleform_Render_TreeContainer_NodeData_CloneCreate {
-struct Heap {
+struct MemoryHeap {
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
@@ -1430,7 +1430,7 @@ struct Heap {
 };
 
 struct Context {
-    Heap* pHeap;
+    MemoryHeap* pHeap;
 };
 
 
@@ -1949,7 +1949,7 @@ namespace Scaleform
 
 // @f4 0x1421cdb20
 namespace ns_Scaleform_Render_TreeNode_DisableBatching {
-struct Allocator_t;
+struct MemoryHeap;
 struct Obj_t;
 
 struct Table_t { uint8_t pad[0x28]; void* entries[1]; };
@@ -1967,10 +1967,10 @@ struct Obj_t {
 };
 struct Result_t { void* unk; Obj_t* value; };
 
-struct Allocator_t {
+struct MemoryHeap {
     virtual void v0()=0; virtual void v1()=0; virtual void v2()=0; virtual void v3()=0;
     virtual void v4()=0; virtual void v5()=0; virtual void v6()=0; virtual void v7()=0;
-    virtual void v8()=0; virtual void v9()=0; virtual void v10()=0; virtual void v11()=0;
+    virtual void v8()=0; virtual void v9()=0; virtual void DestroyArena()=0; virtual void v11()=0;
     virtual void v12()=0; virtual void v13()=0;
     virtual Obj_t* create(void*, uint32_t, int*) = 0;
 };
@@ -1981,7 +1981,7 @@ struct Spill {
 };
 
 extern "C" {
-extern Allocator_t* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern uint8_t Scaleform_Render_UserDataState_InterfaceImpl;
 extern void* Scaleform_Render_UserDataState_Data_vftable;
 extern void* Scaleform_RefCountImplCore_vftable;
@@ -2015,7 +2015,7 @@ void Scaleform_Render_TreeNode_DisableBatching(void* source, bool flag)
         object = result->value;
         if (object != 0) Scaleform_RefCountImpl_AddRef(object);
     } else {
-        Allocator_t* alloc = Scaleform_Memory_pGlobalHeap;
+        MemoryHeap* alloc = Scaleform_Memory_pGlobalHeap;
         int state = 2;
         object = alloc->create(source, 0x28, &state);
         if (object != 0) {

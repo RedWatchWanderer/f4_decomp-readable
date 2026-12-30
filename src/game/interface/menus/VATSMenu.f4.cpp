@@ -3744,7 +3744,7 @@ public:
     virtual void Unused360(), Unused368(), Unused370(), Unused378(), Unused380(), Unused388();
     virtual void Unused390(), Unused398(), Unused3A0(), Unused3A8(), Unused3B0(), Unused3B8();
     virtual void Unused3C0(), Unused3C8(), Unused3D0(), Unused3D8(), Unused3E0(), Unused3E8();
-    virtual bool Unknown3F0() const;   // meaning unknown
+    virtual bool IsChild() const;   // meaning unknown
     virtual void Unused3F8(), Unused400(), Unused408(), Unused410(), Unused418(), Unused420();
     virtual void Unused428(), Unused430(), Unused438(), Unused440(), Unused448(), Unused450();
     virtual void Unused458();
@@ -3916,7 +3916,7 @@ namespace VATSMenuPrivate
         bool bValid = false;
         NiPointer<Actor> spactor;
         BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(ahActor, spactor);
-        if (spactor && !spactor->Unknown3F0() && !spactor->IsFlag26Set() && !spactor->GetGhost() &&
+        if (spactor && !spactor->IsChild() && !spactor->IsFlag26Set() && !spactor->GetGhost() &&
             spactor->pCurrentProcess && spactor->pCurrentProcess->GetFadeState() == 0 &&
             ((spactor->uiUnknown130 & 0x1E0000) == 0xE0000 || !spactor->IsDead(false)))
         {

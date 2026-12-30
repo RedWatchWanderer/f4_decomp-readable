@@ -158,16 +158,16 @@ public:
     virtual void deleteThisReferencedObject();
     virtual void allocateTemps();
     virtual void solveJacobians();
-    virtual void vf06();
-    virtual void vf07();
-    virtual void vf08();
-    virtual void vf09();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
+    virtual void getContactSolverType();
+    virtual void createInjectors();
+    virtual void destroyInjectors();
+    virtual void bindInjectors();
+    virtual void flushInjectors();
+    virtual void initInjector();
+    virtual void setMergeFriction();
+    virtual void injectJacobian();
+    virtual void initConstants();
+    virtual void hintUsingSameBodies();
     virtual void onJacobiansBuilt(hknpCsContactJacInjector* jacInjector);
 };
 

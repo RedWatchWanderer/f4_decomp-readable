@@ -973,7 +973,7 @@ template struct hkArray<Elem>;
 // @f4 0x14191c1d0
 namespace ns_hkArray_hkTaskGraph_Dependency_hkContainerTempAllocator_dtor {
 // The heap every buffer's block comes from: an object with a virtual free entry.
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -982,7 +982,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-extern Allocator hkContainerTempAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;
 
 // Frees the buffer's block and marks the buffer empty.
 void hkArray_hkTaskGraph_Dependency_hkContainerTempAllocator_dtor(ValueBuffer* buffer)
@@ -992,7 +992,7 @@ void hkArray_hkTaskGraph_Dependency_hkContainerTempAllocator_dtor(ValueBuffer* b
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
-        Allocator* allocator = &hkContainerTempAllocator_s_alloc;
+        hkMemoryAllocator* allocator = &hkContainerTempAllocator_s_alloc;
         allocator->Deallocate(buffer->data, bytes);
     }
     buffer->data = 0;
@@ -1131,7 +1131,7 @@ template struct hkArray<Elem>;
 
 // @f4 0x14191c3f0
 namespace ns_hknpHBPTreeVsTreeTask_dtor {
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
     virtual void unk08();
@@ -1164,7 +1164,7 @@ void hknpHBPTreeVsTreeTask_dtor(hknpHBPTreeVsTreeTask* buffer)
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        Allocator* allocator = reinterpret_cast<Allocator*>(&hkContainerHeapAllocator_s_alloc);
+        hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc);
         allocator->unk20(buffer->data, bytes);
     }
     buffer->data = 0;
@@ -1179,7 +1179,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void* hkBaseObject_vftable;
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
     virtual void v1();
     virtual void Free(void* p, uint32_t size);
@@ -1187,7 +1187,7 @@ struct Allocator {
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -1208,7 +1208,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void* hkBaseObject_vftable;
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
     virtual void v1();
     virtual void Free(void* p, uint32_t size);
@@ -1216,7 +1216,7 @@ struct Allocator {
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -1237,7 +1237,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void* hkBaseObject_vftable;
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
     virtual void v1();
     virtual void Free(void* p, uint32_t size);
@@ -1245,7 +1245,7 @@ struct Allocator {
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {

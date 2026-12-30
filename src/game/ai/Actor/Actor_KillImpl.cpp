@@ -120,18 +120,18 @@ struct ActorState {
 };
 
 struct ActionObject {
-    virtual void vf00(); virtual void vf08(); virtual void vf10(); virtual void vf18();
-    virtual void vf20(); virtual void vf28(); virtual void vf30(); virtual void vf38();
-    virtual void vf40(); virtual void vf48(); virtual void vf50(); virtual void vf58();
-    virtual void vf60(); virtual void vf68(); virtual void vf70(); virtual void vf78();
-    virtual void vf80(); virtual void vf88(); virtual void vf90(); virtual void vf98();
-    virtual void vfa0(); virtual void vfa8(); virtual void vfb0(); virtual void vfb8();
-    virtual void vfc0(); virtual void vfc8(); virtual void vfd0(); virtual void vfd8();
-    virtual void vfe0(); virtual void vfe8(); virtual void vff0(); virtual void vff8();
-    virtual void vf100(); virtual void vf108(); virtual void vf110(); virtual void vf118();
-    virtual void vf120(); virtual void vf128(); virtual void vf130(); virtual void vf138();
-    virtual void vf140(); virtual void vf148(); virtual void vf150(); virtual void vf158();
-    virtual void vf160(); virtual void vf168(); virtual void vf170();
+    virtual void vf00(); virtual void DeleteThis(); virtual void GetRTTI(); virtual void vf18();
+    virtual void vf20(); virtual void IsSwitchNode(); virtual void IsFadeNode(); virtual void IsMultiBoundNode();
+    virtual void IsGeometry(); virtual void IsTriStrips(); virtual void IsTriShape(); virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape(); virtual void IsSubIndexTriShape(); virtual void IsNiGeometry(); virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape(); virtual void IsParticlesGeom(); virtual void IsParticleSystem(); virtual void IsLinesGeom();
+    virtual void IsLight(); virtual void IsBhkNiCollisionObject(); virtual void IsBhkBlendCollisionObject(); virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint(); virtual void IsbhkNPCollisionObject(); virtual void CreateClone(); virtual void LoadBinary();
+    virtual void LinkObject(); virtual void RegisterStreamables(); virtual void SaveBinary(); virtual void IsEqual();
+    virtual void ProcessClone(); virtual void PostLinkObject(); virtual void StreamCanSkip(); virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize(); virtual void GetGroup(); virtual void SetGroup(); virtual void IsNiControllerManager();
+    virtual void SetSceneGraphObject(); virtual void UpdateWorldData(); virtual void Initialize(); virtual void Convert();
+    virtual void LockMotionImpl(); virtual void CreateInstance(); virtual void AddToWorld();
     virtual void Stop();
 };
 

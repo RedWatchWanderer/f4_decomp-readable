@@ -447,13 +447,13 @@ class TESFullName
 {
 public:
     virtual ~TESFullName();
-    virtual void fn01();
-    virtual void fn02();
-    virtual void fn03();
-    virtual void fn04();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void fn05();
     virtual void fn06();
-    virtual void fn07();
+    virtual void GetFullNameLength();
     virtual const char* GetFullName();                           // slot 8
     void TESFullName_LoadFullNameChunk(TESFile* file);                            // loads FULL
 
@@ -810,31 +810,31 @@ namespace ns_BGSCameraPath_CheckParents {
 class TESForm {
 public:
     virtual ~TESForm();
-    virtual void Reserved1();
-    virtual void Reserved2();
-    virtual void Reserved3();
-    virtual void Reserved4();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void Reserved5();
     virtual void Reserved6();
-    virtual void Reserved7();
-    virtual void Reserved8();
-    virtual void Reserved9();
-    virtual void Reserved10();
-    virtual void Reserved11();
-    virtual void Reserved12();
-    virtual void Reserved13();
-    virtual void Reserved14();
-    virtual void Reserved15();
-    virtual void Reserved16();
-    virtual void Reserved17();
-    virtual void Reserved18();
-    virtual void Reserved19();
-    virtual void Reserved20();
-    virtual void Reserved21();
-    virtual void Reserved22();
-    virtual void Reserved23();
-    virtual void Reserved24();
-    virtual void Reserved25();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange();
+    virtual void RemoveChange();
+    virtual void FindInFileFast();
+    virtual void CheckSaveGame();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void InitItemImpl();
+    virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType();
     virtual void GetDebugName(char *text, unsigned size);
     char formState[0x18];
 };

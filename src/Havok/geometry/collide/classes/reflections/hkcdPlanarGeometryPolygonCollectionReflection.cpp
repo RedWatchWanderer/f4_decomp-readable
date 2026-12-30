@@ -21,14 +21,14 @@ void finishLoadedObjecthkcdPlanarGeometryPolygonCollection(void* apThis)
 namespace ns_cleanupLoadedObjecthkcdPlanarGeometryPolygonCollection {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkcdPlanarGeometryPolygonCollection;
 
-struct Object
+struct hkcdPlanarGeometryPolygonCollection
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkcdPlanarGeometryPolygonCollection(Object* p)
+void cleanupLoadedObjecthkcdPlanarGeometryPolygonCollection(hkcdPlanarGeometryPolygonCollection* p)
 {
     p->vf0(0);
 }

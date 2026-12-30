@@ -1114,12 +1114,12 @@ extern Allocator hkContainerHeapAllocator_s_alloc;
 
 // The heap's interface as this function uses it: a virtual buffer request that
 // takes the wanted byte count and writes back the byte count it handed out.
-class BufferHeap {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void* unk18(int& byteCount);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void* bufAlloc(int& byteCount);
 };
 
 // A block of 32-bit items with its item count and its capacity, whose top bit
@@ -1128,10 +1128,10 @@ struct ItemArray {
     enum { kNotOwned = 0x80000000 };
 
     // Requests room for count items; count comes back as the room really given.
-    static uint32_t* Allocate(BufferHeap& heap, int& count)
+    static uint32_t* Allocate(hkMemoryAllocator& heap, int& count)
     {
         int byteCount = count * static_cast<int>(sizeof(uint32_t));
-        uint32_t* block = static_cast<uint32_t*>(heap.unk18(byteCount));
+        uint32_t* block = static_cast<uint32_t*>(heap.bufAlloc(byteCount));
         count = byteCount / static_cast<int>(sizeof(uint32_t));
         return block;
     }
@@ -1149,7 +1149,7 @@ ItemArray* hkArray_int_hkContainerHeapAllocator_ctor(ItemArray* array, int n)
     array->capacityAndFlags = static_cast<int>(ItemArray::kNotOwned);
     int size = n;
     uint32_t* block = n != 0
-        ? ItemArray::Allocate(*reinterpret_cast<BufferHeap*>(&hkContainerHeapAllocator_s_alloc), n)
+        ? ItemArray::Allocate(*reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc), n)
         : 0;
     array->size = size;
     array->data = block;
@@ -1473,7 +1473,7 @@ void hkArray_hkaNURBS_Point_hkContainerHeapAllocator_dtor(PhysicsArrayStorage* a
 // @f4 0x141fc76c0
 namespace ns_hkaMatrix_float_dtor {
 // The heap every buffer's block comes from: an object with a virtual free entry.
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -1482,7 +1482,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-extern Allocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 // Frees the buffer's block and marks the buffer empty.
 void hkaMatrix_float_dtor(ValueBuffer* buffer)
@@ -1492,7 +1492,7 @@ void hkaMatrix_float_dtor(ValueBuffer* buffer)
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
-        Allocator* allocator = &hkContainerHeapAllocator_s_alloc;
+        hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
         allocator->Deallocate(buffer->data, bytes);
     }
     buffer->data = 0;
@@ -1503,8 +1503,8 @@ void hkaMatrix_float_dtor(ValueBuffer* buffer)
 // @f4 0x141fc7720
 namespace ns_hkaSparseLSQMatrix_float_dtor {
 // Reference: FNV hkpconvexpiecestreamdataclass.cpp and matched local task-0826 array helper. This target has three dword arrays and no base/vtable finalization.
-struct Allocator {virtual void slot0();virtual void slot1();virtual void slot2();virtual void slot3();virtual void ReturnMemory(void*,int);};extern Allocator hkContainerHeapAllocator_s_alloc;
-template<class T>struct Array {T* data;int count,capacity;void Clear(Allocator& allocator){count=0;if((capacity&0x80000000)==0)allocator.ReturnMemory(data,(capacity&0x3fffffff)*sizeof(T));data=0;capacity=0x80000000;}};
+struct hkMemoryAllocator {virtual void slot0();virtual void blockAlloc();virtual void blockFree();virtual void bufAlloc();virtual void ReturnMemory(void*,int);};extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
+template<class T>struct Array {T* data;int count,capacity;void Clear(hkMemoryAllocator& allocator){count=0;if((capacity&0x80000000)==0)allocator.ReturnMemory(data,(capacity&0x3fffffff)*sizeof(T));data=0;capacity=0x80000000;}};
 struct Object {Array<int> first,second,third;void hkaSparseLSQMatrix_float_dtor();};
 void Object::hkaSparseLSQMatrix_float_dtor(){third.Clear(hkContainerHeapAllocator_s_alloc);second.Clear(hkContainerHeapAllocator_s_alloc);first.Clear(hkContainerHeapAllocator_s_alloc);}
 }   // namespace ns_hkaSparseLSQMatrix_float_dtor
@@ -2172,11 +2172,11 @@ template class LocalHkArrayBase<Element>;
 // @f4 0x141fc8540
 namespace ns_hkArray_hkaNURBS_Point_hkContainerHeapAllocator_clearAndDeallocate {
 // The Havok container heap allocator; slot 4 frees a buffer.
-struct HeapAllocator {
+struct hkMemoryAllocator {
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void BufFree(void* buffer, int32_t bytes);
 };
 // The allocator instance (hkContainerHeapAllocator::s_alloc).
@@ -2202,7 +2202,7 @@ void HavokArray::hkArray_hkaNURBS_Point_hkContainerHeapAllocator_clearAndDealloc
     size = 0;
     if (capacity >= 0)
     {
-        reinterpret_cast<HeapAllocator*>(hkContainerHeapAllocator_s_alloc)->BufFree(data, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(Point)));
+        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->BufFree(data, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(Point)));
     }
     data = NULL;
     capacity = static_cast<int32_t>(0x80000000);

@@ -56,11 +56,11 @@ void InitializeHavokSystem()
 
 // @f4 0x141dbad60
 namespace ns_BSHavok_KillSDM {
-struct Instance {
+struct HavokThreadMemorySink {
     virtual void Destroy(uint32_t flags);
 };
 
-extern Instance* BSTSingletonSDMBase_pinstanceS_HavokThreadMemorySink;  // the current instance
+extern HavokThreadMemorySink* BSTSingletonSDMBase_pinstanceS_HavokThreadMemorySink;  // the current instance
 
 void bhkWorld_QuitSystem();
 
@@ -260,7 +260,7 @@ struct HashNode {
 struct HashTable {
     uint32_t unk00;
     uint32_t mask;
-    uint64_t unk08;
+    uint64_t m_next;
     HashNode* end;
 };
 
@@ -1107,11 +1107,11 @@ void BSTSingletonSDMBase_InitSDM_HavokThreadMemorySink()
 
 // @f4 0x141dbc1f0
 namespace ns_BSTSingletonSDM_KillSDM_HavokThreadMemorySink {
-class SharedObjectForShutdown {
+class HavokThreadMemorySink {
 public:
     virtual void Destroy(bool releaseStorage);
 };
-extern SharedObjectForShutdown* BSTSingletonSDMBase_pinstanceS_HavokThreadMemorySink;
+extern HavokThreadMemorySink* BSTSingletonSDMBase_pinstanceS_HavokThreadMemorySink;
 
 // src: REASONED; Runs the virtual destructor and clears the static pointer.
 void BSTSingletonSDM_KillSDM_HavokThreadMemorySink() {

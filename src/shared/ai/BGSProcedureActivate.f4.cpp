@@ -88,8 +88,8 @@ public:
 class BGSProcedureActivateExecState_Factory {
 public:
     virtual void v00();
-    virtual void v08();
-    virtual void v10(IAIWorldLocation* loc);
+    virtual void Create();
+    virtual void Destroy(IAIWorldLocation* loc);
 };
 
 extern void AttachReference_UnregisterSink(void* p);
@@ -139,7 +139,7 @@ void BGSProcedureActivateExecState::RecycleChildren()
         typedef BSTFactoryManager<BSFixedString, IBSTCreator<IAIWorldLocation>, 16, BSTSingletonImplicit> FactoryMgrT;
         BGSProcedureActivateExecState_Factory* fac = BSTFactoryManager_GetFactory_IAIWorldLocation(&BSTSingletonImplicit<FactoryMgrT>::QInstance(), key);
         if (fac) {
-            fac->v10(loc);
+            fac->Destroy(loc);
         }
     }
     pLocation = 0;

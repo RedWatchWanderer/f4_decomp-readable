@@ -3,7 +3,7 @@
 
 // @f4 0x141994b40
 struct Object;
-struct Object2;
+struct hkMemoryAllocator;
 struct Object4;
 struct Object3;
 
@@ -14,20 +14,20 @@ struct Object
     int32_t mc;
 };
 
-struct Object2
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4(void*, int);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void*, int);
 };
 
 struct Object4
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2(Object*, int);
+    virtual void blockAlloc();
+    virtual void blockFree(Object*, int);
 };
 
 struct Object3
@@ -63,13 +63,13 @@ Object* hkFreeListArray_scalar_deleting_dtor_hknpMaterial(Object* apArg1, int ap
     int c = apArg1->mc;
     if (c >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m0, (c & 0x3fffffff) * 0x50);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m0, (c & 0x3fffffff) * 0x50);
     }
     apArg1->m0 = 0;
     apArg1->mc = 0x80000000;
     if ((apArg2 & 1) != 0)
     {
-        TlsGetValue(hkMemoryRouter_s_memoryRouter)->m58->vf2(apArg1, 0x18);
+        TlsGetValue(hkMemoryRouter_s_memoryRouter)->m58->blockFree(apArg1, 0x18);
     }
     return apArg1;
 }

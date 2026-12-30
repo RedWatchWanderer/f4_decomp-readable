@@ -10,7 +10,7 @@
 // @f4 0x14055a6c0
 namespace ns_TESWordOfPower_ctor {
 
-struct Member30
+struct BGSLocalizedString
 {
 	char data[0x8];
 };
@@ -23,7 +23,7 @@ struct TESWordOfPower
 	char pad1b[0x5];
 	void** pVtable20;
 	BGSLocalizedString strFullName;
-	Member30 Translation;
+	BGSLocalizedString Translation;
 };
 void TESForm_ctor(TESWordOfPower* apThis);
 extern void* TESFullName_vftable[];
@@ -47,7 +47,7 @@ TESWordOfPower* TESWordOfPower_ctor(TESWordOfPower* apThis)
 // @f4 0x14055a720
 namespace ns_TESWordOfPower_dtor {
 
-struct Member30
+struct BGSLocalizedString
 {
 	char data[0x8];
 };
@@ -58,7 +58,7 @@ struct TESWordOfPower
 	char pad08[0x18];
 	void** pVtable20;
 	BGSLocalizedString strFullName;
-	Member30 Translation;
+	BGSLocalizedString Translation;
 };
 extern void* TESWordOfPower_vftable_TESForm[];
 extern void* TESWordOfPower_vftable_TESFullName[];

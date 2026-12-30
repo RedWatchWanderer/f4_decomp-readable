@@ -14,21 +14,21 @@ class File
 {
 public:
     virtual void v0();
-    virtual void v1();
-    virtual bool v2();
-    virtual void v3();
-    virtual void v4();
-    virtual Item* v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual int v10(void* arg, int flag);
-    virtual void v11();
-    virtual void v12();
-    virtual void v13();
-    virtual void v14();
-    virtual void v15(Item* item, int flag);
+    virtual void GetFilePath();
+    virtual bool IsValid();
+    virtual void IsWritable();
+    virtual void Tell();
+    virtual Item* LTell();
+    virtual void GetLength();
+    virtual void LGetLength();
+    virtual void GetErrorCode();
+    virtual void Write();
+    virtual int Read(void* arg, int flag);
+    virtual void SkipBytes();
+    virtual void BytesAvailable();
+    virtual void Flush();
+    virtual void Seek();
+    virtual void LSeek(Item* item, int flag);
 };
 
 struct FileHeaderReaderImpl
@@ -39,7 +39,7 @@ struct FileHeaderReaderImpl
 FileHeaderReaderImpl* Scaleform_Render_FileHeaderReaderImpl_ctor(FileHeaderReaderImpl* out, File* file, void* header, uint64_t headerSize, void* tempBuffer, uint8_t sizeNeeded)
 {
     out->pHeader = 0;
-    if (file && file->v2())
+    if (file && file->IsValid())
     {
         if (header && headerSize >= sizeNeeded)
         {
@@ -47,9 +47,9 @@ FileHeaderReaderImpl* Scaleform_Render_FileHeaderReaderImpl_ctor(FileHeaderReade
         }
         else
         {
-            Item* item = file->v5();
-            int result = file->v10(tempBuffer, sizeNeeded);
-            file->v15(item, 0);
+            Item* item = file->LTell();
+            int result = file->Read(tempBuffer, sizeNeeded);
+            file->LSeek(item, 0);
             if (result >= sizeNeeded)
                 out->pHeader = tempBuffer;
         }
@@ -81,11 +81,11 @@ struct FileImageSource
 struct File
 {
     virtual void vf0();
-    virtual void vf2() throw();
-    virtual void vf3();
-    virtual void vf1();
-    virtual void vf4();
-    virtual void* vf5();
+    virtual void GetFilePath() throw();
+    virtual void IsValid();
+    virtual void IsWritable();
+    virtual void Tell();
+    virtual void* LTell();
 };
 
 extern unsigned char Scaleform_RefCountImplCore_vftable[];
@@ -105,7 +105,7 @@ FileImageSource* Scaleform_Render_FileImageSource_ctor(FileImageSource* apArg1, 
     }
     (&apArg1->pFile)[0] = file;
     (&apArg1->FileLen)[0] = len;
-    (&apArg1->m28)[0] = file->vf5();
+    (&apArg1->m28)[0] = file->LTell();
     return apArg1;
 }
 }   // namespace ns_Scaleform_Render_FileImageSource_ctor
@@ -251,7 +251,7 @@ void FileImageSource::Scaleform_Render_FileImageSource_dtor()
 
 // @f4 0x142423430
 namespace ns_Scaleform_Render_ImageScanlineBufferImpl_dtor {
-class DispatchInterface_17 {
+class MemoryHeap {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -278,7 +278,7 @@ void Scaleform_Render_ImageScanlineBufferImpl_dtor(uint64_t self)
     }
     const uint64_t value2 = Scaleform_Memory_pGlobalHeap;
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-    reinterpret_cast<DispatchInterface_17*>(value2)->Invoke(value3);
+    reinterpret_cast<MemoryHeap*>(value2)->Invoke(value3);
     return;
 }
 }   // namespace ns_Scaleform_Render_ImageScanlineBufferImpl_dtor
@@ -320,7 +320,7 @@ extern "C" FileImageSource* Scaleform_Render_FileImageSource_scalar_deleting_dto
 
 // @f4 0x1424234c0
 namespace ns_Scaleform_Render_MemoryBufferImage_scalar_deleting_dtor {
-class Heap
+class MemoryHeap
 {
 public:
     virtual void Slot0();
@@ -338,7 +338,7 @@ public:
     virtual void Free(void* block);
 };
 
-extern Heap* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct Block
 {

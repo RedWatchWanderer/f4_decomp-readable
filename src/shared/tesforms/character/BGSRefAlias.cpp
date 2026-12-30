@@ -313,7 +313,7 @@ struct HashTable
     HashEntry* sentinel;
     uint64_t unk18;
     HashEntry* entries;
-    uint64_t unk28;
+    uint64_t m_arrayPart;
 };
 
 struct LocalMemoryManager;

@@ -63,15 +63,15 @@ void finishLoadedObjecthknpBSMaterial(void* p)
 
 // @f4 0x141e125b0
 namespace ns_cleanupLoadedObjecthknpBSMaterial {
-struct Object;
+struct hknpBSMaterial;
 
-struct Object
+struct hknpBSMaterial
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthknpBSMaterial(Object* p)
+void cleanupLoadedObjecthknpBSMaterial(hknpBSMaterial* p)
 {
     p->vf0(0);
 }
@@ -100,15 +100,15 @@ void finishLoadedObjecthknpBSMaterialProperties(void* p)
 
 // @f4 0x141e125f0
 namespace ns_cleanupLoadedObjecthknpBSMaterialProperties {
-struct Object;
+struct hknpBSMaterialProperties;
 
-struct Object
+struct hknpBSMaterialProperties
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthknpBSMaterialProperties(Object* p)
+void cleanupLoadedObjecthknpBSMaterialProperties(hknpBSMaterialProperties* p)
 {
     p->vf0(0);
 }

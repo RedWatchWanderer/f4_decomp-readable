@@ -203,22 +203,22 @@ inline SourceSettings* GetSourceSettings(SourceForm* a_source)
     }
 }
 
-class AttachedData
+class BGSBlockBashData
 {
 public:
-    virtual void Unk_00(); virtual void Unk_01(); virtual void Unk_02(); virtual void Unk_03();
-    virtual void Unk_04(); virtual void Unk_05();
+    virtual void Unk_00(); virtual void GetFormComponentType(); virtual void InitializeDataComponent(); virtual void ClearDataComponent();
+    virtual void InitComponent(); virtual void Unk_05();
     virtual void InitFrom(SourceSettings* a_settings);
 
-    TESForm* form;
-    void* unk10;
+    TESForm* pBlockBashImpactDataSet;
+    void* pAltBlockMaterialType;
 };
 
 class TBO_InstanceData
 {
 public:
     virtual void Unk_00(); virtual void GetKeywordData(); virtual void DeleteKeywordData(); virtual void CreateKeywordData();
-    virtual AttachedData* GetData();
+    virtual BGSBlockBashData* GetData();
     virtual void RemoveData();
     virtual void CreateData();
 
@@ -231,7 +231,7 @@ void TBO_InstanceData::BGSBlockBashData_ModBlockBashImpactData(TESForm** arMod, 
     if (!form || form->formType != 0x68) {
         form = 0;
     }
-    AttachedData* data = GetData();
+    BGSBlockBashData* data = GetData();
     if (form && !data) {
         CreateData();
         data = GetData();
@@ -243,8 +243,8 @@ void TBO_InstanceData::BGSBlockBashData_ModBlockBashImpactData(TESForm** arMod, 
         }
     }
     if (data) {
-        data->form = form;
-        if (!form && !data->unk10) {
+        data->pBlockBashImpactDataSet = form;
+        if (!form && !data->pAltBlockMaterialType) {
             RemoveData();
         }
     }
@@ -392,18 +392,18 @@ inline SharedFormPart* GetSharedPart(TESForm* form)
 }
 
 // The data an owner keeps while it has something attached.
-class AttachedData {
+class BGSBlockBashData {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void Unk05();
     virtual void InitFrom(SharedFormPart* part);
 
-    void* unk08;
-    TESForm* attached;
+    void* pBlockBashImpactDataSet;
+    TESForm* pAltBlockMaterialType;
 };
 
 // What refers to the form that is attached.
@@ -418,7 +418,7 @@ public:
     virtual void GetKeywordData();
     virtual void DeleteKeywordData();
     virtual void CreateKeywordData();
-    virtual AttachedData* GetData();
+    virtual BGSBlockBashData* GetData();
     virtual void DestroyData();
     virtual void CreateData();
 
@@ -432,7 +432,7 @@ void TBO_InstanceData::BGSBlockBashData_ModBlockBashMaterial(const Mod& arMod, T
 {
     TESForm* form = arMod.Data;
     TESForm* attached = form && form->formType == 0x66 ? form : 0;
-    AttachedData* data = GetData();
+    BGSBlockBashData* data = GetData();
     if (attached && !data) {
         CreateData();
         data = GetData();
@@ -442,8 +442,8 @@ void TBO_InstanceData::BGSBlockBashData_ModBlockBashMaterial(const Mod& arMod, T
         }
     }
     if (data) {
-        data->attached = attached;
-        if (!data->unk08 && !attached) {
+        data->pAltBlockMaterialType = attached;
+        if (!data->pBlockBashImpactDataSet && !attached) {
             DestroyData();
         }
     }

@@ -109,7 +109,7 @@ extern "C" void BSDoorHavokController_AttachController(TESObjectREFR* apDoor)
 
 // @f4 0x140e90bf0
 namespace ns_BSDoorHavokController_Update {
-struct vc0 {
+struct NiObject {
     virtual void s0();
     virtual void s1();
     virtual void s2();
@@ -179,7 +179,7 @@ void BSDoorHavokController_Update(__int64 self, int unusedArg2)
         v1008 = (__int64)((*(__int64*)((char*)((__int64)(self)) + 56)));
         if (v1008 != (__int64)0) {
             (*(__int64*)((char*)(v1008)));
-            v1014 = (__int64)((vc0*)(v1008))->s4();
+            v1014 = (__int64)((NiObject*)(v1008))->s4();
             v1023 = (__int64)(v1014);
             if (v1014 == (__int64)0) goto LocalL;
             if ((unsigned short)*(unsigned short*)((char*)(v1014) + 306) <= (unsigned short)0) goto LocalL;

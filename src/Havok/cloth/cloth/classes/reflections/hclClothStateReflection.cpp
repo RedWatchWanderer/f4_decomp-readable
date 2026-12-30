@@ -54,7 +54,7 @@ void finishLoadedObjecthclClothState(uint64_t p)
 
 // @f4 0x141df9860
 namespace ns_cleanupLoadedObjecthclClothState {
-struct Object
+struct hclClothState
 {
     virtual void Call(uint32_t flags); // slot 0
 
@@ -62,7 +62,7 @@ struct Object
 };
 
 // Calls virtual function 0 with 0.
-void Object::cleanupLoadedObjecthclClothState()
+void hclClothState::cleanupLoadedObjecthclClothState()
 {
     Call(0);
 }
@@ -91,20 +91,20 @@ const void* getVtablehclClothState()
 // @f4 0x141df98b0
 namespace ns_hkArrayUtil_destruct_hclClothState_TransformSetAccess {
 // src: modding community (hkMemoryAllocator: blockFree in slot 4)
-class LocalHkMemoryAllocator
+class hkMemoryAllocator
 {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void BlockFree(void* block, int32_t bytes); // slot 4
 };
 
-extern LocalHkMemoryAllocator hkContainerHeapAllocator_s_alloc; // the heap allocator
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc; // the heap allocator
 
 // The heap allocator (through a reference, so calls stay virtual).
-inline LocalHkMemoryAllocator& GetHeapAllocator() { return hkContainerHeapAllocator_s_alloc; }
+inline hkMemoryAllocator& GetHeapAllocator() { return hkContainerHeapAllocator_s_alloc; }
 
 // src: reasoned (a 72-byte element)
 struct Element

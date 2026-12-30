@@ -18,14 +18,14 @@ void finishLoadedObjecthkbnpPhysicsInterface(void* p)
 namespace ns_cleanupLoadedObjecthkbnpPhysicsInterface {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkbnpPhysicsInterface;
 
-struct Object
+struct hkbnpPhysicsInterface
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbnpPhysicsInterface(Object* p)
+void cleanupLoadedObjecthkbnpPhysicsInterface(hkbnpPhysicsInterface* p)
 {
     p->vf0(0);
 }

@@ -157,13 +157,13 @@ namespace ns_hkMultiMap_dtor_hkMultiMapOperations {
 // addr: 0x1419ea430
 // src: reasoned from allocator vtable layout and array record fields
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void dtor();
     virtual void* blockAlloc(int32_t numBytes);
     virtual void blockFree(void* block, int32_t numBytes);
 };
 
-extern Allocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 struct Array {
     void* data;
@@ -175,7 +175,7 @@ void hkMultiMap_dtor_hkMultiMapOperations(Array* self)
 {
     if ((self->flags & 0x80000000u) != 0)
         return;
-    Allocator* alloc = &hkContainerHeapAllocator_s_alloc;
+    hkMemoryAllocator* alloc = &hkContainerHeapAllocator_s_alloc;
     alloc->blockFree(self->data, (self->count + 1) * 16);
 }
 }   // namespace ns_hkMultiMap_dtor_hkMultiMapOperations
@@ -185,13 +185,13 @@ namespace ns_hkMultiMap_dtor_hkMultiMapIntegralOperations {
 // addr: 0x1419ea430
 // src: reasoned from allocator vtable layout and array record fields
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void dtor();
     virtual void* blockAlloc(int32_t numBytes);
     virtual void blockFree(void* block, int32_t numBytes);
 };
 
-extern Allocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 struct Array {
     void* data;
@@ -203,7 +203,7 @@ void hkMultiMap_dtor_hkMultiMapIntegralOperations(Array* self)
 {
     if ((self->flags & 0x80000000u) != 0)
         return;
-    Allocator* alloc = &hkContainerHeapAllocator_s_alloc;
+    hkMemoryAllocator* alloc = &hkContainerHeapAllocator_s_alloc;
     alloc->blockFree(self->data, (self->count + 1) * 16);
 }
 }   // namespace ns_hkMultiMap_dtor_hkMultiMapIntegralOperations

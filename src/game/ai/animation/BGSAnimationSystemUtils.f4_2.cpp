@@ -77,11 +77,11 @@ struct SpGraphManager {
     }
 };
 
-struct GraphHolder {
+struct IAnimationGraphManagerHolder {
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
+    virtual void NotifyAnimationGraphImpl();
+    virtual void EventSuccessfullyProcessed();
+    virtual void ModifyInitialAnimationStateImpl();
     virtual bool GetAnimationGraphManager(SpGraphManager& out);
 };
 
@@ -269,7 +269,7 @@ public:
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
-    GraphHolder graphHolder;
+    IAnimationGraphManagerHolder graphHolder;
     uint64_t unk50;
     uint64_t unk58;
     uint64_t unk60;

@@ -35,14 +35,14 @@ void finishLoadedObjecthkpWheelConstraintData(uint64_t *p)
 namespace ns_cleanupLoadedObjecthkpWheelConstraintData {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkpWheelConstraintData;
 
-struct Object
+struct hkpWheelConstraintData
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkpWheelConstraintData(Object* p)
+void cleanupLoadedObjecthkpWheelConstraintData(hkpWheelConstraintData* p)
 {
     p->vf0(0);
 }

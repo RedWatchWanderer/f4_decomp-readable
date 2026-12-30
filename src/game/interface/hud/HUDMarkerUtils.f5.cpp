@@ -37,15 +37,15 @@ struct SmartPtr {
     ~SmartPtr();
 };
 bool ResolveHandle(const unsigned int*, SmartPtr&);
-struct ReferenceCountedHandle {
-    virtual ~ReferenceCountedHandle();
+struct NiRefObject {
+    virtual ~NiRefObject();
     virtual void DeleteThis() = 0;
-    unsigned int refCount;
+    unsigned int m_uiRefCount;
 };
 inline SmartPtr::~SmartPtr() {
     if (ptr) {
-        ReferenceCountedHandle* handle = reinterpret_cast<ReferenceCountedHandle*>(reinterpret_cast<char*>(ptr) + 0x20);
-        if (((_InterlockedExchangeAdd(reinterpret_cast<long*>(&handle->refCount), -1) - 1) & 0x3ff) == 0) handle->DeleteThis();
+        NiRefObject* handle = reinterpret_cast<NiRefObject*>(reinterpret_cast<char*>(ptr) + 0x20);
+        if (((_InterlockedExchangeAdd(reinterpret_cast<long*>(&handle->m_uiRefCount), -1) - 1) & 0x3ff) == 0) handle->DeleteThis();
     }
 }
 struct MarkerArray { unsigned int capacity; unsigned int* data; unsigned int size; };

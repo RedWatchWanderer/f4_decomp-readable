@@ -909,11 +909,11 @@ struct Object2;
 
 struct GlyphInserter
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
-    int m10; // +0x10
+    void* pGlyphs; // +0x0
+    void* pNextFormatData; // +0x8
+    int GlyphIndex; // +0x10
     int m14; // +0x14
-    int m18; // +0x18
+    int FormatDataIndex; // +0x18
 };
 
 struct Object2
@@ -928,11 +928,11 @@ struct Object2
 
 Object2* Scaleform_Render_Text_LineBuffer_GlyphInserter_ctor_Text_DocView(Object2* apArg1, GlyphInserter* gi)
 {
-    apArg1->m0 = gi->m0;
-    apArg1->m8 = gi->m8;
-    apArg1->m10 = gi->m10;
+    apArg1->m0 = gi->pGlyphs;
+    apArg1->m8 = gi->pNextFormatData;
+    apArg1->m10 = gi->GlyphIndex;
     apArg1->m14 = gi->m14;
-    apArg1->m18 = gi->m18;
+    apArg1->m18 = gi->FormatDataIndex;
     return apArg1;
 }
 }   // namespace ns_Scaleform_Render_Text_LineBuffer_GlyphInserter_ctor_Text_DocView
@@ -1068,7 +1068,7 @@ namespace ns_Scaleform_Render_Text_ParagraphFormatter_ctor {
 struct ParagraphFormatter;
 struct DocView;
 struct Object3;
-struct Object4;
+struct MemoryHeap;
 struct Object5;
 struct Object6;
 
@@ -1118,7 +1118,7 @@ struct Object3
     Object5* m10; // +0x10
 };
 
-struct Object4
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -1150,7 +1150,7 @@ struct Object6
     void* m8; // +0x8
 };
 
-extern Object4* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void* Scaleform_RefCountImpl_Release(void*);
 void* Scaleform_Render_Text_GFxLineCursor_ctor_Text_DocView(void*);
 
@@ -1517,15 +1517,15 @@ void ParagraphFormatter::TreatBidirectionalTextInLine()
 
 // @f4 0x142282bc0
 namespace ns_Scaleform_Render_Text_GFxLineCursor_dtor {
-struct Heap
+struct MemoryHeap
 {
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
     virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
+    virtual void v08(); virtual void v09(); virtual void v10(); virtual void Realloc();
     virtual void Free(void* p);   // 0x60
 };
 
-extern Heap* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 namespace Scaleform {
 
@@ -1631,7 +1631,7 @@ void Scaleform_Render_Text_LineBuffer_GlyphIterator_dtor(GlyphIterator* self)
 namespace ns_Scaleform_Render_Text_ParagraphFormatter_dtor {
 struct ParagraphFormatter;
 struct DocView;
-struct Object3;
+struct MemoryHeap;
 
 struct ParagraphFormatter
 {
@@ -1663,7 +1663,7 @@ struct DocView
     unsigned char ma0; // +0xa0
 };
 
-struct Object3
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -1680,7 +1680,7 @@ struct Object3
     virtual void vf12(void*);
 };
 
-extern Object3* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImpl_Release(void*);
 void Scaleform_HashSetBase_dtor_FontHandle(void*);
 void Scaleform_Render_Text_GFxLineCursor_dtor(void*);
@@ -1738,9 +1738,9 @@ void Scaleform_Render_Text_RightToLeftIterator_dtor(int64_t self)
 
 // @f4 0x142282e10
 namespace ns_Scaleform_NewOverrideBase_74_operator_new {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -1759,7 +1759,7 @@ struct Object
     virtual void vf14(void*, void*, void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_NewOverrideBase_74_operator_new(void* sz, void* adr)
 {
@@ -2675,9 +2675,9 @@ void* Scaleform_HashNode_scalar_deleting_dtor_TextFormat(Object* apArg1, int apA
 
 // @f4 0x142283be0
 namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_DocView {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -2694,7 +2694,7 @@ struct Object
     virtual void vf12(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImplCore_dtor(void*, int);
 
 void* Scaleform_RefCountBase_scalar_deleting_dtor_DocView(void* apArg1, int apArg2)
@@ -2710,9 +2710,9 @@ void* Scaleform_RefCountBase_scalar_deleting_dtor_DocView(void* apArg1, int apAr
 
 // @f4 0x142283c20
 namespace ns_Scaleform_RefCountBaseNTS_scalar_deleting_dtor_TextFilter {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -2729,7 +2729,7 @@ struct Object
     virtual void vf12(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountNTSImplCore_dtor(void*, int);
 
 void* Scaleform_RefCountBaseNTS_scalar_deleting_dtor_TextFilter(void* apArg1, int apArg2)
@@ -2745,9 +2745,9 @@ void* Scaleform_RefCountBaseNTS_scalar_deleting_dtor_TextFilter(void* apArg1, in
 
 // @f4 0x142283c60
 namespace ns_Scaleform_Render_Text_DocView_scalar_deleting_dtor {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -2764,7 +2764,7 @@ struct Object
     virtual void vf12(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_Render_Text_DocView_dtor(void*, int);
 
 void* Scaleform_Render_Text_DocView_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -2780,9 +2780,9 @@ void* Scaleform_Render_Text_DocView_scalar_deleting_dtor(void* apArg1, int apArg
 
 // @f4 0x142283ca0
 namespace ns_Scaleform_Render_Text_DocView_DocumentText_scalar_deleting_dtor {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -2799,7 +2799,7 @@ struct Object
     virtual void vf12(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_Render_Text_StyledText_dtor(void*, int);
 
 void* Scaleform_Render_Text_DocView_DocumentText_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -2815,10 +2815,10 @@ void* Scaleform_Render_Text_DocView_DocumentText_scalar_deleting_dtor(void* apAr
 
 // @f4 0x142283ce0
 namespace ns_Scaleform_Render_Text_DocView_HighlightDescLoc_scalar_deleting_dtor {
-struct Object;
+struct MemoryHeap;
 struct HighlightDescLoc;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -2840,7 +2840,7 @@ struct HighlightDescLoc
     void* m0; // +0x0
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void* Scaleform_Render_Text_DocView_HighlightDescLoc_scalar_deleting_dtor(HighlightDescLoc* apArg1, int apArg2)
 {
@@ -2855,26 +2855,26 @@ void* Scaleform_Render_Text_DocView_HighlightDescLoc_scalar_deleting_dtor(Highli
 
 // @f4 0x142283d30
 namespace ns_Scaleform_Render_Text_DocView_ImageSubstitutor_scalar_deleting_dtor {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_ArrayDataBase_dtor_DocView(void*, int);
 
 void* Scaleform_Render_Text_DocView_ImageSubstitutor_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -2882,7 +2882,7 @@ void* Scaleform_Render_Text_DocView_ImageSubstitutor_scalar_deleting_dtor(void* 
     Scaleform_ArrayDataBase_dtor_DocView(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -2890,26 +2890,26 @@ void* Scaleform_Render_Text_DocView_ImageSubstitutor_scalar_deleting_dtor(void* 
 
 // @f4 0x142283d70
 namespace ns_Scaleform_Render_Text_TextFilter_scalar_deleting_dtor {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountNTSImplCore_dtor(void*, int);
 
 void* Scaleform_Render_Text_TextFilter_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -2917,7 +2917,7 @@ void* Scaleform_Render_Text_TextFilter_scalar_deleting_dtor(void* apArg1, int ap
     Scaleform_RefCountNTSImplCore_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -2926,7 +2926,7 @@ void* Scaleform_Render_Text_TextFilter_scalar_deleting_dtor(void* apArg1, int ap
 // @f4 0x142283e30
 namespace ns_Scaleform_Render_Text_DocView_AddHighlight {
 struct DocView;
-struct Object2;
+struct MemoryHeap;
 struct Object3;
 
 struct DocView
@@ -2936,21 +2936,21 @@ struct DocView
     bool AddHighlight(void* apArg2);
 };
 
-struct Object2
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
+    virtual void Realloc();
+    virtual void Free();
     virtual void vf13();
     virtual Object3* vf14(void*, int, void*);
 };
@@ -2963,7 +2963,7 @@ struct Object3
     unsigned short m40; // +0x40
 };
 
-extern Object2* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void* Scaleform_Render_Text_Highlighter_ctor(Object3*);
 void* Scaleform_Render_Text_Highlighter_CreateNewHighlighter(void*, void*);
 
@@ -7296,7 +7296,7 @@ struct DocView {
     HighlightDesc* GetSelectionHighlighterDesc();
 };
 
-struct Manager {
+struct MemoryHeap {
     virtual void v0();
     virtual void v1();
     virtual void v2();
@@ -7314,7 +7314,7 @@ struct Manager {
     virtual HighlightDescLoc* create(DocView* object, uint32_t type, uint32_t* out);
 };
 
-extern Manager* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 extern "C" void Scaleform_Render_Text_Highlighter_ctor(HighlightDescLoc* object);
 extern "C" HighlightDesc* Scaleform_Render_Text_DocView_GetSelectionHighlighterDesc(DocView* object);
@@ -9169,8 +9169,8 @@ struct GFxLineCursor
 struct CompositionStringBase
 {
     virtual void vf0();
-    virtual void* vf1();
-    virtual void* vf2();
+    virtual void* GetPosition();
+    virtual void* GetLength();
 };
 
 struct Paragraph
@@ -9191,13 +9191,13 @@ bool GFxLineCursor::IsInsideComposStr()
 {
     if (m28 != 0)
     {
-        if (m28->vf2() != 0)
+        if (m28->GetLength() != 0)
         {
             Object4* value = Scaleform_Render_Text_Paragraph_CharactersIterator_operator_mul(&m70);
             void* rbx = (uint8_t*)m50->m38 + value->m8;
-            if (rbx >= m28->vf1())
+            if (rbx >= m28->GetPosition())
             {
-                if (m40 < m28->vf2())
+                if (m40 < m28->GetLength())
                 {
                     return true;
                 }
@@ -9301,7 +9301,7 @@ bool WordWrapHelper::IsNonStartingChar(unsigned wwMode, wchar_t c)
 namespace ns_Scaleform_Render_Text_DocView_IsReadOnly {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
-struct Interface
+struct EditorKitBase
 {
     virtual void unknown000() = 0;
     virtual void unknown008() = 0;
@@ -9311,13 +9311,13 @@ struct Interface
 struct DocView
 {
     uint8_t unknown000[0xd8];
-    Interface* unknown0d8;
+    EditorKitBase* unknown0d8;
     bool IsReadOnly() const;
 };
 
 bool DocView::IsReadOnly() const
 {
-    Interface* iface = unknown0d8;
+    EditorKitBase* iface = unknown0d8;
     if (iface != NULL && !iface->unknown010())
         return false;
     return true;
@@ -9613,13 +9613,13 @@ struct DocumentText
 struct DocView
 {
     virtual void vf0();
-    virtual void vf1(int);
+    virtual void OnDocumentChanged(int);
 };
 
 
 void Scaleform_Render_Text_DocView_DocumentText_OnTextRemoving(DocumentText* apArg1)
 {
-    apArg1->m48->vf1(2);
+    apArg1->m48->OnDocumentChanged(2);
 }
 }   // namespace ns_Scaleform_Render_Text_DocView_DocumentText_OnTextRemoving
 
@@ -11858,7 +11858,7 @@ struct DocView;
 struct DocView
 {
     virtual void vf0();
-    virtual void vf1(int);
+    virtual void OnDocumentChanged(int);
     uint8_t pad8[0x8];
     void* pDocument; // +0x10
     void SetParagraphFormat();
@@ -11869,14 +11869,14 @@ void Scaleform_Render_Text_StyledText_SetParagraphFormat(void*);
 void DocView::SetParagraphFormat()
 {
     Scaleform_Render_Text_StyledText_SetParagraphFormat(pDocument);
-    vf1(1);
+    OnDocumentChanged(1);
 }
 }   // namespace ns_Scaleform_Render_Text_DocView_SetParagraphFormat
 
 // @f4 0x14228d860
 namespace ns_Scaleform_Render_Text_DocView_SetSelection {
 struct DocView;
-struct Object2;
+struct MemoryHeap;
 struct Object3;
 struct Object4;
 struct HighlightDescLoc;
@@ -11893,7 +11893,7 @@ struct DocView
     void SetSelection(void* apArg2, void* apArg3, bool highlightSelection);
 };
 
-struct Object2
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -11932,7 +11932,7 @@ struct HighlightDescLoc
     unsigned short m30;
 };
 
-extern Object2* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 Object4* Scaleform_Render_Text_DocView_GetSelectionHighlighterDesc(DocView*);
 Object3* Scaleform_Render_Text_Highlighter_ctor(Object3*);
 

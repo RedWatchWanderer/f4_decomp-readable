@@ -3024,26 +3024,26 @@ void* MemoryManager_Allocate(uint64_t* heap, size_t size, uint32_t alignment, bo
 void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);                      // src: symbol map (MemoryManager::Deallocate)
 
 // Reference-counted object (count at 0x08), released through its first virtual function.
-class Shared_141101050 {
+class BSPathingRequest {
 public:
     virtual void Unk00(uint32_t flags);     // called with 1 when the last reference goes
 
     // Drops one reference; the last one releases the object.
     void DecRef()
     {
-        if (_InterlockedDecrement(reinterpret_cast<long*>(&unk08)) == 0)
+        if (_InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)) == 0)
             Unk00(1);
     }
 
-    uint32_t unk08;                 // 0x08  reference count
+    uint32_t uiRefCount;                 // 0x08  reference count
 };
 
 // Owning reference to a Shared_141101050.
 struct SharedRef_141101050 {
-    SharedRef_141101050(Shared_141101050* target) : object(target)
+    SharedRef_141101050(BSPathingRequest* target) : object(target)
     {
         if (object)
-            _InterlockedIncrement(reinterpret_cast<long*>(&object->unk08));
+            _InterlockedIncrement(reinterpret_cast<long*>(&object->uiRefCount));
     }
     ~SharedRef_141101050()
     {
@@ -3051,7 +3051,7 @@ struct SharedRef_141101050 {
             object->DecRef();
     }
 
-    Shared_141101050* object;
+    BSPathingRequest* object;
 };
 
 
@@ -3081,7 +3081,7 @@ struct RequestRef_141101050 {
 
 // The object whose first field the request is made for.
 struct Source_141101050 {
-    Shared_141101050* target;       // 0x00
+    BSPathingRequest* target;       // 0x00
 };
 
 struct Queue_141101050;

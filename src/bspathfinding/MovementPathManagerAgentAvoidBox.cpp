@@ -73,7 +73,7 @@ struct BSPathingDoor
 struct Object6
 {
     virtual void* vf0(int);
-    int m8; // +0x8
+    int uiRefCount; // +0x8
 };
 
 
@@ -133,7 +133,7 @@ MovementPathManagerAgentAvoidBox::~MovementPathManagerAgentAvoidBox()
     if (this->AvoidBoxResult_Value_spDoor_pPtr != 0)
     {
         Object6* value12 = this->AvoidBoxResult_Value_spDoor_pPtr;
-        if (_InterlockedDecrement((long*)&this->AvoidBoxResult_Value_spDoor_pPtr->m8) == 0)
+        if (_InterlockedDecrement((long*)&this->AvoidBoxResult_Value_spDoor_pPtr->uiRefCount) == 0)
         {
             value12->vf0(1);
         }
@@ -300,22 +300,22 @@ struct BSWriteLocker {
     BSReadWriteLock* lock;
 };
 
-struct AvoidBoxShape {
+struct IMovementParameters {
     virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
+    virtual void GetMaxSpeed();
+    virtual void GetAcceleration();
     virtual float GetRadius() throw();
 };
 
-struct AvoidBoxRefObject {
+struct BSPathingLockData {
     virtual void DeleteThis(uint32_t flags) throw();
     volatile long refCount;
 };
 
 struct AvoidBoxRefPtr {
-    AvoidBoxRefPtr& operator=(AvoidBoxRefObject* object)
+    AvoidBoxRefPtr& operator=(BSPathingLockData* object)
     {
-        AvoidBoxRefObject* old = ptr;
+        BSPathingLockData* old = ptr;
         if (object != old) {
             if (object)
                 _InterlockedIncrement(&object->refCount);
@@ -325,15 +325,15 @@ struct AvoidBoxRefPtr {
         }
         return *this;
     }
-    AvoidBoxRefObject* ptr;
+    BSPathingLockData* ptr;
 };
 
 struct AvoidBoxPathData {
     char pad00[0xd0];
-    AvoidBoxRefObject* avoidObject;
+    BSPathingLockData* avoidObject;
     uint32_t flags;
     char padDC[0x100 - 0xdc];
-    AvoidBoxShape* shape;
+    IMovementParameters* shape;
 };
 
 struct AvoidBoxPathRef {
@@ -373,7 +373,7 @@ void MovementPathManagerAgentAvoidBox::Update(const AvoidBoxPathRef& aspRequest,
         BSWriteLocker locker(&lock);
         Reset();
         BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(path, aspSolution);
-        AvoidBoxShape* shape = aspRequest.data->shape;
+        IMovementParameters* shape = aspRequest.data->shape;
         radius = shape ? shape->GetRadius() : real_40000000;
         active = (aspRequest.data->flags & 0xc) != 8;
         avoidObject = aspRequest.data->avoidObject;

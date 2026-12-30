@@ -223,30 +223,30 @@ struct BSNavmeshTriangle
 };
 
 
-class Holder
+class BSNavmesh
 {
 public:
     virtual void* Destroy(uint32_t flags);
     volatile long refCount;         // 0x08
     char pad10[0x18];
-    BSNavmeshTriangle* entries;       // 0x28
+    BSNavmeshTriangle* Triangles_pBuffer;       // 0x28
     char pad30[8];
-    uint32_t count;                 // 0x38
+    uint32_t Triangles_iSize;                 // 0x38
 };
 
 
-bool BSNavmeshInfo_GetNavMesh_BSTSmartPointer(void* object, Holder** out);
+bool BSNavmeshInfo_GetNavMesh_BSTSmartPointer(void* object, BSNavmesh** out);
 
 BSNavmeshTriangle* BSNavmesh_GetTriangle(const BSNavmeshTriHandle& handle)
 {
     BSNavmeshTriangle* result = 0;
-    Holder* holder = 0;
+    BSNavmesh* holder = 0;
     if (handle.pNavMeshInfo && BSNavmeshInfo_GetNavMesh_BSTSmartPointer(handle.pNavMeshInfo, &holder))
     {
-        if (handle.usTriangle < holder->count)
-            result = holder->entries + handle.usTriangle;
+        if (handle.usTriangle < holder->Triangles_iSize)
+            result = holder->Triangles_pBuffer + handle.usTriangle;
     }
-    Holder* p = holder;
+    BSNavmesh* p = holder;
     if (p && _InterlockedDecrement(&p->refCount) == 0)
         p->Destroy(1);
     return result;
@@ -2033,13 +2033,13 @@ struct ChildB
 };
 
 // The object refreshed before the child blocks are visited.  src: reasoned name
-class VisitContext
+class BSPathingCell
 {
 public:
     virtual void Unknown00();
-    virtual void Unknown08();
-    virtual void Unknown10();
-    virtual void Unknown18();
+    virtual void GetType();
+    virtual void Write();
+    virtual void Read();
     virtual void Refresh();  // 0x20
 };
 
@@ -2054,7 +2054,7 @@ struct ChildContainer
     uint8_t m_uiUnk060[0x08];
     uint32_t m_uiCountB;     // 0x68
     uint8_t m_uiUnk06C[0x1E0 - 0x6C];
-    VisitContext* m_pContext;  // 0x1E0
+    BSPathingCell* m_pContext;  // 0x1E0
 };
 
 // Visits every child of both blocks with the given context.  src: reasoned name
@@ -5723,7 +5723,7 @@ extern uint8_t BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
 
 struct ScrapAllocator
 {
-    uint64_t unk00;
+    uint64_t BufferA;
     BSTArrayHeapAllocator heap;
     BSTArrayBase ids;
 };
@@ -6732,9 +6732,9 @@ struct EntryIterator {
 struct EntryTable {
     uint32_t field_00;
     uint32_t count;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
+    uint64_t pHeap;
+    uint64_t EntryPages_Root_pVoidPrev;
+    uint64_t EntryPages_Root_pVoidNext;
     Entry* entries;
 };
 
@@ -6874,9 +6874,9 @@ struct EntryIterator {
 struct EntryTable {
     uint32_t field_00;
     uint32_t count;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
+    uint64_t pHeap;
+    uint64_t EntryPages_Root_pVoidPrev;
+    uint64_t EntryPages_Root_pVoidNext;
     Entry* entries;
 };
 
@@ -7170,9 +7170,9 @@ struct EntryIterator {
 struct EntryTable {
     uint32_t field_00;
     uint32_t count;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
+    uint64_t pHeap;
+    uint64_t EntryPages_Root_pVoidPrev;
+    uint64_t EntryPages_Root_pVoidNext;
     Entry* entries;
 };
 
@@ -7837,8 +7837,8 @@ struct EntryTable {
     uint32_t count;
     uint32_t field_08;
     uint32_t field_0c;
-    uint64_t field_10;
-    uint64_t field_18;
+    uint64_t EntryPages_Root_pVoidPrev;
+    uint64_t EntryPages_Root_pVoidNext;
     Entry* entries;
 };
 
@@ -9112,12 +9112,12 @@ OrphanVertexArray* OrphanVertexArray_ctor(OrphanVertexArray* result, Source* arS
 // @f4 0x1424bdc50
 namespace ns_BSTArray_BSNavmeshClosedDoorInfo_BSTArrayHeapAllocator_dtor {
 // A reference-counted object that deletes itself on the last release; the class is not identified yet.
-class Unknown_Object
+class BSPathingDoor
 {
 public:
-    virtual ~Unknown_Object();
+    virtual ~BSPathingDoor();
 
-    long refCount;
+    long uiRefCount;
 };
 
 // The reference-count policy of BSTSmartPointer for objects that count their own references.  src: PC_PDB_2019 (class name)
@@ -9133,7 +9133,7 @@ public:
     ~BSTSmartPointer()
     {
         T* held = object;
-        if (held && _InterlockedDecrement(&held->refCount) == 0) {
+        if (held && _InterlockedDecrement(&held->uiRefCount) == 0) {
             delete held;
         }
     }
@@ -9144,7 +9144,7 @@ public:
 // An element of the array; its fields are not identified yet.
 struct BSNavmeshClosedDoorInfo
 {
-    BSTSmartPointer<Unknown_Object> unk00;
+    BSTSmartPointer<BSPathingDoor> unk00;
     uint64_t unk08;
 };
 
@@ -9240,12 +9240,12 @@ void BSNavmeshTriangleArray::BSTArray_BSNavmeshTriangle_BSTArrayHeapAllocator_dt
 // @f4 0x1424bdd50
 namespace ns_BSTArray_BSNavmeshTriangleDoorPortal_BSTArrayHeapAllocator_dtor {
 // A reference-counted object that deletes itself on the last release; the class is not identified yet.
-class Unknown_Object
+class BSPathingDoor
 {
 public:
-    virtual ~Unknown_Object();
+    virtual ~BSPathingDoor();
 
-    long refCount;
+    long uiRefCount;
 };
 
 // The reference-count policy of BSTSmartPointer for objects that count their own references.  src: PC_PDB_2019 (class name)
@@ -9261,7 +9261,7 @@ public:
     ~BSTSmartPointer()
     {
         T* held = object;
-        if (held && _InterlockedDecrement(&held->refCount) == 0) {
+        if (held && _InterlockedDecrement(&held->uiRefCount) == 0) {
             delete held;
         }
     }
@@ -9272,7 +9272,7 @@ public:
 // An element of the array; its fields are not identified yet.
 struct BSNavmeshTriangleDoorPortal
 {
-    BSTSmartPointer<Unknown_Object> unk00;
+    BSTSmartPointer<BSPathingDoor> unk00;
     uint64_t unk08;
 };
 
@@ -9512,18 +9512,18 @@ namespace ns_BSTObjectArena_dtor_BSNavmeshObstacleData {
 extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void* q, void* page);
 extern "C" void BSTObjectArenaScrapAllocBase_dtor(void* q);
 
-struct RefObj {
+struct NiRefObject {
     virtual void Unused() {}
     virtual void ReleaseThis() = 0;
-    long refCount;
+    long m_uiRefCount;
     uint32_t DecRef() {
-        uint32_t r = (uint32_t)_InterlockedDecrement(&refCount);
+        uint32_t r = (uint32_t)_InterlockedDecrement(&m_uiRefCount);
         if (r == 0) ReleaseThis();
         return r;
     }
 };
 struct SmartPtr {
-    RefObj* ptr;
+    NiRefObject* ptr;
     ~SmartPtr() {
         if (ptr) ptr->DecRef();
     }
@@ -9993,12 +9993,12 @@ bool SphereEdgeIntersection::operator>(const SphereEdgeIntersection& aIntersecti
 namespace ns_ArrayEqualFunctor_operator_call_BSNavmeshClosedDoorInfo {
 struct Object;
 struct Object2;
-struct Object3;
+struct BSPathingDoor;
 struct Object4;
 
 struct Object
 {
-    Object3* m0; // +0x0
+    BSPathingDoor* m0; // +0x0
     unsigned short m8; // +0x8
 };
 
@@ -10008,26 +10008,26 @@ struct Object2
     unsigned short m8; // +0x8
 };
 
-struct Object3
+struct BSPathingDoor
 {
     virtual void unk0();
-    virtual void unk8();
-    virtual int unk10(Object2*, Object*);
+    virtual void GetType();
+    virtual int GetNumericID(Object2*, Object*);
 };
 
 struct Object4
 {
     virtual void unk0();
-    virtual void unk8();
-    virtual int unk10();
+    virtual void GetType();
+    virtual int GetNumericID();
 };
 
 
 unsigned char ArrayEqualFunctor_operator_call_BSNavmeshClosedDoorInfo(void* apArg1, Object2* arOne, Object* arTwo)
 {
     Object4* value = arOne->m0;
-    int result = arTwo->m0->unk10(arOne, arTwo);
-    int result2 = value->unk10();
+    int result = arTwo->m0->GetNumericID(arOne, arTwo);
+    int result2 = value->GetNumericID();
     unsigned char value4;
     if (result == result2 && arTwo->m8 == arOne->m8)
     {
@@ -10400,13 +10400,13 @@ void* BSTScatterTableHeapAllocator_Allocate_ushort_BSTSetKeyValuePolicy(ArrayAll
 namespace ns_BSTObjectArena_Clear_BSNavmeshObstacleData {
 extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void* q, void* page);
 
-struct RefObj {
+struct NiRefObject {
     virtual void Unused() {}
     virtual void ReleaseThis() = 0;
-    long refCount;
+    long m_uiRefCount;
 
     uint32_t DecRef() {
-        uint32_t r = _InterlockedDecrement(&refCount);
+        uint32_t r = _InterlockedDecrement(&m_uiRefCount);
         if (r == 0) {
             ReleaseThis();
         }
@@ -10415,10 +10415,10 @@ struct RefObj {
 };
 
 struct Item {
-    RefObj* ptr;
+    NiRefObject* ptr;
 
     ~Item() {
-        RefObj* p = ptr;
+        NiRefObject* p = ptr;
         if (p) {
             p->DecRef();
         }
@@ -10743,7 +10743,7 @@ struct HashTable
 {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     HashEntry* sentinel;
     uint64_t unk18;
     HashEntry* entries;
@@ -10856,7 +10856,7 @@ struct HashTable
 {
     uint32_t unk00;        // 0x00
     uint32_t mask;         // 0x04
-    uint64_t unk08;        // 0x08
+    uint64_t m_next;        // 0x08
     TableBucket* end;      // 0x10
     uint64_t unk18;        // 0x18
     TableBucket* buckets;  // 0x20
@@ -11634,7 +11634,7 @@ bool BSPathingStream_Trait_BSNavmeshVertex_Read(char* arStream, char* arVal)
 
 // @f4 0x1424c04c0
 namespace ns_BSPathingStream_Trait_BSNavmeshWaypoint_Read {
-class DispatchInterface_13 {
+class BSPathingStreamRead {
 public:
     virtual void ReservedSlot0() = 0;
     virtual uint64_t Invoke() = 0;
@@ -11670,7 +11670,7 @@ public:
 
 uint8_t BSPathingStream_Trait_BSNavmeshWaypoint_Read(uint64_t arStream, uint64_t arVal)
 {
-    reinterpret_cast<DispatchInterface_13*>(arStream)->Invoke();
+    reinterpret_cast<BSPathingStreamRead*>(arStream)->Invoke();
     reinterpret_cast<DispatchInterface_20*>(arStream)->Invoke(arVal + 0x4);
     reinterpret_cast<DispatchInterface_2d*>(arStream)->Invoke(arVal + 0x8);
     reinterpret_cast<DispatchInterface_3a*>(arStream)->Invoke(arVal + 0xc);
@@ -12964,9 +12964,9 @@ void BSCRC32_GenerateCRC_2(unsigned int* a_hash, unsigned short a_key, unsigned 
 
 struct HashTable
 {
-    void* unk00;    // 0x00
-    void* unk08;    // 0x08
-    void* unk10;    // 0x10
+    void* m_flags;    // 0x00
+    void* m_next;    // 0x08
+    void* m_meta;    // 0x10
     void* unk18;    // 0x18
     void* entries;  // 0x20
 
@@ -13338,7 +13338,7 @@ struct Vertex
 struct Geometry
 {
     Vertex* vertices;
-    uint64_t unk08;
+    uint64_t Verts_Ptr;
     uint32_t count;
 };
 

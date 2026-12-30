@@ -109,7 +109,7 @@ DebrisRenderer* NVFlex_DebrisRenderer_ctor(DebrisRenderer* self, void* sim)
 
 // @f4 0x140266210
 namespace ns_NVFlex_DebrisRenderer_dtor {
-struct vc0 {
+struct NiRefObject {
     virtual void s0();
     virtual void s1();
 };
@@ -180,7 +180,7 @@ __int64 NVFlex_DebrisRenderer_dtor(__int64 self)
                             t13 = (int)_InterlockedDecrement((long*)(t11));
                             if (t13 == (int)0) {
                                 (*(__int64*)((char*)(v1041)));
-                                ((vc0*)(v1041))->s1();
+                                ((NiRefObject*)(v1041))->s1();
                             }
                         }
                     }
@@ -520,7 +520,7 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager*, uint32_t*) throw();
 
-class DebrisNode {
+class NiRefObject {
 public:
     virtual void Slot0();
     virtual void DeleteThis();
@@ -529,11 +529,11 @@ public:
 
 struct Entry {
     void* key;
-    DebrisNode* shared;
+    NiRefObject* shared;
     void* data;
 };
 
-typedef void (*EntryCallback)(Entry*, DebrisNode**);
+typedef void (*EntryCallback)(Entry*, NiRefObject**);
 
 class EntryTable {
 public:
@@ -557,7 +557,7 @@ void EntryTable::BSTScatterTableBase_KillTable_TESObjectCELL_DebrisNode(EntryCal
                 --i;
                 if (e->data != 0) {
                     aFunctor(e, &e->shared);
-                    DebrisNode* s = e->shared;
+                    NiRefObject* s = e->shared;
                     e->data = 0;
                     if (s && AtomicDecrement(&s->refCount) == 0)
                         s->DeleteThis();
@@ -826,10 +826,10 @@ namespace ns_BSTScatterTableBase_dtor_DebrisNode {
 // src: reasoned from PC_PDB_2019 0x140364e60 (BSTScatterTableBase destructor, BSGeometry to NiPointer of BSFadeNode)
 
 // src: reasoned from PC_PDB_2019 0x140364e60
-class DebrisNode
+class NiRefObject
 {
 public:
-    virtual ~DebrisNode();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
     volatile long m_uiRefCount;
 };
@@ -838,7 +838,7 @@ public:
 struct Entry
 {
     void* key;
-    DebrisNode* value;
+    NiRefObject* value;
     Entry* pNext;
 };
 
@@ -856,7 +856,7 @@ struct Table
 
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
-void BSTScatterTableKernel_NoOpFunctor_DebrisNode(Entry* apEntry, DebrisNode** apValue);
+void BSTScatterTableKernel_NoOpFunctor_DebrisNode(Entry* apEntry, NiRefObject** apValue);
 void MemoryManager_UpdateInitState(char* apBuffer, unsigned int* apFence);
 void MemoryManager_Deallocate(char* apMgr, void* apMemory, bool abAligned);
 
@@ -872,7 +872,7 @@ void BSTScatterTableBase_dtor_DebrisNode(Table* apThis)
             if (pEntry->pNext)
             {
                 BSTScatterTableKernel_NoOpFunctor_DebrisNode(pEntry, &pEntry->value);
-                DebrisNode* pObj = pEntry->value;
+                NiRefObject* pObj = pEntry->value;
                 pEntry->pNext = 0;
                 if (pObj)
                 {

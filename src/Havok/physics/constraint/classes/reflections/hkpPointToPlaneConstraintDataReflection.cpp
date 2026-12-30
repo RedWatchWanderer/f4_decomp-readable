@@ -29,14 +29,14 @@ void finishLoadedObjecthkpPointToPlaneConstraintData(uint64_t *p)
 namespace ns_cleanupLoadedObjecthkpPointToPlaneConstraintData {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkpPointToPlaneConstraintData;
 
-struct Object
+struct hkpPointToPlaneConstraintData
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkpPointToPlaneConstraintData(Object* p)
+void cleanupLoadedObjecthkpPointToPlaneConstraintData(hkpPointToPlaneConstraintData* p)
 {
     p->vf0(0);
 }

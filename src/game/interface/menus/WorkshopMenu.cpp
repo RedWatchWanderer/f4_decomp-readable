@@ -139,7 +139,7 @@ bool WorkshopMenu_ShouldHandleEvent()
 // @f4 0x140bf1950
 namespace ns_WorkshopMenu_AdvanceMovie {
 // The object ExamineConfirmMenu_pConfirmCallback points to; slot 1 is called when the workshop closes.
-struct WorkshopListener {
+struct ICallback {
     virtual void Slot0();
     virtual void OnWorkshopClosed();
 };
@@ -149,7 +149,7 @@ struct WorkshopMenu {
 };
 
 extern bool ExamineConfirmMenu_ConfirmDebounce;
-extern WorkshopListener* ExamineConfirmMenu_pConfirmCallback;
+extern ICallback* ExamineConfirmMenu_pConfirmCallback;
 extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 // The base menu's slot 4.
 void IMenu_AdvanceMovie(WorkshopMenu* menu);
@@ -1286,7 +1286,7 @@ class Inner050
 {
 public:
     virtual void unknown000();
-    virtual bool unknown008(uint64_t value, bool flag);
+    virtual bool GetFormComponentType(uint64_t value, bool flag);
 };
 
 class TESObjectREFR
@@ -1310,7 +1310,7 @@ bool nsWorkshopMenu_ItemCanBeRepaired(TESObjectREFR* apItem)
         if (checked && !Workshop_IsTurret(apItem))
             return false;
         uint64_t value = WorkshopNoRepairKeyword_DO_pForm;
-        if (!value || !apItem->unknown050.unknown008(value, false))
+        if (!value || !apItem->unknown050.GetFormComponentType(value, false))
             return true;
     }
     return false;
@@ -2395,7 +2395,7 @@ struct Object3
 {
     virtual void* vf0(int);
     uint8_t pad8[0x28];
-    int m30; // +0x30
+    int iRefCount; // +0x30
     uint8_t pad34[0x9c];
     void* md0; // +0xd0
     uint8_t padd8[0x14];
@@ -2406,7 +2406,7 @@ struct Object4
 {
     virtual void* vf0(int, Object2*);
     uint8_t pad8[0x28];
-    int m30; // +0x30
+    int iRefCount; // +0x30
     uint8_t pad34[0x9c];
     void* md0; // +0xd0
     uint8_t padd8[0x14];
@@ -2427,7 +2427,7 @@ unsigned char WorkshopMenu_lambda_248698bd_operator_call(void* apArg1, Object* a
     if (apArg2->m0 != 0)
     {
         Object4* value2 = apArg2->m0;
-        long result = _InterlockedExchangeAdd((long*)&apArg2->m0->m30, -1);
+        long result = _InterlockedExchangeAdd((long*)&apArg2->m0->iRefCount, -1);
         if ((result - 1) == 0)
         {
             value2->vf0(-1 + 2, aItem);
@@ -2436,7 +2436,7 @@ unsigned char WorkshopMenu_lambda_248698bd_operator_call(void* apArg1, Object* a
     if (aItem->m0 != 0)
     {
         Object3* value6 = aItem->m0;
-        long count0 = _InterlockedDecrement((long*)&aItem->m0->m30);
+        long count0 = _InterlockedDecrement((long*)&aItem->m0->iRefCount);
         if (count0 == 0)
         {
             value6->vf0(1);
@@ -3136,7 +3136,7 @@ namespace ns_WorkshopMenu_lambda_e9665da7_operator_call {
 // src: reasoned name unknown; kept as the placeholder.
 
 // The filter the visitor asks first.
-class LocalFilter {
+class BGSKeywordForm {
 public:
     virtual void V00();
     virtual bool Accept(void* apItem, int aiMode);
@@ -3144,7 +3144,7 @@ public:
 
 struct Owner {
     uint8_t unk00[0x70];
-    LocalFilter Filter;
+    BGSKeywordForm Filter;
 };
 
 // One node: its id and two indices.
@@ -3262,14 +3262,14 @@ extern void WorkshopMenu_lambda_433b68d9_operator_call(
     uint32_t formId,
     bool flag);
 
-struct KeywordForm {
+struct BGSKeywordForm {
     virtual void Unused0();
     virtual bool HasKeyword(void* keyword, void* extra) const;
 };
 
 struct WorkshopObject {
     uint8_t pad0[0x70];
-    KeywordForm keywordForm;
+    BGSKeywordForm keywordForm;
 };
 
 struct WorkshopNode {
@@ -3378,14 +3378,14 @@ uint32_t WorkshopMenu_lambda_0cff1439_operator_call(Holder_WorkshopMenu_lambda_0
 
 // @f4 0x140bfade0
 namespace ns_WorkshopMenu_lambda_3161e915_operator_call {
-struct Sub {
+struct BGSKeywordForm {
     virtual void f0();
-    virtual bool f1(void* a, int b);
+    virtual bool GetFormComponentType(void* a, int b);
 };
 
 struct Holder {
     uint8_t pad[0x70];
-    Sub sub;
+    BGSKeywordForm sub;
 };
 
 struct Item {
@@ -3416,7 +3416,7 @@ extern "C" void WorkshopMenu_lambda_f900566a_operator_call(void*, void*, uint16_
 int WorkshopMenu_lambda_3161e915_operator_call(Closure* self, void* pkeyword)
 {
     Holder* h = *self->holder;
-    if (h->sub.f1(pkeyword, 0))
+    if (h->sub.GetFormComponentType(pkeyword, 0))
     {
         *self->flag = 1;
         *self->outValue = 0;
@@ -3435,7 +3435,7 @@ namespace ns_WorkshopMenu_lambda_9ec0138a_operator_call {
 typedef uint8_t (*VirtFn)(void*, void*, int);
 
 struct VTable {
-    void* slot0;
+    void* pTraits;
     VirtFn slot1;
 };
 
@@ -5191,7 +5191,7 @@ namespace ns_BGSKeywordForm_ForEachKeyword_lambda_000af948 {
 struct Subobject
 {
     virtual void unk00() {}
-    virtual bool unk08(void* item, int flags) { return false; }
+    virtual bool GetFormComponentType(void* item, int flags) { return false; }
 };
 
 struct Middle
@@ -5289,7 +5289,7 @@ void BGSKeywordForm_ForEachKeyword_lambda_000af948(BGSKeywordForm* container, Co
     for (uint32_t index = 0; index < container->uiNumKeywords; )
     {
         Element* item = container->pKeywordsA[index];
-        if (arFunc->holder->middle->sub.unk08(item, 0))
+        if (arFunc->holder->middle->sub.GetFormComponentType(item, 0))
         {
             if (*arFunc->flag != 0)
             {
@@ -5338,7 +5338,7 @@ public:
     static BGSKeyword* GetTypedKeywordByIndex(KeywordType type, unsigned short index);
 };
 
-class KeywordElement {
+class BGSKeywordForm {
 public:
     virtual void Unused();
     virtual bool Visit(BGSKeyword* keyword, unsigned int flags);
@@ -5347,7 +5347,7 @@ public:
 class CapturedTarget {
 public:
     char m_pad[0x70];
-    KeywordElement m_visitor;
+    BGSKeywordForm m_visitor;
 };
 
 class CapturedRoot {
@@ -5417,7 +5417,7 @@ void BGSTypedKeywordValueArray_9_ForEachKeyword_lambda_3161e915(KeywordArray con
 
 // @f4 0x140bfcd50
 namespace ns_BGSTypedKeywordValueArray_9_ForEachKeyword_lambda_9ec0138a {
-struct Matcher
+struct BGSKeywordForm
 {
     virtual void v00();
     virtual bool Matches(void* key, int flags);     // 0x08
@@ -5426,7 +5426,7 @@ struct Matcher
 struct BGSArtObject
 {
     char pad00[0x70];
-    Matcher matcher;                      // 0x70
+    BGSKeywordForm matcher;                      // 0x70
 };
 
 struct Entry
@@ -5487,7 +5487,7 @@ namespace ns_BGSKeywordForm_ForEachKeyword_lambda_e9665da7 {
 struct SubObject
 {
     virtual void unk00(void* item, uint32_t flags);
-    virtual bool unk08(void* item, uint32_t flags);
+    virtual bool GetFormComponentType(void* item, uint32_t flags);
 };
 
 struct BGSArtObject
@@ -5576,7 +5576,7 @@ void BGSKeywordForm_ForEachKeyword_lambda_e9665da7(BGSKeywordForm* owner, Contex
     {
         void* item = owner->pKeywordsA[index];
         BGSArtObject* wrapper = *arFunc->wrapperPtr;
-        if (wrapper->subObject.unk08(item, 0))
+        if (wrapper->subObject.GetFormComponentType(item, 0))
         {
             if (*arFunc->flag)
             {
@@ -5862,7 +5862,7 @@ struct ResourceEntry {
 
 struct HandleEntry {
     ResourceEntry* pEntry;
-    uint64_t unk08;
+    uint64_t uiTimestamp;
     uint32_t uiNext;
     uint32_t pad14;
 };
@@ -6527,7 +6527,7 @@ inline long AtomicDecrement(volatile long* value)
 void BSTArrayBase_dtor(BSTArrayBase*) throw();
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator*) throw();
 
-class Shared
+class IOTask
 {
 public:
     virtual void* Delete(uint32_t flags);
@@ -6537,12 +6537,12 @@ public:
 
 struct Element
 {
-    Shared* object;
+    IOTask* object;
     char pad08[0x10];
 
     ~Element() throw()
     {
-        Shared* p = object;
+        IOTask* p = object;
         if (p && AtomicDecrement(&p->refCount) == 0)
             p->Delete(1);
     }
@@ -6616,7 +6616,7 @@ struct Object6;
 struct Object7;
 struct Object8;
 struct Object9;
-struct Object10;
+struct BSGFxShaderFXTarget;
 struct Object11;
 struct Object12;
 struct Object13;
@@ -6652,45 +6652,45 @@ struct FXWorkshopMenu
 {
     ~FXWorkshopMenu();
     uint8_t pad0[0xb0];
-    Object40* mb0; // +0xb0
-    Object39* mb8; // +0xb8
-    Object38* mc0; // +0xc0
-    Object37* mc8; // +0xc8
-    Object36* md0; // +0xd0
-    Object35* md8; // +0xd8
-    Object34* me0; // +0xe0
-    Object33* me8; // +0xe8
-    Object32* mf0; // +0xf0
-    Object31* mf8; // +0xf8
-    Object30* m100; // +0x100
-    Object29* m108; // +0x108
-    Object28* m110; // +0x110
-    Object27* m118; // +0x118
-    Object26* m120; // +0x120
-    Object25* m128; // +0x128
-    Object24* m130; // +0x130
-    Object23* m138; // +0x138
-    Object22* m140; // +0x140
-    Object21* m148; // +0x148
-    Object20* m150; // +0x150
-    Object19* m158; // +0x158
-    Object18* m160; // +0x160
-    Object17* m168; // +0x168
-    Object16* m170; // +0x170
-    Object15* m178; // +0x178
-    Object14* m180; // +0x180
-    Object13* m188; // +0x188
-    Object12* m190; // +0x190
-    Object11* m198; // +0x198
-    Object10* m1a0; // +0x1a0
-    Object9* m1a8; // +0x1a8
-    Object8* m1b0; // +0x1b0
-    Object7* m1b8; // +0x1b8
-    Object6* m1c0; // +0x1c0
-    Object5* m1c8; // +0x1c8
-    Object4* m1d0; // +0x1d0
-    Object3* m1d8; // +0x1d8
-    Object2* m1e0; // +0x1e0
+    Object40* HappyBackground1__Myptr; // +0xb0
+    Object39* HappyBackground2__Myptr; // +0xb8
+    Object38* HappyBackground3__Myptr; // +0xc0
+    Object37* HappyBackground4__Myptr; // +0xc8
+    Object36* HappyBackground5__Myptr; // +0xd0
+    Object35* HappyBackground6__Myptr; // +0xd8
+    Object34* HappyBackground7__Myptr; // +0xe0
+    Object33* HappyBackground8__Myptr; // +0xe8
+    Object32* ButtonBackground__Myptr; // +0xf0
+    Object31* IconCardBackground__Myptr; // +0xf8
+    Object30* RequirementsListBackground__Myptr; // +0x100
+    Object29* HappinessPeopleBase__Myptr; // +0x108
+    Object28* HappinessFoodBase__Myptr; // +0x110
+    Object27* HappinessWaterBase__Myptr; // +0x118
+    Object26* HappinessPowerBase__Myptr; // +0x120
+    Object25* HappinessSafetyBase__Myptr; // +0x128
+    Object24* HappinessBedsBase__Myptr; // +0x130
+    Object23* HappinessHappyValue__Myptr; // +0x138
+    Object22* HappinessHappyLabel__Myptr; // +0x140
+    Object21* HappinessHappyIcon__Myptr; // +0x148
+    Object20* HappinessHappyArrow__Myptr; // +0x150
+    Object19* HappinessSizeBase__Myptr; // +0x158
+    Object18* HappinessBarBrackets__Myptr; // +0x160
+    Object17* RequirementsBase__Myptr; // +0x168
+    Object16* ItemName__Myptr; // +0x170
+    Object15* SelectionBracket__Myptr; // +0x178
+    Object14* ItemCounts__Myptr; // +0x180
+    Object13* NewRecipeIcon__Myptr; // +0x188
+    Object12* IconCardBracketsAndText__Myptr; // +0x190
+    Object11* ProducesIcons__Myptr; // +0x198
+    BSGFxShaderFXTarget* RequiresIcon1__Myptr; // +0x1a0
+    Object9* RequiresIcon2__Myptr; // +0x1a8
+    Object8* AssignmentIcon__Myptr; // +0x1b0
+    Object7* RowBrackets__Myptr; // +0x1b8
+    Object6* DisplayPath__Myptr; // +0x1c0
+    Object5* PerkPanel1__Myptr; // +0x1c8
+    Object4* PerkPanel2__Myptr; // +0x1d0
+    Object3* DescriptionBase__Myptr; // +0x1d8
+    Object2* IconBackground__Myptr; // +0x1e0
 };
 
 struct Object2
@@ -6733,7 +6733,7 @@ struct Object9
     virtual void vf0(int);
 };
 
-struct Object10
+struct BSGFxShaderFXTarget
 {
     virtual void vf0(int);
 };
@@ -6893,161 +6893,161 @@ void BSGFxShaderFXTarget_dtor(void*);
 // src: PC_PDB_2019 0x140bfecf0
 FXWorkshopMenu::~FXWorkshopMenu()
 {
-    if (this->m1e0 != 0)
+    if (this->IconBackground__Myptr != 0)
     {
-        this->m1e0->vf0(1);
+        this->IconBackground__Myptr->vf0(1);
     }
-    if (this->m1d8 != 0)
+    if (this->DescriptionBase__Myptr != 0)
     {
-        this->m1d8->vf0(1);
+        this->DescriptionBase__Myptr->vf0(1);
     }
-    if (this->m1d0 != 0)
+    if (this->PerkPanel2__Myptr != 0)
     {
-        this->m1d0->vf0(1);
+        this->PerkPanel2__Myptr->vf0(1);
     }
-    if (this->m1c8 != 0)
+    if (this->PerkPanel1__Myptr != 0)
     {
-        this->m1c8->vf0(1);
+        this->PerkPanel1__Myptr->vf0(1);
     }
-    if (this->m1c0 != 0)
+    if (this->DisplayPath__Myptr != 0)
     {
-        this->m1c0->vf0(1);
+        this->DisplayPath__Myptr->vf0(1);
     }
-    if (this->m1b8 != 0)
+    if (this->RowBrackets__Myptr != 0)
     {
-        this->m1b8->vf0(1);
+        this->RowBrackets__Myptr->vf0(1);
     }
-    if (this->m1b0 != 0)
+    if (this->AssignmentIcon__Myptr != 0)
     {
-        this->m1b0->vf0(1);
+        this->AssignmentIcon__Myptr->vf0(1);
     }
-    if (this->m1a8 != 0)
+    if (this->RequiresIcon2__Myptr != 0)
     {
-        this->m1a8->vf0(1);
+        this->RequiresIcon2__Myptr->vf0(1);
     }
-    if (this->m1a0 != 0)
+    if (this->RequiresIcon1__Myptr != 0)
     {
-        this->m1a0->vf0(1);
+        this->RequiresIcon1__Myptr->vf0(1);
     }
-    if (this->m198 != 0)
+    if (this->ProducesIcons__Myptr != 0)
     {
-        this->m198->vf0(1);
+        this->ProducesIcons__Myptr->vf0(1);
     }
-    if (this->m190 != 0)
+    if (this->IconCardBracketsAndText__Myptr != 0)
     {
-        this->m190->vf0(1);
+        this->IconCardBracketsAndText__Myptr->vf0(1);
     }
-    if (this->m188 != 0)
+    if (this->NewRecipeIcon__Myptr != 0)
     {
-        this->m188->vf0(1);
+        this->NewRecipeIcon__Myptr->vf0(1);
     }
-    if (this->m180 != 0)
+    if (this->ItemCounts__Myptr != 0)
     {
-        this->m180->vf0(1);
+        this->ItemCounts__Myptr->vf0(1);
     }
-    if (this->m178 != 0)
+    if (this->SelectionBracket__Myptr != 0)
     {
-        this->m178->vf0(1);
+        this->SelectionBracket__Myptr->vf0(1);
     }
-    if (this->m170 != 0)
+    if (this->ItemName__Myptr != 0)
     {
-        this->m170->vf0(1);
+        this->ItemName__Myptr->vf0(1);
     }
-    if (this->m168 != 0)
+    if (this->RequirementsBase__Myptr != 0)
     {
-        this->m168->vf0(1);
+        this->RequirementsBase__Myptr->vf0(1);
     }
-    if (this->m160 != 0)
+    if (this->HappinessBarBrackets__Myptr != 0)
     {
-        this->m160->vf0(1);
+        this->HappinessBarBrackets__Myptr->vf0(1);
     }
-    if (this->m158 != 0)
+    if (this->HappinessSizeBase__Myptr != 0)
     {
-        this->m158->vf0(1);
+        this->HappinessSizeBase__Myptr->vf0(1);
     }
-    if (this->m150 != 0)
+    if (this->HappinessHappyArrow__Myptr != 0)
     {
-        this->m150->vf0(1);
+        this->HappinessHappyArrow__Myptr->vf0(1);
     }
-    if (this->m148 != 0)
+    if (this->HappinessHappyIcon__Myptr != 0)
     {
-        this->m148->vf0(1);
+        this->HappinessHappyIcon__Myptr->vf0(1);
     }
-    if (this->m140 != 0)
+    if (this->HappinessHappyLabel__Myptr != 0)
     {
-        this->m140->vf0(1);
+        this->HappinessHappyLabel__Myptr->vf0(1);
     }
-    if (this->m138 != 0)
+    if (this->HappinessHappyValue__Myptr != 0)
     {
-        this->m138->vf0(1);
+        this->HappinessHappyValue__Myptr->vf0(1);
     }
-    if (this->m130 != 0)
+    if (this->HappinessBedsBase__Myptr != 0)
     {
-        this->m130->vf0(1);
+        this->HappinessBedsBase__Myptr->vf0(1);
     }
-    if (this->m128 != 0)
+    if (this->HappinessSafetyBase__Myptr != 0)
     {
-        this->m128->vf0(1);
+        this->HappinessSafetyBase__Myptr->vf0(1);
     }
-    if (this->m120 != 0)
+    if (this->HappinessPowerBase__Myptr != 0)
     {
-        this->m120->vf0(1);
+        this->HappinessPowerBase__Myptr->vf0(1);
     }
-    if (this->m118 != 0)
+    if (this->HappinessWaterBase__Myptr != 0)
     {
-        this->m118->vf0(1);
+        this->HappinessWaterBase__Myptr->vf0(1);
     }
-    if (this->m110 != 0)
+    if (this->HappinessFoodBase__Myptr != 0)
     {
-        this->m110->vf0(1);
+        this->HappinessFoodBase__Myptr->vf0(1);
     }
-    if (this->m108 != 0)
+    if (this->HappinessPeopleBase__Myptr != 0)
     {
-        this->m108->vf0(1);
+        this->HappinessPeopleBase__Myptr->vf0(1);
     }
-    if (this->m100 != 0)
+    if (this->RequirementsListBackground__Myptr != 0)
     {
-        this->m100->vf0(1);
+        this->RequirementsListBackground__Myptr->vf0(1);
     }
-    if (this->mf8 != 0)
+    if (this->IconCardBackground__Myptr != 0)
     {
-        this->mf8->vf0(1);
+        this->IconCardBackground__Myptr->vf0(1);
     }
-    if (this->mf0 != 0)
+    if (this->ButtonBackground__Myptr != 0)
     {
-        this->mf0->vf0(1);
+        this->ButtonBackground__Myptr->vf0(1);
     }
-    if (this->me8 != 0)
+    if (this->HappyBackground8__Myptr != 0)
     {
-        this->me8->vf0(1);
+        this->HappyBackground8__Myptr->vf0(1);
     }
-    if (this->me0 != 0)
+    if (this->HappyBackground7__Myptr != 0)
     {
-        this->me0->vf0(1);
+        this->HappyBackground7__Myptr->vf0(1);
     }
-    if (this->md8 != 0)
+    if (this->HappyBackground6__Myptr != 0)
     {
-        this->md8->vf0(1);
+        this->HappyBackground6__Myptr->vf0(1);
     }
-    if (this->md0 != 0)
+    if (this->HappyBackground5__Myptr != 0)
     {
-        this->md0->vf0(1);
+        this->HappyBackground5__Myptr->vf0(1);
     }
-    if (this->mc8 != 0)
+    if (this->HappyBackground4__Myptr != 0)
     {
-        this->mc8->vf0(1);
+        this->HappyBackground4__Myptr->vf0(1);
     }
-    if (this->mc0 != 0)
+    if (this->HappyBackground3__Myptr != 0)
     {
-        this->mc0->vf0(1);
+        this->HappyBackground3__Myptr->vf0(1);
     }
-    if (this->mb8 != 0)
+    if (this->HappyBackground2__Myptr != 0)
     {
-        this->mb8->vf0(1);
+        this->HappyBackground2__Myptr->vf0(1);
     }
-    if (this->mb0 != 0)
+    if (this->HappyBackground1__Myptr != 0)
     {
-        this->mb0->vf0(1);
+        this->HappyBackground1__Myptr->vf0(1);
     }
     BSGFxShaderFXTarget_dtor(this);
 }
@@ -7055,7 +7055,7 @@ FXWorkshopMenu::~FXWorkshopMenu()
 
 // @f4 0x140bff060
 namespace ns_nsInventory3DManager_NewInventoryMenuItemLoadTask_dtor {
-struct VObject {
+struct IOTask {
     virtual void Unk_00(int);
 };
 struct VObject2 {
@@ -7074,7 +7074,7 @@ __int64 nsInventory3DManager_NewInventoryMenuItemLoadTask_dtor(__int64 obj, unsi
     if (ptr != 0) {
         value = _InterlockedDecrement((long*)(ptr + 0x30));
         if (value == 0) {
-            ((VObject*)ptr)->Unk_00(1);
+            ((IOTask*)ptr)->Unk_00(1);
         }
     }
     __int64 ptr2 = *(__int64*)(obj + 0xc0);
@@ -7148,16 +7148,16 @@ RefPtr* RefPtr::BSTSmartPointer_operator_assign_WorkshopMenuGeometry(RefObject* 
 
 // @f4 0x140bff190
 namespace ns_NiPointer_operator_assign_NewInventoryMenuItemLoadTask {
-struct RefCounted
+struct IOTask
 {
 	virtual void* Dtor(unsigned int auiFlags);
 	char pad08[0x28];
 	long iRefCount;
 };
 
-RefCounted** NiPointer_operator_assign_NewInventoryMenuItemLoadTask(RefCounted** apThis, RefCounted* apObject)
+IOTask** NiPointer_operator_assign_NewInventoryMenuItemLoadTask(IOTask** apThis, IOTask* apObject)
 {
-	RefCounted* pOld = *apThis;
+	IOTask* pOld = *apThis;
 	if (pOld != apObject)
 	{
 		if (apObject)
@@ -7426,12 +7426,12 @@ void *ObjectStub::WorkshopMenu_scalar_deleting_dtor(unsigned int flag)
 namespace ns_WorkshopMenuGeometry_scalar_deleting_dtor {
 struct WorkshopMenuGeometry;
 struct NiNode;
-struct Object3;
+struct NiRefObject;
 
 struct WorkshopMenuGeometry
 {
     uint8_t pad0[0x20];
-    Object3* spdbGlass; // +0x20
+    NiRefObject* spdbGlass; // +0x20
     NiNode* spDisplay3DRoot; // +0x28
 };
 
@@ -7442,11 +7442,11 @@ struct NiNode
     int m_uiRefCount; // +0x8
 };
 
-struct Object3
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8; // +0x8
+    virtual void* DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -7469,10 +7469,10 @@ void* WorkshopMenuGeometry_scalar_deleting_dtor(WorkshopMenuGeometry* apArg1, in
     }
     if (apArg1->spdbGlass != 0)
     {
-        Object3* value3 = apArg1->spdbGlass;
-        if (_InterlockedDecrement((long*)&apArg1->spdbGlass->m8) == 0)
+        NiRefObject* value3 = apArg1->spdbGlass;
+        if (_InterlockedDecrement((long*)&apArg1->spdbGlass->m_uiRefCount) == 0)
         {
-            value3->vf1();
+            value3->DeleteThis();
         }
     }
     SimpleAnimationGraphManagerHolder_dtor(apArg1);
@@ -7805,10 +7805,10 @@ void BSTArray_Clear_DisplayItemModel(Arr* arr, bool abFreeMemory) {
 namespace ns_BSTArray_Clear_nsInventory3DManager {
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
-class NewInventoryMenuItemLoadTask
+class IOTask
 {
 public:
-    virtual ~NewInventoryMenuItemLoadTask();
+    virtual ~IOTask();
 
     char pad08[0x30 - 0x8];
     volatile long refCount;           // 0x30
@@ -7816,7 +7816,7 @@ public:
 
 struct ItemTuple
 {
-    NewInventoryMenuItemLoadTask* task;   // 0x00
+    IOTask* task;   // 0x00
     NiPoint3 position;                    // 0x08
 };
 
@@ -7843,7 +7843,7 @@ void BSTArray<T, Allocator>::Clear(bool abFreeMemory)
             T* it = items;
             do
             {
-                NewInventoryMenuItemLoadTask* task = it->task;
+                IOTask* task = it->task;
                 if (task && AtomicDecrement(&task->refCount) == 0)
                     delete task;
                 ++it;
@@ -7861,7 +7861,7 @@ template class BSTArray<ItemTuple, BSTArrayHeapAllocator>;
 // @f4 0x140bffc80
 namespace ns_nsWorkshopMenu_WorkshopMenuPromptRequest_Continue {
 // Interface embedded in the manager at 0x128; slot 36 reports a count of pending items.
-class PendingSource
+class ActorState
 {
 public:
     virtual void Function00();
@@ -7906,7 +7906,7 @@ public:
 struct PromptManager
 {
     uint8_t pad000[0x128];
-    PendingSource pending;  // 0x128
+    ActorState pending;  // 0x128
 };
 
 extern PromptManager* pPlayer_2;
@@ -7932,13 +7932,13 @@ void Element96Array::DestroyRange(uint32_t aiStartIndex, uint32_t aiCount) { Ele
 
 // @f4 0x140bffd90
 namespace ns_BSTArray_DestructItems_nsInventory3DManager {
-class RefCounted {
+class IOTask {
 public:
     virtual void DeleteThis(int32_t flags);
     uint8_t m_pad08[0x28];
-    long m_count;
+    long iRefCount;
 };
-struct Element { RefCounted* m_pRef; uint8_t m_pad08[0x10]; };
+struct Element { IOTask* m_pRef; uint8_t m_pad08[0x10]; };
 struct ElementArray { Element* m_pData; };
 
 void ReleaseRange(ElementArray* self, uint32_t index, uint32_t aiCount)
@@ -7948,9 +7948,9 @@ void ReleaseRange(ElementArray* self, uint32_t index, uint32_t aiCount)
         return;
     size_t remaining = aiCount;
     do {
-        RefCounted* ref = element->m_pRef;
+        IOTask* ref = element->m_pRef;
         if (ref != NULL) {
-            long left = _InterlockedDecrement(&ref->m_count);
+            long left = _InterlockedDecrement(&ref->iRefCount);
             if (left == 0)
                 ref->DeleteThis(1);
         }

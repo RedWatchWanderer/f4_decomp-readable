@@ -247,12 +247,12 @@ struct hkArray
 	int m_capacityAndFlags;  // 0C
 };
 
-class hkObjectListener
+class hclWorldListener
 {
 public:
-	virtual ~hkObjectListener();
-	virtual void unk08();
-	virtual void unk10();
+	virtual ~hclWorldListener();
+	virtual void clothAddedCallback();
+	virtual void clothRemovedCallback();
 	virtual void objectAdded(hkReferencedObject* a_object);
 };
 
@@ -269,7 +269,7 @@ public:
 	hkArray<hkReferencedObject*> m_objects;  // 20
 	uint64_t unk30;                         // 30
 	uint64_t unk38;                         // 38
-	hkArray<hkObjectListener*> m_listeners;  // 40
+	hkArray<hclWorldListener*> m_listeners;  // 40
 };
 
 void hclWorld::hclWorld_registerWorldCollidable(hkReferencedObject* collidable)
@@ -325,10 +325,10 @@ struct hclCollidable {
 };
 
 // Told about every entry its owner drops.
-struct EntryListener {
-    virtual ~EntryListener();
-    virtual void unk08();
-    virtual void unk10();
+struct hclWorldListener {
+    virtual ~hclWorldListener();
+    virtual void clothAddedCallback();
+    virtual void clothRemovedCallback();
     virtual void OnEntryAdded(hclCollidable* entry);    // 18
     virtual void OnEntryRemoved(hclCollidable* entry);  // 20
 };
@@ -380,7 +380,7 @@ struct hclWorld {
     PointerArray<hclCollidable*> entries;    // 20
     void* unk30;                            // 30
     void* unk38;                            // 38
-    PointerArray<EntryListener*> listeners; // 40
+    PointerArray<hclWorldListener*> listeners; // 40
 
     void hclWorld_unregisterWorldCollidable(hclCollidable* entry);
 };
@@ -405,7 +405,7 @@ class hkJobQueue;
 struct Object;
 struct Object2;
 struct hclWorld;
-struct Object4;
+struct hclWorldListener;
 
 struct Object
 {
@@ -431,14 +431,14 @@ struct hclWorld
     void addClothJobs(hkJobQueue* apArg2, int apArg3, float apArg4, void* apArg5, void* apArg6);
 };
 
-struct Object4
+struct hclWorldListener
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void* vf5(void*, float);
+    virtual void clothAddedCallback();
+    virtual void clothRemovedCallback();
+    virtual void collidableAddedCallback();
+    virtual void collidableRemovedCallback();
+    virtual void* preSimulationCallback(void*, float);
 };
 
 extern int hkMonitorStream_m_instance;
@@ -476,8 +476,8 @@ void hclWorld::addClothJobs(hkJobQueue* jobQueue, int maxNumThreads, float times
         uint8_t* offset = 0;
         do
         {
-            Object4* sub = (Object4*)(*(void**)((uint8_t*)m40 + (uint64_t)(intptr_t)offset));
-            sub->vf5(this, timestep);
+            hclWorldListener* sub = (hclWorldListener*)(*(void**)((uint8_t*)m40 + (uint64_t)(intptr_t)offset));
+            sub->preSimulationCallback(this, timestep);
             offset = offset + 8;
             i = i + 1;
         } while (i < m48);
@@ -706,9 +706,9 @@ struct hclClothInstance
     void _postExecuteCloth(hclOperatorExecutionData& data);   // post-execute
 };
 
-struct hclWorldStepListener
+struct hclWorldListener
 {
-    virtual ~hclWorldStepListener();
+    virtual ~hclWorldListener();
     virtual void Unused08();
     virtual void Unused10();
     virtual void Unused18();
@@ -723,7 +723,7 @@ struct hclWorld
     hclClothInstance** instances;           // 0x10
     int32_t instanceCount;                  // 0x18
     char data1c[0x24];
-    hclWorldStepListener** listeners;       // 0x40
+    hclWorldListener** listeners;       // 0x40
     int32_t listenerCount;                  // 0x48
     char data4c[0x4d];
     bool simulateOnly;                      // 0x99
@@ -1044,11 +1044,11 @@ struct hclClothState {
 struct hclAction {
     virtual void reserved0();
     virtual void reserved1();
-    virtual void reserved2();
-    virtual void reserved3();
-    virtual void reserved4();
-    virtual void reserved5();
-    virtual void reserved6();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void _getRuntimeBufferSize();
+    virtual void _prepareRuntimeBuffers();
+    virtual void notifyBeginAccess();
     virtual void postStep(void* result);       // vtable slot 7, 0x38
     virtual ~hclAction();
 };
@@ -1056,9 +1056,9 @@ struct hclAction {
 struct hclWorldListener {
     virtual void reserved0();
     virtual void reserved1();
-    virtual void reserved2();
-    virtual void reserved3();
-    virtual void reserved4();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void notifyBeginAccess();
     virtual void postStep(void* result);       // vtable slot 5, 0x28
     virtual ~hclWorldListener();
 };
@@ -1825,9 +1825,9 @@ class hkMemoryAllocator
 {
 public:
     virtual void Method0();
-    virtual void Method1();
-    virtual void Method2();
-    virtual void Method3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void Free(void *memory, int size);
 };
 
@@ -2136,20 +2136,20 @@ void hkArray_hclAction_hkContainerHeapAllocator_clearAndDeallocate(PhysicsArrayS
 
 // @f4 0x141dd1910
 namespace ns_hkArray_hclCollidable_hkContainerHeapAllocator_clearAndDeallocate_hclWorld {
-struct Allocator
+struct hkMemoryAllocator
 {
     virtual void Reserved0();
-    virtual void Reserved1();
-    virtual void Reserved2();
-    virtual void Reserved3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void Free(void* memory, uint32_t size);
 };
 
-extern Allocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 inline void ReleaseMemory(void* memory, uint32_t size)
 {
-    Allocator* allocator = &hkContainerHeapAllocator_s_alloc;
+    hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
     allocator->Free(memory, size);
 }
 

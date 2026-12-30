@@ -354,7 +354,7 @@ namespace ns_TESRegionGrassObjectList_MergeLists {
 struct Sample;
 struct SampleData;
 
-struct SampleProvider
+struct TESRegionGrassObject
 {
     virtual void Destroy(uint32_t flags);
     virtual void Reset();
@@ -374,7 +374,7 @@ struct ListNode
 struct SampleSources
 {
     uint64_t listState;
-    ListNode<SampleProvider> providers;
+    ListNode<TESRegionGrassObject> providers;
 };
 
 struct TESRegionGrassObjectList
@@ -409,10 +409,10 @@ void TESRegionGrassObjectList::TESRegionGrassObjectList_MergeLists(float afPrior
     if (!apOtherList || !(afPriority >= 0.0f) || afPriority > 1.0f || !(afOtherPriority >= 0.0f) || afOtherPriority > 1.0f)
         return;
 
-    ListNode<SampleProvider>* node = &apOtherList->providers;
+    ListNode<TESRegionGrassObject>* node = &apOtherList->providers;
     while (node)
     {
-        SampleProvider* provider = node->value;
+        TESRegionGrassObject* provider = node->value;
         if (!provider)
             break;
         if (provider->GetData())

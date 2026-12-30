@@ -16,14 +16,14 @@ void cleanupLoadedObjecthclBendStiffnessConstraintSetLink()
 namespace ns_cleanupLoadedObjecthclBendStiffnessConstraintSet {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hclBendStiffnessConstraintSet;
 
-struct Object
+struct hclBendStiffnessConstraintSet
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthclBendStiffnessConstraintSet(Object* p)
+void cleanupLoadedObjecthclBendStiffnessConstraintSet(hclBendStiffnessConstraintSet* p)
 {
     p->vf0(0);
 }
@@ -210,7 +210,7 @@ struct ArrayAllocator {AllocatorVtable* vtable;void FreeArray(void* data,unsigne
 extern ArrayAllocator hkContainerHeapAllocator_s_alloc;
 struct ArrayStorage {void* data;int count;unsigned capacity;void release(unsigned elementSize){unsigned cap=capacity;count=0;if((cap&0x80000000u)==0)hkContainerHeapAllocator_s_alloc.FreeArray(data,(cap&0x3fffffffu)*elementSize);data=0;capacity=0x80000000u;}};
 extern unsigned hkMemoryRouter_s_memoryRouter;extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned);
-struct Callback{virtual void v0();virtual void v1();virtual void Notify(void*,unsigned);};struct ThreadData{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;Callback* callback;};struct hclBendStiffnessConstraintSet{void* vtable;unsigned short field08,size;unsigned field0c;void* field10;void* field18;ArrayStorage array;void* field30;void hclConstraintSet_dtor();hclBendStiffnessConstraintSet* hclBendStiffnessConstraintSet_scalar_deleting_dtor(unsigned);};hclBendStiffnessConstraintSet* hclBendStiffnessConstraintSet::hclBendStiffnessConstraintSet_scalar_deleting_dtor(unsigned flags){array.release(32);hclConstraintSet_dtor();if(flags&1){unsigned bytes=size==0xffff?0x38:size;ThreadData* thread=(ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);thread->callback->Notify(this,bytes);}return this;}
+struct hkMemoryAllocator{virtual void v0();virtual void blockAlloc();virtual void Notify(void*,unsigned);};struct ThreadData{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;hkMemoryAllocator* callback;};struct hclBendStiffnessConstraintSet{void* vtable;unsigned short field08,size;unsigned field0c;void* field10;void* field18;ArrayStorage array;void* field30;void hclConstraintSet_dtor();hclBendStiffnessConstraintSet* hclBendStiffnessConstraintSet_scalar_deleting_dtor(unsigned);};hclBendStiffnessConstraintSet* hclBendStiffnessConstraintSet::hclBendStiffnessConstraintSet_scalar_deleting_dtor(unsigned flags){array.release(32);hclConstraintSet_dtor();if(flags&1){unsigned bytes=size==0xffff?0x38:size;ThreadData* thread=(ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);thread->callback->Notify(this,bytes);}return this;}
 }   // namespace ns_hclBendStiffnessConstraintSet_scalar_deleting_dtor
 
 // @f4 0x141df4fe0

@@ -888,13 +888,13 @@ namespace ns_TESObjectCELL_IsDefault {
 // src: PC_PDB_2019 0x1403bcd10
 // src: public symbol name, PC_PDB_2019 0x1403bcd10
 
-class SubObj {
+class TESFullName {
 public:
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void v5();
     virtual void v6();
     virtual int GetValue();
@@ -922,7 +922,7 @@ public:
     char pad0[0x10];
     unsigned int formFlags;
     char pad1[0x20 - 0x14];
-    SubObj sub;
+    TESFullName sub;
     char pad2[0x40 - 0x28];
     CellFlags cellFlags;
     char pad3[0x48 - 0x41];

@@ -510,66 +510,66 @@ Stream* BGSObjectVisibilityManager_ObjectVisibilityData_LoadFrom(char* object, S
 namespace ns_BGSObjectVisibilityManager_lambda_731d8674_operator_call {
 // Stand-in for the form class used here: the check is the virtual at table offset 0x170,
 // the forty-seventh slot.
-class FormObject
+class TESForm
 {
 public:
     virtual void Unk000();
-    virtual void Unk008();
-    virtual void Unk010();
-    virtual void Unk018();
-    virtual void Unk020();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void Unk028();
     virtual void Unk030();
-    virtual void Unk038();
-    virtual void Unk040();
-    virtual void Unk048();
-    virtual void Unk050();
-    virtual void Unk058();
-    virtual void Unk060();
-    virtual void Unk068();
-    virtual void Unk070();
-    virtual void Unk078();
-    virtual void Unk080();
-    virtual void Unk088();
-    virtual void Unk090();
-    virtual void Unk098();
-    virtual void Unk0A0();
-    virtual void Unk0A8();
-    virtual void Unk0B0();
-    virtual void Unk0B8();
-    virtual void Unk0C0();
-    virtual void Unk0C8();
-    virtual void Unk0D0();
-    virtual void Unk0D8();
-    virtual void Unk0E0();
-    virtual void Unk0E8();
-    virtual void Unk0F0();
-    virtual void Unk0F8();
-    virtual void Unk100();
-    virtual void Unk108();
-    virtual void Unk110();
-    virtual void Unk118();
-    virtual void Unk120();
-    virtual void Unk128();
-    virtual void Unk130();
-    virtual void Unk138();
-    virtual void Unk140();
-    virtual void Unk148();
-    virtual void Unk150();
-    virtual void Unk158();
-    virtual void Unk160();
-    virtual void Unk168();
-    virtual bool Unk170();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange();
+    virtual void RemoveChange();
+    virtual void FindInFileFast();
+    virtual void CheckSaveGame();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void InitItemImpl();
+    virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType();
+    virtual void GetFormDetailedString();
+    virtual void GetKnown();
+    virtual void GetRandomAnim();
+    virtual void GetPlayable();
+    virtual void IsHeadingMarker();
+    virtual void IsHeadtrackMarker();
+    virtual void GetDangerous();
+    virtual void QHasCurrents();
+    virtual void GetObstacle();
+    virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap();
+    virtual void GetMustUpdate();
+    virtual void SetOnLocalMap();
+    virtual void GetIgnoredBySandbox();
+    virtual void SetDelete();
+    virtual void SetAltered();
+    virtual void SaveObjectBound();
+    virtual void LoadObjectBound();
+    virtual void SavePreviewTransform();
+    virtual void LoadPreviewTransform();
+    virtual bool IsBoundObject();
 };
 
-FormObject* TESForm_GetFormByNumericID(uint32_t formID);
-void TESForm_SetInGameFormFlags(FormObject* form, int16_t kind, bool flag);
+TESForm* TESForm_GetFormByNumericID(uint32_t formID);
+void TESForm_SetInGameFormFlags(TESForm* form, int16_t kind, bool flag);
 
 // Resolves the form, asks it whether it may be handled, and passes it on with mode 2.
 int32_t BGSObjectVisibilityManager_lambda_731d8674_operator_call(void* context, uint32_t auiObjectID)
 {
-    FormObject* form = TESForm_GetFormByNumericID(auiObjectID);
-    if (form && form->Unk170())
+    TESForm* form = TESForm_GetFormByNumericID(auiObjectID);
+    if (form && form->IsBoundObject())
         TESForm_SetInGameFormFlags(form, 2, true);
     return BSContainer::Continue;
 }
@@ -577,65 +577,65 @@ int32_t BGSObjectVisibilityManager_lambda_731d8674_operator_call(void* context, 
 
 // @f4 0x1401b9260
 namespace ns_BGSObjectVisibilityManager_lambda_731d8674_helper_func_cdecl {
-class FormObject
+class TESForm
 {
 public:
     virtual void Unk000();
-    virtual void Unk008();
-    virtual void Unk010();
-    virtual void Unk018();
-    virtual void Unk020();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void Unk028();
     virtual void Unk030();
-    virtual void Unk038();
-    virtual void Unk040();
-    virtual void Unk048();
-    virtual void Unk050();
-    virtual void Unk058();
-    virtual void Unk060();
-    virtual void Unk068();
-    virtual void Unk070();
-    virtual void Unk078();
-    virtual void Unk080();
-    virtual void Unk088();
-    virtual void Unk090();
-    virtual void Unk098();
-    virtual void Unk0A0();
-    virtual void Unk0A8();
-    virtual void Unk0B0();
-    virtual void Unk0B8();
-    virtual void Unk0C0();
-    virtual void Unk0C8();
-    virtual void Unk0D0();
-    virtual void Unk0D8();
-    virtual void Unk0E0();
-    virtual void Unk0E8();
-    virtual void Unk0F0();
-    virtual void Unk0F8();
-    virtual void Unk100();
-    virtual void Unk108();
-    virtual void Unk110();
-    virtual void Unk118();
-    virtual void Unk120();
-    virtual void Unk128();
-    virtual void Unk130();
-    virtual void Unk138();
-    virtual void Unk140();
-    virtual void Unk148();
-    virtual void Unk150();
-    virtual void Unk158();
-    virtual void Unk160();
-    virtual void Unk168();
-    virtual bool Unk170();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange();
+    virtual void RemoveChange();
+    virtual void FindInFileFast();
+    virtual void CheckSaveGame();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void InitItemImpl();
+    virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType();
+    virtual void GetFormDetailedString();
+    virtual void GetKnown();
+    virtual void GetRandomAnim();
+    virtual void GetPlayable();
+    virtual void IsHeadingMarker();
+    virtual void IsHeadtrackMarker();
+    virtual void GetDangerous();
+    virtual void QHasCurrents();
+    virtual void GetObstacle();
+    virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap();
+    virtual void GetMustUpdate();
+    virtual void SetOnLocalMap();
+    virtual void GetIgnoredBySandbox();
+    virtual void SetDelete();
+    virtual void SetAltered();
+    virtual void SaveObjectBound();
+    virtual void LoadObjectBound();
+    virtual void SavePreviewTransform();
+    virtual void LoadPreviewTransform();
+    virtual bool IsBoundObject();
 };
 
-FormObject* TESForm_GetFormByNumericID(uint32_t formID);
-void TESForm_SetInGameFormFlags(FormObject* form, int16_t kind, bool flag);
+TESForm* TESForm_GetFormByNumericID(uint32_t formID);
+void TESForm_SetInGameFormFlags(TESForm* form, int16_t kind, bool flag);
 
 int32_t BGSObjectVisibilityManager_lambda_731d8674_helper_func_cdecl(uint32_t auiObjectID)
 {
-    FormObject* form = TESForm_GetFormByNumericID(auiObjectID);
-    if (form && form->Unk170())
+    TESForm* form = TESForm_GetFormByNumericID(auiObjectID);
+    if (form && form->IsBoundObject())
         TESForm_SetInGameFormFlags(form, 2, true);
     return BSContainer::Continue;
 }
@@ -1283,7 +1283,7 @@ struct HashTable
     uint32_t limit;
     uint32_t unk0C;
     void* end;
-    int unk18;
+    int m_version;
     HashEntry* buckets;
 };
 

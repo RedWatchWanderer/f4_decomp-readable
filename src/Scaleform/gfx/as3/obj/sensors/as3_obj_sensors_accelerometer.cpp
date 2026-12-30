@@ -15,17 +15,17 @@
 
 // @f4 0x1424184f0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_sensors_Accelerometer_0 {
-struct ASStringNode : NativeBaseA, NativeBaseB
+struct Accelerometer : NativeBaseA, NativeBaseB
 {
 };
 
-extern void (ASStringNode::*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_sensors_Accelerometer_0)(bool& result);
+extern void (Accelerometer::*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_sensors_Accelerometer_0)(bool& result);
 
 struct Value
 {
     uint64_t unknown00;
     uint64_t Bonus;
-    ASStringNode* value_VNumber;  // 0x10
+    Accelerometer* value_VNumber;  // 0x10
 };
 
 void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_sensors_Accelerometer_0_bool(void* self, CallState* vm, Value* obj, ResultSlot* out)
@@ -57,7 +57,7 @@ struct MemoryHeap {
     virtual void DeallocateAlignImpl();
     virtual void TryAllocateImpl();
     virtual void GetName();
-    virtual void Slot8();
+    virtual void Release();
     virtual void Deallocate();
     virtual Traits* Allocate(uint32_t size, uint32_t alignment);
 };
@@ -159,17 +159,17 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_fl_sensors(void* first, VM* vm, Value* ob
 
 // @f4 0x1424186e0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Classes_fl_sensors_Accelerometer {
-struct ASStringNode : NativeBaseA, NativeBaseB
+struct Accelerometer : NativeBaseA, NativeBaseB
 {
 };
 
-extern void (ASStringNode::*Scaleform_GFx_AS3_ThunkFunc0_Method_Classes_fl_sensors_Accelerometer)(bool& result);
+extern void (Accelerometer::*Scaleform_GFx_AS3_ThunkFunc0_Method_Classes_fl_sensors_Accelerometer)(bool& result);
 
 struct Value
 {
     uint64_t unknown00;
     uint64_t Bonus;
-    ASStringNode* value_VNumber;  // 0x10
+    Accelerometer* value_VNumber;  // 0x10
 };
 
 void Scaleform_GFx_AS3_ThunkFunc0_Func_Classes_fl_sensors_Accelerometer_0(void* self, CallState* vm, Value* obj, ResultSlot* out)
@@ -425,25 +425,25 @@ struct Accelerometer {
     int64_t ITraits;
 };
 
-struct Allocator {
+struct MemoryHeap {
     virtual void slot_00();
-    virtual void slot_01();
-    virtual void slot_02();
-    virtual void slot_03();
-    virtual void slot_04();
-    virtual void slot_05();
-    virtual void slot_06();
-    virtual void slot_07();
-    virtual void slot_08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void slot_09();
     virtual void slot_0a();
-    virtual void slot_0b();
+    virtual void Realloc();
     virtual void Free(void* memory);
 };
 
 void Scaleform_GFx_AS3_Traits_dtor(Accelerometer* object);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Counted* counted);
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // Drops a tagged reference held by the object, runs the base teardown and optionally frees the object.
 Accelerometer* Scaleform_GFx_AS3_ClassTraits_fl_sensors_Accelerometer_scalar_deleting_dtor(Accelerometer* object, uint32_t flags)
@@ -503,20 +503,20 @@ void* Scaleform_GFx_AS3_Classes_fl_sensors_Accelerometer_scalar_deleting_dtor(vo
 // @f4 0x142418a20
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_sensors_Accelerometer_scalar_deleting_dtor {
 // The global heap; slot 12 frees a block.
-class ScaleformMemoryHeap {
+class MemoryHeap {
 public:
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Unknown07();
-    virtual void Unknown08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void Unknown09();
     virtual void Unknown0A();
-    virtual void Unknown0B();
+    virtual void Realloc();
     virtual void Free(void* block);
 };
 
@@ -525,7 +525,7 @@ public:
     void ReleaseResources();
 };
 
-extern ScaleformMemoryHeap* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
 void* Owner_Destroy(Owner* object, unsigned int flags)
@@ -542,7 +542,7 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_sensors_Accelerometer_scalar_deletin
 struct Accelerometer;
 struct Type1_40;
 struct Type2_2d0;
-class Type;
+class MemoryHeap;
 
 struct Accelerometer
 {
@@ -567,27 +567,27 @@ struct Type2_2d0
 	unsigned __int64 u10;
 };
 
-class Type
+class MemoryHeap
 {
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
+	virtual void CreateArena();
+	virtual void DestroyArena();
+	virtual void ArenaIsEmpty();
+	virtual void CreateHeap();
+	virtual void SetLimitHandler();
+	virtual void SetLimit();
+	virtual void AddRef();
+	virtual void Release();
 	virtual void V9();
 	virtual void V10();
-	virtual void V11();
-	virtual void V12(Accelerometer*);
+	virtual void Realloc();
+	virtual void Free(Accelerometer*);
 };
 
 extern char Scaleform_GFx_AS3_Instances_fl_sensors_Accelerometer_vftable[];
-extern Type* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_GFx_AS3_MovieRoot_RemoveFromAccelerometers(unsigned int, Accelerometer*);
 void Scaleform_GFx_MovieImpl_UnregisterAccelerometer(unsigned __int64, unsigned int);
 void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_dtor(Accelerometer*);
@@ -611,7 +611,7 @@ Accelerometer* Scaleform_GFx_AS3_Instances_fl_sensors_Accelerometer_scalar_delet
 	Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_dtor(apThis);
 	if (((unsigned char)((unsigned int)auiArg1) & 1))
 	{
-	Scaleform_Memory_pGlobalHeap->V12(apThis);
+	Scaleform_Memory_pGlobalHeap->Free(apThis);
 	}
 	return apThis;
 }

@@ -789,13 +789,13 @@ template hkArray<hknpSpaceSplitter::Link, hkContainerHeapAllocator>::~hkArray();
 
 // @f4 0x141778570
 namespace ns_hknpDynamicSpaceSplitter_dtor {
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 extern uint32_t hkContainerHeapAllocator_s_alloc;
@@ -818,8 +818,8 @@ void hknpDynamicSpaceSplitter_dtor(hknpDynamicSpaceSplitter* buffer)
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 2;
-        Allocator* allocator = reinterpret_cast<Allocator*>(&hkContainerHeapAllocator_s_alloc);
-        allocator->unk20(buffer->m_linksSortedForMultithreadedSolving_m_data, bytes);
+        hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc);
+        allocator->bufFree(buffer->m_linksSortedForMultithreadedSolving_m_data, bytes);
     }
     buffer->m_linksSortedForMultithreadedSolving_m_data = 0;
     buffer->m_linksSortedForMultithreadedSolving_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
@@ -884,13 +884,13 @@ hknpGridSpaceSplitter::~hknpGridSpaceSplitter() throw()
 
 // @f4 0x141778650
 namespace ns_hknpSingleCellSpaceSplitter_dtor {
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 extern uint32_t hkContainerHeapAllocator_s_alloc;
@@ -913,8 +913,8 @@ void hknpSingleCellSpaceSplitter_dtor(hknpSingleCellSpaceSplitter* buffer)
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 2;
-        Allocator* allocator = reinterpret_cast<Allocator*>(&hkContainerHeapAllocator_s_alloc);
-        allocator->unk20(buffer->m_linksSortedForMultithreadedSolving_m_data, bytes);
+        hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc);
+        allocator->bufFree(buffer->m_linksSortedForMultithreadedSolving_m_data, bytes);
     }
     buffer->m_linksSortedForMultithreadedSolving_m_data = 0;
     buffer->m_linksSortedForMultithreadedSolving_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
@@ -926,17 +926,17 @@ void hknpSingleCellSpaceSplitter_dtor(hknpSingleCellSpaceSplitter* buffer)
 namespace ns_hknpDynamicSpaceSplitter_operator_delete {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
-struct Object
+struct hkMemoryAllocator
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10(void* object, uint32_t size);
+    virtual void blockAlloc();
+    virtual void blockFree(void* object, uint32_t size);
 };
 
 struct ThreadContext
 {
     uint8_t unk00[0x58];
-    Object* allocator;
+    hkMemoryAllocator* allocator;
 };
 
 void hknpDynamicSpaceSplitter_operator_delete(void* p)
@@ -946,8 +946,8 @@ void hknpDynamicSpaceSplitter_operator_delete(void* p)
 
     void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
     ThreadContext* context = (ThreadContext*)tls;
-    Object* allocator = context->allocator;
-    allocator->unk10(p, 0x170);
+    hkMemoryAllocator* allocator = context->allocator;
+    allocator->blockFree(p, 0x170);
 }
 }   // namespace ns_hknpDynamicSpaceSplitter_operator_delete
 
@@ -1014,7 +1014,7 @@ void hknpSpaceSplitter_operator_delete(void* p)
 // @f4 0x141778840
 namespace ns_hknpDynamicSpaceSplitter_scalar_deleting_dtor {
 struct hknpDynamicSpaceSplitter;
-struct Object2;
+struct hkMemoryAllocator;
 struct Object3;
 struct Object4;
 
@@ -1026,13 +1026,13 @@ struct hknpDynamicSpaceSplitter
     int m_linksSortedForMultithreadedSolving_m_capacityAndFlags; // +0x14
 };
 
-struct Object2
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4(void*, int);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void*, int);
 };
 
 struct Object3
@@ -1044,8 +1044,8 @@ struct Object3
 struct Object4
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2(void*, int);
+    virtual void blockAlloc();
+    virtual void blockFree(void*, int);
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
@@ -1061,7 +1061,7 @@ void* hknpDynamicSpaceSplitter_scalar_deleting_dtor(hknpDynamicSpaceSplitter* ap
     apArg1->m_linksSortedForMultithreadedSolving_m_size = 0;
     if (value >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_linksSortedForMultithreadedSolving_m_data, (value & 0x3fffffff) + (value & 0x3fffffff));
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_linksSortedForMultithreadedSolving_m_data, (value & 0x3fffffff) + (value & 0x3fffffff));
     }
     apArg1->m_linksSortedForMultithreadedSolving_m_data = 0;
     apArg1->m_linksSortedForMultithreadedSolving_m_capacityAndFlags = 0x80000000;
@@ -1069,7 +1069,7 @@ void* hknpDynamicSpaceSplitter_scalar_deleting_dtor(hknpDynamicSpaceSplitter* ap
     if ((apArg2 & 1) != 0)
     {
         Object3* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        result2->m58->vf2(apArg1, 0x170);
+        result2->m58->blockFree(apArg1, 0x170);
     }
     return apArg1;
 }
@@ -1078,7 +1078,7 @@ void* hknpDynamicSpaceSplitter_scalar_deleting_dtor(hknpDynamicSpaceSplitter* ap
 // @f4 0x1417788e0
 namespace ns_hknpGridSpaceSplitter_scalar_deleting_dtor {
 struct hknpGridSpaceSplitter;
-struct Object2;
+struct hkMemoryAllocator;
 struct Object3;
 struct Object4;
 
@@ -1090,13 +1090,13 @@ struct hknpGridSpaceSplitter
     int m_linksSortedForMultithreadedSolving_m_capacityAndFlags; // +0x14
 };
 
-struct Object2
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4(void*, int);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void*, int);
 };
 
 struct Object3
@@ -1108,8 +1108,8 @@ struct Object3
 struct Object4
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2(void*, int);
+    virtual void blockAlloc();
+    virtual void blockFree(void*, int);
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
@@ -1125,7 +1125,7 @@ void* hknpGridSpaceSplitter_scalar_deleting_dtor(hknpGridSpaceSplitter* apArg1, 
     apArg1->m_linksSortedForMultithreadedSolving_m_size = 0;
     if (value >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_linksSortedForMultithreadedSolving_m_data, (value & 0x3fffffff) + (value & 0x3fffffff));
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_linksSortedForMultithreadedSolving_m_data, (value & 0x3fffffff) + (value & 0x3fffffff));
     }
     apArg1->m_linksSortedForMultithreadedSolving_m_data = 0;
     apArg1->m_linksSortedForMultithreadedSolving_m_capacityAndFlags = 0x80000000;
@@ -1133,7 +1133,7 @@ void* hknpGridSpaceSplitter_scalar_deleting_dtor(hknpGridSpaceSplitter* apArg1, 
     if ((apArg2 & 1) != 0)
     {
         Object3* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        result2->m58->vf2(apArg1, 0x90);
+        result2->m58->blockFree(apArg1, 0x90);
     }
     return apArg1;
 }
@@ -1142,7 +1142,7 @@ void* hknpGridSpaceSplitter_scalar_deleting_dtor(hknpGridSpaceSplitter* apArg1, 
 // @f4 0x141778980
 namespace ns_hknpSingleCellSpaceSplitter_scalar_deleting_dtor {
 struct hknpSingleCellSpaceSplitter;
-struct Object2;
+struct hkMemoryAllocator;
 struct Object3;
 struct Object4;
 
@@ -1154,13 +1154,13 @@ struct hknpSingleCellSpaceSplitter
     int m_linksSortedForMultithreadedSolving_m_capacityAndFlags; // +0x14
 };
 
-struct Object2
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4(void*, int);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void*, int);
 };
 
 struct Object3
@@ -1172,8 +1172,8 @@ struct Object3
 struct Object4
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2(void*, int);
+    virtual void blockAlloc();
+    virtual void blockFree(void*, int);
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
@@ -1189,7 +1189,7 @@ void* hknpSingleCellSpaceSplitter_scalar_deleting_dtor(hknpSingleCellSpaceSplitt
     apArg1->m_linksSortedForMultithreadedSolving_m_size = 0;
     if (value >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_linksSortedForMultithreadedSolving_m_data, (value & 0x3fffffff) + (value & 0x3fffffff));
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_linksSortedForMultithreadedSolving_m_data, (value & 0x3fffffff) + (value & 0x3fffffff));
     }
     apArg1->m_linksSortedForMultithreadedSolving_m_data = 0;
     apArg1->m_linksSortedForMultithreadedSolving_m_capacityAndFlags = 0x80000000;
@@ -1197,7 +1197,7 @@ void* hknpSingleCellSpaceSplitter_scalar_deleting_dtor(hknpSingleCellSpaceSplitt
     if ((apArg2 & 1) != 0)
     {
         Object3* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        result2->m58->vf2(apArg1, 0x28);
+        result2->m58->blockFree(apArg1, 0x28);
     }
     return apArg1;
 }
@@ -1477,9 +1477,9 @@ class hkContainerHeapAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 

@@ -20,7 +20,7 @@ namespace ns_hkbnpCharacterProxyController_ctor {
 struct hkbnpCharacterProxyController;
 struct hknpCharacterProxyCinfo;
 struct Object3;
-struct Object4;
+struct hkMemoryAllocator;
 
 class hknpCharacterProxy;
 struct hkbnpCharacterProxyController
@@ -42,13 +42,13 @@ struct hknpCharacterProxyCinfo
 struct Object3
 {
     uint8_t pad0[0x58];
-    Object4* m58; // +0x58
+    hkMemoryAllocator* m58; // +0x58
 };
 
-struct Object4
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void* vf1(int);
+    virtual void* blockAlloc(int);
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
@@ -84,7 +84,7 @@ void* hkbnpCharacterProxyController_ctor(hkbnpCharacterProxyController* apArg1, 
     apArg1->m_characterProxy = 0;
     characterProxyCinfo.m_presenceInWorld = 1;
     Object3* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    void* result3 = result2->m58->vf1(0x130);
+    void* result3 = result2->m58->blockAlloc(0x130);
     void* value5 = 0;
     if (result3 != 0)
     {
@@ -514,7 +514,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -524,7 +524,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hknpCharacterProxy_operator_new(unsigned long long nbytes)
@@ -555,15 +555,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkbnpCharacterProxyController_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -613,12 +613,12 @@ struct hknpAllHitsCollector
     uint32_t capacity;
 };
 
-struct Allocator
+struct hkMemoryAllocator
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void Free(void* block, uint32_t byteCount);
 };
 
@@ -628,9 +628,9 @@ extern uint8_t hkContainerHeapAllocator_s_alloc[];
 
 void hknpCharacterProxy_checkSupportWithCollector(void* arg1, void* arg2, void* arg3, hknpAllHitsCollector* collector);
 
-static inline Allocator* GlobalAllocator()
+static inline hkMemoryAllocator* GlobalAllocator()
 {
-    return reinterpret_cast<Allocator*>(hkContainerHeapAllocator_s_alloc);
+    return reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc);
 }
 
 void hknpCharacterProxy_checkSupport(hknpCharacterProxy* self, void* direction, void* ground)

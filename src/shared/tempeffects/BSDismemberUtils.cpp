@@ -2027,7 +2027,7 @@ uint32_t BSDismemberUtils_lambda_b23c6cc7_operator_call(uint64_t self, uint64_t 
 
 // @f4 0x14029dc00
 namespace ns_BSDismemberUtils_lambda_7f50d6b8_operator_call {
-class DispatchInterface_13 {
+class NiObject {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -2042,7 +2042,7 @@ public:
     virtual void ReservedSlot10() = 0;
     virtual void ReservedSlot11() = 0;
     virtual void ReservedSlot12() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t IsSubIndexTriShape() = 0;
 };
 uint64_t BSTObjectArena_Reserve_BSSubIndexTriShape(uint64_t, uint64_t, uint64_t);
 struct InterlockedWord4At8 {
@@ -2054,7 +2054,7 @@ extern uint64_t FixedStrings_strSkinnedDecalNode;
 
 uint32_t BSDismemberUtils_lambda_7f50d6b8_operator_call(uint64_t self, uint64_t apGeometry)
 {
-    const uint64_t callResult191 = reinterpret_cast<DispatchInterface_13*>(apGeometry)->Invoke();
+    const uint64_t callResult191 = reinterpret_cast<NiObject*>(apGeometry)->IsSubIndexTriShape();
     if (!(callResult191 == 0)) {
         const uint64_t value301 = *reinterpret_cast<const uint64_t*>(callResult191 + 0x28);
         const uint64_t value341 = FixedStrings_strSkinnedDecalNode;
@@ -2119,7 +2119,7 @@ uint32_t BSDismemberUtils_lambda_c15769e4_operator_call(uint64_t self, uint64_t 
 
 // @f4 0x14029dd20
 namespace ns_BSDismemberUtils_lambda_40041bb6_operator_call {
-class DispatchInterface_13 {
+class NiObject {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -2134,7 +2134,7 @@ public:
     virtual void ReservedSlot10() = 0;
     virtual void ReservedSlot11() = 0;
     virtual void ReservedSlot12() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t IsSubIndexTriShape() = 0;
 };
 uint64_t BSTObjectArena_Reserve_BSSubIndexTriShape(uint64_t);
 struct InterlockedWord4At8 {
@@ -2144,7 +2144,7 @@ struct InterlockedWord4At8 {
 
 uint32_t BSDismemberUtils_lambda_40041bb6_operator_call(uint64_t self, uint64_t apGeometry)
 {
-    const uint64_t callResult191 = reinterpret_cast<DispatchInterface_13*>(apGeometry)->Invoke();
+    const uint64_t callResult191 = reinterpret_cast<NiObject*>(apGeometry)->IsSubIndexTriShape();
     if (!(callResult191 == 0)) {
         const uint64_t value301 = *reinterpret_cast<const uint64_t*>(self);
         const uint64_t callResult331 = BSTObjectArena_Reserve_BSSubIndexTriShape(value301);
@@ -2658,7 +2658,7 @@ struct SegData
     Shared* pShared;
 };
 
-struct Geom
+struct BSSubIndexTriShape
 {
     virtual void v0();
     virtual void v1();
@@ -2724,13 +2724,13 @@ struct Geom
 
 struct Block
 {
-    Geom* items[32];
+    BSSubIndexTriShape* items[32];
     Block* pNext;
 };
 
 struct Ref;
 void BSDismember_CalculateBoneOriginOffset_BSDismemberUtils(Ref* a) throw();
-void BSDismember_CalculateValidDismembermentLocations_BSGeometry(Actor* a, Geom* g) throw();
+void BSDismember_CalculateValidDismembermentLocations_BSGeometry(Actor* a, BSSubIndexTriShape* g) throw();
 
 struct Lambda
 {
@@ -2743,7 +2743,7 @@ struct Arena
     uint64_t pad00;
     Block* pHead;
     uint8_t pad10[0x20];
-    Geom** pCurr;
+    BSSubIndexTriShape** pCurr;
     uint32_t uiSize;
 };
 
@@ -2751,8 +2751,8 @@ int BSTObjectArena_ForEach_lambda_c15769e4(Arena* self, const Lambda* aFunctor) 
 {
     Block* pBlock = self->pHead;
     uint32_t n = self->uiSize;
-    Geom** p = self->pCurr;
-    Geom** pEnd = pBlock->items + 32;
+    BSSubIndexTriShape** p = self->pCurr;
+    BSSubIndexTriShape** pEnd = pBlock->items + 32;
     while (n != 0)
     {
         n--;
@@ -3239,20 +3239,20 @@ struct Inner { uint8_t pad00[0x10]; void* key; };
 struct Sub { uint64_t vt; volatile long refCount; uint32_t pad0c; uint8_t pad10[0x18]; Inner* inner; };
 
 struct NiNode;
-struct BSGeom {
+struct NiObject {
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void v3();
     virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
     virtual Sub* GetSub();
 };
 struct NiAVObject {
@@ -3264,7 +3264,7 @@ struct NiAVObject {
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
-    virtual BSGeom* IsGeometry();
+    virtual NiObject* IsGeometry();
 };
 struct NiNode : public NiAVObject {
     uint8_t pad08[0x120];
@@ -3274,7 +3274,7 @@ struct NiNode : public NiAVObject {
 };
 struct Functor {
     void* arr;
-    uint32_t operator()(BSGeom* g) const {
+    uint32_t operator()(NiObject* g) const {
         Sub* s = g->GetSub();
         if (s && s->inner->key != FixedStrings_strSkinnedDecalNode) {
             void** slot = BSTObjectArena_Reserve_BSSubIndexTriShape(arr);
@@ -3292,7 +3292,7 @@ struct Functor {
 uint32_t Traverse(NiAVObject* apAVObject, Functor& visitor) {
     uint32_t res = 0;
     if (apAVObject) {
-        BSGeom* geom = apAVObject->IsGeometry();
+        NiObject* geom = apAVObject->IsGeometry();
         if (geom) {
             res = visitor(geom);
         } else {
@@ -4486,13 +4486,13 @@ namespace ns_BSTObjectArena_dtor_BSSubIndexTriShape {
 extern "C" void ScrapHeap_Deallocate(void* alloc, void* page);
 extern "C" void BSTObjectArenaScrapAllocBase_dtor(void* q);
 
-struct RefObj {
+struct NiRefObject {
     virtual void Unused() {}
     virtual void ReleaseThis() = 0;
-    long refCount;
+    long m_uiRefCount;
 
     uint32_t DecRef() {
-        uint32_t r = _InterlockedDecrement(&refCount);
+        uint32_t r = _InterlockedDecrement(&m_uiRefCount);
         if (r == 0) {
             ReleaseThis();
         }
@@ -4501,7 +4501,7 @@ struct RefObj {
 };
 
 struct Item {
-    RefObj* ptr;
+    NiRefObject* ptr;
 
     ~Item() {
         if (ptr) {
@@ -5469,14 +5469,14 @@ namespace ns_BSTObjectArena_Clear_BSSubIndexTriShape {
 // Hands a page back to the allocator the queue was built with.
 extern "C" void ScrapHeap_Deallocate(void* alloc, void* page);
 
-struct RefObj {
+struct NiRefObject {
     virtual void Unused() {}
     virtual void ReleaseThis() = 0;
-    long refCount;
+    long m_uiRefCount;
 };
 
 struct Item {
-    RefObj* obj;
+    NiRefObject* obj;
 };
 
 struct Page {
@@ -5522,9 +5522,9 @@ struct ChunkQueue {
 // src: reasoned name
 void ChunkQueue::Clear(bool freePages) {
     while (count != 0) {
-        RefObj* obj = curItem->obj;
+        NiRefObject* obj = curItem->obj;
         if (obj != NULL) {
-            long left = _InterlockedDecrement(&obj->refCount);
+            long left = _InterlockedDecrement(&obj->m_uiRefCount);
             if (left == 0) {
                 obj->ReleaseThis();
             }

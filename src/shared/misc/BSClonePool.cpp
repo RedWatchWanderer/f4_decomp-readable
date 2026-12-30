@@ -1617,11 +1617,11 @@ extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
 extern void MemoryManager_Deallocate(BSSpinLock*, void*, int);
 
 // Stand-ins (Q5 flagged until include/ has the classes).
-class Rel {
+class NiRefObject {
 public:
     virtual void Slot0();
-    virtual void Slot1();
-    long refc;          // +0x08
+    virtual void DeleteThis();
+    long m_uiRefCount;          // +0x08
 };
 
 class ClonePool {
@@ -1644,8 +1644,8 @@ ClonePool* ClonePool::BSClonePools_ClonePool_scalar_deleting_dtor(int flags)
 {
     void* p = spBaseObject;
     if (p != 0) {
-        if (_InterlockedDecrement(&((Rel*)p)->refc) == 0) {
-            ((Rel*)p)->Slot1();
+        if (_InterlockedDecrement(&((NiRefObject*)p)->m_uiRefCount) == 0) {
+            ((NiRefObject*)p)->DeleteThis();
         }
     }
     BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_dtor(&UsedClones_pBuffer);
@@ -1759,7 +1759,7 @@ namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTSmartPo
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BSClonePool_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)

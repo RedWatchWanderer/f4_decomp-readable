@@ -23,7 +23,7 @@ public:
     NiMemStream(void* buffer, uint64_t size);
     virtual ~NiMemStream() = 0;
 
-    uint64_t reserved8;
+    uint64_t m_uiAbsoluteCurrentPos;
     void* m_pBuffer;
     uint64_t m_uiPos;
     uint64_t m_uiEnd;

@@ -325,7 +325,7 @@ namespace ns_CombatMagicItemData_CalculateCost {
 struct Weapon;
 struct ContextGate;
 
-struct HandleReference {
+struct NiRefObject {
     virtual void Destroy();
     virtual void DeleteThis();
     volatile long referenceState;
@@ -338,7 +338,7 @@ struct Actor {
     uint32_t iFormFlags;
     uint32_t iFormID;
     void* baseObject;
-    HandleReference handleReference;
+    NiRefObject handleReference;
 };
 
 struct CombatController {
@@ -402,7 +402,7 @@ struct AttackTarget {
 
     static void Release(Actor* object) {
         if (object) {
-            HandleReference* reference = &object->handleReference;
+            NiRefObject* reference = &object->handleReference;
             const long remaining = _InterlockedExchangeAdd(&reference->referenceState, -1) - 1;
             if ((remaining & 0x3ff) == 0)
                 reference->DeleteThis();
@@ -1167,7 +1167,7 @@ void CombatMagicCaster_SaveGame(const CombatMagicCaster* apThis, unsigned __int6
 namespace ns_CombatMagicCaster_LoadGame {
 uint64_t CombatObjectT_LoadGame_CombatFormObject();
 uint64_t CombatObjectT_Load_CombatFormObject_BGSSaveFormBuffer(uint64_t);
-class DispatchInterface_4b {
+class CombatInventoryItemMagic {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -1191,16 +1191,16 @@ public:
     virtual void ReservedSlot19() = 0;
     virtual void ReservedSlot20() = 0;
     virtual void ReservedSlot21() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t GetMagic() = 0;
 };
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
 };
-class DispatchInterface_41 {
+class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 
 uint64_t CombatMagicCaster_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
@@ -1217,12 +1217,12 @@ uint64_t CombatMagicCaster_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
             const uint32_t atomicValue561 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value291)->value));
             if (!(atomicValue561 != 0)) {
                 const uint64_t value621 = *reinterpret_cast<const uint64_t*>(value291);
-                reinterpret_cast<DispatchInterface_41*>(value291)->Invoke();
+                reinterpret_cast<NiRefObject*>(value291)->DeleteThis();
             }
         }
     }
     const uint64_t value681 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-    const uint64_t callResult751 = reinterpret_cast<DispatchInterface_4b*>(value681)->Invoke();
+    const uint64_t callResult751 = reinterpret_cast<CombatInventoryItemMagic*>(value681)->GetMagic();
     *reinterpret_cast<uint64_t*>(self + 0x18) = callResult751;
     return callResult751;
 }
@@ -1550,7 +1550,7 @@ struct CombatMagicCaster;
 struct Object2;
 struct Object3;
 struct Object4;
-struct Object5;
+struct NiRefObject;
 
 class CombatInventoryItemMagic;
 struct CombatMagicCaster
@@ -1588,11 +1588,11 @@ struct Object4
     unsigned char m20; // +0x20
 };
 
-struct Object5
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8; // +0x8
+    virtual void* DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 struct StackObj20
@@ -1630,11 +1630,11 @@ int CombatMagicCaster::CheckTargetValid(void* apCombatController)
     unsigned char result3 = CombatMagicCaster_CheckTargetValid_Actor(apCombatController, value6, value7);
     if (value5 != 0)
     {
-        Object5* sub2 = (Object5*)&value5->m20;
-        long result4 = _InterlockedExchangeAdd((long*)&sub2->m8, -1);
+        NiRefObject* sub2 = (NiRefObject*)&value5->m20;
+        long result4 = _InterlockedExchangeAdd((long*)&sub2->m_uiRefCount, -1);
         if (((result4 - 1) & 0x3ff) == 0)
         {
-            sub2->vf1();
+            sub2->DeleteThis();
         }
     }
     return result3;
@@ -1819,11 +1819,11 @@ struct Object5
     unsigned char m20;
 };
 
-struct Object6
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1();
-    int m8;
+    virtual void DeleteThis();
+    int m_uiRefCount;
 };
 
 struct StackObj20
@@ -1874,11 +1874,11 @@ void CombatMagicCasterOffensive_NotifyStartCast(CombatMagicCasterOffensive* apAr
         apArg1->CastTimer_fTargetTime = result3;
         if (value8 != 0)
         {
-            Object6* sub2 = (Object6*)&value8->m20;
-            long result4 = _InterlockedExchangeAdd((long*)&sub2->m8, -1);
+            NiRefObject* sub2 = (NiRefObject*)&value8->m20;
+            long result4 = _InterlockedExchangeAdd((long*)&sub2->m_uiRefCount, -1);
             if (((result4 - 1) & 0x3ff) == 0)
             {
-                sub2->vf1();
+                sub2->DeleteThis();
             }
         }
     }
@@ -2783,8 +2783,8 @@ struct Actor
     virtual void GetDesirability();
     virtual void Predestroy();
     virtual void PreModelLoaderQueueing();
-    virtual void V76();
-    virtual void V77();
+    virtual void IsAutoCalc();
+    virtual void SetAutoCalc();
     virtual void IsTalking();
     virtual void ForceEditorLocation();
     virtual void Update3DPosition();
@@ -3243,7 +3243,7 @@ extern void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_
 
 // The counted part of an engine object.  Its second virtual slot releases the
 // object when the low ten bits of the count reach zero.  src: RTTI (vtable)
-struct RefCounted
+struct NiRefObject
 {
     virtual void slot00() {}
     virtual void release() {}
@@ -3254,7 +3254,7 @@ struct RefCounted
 struct CountedObject
 {
     uint64_t unk00, unk08, unk10, unk18;
-    RefCounted header; // +0x20
+    NiRefObject header; // +0x20
     uint8_t pad[0x104];
     uint32_t flags;
 };
@@ -3326,7 +3326,7 @@ bool CombatMagicCasterStagger_IsStaggered(MagicCaster* self, void* apCombatContr
 
     if (sptarget.counted != nullptr)
     {
-        RefCounted* header = &sptarget.counted->header;
+        NiRefObject* header = &sptarget.counted->header;
         long remaining = _InterlockedDecrement(&header->refCount);
         if ((remaining & 0x3ff) == 0)
             header->release();
@@ -4982,28 +4982,28 @@ struct CombatInventoryItemMagic
 struct Object3
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
-    virtual void vf21();
-    virtual void* vf22(CombatInventoryItemMagic*);
+    virtual void DeleteThis();
+    virtual void GetObjectType();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void GetMinRange();
+    virtual void GetMaxRange();
+    virtual void GetOptimalRange();
+    virtual void GetEquipRange();
+    virtual void CalculateScore();
+    virtual void Clone();
+    virtual void CheckBusy();
+    virtual void CheckShouldEquip();
+    virtual void GetResource();
+    virtual void Equip();
+    virtual void Unequip();
+    virtual void IsValid();
+    virtual void GetDescription();
+    virtual void GetType();
+    virtual void GetEquipType();
+    virtual void GetCategory();
+    virtual void CreateCaster();
+    virtual void* GetMagic(CombatInventoryItemMagic*);
 };
 
 
@@ -5023,7 +5023,7 @@ void* CombatMagicCasterReanimate_ctor(CombatMagicCasterReanimate* apArg1, Combat
     {
         _InterlockedIncrement((long*)&apMagicItem->m_uiRefCount);
     }
-    apArg1->pMagic = apArg1->spMagicItem->vf22(apMagicItem);
+    apArg1->pMagic = apArg1->spMagicItem->GetMagic(apMagicItem);
     apArg1->m0 = CombatMagicCasterReanimate_vftable;
     (&apArg1->spAimController)[0] = 0;
     apArg1->hTarget = 0;

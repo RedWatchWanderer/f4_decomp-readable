@@ -2600,11 +2600,11 @@ void BSTEventSinkBSTValueRequestEventCurrentRadiationSourceCountPtrArray::BSTArr
 
 // @f4 0x140aad6e0
 namespace ns_BSTArray_PlayerRadiationDamageData_BSTSmallArrayHeapAllocator_128_dtor {
-struct ReleaseObject
+struct ActiveEffect
 {
     virtual void unk00(int flags) = 0;
 
-    long refCount;
+    long uiRefCount;
 };
 
 struct SubArray
@@ -2615,7 +2615,7 @@ struct SubArray
 struct Owner
 {
     uint32_t flags;
-    ReleaseObject** items;
+    ActiveEffect** items;
     uint8_t unk10[0x78];
     SubArray subArray;
 };
@@ -2628,15 +2628,15 @@ void BSTArray_PlayerRadiationDamageData_BSTSmallArrayHeapAllocator_128_dtor(Owne
     const uint32_t flags = owner->flags;
     const uint32_t inlineStorage = flags >> 31;
 
-    ReleaseObject** data = inlineStorage ? (ReleaseObject**)&owner->items : owner->items;
+    ActiveEffect** data = inlineStorage ? (ActiveEffect**)&owner->items : owner->items;
     if (data != 0)
     {
         uint32_t count = owner->subArray.size;
-        ReleaseObject** slot = inlineStorage ? (ReleaseObject**)&owner->items : owner->items;
+        ActiveEffect** slot = inlineStorage ? (ActiveEffect**)&owner->items : owner->items;
         for (uint32_t i = 0; i < count; ++i)
         {
-            ReleaseObject* element = *slot;
-            if (element != 0 && _InterlockedDecrement(&element->refCount) == 0)
+            ActiveEffect* element = *slot;
+            if (element != 0 && _InterlockedDecrement(&element->uiRefCount) == 0)
                 element->unk00(1);
             ++slot;
         }
@@ -4137,10 +4137,10 @@ public:
 };
 
 // The damage source an entry holds (reduced: reference count at +8).
-class RadiationSource
+class ActiveEffect
 {
 public:
-    virtual ~RadiationSource();
+    virtual ~ActiveEffect();
 
     volatile long uiRefCount;   // 08
 };
@@ -4168,7 +4168,7 @@ public:
 // src: PC_PDB_2019 (PlayerRadiationDamageData, reduced)
 struct PlayerRadiationDamageData
 {
-    BSTSmartPointer<RadiationSource, BSTSmartPointerIntrusiveRefCount> spSource;   // 00
+    BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> spSource;   // 00
 };
 
 template void BSTArray<PlayerRadiationDamageData, BSTSmallArrayHeapAllocator<128> >::Clear(bool abFreeMemory);
@@ -5716,21 +5716,21 @@ void BSTEventSource_RegisterSink_CurrentRadsPercentOfLethal(RegistrationLists* l
 
 // @f4 0x140ab03e0
 namespace ns_BSTArray_PlayerRadiationDamageData_BSTSmallArrayHeapAllocator_128_Remove {
-struct Ref {
+struct ActiveEffect {
     virtual void Destroy(uint32_t flags);
-    long refCount;
+    long uiRefCount;
 };
 
 struct Arr {
     uint32_t capacityAndFlags;
     uint32_t unk04;
     union {
-        Ref** ptr;
-        Ref* inlineBuf[16];
+        ActiveEffect** ptr;
+        ActiveEffect* inlineBuf[16];
     } data;
     BSTArrayBase base;
 
-    Ref** GetData() {
+    ActiveEffect** GetData() {
         return (capacityAndFlags >> 31) ? data.inlineBuf : data.ptr;
     }
 };
@@ -5740,12 +5740,12 @@ void BSTArray_PlayerRadiationDamageData_BSTSmallArrayHeapAllocator_128_Remove(Ar
     uint32_t size = arr->base.size;
     if (aiHowMany == size) {
         if (arr->GetData()) {
-            Ref** it = arr->GetData();
+            ActiveEffect** it = arr->GetData();
             if (size) {
                 size_t i = size;
                 do {
-                    Ref* p = *it;
-                    if (p && _InterlockedDecrement(&p->refCount) == 0) {
+                    ActiveEffect* p = *it;
+                    if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
                         p->Destroy(1);
                     }
                     ++it;
@@ -5756,12 +5756,12 @@ void BSTArray_PlayerRadiationDamageData_BSTSmallArrayHeapAllocator_128_Remove(Ar
         }
         return;
     }
-    Ref** it = arr->GetData() + aiIndex;
+    ActiveEffect** it = arr->GetData() + aiIndex;
     if (aiHowMany) {
         size_t i = aiHowMany;
         do {
-            Ref* p = *it;
-            if (p && _InterlockedDecrement(&p->refCount) == 0) {
+            ActiveEffect* p = *it;
+            if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
                 p->Destroy(1);
             }
             ++it;
@@ -5769,7 +5769,7 @@ void BSTArray_PlayerRadiationDamageData_BSTSmallArrayHeapAllocator_128_Remove(Ar
         } while (i);
     }
     uint32_t moveCount = arr->base.size - aiIndex - aiHowMany;
-    arr->base.MoveItems(arr->GetData(), aiIndex, aiIndex + aiHowMany, moveCount, sizeof(Ref*));
+    arr->base.MoveItems(arr->GetData(), aiIndex, aiIndex + aiHowMany, moveCount, sizeof(ActiveEffect*));
     arr->base.size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_PlayerRadiationDamageData_BSTSmallArrayHeapAllocator_128_Remove
@@ -5933,8 +5933,8 @@ BSTArray<PlayerRadiationDamageData, BSTSmallArrayHeapAllocator<128> >::RemoveFas
 
 // @f4 0x140ab06f0
 namespace ns_BSTArray_RemoveFast_PlayerRadiationDamageData_BSTSmallArrayHeapAllocator_128_uint {
-struct RefObj {
-    virtual ~RefObj();
+struct ActiveEffect {
+    virtual ~ActiveEffect();
     volatile long refCount;
 };
 
@@ -5942,8 +5942,8 @@ struct SmallArr {
     uint32_t capacity;
     uint32_t unk04;
     union {
-        RefObj** heap;
-        RefObj* local[16];
+        ActiveEffect** heap;
+        ActiveEffect* local[16];
     };
     BSTArrayBase base;
 };
@@ -5954,12 +5954,12 @@ void BSTArray_RemoveFast_PlayerRadiationDamageData(SmallArr* arr, uint32_t aiInd
     if (rem < aiHowMany) {
         moveCount = rem;
     }
-    RefObj** d = (arr->capacity & 0x80000000) ? arr->local : arr->heap;
-    RefObj** it = d + aiIndex;
+    ActiveEffect** d = (arr->capacity & 0x80000000) ? arr->local : arr->heap;
+    ActiveEffect** it = d + aiIndex;
     if (aiHowMany) {
         size_t i = aiHowMany;
         do {
-            RefObj* p = *it;
+            ActiveEffect* p = *it;
             if (p) {
                 if (_InterlockedDecrement(&p->refCount) == 0) {
                     delete p;
@@ -5970,8 +5970,8 @@ void BSTArray_RemoveFast_PlayerRadiationDamageData(SmallArr* arr, uint32_t aiInd
         } while (i);
     }
     uint32_t src = arr->base.size - moveCount;
-    RefObj** d2 = (arr->capacity & 0x80000000) ? arr->local : arr->heap;
-    arr->base.MoveItems(d2, aiIndex, src, moveCount, sizeof(RefObj*));
+    ActiveEffect** d2 = (arr->capacity & 0x80000000) ? arr->local : arr->heap;
+    arr->base.MoveItems(d2, aiIndex, src, moveCount, sizeof(ActiveEffect*));
     arr->base.size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_PlayerRadiationDamageData_BSTSmallArrayHeapAllocator_128_uint

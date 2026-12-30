@@ -10,14 +10,14 @@
 namespace ns_cleanupLoadedObjecthclBoneSpaceMeshMeshDeformPNTOperator {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hclBoneSpaceMeshMeshDeformPNTOperator;
 
-struct Object
+struct hclBoneSpaceMeshMeshDeformPNTOperator
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthclBoneSpaceMeshMeshDeformPNTOperator(Object* p)
+void cleanupLoadedObjecthclBoneSpaceMeshMeshDeformPNTOperator(hclBoneSpaceMeshMeshDeformPNTOperator* p)
 {
     p->vf0(0);
 }
@@ -249,19 +249,19 @@ void hkArray_clearAndDeallocate_hclBoneSpaceDeformer_LocalBlockPNT(hkArray48* se
 
 // @f4 0x141df7340
 namespace ns_hkArray_clearAndDeallocate_hclBoneSpaceDeformer_LocalBlockUnpackedPNT {
-class MemoryAllocator
+class hkMemoryAllocator
 {
 public:
-    virtual ~MemoryAllocator();
+    virtual ~hkMemoryAllocator();
     virtual void* BlockAlloc(int32_t bytes);
     virtual void BlockFree(void* memory, int32_t bytes);
     virtual void* BufferAlloc(int32_t& bytes);
     virtual void BufferFree(void* memory, int32_t bytes);
 };
 
-extern MemoryAllocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-inline MemoryAllocator* ArrayAllocator()
+inline hkMemoryAllocator* ArrayAllocator()
 {
     return &hkContainerHeapAllocator_s_alloc;
 }

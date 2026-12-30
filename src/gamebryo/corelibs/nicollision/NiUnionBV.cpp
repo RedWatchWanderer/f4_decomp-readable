@@ -14,7 +14,7 @@
 
 // @f4 0x141bf1f50
 namespace ns_NiUnionBV_LoadBinary {
-struct Reader{virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual size_t Read(void*,unsigned);size_t read;};struct NiStream{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* field100;void* field108;void* field110;void* field118;void* field120;void* field128;void* field130;void* field138;void* field140;void* field148;void* field150;void* field158;void* field160;void* field168;void* field170;void* field178;void* field180;void* field188;void* field190;void* field198;void* field1a0;void* field1a8;void* field1b0;void* field1b8;void* field1c0;void* field1c8;void* field1d0;void* field1d8;void* field1e0;void* field1e8;void* field1f0;void* field1f8;void* field200;void* field208;void* field210;void* field218;void* field220;void* field228;void* field230;void* field238;void* field240;void* field248;void* field250;void* field258;void* field260;void* field268;void* field270;void* field278;void* field280;void* field288;void* field290;void* field298;void* field2a0;void* field2a8;void* field2b0;void* field2b8;void* field2c0;void* field2c8;void* field2d0;void* field2d8;void* field2e0;void* field2e8;void* field2f0;void* field2f8;void* field300;void* field308;void* field310;void* field318;void* field320;void* field328;void* field330;void* field338;void* field340;void* field348;void* field350;void* field358;void* field360;void* field368;void* field370;void* field378;void* field380;void* field388;void* field390;Reader* reader;void* NiBoundingVolume_CreateFromStream();};struct NiUnionBV{void NiBoundingVolume_LoadBinary(NiStream*);void NiUnionBV_AddBoundingVolume(void*);void NiUnionBV_LoadBinary(NiStream*);};void NiUnionBV::NiUnionBV_LoadBinary(NiStream* stream){NiBoundingVolume_LoadBinary(stream);unsigned uiSize;Reader* reader=stream->reader;reader->read+=reader->Read(&uiSize,4);for(unsigned i=0;i<uiSize;++i)NiUnionBV_AddBoundingVolume(stream->NiBoundingVolume_CreateFromStream());}
+struct NiBinaryStream{virtual void v0();virtual void v1();virtual void Seek();virtual void GetPosition();virtual void GetBufferInfo();virtual size_t Read(void*,unsigned);size_t read;};struct NiStream{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* field100;void* field108;void* field110;void* field118;void* field120;void* field128;void* field130;void* field138;void* field140;void* field148;void* field150;void* field158;void* field160;void* field168;void* field170;void* field178;void* field180;void* field188;void* field190;void* field198;void* field1a0;void* field1a8;void* field1b0;void* field1b8;void* field1c0;void* field1c8;void* field1d0;void* field1d8;void* field1e0;void* field1e8;void* field1f0;void* field1f8;void* field200;void* field208;void* field210;void* field218;void* field220;void* field228;void* field230;void* field238;void* field240;void* field248;void* field250;void* field258;void* field260;void* field268;void* field270;void* field278;void* field280;void* field288;void* field290;void* field298;void* field2a0;void* field2a8;void* field2b0;void* field2b8;void* field2c0;void* field2c8;void* field2d0;void* field2d8;void* field2e0;void* field2e8;void* field2f0;void* field2f8;void* field300;void* field308;void* field310;void* field318;void* field320;void* field328;void* field330;void* field338;void* field340;void* field348;void* field350;void* field358;void* field360;void* field368;void* field370;void* field378;void* field380;void* field388;void* field390;NiBinaryStream* reader;void* NiBoundingVolume_CreateFromStream();};struct NiUnionBV{void NiBoundingVolume_LoadBinary(NiStream*);void NiUnionBV_AddBoundingVolume(void*);void NiUnionBV_LoadBinary(NiStream*);};void NiUnionBV::NiUnionBV_LoadBinary(NiStream* stream){NiBoundingVolume_LoadBinary(stream);unsigned uiSize;NiBinaryStream* reader=stream->reader;reader->read+=reader->Read(&uiSize,4);for(unsigned i=0;i<uiSize;++i)NiUnionBV_AddBoundingVolume(stream->NiBoundingVolume_CreateFromStream());}
 }   // namespace ns_NiUnionBV_LoadBinary
 
 // @f4 0x141bf1fd0
@@ -69,9 +69,9 @@ public:
 };
 
 // src: modding community (Gamebryo NiBoundingVolume: slot 1 saves the volume to a stream)
-class UnionMemberVolume {
+class NiBoundingVolume {
 public:
-    virtual void Slot00();
+    virtual void LoadBinary();
     virtual void SaveBinary(NiStream& stream);  // slot 1
 };
 
@@ -85,7 +85,7 @@ void SaveBinary(NiUnionBV* volume, NiStream& stream)
     unsigned int count = volume->volumeCount;
     PairSaveBinary(stream, count);
     for (unsigned int i = 0; i < volume->volumeCount; ++i) {
-        UnionMemberVolume* member = reinterpret_cast<UnionMemberVolume*>(volume->volumes[i]);
+        NiBoundingVolume* member = reinterpret_cast<NiBoundingVolume*>(volume->volumes[i]);
         if (member) {
             member->SaveBinary(stream);
         }
@@ -315,28 +315,28 @@ NiUnionBV* NiUnionBV_Clone(const NiUnionBV* source)
 
 // @f4 0x141bf2600
 namespace ns_NiUnionBV_operator_eq {
-struct BoundingVolumeItem
+struct NiBoundingVolume
 {
-    virtual void unk00();
-    virtual void unk04();
+    virtual void LoadBinary();
+    virtual void SaveBinary();
     virtual void unk08();
-    virtual void unk0c();
-    virtual void unk10();
-    virtual void unk14();
-    virtual void unk18();
-    virtual void unk1c();
-    virtual void unk20();
+    virtual void Type();
+    virtual void WhichObjectIntersect();
+    virtual void UpdateWorldData();
+    virtual void Create();
+    virtual void Clone();
+    virtual void Copy();
     virtual void unk24();
-    virtual bool IsDifferent(BoundingVolumeItem* pkOther);
+    virtual bool IsDifferent(NiBoundingVolume* pkOther);
 };
 
 struct BoundingVolumeList
 {
-    BoundingVolumeItem** m_ppkBase;
+    NiBoundingVolume** m_ppkBase;
     unsigned short m_usUnk04;
     unsigned short m_usSize;
 
-    BoundingVolumeItem*& GetAt(unsigned int ui)
+    NiBoundingVolume*& GetAt(unsigned int ui)
     {
         return m_ppkBase[ui];
     }
@@ -349,8 +349,8 @@ struct BoundingVolumeList
 class UnionBoundingVolume
 {
   public:
-    virtual void unk00();
-    virtual void unk04();
+    virtual void LoadBinary();
+    virtual void SaveBinary();
     virtual void unk08();
     virtual int GetType();
 
@@ -379,22 +379,22 @@ bool UnionBoundingVolume::Equals(UnionBoundingVolume* kABV)
 
 // @f4 0x141bf26b0
 namespace ns_NiUnionBV_operator_ne {
-class Object {
+class NiUnionBV {
 public:
-    virtual void Slot00();
-    virtual void Slot01();
+    virtual void LoadBinary();
+    virtual void SaveBinary();
     virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
+    virtual void Type();
+    virtual void WhichObjectIntersect();
+    virtual void UpdateWorldData();
+    virtual void Create();
+    virtual void Clone();
+    virtual void Copy();
     virtual bool Slot09();
 };
 
 // src: reasoned; the negation of vtable slot 9 (a third class). Name unknown.
-bool NiUnionBV_operator_ne(Object* object)
+bool NiUnionBV_operator_ne(NiUnionBV* object)
 {
     return !object->Slot09();
 }

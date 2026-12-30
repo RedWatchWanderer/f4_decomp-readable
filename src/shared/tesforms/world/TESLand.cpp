@@ -1846,60 +1846,60 @@ public:
     int iHideLandCount;                 // 0x80
 };
 
-class LandNode {
+class NiAVObject {
 public:
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void Slot3();
     virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
-    virtual void Slot8();
-    virtual void Slot9();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
-    virtual void Slot16();
-    virtual void Slot17();
-    virtual void Slot18();
-    virtual void Slot19();
-    virtual void Slot20();
-    virtual void Slot21();
-    virtual void Slot22();
-    virtual void Slot23();
-    virtual void Slot24();
-    virtual void Slot25();
-    virtual void Slot26();
-    virtual void Slot27();
-    virtual void Slot28();
-    virtual void Slot29();
-    virtual void Slot30();
-    virtual void Slot31();
-    virtual void Slot32();
-    virtual void Slot33();
-    virtual void Slot34();
-    virtual void Slot35();
-    virtual void Slot36();
-    virtual void Slot37();
-    virtual void Slot38();
-    virtual void Slot39();
-    virtual void Slot40();
-    virtual void Slot41();
-    virtual void Slot42();
-    virtual void Slot43();
-    virtual void Slot44();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
+    virtual void UpdateControllers();
+    virtual void PerformOp();
+    virtual void AttachProperty();
+    virtual void SetMaterialNeedsUpdate();
+    virtual void SetDefaultMaterialNeedsUpdateFlag();
     virtual void SetCulled(bool abCull);
 };
 
 class TESObjectLAND {
 public:
     struct LoadedLandData {
-        LandNode* pNodes[4];
+        NiAVObject* pNodes[4];
     };
 
     void UpdateCullState();
@@ -1918,7 +1918,7 @@ void TESObjectLAND::UpdateCullState()
 {
     if (pLoadedData) {
         for (unsigned int i = 0; i < 4; ++i) {
-            LandNode* node = pLoadedData->pNodes[i];
+            NiAVObject* node = pLoadedData->pNodes[i];
             if (node) {
                 bool bCull = (TESObjectCELL_iNodeCullFlags >> 2) & 1;
                 TESObjectCELL* cell = pParentCell;
@@ -3673,22 +3673,22 @@ extern "C" void BSTArrayHeapAllocator_ctor(void* self);
 extern "C" void BSTArrayBase_ctor(void* self);
 extern uint64_t pDefText;
 
-struct RefObject
+struct NiRefObject
 {
-    virtual ~RefObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
     volatile long refCount;
 };
 
 struct Ptr
 {
-    RefObject* ptr;
+    NiRefObject* ptr;
 
     Ptr() : ptr(0) {}
 
     void Reset()
     {
-        RefObject* old = ptr;
+        NiRefObject* old = ptr;
         if (old) {
             ptr = 0;
             long count0 = _InterlockedDecrement(&old->refCount);
@@ -4600,11 +4600,11 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
 // Stand-ins (Q5 flagged until include/ has the classes).
-class DispatchTarget {
+class hkMemoryAllocator {
 public:
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2(void*, uint32_t);
+    virtual void blockAlloc();
+    virtual void blockFree(void*, uint32_t);
 };
 
 class Cls {
@@ -4624,8 +4624,8 @@ void Cls::hknpBSMaterialProperties_operator_delete(uint64_t nbytes)
         idx = w;
     }
     void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    DispatchTarget* tgt = *(DispatchTarget**)((char*)tls + 0x58);
-    tgt->Slot2(this, (uint32_t)idx);
+    hkMemoryAllocator* tgt = *(hkMemoryAllocator**)((char*)tls + 0x58);
+    tgt->blockFree(this, (uint32_t)idx);
 }
 }   // namespace ns_hknpBSMaterialProperties_operator_delete
 
@@ -5574,15 +5574,15 @@ public:
     void clearAndDeallocate() { hkArrayBase<T>::_clearAndDeallocate(AllocatorType().get(this)); }
 };
 
-class Element
+class hknpBSMaterial
 {
 public:
-    virtual ~Element();
+    virtual ~hknpBSMaterial();
 
     uint8_t unknown008[0x10];
 };
 
-template void hkArray<Element>::clearAndDeallocate();
+template void hkArray<hknpBSMaterial>::clearAndDeallocate();
 }   // namespace ns_hkArray_hknpBSMaterial_hkContainerHeapAllocator_clearAndDeallocate
 
 // @f4 0x1429cb5b0

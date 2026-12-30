@@ -1517,7 +1517,7 @@ BSCullingProcess::BSCullingProcess(NiVisibleArray* apVisibleSet)
 namespace ns_BSCullingProcess_dtor {
 // A polymorphic object owned by the culling process: the first virtual slot
 // destroys it, the second releases the last reference.  src: reasoned name
-class RefCountedObject {
+class BSPortalGraphEntry {
 public:
     virtual void DeleteThis(int flag);      // vtable +0x00
     virtual void Release();                 // vtable +0x08
@@ -1530,9 +1530,9 @@ struct BSCullingProcess {
     void* m_pVtable;            // 0x000
     uint8_t pad008[0x120];      // 0x008
     uint8_t m_member128[0x28];  // 0x128
-    RefCountedObject* m_p150;   // 0x150
+    BSPortalGraphEntry* m_p150;   // 0x150
     uint8_t pad158[0x38];       // 0x158
-    RefCountedObject* m_p190;   // 0x190
+    BSPortalGraphEntry* m_p190;   // 0x190
 };
 
 // Vtable of the class.  src: RTTI
@@ -1548,11 +1548,11 @@ void BSCullingProcess_dtor(BSCullingProcess* self)
 {
     self->m_pVtable = BSCullingProcess_vftable;
 
-    RefCountedObject* tracked = self->m_p150;
+    BSPortalGraphEntry* tracked = self->m_p150;
     if (tracked)
         tracked->DeleteThis(1);
 
-    RefCountedObject* shared = self->m_p190;
+    BSPortalGraphEntry* shared = self->m_p190;
     if (shared && _InterlockedDecrement(&shared->m_lRefCount) == 0)
         shared->Release();
 
@@ -1762,7 +1762,7 @@ public:
     virtual void v25();
     virtual void v26();
     virtual void AppendVirtual();
-    virtual void Dispatch(NiAVObject* evt);    // 0xe0
+    virtual void AppendNonAccum(NiAVObject* evt);    // 0xe0
     virtual void v29();
     virtual void v30();
     virtual bool Accepts(char* key);                // 0xf8
@@ -1789,31 +1789,31 @@ void BSCullingProcess::BSCullingProcess_ProcessNonRecurse(NiAVObject* apObject)
         if (apObject->IsPriority() && !bIgnorePreprocess && current != 4)
         {
             if (!apObject->IsSuppressed())
-                Dispatch(apObject);
+                AppendNonAccum(apObject);
         }
         else if (filter && filter->active && current != 3)
         {
             if (apObject->IsForced())
             {
-                Dispatch(apObject);
+                AppendNonAccum(apObject);
                 return;
             }
             uint32_t puisaveActive[0x100];
             BSCompoundFrustum_GetActivePlaneState(filter, puisaveActive, 0x100);
             uint32_t savedMode = m_kPlanes_m_uiActivePlanes;
             if ((filter->passAll || Accepts(apObject->key)) && BSCompoundFrustum_Process_NiAVObject(filter, apObject))
-                Dispatch(apObject);
+                AppendNonAccum(apObject);
             BSCompoundFrustum_SetActivePlaneState(filter, puisaveActive, 0x100);
             m_kPlanes_m_uiActivePlanes = savedMode;
         }
         else if (apObject->IsForced() || m_kPlanes_m_uiActivePlanes == 0 || Accepts(apObject->key))
         {
-            Dispatch(apObject);
+            AppendNonAccum(apObject);
         }
     }
     else if (current == 1)
     {
-        Dispatch(apObject);
+        AppendNonAccum(apObject);
     }
 }
 }   // namespace ns_BSCullingProcess_ProcessNonRecurse
@@ -3400,29 +3400,29 @@ namespace ns_NiPointer_NiAccumulator_operator_assign_BSCullingProcess_2 {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+struct NiRefObject {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
+    long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* held;              // 0x00
+    NiRefObject* held;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiAccumulator_operator_assign_BSCullingProcess_2(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_NiAccumulator_operator_assign_BSCullingProcess_2(RefCell42a* self, NiRefObject* apObject)
 {
-    RefCounted42a* prev = self->held;
+    NiRefObject* prev = self->held;
 
     if (prev != apObject) {
         if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->count);
+            _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
         if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
+            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
                 prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
@@ -5195,7 +5195,7 @@ namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiAVObject_bool_B
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiAVObject_bool_BSCullingProcess_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
@@ -6442,8 +6442,8 @@ void BSTScatterTableBase_SetAtImpl_NiAVObject_bool_BSTScatterTableHeapAllocator(
 // @f4 0x141cd3300
 namespace ns_CullingJob_BatchCull_WaitBatch {
 extern "C" __declspec(dllimport) uint32_t __stdcall WaitForSingleObjectEx(void* handle, uint32_t milliseconds, int alertable);
-struct QueueObject { virtual void unused0(); virtual void Release(); uint32_t refCount; uint32_t pad0; };
-struct QueueEntry { QueueObject* object; char payload[0x60]; };
+struct NiRefObject { virtual void unused0(); virtual void Release(); uint32_t refCount; uint32_t pad0; };
+struct QueueEntry { NiRefObject* object; char payload[0x60]; };
 struct QueueBlock { char header[0x18]; QueueEntry entries[1]; };
 struct BatchCull {
     char pad0[0x08];
@@ -6469,7 +6469,7 @@ void BatchCull::WaitBatch()
                 uint64_t remaining = n;
                 QueueEntry* entry = &block->entries[0];
                 do {
-                    QueueObject* object = entry->object;
+                    NiRefObject* object = entry->object;
                     if (object) {
                         long left = _InterlockedDecrement((long*)&object->refCount);
                         if (left == 0)

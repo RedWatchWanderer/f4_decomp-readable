@@ -843,10 +843,10 @@ void init_bhkConvert_vHk2BSScaleSC_TESObjectREFR()
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectREFR {
 
 // A reference-counted object with a virtual "delete this" at vtable slot 1.
-struct RefObject {
+struct NiRefObject {
     virtual void Unused00();
     virtual void DeleteThis();
-    uint32_t refCount;
+    uint32_t m_uiRefCount;
 };
 
 extern HandleEntry BSTSingletonSDMBase_pinstanceS_Pathing[];
@@ -859,8 +859,8 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TES
     for (; i >= 0; --i)
     {
         --slot;
-        RefObject* object = (RefObject*)slot->object;
-        if (object && ((uint32_t)_InterlockedDecrement((long*)&object->refCount) & 0x3FF) == 0)
+        NiRefObject* object = (NiRefObject*)slot->object;
+        if (object && ((uint32_t)_InterlockedDecrement((long*)&object->m_uiRefCount) & 0x3FF) == 0)
             object->DeleteThis();
     }
 }
@@ -1250,7 +1250,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;

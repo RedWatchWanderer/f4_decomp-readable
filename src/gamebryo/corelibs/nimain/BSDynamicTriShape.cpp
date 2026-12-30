@@ -75,24 +75,24 @@ public:
     void CopyMembers(BSGeometry* dst, NiCloningProcess& proc);
 };
 
-struct Mgr {
+struct IRendererResourceManager {
     virtual void vf00();
     virtual void vf08();
     virtual void vf10();
     virtual void vf18();
-    virtual void vf20();
-    virtual void vf28();
-    virtual void vf30();
-    virtual void vf38();
+    virtual void CreateTriShapeRendererData();
+    virtual void CreateSubIndexTriShape();
+    virtual void IncRefTriShape();
+    virtual void DecRefTriShape();
     virtual void vf40();
     virtual void vf48();
-    virtual void vf50(void*);
-    virtual void vf58(void*);
+    virtual void IncRefDynamicTriShape(void*);
+    virtual void DecRefDynamicTriShape(void*);
 };
 
 extern "C" {
     void BSGeometry_SetRendererData(void* dst, void* u148);
-    extern Mgr* IRendererResourceManager_pInstance;
+    extern IRendererResourceManager* IRendererResourceManager_pInstance;
 }
 
 class BSDynamicTriShape : public BSGeometry {
@@ -117,10 +117,10 @@ void BSDynamicTriShape::CopyMembers(BSDynamicTriShape* pkDest, NiCloningProcess&
     BSGeometry::CopyMembers(pkDest, kCloning);
     if (pkDest->pRendererData != pRendererData) {
         if (pRendererData) {
-            IRendererResourceManager_pInstance->vf50(pRendererData);
+            IRendererResourceManager_pInstance->IncRefDynamicTriShape(pRendererData);
         }
         if (pkDest->pRendererData) {
-            IRendererResourceManager_pInstance->vf58(pkDest->pRendererData);
+            IRendererResourceManager_pInstance->DecRefDynamicTriShape(pkDest->pRendererData);
         }
         BSGeometry_SetRendererData(pkDest, pRendererData);
     }

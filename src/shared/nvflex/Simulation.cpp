@@ -84,12 +84,12 @@ struct FlexArray : FlexStorage, BSTArrayBase {
     BSTArrayBase_dtor(this);
   }
 };
-struct RefObject {
-  virtual ~RefObject();
+struct NiRefObject {
+  virtual ~NiRefObject();
   virtual void DeleteThis();
-  long references;
+  long m_uiRefCount;
   unsigned release() {
-    unsigned remaining = _InterlockedDecrement(&references);
+    unsigned remaining = _InterlockedDecrement(&m_uiRefCount);
     if (!remaining)
       DeleteThis();
     return remaining;
@@ -116,7 +116,7 @@ struct FlexSimulation {
   HeapArray constraints;
   FlexArray constraintsBuffer;
   ParticleState particleState;
-  RefObject *scene;
+  NiRefObject *scene;
   char simulationState[0x208];
   GeometryCache collisionGeometry;
   void *lowerBound, *upperBound;
@@ -134,7 +134,7 @@ FlexSimulation::~FlexSimulation() {
     solver = 0;
   }
   collisionGeometry.NVFlex_CollisionGeometryCache_dtor();
-  RefObject *object = scene;
+  NiRefObject *object = scene;
   if (object)
     object->release();
   particleState.BSTArray_NVFlex_Simulation_Instance_BSTArrayHeapAllocator_dtor();
@@ -2852,7 +2852,7 @@ namespace ns_NiPointer_NVFlex_DebrisRenderer_Release {
 class DebrisRenderer {
 public:
     virtual void Unk00();
-    virtual void Unk01();  // 08
+    virtual void DeleteThis();  // 08
 
         volatile long refCount;  // 08
 };
@@ -2866,7 +2866,7 @@ struct Object {
 void Object::NiPointer_NVFlex_DebrisRenderer_Release(DebrisRenderer* apObject)
 {
     if (apObject && _InterlockedDecrement(&apObject->refCount) == 0) {
-        apObject->Unk01();
+        apObject->DeleteThis();
     }
 }
 }   // namespace ns_NiPointer_NVFlex_DebrisRenderer_Release
@@ -3893,7 +3893,7 @@ extern "C" char SettingT_INIPrefSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_INIPrefSettingCollection_pCollection;
@@ -3922,7 +3922,7 @@ extern "C" char SettingT_INIPrefSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_INIPrefSettingCollection_pCollection;
@@ -3951,7 +3951,7 @@ extern "C" char SettingT_INIPrefSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_INIPrefSettingCollection_pCollection;
@@ -3980,7 +3980,7 @@ extern "C" char SettingT_INIPrefSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_INIPrefSettingCollection_pCollection;
@@ -4010,7 +4010,7 @@ struct PreferenceSettingStorage
 struct PreferenceCollectionStorage
 {
     virtual void Slot0();
-    virtual void Slot1();
+    virtual void Add();
     virtual void Register(PreferenceSettingStorage* setting);
 };
 
@@ -4039,7 +4039,7 @@ extern "C" char SettingT_INIPrefSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_INIPrefSettingCollection_pCollection;
@@ -4068,7 +4068,7 @@ extern "C" char SettingT_INIPrefSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_INIPrefSettingCollection_pCollection;
@@ -4097,7 +4097,7 @@ extern "C" char SettingT_INIPrefSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_INIPrefSettingCollection_pCollection;
@@ -4126,7 +4126,7 @@ extern "C" char SettingT_INIPrefSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_INIPrefSettingCollection_pCollection;
@@ -4155,7 +4155,7 @@ extern "C" char SettingT_INIPrefSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_INIPrefSettingCollection_pCollection;

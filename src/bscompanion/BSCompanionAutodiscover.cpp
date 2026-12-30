@@ -133,7 +133,7 @@ void BSCompanionAutodiscover_InitSDM()
 // @f4 0x141b09e50
 namespace ns_BSCompanionAutodiscover_KillSDM {
 uint64_t BSCompanionThread_Close(uint64_t);
-class DispatchInterface_29 {
+class BSCompanionAutodiscover {
 public:
 
     virtual uint64_t Invoke(uint32_t) = 0;
@@ -150,7 +150,7 @@ uint64_t BSCompanionAutodiscover_KillSDM()
     if (value4 == 0) {
         return callResult1;
     }
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_29*>(value4)->Invoke(0);
+    const uint64_t callResult2 = reinterpret_cast<BSCompanionAutodiscover*>(value4)->Invoke(0);
     BSTSingletonSDMBase_pinstanceS_BSCompanionAutodiscover = 0;
     return callResult2;
 }
@@ -565,11 +565,11 @@ extern "C" void BSTSingletonSDMBase_InitSDM_BSCompanionAutodiscover()
 
 // @f4 0x141b0a4b0
 namespace ns_BSTSingletonSDM_KillSDM_BSCompanionAutodiscover {
-class SharedObjectForShutdown {
+class BSCompanionAutodiscover {
 public:
     virtual void Destroy(bool releaseStorage);
 };
-extern SharedObjectForShutdown* BSTSingletonSDMBase_pinstanceS_BSCompanionAutodiscover;
+extern BSCompanionAutodiscover* BSTSingletonSDMBase_pinstanceS_BSCompanionAutodiscover;
 
 // src: REASONED; Runs the virtual destructor and clears the static pointer.
 void BSTSingletonSDM_KillSDM_BSCompanionAutodiscover() {

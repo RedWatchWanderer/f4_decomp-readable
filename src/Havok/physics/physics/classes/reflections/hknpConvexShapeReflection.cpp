@@ -17,14 +17,14 @@ void finishLoadedObjecthknpConvexShape(void* apThis)
 namespace ns_cleanupLoadedObjecthknpConvexShape {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hknpConvexShape;
 
-struct Object
+struct hknpConvexShape
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthknpConvexShape(Object* p)
+void cleanupLoadedObjecthknpConvexShape(hknpConvexShape* p)
 {
     p->vf0(0);
 }

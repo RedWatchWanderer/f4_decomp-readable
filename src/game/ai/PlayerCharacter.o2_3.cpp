@@ -3285,7 +3285,7 @@ public:
     uint32_t     capacity;    // 0x04
     uint32_t     count;       // 0x08
     uint32_t     threshold;   // 0x0c
-    uint64_t     field10;     // 0x10
+    uint64_t     m_meta;     // 0x10
     void*        allocator;   // 0x18
     HashBucket*  buckets;     // 0x20
 };
@@ -5807,7 +5807,7 @@ namespace ns_NiTMapBase_SetAt_uchar {
 // Local family reference: task-0820, adapted after independent review to this target's 32-bit key and value byte at node+0xc.
 // Reference: FNV nitmapbase.cpp insertion; target key is 32-bit and value is one byte.
 struct Node {Node* next;unsigned int key;unsigned char value;};
-struct Map {virtual void slot0();virtual unsigned int Hash(unsigned int);virtual bool Equals(unsigned int,unsigned int);virtual void Initialize(Node*,unsigned int,unsigned char);virtual void slot4();virtual Node* Allocate();unsigned int buckets;Node** table;unsigned int count;void NiTMapBase_SetAt_uchar(unsigned int,unsigned char);};
+struct Map {virtual void slot0();virtual unsigned int Hash(unsigned int);virtual bool Equals(unsigned int,unsigned int);virtual void Initialize(Node*,unsigned int,unsigned char);virtual void ClearValue();virtual Node* Allocate();unsigned int buckets;Node** table;unsigned int count;void NiTMapBase_SetAt_uchar(unsigned int,unsigned char);};
 void Map::NiTMapBase_SetAt_uchar(unsigned int key,unsigned char val){unsigned int index=Hash(key);Node* item=table[index];while(item){if(Equals(key,item->key)){item->value=val;return;}item=item->next;}item=Allocate();Initialize(item,key,val);item->next=table[index];table[index]=item;++count;}
 }   // namespace ns_NiTMapBase_SetAt_uchar
 

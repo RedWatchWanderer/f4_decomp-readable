@@ -200,7 +200,7 @@ class MovementPlannerArbiter;
 
 extern const void* IMovementSetWarp_TypeString;
 
-struct Registry {
+struct IMovementControllerRegisterInterface {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -212,7 +212,7 @@ struct Registry {
 // registry kept at +0xa8 (its fifth virtual function) and forgets the registry.
 void MovementPlannerAgentWarp_UnregisterWithController(MovementPlannerArbiter* object)
 {
-    Registry*& registry = *reinterpret_cast<Registry**>(reinterpret_cast<char*>(object) + 0xa8);
+    IMovementControllerRegisterInterface*& registry = *reinterpret_cast<IMovementControllerRegisterInterface**>(reinterpret_cast<char*>(object) + 0xa8);
     if (registry) {
         registry->Remove(&IMovementSetWarp_TypeString);
         registry = 0;

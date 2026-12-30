@@ -287,7 +287,7 @@ struct WaitBlock {
     unsigned char lockbody[0x20];
 };
 
-struct Dispatcher {
+struct MemoryHeap {
     virtual void* f0();
     virtual void* f1();
     virtual void* f2();
@@ -315,7 +315,7 @@ extern unsigned char Scaleform_RefCountImplCore_vftable[];
 extern unsigned char Scaleform_Waitable_vftable[];
 extern unsigned char Scaleform_SemaphoreWaitableIncrement_vftable_Waitable[];
 extern unsigned char Scaleform_SemaphoreWaitableIncrement_vftable_AcquireInterface[];
-extern Dispatcher* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_Waitable_AddWaitHandler(void*, void*, void*);
 void Scaleform_Lock_ctor(void*, int);
@@ -326,7 +326,7 @@ SemaphoreWaitableIncrement* Scaleform_SemaphoreWaitableIncrement_ctor(SemaphoreW
     self->refCount = 1;
     self->vfptr = Scaleform_Waitable_vftable;
 
-    Dispatcher* heap = Scaleform_Memory_pGlobalHeap;
+    MemoryHeap* heap = Scaleform_Memory_pGlobalHeap;
     void* raw = heap->alloc(0x48, 0);
     WaitBlock* lk = (WaitBlock*)raw;
     if (raw != 0) {
@@ -354,10 +354,10 @@ SemaphoreWaitableIncrement* Scaleform_SemaphoreWaitableIncrement_ctor(SemaphoreW
 // @f4 0x14203b420
 namespace ns_Scaleform_Waitable_ctor {
 struct Object;
-struct Object2;
+struct MemoryHeap;
 struct HandlerArray;
 
-struct Object2
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -390,7 +390,7 @@ struct Waitable
     HandlerArray* pHandlers;
 };
 
-extern Object2* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_RefCountImplCore_vftable[];
 extern unsigned char Scaleform_Waitable_vftable[];
 extern "C" void Scaleform_Lock_ctor(void*, int);
@@ -429,7 +429,7 @@ Waitable* Scaleform_Waitable_ctor(Waitable* p, bool enable)
 namespace ns_Scaleform_Ptr_Scaleform_Waitable_HandlerArray_dtor {
 struct Object;
 struct HandlerArray;
-struct Object3;
+struct MemoryHeap;
 
 struct Object
 {
@@ -445,7 +445,7 @@ struct HandlerArray
     unsigned char m20; // +0x20
 };
 
-struct Object3
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -463,7 +463,7 @@ struct Object3
 };
 
 
-extern Object3* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_Lock_dtor(void*);
 
 void Scaleform_Ptr_Scaleform_Waitable_HandlerArray_dtor(Object* apArg1)
@@ -491,7 +491,7 @@ void Scaleform_Ptr_Scaleform_Waitable_HandlerArray_dtor(Object* apArg1)
 namespace ns_Scaleform_Waitable_CallableHandlers_dtor {
 struct CallableHandlers;
 struct HandlerArray;
-struct Object3;
+struct MemoryHeap;
 
 struct CallableHandlers
 {
@@ -507,7 +507,7 @@ struct HandlerArray
     unsigned char m20; // +0x20
 };
 
-struct Object3
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -525,7 +525,7 @@ struct Object3
 };
 
 
-extern Object3* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_Lock_dtor(void*);
 
 void Scaleform_Waitable_CallableHandlers_dtor(CallableHandlers* apArg1)
@@ -590,7 +590,7 @@ struct HandlerArray
     uint64_t unk20;
 };
 
-struct Manager
+struct MemoryHeap
 {
     virtual void unk00();
     virtual void unk08();
@@ -607,7 +607,7 @@ struct Manager
     virtual void unk60(void* ptr);
 };
 
-extern Manager* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_Lock_dtor(void* ptr);
 
@@ -740,9 +740,9 @@ Scaleform::Waitable::~Waitable()
 
 // @f4 0x14203bbd0
 namespace ns_Scaleform_RefCountBase_Scaleform_Waitable_2_scalar_deleting_dtor {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -759,7 +759,7 @@ struct Object
     virtual void vf12(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImplCore_dtor(void*, int);
 
 void* Scaleform_RefCountBase_Scaleform_Waitable_2_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -822,7 +822,7 @@ void* Scaleform_DefaultAcquireInterface_scalar_deleting_dtor(DefaultAcquireInter
 // @f4 0x14203bc70
 namespace ns_Scaleform_Event_scalar_deleting_dtor {
 struct Event;
-struct Object2;
+struct MemoryHeap;
 
 struct Event
 {
@@ -835,7 +835,7 @@ struct Event
     unsigned char m50; // +0x50
 };
 
-struct Object2
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -852,7 +852,7 @@ struct Object2
     virtual void* vf12(void*);
 };
 
-extern Object2* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_AcquireInterface_vftable[];
 extern unsigned char Scaleform_Event_vftable_Waitable[];
 extern unsigned char Scaleform_Event_vftable_AcquireInterface[];
@@ -879,7 +879,7 @@ void* Scaleform_Event_scalar_deleting_dtor(Event* apArg1, int apArg2)
 // @f4 0x14203bce0
 namespace ns_Scaleform_Waitable_HandlerArray_scalar_deleting_dtor {
 struct HandlerArray;
-struct Object2;
+struct MemoryHeap;
 
 struct HandlerArray
 {
@@ -889,7 +889,7 @@ struct HandlerArray
     unsigned char m20; // +0x20
 };
 
-struct Object2
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -906,7 +906,7 @@ struct Object2
     virtual void vf12(void*);
 };
 
-extern Object2* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_Lock_dtor(void*, int);
 
 void* Scaleform_Waitable_HandlerArray_scalar_deleting_dtor(HandlerArray* apArg1, int apArg2)
@@ -941,7 +941,7 @@ void* Scaleform_RefCountImplCore_scalar_deleting_dtor(void* apArg1, int apArg2)
 // @f4 0x14203bd70
 namespace ns_Scaleform_Semaphore_scalar_deleting_dtor {
 struct Semaphore;
-struct Object2;
+struct MemoryHeap;
 
 struct Semaphore
 {
@@ -954,7 +954,7 @@ struct Semaphore
     unsigned char m50; // +0x50
 };
 
-struct Object2
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -971,7 +971,7 @@ struct Object2
     virtual void vf12(void*);
 };
 
-extern Object2* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_AcquireInterface_vftable[];
 extern unsigned char Scaleform_Semaphore_vftable_Waitable[];
 extern unsigned char Scaleform_Semaphore_vftable_AcquireInterface[];
@@ -998,7 +998,7 @@ void* Scaleform_Semaphore_scalar_deleting_dtor(Semaphore* apArg1, int apArg2)
 // @f4 0x14203bde0
 namespace ns_Scaleform_SemaphoreWaitableIncrement_scalar_deleting_dtor {
 struct SemaphoreWaitableIncrement;
-struct Object2;
+struct MemoryHeap;
 
 struct SemaphoreWaitableIncrement
 {
@@ -1008,7 +1008,7 @@ struct SemaphoreWaitableIncrement
     void* m20; // +0x20
 };
 
-struct Object2
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -1025,7 +1025,7 @@ struct Object2
     virtual void vf12(void*);
 };
 
-extern Object2* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_AcquireInterface_vftable[];
 extern unsigned char Scaleform_SemaphoreWaitableIncrement_vftable_Waitable[];
 extern unsigned char Scaleform_SemaphoreWaitableIncrement_vftable_AcquireInterface[];
@@ -1050,9 +1050,9 @@ void* Scaleform_SemaphoreWaitableIncrement_scalar_deleting_dtor(SemaphoreWaitabl
 
 // @f4 0x14203be50
 namespace ns_Scaleform_Waitable_scalar_deleting_dtor {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -1069,7 +1069,7 @@ struct Object
     virtual void vf12(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_Waitable_dtor(void*, int);
 
 void* Scaleform_Waitable_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1652,9 +1652,9 @@ void Scaleform_ConstructorMov_CopyArrayForward_Waitable(void* dest, const void* 
 
 // @f4 0x14203d510
 namespace ns_Scaleform_Semaphore_CreateWaitableIncrement {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -1669,7 +1669,7 @@ struct Object
     virtual void* vf10(int, int);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void* Scaleform_SemaphoreWaitableIncrement_ctor(void*, void*, int);
 
 void* Scaleform_Semaphore_CreateWaitableIncrement(void* apArg1, int count)
@@ -1770,7 +1770,7 @@ struct Waitable;
 struct HandlerArray;
 struct CallableHandlers;
 struct Object4;
-struct Object5;
+struct MemoryHeap;
 
 struct Waitable
 {
@@ -1798,7 +1798,7 @@ struct Object4
     unsigned char m20; // +0x20
 };
 
-struct Object5
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -1816,7 +1816,7 @@ struct Object5
 };
 
 
-extern Object5* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_Lock_dtor(void*, CallableHandlers*);
 
 void Waitable::GetCallableHandlers(CallableHandlers* ph)
@@ -2159,7 +2159,7 @@ extern Manager* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_Lock_dtor(void* object);
 
-struct Recycler
+struct MemoryHeap
 {
     virtual void unk00();
     virtual void unk08();
@@ -2193,11 +2193,11 @@ void HandlerArray::Release()
     void* next = this->next;
     if (next != 0)
     {
-        Recycler* recycler = (Recycler*)Scaleform_Memory_pGlobalHeap;
+        MemoryHeap* recycler = (MemoryHeap*)Scaleform_Memory_pGlobalHeap;
         recycler->unk60(next);
     }
 
-    Recycler* recycler = (Recycler*)Scaleform_Memory_pGlobalHeap;
+    MemoryHeap* recycler = (MemoryHeap*)Scaleform_Memory_pGlobalHeap;
     recycler->unk60(this);
 }
 }   // namespace ns_Scaleform_Waitable_HandlerArray_Release

@@ -603,11 +603,11 @@ struct LockGuard {
 
 struct Location {
     virtual void vf0();
-    virtual void vf8();
-    virtual void vf10();
-    virtual void vf18();
-    virtual void vf20();
-    virtual uint32_t vf28(void* a, void* b);
+    virtual void DoMount();
+    virtual void DoUnmount();
+    virtual void DoCreateStream();
+    virtual void DoCreateAsyncStream();
+    virtual uint32_t DoTraversePrefix(void* a, void* b);
 };
 
 struct Entry {
@@ -627,7 +627,7 @@ uint32_t GlobalLocations::Traverse(void* apPath, void** arFunctor) {
     LockGuard guard(&lock);
     uint32_t ok = 1;
     for (Entry* n = pHead; n && ok; n = n->pNext) {
-        ok = n->pLocation->vf28(apPath, *arFunctor);
+        ok = n->pLocation->DoTraversePrefix(apPath, *arFunctor);
     }
     return ok;
 }
@@ -1359,7 +1359,7 @@ namespace ns_BSResource_GlobalLocations_DoMount {
 // src: PC_PDB_2019 0x141b81d70
 
 // A location that is mounted on demand: Mount() (virtual slot 1) returns non-zero while it cannot be mounted yet.
-struct LocationItem
+struct Location
 {
 	virtual void vf00();
 	virtual int Mount();
@@ -1369,7 +1369,7 @@ struct LocationItem
 struct LocationNode
 {
 	LocationNode* next;    // 00
-	LocationItem* item;    // 08
+	Location* item;    // 08
 };
 
 // The global locations set: pending nodes under a spin lock; nodes that fail to mount move to a second list.
@@ -1392,7 +1392,7 @@ int GlobalLocations::BSResource_GlobalLocations_DoMount()
 	int result = 3;
 	BSAutoLock<BSSpinLock> guard(lock);
 	for (LocationNode* node = pending; node; node = *link) {
-		LocationItem* item = node->item;
+		Location* item = node->item;
 		if (!item->mounted) {
 			if (item->Mount() == 0) {
 				item->mounted = true;

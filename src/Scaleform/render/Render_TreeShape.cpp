@@ -272,8 +272,8 @@ struct TransformArgs
     float CullRect_x2; // +0x8
     float CullRect_y2; // +0xc
     uint8_t pad10[0x30];
-    void* m40; // +0x40
-    void* m48; // +0x48
+    void* viewState; // +0x40
+    void* projState; // +0x48
     int m50; // +0x50
     int m54; // +0x54
     int m58; // +0x58
@@ -290,7 +290,7 @@ struct TransformArgs
     int m84; // +0x84
     int m88; // +0x88
     int m8c; // +0x8c
-    unsigned char m90; // +0x90
+    unsigned char bRecomputeViewProj; // +0x90
     uint8_t pad91[0x2f];
     void* mc0; // +0xc0
     void* mc8; // +0xc8
@@ -375,9 +375,9 @@ Object2* Scaleform_Render_TransformArgs_ctor(Object2* apArg1, TransformArgs* cop
     apArg1->mc8 = copy->mc8;
     apArg1->md0 = copy->md0;
     apArg1->md8 = copy->md8;
-    apArg1->m40 = copy->m40;
-    apArg1->m48 = copy->m48;
-    apArg1->m90 = copy->m90;
+    apArg1->m40 = copy->viewState;
+    apArg1->m48 = copy->projState;
+    apArg1->m90 = copy->bRecomputeViewProj;
     apArg1->m50 = copy->m50;
     apArg1->m54 = copy->m54;
     apArg1->m58 = copy->m58;
@@ -618,21 +618,21 @@ namespace Scaleform
 // @f4 0x1421e0250
 namespace ns_Scaleform_Render_TreeCacheShapeLayer_dtor {
 struct TreeCacheShapeLayer;
-struct Image;
+struct RefCountVImpl;
 
 struct TreeCacheShapeLayer
 {
     void* m0; // +0x0
     uint8_t pad8[0xb0];
     void* pMeshKey; // +0xb8
-    Image* mc0; // +0xc0
+    RefCountVImpl* mc0; // +0xc0
 };
 
-struct Image
+struct RefCountVImpl
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
+    virtual void AddRef();
+    virtual void Release();
 };
 
 extern unsigned char Scaleform_Render_TreeCacheShapeLayer_vftable[];
@@ -644,7 +644,7 @@ void Scaleform_Render_TreeCacheShapeLayer_dtor(TreeCacheShapeLayer* apArg1)
     apArg1->m0 = Scaleform_Render_TreeCacheShapeLayer_vftable;
     if (apArg1->mc0 != 0)
     {
-        apArg1->mc0->vf2();
+        apArg1->mc0->Release();
     }
     if (apArg1->pMeshKey != 0)
     {
@@ -656,28 +656,28 @@ void Scaleform_Render_TreeCacheShapeLayer_dtor(TreeCacheShapeLayer* apArg1)
 
 // @f4 0x1421e02a0
 namespace ns_Scaleform_RefCountBaseStatImpl_Scaleform_RefCountImpl_68_operator_new {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
+    virtual void Realloc();
+    virtual void Free();
     virtual void vf13();
     virtual void vf14(void*, void*, void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_RefCountBaseStatImpl_Scaleform_RefCountImpl_68_operator_new(void* sz, void* adr)
 {
@@ -816,20 +816,20 @@ Holder* Scaleform_Ptr_Scaleform_Render_MeshKey_operator_assign(Holder* holder, R
 // @f4 0x1421e03e0
 namespace ns_Scaleform_Render_SortKey_operator_assign {
 struct Object;
-struct Object2;
+struct SortKeyInterface;
 struct Object3;
 struct Object4;
 
 struct Object
 {
-    Object2* m0; // +0x0
+    SortKeyInterface* m0; // +0x0
     void* m8; // +0x8
 };
 
-struct Object2
+struct SortKeyInterface
 {
     virtual void vf0();
-    virtual void vf1(void*);
+    virtual void AddRef(void*);
 };
 
 struct Object3
@@ -841,15 +841,15 @@ struct Object3
 struct Object4
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2(void*);
+    virtual void AddRef();
+    virtual void Release(void*);
 };
 
 
 void* Scaleform_Render_SortKey_operator_assign(Object3* apArg1, Object* src)
 {
-    src->m0->vf1(src->m8);
-    apArg1->m0->vf2(apArg1->m8);
+    src->m0->AddRef(src->m8);
+    apArg1->m0->Release(apArg1->m8);
     apArg1->m0 = (Object4*)src->m0;
     apArg1->m8 = src->m8;
     return apArg1;
@@ -858,26 +858,26 @@ void* Scaleform_Render_SortKey_operator_assign(Object3* apArg1, Object* src)
 
 // @f4 0x1421e0500
 namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_Scale9GridData {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImplCore_dtor(void*, int);
 
 void* Scaleform_RefCountBase_scalar_deleting_dtor_Scale9GridData(void* apArg1, int apArg2)
@@ -885,7 +885,7 @@ void* Scaleform_RefCountBase_scalar_deleting_dtor_Scale9GridData(void* apArg1, i
     Scaleform_RefCountImplCore_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -893,26 +893,26 @@ void* Scaleform_RefCountBase_scalar_deleting_dtor_Scale9GridData(void* apArg1, i
 
 // @f4 0x1421e0540
 namespace ns_Scaleform_Render_Scale9GridData_scalar_deleting_dtor {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImplCore_dtor(void*, int);
 
 void* Scaleform_Render_Scale9GridData_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -920,7 +920,7 @@ void* Scaleform_Render_Scale9GridData_scalar_deleting_dtor(void* apArg1, int apA
     Scaleform_RefCountImplCore_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -928,26 +928,26 @@ void* Scaleform_Render_Scale9GridData_scalar_deleting_dtor(void* apArg1, int apA
 
 // @f4 0x1421e0580
 namespace ns_Scaleform_Render_TreeCacheShape_scalar_deleting_dtor {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_Render_TreeCacheShape_dtor(void*, int);
 
 void* Scaleform_Render_TreeCacheShape_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -955,7 +955,7 @@ void* Scaleform_Render_TreeCacheShape_scalar_deleting_dtor(void* apArg1, int apA
     Scaleform_Render_TreeCacheShape_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -964,42 +964,42 @@ void* Scaleform_Render_TreeCacheShape_scalar_deleting_dtor(void* apArg1, int apA
 // @f4 0x1421e05c0
 namespace ns_Scaleform_Render_TreeCacheShapeLayer_scalar_deleting_dtor {
 struct TreeCacheShapeLayer;
-struct Image;
-struct Object3;
+struct RefCountVImpl;
+struct MemoryHeap;
 
 struct TreeCacheShapeLayer
 {
     void* m0; // +0x0
     uint8_t pad8[0xb0];
     void* mb8; // +0xb8
-    Image* mc0; // +0xc0
+    RefCountVImpl* mc0; // +0xc0
 };
 
-struct Image
+struct RefCountVImpl
 {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2(int);
 };
 
-struct Object3
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object3* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_Render_TreeCacheShapeLayer_vftable[];
 void Scaleform_Render_TreeCacheMeshBase_dtor(void*);
 void Scaleform_Render_MeshKey_Release(void*);
@@ -1018,7 +1018,7 @@ void* Scaleform_Render_TreeCacheShapeLayer_scalar_deleting_dtor(TreeCacheShapeLa
     Scaleform_Render_TreeCacheMeshBase_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }

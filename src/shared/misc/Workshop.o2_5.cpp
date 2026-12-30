@@ -427,11 +427,11 @@ public:
     LocalGridIter end() const { LocalPowerGrid** r = 0; if (count) r = items + count; return LocalGridIter(r); }
 };
 
-class LocalExtraDataList {
+class ExtraDataList {
 public:
     char pad0[8];
-    LocalBaseExtraList data;
-    LocalBSReadWriteLock lock;
+    LocalBaseExtraList ExtraData;
+    LocalBSReadWriteLock ExtraRWLock;
 };
 
 class LocalWorkshopState {
@@ -486,7 +486,7 @@ public:
     virtual void updateRefs(unsigned int) = 0;
 
     char pad0[0x100 - 8];
-    LocalExtraDataList* spExtraList;
+    ExtraDataList* spExtraList;
 
     // src: PC_PDB_2019 0x140411410
     LocalReferenceHandle GetHandle();
@@ -522,10 +522,10 @@ void Workshop_HandleReferenceEvent(TESObjectREFR& arWorkshop, TESObjectREFR& arR
 // src: public symbol, PC_PDB_2019 0x1401f44d0
 void Workshop::Workshop_HandleReferenceEvent(TESObjectREFR& arWorkshop, TESObjectREFR& arReference, bool aDeactivated)
 {
-    LocalExtraDataList* extras = arWorkshop.spExtraList;
-    LocalReadGuard guard = { &extras->lock };
+    ExtraDataList* extras = arWorkshop.spExtraList;
+    LocalReadGuard guard = { &extras->ExtraRWLock };
     guard.pLock->LockForRead();
-    LocalBSExtraData* extra = extras->data.GetExtraData(0xBF);
+    LocalBSExtraData* extra = extras->ExtraData.GetExtraData(0xBF);
     if (guard.pLock)
         guard.pLock->UnlockRead();
 
@@ -1139,7 +1139,7 @@ bool WorkshopCanCreateRef(const TESObjectREFR* apWorkshop, const TESObjectREFR& 
 
 // @f4 0x1401f4dd0
 namespace ns_Workshop_CanSelectPlacementRef {
-struct HandleRefObject
+struct NiRefObject
 {
     virtual void Destroy();
     virtual void DeleteThis();
@@ -1162,7 +1162,7 @@ struct WorldReference
     uint32_t formId;
     uint16_t loadFlags;
     uint8_t formType;
-    HandleRefObject handle;
+    NiRefObject handle;
 };
 
 
@@ -1450,7 +1450,7 @@ struct Data
 };
 
 // An embedded evaluator: slot 1 returns a value for a key.
-struct Evaluator
+struct Actor
 {
     virtual void  unk00();
     virtual float Evaluate(void* key); // slot 1
@@ -1459,7 +1459,7 @@ struct Evaluator
 struct Object
 {
     uint8_t             unk00[0x58];
-    Evaluator evaluator; // 0x58
+    Actor evaluator; // 0x58
 };
 
 Object* Workshop_IsTurret();
@@ -1564,7 +1564,7 @@ struct NiAVObject {
 };
 
 // src: PDB 1.10.155 (TESObjectREFR: vtable slots before Get3D, then the handle ref object at +0x20)
-struct RefCountBase {
+struct NiRefObject {
     virtual void Slot000();
     virtual void DeleteThis();
     volatile long refCount;
@@ -1591,7 +1591,7 @@ public:
     virtual NiAVObject* Get3D();
 
     unsigned char pad[0x18];
-    RefCountBase handleRef;
+    NiRefObject handleRef;
     unsigned char pad2[0xd0];
     ExtraDataList* spExtraList;
 };
@@ -1650,7 +1650,7 @@ void Workshop::UpdateAttachRefChildrenTransform(TESObjectREFR* apRefr)
         }
         node = node->m_pkNext;
         if (child != nullptr) {
-            RefCountBase* ref = &child->handleRef;
+            NiRefObject* ref = &child->handleRef;
             if ((ref->Decrement() & 0x3ff) == 0)
                 ref->DeleteThis();
         }
@@ -2377,11 +2377,11 @@ struct TESBoundObject {
     uint8_t cFormType;
 };
 
-class RefCountedPart {
+class NiRefObject {
 public:
     virtual void Slot0();
     virtual void DeleteThis();
-    uint32_t refCount;
+    uint32_t m_uiRefCount;
 };
 
 class TESFileArray;
@@ -2394,7 +2394,7 @@ public:
     TESFileArray* SourceFiles_pArray;
     void* field10;
     void* field18;
-    RefCountedPart refPart;
+    NiRefObject refPart;
     void* field30;
     void* field38;
     void* field40;
@@ -2440,11 +2440,11 @@ void Workshop_GetWorkshopContainer(TESObjectREFR& self, SmartPtr& arspOutWorksho
     TESObjectREFR* linked = self.GetLinkedRef(Workshop_WorkshopContainerLinkKeyword_pForm);
     TESObjectREFR* old = arspOutWorkshopCont.ptr;
     if (old != linked) {
-        if (linked) _InterlockedIncrement((long*)&linked->refPart.refCount);
+        if (linked) _InterlockedIncrement((long*)&linked->refPart.m_uiRefCount);
         arspOutWorkshopCont.ptr = linked;
         if (old) {
-            RefCountedPart* part = &old->refPart;
-            if (((uint32_t)_InterlockedExchangeAdd((long*)&part->refCount, -1) - 1 & 0x3ff) == 0)
+            NiRefObject* part = &old->refPart;
+            if (((uint32_t)_InterlockedExchangeAdd((long*)&part->m_uiRefCount, -1) - 1 & 0x3ff) == 0)
                 part->DeleteThis();
         }
     }
@@ -2860,7 +2860,7 @@ struct Context;
 
 extern Context* Workshop_WorkshopKeyword_pForm;
 
-struct Filter
+struct TESObjectREFR
 {
     virtual void unk00();
     virtual bool Accepts(Context* context, void* unk) throw(); // slot 1
@@ -2869,7 +2869,7 @@ struct Filter
 struct Item
 {
     uint8_t          unk00[0x50];
-    Filter filter; // 0x50
+    TESObjectREFR filter; // 0x50
 };
 
 struct List;

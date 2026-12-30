@@ -1776,7 +1776,7 @@ struct HashTable {
     uint32_t count;
     uint32_t capacity8;
     uint32_t capacityC;
-    uint64_t unk10;
+    uint64_t m_meta;
     Bucket inlineBuckets[64];
     Bucket* buckets;
 };

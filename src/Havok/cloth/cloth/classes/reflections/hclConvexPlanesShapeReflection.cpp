@@ -46,7 +46,7 @@ void finishLoadedObjecthclConvexPlanesShape(LocalHclConvexPlanesShape* p)
 
 // @f4 0x141dfb250
 namespace ns_cleanupLoadedObjecthclConvexPlanesShape {
-struct Object
+struct hclConvexPlanesShape
 {
     virtual void Call(uint32_t flags); // slot 0
 
@@ -54,7 +54,7 @@ struct Object
 };
 
 // Calls virtual function 0 with 0.
-void Object::cleanupLoadedObjecthclConvexPlanesShape()
+void hclConvexPlanesShape::cleanupLoadedObjecthclConvexPlanesShape()
 {
     Call(0);
 }

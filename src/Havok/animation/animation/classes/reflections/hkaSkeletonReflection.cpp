@@ -115,15 +115,15 @@ void finishLoadedObjecthkaSkeleton(void* p)
 
 // @f4 0x1419b3cd0
 namespace ns_cleanupLoadedObjecthkaSkeleton {
-struct Object;
+struct hkaSkeleton;
 
-struct Object
+struct hkaSkeleton
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthkaSkeleton(Object* p)
+void cleanupLoadedObjecthkaSkeleton(hkaSkeleton* p)
 {
     p->vf0(0);
 }

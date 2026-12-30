@@ -1335,7 +1335,7 @@ void BSTEventSinkObjectivesInWayOfXPPtrArray::BSTArray_BSTEventSink_ObjectivesIn
 
 // @f4 0x140a85f70
 namespace ns_BSTArray_dtor_BSGFxShaderFXTarget_64 {
-struct Item
+struct BSGFxShaderFXTarget
 {
     virtual void* Delete(uint32_t flags);
 };
@@ -1346,8 +1346,8 @@ struct SmallArray
     uint32_t pad04;
     union
     {
-        Item* local[8];
-        Item** heap;
+        BSGFxShaderFXTarget* local[8];
+        BSGFxShaderFXTarget** heap;
     };
     BSTArrayBase base;          // 0x48
 
@@ -1360,13 +1360,13 @@ void BSTArrayBase_dtor(BSTArrayBase* base);
 void SmallArray::BSTArray_dtor_BSGFxShaderFXTarget_64()
 {
     uint32_t inl = capacityAndFlags >> 31;
-    Item** first = local;
+    BSGFxShaderFXTarget** first = local;
     if (!inl)
         first = heap;
     if (first)
     {
         uint32_t count = base.size;
-        Item** items = local;
+        BSGFxShaderFXTarget** items = local;
         if (!inl)
             items = heap;
         if (count != 0)
@@ -2758,7 +2758,7 @@ BSTValueEventSink<ShowingExperienceEvent>::CopyEventData(CopyEventDataAction eAc
 
 // @f4 0x140a87560
 namespace ns_BSTArray_DestructItems_BSGFxShaderFXTarget_64 {
-class Object
+class BSGFxShaderFXTarget
 {
 public:
     virtual void Destroy(uint32_t flags);
@@ -2771,17 +2771,17 @@ public:
 
     uint32_t flags;                 // 0x00; bit 31 = elements stored inline
     uint32_t pad04;
-    Object* items[1];     // 0x08 inline, or the pointer to heap storage
+    BSGFxShaderFXTarget* items[1];     // 0x08 inline, or the pointer to heap storage
 };
 
 void Array::BSTArray_DestructItems_BSGFxShaderFXTarget_64(uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Object** base;
+    BSGFxShaderFXTarget** base;
     if (flags & 0x80000000)
         base = items;
     else
-        base = *(Object***)items;
-    Object** it = base + aiStartIndex;
+        base = *(BSGFxShaderFXTarget***)items;
+    BSGFxShaderFXTarget** it = base + aiStartIndex;
     for (uint32_t i = 0; i < aiCount; ++i)
     {
         if (*it)

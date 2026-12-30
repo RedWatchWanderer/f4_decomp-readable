@@ -977,19 +977,19 @@ namespace ns_BGSPackageDataObjectList_Validate {
 // src: PC_PDB_2019 BGSPackageDataValidationContext
 class BGSPackageDataValidationContext;
 
-struct PackageDataEntry {
+struct ObjectListItem {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual bool unk28(BGSPackageDataValidationContext& arContext);
+    virtual void AllocateLocation();
+    virtual void GetAsPackageLocation();
+    virtual void IsRefAtLocation();
+    virtual void GetRefOrContainer();
+    virtual bool GetObjectA(BGSPackageDataValidationContext& arContext);
 };
 
 struct Object {
     uint64_t unk00;
-    PackageDataEntry entry;
-    char unk10[0x20];
+    ObjectListItem entry;
+    char GetAsPackageLocation[0x20];
 };
 
 struct ObjectListRange {
@@ -1016,7 +1016,7 @@ class BGSPackageDataObjectList {
 public:
     virtual bool Validate(BGSPackageDataValidationContext& arContext) const;
 
-    char unk08[0x10];
+    char AllocateLocation[0x10];
     ObjectArray Array;
 };
 
@@ -1026,7 +1026,7 @@ bool BGSPackageDataObjectList::Validate(BGSPackageDataValidationContext& arConte
     ObjectListRange range(Array.allocator, Array.base);
     bool result = false;
     for (Object* it = range.first; it != range.last; ++it) {
-        if (it->entry.unk28(arContext)) {
+        if (it->entry.GetObjectA(arContext)) {
             result = true;
             break;
         }
@@ -1168,18 +1168,18 @@ extern "C" void BGSPackageDataObjectList_AdvanceToNextTarget(BGSPackageDataObjec
 namespace ns_BGSPackageDataObjectList_GetCount {
 // The object behind the owner; only the virtual getter is modelled.
 // src: reasoned name
-class Base {
+class ObjectListItem {
 public:
     virtual void* Slot0();
-    virtual void* Slot1();
-    virtual void* Slot2();
-    virtual void* Slot3();
-    virtual void* Slot4();
-    virtual void* Slot5();
-    virtual void* Slot6();
-    virtual void* Slot7();
-    virtual void* Slot8();
-    virtual void* Slot9();
+    virtual void* AllocateLocation();
+    virtual void* GetAsPackageLocation();
+    virtual void* IsRefAtLocation();
+    virtual void* GetRefOrContainer();
+    virtual void* GetObjectA();
+    virtual void* GetAcquireType();
+    virtual void* IsValidTarget();
+    virtual void* GetHasFurtherTargets();
+    virtual void* AdvanceToNextTarget();
     virtual void* Get();  // vtable slot 0x50
 
     uint8_t m_pad08[8];
@@ -1188,7 +1188,7 @@ public:
 // The owner of the object.  src: reasoned name
 struct Owner {
     uint8_t m_pad00[0x20];
-    Base* m_object;     // +0x20
+    ObjectListItem* m_object;     // +0x20
     uint8_t m_pad28[8];
     uint32_t m_count;   // +0x30
 };
@@ -1230,8 +1230,8 @@ bool BGSPackageDataObjectList::BGSPackageDataObjectList_IsEmpty()
 namespace ns_BGSPackageDataObjectList_Clear {
 // One stored element; its destructor is virtual and the object is 0x30 bytes.
 // src: reasoned name
-struct Element {
-    virtual ~Element();
+struct ObjectListItem {
+    virtual ~ObjectListItem();
     char pad8[0x28];
 };
 
@@ -1252,13 +1252,13 @@ struct Owner {
 void DestroyElements(Owner* self)
 {
     Array* array = &self->array;
-    Element* data = static_cast<Element*>(array->allocator.data);
+    ObjectListItem* data = static_cast<ObjectListItem*>(array->allocator.data);
     if (data != NULL) {
         uint32_t size = array->base.size;
         if (size != 0) {
             size_t count = size;
             do {
-                data->~Element();
+                data->~ObjectListItem();
                 ++data;
             } while (--count);
         }
@@ -1275,58 +1275,58 @@ extern float fAIDistanceRadiusMinLocation_uValue_str;
 
 int BSRandom_Int_2(int minValue, int maxValue);
 
-struct Object
+struct ObjectListItem
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual int unk30();
+    virtual void AllocateLocation();
+    virtual void GetAsPackageLocation();
+    virtual void IsRefAtLocation();
+    virtual void GetRefOrContainer();
+    virtual void GetObjectA();
+    virtual int GetAcquireType();
 
     void* field08;
-    uint32_t field10;
-    void* field18;
-    uint32_t field20;
-    uint32_t unk24;
-    uint32_t field28;
-    float unk2c;
+    uint32_t hRef;
+    void* pObject;
+    uint32_t iAmount;
+    uint32_t uiAcquireType;
+    uint32_t fSortDist;
+    float fRadius;
 
-    Object& operator=(const Object& other)
+    ObjectListItem& operator=(const ObjectListItem& other)
     {
         if (this != &other)
         {
-            field10 = other.field10;
-            field18 = other.field18;
-            unk24 = other.unk24;
-            (&unk2c)[0] = (&other.unk2c)[0];
-            (&field20)[0] = (&other.field20)[0];
+            hRef = other.hRef;
+            pObject = other.pObject;
+            uiAcquireType = other.uiAcquireType;
+            (&fRadius)[0] = (&other.fRadius)[0];
+            (&iAmount)[0] = (&other.iAmount)[0];
         }
         return *this;
     }
 
-    void CopyFrom(const Object& other)
+    void CopyFrom(const ObjectListItem& other)
     {
         if (this != &other)
         {
-            field10 = other.field10;
-            field18 = other.field18;
-            unk24 = other.unk24;
-            (&field20)[0] = (&other.field20)[0];
-            (&unk2c)[0] = (&other.unk2c)[0];
+            hRef = other.hRef;
+            pObject = other.pObject;
+            uiAcquireType = other.uiAcquireType;
+            (&iAmount)[0] = (&other.iAmount)[0];
+            (&fRadius)[0] = (&other.fRadius)[0];
         }
     }
 
-    void StoreFrom(const Object& other)
+    void StoreFrom(const ObjectListItem& other)
     {
         if (this != &other)
         {
-            field10 = other.field10;
-            (&unk2c)[0] = (&other.unk2c)[0];
-            field18 = other.field18;
-            unk24 = other.unk24;
-            (&field20)[0] = (&other.field20)[0];
+            hRef = other.hRef;
+            (&fRadius)[0] = (&other.fRadius)[0];
+            pObject = other.pObject;
+            uiAcquireType = other.uiAcquireType;
+            (&iAmount)[0] = (&other.iAmount)[0];
         }
     }
 };
@@ -1337,7 +1337,7 @@ struct BGSPackageDataObjectList
     void* field08;
     void* NameAndFlags;
     BGSPackageDataObjectList* IterInterface;
-    Object* Array_pBuffer;
+    ObjectListItem* Array_pBuffer;
     void* field28;
     uint32_t Array_iSize;
     void Randomize();
@@ -1351,17 +1351,17 @@ void BGSPackageDataObjectList::Randomize()
     uint32_t first = 0;
     while (first < Array_iSize)
     {
-        if (Array_pBuffer[first].unk30() != 0)
+        if (Array_pBuffer[first].GetAcquireType() != 0)
             break;
         ++first;
     }
 
-    Object temp;
-    temp.field10 = BSUntypedPointerHandle_21_5_hNull;
-    temp.field18 = 0;
-    temp.field20 = 1;
-    temp.unk24 = 0xffffffff;
-    temp.unk2c = fAIDistanceRadiusMinLocation_uValue_str;
+    ObjectListItem temp;
+    temp.hRef = BSUntypedPointerHandle_21_5_hNull;
+    temp.pObject = 0;
+    temp.iAmount = 1;
+    temp.uiAcquireType = 0xffffffff;
+    temp.fRadius = fAIDistanceRadiusMinLocation_uValue_str;
 
     for (uint32_t i = Array_iSize - 1; i > first; --i)
     {
@@ -1381,16 +1381,16 @@ namespace ns_BGSPackageDataObjectList_SaveGame {
 struct SaveBuffer;
 
 // Package data value; slot 7 writes it to a save buffer.
-class PackageData
+class ObjectListItem
 {
 public:
-    virtual ~PackageData();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
+    virtual ~ObjectListItem();
+    virtual void AllocateLocation();
+    virtual void GetAsPackageLocation();
+    virtual void IsRefAtLocation();
+    virtual void GetRefOrContainer();
+    virtual void GetObjectA();
+    virtual void GetAcquireType();
     virtual void SaveGame(SaveBuffer* buffer);
 
     uint8_t valueData[0x20];
@@ -1400,7 +1400,7 @@ public:
 struct ObjectListEntry
 {
     uint64_t key;
-    PackageData data;  // 0x08
+    ObjectListItem data;  // 0x08
 };
 
 // BSTArray<ObjectListItem,BSTArrayHeapAllocator>.
@@ -1476,18 +1476,18 @@ void BGSPackageDataObjectList::InitLoadGame()
 
 // @f4 0x1406af7d0
 namespace ns_UnitTestBGSPackageDataObjectListFactory {
-struct IPackageDataBase {
+struct BGSPackageDataObjectList {
 	virtual void Slot0();
-	virtual void Slot1();
-	virtual void Slot2();
-	virtual void Slot3();
+	virtual void AllocateLocation();
+	virtual void GetAsPackageLocation();
+	virtual void IsRefAtLocation();
 	virtual void Load(void* out, void* ctx);
 	virtual void Finish(void* ctx);
 };
 struct IPackageDataTag {
 	virtual void Slot0();
 };
-struct IPackageData : IPackageDataBase, IPackageDataTag {};
+struct IPackageData : BGSPackageDataObjectList, IPackageDataTag {};
 struct IPackageDataCreator {
 	virtual void Slot0();
 	virtual IPackageDataTag* Create();
@@ -2634,25 +2634,25 @@ void BSTDerivedCreator_BGSPackageDataObjectList_IPackageData_Destroy(void*, IPac
 
 // @f4 0x1406b0c10
 namespace ns_BSTArray_ObjectListItem_BSTArrayHeapAllocator_DestructItems {
-struct Element48
+struct ObjectListItem
 {
     virtual void unk00(int flags) = 0;
 
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t pObject;
     uint64_t unk20;
     uint64_t unk28;
 };
 
 struct ElementOwner
 {
-    Element48* elements;
+    ObjectListItem* elements;
 };
 
 void BSTArray_ObjectListItem_BSTArrayHeapAllocator_DestructItems(ElementOwner* owner, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Element48* element = &owner->elements[aiStartIndex];
+    ObjectListItem* element = &owner->elements[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
     {
         element->unk00(0);
@@ -2797,13 +2797,13 @@ void* AIWorldLocationContext::QUser()
 
 // @f4 0x1406b0df0
 namespace ns_BSTArray_ObjectListItem_BSTArrayHeapAllocator_Remove {
-struct Item {
+struct ObjectListItem {
     virtual void Destroy(bool free);
     uint8_t unk08[0x28];
 };
 
 struct Arr {
-    Item* data;
+    ObjectListItem* data;
     uint32_t capacity;
     uint32_t unk0C;
     BSTArrayBase base;
@@ -2812,7 +2812,7 @@ struct Arr {
 void BSTArray_ObjectListItem_BSTArrayHeapAllocator_Remove(Arr* arr, uint32_t aiIndex, uint32_t aiHowMany) {
     uint32_t size = arr->base.size;
     if (aiHowMany == size) {
-        Item* it = arr->data;
+        ObjectListItem* it = arr->data;
         if (it) {
             if (size) {
                 size_t i = size;
@@ -2826,7 +2826,7 @@ void BSTArray_ObjectListItem_BSTArrayHeapAllocator_Remove(Arr* arr, uint32_t aiI
         }
         return;
     }
-    Item* it = arr->data + aiIndex;
+    ObjectListItem* it = arr->data + aiIndex;
     if (aiHowMany) {
         size_t i = aiHowMany;
         do {
@@ -2836,7 +2836,7 @@ void BSTArray_ObjectListItem_BSTArrayHeapAllocator_Remove(Arr* arr, uint32_t aiI
         } while (i);
     }
     uint32_t moveCount = arr->base.size - aiIndex - aiHowMany;
-    arr->base.MoveItems(arr->data, aiIndex, aiIndex + aiHowMany, moveCount, sizeof(Item));
+    arr->base.MoveItems(arr->data, aiIndex, aiIndex + aiHowMany, moveCount, sizeof(ObjectListItem));
     arr->base.size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_ObjectListItem_BSTArrayHeapAllocator_Remove

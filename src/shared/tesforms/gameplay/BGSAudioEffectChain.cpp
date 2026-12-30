@@ -178,7 +178,7 @@ void BSCRC32_GenerateCRC_2(unsigned int& arHash, unsigned int auiKey, unsigned i
 
 struct IBSTCreator {
     virtual void Unk00();
-    virtual void Unk01();
+    virtual void Create();
     virtual void Destroy(const BSIAudioEffectParameters* apEffect) const = 0;
 };
 

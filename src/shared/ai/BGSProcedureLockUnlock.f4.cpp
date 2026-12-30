@@ -37,9 +37,9 @@ public:
     virtual void AllocateLocation();
     virtual void GetAsPackageLocation();
     virtual void IsRefAtLocation();
-    virtual void v04();
-    virtual void v05();
-    virtual void v06();
+    virtual void GetRefDistanceSqFrom();
+    virtual void IsRefAt();
+    virtual void GetOrientation();
     virtual const NiPoint3& GetLocation() const;
     virtual TESObjectCELL* GetCell() const;
 };

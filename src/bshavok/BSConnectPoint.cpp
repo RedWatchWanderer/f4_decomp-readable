@@ -658,7 +658,7 @@ struct Parent
 	unsigned int u34;
 };
 
-struct Member8_Arg1
+struct BSFixedString
 {
 	char data[0x8];
 };
@@ -667,7 +667,7 @@ struct Member8_Arg1
 struct Arg1
 {
 	char pad00[0x8];
-	Member8_Arg1 k8;
+	BSFixedString k8;
 	BSFixedString k10;
 	unsigned int u18;
 	unsigned int u1c;
@@ -707,7 +707,7 @@ uint64_t BSFixedString_QString(uint64_t);
 uint64_t NiStream_SaveCString(uint64_t, uint64_t);
 uint64_t NiQuaternion_SaveBinary(uint64_t, uint64_t);
 uint64_t NiPoint3_SaveBinary(uint64_t, uint64_t);
-class DispatchInterface_67 {
+class NiBinaryStream {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -727,7 +727,7 @@ uint64_t BSConnectPoint_Parent_SaveBinary(uint64_t self, uint64_t arStream)
     NiQuaternion_SaveBinary(self + 0x18, arStream);
     NiPoint3_SaveBinary(self + 0x28, arStream);
     const uint64_t value7 = *reinterpret_cast<const uint64_t*>(arStream + 0x3a0);
-    const uint64_t callResult7 = reinterpret_cast<DispatchInterface_67*>(value7)->Invoke(self + 0x34, 4);
+    const uint64_t callResult7 = reinterpret_cast<NiBinaryStream*>(value7)->Invoke(self + 0x34, 4);
     *reinterpret_cast<uint64_t*>(value7 + 0x8) = (*reinterpret_cast<const uint64_t*>(value7 + 0x8) + callResult7);
     return callResult7;
 }
@@ -735,13 +735,13 @@ uint64_t BSConnectPoint_Parent_SaveBinary(uint64_t self, uint64_t arStream)
 
 // @f4 0x141d66d00
 namespace ns_BSConnectPoint_Parent_LoadBinary {
-struct BinaryStream {
+struct NiBinaryStream {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
     virtual __int64 Read(void* dst, unsigned __int64 size);
-    __int64 position;
+    __int64 m_uiAbsoluteCurrentPos;
 };
 struct NiStream {
-    char pad[8]; unsigned int version; char pad2[0x398 - 0xc]; BinaryStream* input;
+    char pad[8]; unsigned int version; char pad2[0x398 - 0xc]; NiBinaryStream* input;
     void ReadLinkID();
     void LoadCStringAsFixedString(void*);
 };
@@ -757,16 +757,16 @@ void Parent::BSConnectPoint_Parent_LoadBinary(NiStream& arStream) {
         arStream.LoadCStringAsFixedString(&link2);
         a.NiQuaternion_LoadBinary(&arStream);
         b.NiPoint3_LoadBinary(&arStream);
-        BinaryStream* in = arStream.input;
-        in->position += in->Read(&value, 4);
+        NiBinaryStream* in = arStream.input;
+        in->m_uiAbsoluteCurrentPos += in->Read(&value, 4);
         arStream.LoadCStringAsFixedString(&link1);
     } else {
         arStream.LoadCStringAsFixedString(&link1);
         arStream.LoadCStringAsFixedString(&link2);
         a.NiQuaternion_LoadBinary(&arStream);
         b.NiPoint3_LoadBinary(&arStream);
-        BinaryStream* in = arStream.input;
-        in->position += in->Read(&value, 4);
+        NiBinaryStream* in = arStream.input;
+        in->m_uiAbsoluteCurrentPos += in->Read(&value, 4);
     }
 }
 }   // namespace ns_BSConnectPoint_Parent_LoadBinary
@@ -1428,7 +1428,7 @@ struct Visitor {
     void* f18;
 };
 
-struct TargetObj {
+struct NiNode {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
@@ -1491,7 +1491,7 @@ struct TargetObj {
 };
 
 struct TargetHolder {
-    TargetObj* target;
+    NiNode* target;
 };
 
 class BSScrapArrayAllocator {
@@ -1515,7 +1515,7 @@ struct InnerArg {
     ResultObj* f140;
 };
 
-struct Arg2 {
+struct NiObject {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
@@ -1535,7 +1535,7 @@ ResultObj* BSSkin_Instance_MakeClone(void*, OuterParam*);
 void BSGeometry_SetSkinInstance(InnerArg*, ResultObj*);
 int BSConnectPoint_lambda_41e9f0a5_operator_call(Visitor*, void*);
 
-int BSConnectPoint_lambda_8e277268_operator_call(SelfObj* self, Arg2* apObject)
+int BSConnectPoint_lambda_8e277268_operator_call(SelfObj* self, NiObject* apObject)
 {
     if (apObject) {
         InnerArg* inner = apObject->vf10();
@@ -1958,7 +1958,7 @@ BSContainer::ForEachResult lambda_41e9f0a51d718a593bea3a839c7dfa1d::operator()(
 
 // @f4 0x141d68940
 namespace ns_BSConnectPoint_FindRoot {
-class NodeVTable
+class NiObject
 {
 public:
     virtual void* unknown000() = 0;
@@ -1970,7 +1970,7 @@ public:
     virtual void* unknown030() = 0;
 };
 
-class Node : public NodeVTable
+class Node : public NiObject
 {
 public:
     uint8_t unknown008[0x20];
@@ -2002,7 +2002,7 @@ void* BSConnectPoint_FindRoot(Node* apObject)
 
 // @f4 0x141d68a50
 namespace ns_BSConnectPoint_lambda_9c565d60_operator_call {
-class DispatchInterface_14 {
+class NiObject {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -2023,7 +2023,7 @@ uint32_t BSConnectPoint_lambda_9c565d60_operator_call(uint64_t self, uint64_t po
     if (pobj == 0) {
         return BSContainer::Continue;
     }
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_14*>(pobj)->Invoke();
+    const uint64_t callResult1 = reinterpret_cast<NiObject*>(pobj)->Invoke();
     if (callResult1 == 0) {
         return BSContainer::Continue;
     }
@@ -2289,7 +2289,7 @@ bool ConnectToParent(const ConnectData& arData, const Children& arChildren)
 // @f4 0x141d692e0
 namespace ns_BSConnectPoint_lambda_a7b8fb39_operator_call {
 struct Object;
-class Arg1;
+class NiObject;
 struct Type2_0;
 struct Type3_8;
 
@@ -2300,7 +2300,7 @@ struct Object
 	unsigned __int64 u10;
 };
 
-class Arg1
+class NiObject
 {
 
 public:
@@ -2323,7 +2323,7 @@ struct Type3_8
 
 unsigned char BSConnectPoint_ConnectToParent(Type2_0*, unsigned __int64);
 
-unsigned int BSConnectPoint_lambda_a7b8fb39_operator_call(Object* apThis, Arg1* apObject)
+unsigned int BSConnectPoint_lambda_a7b8fb39_operator_call(Object* apThis, NiObject* apObject)
 {
 	unsigned __int64 v0;
 	if (apObject)
@@ -2551,7 +2551,7 @@ struct ObjectArrayHolder {
     BSTArray<NiAVObject*, BSTArrayHeapAllocator> objects;
 };
 
-struct PhysicsSystemCreator {
+struct bhkPhysicsSystem {
     virtual void vf00();
     virtual void vf08();
     virtual void vf10();
@@ -2596,7 +2596,7 @@ struct PhysicsSystemCreator {
 };
 
 struct ConnectPointData {
-    PhysicsSystemCreator* pCreator;
+    bhkPhysicsSystem* pCreator;
     uint8_t param[8];
 };
 
@@ -2643,7 +2643,7 @@ struct Object4;
 struct Object5;
 struct Object6;
 struct Object7;
-struct Object8;
+struct NiCollisionObject;
 
 struct Object
 {
@@ -2678,7 +2678,7 @@ struct Object5
 struct Object6
 {
     uint8_t pad0[0x100];
-    Object8* m100;
+    NiCollisionObject* m100;
 };
 
 struct Object7
@@ -2687,7 +2687,7 @@ struct Object7
     int m8;
 };
 
-struct Object8
+struct NiCollisionObject
 {
     virtual void vf0();
     virtual void* vf1();
@@ -2730,9 +2730,9 @@ struct Object8
     virtual void vf38();
     virtual void vf39();
     virtual void vf40(void*);
-    int m8;
+    int m_uiRefCount;
     uint8_t padc[0x4];
-    void* m10;
+    void* m_pkSceneObject;
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -2758,16 +2758,16 @@ int BSConnectPoint_lambda_778fbeb9_operator_call(Object* apArg1, Object3* apColO
         if (apColObj->m10->m100 != result2)
         {
             Object6* value7 = apColObj->m10;
-            Object8* value8 = apColObj->m10->m100;
+            NiCollisionObject* value8 = apColObj->m10->m100;
             if (result2 != 0)
             {
                 void* value5 = apColObj->m10;
                 void* value6 = apColObj->m10->m100;
                 _InterlockedIncrement((long*)((uint8_t*)result2 + 8));
                 value7 = (Object6*)value5;
-                value8 = (Object8*)value6;
+                value8 = (NiCollisionObject*)value6;
             }
-            value7->m100 = (Object8*)result2;
+            value7->m100 = (NiCollisionObject*)result2;
             if (value8 != 0)
             {
                 long count0 = _InterlockedDecrement((long*)((uint8_t*)value8 + 8));
@@ -2778,7 +2778,7 @@ int BSConnectPoint_lambda_778fbeb9_operator_call(Object* apArg1, Object3* apColO
             }
             value10 = value7;
         }
-        if (value10->m100 != 0 && value10->m100->m10 != value10)
+        if (value10->m100 != 0 && value10->m100->m_pkSceneObject != value10)
         {
             value10->m100->vf40(value10);
         }
@@ -2914,13 +2914,13 @@ namespace BSContainer {
 
 struct CallbackResult;
 struct LeafItem;
-struct InnerNode;
+struct NiObject;
 struct LeafData;
-struct SourceNode;
+struct bhkPhysicsSystem;
 struct InnerItem;
 
 struct SystemIndexData {
-    SourceNode* pNode;
+    bhkPhysicsSystem* pNode;
     uint8_t unk08[0x20];
 };
 
@@ -2949,7 +2949,7 @@ struct BSScrapArray {
     }
 };
 
-struct SourceNode {
+struct bhkPhysicsSystem {
     virtual void vf00() = 0; virtual void vf01() = 0; virtual void vf02() = 0; virtual void vf03() = 0;
     virtual void vf04() = 0; virtual void vf05() = 0; virtual void vf06() = 0; virtual void vf07() = 0;
     virtual void vf08() = 0; virtual void vf09() = 0; virtual void vf0a() = 0; virtual void vf0b() = 0;
@@ -2963,7 +2963,7 @@ struct SourceNode {
     virtual CallbackResult* GetResult(void* arg) = 0;
 };
 
-struct InnerNode {
+struct NiObject {
     virtual void vf00() = 0; virtual void vf01() = 0; virtual void vf02() = 0; virtual void vf03() = 0;
     virtual void vf04() = 0; virtual void vf05() = 0; virtual void vf06() = 0; virtual void vf07() = 0;
     virtual void vf08() = 0; virtual void vf09() = 0; virtual void vf0a() = 0; virtual void vf0b() = 0;
@@ -2988,7 +2988,7 @@ struct InnerItem {
     virtual void vf03() = 0;
     virtual LeafData* GetLeaf() = 0;
     uint8_t unk08[0xF8];
-    InnerNode* pNode;
+    NiObject* pNode;
 };
 
 struct TraverseContext {
@@ -3002,7 +3002,7 @@ struct OuterFunctor {
     BSScrapArray<InnerItem*>* pItems;
 };
 
-int32_t BSConnectPoint_lambda_778fbeb9_operator_call(TraverseContext* context, InnerNode* node);
+int32_t BSConnectPoint_lambda_778fbeb9_operator_call(TraverseContext* context, NiObject* node);
 int32_t BSVisit_TraverseScenegraphNPCollision_lambda_778fbeb9(LeafItem* item, TraverseContext* context);
 
 inline void TraverseItem(InnerItem* pItem, TraverseContext& rCtx)
@@ -3011,7 +3011,7 @@ inline void TraverseItem(InnerItem* pItem, TraverseContext& rCtx)
     if (!pItem)
         return;
 
-    InnerNode* pNode = pItem->pNode;
+    NiObject* pNode = pItem->pNode;
     if (pNode && pNode->Probe())
     {
         result = BSConnectPoint_lambda_778fbeb9_operator_call(&rCtx, pNode);
@@ -3139,7 +3139,7 @@ namespace ns_NiNode_ForEachChild_lambda_a7b8fb39 {
 // src: reasoned name unknown; kept as the placeholder.
 // Asks each child for its object and tests it until one passes; returns 1 while none has.
 
-class Child
+class NiObject
 {
 public:
     virtual void v00();
@@ -3161,7 +3161,7 @@ struct Search
 struct NiNode
 {
     uint8_t unk000[0x128];
-    Child** m_kChildren_m_pBase;
+    NiObject** m_kChildren_m_pBase;
     uint16_t m_kChildren_m_usMaxSize;
     uint16_t m_kChildren_m_usSize;
 
@@ -3176,7 +3176,7 @@ uint32_t NiNode::NiNode_ForEachChild_lambda_a7b8fb39(Search* aFunctor)
     {
         if (i >= m_kChildren_m_usSize)
             break;
-        Child* child = m_kChildren_m_pBase[i];
+        NiObject* child = m_kChildren_m_pBase[i];
         if (child)
         {
             *aFunctor->found = child->GetObject();
@@ -5500,11 +5500,11 @@ bool BSConnectPoint_ConnectPointName_operator_eq(const Rec* a, const Rec* b)
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSFlattenedBoneRef {
 struct Object;
 struct NiAVObject;
-struct Object3;
+struct NiRefObject;
 
 struct Object
 {
-    Object3* m0; // +0x0
+    NiRefObject* m0; // +0x0
     NiAVObject* m8; // +0x8
     uint8_t pad10[0x8];
     void* m18; // +0x18
@@ -5517,11 +5517,11 @@ struct NiAVObject
     int m8; // +0x8
 };
 
-struct Object3
+struct NiRefObject
 {
     virtual void vf0();
     virtual void vf1();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -5544,8 +5544,8 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSFlattenedBoneRef(Object* apArg
     }
     if (apArg1->m0 != 0)
     {
-        Object3* value2 = apArg1->m0;
-        if (_InterlockedDecrement((long*)&apArg1->m0->m8) == 0)
+        NiRefObject* value2 = apArg1->m0;
+        if (_InterlockedDecrement((long*)&apArg1->m0->m_uiRefCount) == 0)
         {
             value2->vf1();
         }

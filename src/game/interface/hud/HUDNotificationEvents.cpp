@@ -101,7 +101,7 @@ float ExperienceModelData::ConvertProgressToExperience(float aProgress) const
 namespace ns_HUDNotificationEvent_ctor_BSFixedString_TESQuest {
 struct HUDNotificationEvent;
 struct TESQuest;
-struct Object3;
+struct TESFullName;
 struct Object4;
 struct Object5;
 
@@ -127,17 +127,17 @@ struct TESQuest
     unsigned char m28;
 };
 
-struct Object3
+struct TESFullName
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void vf5();
     virtual void vf6();
-    virtual void vf7();
-    virtual void* vf8();
+    virtual void GetFullNameLength();
+    virtual void* GetFullName();
 };
 
 struct Object4
@@ -179,8 +179,8 @@ void* HUDNotificationEvent_ctor_BSFixedString_TESQuest(HUDNotificationEvent* apT
     apThis->pMarkerData = 0;
     (&apThis->XPChange_hasValue)[0] = 0;
     apThis->SuppressNotification = 0;
-    Object3* sub = (Object3*)&arQuest.m28;
-    void* result3 = sub->vf8();
+    TESFullName* sub = (TESFullName*)&arQuest.m28;
+    void* result3 = sub->GetFullName();
     tempTitleString.m0 = 0;
     tempTitleString.m8 = 0;
     BSStringT_char_1_DynamicMemoryManagementPol_Set(&tempTitleString, result3, 0);

@@ -20,13 +20,13 @@
 namespace ns_MovementPlannerAgentDirectControl_dtor {
 uint64_t IMovementInterface_dtor(uint64_t);
 uint64_t MovementPlannerAgent_dtor(uint64_t);
-class DispatchInterface_40 {
+class IMovementControllerRegisterInterface {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t UnregisterInterface(uint64_t) = 0;
 };
 
 extern unsigned char MovementPlannerAgentDirectControl_vftable_MovementAgent[];
@@ -46,7 +46,7 @@ uint64_t MovementPlannerAgentDirectControl_dtor(uint64_t self)
         const uint64_t callResult1 = IMovementInterface_dtor(self + 0x20);
         return MovementPlannerAgent_dtor(self);
     }
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_40*>(value4)->Invoke(reinterpret_cast<uintptr_t>(IMovementQueryState_TypeString));
+    const uint64_t callResult1 = reinterpret_cast<IMovementControllerRegisterInterface*>(value4)->UnregisterInterface(reinterpret_cast<uintptr_t>(IMovementQueryState_TypeString));
     *reinterpret_cast<uint64_t*>(self + 0x28) = 0;
     *reinterpret_cast<uint64_t*>(self + 0x20) = reinterpret_cast<uintptr_t>(IMovementQueryState_vftable);
     IMovementInterface_dtor(self + 0x20);

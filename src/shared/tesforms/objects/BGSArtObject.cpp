@@ -1118,7 +1118,7 @@ struct PostFlushNotify {
     ~PostFlushNotify() throw() { BSResource_IEntryDB_PostFlushNotify_dtor(this); }
     void* vtable;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pNext;
     uint64_t unk18;
     uint64_t unk20;
 };
@@ -1130,7 +1130,7 @@ struct HandleArray {
         BSTArrayBase_dtor(&count);
     }
     uint64_t slot00;
-    uint64_t slot08;
+    uint64_t HandleA_pBuffer;
     uint64_t slot10;
     uint64_t slot18;
     uint32_t count;

@@ -491,14 +491,14 @@ extern "C" float real_40c90fdb;
 
 float hkbRadialSelectorGenerator_computeFractionOfInterval(float value, float lower, float upper);
 
-struct Inner {
-    void* unk00;
+struct GeneratorInfo {
+    void* m_generator;
     float angle;
     uint32_t unk0c;
 };
 
-struct Object {
-    Inner children[2];
+struct GeneratorPair {
+    GeneratorInfo children[2];
     float lower;
     float upper;
 };
@@ -521,7 +521,7 @@ struct hkbRadialSelectorGenerator {
     uint64_t unk70;
     uint64_t m_syncInfo;
     uint64_t unk80;
-    Object* entries;
+    GeneratorPair* entries;
     int32_t count;
     uint32_t m_generatorPairs_m_capacityAndFlags;
     float value;
@@ -552,11 +552,11 @@ void hkbRadialSelectorGenerator::chooseBestPair()
     bestB = -1;
 
     if (count > 0) {
-        Object* entry = entries;
+        GeneratorPair* entry = entries;
         const float one = real_3f800000;
         const float zero = 0.0f;
         for (; i < count; ++i) {
-            if (entry->children[1].unk00 != 0) {
+            if (entry->children[1].m_generator != 0) {
                 float fraction = hkbRadialSelectorGenerator_computeFractionOfInterval(value, entry->lower, entry->upper);
                 if (fraction >= zero && !(fraction > one)) {
                     bestA = chosen;
@@ -571,14 +571,14 @@ void hkbRadialSelectorGenerator::chooseBestPair()
     float best = real_40800000;
     uint32_t outer = 0;
     if (count > 0) {
-        Object* entry = entries;
+        GeneratorPair* entry = entries;
         const float twoPi = real_40c90fdb;
         int64_t remaining = count;
         do {
             int32_t inner = 0;
-            Inner* child = &entry->children[0];
+            GeneratorInfo* child = &entry->children[0];
             for (; inner < 2; ++inner, ++child) {
-                if (child->unk00 == 0)
+                if (child->m_generator == 0)
                     continue;
                 float diff = value - child->angle;
                 float absDiff = Abs(diff);
@@ -774,7 +774,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -784,7 +784,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hkbRadialSelectorGenerator_operator_new(unsigned long long nbytes)
@@ -842,15 +842,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkbRadialSelectorGenerator_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {

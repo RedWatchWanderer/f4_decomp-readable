@@ -30,7 +30,7 @@ bool NiPSysGrowFadeModifier_IsEqual(NiPSysGrowFadeModifier* self, NiPSysGrowFade
 // @f4 0x141c73d90
 // Reference: FNV nipsysgrowfademodifier.cpp; target data layout and result adapted.
 extern const float NiPSysModifier_ms_fEpsilon;
-struct NiParticleInfo {float field0,field4,field8,age,lifeSpan,field14;unsigned short generation,field1a;unsigned int field1c;};
+struct NiParticleInfo {float field0,field4,field8,age,lifeSpan,m_numElementsToReadInThisBlock;unsigned short generation,field1a;unsigned int field1c;};
 struct NiPSysData {
 unsigned int field0;
 unsigned int field4;
@@ -73,8 +73,8 @@ unsigned int field0;
 unsigned int field4;
 unsigned int field8;
 unsigned int fieldc;
-unsigned int field10;
-unsigned int field14;
+unsigned int m_numElementsToReadInOtherBlocks;
+unsigned int m_numElementsToReadInThisBlock;
 unsigned int field18;
 unsigned int field1c;
 unsigned int field20;

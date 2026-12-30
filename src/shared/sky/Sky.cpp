@@ -48,23 +48,23 @@
 
 // @f4 0x14064c340
 namespace ns_Sky_ctor {
-class SkyRefObject {
+class NiRefObject {
 public:
-  virtual ~SkyRefObject();
+  virtual ~NiRefObject();
   virtual void DeleteThis();
-  long count;
+  long m_uiRefCount;
   long release() {
-    long remaining = _InterlockedDecrement(&count);
+    long remaining = _InterlockedDecrement(&m_uiRefCount);
     if (!remaining)
       DeleteThis();
     return remaining;
   }
 };
 struct SkyRef {
-  SkyRefObject *object;
+  NiRefObject *object;
   SkyRef() : object(0) {}
   void reset() throw() {
-    SkyRefObject *p = object;
+    NiRefObject *p = object;
     if (p) {
       object = 0;
       p->release();
@@ -2485,56 +2485,56 @@ struct ReferenceEffect
 struct Object3
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void vf3();
     virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
-    virtual void vf21();
-    virtual void vf22();
-    virtual void vf23();
-    virtual void vf24();
-    virtual void vf25();
-    virtual void vf26();
-    virtual void vf27();
-    virtual void vf28();
-    virtual void vf29();
-    virtual void vf30();
-    virtual void vf31();
-    virtual void vf32();
-    virtual void vf33();
-    virtual void vf34();
-    virtual void vf35();
-    virtual void vf36();
-    virtual void vf37();
-    virtual void vf38();
-    virtual void vf39();
-    virtual void vf40();
-    virtual void vf41();
-    virtual void vf42();
-    virtual void vf43();
-    virtual void vf44();
-    virtual void vf45();
-    virtual void vf46();
-    virtual void vf47();
-    virtual void vf48();
-    virtual void vf49();
-    virtual void* vf50(void*);
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
+    virtual void Initialize();
+    virtual void Attach();
+    virtual void Detach();
+    virtual void Update();
+    virtual void Get3D();
+    virtual void GetManagerHandlesSaveLoad();
+    virtual void GetClearWhenCellIsUnloaded();
+    virtual void GetType();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void* FinishLoadGame(void*);
 };
 
 struct Clouds
@@ -2557,7 +2557,7 @@ void Sky::FinishLoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
     }
     if (spLastReferenceEffect != 0)
     {
-        spLastReferenceEffect->vf50(apLoadGameBuffer);
+        spLastReferenceEffect->FinishLoadGame(apLoadGameBuffer);
         ProcessLists_AddTempEffect(BSTSingletonSDMBase_pinstanceS_ProcessLists, spLastReferenceEffect);
     }
     if (pClouds != 0)
@@ -5314,7 +5314,7 @@ int32_t TESWeather_GetColor_Object::TESWeather_GetColor(int32_t row, int32_t col
 
 // @f4 0x140658180
 namespace ns_Sky_GetCurrentRoomLightingTemplate {
-struct HandleRefObject
+struct NiRefObject
 {
     virtual void Unknown00();
     virtual void DeleteThis();          // 0x08
@@ -5330,7 +5330,7 @@ struct HandleRefObject
 struct Reference
 {
     char pad000[0x20];
-    HandleRefObject handleRef;   // 0x20
+    NiRefObject handleRef;   // 0x20
     char pad030[0x100 - 0x30];
     void* parent;                          // 0x100
 };
@@ -6173,7 +6173,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -6222,7 +6222,7 @@ extern "C" char SettingT_INIPrefSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_INIPrefSettingCollection_pCollection;
@@ -6251,7 +6251,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;

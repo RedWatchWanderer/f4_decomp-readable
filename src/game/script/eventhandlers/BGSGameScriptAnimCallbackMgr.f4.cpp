@@ -913,10 +913,10 @@ namespace BSScript
 }
 
 // The script machine a call record reports back to; the class is not identified yet.
-class Unknown_VM
+class IVirtualMachine
 {
 public:
-    virtual ~Unknown_VM();
+    virtual ~IVirtualMachine();
     virtual void Unk01() = 0;
     virtual void Unk02() = 0;
     virtual void Unk03() = 0;
@@ -976,7 +976,7 @@ struct Unknown_Call
 {
     ~Unknown_Call()
     {
-        Unknown_VM* held = vm;
+        IVirtualMachine* held = vm;
         if (held && _InterlockedDecrement(&held->refCount) == 0) {
             delete held;
         }
@@ -986,7 +986,7 @@ struct Unknown_Call
     uint32_t waiters;
     uint32_t stackID;
     uint32_t pad0C;
-    Unknown_VM* vm;
+    IVirtualMachine* vm;
 };
 
 // A counted pointer to a pending call.
@@ -5192,13 +5192,13 @@ struct Variable {
     uint64_t value;
 };
 
-struct Policy {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6();
+struct IObjectHandlePolicy {
+    virtual void v0(); virtual void HandleIsType(); virtual void GetHandleType(); virtual void IsHandleLoaded();
+    virtual void IsHandleObjectAvailable(); virtual void ShouldAttemptToCleanHandle(); virtual void EmptyHandle();
     virtual void* GetHandle(uint32_t kind, void* obj);
 };
 
-struct LocalVM {
+struct IVirtualMachine {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
     virtual void v8();
@@ -5216,7 +5216,7 @@ struct LocalVM {
     virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
     virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47();
     virtual void v48(); virtual void v49(); virtual void v50();
-    virtual Policy* GetPolicy();
+    virtual IObjectHandlePolicy* GetPolicy();
 };
 
 extern "C" {
@@ -5225,7 +5225,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 VarType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(VarType* out, TypePtr* ptr, bool arr);
 uint8_t* BSScript_TypeInfo_GetObjectTypeInfo(VarType* vt);
 const char* BSFixedString_QString(void* p);
-void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptAnimCallbackMgr(void** objPtr, void* obj, Policy* pol, LocalVM* vm);
+void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptAnimCallbackMgr(void** objPtr, void* obj, IObjectHandlePolicy* pol, IVirtualMachine* vm);
 VarType* BSScript_TypeInfo_ctor_ObjectTypeInfo(VarType* out, uint8_t* info, bool arr);
 void BSScript_Variable_Cleanup(Variable* v);
 void BSScript_Variable_FromObject_BSScriptVariable(Variable* dst, void** objPtr);
@@ -5270,7 +5270,7 @@ static inline void ResetVar(Variable* v, const VarType& t) {
 
 // Binds a script object of VM type 0x40 and stores it in the output variable.
 // src: reasoned name
-Variable* BindScriptObject(Variable* out, void* obj, LocalVM* arVM) {
+Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
     InitType(&out->type);
     out->value = 0;
     if (obj) {

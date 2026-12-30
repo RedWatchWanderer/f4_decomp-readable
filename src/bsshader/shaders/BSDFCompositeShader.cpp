@@ -14,10 +14,10 @@
 // @f4 0x142876370
 namespace ns_BSDFCompositeShader_dtor {
 uint64_t BSShader_dtor(uint64_t);
-class DispatchInterface_3e {
+class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 
 extern unsigned char BSDFCompositeShader_vftable_NiRefObject[];
@@ -37,7 +37,7 @@ uint64_t BSDFCompositeShader_dtor(uint64_t self)
     if (atomicValue5 != 0) {
         return BSShader_dtor(self);
     }
-    reinterpret_cast<DispatchInterface_3e*>(value4)->Invoke();
+    reinterpret_cast<NiRefObject*>(value4)->DeleteThis();
     return BSShader_dtor(self);
 }
 }   // namespace ns_BSDFCompositeShader_dtor
@@ -936,7 +936,7 @@ struct VertexShader {
     uint8_t constantIndex[0x10];
 };
 
-struct DeviceContext {
+struct ID3D11DeviceContext {
     virtual long QueryInterface(void*, void**);
     virtual unsigned long AddRef();
     virtual unsigned long Release();
@@ -1044,7 +1044,7 @@ struct RenderContext {
     RendererState state;
 };
 extern __declspec(thread) RenderContext* BSGraphics_pCurContext;
-extern __declspec(thread) DeviceContext* BSGraphics_pContext;
+extern __declspec(thread) ID3D11DeviceContext* BSGraphics_pContext;
 extern RenderContext* BSGraphics_pDefaultContext;
 
 inline RendererState& GetState() {

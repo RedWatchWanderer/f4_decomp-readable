@@ -2491,25 +2491,25 @@ Render::Rect<float> InteractiveObject::GetFocusRect() const
 // @f4 0x1420ab750
 namespace ns_Scaleform_GFx_AS3_ShapeObject_GetRectBounds {
 struct Object;
-struct Object2;
+struct ShapeBaseCharacterDef;
 
 struct Object
 {
     uint8_t pad0[0xc8];
-    Object2* mc8; // +0xc8
+    ShapeBaseCharacterDef* mc8; // +0xc8
 };
 
-struct Object2
+struct ShapeBaseCharacterDef
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void* vf8(void*, float);
+    virtual void GetKey();
+    virtual void GetResourceTypeCode();
+    virtual void GetResourceReport();
+    virtual void GetType();
+    virtual void Display();
+    virtual void DefPointTestLocal();
+    virtual void GetBoundsLocal();
+    virtual void* GetRectBoundsLocal(void*, float);
 };
 
 void* Scaleform_Render_Matrix2x4_float_EncloseTransform(void*, void*, void*);
@@ -2518,7 +2518,7 @@ void* Scaleform_GFx_AS3_ShapeObject_GetRectBounds(Object* apArg1, void* apArg2, 
 {
     // /GS: the game's function checks a stack cookie at [rsp + 0x30]: a local array sits below it
     unsigned char tmp[16];
-    void* result = apArg1->mc8->vf8(tmp, 0.0f);
+    void* result = apArg1->mc8->GetRectBoundsLocal(tmp, 0.0f);
     Scaleform_Render_Matrix2x4_float_EncloseTransform(transform, apArg2, result);
     return apArg2;
 }
@@ -3236,7 +3236,7 @@ struct Object2;
 struct Object3;
 struct String;
 struct Object6;
-struct Object7;
+struct MemoryHeap;
 
 struct Object
 {
@@ -3273,7 +3273,7 @@ struct Object6
     int m8;
 };
 
-struct Object7
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -3290,7 +3290,7 @@ struct Object7
     virtual void vf12(Object6*);
 };
 
-extern Object7* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern char str_Can_t_open_s[];
 void Scaleform_SFsprintf(void*, int, const char*, void*);
 void Scaleform_String_ctor_SF_String_2(void*);

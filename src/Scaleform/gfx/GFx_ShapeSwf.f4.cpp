@@ -10,7 +10,7 @@ extern "C" void* Scaleform_GFx_ShapeBaseCharacterDef_vftable[]; // src: PDB 1.10
 
 extern "C" void Scaleform_RefCountImpl_Release(void* object); // src: PDB 1.10.155 Scaleform::RefCountImpl::Release
 
-class LocalMeshProvider
+class MeshProvider_RCImpl
 {
 public:
     virtual void Unk00();
@@ -22,7 +22,7 @@ struct ShapeMeshProvider
 {
     void* unk00; // 0x00
     void* unk08; // 0x08
-    LocalMeshProvider meshProvider; // 0x10
+    MeshProvider_RCImpl meshProvider; // 0x10
 };
 
 struct ShapeMeshProviderPtr
@@ -98,7 +98,7 @@ extern const void* Scaleform_GFx_Resource_vftable[];
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // The reference-counted part of the shape data.
-class RefCounted {
+class MeshProvider_RCImpl {
 public:
     virtual void V00();
     virtual void AddRef();
@@ -108,7 +108,7 @@ public:
 // Shape data: its reference count lives in a base at +0x10.
 struct ShapeData {
     uint8_t unk00[0x10];
-    RefCounted refCount;
+    MeshProvider_RCImpl refCount;
 };
 
 void Scaleform_RefCountImpl_Release(void* apMesh);

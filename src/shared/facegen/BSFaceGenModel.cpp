@@ -719,21 +719,21 @@ void BSTSmartPointer_dtor_BSFaceGenModelMeshData(RefCountedBlock** slot)
 // @f4 0x14067f8d0
 namespace ns_BSFaceGenModelExtraData_dtor {
 struct Object;
-struct Object2;
+struct NiRefObject;
 
 struct Object
 {
     uint8_t pad0[0x18];
-    Object2* m18; // +0x18
+    NiRefObject* m18; // +0x18
     uint8_t pad20[0x400];
     unsigned char m420; // +0x420
 };
 
-struct Object2
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1();
-    int m8; // +0x8
+    virtual void DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -753,11 +753,11 @@ void BSFaceGenModelExtraData_dtor(Object* apArg1)
     } while ((cur2) >= 0);
     if (0 != (&apArg1->m18)[0])
     {
-        Object2* value3 = (&apArg1->m18)[0];
-        unsigned long count0 = _InterlockedDecrement((long*)&apArg1->m18->m8);
+        NiRefObject* value3 = (&apArg1->m18)[0];
+        unsigned long count0 = _InterlockedDecrement((long*)&apArg1->m18->m_uiRefCount);
         if (count0 == 0)
         {
-            value3->vf1();
+            value3->DeleteThis();
         }
     }
     NiExtraData_dtor(apArg1);
@@ -968,21 +968,21 @@ void *__fastcall BSFaceGenModel_scalar_deleting_dtor(void *thisPtr, int flags)
 // @f4 0x14067fbe0
 namespace ns_BSFaceGenModelExtraData_scalar_deleting_dtor {
 struct Object;
-struct Object2;
+struct NiRefObject;
 
 struct Object
 {
     uint8_t pad0[0x18];
-    Object2* __restrict m18; // +0x18
+    NiRefObject* __restrict m18; // +0x18
     bool pad20[0x400];
     unsigned char m420; // +0x420
 };
 
-struct Object2
+struct NiRefObject
 {
     virtual void vf0() throw();
-    virtual void* vf1() throw();
-    unsigned int m8; // +0x8
+    virtual void* DeleteThis() throw();
+    unsigned int m_uiRefCount; // +0x8
 };
 
 
@@ -1007,10 +1007,10 @@ void* BSFaceGenModelExtraData_scalar_deleting_dtor(Object* apArg1, int apArg2)
     } while ((cur2) >= 0);
     if ((&apArg1->m18)[0] != 0)
     {
-        Object2* __restrict value4 = (&apArg1->m18)[0];
-        long fc_t1 = _InterlockedDecrement ( ( long * ) & apArg1 -> m18 -> m8 ) ;
+        NiRefObject* __restrict value4 = (&apArg1->m18)[0];
+        long fc_t1 = _InterlockedDecrement ( ( long * ) & apArg1 -> m18 -> m_uiRefCount ) ;
         if ( !fc_t1 ) {
-            value4->vf1();
+            value4->DeleteThis();
         }
     }
     NiExtraData_dtor(apArg1);

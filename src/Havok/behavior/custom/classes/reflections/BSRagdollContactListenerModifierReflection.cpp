@@ -17,14 +17,14 @@ void finishLoadedObjectBSRagdollContactListenerModifier(void* apThis)
 namespace ns_cleanupLoadedObjectBSRagdollContactListenerModifier {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct BSRagdollContactListenerModifier;
 
-struct Object
+struct BSRagdollContactListenerModifier
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjectBSRagdollContactListenerModifier(Object* p)
+void cleanupLoadedObjectBSRagdollContactListenerModifier(BSRagdollContactListenerModifier* p)
 {
     p->vf0(0);
 }

@@ -49,16 +49,16 @@ struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
 };
-class DispatchInterface_42 {
+class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 struct InterlockedWord4At10 {
     uint8_t precedingFields[16];
     volatile long value;
 };
-class DispatchInterface_2e {
+class TESCameraState {
 public:
 
     virtual uint64_t Invoke(uint32_t) = 0;
@@ -74,7 +74,7 @@ void TESCamera_dtor(uint64_t self)
         const uint32_t atomicValue321 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At10*>(value231)->value));
         if (!(atomicValue321 != 0)) {
             const uint64_t value381 = *reinterpret_cast<const uint64_t*>(value231);
-            reinterpret_cast<DispatchInterface_2e*>(value231)->Invoke(1);
+            reinterpret_cast<TESCameraState*>(value231)->Invoke(1);
         }
     }
     const uint64_t value481 = *reinterpret_cast<const uint64_t*>(self + 0x20);
@@ -82,7 +82,7 @@ void TESCamera_dtor(uint64_t self)
         const uint32_t atomicValue571 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value481)->value));
         if (!(atomicValue571 != 0)) {
             const uint64_t value631 = *reinterpret_cast<const uint64_t*>(value481);
-            reinterpret_cast<DispatchInterface_42*>(value481)->Invoke();
+            reinterpret_cast<NiRefObject*>(value481)->DeleteThis();
         }
     }
 }

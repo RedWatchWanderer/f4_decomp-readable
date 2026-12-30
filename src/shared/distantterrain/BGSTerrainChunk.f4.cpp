@@ -1739,7 +1739,7 @@ namespace BGSBtrDB {
     };
 }
 
-class FileStream {
+class StreamBase {
 public:
     virtual void UnknownVirtual00();
     virtual void UnknownVirtual08();
@@ -1768,7 +1768,7 @@ namespace BSResource {
     public:
         Value pValue;                      // meaning unknown
         unsigned long long uiUnknown08;    // meaning unknown
-        FileStream* pStream;
+        StreamBase* pStream;
     };
 
     template<class EntryType, class DB> class RHandleType {};

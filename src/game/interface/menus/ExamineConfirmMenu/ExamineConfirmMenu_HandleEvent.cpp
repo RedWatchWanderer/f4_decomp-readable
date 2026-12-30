@@ -17,7 +17,7 @@ public:
 class MenuObject {
 public:
     virtual void unk00();
-    virtual void unk08();
+    virtual void HasIDCode();
     virtual StringHolder* getText();
     char padding08[0x20];
     void* compareValue;

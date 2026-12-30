@@ -527,10 +527,10 @@ public:
 class ExtraDataList;
 
 // The 0x20 handle-reference base of a reference: a vtable (DeleteThis at slot 1) and the handle/reference count.
-class HandleRefObject
+class NiRefObject
 {
 public:
-    virtual ~HandleRefObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
 
     void DecRefHandle()
@@ -559,13 +559,13 @@ public:
 class TESObjectREFR
 {
 public:
-    static TESObjectREFR* FromHandleRef(HandleRefObject* object)
+    static TESObjectREFR* FromHandleRef(NiRefObject* object)
     {
         return reinterpret_cast<TESObjectREFR*>(reinterpret_cast<uint8_t*>(object) - 0x20);
     }
 
     uint8_t unknown00[0x20];
-    HandleRefObject handleRef;
+    NiRefObject handleRef;
     uint8_t unknown30[0x100 - 0x30];
     ExtraDataList* extraList;
 };
@@ -602,7 +602,7 @@ public:
 struct HandleEntry
 {
     uint32_t bits;
-    HandleRefObject* object;
+    NiRefObject* object;
 };
 
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];

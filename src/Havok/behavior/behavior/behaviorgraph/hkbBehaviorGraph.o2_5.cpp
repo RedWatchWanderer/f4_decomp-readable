@@ -214,7 +214,7 @@ void hkbBehaviorGraph::cleanupOrphanedNodes()
 namespace ns_hkbBehaviorGraph_deleteOnDeactivate {
 struct hkbBehaviorGraph;
 struct Object2;
-struct Object3;
+struct hkMemoryAllocator;
 struct Object4;
 struct Object5;
 
@@ -232,13 +232,13 @@ struct Object2
     int mc; // +0xc
 };
 
-struct Object3
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4(void*, int);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void*, int);
 };
 
 struct Object4
@@ -250,8 +250,8 @@ struct Object4
 struct Object5
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2(void*, int);
+    virtual void blockAlloc();
+    virtual void blockFree(void*, int);
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
@@ -270,12 +270,12 @@ void hkbBehaviorGraph::deleteOnDeactivate()
         m_activeNodes->m8 = 0;
         if (value3 >= 0)
         {
-            ((Object3*)hkContainerHeapAllocator_s_alloc)->vf4(value2->m0, (value3 & 0x3fffffff) * 8);
+            ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(value2->m0, (value3 & 0x3fffffff) * 8);
         }
         value2->m0 = 0;
         value2->mc = 0x80000000;
         Object4* result3 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        result3->m58->vf2(value2, 0x10);
+        result3->m58->blockFree(value2, 0x10);
         value7 = value2;
     }
     m_activeNodes = 0;
@@ -743,18 +743,18 @@ void hkbBehaviorGraph_removeRootNodeReference(int64_t self,int64_t *context,uint
 
 // @f4 0x141742cf0
 namespace ns_hkbBehaviorGraph_removeNodeReference {
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void Reserved0();
-    virtual void Reserved1();
+    virtual void blockAlloc();
     virtual void BlockFree(void*, int);
-    virtual void Reserved3();
+    virtual void bufAlloc();
     virtual void BufFree(void*, int);
 };
-extern Allocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
-void hkArrayUtil_reserveMore(Allocator&, void*, int);
-struct Router { char arenas[0x58]; Allocator* heap; };
+void hkArrayUtil_reserveMore(hkMemoryAllocator&, void*, int);
+struct Router { char arenas[0x58]; hkMemoryAllocator* heap; };
 template<class T> struct Array {
     T* data;
     int size, capacityAndFlags;
@@ -771,7 +771,7 @@ template<class T> struct Array {
     void RemoveAt(int index) {
         if (--size != index) Copy(data + index, data + size, 1);
     }
-    void ClearAndDeallocate(Allocator& allocator) {
+    void ClearAndDeallocate(hkMemoryAllocator& allocator) {
         size = 0;
         if (capacityAndFlags >= 0) allocator.BufFree(data, (capacityAndFlags & 0x3fffffff)*sizeof(T));
         data = 0;
@@ -813,17 +813,17 @@ struct hkbContext {
 struct hkbNode {
     virtual void Reserved0();
     virtual void Reserved1();
-    virtual void Reserved2();
+    virtual void getClassType();
     virtual void DeleteThis();
-    virtual void Reserved4();
+    virtual void collectBindables();
     virtual int Synchronize(hkbSyncVariableSetup*,hkbBehaviorGraph*,bool) = 0;
-    virtual void Reserved6();
-    virtual void Reserved7();
-    virtual void Reserved8();
-    virtual void Reserved9();
+    virtual void copyVariableToEnable();
+    virtual void activate();
+    virtual void update();
+    virtual void handleEvent();
     virtual void Deactivate(hkbContext&) = 0;
-    virtual void Reserved11();
-    virtual void Reserved12();
+    virtual void getMaxNumChildren();
+    virtual void getChildren();
     virtual bool IsValid(hkbCharacter*, ErrorString&) = 0;
     union { volatile long countAndFlags; struct { unsigned short refCount, memFlags; }; };
     char bindableData[0x24];

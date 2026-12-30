@@ -5655,7 +5655,7 @@ extern "C" void BSVisit_TraverseScenegraphNPCollision_lambda_ba8eb634(NiAVObject
 extern "C" BGSKeyword* PowerArmor_GetFurnitureKeyword();
 extern "C" BGSKeyword* InteractionUtils_GetCutNavmeshWhenLandedKeyword();
 
-class ObstacleRefData {
+class NiRefObject {
 public:
     void IncRef() { _InterlockedIncrement(&refCount); }
     void DecRef()
@@ -5664,7 +5664,7 @@ public:
             DeleteThis();
     }
 
-    virtual ~ObstacleRefData();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
 
     volatile long refCount;
@@ -5682,7 +5682,7 @@ private:
     void UpdateObstaclesForReference(unsigned int auiFormID, TESObjectREFR* apRef);
     void ReallyAddObstaclesForReference(TESObjectREFR* apRef);
 
-    BSTHashMap<unsigned int, BSTSmartPointer<ObstacleRefData>, BSTDefaultScatterTable> RefMap;
+    BSTHashMap<unsigned int, BSTSmartPointer<NiRefObject>, BSTDefaultScatterTable> RefMap;
 };
 
 struct CollisionVisitor {
@@ -5700,7 +5700,7 @@ struct AddObstaclesFunctor {
 // src: PC_PDB_2019 0x14075de00
 BSContainer::ForEachResult AddObstaclesFunctor::NavMeshObstacleManager_lambda_700f89ad_operator_call(TESObjectREFR* const& pref, bool& abRemove) const
 {
-    BSTSmartPointer<ObstacleRefData> spData;
+    BSTSmartPointer<NiRefObject> spData;
     unsigned int uiformID = pref->iFormID;
     if (pManager->RefMap.GetAt(uiformID, spData)) {
         pManager->UpdateObstaclesForReference(pref->iFormID, pref);
@@ -6522,14 +6522,14 @@ public:
     BSTArray<ObstacleData*> ObstacleArray;   // 0x18
 };
 
-class DebugTextPrinter {
+class IDebugText {
 public:
     virtual void v00();
-    virtual void v01();
-    virtual void v02();
+    virtual void Reset();
+    virtual void SkipLine();
     virtual void v03();
     virtual void v04();
-    virtual void v05();
+    virtual void VAPrintX();
     virtual void Print(int a, int b, const char* format, ...);   // slot 0x30/8
 };
 
@@ -6540,7 +6540,7 @@ enum ForEachResult { STOP = 0, CONTINUE = 1 };
 class DebugTextPrinterFunctor {
 public:
     BSContainer::ForEachResult DebugTextPrinterFunctor_operator_call_NiPointer(unsigned int auiFormID, NiPointer<BSNavmeshReferenceObstacleArray> arspArray);
-    DebugTextPrinter* pPrinter;
+    IDebugText* pPrinter;
 };
 
 // src: PC_PDB_2019 0x140762db0  `anonymous namespace'::DebugTextPrinterFunctor::operator()

@@ -29,7 +29,7 @@ public:
     const char* data;
 };
 
-struct Key
+struct Inventory3DManager
 {
     const char* data;
 };
@@ -48,7 +48,7 @@ struct MessageData
     void*       sender;
     uint64_t    parameter;
     MouseEvent* event;           // 18
-    Key         name;            // 20
+    Inventory3DManager         name;            // 20
     bool        enabled;         // 28
 };
 
@@ -58,7 +58,7 @@ struct Message
     virtual void         Reset();
     virtual MessageData* Data();
 
-    Key     name;                // 08
+    Inventory3DManager     name;                // 08
     int32_t type;                // 10
 };
 
@@ -129,17 +129,17 @@ struct Movie
 {
     virtual void Unk00();
     virtual void ProcessEvent();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0A();
-    virtual void Unk0B();
-    virtual void Unk0C();
+    virtual void GetCurrentFrame();
+    virtual void HasLooped();
+    virtual void GotoFrame();
+    virtual void GotoLabeledFrame();
+    virtual void SetPlayState();
+    virtual void GetPlayState();
+    virtual void IsValid();
+    virtual void SetVisible();
+    virtual void GetVisible();
+    virtual void GetASTimerMs();
+    virtual void SetViewport();
     virtual void GetViewport(Viewport* out);
 };
 
@@ -177,7 +177,7 @@ struct Renderer
 struct PipboyManager
 {
     uint8_t pad00[0x40];
-    Key     _3DModelManager;              // 40
+    Inventory3DManager     _3DModelManager;              // 40
     uint8_t pad48[0x17c];
     bool    bPipboyExamineMode;              // 1C4
 };
@@ -186,7 +186,7 @@ struct PipboyMenu
 {
     uint8_t  pad00[0x40];
     Movie*   pUIMovie;              // 40
-    Key      CustomRendererName;               // 48
+    Inventory3DManager      CustomRendererName;               // 48
     uint64_t MenuName;
     uint32_t uiMenuFlags;              // 58
     uint8_t  pad5C[0x94];
@@ -214,23 +214,23 @@ void     PipboyMenu_OnEnterPage(PipboyMenu* menu, uint32_t page);
 void     PipboyMenu_UpdatePipboyData(PipboyMenu* menu);
 void*    InterfaceStrings_QLevelUpMenu();
 void     BSUIMessageData_SendUIBoolMessage(void* target, uint32_t kind, bool enable);
-Key*     InterfaceStrings_QClosingAllMenus();
+Inventory3DManager*     InterfaceStrings_QClosingAllMenus();
 void     PipboyManager_PlayPipboyCloseAnim(PipboyManager* manager, bool enable);
-Key*     InterfaceStrings_QOnPipboyOpening();
-Key*     InterfaceStrings_QTerminalRenderOverride();
+Inventory3DManager*     InterfaceStrings_QOnPipboyOpening();
+Inventory3DManager*     InterfaceStrings_QTerminalRenderOverride();
 void     PipboyMenu_DoInitAnimation(PipboyMenu* menu);
-Key*     BSFixedString_QEmptyString();
-Key*     BSFixedString_operator_assign(Key* target, Key* source);
-void     Inventory3DManager_DisableRendering(Key* list, Key* name);
-void     Inventory3DManager_EnableRendering(Key* list, Key* name);
-Key*     PipboyManager_Get3DRendererName(PipboyManager* manager);
+Inventory3DManager*     BSFixedString_QEmptyString();
+Inventory3DManager*     BSFixedString_operator_assign(Inventory3DManager* target, Inventory3DManager* source);
+void     Inventory3DManager_DisableRendering(Inventory3DManager* list, Inventory3DManager* name);
+void     Inventory3DManager_EnableRendering(Inventory3DManager* list, Inventory3DManager* name);
+Inventory3DManager*     PipboyManager_Get3DRendererName(PipboyManager* manager);
 void     PipboyMenu_UpdateSitWaitVisibility(PipboyMenu* menu);
 void     PipboyInventoryMenu_HandleInventoryUpdate(void* tabs);
 bool     PipboyMenu_ShouldProcessInput(PipboyMenu* menu);
 bool     BSInputDeviceManager_QUsingGamepad(void* modes);
 bool     PowerArmor_QActorInPowerArmor(Actor* player);
 void**   PowerArmorGeometry_GetPipboyPAGeometry(void* world);
-Renderer* Interface3D_Renderer_GetByName(Key* name);
+Renderer* Interface3D_Renderer_GetByName(Inventory3DManager* name);
 void*    BSUtilities_GetObjectByName(void* root, const BSFixedString& name, bool recurse, bool exact);
 void     UIUtils_SetScreenGeometry(void* screen);
 bool     UIUtils_PickScreen(void* node, bool firstPerson, float horizontal, float vertical);

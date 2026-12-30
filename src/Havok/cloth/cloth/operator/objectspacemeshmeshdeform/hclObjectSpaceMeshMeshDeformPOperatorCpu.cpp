@@ -48,13 +48,13 @@ LocalOp::LocalOp() : Mid(0x1e) {
 // @f4 0x141eb7da0
 namespace ns_hclObjectSpaceMeshMeshDeformPOperator_dtor {
 // The engine's memory manager: releases a block of the given size.
-class MemoryAllocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t size);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t size);
 };
 
 // A heap block of items; the top bit of capacity marks storage that must not be freed.
@@ -66,7 +66,7 @@ struct HeapArray {
 
 struct hclObjectSpaceMeshMeshDeformPOperator {
     const void* vtable;     // 0x00
-    uint8_t unk08[0xa0];
+    uint8_t blockAlloc[0xa0];
     HeapArray m_localPs;   // 0xa8
     HeapArray m_localUnpackedPs;    // 0xb8
 };
@@ -76,9 +76,9 @@ extern uint8_t hkContainerHeapAllocator_s_alloc[];
 
 void hclObjectSpaceMeshMeshDeformOperator_dtor(hclObjectSpaceMeshMeshDeformPOperator* self);
 
-static inline MemoryAllocator* Allocator()
+static inline hkMemoryAllocator* Allocator()
 {
-    return reinterpret_cast<MemoryAllocator*>(hkContainerHeapAllocator_s_alloc);
+    return reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc);
 }
 
 static inline void Release(HeapArray* array, uint32_t stride)
@@ -86,7 +86,7 @@ static inline void Release(HeapArray* array, uint32_t stride)
     uint32_t capacity = array->capacity;
     array->size = 0;
     if ((int)capacity >= 0)
-        Allocator()->unk20(array->items, (capacity & 0x3fffffff) * stride);
+        Allocator()->bufFree(array->items, (capacity & 0x3fffffff) * stride);
     array->items = 0;
     array->capacity = 0x80000000;
 }

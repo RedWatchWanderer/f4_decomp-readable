@@ -247,7 +247,7 @@ bool NiSkinPartition::IsEqual(NiObject* pkObject)
 namespace ns_NiSkinPartition_Partition_dtor {
 struct Partition;
 struct BSGeometrySegmentData;
-struct Object3;
+struct IRendererResourceManager;
 
 struct Partition
 {
@@ -269,20 +269,20 @@ struct BSGeometrySegmentData
     int m_uiRefCount; // +0x8
 };
 
-struct Object3
+struct IRendererResourceManager
 {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
     virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7(void*);
+    virtual void CreateTriShapeRendererData();
+    virtual void CreateSubIndexTriShape();
+    virtual void IncRefTriShape();
+    virtual void DecRefTriShape(void*);
 };
 
 
-extern Object3* IRendererResourceManager_pInstance;
+extern IRendererResourceManager* IRendererResourceManager_pInstance;
 void NiFree_NiMemoryDefines(void*);
 
 void NiSkinPartition_Partition_dtor(Partition* apArg1)
@@ -305,7 +305,7 @@ void NiSkinPartition_Partition_dtor(Partition* apArg1)
     NiFree_NiMemoryDefines(apArg1->m40);
     if (apArg1->m0 != 0)
     {
-        IRendererResourceManager_pInstance->vf7(apArg1->m0);
+        IRendererResourceManager_pInstance->DecRefTriShape(apArg1->m0);
         apArg1->m0 = 0;
     }
     if (apArg1->m10 != 0)

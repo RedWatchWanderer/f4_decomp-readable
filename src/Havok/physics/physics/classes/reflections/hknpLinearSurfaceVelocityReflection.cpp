@@ -28,15 +28,15 @@ void finishLoadedObjecthknpLinearSurfaceVelocity(void* p)
 
 // @f4 0x141e063e0
 namespace ns_cleanupLoadedObjecthknpLinearSurfaceVelocity {
-struct Object;
+struct hknpLinearSurfaceVelocity;
 
-struct Object
+struct hknpLinearSurfaceVelocity
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthknpLinearSurfaceVelocity(Object* p)
+void cleanupLoadedObjecthknpLinearSurfaceVelocity(hknpLinearSurfaceVelocity* p)
 {
     p->vf0(0);
 }

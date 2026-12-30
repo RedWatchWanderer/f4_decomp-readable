@@ -1523,7 +1523,7 @@ struct LocalSetting {
 // The INISettingCollection singleton; slot 2 removes a setting.
 struct SettingCollection {
     virtual void Slot0();
-    virtual void Slot1();
+    virtual void Add();
     virtual void RemoveSetting(LocalSetting* setting);
 };
 

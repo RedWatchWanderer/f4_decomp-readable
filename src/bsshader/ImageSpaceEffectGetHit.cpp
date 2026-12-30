@@ -10,7 +10,7 @@ namespace ns_ImageSpaceEffectGetHit_dtor {
 struct Object;
 struct Object2;
 struct Object3;
-struct Object4;
+struct ImageSpaceEffectParam;
 struct Object5;
 
 struct Object
@@ -40,12 +40,12 @@ struct Object2
 struct Object3
 {
     uint8_t pad0[0x8];
-    Object4* m8;
+    ImageSpaceEffectParam* m8;
     uint8_t pad10[0x8];
     Object5* m18;
 };
 
-struct Object4
+struct ImageSpaceEffectParam
 {
     virtual void* vf0(int);
 };

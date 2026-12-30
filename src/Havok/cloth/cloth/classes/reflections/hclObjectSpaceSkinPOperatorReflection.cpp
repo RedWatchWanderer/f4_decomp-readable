@@ -10,14 +10,14 @@
 namespace ns_cleanupLoadedObjecthclObjectSpaceSkinPOperator {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hclObjectSpaceSkinPOperator;
 
-struct Object
+struct hclObjectSpaceSkinPOperator
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthclObjectSpaceSkinPOperator(Object* p)
+void cleanupLoadedObjecthclObjectSpaceSkinPOperator(hclObjectSpaceSkinPOperator* p)
 {
     p->vf0(0);
 }

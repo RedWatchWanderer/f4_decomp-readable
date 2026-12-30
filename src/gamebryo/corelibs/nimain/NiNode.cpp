@@ -52,39 +52,39 @@
 namespace ns_NiNode_CopyMembers {
 // Reference: saved FNV nipsysmeshupdatemodifier.cpp child clone loop; target adds destination resize and indexed installation. Interface names remain placeholders.
 struct Clone;
-struct Child {
+struct NiObject {
 virtual void slot0();
-virtual void slot1();
-virtual void slot2();
+virtual void DeleteThis();
+virtual void GetRTTI();
 virtual void slot3();
 virtual void slot4();
-virtual void slot5();
-virtual void slot6();
-virtual void slot7();
-virtual void slot8();
-virtual void slot9();
-virtual void slot10();
-virtual void slot11();
-virtual void slot12();
-virtual void slot13();
-virtual void slot14();
-virtual void slot15();
-virtual void slot16();
-virtual void slot17();
-virtual void slot18();
-virtual void slot19();
-virtual void slot20();
-virtual void slot21();
-virtual void slot22();
-virtual void slot23();
-virtual void slot24();
-virtual void slot25();
-virtual Child* CreateClone(Clone*);};
-struct Array {void* vtable;Child** data;unsigned short capacity,size,occupied,growth;void NiTArray_SetSize_NiAVObject_NiTNewInterface(unsigned);};
+virtual void IsSwitchNode();
+virtual void IsFadeNode();
+virtual void IsMultiBoundNode();
+virtual void IsGeometry();
+virtual void IsTriStrips();
+virtual void IsTriShape();
+virtual void IsDynamicTriShape();
+virtual void IsSegmentedTriShape();
+virtual void IsSubIndexTriShape();
+virtual void IsNiGeometry();
+virtual void IsNiTriBasedGeom();
+virtual void IsNiTriShape();
+virtual void IsParticlesGeom();
+virtual void IsParticleSystem();
+virtual void IsLinesGeom();
+virtual void IsLight();
+virtual void IsBhkNiCollisionObject();
+virtual void IsBhkBlendCollisionObject();
+virtual void IsBhkRigidBody();
+virtual void IsBhkLimitedHingeConstraint();
+virtual void IsbhkNPCollisionObject();
+virtual NiObject* CreateClone(Clone*);};
+struct Array {void* vtable;NiObject** data;unsigned short capacity,size,occupied,growth;void NiTArray_SetSize_NiAVObject_NiTNewInterface(unsigned);};
 class NiTimeController;
 class NiExtraDataContainer;
 class NiCollisionObject;
-struct NiNode:Child {
+struct NiNode:NiObject {
 virtual void LoadBinary();
 virtual void LinkObject();
 virtual void RegisterStreamables();
@@ -123,7 +123,7 @@ virtual void slot61();
 virtual void slot62();
 virtual void slot63();
 virtual void slot64();
-virtual void SetChild(unsigned,Child*);
+virtual void SetChild(unsigned,NiObject*);
 void* field8;
 void* m_kName;
 NiTimeController* m_spControllers;
@@ -160,7 +160,7 @@ void* m_uFlags;
 void* uiUserData;
 void* field118;
 Array children;void NiAVObject_CopyMembers(NiNode*,Clone*);void NiNode_CopyMembers(NiNode*,Clone*);};
-void NiNode::NiNode_CopyMembers(NiNode* pkDest,Clone* kCloning){NiAVObject_CopyMembers(pkDest,kCloning);pkDest->children.NiTArray_SetSize_NiAVObject_NiTNewInterface(children.size);for(unsigned i=0;i<children.size;++i){Child* child=children.data[i];if(child){Child* result=child->CreateClone(kCloning);pkDest->SetChild(i,result);}}}
+void NiNode::NiNode_CopyMembers(NiNode* pkDest,Clone* kCloning){NiAVObject_CopyMembers(pkDest,kCloning);pkDest->children.NiTArray_SetSize_NiAVObject_NiTNewInterface(children.size);for(unsigned i=0;i<children.size;++i){NiObject* child=children.data[i];if(child){NiObject* result=child->CreateClone(kCloning);pkDest->SetChild(i,result);}}}
 }   // namespace ns_NiNode_CopyMembers
 
 // @f4 0x141b98560
@@ -515,39 +515,39 @@ void NiNode::NiNode_SaveBinary(NiStream& kStream)
 // @f4 0x141b98770
 namespace ns_NiNode_IsEqual {
 // Reference: FNV nipsysmeshemitter.cpp optional-child comparison loop; no unrelated tail comparisons in target.
-struct Item {
+struct NiAVObject {
 virtual void slot0();
-virtual void slot1();
-virtual void slot2();
+virtual void DeleteThis();
+virtual void GetRTTI();
 virtual void slot3();
 virtual void slot4();
-virtual void slot5();
-virtual void slot6();
-virtual void slot7();
-virtual void slot8();
-virtual void slot9();
-virtual void slot10();
-virtual void slot11();
-virtual void slot12();
-virtual void slot13();
-virtual void slot14();
-virtual void slot15();
-virtual void slot16();
-virtual void slot17();
-virtual void slot18();
-virtual void slot19();
-virtual void slot20();
-virtual void slot21();
-virtual void slot22();
-virtual void slot23();
-virtual void slot24();
-virtual void slot25();
-virtual void slot26();
-virtual void slot27();
-virtual void slot28();
-virtual void slot29();
-virtual void slot30();
-virtual bool Compare(Item*);
+virtual void IsSwitchNode();
+virtual void IsFadeNode();
+virtual void IsMultiBoundNode();
+virtual void IsGeometry();
+virtual void IsTriStrips();
+virtual void IsTriShape();
+virtual void IsDynamicTriShape();
+virtual void IsSegmentedTriShape();
+virtual void IsSubIndexTriShape();
+virtual void IsNiGeometry();
+virtual void IsNiTriBasedGeom();
+virtual void IsNiTriShape();
+virtual void IsParticlesGeom();
+virtual void IsParticleSystem();
+virtual void IsLinesGeom();
+virtual void IsLight();
+virtual void IsBhkNiCollisionObject();
+virtual void IsBhkBlendCollisionObject();
+virtual void IsBhkRigidBody();
+virtual void IsBhkLimitedHingeConstraint();
+virtual void IsbhkNPCollisionObject();
+virtual void CreateClone();
+virtual void LoadBinary();
+virtual void LinkObject();
+virtual void RegisterStreamables();
+virtual void SaveBinary();
+virtual bool Compare(NiAVObject*);
 };
 struct Node {
 void* field0;
@@ -587,8 +587,8 @@ void* field108;
 void* field110;
 void* field118;
 void* field120;
-Item** children;unsigned short capacity,size;bool NiAVObject_IsEqual(Node*);bool NiNode_IsEqual(Node*);};
-bool Node::NiNode_IsEqual(Node* pkObject){if(!NiAVObject_IsEqual(pkObject))return false;unsigned int otherCount=pkObject->size;unsigned int count=size;if(count!=otherCount)return false;for(unsigned int i=0;i<count;++i){Item* a=children[i];Item* b=pkObject->children[i];if(a&& !b)return false;if(!a&&b)return false;if(a&&!a->Compare(b))return false;}return true;}
+NiAVObject** children;unsigned short capacity,size;bool NiAVObject_IsEqual(Node*);bool NiNode_IsEqual(Node*);};
+bool Node::NiNode_IsEqual(Node* pkObject){if(!NiAVObject_IsEqual(pkObject))return false;unsigned int otherCount=pkObject->size;unsigned int count=size;if(count!=otherCount)return false;for(unsigned int i=0;i<count;++i){NiAVObject* a=children[i];NiAVObject* b=pkObject->children[i];if(a&& !b)return false;if(!a&&b)return false;if(a&&!a->Compare(b))return false;}return true;}
 }   // namespace ns_NiNode_IsEqual
 
 // @f4 0x141b98920
@@ -643,12 +643,12 @@ uint64_t NiTArray_InsertAt(uint64_t, uint32_t, uint64_t);
 class DispatchInterface141b98ae0_63 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
-class DispatchInterface141b98ae0_54 {
+class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 
 void NiNode_InsertChildAt(uint64_t self, uint32_t i, uint64_t pkChild)
@@ -663,12 +663,12 @@ void NiNode_InsertChildAt(uint64_t self, uint32_t i, uint64_t pkChild)
         const uint32_t atomicValue721 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(pkChild)->value));
         if (!(atomicValue721 != 0)) {
             const uint64_t value781 = *reinterpret_cast<const uint64_t*>(pkChild);
-            reinterpret_cast<DispatchInterface141b98ae0_54*>(pkChild)->Invoke();
+            reinterpret_cast<NiRefObject*>(pkChild)->DeleteThis();
         }
         const uint32_t atomicValue871 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(pkChild)->value));
         if (!(atomicValue871 != 0)) {
             const uint64_t value931 = *reinterpret_cast<const uint64_t*>(pkChild);
-            reinterpret_cast<DispatchInterface141b98ae0_63*>(pkChild)->Invoke();
+            reinterpret_cast<DispatchInterface141b98ae0_63*>(pkChild)->DeleteThis();
         }
     }
 }
@@ -681,10 +681,10 @@ struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
 };
-class DispatchInterface141b98b60_2e {
+class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 
 uint64_t NiNode_DetachChild(uint64_t self, uint64_t pkChild)
@@ -702,7 +702,7 @@ uint64_t NiNode_DetachChild(uint64_t self, uint64_t pkChild)
             return callResult211;
         } else {
             const uint64_t value431 = *reinterpret_cast<const uint64_t*>(value271);
-            const uint64_t callResult461 = reinterpret_cast<DispatchInterface141b98b60_2e*>(value271)->Invoke();
+            const uint64_t callResult461 = reinterpret_cast<NiRefObject*>(value271)->DeleteThis();
             return callResult461;
         }
     }
@@ -828,10 +828,10 @@ struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
 };
-class DispatchInterface141b98cb0_2e {
+class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 
 uint64_t NiNode_DetachChildAt(uint64_t self, uint64_t i)
@@ -849,7 +849,7 @@ uint64_t NiNode_DetachChildAt(uint64_t self, uint64_t i)
             return callResult211;
         } else {
             const uint64_t value431 = *reinterpret_cast<const uint64_t*>(value271);
-            const uint64_t callResult461 = reinterpret_cast<DispatchInterface141b98cb0_2e*>(value271)->Invoke();
+            const uint64_t callResult461 = reinterpret_cast<NiRefObject*>(value271)->DeleteThis();
             return callResult461;
         }
     }
@@ -964,10 +964,10 @@ struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
 };
-class DispatchInterface141b98ea0_2e {
+class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 
 uint64_t NiNode_SetAt(uint64_t self, uint64_t i, uint64_t pkChild)
@@ -985,7 +985,7 @@ uint64_t NiNode_SetAt(uint64_t self, uint64_t i, uint64_t pkChild)
             return callResult211;
         } else {
             const uint64_t value431 = *reinterpret_cast<const uint64_t*>(value271);
-            const uint64_t callResult461 = reinterpret_cast<DispatchInterface141b98ea0_2e*>(value271)->Invoke();
+            const uint64_t callResult461 = reinterpret_cast<NiRefObject*>(value271)->DeleteThis();
             return callResult461;
         }
     }
@@ -1101,55 +1101,55 @@ struct PerformOpFunc {
     virtual bool unk08(void* arg);
 };
 
-struct Entry {
+struct NiAVObject {
     virtual void unk000();
-    virtual void unk008();
-    virtual void unk010();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void unk018();
     virtual void unk020();
-    virtual void unk028();
-    virtual void unk030();
-    virtual void unk038();
-    virtual void unk040();
-    virtual void unk048();
-    virtual void unk050();
-    virtual void unk058();
-    virtual void unk060();
-    virtual void unk068();
-    virtual void unk070();
-    virtual void unk078();
-    virtual void unk080();
-    virtual void unk088();
-    virtual void unk090();
-    virtual void unk098();
-    virtual void unk0a0();
-    virtual void unk0a8();
-    virtual void unk0b0();
-    virtual void unk0b8();
-    virtual void unk0c0();
-    virtual void unk0c8();
-    virtual void unk0d0();
-    virtual void unk0d8();
-    virtual void unk0e0();
-    virtual void unk0e8();
-    virtual void unk0f0();
-    virtual void unk0f8();
-    virtual void unk100();
-    virtual void unk108();
-    virtual void unk110();
-    virtual void unk118();
-    virtual void unk120();
-    virtual void unk128();
-    virtual void unk130();
-    virtual void unk138();
-    virtual void unk140();
-    virtual void unk148(PerformOpFunc* visitor);
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
+    virtual void UpdateControllers();
+    virtual void PerformOp(PerformOpFunc* visitor);
 };
 
 struct NiNode {
     uint8_t unk000[0x128];
-    Entry** m_kChildren_m_pBase;
-    uint8_t unk130[0x2];
+    NiAVObject** m_kChildren_m_pBase;
+    uint8_t SetGroup[0x2];
     uint16_t m_kChildren_m_usSize;
 };
 
@@ -1161,9 +1161,9 @@ void NiNode_PerformOp(NiNode* table, PerformOpFunc& arOperation)
     uint16_t count = table->m_kChildren_m_usSize;
     for (uint32_t i = 0; i < count; ++i)
     {
-        Entry* entry = table->m_kChildren_m_pBase[i];
+        NiAVObject* entry = table->m_kChildren_m_pBase[i];
         if (entry != 0)
-            entry->unk148(&arOperation);
+            entry->PerformOp(&arOperation);
     }
 }
 }   // namespace ns_NiNode_PerformOp
@@ -1280,18 +1280,18 @@ struct NiTimeController
     NiTimeController* m_spNext;        // 0x40
 };
 
-struct Item
+struct NiAVObject
 {
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09(); virtual void v0a(); virtual void v0b();
-    virtual void v0c(); virtual void v0d(); virtual void v0e(); virtual void v0f();
-    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
-    virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
-    virtual void v18(); virtual void v19(); virtual void v1a(); virtual void v1b();
-    virtual void v1c(); virtual void v1d(); virtual void v1e(); virtual void v1f();
-    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
-    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+    virtual void v00(); virtual void DeleteThis(); virtual void GetRTTI(); virtual void v03();
+    virtual void v04(); virtual void IsSwitchNode(); virtual void IsFadeNode(); virtual void IsMultiBoundNode();
+    virtual void IsGeometry(); virtual void IsTriStrips(); virtual void IsTriShape(); virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape(); virtual void IsSubIndexTriShape(); virtual void IsNiGeometry(); virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape(); virtual void IsParticlesGeom(); virtual void IsParticleSystem(); virtual void IsLinesGeom();
+    virtual void IsLight(); virtual void IsBhkNiCollisionObject(); virtual void IsBhkBlendCollisionObject(); virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint(); virtual void IsbhkNPCollisionObject(); virtual void CreateClone(); virtual void LoadBinary();
+    virtual void LinkObject(); virtual void RegisterStreamables(); virtual void SaveBinary(); virtual void IsEqual();
+    virtual void ProcessClone(); virtual void PostLinkObject(); virtual void StreamCanSkip(); virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize(); virtual void GetGroup(); virtual void SetGroup(); virtual void IsNiControllerManager();
     virtual void Accept(NiUpdateData* v);
 };
 
@@ -1300,7 +1300,7 @@ struct Node
     char pad00[0x18];
     NiTimeController* children;    // 0x18
     char pad20[0x108];
-    Item** items;           // 0x128
+    NiAVObject** items;           // 0x128
     uint16_t itemCount;               // 0x130 (+0x132 in original layout)
 };
 
@@ -1309,7 +1309,7 @@ struct NiNode
     char pad00[0x18];
     NiTimeController* m_spControllers;    // 0x18
     char pad20[0x108];
-    Item** m_kChildren_m_pBase;           // 0x128
+    NiAVObject** m_kChildren_m_pBase;           // 0x128
     char pad130[2];
     uint16_t m_kChildren_m_usSize;               // 0x132
 };
@@ -1324,7 +1324,7 @@ void NiNode_UpdateControllers(NiNode* self, NiUpdateData& arData)
     uint32_t count = self->m_kChildren_m_usSize;
     for (uint32_t i = 0; i < count; ++i)
     {
-        Item* item = self->m_kChildren_m_pBase[i];
+        NiAVObject* item = self->m_kChildren_m_pBase[i];
         if (item)
             item->Accept(&arData);
     }
@@ -2151,68 +2151,68 @@ void NiNode::UpdateTransformAndBounds(NiUpdateData &arData) {
 namespace ns_NiNode_UpdateTransforms {
 void NiAVObject_UpdateTransforms(void* self);
 
-struct Item {
+struct NiAVObject {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void unk18();
     virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual void unk50();
-    virtual void unk58();
-    virtual void unk60();
-    virtual void unk68();
-    virtual void unk70();
-    virtual void unk78();
-    virtual void unk80();
-    virtual void unk88();
-    virtual void unk90();
-    virtual void unk98();
-    virtual void unka0();
-    virtual void unka8();
-    virtual void unkb0();
-    virtual void unkb8();
-    virtual void unkc0();
-    virtual void unkc8();
-    virtual void unkd0();
-    virtual void unkd8();
-    virtual void unke0();
-    virtual void unke8();
-    virtual void unkf0();
-    virtual void unkf8();
-    virtual void unk100();
-    virtual void unk108();
-    virtual void unk110();
-    virtual void unk118();
-    virtual void unk120();
-    virtual void unk128();
-    virtual void unk130();
-    virtual void unk138();
-    virtual void unk140();
-    virtual void unk148();
-    virtual void unk150();
-    virtual void unk158();
-    virtual void unk160();
-    virtual void unk168();
-    virtual void unk170();
-    virtual void unk178();
-    virtual void unk180();
-    virtual void unk188();
-    virtual void unk190();
-    virtual void unk198();
-    virtual void unk1a0();
-    virtual void unk1a8();
-    virtual void unk1b0(void* arg);
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
+    virtual void UpdateControllers();
+    virtual void PerformOp();
+    virtual void AttachProperty();
+    virtual void SetMaterialNeedsUpdate();
+    virtual void SetDefaultMaterialNeedsUpdateFlag();
+    virtual void SetAppCulled();
+    virtual void GetObjectByName();
+    virtual void SetSelectiveUpdateFlags();
+    virtual void UpdateDownwardPass();
+    virtual void UpdateSelectedDownwardPass();
+    virtual void UpdateRigidDownwardPass();
+    virtual void UpdateWorldBound();
+    virtual void UpdateWorldData();
+    virtual void UpdateTransformAndBounds();
+    virtual void UpdateTransforms(void* arg);
 };
 
 struct NiNode {
     uint8_t unk00[0x128];
-    Item** m_kChildren_m_pBase;
-    uint8_t unk130[0x2];
+    NiAVObject** m_kChildren_m_pBase;
+    uint8_t SetGroup[0x2];
     uint16_t m_kChildren_m_usSize;
 };
 
@@ -2222,9 +2222,9 @@ void NiNode_UpdateTransforms(NiNode* table, void* arData)
 
     uint32_t i = 0;
     while (i < table->m_kChildren_m_usSize) {
-        Item* item = table->m_kChildren_m_pBase[i];
+        NiAVObject* item = table->m_kChildren_m_pBase[i];
         if (item != 0)
-            item->unk1b0(arData);
+            item->UpdateTransforms(arData);
         i++;
     }
 }
@@ -3310,17 +3310,17 @@ void init_NiNode_ms_RTTI()
 
 // @f4 0x142bfdfb0
 namespace ns_atexit_NiTArray_tcmp_NiAVObject_NiTNewInterface {
-struct RefObject
+struct NiRefObject
 {
-    virtual ~RefObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
     volatile long refs;
 };
-extern RefObject* NiTArray_tcmp_NiAVObject_NiTNewInterface;
+extern NiRefObject* NiTArray_tcmp_NiAVObject_NiTNewInterface;
 
 void atexit_NiTArray_tcmp_NiAVObject_NiTNewInterface()
 {
-    RefObject* object = NiTArray_tcmp_NiAVObject_NiTNewInterface;
+    NiRefObject* object = NiTArray_tcmp_NiAVObject_NiTNewInterface;
     if (object && _InterlockedDecrement(&object->refs) == 0)
         object->DeleteThis();
 }

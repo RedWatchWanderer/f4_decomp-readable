@@ -424,7 +424,7 @@ unsigned char CombatPath::QBuildingFailed()
 
 // @f4 0x1411d90d0
 namespace ns_CombatPath_Queue {
-struct VObject {
+struct NiRefObject {
     virtual void Unk_00();
     virtual void Unk_01();
 };
@@ -483,7 +483,7 @@ void CombatPath_Queue(__int64 obj)
             ptr2 = ptr + 32;
             if (((unsigned int)(int)_InterlockedDecrement((long*)(ptr2 + 8)) & 1023) == 0) {
                 *(__int64*)ptr2;
-                ((VObject*)ptr2)->Unk_01();
+                ((NiRefObject*)ptr2)->Unk_01();
             }
         }
     }
@@ -492,7 +492,7 @@ void CombatPath_Queue(__int64 obj)
 
 // @f4 0x1411d91a0
 namespace ns_CombatPath_Start {
-struct vc0 {
+struct NiRefObject {
     virtual void s0();
     virtual void s1();
 };
@@ -577,7 +577,7 @@ void CombatPath_Start(__int64 self)
                 t16 = (unsigned int)(interlockedDecrement & (unsigned int)1023);
                 if (t16 == (unsigned int)0) {
                     (*(__int64*)((char*)(v1069)));
-                    ((vc0*)(v1069))->s1();
+                    ((NiRefObject*)(v1069))->s1();
                 }
             }
         }
@@ -596,7 +596,7 @@ void CombatPath_Start(__int64 self)
 
 // @f4 0x1411d92b0
 namespace ns_CombatPath_Build {
-class DispatchInterface_17 {
+class CombatPath {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -635,7 +635,7 @@ void CombatPath_Build(uint64_t self)
     if ((value1 - 5) <= 1) {
         return;
     }
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_17*>(self)->Invoke();
+    const uint64_t callResult1 = reinterpret_cast<CombatPath*>(self)->Invoke();
     CombatPath_SetState(self, (static_cast<uint8_t>(callResult1) != 0) ? 8 : 6);
     return;
 }
@@ -644,7 +644,7 @@ void CombatPath_Build(uint64_t self)
 // @f4 0x1411d9300
 namespace ns_CombatPath_Stop {
 struct CombatPathController;
-struct RefCounted;
+struct NiRefObject;
 struct CombatPath;
 
 bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(void*, void*);
@@ -666,11 +666,11 @@ struct CombatPathController
     CombatPathController* next;
 };
 
-struct RefCounted
+struct NiRefObject
 {
     virtual void vf0();
     virtual void* vf1();
-    int m8;
+    int m_uiRefCount;
 };
 
 struct CombatPath
@@ -736,8 +736,8 @@ void CombatPath::Stop()
                     CombatEventSource_NotifyInternal_CombatPathStateChangeEvent(raw->pCombatController, &ev);
                 }
             }
-            RefCounted* sub = (RefCounted*)((uint8_t*)raw + 0x20);
-            long result5 = _InterlockedExchangeAdd((long*)&sub->m8, -1);
+            NiRefObject* sub = (NiRefObject*)((uint8_t*)raw + 0x20);
+            long result5 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
             if (((result5 - 1) & 0x3ff) == 0)
             {
                 sub->vf1();
@@ -1189,7 +1189,7 @@ void CombatPath::Resume()
 
 // @f4 0x1411d9840
 namespace ns_CombatPath_Fail {
-struct HandleObject {
+struct NiRefObject {
   virtual void Reserved();
   virtual void Destroy();
   volatile long count;
@@ -1197,7 +1197,7 @@ struct HandleObject {
 class CombatController;
 struct Actor {
   char object[0x20];
-  HandleObject reference;
+  NiRefObject reference;
   char pad30[0x328 - 0x30];
   CombatController* listener;             // 0x328
 };
@@ -1208,7 +1208,7 @@ struct OwnerRef {
 };
 
 inline void ReleaseActor(Actor *actor) {
-  HandleObject &ref = actor->reference;
+  NiRefObject &ref = actor->reference;
   long count = _InterlockedExchangeAdd(&ref.count, -1) - 1;
   if ((count & 0x3ff) == 0)
     ref.Destroy();
@@ -2377,7 +2377,7 @@ struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
 };
-class DispatchInterface_b0 {
+class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
     virtual uint64_t Invoke() = 0;
@@ -2404,7 +2404,7 @@ uint64_t CombatPath_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
             const uint32_t atomicValue1671 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value1401)->value));
             if (!(atomicValue1671 != 0)) {
                 const uint64_t value1731 = *reinterpret_cast<const uint64_t*>(value1401);
-                const uint64_t callResult1761 = reinterpret_cast<DispatchInterface_b0*>(value1401)->Invoke();
+                const uint64_t callResult1761 = reinterpret_cast<NiRefObject*>(value1401)->Invoke();
                 return callResult1761;
             } else {
                 return callResult1351;
@@ -2420,10 +2420,10 @@ uint64_t CombatPath_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
 
 // @f4 0x1411dbe20
 namespace ns_CombatPath_CanRetryPath {
-class Obj
+class BSPathingRequest
 {
 public:
-    virtual ~Obj();
+    virtual ~BSPathingRequest();
     volatile long refCount;
     char pad0c[4];
     char sub[0x48];             // 0x10
@@ -2438,7 +2438,7 @@ public:
     virtual void v40(); virtual void v48(); virtual void v50(); virtual void v58();
     virtual void v60(); virtual void v68(); virtual void v70(); virtual void v78();
     virtual void v80(); virtual void v88();
-    virtual Obj* GetObj();
+    virtual BSPathingRequest* GetObj();
     bool CombatPath_CanRetryPath();
 };
 
@@ -2448,7 +2448,7 @@ bool StaticAvoidNodeManager_IsLocationInAvoidNode(void* global, void* key);
 
 bool CombatPath::CombatPath_CanRetryPath()
 {
-    Obj* obj = GetObj();
+    BSPathingRequest* obj = GetObj();
     if (obj)
         _InterlockedIncrement(&obj->refCount);
     bool result;
@@ -2847,7 +2847,7 @@ namespace ns_CombatPath_StopMoving {
 struct CombatPath;
 struct Object2;
 struct Object3;
-struct Object4;
+struct NiRefObject;
 
 struct CombatPath
 {
@@ -2867,11 +2867,11 @@ struct Object3
     unsigned char m20;
 };
 
-struct Object4
+struct NiRefObject
 {
     virtual void vf0();
     virtual void vf1();
-    int m8;
+    int m_uiRefCount;
 };
 
 extern float fCombatPathingStopDecelerationMult_uValue_str;
@@ -2904,8 +2904,8 @@ void CombatPath::StopMoving(float afDecelerationMult)
         Object2* result3 = Actor_QMovementControllerNPC(ptr2);
         auto t1 = result3->m0;
         MovementControllerNPC_SetSprinting(t1, false);
-        Object4* sub = (Object4*)((uint8_t*)ptr2 + 0x20);
-        long result5 = _InterlockedExchangeAdd((long*)&sub->m8, -1);
+        NiRefObject* sub = (NiRefObject*)((uint8_t*)ptr2 + 0x20);
+        long result5 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
         if (((result5 - 1) & 0x3ffu) == 0)
         {
             sub->vf1();
@@ -2926,7 +2926,7 @@ extern "C" bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPoin
 extern "C" void CombatEventSource_NotifyInternal_CombatPathStateChangeEvent(void* pSource, const void* pEvent);
 
 // Engine object base with an intrusive reference count (0x18 bytes).
-struct RefObj {
+struct NiRefObject {
     virtual void Unknown0();
     virtual void DeleteThis();
     volatile long m_uiRefCount;   // +0x08
@@ -2940,7 +2940,7 @@ struct Actor {
     TESFileArray* m_pUnk08;               // +0x08
     void* m_pUnk10;               // +0x10
     void* m_pUnk18;               // +0x18
-    RefObj m_refObject;           // +0x20
+    NiRefObject m_refObject;           // +0x20
 };
 
 // The controller that owns the path while it is running. The two virtual slots this
@@ -3077,7 +3077,7 @@ void CombatPath::SetState(STATE aeState)
             CombatEventSource_NotifyInternal_CombatPathStateChangeEvent(pSource, &event);
         }
 
-        RefObj* pRef = &pActor->m_refObject;
+        NiRefObject* pRef = &pActor->m_refObject;
         if ((_InterlockedDecrement(&pRef->m_uiRefCount) & 0x3FF) == 0)
             pRef->DeleteThis();
     }
@@ -3398,18 +3398,18 @@ Pointer* CombatPathRequestFlight_ctor(Pointer* ptr)
 
 // @f4 0x1411dcba0
 namespace ns_CombatPathRequestFlight_SetupRequest {
-struct RefCounted
+struct PathingRequestFly
 {
     virtual void unknown000(int value);
-    long refCount;
+    long uiRefCount;
     uint8_t unknown00c[0x134];
-    uint32_t unknown140;
+    uint32_t hRef;
 };
 
 struct Inner
 {
     uint8_t unknown000[0x168];
-    RefCounted* unknown168;
+    PathingRequestFly* unknown168;
 };
 
 struct CombatPathRequestFlight
@@ -3425,12 +3425,12 @@ struct CombatPath
 
 void CombatPathRequestFlight_SetupRequest(CombatPathRequestFlight* object, CombatPath* apPath)
 {
-    RefCounted* target = object->unknown000->unknown168;
+    PathingRequestFly* target = object->unknown000->unknown168;
     if (target != 0)
-        _InterlockedIncrement(&target->refCount);
+        _InterlockedIncrement(&target->uiRefCount);
     uint32_t value = apPath->hActor;
-    target->unknown140 = value;
-    if (_InterlockedDecrement(&target->refCount) == 0)
+    target->hRef = value;
+    if (_InterlockedDecrement(&target->uiRefCount) == 0)
         target->unknown000(1);
 }
 }   // namespace ns_CombatPathRequestFlight_SetupRequest
@@ -3634,18 +3634,18 @@ CombatPathRequestHover* CombatPathRequestHover_ctor_BSScrapArray(CombatPathReque
 
 // @f4 0x1411dd0e0
 namespace ns_CombatPathRequestHover_SetupRequest {
-struct RefObject {
+struct PathingRequestFlyHover {
     virtual void unk00(int flags) = 0;
-    long refCount;
+    long uiRefCount;
     uint8_t unk0c[0x134];
-    uint32_t value;
+    uint32_t hRef;
     uint8_t unk144[0x2c];
     uint8_t unk170;
 };
 
 struct Inner {
     uint8_t unk00[0x168];
-    RefObject* object;
+    PathingRequestFlyHover* object;
 };
 
 struct Item {
@@ -3668,16 +3668,16 @@ void BSTArray_BSPathingGoal_BSTArrayHeapAllocator_Add(void* target, void* item);
 
 void CombatPathRequestHover_SetupRequest(CombatPathRequestHover* self, CombatPath* apPath)
 {
-    RefObject* obj = self->spRequest->object;
+    PathingRequestFlyHover* obj = self->spRequest->object;
     if (obj)
-        _InterlockedIncrement(&obj->refCount);
+        _InterlockedIncrement(&obj->uiRefCount);
 
-    obj->value = apPath->value;
+    obj->hRef = apPath->value;
 
     for (uint32_t i = 0; i < self->DestinationArray_iSize; i++)
         BSTArray_BSPathingGoal_BSTArrayHeapAllocator_Add(&obj->unk170, &self->DestinationArray_pBuffer[i]);
 
-    if (_InterlockedDecrement(&obj->refCount) == 0)
+    if (_InterlockedDecrement(&obj->uiRefCount) == 0)
         obj->unk00(1);
 }
 }   // namespace ns_CombatPathRequestHover_SetupRequest
@@ -6271,7 +6271,7 @@ extern "C" CombatAnimatedPath* CombatAnimatedPath_ctor(CombatAnimatedPath* self,
 
 // @f4 0x1411df380
 namespace ns_CombatAnimatedPath_Update {
-struct vc0 {
+struct CombatPathController {
     virtual void s0();
     virtual void s1();
     virtual void s2();
@@ -6282,7 +6282,7 @@ struct vc0 {
     virtual void s7();
     virtual void s8(__int64);
 };
-struct vc1 {
+struct NiRefObject {
     virtual void s0();
     virtual __int64 s1();
 };
@@ -6397,7 +6397,7 @@ __int64 CombatAnimatedPath_Update(__int64 self)
                 v1078 = (__int64)(*(__int64*)((char*)(v1077)));
                 v1079 = (__int64)(*(__int64*)((char*)(v1077) + 16));
                 v1080 = (__int64)(v1009);
-                ((vc0*)(v1077))->s8((__int64)(v1080));
+                ((CombatPathController*)(v1077))->s8((__int64)(v1080));
                 v1077 = (__int64)(v1079);
             } while (v1079 != (__int64)0);
         }
@@ -6431,7 +6431,7 @@ __int64 CombatAnimatedPath_Update(__int64 self)
     t31 = (unsigned int)((unsigned int)(v1016) & (unsigned int)1023);
     if (t31 == (unsigned int)0) {
         v1128 = (__int64)(*(__int64*)((char*)(v1125)));
-        v1016 = (__int64)((vc1*)(v1125))->s1();
+        v1016 = (__int64)((NiRefObject*)(v1125))->s1();
     }
     LCopy:;
     v1062 = (__int64)(*(__int64*)((char*)((__int64)&spactor)));
@@ -6610,7 +6610,7 @@ int CombatPath_lambda_93a52d46_operator_call(Node** a, Node* arShape) {
 
 // @f4 0x1411df8e0
 namespace ns_CombatPath_lambda_46fd67cf_operator_call {
-struct Object
+struct CombatPathController
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -6623,7 +6623,7 @@ struct Object
     virtual void unknown040(void* value);
 };
 
-int CombatPath_lambda_46fd67cf_operator_call(void* const& value, Object* apPathController)
+int CombatPath_lambda_46fd67cf_operator_call(void* const& value, CombatPathController* apPathController)
 {
     apPathController->unknown040(value);
     return BSContainer::Continue;
@@ -6640,7 +6640,7 @@ struct Source
 
 // The polymorphic target whose ninth virtual receives the value.
 // src: reasoned name
-struct Target
+struct CombatPathController
 {
     virtual void V0();
     virtual void V1();
@@ -6656,7 +6656,7 @@ struct Target
 
 // src: reasoned name — forwards the source value to the target and reports
 // success.
-int32_t CombatPath_lambda_fedd8e83_operator_call(Source* source, Target* apPathController)
+int32_t CombatPath_lambda_fedd8e83_operator_call(Source* source, CombatPathController* apPathController)
 {
     apPathController->Method(source->m_pValue);
     return BSContainer::Continue;
@@ -6683,7 +6683,7 @@ int CombatPath_lambda_5bf1a0fa_operator_call(void* const& value, Caller* source)
 
 // @f4 0x1411df9a0
 namespace ns_CombatPath_lambda_dbde230e_operator_call {
-struct Callback
+struct CombatPathController
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -6695,7 +6695,7 @@ struct Callback
     virtual void unknown038(void* value);
 };
 
-int CombatPath_lambda_dbde230e_operator_call(void* const& source, Callback* apPathController)
+int CombatPath_lambda_dbde230e_operator_call(void* const& source, CombatPathController* apPathController)
 {
     apPathController->unknown038(source);
     return BSContainer::Continue;
@@ -7320,25 +7320,25 @@ void BSTScatterTableBase_KillTable_CombatPath(HashMap* map, void (*aFunctor)(Map
 
 // @f4 0x1411e0410
 namespace ns_CombatObjectT_Load_CombatPathController {
-struct RefCounted
+struct NiRefObject
 {
 	virtual void* Dtor(unsigned int auiFlags);
 	virtual void DeleteThis();
-	long iRefCount;
+	long m_uiRefCount;
 };
 
-RefCounted* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(void* apThis);
+NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(void* apThis);
 
-void CombatObjectT_Load_CombatPathController(void* apLoadGameBuffer, RefCounted** arspCombatObject)
+void CombatObjectT_Load_CombatPathController(void* apLoadGameBuffer, NiRefObject** arspCombatObject)
 {
-	RefCounted* pNew = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
-	RefCounted* pOld = *arspCombatObject;
+	NiRefObject* pNew = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
+	NiRefObject* pOld = *arspCombatObject;
 	if (pOld != pNew)
 	{
 		if (pNew)
-			_InterlockedIncrement(&pNew->iRefCount);
+			_InterlockedIncrement(&pNew->m_uiRefCount);
 		*arspCombatObject = pNew;
-		if (pOld && !_InterlockedDecrement(&pOld->iRefCount))
+		if (pOld && !_InterlockedDecrement(&pOld->m_uiRefCount))
 			pOld->DeleteThis();
 	}
 }

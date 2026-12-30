@@ -199,25 +199,25 @@ void hkStringMap_hkDataClassDict_hkContainerHeapAllocator_getValue(void)
 // @f4 0x1417d4d40
 namespace ns_hkDataClass_getVersion {
 struct Object;
-struct Object2;
+struct hkDataClassImpl;
 
 struct Object
 {
-    Object2* m0; // +0x0
+    hkDataClassImpl* m0; // +0x0
 };
 
-struct Object2
+struct hkDataClassImpl
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
+    virtual void getWorld();
+    virtual void getName();
+    virtual void getVersion();
 };
 
 
 void hkDataClass_getVersion(Object* apArg1)
 {
-    apArg1->m0->vf3();
+    apArg1->m0->getVersion();
 }
 }   // namespace ns_hkDataClass_getVersion
 
@@ -460,29 +460,29 @@ void* VecArrayImplementation_getWorld(const VecArrayImplementation* self) {
 namespace ns_ArrayOfTuplesImplementation_View_getWorld {
 // ArrayOfTuplesImplementation_View_getWorld: calls virtual function 7 of the object held at +0x10.
 // src: reasoned (name unknown)
-class Inner {
+class ArrayOfTuplesImplementation {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();  // 38
+    virtual void getType();
+    virtual void clear();
+    virtual void reserve();
+    virtual void setSize();
+    virtual void getSize();
+    virtual void getClass();
+    virtual void getWorld();  // 38
 };
 
 struct View {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
-    Inner* inner;  // 10
+    ArrayOfTuplesImplementation* inner;  // 10
 
     void ArrayOfTuplesImplementation_View_getWorld();
 };
 
 void View::ArrayOfTuplesImplementation_View_getWorld()
 {
-    inner->Unk07();
+    inner->getWorld();
 }
 }   // namespace ns_ArrayOfTuplesImplementation_View_getWorld
 
@@ -1294,16 +1294,16 @@ struct Inner {
     int count;  // 18
 };
 
-struct View {
+struct Object {
     void* unk00;             // 00
     void* unk08;             // 08
-    Inner* inner;  // 10
+    Inner* m_impl;  // 10
 };
 
 // src: reasoned; 1 when the index is below the inner count. Name unknown.
-int StructArrayImplementation_Object_isValid(const View* view, int it)
+int StructArrayImplementation_Object_isValid(const Object* view, int it)
 {
-    return it < view->inner->count;
+    return it < view->m_impl->count;
 }
 }   // namespace ns_StructArrayImplementation_Object_isValid
 
@@ -3380,8 +3380,8 @@ struct Object5
 struct Object6
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void* vf2(Object4*, int);
+    virtual void blockAlloc();
+    virtual void* blockFree(Object4*, int);
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
@@ -3417,7 +3417,7 @@ void hkDataClassDict::selfDestruct()
             sub->m8 = 0;
             sub->m14 = 0x80000000;
             Object5* result3 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-            result3->m58->vf2(sub, 0x18);
+            result3->m58->blockFree(sub, 0x18);
             cur = cur + 8;
             index = index + 1;
         } while (index < m_enums_m_size);
@@ -4334,24 +4334,24 @@ void ArrayOfTuplesView::ArrayOfTuplesImplementation_View_setAll_hkDataObjectDict
 namespace ns_ArrayOfTuplesImplementation_View_setAll_float {
 // The object that receives one value per tuple.  The called entry is vtable
 // slot 16 (offset 0x80).  src: reasoned name
-class TupleSink {
+class hkDataArrayImpl {
 public:
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
-    virtual void Slot8();
-    virtual void Slot9();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
+    virtual void getType();
+    virtual void clear();
+    virtual void reserve();
+    virtual void setSize();
+    virtual void getSize();
+    virtual void getClass();
+    virtual void getWorld();
+    virtual void asStridedBasicArray();
+    virtual void getUnderlyingIntegerSize();
+    virtual void swizzleObjectMember();
+    virtual void asVec();
+    virtual void setVec();
+    virtual void asString();
+    virtual void setString();
+    virtual void asReal();
     virtual void SetValue(int32_t index, float value);
 };
 
@@ -4359,7 +4359,7 @@ public:
 // src: reasoned name
 struct TupleImpl {
     uint8_t m_pad[0x18];
-    TupleSink* m_sink;  // +0x18
+    hkDataArrayImpl* m_sink;  // +0x18
 };
 
 // The tuple view, whose 29th virtual function (slot 28) is below.
@@ -4406,7 +4406,7 @@ public:
 void View::SetValues(const float* v, int32_t n)
 {
     for (int32_t i = 0; i < n; ++i) {
-        TupleSink* sink = m_impl->m_sink;
+        hkDataArrayImpl* sink = m_impl->m_sink;
         sink->SetValue(m_base + i, v[i]);
     }
 }
@@ -5402,43 +5402,43 @@ void RealArrayView_setReal(RealArrayView* array, int i, float val)
 // @f4 0x1417d79f0
 namespace ns_ArrayOfTuplesImplementation_View_setReal {
 // src: reasoned; the object the view forwards to
-class Target {
+class hkDataArrayImpl {
 public:
     virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
-    virtual void Slot16(int index, float value);
+    virtual void getType();
+    virtual void clear();
+    virtual void reserve();
+    virtual void setSize();
+    virtual void getSize();
+    virtual void getClass();
+    virtual void getWorld();
+    virtual void asStridedBasicArray();
+    virtual void getUnderlyingIntegerSize();
+    virtual void swizzleObjectMember();
+    virtual void asVec();
+    virtual void setVec();
+    virtual void asString();
+    virtual void setString();
+    virtual void asReal();
+    virtual void setReal(int index, float value);
 };
 
-struct Owner {
+struct ArrayOfTuplesImplementation {
     char unk00[0x18];
-    Target* target;  // 18
+    hkDataArrayImpl* m_impl;  // 18
 };
 
 struct View {
     void* unk00;          // 00
     void* unk08;          // 08
-    Owner* owner;      // 10
+    ArrayOfTuplesImplementation* owner;      // 10
     int base;             // 18
 };
 
 // src: reasoned; stores the value through slot 16 of the owner target, with the index offset by this view base. Name unknown.
 void ArrayOfTuplesImplementation_View_setReal(const View* view, int index, float val)
 {
-    view->owner->target->Slot16(index + view->base, val);
+    view->owner->m_impl->setReal(index + view->base, val);
 }
 }   // namespace ns_ArrayOfTuplesImplementation_View_setReal
 
@@ -5785,25 +5785,25 @@ void ArrayArrayImplementation::setSize(int n)
 
 // @f4 0x1417d7d70
 namespace ns_ArrayOfTuplesImplementation_setSize {
-class Target {
+class hkDataArrayImpl {
 public:
     virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void* Slot04(int offset);
+    virtual void getType();
+    virtual void clear();
+    virtual void reserve();
+    virtual void* setSize(int offset);
 };
 
 struct ArrayOfTuplesImplementation {
     char unk00[0x18];
-    Target* m_impl;  // 18
+    hkDataArrayImpl* m_impl;  // 18
     int m_tupleCount;                // 20
 };
 
 // src: reasoned; slot 4 of the target with the index scaled by the stride. Name unknown.
 void* ArrayOfTuplesImplementation_setSize(ArrayOfTuplesImplementation* view, int n)
 {
-    return view->m_impl->Slot04(view->m_tupleCount * n);
+    return view->m_impl->setSize(view->m_tupleCount * n);
 }
 }   // namespace ns_ArrayOfTuplesImplementation_setSize
 
@@ -6096,26 +6096,26 @@ void VecArrayImplementation_setVec(VecArrayImplementation* self, int index, cons
 // @f4 0x1417d8190
 namespace ns_ArrayOfTuplesImplementation_View_setVec {
 // src: reasoned; the object the view forwards to
-class Target {
+class hkDataArrayImpl {
 public:
     virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12(int index, void* value);
+    virtual void getType();
+    virtual void clear();
+    virtual void reserve();
+    virtual void setSize();
+    virtual void getSize();
+    virtual void getClass();
+    virtual void getWorld();
+    virtual void asStridedBasicArray();
+    virtual void getUnderlyingIntegerSize();
+    virtual void swizzleObjectMember();
+    virtual void asVec();
+    virtual void setVec(int index, void* value);
 };
 
 struct Owner {
     char unk00[0x18];
-    Target* target;  // 18
+    hkDataArrayImpl* target;  // 18
 };
 
 struct View {
@@ -6128,7 +6128,7 @@ struct View {
 // src: reasoned; stores the value through slot 12 of the owner target, with the index offset by this view base. Name unknown.
 void ArrayOfTuplesImplementation_View_setVec(const View* view, int index, void* val)
 {
-    view->owner->target->Slot12(index + view->base, val);
+    view->owner->target->setVec(index + view->base, val);
 }
 }   // namespace ns_ArrayOfTuplesImplementation_View_setVec
 
@@ -6296,15 +6296,15 @@ class ImplBase
 {
 public:
     virtual void Dummy00();
-    virtual void Dummy08();
-    virtual void Dummy10();
-    virtual void Dummy18();
-    virtual void Dummy20();
-    virtual void Dummy28();
-    virtual void Dummy30();
-    virtual void Dummy38();
-    virtual void Dummy40();
-    virtual void Dummy48();
+    virtual void getType();
+    virtual void clear();
+    virtual void reserve();
+    virtual void setSize();
+    virtual void getSize();
+    virtual void getClass();
+    virtual void getWorld();
+    virtual void asStridedBasicArray();
+    virtual void getUnderlyingIntegerSize();
     virtual void* GetImpl();            // 0x50
 };
 
@@ -6315,14 +6315,14 @@ namespace ArrayOfTuplesImplementation
     public:
         View(void* i, uint32_t idx) : impl((ImplBase*)i), index(idx) {}
         virtual ~View();
-        virtual void Dummy10();
-        virtual void Dummy18();
-        virtual void Dummy20();
-        virtual void Dummy28();
-        virtual void Dummy30();
-        virtual void Dummy38();
-        virtual void Dummy40();
-        virtual void Dummy48();
+        virtual void clear();
+        virtual void reserve();
+        virtual void setSize();
+        virtual void getSize();
+        virtual void getClass();
+        virtual void getWorld();
+        virtual void asStridedBasicArray();
+        virtual void getUnderlyingIntegerSize();
         virtual void Dummy50();
         virtual View* swizzleObjectMember();  // slot 10
 
@@ -6447,7 +6447,7 @@ class DictObjBase
 {
 public:
     virtual void v0();
-    virtual void v1();
+    virtual void getHandle();
     virtual hkDataClassDict* getClass();
 };
 

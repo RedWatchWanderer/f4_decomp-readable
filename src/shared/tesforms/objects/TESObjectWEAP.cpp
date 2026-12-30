@@ -480,32 +480,32 @@ public:
     uint32_t flags;              // +0x10
 };
 
-class OwnedData50
+class BGSBlockBashData
 {
 public:
-    virtual ~OwnedData50();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
+    virtual ~BGSBlockBashData();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void Slot05();
-    virtual void CopyFrom(OwnedData50* source);
+    virtual void CopyFrom(BGSBlockBashData* source);
 };
 
-class OwnedData80
+class BGSKeywordForm
 {
 public:
-    virtual ~OwnedData80();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
+    virtual ~BGSKeywordForm();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void Slot05();
-    virtual void CopyFrom(OwnedData80* source);
+    virtual void CopyFrom(BGSKeywordForm* source);
 
     uint64_t unk08;
-    uint64_t unk10;
-    int      count;              // +0x18
+    uint64_t pKeywordsA;
+    int      uiNumKeywords;              // +0x18
 };
 
 struct HeapArray : BSTArrayHeapAllocator, BSTArrayBase
@@ -515,8 +515,8 @@ struct HeapArray : BSTArrayHeapAllocator, BSTArrayBase
 struct ItemArray;
 struct Array98;
 
-OwnedData50* BGSBlockBashData_ctor(void* memory);
-OwnedData80* BGSKeywordForm_ctor(void* memory);
+BGSBlockBashData* BGSBlockBashData_ctor(void* memory);
+BGSKeywordForm* BGSKeywordForm_ctor(void* memory);
 TESForm*     BGSAimModel_ctor(void* memory);
 TESForm*     BGSZoomData_ctor(void* memory);
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -540,13 +540,13 @@ struct InstanceData
     void*        unk38;
     void*        unk40;
     void*        unk48;
-    OwnedData50* unk50;
+    BGSBlockBashData* unk50;
     void*        unk58;
     void*        unk60;
     void*        unk68;
     void*        unk70;
     void*        unk78;
-    OwnedData80* unk80;
+    BGSKeywordForm* unk80;
     TESForm*     unk88;
     TESForm*     unk90;
     Array98*     unk98;
@@ -642,7 +642,7 @@ InstanceData& InstanceData::TESObjectWEAP_InstanceData_operator_assign(const Ins
         unk98 = 0;
     }
 
-    if (arData.unk80 && arData.unk80->count != 0) {
+    if (arData.unk80 && arData.unk80->uiNumKeywords != 0) {
         if (!unk80) {
             void* memory = HeapAllocate(0x20);
             unk80 = memory ? BGSKeywordForm_ctor(memory) : 0;
@@ -789,11 +789,11 @@ class InstanceData
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
+	virtual void GetKeywordData();
+	virtual void DeleteKeywordData();
+	virtual void CreateKeywordData();
+	virtual void GetBlockBashData();
+	virtual void DeleteBlockBashData();
 	virtual void V6();
 	virtual void V7();
 	virtual void V8();
@@ -840,9 +840,9 @@ void InstanceData::Clear()
 	}
 	MemoryManager_Instance_cbuffer.Deallocate((void*)u982, false);
 	u98 = 0;
-	V2();
+	DeleteKeywordData();
 	V8();
-	V5();
+	DeleteBlockBashData();
 	BGSAimModel* p882 = p88;
 	if (p882)
 	{
@@ -2147,9 +2147,9 @@ class TESForm {public:virtual ~TESForm();unsigned f8,fc,flags,f14;void* GetFile(
 namespace BGSMod{namespace Attachment{class Mod:public TESForm{};}}
 void TESForm_AddCompileIndex(unsigned&,void*);TESForm* TESForm_GetFormByNumericID(unsigned);extern bool bForceNPCsUseAmmo_uValue_str;
 struct Part {void* p;void BGSTypedFormValuePair_InitItem(TESForm*);void TESObjectWEAP_Data_Init(TESForm*);void BGSModelMaterialSwap_ClearDataComponent();void BGSModelMaterialSwap_InitializeDataComponent();};
-struct Extra {virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void Resolve(TESForm*);};
+struct BGSModelMaterialSwap {virtual void v0();virtual void GetFormComponentType();virtual void InitializeDataComponent();virtual void ClearDataComponent();virtual void Resolve(TESForm*);};
 class TESObjectWEAP:public TESForm {public:
-void* p18;void* p20;void* p28;void* p30;void* p38;void* p40;void* p48;void* p50;void* p58;void* p60;void* p68;void* p70;Part p78;void* p80;void* p88;void* p90;void* p98;void* pa0;void* pa8;void* pb0;void* pb8;void* pc0;void* pc8;void* pd0;void* pd8;void* pe0;void* pe8;void* pf0;void* pf8;void* p100;void* p108;void* p110;void* p118;void* p120;void* p128;void* p130;void* p138;void* p140;void* p148;void* p150;void* p158;void* p160;void* p168;void* p170;void* p178;void* p180;void* p188;void* p190;Part p198;void* p1a0;void* p1a8;void* p1b0;void* p1b8;void* p1c0;void* p1c8;void* p1d0;void* p1d8;void* p1e0;void* p1e8;void* p1f0;void* p1f8;void* p200;void* p208;void* p210;void* p218;void* p220;void* p228;void* p230;void* p238;void* p240;Part p248;Part p250;void* p258;void* p260;void* p268;void* p270;void* p278;void* p280;void* p288;void* p290;void* p298;void* p2a0;unsigned flags2a8,f2ac;void* p2b0;void* p2b8;void* p2c0;void* p2c8;Extra* extra;TESObjectWEAP* parent;BGSMod::Attachment::Mod* mod;bool HasFlag19()const{return (flags2a8>>19)&1;}void CopyFromTemplate();void InitItemImpl();};
+void* p18;void* p20;void* p28;void* p30;void* p38;void* p40;void* p48;void* p50;void* p58;void* p60;void* p68;void* p70;Part p78;void* p80;void* p88;void* p90;void* p98;void* pa0;void* pa8;void* pb0;void* pb8;void* pc0;void* pc8;void* pd0;void* pd8;void* pe0;void* pe8;void* pf0;void* pf8;void* p100;void* p108;void* p110;void* p118;void* p120;void* p128;void* p130;void* p138;void* p140;void* p148;void* p150;void* p158;void* p160;void* p168;void* p170;void* p178;void* p180;void* p188;void* p190;Part p198;void* p1a0;void* p1a8;void* p1b0;void* p1b8;void* p1c0;void* p1c8;void* p1d0;void* p1d8;void* p1e0;void* p1e8;void* p1f0;void* p1f8;void* p200;void* p208;void* p210;void* p218;void* p220;void* p228;void* p230;void* p238;void* p240;Part p248;Part p250;void* p258;void* p260;void* p268;void* p270;void* p278;void* p280;void* p288;void* p290;void* p298;void* p2a0;unsigned flags2a8,f2ac;void* p2b0;void* p2b8;void* p2c0;void* p2c8;BGSModelMaterialSwap* extra;TESObjectWEAP* parent;BGSMod::Attachment::Mod* mod;bool HasFlag19()const{return (flags2a8>>19)&1;}void CopyFromTemplate();void InitItemImpl();};
 void TESObjectWEAP::InitItemImpl(){if(IsDeleted())return;
  p248.BGSTypedFormValuePair_InitItem(this);p250.BGSTypedFormValuePair_InitItem(this);
  unsigned uitempint=0;
@@ -3098,8 +3098,8 @@ void *ResolveOverrideOrOwnerState(void *owner, void *aehkMatType,
 namespace ns_TESObjectWEAP_GetDamagePerSecond {
 // A reference-counted engine object: vtable at +0, intrusive count at +8.
 // src: RTTI and the shared lock-inc/lock-dec idiom in the executable.
-struct RefCounted {
-    virtual ~RefCounted() {}
+struct TBO_InstanceData {
+    virtual ~TBO_InstanceData() {}
     volatile long refCount;
 };
 
@@ -3118,7 +3118,7 @@ struct InstanceData {
     uint64_t f050;
     uint64_t f058;
     uint64_t f060;
-    RefCounted* obj;
+    TBO_InstanceData* obj;
 };
 
 // Stand-in for the owner; the fallback object lives at +0x200.
@@ -3187,25 +3187,25 @@ struct TESObjectWEAP {
     uint64_t WeaponData_pBlockBashData;
     uint64_t WeaponData_pImpactDataSet;
     uint64_t WeaponData_pNPCAddAmmoList;
-    RefCounted* WeaponData_pAmmo;
+    TBO_InstanceData* WeaponData_pAmmo;
     int GetDamagePerSecond(InstanceData* arg);
 };
 
 // Context filled in by the resolver; the counted pointer lives at +8.
 struct ResolveContext {
     void* first;
-    RefCounted* second;
+    TBO_InstanceData* second;
 };
 
 void BGSObjectInstance_ctor_TESForm(ResolveContext* out, void* owner, void* arg);
 float CombatFormulas_CalcWeaponDamagePerSecond(int a, int b, ResolveContext* ctx, void* object);
 
 int TESObjectWEAP::GetDamagePerSecond(InstanceData* apData) {
-    RefCounted* object = apData ? apData->obj : WeaponData_pAmmo;
+    TBO_InstanceData* object = apData ? apData->obj : WeaponData_pAmmo;
     ResolveContext ctx;
     BGSObjectInstance_ctor_TESForm(&ctx, this, apData);
     int result = (int)CombatFormulas_CalcWeaponDamagePerSecond(0, 0, &ctx, object);
-    RefCounted* held = ctx.second;
+    TBO_InstanceData* held = ctx.second;
     if (held && _InterlockedDecrement(&held->refCount) == 0)
         delete held;
     return result;
@@ -5150,9 +5150,9 @@ struct Unused;
 // Tests items.  src: reasoned name
 struct Checker {
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
+    virtual void Add();
+    virtual void Remove();
+    virtual void WriteSetting();
     virtual bool Check(Item* item) = 0;  // vtable +0x20
 };
 
@@ -13668,7 +13668,7 @@ extern const unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftabl
 extern bool BGSEquipSlot_UsesSlot(void* aSlot, const void* aOtherSlot, bool aCheckBoth);
 
 // Component of a form that exposes the equip slot.  src: PDB 1.10.155
-struct EquipSlotComponent
+struct TESObjectWEAP
 {
     virtual void unused0() {}
     virtual void unused1() {}
@@ -13684,7 +13684,7 @@ struct EquipSlotComponent
 struct TestedForm
 {
     char reserved0[0xF0];
-    EquipSlotComponent equipSlot;       // +0xF0
+    TESObjectWEAP equipSlot;       // +0xF0
     char reserved1[0x1E8];
     void* matchedDestructor;            // +0x2E0
 };
@@ -17970,7 +17970,7 @@ struct FirstBase {
 };
 
 // Reference-counted base; the count keeps its own 10-bit field, so dropping to zero is a masked test.
-struct CountedBase {
+struct NiRefObject {
     virtual void unk00();
     virtual void release();
 
@@ -17984,7 +17984,7 @@ struct CountedBase {
     }
 };
 
-struct RefObject : FirstBase, CountedBase {
+struct RefObject : FirstBase, NiRefObject {
 };
 
 struct PtrHolder {
@@ -18275,7 +18275,7 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* manager, int* state) throw();
 void MemoryManager_Deallocate(void* manager, void* memory, bool aligned) throw();
 
-class Counted
+class NiRefObject
 {
 public:
     virtual void v0();
@@ -18286,7 +18286,7 @@ public:
 struct Target
 {
     char pad00[0x20];
-    Counted counted;  // 0x20
+    NiRefObject counted;  // 0x20
 };
 
 struct Ref
@@ -18295,7 +18295,7 @@ struct Ref
     {
         if (ptr)
         {
-            Counted* c = &ptr->counted;
+            NiRefObject* c = &ptr->counted;
             if (((_InterlockedExchangeAdd(&c->refCount, -1) - 1) & 0x3ff) == 0)
                 c->Destroy();
         }
@@ -18570,27 +18570,27 @@ void* BSTScatterTableHeapAllocator_Allocate_MELEE_ATTACK_SPEED(void*, uint32_t a
 
 // @f4 0x1403591a0
 namespace ns_BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_ApplyMods_BGSObjectInstanceExtra {
-struct Object
+struct InstanceData
 {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078();
-    virtual void unknown080();
-    virtual void unknown088();
-    virtual void unknown090(void* value);
+    virtual void GetKeywordData();
+    virtual void DeleteKeywordData();
+    virtual void CreateKeywordData();
+    virtual void GetBlockBashData();
+    virtual void DeleteBlockBashData();
+    virtual void CreateBlockBashData();
+    virtual void GetEnchantmentArray();
+    virtual void DeleteEnchantmentArray();
+    virtual void CreateEnchantmentArray();
+    virtual void GetMaterialSwapArray();
+    virtual void DeleteMaterialSwapArray();
+    virtual void CreateMaterialSwapArray();
+    virtual void GetWeight();
+    virtual void GetValue();
+    virtual void GetHealth();
+    virtual void GetColorRemappingIndex();
+    virtual void PostAttach3D();
+    virtual void PostApplyMods(void* value);
 };
 
 struct ArgList
@@ -18601,14 +18601,14 @@ struct ArgList
 
 extern "C" void BGSObjectInstanceExtra_ForEachObjectModPropertyModAndRank_lambda_e1763dd9(void* context, ArgList* args, void* value, bool flag);
 
-void BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_ApplyMods_BGSObjectInstanceExtra(void* owner, Object* apData, void* arExtra, void* apObj)
+void BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_ApplyMods_BGSObjectInstanceExtra(void* owner, InstanceData* apData, void* arExtra, void* apObj)
 {
     ArgList args;
     args.unknown000 = &apData;
     args.unknown008 = &apObj;
     BGSObjectInstanceExtra_ForEachObjectModPropertyModAndRank_lambda_e1763dd9(arExtra, &args, apObj, true);
     if (apData != 0)
-        apData->unknown090(apObj);
+        apData->PostApplyMods(apObj);
 }
 }   // namespace ns_BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_ApplyMods_BGSObjectInstanceExtra
 

@@ -1590,7 +1590,7 @@ void Pool::BSTBTreePolicy_dtor_BSNavmeshInfo()
 
 // @f4 0x1424fd950
 namespace ns_BSTObjectArena_dtor_BSNavmeshInfo {
-struct RefObj {
+struct BSPathingDoor {
     virtual void DeleteObj(int freeMem);
     volatile long refCount;
     void DecRef() {
@@ -1601,7 +1601,7 @@ struct RefObj {
 };
 struct QueueElem {
     uint64_t leadData[2];
-    RefObj* ptr;
+    BSPathingDoor* ptr;
     uint64_t tailData[4];
     ~QueueElem() {
         if (ptr != 0) {
@@ -2357,7 +2357,7 @@ void SmallArray::BSTArray_Clear_BSNavmeshInfo_176(bool abFreeMemory)
 
 // @f4 0x1424fe390
 namespace ns_BSTObjectArena_Clear_BSNavmeshInfo {
-struct RefObj {
+struct BSPathingDoor {
     virtual void DeleteObj(int freeMem);
     volatile long refCount;
     void DecRef() {
@@ -2368,7 +2368,7 @@ struct RefObj {
 };
 struct QueueElem {
     uint64_t leadData[2];
-    RefObj* ptr;
+    BSPathingDoor* ptr;
     uint64_t tailData[4];
     ~QueueElem() {
         if (ptr != 0) {

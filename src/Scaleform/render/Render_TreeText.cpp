@@ -593,8 +593,8 @@ struct Node;
 
 struct ChunkHeader
 {
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t m_flags;
+    uint64_t m_next;
     uint64_t unk10;
     uint64_t unk18;
     struct ChunkTable* table;
@@ -783,7 +783,7 @@ Quad* Page_GetValue(void* field, Quad* out)
 // @f4 0x1423f2190
 namespace ns_Scaleform_Render_TreeText_GetDocView {
 struct PageTable {
-    uint64_t unk00;
+    uint64_t pStarter;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
@@ -1209,7 +1209,7 @@ struct EntryTable
     EntryData* entries[1];
 };
 
-struct GlobalAllocator
+struct MemoryHeap
 {
     virtual void unk00() = 0;
     virtual void unk08() = 0;
@@ -1240,10 +1240,10 @@ struct TextFormat
 
 struct ParagraphFormat
 {
-    uint64_t unk00;
+    uint64_t pAllocator;
     uint32_t value08;
     uint32_t unk0c;
-    uint64_t unk10;
+    uint64_t pTabStops;
     uint64_t unk18;
     uint32_t unk20;
 
@@ -1251,7 +1251,7 @@ struct ParagraphFormat
     void Scaleform_Render_Text_ParagraphFormat_dtor();
 };
 
-extern GlobalAllocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 DocView* Scaleform_Render_Text_DocView_ctor(void* memory, Allocator* allocator,
                                  FontManager* fontManager, Log* log);
@@ -1279,9 +1279,9 @@ void TreeText::Init(Allocator* pallocator,
     tfmt.Scaleform_Render_Text_TextFormat_InitByDefaultValues();
     data->docView->styledText->Scaleform_Render_Text_StyledText_SetDefaultTextFormat(&tfmt);
 
-    pfmt.unk00 = 0;
+    pfmt.pAllocator = 0;
     pfmt.value08 = 1;
-    pfmt.unk10 = 0;
+    pfmt.pTabStops = 0;
     pfmt.unk18 = 0;
     pfmt.unk20 = 0;
     pfmt.Scaleform_Render_Text_ParagraphFormat_InitByDefaultValues();
@@ -1675,7 +1675,7 @@ void Scaleform_Render_TreeText_SetHtmlText_wchar_t(uint64_t self,uint64_t pstr,u
 // @f4 0x1423f3de0
 namespace ns_Scaleform_Render_TreeText_SetLayout {
 struct Local8;
-class Type;
+class MemoryHeap;
 struct Result0;
 struct TreeText;
 
@@ -1685,7 +1685,7 @@ struct Local8
 	char pad04[0x4];
 };
 
-class Type
+class MemoryHeap
 {
 
 public:
@@ -1719,7 +1719,7 @@ struct TreeText
     void SetLayout(unsigned __int64 auiArg1);
 };
 
-extern Type* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 Result0* Scaleform_Render_ContextImpl_Entry_getWritableData(TreeText*, unsigned int);
 unsigned __int64 Scaleform_Render_TextLayout_ctor(unsigned __int64, unsigned __int64);
 void Scaleform_RefCountImpl_Release(unsigned __int64);
@@ -1729,7 +1729,7 @@ void TreeText::SetLayout(unsigned __int64 b)
 {
 	Local8 kLocal8;
 	Result0* writableData = Scaleform_Render_ContextImpl_Entry_getWritableData(this, 0x400);
-	Type* v0 = Scaleform_Memory_pGlobalHeap;
+	MemoryHeap* v0 = Scaleform_Memory_pGlobalHeap;
 	kLocal8.u0 = 0x4a;
 	unsigned __int64 r1 = v0->V14(this, 0xc0, &kLocal8);
 	unsigned __int64 v1;

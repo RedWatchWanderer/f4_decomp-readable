@@ -162,7 +162,7 @@ __int64 DebugText_GetDebugText(__int64 obj, float x, float afY, int value)
 namespace ns_DebugText_lambda_dd3fcfe4_operator_call {
 extern char str_empty[];
 
-struct CallbackObject {
+struct DrawText {
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
@@ -180,7 +180,7 @@ struct MatchTarget {
     uint64_t unk28;
     uint64_t unk30;
     uint64_t unk38;
-    CallbackObject* callback;
+    DrawText* callback;
 };
 
 struct Source {

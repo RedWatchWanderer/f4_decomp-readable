@@ -20,7 +20,7 @@
 namespace ns_NiBSplineInterpolator_CopyMembers {
 struct NiBSplineInterpolator;
 struct Object2;
-struct Object4;
+struct NiRefObject;
 struct Object5;
 struct NiBSplineBasisData;
 
@@ -39,16 +39,16 @@ struct Object2
     uint8_t pad0[0x18];
     int m18; // +0x18
     int m1c; // +0x1c
-    Object4* m20; // +0x20
+    NiRefObject* m20; // +0x20
     NiBSplineBasisData* m28; // +0x28
 };
 
 
-struct Object4
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8; // +0x8
+    virtual void* DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 struct Object5
@@ -76,22 +76,22 @@ void NiBSplineInterpolator::CopyMembers(Object2* pkDest, void* kCloning)
     if (pkDest->m20 != (void*)m_spData_m_pObject)
     {
         void* value4 = m_spData_m_pObject;
-        Object4* value5 = pkDest->m20;
+        NiRefObject* value5 = pkDest->m20;
         if (m_spData_m_pObject != 0)
         {
             void* value2 = m_spData_m_pObject;
             void* value3 = pkDest->m20;
             _InterlockedIncrement((long*)&m_spData_m_pObject->m_uiRefCount);
             value4 = value2;
-            value5 = (Object4*)value3;
+            value5 = (NiRefObject*)value3;
         }
-        pkDest->m20 = (Object4*)value4;
+        pkDest->m20 = (NiRefObject*)value4;
         if (value5 != 0)
         {
-            long count0 = _InterlockedDecrement((long*)&value5->m8);
+            long count0 = _InterlockedDecrement((long*)&value5->m_uiRefCount);
             if (count0 == 0)
             {
-                value5->vf1();
+                value5->DeleteThis();
             }
         }
     }
@@ -682,34 +682,34 @@ RefCountedPtr::RefCountedPtr(RefObj* o) : p(o) { if (p) _InterlockedIncrement(&p
 
 // @f4 0x141c55f70
 namespace ns_NiPointer_NiBSplineBasisData_dtor {
-struct RefCounted
+struct NiRefObject
 {
 	virtual void* Dtor(unsigned int auiFlags);
 	virtual void DeleteThis();
-	long iRefCount;
+	long m_uiRefCount;
 };
 
-void NiPointer_NiBSplineBasisData_dtor(RefCounted** apObject)
+void NiPointer_NiBSplineBasisData_dtor(NiRefObject** apObject)
 {
-	RefCounted* pObject = *apObject;
-	if (pObject && _InterlockedDecrement(&pObject->iRefCount) == 0)
+	NiRefObject* pObject = *apObject;
+	if (pObject && _InterlockedDecrement(&pObject->m_uiRefCount) == 0)
 		pObject->DeleteThis();
 }
 }   // namespace ns_NiPointer_NiBSplineBasisData_dtor
 
 // @f4 0x141c55f90
 namespace ns_NiPointer_NiBSplineData_dtor {
-struct RefCounted
+struct NiRefObject
 {
 	virtual void* Dtor(unsigned int auiFlags);
 	virtual void DeleteThis();
-	long iRefCount;
+	long m_uiRefCount;
 };
 
-void NiPointer_NiBSplineData_dtor(RefCounted** apObject)
+void NiPointer_NiBSplineData_dtor(NiRefObject** apObject)
 {
-	RefCounted* pObject = *apObject;
-	if (pObject && _InterlockedDecrement(&pObject->iRefCount) == 0)
+	NiRefObject* pObject = *apObject;
+	if (pObject && _InterlockedDecrement(&pObject->m_uiRefCount) == 0)
 		pObject->DeleteThis();
 }
 }   // namespace ns_NiPointer_NiBSplineData_dtor

@@ -26,14 +26,14 @@ void finishLoadedObjecthknpWorldSnapshot(void* apThis)
 namespace ns_cleanupLoadedObjecthknpWorldSnapshot {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hknpWorldSnapshot;
 
-struct Object
+struct hknpWorldSnapshot
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthknpWorldSnapshot(Object* p)
+void cleanupLoadedObjecthknpWorldSnapshot(hknpWorldSnapshot* p)
 {
     p->vf0(0);
 }

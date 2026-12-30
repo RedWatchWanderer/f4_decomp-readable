@@ -38,10 +38,10 @@ ImageSpaceEffectModMenu* ImageSpaceEffectModMenu_ctor(ImageSpaceEffectModMenu* a
 namespace ns_ImageSpaceEffectModMenu_dtor {
 struct ImageSpaceEffectModMenu;
 struct Object2;
-struct Object3;
+struct ImageSpaceEffectParam;
 struct Object4;
 struct NiTexture;
-struct Object6;
+struct NiRefObject;
 
 struct ImageSpaceEffectModMenu
 {
@@ -52,17 +52,17 @@ struct ImageSpaceEffectModMenu
     unsigned short pEffectParamList_m_usSize; // +0x3a
     unsigned short pEffectParamList_m_usESize; // +0x3c
     uint8_t pad3e[0x72];
-    Object6* spEffectsTexture; // +0xb0
+    NiRefObject* spEffectsTexture; // +0xb0
     NiTexture* spVScanTexture; // +0xb8
 };
 
 struct Object2
 {
-    Object3* m0; // +0x0
+    ImageSpaceEffectParam* m0; // +0x0
     Object4* m8; // +0x8
 };
 
-struct Object3
+struct ImageSpaceEffectParam
 {
     virtual void* vf0(int);
 };
@@ -79,11 +79,11 @@ struct NiTexture
     int m_uiRefCount; // +0x8
 };
 
-struct Object6
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8; // +0x8
+    virtual void* DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -139,10 +139,10 @@ void ImageSpaceEffectModMenu_dtor(ImageSpaceEffectModMenu* apArg1)
     }
     if (apArg1->spEffectsTexture != 0)
     {
-        Object6* value9 = apArg1->spEffectsTexture;
-        if (_InterlockedDecrement((long*)&apArg1->spEffectsTexture->m8) == 0)
+        NiRefObject* value9 = apArg1->spEffectsTexture;
+        if (_InterlockedDecrement((long*)&apArg1->spEffectsTexture->m_uiRefCount) == 0)
         {
-            value9->vf1();
+            value9->DeleteThis();
         }
     }
     ImageSpaceEffect_dtor(apArg1);

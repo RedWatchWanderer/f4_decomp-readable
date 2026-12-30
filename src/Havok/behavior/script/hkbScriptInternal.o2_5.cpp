@@ -1233,9 +1233,9 @@ void* hkbInternal_LuaPlus_LuaObject_ctor_LuaStackObject(LuaObject* apArg1, LuaSt
 
 // @f4 0x141a15bb0
 namespace ns_hkbInternal_LuaPlus_LuaObject_ctor_int {
-struct Object;
+struct LuaObject;
 
-struct Object
+struct LuaObject
 {
     void* m0; // +0x0
     unsigned char m8; // +0x8
@@ -1243,10 +1243,10 @@ struct Object
     void* m18; // +0x18
 };
 
-void hkbInternal_LuaPlus_LuaObject_AddToLinkedList(Object*, void*, int);
+void hkbInternal_LuaPlus_LuaObject_AddToLinkedList(LuaObject*, void*, int);
 void hkbInternal_hks_obj_getstack(void*, int, void*);
 
-Object* hkbInternal_LuaPlus_LuaObject_ctor_int(Object* apArg1, void* state, int stackindex)
+LuaObject* hkbInternal_LuaPlus_LuaObject_ctor_int(LuaObject* apArg1, void* state, int stackindex)
 {
     apArg1->m0 = 0;
     apArg1->m18 = 0;
@@ -8995,7 +8995,7 @@ struct Local {
     uint64_t unk00;
 };
 
-struct State {
+struct CompilerParseAcceptor {
     virtual void unk000();
     virtual void unk008();
     virtual void unk010();
@@ -9129,7 +9129,7 @@ struct State {
 struct Parser {
     uint8_t unk00[0x18];
     TokenStream* token;
-    State* state;
+    CompilerParseAcceptor* state;
     uint32_t varCount;
     void parseAssignment(uint32_t count);
 };
@@ -12398,7 +12398,7 @@ void hkbInternal_hks_CodeGenerator_onRepeatStart(void* apArg1)
 namespace ns_hkbInternal_hks_CodeGenerator_onRepeatEnd {
 // src: PC_PDB_2019 0x141a231e0
 
-class CodeGeneratorVTable {
+class CodeGenerator {
 public:
     virtual void Slot0();
     virtual void Slot1();
@@ -12494,7 +12494,7 @@ void hkbInternal_hks_CodeGenerator_onRepeatEnd(void* self) {
         hkbInternal_hks_CodeGenerator_patchJumpList(self, *reinterpret_cast<int*>(loopB + 0x14),
             *reinterpret_cast<int*>(loopA + 4));
     } else {
-        reinterpret_cast<CodeGeneratorVTable*>(self)->Slot72();
+        reinterpret_cast<CodeGenerator*>(self)->Slot72();
         char* functionC = static_cast<char*>(hkbInternal_hks_CodeGenerator_getTopFun(self));
         char* loopC = *reinterpret_cast<char**>(functionC + 0x1798);
         hkbInternal_hks_CodeGenerator_patchJumpsToHere(self, *reinterpret_cast<int*>(loopC + 0x14));

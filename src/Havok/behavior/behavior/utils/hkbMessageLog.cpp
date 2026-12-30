@@ -9,14 +9,14 @@
 namespace ns_hkbMessageLog_ctor {
 extern DWORD hkMemoryRouter_s_memoryRouter;
 
-struct Object {
+struct hkMemoryAllocator {
     virtual void unk00();
-    virtual void* unk08(uint32_t size);
+    virtual void* blockAlloc(uint32_t size);
 };
 
 struct TlsData {
     uint8_t unk00[0x58];
-    Object* allocator;
+    hkMemoryAllocator* allocator;
 };
 
 struct hkbMessageLog {
@@ -30,7 +30,7 @@ hkbMessageLog* hkbMessageLog_ctor(hkbMessageLog* result)
     result->m_maxMessages = 0x7fffffff;
 
     TlsData* tls = (TlsData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    void* block = tls->allocator->unk08(0x10);
+    void* block = tls->allocator->blockAlloc(0x10);
 
     if (block != 0) {
         hkbMessageLog* obj = (hkbMessageLog*)block;
@@ -171,20 +171,20 @@ void hkArrayBase_hkStringPtr_operator_delete(void* p, uint64_t __formal)
 
 // @f4 0x141f2b250
 namespace ns_hkArray_hkStringPtr_hkContainerHeapAllocator_scalar_deleting_dtor {
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t size);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t size);
 };
 
 class FreeSink {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk20(void* block, uint32_t size);
+    virtual void blockAlloc();
+    virtual void blockFree(void* block, uint32_t size);
 };
 
 struct TlsBlock {
@@ -222,15 +222,15 @@ void* hkArray_hkStringPtr_hkContainerHeapAllocator_scalar_deleting_dtor(PtrArray
     uint32_t capacity = array->capacity;
     array->size = 0;
     if ((int)capacity >= 0) {
-        Allocator* allocator = reinterpret_cast<Allocator*>(reinterpret_cast<uint8_t*>(&hkContainerHeapAllocator_s_alloc));
-        allocator->unk20(array->data, (capacity & 0x3fffffff) * 8);
+        hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(reinterpret_cast<uint8_t*>(&hkContainerHeapAllocator_s_alloc));
+        allocator->bufFree(array->data, (capacity & 0x3fffffff) * 8);
     }
     array->data = 0;
     array->capacity = 0x80000000;
 
     if (flags & 1) {
         TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->sink->unk20(array, 0x10);
+        tls->sink->blockFree(array, 0x10);
     }
 
     return array;

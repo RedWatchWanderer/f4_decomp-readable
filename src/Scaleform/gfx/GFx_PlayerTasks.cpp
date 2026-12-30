@@ -116,7 +116,7 @@ struct LoadQueueEntryMT_LoadBinary
 {
     void* unknown000;
     uint8_t unknown008[0x18];
-    LoadQueueEntry* unknown020;
+    LoadQueueEntry* pQueueEntry;
     void* pTask;
     void* pLoadStates;
 };
@@ -137,7 +137,7 @@ void Scaleform_GFx_LoadQueueEntryMT_LoadBinary_dtor(LoadQueueEntryMT_LoadBinary*
     {
         Scaleform_RefCountImpl_Release(task);
     }
-    LoadQueueEntry* secondary = object->unknown020;
+    LoadQueueEntry* secondary = object->pQueueEntry;
     object->unknown000 = Scaleform_GFx_LoadQueueEntryMT_vftable;
     if (secondary != NULL)
     {
@@ -422,26 +422,26 @@ const Ptr<GFx::LoadVarsTask>& Ptr<GFx::LoadVarsTask>::operator=(GFx::LoadVarsTas
 
 // @f4 0x142272ae0
 namespace ns_Scaleform_GFx_LoadBinaryTask_scalar_deleting_dtor {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_GFx_LoadBinaryTask_dtor(void*, int);
 
 void* Scaleform_GFx_LoadBinaryTask_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -449,7 +449,7 @@ void* Scaleform_GFx_LoadBinaryTask_scalar_deleting_dtor(void* apArg1, int apArg2
     Scaleform_GFx_LoadBinaryTask_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -459,7 +459,7 @@ void* Scaleform_GFx_LoadBinaryTask_scalar_deleting_dtor(void* apArg1, int apArg2
 namespace ns_Scaleform_GFx_LoadQueueEntryMT_scalar_deleting_dtor {
 struct LoadQueueEntryMT;
 struct LoadQueueEntry;
-struct Object3;
+struct MemoryHeap;
 
 struct LoadQueueEntryMT
 {
@@ -473,24 +473,24 @@ struct LoadQueueEntry
     virtual void vf0(int);
 };
 
-struct Object3
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object3* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_GFx_LoadQueueEntryMT_vftable[];
 
 void* Scaleform_GFx_LoadQueueEntryMT_scalar_deleting_dtor(LoadQueueEntryMT* apArg1, int apArg2)
@@ -502,7 +502,7 @@ void* Scaleform_GFx_LoadQueueEntryMT_scalar_deleting_dtor(LoadQueueEntryMT* apAr
     }
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -614,26 +614,26 @@ LoadQueueEntryMT_LoadVars* Scaleform_GFx_LoadQueueEntryMT_LoadVars_scalar_deleti
 
 // @f4 0x142272c70
 namespace ns_Scaleform_GFx_LoadVarsTask_scalar_deleting_dtor {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_GFx_LoadVarsTask_dtor(void*, int);
 
 void* Scaleform_GFx_LoadVarsTask_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -641,7 +641,7 @@ void* Scaleform_GFx_LoadVarsTask_scalar_deleting_dtor(void* apArg1, int apArg2)
     Scaleform_GFx_LoadVarsTask_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -649,26 +649,26 @@ void* Scaleform_GFx_LoadVarsTask_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x142272cb0
 namespace ns_Scaleform_GFx_MoviePreloadTask_scalar_deleting_dtor {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_GFx_MoviePreloadTask_dtor(void*, int);
 
 void* Scaleform_GFx_MoviePreloadTask_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -676,7 +676,7 @@ void* Scaleform_GFx_MoviePreloadTask_scalar_deleting_dtor(void* apArg1, int apAr
     Scaleform_GFx_MoviePreloadTask_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }

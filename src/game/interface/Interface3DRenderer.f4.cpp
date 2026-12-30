@@ -321,16 +321,16 @@ struct Unknown_Point {
 };
 
 // A reference-counted object whose count sits at 0x08.
-class Unknown_Object {
+class NiRefObject {
 public:
     virtual void Unk00();
     virtual void DeleteThis();
 
-    int32_t refCount;
+    int32_t m_uiRefCount;
 };
 
 // The object queued here; 0x190 bytes, built by its constructor at 0x141ba87c0.
-class UnknownCopy : public Unknown_Object {
+class UnknownCopy : public NiRefObject {
 public:
     uint64_t unk10;
     uint64_t unk18;
@@ -379,33 +379,33 @@ UnknownCopy* NiPointLight_ctor(void* memory);
 class Unknown_Ref {
 public:
     Unknown_Ref() : object(nullptr) {}
-    Unknown_Ref& operator=(Unknown_Object* newObject)
+    Unknown_Ref& operator=(NiRefObject* newObject)
     {
         if (object != newObject) {
             if (newObject) {
-                _InterlockedIncrement(reinterpret_cast<long*>(&newObject->refCount));
+                _InterlockedIncrement(reinterpret_cast<long*>(&newObject->m_uiRefCount));
             }
-            if (object && !_InterlockedDecrement(reinterpret_cast<long*>(&object->refCount))) {
+            if (object && !_InterlockedDecrement(reinterpret_cast<long*>(&object->m_uiRefCount))) {
                 object->DeleteThis();
             }
             object = newObject;
         }
         return *this;
     }
-    Unknown_Ref(Unknown_Object* object) : object(object)
+    Unknown_Ref(NiRefObject* object) : object(object)
     {
         if (object) {
-            _InterlockedIncrement(reinterpret_cast<long*>(&object->refCount));
+            _InterlockedIncrement(reinterpret_cast<long*>(&object->m_uiRefCount));
         }
     }
     ~Unknown_Ref()
     {
-        if (object && !_InterlockedDecrement(reinterpret_cast<long*>(&object->refCount))) {
+        if (object && !_InterlockedDecrement(reinterpret_cast<long*>(&object->m_uiRefCount))) {
             object->DeleteThis();
         }
     }
 
-    Unknown_Object* object;
+    NiRefObject* object;
 };
 
 // The request handed to the queue at 0x1e0.
@@ -413,15 +413,15 @@ struct Unknown_Request {
     explicit Unknown_Request(int32_t newKind) { kind = newKind; }
     ~Unknown_Request()
     {
-        if (unk20 && !_InterlockedDecrement(reinterpret_cast<long*>(&unk20->refCount))) {
+        if (unk20 && !_InterlockedDecrement(reinterpret_cast<long*>(&unk20->m_uiRefCount))) {
             unk20->DeleteThis();
         }
     }
 
-    void SetObject(Unknown_Object* object)
+    void SetObject(NiRefObject* object)
     {
         if (object) {
-            _InterlockedIncrement(reinterpret_cast<long*>(&object->refCount));
+            _InterlockedIncrement(reinterpret_cast<long*>(&object->m_uiRefCount));
         }
         unk20 = object;
     }
@@ -431,7 +431,7 @@ struct Unknown_Request {
     uint64_t unk08;
     uint64_t unk10;
     Unknown_Ref unk18;
-    Unknown_Object* unk20;
+    NiRefObject* unk20;
 };
 
 class LocalUnknown {
@@ -1776,63 +1776,63 @@ public:
 class NiAVObject {
 public:
     virtual ~NiAVObject();
-    virtual void Reserved01();
-    virtual void Reserved02();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void Reserved03();
     virtual void Reserved04();
-    virtual void Reserved05();
-    virtual void Reserved06();
-    virtual void Reserved07();
-    virtual void Reserved08();
-    virtual void Reserved09();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
     virtual void Reserved0A();
     virtual void Reserved0B();
     virtual void Reserved0C();
     virtual void Reserved0D();
     virtual void Reserved0E();
     virtual void Reserved0F();
-    virtual void Reserved10();
-    virtual void Reserved11();
-    virtual void Reserved12();
-    virtual void Reserved13();
-    virtual void Reserved14();
-    virtual void Reserved15();
-    virtual void Reserved16();
-    virtual void Reserved17();
-    virtual void Reserved18();
-    virtual void Reserved19();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
     virtual void Reserved1A();
     virtual void Reserved1B();
     virtual void Reserved1C();
     virtual void Reserved1D();
     virtual void Reserved1E();
     virtual void Reserved1F();
-    virtual void Reserved20();
-    virtual void Reserved21();
-    virtual void Reserved22();
-    virtual void Reserved23();
-    virtual void Reserved24();
-    virtual void Reserved25();
-    virtual void Reserved26();
-    virtual void Reserved27();
-    virtual void Reserved28();
-    virtual void Reserved29();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
+    virtual void UpdateControllers();
+    virtual void PerformOp();
     virtual void Reserved2A();
     virtual void Reserved2B();
     virtual void Reserved2C();
     virtual void Reserved2D();
     virtual void Reserved2E();
     virtual void Reserved2F();
-    virtual void Reserved30();
-    virtual void Reserved31();
-    virtual void Reserved32();
-    virtual void Reserved33();
-    virtual void Reserved34();
-    virtual void Reserved35();
-    virtual void Reserved36();
-    virtual void Reserved37();
-    virtual void Reserved38();
-    virtual void Reserved39();
+    virtual void UpdateDownwardPass();
+    virtual void UpdateSelectedDownwardPass();
+    virtual void UpdateRigidDownwardPass();
+    virtual void UpdateWorldBound();
+    virtual void UpdateWorldData();
+    virtual void UpdateTransformAndBounds();
+    virtual void UpdateTransforms();
+    virtual void PreAttachUpdate();
+    virtual void PostAttachUpdate();
+    virtual void OnVisible();
     virtual void AttachChild(NiAVObject *apChild, bool abFirstAvail);
     virtual void Reserved3B();
     virtual void Reserved3C();
@@ -1884,13 +1884,13 @@ public:
 class ImageSpaceEffect {
 public:
     virtual ~ImageSpaceEffect();
-    virtual void Reserved01();
-    virtual void Reserved02();
-    virtual void Reserved03();
-    virtual void Reserved04();
-    virtual void Reserved05();
-    virtual void Reserved06();
-    virtual void Reserved07();
+    virtual void Render();
+    virtual void Dispatch();
+    virtual void Setup();
+    virtual void Shutdown();
+    virtual void BorrowTextures();
+    virtual void ReturnTextures();
+    virtual void UpdateComputeShaderParam();
     virtual bool IsActive();
 
     bool bIsActive;

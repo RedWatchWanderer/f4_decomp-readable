@@ -797,7 +797,7 @@ public:
     virtual unsigned __int64 DoRead(void* apBuffer, unsigned __int64 auiBytes);
     virtual void DoWrite();
     virtual void vfunc07();
-    virtual void vfunc08();
+    virtual void GetFileSize();
     virtual void DoSeek(__int64 aiOffset, int aiWhence);
 
     unsigned __int64 uiAbsoluteCurrentPos;
@@ -1062,7 +1062,7 @@ namespace ns_BSFile_WriteString_BSFixedStringCS {
 class BSFile
 {
 public:
-    virtual void V0(); virtual void V1(); virtual void V2(); virtual void GetPosition(); virtual void GetBufferInfo(); virtual void DoRead();
+    virtual void V0(); virtual void V1(); virtual void Seek(); virtual void GetPosition(); virtual void GetBufferInfo(); virtual void DoRead();
     virtual unsigned __int64 DoWrite(const void* apBuffer, unsigned __int64 auiBytes); // slot 6
     unsigned __int64 Write(const void* apBuffer, unsigned __int64 auiBytes)
     {
@@ -1125,7 +1125,7 @@ public:
     virtual void Unk07();
     virtual void Unk08();
     virtual void Seek(__int64 aiOffset, int aiWhence);
-    virtual void Unk0A();
+    virtual void OpenByFilePointer();
     virtual unsigned __int64 GetFileSize() const;
 
 protected:

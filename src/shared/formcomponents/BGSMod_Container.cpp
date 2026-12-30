@@ -23,8 +23,8 @@ extern "C" uint64_t TESForm_GetFile(void*, int32_t);
 extern "C" void TESForm_AddCompileIndex(uint32_t*, uint64_t);
 namespace BGSMod { namespace Attachment { class Mod : public TESForm { public: virtual ~Mod() {} }; } }
 extern "C" TESForm* TESForm_GetFormByNumericID(uint32_t);
-struct S { void* f0; };
-void BGSMod_Attachment_Instance_Init(S* self, void* apOwner)
+struct Instance { void* f0; };
+void BGSMod_Attachment_Instance_Init(Instance* self, void* apOwner)
 {
     uint32_t v = *(uint32_t*)self;
     if (!v || !apOwner)

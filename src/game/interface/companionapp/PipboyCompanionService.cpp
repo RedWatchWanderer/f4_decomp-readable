@@ -70,13 +70,13 @@ bool PipboyCompanionService_lambda_4b841932_operator_call(void* context, Entry**
 // @f4 0x1409fd130
 namespace ns_PipboyCompanionService_KillSDM {
 // src: reasoned name. A singleton with a virtual destructor in vtable slot 0.
-struct ShutdownSingleton {
-    virtual ~ShutdownSingleton();
+struct PipboyCompanionService {
+    virtual ~PipboyCompanionService();
 };
 
-extern ShutdownSingleton* BSTSingletonSDMBase_pinstanceS_PipboyCompanionService;  // the singleton
+extern PipboyCompanionService* BSTSingletonSDMBase_pinstanceS_PipboyCompanionService;  // the singleton
 
-void BSCompanionService_PipboyCompanionService_Shutdown(ShutdownSingleton* singleton);  // stops it
+void BSCompanionService_PipboyCompanionService_Shutdown(PipboyCompanionService* singleton);  // stops it
 
 // src: reasoned name (one instance of a teardown). Stops the singleton, destroys it (without freeing) and forgets
 // it.
@@ -84,7 +84,7 @@ void PipboyCompanionService_KillSDM()
 {
     BSCompanionService_PipboyCompanionService_Shutdown(BSTSingletonSDMBase_pinstanceS_PipboyCompanionService);
     if (BSTSingletonSDMBase_pinstanceS_PipboyCompanionService) {
-        BSTSingletonSDMBase_pinstanceS_PipboyCompanionService->~ShutdownSingleton();
+        BSTSingletonSDMBase_pinstanceS_PipboyCompanionService->~PipboyCompanionService();
         BSTSingletonSDMBase_pinstanceS_PipboyCompanionService = 0;
     }
 }
@@ -1194,11 +1194,11 @@ void Service::BSCompanionService_PipboyCompanionService_Accept(Service* self)
 
 // @f4 0x1409fe9e0
 namespace ns_BSCompanionService_PipboyCompanionService_CloseConnections {
-struct ManagedObject
+struct BSCompanionConnection
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
+    virtual void IsConnected();
+    virtual void Disconnect();
 };
 
 struct Container
@@ -1219,9 +1219,9 @@ void BSCompanionService_PipboyCompanionService_CloseConnections(Container* conta
     BSSpinLock* lock = (BSSpinLock*)((char*)container + 0xc);
     BSSpinLock_Lock(lock, 0);
 
-    ManagedObject* object = (ManagedObject*)container->unk18_ptr;
+    BSCompanionConnection* object = (BSCompanionConnection*)container->unk18_ptr;
     if (object != nullptr)
-        object->unk10();
+        object->Disconnect();
 
     if (lock != 0)
     {
@@ -1328,13 +1328,13 @@ void BSCompanionService_PipboyCompanionService_Initialize(Object* apThis)
 // @f4 0x1409febd0
 namespace ns_BSCompanionService_PipboyCompanionService_KillSDM {
 // src: reasoned name. A singleton with a virtual destructor in vtable slot 0.
-struct ShutdownSingleton {
-    virtual ~ShutdownSingleton();
+struct PipboyCompanionService {
+    virtual ~PipboyCompanionService();
 };
 
-extern ShutdownSingleton* BSTSingletonSDMBase_pinstanceS_PipboyCompanionService;  // the singleton
+extern PipboyCompanionService* BSTSingletonSDMBase_pinstanceS_PipboyCompanionService;  // the singleton
 
-void BSCompanionService_PipboyCompanionService_Shutdown(ShutdownSingleton* singleton);  // stops it
+void BSCompanionService_PipboyCompanionService_Shutdown(PipboyCompanionService* singleton);  // stops it
 
 // src: reasoned name (one instance of a teardown). Stops the singleton, destroys it (without freeing) and forgets
 // it.
@@ -1342,7 +1342,7 @@ void BSCompanionService_PipboyCompanionService_KillSDM()
 {
     BSCompanionService_PipboyCompanionService_Shutdown(BSTSingletonSDMBase_pinstanceS_PipboyCompanionService);
     if (BSTSingletonSDMBase_pinstanceS_PipboyCompanionService) {
-        BSTSingletonSDMBase_pinstanceS_PipboyCompanionService->~ShutdownSingleton();
+        BSTSingletonSDMBase_pinstanceS_PipboyCompanionService->~PipboyCompanionService();
         BSTSingletonSDMBase_pinstanceS_PipboyCompanionService = 0;
     }
 }

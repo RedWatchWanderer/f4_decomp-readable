@@ -338,7 +338,7 @@ struct ObjectTypeInfo {
     uint8_t field_10[8];
 };
 
-struct Factory {
+struct IObjectHandlePolicy {
     virtual void slot_00();
     virtual void slot_01();
     virtual void slot_02();
@@ -401,7 +401,7 @@ struct IVirtualMachine {
     virtual void slot_30();
     virtual void slot_31();
     virtual void slot_32();
-    virtual Factory* slot_33();
+    virtual IObjectHandlePolicy* slot_33();
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -410,7 +410,7 @@ extern char MemoryManager_Instance_cbuffer;
 TypeInfo* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(TypeInfo* result, Object** object, int flag);
 ObjectTypeInfo* BSScript_TypeInfo_GetObjectTypeInfo(TypeInfo* type);
 void* BSFixedString_QString(void* key);
-void BSScript_Internal_BindCObject_BGSLocation_BGSBGSLocAliasBindings(Object** object, void* name, Factory* factory, IVirtualMachine* context);
+void BSScript_Internal_BindCObject_BGSLocation_BGSBGSLocAliasBindings(Object** object, void* name, IObjectHandlePolicy* factory, IVirtualMachine* context);
 TypeInfo* BSScript_TypeInfo_ctor_ObjectTypeInfo(TypeInfo* result, ObjectTypeInfo* info, int flag);
 void BSScript_Variable_Cleanup(VariableValue* variable);
 void BSScript_Variable_FromObject_BSScriptVariable(Variable* variable, Object** object);
@@ -1109,12 +1109,12 @@ extern "C" {
     void* __fastcall BSScript_Object_GetHandle(void* sub);
 }
 
-struct Mgr {
+struct IObjectHandlePolicy {
     virtual void v0();
     virtual bool __fastcall Check(uint32_t id, void* val);
 };
 
-extern "C" Mgr* BSScript_Object_pHandlePolicy;
+extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name

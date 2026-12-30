@@ -29,15 +29,15 @@ void finishLoadedObjecthkbKeyframeBonesModifier(void* object)
 
 // @f4 0x141de4c60
 namespace ns_cleanupLoadedObjecthkbKeyframeBonesModifier {
-struct Object;
+struct hkbKeyframeBonesModifier;
 
-struct Object
+struct hkbKeyframeBonesModifier
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthkbKeyframeBonesModifier(Object* p)
+void cleanupLoadedObjecthkbKeyframeBonesModifier(hkbKeyframeBonesModifier* p)
 {
     p->vf0(0);
 }

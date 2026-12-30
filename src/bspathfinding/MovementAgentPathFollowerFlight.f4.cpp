@@ -248,16 +248,16 @@ struct BSReadWriteLock
     volatile uint32_t lockCount;
 };
 
-class Owner
+class IMovementState
 {
 public:
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
+    virtual void DoGetNumericID();
+    virtual void DoGetPathingLocation();
+    virtual void DoGetLocation();
+    virtual void DoGetEulerAngles();
+    virtual void DoGetMovementSpeed();
+    virtual void DoGetAnimationSpeed();
     virtual float GetScale();   // 0x38
 };
 
@@ -311,7 +311,7 @@ bool MovementAgentPathFollowerFlight::MovementAgentPathFollowerFlight_CalculateA
     bool result = false;
     if (state == 1 && path && path->count > 0)
     {
-        Owner* owner = *(Owner**)((char*)this - 0x30);
+        IMovementState* owner = *(IMovementState**)((char*)this - 0x30);
         float desired = owner->GetScale() * afTime + base;
         float limit = segment.BSBezierCurve_QApproximateLength();
         if (!(desired >= limit))
@@ -497,7 +497,7 @@ public:
 };
 
 // A source of saved values read one at a time.
-class Unknown_Reader {
+class BSPathingStreamRead {
 public:
     virtual void Unk00();
     virtual void ReadValue(uint32_t* value);
@@ -518,7 +518,7 @@ class Unknown_Target;
 void BSBezierCurve_GenerateCurve_BSScrapArray(Unknown_Target* target, BSTArray<Unknown_Record, BSScrapArrayAllocator>& records, uint32_t value);
 
 // Reads a counted list of three-value records and a trailing value, then hands them to the target.
-void ReadBezierCurve(Unknown_Reader* reader, Unknown_Target* arCurve)
+void ReadBezierCurve(BSPathingStreamRead* reader, Unknown_Target* arCurve)
 {
     uint32_t count = 0;
     reader->ReadCount(&count);

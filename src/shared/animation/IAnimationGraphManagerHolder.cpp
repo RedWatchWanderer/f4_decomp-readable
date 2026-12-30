@@ -72,18 +72,18 @@ bool IAnimationGraphManagerHolder_lambda_4b841932_operator_call(void* context, M
 // @f4 0x14081cdb0
 namespace ns_IAnimationGraphManagerHolder_HasAnimationGraphManager {
 // src: reasoned name. A counted object handed back through an out parameter (count at +8, deleted at zero).
-class HandedBackObject {
+class BSAnimationGraphManager {
 public:
-    virtual ~HandedBackObject();
+    virtual ~BSAnimationGraphManager();
 
     void DecRef()
     {
-        if (_InterlockedDecrement(&refCount) == 0) {
+        if (_InterlockedDecrement(&uiRefCount) == 0) {
             delete this;
         }
     }
 
-    long refCount;  // 08
+    long uiRefCount;  // 08
 };
 
 // src: reasoned name. The object asked (virtual slot 4 fills a counted pointer).
@@ -93,7 +93,7 @@ public:
     virtual void NotifyAnimationGraphImpl();
     virtual void EventSuccessfullyProcessed();
     virtual void ModifyInitialAnimationStateImpl();
-    virtual bool Get(HandedBackObject** result);  // 04 (reasoned name)
+    virtual bool Get(BSAnimationGraphManager** result);  // 04 (reasoned name)
 public:
     bool HasAnimationGraphManager();
 };
@@ -101,9 +101,9 @@ public:
 // src: reasoned name. Whether virtual slot 4 hands an object back; the object itself is released at once.
 bool IAnimationGraphManagerHolder::HasAnimationGraphManager()
 {
-    HandedBackObject* spmanager = 0;
+    BSAnimationGraphManager* spmanager = 0;
     bool found = Get(&spmanager);
-    HandedBackObject* held = spmanager;
+    BSAnimationGraphManager* held = spmanager;
     if (held) {
         held->DecRef();
     }
@@ -229,9 +229,9 @@ bool IAnimationGraphManagerHolder::SaveAnimationGraphManager(IAnimationStreamWri
 
 // @f4 0x14081d120
 namespace ns_IAnimationGraphManagerHolder_LoadAnimationGraphManager {
-struct Manager {
+struct BSAnimationGraphManager {
     virtual void Release(int flags) = 0;
-    long refCount;
+    long uiRefCount;
 };
 
 struct ManagerStorage {
@@ -267,16 +267,16 @@ struct ManagerStorage {
 
 struct Holder {
     virtual void unk00() = 0;
-    virtual void unk08() = 0;
-    virtual void unk10() = 0;
-    virtual void unk18(bool value) = 0;
-    virtual void unk20(Manager** manager) = 0;
-    virtual void unk28() = 0;
-    virtual void unk30() = 0;
-    virtual void unk38() = 0;
-    virtual void unk40() = 0;
-    virtual void unk48() = 0;
-    virtual void unk50() = 0;
+    virtual void NotifyAnimationGraphImpl() = 0;
+    virtual void EventSuccessfullyProcessed() = 0;
+    virtual void ModifyInitialAnimationStateImpl(bool value) = 0;
+    virtual void GetAnimationGraphManagerImpl(BSAnimationGraphManager** manager) = 0;
+    virtual void SetAnimationGraphManagerImpl() = 0;
+    virtual void PopulateGraphNodesToTarget() = 0;
+    virtual void ConstructAnimationGraph() = 0;
+    virtual void InitializeAnimationGraphVariables() = 0;
+    virtual void SetupAnimEventSinks() = 0;
+    virtual void DoFailedToLoadGraph() = 0;
     virtual void unk58() = 0;
     virtual void unk60() = 0;
     virtual void unk68() = 0;
@@ -290,13 +290,13 @@ struct Holder {
     virtual void unka8() = 0;
     virtual void unkb0() = 0;
     virtual void unkb8() = 0;
-    virtual void unkc0(Manager** manager) = 0;
-    virtual void unkc8(Manager** manager) = 0;
+    virtual void unkc0(BSAnimationGraphManager** manager) = 0;
+    virtual void unkc8(BSAnimationGraphManager** manager) = 0;
 };
 
-struct Stream {
+struct IAnimationStreamRead {
     virtual void unk00() = 0;
-    virtual void unk08() = 0;
+    virtual void DoGetVersion() = 0;
     virtual void unk10() = 0;
     virtual void unk18() = 0;
     virtual void unk20() = 0;
@@ -311,12 +311,12 @@ struct Functor {
     bool changed;
 };
 
-bool BSAnimationGraphManager_Load(Manager* manager, Stream* stream);
-void BSAnimationGraphManager_ctor(Manager* manager);
-void BSAnimationGraphManager_dtor(Manager* manager);
-bool BSAnimationGraphManager_RevertManager(Manager* manager);
-void BSAnimationGraphManager_ForEachAnimationGraph_ResetVariableFunctor(Manager* manager, Functor* functor);
-bool BSAnimationGraphManager_Activate(Manager* manager);
+bool BSAnimationGraphManager_Load(BSAnimationGraphManager* manager, IAnimationStreamRead* stream);
+void BSAnimationGraphManager_ctor(BSAnimationGraphManager* manager);
+void BSAnimationGraphManager_dtor(BSAnimationGraphManager* manager);
+bool BSAnimationGraphManager_RevertManager(BSAnimationGraphManager* manager);
+void BSAnimationGraphManager_ForEachAnimationGraph_ResetVariableFunctor(BSAnimationGraphManager* manager, Functor* functor);
+bool BSAnimationGraphManager_Activate(BSAnimationGraphManager* manager);
 
 class IAnimationStreamRead;
 
@@ -330,9 +330,9 @@ public:
 bool IAnimationGraphManagerHolder::LoadAnimationGraphManager(IAnimationStreamRead& arReadFrom)
 {
     Holder* self = (Holder*)this;
-    Stream* arRead = (Stream*)&arReadFrom;
-    Manager* spmanager = 0;
-    self->unk20(&spmanager);
+    IAnimationStreamRead* arRead = (IAnimationStreamRead*)&arReadFrom;
+    BSAnimationGraphManager* spmanager = 0;
+    self->GetAnimationGraphManagerImpl(&spmanager);
     self->unkc0(&spmanager);
 
     bool flagOut = true;
@@ -348,9 +348,9 @@ bool IAnimationGraphManagerHolder::LoadAnimationGraphManager(IAnimationStreamRea
         else
         {
             ManagerStorage manager;
-            BSAnimationGraphManager_ctor((Manager*)&manager);
-            BSAnimationGraphManager_Load((Manager*)&manager, arRead);
-            BSAnimationGraphManager_dtor((Manager*)&manager);
+            BSAnimationGraphManager_ctor((BSAnimationGraphManager*)&manager);
+            BSAnimationGraphManager_Load((BSAnimationGraphManager*)&manager, arRead);
+            BSAnimationGraphManager_dtor((BSAnimationGraphManager*)&manager);
         }
         flag = flagOut;
     }
@@ -368,15 +368,15 @@ bool IAnimationGraphManagerHolder::LoadAnimationGraphManager(IAnimationStreamRea
             if (functor.changed != flag && BSAnimationGraphManager_Activate(spmanager))
             {
                 self->unkc0(&spmanager);
-                self->unk18(true);
+                self->ModifyInitialAnimationStateImpl(true);
             }
         }
     }
 
-    Manager* sp = spmanager;
+    BSAnimationGraphManager* sp = spmanager;
     if (sp)
     {
-        if (_InterlockedDecrement(&sp->refCount) != 0)
+        if (_InterlockedDecrement(&sp->uiRefCount) != 0)
             return flagOut;
         sp->Release(1);
         return flagOut;
@@ -663,11 +663,11 @@ void IAnimationGraphManagerHolder::IAnimationGraphManagerHolder_InitializeGraph(
 
 // @f4 0x14081d4e0
 namespace ns_IAnimationGraphManagerHolder_InitializeGraphManager {
-class RefCounted
+class BSAnimationGraphChannel
 {
 public:
     virtual void Destroy(uint32_t flags);
-    uint32_t refCount;              // 0x08
+    uint32_t uiRefCount;              // 0x08
 };
 
 class ScrapHeap;
@@ -675,7 +675,7 @@ class BSScrapArrayAllocator
 {
 public:
     ScrapHeap* allocator;                // 0x00
-    RefCounted** data;    // 0x08
+    BSAnimationGraphChannel** data;    // 0x08
     uint32_t capacity;              // 0x10
 };
 
@@ -724,7 +724,7 @@ void IAnimationGraphManagerHolder::IAnimationGraphManagerHolder_InitializeGraphM
             BSAnimationGraphManager_RegisterChannels(arspGraphManager->object, &chanA);
         BSAnimationGraphManager_Activate(arspGraphManager->object);
         Finish(arspGraphManager);
-        RefCounted** p = chanA.alloc.data;
+        BSAnimationGraphChannel** p = chanA.alloc.data;
         if (p)
         {
             uint32_t n = chanA.base.size;
@@ -733,8 +733,8 @@ void IAnimationGraphManagerHolder::IAnimationGraphManagerHolder_InitializeGraphM
                 uint64_t k = n;
                 do
                 {
-                    RefCounted* o = *p;
-                    if (o && _InterlockedDecrement((long*)&o->refCount) == 0)
+                    BSAnimationGraphChannel* o = *p;
+                    if (o && _InterlockedDecrement((long*)&o->uiRefCount) == 0)
                         o->Destroy(1);
                     ++p;
                     --k;
@@ -1002,11 +1002,11 @@ namespace ns_IAnimationGraphManagerHolder_SetAnimationGraphTargets_BSScrapArray 
 extern "C" __declspec(thread) int32_t etMemContextS;
 
 // The refcounted result object.  src: reasoned name
-class RefObject
+class BSAnimationGraphManager
 {
 public:
     virtual void DeleteThis(uint32_t uiFlags);  // 0x00
-    uint32_t m_uiRefCount;                      // 0x08
+    uint32_t uiRefCount;                      // 0x08
 };
 
 // Holds the saved thread flag.  src: reasoned name
@@ -1032,9 +1032,9 @@ public:
 extern "C" bool BSAnimationGraphManager_SetTargets(void* pResult, void* pArg, bool bFlag);
 
 // Drops one reference to the result.  src: reasoned name
-inline void ReleaseResult(RefObject* pResult)
+inline void ReleaseResult(BSAnimationGraphManager* pResult)
 {
-    if (pResult != NULL && _InterlockedDecrement((long*)&pResult->m_uiRefCount) == 0)
+    if (pResult != NULL && _InterlockedDecrement((long*)&pResult->uiRefCount) == 0)
         pResult->DeleteThis(1);
 }
 
@@ -1049,7 +1049,7 @@ bool IAnimationGraphManagerHolder::SetAnimationGraphTargets(void* arNodeToAnimat
     if (GetResult(&spheldManager))
         bHandled = BSAnimationGraphManager_SetTargets(spheldManager, arNodeToAnimateA, abMapBonesC);
 
-    ReleaseResult((RefObject*)spheldManager);
+    ReleaseResult((BSAnimationGraphManager*)spheldManager);
 
     etMemContextS = kSave.m_uiSaved;
     return bHandled;
@@ -1851,29 +1851,29 @@ void* IAnimationGraphManagerHolder_lambda_181c3e48_ctor(void** self, void* value
 
 // @f4 0x14081eb30
 namespace ns_IAnimationGraphManagerHolder_lambda_181c3e48_operator_call {
-class Target
+class IAnimationGraphManagerHolder
 {
 public:
     virtual void v00();
-    virtual void v01();
-    virtual void v02();
-    virtual void v03();
-    virtual void v04();
-    virtual void v05();
-    virtual void v06();
-    virtual void v07();
+    virtual void NotifyAnimationGraphImpl();
+    virtual void EventSuccessfullyProcessed();
+    virtual void ModifyInitialAnimationStateImpl();
+    virtual void GetAnimationGraphManagerImpl();
+    virtual void SetAnimationGraphManagerImpl();
+    virtual void PopulateGraphNodesToTarget();
+    virtual void ConstructAnimationGraph();
     virtual void Begin();
     virtual void Apply(void* arg);
 };
 
 struct Wrapper
 {
-    Target* target;   // 0x00
+    IAnimationGraphManagerHolder* target;   // 0x00
 };
 
 int IAnimationGraphManagerHolder_lambda_181c3e48_operator_call(Wrapper* self, void* arspAnimationGraph)
 {
-    Target* t = self->target;
+    IAnimationGraphManagerHolder* t = self->target;
     t->Begin();
     t->Apply(arspAnimationGraph);
     return BSContainer::Continue;
@@ -2798,22 +2798,22 @@ int BSQueuedResourceCollection_ProcessBusyHandles_lambda_f385ba4e(SlotTable* tab
 
 // @f4 0x14081f940
 namespace ns_IAnimationGraphManagerHolder_SetGraphVariableHelper_int {
-struct DataStore
+struct BSAnimationGraphManager
 {
-    virtual ~DataStore();
-    long references;
+    virtual ~BSAnimationGraphManager();
+    long uiRefCount;
 };
 
 struct StoreHandle
 {
-    DataStore* store;
+    BSAnimationGraphManager* store;
 
     StoreHandle() : store(0) {}
 
     void Release()
     {
-        DataStore* object = store;
-        if (object && _InterlockedDecrement(&object->references) == 0)
+        BSAnimationGraphManager* object = store;
+        if (object && _InterlockedDecrement(&object->uiRefCount) == 0)
         {
             delete object;
         }
@@ -2829,7 +2829,7 @@ struct NameLookup
 
 void BSFixedString_ctor_2(const void** name, const char* text);
 void BSFixedString_dtor(const void** name);
-void BSAnimationGraphManager_ForEachAnimationGraph_int(DataStore* store, NameLookup* lookup);
+void BSAnimationGraphManager_ForEachAnimationGraph_int(BSAnimationGraphManager* store, NameLookup* lookup);
 
 struct IAnimationGraphManagerHolder
 {
@@ -3216,9 +3216,9 @@ NamedOptionalByte* AnimationSystemUtils_SetGraphVariableFunctor_bool_ctor(NamedO
 // @f4 0x140820490
 namespace ns_BSTArray_dtor_BSTSmartPointer_BSAnimationGraphChannel_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAllocator {
 // A refcounted object: vtable at +0, refcount at +8.
-struct RefObject {
+struct BSAnimationGraphChannel {
     virtual void Release(int flags);
-    long refCount;
+    long uiRefCount;
 };
 
 // The owning structure: an 8-byte lock, then the heap allocator block, then the element count.
@@ -3233,15 +3233,15 @@ extern void* BSTArrayBase_dtor(void* sizeField);
 
 void* BSTArray_dtor_BSTSmartPointer_BSAnimationGraphChannel_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAllocator(BSTRefArray* self)
 {
-    RefObject** data = static_cast<RefObject**>(self->allocator.data);
+    BSAnimationGraphChannel** data = static_cast<BSAnimationGraphChannel**>(self->allocator.data);
     if (data) {
         unsigned int count = self->base.size;
         if (count != 0) {
-            RefObject** it = data;
+            BSAnimationGraphChannel** it = data;
             size_t n = count;
             do {
-                RefObject* object = *it;
-                if (object && _InterlockedDecrement(&object->refCount) == 0) {
+                BSAnimationGraphChannel* object = *it;
+                if (object && _InterlockedDecrement(&object->uiRefCount) == 0) {
                     object->Release(1);
                 }
                 ++it;
@@ -3259,16 +3259,16 @@ namespace ns_BSTObjectArena_dtor_BShkbAnimationGraph {
 extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void* q, void* page);
 extern "C" void BSTObjectArenaScrapAllocBase_dtor(void* q);
 
-struct RefObj {
+struct BShkbAnimationGraph {
     virtual void Destroy(uint32_t flags) = 0;
     volatile long refCount;
 };
 
 struct Item {
-    RefObj* ptr;
+    BShkbAnimationGraph* ptr;
 
     ~Item() {
-        RefObj* p = ptr;
+        BShkbAnimationGraph* p = ptr;
         if (p && _InterlockedDecrement(&p->refCount) == 0) {
             p->Destroy(1);
         }
@@ -3795,9 +3795,9 @@ uint32_t BSTObjectArena_Add_BShkbAnimationGraph_BSTSmartPointerIntrusiveRefCount
 namespace ns_BSTArray_Clear_BSTSmartPointer_BSAnimationGraphChannel_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAllocator {
 
 // A reference-counted object deleted through its virtual destructor.
-class ScrapArrayRefObject {
+class BSAnimationGraphChannel {
 public:
-    virtual ~ScrapArrayRefObject();
+    virtual ~BSAnimationGraphChannel();
 
     volatile long refCount;
 };
@@ -3813,12 +3813,12 @@ void BSScrapArrayAllocator_Deallocate(RefObjectScrapArray* array);  // frees the
 // src: reasoned name (releases every item, optionally frees the block, and empties the array)
 void BSTArray_Clear_BSTSmartPointer_BSAnimationGraphChannel_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAllocator(RefObjectScrapArray* array, bool abFreeMemory)
 {
-    ScrapArrayRefObject** entry = static_cast<ScrapArrayRefObject**>(array->allocator.data);
+    BSAnimationGraphChannel** entry = static_cast<BSAnimationGraphChannel**>(array->allocator.data);
     if (entry) {
         if (array->base.size) {
             uint64_t remaining = array->base.size;
             do {
-                ScrapArrayRefObject* object = *entry;
+                BSAnimationGraphChannel* object = *entry;
                 if (object && _InterlockedDecrement(&object->refCount) == 0)
                     delete object;
                 ++entry;
@@ -3835,22 +3835,22 @@ void BSTArray_Clear_BSTSmartPointer_BSAnimationGraphChannel_BSTSmartPointerIntru
 namespace ns_BSTObjectArena_Clear_BShkbAnimationGraph {
 extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void* q, void* page);
 
-struct RefObj {
-    virtual ~RefObj();
-    long refCount;
+struct BShkbAnimationGraph {
+    virtual ~BShkbAnimationGraph();
+    long uiRefCount;
 
     void DecRef() {
-        if (_InterlockedDecrement(&refCount) == 0) {
+        if (_InterlockedDecrement(&uiRefCount) == 0) {
             delete this;
         }
     }
 };
 
 struct Item {
-    RefObj* ptr;
+    BShkbAnimationGraph* ptr;
 
     ~Item() {
-        RefObj* p = ptr;
+        BShkbAnimationGraph* p = ptr;
         if (p) {
             p->DecRef();
         }
@@ -3925,10 +3925,10 @@ void ChunkQueue::Clear(bool abFreeMemory) {
 // @f4 0x140820dc0
 namespace ns_BSTObjectArena_ClearFront_BShkbAnimationGraph_BSTSmartPointerIntrusiveRefCount {
 // src: reasoned name. A counted object (count at +8), deleted through its virtual destructor at zero.
-class StackedCounted0 {
+class BShkbAnimationGraph {
 public:
-    virtual ~StackedCounted0();
-    long refCount;  // 08
+    virtual ~BShkbAnimationGraph();
+    long uiRefCount;  // 08
 };
 
 // src: reasoned name. A stack of counted pointers kept in 0x100-byte blocks: the block at +8, the top at +0x30 and
@@ -3937,7 +3937,7 @@ struct CountedPointerStack0 {
     void* unk00;                  // 00
     char* block;                  // 08
     char unk10[0x20];
-    StackedCounted0** top;  // 30
+    BShkbAnimationGraph** top;  // 30
     uint32_t count;               // 38
 };
 
@@ -3947,8 +3947,8 @@ void BSTObjectArena_RemoveHeadPage_BShkbAnimationGraph_BSTSmartPointerIntrusiveR
 // the next block at the end of this one) and counts one entry less.
 void BSTObjectArena_ClearFront_BShkbAnimationGraph_BSTSmartPointerIntrusiveRefCount(CountedPointerStack0* stack, bool abFreeMemory)
 {
-    StackedCounted0* object = *stack->top;
-    if (object && _InterlockedDecrement(&object->refCount) == 0) {
+    BShkbAnimationGraph* object = *stack->top;
+    if (object && _InterlockedDecrement(&object->uiRefCount) == 0) {
         delete object;
     }
     ++stack->top;

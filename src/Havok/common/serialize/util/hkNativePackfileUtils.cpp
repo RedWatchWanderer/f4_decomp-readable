@@ -20,7 +20,7 @@
 namespace ns_hkNativePackfileUtils_load {
 class hkTypeInfoRegistry;
 struct Object;
-struct Object2;
+struct hkMemoryAllocator;
 struct Object3;
 struct Object4;
 struct Object5;
@@ -30,13 +30,13 @@ struct Object7;
 struct Object
 {
     uint8_t pad0[0x58];
-    Object2* m58;
+    hkMemoryAllocator* m58;
 };
 
-struct Object2
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual Object5* vf1(int);
+    virtual Object5* blockAlloc(int);
 };
 
 struct Object3
@@ -71,10 +71,10 @@ struct Object6
 struct Object7
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void* vf4(void*, int);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void* bufFree(void*, int);
 };
 
 struct StackObj30
@@ -111,7 +111,7 @@ Object5* hkNativePackfileUtils_load(void* packfileData, int dataSize, void* user
     buf.m8 = result;
     void* result3 = hkNativePackfileUtils_load_2(packfileData, dataSize, buf.m0, result, userRegistry);
     Object* result4 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    Object5* result5 = result4->m58->vf1(0x30);
+    Object5* result5 = result4->m58->blockAlloc(0x30);
     Object5* value11;
     if (result5 != 0)
     {
@@ -134,7 +134,7 @@ Object5* hkNativePackfileUtils_load(void* packfileData, int dataSize, void* user
     buf.m8 = 0;
     if ((int)buf.mc >= 0)
     {
-        ((Object7*)hkContainerHeapAllocator_s_alloc)->vf4(buf.m0, (int)(buf.mc & 0x3fffffff));
+        ((Object7*)hkContainerHeapAllocator_s_alloc)->bufFree(buf.m0, (int)(buf.mc & 0x3fffffff));
     }
     return value11;
 }
@@ -1182,7 +1182,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -1192,7 +1192,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hkResource_operator_new(unsigned long long nbytes)
@@ -1237,15 +1237,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void LOCALNAMESPACE_hkNativeResource_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -1266,15 +1266,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void* hkBaseObject_vftable;
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -1782,22 +1782,22 @@ struct GlobalObject;
 
 struct Item;
 
-struct Resolver {
+struct hkClassNameRegistry {
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual Item* unk28(void* arg);
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void getName();
+    virtual Item* getClassByName(void* arg);
 };
 
-struct Provider {
+struct hkBuiltinTypeRegistry {
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual Resolver* unk28();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void getTypeInfoRegistry();
+    virtual hkClassNameRegistry* getClassNameRegistry();
 };
 
 struct hkNativeResource {
@@ -1818,9 +1818,9 @@ void* LOCALNAMESPACE_hkNativeResource_getContentsPointer(hkNativeResource* sourc
 {
     if (arg != 0)
     {
-        Resolver* resolver = (*reinterpret_cast<Provider**>(&hkSingleton_hkBuiltinTypeRegistry_s_instance))->unk28();
-        Item* firstItem = resolver->unk28(source->m_contentsTypeName);
-        Item* secondItem = resolver->unk28(arg);
+        hkClassNameRegistry* resolver = (*reinterpret_cast<hkBuiltinTypeRegistry**>(&hkSingleton_hkBuiltinTypeRegistry_s_instance))->getClassNameRegistry();
+        Item* firstItem = resolver->getClassByName(source->m_contentsTypeName);
+        Item* secondItem = resolver->getClassByName(arg);
         if (firstItem != 0 && secondItem != 0)
         {
             Context context;

@@ -1765,64 +1765,64 @@ struct Unknown_EntryArray {
 class Unknown_Item;
 
 // The object asked whether an item belongs in the list.
-class Unknown_Filter {
+class ExamineMenu {
 public:
     virtual void Unk000();
-    virtual void Unk008();
-    virtual void Unk010();
-    virtual void Unk018();
-    virtual void Unk020();
-    virtual void Unk028();
-    virtual void Unk030();
-    virtual void Unk038();
-    virtual void Unk040();
-    virtual void Unk048();
-    virtual void Unk050();
-    virtual void Unk058();
-    virtual void Unk060();
-    virtual void Unk068();
-    virtual void Unk070();
-    virtual void Unk078();
-    virtual void Unk080();
-    virtual void Unk088();
-    virtual void Unk090();
-    virtual void Unk098();
-    virtual void Unk0a0();
-    virtual void Unk0a8();
-    virtual void Unk0b0();
-    virtual void Unk0b8();
-    virtual void Unk0c0();
-    virtual void Unk0c8();
-    virtual void Unk0d0();
-    virtual void Unk0d8();
-    virtual void Unk0e0();
-    virtual void Unk0e8();
-    virtual void Unk0f0();
-    virtual void Unk0f8();
-    virtual void Unk100();
-    virtual void Unk108();
-    virtual void Unk110();
-    virtual void Unk118();
-    virtual void Unk120();
-    virtual void Unk128();
-    virtual void Unk130();
-    virtual void Unk138();
-    virtual void Unk140();
-    virtual void Unk148();
-    virtual void Unk150();
-    virtual void Unk158();
-    virtual void Unk160();
-    virtual void Unk168();
-    virtual void Unk170();
-    virtual void Unk178();
-    virtual void Unk180();
-    virtual void Unk188();
-    virtual void Unk190();
-    virtual void Unk198();
-    virtual void Unk1a0();
-    virtual bool Unk1a8(const Unknown_Item& item, uint16_t index);
+    virtual void Call();
+    virtual void MapCodeObjectFunctions();
+    virtual void ProcessMessage();
+    virtual void AdvanceMovie();
+    virtual void PreDisplay();
+    virtual void PostDisplay();
+    virtual void PassesRenderConditionText();
+    virtual void SetIsTopButtonBar();
+    virtual void OnMenuStackChanged();
+    virtual void OnMenuDisplayStateChanged();
+    virtual void OnAddedToMenuStack();
+    virtual void OnRemovedFromMenuStack();
+    virtual void CanAdvanceMovie();
+    virtual void CanHandleWhenDisabled();
+    virtual void OnButtonEventRelease();
+    virtual void CacheShaderFXQuadsForRenderer_Impl();
+    virtual void TransferCachedShaderFXQuadsForRenderer();
+    virtual void SetViewportRect();
+    virtual void AppendShaderFXInfos();
+    virtual void OnHideMenu();
+    virtual void UpdateMenu();
+    virtual void BuildCanceled();
+    virtual void BuildConfirmed();
+    virtual void GetWorkbenchHasInventory();
+    virtual void QCurrentModChoiceData();
+    virtual void ShowBuildFailureMessage();
+    virtual void TryCreate();
+    virtual void GetInventoryEntryEquipState();
+    virtual void ShowCurrent3D();
+    virtual void GetCurrentObj();
+    virtual void FindWeaponMods();
+    virtual void BuildPossibleModList();
+    virtual void SwitchMod();
+    virtual void NextItemPart();
+    virtual void PreviousItemPart();
+    virtual void AttachModToPreview();
+    virtual void GetInitialObjectInstanceExtra();
+    virtual void GetObjectInstanceExtra();
+    virtual void GetItemExtraDataList();
+    virtual void HighlightWeaponPart();
+    virtual void ResetHighlight();
+    virtual void CreateModdedInventoryItem();
+    virtual void RevertToInventoryItem();
+    virtual void GetCurrentName();
+    virtual void RenameCurrent();
+    virtual void UpdateItemCard();
+    virtual void UpdateItemList();
+    virtual void GetBuildConfirmButtonLabel();
+    virtual void GetBuildConfirmQuestion();
+    virtual void GetCanRepairSelectedItem();
+    virtual void GetCurrent3D();
+    virtual void GetCurrent3DLoaded();
+    virtual bool GetIsValidInventoryItem(const Unknown_Item& item, uint16_t index);
 
-    bool Accepts(const Unknown_Item& item, uint16_t index) { return Unk1a8(item, index); }
+    bool Accepts(const Unknown_Item& item, uint16_t index) { return GetIsValidInventoryItem(item, index); }
 };
 
 // The lambda's captures, all by reference.
@@ -1831,7 +1831,7 @@ struct Unknown_Lambda {
 
     Unknown_EntryArray* entries;
     uint16_t* index;
-    Unknown_Filter** filter;
+    ExamineMenu** filter;
     Unknown_Item* item;
 };
 

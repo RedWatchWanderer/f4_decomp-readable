@@ -1715,8 +1715,8 @@ struct ActorValueInfo : TESForm
     uint64_t reserved148;
     uint64_t reserved150;
     uint64_t reserved158;
-    uint64_t reserved160;
-    uint32_t reserved168;
+    uint64_t strAbbreviation_StringData_pData;
+    uint32_t iOldActorValue;
     uint32_t flags;
 };
 
@@ -3786,7 +3786,7 @@ class NiLight
 {
 public:
     virtual void Fn00();
-    virtual void Fn01();
+    virtual void DeleteThis();
     virtual const NiRTTI* GetRTTI() const;
     char pad08[0x170];
     float fValue; // +0x178
@@ -3796,12 +3796,12 @@ class NiAVObject
 {
 public:
     virtual void Fn00();
-    virtual void Fn01();
+    virtual void DeleteThis();
     virtual const NiRTTI* GetRTTI() const;
-    virtual void Fn03(); virtual void Fn04(); virtual void Fn05(); virtual void Fn06(); virtual void Fn07();
-    virtual void Fn08(); virtual void Fn09(); virtual void Fn10(); virtual void Fn11(); virtual void Fn12();
-    virtual void Fn13(); virtual void Fn14(); virtual void Fn15(); virtual void Fn16(); virtual void Fn17();
-    virtual void Fn18(); virtual void Fn19();
+    virtual void Fn03(); virtual void Fn04(); virtual void IsSwitchNode(); virtual void IsFadeNode(); virtual void IsMultiBoundNode();
+    virtual void IsGeometry(); virtual void IsTriStrips(); virtual void IsTriShape(); virtual void IsDynamicTriShape(); virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape(); virtual void IsNiGeometry(); virtual void IsNiTriBasedGeom(); virtual void IsNiTriShape(); virtual void IsParticlesGeom();
+    virtual void IsParticleSystem(); virtual void IsLinesGeom();
     virtual NiLight* IsLight(); // slot 20
 };
 

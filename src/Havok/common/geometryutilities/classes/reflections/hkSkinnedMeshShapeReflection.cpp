@@ -115,15 +115,15 @@ void finishLoadedObjecthkStorageSkinnedMeshShape(void* object)
 
 // @f4 0x141defe60
 namespace ns_cleanupLoadedObjecthkStorageSkinnedMeshShape {
-struct Object;
+struct hkStorageSkinnedMeshShape;
 
-struct Object
+struct hkStorageSkinnedMeshShape
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthkStorageSkinnedMeshShape(Object* p)
+void cleanupLoadedObjecthkStorageSkinnedMeshShape(hkStorageSkinnedMeshShape* p)
 {
     p->vf0(0);
 }
@@ -266,7 +266,7 @@ void hkSkinnedMeshShape_BoneSection_operator_delete(void* p, uint64_t __formal)
 namespace ns_hkSkinnedMeshShape_BoneSection_scalar_deleting_dtor {
 struct BoneSection;
 struct Object2;
-struct Object3;
+struct hkMemoryAllocator;
 
 struct BoneSection
 {
@@ -276,14 +276,14 @@ struct BoneSection
 struct Object2
 {
     uint8_t pad0[0x58];
-    Object3* m58; // +0x58
+    hkMemoryAllocator* m58; // +0x58
 };
 
-struct Object3
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2(BoneSection*, int);
+    virtual void blockAlloc();
+    virtual void blockFree(BoneSection*, int);
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
@@ -317,7 +317,7 @@ BoneSection* hkSkinnedMeshShape_BoneSection_scalar_deleting_dtor(BoneSection* ap
     apArg1->m_meshBuffer = 0;
     if ((apArg2 & 1) != 0)
     {
-        TlsGetValue(hkMemoryRouter_s_memoryRouter)->m58->vf2(apArg1, 0x10);
+        TlsGetValue(hkMemoryRouter_s_memoryRouter)->m58->blockFree(apArg1, 0x10);
     }
     return apArg1;
 }

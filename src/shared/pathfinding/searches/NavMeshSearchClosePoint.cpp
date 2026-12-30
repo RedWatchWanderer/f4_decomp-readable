@@ -42,7 +42,7 @@ uint8_t* InitializeNavMeshSearchClosePoint(uint8_t* fields) {
 // @f4 0x140780bc0
 namespace ns_NavMeshSearchClosePoint_dtor {
 uint64_t AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_dtor(uint64_t);
-class DispatchInterface_2d {
+class PathingRequestClosePoint {
 public:
 
     virtual uint64_t Invoke(uint32_t) = 0;
@@ -61,7 +61,7 @@ uint64_t NavMeshSearchClosePoint_dtor(uint64_t self)
     if (atomicValue3 != 0) {
         return AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_dtor(self);
     }
-    reinterpret_cast<DispatchInterface_2d*>(value2)->Invoke(1);
+    reinterpret_cast<PathingRequestClosePoint*>(value2)->Invoke(1);
     return AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_dtor(self);
 }
 }   // namespace ns_NavMeshSearchClosePoint_dtor
@@ -2046,14 +2046,14 @@ void NavmeshSearchTriangleFlagFilter::NavmeshSearchTriangleFlagFilter_dtor()
 // @f4 0x140783790
 namespace ns_BSTSmartPointer_operator_assign_NavMeshSearchClosePoint {
 // A reference-counted object; slot 0 is its deleting destructor.
-struct RefCounted {
+struct PathingRequestClosePoint {
     virtual void DeleteThis(uint32_t flags);
-    long refCount;  // 08
+    long uiRefCount;  // 08
 };
 
 // NiPointer / BSTSmartPointer.
 struct SmartPointer {
-    RefCounted* object;
+    PathingRequestClosePoint* object;
 
     SmartPointer* BSTSmartPointer_operator_assign_NavMeshSearchClosePoint(const SmartPointer& other);
 };
@@ -2061,16 +2061,16 @@ struct SmartPointer {
 // operator=: take a reference to the other pointer's object and release the old one.
 SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_NavMeshSearchClosePoint(const SmartPointer& aRhs)
 {
-    RefCounted* newObject = aRhs.object;
-    RefCounted* oldObject = object;
+    PathingRequestClosePoint* newObject = aRhs.object;
+    PathingRequestClosePoint* oldObject = object;
     if (newObject != oldObject)
     {
         if (newObject != NULL)
         {
-            _InterlockedIncrement(&newObject->refCount);
+            _InterlockedIncrement(&newObject->uiRefCount);
         }
         object = newObject;
-        if (oldObject != NULL && _InterlockedDecrement(&oldObject->refCount) == 0)
+        if (oldObject != NULL && _InterlockedDecrement(&oldObject->uiRefCount) == 0)
         {
             oldObject->DeleteThis(1);
         }

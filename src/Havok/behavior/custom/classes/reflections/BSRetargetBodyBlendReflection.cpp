@@ -18,14 +18,14 @@ void finishLoadedObjectBSRetargetBodyBlend(void* apThis)
 namespace ns_cleanupLoadedObjectBSRetargetBodyBlend {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct BSRetargetBodyBlend;
 
-struct Object
+struct BSRetargetBodyBlend
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjectBSRetargetBodyBlend(Object* p)
+void cleanupLoadedObjectBSRetargetBodyBlend(BSRetargetBodyBlend* p)
 {
     p->vf0(0);
 }

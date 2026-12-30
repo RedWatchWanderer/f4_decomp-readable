@@ -320,15 +320,15 @@ class Main {
 public:
     virtual void Unk00();
     virtual void ProcessEvent();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0A();
+    virtual void UnmuteAudio();
+    virtual void PauseMusic();
+    virtual void UnPauseMusic();
+    virtual void SuspendAudioThread();
+    virtual void ResumeAudioThread();
+    virtual void LockRenderer();
+    virtual void UnlockRenderer();
+    virtual void GetScreenWidth();
+    virtual void GetScreenHeight();
     virtual bool IsRenderTargetBound();
 
     char pad08[0x41 - 0x08];

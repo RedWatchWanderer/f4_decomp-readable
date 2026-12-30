@@ -33,14 +33,14 @@ void finishLoadedObjecthkpRagdollLimitsData(uint64_t *p,int finishing)
 namespace ns_cleanupLoadedObjecthkpRagdollLimitsData {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkpRagdollLimitsData;
 
-struct Object
+struct hkpRagdollLimitsData
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkpRagdollLimitsData(Object* p)
+void cleanupLoadedObjecthkpRagdollLimitsData(hkpRagdollLimitsData* p)
 {
     p->vf0(0);
 }

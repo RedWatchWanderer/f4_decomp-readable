@@ -1283,7 +1283,7 @@ struct TableEntry {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_PipboyWorkshopData_3(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
@@ -1313,7 +1313,7 @@ namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedStringCS_i
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedStringCS_int_PipboyWorkshopData_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
@@ -1343,7 +1343,7 @@ namespace ns_BSTScatterTableKernel_GetAt_PipboyWorkshopData_4 {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_PipboyWorkshopData_4(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
@@ -2372,16 +2372,16 @@ void init_bhkConvert_vHk2BSScaleSC_PipboyWorkshopData()
 
 // @f4 0x142bd4520
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyWorkshopData {
-struct ReferenceObject
+struct NiRefObject
 {
-    virtual ~ReferenceObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
     volatile long references;
 };
 
 struct ReferenceEntry
 {
-    ReferenceObject* object;
+    NiRefObject* object;
     uint64_t entryState;
 };
 
@@ -2393,7 +2393,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pip
     ReferenceEntry* cursor = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + 0x200000;
     do
     {
-        ReferenceObject* object = (--cursor)->object;
+        NiRefObject* object = (--cursor)->object;
         if (object && (_InterlockedDecrement(&object->references) & 0x3ff) == 0)
         {
             object->DeleteThis();

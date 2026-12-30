@@ -205,20 +205,20 @@ void hkBufferedStreamWriter::flush()
 
 // @f4 0x1418973f0
 namespace ns_hkBufferedStreamWriter_isOk {
-struct Provider
+struct hkStreamWriter
 {
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual uint8_t* unk20(uint8_t* out);
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual uint8_t* isOk(uint8_t* out);
 };
 
 struct Container
 {
     uint64_t unk00;
     uint64_t unk08;
-    Provider* provider;
+    hkStreamWriter* provider;
     uint64_t unk18;
     uint32_t firstCount;
     uint32_t secondCount;
@@ -228,11 +228,11 @@ uint8_t* hkBufferedStreamWriter_isOk(Container* container, uint8_t* result)
 {
     uint8_t local;
     uint8_t* found;
-    Provider* provider = container->provider;
+    hkStreamWriter* provider = container->provider;
 
     if (provider != 0)
     {
-        found = provider->unk20(&local);
+        found = provider->isOk(&local);
     }
     else
     {
@@ -255,7 +255,7 @@ struct Provider
     void* unk08;
     void* unk10;
     void* unk18;
-    void* unk20;
+    void* m_parentIndices_m_data;
     void* unk28;
     void* unk30;
     void* unk38;
@@ -475,15 +475,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkBufferedStreamWriter_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {

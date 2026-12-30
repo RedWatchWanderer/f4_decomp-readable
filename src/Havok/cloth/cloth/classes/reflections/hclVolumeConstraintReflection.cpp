@@ -19,14 +19,14 @@ void cleanupLoadedObjecthclVolumeConstraintApplyData()
 namespace ns_cleanupLoadedObjecthclVolumeConstraint {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hclVolumeConstraint;
 
-struct Object
+struct hclVolumeConstraint
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthclVolumeConstraint(Object* p)
+void cleanupLoadedObjecthclVolumeConstraint(hclVolumeConstraint* p)
 {
     p->vf0(0);
 }
@@ -142,8 +142,8 @@ void hkArray_hclVolumeConstraint_FrameData_hkContainerHeapAllocator_dtor(Physics
 // @f4 0x141e04d00
 namespace ns_hclVolumeConstraint_dtor {
 // Reference: saved FNV hkxattributeholder.cpp two-array cleanup; own task0949 allocator helper; target strides32/32 independently verified and global allocator.
-struct Allocator {virtual void slot0();virtual void slot1();virtual void slot2();virtual void slot3();virtual void ReturnMemory(void*,unsigned);};extern Allocator hkContainerHeapAllocator_s_alloc;
-template<class T>struct Array {T* data;int count;unsigned capacity;void Clear(Allocator* allocator){count=0;if((capacity&0x80000000)==0)allocator->ReturnMemory(data,(capacity&0x3fffffff)*sizeof(T));data=0;capacity=0x80000000;}};
+struct hkMemoryAllocator {virtual void slot0();virtual void blockAlloc();virtual void blockFree();virtual void bufAlloc();virtual void ReturnMemory(void*,unsigned);};extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
+template<class T>struct Array {T* data;int count;unsigned capacity;void Clear(hkMemoryAllocator* allocator){count=0;if((capacity&0x80000000)==0)allocator->ReturnMemory(data,(capacity&0x3fffffff)*sizeof(T));data=0;capacity=0x80000000;}};
 struct Entry {unsigned __int64 field0,field8,field10,field18;};
 struct hclVolumeConstraint {void* field0;void* field8;void* field10;void* field18;Array<Entry> first;Array<Entry> second;void hclConstraintSet_dtor();void hclVolumeConstraint_dtor();};
 void hclVolumeConstraint::hclVolumeConstraint_dtor(){second.Clear(&hkContainerHeapAllocator_s_alloc);first.Clear(&hkContainerHeapAllocator_s_alloc);hclConstraintSet_dtor();}

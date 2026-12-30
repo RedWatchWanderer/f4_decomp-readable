@@ -163,7 +163,7 @@ namespace ns_BSPointerHandleManager_BSUntypedPointerHandle_21_5_KillSDM {
 extern "C" void BSReadWriteLock_LockForWrite(void*);
 extern "C" void BSReadWriteLock_UnlockWrite(void*);
 
-struct RefObject {
+struct NiRefObject {
     virtual void Unused();
     virtual void Delete();
     volatile long m_refCount;
@@ -172,7 +172,7 @@ struct RefObject {
 struct HandleEntry {
     unsigned int m_flags;
     unsigned int m_pad;
-    RefObject* m_pObject;
+    NiRefObject* m_pObject;
 };
 
 struct HalfEntry {
@@ -194,9 +194,9 @@ void BSPointerHandleManager_BSUntypedPointerHandle_21_5_KillSDM()
     for (unsigned int i = 0; i < 0x200000; ++i) {
         HandleEntry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[i];
         if (entry.m_flags & 0x4000000) {
-            RefObject* pObject = entry.m_pObject;
+            NiRefObject* pObject = entry.m_pObject;
             pObject->m_refCount &= 0x3ff;
-            RefObject* pObject2 = entry.m_pObject;
+            NiRefObject* pObject2 = entry.m_pObject;
             if (pObject2 != 0) {
                 entry.m_pObject = 0;
                 long now = _InterlockedDecrement(&pObject2->m_refCount);

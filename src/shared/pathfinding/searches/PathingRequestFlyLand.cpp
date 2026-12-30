@@ -706,7 +706,7 @@ void BSTDerivedCreator_PathingRequestFlyLand_BSPathingRequest_Destroy(void*, BSP
 
 // @f4 0x140795a40
 namespace ns_BSPathingStream_Trait_unsigned_short_Read {
-struct vc0 {
+struct BSPathingStreamRead {
     virtual void s0();
     virtual void s1();
     virtual void s2();
@@ -720,14 +720,14 @@ struct vc0 {
 void BSPathingStream_Trait_unsigned_short_Read(__int64 arStream)
 {
     (*(__int64*)((char*)((__int64)(arStream))));
-    ((vc0*)((__int64)(arStream)))->s6();
+    ((BSPathingStreamRead*)((__int64)(arStream)))->s6();
     return;
 }
 }   // namespace ns_BSPathingStream_Trait_unsigned_short_Read
 
 // @f4 0x140795a50
 namespace ns_BSPathingStream_Trait_unsigned_short_Write {
-struct vc0 {
+struct BSPathingStreamWrite {
     virtual void s0();
     virtual void s1();
     virtual void s2();
@@ -741,7 +741,7 @@ struct vc0 {
 void BSPathingStream_Trait_unsigned_short_Write(__int64 arStream)
 {
     (*(__int64*)((char*)((__int64)(arStream))));
-    ((vc0*)((__int64)(arStream)))->s6();
+    ((BSPathingStreamWrite*)((__int64)(arStream)))->s6();
     return;
 }
 }   // namespace ns_BSPathingStream_Trait_unsigned_short_Write

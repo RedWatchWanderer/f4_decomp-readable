@@ -551,7 +551,7 @@ void CreateNS_NiMorphData_Create(void)
 
 // @f4 0x141c40070
 namespace ns_NiMorphData_MorphTarget_vector_deleting_dtor {
-struct vc0 {
+struct NiRefObject {
     virtual void s0();
     virtual void s1();
 };
@@ -625,7 +625,7 @@ __int64 NiMorphData_MorphTarget_vector_deleting_dtor(__int64 a0, int a1)
                     t13 = (int)_InterlockedDecrement((long*)(t11));
                     if (t13 == (int)0) {
                         v1048 = (__int64)(*(__int64*)((char*)(v1047)));
-                        ((vc0*)(v1047))->s1();
+                        ((NiRefObject*)(v1047))->s1();
                     }
                 }
                 v1062 = (__int64)(v1014);

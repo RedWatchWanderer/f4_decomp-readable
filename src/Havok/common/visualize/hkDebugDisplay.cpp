@@ -97,7 +97,7 @@ hkDebugDisplay::hkDebugDisplay() throw()
 namespace ns_hkDebugDisplay_dtor {
 struct hkDebugDisplay;
 struct Object2;
-struct Object3;
+struct hkMemoryAllocator;
 struct Object4;
 
 class hkCriticalSection;
@@ -114,23 +114,23 @@ struct hkDebugDisplay
 struct Object2
 {
     uint8_t pad0[0x58];
-    Object3* m58; // +0x58
+    hkMemoryAllocator* m58; // +0x58
 };
 
-struct Object3
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2(void*, int);
+    virtual void blockAlloc();
+    virtual void blockFree(void*, int);
 };
 
 struct Object4
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4(void*, int);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void*, int);
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
@@ -148,13 +148,13 @@ void* hkDebugDisplay_dtor(hkDebugDisplay* apArg1)
     {
         DeleteCriticalSection(value);
         Object2* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        result2->m58->vf2(value, 0x28);
+        result2->m58->blockFree(value, 0x28);
     }
     int value5 = apArg1->m_debugDisplayHandlers_m_capacityAndFlags;
     apArg1->m_debugDisplayHandlers_m_size = 0;
     if (value5 >= 0)
     {
-        ((Object4*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_debugDisplayHandlers_m_data, (value5 & 0x3fffffff) * 8);
+        ((Object4*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_debugDisplayHandlers_m_data, (value5 & 0x3fffffff) * 8);
     }
     apArg1->m_debugDisplayHandlers_m_data = 0;
     (&apArg1->m_debugDisplayHandlers_m_capacityAndFlags)[0] = 0x80000000;
@@ -368,7 +368,7 @@ void hkDebugDisplay::addGeometry(hkDisplayGeometry* geometry, unsigned __int64 i
 // @f4 0x1418e7750
 namespace ns_hkDebugDisplay_addGeometryInstance {
 struct hkDebugDisplay;
-struct Object2;
+struct hkDebugDisplayHandler;
 
 class hkCriticalSection;
 struct hkDebugDisplay
@@ -381,12 +381,12 @@ struct hkDebugDisplay
     void addGeometryInstance(void* apArg2, void* apArg3, void* apArg4, int apArg5, void* apArg6);
 };
 
-struct Object2
+struct hkDebugDisplayHandler
 {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
-    virtual void vf3(void*, void*, void*, void*, int, void*);
+    virtual void addGeometryInstance(void*, void*, void*, void*, int, void*);
 };
 
 struct StackObj70
@@ -406,8 +406,8 @@ void hkDebugDisplay::addGeometryInstance(void* instanceId, void* transform, void
         intptr_t offset = 0;
         do
         {
-            Object2* sub = (Object2*)(*(void**)((uint8_t*)m_debugDisplayHandlers_m_data + offset));
-            sub->vf3(&tmp, instanceId, transform, id, tag, shapeIdHint);
+            hkDebugDisplayHandler* sub = (hkDebugDisplayHandler*)(*(void**)((uint8_t*)m_debugDisplayHandlers_m_data + offset));
+            sub->addGeometryInstance(&tmp, instanceId, transform, id, tag, shapeIdHint);
             ++i;
             offset += 8;
         } while (i < m_debugDisplayHandlers_m_size);
@@ -2337,9 +2337,9 @@ void hkDebugDisplay::displayLitTriangle(const hkVector4f& a, const hkVector4f& b
 namespace ns_hkDebugDisplaycreate {
 extern DWORD hkMemoryRouter_s_memoryRouter;
 
-struct Object {
+struct hkMemoryAllocator {
     virtual void unk00();
-    virtual void* unk08(uint32_t size);
+    virtual void* blockAlloc(uint32_t size);
 };
 
 struct ThreadState {
@@ -2354,7 +2354,7 @@ struct ThreadState {
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    Object* allocator;
+    hkMemoryAllocator* allocator;
 };
 
 void hkDebugDisplay_ctor(void* arg);
@@ -2363,7 +2363,7 @@ void hkDebugDisplaycreate()
 {
     void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
     ThreadState* state = (ThreadState*)((char*)tls + 0x58);
-    void* result = (*(Object**)state)->unk08(0x28);
+    void* result = (*(hkMemoryAllocator**)state)->blockAlloc(0x28);
     if (result != 0)
         hkDebugDisplay_ctor(result);
 }
@@ -2417,7 +2417,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -2427,7 +2427,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hkDebugDisplay_operator_new(unsigned long long nbytes)
@@ -2458,15 +2458,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkDebugDisplay_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {

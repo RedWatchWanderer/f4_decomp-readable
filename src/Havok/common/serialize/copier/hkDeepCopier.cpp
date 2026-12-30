@@ -135,8 +135,8 @@ struct Object
 struct Copy
 {
     void* m0; // +0x0
-    void* m8; // +0x8
-    void* m10; // +0x10
+    void* original; // +0x8
+    void* klass; // +0x10
 };
 
 struct Object3
@@ -158,8 +158,8 @@ void hkArrayBase_Copy_pushBack(Object* apArg1, void* alloc, Copy* t)
     {
         Object3* sub = (Object3*)((uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 24);
         sub->m0 = t->m0;
-        sub->m8 = t->m8;
-        sub->m10 = t->m10;
+        sub->m8 = t->original;
+        sub->m10 = t->klass;
     }
     ++apArg1->m8;
 }
@@ -212,8 +212,8 @@ struct Object
 struct Copy
 {
     void* m0; // +0x0
-    void* m8; // +0x8
-    void* m10; // +0x10
+    void* original; // +0x8
+    void* klass; // +0x10
 };
 
 struct Object3
@@ -236,8 +236,8 @@ void hkArray_Copy_hkContainerHeapAllocator_pushBack(Object* apArg1, Copy* e)
     {
         Object3* sub = (Object3*)((uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 24);
         sub->m0 = e->m0;
-        sub->m8 = e->m8;
-        sub->m10 = e->m10;
+        sub->m8 = e->original;
+        sub->m10 = e->klass;
     }
     ++apArg1->m8;
 }

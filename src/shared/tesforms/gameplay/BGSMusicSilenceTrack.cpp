@@ -85,13 +85,13 @@ class BGSMusicSilenceTrack
 {
 public:
     virtual void Dummy0();
-    virtual void Dummy1();
-    virtual void Dummy2();
-    virtual void Dummy3();
-    virtual void Dummy4();
-    virtual void Dummy5();
-    virtual void Dummy6();
-    virtual void Dummy7();
+    virtual void DoUpdate();
+    virtual void DoPlay();
+    virtual void DoPause();
+    virtual void DoFinish();
+    virtual void GetDurationImpl();
+    virtual void GetType();
+    virtual void TestCanPlay();
     virtual int GetState();
 
     void BGSMusicSilenceTrack_DoUpdate();

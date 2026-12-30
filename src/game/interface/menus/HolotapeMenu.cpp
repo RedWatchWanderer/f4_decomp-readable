@@ -821,25 +821,25 @@ void HolotapeMenu_GetTextReplaceFormID(HolotapeMenu* a, void* apStringKey, Value
 
 // @f4 0x140b83740
 namespace ns_HolotapeMenu_lambda_1992e45b_operator_call {
-class Object
+class BGSBaseAlias
 {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
+    virtual void Load();
+    virtual void InitItem();
+    virtual void QType();
+    virtual void QExternalQuest();
+    virtual void ClearExternalQuest();
     virtual void Update();      // 0x30
 };
 
 struct Visitor
 {
-    uint32_t HolotapeMenu_lambda_1992e45b_operator_call(Object* object);
+    uint32_t HolotapeMenu_lambda_1992e45b_operator_call(BGSBaseAlias* object);
 };
 
 // Visit callback: updates the object (if any) and continues (1).
-uint32_t Visitor::HolotapeMenu_lambda_1992e45b_operator_call(Object* apAlias)
+uint32_t Visitor::HolotapeMenu_lambda_1992e45b_operator_call(BGSBaseAlias* apAlias)
 {
     if (apAlias)
         apAlias->Update();
@@ -1970,7 +1970,7 @@ void* HolotapeSaveData_scalar_deleting_dtor(uint8_t* self, uint32_t flags) {
 // @f4 0x140b84680
 namespace ns_PipboyHolotapeMenu_scalar_deleting_dtor {
 struct PipboyHolotapeMenu;
-class Type;
+class MemoryHeap;
 
 struct PipboyHolotapeMenu
 {
@@ -1981,26 +1981,26 @@ struct PipboyHolotapeMenu
 	void** pVtablee0;
 };
 
-class Type
+class MemoryHeap
 {
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
+	virtual void CreateArena();
+	virtual void DestroyArena();
+	virtual void ArenaIsEmpty();
+	virtual void CreateHeap();
+	virtual void SetLimitHandler();
+	virtual void SetLimit();
+	virtual void AddRef();
+	virtual void Release();
 	virtual void V9();
 	virtual void V10();
-	virtual void V11();
-	virtual void V12(PipboyHolotapeMenu*);
+	virtual void Realloc();
+	virtual void Free(PipboyHolotapeMenu*);
 };
 
-extern Type* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern void* PipboyHolotapeMenu_vftable_SWFToCodeFunctionHandler[];
 extern void* PipboyHolotapeMenu_vftable_BSInputEventUser[];
 extern void* PipboyHolotapeMenu_vftable[];
@@ -2021,7 +2021,7 @@ PipboyHolotapeMenu* PipboyHolotapeMenu_scalar_deleting_dtor(PipboyHolotapeMenu* 
 	HolotapeMenu_dtor(apThis);
 	if (((unsigned char)((unsigned int)auiArg1) & 1))
 	{
-	Scaleform_Memory_pGlobalHeap->V12(apThis);
+	Scaleform_Memory_pGlobalHeap->Free(apThis);
 	}
 	return apThis;
 }
@@ -2030,7 +2030,7 @@ PipboyHolotapeMenu* PipboyHolotapeMenu_scalar_deleting_dtor(PipboyHolotapeMenu* 
 // @f4 0x140b84700
 namespace ns_TerminalHolotapeMenu_scalar_deleting_dtor {
 struct TerminalHolotapeMenu;
-class Type;
+class MemoryHeap;
 
 struct TerminalHolotapeMenu
 {
@@ -2041,26 +2041,26 @@ struct TerminalHolotapeMenu
 	void** pVtablee0;
 };
 
-class Type
+class MemoryHeap
 {
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
+	virtual void CreateArena();
+	virtual void DestroyArena();
+	virtual void ArenaIsEmpty();
+	virtual void CreateHeap();
+	virtual void SetLimitHandler();
+	virtual void SetLimit();
+	virtual void AddRef();
+	virtual void Release();
 	virtual void V9();
 	virtual void V10();
-	virtual void V11();
-	virtual void V12(TerminalHolotapeMenu*);
+	virtual void Realloc();
+	virtual void Free(TerminalHolotapeMenu*);
 };
 
-extern Type* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern void* TerminalHolotapeMenu_vftable_SWFToCodeFunctionHandler[];
 extern void* TerminalHolotapeMenu_vftable_BSInputEventUser[];
 extern void* TerminalHolotapeMenu_vftable[];
@@ -2076,7 +2076,7 @@ TerminalHolotapeMenu* TerminalHolotapeMenu_scalar_deleting_dtor(TerminalHolotape
 	HolotapeMenu_dtor(apThis);
 	if (((unsigned char)((unsigned int)auiArg1) & 1))
 	{
-	Scaleform_Memory_pGlobalHeap->V12(apThis);
+	Scaleform_Memory_pGlobalHeap->Free(apThis);
 	}
 	return apThis;
 }

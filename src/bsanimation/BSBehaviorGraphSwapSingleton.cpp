@@ -354,14 +354,14 @@ struct hkbBehaviorGraph
     void*   m_userData;
 };
 
-struct T
+struct hkbSymbolIdMap
 {
     virtual void V0();
     virtual void V1();
-    virtual void V2();
-    virtual void V3();
-    virtual void V4();
-    virtual int  V5(uint32_t a);
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void getExternal();
+    virtual int  getInternal(uint32_t a);
 };
 
 extern "C" void* BSBehaviorGraphSwapSingleton_GetEventSymbolMapHelper(void* a1, void* a2, void* a3);
@@ -370,9 +370,9 @@ int BSBehaviorGraphSwapSingleton_GetInternalEventID(BSBehaviorGraphSwapSingleton
 {
     if (arLocalTemplate.m_userData)
     {
-        T* p = (T*)BSBehaviorGraphSwapSingleton_GetEventSymbolMapHelper(self, arRootBehavior, &arLocalTemplate);
+        hkbSymbolIdMap* p = (hkbSymbolIdMap*)BSBehaviorGraphSwapSingleton_GetEventSymbolMapHelper(self, arRootBehavior, &arLocalTemplate);
         if (p)
-            return p->V5(aExternalID);
+            return p->getInternal(aExternalID);
     }
     return aExternalID;
 }
@@ -2598,9 +2598,9 @@ struct Object2;
 
 struct SymbolMapCollection
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
-    void* m10; // +0x10
+    void* spEventSymbolMap_m_pntr; // +0x0
+    void* spVariableSymbolMap_m_pntr; // +0x8
+    void* spCharacterPropertySymbolMap_m_pntr; // +0x10
 };
 
 struct Object2
@@ -2627,21 +2627,21 @@ static inline void HkAddReference(void* p)
 
 void* SymbolMapCollection_ctor_BSBehaviorGraphSwapSingleton(Object2* apArg1, SymbolMapCollection* apArg2)
 {
-    if (apArg2->m0 != 0)
+    if (apArg2->spEventSymbolMap_m_pntr != 0)
     {
-        HkAddReference(apArg2->m0);
+        HkAddReference(apArg2->spEventSymbolMap_m_pntr);
     }
-    apArg1->m0 = apArg2->m0;
-    if (apArg2->m8 != 0)
+    apArg1->m0 = apArg2->spEventSymbolMap_m_pntr;
+    if (apArg2->spVariableSymbolMap_m_pntr != 0)
     {
-        HkAddReference(apArg2->m8);
+        HkAddReference(apArg2->spVariableSymbolMap_m_pntr);
     }
-    apArg1->m8 = apArg2->m8;
-    if (apArg2->m10 != 0)
+    apArg1->m8 = apArg2->spVariableSymbolMap_m_pntr;
+    if (apArg2->spCharacterPropertySymbolMap_m_pntr != 0)
     {
-        HkAddReference(apArg2->m10);
+        HkAddReference(apArg2->spCharacterPropertySymbolMap_m_pntr);
     }
-    apArg1->m10 = apArg2->m10;
+    apArg1->m10 = apArg2->spCharacterPropertySymbolMap_m_pntr;
     return apArg1;
 }
 }   // namespace ns_SymbolMapCollection_ctor_BSBehaviorGraphSwapSingleton
@@ -3732,19 +3732,19 @@ union RefCountWord {
         uint16_t m_valid;
     };
 };
-class RefCounted {
+class hkReferencedObject {
 public:
     virtual void Slot0();
     virtual void Slot1();
-    virtual void Slot2();
+    virtual void getClassType();
     virtual void Release();
     RefCountWord m_word;
 };
 struct ManagedArray {
     BSTArrayHeapAllocator m_alloc;
     BSTArrayBase m_base;
-    RefCounted* m_p18;
-    RefCounted* m_p20;
+    hkReferencedObject* m_p18;
+    hkReferencedObject* m_p20;
 };
 extern "C" void BSTArray_BehaviorGraphSwapData_BSTArrayHeapAllocator_DestructItems(void* array, uint32_t begin, uint32_t count);
 extern "C" void BSTArrayBase_dtor(void* base);
@@ -3763,16 +3763,16 @@ static __forceinline short DecrementRef(RefCountWord* word)
 // Releases the two pointers and destroys the array.  src: reasoned name
 void DestroyManagedArray(ManagedArray* self)
 {
-    RefCounted*& slot20 = self->m_p20;
-    RefCounted* p20 = slot20;
+    hkReferencedObject*& slot20 = self->m_p20;
+    hkReferencedObject* p20 = slot20;
     if (p20 != NULL && p20->m_word.m_valid != 0) {
         if (DecrementRef(&p20->m_word) == 0)
             p20->Release();
     }
     slot20 = NULL;
 
-    RefCounted*& slot18 = self->m_p18;
-    RefCounted* p18 = slot18;
+    hkReferencedObject*& slot18 = self->m_p18;
+    hkReferencedObject* p18 = slot18;
     if (p18 != NULL && p18->m_word.m_valid != 0) {
         if (DecrementRef(&p18->m_word) == 0)
             p18->Release();
@@ -3815,9 +3815,9 @@ uint64_t BehaviorGraphSwapData_dtor(uint64_t self)
 
 // @f4 0x1416f9040
 namespace ns_hkbSymbolIdMap_dtor {
-class MemoryAllocator {
+class hkMemoryAllocator {
 public:
-    virtual ~MemoryAllocator();
+    virtual ~hkMemoryAllocator();
     virtual void* BlockAlloc(int n);
     virtual void BlockFree(void* p, int n);
     virtual void* BufAlloc(int& n);
@@ -3834,7 +3834,7 @@ struct HkArray {
     {
         size = 0;
         if (capacityAndFlags >= 0)
-            ((MemoryAllocator*)hkContainerHeapAllocator_s_alloc)->BufFree(data, (capacityAndFlags & 0x3fffffff) * (int)sizeof(T));
+            ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->BufFree(data, (capacityAndFlags & 0x3fffffff) * (int)sizeof(T));
         data = 0;
         capacityAndFlags = 0x80000000;
     }
@@ -4084,12 +4084,12 @@ Object2* BSTSmartPointer_operator_assign_BSBehaviorGraphSwapSingleton(Object2* a
 namespace ns_hkRefPtr_hkbBehaviorGraph_GlobalTransitionData_operator_assign_BSBehaviorGraphSwapSingleton {
 // src: Havok (hkReferencedObject: reference count in the low 16 bits of the dword at 0x08, size in the high 16 bits;
 // size 0 means not reference counted; deleteThisReferencedObject in slot 3)
-class LocalHkReferencedObject
+class hkReferencedObject
 {
 public:
     virtual void Unk00();
     virtual void Unk01();
-    virtual void Unk02();
+    virtual void getClassType();
     virtual void DeleteThisReferencedObject(); // slot 3
 
     void AddReference()
@@ -4135,7 +4135,7 @@ struct LocalHkRefPtr
 {
     void hkRefPtr_hkbBehaviorGraph_GlobalTransitionData_operator_assign(const LocalHkRefPtr& other);
 
-    LocalHkReferencedObject* object;
+    hkReferencedObject* object;
 };
 
 // operator=: takes a reference to the other object, drops the old one.
@@ -4510,7 +4510,7 @@ void* SubGraphVariableSymbolMap_scalar_deleting_dtor(hkReferencedObject* self, u
 namespace ns_hkbSymbolIdMap_scalar_deleting_dtor {
 struct hkbSymbolIdMap;
 struct Object2;
-struct Object3;
+struct hkMemoryAllocator;
 
 struct hkbSymbolIdMap
 {
@@ -4521,14 +4521,14 @@ struct hkbSymbolIdMap
 struct Object2
 {
     uint8_t pad0[0x58];
-    Object3* m58; // +0x58
+    hkMemoryAllocator* m58; // +0x58
 };
 
-struct Object3
+struct hkMemoryAllocator
 {
     virtual void unk0();
-    virtual void unk8();
-    virtual void* unk10(void*, int);
+    virtual void blockAlloc();
+    virtual void* blockFree(void*, int);
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
@@ -4546,7 +4546,7 @@ void* hkbSymbolIdMap_scalar_deleting_dtor(hkbSymbolIdMap* apArg1, int apArg2)
             value2 = apArg1->ma;
         }
         Object2* result2 = (Object2*)(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        result2->m58->unk10(apArg1, value2);
+        result2->m58->blockFree(apArg1, value2);
         value5 = value2;
     }
     return apArg1;
@@ -5881,7 +5881,7 @@ namespace ns_BSTScatterTableBase_GetAtImpl_BSBehaviorGraphSwapSingleton {
 struct HashTable {
     uint32_t field_00;
     uint32_t capacity;
-    uint64_t field_08;
+    uint64_t m_next;
     HashEntry* sentinel;
     uint64_t field_18;
     HashEntry* entries;
@@ -7681,7 +7681,7 @@ class GlobalTransitionData
 public:
     virtual ~GlobalTransitionData();
     virtual void Unk_08();
-    virtual void Unk_10();
+    virtual void getClassType();
     virtual void DeleteThis();
 
     union
@@ -7723,7 +7723,7 @@ class SubGraphCharacterPropertySymbolMap
 public:
     virtual ~SubGraphCharacterPropertySymbolMap();
     virtual void Unk_08();
-    virtual void Unk_10();
+    virtual void getClassType();
     virtual void DeleteThis();
 
     union
@@ -7765,7 +7765,7 @@ class SubGraphEventSymbolMap
 public:
     virtual ~SubGraphEventSymbolMap();
     virtual void Unk_08();
-    virtual void Unk_10();
+    virtual void getClassType();
     virtual void DeleteThis();
 
     union

@@ -988,27 +988,27 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* manager, int* state) throw();
 void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned) throw();
 
-struct RefObj
+struct BShkbAnimationGraph
 {
-    virtual ~RefObj() throw();
-    long refCount;      // 0x8
+    virtual ~BShkbAnimationGraph() throw();
+    long uiRefCount;      // 0x8
 };
 
-RefObj* BShkbAnimationGraph_ctor(void* memory, void* source, int arg) throw();
+BShkbAnimationGraph* BShkbAnimationGraph_ctor(void* memory, void* source, int arg) throw();
 
-bool TESObjectREFR_ConstructAnimationGraph(char* self, RefObj** aspAnimGraph)
+bool TESObjectREFR_ConstructAnimationGraph(char* self, BShkbAnimationGraph** aspAnimGraph)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x3d0, 0x10, true);
-    RefObj* obj = memory ? BShkbAnimationGraph_ctor(memory, self - 0x48, 0) : 0;
-    RefObj* old = *aspAnimGraph;
+    BShkbAnimationGraph* obj = memory ? BShkbAnimationGraph_ctor(memory, self - 0x48, 0) : 0;
+    BShkbAnimationGraph* old = *aspAnimGraph;
     if (obj != old)
     {
         if (obj)
-            _InterlockedIncrement(&obj->refCount);
+            _InterlockedIncrement(&obj->uiRefCount);
         *aspAnimGraph = obj;
-        if (old && _InterlockedDecrement(&old->refCount) == 0)
+        if (old && _InterlockedDecrement(&old->uiRefCount) == 0)
             delete old;
     }
     return *aspAnimGraph != 0;
@@ -1711,7 +1711,7 @@ extern "C" void BSAnimGraphVisit_BShkbVisitor_dtor(void* self);
 
 struct Visitor {
     void* vtable;
-    void* unk08;
+    void* visited;
     uint32_t unk10;
     uint32_t unk14;
     uint8_t unk18;
@@ -1721,7 +1721,7 @@ extern "C" uint32_t TESObjectREFR_Animation_lambda_d895dbed_operator_call(void**
 {
     Visitor visitor;
     visitor.vtable = &InactiveGraphCheckVisitor_vftable;
-    visitor.unk08 = nullptr;
+    visitor.visited = nullptr;
     visitor.unk10 = 1;
     visitor.unk18 = 1;
     BShkbAnimationGraph_VisitGraph(arhkbAnimationGraph, &visitor);
@@ -2668,18 +2668,18 @@ int AnimationSystemUtils_VisithkbGraphFunctor_lambda_d895dbed_operator_call(void
 // @f4 0x140433210
 namespace ns_LoadBipedObjectsFunctor_operator_call {
 uint64_t IAnimationGraphManagerHolder_LoadAnimationGraphManager_BSTSmartPointer(uint64_t, uint64_t);
-class DispatchInterface_51 {
+class BSAnimationGraphManager {
 public:
 
     virtual uint64_t Invoke(uint32_t) = 0;
 };
-class DispatchInterface_23 {
+class IAnimationGraphManagerHolder {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t GetAnimationGraphManagerImpl(uint64_t) = 0;
 };
 
 uint8_t LoadBipedObjectsFunctor_operator_call(uint64_t arg1, uint64_t arg2, uint64_t arObjectToLoad)
@@ -2689,7 +2689,7 @@ uint8_t LoadBipedObjectsFunctor_operator_call(uint64_t arg1, uint64_t arg2, uint
     outputValue1 = 0;
     if (!(value91 == 0)) {
         const uint64_t value271 = *reinterpret_cast<const uint64_t*>(value91);
-        reinterpret_cast<DispatchInterface_23*>(value91)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1));
+        reinterpret_cast<IAnimationGraphManagerHolder*>(value91)->GetAnimationGraphManagerImpl(reinterpret_cast<uintptr_t>(&outputValue1));
     }
     const uint64_t value381 = *reinterpret_cast<const uint64_t*>(arg1);
     const uint64_t callResult461 = IAnimationGraphManagerHolder_LoadAnimationGraphManager_BSTSmartPointer(value381, reinterpret_cast<uintptr_t>(&outputValue1));
@@ -2698,7 +2698,7 @@ uint8_t LoadBipedObjectsFunctor_operator_call(uint64_t arg1, uint64_t arg2, uint
         const uint32_t atomicValue641 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value511 + 0x8)->fetch_add((static_cast<uint32_t>(callResult461) | 0xffffffffu)));
         if (!((atomicValue641 - 1) != 0)) {
             const uint64_t value731 = *reinterpret_cast<const uint64_t*>(value511);
-            reinterpret_cast<DispatchInterface_51*>(value511)->Invoke(1);
+            reinterpret_cast<BSAnimationGraphManager*>(value511)->Invoke(1);
         }
     }
     return 1;
@@ -2708,18 +2708,18 @@ uint8_t LoadBipedObjectsFunctor_operator_call(uint64_t arg1, uint64_t arg2, uint
 // @f4 0x140433270
 namespace ns_SaveBipedObjectsFunctor_operator_call {
 uint64_t IAnimationGraphManagerHolder_SaveAnimationGraphManager_BSTSmartPointer(uint64_t, uint64_t, uint8_t);
-class DispatchInterface_54 {
+class BSAnimationGraphManager {
 public:
 
     virtual uint64_t Invoke(uint32_t) = 0;
 };
-class DispatchInterface_23 {
+class IAnimationGraphManagerHolder {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t GetAnimationGraphManagerImpl(uint64_t) = 0;
 };
 
 uint8_t SaveBipedObjectsFunctor_operator_call(uint64_t arg1, uint64_t arg2, uint64_t arObjectToSave)
@@ -2729,7 +2729,7 @@ uint8_t SaveBipedObjectsFunctor_operator_call(uint64_t arg1, uint64_t arg2, uint
     outputValue1 = 0;
     if (!(value91 == 0)) {
         const uint64_t value271 = *reinterpret_cast<const uint64_t*>(value91);
-        reinterpret_cast<DispatchInterface_23*>(value91)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1));
+        reinterpret_cast<IAnimationGraphManagerHolder*>(value91)->GetAnimationGraphManagerImpl(reinterpret_cast<uintptr_t>(&outputValue1));
     }
     const uint64_t value381 = *reinterpret_cast<const uint64_t*>(arg1);
     const uint64_t callResult491 = IAnimationGraphManagerHolder_SaveAnimationGraphManager_BSTSmartPointer(value381, reinterpret_cast<uintptr_t>(&outputValue1), 1);
@@ -2738,7 +2738,7 @@ uint8_t SaveBipedObjectsFunctor_operator_call(uint64_t arg1, uint64_t arg2, uint
         const uint32_t atomicValue671 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value541 + 0x8)->fetch_add((static_cast<uint32_t>(callResult491) | 0xffffffffu)));
         if (!((atomicValue671 - 1) != 0)) {
             const uint64_t value761 = *reinterpret_cast<const uint64_t*>(value541);
-            reinterpret_cast<DispatchInterface_54*>(value541)->Invoke(1);
+            reinterpret_cast<BSAnimationGraphManager*>(value541)->Invoke(1);
         }
     }
     return 1;

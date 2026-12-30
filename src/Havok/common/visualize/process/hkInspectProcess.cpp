@@ -500,8 +500,8 @@ void myTrackedObjectCallback(void*, const void*, char, uint64_t, void*);
 struct hkProcessContext { void* methods; hkVisualDebugger* owner; };
 struct Contexts { hkProcessContext** data; int size; int capacity; };
 struct Cache { Cache* hkPlatformObjectWriter_Cache_ctor(); char entries[64]; };
-struct Allocator { virtual void release(); virtual void* allocate(int bytes); };
-struct Router { char localStorage[0x58]; Allocator* heap; };
+struct hkMemoryAllocator { virtual void release(); virtual void* allocate(int bytes); };
+struct Router { char localStorage[0x58]; hkMemoryAllocator* heap; };
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 struct ObjectArray {
@@ -662,7 +662,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -672,7 +672,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hkInspectProcess_operator_new(unsigned long long nbytes)
@@ -730,15 +730,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkInspectProcess_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {

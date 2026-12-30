@@ -1167,12 +1167,12 @@ extern LocalObject hkContainerHeapAllocator_s_alloc;
 
 // The heap's interface as this function uses it: a virtual buffer request that
 // takes the wanted byte count and writes back the byte count it handed out.
-class BufferHeap {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void* unk18(int& byteCount);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void* bufAlloc(int& byteCount);
 };
 
 // A block of 32-bit items with its item count and its capacity, whose top bit
@@ -1181,10 +1181,10 @@ struct ItemArray {
     enum { kNotOwned = 0x80000000 };
 
     // Requests room for count items; count comes back as the room really given.
-    static uint32_t* Allocate(BufferHeap& heap, int& count)
+    static uint32_t* Allocate(hkMemoryAllocator& heap, int& count)
     {
         int byteCount = count * static_cast<int>(sizeof(uint32_t));
-        uint32_t* block = static_cast<uint32_t*>(heap.unk18(byteCount));
+        uint32_t* block = static_cast<uint32_t*>(heap.bufAlloc(byteCount));
         count = byteCount / static_cast<int>(sizeof(uint32_t));
         return block;
     }
@@ -1202,7 +1202,7 @@ ItemArray* hkArray_float_hkContainerHeapAllocator_ctor(ItemArray* array, int n)
     array->capacityAndFlags = static_cast<int>(ItemArray::kNotOwned);
     int size = n;
     uint32_t* block = n != 0
-        ? ItemArray::Allocate(*reinterpret_cast<BufferHeap*>(reinterpret_cast<Allocator*>(&hkContainerHeapAllocator_s_alloc)), n)
+        ? ItemArray::Allocate(*reinterpret_cast<hkMemoryAllocator*>(reinterpret_cast<Allocator*>(&hkContainerHeapAllocator_s_alloc)), n)
         : 0;
     array->size = size;
     array->data = block;
@@ -1218,9 +1218,9 @@ class hkContainerHeapAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 
@@ -1263,13 +1263,13 @@ template void hkArray<Elem, hkContainerHeapAllocator>::clearAndDeallocate();
 namespace ns_hkaSplineCompressedAnimation_PerTrackCompressionParams_dtor {
 class LocalObject;
 
-class MemoryAllocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t size);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t size);
 };
 
 struct Block {
@@ -1284,9 +1284,9 @@ struct PerTrackCompressionParams {
 
 extern LocalObject hkContainerHeapAllocator_s_alloc;
 
-static inline MemoryAllocator* Allocator()
+static inline hkMemoryAllocator* Allocator()
 {
-    return reinterpret_cast<MemoryAllocator*>(reinterpret_cast<uint8_t*>(&hkContainerHeapAllocator_s_alloc));
+    return reinterpret_cast<hkMemoryAllocator*>(reinterpret_cast<uint8_t*>(&hkContainerHeapAllocator_s_alloc));
 }
 
 static inline void ClearBlock(Block* block, uint32_t itemSize)
@@ -1294,7 +1294,7 @@ static inline void ClearBlock(Block* block, uint32_t itemSize)
     uint32_t capacity = block->capacity;
     block->size = 0;
     if ((int)capacity >= 0)
-        Allocator()->unk20(block->data, (capacity & 0x3fffffff) * itemSize);
+        Allocator()->bufFree(block->data, (capacity & 0x3fffffff) * itemSize);
     block->data = 0;
     block->capacity = 0x80000000;
 }
@@ -1429,9 +1429,9 @@ class hkContainerHeapAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 

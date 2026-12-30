@@ -410,7 +410,7 @@ namespace ns_HUDExplosivesDataModel_lambda_261214bc_operator_call {
 // addr: 0x14070dfe0
 // src: reasoned; PC_PDB_2019 0x14070dfe0 (lambda operator() in BGSProcedureUseMagic, params __formal, ahRef, local spref)
 
-struct LocalBSHandleRefObject {
+struct NiRefObject {
     virtual void V00();
     virtual void DeleteThis();
     long m_uiRefCount;
@@ -418,7 +418,7 @@ struct LocalBSHandleRefObject {
 
 struct LocalTESObjectREFR {
     char pad00[0x20];
-    LocalBSHandleRefObject handleRef;
+    NiRefObject handleRef;
 };
 
 template <class T>
@@ -427,7 +427,7 @@ struct NiPointer {
 
     ~NiPointer() throw() {
         if (m_pObject) {
-            LocalBSHandleRefObject* ref = &m_pObject->handleRef;
+            NiRefObject* ref = &m_pObject->handleRef;
             if ((_InterlockedDecrement(&ref->m_uiRefCount) & 0x3ff) == 0) {
                 ref->DeleteThis();
             }

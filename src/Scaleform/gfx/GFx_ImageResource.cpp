@@ -169,7 +169,7 @@ void* Scaleform_RefCountBase_scalar_deleting_dtor_ImageFileInfoKeyData(void* apT
 // @f4 0x1423a1c80
 namespace ns_Scaleform_GFx_ImageFileInfoKeyData_scalar_deleting_dtor {
 struct ImageFileInfoKeyData;
-class Type;
+class MemoryHeap;
 
 struct ImageFileInfoKeyData
 {
@@ -180,26 +180,26 @@ struct ImageFileInfoKeyData
 	unsigned __int64 u28;
 };
 
-class Type
+class MemoryHeap
 {
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
+	virtual void CreateArena();
+	virtual void DestroyArena();
+	virtual void ArenaIsEmpty();
+	virtual void CreateHeap();
+	virtual void SetLimitHandler();
+	virtual void SetLimit();
+	virtual void AddRef();
+	virtual void Release();
 	virtual void V9();
 	virtual void V10();
-	virtual void V11();
-	virtual void V12(ImageFileInfoKeyData*);
+	virtual void Realloc();
+	virtual void Free(ImageFileInfoKeyData*);
 };
 
-extern Type* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountNTSImpl_Release(unsigned __int64);
 void Scaleform_RefCountImpl_Release(unsigned __int64);
 void Scaleform_RefCountImplCore_dtor(ImageFileInfoKeyData*);
@@ -224,7 +224,7 @@ ImageFileInfoKeyData* Scaleform_GFx_ImageFileInfoKeyData_scalar_deleting_dtor(Im
 	Scaleform_RefCountImplCore_dtor(apThis);
 	if (((unsigned char)((unsigned int)auiArg1) & 1))
 	{
-	Scaleform_Memory_pGlobalHeap->V12(apThis);
+	Scaleform_Memory_pGlobalHeap->Free(apThis);
 	}
 	return apThis;
 }

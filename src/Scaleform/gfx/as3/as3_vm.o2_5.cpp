@@ -2281,8 +2281,8 @@ struct TreeNode;
 
 struct ChunkHeader
 {
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t m_flags;
+    uint64_t m_next;
     uint64_t unk10;
     uint64_t unk18;
     struct ChunkTable* table;
@@ -2727,15 +2727,15 @@ bool Scaleform_ConstructorPOD_unsigned_int64_IsMovable()
 
 // @f4 0x1420b4250
 namespace ns_Scaleform_GFx_AS3_Multiname_IsMultiname {
-struct Object;
+struct Multiname;
 
-struct Object
+struct Multiname
 {
     int m0; // +0x0
 };
 
 
-bool Scaleform_GFx_AS3_Multiname_IsMultiname(Object* apArg1)
+bool Scaleform_GFx_AS3_Multiname_IsMultiname(Multiname* apArg1)
 {
     return ((apArg1->m0 & 3) == 2);
 }
@@ -2899,15 +2899,15 @@ uint32_t Multiname::IsNameLate()
 
 // @f4 0x1420b4360
 namespace ns_Scaleform_GFx_AS3_Value_IsNamespace_AS3_All {
-struct Object;
+struct Value;
 
-struct Object
+struct Value
 {
     int m0; // +0x0
 };
 
 
-bool Scaleform_GFx_AS3_Value_IsNamespace_AS3_All(Object* apArg1)
+bool Scaleform_GFx_AS3_Value_IsNamespace_AS3_All(Value* apArg1)
 {
     return ((apArg1->m0 & 0x1f) == 0xb);
 }
@@ -2922,13 +2922,13 @@ bool Scaleform_GFx_AS3_Value_IsNamespace_KindType(int k)
 
 // @f4 0x1420b4380
 namespace ns_Scaleform_GFx_AS3_Tracer_IsNamespaceType {
-struct Object;
+struct Tracer;
 struct Object2;
 struct Object3;
 struct Object4;
 struct Object5;
 
-struct Object
+struct Tracer
 {
     uint8_t pad0[0x20];
     Object2* m20; // +0x20
@@ -2959,7 +2959,7 @@ struct Object5
 };
 
 
-bool Scaleform_GFx_AS3_Tracer_IsNamespaceType(Object* apArg1, void* tr)
+bool Scaleform_GFx_AS3_Tracer_IsNamespaceType(Tracer* apArg1, void* tr)
 {
     return (tr == apArg1->m20->m28->m28->m1e0->mc8);
 }
@@ -5774,18 +5774,18 @@ namespace Scaleform { namespace GFx { namespace AS3
 // @f4 0x1420b56b0
 namespace ns_Scaleform_GFx_AS3_AvmButton_IsTabable_AS3_All {
 struct Obj {
-    virtual bool v0(); virtual bool v1(); virtual bool v2(); virtual bool v3(); virtual bool v4();
-    virtual bool v5(); virtual bool v6(); virtual bool v7(); virtual bool v8(); virtual bool v9();
-    virtual bool v10(); virtual bool v11(); virtual bool v12(); virtual bool v13(); virtual bool v14();
-    virtual bool v15(); virtual bool v16(); virtual bool v17(); virtual bool v18(); virtual bool v19();
-    virtual bool v20(); virtual bool v21(); virtual bool v22(); virtual bool v23(); virtual bool v24();
-    virtual bool v25(); virtual bool v26(); virtual bool v27(); virtual bool v28(); virtual bool v29();
-    virtual bool v30(); virtual bool v31(); virtual bool v32(); virtual bool v33(); virtual bool v34();
-    virtual bool v35(); virtual bool v36(); virtual bool v37(); virtual bool v38(); virtual bool v39();
-    virtual bool v40(); virtual bool v41(); virtual bool v42(); virtual bool v43(); virtual bool v44();
-    virtual bool v45(); virtual bool v46(); virtual bool v47(); virtual bool v48(); virtual bool v49();
-    virtual bool v50(); virtual bool v51(); virtual bool v52(); virtual bool v53(); virtual bool v54();
-    virtual bool v55(); virtual bool v56(); virtual bool v57(); virtual bool v58();
+    virtual bool v0(); virtual bool CreateRenderNode(); virtual bool GetMatrix(); virtual bool SetMatrix(); virtual bool GetMatrix3D();
+    virtual bool SetMatrix3D(); virtual bool GetProjectionMatrix3D(); virtual bool SetProjectionMatrix3D(); virtual bool ClearProjectionMatrix3D(); virtual bool GetViewMatrix3D();
+    virtual bool SetViewMatrix3D(); virtual bool ClearViewMatrix3D(); virtual bool UpdateViewAndPerspective(); virtual bool UpdateTransform3D(); virtual bool Has3D();
+    virtual bool GetBlendMode(); virtual bool SetBlendMode(); virtual bool GetRatio(); virtual bool SetRatio(); virtual bool SetScale9Grid();
+    virtual bool PropagateScale9GridExists(); virtual bool SetX(); virtual bool GetX(); virtual bool SetY(); virtual bool GetY();
+    virtual bool SetZ(); virtual bool GetZ(); virtual bool SetXScale(); virtual bool GetXScale(); virtual bool SetYScale();
+    virtual bool GetYScale(); virtual bool SetZScale(); virtual bool GetZScale(); virtual bool SetRotation(); virtual bool GetRotation();
+    virtual bool SetXRotation(); virtual bool GetXRotation(); virtual bool SetYRotation(); virtual bool GetYRotation(); virtual bool SetFOV();
+    virtual bool GetFOV(); virtual bool SetFocalLength(); virtual bool GetFocalLength(); virtual bool SetProjectionCenter(); virtual bool GetProjectionCenter();
+    virtual bool SetWidth(); virtual bool GetWidth(); virtual bool SetHeight(); virtual bool GetHeight(); virtual bool GetMouseX();
+    virtual bool GetMouseY(); virtual bool GetAcceptAnimMoves(); virtual bool GetContinueAnimationFlag(); virtual bool SetAcceptAnimMoves(); virtual bool GetCacheAsBitmap();
+    virtual bool SetCacheAsBitmap(); virtual bool SetFilters(); virtual bool GetFilters(); virtual bool SetVisible();
     virtual bool IsTabable();   // slot 59 (+0x1d8)  src: reasoned
     char pad[0xb8 - 8];
     uint32_t flags;
@@ -5849,18 +5849,18 @@ Scaleform::GFx::AS3::AvmButton button;
 // @f4 0x1420b5710
 namespace ns_Scaleform_GFx_AS3_AvmDisplayObjContainer_IsTabable_AS3_All {
 struct Obj {
-    virtual bool v0(); virtual bool v1(); virtual bool v2(); virtual bool v3(); virtual bool v4();
-    virtual bool v5(); virtual bool v6(); virtual bool v7(); virtual bool v8(); virtual bool v9();
-    virtual bool v10(); virtual bool v11(); virtual bool v12(); virtual bool v13(); virtual bool v14();
-    virtual bool v15(); virtual bool v16(); virtual bool v17(); virtual bool v18(); virtual bool v19();
-    virtual bool v20(); virtual bool v21(); virtual bool v22(); virtual bool v23(); virtual bool v24();
-    virtual bool v25(); virtual bool v26(); virtual bool v27(); virtual bool v28(); virtual bool v29();
-    virtual bool v30(); virtual bool v31(); virtual bool v32(); virtual bool v33(); virtual bool v34();
-    virtual bool v35(); virtual bool v36(); virtual bool v37(); virtual bool v38(); virtual bool v39();
-    virtual bool v40(); virtual bool v41(); virtual bool v42(); virtual bool v43(); virtual bool v44();
-    virtual bool v45(); virtual bool v46(); virtual bool v47(); virtual bool v48(); virtual bool v49();
-    virtual bool v50(); virtual bool v51(); virtual bool v52(); virtual bool v53(); virtual bool v54();
-    virtual bool v55(); virtual bool v56(); virtual bool v57(); virtual bool v58();
+    virtual bool v0(); virtual bool CreateRenderNode(); virtual bool GetMatrix(); virtual bool SetMatrix(); virtual bool GetMatrix3D();
+    virtual bool SetMatrix3D(); virtual bool GetProjectionMatrix3D(); virtual bool SetProjectionMatrix3D(); virtual bool ClearProjectionMatrix3D(); virtual bool GetViewMatrix3D();
+    virtual bool SetViewMatrix3D(); virtual bool ClearViewMatrix3D(); virtual bool UpdateViewAndPerspective(); virtual bool UpdateTransform3D(); virtual bool Has3D();
+    virtual bool GetBlendMode(); virtual bool SetBlendMode(); virtual bool GetRatio(); virtual bool SetRatio(); virtual bool SetScale9Grid();
+    virtual bool PropagateScale9GridExists(); virtual bool SetX(); virtual bool GetX(); virtual bool SetY(); virtual bool GetY();
+    virtual bool SetZ(); virtual bool GetZ(); virtual bool SetXScale(); virtual bool GetXScale(); virtual bool SetYScale();
+    virtual bool GetYScale(); virtual bool SetZScale(); virtual bool GetZScale(); virtual bool SetRotation(); virtual bool GetRotation();
+    virtual bool SetXRotation(); virtual bool GetXRotation(); virtual bool SetYRotation(); virtual bool GetYRotation(); virtual bool SetFOV();
+    virtual bool GetFOV(); virtual bool SetFocalLength(); virtual bool GetFocalLength(); virtual bool SetProjectionCenter(); virtual bool GetProjectionCenter();
+    virtual bool SetWidth(); virtual bool GetWidth(); virtual bool SetHeight(); virtual bool GetHeight(); virtual bool GetMouseX();
+    virtual bool GetMouseY(); virtual bool GetAcceptAnimMoves(); virtual bool GetContinueAnimationFlag(); virtual bool SetAcceptAnimMoves(); virtual bool GetCacheAsBitmap();
+    virtual bool SetCacheAsBitmap(); virtual bool SetFilters(); virtual bool GetFilters(); virtual bool SetVisible();
     virtual bool IsTabable();   // slot 59 (+0x1d8)  src: reasoned
     char pad[0xb8 - 8];
     uint32_t flags;
@@ -5931,15 +5931,15 @@ template AvmDisplayObjContainer::AvmDisplayObjContainer(DisplayObject*);
 // @f4 0x1420b5770
 namespace ns_Scaleform_GFx_AS3_AvmInteractiveObj_IsTabable {
 struct AvmInteractiveObj;
-struct Object2;
+struct DisplayObjectBase;
 
 struct AvmInteractiveObj
 {
-    Object2* __restrict m0;
+    DisplayObjectBase* __restrict m0;
     bool Scaleform_GFx_AS3_AvmInteractiveObj_IsTabable();
 };
 
-struct Object2
+struct DisplayObjectBase
 {
     virtual void vf0();
     virtual void vf1();
@@ -6233,65 +6233,65 @@ struct AvmTextField {
 
 struct Parent {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual void unk50();
-    virtual void unk58();
-    virtual void unk60();
-    virtual void unk68();
-    virtual void unk70();
-    virtual void unk78();
-    virtual void unk80();
-    virtual void unk88();
-    virtual void unk90();
-    virtual void unk98();
-    virtual void unka0();
-    virtual void unka8();
-    virtual void unkb0();
-    virtual void unkb8();
-    virtual void unkc0();
-    virtual void unkc8();
-    virtual void unkd0();
-    virtual void unkd8();
-    virtual void unke0();
-    virtual void unke8();
-    virtual void unkf0();
-    virtual void unkf8();
-    virtual void unk100();
-    virtual void unk108();
-    virtual void unk110();
-    virtual void unk118();
-    virtual void unk120();
-    virtual void unk128();
-    virtual void unk130();
-    virtual void unk138();
-    virtual void unk140();
-    virtual void unk148();
-    virtual void unk150();
-    virtual void unk158();
-    virtual void unk160();
-    virtual void unk168();
-    virtual void unk170();
-    virtual void unk178();
-    virtual void unk180();
-    virtual void unk188();
-    virtual void unk190();
-    virtual void unk198();
-    virtual void unk1a0();
-    virtual void unk1a8();
-    virtual void unk1b0();
-    virtual void unk1b8();
-    virtual void unk1c0();
-    virtual void unk1c8();
-    virtual void unk1d0();
-    virtual bool unk1d8();
+    virtual void CreateRenderNode();
+    virtual void GetMatrix();
+    virtual void SetMatrix();
+    virtual void GetMatrix3D();
+    virtual void SetMatrix3D();
+    virtual void GetProjectionMatrix3D();
+    virtual void SetProjectionMatrix3D();
+    virtual void ClearProjectionMatrix3D();
+    virtual void GetViewMatrix3D();
+    virtual void SetViewMatrix3D();
+    virtual void ClearViewMatrix3D();
+    virtual void UpdateViewAndPerspective();
+    virtual void UpdateTransform3D();
+    virtual void Has3D();
+    virtual void GetBlendMode();
+    virtual void SetBlendMode();
+    virtual void GetRatio();
+    virtual void SetRatio();
+    virtual void SetScale9Grid();
+    virtual void PropagateScale9GridExists();
+    virtual void SetX();
+    virtual void GetX();
+    virtual void SetY();
+    virtual void GetY();
+    virtual void SetZ();
+    virtual void GetZ();
+    virtual void SetXScale();
+    virtual void GetXScale();
+    virtual void SetYScale();
+    virtual void GetYScale();
+    virtual void SetZScale();
+    virtual void GetZScale();
+    virtual void SetRotation();
+    virtual void GetRotation();
+    virtual void SetXRotation();
+    virtual void GetXRotation();
+    virtual void SetYRotation();
+    virtual void GetYRotation();
+    virtual void SetFOV();
+    virtual void GetFOV();
+    virtual void SetFocalLength();
+    virtual void GetFocalLength();
+    virtual void SetProjectionCenter();
+    virtual void GetProjectionCenter();
+    virtual void SetWidth();
+    virtual void GetWidth();
+    virtual void SetHeight();
+    virtual void GetHeight();
+    virtual void GetMouseX();
+    virtual void GetMouseY();
+    virtual void GetAcceptAnimMoves();
+    virtual void GetContinueAnimationFlag();
+    virtual void SetAcceptAnimMoves();
+    virtual void GetCacheAsBitmap();
+    virtual void SetCacheAsBitmap();
+    virtual void SetFilters();
+    virtual void GetFilters();
+    virtual void SetVisible();
+    virtual bool GetVisible();
 
     uint64_t pad08;
     uint64_t pad10;
@@ -6328,7 +6328,7 @@ static inline Parent* getOwner(AvmTextField* arg)
 
 bool Scaleform_GFx_AS3_AvmTextField_IsTabable(AvmTextField* arg)
 {
-    if (!getOwner(arg)->unk1d8())
+    if (!getOwner(arg)->GetVisible())
         return false;
 
     Parent* owner = getOwner(arg);
@@ -7813,7 +7813,7 @@ void* Scaleform_GFx_AS3_VM_LoadFile(Object* apThis, void* apResult, void* file, 
 namespace ns_Scaleform_GFx_LogBase_Scaleform_GFx_DisplayObjectBase_LogError {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
-struct LogSink
+struct Log
 {
     virtual void unknown000();
     virtual void unknown008(const uint32_t& level, const char* format, va_list args);
@@ -7901,7 +7901,7 @@ struct LogContextBase
 
 struct LogContext : LogContextBase
 {
-    virtual LogSink* unknown260();
+    virtual Log* GetLog();
     uint8_t unknown008[0x10];
 };
 
@@ -7919,7 +7919,7 @@ void Scaleform_GFx_LogBase_Scaleform_GFx_DisplayObjectBase_LogError(LogBase* obj
     va_list args;
     va_start(args, pfmt);
     DisplayObjectBase* owner = static_cast<DisplayObjectBase*>(object);
-    LogSink* sink = owner->unknown260();
+    Log* sink = owner->GetLog();
     if (sink)
     {
         sink->unknown008(0x31000, pfmt, args);
@@ -8314,7 +8314,7 @@ struct Object;
 struct Object2;
 struct Object3;
 struct Object4;
-struct Object5;
+struct MemoryHeap;
 struct Object6;
 
 struct Object
@@ -8340,20 +8340,20 @@ struct Object3
 struct Object4
 {
     uint8_t pad0[0x30];
-    Object5* m30; // +0x30
+    MemoryHeap* m30; // +0x30
 };
 
-struct Object5
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void* vf10(int, void*);
 };
@@ -8385,7 +8385,7 @@ void* Scaleform_GFx_AS3_VM_MakeArray(Object* apArg1, Object6* apArg2)
 
 // @f4 0x1420b6f40
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_Array_MakeInstance {
-struct Manager {
+struct MemoryHeap {
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
@@ -8401,7 +8401,7 @@ struct Manager {
 
 struct Owner {
     uint8_t unk00[0x30];
-    Manager* manager;
+    MemoryHeap* manager;
 };
 
 struct Context {
@@ -8606,7 +8606,7 @@ Pickable<Instances::fl::Namespace> Namespace::MakeInstance(
 
 // @f4 0x1420b7150
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_Object_MakeInstance {
-struct Manager_1420b7150 {
+struct MemoryHeap {
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
@@ -8622,7 +8622,7 @@ struct Manager_1420b7150 {
 
 struct Owner_1420b7150 {
     uint8_t unk00[0x30];
-    Manager_1420b7150* manager;
+    MemoryHeap* manager;
 };
 
 struct Context_1420b7150 {
@@ -8648,7 +8648,7 @@ void** Scaleform_GFx_AS3_InstanceTraits_fl_Object_MakeInstance(void** slot, Cont
 
 // @f4 0x1420b71c0
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_XML_MakeInstance_AS3_All {
-struct Manager_1420b71c0 {
+struct MemoryHeap {
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
@@ -8664,7 +8664,7 @@ struct Manager_1420b71c0 {
 
 struct Owner_1420b71c0 {
     uint8_t unk00[0x30];
-    Manager_1420b71c0* manager;
+    MemoryHeap* manager;
 };
 
 struct Context_1420b71c0 {
@@ -8690,7 +8690,7 @@ void** Scaleform_GFx_AS3_InstanceTraits_fl_XML_MakeInstance_AS3_All(void** slot,
 
 // @f4 0x1420b7230
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_XMLList_MakeInstance_AS3_All {
-struct Manager_1420b7230 {
+struct MemoryHeap {
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
@@ -8706,7 +8706,7 @@ struct Manager_1420b7230 {
 
 struct Owner_1420b7230 {
     uint8_t unk00[0x30];
-    Manager_1420b7230* manager;
+    MemoryHeap* manager;
 };
 
 struct Context_1420b7230 {
@@ -9260,7 +9260,7 @@ struct Object;
 struct Object2;
 struct Object3;
 struct Object4;
-struct Object5;
+struct MemoryHeap;
 struct Object6;
 
 struct Object
@@ -9286,10 +9286,10 @@ struct Object3
 struct Object4
 {
     uint8_t pad0[0x30];
-    Object5* m30; // +0x30
+    MemoryHeap* m30; // +0x30
 };
 
-struct Object5
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -9339,7 +9339,7 @@ struct Object3_1420b7920;
 struct Object4_1420b7920;
 struct Object5_1420b7920;
 struct Object6_1420b7920;
-struct Object7_1420b7920;
+struct MemoryHeap;
 struct Object8_1420b7920;
 
 struct Object_1420b7920
@@ -9377,10 +9377,10 @@ struct Object5_1420b7920
 struct Object6_1420b7920
 {
     uint8_t pad0[0x30];
-    Object7_1420b7920* m30;
+    MemoryHeap* m30;
 };
 
-struct Object7_1420b7920
+struct MemoryHeap
 {
     virtual void unk0();
     virtual void unk8();
@@ -9427,7 +9427,7 @@ namespace ns_Scaleform_GFx_AS3_Value_MakeStrongRef {
 // Scaleform::GFx::AS3::Value::MakeStrongRef (symbols file)
 
 // Scaleform::MemoryHeap; slot 12 is Free(void*).
-struct MemoryHeap1420b79d0
+struct MemoryHeap
 {
     virtual void v00();
     virtual void v01();
@@ -9445,7 +9445,7 @@ struct MemoryHeap1420b79d0
 };
 
 // Scaleform::Memory::pGlobalHeap
-extern MemoryHeap1420b79d0* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct WeakProxy
 {
@@ -9628,26 +9628,26 @@ bool Value::MakeWeakRef()
 
 // @f4 0x1420b7b10
 namespace ns_Scaleform_GFx_AS3_XMLSupportImpl_MakeXML {
-struct Object;
+struct XMLSupportImpl;
 struct Object2;
 struct Object3;
-struct Object4;
+struct MemoryHeap;
 struct Object5;
 
-struct Object
+struct XMLSupportImpl
 {
-    virtual void vf0();
+    virtual void ForEachChild_GC();
     virtual void vf1();
-    virtual void vf2();
+    virtual void Finalize_GC();
     virtual void vf3();
     virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual Object2* vf11(void*);
+    virtual void EqualsXMLList();
+    virtual void EqualsQName();
+    virtual void Add();
+    virtual void ToXMLString();
+    virtual void DescribeType();
+    virtual void GetClassTraitsXML();
+    virtual Object2* GetITraitsXML(void*);
 };
 
 struct Object2
@@ -9661,10 +9661,10 @@ struct Object2
 struct Object3
 {
     uint8_t pad0[0x30];
-    Object4* m30; // +0x30
+    MemoryHeap* m30; // +0x30
 };
 
-struct Object4
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -9686,10 +9686,10 @@ struct Object5
 
 void* Scaleform_GFx_AS3_Instances_fl_XML_ctor_AS3_Obj_All(void*, Object2*);
 
-void* Scaleform_GFx_AS3_XMLSupportImpl_MakeXML(Object* apArg1, Object5* apArg2)
+void* Scaleform_GFx_AS3_XMLSupportImpl_MakeXML(XMLSupportImpl* apArg1, Object5* apArg2)
 {
     int tmp;
-    Object2* result = apArg1->vf11(apArg2);
+    Object2* result = apArg1->GetITraitsXML(apArg2);
     tmp = 0x151;
     void* result2 = result->m80->m30->vf10(result->m68, &tmp);
     if (result2 != 0)
@@ -9815,40 +9815,40 @@ bool Scaleform_Render_Image_Map()
 // @f4 0x1420b7c00
 namespace ns_Scaleform_Render_ImageDelegate_Map {
 struct ImageDelegate;
-struct Object2;
+struct Image;
 
 struct ImageDelegate
 {
     uint8_t pad0[0x28];
-    Object2* pImage; // +0x28
+    Image* pImage; // +0x28
 };
 
-struct Object2
+struct Image
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
+    virtual void AddRef();
+    virtual void Release();
+    virtual void GetImageType();
+    virtual void GetFormat();
+    virtual void GetSize();
+    virtual void GetRect();
+    virtual void GetMipmapCount();
+    virtual void Decode();
+    virtual void GetAsImage();
+    virtual void IsDelegate();
+    virtual void CreateSubImage();
+    virtual void GetUse();
+    virtual void SetMatrix();
+    virtual void GetMatrix();
+    virtual void SetMatrixInverse();
+    virtual void GetMatrixInverse();
+    virtual void Map();
 };
 
 
 void Scaleform_Render_ImageDelegate_Map(ImageDelegate* apArg1)
 {
-    apArg1->pImage->vf17();
+    apArg1->pImage->Map();
 }
 }   // namespace ns_Scaleform_Render_ImageDelegate_Map
 
@@ -10109,9 +10109,9 @@ bool* Scaleform_GFx_AS3_Tracer_MergeLists(void* context, bool* result, State* to
 
 // @f4 0x1420b9090
 namespace ns_Scaleform_GFx_InteractiveObject_ModifyOptimizedPlayList {
-struct Object
+struct InteractiveObject
 {
-    virtual void vf0();
+    virtual void GetYScale();
     virtual void vf1();
     virtual void vf2();
     virtual void vf3();
@@ -10119,7 +10119,7 @@ struct Object
     virtual void vf5();
     virtual void vf6();
     virtual void vf7();
-    virtual void vf8();
+    virtual void SetZScale();
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
@@ -10221,7 +10221,7 @@ struct Object
 
 int Scaleform_GFx_InteractiveObject_AddToOptimizedPlayList(void*);
 
-void Scaleform_GFx_InteractiveObject_ModifyOptimizedPlayList(Object* apArg1)
+void Scaleform_GFx_InteractiveObject_ModifyOptimizedPlayList(InteractiveObject* apArg1)
 {
     int result;
     unsigned int value;
@@ -11190,15 +11190,15 @@ void Scaleform_GFx_ASMovieRootBase_NotifyGamePadAnalogEvent() {
 // @f4 0x1420b9860
 namespace ns_Scaleform_GFx_AS3_MovieRoot_NotifyGamePadAnalogEvent {
 struct MovieRoot;
-struct Object2;
+struct DisplayObject;
 
 struct MovieRoot
 {
     uint8_t pad0[0x158];
-    Object2* m158; // +0x158
+    DisplayObject* m158; // +0x158
 };
 
-struct Object2
+struct DisplayObject
 {
     virtual void vf0();
     virtual void vf1();
@@ -14840,7 +14840,7 @@ struct MemoryHeap {
 
 struct HeapLimit {
     void* vptr;                                  // 0
-    int unk08;                                   // 8
+    int AllocCount;                                   // 8
     void* MemContext;                            // 16
     unsigned __int64 UserLevelLimit;             // 24 (0x18)
     unsigned __int64 LastCollectionFootprint;    // 32
@@ -14898,25 +14898,25 @@ void Scaleform_GFx_InteractiveObject_OnGettingKeyboardFocus() {
 
 // @f4 0x1420bbc60
 namespace ns_Scaleform_GFx_AS3_Stage_OnInsertionAsLevel {
-struct Object;
+struct MemoryHeap;
 struct Stage;
 struct Object3;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
+    virtual void Realloc();
+    virtual void Free();
     virtual void vf13();
     virtual Object3* vf14(void*, int, void*);
 };
@@ -14940,7 +14940,7 @@ struct Object3
     void* md8;
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_GFx_AS3_FrameCounter_vftable_RefCountBaseWeakSupport[];
 extern unsigned char Scaleform_GFx_AS3_FrameCounter_vftable_LogBase[];
 void* Scaleform_RefCountNTSImpl_Release(void*);
@@ -15255,84 +15255,84 @@ struct InteractiveObject;
 struct InteractiveObject
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
-    virtual void vf21();
-    virtual void vf22();
-    virtual void vf23();
-    virtual void vf24();
-    virtual void vf25();
-    virtual void vf26();
-    virtual void vf27();
-    virtual void vf28();
-    virtual void vf29();
-    virtual void vf30();
-    virtual void vf31();
-    virtual void vf32();
-    virtual void vf33();
-    virtual void vf34();
-    virtual void vf35();
-    virtual void vf36();
-    virtual void vf37();
-    virtual void vf38();
-    virtual void vf39();
-    virtual void vf40();
-    virtual void vf41();
-    virtual void vf42();
-    virtual void vf43();
-    virtual void vf44();
-    virtual void vf45();
-    virtual void vf46();
-    virtual void vf47();
-    virtual void vf48();
-    virtual void vf49();
-    virtual void vf50();
-    virtual void vf51();
-    virtual void vf52();
-    virtual void vf53();
-    virtual void vf54();
-    virtual void vf55();
-    virtual void vf56();
-    virtual void vf57();
-    virtual void vf58();
-    virtual void vf59();
-    virtual void vf60();
-    virtual void vf61();
-    virtual void vf62();
-    virtual void vf63();
-    virtual void vf64();
-    virtual void vf65();
-    virtual void vf66();
-    virtual void vf67();
-    virtual void vf68();
-    virtual void vf69();
-    virtual void vf70();
-    virtual void vf71();
-    virtual void vf72();
+    virtual void CreateRenderNode();
+    virtual void GetMatrix();
+    virtual void SetMatrix();
+    virtual void GetMatrix3D();
+    virtual void SetMatrix3D();
+    virtual void GetProjectionMatrix3D();
+    virtual void SetProjectionMatrix3D();
+    virtual void ClearProjectionMatrix3D();
+    virtual void GetViewMatrix3D();
+    virtual void SetViewMatrix3D();
+    virtual void ClearViewMatrix3D();
+    virtual void UpdateViewAndPerspective();
+    virtual void UpdateTransform3D();
+    virtual void Has3D();
+    virtual void GetBlendMode();
+    virtual void SetBlendMode();
+    virtual void GetRatio();
+    virtual void SetRatio();
+    virtual void SetScale9Grid();
+    virtual void PropagateScale9GridExists();
+    virtual void SetX();
+    virtual void GetX();
+    virtual void SetY();
+    virtual void GetY();
+    virtual void SetZ();
+    virtual void GetZ();
+    virtual void SetXScale();
+    virtual void GetXScale();
+    virtual void SetYScale();
+    virtual void GetYScale();
+    virtual void SetZScale();
+    virtual void GetZScale();
+    virtual void SetRotation();
+    virtual void GetRotation();
+    virtual void SetXRotation();
+    virtual void GetXRotation();
+    virtual void SetYRotation();
+    virtual void GetYRotation();
+    virtual void SetFOV();
+    virtual void GetFOV();
+    virtual void SetFocalLength();
+    virtual void GetFocalLength();
+    virtual void SetProjectionCenter();
+    virtual void GetProjectionCenter();
+    virtual void SetWidth();
+    virtual void GetWidth();
+    virtual void SetHeight();
+    virtual void GetHeight();
+    virtual void GetMouseX();
+    virtual void GetMouseY();
+    virtual void GetAcceptAnimMoves();
+    virtual void GetContinueAnimationFlag();
+    virtual void SetAcceptAnimMoves();
+    virtual void GetCacheAsBitmap();
+    virtual void SetCacheAsBitmap();
+    virtual void SetFilters();
+    virtual void GetFilters();
+    virtual void SetVisible();
+    virtual void GetVisible();
+    virtual void ForceShutdown();
+    virtual void GetBounds();
+    virtual void GetRectBounds();
+    virtual void PointTestLocal();
+    virtual void GetTopMostMouseEntity();
+    virtual void GetCharacterDef();
+    virtual void GetResourceMovieDef();
+    virtual void GetFontManager();
+    virtual void GetTopParent();
+    virtual void GetRenderContainer();
+    virtual void Restart();
+    virtual void AdvanceFrame();
+    virtual void OnEvent();
 };
 
 
 void Scaleform_GFx_InteractiveObject_OnKeyEvent(InteractiveObject* apArg1)
 {
-    apArg1->vf72();
+    apArg1->OnEvent();
 }
 }   // namespace ns_Scaleform_GFx_InteractiveObject_OnKeyEvent
 
@@ -15568,13 +15568,13 @@ struct Dispatcher {
 };
 struct AvmBase {
     virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
-    virtual void slot4();
-    virtual void slot5();
-    virtual void slot6();
-    virtual void slot7();
+    virtual void ToAvmInteractiveObjBase();
+    virtual void ToAvmSpriteBase();
+    virtual void ToAvmButttonBase();
+    virtual void ToAvmTextFieldBase();
+    virtual void ToAvmDispContainerBase();
+    virtual void GetAbsolutePath();
+    virtual void HasEventHandler();
     virtual bool OnEvent(const EventId&);
     Dispatcher* fallback;
     Dispatcher* object;
@@ -15613,84 +15613,84 @@ struct InteractiveObject;
 struct InteractiveObject
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
-    virtual void vf21();
-    virtual void vf22();
-    virtual void vf23();
-    virtual void vf24();
-    virtual void vf25();
-    virtual void vf26();
-    virtual void vf27();
-    virtual void vf28();
-    virtual void vf29();
-    virtual void vf30();
-    virtual void vf31();
-    virtual void vf32();
-    virtual void vf33();
-    virtual void vf34();
-    virtual void vf35();
-    virtual void vf36();
-    virtual void vf37();
-    virtual void vf38();
-    virtual void vf39();
-    virtual void vf40();
-    virtual void vf41();
-    virtual void vf42();
-    virtual void vf43();
-    virtual void vf44();
-    virtual void vf45();
-    virtual void vf46();
-    virtual void vf47();
-    virtual void vf48();
-    virtual void vf49();
-    virtual void vf50();
-    virtual void vf51();
-    virtual void vf52();
-    virtual void vf53();
-    virtual void vf54();
-    virtual void vf55();
-    virtual void vf56();
-    virtual void vf57();
-    virtual void vf58();
-    virtual void vf59();
-    virtual void vf60();
-    virtual void vf61();
-    virtual void vf62();
-    virtual void vf63();
-    virtual void vf64();
-    virtual void vf65();
-    virtual void vf66();
-    virtual void vf67();
-    virtual void vf68();
-    virtual void vf69();
-    virtual void vf70();
-    virtual void vf71();
-    virtual void vf72();
+    virtual void CreateRenderNode();
+    virtual void GetMatrix();
+    virtual void SetMatrix();
+    virtual void GetMatrix3D();
+    virtual void SetMatrix3D();
+    virtual void GetProjectionMatrix3D();
+    virtual void SetProjectionMatrix3D();
+    virtual void ClearProjectionMatrix3D();
+    virtual void GetViewMatrix3D();
+    virtual void SetViewMatrix3D();
+    virtual void ClearViewMatrix3D();
+    virtual void UpdateViewAndPerspective();
+    virtual void UpdateTransform3D();
+    virtual void Has3D();
+    virtual void GetBlendMode();
+    virtual void SetBlendMode();
+    virtual void GetRatio();
+    virtual void SetRatio();
+    virtual void SetScale9Grid();
+    virtual void PropagateScale9GridExists();
+    virtual void SetX();
+    virtual void GetX();
+    virtual void SetY();
+    virtual void GetY();
+    virtual void SetZ();
+    virtual void GetZ();
+    virtual void SetXScale();
+    virtual void GetXScale();
+    virtual void SetYScale();
+    virtual void GetYScale();
+    virtual void SetZScale();
+    virtual void GetZScale();
+    virtual void SetRotation();
+    virtual void GetRotation();
+    virtual void SetXRotation();
+    virtual void GetXRotation();
+    virtual void SetYRotation();
+    virtual void GetYRotation();
+    virtual void SetFOV();
+    virtual void GetFOV();
+    virtual void SetFocalLength();
+    virtual void GetFocalLength();
+    virtual void SetProjectionCenter();
+    virtual void GetProjectionCenter();
+    virtual void SetWidth();
+    virtual void GetWidth();
+    virtual void SetHeight();
+    virtual void GetHeight();
+    virtual void GetMouseX();
+    virtual void GetMouseY();
+    virtual void GetAcceptAnimMoves();
+    virtual void GetContinueAnimationFlag();
+    virtual void SetAcceptAnimMoves();
+    virtual void GetCacheAsBitmap();
+    virtual void SetCacheAsBitmap();
+    virtual void SetFilters();
+    virtual void GetFilters();
+    virtual void SetVisible();
+    virtual void GetVisible();
+    virtual void ForceShutdown();
+    virtual void GetBounds();
+    virtual void GetRectBounds();
+    virtual void PointTestLocal();
+    virtual void GetTopMostMouseEntity();
+    virtual void GetCharacterDef();
+    virtual void GetResourceMovieDef();
+    virtual void GetFontManager();
+    virtual void GetTopParent();
+    virtual void GetRenderContainer();
+    virtual void Restart();
+    virtual void AdvanceFrame();
+    virtual void OnEvent();
 };
 
 
 void Scaleform_GFx_InteractiveObject_OnMouseEvent(InteractiveObject* apArg1)
 {
-    apArg1->vf72();
+    apArg1->OnEvent();
 }
 }   // namespace ns_Scaleform_GFx_InteractiveObject_OnMouseEvent
 

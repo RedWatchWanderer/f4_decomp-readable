@@ -318,11 +318,11 @@ struct TaskData
     void* dispatcher;
 };
 
-struct TaskDispatcher
+struct hkMemoryAllocator
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10(void* task, uint32_t size);
+    virtual void blockAlloc();
+    virtual void blockFree(void* task, uint32_t size);
 };
 
 void hkVariableTweakingHelper_operator_delete(void* p)
@@ -331,8 +331,8 @@ void hkVariableTweakingHelper_operator_delete(void* p)
         return;
 
     TaskData* data = (TaskData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    TaskDispatcher* dispatcher = (TaskDispatcher*)data->dispatcher;
-    dispatcher->unk10(p, 0x88);
+    hkMemoryAllocator* dispatcher = (hkMemoryAllocator*)data->dispatcher;
+    dispatcher->blockFree(p, 0x88);
 }
 }   // namespace ns_hkVariableTweakingHelper_operator_delete
 
@@ -342,15 +342,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkStringPtr_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 void* target(void* self, uint32_t flags) {
@@ -369,15 +369,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkStringPtr_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 void* target(void* self, uint32_t flags) {
@@ -396,15 +396,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkStringPtr_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 void* target(void* self, uint32_t flags) {
@@ -423,11 +423,11 @@ extern uint32_t hkMemoryRouter_s_memoryRouter;
 
 void hkStringPtr_dtor(void* object);
 
-struct TlsContext
+struct hkMemoryAllocator
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10(void* object, uint32_t size);
+    virtual void blockAlloc();
+    virtual void blockFree(void* object, uint32_t size);
 };
 
 struct TlsBlock
@@ -443,7 +443,7 @@ struct TlsBlock
     void* unk40;
     void* unk48;
     void* unk50;
-    TlsContext* context;
+    hkMemoryAllocator* context;
 };
 
 void* hkVariableTweakingHelper_Vector4VariableInfo_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -453,7 +453,7 @@ void* hkVariableTweakingHelper_Vector4VariableInfo_scalar_deleting_dtor(void* ob
     if ((flags & 1) != 0 && object != 0)
     {
         TlsBlock* tls = (TlsBlock*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        tls->context->unk10(object, 0x20);
+        tls->context->blockFree(object, 0x20);
     }
 
     return object;
@@ -466,15 +466,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkVariableTweakingHelper_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 void* target(void* self, uint32_t flags) {

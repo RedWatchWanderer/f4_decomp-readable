@@ -25,10 +25,10 @@ class hkDataObjectImpl {
 public:
     virtual ~hkDataObjectImpl();
     // vtable slots 1-22: not used here, names unknown (no Havok 2014 serialize headers)
-    virtual void reserved01(); virtual void reserved02(); virtual void reserved03(); virtual void reserved04();
-    virtual void reserved05(); virtual void reserved06(); virtual void reserved07(); virtual void reserved08();
-    virtual void reserved09(); virtual void reserved10(); virtual void reserved11(); virtual void reserved12();
-    virtual void reserved13(); virtual void reserved14(); virtual void reserved15(); virtual void reserved16();
+    virtual void getHandle(); virtual void getClass(); virtual void accessByName(); virtual void hasMember();
+    virtual void getMemberIterator(); virtual void isValid(); virtual void getNextMember(); virtual void getMemberName();
+    virtual void getMemberValue(); virtual void asArray(); virtual void asString(); virtual void asInt();
+    virtual void asObject(); virtual void asVec(); virtual void asReal(); virtual void reserved16();
     virtual void reserved17(); virtual void reserved18(); virtual void reserved19(); virtual void reserved20();
     virtual void reserved21(); virtual void reserved22();
     // slot 23 (+0xb8): store an object into the member named by the handle

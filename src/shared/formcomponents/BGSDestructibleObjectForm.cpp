@@ -38,7 +38,7 @@
 // @f4 0x140139240
 namespace ns_DestructibleObjectStage_dtor {
 uint64_t BSFixedString_dtor(uint64_t);
-class DispatchInterface_1a {
+class BGSModelMaterialSwap {
 public:
 
     virtual uint64_t Invoke(uint32_t) = 0;
@@ -50,7 +50,7 @@ uint64_t DestructibleObjectStage_dtor(uint64_t self)
     if (value1 == 0) {
         return BSFixedString_dtor(self + 0x28);
     }
-    reinterpret_cast<DispatchInterface_1a*>(value1)->Invoke(1);
+    reinterpret_cast<BGSModelMaterialSwap*>(value1)->Invoke(1);
     return BSFixedString_dtor(self + 0x28);
 }
 }   // namespace ns_DestructibleObjectStage_dtor
@@ -952,13 +952,13 @@ struct BGSDestructibleObjectForm
     uint32_t* pData;
 };
 
-class Interface
+class Actor
 {
 public:
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual float unknown018(uint64_t value);
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual float ClearDataComponent(uint64_t value);
 };
 
 struct TESObjectREFR
@@ -966,7 +966,7 @@ struct TESObjectREFR
     uint8_t unknown000[0x1a];
     uint8_t cFormType;
     uint8_t unknown01b[0x3d];
-    Interface unknown058;
+    Actor unknown058;
 };
 
 struct Manager
@@ -985,7 +985,7 @@ int64_t BGSDestructibleObjectForm_GetMaxHealth(BGSDestructibleObjectForm* contex
         if (selected != NULL)
         {
             Manager* manager = BSTSingletonImplicit_ActorValue_QInstance();
-            return (int64_t)selected->unknown058.unknown018(manager->unknown0d8);
+            return (int64_t)selected->unknown058.ClearDataComponent(manager->unknown0d8);
         }
     }
     return *context->pData;
@@ -1186,7 +1186,7 @@ unsigned BGSDestructibleObjectForm_SpawnExplosionsAtBlastNodes(BGSDestructibleOb
 namespace ns_BGSDestructibleObjectForm_FindBlastNodes {
 struct Type{const char* name;Type* parent;};extern Type BSBlastNode_ms_RTTI;extern void* FixedStrings_strRefAttachNode;
 struct Node;
-struct Object{virtual void slot0();virtual void slot1();virtual Type* GetType();virtual void slot3();virtual Node* AsNode();unsigned char base[0x13a];unsigned char low,high;};
+struct Object{virtual void slot0();virtual void DeleteThis();virtual Type* GetType();virtual void slot3();virtual Node* AsNode();unsigned char base[0x13a];unsigned char low,high;};
 struct Node:Object{};
 struct NodeView{unsigned char base[0x10];void* name;unsigned char middle[0x110];Object** children;unsigned short capacity,count;};
 struct Result{void BSTArray_NiNode_BSTArrayHeapAllocator_Add_BSBlastNode(Object*);};
@@ -1261,7 +1261,7 @@ namespace ns_BGSDestructibleObjectForm_FindDebrisNodes {
 struct Type {const char* name;const Type* base;};
 extern const Type BSDebrisNode_ms_RTTI;
 extern void* FixedStrings_strRefAttachNode;
-struct Node {virtual void slot0();virtual void slot1();virtual const Type* GetType();virtual void slot3();virtual Node* GetNode();
+struct Node {virtual void slot0();virtual void DeleteThis();virtual const Type* GetType();virtual void slot3();virtual Node* GetNode();
 void* field008;
 void* name;
 void* field018;
@@ -1317,7 +1317,7 @@ void BGSDestructibleObjectForm_UpdateDamageStageNodes(NiAVObject* apRoot,unsigne
 namespace ns_BGSDestructibleObjectForm_FindDamageStageNodes {
 struct Type{const char* name;Type* parent;};extern Type BSDamageStage_ms_RTTI;extern void* FixedStrings_strRefAttachNode;
 struct Node;
-struct Object{virtual void slot0();virtual void slot1();virtual Type* GetType();virtual void slot3();virtual Node* AsNode();unsigned char base[0x13a];unsigned char low,high;};
+struct Object{virtual void slot0();virtual void DeleteThis();virtual Type* GetType();virtual void slot3();virtual Node* AsNode();unsigned char base[0x13a];unsigned char low,high;};
 struct Node:Object{};
 struct NodeView{unsigned char base[0x10];void* name;unsigned char middle[0x110];Object** children;unsigned short capacity,count;};
 struct Result{void BSTArray_NiNode_BSTArrayHeapAllocator_Add_BSDamageStage(Object*);};
@@ -1777,7 +1777,7 @@ struct Result0;
 struct Object;
 struct Type3_0;
 struct Arg1;
-class Type5_10;
+class NiAVObject;
 
 struct Local18
 {
@@ -1802,59 +1802,59 @@ struct Type3_0
 struct Arg1
 {
 	char pad00[0x10];
-	Type5_10* p10;
+	NiAVObject* p10;
 };
 
-class Type5_10
+class NiAVObject
 {
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
+	virtual void DeleteThis();
+	virtual void GetRTTI();
 	virtual void V3();
 	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11();
-	virtual void V12();
-	virtual void V13();
-	virtual void V14();
-	virtual void V15();
-	virtual void V16();
-	virtual void V17();
-	virtual void V18();
-	virtual void V19();
-	virtual void V20();
-	virtual void V21();
-	virtual void V22();
-	virtual void V23();
-	virtual void V24();
-	virtual void V25();
-	virtual void V26();
-	virtual void V27();
-	virtual void V28();
-	virtual void V29();
-	virtual void V30();
-	virtual void V31();
-	virtual void V32();
-	virtual void V33();
-	virtual void V34();
-	virtual void V35();
-	virtual void V36();
-	virtual void V37();
-	virtual void V38();
-	virtual void V39();
-	virtual void V40();
-	virtual void V41();
-	virtual void V42();
-	virtual void V43();
-	virtual void V44();
-	virtual void V45(unsigned char, unsigned int);
+	virtual void IsSwitchNode();
+	virtual void IsFadeNode();
+	virtual void IsMultiBoundNode();
+	virtual void IsGeometry();
+	virtual void IsTriStrips();
+	virtual void IsTriShape();
+	virtual void IsDynamicTriShape();
+	virtual void IsSegmentedTriShape();
+	virtual void IsSubIndexTriShape();
+	virtual void IsNiGeometry();
+	virtual void IsNiTriBasedGeom();
+	virtual void IsNiTriShape();
+	virtual void IsParticlesGeom();
+	virtual void IsParticleSystem();
+	virtual void IsLinesGeom();
+	virtual void IsLight();
+	virtual void IsBhkNiCollisionObject();
+	virtual void IsBhkBlendCollisionObject();
+	virtual void IsBhkRigidBody();
+	virtual void IsBhkLimitedHingeConstraint();
+	virtual void IsbhkNPCollisionObject();
+	virtual void CreateClone();
+	virtual void LoadBinary();
+	virtual void LinkObject();
+	virtual void RegisterStreamables();
+	virtual void SaveBinary();
+	virtual void IsEqual();
+	virtual void ProcessClone();
+	virtual void PostLinkObject();
+	virtual void StreamCanSkip();
+	virtual void GetStreamableRTTI();
+	virtual void GetBlockAllocationSize();
+	virtual void GetGroup();
+	virtual void SetGroup();
+	virtual void IsNiControllerManager();
+	virtual void UpdateControllers();
+	virtual void PerformOp();
+	virtual void AttachProperty();
+	virtual void SetMaterialNeedsUpdate();
+	virtual void SetDefaultMaterialNeedsUpdateFlag();
+	virtual void SetAppCulled(unsigned char, unsigned int);
 };
 
 Result0* bhkNPCollisionObject_GetCollisionFilterInfo(Arg1*, void*);
@@ -1867,7 +1867,7 @@ unsigned int BGSDestructibleObjectForm_lambda_f9d1a160_operator_call(Object* apT
 	if ((unsigned char)(v0) == 0x13)
 	{
 	apThis->p0->u0 = 1;
-	apColObj->p10->V45(1, v0);
+	apColObj->p10->SetAppCulled(1, v0);
 	}
 	return BSVisit::Continue;
 }
@@ -2996,7 +2996,7 @@ namespace ns_BSTScatterTableKernel_GetAt_BGSDestructibleObjectForm_2 {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BGSDestructibleObjectForm_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
@@ -3146,7 +3146,7 @@ bool NiTMapBase_IsKeysEqual_TESObjectREFR(void* self, Self* key1, Self* key2)
 // @f4 0x14013ed20
 namespace ns_NiTMapBase_KeyToHashIndex_DFALL_NiTMapItem_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint {
 struct HashTable {
-    uint64_t unk00;
+    uint64_t m_flags;
     uint32_t capacity;
 };
 
@@ -3213,16 +3213,16 @@ struct MapEntry
 struct PointerMap
 {
     virtual void vf00();
-    virtual void vf04();
-    virtual void vf08();
-    virtual void vf0c();
-    virtual void vf10(MapEntry*);
-    virtual void vf14();
-    virtual void vf18(MapEntry*);
+    virtual void KeyToHashIndex();
+    virtual void IsKeysEqual();
+    virtual void SetValue();
+    virtual void ClearValue(MapEntry*);
+    virtual void NewItem();
+    virtual void DeleteItem(MapEntry*);
 
-    unsigned int unk04;
-    MapEntry** unk08;
-    int unk0C;
+    unsigned int m_uiHashSize;
+    MapEntry** m_ppkHashTable;
+    int m_kAllocator_m_uiCount;
 
     void __thiscall RemoveAll();
 };
@@ -3230,18 +3230,18 @@ void __thiscall PointerMap::RemoveAll()
 {
     unsigned int index;
 
-    for (index = 0; index < this->unk04; ++index)
+    for (index = 0; index < this->m_uiHashSize; ++index)
     {
-        while (this->unk08[index] != 0)
+        while (this->m_ppkHashTable[index] != 0)
         {
-            MapEntry* item = this->unk08[index];
-            this->unk08[index] = this->unk08[index]->next;
-            this->vf10(item);
-            this->vf18(item);
+            MapEntry* item = this->m_ppkHashTable[index];
+            this->m_ppkHashTable[index] = this->m_ppkHashTable[index]->next;
+            this->ClearValue(item);
+            this->DeleteItem(item);
         }
     }
 
-    this->unk0C = 0;
+    this->m_kAllocator_m_uiCount = 0;
 }
 }   // namespace ns_NiTMapBase_RemoveAll_DFALL_NiTMapItem_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint
 
@@ -3260,9 +3260,9 @@ class RMapBase
     virtual void v00();
     virtual unsigned int KeyToHashIndex(MapKey key);
     virtual bool IsKeysEqual(MapKey key1, MapKey key2);
-    virtual void v0C();
+    virtual void SetValue();
     virtual void ClearValue(RMapItem* pkItem);
-    virtual void v14();
+    virtual void NewItem();
     virtual void DeleteItem(RMapItem* pkItem);
 
     unsigned int m_uiHashSize;
@@ -3399,7 +3399,7 @@ struct HashMapBase {
     virtual uint32_t Hash(Key key);
     virtual bool Equals(Key a, Key b);
     virtual void ConstructNode(Node* node, Key key, uint32_t value);
-    virtual void Vfunc4();
+    virtual void ClearValue();
     virtual Node* AllocateNode();
 
     void Insert(const Key* key, uint32_t value);

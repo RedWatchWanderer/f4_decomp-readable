@@ -1164,17 +1164,17 @@ void PipboyManager_StartExamineMode(Block* block)
 
 // @f4 0x140c1f720
 namespace ns_PipboyManager_StopExamineMode {
-struct Mgr {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
-    virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
-    virtual void v10();
+struct BSGamepadDevice {
+    virtual void Initialize(); virtual void Poll(); virtual void Shutdown(); virtual void IsConnected(); virtual void v4();
+    virtual void ClearInputState(); virtual void SetVibration(); virtual void SetDirectionRepeatRates(); virtual void RestoreDirectionRepeatRates(); virtual void SetDeviceLight();
+    virtual void ResetDeviceLight();
     virtual bool Query();
 };
 
 extern void* BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
 extern void* BSTSingletonSDMBase_pinstanceS_PlayerControls;
 extern bool PipboyManager_bPipboyZoomedIn;
-Mgr* BSInputDeviceManager_QGamepad(void* p);
+BSGamepadDevice* BSInputDeviceManager_QGamepad(void* p);
 void PlayerControls_DoAction(void* p, int a, int b);
 
 struct Inventory3DManager {
@@ -1215,27 +1215,27 @@ bool PowerArmor_QActorInPowerArmor(void* a_actor);                              
 extern void* pPlayer_2;                                         // the player character
 
 // The object being pointed at the Pip-Boy menu; only what this function needs.
-class PipboyMenuTarget
+class IMenu
 {
 public:
     virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
-    virtual void Slot16();
-    virtual void Slot17();
+    virtual void Call();
+    virtual void MapCodeObjectFunctions();
+    virtual void ProcessMessage();
+    virtual void AdvanceMovie();
+    virtual void PreDisplay();
+    virtual void PostDisplay();
+    virtual void PassesRenderConditionText();
+    virtual void SetIsTopButtonBar();
+    virtual void OnMenuStackChanged();
+    virtual void OnMenuDisplayStateChanged();
+    virtual void OnAddedToMenuStack();
+    virtual void OnRemovedFromMenuStack();
+    virtual void CanAdvanceMovie();
+    virtual void CanHandleWhenDisabled();
+    virtual void OnButtonEventRelease();
+    virtual void CacheShaderFXQuadsForRenderer_Impl();
+    virtual void TransferCachedShaderFXQuadsForRenderer();
     virtual void SetSource(const void* a_source);   // slot 18
 
     char pad08[0x40];
@@ -1245,11 +1245,11 @@ public:
 class PipboyMenuTargetHelper
 {
 public:
-    void Setup(PipboyMenuTarget* a_target, const void* a_source, const void* a_altSource);
+    void Setup(IMenu* a_target, const void* a_source, const void* a_altSource);
 };
 
 // src: reasoned name; points the target at the Pip-Boy menu and hands it the source matching the player's state
-void PipboyMenuTargetHelper::Setup(PipboyMenuTarget* arMenu, const void* aStandardVP, const void* aPowerArmorVP)
+void PipboyMenuTargetHelper::Setup(IMenu* arMenu, const void* aStandardVP, const void* aPowerArmorVP)
 {
     BSFixedString_operator_assign(&arMenu->menuName, InterfaceStrings_QPipboyMenu());
     const void* source = PowerArmor_QActorInPowerArmor(pPlayer_2) ? aPowerArmorVP : aStandardVP;
@@ -1810,7 +1810,7 @@ public:
 class Object2 {
 public:
     virtual ~Object2();
-    virtual bool unk00(const Object* apEvent);
+    virtual bool ShouldHandleEvent(const Object* apEvent);
     virtual void unk08(const void* apEvent);
     virtual void unk10(const void* apEvent);
     // src: PC_PDB_2019 0x14128b8b0
@@ -1855,7 +1855,7 @@ protected:
 // src: PC_PDB_2019 0x140c20170
 void PipboyManager::HandleEvent(const ThumbstickEvent* apEvent)
 {
-    if (_3DModelManager.unk00(apEvent)) {
+    if (_3DModelManager.ShouldHandleEvent(apEvent)) {
         _3DModelManager.HandleEvent(apEvent);
         return;
     }
@@ -3088,11 +3088,11 @@ struct GeometryVtable {
 
 struct Geometry {
     GeometryVtable* vtable;          
-    void* unk08;                               
+    void* Verts_Ptr;                               
     BSFixedString name;                        
-    uint64_t unk18;                            
-    uint64_t unk20;                            
-    uint64_t unk28;                            
+    uint64_t pTriIndices;                            
+    uint64_t VertColors_Ptr;                            
+    uint64_t Normals_Ptr;                            
     uint64_t unk30;                            
     uint64_t unk38;                            
     uint64_t unk40;                            

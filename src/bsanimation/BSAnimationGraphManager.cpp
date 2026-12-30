@@ -334,17 +334,17 @@ struct SpinLockScope
     }
 };
 
-struct Listener
+struct BSAnimationGraphChannel
 {
-    virtual ~Listener();
-    virtual void Unk01();
-    virtual void Unk02();
+    virtual ~BSAnimationGraphChannel();
+    virtual void PollChannelUpdateImpl();
+    virtual void ResetImpl();
 };
 
 struct ListenerArray : BSTArrayHeapAllocator, BSTArrayBase
 {
-    Listener** begin() { return size == 0 ? 0 : static_cast<Listener**>(data); }
-    Listener** end() { return size == 0 ? 0 : static_cast<Listener**>(data) + size; }
+    BSAnimationGraphChannel** begin() { return size == 0 ? 0 : static_cast<BSAnimationGraphChannel**>(data); }
+    BSAnimationGraphChannel** end() { return size == 0 ? 0 : static_cast<BSAnimationGraphChannel**>(data) + size; }
 };
 
 struct BSAnimationGraphManager
@@ -364,8 +364,8 @@ bool BSAnimationGraphManager::BSAnimationGraphManager_RegisterChannels(void* asp
     SpinLockScope scope = { spinLock };
     BSSpinLock_Lock(spinLock, 0);
     bool result = BSAnimationGraphManager_RegisterChannelsHelper_BSScrapArrayAllocator(aspGraphChanA, false);
-    for (Listener* listener : spBoundChannelA)
-        listener->Unk02();
+    for (BSAnimationGraphChannel* listener : spBoundChannelA)
+        listener->ResetImpl();
     scope.Unlock();
     return result;
 }
@@ -483,15 +483,15 @@ int BSAnimationGraphManager_ProcessEvent(BSAnimationGraphManager* self, char* da
 
 // @f4 0x141609290
 namespace ns_BSAnimationGraphManager_SendEventToSubManagers {
-struct vc0 {
-    virtual ~vc0() throw();
+struct BSAnimationGraphManager {
+    virtual ~BSAnimationGraphManager() throw();
 };
 
 void BSSpinLock_Lock(__int64, int) throw();
 unsigned int BSAnimationGraphManager_ProcessGraphEvent(__int64, __int64) throw();
 void BSTEventSource_BSActiveGraphIfInactiveEvent_Notify(__int64, __int64) throw();
 
-extern __declspec(thread) int etMemContextS; struct Smc_etMemContextS { int saved; Smc_etMemContextS(int c) throw() : saved(etMemContextS) { etMemContextS = c; } ~Smc_etMemContextS() throw() { etMemContextS = saved; } }; inline void* operator new(unsigned __int64, void* p) throw() { return p; } struct Rf104Sp { void* p; Rf104Sp(void* q) throw() : p(q) { if (q) _InterlockedIncrement((long*)((char*)q + 8)); } ~Rf104Sp() throw() { void* q = p; if (q) { if (_InterlockedDecrement((long*)((char*)q + 8)) == 0) delete (vc0*)(q); } } }; struct Rf104El { unsigned __int64 s; Rf104El(const Rf104El& r) throw() { new (&s) Rf104Sp((void*)(r.s & ~(unsigned __int64)1)); s = r.s; } ~Rf104El() throw() { s &= ~(unsigned __int64)1; reinterpret_cast<Rf104Sp*>(&s)->~Rf104Sp(); } }; struct Rf104It { Rf104El* p; Rf104It(Rf104El* q) throw() : p(q) {} Rf104El& operator*() const throw() { return *p; } Rf104It& operator++() throw() { Rf104El** pp = &p; ++*pp; return *this; } bool operator!=(const Rf104It& o) const throw() { return p != o.p; } }; struct Rf104Arr { Rf104El* data; unsigned cap; unsigned pad; unsigned size; Rf104It begin() throw() { Rf104El* p = 0; if (size) p = data; return Rf104It(p); } Rf104It end() throw() { return Rf104It(size == 0 ? 0 : data + size); } }; struct U_v1061 { __int64 v; U_v1061() {} }; bool BSAnimationGraphManager_SendEventToSubManagers(__int64 self, __int64 arEventC)
+extern __declspec(thread) int etMemContextS; struct Smc_etMemContextS { int saved; Smc_etMemContextS(int c) throw() : saved(etMemContextS) { etMemContextS = c; } ~Smc_etMemContextS() throw() { etMemContextS = saved; } }; inline void* operator new(unsigned __int64, void* p) throw() { return p; } struct Rf104Sp { void* p; Rf104Sp(void* q) throw() : p(q) { if (q) _InterlockedIncrement((long*)((char*)q + 8)); } ~Rf104Sp() throw() { void* q = p; if (q) { if (_InterlockedDecrement((long*)((char*)q + 8)) == 0) delete (BSAnimationGraphManager*)(q); } } }; struct Rf104El { unsigned __int64 s; Rf104El(const Rf104El& r) throw() { new (&s) Rf104Sp((void*)(r.s & ~(unsigned __int64)1)); s = r.s; } ~Rf104El() throw() { s &= ~(unsigned __int64)1; reinterpret_cast<Rf104Sp*>(&s)->~Rf104Sp(); } }; struct Rf104It { Rf104El* p; Rf104It(Rf104El* q) throw() : p(q) {} Rf104El& operator*() const throw() { return *p; } Rf104It& operator++() throw() { Rf104El** pp = &p; ++*pp; return *this; } bool operator!=(const Rf104It& o) const throw() { return p != o.p; } }; struct Rf104Arr { Rf104El* data; unsigned cap; unsigned pad; unsigned size; Rf104It begin() throw() { Rf104El* p = 0; if (size) p = data; return Rf104It(p); } Rf104It end() throw() { return Rf104It(size == 0 ? 0 : data + size); } }; struct U_v1061 { __int64 v; U_v1061() {} }; bool BSAnimationGraphManager_SendEventToSubManagers(__int64 self, __int64 arEventC)
 { bool r_ret1;
     struct { __int64 rz_v; } v1009;
 
@@ -820,20 +820,20 @@ void IPostAnimationChannelUpdateFunctor::IPostAnimationChannelUpdateFunctor_dtor
 namespace ns_ChannelFindFunctor {
 // A reference-counted object whose first eight bytes after the count are an
 // identity value.  src: reasoned name
-struct RefObject
+struct BSAnimationGraphChannel
 {
     virtual void DeleteThis(uint32_t uiFlags);  // slot 0
     volatile long m_iRefCount;                  // +0x08
     uint32_t m_uiPad0c;
-    uint64_t m_uiIdentity;                      // +0x10
+    uint64_t ChannelName;                      // +0x10
 };
 
 // Compares the held object's identity with the given value and drops the
 // temporary reference.  src: reasoned name
-bool ChannelFindFunctor(RefObject** aspAnimGraphChannel, const uint64_t* arChannelName)
+bool ChannelFindFunctor(BSAnimationGraphChannel** aspAnimGraphChannel, const uint64_t* arChannelName)
 {
-    RefObject* pObject = *aspAnimGraphChannel;
-    bool bMatch = pObject != 0 && pObject->m_uiIdentity == *arChannelName;
+    BSAnimationGraphChannel* pObject = *aspAnimGraphChannel;
+    bool bMatch = pObject != 0 && pObject->ChannelName == *arChannelName;
 
     if (pObject != 0)
     {
@@ -1916,11 +1916,11 @@ void BSTArray_dtor_BSTObjectArena(void* self)
 
 // @f4 0x14160c180
 namespace ns_BSTArray_dtor_BShkbAnimationGraph_8 {
-class RefCounted {
+class BShkbAnimationGraph {
 public:
     virtual void DeleteThis(int32_t flags);  // vtable slot 0
 
-    long m_count;  // +0x08
+    long uiRefCount;  // +0x08
 };
 struct SmallArray {
     uint32_t m_flags;   // +0x00
@@ -1952,8 +1952,8 @@ void DestroySmallArray(SmallArray* self)
         if (count != 0) {
             size_t remaining = count;
             do {
-                RefCounted* ref = (RefCounted*)*element;
-                if (ref != NULL && _InterlockedDecrement(&ref->m_count) == 0)
+                BShkbAnimationGraph* ref = (BShkbAnimationGraph*)*element;
+                if (ref != NULL && _InterlockedDecrement(&ref->uiRefCount) == 0)
                     ref->DeleteThis(1);
                 ++element;
             } while (--remaining);
@@ -2063,14 +2063,14 @@ void Map::BSTScatterTableBase_dtor_BSAnimationGraphLoadScrapper() {
 // @f4 0x14160c420
 namespace ns_BSTSmartPointer_operator_assign_BSAnimationGraphManager {
 // A reference-counted object; slot 0 is its deleting destructor.
-struct RefCounted {
+struct BShkbAnimationGraph {
     virtual void DeleteThis(uint32_t flags);
-    long refCount;  // 08
+    long uiRefCount;  // 08
 };
 
 // NiPointer / BSTSmartPointer.
 struct SmartPointer {
-    RefCounted* object;
+    BShkbAnimationGraph* object;
 
     SmartPointer* BSTSmartPointer_operator_assign_BSAnimationGraphManager(const SmartPointer& other);
 };
@@ -2078,16 +2078,16 @@ struct SmartPointer {
 // operator=: take a reference to the other pointer's object and release the old one.
 SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_BSAnimationGraphManager(const SmartPointer& aRhs)
 {
-    RefCounted* newObject = aRhs.object;
-    RefCounted* oldObject = object;
+    BShkbAnimationGraph* newObject = aRhs.object;
+    BShkbAnimationGraph* oldObject = object;
     if (newObject != oldObject)
     {
         if (newObject != NULL)
         {
-            _InterlockedIncrement(&newObject->refCount);
+            _InterlockedIncrement(&newObject->uiRefCount);
         }
         object = newObject;
-        if (oldObject != NULL && _InterlockedDecrement(&oldObject->refCount) == 0)
+        if (oldObject != NULL && _InterlockedDecrement(&oldObject->uiRefCount) == 0)
         {
             oldObject->DeleteThis(1);
         }
@@ -2708,10 +2708,10 @@ namespace ns_BSTArray_Clear_BSAnimationGraphManager {
 // src: reasoned name (BSTArray<T>::Clear(bool freeMemory) shape): releases every tagged smart pointer in the array
 // (low bit = tag, cleared first), optionally frees the block, and empties it.
 
-class TaggedObject
+class BSAnimationGraphManager
 {
 public:
-    virtual ~TaggedObject();
+    virtual ~BSAnimationGraphManager();
 
     volatile long refCount;   // 08
 };
@@ -2722,7 +2722,7 @@ struct TaggedPtr
     ~TaggedPtr()
     {
         bits &= ~(uintptr_t)1;
-        TaggedObject* object = (TaggedObject*)bits;
+        BSAnimationGraphManager* object = (BSAnimationGraphManager*)bits;
         if (object && _InterlockedDecrement(&object->refCount) == 0)
             delete object;
     }
@@ -3445,21 +3445,21 @@ FactoryInstance& BSTSingletonImplicit<FactoryInstance>::QInstance()
 
 // @f4 0x14160d8c0
 namespace ns_BSTArray_Remove_BSAnimationGraphChannel {
-struct RefCounted {
+struct BSAnimationGraphChannel {
     virtual void* Destroy(uint32_t flags) = 0;
-    uint32_t refCount;
+    uint32_t uiRefCount;
 };
 
 struct RefArray {
-    RefCounted** data;
+    BSAnimationGraphChannel** data;
     uint32_t capacity;
     uint32_t pad_0c;
     BSTArrayBase base;
 };
 
-static inline void Release(RefCounted* object)
+static inline void Release(BSAnimationGraphChannel* object)
 {
-    if (object && _InterlockedDecrement(&object->refCount) == 0)
+    if (object && _InterlockedDecrement(&object->uiRefCount) == 0)
         object->Destroy(1);
 }
 
@@ -3467,7 +3467,7 @@ static inline void Release(RefCounted* object)
 void BSTArray_Remove_BSAnimationGraphChannel(RefArray* array, uint32_t aiIndex, uint32_t aiHowMany)
 {
     if (aiHowMany == array->base.size) {
-        RefCounted** item = array->data;
+        BSAnimationGraphChannel** item = array->data;
         if (item) {
             if (array->base.size != 0) {
                 for (uint64_t remaining = array->base.size; remaining != 0; ++item, --remaining)
@@ -3476,7 +3476,7 @@ void BSTArray_Remove_BSAnimationGraphChannel(RefArray* array, uint32_t aiIndex, 
             array->base.size = 0;
         }
     } else {
-        RefCounted** item = array->data + aiIndex;
+        BSAnimationGraphChannel** item = array->data + aiIndex;
         if (aiHowMany != 0) {
             for (uint64_t remaining = aiHowMany; remaining != 0; ++item, --remaining)
                 Release(*item);
@@ -3489,7 +3489,7 @@ void BSTArray_Remove_BSAnimationGraphChannel(RefArray* array, uint32_t aiIndex, 
 
 // @f4 0x14160d9b0
 namespace ns_BSTArray_Remove_BSAnimationGraphManager {
-struct Counted
+struct BSAnimationGraphManager
 {
     virtual void* Delete(uint32_t flags);
     volatile long refCount;         // 0x08
@@ -3502,7 +3502,7 @@ struct Slot
     ~Slot() throw()
     {
         bits &= 0xfffffffffffffffeull;
-        Counted* object = (Counted*)bits;
+        BSAnimationGraphManager* object = (BSAnimationGraphManager*)bits;
         if (object)
         {
             if (_InterlockedDecrement(&object->refCount) == 0)

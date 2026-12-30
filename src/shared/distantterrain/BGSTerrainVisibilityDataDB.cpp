@@ -1179,25 +1179,25 @@ void Tree::BSTIntrusiveRBTree_Rotate_BGSTerrainVisibilityData_BGSTerrainVisibili
 
 // @f4 0x1407ccf20
 namespace ns_BSResource_StreamRequestGetStreamKey_BGSTerrainVisibilityData {
-struct Stream
+struct StreamBase
 {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void* unknown018();
+    virtual void DoOpen();
+    virtual void DoClose();
+    virtual void* DoGetKey();
 };
 
 struct Object
 {
     uint8_t unknown000[0x10];
-    Stream* subObject;
+    StreamBase* subObject;
 };
 
 void* BSResource_StreamRequestGetStreamKey_BGSTerrainVisibilityData(Object* aEntry)
 {
-    Stream* subObject = aEntry->subObject;
+    StreamBase* subObject = aEntry->subObject;
     if (subObject != nullptr)
-        return subObject->unknown018();
+        return subObject->DoGetKey();
     return nullptr;
 }
 }   // namespace ns_BSResource_StreamRequestGetStreamKey_BGSTerrainVisibilityData
@@ -2816,26 +2816,26 @@ void BSResource_EntryDBBase_Demand_BGSTerrainVisibilityDataDB_char_BGSTerrainVis
 // @f4 0x1407ce8a0
 namespace ns_BSResource_EntryDBBase_DemandEntry_BGSTerrainVisibilityDataDB {
 // Reference-counted object (count word at +0xc, release through slot 0).
-struct RefCountedObject {
-    virtual ~RefCountedObject();
-    virtual void slot_1();
-    virtual void slot_2();
-    virtual void slot_3();
-    virtual void slot_4();
-    virtual void slot_5();
-    virtual void slot_6();
-    virtual void slot_7();
-    virtual void slot_8();
-    virtual void slot_9();
-    virtual void slot_10();
-    virtual void slot_11();
-    virtual void slot_12();
-    virtual void slot_13();
-    virtual void slot_14();
+struct Stream {
+    virtual ~Stream();
+    virtual void DoOpen();
+    virtual void DoClose();
+    virtual void DoGetKey();
+    virtual void DoGetInfo();
+    virtual void DoClone();
+    virtual void DoRead();
+    virtual void DoReadAt();
+    virtual void DoWrite();
+    virtual void DoSeek();
+    virtual void DoSetEndOfStream();
+    virtual void DoPrefetchAt();
+    virtual void DoStartTaggedPrioritizedRead();
+    virtual void DoWaitTags();
+    virtual void DoPrefetchAll();
     virtual bool Matches(BSFixedString* name);
 
-    uint32_t field_08;
-    uint32_t refCount;
+    uint32_t uiTotalSize;
+    uint32_t uiFlags;
 };
 
 struct Context {
@@ -2849,17 +2849,17 @@ struct Context {
     uint64_t field_38;
 };
 
-int BSResource_EntryDBBaseUtil_DemandEntryAction(void* first, const char* name, Context* second, RefCountedObject** found, int* state, uint8_t flag);
+int BSResource_EntryDBBaseUtil_DemandEntryAction(void* first, const char* name, Context* second, Stream** found, int* state, uint8_t flag);
 int BSResource_RHandleType_operator_assign_BGSTerrainVisibilityData(void* owner, Context* second);
 void BSFixedString_ctor(BSFixedString* text);
 void BSFixedString_dtor(BSFixedString* text);
 const char* BSFixedString_QString(BSFixedString* text);
-void BGSTerrainVisibilityDataDB_DBTraits_Create(RefCountedObject** slot, const char* name, void* extra, void* target);
+void BGSTerrainVisibilityDataDB_DBTraits_Create(Stream** slot, const char* name, void* extra, void* target);
 void BSResource_EntryDBBaseUtil_PostDemandEntryAction(Context* object);
 
 int BSResource_EntryDBBase_DemandEntry_BGSTerrainVisibilityDataDB(void* first, const char* apNameText, Context* apEntry, void* arResult, void* arUserArgs, uint8_t abSearchIfNoStream)
 {
-    RefCountedObject* pcurr = nullptr;
+    Stream* pcurr = nullptr;
     int eaction = 0;
     int result = BSResource_EntryDBBaseUtil_DemandEntryAction(first, apNameText, apEntry, &pcurr, &eaction, abSearchIfNoStream);
     BSResource_RHandleType_operator_assign_BGSTerrainVisibilityData(arResult, apEntry);
@@ -2875,15 +2875,15 @@ int BSResource_EntryDBBase_DemandEntry_BGSTerrainVisibilityDataDB(void* first, c
         BSResource_EntryDBBaseUtil_PostDemandEntryAction(apEntry);
         BSFixedString_dtor(&streamName);
     }
-    RefCountedObject* owned = pcurr;
+    Stream* owned = pcurr;
     if (owned) {
-        uint32_t current = owned->refCount;
+        uint32_t current = owned->uiFlags;
         uint32_t seen;
         uint32_t desired;
         do {
             seen = current;
             desired = seen - 0x1000;
-            current = static_cast<uint32_t>(_InterlockedCompareExchange(reinterpret_cast<long*>(&owned->refCount), desired, seen));
+            current = static_cast<uint32_t>(_InterlockedCompareExchange(reinterpret_cast<long*>(&owned->uiFlags), desired, seen));
         } while (current != seen);
         if ((desired & 0xfffff000) == 0) {
             delete owned;
@@ -3882,7 +3882,7 @@ struct Iter {
 };
 
 struct Alloc {
-    uint64_t unk00;
+    uint64_t m_addr;
     Alloc() { BSTObjectArenaScrapAllocBase_ctor(this); }
 };
 
@@ -4087,18 +4087,18 @@ void BSResource_EntryDBBase_Request_BGSTerrainVisibilityDataDB_char_BGSTerrainVi
 // @f4 0x1407d0400
 namespace ns_BSResource_Streamer_Request_BGSTerrainVisibilityData {
 // Provider with a virtual query in slot 3.
-struct Stream {
+struct StreamBase {
     virtual void slot_0();
-    virtual void slot_1();
-    virtual void slot_2();
+    virtual void DoOpen();
+    virtual void DoClose();
     virtual uint64_t Query();
 };
 
 // Holder of an optional provider at +0x10.
 struct Binding {
-    uint64_t field_00;
-    uint64_t field_08;
-    Stream* provider;
+    uint64_t m_memberPath_m_stringAndFlag;
+    uint64_t m_memberClass;
+    StreamBase* provider;
 };
 
 struct NameSource {
@@ -4633,7 +4633,7 @@ struct HashKey
 
 struct HashTable
 {
-    void* unk00;            // 00
+    void* m_flags;            // 00
     HashKey** entries;      // 08
     unsigned int capacity;  // 10
 };

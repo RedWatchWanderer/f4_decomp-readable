@@ -6,14 +6,14 @@
 #include <float.h>
 
 // @f4 0x141ba6330
-class DispatchInterface141ba6330_2b {
+class NiBinaryStream {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
+    virtual uint64_t DoRead(uint64_t, uint32_t) = 0;
 };
 class DispatchInterface141ba6330_49 {
 public:
@@ -22,16 +22,16 @@ public:
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
+    virtual uint64_t DoRead(uint64_t, uint32_t) = 0;
 };
 
 uint64_t NiPoint2_LoadBinary(uint64_t self, uint64_t stream)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(stream + 0x398);
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface141ba6330_2b*>(value1)->Invoke(self, 4);
+    const uint64_t callResult1 = reinterpret_cast<NiBinaryStream*>(value1)->DoRead(self, 4);
     *reinterpret_cast<uint64_t*>(value1 + 0x8) = (*reinterpret_cast<const uint64_t*>(value1 + 0x8) + callResult1);
     const uint64_t value5 = *reinterpret_cast<const uint64_t*>(stream + 0x398);
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface141ba6330_49*>(value5)->Invoke(self + 0x4, 4);
+    const uint64_t callResult2 = reinterpret_cast<DispatchInterface141ba6330_49*>(value5)->DoRead(self + 0x4, 4);
     *reinterpret_cast<uint64_t*>(value5 + 0x8) = (*reinterpret_cast<const uint64_t*>(value5 + 0x8) + callResult2);
     return callResult2;
 }

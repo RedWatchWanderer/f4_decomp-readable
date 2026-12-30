@@ -339,7 +339,7 @@ struct bhkCharacterPointCollector;
 struct Object2;
 struct Object3;
 struct Object4;
-struct Object5;
+struct NiRefObject;
 
 struct bhkCharacterPointCollector
 {
@@ -363,14 +363,14 @@ struct Object3
 
 struct Object4
 {
-    Object5* m0; // +0x0
+    NiRefObject* m0; // +0x0
 };
 
-struct Object5
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1();
-    int m8; // +0x8
+    virtual void DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -393,11 +393,11 @@ void bhkCharacterPointCollector::ClearCollisionData()
             {
                 if (cur->m0 != 0)
                 {
-                    Object5* value6 = cur->m0;
-                    long count0 = _InterlockedDecrement((long*)&cur->m0->m8);
+                    NiRefObject* value6 = cur->m0;
+                    long count0 = _InterlockedDecrement((long*)&cur->m0->m_uiRefCount);
                     if (count0 == 0)
                     {
-                        value6->vf1();
+                        value6->DeleteThis();
                     }
                 }
                 cur = (Object4*)((uint8_t*)cur + 0x80);
@@ -896,7 +896,7 @@ namespace ns_BSTArray_dtor_bhkCharacterPointCollector {
 struct Object;
 struct Object2;
 struct Object3;
-struct Object4;
+struct NiRefObject;
 
 struct Object
 {
@@ -913,14 +913,14 @@ struct Object2
 
 struct Object3
 {
-    Object4* m0; // +0x0
+    NiRefObject* m0; // +0x0
 };
 
-struct Object4
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1();
-    int m8; // +0x8
+    virtual void DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -944,11 +944,11 @@ void BSTArray_dtor_bhkCharacterPointCollector(Object* apArg1)
             {
                 if (cur->m0 != 0)
                 {
-                    Object4* value5 = cur->m0;
-                    long count0 = _InterlockedDecrement((long*)&cur->m0->m8);
+                    NiRefObject* value5 = cur->m0;
+                    long count0 = _InterlockedDecrement((long*)&cur->m0->m_uiRefCount);
                     if (count0 == 0)
                     {
-                        value5->vf1();
+                        value5->DeleteThis();
                     }
                 }
                 cur = (Object3*)((uint8_t*)cur + 0x80);
@@ -1297,17 +1297,17 @@ int64_t * BSTArray_RemoveFast_bhkCharacterPointCollector_CollisionData_BSTAligne
 
 // @f4 0x141e1cb10
 namespace ns_BSTArray_RemoveFast_bhkCharacterPointCollector_CollisionData_BSTAlignedHeapArrayAllocator_16_Allocator_uint {
-struct RefObject
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1();
-    long refcount;
+    virtual void DeleteThis();
+    long m_uiRefCount;
 };
 
 struct CollisionData
 {
     uint8_t pad0[0x70];
-    RefObject* pntr;
+    NiRefObject* pntr;
     uint8_t pad78[8];
 };
 
@@ -1325,12 +1325,12 @@ void CollisionArray::RemoveFast(uint32_t aiIndex, uint32_t aiHowMany)
     CollisionData* pItem = (CollisionData*)data + aiIndex;
     for (uint32_t i = 0; i < aiHowMany; ++i)
     {
-        RefObject* obj = pItem[i].pntr;
+        NiRefObject* obj = pItem[i].pntr;
         if (obj)
         {
-            long refs = _InterlockedDecrement(&obj->refcount);
+            long refs = _InterlockedDecrement(&obj->m_uiRefCount);
             if (refs == 0)
-                obj->vf1();
+                obj->DeleteThis();
         }
     }
 

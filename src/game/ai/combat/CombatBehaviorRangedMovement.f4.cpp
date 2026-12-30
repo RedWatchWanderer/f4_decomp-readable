@@ -1993,15 +1993,15 @@ public:
 };
 
 
-class CombatRefBase {
+class NiRefObject {
 public:
-    virtual ~CombatRefBase();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
     volatile long uiRefCount;
 };
 
-class CombatObject : public CombatRefBase {};
-class CombatSharedObject : public CombatRefBase {};
+class CombatObject : public NiRefObject {};
+class CombatSharedObject : public NiRefObject {};
 
 template <class ObjT, class MgrT, class SaveT, class LoadT>
 class CombatObjectT {

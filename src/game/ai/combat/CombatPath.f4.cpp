@@ -944,17 +944,17 @@ public:
   enum STATE { kQueuedPath = 8 };
   STATE eState;
 };
-class IMovementPathManager {
+class IMovementQueryPathFollowing {
 public:
-  virtual ~IMovementPathManager();
-  virtual void Slot1();
-  virtual void Slot2();
-  virtual void Slot3();
-  virtual void Slot4();
-  virtual void Slot5();
-  virtual void Slot6();
-  virtual void Slot7();
-  virtual void Slot8();
+  virtual ~IMovementQueryPathFollowing();
+  virtual void QLastGoalReached();
+  virtual void QLastPathInterrupted();
+  virtual void QCurrentPathParameter();
+  virtual void IsPathing();
+  virtual void IsMoving();
+  virtual void GetCurrentRequest();
+  virtual void GetCurrentPath();
+  virtual void GetCurrentGoalAndRadius();
   virtual bool GetPathDistance(float &) const;
 };
 extern char IMovementQueryPathFollowing_TypeString;
@@ -988,7 +988,7 @@ bool CombatPath::GetPathDistance(float &arfPathDistance) const {
           spactor.Get()->QMovementControllerNPC()->QueryInterface(&IMovementQueryPathingState_TypeString));
       if (state && state->IsRequestProcessing(sprequest) == 2) {
         BSTSmartPointer<BSPathingSolution> sppath(0);
-        IMovementPathManager *manager = static_cast<IMovementPathManager *>(
+        IMovementQueryPathFollowing *manager = static_cast<IMovementQueryPathFollowing *>(
             spactor.Get()->QMovementControllerNPC()->QueryInterface(&IMovementQueryPathFollowing_TypeString));
         if (manager && manager->GetPathDistance(arfPathDistance)) {
           success = true;
@@ -1151,10 +1151,10 @@ public:
 };
 
 // src: reasoned layout (a counted object: deleting destructor in slot 0, the count at 08)
-class CombatPathRequest
+class BSPathingRequest
 {
 public:
-    virtual ~CombatPathRequest();
+    virtual ~BSPathingRequest();
 
     long uiRefCount;            // 08
 };
@@ -1197,45 +1197,45 @@ extern MovementInterfaceID IMovementQueryPathingState_TypeString;
 extern MovementInterfaceID IMovementQueryPathFollowing_TypeString;
 
 // src: reasoned layout (the path manager interface; numbered stand-ins in front of the request check)
-class IMovementPathManager
+class IMovementQueryPathingState
 {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual int GetPathRequestState(const CountedPtr<CombatPathRequest>& aspRequest) const;   // 40
+    virtual void GetCurrentRequest();
+    virtual void GetCurrentPath();
+    virtual void DidRequestComplete();
+    virtual void DidRequestFail();
+    virtual void IsRequestProcessing();
+    virtual void IsRequestBuilding();
+    virtual void GetCurrentPathingState();
+    virtual int GetPathRequestState(const CountedPtr<BSPathingRequest>& aspRequest) const;   // 40
 };
 
 // src: reasoned layout (the path following interface; numbered stand-ins in front of the segment count)
-class IMovementPathFollowing
+class IMovementQueryPathFollowing
 {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0a();
-    virtual void Unk0b();
-    virtual void Unk0c();
-    virtual void Unk0d();
+    virtual void QLastGoalReached();
+    virtual void QLastPathInterrupted();
+    virtual void QCurrentPathParameter();
+    virtual void IsPathing();
+    virtual void IsMoving();
+    virtual void GetCurrentRequest();
+    virtual void GetCurrentPath();
+    virtual void GetCurrentGoalAndRadius();
+    virtual void GetDistanceToCurrentGoal();
+    virtual void HasCurrentGoalAngle();
+    virtual void CalculateAnticipatedLocation();
+    virtual void CalculateAnticipatedLocationAndDirection();
+    virtual void CalculateMaximumSpeedToFollowPath();
     virtual void Unk0e();
     virtual void Unk0f();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void Unk13();
-    virtual void Unk14();
+    virtual void FindClosestPointOnPath();
+    virtual void GetDistanceToParameter();
+    virtual void GetDistanceToStoppingPoint();
+    virtual void GetStoppingPoint();
+    virtual void GetNextAction();
     virtual int GetRemainingSegmentCount() const;   // a8
 };
 
@@ -1280,7 +1280,7 @@ public:
     virtual void SetAccelerationDecelerationMult();
     virtual void Unk10();
     virtual void GetRequest();
-    virtual CombatPathRequest* GetPathRequest() const;  // 90
+    virtual BSPathingRequest* GetPathRequest() const;  // 90
 
     BSPointerHandle<Actor> hActor;  // 10
     uint32_t eState;                // 14
@@ -1297,14 +1297,14 @@ bool CombatPath::CheckFinalPathSegment() const
 {
     bool result = false;
     CombatHandlePtrProxy<Actor> spactor(hActor);
-    CountedPtr<CombatPathRequest> sprequest(GetPathRequest());
+    CountedPtr<BSPathingRequest> sprequest(GetPathRequest());
     Actor* pActor = spactor;
     if (pActor) {
-        IMovementPathManager* pManager =
-            static_cast<IMovementPathManager*>(pActor->QMovementControllerNPC()->QueryInterface(IMovementQueryPathingState_TypeString));
+        IMovementQueryPathingState* pManager =
+            static_cast<IMovementQueryPathingState*>(pActor->QMovementControllerNPC()->QueryInterface(IMovementQueryPathingState_TypeString));
         if (pManager && pManager->GetPathRequestState(sprequest) == 2) {
-            IMovementPathFollowing* pFollowing =
-                static_cast<IMovementPathFollowing*>(pActor->QMovementControllerNPC()->QueryInterface(IMovementQueryPathFollowing_TypeString));
+            IMovementQueryPathFollowing* pFollowing =
+                static_cast<IMovementQueryPathFollowing*>(pActor->QMovementControllerNPC()->QueryInterface(IMovementQueryPathFollowing_TypeString));
             if (pFollowing)
                 result = pFollowing->GetRemainingSegmentCount() <= 1;
             else
@@ -1613,11 +1613,11 @@ public:
   enum STATE { kQueuedPath = 8 };
   STATE eState;
 };
-class IMovementPathManager {
+class IMovementQueryPathFollowing {
 public:
-  virtual ~IMovementPathManager();
-  virtual void Slot1();
-  virtual void Slot2();
+  virtual ~IMovementQueryPathFollowing();
+  virtual void QLastGoalReached();
+  virtual void QLastPathInterrupted();
   virtual float GetCurrentPathParameter() const;
 
 };
@@ -1656,7 +1656,7 @@ bool CombatPath::CalculatePathLocation(float afDistance, NiPoint3& arPathLocatio
       if (state && state->IsRequestProcessing(sprequest) == 2 && state->GetCurrentPath(sppath)) {
         do {
           float fcurrentPathParameter = invalidPathParameter;
-          IMovementPathManager* manager = static_cast<IMovementPathManager*>(
+          IMovementQueryPathFollowing* manager = static_cast<IMovementQueryPathFollowing*>(
             spactor.Get()->QMovementControllerNPC()->QueryInterface(&IMovementQueryPathFollowing_TypeString));
           if (manager) {
             fcurrentPathParameter = manager->GetCurrentPathParameter();
@@ -4314,17 +4314,17 @@ public:
 };
 
 extern void BGSSaveGameBuffer_SaveFormID_TESForm(BGSSaveGameBuffer *, TESForm *, unsigned);
-struct HandleRef {
-  virtual ~HandleRef();
+struct NiRefObject {
+  virtual ~NiRefObject();
   virtual void DeleteThis();
-  long referenceCount;
+  long m_uiRefCount;
   void release() {
-    if (!(_InterlockedDecrement(&referenceCount) & 0x3ff))
+    if (!(_InterlockedDecrement(&m_uiRefCount) & 0x3ff))
       DeleteThis();
   }
 };
 struct ObjectReference : TESForm {
-  HandleRef handle;
+  NiRefObject handle;
 };
 struct ResolvedReference {
   ObjectReference *value;
@@ -5250,10 +5250,10 @@ struct CombatPathDestinationRefs {
 };
 
 // src: reasoned name, reference-counted ownership interface.
-struct ReferenceState {
+struct NiRefObject {
     virtual void Reserved();
     virtual void Release();
-    long references;
+    long m_uiRefCount;
 };
 
 // src: reasoned name, resolved identifier object with shared ownership.
@@ -5262,7 +5262,7 @@ struct ResolvedValue {
     void* owner;
     void* context;
     void* metadata;
-    ReferenceState reference;
+    NiRefObject reference;
 };
 
 struct BGSSaveGameBuffer;
@@ -5274,8 +5274,8 @@ struct ValueOwner {
     ~ValueOwner()
     {
         if (value) {
-            ReferenceState* reference = &value->reference;
-            if (((_InterlockedExchangeAdd(&reference->references, -1) - 1) & 0x3ff) == 0)
+            NiRefObject* reference = &value->reference;
+            if (((_InterlockedExchangeAdd(&reference->m_uiRefCount, -1) - 1) & 0x3ff) == 0)
                 reference->Release();
         }
     }

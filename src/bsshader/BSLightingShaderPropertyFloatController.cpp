@@ -135,10 +135,10 @@ struct BSLightingShaderPropertyFloatController {
 struct VirtualObjectBase {
     virtual void unknown000();
     virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual uint64_t unknown028(void* source, int count);
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
+    virtual uint64_t DoRead(void* source, int count);
 };
 
 struct NiBinaryStream : VirtualObjectBase {
@@ -156,7 +156,7 @@ void BSLightingShaderPropertyFloatController_LoadBinary(BSLightingShaderProperty
 {
     NiFloatInterpController_LoadBinary(source, &kStream);
     NiBinaryStream* object = kStream.m_pkIstr;
-    object->m_uiAbsoluteCurrentPos += object->unknown028(&source->unknown050, 4);
+    object->m_uiAbsoluteCurrentPos += object->DoRead(&source->unknown050, 4);
 }
 }   // namespace ns_BSLightingShaderPropertyFloatController_LoadBinary
 
@@ -191,11 +191,11 @@ namespace ns_BSLightingShaderPropertyFloatController_SaveBinary {
 struct AccumulatorBase {
     virtual void unknown000();
     virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual uint64_t unknown030(void* buffer, int count);
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
+    virtual void DoRead();
+    virtual uint64_t DoWrite(void* buffer, int count);
 };
 
 struct NiBinaryStream : AccumulatorBase {
@@ -219,7 +219,7 @@ void BSLightingShaderPropertyFloatController_SaveBinary(BSLightingShaderProperty
     NiFloatInterpController_SaveBinary(object, &kStream);
     NiBinaryStream* accumulator = kStream.m_pkOstr;
     void* buffer = &object->unknown050;
-    uint64_t amount = accumulator->unknown030(buffer, 4);
+    uint64_t amount = accumulator->DoWrite(buffer, 4);
     accumulator->m_uiAbsoluteCurrentPos += amount;
 }
 }   // namespace ns_BSLightingShaderPropertyFloatController_SaveBinary

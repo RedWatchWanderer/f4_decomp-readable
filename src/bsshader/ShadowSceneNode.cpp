@@ -3984,9 +3984,9 @@ void BSShadowLightPtrArray::BSTArray_BSShadowLight_BSTArrayHeapAllocator_dtor()
 
 // @f4 0x142816b30
 namespace ns_BSTArray_NiPointer_BSDeferredDecal_BSDFDecal_BSTArrayHeapAllocator_dtor {
-struct Counted
+struct NiRefObject
 {
-    virtual ~Counted();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
 
     volatile long refCount; // 0x08
@@ -4006,14 +4006,14 @@ void Array::BSTArray_NiPointer_BSDeferredDecal_BSDFDecal_BSTArrayHeapAllocator_d
 {
     if (data)
     {
-        Counted** element = static_cast<Counted**>(data);
+        NiRefObject** element = static_cast<NiRefObject**>(data);
         uint32_t count = size;
         if (count)
         {
             uint64_t remaining = count;
             do
             {
-            Counted* object = *element;
+            NiRefObject* object = *element;
             if (object)
             {
                 long count = _InterlockedDecrement(&object->refCount);
@@ -4684,20 +4684,20 @@ void ScrapArr::BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_Clear(bool abFre
 
 // @f4 0x1428176c0
 namespace ns_BSTArray_DestructItems_BSDeferredDecal {
-struct RefCounted
+struct NiRefObject
 {
 	virtual void* Dtor(unsigned int auiFlags);
 	virtual void DeleteThis();
-	long iRefCount;
+	long m_uiRefCount;
 };
 
-void BSTArray_DestructItems_BSDeferredDecal(RefCounted*** apThis, unsigned int aiStartIndex, unsigned int aiCount)
+void BSTArray_DestructItems_BSDeferredDecal(NiRefObject*** apThis, unsigned int aiStartIndex, unsigned int aiCount)
 {
-	RefCounted** ppEntry = *apThis + aiStartIndex;
+	NiRefObject** ppEntry = *apThis + aiStartIndex;
 	for (unsigned int i = 0; i < aiCount; ++i)
 	{
-		RefCounted* pObject = ppEntry[i];
-		if (pObject && !_InterlockedDecrement(&pObject->iRefCount))
+		NiRefObject* pObject = ppEntry[i];
+		if (pObject && !_InterlockedDecrement(&pObject->m_uiRefCount))
 			pObject->DeleteThis();
 	}
 }
@@ -4705,20 +4705,20 @@ void BSTArray_DestructItems_BSDeferredDecal(RefCounted*** apThis, unsigned int a
 
 // @f4 0x142817710
 namespace ns_BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_DestructItems {
-struct RefCounted
+struct NiRefObject
 {
 	virtual void* Dtor(unsigned int auiFlags);
 	virtual void DeleteThis();
-	long iRefCount;
+	long m_uiRefCount;
 };
 
-void BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_DestructItems(RefCounted*** apThis, unsigned int aiStartIndex, unsigned int aiCount)
+void BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_DestructItems(NiRefObject*** apThis, unsigned int aiStartIndex, unsigned int aiCount)
 {
-	RefCounted** ppEntry = *apThis + aiStartIndex;
+	NiRefObject** ppEntry = *apThis + aiStartIndex;
 	for (unsigned int i = 0; i < aiCount; ++i)
 	{
-		RefCounted* pObject = ppEntry[i];
-		if (pObject && !_InterlockedDecrement(&pObject->iRefCount))
+		NiRefObject* pObject = ppEntry[i];
+		if (pObject && !_InterlockedDecrement(&pObject->m_uiRefCount))
 			pObject->DeleteThis();
 	}
 }

@@ -450,17 +450,17 @@ void init_bhkConvert_vHk2BSScaleSC_CommandSummonedEffect()
 // @f4 0x142bd4b70
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CommandSummonedEffect {
 // Handle-counted object: reference count in the low ten bits of a flags word.
-class HandleRefObject
+class NiRefObject
 {
 public:
-    virtual ~HandleRefObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
 
-    long refCountAndFlags;  // 0x08
+    long m_uiRefCount;  // 0x08
 
     void DecRef()
     {
-        if (((_InterlockedExchangeAdd(&refCountAndFlags, -1) - 1) & 0x3ff) == 0)
+        if (((_InterlockedExchangeAdd(&m_uiRefCount, -1) - 1) & 0x3ff) == 0)
             DeleteThis();
     }
 };
@@ -468,7 +468,7 @@ public:
 // One table slot: a counted pointer and its handle data.
 struct HandleSlot
 {
-    HandleRefObject* object;
+    NiRefObject* object;
     uint64_t handleData;  // 0x08
 
     ~HandleSlot()

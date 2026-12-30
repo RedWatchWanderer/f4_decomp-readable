@@ -112,8 +112,8 @@ extern RefHandle *AIProcess_GetOccupiedFurniture(const AIProcess *, RefHandle *)
 // Pathing supplies a location through the second argument and the caller destroys it after update.
 extern void Pathing_MakePathingLocation_TESObjectREFR(Pathing *, BSPathingLocation *, const TESObjectREFR *);
 extern void BSPathingLocation_dtor(BSPathingLocation *);
-struct PathingObstacles {
-  virtual ~PathingObstacles();
+struct IStaticAvoidNodeManager {
+  virtual ~IStaticAvoidNodeManager();
   virtual void destroy();
   virtual void update(BSPathingLocation const &, float, unsigned);
 };
@@ -137,7 +137,7 @@ struct DialogueState {
 };
 extern PlayerCharacter *pPlayer_2;
 extern Pathing *BSTSingletonSDMBase_pinstanceS_Pathing;
-extern PathingObstacles *BSTSingletonExplicit_IStaticAvoidNodeManager_QinstancePtr_pInstanceS;
+extern IStaticAvoidNodeManager *BSTSingletonExplicit_IStaticAvoidNodeManager_QinstancePtr_pInstanceS;
 extern TaskQueueInterface *TaskQueueInterface_pInstance;
 extern ProcessLists *BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern unsigned BSUntypedPointerHandle_21_5_hNull;

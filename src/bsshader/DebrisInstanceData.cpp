@@ -192,7 +192,7 @@ void NVFlex_DebrisInstanceData_Read(uint64_t self, uint64_t reader)
 
 // @f4 0x1428dc3c0
 namespace ns_NVFlex_DebrisInstanceData_DeleteThis {
-class DispatchInterface_4e {
+class DebrisInstanceData {
 public:
 
     virtual uint64_t Invoke(uint32_t) = 0;
@@ -202,10 +202,10 @@ struct InterlockedWord4At8 {
     volatile long value;
 };
 uint64_t NVFlex_DebrisInstanceDataOwner_RecycleInstanceData(uint64_t, uint64_t);
-class DispatchInterface_3d {
+class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 
 uint64_t NVFlex_DebrisInstanceData_DeleteThis(uint64_t self)
@@ -221,13 +221,13 @@ uint64_t NVFlex_DebrisInstanceData_DeleteThis(uint64_t self)
         const uint32_t atomicValue441 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value61)->value));
         if (!(atomicValue441 != 0)) {
             const uint64_t value501 = *reinterpret_cast<const uint64_t*>(value61);
-            return reinterpret_cast<DispatchInterface_3d*>(value61)->Invoke();
+            return reinterpret_cast<NiRefObject*>(value61)->DeleteThis();
         } else {
             return callResult391;
         }
     } else {
         const uint64_t value651 = *reinterpret_cast<const uint64_t*>(self);
-        return reinterpret_cast<DispatchInterface_4e*>(self)->Invoke(1);
+        return reinterpret_cast<DebrisInstanceData*>(self)->Invoke(1);
     }
 }
 }   // namespace ns_NVFlex_DebrisInstanceData_DeleteThis
@@ -410,11 +410,11 @@ struct DebrisInstanceData
     void* m_owner;
 };
 
-struct RefCounted
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1(DebrisInstanceData*);
-    int refCount;
+    virtual void DeleteThis(DebrisInstanceData*);
+    int m_uiRefCount;
 };
 
 struct DebrisInstanceDataOwner
@@ -436,13 +436,13 @@ void NVFlex_DebrisInstanceDataOwner_RecycleInstanceData(DebrisInstanceDataOwner*
 {
     if (data != 0)
     {
-        RefCounted* old = (RefCounted*)data->m_owner;
+        NiRefObject* old = (NiRefObject*)data->m_owner;
         if (old != 0)
         {
             data->m_owner = 0;
-            if (_InterlockedDecrement((long*)&old->refCount) == 0)
+            if (_InterlockedDecrement((long*)&old->m_uiRefCount) == 0)
             {
-                old->vf1(data);
+                old->DeleteThis(data);
             }
         }
 
@@ -666,9 +666,9 @@ namespace std
 }
 struct Virtual3
 {
-	virtual void F0();
-	virtual void F1();
-	virtual void F2();
+	virtual void _Copy();
+	virtual void _Move();
+	virtual void _Do_call();
 };
 
 void std_Func_class_operator_call_BSTArray_NVFlex_DebrisData_DebrisInstanceData(char* apThis)
@@ -676,7 +676,7 @@ void std_Func_class_operator_call_BSTArray_NVFlex_DebrisData_DebrisInstanceData(
 	Virtual3* pImpl = *reinterpret_cast<Virtual3**>(apThis + 0x18);
 	if (!pImpl)
 		std::_Xbad_function_call();
-	pImpl->F2();
+	pImpl->_Do_call();
 }
 }   // namespace ns_std_Func_class_operator_call_BSTArray_NVFlex_DebrisData_DebrisInstanceData
 
@@ -688,9 +688,9 @@ namespace std
 }
 struct Virtual3
 {
-	virtual void F0();
-	virtual void F1();
-	virtual void F2();
+	virtual void _Copy();
+	virtual void _Move();
+	virtual void _Do_call();
 };
 
 void std_Func_class_operator_call_BSTArray_NVFlex_DebrisData_DebrisInstanceData_2(char* apThis)
@@ -698,7 +698,7 @@ void std_Func_class_operator_call_BSTArray_NVFlex_DebrisData_DebrisInstanceData_
 	Virtual3* pImpl = *reinterpret_cast<Virtual3**>(apThis + 0x18);
 	if (!pImpl)
 		std::_Xbad_function_call();
-	pImpl->F2();
+	pImpl->_Do_call();
 }
 }   // namespace ns_std_Func_class_operator_call_BSTArray_NVFlex_DebrisData_DebrisInstanceData_2
 
@@ -711,20 +711,20 @@ extern uint8_t MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct DebrisInstanceData {
+struct NiRefObject {
     virtual void Destroy();
     virtual void DeleteThis();
     uint32_t m_uiRefCount;
 };
 
 struct Holder {
-    DebrisInstanceData* object;
+    NiRefObject* object;
 };
 
 // Releases the held object, then frees the holder when the low flag bit is set.
 Holder* NiPointer_NVFlex_DebrisInstanceData_scalar_deleting_dtor(Holder* holder, uint32_t flags)
 {
-    DebrisInstanceData* object = holder->object;
+    NiRefObject* object = holder->object;
     if (object) {
         if (_InterlockedDecrement(reinterpret_cast<long*>(&object->m_uiRefCount)) == 0)
             object->DeleteThis();
@@ -872,20 +872,20 @@ void ScrapArr::BSTArray_NiPointer_NVFlex_DebrisInstanceData_BSTArrayHeapAllocato
 
 // @f4 0x1428dcbb0
 namespace ns_BSTArray_DestructItems_DebrisInstanceData {
-struct RefCounted
+struct NiRefObject
 {
 	virtual void* Dtor(unsigned int auiFlags);
 	virtual void DeleteThis();
-	long iRefCount;
+	long m_uiRefCount;
 };
 
-void BSTArray_DestructItems_DebrisInstanceData(RefCounted*** apThis, unsigned int aiStartIndex, unsigned int aiCount)
+void BSTArray_DestructItems_DebrisInstanceData(NiRefObject*** apThis, unsigned int aiStartIndex, unsigned int aiCount)
 {
-	RefCounted** ppEntry = *apThis + aiStartIndex;
+	NiRefObject** ppEntry = *apThis + aiStartIndex;
 	for (unsigned int i = 0; i < aiCount; ++i)
 	{
-		RefCounted* pObject = ppEntry[i];
-		if (pObject && !_InterlockedDecrement(&pObject->iRefCount))
+		NiRefObject* pObject = ppEntry[i];
+		if (pObject && !_InterlockedDecrement(&pObject->m_uiRefCount))
 			pObject->DeleteThis();
 	}
 }

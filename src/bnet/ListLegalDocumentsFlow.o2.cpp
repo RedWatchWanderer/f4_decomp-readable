@@ -105,16 +105,16 @@ extern "C" float real_3f800000;
 extern "C" float real_3f733333;
 
 struct VTable {
-    void* unk00;
-    void* unk08;
-    void* unk10;
-    void* unk18;
+    void* pTraits;
+    void* VTMethods_Data_Data;
+    void* VTMethods_Data_Size;
+    void* VTMethods_Data_Policy_Capacity;
     void* unk20;
     bool (*unk28)(void*);
 };
 
 struct Obj {
-    uint8_t unk00[0x44];
+    uint8_t pTraits[0x44];
     float unk44;
 };
 

@@ -88,9 +88,9 @@ BSPassByTargetTriggerModifierInterface* BSPassByTargetTriggerModifierInterface::
 // @f4 0x140f9b6b0
 namespace ns_BSPassByTargetTriggerModifierInterface_GetEnabledImpl {
 // src: modding community (BSHandleRefObject: reference count in the low 10 bits at +8, DeleteThis is vtable slot 1)
-class PassByHandleRefObject {
+class NiRefObject {
 public:
-    virtual ~PassByHandleRefObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
 
     volatile long handleRefCount;  // 08
@@ -99,7 +99,7 @@ public:
 // src: modding community (TESObjectREFR: its BSHandleRefObject base at +0x20)
 struct PassByReference {
     uint8_t unk00[0x20];
-    PassByHandleRefObject handleRef;  // 20
+    NiRefObject handleRef;  // 20
 };
 
 extern PassByReference* pPlayer_2;  // the player's reference
@@ -112,7 +112,7 @@ struct PassByReferencePointer {
     ~PassByReferencePointer()
     {
         if (object) {
-            PassByHandleRefObject* ref = &object->handleRef;
+            NiRefObject* ref = &object->handleRef;
             if ((_InterlockedDecrement(&ref->handleRefCount) & 0x3FF) == 0) {
                 ref->DeleteThis();
             }

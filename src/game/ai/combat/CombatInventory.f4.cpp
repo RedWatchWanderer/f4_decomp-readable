@@ -323,16 +323,16 @@ class CombatController;
 class CombatInventoryItem {
 public:
   virtual ~CombatInventoryItem();
-  virtual void Method01();
-  virtual void Method02();
-  virtual void Method03();
-  virtual void Method04();
-  virtual void Method05();
-  virtual void Method06();
-  virtual void Method07();
-  virtual void Method08();
-  virtual void Method09();
-  virtual void Method10();
+  virtual void DeleteThis();
+  virtual void GetObjectType();
+  virtual void SaveGame();
+  virtual void LoadGame();
+  virtual void GetMinRange();
+  virtual void GetMaxRange();
+  virtual void GetOptimalRange();
+  virtual void GetEquipRange();
+  virtual void CalculateScore();
+  virtual void Clone();
   virtual bool CheckShouldEquip(CombatController *apCombatController) const;
   bool CheckShouldEquipNoThrow(CombatController *apCombatController) const throw() {
     return CheckShouldEquip(apCombatController);
@@ -3072,14 +3072,14 @@ struct ActorSource {
 // the TESObjectREFR virtual slots up to the one called here (the kit header does not emit them)
 class TESObjectREFRVirtuals : public TESForm {
 public:
-    virtual void v74(); virtual void v75(); virtual void v76(); virtual void v77(); virtual void v78(); virtual void v79();
-    virtual void v80(); virtual void v81(); virtual void v82(); virtual void v83(); virtual void v84();
-    virtual void v85(); virtual void v86(); virtual void v87(); virtual void v88(); virtual void v89();
-    virtual void v90(); virtual void v91(); virtual void v92(); virtual void v93(); virtual void v94();
-    virtual void v95(); virtual void v96(); virtual void v97(); virtual void v98(); virtual void v99();
-    virtual void v100(); virtual void v101(); virtual void v102(); virtual void v103(); virtual void v104();
-    virtual void v105(); virtual void v106(); virtual void v107(); virtual void v108(); virtual void v109();
-    virtual void v110(); virtual void v111(); virtual void v112(); virtual void v113();
+    virtual void Predestroy(); virtual void PreModelLoaderQueueing(); virtual void v76(); virtual void v77(); virtual void IsTalking(); virtual void ForceEditorLocation();
+    virtual void Update3DPosition(); virtual void UpdateSoundCallBack(); virtual void SetDialoguewithPlayer(); virtual void AddDynamicIdleCRC(); virtual void GetPreviousDynamicIdleCRCS();
+    virtual void GetFullLODRef(); virtual void SetFullLODRef(); virtual void GetSequencer(); virtual void QCanUpdateSync(); virtual void GetAllowPromoteToPersistent();
+    virtual void DoesFloat(); virtual void CheckForCurrentAliasPackage(); virtual void GetCurrentScene(); virtual void SetCurrentScene(); virtual void UpdateInDialogue();
+    virtual void GetExclusiveBranch(); virtual void SetExclusiveBranch(); virtual void StopCurrentDialogue(); virtual void FadeCurrentDialogue(); virtual void PauseCurrentDialogue();
+    virtual void ResumeCurrentDialogue(); virtual void SetActorCause(); virtual void GetActorCause(); virtual void GetActorWidthOrRefDiameter(); virtual void GetActorHeightOrRefBound();
+    virtual void GetStartingAngle(); virtual void GetStartingLocation(); virtual void SetStartingPosition(); virtual void UpdateRefLight(); virtual void RemoveItem();
+    virtual void AddWornOutfitImpl(); virtual void AddWornItem(); virtual void v112(); virtual void v113();
     virtual void SetEquipStateLocked(TESBoundObject* apObject, bool abLock);
 };
 

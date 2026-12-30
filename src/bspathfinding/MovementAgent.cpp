@@ -813,7 +813,7 @@ struct HashTable
 {
     uint32_t unk00;
     uint32_t mask;
-    uint64_t unk08;
+    uint64_t m_next;
     TableBucket* end;
     uint64_t unk18;
     uint8_t unk20[0x5f8];

@@ -152,10 +152,10 @@ struct Item;
 class Checker {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual bool Unk04(Item* a_item);  // 20
+    virtual void Add();
+    virtual void Remove();
+    virtual void WriteSetting();
+    virtual bool ReadSetting(Item* a_item);  // 20
 };
 
 struct Callback {
@@ -168,7 +168,7 @@ struct Callback {
 uint32_t Callback::TESObjectACTI_lambda_8070c6ed_operator_call(void* a_key, Item* apSetting)
 {
     if (apSetting) {
-        *result &= checker->Unk04(apSetting);
+        *result &= checker->ReadSetting(apSetting);
     }
     return BSContainer::Continue;
 }
@@ -787,10 +787,10 @@ void TESObjectACTI::InitActivatorData()
 namespace ns_TESObjectACTI_IsSwitch {
 extern void* kActivatorIsSwitch_pForm;
 
-struct Interface
+struct BGSKeywordForm
 {
     virtual void unknown000();
-    virtual bool unknown008(void* context, bool flag);
+    virtual bool GetFormComponentType(void* context, bool flag);
 };
 
 struct Object
@@ -798,7 +798,7 @@ struct Object
     uint8_t unknown000[0x1a];
     uint8_t unknown01a;
     uint8_t unknown01b[0xbd];
-    Interface unknown0d8;
+    BGSKeywordForm unknown0d8;
 };
 
 bool TESObjectACTI_IsSwitch(Object* apForm)
@@ -808,7 +808,7 @@ bool TESObjectACTI_IsSwitch(Object* apForm)
         uint8_t value = apForm->unknown01a;
         if (value == 0x1b || value == 0x2a)
         {
-            if (apForm->unknown0d8.unknown008(kActivatorIsSwitch_pForm, false))
+            if (apForm->unknown0d8.GetFormComponentType(kActivatorIsSwitch_pForm, false))
                 return true;
         }
     }
@@ -5191,7 +5191,7 @@ struct HashTable
 {
     uint32_t unk00;        // 0x00
     uint32_t mask;         // 0x04
-    uint64_t unk08;        // 0x08
+    uint64_t m_next;        // 0x08
     TableBucket* end;      // 0x10
     uint64_t unk18;        // 0x18
     TableBucket* buckets;  // 0x20

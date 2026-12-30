@@ -646,8 +646,8 @@ int GetNumberOfChildren(const char* object, uint8_t flags)
 // @f4 0x141f70b80
 namespace ns_BSOffsetAnimationGenerator_dtor {
 // Reference: saved FNV hkxattributeholder.cpp two-array cleanup; x64 target strides 2/48 and global allocator.
-struct Allocator {virtual void slot0();virtual void slot1();virtual void slot2();virtual void slot3();virtual void ReturnMemory(void*,unsigned);};extern Allocator hkContainerHeapAllocator_s_alloc;
-template<class T>struct Array {T* data;int count;unsigned capacity;void Clear(Allocator* allocator){count=0;if((capacity&0x80000000)==0)allocator->ReturnMemory(data,(capacity&0x3fffffff)*sizeof(T));data=0;capacity=0x80000000;}};
+struct hkMemoryAllocator {virtual void slot0();virtual void blockAlloc();virtual void blockFree();virtual void bufAlloc();virtual void ReturnMemory(void*,unsigned);};extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
+template<class T>struct Array {T* data;int count;unsigned capacity;void Clear(hkMemoryAllocator* allocator){count=0;if((capacity&0x80000000)==0)allocator->ReturnMemory(data,(capacity&0x3fffffff)*sizeof(T));data=0;capacity=0x80000000;}};
 struct Entry {unsigned __int64 field0,field8,field10,field18,field20,field28;};
 struct BSOffsetAnimationGenerator {
 unsigned __int64 field0;
@@ -712,10 +712,10 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
 // Per-thread block allocator interface.
-class BlockAllocator
+class hkMemoryAllocator
 {
 public:
-    virtual ~BlockAllocator();
+    virtual ~hkMemoryAllocator();
     virtual void* Allocate(int size);
     virtual void Free(void* memory, int size);
 };
@@ -724,7 +724,7 @@ public:
 struct ThreadState
 {
     uint8_t unknown00[0x58];
-    BlockAllocator* heap;  // 0x58
+    hkMemoryAllocator* heap;  // 0x58
 };
 
 // Counted object header: the allocation size is recorded at 0x0a (0xffff means unknown).

@@ -23,14 +23,14 @@ void finishLoadedObjecthknpMaskedShapeMaskWrapper(void* p)
 namespace ns_cleanupLoadedObjecthknpMaskedShapeMaskWrapper {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct MaskWrapper;
 
-struct Object
+struct MaskWrapper
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthknpMaskedShapeMaskWrapper(Object* p)
+void cleanupLoadedObjecthknpMaskedShapeMaskWrapper(MaskWrapper* p)
 {
     p->vf0(0);
 }
@@ -80,14 +80,14 @@ void finishLoadedObjecthknpMaskedShape(void* apThis)
 namespace ns_cleanupLoadedObjecthknpMaskedShape {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hknpMaskedShape;
 
-struct Object
+struct hknpMaskedShape
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthknpMaskedShape(Object* p)
+void cleanupLoadedObjecthknpMaskedShape(hknpMaskedShape* p)
 {
     p->vf0(0);
 }

@@ -726,22 +726,22 @@ void NiBinaryStreamSave_BSAnimNote_AnimNoteType(NiBinaryStream& stream, uint32_t
 
 // @f4 0x141c48320
 namespace ns_NiStreamLoadBinary_BSAnimNote_AnimNoteType {
-struct Stream
+struct NiBinaryStream
 {
 	virtual void F0();
 	virtual void F1();
-	virtual void F2();
-	virtual void F3();
-	virtual void F4();
+	virtual void Seek();
+	virtual void GetPosition();
+	virtual void GetBufferInfo();
 	virtual __int64 Read(void* apBuffer, unsigned int auiSize);
 	virtual __int64 Write(const void* apBuffer, unsigned int auiSize);
-	__int64 iPos;
+	__int64 m_uiAbsoluteCurrentPos;
 };
 
 void NiStreamLoadBinary_BSAnimNote_AnimNoteType(char* kStream, void* value)
 {
-	Stream* pStream = *reinterpret_cast<Stream**>(kStream + 0x398);
-	pStream->iPos += pStream->Read(value, 4);
+	NiBinaryStream* pStream = *reinterpret_cast<NiBinaryStream**>(kStream + 0x398);
+	pStream->m_uiAbsoluteCurrentPos += pStream->Read(value, 4);
 }
 }   // namespace ns_NiStreamLoadBinary_BSAnimNote_AnimNoteType
 

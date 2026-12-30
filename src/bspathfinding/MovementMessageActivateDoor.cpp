@@ -485,44 +485,44 @@ extern "C" void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
 extern "C" void* MemoryManager_Allocate(uint64_t* heap, uint64_t size, uint32_t alignment, bool aligned);
 extern "C" float IMovementState_DenormalizeSpeed(void* target, float value);
 
-struct Task {
+struct MovementMessageApproachingDoor {
     virtual void Release(int flags) = 0;
-    long refCount;
+    long uiRefCount;
 };
 
-struct SourceObject {
+struct BSPathingDoor {
     virtual void unk00() = 0;
-    virtual void unk08() = 0;
-    virtual void unk10() = 0;
-    virtual void unk18() = 0;
-    virtual void unk20() = 0;
-    virtual void unk28() = 0;
-    virtual void unk30() = 0;
-    virtual void unk38() = 0;
-    virtual void unk40() = 0;
-    virtual void unk48() = 0;
-    virtual void unk50() = 0;
-    virtual void unk58() = 0;
-    virtual void unk60() = 0;
-    virtual void unk68() = 0;
-    virtual float unk70() = 0;
+    virtual void GetType() = 0;
+    virtual void GetNumericID() = 0;
+    virtual void Write() = 0;
+    virtual void Read() = 0;
+    virtual void FixupNumericID() = 0;
+    virtual void IsOpen() = 0;
+    virtual void IsClosed() = 0;
+    virtual void IsOpening() = 0;
+    virtual void IsClosing() = 0;
+    virtual void GetThisSideDoorLoc() = 0;
+    virtual void GetOtherSideDoorLoc() = 0;
+    virtual void GetThisSideHeading() = 0;
+    virtual void GetOtherSideHeading() = 0;
+    virtual float GetApproachDistance() = 0;
 };
 
 struct MovementMessageActivateDoor {
-    SourceObject* source;
+    BSPathingDoor* source;
 };
 
-struct FoundObject {
+struct IMovementMessageInterface {
     virtual void unk00() = 0;
-    virtual void unk08() = 0;
-    virtual void unk10(Task** task) = 0;
+    virtual void PostWarpToMessage() = 0;
+    virtual void PostMessageA(MovementMessageApproachingDoor** task) = 0;
 };
 
 struct IMovementControllerRegisterInterface {
     virtual void unk00() = 0;
     virtual void RegisterInterface() = 0;
     virtual void unk10() = 0;
-    virtual FoundObject* unk18(void* filter) = 0;
+    virtual IMovementMessageInterface* unk18(void* filter) = 0;
 };
 
 struct IMovementParameters {
@@ -538,50 +538,50 @@ struct BSPathingRequest {
 struct PathFollowerStateUpdateData {
     uint8_t unk00[0x20];
     BSPathingRequest* provider;
-    uint8_t unk28[0x08];
+    uint8_t FixupNumericID[0x08];
     void* rMovementState;
     IMovementControllerRegisterInterface* pRegisterInterface;
 };
 
-extern "C" Task* MovementMessageApproachingDoor_ctor_BSTSmartPointer(void* memory, MovementMessageActivateDoor* owner);
+extern "C" MovementMessageApproachingDoor* MovementMessageApproachingDoor_ctor_BSTSmartPointer(void* memory, MovementMessageActivateDoor* owner);
 
 bool MovementMessageActivateDoor_Prepare(MovementMessageActivateDoor* slot, const PathFollowerStateUpdateData& arUpdateData, float* arOutPrepareData)
 {
     MovementMessageActivateDoor* owner = slot - 1;
-    SourceObject* source = owner->source;
+    BSPathingDoor* source = owner->source;
     if (source)
     {
-        if (source->unk70() > 0.0f)
+        if (source->GetApproachDistance() > 0.0f)
         {
             IMovementControllerRegisterInterface* finder = arUpdateData.pRegisterInterface;
             if (finder)
             {
-                FoundObject* found = finder->unk18(&IMovementMessageInterface_TypeString);
+                IMovementMessageInterface* found = finder->unk18(&IMovementMessageInterface_TypeString);
                 if (found)
                 {
                     if (MemoryManager_Instance_uiinitFence != 2)
                         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, false);
-                    Task* task;
+                    MovementMessageApproachingDoor* task;
                     if (memory)
                     {
                         task = MovementMessageApproachingDoor_ctor_BSTSmartPointer(memory, owner);
                         if (task)
-                            _InterlockedIncrement(&task->refCount);
+                            _InterlockedIncrement(&task->uiRefCount);
                     }
                     else
                         task = 0;
-                    Task* local = task;
+                    MovementMessageApproachingDoor* local = task;
                     if (local)
-                        _InterlockedIncrement(&local->refCount);
-                    found->unk10(&local);
+                        _InterlockedIncrement(&local->uiRefCount);
+                    found->PostMessageA(&local);
                     if (local)
                     {
-                        Task* dying = local;
-                        if (_InterlockedDecrement(&dying->refCount) == 0)
+                        MovementMessageApproachingDoor* dying = local;
+                        if (_InterlockedDecrement(&dying->uiRefCount) == 0)
                             dying->Release(1);
                     }
-                    if (task && _InterlockedDecrement(&task->refCount) == 0)
+                    if (task && _InterlockedDecrement(&task->uiRefCount) == 0)
                         task->Release(1);
                 }
             }
@@ -907,10 +907,10 @@ ActivateDoorMessageCreator* ActivateDoorMessageCreator::BSTDerivedCreator_scalar
 namespace ns_MovementMessageActivateDoor_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;struct Allocator{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};extern Allocator MemoryManager_Instance_cbuffer;
 extern void* MovementMessageActivateDoor_vftable_MovementMessageDoor[];extern void* MovementMessageActivateDoor_vftable_IPathFollowerAction[];extern void* MovementMessageDoor_vftable[];
-struct Ref{virtual void DeleteThis(unsigned);long count;};
+struct BSPathingDoor{virtual void DeleteThis(unsigned);long count;};
 struct Part{void* vtable;void IPathFollowerAction_dtor();};
-struct MovementMessageActivateDoor{void* vtable;void* field08;Ref* ref;Part part;void MovementMessage_dtor();MovementMessageActivateDoor* MovementMessageActivateDoor_scalar_deleting_dtor(unsigned);};
-MovementMessageActivateDoor* MovementMessageActivateDoor::MovementMessageActivateDoor_scalar_deleting_dtor(unsigned flags){vtable=MovementMessageActivateDoor_vftable_MovementMessageDoor;part.vtable=MovementMessageActivateDoor_vftable_IPathFollowerAction;part.IPathFollowerAction_dtor();Ref* p=ref;vtable=MovementMessageDoor_vftable;if(p && !_InterlockedDecrement(&p->count))p->DeleteThis(1);MovementMessage_dtor();if(flags&1){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(this,false);}return this;}
+struct MovementMessageActivateDoor{void* vtable;void* field08;BSPathingDoor* ref;Part part;void MovementMessage_dtor();MovementMessageActivateDoor* MovementMessageActivateDoor_scalar_deleting_dtor(unsigned);};
+MovementMessageActivateDoor* MovementMessageActivateDoor::MovementMessageActivateDoor_scalar_deleting_dtor(unsigned flags){vtable=MovementMessageActivateDoor_vftable_MovementMessageDoor;part.vtable=MovementMessageActivateDoor_vftable_IPathFollowerAction;part.IPathFollowerAction_dtor();BSPathingDoor* p=ref;vtable=MovementMessageDoor_vftable;if(p && !_InterlockedDecrement(&p->count))p->DeleteThis(1);MovementMessage_dtor();if(flags&1){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(this,false);}return this;}
 }   // namespace ns_MovementMessageActivateDoor_scalar_deleting_dtor
 
 // @f4 0x142535560

@@ -1048,8 +1048,8 @@ public:
     virtual void PreAttachUpdate();
     virtual void PostAttachUpdate();
     virtual void OnVisible();
-    virtual void Unk3A();
-    virtual void Unk3B();
+    virtual void AttachChild();
+    virtual void InsertChildAt();
     virtual void Unk3C();
     virtual void DetachChild(NiAVObject* apChild);
 
@@ -1371,12 +1371,12 @@ namespace ns_ModelReferenceEffect_SwitchFirstThirdPerson {
 class TargetItem;
 
 // Object returned by the actor's slot 178 query.
-class TargetSource
+class NiObject
 {
 public:
-    virtual ~TargetSource();
-    virtual void Unk01();
-    virtual void Unk02();
+    virtual ~NiObject();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void Unk03();
     virtual TargetItem* GetItem();
 };
@@ -1563,7 +1563,7 @@ public:
     virtual void SetMovementComplete();
     virtual void Disable();
     virtual void ResetInventory();
-    virtual TargetSource* GetCurrent3D();
+    virtual NiObject* GetCurrent3D();
 };
 
 // Listener notified with the stored data and the new item.
@@ -1655,7 +1655,7 @@ void ModelReferenceEffect::ModelReferenceEffect_SwitchFirstThirdPerson()
 namespace ns_ModelReferenceEffect_PostChangeAnimationManager {
 class ModelReferenceEffect;
 // src: modding community (NiRefObject-style reference count at +8; slot 0 the scalar deleting destructor)
-class ModelReferenceNode {
+class BSAnimationGraphManager {
 public:
     virtual void DeletingDestructor(uint32_t flags);  // slot 0 (1 frees the memory)
 
@@ -1664,11 +1664,11 @@ public:
 
 // src: modding community (an NiPointer to a node, released by hand)
 struct ModelReferenceNodePointer {
-    ModelReferenceNode* object;
+    BSAnimationGraphManager* object;
 
     void Release() throw()
     {
-        ModelReferenceNode* released = object;
+        BSAnimationGraphManager* released = object;
         if (released && _InterlockedDecrement(&released->refCount) == 0) {
             released->DeletingDestructor(1);
         }
@@ -1676,22 +1676,22 @@ struct ModelReferenceNodePointer {
 };
 
 // src: reasoned layout from this function: the model's interface at +0x48 (slot 4 fills the node)
-class ModelReferenceInterface {
+class IAnimationGraphManagerHolder {
 public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual bool v04(ModelReferenceNodePointer* node);
+    virtual void v00(); virtual void NotifyAnimationGraphImpl(); virtual void EventSuccessfullyProcessed(); virtual void ModifyInitialAnimationStateImpl();
+    virtual bool GetAnimationGraphManagerImpl(ModelReferenceNodePointer* node);
 };
 
 // src: reasoned layout from this function: the model the effect refers to
 struct ModelReferenceModel {
     uint8_t unk00[0x48];
-    ModelReferenceInterface node;   // 48
+    IAnimationGraphManagerHolder node;   // 48
 };
 
 class ModelReferenceEffectBase;
 ModelReferenceModel* ReferenceEffect_GetTargetActor(ModelReferenceEffectBase* effect) throw();               // the effect's model
-void BSAnimationGraphManager_AddDependentManager(ModelReferenceNode* node, void** first, bool flag) throw();              // applies the first value
-void BSAnimationGraphManager_RemoveDependentManager(ModelReferenceNode* node, void** second) throw();                        // applies the second value
+void BSAnimationGraphManager_AddDependentManager(BSAnimationGraphManager* node, void** first, bool flag) throw();              // applies the first value
+void BSAnimationGraphManager_RemoveDependentManager(BSAnimationGraphManager* node, void** second) throw();                        // applies the second value
 
 // src: RTTI (slot 13 of ModelReferenceEffect's vtable for its base at +0x48); the function's name is not known. Gets
 // the model's node and applies each value that is set to it.
@@ -1700,7 +1700,7 @@ void ModelReferenceEffect_PostChangeAnimationManager(ModelReferenceEffect* base,
     ModelReferenceNodePointer node;
     node.object = 0;
     ModelReferenceModel* model = ReferenceEffect_GetTargetActor(reinterpret_cast<ModelReferenceEffectBase*>(reinterpret_cast<char*>(base) - 0x48));
-    if (model && model->node.v04(&node)) {
+    if (model && model->node.GetAnimationGraphManagerImpl(&node)) {
         if (*arspNewAnimGraphMgr) {
             BSAnimationGraphManager_AddDependentManager(node.object, arspNewAnimGraphMgr, true);
         }
@@ -1719,7 +1719,7 @@ struct ModelReferenceEffect;
 struct BShkbAnimationGraph;
 struct Object4;
 struct Object5;
-struct Object6;
+struct NiRefObject;
 
 struct Object
 {
@@ -1751,11 +1751,11 @@ struct Object5
     unsigned char m20; // +0x20
 };
 
-struct Object6
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8; // +0x8
+    virtual void* DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -1786,11 +1786,11 @@ bool ModelReferenceEffect_SetupAnimEventSinks(ModelReferenceEffect* apArg1, Obje
         {
             Object5* value5 = (Object5*)sptarget;
             BSTEventSource_BSAnimationGraphEvent_RegisterSink(&apArg2->m0->m68, &sptarget->m38);
-            Object6* sub = (Object6*)&value5->m20;
-            long result4 = _InterlockedExchangeAdd((long*)&sub->m8, -1);
+            NiRefObject* sub = (NiRefObject*)&value5->m20;
+            long result4 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
             if (((result4 - 1) & 0x3ff) == 0)
             {
-                sub->vf1();
+                sub->DeleteThis();
             }
             value10 = value5;
         }

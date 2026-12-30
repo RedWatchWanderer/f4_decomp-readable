@@ -25,22 +25,22 @@ struct __declspec(align(16)) NiPoint3A {
 };
 
 
-class IMovementPathManager {
+class IMovementQueryPathFollowing {
 public:
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
-    virtual void v13();
+    virtual void QLastGoalReached();
+    virtual void QLastPathInterrupted();
+    virtual void QCurrentPathParameter();
+    virtual void IsPathing();
+    virtual void IsMoving();
+    virtual void GetCurrentRequest();
+    virtual void GetCurrentPath();
+    virtual void GetCurrentGoalAndRadius();
+    virtual void GetDistanceToCurrentGoal();
+    virtual void HasCurrentGoalAngle();
+    virtual void CalculateAnticipatedLocation();
+    virtual void CalculateAnticipatedLocationAndDirection();
+    virtual void CalculateMaximumSpeedToFollowPath();
     virtual void v14();
     virtual void v15();
     virtual bool GetClosestPointOnPathImpl(const NiPoint3A& arPosition, const float& afDistanceAhead, NiPoint3A& arClosestPoint, NiPoint3A& arTangent) const;
@@ -51,7 +51,7 @@ public:
     virtual void v0();
     virtual void RegisterInterface();
     virtual void v2();
-    virtual IMovementPathManager* QueryInterface(const void* apID) const;
+    virtual IMovementQueryPathFollowing* QueryInterface(const void* apID) const;
 };
 extern char IMovementQueryPathFollowing_TypeString[];
 
@@ -97,7 +97,7 @@ bool MovementAgentActorAvoider::IsActorOverlappingPath(const AvoidActorInfo& arI
     NiPoint3A closestPointOnPath(arInfo.CurrentLocation);
     NiPoint3A ignoreTangent(NiPoint3_ZERO);
     if (pRegisterInterface) {
-        IMovementPathManager* pPathManager = pRegisterInterface->QueryInterface(IMovementQueryPathFollowing_TypeString);
+        IMovementQueryPathFollowing* pPathManager = pRegisterInterface->QueryInterface(IMovementQueryPathFollowing_TypeString);
         if (pPathManager && pPathManager->GetClosestPointOnPath(arInfo.CurrentLocation, 0.0f, closestPointOnPath, ignoreTangent)) {
             NiPoint3A position(arInfo.CurrentLocation);
             NiPoint3A offset = closestPointOnPath - position;

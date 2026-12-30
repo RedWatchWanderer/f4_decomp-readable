@@ -424,35 +424,35 @@ extern "C" void BGSProcedureGuard_Process(BGSProcedureGuard* self, BGSProcessCon
 
 // @f4 0x1406e1e30
 namespace ns_BGSProcedureGuard_CheckGuardWarnTargets {
-class Checkable
+class IAIWorldLocation
 {
 public:
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078();
-    virtual void unknown080();
-    virtual void unknown088();
-    virtual void unknown090();
-    virtual bool unknown098();
+    virtual void Clone();
+    virtual void RecycleChildren();
+    virtual void IsInSameSpaceAs();
+    virtual void GetRefDistanceSqFrom();
+    virtual void IsRefAt();
+    virtual void GetOrientation();
+    virtual void GetLocationCoord();
+    virtual void GetParentCell();
+    virtual void GetWorldSpace();
+    virtual void GetOuterBoundRadius();
+    virtual void GetRadius();
+    virtual void IsMobile();
+    virtual void GetPathingShouldOrientAtEnd();
+    virtual void GetPreferSoftPathing();
+    virtual void GetPathingOrientAtEndTolerance();
+    virtual void GetWorldLocation();
+    virtual void IsSpherical();
+    virtual void GetAsRef();
+    virtual bool IsValid();
 };
 
 struct Node
 {
     uint8_t unknown000[0x10];
-    Checkable* unknown010;
+    IAIWorldLocation* unknown010;
 };
 
 struct BGSProcessContext
@@ -481,8 +481,8 @@ bool BGSProcedureGuardExecState_CheckGuardWarnTargets(Node* node, BGSProcessCont
 bool BGSProcedureGuard_CheckGuardWarnTargets(BGSProcedureGuard* object, BGSProcessContext* arContext, void* arFormList)
 {
     Node* node = arContext->rExecState;
-    Checkable* checkable = node->unknown010;
-    if (!checkable || !checkable->unknown098())
+    IAIWorldLocation* checkable = node->unknown010;
+    if (!checkable || !checkable->IsValid())
         object->InitExecState(arContext);
     return BGSProcedureGuardExecState_CheckGuardWarnTargets(node, arContext, arFormList);
 }
@@ -858,35 +858,35 @@ extern "C" void BGSProcedureGuardArea_Process(BGSProcedureGuardArea* self, BGSPr
 
 // @f4 0x1406e2220
 namespace ns_BGSProcedureGuardArea_CheckGuardWarnTargets {
-class Checkable
+class IAIWorldLocation
 {
 public:
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078();
-    virtual void unknown080();
-    virtual void unknown088();
-    virtual void unknown090();
-    virtual bool unknown098();
+    virtual void Clone();
+    virtual void RecycleChildren();
+    virtual void IsInSameSpaceAs();
+    virtual void GetRefDistanceSqFrom();
+    virtual void IsRefAt();
+    virtual void GetOrientation();
+    virtual void GetLocationCoord();
+    virtual void GetParentCell();
+    virtual void GetWorldSpace();
+    virtual void GetOuterBoundRadius();
+    virtual void GetRadius();
+    virtual void IsMobile();
+    virtual void GetPathingShouldOrientAtEnd();
+    virtual void GetPreferSoftPathing();
+    virtual void GetPathingOrientAtEndTolerance();
+    virtual void GetWorldLocation();
+    virtual void IsSpherical();
+    virtual void GetAsRef();
+    virtual bool IsValid();
 };
 
 struct Node
 {
     uint8_t unknown000[0x10];
-    Checkable* unknown010;
+    IAIWorldLocation* unknown010;
 };
 
 struct BGSProcessContext
@@ -915,8 +915,8 @@ bool BGSProcedureGuardExecState_CheckGuardWarnTargets(Node* node, BGSProcessCont
 bool BGSProcedureGuardArea_CheckGuardWarnTargets(BGSProcedureGuardArea* object, BGSProcessContext* arContext, void* arFormList)
 {
     Node* node = arContext->rExecState;
-    Checkable* checkable = node->unknown010;
-    if (!checkable || !checkable->unknown098())
+    IAIWorldLocation* checkable = node->unknown010;
+    if (!checkable || !checkable->IsValid())
         object->InitExecState(arContext);
     return BGSProcedureGuardExecState_CheckGuardWarnTargets(node, arContext, arFormList);
 }
@@ -1092,28 +1092,28 @@ class IAIWorldLocation
 {
 public:
 	virtual void Unk00();
-	virtual void Unk01();
-	virtual void Unk02();
-	virtual void Unk03();
-	virtual void Unk04();
-	virtual void Unk05();
-	virtual void Unk06();
-	virtual void Unk07();
-	virtual void Unk08();
-	virtual void Unk09();
-	virtual void Unk0A();
-	virtual void Unk0B();
-	virtual void Unk0C();
-	virtual void Unk0D();
-	virtual void Unk0E();
-	virtual void Unk0F();
-	virtual void Unk10();
-	virtual void Unk11();
-	virtual void Unk12();
-	virtual void Unk13();
-	virtual void Unk14();
-	virtual void Unk15();
-	virtual void Unk16();
+	virtual void Clone();
+	virtual void RecycleChildren();
+	virtual void IsInSameSpaceAs();
+	virtual void GetRefDistanceSqFrom();
+	virtual void IsRefAt();
+	virtual void GetOrientation();
+	virtual void GetLocationCoord();
+	virtual void GetParentCell();
+	virtual void GetWorldSpace();
+	virtual void GetOuterBoundRadius();
+	virtual void GetRadius();
+	virtual void IsMobile();
+	virtual void GetPathingShouldOrientAtEnd();
+	virtual void GetPreferSoftPathing();
+	virtual void GetPathingOrientAtEndTolerance();
+	virtual void GetWorldLocation();
+	virtual void IsSpherical();
+	virtual void GetAsRef();
+	virtual void IsValid();
+	virtual void IsAirborne();
+	virtual void GetHeight();
+	virtual void SetRadius();
 	virtual const uint64_t& GetKey();  // B8
 };
 
@@ -1121,7 +1121,7 @@ class Handler
 {
 public:
 	virtual void Unk00();
-	virtual void Unk01();
+	virtual void Create();
 	virtual void OnRemoved(IAIWorldLocation* a_object);  // 10
 };
 
@@ -1320,30 +1320,30 @@ class IAIWorldLocation
 {
 public:
     virtual ~IAIWorldLocation();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
-    virtual void vf04();
-    virtual void vf05();
-    virtual void vf06();
-    virtual void vf07();
-    virtual void vf08();
-    virtual void vf09();
-    virtual void vf0a();
-    virtual void vf0b();
-    virtual void vf0c();
-    virtual void vf0d();
-    virtual void vf0e();
-    virtual void vf0f();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
+    virtual void Clone();
+    virtual void RecycleChildren();
+    virtual void IsInSameSpaceAs();
+    virtual void GetRefDistanceSqFrom();
+    virtual void IsRefAt();
+    virtual void GetOrientation();
+    virtual void GetLocationCoord();
+    virtual void GetParentCell();
+    virtual void GetWorldSpace();
+    virtual void GetOuterBoundRadius();
+    virtual void GetRadius();
+    virtual void IsMobile();
+    virtual void GetPathingShouldOrientAtEnd();
+    virtual void GetPreferSoftPathing();
+    virtual void GetPathingOrientAtEndTolerance();
+    virtual void GetWorldLocation();
+    virtual void IsSpherical();
+    virtual void GetAsRef();
+    virtual void IsValid();
+    virtual void IsAirborne();
+    virtual void GetHeight();
+    virtual void SetRadius();
+    virtual void QType();
+    virtual void SaveGame();
     // src: reasoned name (slot 25, reads the location back)
     virtual void LoadGame(BGSLoadFormBuffer* buffer);
 };
@@ -1500,32 +1500,32 @@ class IAIWorldLocation
 
 public:
 	virtual void V0();
-	virtual void V1();
+	virtual void Clone();
 	virtual void V2();
 	virtual void V3();
 	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
+	virtual void IsRefAt();
+	virtual void GetOrientation();
+	virtual void GetLocationCoord();
+	virtual void GetParentCell();
+	virtual void GetWorldSpace();
 	virtual void RecycleChildren();
-	virtual void V11();
-	virtual void V12();
-	virtual void V13();
-	virtual void V14();
-	virtual void V15();
-	virtual void V16();
-	virtual void V17();
+	virtual void GetRadius();
+	virtual void IsMobile();
+	virtual void GetPathingShouldOrientAtEnd();
+	virtual void GetPreferSoftPathing();
+	virtual void GetPathingOrientAtEndTolerance();
+	virtual void GetWorldLocation();
+	virtual void IsSpherical();
 	virtual void IsInSameSpaceAs();
-	virtual void V19();
+	virtual void IsValid();
 	virtual void GetRefDistanceSqFrom();
-	virtual void V21();
-	virtual void V22();
-	virtual void V23();
-	virtual void V24();
-	virtual void V25();
-	virtual void V26();
+	virtual void GetHeight();
+	virtual void SetRadius();
+	virtual void QType();
+	virtual void SaveGame();
+	virtual void LoadGame();
+	virtual void InitLoadGame();
 };
 
 class Type2_20
@@ -1533,32 +1533,32 @@ class Type2_20
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11();
-	virtual void V12();
-	virtual void V13();
-	virtual void V14();
-	virtual void V15();
-	virtual void V16();
-	virtual void V17();
-	virtual void V18();
-	virtual void V19();
-	virtual void V20();
-	virtual void V21();
-	virtual void V22();
-	virtual void V23();
-	virtual void V24();
-	virtual void V25();
-	virtual void V26(unsigned __int64);
+	virtual void Clone();
+	virtual void RecycleChildren();
+	virtual void IsInSameSpaceAs();
+	virtual void GetRefDistanceSqFrom();
+	virtual void IsRefAt();
+	virtual void GetOrientation();
+	virtual void GetLocationCoord();
+	virtual void GetParentCell();
+	virtual void GetWorldSpace();
+	virtual void GetOuterBoundRadius();
+	virtual void GetRadius();
+	virtual void IsMobile();
+	virtual void GetPathingShouldOrientAtEnd();
+	virtual void GetPreferSoftPathing();
+	virtual void GetPathingOrientAtEndTolerance();
+	virtual void GetWorldLocation();
+	virtual void IsSpherical();
+	virtual void GetAsRef();
+	virtual void IsValid();
+	virtual void IsAirborne();
+	virtual void GetHeight();
+	virtual void SetRadius();
+	virtual void QType();
+	virtual void SaveGame();
+	virtual void LoadGame();
+	virtual void InitLoadGame(unsigned __int64);
 };
 
 class Type3_8
@@ -1566,32 +1566,32 @@ class Type3_8
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11();
-	virtual void V12();
-	virtual void V13();
-	virtual void V14();
-	virtual void V15();
-	virtual void V16();
-	virtual void V17();
-	virtual void V18();
-	virtual void V19();
-	virtual void V20();
-	virtual void V21();
-	virtual void V22();
-	virtual void V23();
-	virtual void V24();
-	virtual void V25();
-	virtual void V26(unsigned __int64);
+	virtual void Clone();
+	virtual void RecycleChildren();
+	virtual void IsInSameSpaceAs();
+	virtual void GetRefDistanceSqFrom();
+	virtual void IsRefAt();
+	virtual void GetOrientation();
+	virtual void GetLocationCoord();
+	virtual void GetParentCell();
+	virtual void GetWorldSpace();
+	virtual void GetOuterBoundRadius();
+	virtual void GetRadius();
+	virtual void IsMobile();
+	virtual void GetPathingShouldOrientAtEnd();
+	virtual void GetPreferSoftPathing();
+	virtual void GetPathingOrientAtEndTolerance();
+	virtual void GetWorldLocation();
+	virtual void IsSpherical();
+	virtual void GetAsRef();
+	virtual void IsValid();
+	virtual void IsAirborne();
+	virtual void GetHeight();
+	virtual void SetRadius();
+	virtual void QType();
+	virtual void SaveGame();
+	virtual void LoadGame();
+	virtual void InitLoadGame(unsigned __int64);
 };
 
 class Type4_18
@@ -1599,32 +1599,32 @@ class Type4_18
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11();
-	virtual void V12();
-	virtual void V13();
-	virtual void V14();
-	virtual void V15();
-	virtual void V16();
-	virtual void V17();
-	virtual void V18();
-	virtual void V19();
-	virtual void V20();
-	virtual void V21();
-	virtual void V22();
-	virtual void V23();
-	virtual void V24();
-	virtual void V25();
-	virtual void V26(unsigned __int64);
+	virtual void Clone();
+	virtual void RecycleChildren();
+	virtual void IsInSameSpaceAs();
+	virtual void GetRefDistanceSqFrom();
+	virtual void IsRefAt();
+	virtual void GetOrientation();
+	virtual void GetLocationCoord();
+	virtual void GetParentCell();
+	virtual void GetWorldSpace();
+	virtual void GetOuterBoundRadius();
+	virtual void GetRadius();
+	virtual void IsMobile();
+	virtual void GetPathingShouldOrientAtEnd();
+	virtual void GetPreferSoftPathing();
+	virtual void GetPathingOrientAtEndTolerance();
+	virtual void GetWorldLocation();
+	virtual void IsSpherical();
+	virtual void GetAsRef();
+	virtual void IsValid();
+	virtual void IsAirborne();
+	virtual void GetHeight();
+	virtual void SetRadius();
+	virtual void QType();
+	virtual void SaveGame();
+	virtual void LoadGame();
+	virtual void InitLoadGame(unsigned __int64);
 };
 
 void BGSProcedureGuardExecState_InitLoadGame(BGSProcedureGuardExecState* apThis, unsigned __int64 apLoadGameBuffer)
@@ -1632,22 +1632,22 @@ void BGSProcedureGuardExecState_InitLoadGame(BGSProcedureGuardExecState* apThis,
 	IAIWorldLocation* p102 = apThis->pWarnAndAttackArea;
 	if (p102)
 	{
-	p102->V26();
+	p102->InitLoadGame();
 	}
 	Type2_20* p202 = apThis->pWarnFromLoc;
 	if (p202)
 	{
-	p202->V26(apLoadGameBuffer);
+	p202->InitLoadGame(apLoadGameBuffer);
 	}
 	Type3_8* v2 = apThis->pWarnOnlyArea;
 	if (v2)
 	{
-	v2->V26(apLoadGameBuffer);
+	v2->InitLoadGame(apLoadGameBuffer);
 	}
 	Type4_18* p182 = apThis->pAttackImmediatelyArea;
 	if (p182)
 	{
-	p182->V26(apLoadGameBuffer);
+	p182->InitLoadGame(apLoadGameBuffer);
 	}
 }
 }   // namespace ns_BGSProcedureGuardExecState_InitLoadGame
@@ -1707,27 +1707,27 @@ struct ObjectRefHandle
     const uint32_t* GetPtr() const { return &uiHandle; }
 };
 
-class LocalIAIWorldLocation
+class IAIWorldLocation
 {
 public:
-    virtual ~LocalIAIWorldLocation();
-    virtual void V08();
-    virtual void V10();
-    virtual void V18();
-    virtual void V20();
-    virtual void V28();
-    virtual void V30();
-    virtual void V38();
+    virtual ~IAIWorldLocation();
+    virtual void Clone();
+    virtual void RecycleChildren();
+    virtual void IsInSameSpaceAs();
+    virtual void GetRefDistanceSqFrom();
+    virtual void IsRefAt();
+    virtual void GetOrientation();
+    virtual void GetLocationCoord();
     virtual TESForm* GetForm() const;
-    virtual void V48();
-    virtual void V50();
-    virtual void V58();
-    virtual void V60();
-    virtual void V68();
-    virtual void V70();
-    virtual void V78();
-    virtual void V80();
-    virtual void V88();
+    virtual void GetWorldSpace();
+    virtual void GetOuterBoundRadius();
+    virtual void GetRadius();
+    virtual void IsMobile();
+    virtual void GetPathingShouldOrientAtEnd();
+    virtual void GetPreferSoftPathing();
+    virtual void GetPathingOrientAtEndTolerance();
+    virtual void GetWorldLocation();
+    virtual void IsSpherical();
     virtual ObjectRefHandle GetRefHandle() const;
 };
 
@@ -1751,10 +1751,10 @@ class BGSProcedureGuardExecState
 {
 public:
     virtual ~BGSProcedureGuardExecState();
-    const LocalIAIWorldLocation* pWarnOnlyArea;
-    const LocalIAIWorldLocation* pWarnAndAttackArea;
-    const LocalIAIWorldLocation* pAttackImmediatelyArea;
-    const LocalIAIWorldLocation* pWarnFromLoc;
+    const IAIWorldLocation* pWarnOnlyArea;
+    const IAIWorldLocation* pWarnAndAttackArea;
+    const IAIWorldLocation* pAttackImmediatelyArea;
+    const IAIWorldLocation* pWarnFromLoc;
     PackageTarget* pSuspiciousOf;
 
     bool CheckGuardWarnTargets(BGSProcessContext& arContext, BGSListForm& arFormList) const;
@@ -1763,7 +1763,7 @@ public:
 bool BGSProcedureGuardExecState::CheckGuardWarnTargets(BGSProcessContext& arContext, BGSListForm& arFormList) const
 {
     bool bResult = false;
-    const LocalIAIWorldLocation* pArea = pWarnAndAttackArea;
+    const IAIWorldLocation* pArea = pWarnAndAttackArea;
     if (pArea)
     {
         LocalSmartPtr spguardedRef = GetSmartPointer(pArea->GetRefHandle());
@@ -3150,14 +3150,14 @@ extern "C" void* BGSProcedureTyped_QExpectedParamType_kProcedureGuardParamTypes(
 namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureGuardAreaParamTypes {
 // BGSProcedureTyped_QExpectedParamTypeName_kProcedureGuardAreaParamTypes: calls virtual function 1 of the object in entry a_index of the table kProcedureGuardAreaParamTypes_0_pTypeCheck.
 // src: reasoned (name unknown)
-class Inner {
+class IPackageDataTypeCheck {
 public:
     virtual void Unk00();
-    virtual void Unk01();  // 08
+    virtual void GetTypeName();  // 08
 };
 
 struct Entry {
-    Inner* object;  // 00
+    IPackageDataTypeCheck* object;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
 };
@@ -3172,7 +3172,7 @@ struct Object {
 
 void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedureGuardAreaParamTypes(uint32_t iparamIndex)
 {
-    kProcedureGuardAreaParamTypes_0_pTypeCheck[iparamIndex].object->Unk01();
+    kProcedureGuardAreaParamTypes_0_pTypeCheck[iparamIndex].object->GetTypeName();
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureGuardAreaParamTypes
 
@@ -3180,14 +3180,14 @@ void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedureGuardAreaParamTy
 namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureGuardParamTypes {
 // BGSProcedureTyped_QExpectedParamTypeName_kProcedureGuardParamTypes: calls virtual function 1 of the object in entry a_index of the table kProcedureGuardParamTypes_0_pTypeCheck.
 // src: reasoned (name unknown)
-class Inner {
+class IPackageDataTypeCheck {
 public:
     virtual void Unk00();
-    virtual void Unk01();  // 08
+    virtual void GetTypeName();  // 08
 };
 
 struct Entry {
-    Inner* object;  // 00
+    IPackageDataTypeCheck* object;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
 };
@@ -3202,7 +3202,7 @@ struct Object {
 
 void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedureGuardParamTypes(uint32_t iparamIndex)
 {
-    kProcedureGuardParamTypes_0_pTypeCheck[iparamIndex].object->Unk01();
+    kProcedureGuardParamTypes_0_pTypeCheck[iparamIndex].object->GetTypeName();
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureGuardParamTypes
 

@@ -2909,14 +2909,14 @@ struct ThreadBlock {
 };
 
 // Stand-in allocator: the second virtual slot frees a block of a given size.
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void Reserve();
     virtual void Commit();
     virtual void Release(void* block, uint32_t size);
 };
 
 struct ThreadState : ThreadBlock {
-    Allocator* allocator;
+    hkMemoryAllocator* allocator;
 };
 
 // Release a thread-local block through the allocator installed for this thread.
@@ -3208,15 +3208,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hknpCharacterRigidBody_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -3439,11 +3439,11 @@ namespace ns_hkArray_clearAndDeallocate_hknpCharacterRigidBody {
 // src: reasoned name unknown; kept as the placeholder.
 
 // Allocator interface whose fifth virtual releases a block of a given byte size.
-struct LocalAllocator {
+struct hkMemoryAllocator {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
@@ -3457,7 +3457,7 @@ struct LocalArray {
 
     void FreeBuffer() {
         if (!(capacity & 0x80000000)) {
-            reinterpret_cast<LocalAllocator*>(hkContainerHeapAllocator_s_alloc)->Deallocate(data, (capacity & 0x3fffffff) * 64);
+            reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->Deallocate(data, (capacity & 0x3fffffff) * 64);
         }
         data = 0;
         capacity = 0x80000000;

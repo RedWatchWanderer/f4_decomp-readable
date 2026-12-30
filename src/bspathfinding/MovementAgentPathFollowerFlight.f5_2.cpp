@@ -250,7 +250,7 @@ public:
     }
     static void operator delete(void *) throw();
 };
-struct Receiver {
+struct IMovementMessageInterface {
     virtual void base0();
     virtual void base1();
     virtual void Send(const Ref<MovementMessage> &) throw();
@@ -260,7 +260,7 @@ struct IMovementControllerRegisterInterface {
     virtual void base0();
     virtual void base1();
     virtual void base2();
-    virtual Receiver *Query(const void *);
+    virtual IMovementMessageInterface *Query(const void *);
 };
 struct MovementPlannerUpdateDataLargeDelta { float delta; };
 class MovementAgentPathFollowerFlight {
@@ -313,7 +313,7 @@ void MovementAgentPathFollowerFlight::ProcessFollowingVirtualPath(const Movement
             eulerAngles.x=MovementUtils_ComputePitchFromVector(dir);
         }
         if(pRegisterInterface) {
-            Receiver *receiver=pRegisterInterface->Query(IMovementMessageInterface_TypeString);
+            IMovementMessageInterface *receiver=pRegisterInterface->Query(IMovementMessageInterface_TypeString);
             if(receiver) {
                 Ref<MovementMessage> message=new MovementMessageWarpToLocation(
                     BSPathingLocation(loc,(*spPath)[uiCurPathNodeIndex].location.GetCell()),eulerAngles);

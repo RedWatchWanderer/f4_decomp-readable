@@ -1461,20 +1461,20 @@ void GameScript::Profiler::HandleObjectMove(unsigned __int64 holdHandle, unsigne
 
 // @f4 0x141343c50
 namespace ns_GameScript_Profiler_StackFramePushQueued {
-struct RefObj1343c50 {
+struct IFuncCallQuery {
     virtual void Release(int a);
     volatile long refCount;
 };
 
 struct RefPtr1343c50 {
-    RefObj1343c50* p;
-    RefPtr1343c50(RefObj1343c50* ptr) : p(ptr) {
+    IFuncCallQuery* p;
+    RefPtr1343c50(IFuncCallQuery* ptr) : p(ptr) {
         if (p) {
             _InterlockedIncrement(&p->refCount);
         }
     }
     ~RefPtr1343c50() {
-        RefObj1343c50* cur = p;
+        IFuncCallQuery* cur = p;
         if (cur && _InterlockedDecrement(&cur->refCount) == 0) {
             cur->Release(1);
         }
@@ -1513,7 +1513,7 @@ struct QueueItem1343c50 {
     BSFixedStr s28;
     BSFixedStr s30;
     BSFixedStr s38;
-    QueueItem1343c50(RefObj1343c50* ptr)
+    QueueItem1343c50(IFuncCallQuery* ptr)
         : vftable(&GameScript_ProfileCallQueryTranslator_vftable), ref(ptr), b10(0) {}
 };
 
@@ -1527,7 +1527,7 @@ extern void GameScript_Profiler_RegisterStackForProfile(Profiler* self, uint32_t
 extern void GameScript_Profiler_EvaluateStackMessage(Profiler* self, const char* msg, uint32_t id, uint32_t flag, QueueItem1343c50* item);
 
 // src: PC_PDB_2019 0x141343c50
-void LocalFn(Profiler* self, uint32_t aStackID, uint32_t aFrameNumber, RefObj1343c50** aFuncCallQuery) {
+void LocalFn(Profiler* self, uint32_t aStackID, uint32_t aFrameNumber, IFuncCallQuery** aFuncCallQuery) {
     QueueItem1343c50 translator(*aFuncCallQuery);
     {
         BSAutoLock<BSSpinLock> guard(self->lock8);

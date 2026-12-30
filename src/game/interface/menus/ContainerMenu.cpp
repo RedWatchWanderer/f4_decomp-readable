@@ -206,7 +206,7 @@ void ContainerMenu::ContainerMenu_dtor()
 
 // @f4 0x141265a80
 namespace ns_ContainerMenu_AddTempDroppedItems {
-struct HandleRefObject
+struct NiRefObject
 {
     virtual void Unknown00();
     virtual void DeleteThis();
@@ -229,7 +229,7 @@ struct Target
 struct Reference
 {
     char pad000[0x20];
-    HandleRefObject handleRef;   // 0x20
+    NiRefObject handleRef;   // 0x20
     char pad30[0x100 - 0x30];
     struct Target* target;        // 0x100
 };
@@ -282,7 +282,7 @@ void ContainerMenu::ContainerMenu_AddTempDroppedItems()
 namespace ns_ContainerMenu_AddTempFusionCore {
 struct ContainerMenu;
 struct Object2;
-struct Object3;
+struct NiRefObject;
 
 struct ContainerMenu
 {
@@ -299,11 +299,11 @@ struct Object2
     unsigned char m20; // +0x20
 };
 
-struct Object3
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8; // +0x8
+    virtual void* DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -350,11 +350,11 @@ void ContainerMenu::AddTempFusionCore()
             BGSInventoryItem_dtor(newItem);
             value11 = value7;
         }
-        Object3* sub = (Object3*)&value2->m20;
-        long result9 = _InterlockedExchangeAdd((long*)&sub->m8, -1);
+        NiRefObject* sub = (NiRefObject*)&value2->m20;
+        long result9 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
         if (((result9 - 1) & 0x3ff) == 0)
         {
-            sub->vf1();
+            sub->DeleteThis();
         }
         value15 = value11;
         value16 = value2;
@@ -1093,10 +1093,10 @@ struct Visitor
     uint8_t type;
 };
 
-struct Handler
+struct BGSKeywordForm
 {
     virtual bool unk00();
-    virtual bool unk08(Visitor* visitor, void* arg);
+    virtual bool GetFormComponentType(Visitor* visitor, void* arg);
 };
 
 struct Context
@@ -1120,8 +1120,8 @@ bool ContainerMenu_lambda_d94bfea7_operator_call(Context* context, Visitor* apFi
         if (object != 0)
         {
             void* resolved = BGSKeywordForm_GetFormAsKeywordForm(*context->objectSlot);
-            Handler* handler = (Handler*)((uint8_t*)resolved + 8);
-            *context->resultFlag = handler->unk08(apFilter, *context->argSlot);
+            BGSKeywordForm* handler = (BGSKeywordForm*)((uint8_t*)resolved + 8);
+            *context->resultFlag = handler->GetFormComponentType(apFilter, *context->argSlot);
         }
     }
 

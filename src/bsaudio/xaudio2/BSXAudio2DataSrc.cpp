@@ -987,17 +987,17 @@ class AsyncStream
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual unsigned int V11(void*, unsigned int);
+	virtual void DoOpen();
+	virtual void DoClose();
+	virtual void DoGetKey();
+	virtual void DoGetInfo();
+	virtual void DoClone();
+	virtual void DoStartRead();
+	virtual void DoStartPacketAlignedBufferedRead();
+	virtual void DoStartWrite();
+	virtual void DoTruncate();
+	virtual void DoPrefetchAt();
+	virtual unsigned int DoWait(void*, unsigned int);
 };
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -1007,7 +1007,7 @@ unsigned char BSXAudio2DataSrc::TestReadFromStream()
 	Local8 uidummy;
 	unsigned int v0 = etMemContextS;
 	etMemContextS = 0x30;
-	unsigned int r0 = spAsyncStream->V11(&uidummy, 0);
+	unsigned int r0 = spAsyncStream->DoWait(&uidummy, 0);
 	etMemContextS = v0;
 	return !(unsigned int)r0;
 }

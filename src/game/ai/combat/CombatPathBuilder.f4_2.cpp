@@ -271,14 +271,14 @@ class PathingWaterInterface
 {
 public:
     virtual ~PathingWaterInterface();
-    virtual void Unk08();
+    virtual void GetPotentialNavMeshInfoForLocation();
     virtual void Unk10();
     virtual void Unk18();
     virtual void Unk20();
     virtual void Unk28();
     virtual void Unk30();
-    virtual void Unk38();
-    virtual void Unk40();
+    virtual void GetSelectedDebugRef();
+    virtual void GetPathingDoorFromCollision();
     virtual float GetWaterHeight(const BSPathingLocation& arLocation);
 };
 

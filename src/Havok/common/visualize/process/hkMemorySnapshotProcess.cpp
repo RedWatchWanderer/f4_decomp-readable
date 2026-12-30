@@ -103,7 +103,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -113,7 +113,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hkMemorySnapshotProcess_operator_new(unsigned long long nbytes)
@@ -144,17 +144,17 @@ extern void* hkProcess_vftable;
 extern void* hkBaseObject_vftable;
 extern DWORD hkMemoryRouter_s_memoryRouter;
 
-struct Object2
+struct hkMemoryAllocator
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10(void* object, uint32_t size);
+    virtual void blockAlloc();
+    virtual void blockFree(void* object, uint32_t size);
 };
 
 struct ThreadData
 {
     char pad00[0x58];
-    Object2* allocator58;
+    hkMemoryAllocator* allocator58;
 };
 
 struct hkMemorySnapshotProcess
@@ -178,8 +178,8 @@ void* hkMemorySnapshotProcess_scalar_deleting_dtor(hkMemorySnapshotProcess* obje
             size = object->size0a;
 
         ThreadData* tls = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        Object2* allocator = tls->allocator58;
-        allocator->unk10(object, size);
+        hkMemoryAllocator* allocator = tls->allocator58;
+        allocator->blockFree(object, size);
     }
 
     return object;

@@ -99,14 +99,14 @@ void DynamicIdleDataSingleton_InitSDM()
 
 // @f4 0x140037790
 namespace ns_DynamicIdleDataSingleton_KillSDM {
-struct I {
+struct DynamicIdleDataSingletonHelper {
     virtual void vf0(uint32_t);
 };
-extern I* BSTSingletonSDMBase_pinstanceS_DynamicIdleDataSingletonHelper;
+extern DynamicIdleDataSingletonHelper* BSTSingletonSDMBase_pinstanceS_DynamicIdleDataSingletonHelper;
 
 void DynamicIdleDataSingleton_KillSDM()
 {
-    I* p = BSTSingletonSDMBase_pinstanceS_DynamicIdleDataSingletonHelper;
+    DynamicIdleDataSingletonHelper* p = BSTSingletonSDMBase_pinstanceS_DynamicIdleDataSingletonHelper;
     if (p) {
         p->vf0(0);
         BSTSingletonSDMBase_pinstanceS_DynamicIdleDataSingletonHelper = nullptr;
@@ -2427,7 +2427,7 @@ struct HashTable
 {
     uint32_t unk00;        // 0x00
     uint32_t mask;         // 0x04
-    uint64_t unk08;        // 0x08
+    uint64_t m_next;        // 0x08
     TableBucket* end;      // 0x10
     uint64_t unk18;        // 0x18
     TableBucket* buckets;  // 0x20
@@ -2706,17 +2706,17 @@ void BSTArray_BSFixedString_BSScrapArrayAllocator_InitialReserve(void* self, uin
 
 // @f4 0x14003a9d0
 namespace ns_BSTSingletonSDM_KillSDM_DynamicIdleDataSingletonHelper {
-struct Obj {
-    virtual ~Obj() {}
+struct DynamicIdleDataSingletonHelper {
+    virtual ~DynamicIdleDataSingletonHelper() {}
 };
 
-extern Obj* BSTSingletonSDMBase_pinstanceS_DynamicIdleDataSingletonHelper;
+extern DynamicIdleDataSingletonHelper* BSTSingletonSDMBase_pinstanceS_DynamicIdleDataSingletonHelper;
 
 void BSTSingletonSDM_KillSDM_DynamicIdleDataSingletonHelper()
 {
-    Obj* p = BSTSingletonSDMBase_pinstanceS_DynamicIdleDataSingletonHelper;
+    DynamicIdleDataSingletonHelper* p = BSTSingletonSDMBase_pinstanceS_DynamicIdleDataSingletonHelper;
     if (p) {
-        p->~Obj();
+        p->~DynamicIdleDataSingletonHelper();
         BSTSingletonSDMBase_pinstanceS_DynamicIdleDataSingletonHelper = nullptr;
     }
 }

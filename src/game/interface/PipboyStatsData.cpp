@@ -147,7 +147,7 @@ PipboyStatsData* PipboyStatsData_ctor(PipboyStatsData* apThis, PipboyThrottleMan
 // @f4 0x140c40a40
 namespace ns_PipboyStatsData_DoClearData {
 struct Object2;
-struct Object4;
+struct ActiveEffect;
 
 struct PipboyStatsData
 {
@@ -170,15 +170,15 @@ struct PipboyStatsData
 
 struct Object2
 {
-    Object4* m0;
+    ActiveEffect* m0;
     void* m8;
     void* m10;
 };
 
-struct Object4
+struct ActiveEffect
 {
     virtual void* vf0(int);
-    int m8;
+    int uiRefCount;
 };
 
 extern "C" void BSTScatterTableKernel_NoOpFunctor_MagicItem_PipboyObject(void*, void*);
@@ -226,11 +226,11 @@ void PipboyStatsData_DoClearData(PipboyStatsData* a)
                 if (entry->m10 != nullptr)
                 {
                     BSTScatterTableKernel_NoOpFunctor_ActiveEffect(entry, &entry->m8);
-                    Object4* sp = entry->m0;
+                    ActiveEffect* sp = entry->m0;
                     entry->m10 = nullptr;
                     if (sp != nullptr)
                     {
-                        if (_InterlockedDecrement((long*)&sp->m8) == 0)
+                        if (_InterlockedDecrement((long*)&sp->uiRefCount) == 0)
                         {
                             sp->vf0(1);
                         }
@@ -321,11 +321,11 @@ struct Event {
 
 struct StatValue {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
+    virtual void ClearDirtyToGame();
+    virtual void Serialize();
+    virtual void SerializeChanges();
+    virtual void GetType();
+    virtual void OnValueChanged();
     uint8_t fields08[0x10];
     uint32_t current;     // 0x18
 };
@@ -365,7 +365,7 @@ static inline void SetStat(PipboyStatsData* sink, void* key, uint32_t amount)
     StatValue* value = PipboyObject_GetMember_PipboyPrimitiveValue_unsigned_int_PipboyInventoryData(sink->pPendingRegistersA_pBuffer, key);
     if (value->current != amount) {
         value->current = amount;
-        value->unk28();
+        value->OnValueChanged();
     }
 }
 
@@ -502,22 +502,22 @@ extern Unknown_Key PipboyStatsData_HeadFlagKeySC;
 class Unknown_Value {
 public:
     virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual void Unk20();
-    virtual void Unk28();
+    virtual void ClearDirtyToGame();
+    virtual void Serialize();
+    virtual void SerializeChanges();
+    virtual void GetType();
+    virtual void OnValueChanged();
 
     void SetState(uint32_t value)
     {
         if (state != value) {
             state = value;
-            Unk28();
+            OnValueChanged();
         }
     }
 
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pParentValue;
     uint32_t state;
 };
 
@@ -1021,20 +1021,20 @@ struct PipboyChild {
     uint8_t holdCount;      // 0x18
 };
 
-struct Holder {
+struct MagicTarget {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual PipboyChild* unk38();   // 0x38
+    virtual void AddTarget();
+    virtual void GetTargetStatsObject();
+    virtual void MagicTargetIsActor();
+    virtual void IsInvulnerable();
+    virtual void InvalidateCommandedActorEffect();
+    virtual void CanAddActiveEffect();
+    virtual PipboyChild* GetActiveEffectList();   // 0x38
 };
 
 struct Player {
     uint8_t unk00[0x110];
-    Holder holder;    // 0x110
+    MagicTarget holder;    // 0x110
 };
 
 class PipboyArray;
@@ -1071,7 +1071,7 @@ void PipboyStatsData::PopulateActiveEffects()
     PipboyObject_AddMember(owner, &PipboyStatsData_ActiveEffectsKeySC, object);
     pActiveEffectsArray = object;
     PipboyStatsData* populateEffectsFunc = this;
-    PipboyChild* child = ((Player*)pPlayer_2)->holder.unk38();
+    PipboyChild* child = ((Player*)pPlayer_2)->holder.GetActiveEffectList();
     if (child) {
         ++child->holdCount;
         BSTArray_ForEach_PipboyStatsData(child, &populateEffectsFunc);
@@ -3025,7 +3025,7 @@ namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_MagicItem_PipboyO
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_MagicItem_PipboyObject_PipboyStatsData_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
@@ -3055,7 +3055,7 @@ namespace ns_BSTScatterTableKernel_GetAt_PipboyStatsData_2 {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_PipboyStatsData_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)

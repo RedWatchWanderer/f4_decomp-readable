@@ -4,7 +4,7 @@
 
 // @f4 0x140f631e0
 // A reference-counted object deleted through its virtual destructor.
-class CountedRef {
+class TBO_InstanceData {
 public:
     virtual void* DeleteThis(uint32_t flags);
     volatile long refCount;
@@ -13,14 +13,14 @@ public:
 // A lookup result holding a counted reference.
 struct LookupResult {
     ~LookupResult() {
-        CountedRef* held = ref;
+        TBO_InstanceData* held = ref;
         if (held && _InterlockedDecrement(&held->refCount) == 0) {
             held->DeleteThis(1);
         }
     }
 
     uint64_t key;
-    CountedRef* ref;
+    TBO_InstanceData* ref;
 };
 
 class ScoredActor {

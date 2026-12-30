@@ -976,13 +976,13 @@ public:
     virtual IMovementInterface *GetInterfaceByName(const BSFixedString &name);
 };
 
-struct IdlePermission : IMovementInterface {
+struct IMovementMotionDrivenControl : IMovementInterface {
     virtual void unresolved_vfunc_1();
     virtual void unresolved_vfunc_2();
     virtual void unresolved_vfunc_3();
     virtual bool AllowsIdle() const;
 };
-struct FaceTargetQuery : IMovementInterface {
+struct IMovementQueryState : IMovementInterface {
     virtual const BSPathingFaceTarget *GetFaceTarget() const;
     virtual bool IsFaceTargetDone() const;
 };
@@ -1039,7 +1039,7 @@ extern void BSTSmartPointerIntrusiveRefCount_PathIdleData_Release(PathIdleData *
 // src: PC_PDB_2019 0x142508190
 bool MovementAgentPathFollowerStandard::EndIdleIsValid() {
     bool valid = false;
-    IdlePermission *condition = Query<IdlePermission>(IMovementMotionDrivenControl_TypeString);
+    IMovementMotionDrivenControl *condition = Query<IMovementMotionDrivenControl>(IMovementMotionDrivenControl_TypeString);
     bool allowed = !condition || condition->AllowsIdle();
     if (spStoredIdle && allowed && !spRequest->bDisablePathEndIdle) {
         NiTransform actorTransform;
@@ -1048,7 +1048,7 @@ bool MovementAgentPathFollowerStandard::EndIdleIsValid() {
         _mm_store_ps(&actorTransform.m_Translate.x, _mm_load_ps(&NiTransform_IDENTITY.m_Translate.x));
         IMovementState_GetTransform(pMovementState, actorTransform);
         if (spStoredIdle->StrafingIdle) {
-            FaceTargetQuery *control = Query<FaceTargetQuery>(IMovementQueryState_TypeString);
+            IMovementQueryState *control = Query<IMovementQueryState>(IMovementQueryState_TypeString);
             if (control && !control->IsFaceTargetDone()) {
                 const BSPathingFaceTarget *target = control->GetFaceTarget();
                 NiPoint3 faceTargetAngleWS;
@@ -1320,8 +1320,8 @@ struct IMovementControllerRegisterInterface {
   virtual void Unregister();
   virtual void *GetInterface(const BSFixedString &) const throw();
 };
-struct ObstacleQuery {
-  virtual ~ObstacleQuery();
+struct IMovementQueryActorAvoidance {
+  virtual ~IMovementQueryActorAvoidance();
   virtual bool HasObstacle() const throw();
 };
 extern const BSFixedString IMovementSelectIdle_TypeString, MovementManager_CurrentMovementStateInterfaceName, IMovementQueryActorAvoidance_TypeString;
@@ -1457,7 +1457,7 @@ bool MovementAgentPathFollowerStandard::PickPathStartIdle() throw() {
         pRegisterInterface->GetInterface(IMovementSelectIdle_TypeString));
     IMovementState *state = static_cast<IMovementState *>(
         pRegisterInterface->GetInterface(MovementManager_CurrentMovementStateInterfaceName));
-    ObstacleQuery *obstacles = static_cast<ObstacleQuery *>(
+    IMovementQueryActorAvoidance *obstacles = static_cast<IMovementQueryActorAvoidance *>(
         pRegisterInterface->GetInterface(IMovementQueryActorAvoidance_TypeString));
     result = select && state;
     if (result) {

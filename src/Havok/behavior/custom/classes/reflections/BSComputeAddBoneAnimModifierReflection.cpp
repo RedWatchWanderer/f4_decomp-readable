@@ -18,14 +18,14 @@ void finishLoadedObjectBSComputeAddBoneAnimModifier(void* apThis)
 namespace ns_cleanupLoadedObjectBSComputeAddBoneAnimModifier {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct BSComputeAddBoneAnimModifier;
 
-struct Object
+struct BSComputeAddBoneAnimModifier
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjectBSComputeAddBoneAnimModifier(Object* p)
+void cleanupLoadedObjectBSComputeAddBoneAnimModifier(BSComputeAddBoneAnimModifier* p)
 {
     p->vf0(0);
 }

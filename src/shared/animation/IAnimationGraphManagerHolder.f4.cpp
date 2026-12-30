@@ -890,29 +890,29 @@ protected:
 class Unknown_IOTask {
 public:
     virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual void Unk20();
-    virtual void Unk28();
-    virtual void Unk30();
-    virtual void Unk38();
-    virtual void Unk40();
-    virtual void Unk48();
-    virtual void Unk50();
-    virtual void Unk58();
-    virtual void Unk60();
-    virtual void Unk68();
-    virtual void Unk70();
-    virtual void Unk78();
-    virtual void Unk80();
-    virtual void Unk88();
-    virtual void Unk90();
-    virtual void Unk98();
-    virtual void UnkA0();
-    virtual void UnkA8();
-    virtual IAnimationGraphManagerHolder* UnkB0();
-    virtual void UnkB8();
+    virtual void GetDescription();
+    virtual void Run();
+    virtual void Finish();
+    virtual void Cancel();
+    virtual void Process();
+    virtual void PostProcess();
+    virtual void Requeue();
+    virtual void GenerateKey();
+    virtual void TryCompleteTask();
+    virtual void DoOnQueueMe();
+    virtual void DoOnChildrenFinished();
+    virtual void DoOnTaskFinished();
+    virtual void DoOnCanceled();
+    virtual void DoOnCollectionFinished();
+    virtual void DoRequestHandles();
+    virtual void DoRegisterPostFlush();
+    virtual void DoClearHandles();
+    virtual void DoOnRequeue();
+    virtual void DoGetBusyHandleCount();
+    virtual void DoForceLoad();
+    virtual void OnErrorImpl();
+    virtual IAnimationGraphManagerHolder* GetGraphManagerToLoad();
+    virtual void ReportTaskFinished();
 
     uint64_t iKey;
     Unknown_IOTask* pLeft;
@@ -990,7 +990,7 @@ bool IAnimationGraphManagerLoadingTask::AttemptForceProcess()
 {
     bool result = false;
     if (uiState == 0 && _InterlockedCompareExchange(reinterpret_cast<long*>(&uiState), 2, 0) == 0) {
-        IAnimationGraphManagerHolder* holder = UnkB0();
+        IAnimationGraphManagerHolder* holder = GetGraphManagerToLoad();
         BSScrapArray<BSStaticStringT<260> > projectA;
         projectA.InitialReserve(2);
         for (uint32_t i = 0; i < 2; ++i) {
@@ -1006,7 +1006,7 @@ bool IAnimationGraphManagerLoadingTask::AttemptForceProcess()
             }
         }
         holder->CreateAnimationGraphManager(projectA);
-        UnkB8();
+        ReportTaskFinished();
         uiState = 3;
         result = true;
     }

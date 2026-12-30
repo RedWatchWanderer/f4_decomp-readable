@@ -438,7 +438,7 @@ hkImage* hkImage_ctor(hkImage* apArg1)
 // @f4 0x142038a10
 namespace ns_hkDefaultImage_dtor {
 struct hkDefaultImage;
-struct Object2;
+struct hkMemoryAllocator;
 
 struct hkDefaultImage
 {
@@ -452,13 +452,13 @@ struct hkDefaultImage
     int m_descriptor_m_channelInfos_m_capacityAndFlags; // +0x34
 };
 
-struct Object2
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4(void*, int);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void*, int);
 };
 
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
@@ -470,7 +470,7 @@ void hkDefaultImage_dtor(hkDefaultImage* apArg1)
     apArg1->m_descriptor_m_channelInfos_m_size = 0;
     if (value >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_descriptor_m_channelInfos_m_data, ((value & 0x3fffffff) + (value & 0x3fffffff) * 2) * 4);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_descriptor_m_channelInfos_m_data, ((value & 0x3fffffff) + (value & 0x3fffffff) * 2) * 4);
     }
     apArg1->m_descriptor_m_channelInfos_m_data = 0;
     apArg1->m_descriptor_m_channelInfos_m_capacityAndFlags = 0x80000000;
@@ -478,7 +478,7 @@ void hkDefaultImage_dtor(hkDefaultImage* apArg1)
     apArg1->m_data_m_size = 0;
     if (value3 >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_data_m_data, value3 & 0x3fffffff);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_data_m_data, value3 & 0x3fffffff);
     }
     apArg1->m_data_m_data = 0;
     apArg1->m_data_m_capacityAndFlags = 0x80000000;
@@ -496,7 +496,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -506,7 +506,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hkDefaultImage_operator_new(unsigned long long nbytes)
@@ -613,15 +613,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkDefaultImage_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -642,15 +642,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkImage_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {

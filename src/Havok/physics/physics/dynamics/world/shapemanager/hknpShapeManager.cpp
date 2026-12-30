@@ -1465,13 +1465,13 @@ uint64_t * hknpShapeManager_MutableShapeInfo_ctor(uint64_t *self,uint64_t shapeM
 namespace ns_hknpShapeManager_MutableShapeInfo_dtor {
 struct Owner;
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 extern uint32_t hkContainerHeapAllocator_s_alloc;
@@ -1495,8 +1495,8 @@ void hknpShapeManager_MutableShapeInfo_dtor(MutableShapeInfo* buffer)
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
-        Allocator* allocator = reinterpret_cast<Allocator*>(&hkContainerHeapAllocator_s_alloc);
-        allocator->unk20(buffer->data, bytes);
+        hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc);
+        allocator->bufFree(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -1560,16 +1560,16 @@ struct MutableShapeInfo
     void deinit();
 };
 
-struct Target
+struct hknpShape
 {
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void* unk38();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void getType();
+    virtual void calcSize();
+    virtual void calcAabb();
+    virtual void* getMutationSignals();
 };
 
 extern uint8_t hknpShapeManager_MutableShapeInfo_onShapeMutated_address;
@@ -1580,8 +1580,8 @@ void hkSignal0_unsubscribe(void* target, void* out, void* owner, void* callback)
 
 void MutableShapeInfo::deinit()
 {
-    Target* target = (Target*)unk08;
-    void* result = target->unk38();
+    hknpShape* target = (hknpShape*)unk08;
+    void* result = target->getMutationSignals();
     uint8_t local[8];
     hkSignal1_unsubscribe_uchar(result, local, this, &hknpShapeManager_MutableShapeInfo_onShapeMutated_address);
     hkSignal0_unsubscribe((uint8_t*)result + 8, local, this, &hknpShapeManager_MutableShapeInfo_onShapeDestroyed);

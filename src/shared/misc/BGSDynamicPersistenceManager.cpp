@@ -628,14 +628,14 @@ struct ScrapPtrArray : BSScrapArrayAllocator {
     BSTArrayBase base;
 };
 
-struct Item {
+struct QueuedPromoteReferencesTask {
     virtual void Release0(int deleteSelf);
     virtual void Release1();
     virtual void Start();
     virtual void Finish();
     char pad[0x28];
     volatile long refCount;
-    uint32_t state;
+    uint32_t eState;
 };
 
 struct BGSDynamicPersistenceManager {
@@ -659,9 +659,9 @@ void BGSDynamicPersistenceManager::RunQueuedTasks()
     lock.Unlock();
 
     for (uint32_t i = 0; i < currentTaskArray.base.size; ++i) {
-        Item** data = (Item**)currentTaskArray.data;
-        Item* item = data[i];
-        if (item->state != 6) {
+        QueuedPromoteReferencesTask** data = (QueuedPromoteReferencesTask**)currentTaskArray.data;
+        QueuedPromoteReferencesTask* item = data[i];
+        if (item->eState != 6) {
             item->Start();
             data[i]->Finish();
         }
@@ -670,11 +670,11 @@ void BGSDynamicPersistenceManager::RunQueuedTasks()
         BGSDynamicPersistenceManager_QueuePausedTasks(this);
 
     if (currentTaskArray.data) {
-        Item** p = (Item**)currentTaskArray.data;
+        QueuedPromoteReferencesTask** p = (QueuedPromoteReferencesTask**)currentTaskArray.data;
         uint32_t count = currentTaskArray.base.size;
         if (count) {
         for (uint64_t n = count; n; --n, ++p) {
-            Item* item = *p;
+            QueuedPromoteReferencesTask* item = *p;
             if (item && AtomicDecrement(&item->refCount) == 0)
                 item->Release0(1);
         }
@@ -2848,32 +2848,32 @@ void BSTArray_DestructItems_NiPointer_QueuedPromoteReferencesTask_BSScrapArrayAl
 namespace ns_BSTArray_DestructItems_NiPointer_QueuedPromoteReferencesTask {
 // Releases a_count ref-counted pointers of an array, starting at index a_start (deleting each that drops to zero).
 
-class RefCounted30
+class IOTask
 {
 public:
 	virtual void DeleteThis(uint32_t a_flags);
 
-	uint64_t unk08;              // 08
-	uint64_t unk10;              // 10
-	uint64_t unk18;              // 18
-	uint64_t unk20;              // 20
-	uint64_t unk28;              // 28
-	long refCount;               // 30
+	uint64_t iKey;              // 08
+	uint64_t pLeft;              // 10
+	uint64_t pRight;              // 18
+	uint64_t ppRoot;              // 20
+	uint64_t uiParentAndBlack;              // 28
+	long iRefCount;               // 30
 };
 
 struct PointerArray
 {
 	void BSTArray_DestructItems_NiPointer(uint32_t a_start, uint32_t a_count);
 
-	RefCounted30** data;  // 00
+	IOTask** data;  // 00
 };
 
 void PointerArray::BSTArray_DestructItems_NiPointer(uint32_t aiStartIndex, uint32_t aiCount)
 {
-	RefCounted30** entry = data + aiStartIndex;
+	IOTask** entry = data + aiStartIndex;
 	for (uint32_t i = 0; i < aiCount; ++i) {
-		RefCounted30* object = entry[i];
-		if (object && _InterlockedDecrement(&object->refCount) == 0)
+		IOTask* object = entry[i];
+		if (object && _InterlockedDecrement(&object->iRefCount) == 0)
 			object->DeleteThis(1);
 	}
 }

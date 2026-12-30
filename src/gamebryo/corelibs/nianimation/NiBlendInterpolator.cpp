@@ -852,14 +852,14 @@ BlendLayout* NiBlendInterpolator_ctor(BlendLayout* self)
 // @f4 0x141c2aef0
 namespace ns_NiBlendInterpolator_InterpArrayItem_LoadBinary {
 uint64_t NiStream_ResolveLinkID(uint64_t);
-class DispatchInterface_59 {
+class NiBinaryStream {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
+    virtual uint64_t DoRead(uint64_t, uint32_t) = 0;
 };
 class DispatchInterface_77 {
 public:
@@ -868,7 +868,7 @@ public:
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
+    virtual uint64_t DoRead(uint64_t, uint32_t) = 0;
 };
 class DispatchInterface_95 {
 public:
@@ -877,7 +877,7 @@ public:
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
+    virtual uint64_t DoRead(uint64_t, uint32_t) = 0;
 };
 class DispatchInterface_b3 {
 public:
@@ -886,16 +886,16 @@ public:
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
+    virtual uint64_t DoRead(uint64_t, uint32_t) = 0;
 };
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
 };
-class DispatchInterface_3f {
+class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 
 uint64_t NiBlendInterpolator_InterpArrayItem_LoadBinary(uint64_t self, uint64_t kStream)
@@ -911,21 +911,21 @@ uint64_t NiBlendInterpolator_InterpArrayItem_LoadBinary(uint64_t self, uint64_t 
             const uint32_t atomicValue541 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value291)->value));
             if (!(atomicValue541 != 0)) {
                 const uint64_t value601 = *reinterpret_cast<const uint64_t*>(value291);
-                reinterpret_cast<DispatchInterface_3f*>(value291)->Invoke();
+                reinterpret_cast<NiRefObject*>(value291)->DeleteThis();
             }
         }
     }
     const uint64_t value661 = *reinterpret_cast<const uint64_t*>(kStream + 0x398);
-    const uint64_t callResult891 = reinterpret_cast<DispatchInterface_59*>(value661)->Invoke(self + 0x8, 4);
+    const uint64_t callResult891 = reinterpret_cast<NiBinaryStream*>(value661)->DoRead(self + 0x8, 4);
     *reinterpret_cast<uint64_t*>(value661 + 0x8) = (*reinterpret_cast<const uint64_t*>(value661 + 0x8) + callResult891);
     const uint64_t value1061 = *reinterpret_cast<const uint64_t*>(kStream + 0x398);
-    const uint64_t callResult1191 = reinterpret_cast<DispatchInterface_77*>(value1061)->Invoke(self + 0xc, 4);
+    const uint64_t callResult1191 = reinterpret_cast<DispatchInterface_77*>(value1061)->DoRead(self + 0xc, 4);
     *reinterpret_cast<uint64_t*>(value1061 + 0x8) = (*reinterpret_cast<const uint64_t*>(value1061 + 0x8) + callResult1191);
     const uint64_t value1361 = *reinterpret_cast<const uint64_t*>(kStream + 0x398);
-    const uint64_t callResult1491 = reinterpret_cast<DispatchInterface_95*>(value1361)->Invoke(self + 0x10, 1);
+    const uint64_t callResult1491 = reinterpret_cast<DispatchInterface_95*>(value1361)->DoRead(self + 0x10, 1);
     *reinterpret_cast<uint64_t*>(value1361 + 0x8) = (*reinterpret_cast<const uint64_t*>(value1361 + 0x8) + callResult1491);
     const uint64_t value1661 = *reinterpret_cast<const uint64_t*>(kStream + 0x398);
-    const uint64_t callResult1791 = reinterpret_cast<DispatchInterface_b3*>(value1661)->Invoke(self + 0x14, 4);
+    const uint64_t callResult1791 = reinterpret_cast<DispatchInterface_b3*>(value1661)->DoRead(self + 0x14, 4);
     *reinterpret_cast<uint64_t*>(value1661 + 0x8) = (*reinterpret_cast<const uint64_t*>(value1661 + 0x8) + callResult1791);
     return callResult1791;
 }
@@ -933,7 +933,7 @@ uint64_t NiBlendInterpolator_InterpArrayItem_LoadBinary(uint64_t self, uint64_t 
 
 // @f4 0x141c2afc0
 namespace ns_NiBlendInterpolator_InterpArrayItem_SaveBinary {
-class DispatchInterface_1e {
+class NiStream {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -946,9 +946,9 @@ public:
     virtual void ReservedSlot8() = 0;
     virtual void ReservedSlot9() = 0;
     virtual void ReservedSlot10() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t SaveLinkID(uint64_t) = 0;
 };
-class DispatchInterface_38 {
+class NiBinaryStream {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -956,7 +956,7 @@ public:
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
     virtual void ReservedSlot5() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
+    virtual uint64_t DoWrite(uint64_t, uint32_t) = 0;
 };
 class DispatchInterface_56 {
 public:
@@ -966,7 +966,7 @@ public:
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
     virtual void ReservedSlot5() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
+    virtual uint64_t DoWrite(uint64_t, uint32_t) = 0;
 };
 class DispatchInterface_74 {
 public:
@@ -976,7 +976,7 @@ public:
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
     virtual void ReservedSlot5() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
+    virtual uint64_t DoWrite(uint64_t, uint32_t) = 0;
 };
 class DispatchInterface_92 {
 public:
@@ -986,24 +986,24 @@ public:
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
     virtual void ReservedSlot5() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
+    virtual uint64_t DoWrite(uint64_t, uint32_t) = 0;
 };
 
 uint64_t NiBlendInterpolator_InterpArrayItem_SaveBinary(uint64_t self, uint64_t kStream)
 {
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
-    reinterpret_cast<DispatchInterface_1e*>(kStream)->Invoke(value2);
+    reinterpret_cast<NiStream*>(kStream)->SaveLinkID(value2);
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(kStream + 0x3a0);
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_38*>(value4)->Invoke(self + 0x8, 4);
+    const uint64_t callResult2 = reinterpret_cast<NiBinaryStream*>(value4)->DoWrite(self + 0x8, 4);
     *reinterpret_cast<uint64_t*>(value4 + 0x8) = (*reinterpret_cast<const uint64_t*>(value4 + 0x8) + callResult2);
     const uint64_t value8 = *reinterpret_cast<const uint64_t*>(kStream + 0x3a0);
-    const uint64_t callResult3 = reinterpret_cast<DispatchInterface_56*>(value8)->Invoke(self + 0xc, 4);
+    const uint64_t callResult3 = reinterpret_cast<DispatchInterface_56*>(value8)->DoWrite(self + 0xc, 4);
     *reinterpret_cast<uint64_t*>(value8 + 0x8) = (*reinterpret_cast<const uint64_t*>(value8 + 0x8) + callResult3);
     const uint64_t value12 = *reinterpret_cast<const uint64_t*>(kStream + 0x3a0);
-    const uint64_t callResult4 = reinterpret_cast<DispatchInterface_74*>(value12)->Invoke(self + 0x10, 1);
+    const uint64_t callResult4 = reinterpret_cast<DispatchInterface_74*>(value12)->DoWrite(self + 0x10, 1);
     *reinterpret_cast<uint64_t*>(value12 + 0x8) = (*reinterpret_cast<const uint64_t*>(value12 + 0x8) + callResult4);
     const uint64_t value16 = *reinterpret_cast<const uint64_t*>(kStream + 0x3a0);
-    const uint64_t callResult5 = reinterpret_cast<DispatchInterface_92*>(value16)->Invoke(self + 0x14, 4);
+    const uint64_t callResult5 = reinterpret_cast<DispatchInterface_92*>(value16)->DoWrite(self + 0x14, 4);
     *reinterpret_cast<uint64_t*>(value16 + 0x8) = (*reinterpret_cast<const uint64_t*>(value16 + 0x8) + callResult5);
     return callResult5;
 }
@@ -1284,10 +1284,10 @@ struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
 };
-class DispatchInterface_35 {
+class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 
 uint64_t NiBlendInterpolator_InterpArrayItem_operator_assign(uint64_t arg1, uint64_t arg2)
@@ -1303,7 +1303,7 @@ uint64_t NiBlendInterpolator_InterpArrayItem_operator_assign(uint64_t arg1, uint
             const uint32_t atomicValue441 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value161)->value));
             if (!(atomicValue441 != 0)) {
                 const uint64_t value501 = *reinterpret_cast<const uint64_t*>(value161);
-                reinterpret_cast<DispatchInterface_35*>(value161)->Invoke();
+                reinterpret_cast<NiRefObject*>(value161)->DeleteThis();
             }
         }
     }

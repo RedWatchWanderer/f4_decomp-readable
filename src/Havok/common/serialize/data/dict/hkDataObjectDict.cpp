@@ -40,7 +40,7 @@
 namespace ns_hkDataWorldDict_ctor_hkMemoryAllocator {
 struct hkDataWorldDict;
 struct Object2;
-struct Object3;
+struct hkMemoryAllocator;
 
 struct hkDataWorldDict
 {
@@ -55,13 +55,13 @@ struct hkDataWorldDict
 struct Object2
 {
     uint8_t pad0[0x58];
-    Object3* m58; // +0x58
+    hkMemoryAllocator* m58; // +0x58
 };
 
-struct Object3
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void* vf1(int);
+    virtual void* blockAlloc(int);
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
@@ -77,7 +77,7 @@ void* hkDataWorldDict_ctor(hkDataWorldDict* apArg1, hkMemoryAllocator* mall)
     hkTypeManager_ctor(&apArg1->m20, mall);
     apArg1->m_allocator = mall;
     Object2* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    void* result3 = result2->m58->vf1(0xb8);
+    void* result3 = result2->m58->blockAlloc(0xb8);
     if (result3 != 0)
     {
         void* result4 = hkDataWorldDict_ObjectTracker_ctor(result3, apArg1->m_allocator);
@@ -721,7 +721,7 @@ namespace ns_hkDataWorldDict_setClassParent {
 struct hkDataClass;
 struct Object2;
 struct Object3;
-struct Object5;
+struct hkDataRefCounted;
 
 struct hkDataClass
 {
@@ -731,12 +731,12 @@ struct hkDataClass
 struct Object2
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void* vf4(hkDataClass*, void*);
+    virtual void getWorld();
+    virtual void getName();
+    virtual void getVersion();
+    virtual void* getParent(hkDataClass*, void*);
     uint8_t pad8[0x20];
-    Object5* m28; // +0x28
+    hkDataRefCounted* m28; // +0x28
 };
 
 struct Object3
@@ -745,11 +745,11 @@ struct Object3
 };
 
 
-struct Object5
+struct hkDataRefCounted
 {
     virtual void vf0(int);
     uint8_t pad8[0x4];
-    int mc; // +0xc
+    int m_count; // +0xc
 };
 
 
@@ -757,7 +757,7 @@ void hkDataWorldDict_ObjectTracker_retrackDerivedClass(void*, void*, void*);
 
 void hkDataWorldDict_setClassParent(hkDataWorldDict* apArg1, hkDataClass& klass, Object3* parent)
 {
-    void* result = klass.m_impl->vf4(&klass, parent);
+    void* result = klass.m_impl->getParent(&klass, parent);
     void* value4 = parent->m0;
     Object2* value5 = klass.m_impl;
     if (parent->m0 != 0)
@@ -770,13 +770,13 @@ void hkDataWorldDict_setClassParent(hkDataWorldDict* apArg1, hkDataClass& klass,
     }
     if (value5->m28 != 0)
     {
-        Object5* value6 = value5->m28;
-        if (--value5->m28->mc == 0)
+        hkDataRefCounted* value6 = value5->m28;
+        if (--value5->m28->m_count == 0)
         {
             value6->vf0(1);
         }
     }
-    value5->m28 = (Object5*)value4;
+    value5->m28 = (hkDataRefCounted*)value4;
     hkDataWorldDict_ObjectTracker_retrackDerivedClass(apArg1->m_tracker, result, klass.m_impl);
 }
 }   // namespace ns_hkDataWorldDict_setClassParent
@@ -2099,7 +2099,7 @@ void* BasicArrayImplementation_hkDataArrayImpl_dtor(Object* apArg1)
 namespace ns_BasicArrayImplementation_hkDataObjectImpl_dtor {
 struct Object;
 struct Object2;
-struct Object3;
+struct hkMemoryAllocator;
 
 struct Object
 {
@@ -2114,16 +2114,16 @@ struct Object
 struct Object2
 {
     uint8_t pad0[0x18];
-    Object3* m18; // +0x18
+    hkMemoryAllocator* m18; // +0x18
 };
 
-struct Object3
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3() throw();
-    virtual void* vf4(void*, int);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc() throw();
+    virtual void* bufFree(void*, int);
 };
 
 extern unsigned char hkDataRefCounted_vftable[];
@@ -2132,13 +2132,13 @@ extern unsigned char BasicArrayImplementation_hkDataObjectImpl_vftable[];
 void* BasicArrayImplementation_hkDataObjectImpl_dtor(Object* apArg1)
 {
     apArg1->m0 = BasicArrayImplementation_hkDataObjectImpl_vftable;
-    Object3* value3 = apArg1->m20->m18;
+    hkMemoryAllocator* value3 = apArg1->m20->m18;
     int value2 = (&apArg1->m1c)[0];
     (&apArg1->m18)[0] = 0;
     if (value2 >= 0)
     {
         auto t1 = apArg1->m10;
-        value3->vf4(t1, 8 * (value2 & 0x3fffffff));
+        value3->bufFree(t1, 8 * (value2 & 0x3fffffff));
     }
     apArg1->m10 = 0;
     apArg1->m1c = 0x80000000;
@@ -2187,12 +2187,12 @@ void hkArray_hkDataArrayImpl_hkContainerTempAllocator_dtor(HkArrayDataArrayImpl*
 
 // @f4 0x1417cddd0
 namespace ns_hkArray_hkDataClassDict_hkContainerHeapAllocator_dtor {
-struct AllocatorStub
+struct hkMemoryAllocator
 {
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void Free(void *block, unsigned int bytes);
 };
 
@@ -2214,7 +2214,7 @@ void BufferStub::hkArray_hkDataClassDict_hkContainerHeapAllocator_dtor()
     this->size = 0;
 
     if ((int)cap >= 0) {
-        AllocatorStub *allocator = (AllocatorStub *)&hkContainerHeapAllocator_s_alloc;
+        hkMemoryAllocator *allocator = (hkMemoryAllocator *)&hkContainerHeapAllocator_s_alloc;
         allocator->Free(this->data, (cap & 0x3fffffff) * 8);
         this->data = 0;
         this->capacity = 0x80000000;
@@ -2228,12 +2228,12 @@ void BufferStub::hkArray_hkDataClassDict_hkContainerHeapAllocator_dtor()
 
 // @f4 0x1417cde30
 namespace ns_hkArray_hkDataObjectDict_hkContainerHeapAllocator_dtor {
-struct AllocatorStub
+struct hkMemoryAllocator
 {
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void Free(void *block, unsigned int bytes);
 };
 
@@ -2255,7 +2255,7 @@ void BufferStub::hkArray_hkDataObjectDict_hkContainerHeapAllocator_dtor()
     this->size = 0;
 
     if ((int)cap >= 0) {
-        AllocatorStub *allocator = (AllocatorStub *)&hkContainerHeapAllocator_s_alloc;
+        hkMemoryAllocator *allocator = (hkMemoryAllocator *)&hkContainerHeapAllocator_s_alloc;
         allocator->Free(this->data, (cap & 0x3fffffff) * 8);
         this->data = 0;
         this->capacity = 0x80000000;
@@ -2269,12 +2269,12 @@ void BufferStub::hkArray_hkDataObjectDict_hkContainerHeapAllocator_dtor()
 
 // @f4 0x1417cde90
 namespace ns_hkArray_hkDataObjectImpl_hkContainerTempAllocator_dtor {
-struct AllocatorStub
+struct hkMemoryAllocator
 {
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void Free(void *block, unsigned int bytes);
 };
 
@@ -2296,7 +2296,7 @@ void BufferStub::hkArray_hkDataObjectImpl_hkContainerTempAllocator_dtor()
     this->size = 0;
 
     if ((int)cap >= 0) {
-        AllocatorStub *allocator = (AllocatorStub *)&hkContainerTempAllocator_s_alloc;
+        hkMemoryAllocator *allocator = (hkMemoryAllocator *)&hkContainerTempAllocator_s_alloc;
         allocator->Free(this->data, (cap & 0x3fffffff) * 8);
         this->data = 0;
         this->capacity = 0x80000000;
@@ -2335,16 +2335,16 @@ void Arr::Clear() {
 
 // @f4 0x1417cdf50
 namespace ns_hkArray_dtor_hkSerializeMultiMap_hkDataClassDict {
-struct ScratchAllocator
+struct hkMemoryAllocator
 {
-    virtual ~ScratchAllocator();
+    virtual ~hkMemoryAllocator();
     virtual void* Allocate(uint32_t bytes);
     virtual void Reset();
     virtual void Trim();
     virtual void Release(void* memory, uint32_t bytes);
 };
 
-extern ScratchAllocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 struct ScratchArray
 {
@@ -2357,7 +2357,7 @@ struct ScratchArray
 
 inline void ReleaseScratchBuffer(void* buffer, uint32_t bytes)
 {
-    ScratchAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
+    hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
     allocator->Release(buffer, bytes);
 }
 
@@ -2377,11 +2377,11 @@ void ScratchArray::hkArray_dtor_hkSerializeMultiMap_hkDataClassDict()
 // @f4 0x1417cdfb0
 namespace ns_hkArray_dtor_hkDataObjectDict {
 // The Havok container heap allocator; slot 4 frees a buffer.
-struct HeapAllocator {
+struct hkMemoryAllocator {
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void BufFree(void* buffer, int32_t bytes);
 };
 // The allocator instance (hkContainerHeapAllocator::s_alloc).
@@ -2407,7 +2407,7 @@ void HavokArray::hkArray_dtor_hkDataObjectDict()
     size = 0;
     if (capacity >= 0)
     {
-        reinterpret_cast<HeapAllocator*>(hkContainerHeapAllocator_s_alloc)->BufFree(data, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(LocalItem)));
+        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->BufFree(data, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(LocalItem)));
     }
     data = NULL;
     capacity = static_cast<int32_t>(0x80000000);
@@ -2655,15 +2655,15 @@ void ArrayArrayImplementation_dtor(ArrayArrayImplementation* array)
 
 // @f4 0x1417ce5f0
 namespace ns_ArrayOfTuplesImplementation_dtor {
-struct DataImplementation
+struct hkDataRefCounted
 {
     virtual void Delete(uint32_t flags) = 0;
-    uint32_t dataFlags;
-    uint32_t referenceCount;
+    uint32_t m_memSizeAndExternalCount;
+    uint32_t m_count;
 
     void Release()
     {
-        if (--referenceCount == 0)
+        if (--m_count == 0)
         {
             Delete(1);
         }
@@ -2672,7 +2672,7 @@ struct DataImplementation
 
 struct HeldData
 {
-    DataImplementation* implementation;
+    hkDataRefCounted* implementation;
     size_t elementOffset;
 
     void Release()
@@ -2709,8 +2709,8 @@ void ArrayOfTuplesImplementation_dtor(ArrayOfTuplesImplementation* array)
 // @f4 0x1417ce650
 namespace ns_ByteArrayImplementation_dtor {
 struct ByteArrayImplementation;
-struct Object2;
-struct Object3;
+struct hkDataWorldDict;
+struct hkMemoryAllocator;
 
 struct ByteArrayImplementation
 {
@@ -2719,22 +2719,22 @@ struct ByteArrayImplementation
     void* m_data_m_data; // +0x10
     int m_data_m_size; // +0x18
     int m_data_m_capacityAndFlags; // +0x1c
-    Object2* m_world; // +0x20
+    hkDataWorldDict* m_world; // +0x20
 };
 
-struct Object2
+struct hkDataWorldDict
 {
     uint8_t pad0[24];
-    Object3* __restrict m18; // +0x18
+    hkMemoryAllocator* __restrict m18; // +0x18
 };
 
-struct Object3
+struct hkMemoryAllocator
 {
     virtual void vf1() throw();
-    virtual void vf0() throw();
-    virtual void vf2();
-    virtual void vf3() throw();
-    virtual void vf4(void*, unsigned int);
+    virtual void blockAlloc() throw();
+    virtual void blockFree();
+    virtual void bufAlloc() throw();
+    virtual void bufFree(void*, unsigned int);
 };
 
 extern bool hkDataRefCounted_vftable[];
@@ -2744,13 +2744,13 @@ void* ByteArrayImplementation_dtor(ByteArrayImplementation* apArg1)
 {
     apArg1->m0 = BasicArrayImplementation_unsigned_char_vftable;
     int value2;
-    Object3* value3;
+    hkMemoryAllocator* value3;
     value3 = apArg1->m_world->m18;
     value2 = (&apArg1->m_data_m_capacityAndFlags)[0];
     (&apArg1->m_data_m_size)[0] = 0;
     if (0 <= value2)
     {
-        value3->vf4((apArg1->m_data_m_data), value2 & 0x3fffffff);
+        value3->bufFree((apArg1->m_data_m_data), value2 & 0x3fffffff);
     }
     apArg1->m_data_m_data = 0;
     apArg1->m_data_m_capacityAndFlags = 0x80000000;
@@ -2761,16 +2761,16 @@ void* ByteArrayImplementation_dtor(ByteArrayImplementation* apArg1)
 
 // @f4 0x1417ce6b0
 namespace ns_hkDataClass_Cinfo_dtor {
-struct ScratchAllocator
+struct hkMemoryAllocator
 {
-    virtual ~ScratchAllocator();
+    virtual ~hkMemoryAllocator();
     virtual void* Allocate(uint32_t bytes);
     virtual void Reset();
     virtual void Trim();
     virtual void Release(void* memory, uint32_t bytes);
 };
 
-extern ScratchAllocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 struct Cinfo
 {
@@ -2786,7 +2786,7 @@ struct Cinfo
 
 inline void ReleaseScratchBuffer(void* buffer, uint32_t bytes)
 {
-    ScratchAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
+    hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
     allocator->Release(buffer, bytes);
 }
 
@@ -3000,20 +3000,20 @@ public:
     uint16_t m_memSizeAndFlags;         // 0x0A
 };
 
-class hkDataAllocator
+class hkMemoryAllocator
 {
 public:
     virtual void Unknown00();
-    virtual void Unknown08();
-    virtual void Unknown10();
-    virtual void Unknown18();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void Free(void* p, uint32_t count);     // 0x20
 };
 
 struct hkDataWorldHolder
 {
     char pad00[0x18];
-    hkDataAllocator* allocator;         // 0x18
+    hkMemoryAllocator* allocator;         // 0x18
 };
 
 template <class T>
@@ -3021,7 +3021,7 @@ struct hkArrayBase
 {
     enum { CAPACITY_MASK = 0x3FFFFFFF, DONT_DEALLOCATE_FLAG = 0x80000000 };
     int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-    void _clearAndDeallocate(hkDataAllocator& alloc)
+    void _clearAndDeallocate(hkMemoryAllocator& alloc)
     {
         m_size = 0;
         if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
@@ -3232,10 +3232,10 @@ void VariableIntArrayImplementation::VariableIntArrayImplementation_dtor()
 
 // @f4 0x1417ceb30
 namespace ns_VecArrayImplementation_dtor {
-class HavokAllocator
+class hkMemoryAllocator
 {
 public:
-    virtual ~HavokAllocator();
+    virtual ~hkMemoryAllocator();
     virtual void* BlockAllocate(int size);
     virtual void BlockFree(void* memory, int size);
     virtual void* BufferAllocate(int& size);
@@ -3245,9 +3245,9 @@ public:
 struct hkDataWorldDict
 {
     void* stackAllocator;
-    HavokAllocator* debug;
-    HavokAllocator* m_tracker;
-    HavokAllocator* m_allocator;
+    hkMemoryAllocator* debug;
+    hkMemoryAllocator* m_tracker;
+    hkMemoryAllocator* m_allocator;
 };
 
 struct HavokIndexArray
@@ -3256,7 +3256,7 @@ struct HavokIndexArray
     int32_t count;
     int32_t capacityAndFlags;
 
-    void ClearAndDeallocate(HavokAllocator* heap)
+    void ClearAndDeallocate(hkMemoryAllocator* heap)
     {
         const int32_t capacity = capacityAndFlags;
         count = 0;
@@ -3290,7 +3290,7 @@ void VecArrayImplementation_dtor(VecArrayImplementation* array)
 // @f4 0x1417cebe0
 namespace ns_hkDataClassDict_dtor {
 struct hkDataClassDict;
-struct Object2;
+struct hkDataRefCounted;
 
 struct hkDataClassDict
 {
@@ -3298,14 +3298,14 @@ struct hkDataClassDict
     uint8_t pad8[0x10];
     void* m_name; // +0x18
     uint8_t pad20[0x8];
-    Object2* m_parent; // +0x28
+    hkDataRefCounted* m_parent; // +0x28
 };
 
-struct Object2
+struct hkDataRefCounted
 {
     virtual void vf0(int);
     uint8_t pad8[0x4];
-    int mc; // +0xc
+    int m_count; // +0xc
 };
 
 extern unsigned char hkDataRefCounted_vftable[];
@@ -3337,8 +3337,8 @@ void* hkDataClassDict_dtor(hkDataClassDict* apArg1)
     hkDataClassDict_selfDestruct(apArg1);
     if (apArg1->m_parent != 0)
     {
-        Object2* value2 = apArg1->m_parent;
-        if (--apArg1->m_parent->mc == 0)
+        hkDataRefCounted* value2 = apArg1->m_parent;
+        if (--apArg1->m_parent->m_count == 0)
         {
             value2->vf0(1);
         }
@@ -3939,20 +3939,20 @@ public:
 
 class hkDataArrayImpl;
 
-class hkDataAllocator
+class hkMemoryAllocator
 {
 public:
     virtual void Unknown00();
-    virtual void Unknown08();
-    virtual void Unknown10();
-    virtual void Unknown18();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void Free(void* p, uint32_t count);     // 0x20
 };
 
 struct hkDataWorldHolder
 {
     char pad00[0x18];
-    hkDataAllocator* allocator;         // 0x18
+    hkMemoryAllocator* allocator;         // 0x18
 };
 
 template <class T>
@@ -3960,7 +3960,7 @@ struct hkArrayBase
 {
     enum { CAPACITY_MASK = 0x3FFFFFFF, DONT_DEALLOCATE_FLAG = 0x80000000 };
     int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-    void _clearAndDeallocate(hkDataAllocator& alloc)
+    void _clearAndDeallocate(hkMemoryAllocator& alloc)
     {
         m_size = 0;
         if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
@@ -4073,21 +4073,21 @@ void* BasicArrayImplementation_hkDataObjectImpl_scalar_deleting_dtor(void* self,
 // @f4 0x1417cf5f0
 namespace ns_hkPointerMap_scalar_deleting_dtor_hkDataArrayImpl {
 struct Result2;
-class Type1_58;
+class hkMemoryAllocator;
 
 struct Result2
 {
 	char pad00[0x58];
-	Type1_58* p58;
+	hkMemoryAllocator* p58;
 };
 
-class Type1_58
+class hkMemoryAllocator
 {
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2(unsigned __int64, unsigned int);
+	virtual void blockAlloc();
+	virtual void blockFree(unsigned __int64, unsigned int);
 };
 
 extern unsigned int hkMemoryRouter_s_memoryRouter;
@@ -4105,7 +4105,7 @@ unsigned __int64 hkPointerMap_scalar_deleting_dtor_hkDataArrayImpl(unsigned __in
 	if (auiArg0)
 	{
 	Result2* r2 = (Result2*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-	r2->p58->V2(auiArg0, 0x10);
+	r2->p58->blockFree(auiArg0, 0x10);
 	}
 	}
 	return auiArg0;
@@ -4154,10 +4154,10 @@ extern const void* const hkDataRefCounted_vftable[];
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern void* (__stdcall* imp_TlsGetValue)(uint32_t index);
 
-struct RefCounted {
+struct hkDataRefCounted {
     virtual void unk00(int flags);
-    uint32_t unk08;
-    uint32_t refCount;
+    uint32_t m_memSizeAndExternalCount;
+    uint32_t m_count;
 };
 
 struct ArrayOfTuplesImplementation {
@@ -4166,9 +4166,9 @@ struct ArrayOfTuplesImplementation {
     uint32_t m_count;
     uint32_t field10;
     uint32_t unk14;
-    RefCounted* m_impl;
+    hkDataRefCounted* m_impl;
     uint64_t unk20;
-    RefCounted* m_swizzle;
+    hkDataRefCounted* m_swizzle;
 };
 
 struct Object {
@@ -4196,12 +4196,12 @@ void* ArrayOfTuplesImplementation_scalar_deleting_dtor(ArrayOfTuplesImplementati
 {
     object->vtable = ArrayOfTuplesImplementation_vftable;
 
-    RefCounted* first = object->m_impl;
-    if (first != 0 && --first->refCount == 0)
+    hkDataRefCounted* first = object->m_impl;
+    if (first != 0 && --first->m_count == 0)
         first->unk00(1);
 
-    RefCounted* second = object->m_swizzle;
-    if (second != 0 && --second->refCount == 0)
+    hkDataRefCounted* second = object->m_swizzle;
+    if (second != 0 && --second->m_count == 0)
         second->unk00(1);
 
     object->vtable = hkDataRefCounted_vftable;
@@ -4245,20 +4245,20 @@ public:
     uint16_t m_memSizeAndFlags;         // 0x0A
 };
 
-class hkDataAllocator
+class hkMemoryAllocator
 {
 public:
     virtual void Unknown00();
-    virtual void Unknown08();
-    virtual void Unknown10();
-    virtual void Unknown18();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void Free(void* p, uint32_t count);     // 0x20
 };
 
 struct hkDataWorldHolder
 {
     char pad00[0x18];
-    hkDataAllocator* allocator;         // 0x18
+    hkMemoryAllocator* allocator;         // 0x18
 };
 
 template <class T>
@@ -4266,7 +4266,7 @@ struct hkArrayBase
 {
     enum { CAPACITY_MASK = 0x3FFFFFFF, DONT_DEALLOCATE_FLAG = 0x80000000 };
     int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-    void _clearAndDeallocate(hkDataAllocator& alloc)
+    void _clearAndDeallocate(hkMemoryAllocator& alloc)
     {
         m_size = 0;
         if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
@@ -4340,11 +4340,11 @@ void* CstringArrayImplementation_scalar_deleting_dtor(hkReferencedObject* self, 
 
 // @f4 0x1417cf860
 namespace ns_hkDataClassDict_Enum_scalar_deleting_dtor {
-class DispatchInterface_2f {
+class hkMemoryAllocator {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
+    virtual uint64_t blockFree(uint64_t, uint32_t) = 0;
 };
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -4357,7 +4357,7 @@ uint64_t hkDataClassDict_Enum_scalar_deleting_dtor(uint64_t arg1, uint64_t arg2)
             const uint64_t callResult251 = reinterpret_cast<uintptr_t>(TlsGetValue(static_cast<DWORD>(value191)));
             const uint64_t value401 = *reinterpret_cast<const uint64_t*>(callResult251 + 0x58);
             const uint64_t value441 = *reinterpret_cast<const uint64_t*>(value401);
-            reinterpret_cast<DispatchInterface_2f*>(value401)->Invoke(arg1, 0x18);
+            reinterpret_cast<hkMemoryAllocator*>(value401)->blockFree(arg1, 0x18);
         }
     }
     return arg1;
@@ -4368,7 +4368,7 @@ uint64_t hkDataClassDict_Enum_scalar_deleting_dtor(uint64_t arg1, uint64_t arg2)
 namespace ns_InternedStringRefCounted_scalar_deleting_dtor {
 struct InternedStringRefCounted;
 struct Result0;
-class Type2_58;
+class hkMemoryAllocator;
 
 struct InternedStringRefCounted
 {
@@ -4380,16 +4380,16 @@ struct InternedStringRefCounted
 struct Result0
 {
 	char pad00[0x58];
-	Type2_58* p58;
+	hkMemoryAllocator* p58;
 };
 
-class Type2_58
+class hkMemoryAllocator
 {
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2(InternedStringRefCounted*, unsigned int);
+	virtual void blockAlloc();
+	virtual void blockFree(InternedStringRefCounted*, unsigned int);
 };
 
 extern unsigned int hkMemoryRouter_s_memoryRouter;
@@ -4409,7 +4409,7 @@ InternedStringRefCounted* InternedStringRefCounted_scalar_deleting_dtor(Interned
 	v1 = (unsigned short)v0;
 	}
 	Result0* r0 = (Result0*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-	r0->p58->V2(apThis, v1);
+	r0->p58->blockFree(apThis, v1);
 	}
 	return apThis;
 }
@@ -4469,21 +4469,21 @@ StructArrayImplementation::Object* StructArrayImplementation::Object::ScalarDele
 // @f4 0x1417cf960
 namespace ns_hkDataWorldDict_ObjectTracker_scalar_deleting_dtor {
 struct Result1;
-class Type1_58;
+class hkMemoryAllocator;
 
 struct Result1
 {
 	char pad00[0x58];
-	Type1_58* p58;
+	hkMemoryAllocator* p58;
 };
 
-class Type1_58
+class hkMemoryAllocator
 {
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2(unsigned __int64, unsigned int);
+	virtual void blockAlloc();
+	virtual void blockFree(unsigned __int64, unsigned int);
 };
 
 extern unsigned int hkMemoryRouter_s_memoryRouter;
@@ -4498,7 +4498,7 @@ unsigned __int64 hkDataWorldDict_ObjectTracker_scalar_deleting_dtor(unsigned __i
 	if (auiArg0)
 	{
 	Result1* r1 = (Result1*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-	r1->p58->V2(auiArg0, 0xb8);
+	r1->p58->blockFree(auiArg0, 0xb8);
 	}
 	}
 	return auiArg0;
@@ -4617,7 +4617,7 @@ void* RealArrayImplementation_scalar_deleting_dtor(void* self, hkUint32 flags)
 namespace ns_RealArrayView_scalar_deleting_dtor {
 struct RealArrayView;
 struct Result0;
-class Type2_58;
+class hkMemoryAllocator;
 
 struct RealArrayView
 {
@@ -4629,16 +4629,16 @@ struct RealArrayView
 struct Result0
 {
 	char pad00[0x58];
-	Type2_58* p58;
+	hkMemoryAllocator* p58;
 };
 
-class Type2_58
+class hkMemoryAllocator
 {
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2(RealArrayView*, unsigned int);
+	virtual void blockAlloc();
+	virtual void blockFree(RealArrayView*, unsigned int);
 };
 
 extern unsigned int hkMemoryRouter_s_memoryRouter;
@@ -4658,7 +4658,7 @@ RealArrayView* RealArrayView_scalar_deleting_dtor(RealArrayView* apThis, unsigne
 	v1 = (unsigned short)v0;
 	}
 	Result0* r0 = (Result0*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-	r0->p58->V2(apThis, v1);
+	r0->p58->blockFree(apThis, v1);
 	}
 	return apThis;
 }
@@ -5086,9 +5086,9 @@ void* hkDataClassImpl::hkDataClassImpl_scalar_deleting_dtor(unsigned int auiFlag
 // @f4 0x1417cfe10
 namespace ns_hkDataObjectDict_scalar_deleting_dtor {
 struct hkDataObjectDict;
-struct Object2;
+struct hkDataRefCounted;
 struct Object3;
-struct Object4;
+struct hkMemoryAllocator;
 
 struct hkDataObjectDict
 {
@@ -5096,27 +5096,27 @@ struct hkDataObjectDict
     uint8_t pad8[0x2];
     unsigned short ma; // +0xa
     uint8_t padc[0x4];
-    Object2* m_class; // +0x10
+    hkDataRefCounted* m_class; // +0x10
 };
 
-struct Object2
+struct hkDataRefCounted
 {
     virtual void vf0(int);
     uint8_t pad8[0x4];
-    int mc; // +0xc
+    int m_count; // +0xc
 };
 
 struct Object3
 {
     uint8_t pad0[0x58];
-    Object4* m58; // +0x58
+    hkMemoryAllocator* m58; // +0x58
 };
 
-struct Object4
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2(void*, int);
+    virtual void blockAlloc();
+    virtual void blockFree(void*, int);
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
@@ -5131,8 +5131,8 @@ void* hkDataObjectDict_scalar_deleting_dtor(hkDataObjectDict* apArg1, int apArg2
     hkDataObjectDict_selfDestruct(apArg1, apArg2);
     if (apArg1->m_class != 0)
     {
-        Object2* value2 = apArg1->m_class;
-        if (--apArg1->m_class->mc == 0)
+        hkDataRefCounted* value2 = apArg1->m_class;
+        if (--apArg1->m_class->m_count == 0)
         {
             value2->vf0(1);
         }
@@ -5147,7 +5147,7 @@ void* hkDataObjectDict_scalar_deleting_dtor(hkDataObjectDict* apArg1, int apArg2
             value4 = apArg1->ma;
         }
         Object3* result3 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        result3->m58->vf2(apArg1, value4);
+        result3->m58->blockFree(apArg1, value4);
     }
     return apArg1;
 }
@@ -6935,20 +6935,20 @@ __int64 hkDataObjectDict_accessByName(__int64 obj, __int64 obj2, __int64 value)
 
 // @f4 0x1417d1b40
 namespace ns_StructArrayImplementation_addMember_hkDataObject_MemberHandle {
-class DispatchInterface_13 {
+class StructArrayImplementation {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t getSize() = 0;
 };
 uint64_t StructArrayImplementation_addMember_hkDataClassDict(uint64_t, uint64_t, uint32_t);
 
 uint64_t StructArrayImplementation_addMember_hkDataObject_MemberHandle(uint64_t self, uint64_t handle)
 {
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_13*>(self)->Invoke();
+    const uint64_t callResult1 = reinterpret_cast<StructArrayImplementation*>(self)->getSize();
     return StructArrayImplementation_addMember_hkDataClassDict(self, handle, static_cast<uint32_t>(callResult1));
 }
 }   // namespace ns_StructArrayImplementation_addMember_hkDataObject_MemberHandle
@@ -7210,7 +7210,7 @@ struct Tls {
 
 struct Alloc {
     void** vtbl;
-    uint32_t unk08;
+    uint32_t m_size;
     uint32_t unk0c;
     void* unk10;
     void* unk18;
@@ -7231,7 +7231,7 @@ extern "C" void* VecArrayImplementation_asArray(const VecArrayImplementation* se
         int total = stride * index;
         void* end = reinterpret_cast<uint8_t*>(self->m_data_m_data) + static_cast<int64_t>(total) * 4;
         void* src = self->m_world;
-        mem->unk08 = 0xffff0000U;
+        mem->m_size = 0xffff0000U;
         mem->unk0c = 0;
         mem->vtbl = reinterpret_cast<void**>(RealArrayView_vftable);
         mem->unk10 = src;
@@ -7421,46 +7421,46 @@ uint32_t ByteArrayImplementation_asInt64(uint64_t self, uint64_t i)
 // @f4 0x1417d1ed0
 namespace ns_ArrayOfTuplesImplementation_View_asInt64 {
 // src: reasoned; the object the view forwards to
-class Target {
+class hkDataArrayImpl {
 public:
     virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
-    virtual void Slot16();
-    virtual void Slot17();
-    virtual void Slot18();
-    virtual void* Slot19(int index);
+    virtual void getType();
+    virtual void clear();
+    virtual void reserve();
+    virtual void setSize();
+    virtual void getSize();
+    virtual void getClass();
+    virtual void getWorld();
+    virtual void asStridedBasicArray();
+    virtual void getUnderlyingIntegerSize();
+    virtual void swizzleObjectMember();
+    virtual void asVec();
+    virtual void setVec();
+    virtual void asString();
+    virtual void setString();
+    virtual void asReal();
+    virtual void setReal();
+    virtual void asInt();
+    virtual void setInt();
+    virtual void* asInt64(int index);
 };
 
-struct Owner {
+struct ArrayOfTuplesImplementation {
     char unk00[0x18];
-    Target* target;  // 18
+    hkDataArrayImpl* m_impl;  // 18
 };
 
 struct View {
     void* unk00;          // 00
     void* unk08;          // 08
-    Owner* owner;      // 10
+    ArrayOfTuplesImplementation* owner;      // 10
     int base;             // 18
 };
 
 // src: reasoned; slot 19 of the owner target with the index offset by this view base. Name unknown.
 void* ArrayOfTuplesImplementation_View_asInt64(const View* view, int index)
 {
-    return view->owner->target->Slot19(index + view->base);
+    return view->owner->m_impl->asInt64(index + view->base);
 }
 }   // namespace ns_ArrayOfTuplesImplementation_View_asInt64
 
@@ -7490,33 +7490,33 @@ uint32_t ByteArrayImplementation_asInt(uint64_t self, uint64_t i)
 
 // @f4 0x1417d1f10
 namespace ns_StructArrayImplementation_Object_asInt {
-class Target {
+class hkDataArrayImpl {
 public:
     virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
-    virtual void Slot16();
-    virtual void Slot17();
-    virtual void Slot18();
-    virtual void* Slot19(int index);
+    virtual void getType();
+    virtual void clear();
+    virtual void reserve();
+    virtual void setSize();
+    virtual void getSize();
+    virtual void getClass();
+    virtual void getWorld();
+    virtual void asStridedBasicArray();
+    virtual void getUnderlyingIntegerSize();
+    virtual void swizzleObjectMember();
+    virtual void asVec();
+    virtual void setVec();
+    virtual void asString();
+    virtual void setString();
+    virtual void asReal();
+    virtual void setReal();
+    virtual void asInt();
+    virtual void setInt();
+    virtual void* asInt64(int index);
 };
 
 struct Entry {
     void* unk00;            // 00
-    Target* target;      // 08
+    hkDataArrayImpl* target;      // 08
 };
 
 struct Inner {
@@ -7538,51 +7538,51 @@ struct Object {
 void* StructArrayImplementation_Object_asInt(const Object* view)
 {
     int current = StructArrayImplementation_findOrAdd(view->m_impl);
-    return view->m_impl->entries[current].target->Slot19(view->m_index);
+    return view->m_impl->entries[current].target->asInt64(view->m_index);
 }
 }   // namespace ns_StructArrayImplementation_Object_asInt
 
 // @f4 0x1417d1f80
 namespace ns_ArrayOfTuplesImplementation_View_asInt {
 // src: reasoned; the object the view forwards to
-class Target {
+class hkDataArrayImpl {
 public:
     virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
-    virtual void Slot16();
-    virtual void* Slot17(int index);
+    virtual void getType();
+    virtual void clear();
+    virtual void reserve();
+    virtual void setSize();
+    virtual void getSize();
+    virtual void getClass();
+    virtual void getWorld();
+    virtual void asStridedBasicArray();
+    virtual void getUnderlyingIntegerSize();
+    virtual void swizzleObjectMember();
+    virtual void asVec();
+    virtual void setVec();
+    virtual void asString();
+    virtual void setString();
+    virtual void asReal();
+    virtual void setReal();
+    virtual void* asInt(int index);
 };
 
-struct Owner {
+struct ArrayOfTuplesImplementation {
     char unk00[0x18];
-    Target* target;  // 18
+    hkDataArrayImpl* m_impl;  // 18
 };
 
 struct View {
     void* unk00;          // 00
     void* unk08;          // 08
-    Owner* owner;      // 10
+    ArrayOfTuplesImplementation* owner;      // 10
     int base;             // 18
 };
 
 // src: reasoned; slot 17 of the owner target with the index offset by this view base. Name unknown.
 void* ArrayOfTuplesImplementation_View_asInt(const View* view, int index)
 {
-    return view->owner->target->Slot17(index + view->base);
+    return view->owner->m_impl->asInt(index + view->base);
 }
 }   // namespace ns_ArrayOfTuplesImplementation_View_asInt
 
@@ -7684,35 +7684,35 @@ hkInt64 hkDataObjectDict::asInt(const _hkDataObject_MemberHandle* handle)
 
 // @f4 0x1417d2000
 namespace ns_StructArrayImplementation_Object_asObject {
-class Target {
+class hkDataArrayImpl {
 public:
     virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
-    virtual void Slot16();
-    virtual void Slot17();
-    virtual void Slot18();
-    virtual void Slot19();
-    virtual void Slot20();
-    virtual void* Slot21(int index);
+    virtual void getType();
+    virtual void clear();
+    virtual void reserve();
+    virtual void setSize();
+    virtual void getSize();
+    virtual void getClass();
+    virtual void getWorld();
+    virtual void asStridedBasicArray();
+    virtual void getUnderlyingIntegerSize();
+    virtual void swizzleObjectMember();
+    virtual void asVec();
+    virtual void setVec();
+    virtual void asString();
+    virtual void setString();
+    virtual void asReal();
+    virtual void setReal();
+    virtual void asInt();
+    virtual void setInt();
+    virtual void asInt64();
+    virtual void setInt64();
+    virtual void* asObject(int index);
 };
 
 struct Entry {
     void* unk00;            // 00
-    Target* target;      // 08
+    hkDataArrayImpl* target;      // 08
 };
 
 struct Inner {
@@ -7734,7 +7734,7 @@ struct Object {
 void* StructArrayImplementation_Object_asObject(const Object* view)
 {
     int current = StructArrayImplementation_findOrAdd(view->inner);
-    return view->inner->entries[current].target->Slot21(view->index);
+    return view->inner->entries[current].target->asObject(view->index);
 }
 }   // namespace ns_StructArrayImplementation_Object_asObject
 
@@ -7795,35 +7795,35 @@ hkDataObjectImpl* StructArrayImplementation::asObject(int i) const {
 namespace ns_ArrayOfTuplesImplementation_View_asObject {
 class hkDataObjectImpl;
 // src: reasoned; the object the view forwards to
-class Target {
+class hkDataArrayImpl {
 public:
     virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
-    virtual void Slot16();
-    virtual void Slot17();
-    virtual void Slot18();
-    virtual void Slot19();
-    virtual void Slot20();
-    virtual void* Slot21(int index);
+    virtual void getType();
+    virtual void clear();
+    virtual void reserve();
+    virtual void setSize();
+    virtual void getSize();
+    virtual void getClass();
+    virtual void getWorld();
+    virtual void asStridedBasicArray();
+    virtual void getUnderlyingIntegerSize();
+    virtual void swizzleObjectMember();
+    virtual void asVec();
+    virtual void setVec();
+    virtual void asString();
+    virtual void setString();
+    virtual void asReal();
+    virtual void setReal();
+    virtual void asInt();
+    virtual void setInt();
+    virtual void asInt64();
+    virtual void setInt64();
+    virtual void* asObject(int index);
 };
 
 struct Owner {
     char unk00[0x18];
-    Target* target;  // 18
+    hkDataArrayImpl* target;  // 18
 };
 
 struct View {
@@ -7836,7 +7836,7 @@ struct View {
 // src: reasoned; slot 21 of the owner target with the index offset by this view base. Name unknown.
 void* ArrayOfTuplesImplementation_View_asObject(const View* view, int index)
 {
-    return view->owner->target->Slot21(index + view->base);
+    return view->owner->target->asObject(index + view->base);
 }
 }   // namespace ns_ArrayOfTuplesImplementation_View_asObject
 
@@ -8444,20 +8444,20 @@ void StructArrayImplementation_Object_asString(Object* object, const PropertyNam
 // @f4 0x1417d2420
 namespace ns_ArrayOfTuplesImplementation_View_asString {
 // A tuple-access interface.  src: RTTI (ArrayOfTuplesImplementation vtable)
-struct TupleAccess {
+struct hkDataArrayImpl {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual void unk50();
-    virtual void unk58();
-    virtual void unk60();
+    virtual void getType();
+    virtual void clear();
+    virtual void reserve();
+    virtual void setSize();
+    virtual void getSize();
+    virtual void getClass();
+    virtual void getWorld();
+    virtual void asStridedBasicArray();
+    virtual void getUnderlyingIntegerSize();
+    virtual void swizzleObjectMember();
+    virtual void asVec();
+    virtual void setVec();
     virtual void GetTuple(int index);
 };
 
@@ -8466,7 +8466,7 @@ struct TupleAccessHolder {
     void* unk00;
     void* unk08;
     void* unk10;
-    TupleAccess* access;
+    hkDataArrayImpl* access;
 };
 
 struct ArrayOfTuplesImplementation {
@@ -8785,15 +8785,15 @@ void StructArrayImplementation_Object_assign_int(int64_t self,uint64_t handle,ui
 
 // @f4 0x1417d26d0
 namespace ns_StructArrayImplementation_Object_assign_float {
-struct Elem {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+struct hkDataArrayImpl {
+    virtual void v0(); virtual void getType(); virtual void clear(); virtual void reserve();
+    virtual void setSize(); virtual void getSize(); virtual void getClass(); virtual void getWorld();
+    virtual void asStridedBasicArray(); virtual void getUnderlyingIntegerSize(); virtual void swizzleObjectMember(); virtual void asVec();
+    virtual void setVec(); virtual void asString(); virtual void setString(); virtual void asReal();
     virtual void Apply(uint32_t a, float c);
 };
 
-struct MemberData { void* a; Elem* e; };
+struct MemberData { void* a; hkDataArrayImpl* e; };
 
 struct StructArrayImplementation {
     char pad[0x10];
@@ -8951,39 +8951,39 @@ void StructArrayImplementation_Object_assign_float_int(int64_t self,uint64_t han
 namespace ns_StructArrayImplementation_Object_assign_hkHalf {
 struct hkHalf { uint16_t value; };
 
-class Element
+class hkDataArrayImpl
 {
 public:
     virtual void v00();
-    virtual void v01();
-    virtual void v02();
-    virtual void v03();
-    virtual void v04();
-    virtual void v05();
-    virtual void v06();
-    virtual void v07();
-    virtual void v08();
-    virtual void v09();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
-    virtual void v13();
-    virtual void v14();
-    virtual void v15();
-    virtual void v16();
-    virtual void v17();
-    virtual void v18();
-    virtual void v19();
-    virtual void v20();
-    virtual void v21();
-    virtual void v22();
-    virtual void v23();
-    virtual void v24();
-    virtual void v25();
+    virtual void getType();
+    virtual void clear();
+    virtual void reserve();
+    virtual void setSize();
+    virtual void getSize();
+    virtual void getClass();
+    virtual void getWorld();
+    virtual void asStridedBasicArray();
+    virtual void getUnderlyingIntegerSize();
+    virtual void swizzleObjectMember();
+    virtual void asVec();
+    virtual void setVec();
+    virtual void asString();
+    virtual void setString();
+    virtual void asReal();
+    virtual void setReal();
+    virtual void asInt();
+    virtual void setInt();
+    virtual void asInt64();
+    virtual void setInt64();
+    virtual void asObject();
+    virtual void setObject();
+    virtual void asArray();
+    virtual void setArray();
+    virtual void asHalf();
     virtual void Apply(uint32_t index, hkHalf options);
 };
 
-struct MemberData { uint64_t pad; Element* element; };
+struct MemberData { uint64_t pad; hkDataArrayImpl* element; };
 
 struct StructArrayImplementation
 {
@@ -10168,14 +10168,14 @@ void VecArrayImplementation_clear(VecArrayImplementation* self) { self->m_data_m
 // @f4 0x1417d3110
 namespace ns_ArrayOfTuplesImplementation_View_clear {
 // The inner object only needs the virtual slot at +0x10.  src: reasoned name
-struct Target
+struct hkDataArrayImpl
 {
     virtual void Reserved0();
-    virtual void Reserved1();
+    virtual void getType();
     virtual void* Call();   // vtable +0x10
 };
 
-struct Middle { unsigned char pad18[0x18]; Target* target; };
+struct Middle { unsigned char pad18[0x18]; hkDataArrayImpl* target; };
 struct View { unsigned char pad10[0x10]; Middle* middle; };
 
 // Calls the target's virtual method through the two levels of indirection.
@@ -10309,12 +10309,12 @@ void hkDataObjectDict::clear(int oindex, hkBool32 destroyStructs)
 
 // @f4 0x1417d31b0
 namespace ns_hkArray_hkDataArrayImpl_hkContainerTempAllocator_clearAndDeallocate {
-struct AllocatorStub
+struct hkMemoryAllocator
 {
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void Free(void *block, unsigned int bytes);
 };
 
@@ -10336,7 +10336,7 @@ void BufferStub::hkArray_hkDataArrayImpl_hkContainerTempAllocator_clearAndDeallo
     this->size = 0;
 
     if ((int)cap >= 0) {
-        AllocatorStub *allocator = (AllocatorStub *)&hkContainerTempAllocator_s_alloc;
+        hkMemoryAllocator *allocator = (hkMemoryAllocator *)&hkContainerTempAllocator_s_alloc;
         allocator->Free(this->data, (cap & 0x3fffffff) * 8);
         this->data = 0;
         this->capacity = 0x80000000;
@@ -10350,12 +10350,12 @@ void BufferStub::hkArray_hkDataArrayImpl_hkContainerTempAllocator_clearAndDeallo
 
 // @f4 0x1417d3210
 namespace ns_hkArray_hkDataClassDict_hkContainerHeapAllocator_clearAndDeallocate {
-struct AllocatorStub
+struct hkMemoryAllocator
 {
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void Free(void *block, unsigned int bytes);
 };
 
@@ -10377,7 +10377,7 @@ void BufferStub::hkArray_hkDataClassDict_hkContainerHeapAllocator_clearAndDeallo
     this->size = 0;
 
     if ((int)cap >= 0) {
-        AllocatorStub *allocator = (AllocatorStub *)&hkContainerHeapAllocator_s_alloc;
+        hkMemoryAllocator *allocator = (hkMemoryAllocator *)&hkContainerHeapAllocator_s_alloc;
         allocator->Free(this->data, (cap & 0x3fffffff) * 8);
         this->data = 0;
         this->capacity = 0x80000000;
@@ -10391,12 +10391,12 @@ void BufferStub::hkArray_hkDataClassDict_hkContainerHeapAllocator_clearAndDeallo
 
 // @f4 0x1417d3270
 namespace ns_hkArray_hkDataObjectDict_hkContainerHeapAllocator_clearAndDeallocate {
-struct AllocatorStub
+struct hkMemoryAllocator
 {
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void Free(void *block, unsigned int bytes);
 };
 
@@ -10418,7 +10418,7 @@ void BufferStub::hkArray_hkDataObjectDict_hkContainerHeapAllocator_clearAndDeall
     this->size = 0;
 
     if ((int)cap >= 0) {
-        AllocatorStub *allocator = (AllocatorStub *)&hkContainerHeapAllocator_s_alloc;
+        hkMemoryAllocator *allocator = (hkMemoryAllocator *)&hkContainerHeapAllocator_s_alloc;
         allocator->Free(this->data, (cap & 0x3fffffff) * 8);
         this->data = 0;
         this->capacity = 0x80000000;
@@ -10432,12 +10432,12 @@ void BufferStub::hkArray_hkDataObjectDict_hkContainerHeapAllocator_clearAndDeall
 
 // @f4 0x1417d32d0
 namespace ns_hkArray_hkDataObjectImpl_hkContainerTempAllocator_clearAndDeallocate {
-struct AllocatorStub
+struct hkMemoryAllocator
 {
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void Free(void *block, unsigned int bytes);
 };
 
@@ -10459,7 +10459,7 @@ void BufferStub::hkArray_hkDataObjectImpl_hkContainerTempAllocator_clearAndDeall
     this->size = 0;
 
     if ((int)cap >= 0) {
-        AllocatorStub *allocator = (AllocatorStub *)&hkContainerTempAllocator_s_alloc;
+        hkMemoryAllocator *allocator = (hkMemoryAllocator *)&hkContainerTempAllocator_s_alloc;
         allocator->Free(this->data, (cap & 0x3fffffff) * 8);
         this->data = 0;
         this->capacity = 0x80000000;
@@ -10495,11 +10495,11 @@ void hkArray_clearAndDeallocate_hkDataClass(hkArray48* self) {
 // @f4 0x1417d3390
 namespace ns_hkArray_clearAndDeallocate_hkSerializeMultiMap_hkDataClassDict {
 // The Havok container heap allocator; slot 4 frees a buffer.
-struct HeapAllocator {
+struct hkMemoryAllocator {
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void BufFree(void* buffer, int32_t bytes);
 };
 // The allocator instance (hkContainerHeapAllocator::s_alloc).
@@ -10525,7 +10525,7 @@ void HavokArray::hkArray_clearAndDeallocate_hkSerializeMultiMap_hkDataClassDict(
     size = 0;
     if (capacity >= 0)
     {
-        reinterpret_cast<HeapAllocator*>(hkContainerHeapAllocator_s_alloc)->BufFree(data, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(LocalItem)));
+        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->BufFree(data, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(LocalItem)));
     }
     data = NULL;
     capacity = static_cast<int32_t>(0x80000000);
@@ -10535,11 +10535,11 @@ void HavokArray::hkArray_clearAndDeallocate_hkSerializeMultiMap_hkDataClassDict(
 // @f4 0x1417d33f0
 namespace ns_hkArray_clearAndDeallocate_hkDataObjectDict {
 // The Havok container heap allocator; slot 4 frees a buffer.
-struct HeapAllocator {
+struct hkMemoryAllocator {
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void BufFree(void* buffer, int32_t bytes);
 };
 // The allocator instance (hkContainerHeapAllocator::s_alloc).
@@ -10565,7 +10565,7 @@ void HavokArray::hkArray_clearAndDeallocate_hkDataObjectDict()
     size = 0;
     if (capacity >= 0)
     {
-        reinterpret_cast<HeapAllocator*>(hkContainerHeapAllocator_s_alloc)->BufFree(data, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(LocalItem)));
+        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->BufFree(data, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(LocalItem)));
     }
     data = NULL;
     capacity = static_cast<int32_t>(0x80000000);

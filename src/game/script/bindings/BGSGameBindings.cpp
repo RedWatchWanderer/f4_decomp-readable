@@ -538,7 +538,7 @@ bool GameScript::PlayBinkFunctor::LoadImpl(const BSStorage& aStorage, unsigned i
 // @f4 0x1413c01f0
 namespace ns_GameScript_st_Game_AddAchievement {
 // Stand-in for the script VM. Virtual slots 0-60 are not used by this function.
-struct VirtualMachine {
+struct IVirtualMachine {
     virtual void Slot00() {}
     virtual void Slot01() {}
     virtual void Slot02() {}
@@ -633,7 +633,7 @@ extern char BSScript_Internal_CachedErrorMessageImpl_char_vftable_2;
 
 // Papyrus native: formats an achievement message, posts it as a script error and awards the achievement
 // when the game's mod check passes.
-void GameScript_st_Game_AddAchievement(VirtualMachine* apVM, unsigned int auiStackID, void* self, int arg1)
+void GameScript_st_Game_AddAchievement(IVirtualMachine* apVM, unsigned int auiStackID, void* self, int arg1)
 {
     char sbuffer[0x400];
     BSsprintf_char_uint64(sbuffer, 0x400, "*Achievement %d awarded - a winnar is you!*", arg1);
@@ -1072,8 +1072,8 @@ uint32_t FormCollector::BGSGameBindings_lambda_81d0e461_operator_call(TESForm* a
 
 // @f4 0x1413c0c10
 namespace ns_GameScript_st_Game_FindClosestActor {
-struct RefBase {
-	virtual ~RefBase();
+struct NiRefObject {
+	virtual ~NiRefObject();
 	virtual void DeleteThis();
 	volatile long refCount;
 	long DecRef()
@@ -1091,7 +1091,7 @@ struct RefBase {
 class Actor {
 public:
 	char unused[0x20];
-	RefBase refBase;
+	NiRefObject refBase;
 };
 
 template <class T>
@@ -1575,10 +1575,10 @@ void* GameScript_st_Game_GetPlayer()
 namespace ns_GameScript_st_Game_GetPlayerGrabbedRef {
 // permuter: matched under flags: /O2 /GS- /MD /GR /fp:fast
 
-struct RefCounterBase {
+struct NiRefObject {
     virtual void Slot00() {}
     virtual void Destroy() {}
-    uint32_t refCount;
+    uint32_t m_uiRefCount;
 };
 
 struct TESObjectREFR {
@@ -1586,7 +1586,7 @@ struct TESObjectREFR {
     uint64_t SourceFiles;
     uint64_t field_10;
     uint64_t field_18;
-    RefCounterBase counter;
+    NiRefObject counter;
 };
 
 struct SmartPtr {
@@ -1612,9 +1612,9 @@ TESObjectREFR* GameScript_st_Game_GetPlayerGrabbedRef(VirtualMachine* apVM, unsi
     SmartPtr spgrab;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&handle, spgrab);
     if (nullptr != spgrab.object) {
-        RefCounterBase* counter;
+        NiRefObject* counter;
         counter = &spgrab.object->counter;
-        uint32_t newRefCount = static_cast<uint64_t>(_InterlockedExchangeAdd(reinterpret_cast<long*>(&counter->refCount), -1)) - 1;
+        uint32_t newRefCount = static_cast<uint64_t>(_InterlockedExchangeAdd(reinterpret_cast<long*>(&counter->m_uiRefCount), -1)) - 1;
         if ((newRefCount & 0x3ff) == 0) {
             counter->Destroy();
         }
@@ -1636,7 +1636,7 @@ struct LastRiddenMountPtr
 };
 
 // Refcounted subobject embedded in Actor; slot 1 releases it.  // src: PDB 1.10.155
-struct RefCountedObject
+struct NiRefObject
 {
     virtual void destroying() {}
     virtual void DeleteThis() {}
@@ -1646,7 +1646,7 @@ struct RefCountedObject
 struct Actor
 {
     char pad0[0x20];
-    RefCountedObject handleRefObject;  // src: PDB 1.10.155
+    NiRefObject handleRefObject;  // src: PDB 1.10.155
 };
 
 extern "C" {
@@ -1957,7 +1957,7 @@ Actor* GameScript_st_Game_GetPlayersLastRiddenHorse(void* apVM, unsigned int aui
     Actor* result = spmount.spObject;
     if (result != nullptr)
     {
-        RefCountedObject* ref = &result->handleRefObject;
+        NiRefObject* ref = &result->handleRefObject;
         if ((_InterlockedDecrement(&ref->m_uiRefCount) & 0x3ff) == 0)
             ref->DeleteThis();
         result = spmount.spObject;
@@ -2071,9 +2071,9 @@ struct IVirtualMachine {
     virtual void LogError(void* errorMessage, unsigned int stackId, int severity) {}
 };
 
-struct ActorValueForm {
+struct ActorValueInfo {
     unsigned char field_00[0x170];
-    int formType;
+    int eAVType;
 };
 
 struct CachedErrorMessageBase {
@@ -2089,13 +2089,13 @@ void BSScript_ICachedErrorMessage_ctor(CachedErrorMessageBase* object);
 void BSScript_ICachedErrorMessage_dtor(CachedErrorMessageBase* object);
 void BSFixedString_ctor(BSFixedString* name);
 void BSFixedString_dtor(BSFixedString* name);
-void GameScript_LogFormError_TESForm(ActorValueForm* form, const char* message, IVirtualMachine* vm, unsigned int stackId, int severity);
-void PlayerCharacter_IncrementSkill(void* player, ActorValueForm* skill, int count);
+void GameScript_LogFormError_TESForm(ActorValueInfo* form, const char* message, IVirtualMachine* vm, unsigned int stackId, int severity);
+void PlayerCharacter_IncrementSkill(void* player, ActorValueInfo* skill, int count);
 extern void* pPlayer_2;
 extern char BSScript_Internal_CachedErrorMessageImpl_char_vftable;
 
 // Papyrus native: increments a skill on the player by aiCount.
-void GameScript_st_Game_IncrementSkill(IVirtualMachine* apVM, unsigned int auiStackID, void* unused, ActorValueForm* arg1, int arg2)
+void GameScript_st_Game_IncrementSkill(IVirtualMachine* apVM, unsigned int auiStackID, void* unused, ActorValueInfo* arg1, int arg2)
 {
     if (arg1 == 0) {
         CachedErrorMessageImpl errorMessage;
@@ -2108,7 +2108,7 @@ void GameScript_st_Game_IncrementSkill(IVirtualMachine* apVM, unsigned int auiSt
         BSScript_ICachedErrorMessage_dtor(&errorMessage);
         return;
     }
-    if (arg1->formType != 2) {
+    if (arg1->eAVType != 2) {
         return GameScript_LogFormError_TESForm(arg1, "is not a skill", apVM, auiStackID, 2);
     }
     return PlayerCharacter_IncrementSkill(pPlayer_2, arg1, arg2);
@@ -2502,7 +2502,7 @@ void GameScript_st_Game_PassTime(void*, void*, void*, unsigned value)
 // @f4 0x1413c1c80
 namespace ns_GameScript_st_Game_QueryStat {
 // Stand-in for the script VM. Virtual slots 0-59 are not used by this function.
-struct VirtualMachine {
+struct IVirtualMachine {
     virtual void Slot00() {}
     virtual void Slot01() {}
     virtual void Slot02() {}
@@ -2586,7 +2586,7 @@ void BSFixedString_ctor(BSFixedString* name);
 void BSFixedString_dtor(BSFixedString* name);
 
 // Papyrus global native: returns the value of a named misc stat; an unknown name reports an error and returns 0.
-int GameScript_st_Game_QueryStat(VirtualMachine* apVM, unsigned int auiStackID, void*, const BSFixedString* arg1)
+int GameScript_st_Game_QueryStat(IVirtualMachine* apVM, unsigned int auiStackID, void*, const BSFixedString* arg1)
 {
     int iunused;
     if (!MiscStatManager_QueryStat(arg1, &iunused)) {
@@ -4270,12 +4270,12 @@ void BSScript_Variable_FromObject_BSScriptVariable(Variable* variable, const Obj
 struct IObjectHandlePolicy
 {
     virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual void Unk20();
-    virtual void Unk28();
-    virtual void Unk30();
+    virtual void HandleIsType();
+    virtual void GetHandleType();
+    virtual void IsHandleLoaded();
+    virtual void IsHandleObjectAvailable();
+    virtual void ShouldAttemptToCleanHandle();
+    virtual void EmptyHandle();
     virtual uint64_t GetHandleForObject(uint32_t formType, const void* object);
 };
 
@@ -4827,13 +4827,13 @@ struct IObjectHandlePolicy {
 
 struct Registry {
     virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual void Unk20();
-    virtual void Unk28();
-    virtual void Unk30();
-    virtual void Unk38();
+    virtual void SetLoader();
+    virtual void SetLinkedCallback();
+    virtual void Update();
+    virtual void UpdateTasklets();
+    virtual void SetOverstressed();
+    virtual void IsCompletelyFrozen();
+    virtual void RegisterObjectType();
     virtual void Unk40();
     virtual void Unk48();
     virtual void Unk50();
@@ -5006,7 +5006,7 @@ void BSScript_Internal_BindCObject_Actor_BGSGameBindings(Holder* holder, void* a
 namespace ns_BSScript_Internal_BindCObject_ActorValueInfo_BGSGameBindings {
 extern "C" void __fastcall BSScript_ObjectBindPolicy_BindObject(void* target, void* src, void* val);
 
-struct Ref {
+struct ObjectTypeInfo {
     virtual void Destroy(uint32_t flags);
     volatile long refCount;
     uint32_t pad0c;
@@ -5015,10 +5015,10 @@ struct Ref {
 
 struct Holder {
     void* f00;
-    Ref* ref;
+    ObjectTypeInfo* ref;
 };
 
-struct Ctx {
+struct IObjectHandlePolicy {
     virtual void v0();
     virtual bool v1(uint32_t id, void* val);
     virtual void v2();
@@ -5029,7 +5029,7 @@ struct Ctx {
     virtual void* v7(uint32_t tag, void* key);
 };
 
-struct Target {
+struct IVirtualMachine {
     virtual void v0();
     virtual void v1();
     virtual void v2();
@@ -5044,7 +5044,7 @@ struct Target {
     virtual void v11();
     virtual bool Resolve(const char* name, uint32_t* outId);
     void* GetTarget() {
-        typedef void* (__fastcall *Fn)(Target*);
+        typedef void* (__fastcall *Fn)(IVirtualMachine*);
         return (*(Fn**)this)[0x1a8 / 8](this);
     }
 };
@@ -5054,11 +5054,11 @@ struct Self {
 
     // Resolves target slot by name and applies context value if compatible.
     // src: reasoned name
-    void __fastcall ApplyValue(void* key, Ctx* ctx, Target* tgt);
+    void __fastcall ApplyValue(void* key, IObjectHandlePolicy* ctx, IVirtualMachine* tgt);
 };
 
-void __fastcall Self::ApplyValue(void* akCObj, Ctx* akHandlePolicy, Target* arVM) {
-    Ref* sp = 0;
+void __fastcall Self::ApplyValue(void* akCObj, IObjectHandlePolicy* akHandlePolicy, IVirtualMachine* arVM) {
+    ObjectTypeInfo* sp = 0;
     uint32_t id = 0;
     if (holder->ref) {
         sp = holder->ref;
@@ -7959,9 +7959,9 @@ void* IFadeDoneCallback::GameScript_FadeThenMainMenuCallback_scalar_deleting_dto
 // @f4 0x1413ca900
 namespace ns_GameScript_PlayBinkFunctor_scalar_deleting_dtor {
 // A refcounted object with a virtual destructor.
-struct RefCounted
+struct IVirtualMachine
 {
-    virtual ~RefCounted();
+    virtual ~IVirtualMachine();
     volatile long refCount;  // 0x08
 };
 
@@ -7972,7 +7972,7 @@ struct PlayBinkFunctor
     unsigned char pad08[8];
     void* name;              // 0x10
     unsigned char pad18[0x10];
-    RefCounted* object;      // 0x28
+    IVirtualMachine* object;      // 0x28
 };
 
 extern "C" MemoryManager MemoryManager_Instance_cbuffer;
@@ -7984,7 +7984,7 @@ extern "C" void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* s
 // Destroys the functor and, when deleting is set, frees its storage.
 extern "C" PlayBinkFunctor* GameScript_PlayBinkFunctor_scalar_deleting_dtor(PlayBinkFunctor* self, uint32_t deleting)
 {
-    RefCounted* object = self->object;
+    IVirtualMachine* object = self->object;
     if (object != 0)
     {
         if (_InterlockedDecrement(&object->refCount) == 0)
@@ -13604,7 +13604,7 @@ void GameScript_FadeThenMainMenuCallback_OnFadeComplete()
 
 // @f4 0x1413ce890
 namespace ns_BSScript_TypeTraits_ActorValueInfo_QTypeInfo_BGSGameBindings {
-class Counted
+class ObjectTypeInfo
 {
 public:
     virtual void* Destroy(uint32_t flags);
@@ -13627,17 +13627,17 @@ class IVirtualMachine
 public:
     virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4();
     virtual void s5(); virtual void s6(); virtual void s7(); virtual void s8();
-    virtual bool Get(uint32_t id, Counted** out);
+    virtual bool Get(uint32_t id, ObjectTypeInfo** out);
 };
 
-Variant BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(Counted** holder, uint32_t flag);
+Variant BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(ObjectTypeInfo** holder, uint32_t flag);
 
 Variant BSScript_TypeTraits_ActorValueInfo_QTypeInfo(IVirtualMachine* arVM)
 {
-    Counted* pobjType = 0;
+    ObjectTypeInfo* pobjType = 0;
     bool ok = arVM->Get(0x62, &pobjType);
     Variant result = ok ? BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&pobjType, 0) : Variant(1);
-    Counted* p = pobjType;
+    ObjectTypeInfo* p = pobjType;
     if (p && _InterlockedDecrement(&p->refCount) == 0)
         p->Destroy(1);
     return result;
@@ -13652,12 +13652,12 @@ extern "C" {
     void* __fastcall BSScript_Object_GetHandle(void* sub);
 }
 
-struct Mgr {
+struct IObjectHandlePolicy {
     virtual void v0();
     virtual bool __fastcall Check(uint32_t id, void* val);
 };
 
-extern "C" Mgr* BSScript_Object_pHandlePolicy;
+extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
@@ -13682,12 +13682,12 @@ extern "C" {
     void* __fastcall BSScript_Object_GetHandle(void* sub);
 }
 
-struct Mgr {
+struct IObjectHandlePolicy {
     virtual void v0();
     virtual bool __fastcall Check(uint32_t id, void* val);
 };
 
-extern "C" Mgr* BSScript_Object_pHandlePolicy;
+extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
@@ -13712,12 +13712,12 @@ extern "C" {
     void* __fastcall BSScript_Object_GetHandle(void* sub);
 }
 
-struct Mgr {
+struct IObjectHandlePolicy {
     virtual void v0();
     virtual bool __fastcall Check(uint32_t id, void* val);
 };
 
-extern "C" Mgr* BSScript_Object_pHandlePolicy;
+extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
@@ -13742,12 +13742,12 @@ extern "C" {
     void* __fastcall BSScript_Object_GetHandle(void* sub);
 }
 
-struct Mgr {
+struct IObjectHandlePolicy {
     virtual void v0();
     virtual bool __fastcall Check(uint32_t id, void* val);
 };
 
-extern "C" Mgr* BSScript_Object_pHandlePolicy;
+extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name

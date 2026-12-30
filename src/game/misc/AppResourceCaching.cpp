@@ -191,11 +191,11 @@ void AppResourceCaching_Exit()
 
 // @f4 0x140d0ce50
 namespace ns_AppResourceCaching_KillSDM {
-class SharedObjectForShutdown {
+class Manager {
 public:
     virtual void Destroy(bool releaseStorage);
 };
-extern SharedObjectForShutdown* BSTSingletonSDMBase_pinstanceS_AppResourceCaching;
+extern Manager* BSTSingletonSDMBase_pinstanceS_AppResourceCaching;
 
 // src: REASONED; Runs the virtual destructor and clears the static pointer.
 void AppResourceCaching_KillSDM() {
@@ -1023,8 +1023,8 @@ struct HashTable
     uint32_t limit;    // 08
     uint32_t unk0C;    // 0C
     void* end;         // 10
-    int unk18;
-    int unk1C;
+    int m_version;
+    int m_mask;
     HashEntry* buckets;  // 20
 };
 
@@ -2179,11 +2179,11 @@ void BSTSingletonSDMBase_InitSDM_AppResourceCaching()
 
 // @f4 0x140d0fa10
 namespace ns_BSTSingletonSDM_KillSDM_AppResourceCaching {
-class SharedObjectForShutdown {
+class Manager {
 public:
     virtual void Destroy(bool releaseStorage);
 };
-extern SharedObjectForShutdown* BSTSingletonSDMBase_pinstanceS_AppResourceCaching;
+extern Manager* BSTSingletonSDMBase_pinstanceS_AppResourceCaching;
 
 // src: REASONED; Runs the virtual destructor and clears the static pointer.
 void BSTSingletonSDM_KillSDM_AppResourceCaching() {

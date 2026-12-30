@@ -905,21 +905,21 @@ public:
 };
 
 struct RemoveItemData {
-    RemoveItemData(TESBoundObject* object, int count) : object(object), count(count), reason(0), unk30(0), unk38(0), unk40(0) {}
+    RemoveItemData(TESBoundObject* object, int count) : object(object), count(count), reason(0), pOtherContainer(0), pDropLoc(0), pRotate(0) {}
     SmallUIntArray stackData;
     TESBoundObject* object;
     int count;
     unsigned reason;
-    void* unk30;
-    void* unk38;
-    void* unk40;
+    void* pOtherContainer;
+    void* pDropLoc;
+    void* pRotate;
 };
 
 struct FindLeveledItemObjectFunctor {
-    FindLeveledItemObjectFunctor(unsigned formID) : formID(formID), pObject(0), unk10(0), stackID(0xffffffffu), count(0) {}
+    FindLeveledItemObjectFunctor(unsigned formID) : formID(formID), pObject(0), pCurrentItem(0), stackID(0xffffffffu), count(0) {}
     unsigned formID;
     TESBoundObject* pObject;
-    void* unk10;
+    void* pCurrentItem;
     unsigned stackID;
     int count;
 };
@@ -1386,8 +1386,8 @@ struct RemoveItemData {
     int32_t count;
     int32_t reason;
     TESObjectREFR* moveToRef;
-    void* unk38;
-    void* unk40;
+    void* pDropLoc;
+    void* pRotate;
 };
 
 struct LambdaCapture {
@@ -1463,8 +1463,8 @@ TESBoundObject* TESObjectREFR::RemoveMostValuableItem(TESObjectREFR* apOtherCont
                 rem.object = pResult;
                 rem.count = 0x7FFFFFFF;
                 rem.moveToRef = apOtherContainer;
-                rem.unk38 = 0;
-                rem.unk40 = 0;
+                rem.pDropLoc = 0;
+                rem.pRotate = 0;
                 rem.reason = abOwner ? 1 : 0;
                 bestStackIDA.CopyTo(rem.stackIDs);
                 uint32_t handle;

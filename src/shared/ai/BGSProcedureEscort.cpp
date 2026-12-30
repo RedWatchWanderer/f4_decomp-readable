@@ -148,27 +148,27 @@ namespace ns_BGSProcedureEscort_InitExecState {
 class BGSProcedureEscort;
 
 // The escort target as checked here: virtual slot 19 (vtable offset 0x98) says whether it can still be escorted.
-class EscortTargetVirtuals19 {
+class IAIWorldLocation {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void Unk13();
-    virtual void Unk14();
-    virtual void Unk15();
-    virtual void Unk16();
-    virtual void Unk17();
-    virtual void Unk18();
+    virtual void Clone();
+    virtual void RecycleChildren();
+    virtual void IsInSameSpaceAs();
+    virtual void GetRefDistanceSqFrom();
+    virtual void IsRefAt();
+    virtual void GetOrientation();
+    virtual void GetLocationCoord();
+    virtual void GetParentCell();
+    virtual void GetWorldSpace();
+    virtual void GetOuterBoundRadius();
+    virtual void GetRadius();
+    virtual void IsMobile();
+    virtual void GetPathingShouldOrientAtEnd();
+    virtual void GetPreferSoftPathing();
+    virtual void GetPathingOrientAtEndTolerance();
+    virtual void GetWorldLocation();
+    virtual void IsSpherical();
+    virtual void GetAsRef();
     virtual bool IsUsable();  // 19
 };
 
@@ -183,7 +183,7 @@ struct BGSProcessParams {
 // The escort procedure's running state.
 struct EscortExecState {
     void* unk00;                     // 00
-    EscortTargetVirtuals19* target;  // 08
+    IAIWorldLocation* target;  // 08
     char unk10[0x10];                // 10
     uint32_t waypointCount;          // 20
     char unk24[0x54];                // 24
@@ -206,7 +206,7 @@ struct EscortPackageData {
 
 // Finds a target for the procedure.
 void BGSProcedureBase_AllocateLocation(BGSProcedureEscort* procedure, BGSProcessContext* context, uint32_t kind,
-                   EscortTargetVirtuals19** target);
+                   IAIWorldLocation** target);
 EscortPackageData* BGSProcedureBase_ParameterArray_GetParam_2(void* data, uint32_t index, void* package);  // a package data entry, or NULL
 void BGSProcedureEscort_InitFollowers(BGSProcedureEscort* procedure, BGSProcessContext* context);  // starts the escort
 void BGSProcessContext_SetNodeFailed(BGSProcessContext* context);                                 // ends the procedure
@@ -880,13 +880,13 @@ struct BSPathingRequest
 struct Object5
 {
     virtual void* vf0(int);
-    int m8; // +0x8
+    int uiRefCount; // +0x8
 };
 
 struct Object6
 {
     virtual void* vf0(int);
-    int m8; // +0x8
+    int uiRefCount; // +0x8
 };
 
 struct Object7
@@ -941,7 +941,7 @@ BGSProcedureEscortExecState::~BGSProcedureEscortExecState()
     if (this->spMeToGoalRequest_pPtr != 0)
     {
         Object5* value8 = this->spMeToGoalRequest_pPtr;
-        if (_InterlockedDecrement((long*)&this->spMeToGoalRequest_pPtr->m8) == 0)
+        if (_InterlockedDecrement((long*)&this->spMeToGoalRequest_pPtr->uiRefCount) == 0)
         {
             value8->vf0(1);
         }
@@ -949,7 +949,7 @@ BGSProcedureEscortExecState::~BGSProcedureEscortExecState()
     if (this->DeferredPathHelper_spRequest_pPtr != 0)
     {
         Object6* value10 = this->DeferredPathHelper_spRequest_pPtr;
-        if (_InterlockedDecrement((long*)&this->DeferredPathHelper_spRequest_pPtr->m8) == 0)
+        if (_InterlockedDecrement((long*)&this->DeferredPathHelper_spRequest_pPtr->uiRefCount) == 0)
         {
             value10->vf0(1);
         }
@@ -2568,14 +2568,14 @@ const char* BGSProcedureTyped_QExpectedParamType_kProcedureEscortParamTypes(cons
 namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureEscortParamTypes {
 // BGSProcedureTyped_QExpectedParamTypeName_kProcedureEscortParamTypes: calls virtual function 1 of the object in entry a_index of the table kProcedureEscortParamTypes_0_pTypeCheck.
 // src: reasoned (name unknown)
-class Inner {
+class IPackageDataTypeCheck {
 public:
     virtual void Unk00();
-    virtual void Unk01();  // 08
+    virtual void GetTypeName();  // 08
 };
 
 struct Entry {
-    Inner* object;  // 00
+    IPackageDataTypeCheck* object;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
 };
@@ -2590,7 +2590,7 @@ struct Object {
 
 void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedureEscortParamTypes(uint32_t iparamIndex)
 {
-    kProcedureEscortParamTypes_0_pTypeCheck[iparamIndex].object->Unk01();
+    kProcedureEscortParamTypes_0_pTypeCheck[iparamIndex].object->GetTypeName();
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureEscortParamTypes
 

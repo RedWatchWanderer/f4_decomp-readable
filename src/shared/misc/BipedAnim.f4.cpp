@@ -98,10 +98,10 @@ public:
 
 // Object held by a BIPOBJECT at 0x40; counted at 0x10, deleted through its virtual destructor.
 // src: reasoned name
-class BipedRefCountedData
+class WeaponAnimationGraphManagerHolder
 {
 public:
-    virtual ~BipedRefCountedData();
+    virtual ~WeaponAnimationGraphManagerHolder();
 
     uint64_t unk08;
     long refCount;
@@ -167,7 +167,7 @@ struct BIPOBJECT
     BGSTextureSet* skinTexture;
     NiPointer<NiAVObject> partClone;
     BSModelDB::HandleListHead handleList;
-    BSTSmartPointer<BipedRefCountedData> data40;
+    BSTSmartPointer<WeaponAnimationGraphManagerHolder> data40;
     NiPointer<BSTempEffect> tempEffect;
     bool skinned;
 };
@@ -1005,24 +1005,24 @@ public:
     virtual void GetGroup();
     virtual void SetGroup();
     virtual void IsNiControllerManager();
-    virtual void unknown140();
-    virtual void unknown148();
-    virtual void unknown150();
-    virtual void unknown158();
-    virtual void unknown160();
-    virtual void unknown168(void* apData);   // slot 45 (+0x168)
-    virtual void unknown170();
-    virtual void unknown178();
-    virtual void unknown180();
-    virtual void unknown188();
-    virtual void unknown190();
-    virtual void unknown198();
-    virtual void unknown1a0();
-    virtual void unknown1a8();
-    virtual void unknown1b0();
-    virtual void unknown1b8();
-    virtual void unknown1c0();
-    virtual void unknown1c8();
+    virtual void UpdateControllers();
+    virtual void PerformOp();
+    virtual void AttachProperty();
+    virtual void SetMaterialNeedsUpdate();
+    virtual void SetDefaultMaterialNeedsUpdateFlag();
+    virtual void SetAppCulled(void* apData);   // slot 45 (+0x168)
+    virtual void GetObjectByName();
+    virtual void SetSelectiveUpdateFlags();
+    virtual void UpdateDownwardPass();
+    virtual void UpdateSelectedDownwardPass();
+    virtual void UpdateRigidDownwardPass();
+    virtual void UpdateWorldBound();
+    virtual void UpdateWorldData();
+    virtual void UpdateTransformAndBounds();
+    virtual void UpdateTransforms();
+    virtual void PreAttachUpdate();
+    virtual void PostAttachUpdate();
+    virtual void OnVisible();
 
     NiObject* Clone(NiCloningProcess& arCloning);
 };
@@ -1528,14 +1528,14 @@ public:
     unsigned char cWeaponType;   // 0x2cf
 };
 
-class RaceBipedObjects
+class BGSBipedObjectForm
 {
 public:
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void unknown028();
     virtual void unknown030();
     virtual bool IsBipedObjectVisible(int aeBipedObject);   // slot 7 (+0x38)
@@ -1557,7 +1557,7 @@ public:
     uint64_t pSpellData;   // 0x50
     uint64_t unk058;   // 0x58
     uint64_t pFormSkin;   // 0x60
-    RaceBipedObjects kBipedObjects;   // 0x68
+    BGSBipedObjectForm kBipedObjects;   // 0x68
 };
 
 class TESNPC : public TESForm
@@ -1776,7 +1776,7 @@ public:
     uint64_t spExtraList_pPtr;   // 0x100
     uint64_t unk108;   // 0x108
     uint64_t unk110;   // 0x110
-    uint64_t unk118;   // 0x118
+    uint64_t pPostUpdateDispelList;   // 0x118
     uint64_t unk120;   // 0x120
 
 private:
@@ -1788,46 +1788,46 @@ TESNPC* TESNPC_GetRootFaceNPC(TESNPC* apNPC);
 void Actor_ScaleSkinBones(Actor* apActor, NiAVObject* apObject, const void* apScaleMap);
 bool TESObjectREFR_AddMasterParticleAddonNodes(NiNode* apNode, bool abFlag);
 
-class ActorStateView
+class ActorState
 {
 public:
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078();
-    virtual void unknown080();
-    virtual void unknown088();
-    virtual void unknown090();
-    virtual void unknown098();
-    virtual void unknown0a0();
-    virtual void unknown0a8();
-    virtual void unknown0b0();
-    virtual void unknown0b8();
-    virtual void unknown0c0();
-    virtual void unknown0c8();
-    virtual void unknown0d0();
-    virtual void unknown0d8();
-    virtual void unknown0e0();
-    virtual void unknown0e8();
-    virtual void unknown0f0();
-    virtual void unknown0f8();
-    virtual void unknown100();
-    virtual void unknown108();
-    virtual void unknown110();
-    virtual void unknown118();
-    virtual int unknown120();   // slot 36 (+0x120)
+    virtual void DoGetNumericID();
+    virtual void DoGetPathingLocation();
+    virtual void DoGetLocation();
+    virtual void DoGetEulerAngles();
+    virtual void DoGetMovementSpeed();
+    virtual void DoGetAnimationSpeed();
+    virtual void DoGetCurrentSpeed();
+    virtual void DoGetRotationSpeed();
+    virtual void DoGetMovementRotation();
+    virtual void DoGetCurrentMaxSpeeds();
+    virtual void DoGetMovementRadius();
+    virtual void DoGetMovementWidth();
+    virtual void DoGetMovementLength();
+    virtual void DoGetMovementHeight();
+    virtual void DoGetMovementPitch();
+    virtual void DoGetLookingHeight();
+    virtual void DoGetPathingRadius();
+    virtual void DoMakeDefaultMovementParameters();
+    virtual void DoGetDefaultMovementParameters();
+    virtual void DoGetFlightAngleGain();
+    virtual void DoGetCharacterState();
+    virtual void DoGetUseVelocityObstacles();
+    virtual void DoGetCollisionFilter();
+    virtual void DoCanRotate();
+    virtual void DoUpdatePathingRequest();
+    virtual void DoGetFaceTargetSource();
+    virtual void DoGetFaceTargetAllowRoll();
+    virtual void DoShouldDecelerateToStop();
+    virtual void DoGetMaxAngles();
+    virtual void DoGetLookingLocation();
+    virtual void DoGetSprinting();
+    virtual void DoIsHovering();
+    virtual void SetWeaponMagicDrawn();
+    virtual void SetWeaponState();
+    virtual void DoSetSitSleepState();
+    virtual int DoGetSitSleepState();   // slot 36 (+0x120)
 };
 
 class Actor : public TESObjectREFR
@@ -1836,7 +1836,7 @@ public:
     void HideShield(bool abHide);
     void ScaleSkinBones(NiAVObject* apObject, const void* apScaleMap);
 
-    ActorStateView kState;   // 0x128
+    ActorState kState;   // 0x128
     uint64_t unk130;   // 0x130
     uint64_t unk138;   // 0x138
     uint64_t unk140;   // 0x140
@@ -2761,7 +2761,7 @@ void BipedAnim::LoadBipedParts()
                                     if (pNode)
                                     {
                                         pNode->m_kLocal = NiTransform_IDENTITY;
-                                        pNode->unknown168(0);
+                                        pNode->SetAppCulled(0);
                                         bhkWorld_SetMotion(pNode, 2, true, true, true);
                                         BGSModelMaterialSwap_SwapMaterials_BGSMaterialSwap(pNode, object[i].pPartModel ? object[i].pPartModel->GetAsModelMaterialSwap() : 0, 0, object[i].parent.spInstanceData, 0);
                                         NiAVObject* pAttached = ApplySkinnedObjects(pNode, (BIPED_OBJECT)i, bFirstPerson);
@@ -2817,7 +2817,7 @@ void BipedAnim::LoadBipedParts()
             pActor->pCurrentProcess->RefreshClothExtraDataCache(*pActor);
 
         int iShield = TESObjectREFR_GetShieldObject(spactorRef);
-        if (iShield != -1 && object[iShield].spPartClone.pPtr && object[iShield].parent.pObject && object[iShield].parent.pObject->cFormType == 0x1d && pActor->kState.unknown120())
+        if (iShield != -1 && object[iShield].spPartClone.pPtr && object[iShield].parent.pObject && object[iShield].parent.pObject->cFormType == 0x1d && pActor->kState.DoGetSitSleepState())
             pActor->HideShield(true);
         Actor_ScaleSkinBones(pActor, 0, 0);
     }
@@ -2955,10 +2955,10 @@ public:
       delete data;
   }
 };
-struct HandleRef {
-  virtual ~HandleRef();
+struct NiRefObject {
+  virtual ~NiRefObject();
   virtual void DeleteThis();
-  long refs;
+  long m_uiRefCount;
 };
 class RefHandle {
 public:
@@ -2969,7 +2969,7 @@ class TESObjectREFR {
 public:
   char formData[0x1a];
   unsigned char formType;
-  HandleRef handle;
+  NiRefObject handle;
   char refData[0xb0];
   TESForm *base;
   BGSObjectInstance GetEquippedObject(int bodyPart, int formType) const;
@@ -2995,8 +2995,8 @@ struct ActorPointer {
   }
   ~ActorPointer() {
     if (ptr) {
-      HandleRef *handle = &ptr->handle;
-      unsigned remaining = _InterlockedDecrement(&handle->refs);
+      NiRefObject *handle = &ptr->handle;
+      unsigned remaining = _InterlockedDecrement(&handle->m_uiRefCount);
       if (!(remaining & 0x3ff))
         handle->DeleteThis();
     }
@@ -3341,25 +3341,25 @@ class TESForm
 {
 public:
     virtual ~TESForm();         // 00
-    virtual void Virtual01(); virtual void Virtual02(); virtual void Virtual03(); virtual void Virtual04();
-    virtual void Virtual05(); virtual void Virtual06(); virtual void Virtual07(); virtual void Virtual08();
-    virtual void Virtual09(); virtual void Virtual0a(); virtual void Virtual0b(); virtual void Virtual0c();
-    virtual void Virtual0d(); virtual void Virtual0e(); virtual void Virtual0f(); virtual void Virtual10();
-    virtual void Virtual11(); virtual void Virtual12(); virtual void Virtual13(); virtual void Virtual14();
-    virtual void Virtual15(); virtual void Virtual16(); virtual void Virtual17(); virtual void Virtual18();
-    virtual void Virtual19(); virtual void Virtual1a(); virtual void Virtual1b(); virtual void Virtual1c();
-    virtual void Virtual1d(); virtual void Virtual1e(); virtual void Virtual1f(); virtual void Virtual20();
-    virtual void Virtual21(); virtual void Virtual22(); virtual void Virtual23(); virtual void Virtual24();
-    virtual void Virtual25(); virtual void Virtual26(); virtual void Virtual27(); virtual void Virtual28();
-    virtual void Virtual29(); virtual void Virtual2a(); virtual void Virtual2b(); virtual void Virtual2c();
-    virtual void Virtual2d(); virtual void Virtual2e(); virtual void Virtual2f(); virtual void Virtual30();
-    virtual void Virtual31(); virtual void Virtual32(); virtual void Virtual33(); virtual void Virtual34();
-    virtual void Virtual35(); virtual void Virtual36(); virtual void Virtual37(); virtual void Virtual38();
-    virtual void Virtual39(); virtual void Virtual3a(); virtual void Virtual3b(); virtual void Virtual3c();
-    virtual void Virtual3d(); virtual void Virtual3e(); virtual void Virtual3f(); virtual void Virtual40();
-    virtual void Virtual41(); virtual void Virtual42(); virtual void Virtual43(); virtual void Virtual44();
-    virtual void Virtual45(); virtual void Virtual46(); virtual void Virtual47(); virtual void Virtual48();
-    virtual void Virtual49();
+    virtual void GetFormComponentType(); virtual void InitializeDataComponent(); virtual void ClearDataComponent(); virtual void InitComponent();
+    virtual void Virtual05(); virtual void Virtual06(); virtual void InitializeData(); virtual void ClearData();
+    virtual void Load(); virtual void Virtual0a(); virtual void Virtual0b(); virtual void Virtual0c();
+    virtual void Virtual0d(); virtual void Virtual0e(); virtual void Virtual0f(); virtual void CheckSaveGame();
+    virtual void SaveGame(); virtual void LoadGame(); virtual void InitLoadGame(); virtual void FinishLoadGame();
+    virtual void Revert(); virtual void InitItemImpl(); virtual void GetRevertFile(); virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType(); virtual void Virtual1a(); virtual void Virtual1b(); virtual void Virtual1c();
+    virtual void Virtual1d(); virtual void Virtual1e(); virtual void Virtual1f(); virtual void GetDangerous();
+    virtual void QHasCurrents(); virtual void GetObstacle(); virtual void QIsLODLandObject(); virtual void GetOnLocalMap();
+    virtual void GetMustUpdate(); virtual void SetOnLocalMap(); virtual void GetIgnoredBySandbox(); virtual void SetDelete();
+    virtual void SetAltered(); virtual void Virtual2a(); virtual void Virtual2b(); virtual void Virtual2c();
+    virtual void Virtual2d(); virtual void Virtual2e(); virtual void Virtual2f(); virtual void IsMagicItem();
+    virtual void IsWater(); virtual void Virtual32(); virtual void Virtual33(); virtual void GetRefCount();
+    virtual void GetTextForParsedSubTag(); virtual void Copy(); virtual void BelongsInGroup(); virtual void CreateGroupData();
+    virtual void GetFormEditorIDLength(); virtual void Virtual3a(); virtual void Virtual3b(); virtual void Virtual3c();
+    virtual void Virtual3d(); virtual void Virtual3e(); virtual void Virtual3f(); virtual void Activate();
+    virtual void SetFormID(); virtual void GetObjectTypeName(); virtual void QAvailableInGame(); virtual void GetObjectTemplate();
+    virtual void GetPreviewTransform(); virtual void GetSoundTagComponent(); virtual void GetFilledSlots(); virtual void GetFilledSlotsImpl();
+    virtual void GetDesirability();
 
     TESFileArray* sourceFiles;          // 08  container of the files that define or change the form
     uint32_t formFlags;         // 10

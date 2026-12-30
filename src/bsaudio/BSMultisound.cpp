@@ -147,12 +147,12 @@ void BSMultisound::GetForwardingList(uint32_t auiMultisoundID, BSScrapArray<uint
 // @f4 0x141af0590
 namespace ns_GetSortedAttenArray {
 // The sound's attenuation curve.
-class AttenuationCurve
+class BSIAttenuationCharacteristics
 {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
+    virtual void GetMaxDistance();
+    virtual void GetAttenCurve();
     virtual float GetValue(float afDist);
 };
 
@@ -169,7 +169,7 @@ public:
     virtual void DoGetUseSoSDelay();
     virtual void DoGetAudibility();
     virtual void DoGetSupportedInputChannels();
-    virtual AttenuationCurve* GetAttenuationCurve();
+    virtual BSIAttenuationCharacteristics* GetAttenuationCurve();
 };
 
 class BSMultisoundComponent
@@ -231,7 +231,7 @@ void GetSortedAttenArray_BSScrapArray_AttenIndexPair(AttenArray& arAttenA, const
         const BSMultisoundComponent& rComp = arCompA[i];
         if (rComp.pDescriptor)
         {
-            AttenuationCurve* pCurve = rComp.pDescriptor->GetAttenuationCurve();
+            BSIAttenuationCharacteristics* pCurve = rComp.pDescriptor->GetAttenuationCurve();
             if (pCurve)
                 fAtten = pCurve->GetValue(afDist);
             else

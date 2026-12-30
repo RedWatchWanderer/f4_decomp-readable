@@ -58,25 +58,25 @@ public:
     bool bActive;
 };
 
-class TESInstance : public VBase {
+class TES : public VBase {
 public:
     uint8_t pad_08[0x90];
-    void* pField98;
+    void* pSky;
 };
 
-class VSlot2 {
+class BSTaskletManager {
 public:
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
+    virtual void SetTaskletThreadPriority();
+    virtual void ShutdownAllTasks();
 };
 
-class VSlot3 {
+class BSGameStreamUtility {
 public:
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
+    virtual void IsChunkInstalled();
+    virtual void doInitialize();
+    virtual void doDestroy();
 };
 
 class SimpleArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -172,7 +172,7 @@ extern ArraySingleton* BSTSingletonSDMBase_pinstanceS_Hazard;
 extern VBase* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern NiRefObject* Main_spMenuRoot;
 extern NiRefObject* Main_sp3DMenuRoot;
-extern TESInstance* tes_2;
+extern TES* tes_2;
 extern VBase* Sky_pInstance;
 extern VBase* BSTSingletonSDMBase_pinstanceS_PlayerRegionState;
 extern NiRefObject* BSParticleSystemManager_spInstance;
@@ -398,7 +398,7 @@ void Main::Shutdown() {
         AttractionObjectLOSManager_dtor(BSTSingletonSDMBase_pinstanceS_AttractionObjectLOSManager);
         BSTSingletonSDMBase_pinstanceS_AttractionObjectLOSManager = 0;
     }
-    static_cast<VSlot3*>(BSGameStreamUtility_QInstance())->Slot3();
+    static_cast<BSGameStreamUtility*>(BSGameStreamUtility_QInstance())->doDestroy();
     DetectionManager_Destroy();
     if (BSTSingletonSDMBase_pinstanceS_VATS) {
         BSTSingletonSDMBase_pinstanceS_VATS->~VBase();
@@ -432,7 +432,7 @@ void Main::Shutdown() {
     ProcessLists_DetachTempEffects(BSTSingletonSDMBase_pinstanceS_ProcessLists, true);
     ReleaseNiRef(Main_spMenuRoot);
     ReleaseNiRef(Main_sp3DMenuRoot);
-    if (tes_2->pField98) {
+    if (tes_2->pSky) {
         delete Sky_pInstance;
         Sky_pInstance = 0;
     }
@@ -543,7 +543,7 @@ void Main::Shutdown() {
         BSTSingletonSDMBase_pinstanceS_CombatManager = 0;
     }
     BGSDynamicPersistenceManager_Destroy();
-    static_cast<VSlot2*>(BSTaskletManager_QInstance())->Slot2();
+    static_cast<BSTaskletManager*>(BSTaskletManager_QInstance())->ShutdownAllTasks();
     if (BSTSingletonSDMBase_pinstanceS_BSTreeManager) {
         BSTreeManager_dtor(BSTSingletonSDMBase_pinstanceS_BSTreeManager);
         BSTSingletonSDMBase_pinstanceS_BSTreeManager = 0;
@@ -2933,7 +2933,7 @@ public:
     uint64_t unkE08;
 };
 
-class UnkDisposable
+class PlayerRegionState
 {
 public:
     virtual void Unk00(uint32_t flags);
@@ -2943,7 +2943,7 @@ class UnkManager;
 
 extern NiPointer<PlayerCharacter> pPlayer_2;
 extern ObjectRefHandle hPlayer_2;
-extern UnkDisposable* BSTSingletonSDMBase_pinstanceS_PlayerRegionState;
+extern PlayerRegionState* BSTSingletonSDMBase_pinstanceS_PlayerRegionState;
 extern void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 void TESForm_SetInGameFormFlags(TESForm* form, uint16_t flags, bool set);

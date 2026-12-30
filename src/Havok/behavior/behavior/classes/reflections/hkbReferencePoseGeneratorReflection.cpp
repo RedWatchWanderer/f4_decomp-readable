@@ -19,14 +19,14 @@ void finishLoadedObjecthkbReferencePoseGenerator(void* apThis)
 namespace ns_cleanupLoadedObjecthkbReferencePoseGenerator {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkbReferencePoseGenerator;
 
-struct Object
+struct hkbReferencePoseGenerator
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbReferencePoseGenerator(Object* p)
+void cleanupLoadedObjecthkbReferencePoseGenerator(hkbReferencePoseGenerator* p)
 {
     p->vf0(0);
 }

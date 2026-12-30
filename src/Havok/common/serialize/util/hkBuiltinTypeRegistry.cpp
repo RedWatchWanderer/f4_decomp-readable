@@ -21,25 +21,25 @@
 namespace ns_hkBuiltinTypeRegistry_addType {
 class hkTypeInfo { public: const char* m_typeName; const char* m_scopedName; void* m_finish; void* m_cleanup; const void* m_vtable; unsigned long long m_size; };
 
-class hkClassNameRegistry_x {
+class hkDynamicClassNameRegistry {
 public:
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v0(); virtual void v1(); virtual void getClassType(); virtual void deleteThisReferencedObject();
+    virtual void getName(); virtual void getClassByName(); virtual void getClasses(); virtual void setName();
     virtual void registerClass(const hkClass* klass, const char* name);
 };
-class hkTypeInfoRegistry_x {
+class hkTypeInfoRegistry {
 public:
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v0(); virtual void v1(); virtual void getClassType(); virtual void deleteThisReferencedObject();
     virtual void addType(const hkTypeInfo* info);
 };
-class hkVtableClassRegistry_x {
+class hkVtableClassRegistry {
 public:
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v0(); virtual void v1(); virtual void getClassType(); virtual void deleteThisReferencedObject();
     virtual void registerVtable(const void* vtable, const hkClass* klass);
 };
-extern hkClassNameRegistry_x* hkSingleton_hkDefaultClassNameRegistry_s_instance;
-extern hkTypeInfoRegistry_x* hkSingleton_hkTypeInfoRegistry_s_instance;
-extern hkVtableClassRegistry_x* hkSingleton_hkVtableClassRegistry_s_instance;
+extern hkDynamicClassNameRegistry* hkSingleton_hkDefaultClassNameRegistry_s_instance;
+extern hkTypeInfoRegistry* hkSingleton_hkTypeInfoRegistry_s_instance;
+extern hkVtableClassRegistry* hkSingleton_hkVtableClassRegistry_s_instance;
 
 class hkBuiltinTypeRegistry {
 public:
@@ -51,7 +51,7 @@ public:
 // src: PC_PDB_2019 0x1415054a0
 void hkBuiltinTypeRegistry::addType(const hkTypeInfo* info, const hkClass* klass)
 {
-    hkClassNameRegistry_x* names = hkSingleton_hkDefaultClassNameRegistry_s_instance;
+    hkDynamicClassNameRegistry* names = hkSingleton_hkDefaultClassNameRegistry_s_instance;
     names->registerClass(klass, klass->getName());
     hkSingleton_hkTypeInfoRegistry_s_instance->addType(info);
     if (klass->getNumInterfaces() > 0)
@@ -317,7 +317,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -327,7 +327,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hkBuiltinTypeRegistry_operator_new(unsigned long long nbytes)
@@ -347,7 +347,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -357,7 +357,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hkDefaultClassNameRegistry_operator_new(unsigned long long nbytes)
@@ -377,7 +377,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -387,7 +387,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hkTypeInfoRegistry_operator_new(unsigned long long nbytes)
@@ -407,7 +407,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -417,7 +417,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hkVtableClassRegistry_operator_new(unsigned long long nbytes)
@@ -516,7 +516,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void* hkBaseObject_vftable;
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
     virtual void v1();
     virtual void Free(void* p, uint32_t size);
@@ -524,7 +524,7 @@ struct Allocator {
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -545,15 +545,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void* hkBaseObject_vftable;
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -574,15 +574,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void* hkBaseObject_vftable;
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -604,15 +604,15 @@ void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_dtor(void* s
 extern char hkBaseObject_vftable;
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10(void* ptr, uint32_t size);
+    virtual void blockAlloc();
+    virtual void blockFree(void* ptr, uint32_t size);
 };
 
 struct TlsBlock {
     char pad00[0x58];
-    Allocator* allocator;
+    hkMemoryAllocator* allocator;
 };
 
 struct hkDefaultClassNameRegistry {
@@ -634,8 +634,8 @@ hkDefaultClassNameRegistry* hkDefaultClassNameRegistry_scalar_deleting_dtor(hkDe
             size = self->memSize;
 
         TlsBlock* tls = (TlsBlock*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        Allocator* allocator = tls->allocator;
-        allocator->unk10(self, size);
+        hkMemoryAllocator* allocator = tls->allocator;
+        allocator->blockFree(self, size);
     }
 
     return self;
@@ -646,7 +646,7 @@ hkDefaultClassNameRegistry* hkDefaultClassNameRegistry_scalar_deleting_dtor(hkDe
 namespace ns_hkDynamicClassNameRegistry_scalar_deleting_dtor {
 struct hkDynamicClassNameRegistry;
 struct Object2;
-struct Object3;
+struct hkMemoryAllocator;
 
 struct hkDynamicClassNameRegistry
 {
@@ -660,14 +660,14 @@ struct hkDynamicClassNameRegistry
 struct Object2
 {
     uint8_t pad0[0x58];
-    Object3* m58; // +0x58
+    hkMemoryAllocator* m58; // +0x58
 };
 
-struct Object3
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2(void*, int);
+    virtual void blockAlloc();
+    virtual void blockFree(void*, int);
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
@@ -686,7 +686,7 @@ void* hkDynamicClassNameRegistry_scalar_deleting_dtor(hkDynamicClassNameRegistry
         {
             value = apArg1->ma;
         }
-        TlsGetValue(hkMemoryRouter_s_memoryRouter)->m58->vf2(apArg1, value);
+        TlsGetValue(hkMemoryRouter_s_memoryRouter)->m58->blockFree(apArg1, value);
     }
     return apArg1;
 }
@@ -696,7 +696,7 @@ void* hkDynamicClassNameRegistry_scalar_deleting_dtor(hkDynamicClassNameRegistry
 namespace ns_hkVtableClassRegistry_scalar_deleting_dtor {
 struct hkVtableClassRegistry;
 struct Object2;
-struct Object3;
+struct hkMemoryAllocator;
 
 struct hkVtableClassRegistry
 {
@@ -710,14 +710,14 @@ struct hkVtableClassRegistry
 struct Object2
 {
     uint8_t pad0[0x58];
-    Object3* m58; // +0x58
+    hkMemoryAllocator* m58; // +0x58
 };
 
-struct Object3
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2(void*, int);
+    virtual void blockAlloc();
+    virtual void blockFree(void*, int);
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
@@ -739,7 +739,7 @@ void* hkVtableClassRegistry_scalar_deleting_dtor(hkVtableClassRegistry* apArg1, 
         {
             value = apArg1->ma;
         }
-        TlsGetValue(hkMemoryRouter_s_memoryRouter)->m58->vf2(apArg1, value);
+        TlsGetValue(hkMemoryRouter_s_memoryRouter)->m58->blockFree(apArg1, value);
     }
     return apArg1;
 }
@@ -1319,12 +1319,12 @@ class hkTypeInfoRegistry {
 public:
     virtual void v0(); virtual void v1(); virtual void getClassType(); virtual void deleteThisReferencedObject();
     virtual void registerTypeInfo(); virtual void finishLoadedObject(); virtual void cleanupLoadedObject(); virtual void merge();
-    virtual void getTypeInfo(); virtual void v9();
+    virtual void getTypeInfo(); virtual void registerList();
     virtual void registerClassList(const hkClass* const* classes);  // slot 10, 0x50
 };
 class hkDumbRegistry {
 public:
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v0(); virtual void v1(); virtual void getClassType(); virtual void deleteThisReferencedObject();
     virtual void addType(const hkTypeInfo* info);  // slot 4, 0x20
 };
 
@@ -1487,13 +1487,13 @@ public:
     virtual void registerClass(void* item, void* unused);
 };
 
-class LocalAllocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t size);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t size);
 };
 
 struct PtrArray {
@@ -1521,8 +1521,8 @@ void hkDynamicClassNameRegistry_merge(hkDynamicClassNameRegistry* target, hkClas
     uint32_t capacity = classes.capacity;
     classes.size = 0;
     if ((int)capacity >= 0) {
-        LocalAllocator* allocator = reinterpret_cast<LocalAllocator*>(reinterpret_cast<uint8_t*>(&hkContainerHeapAllocator_s_alloc));
-        allocator->unk20(classes.data, (capacity & 0x3fffffff) * 8);
+        hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(reinterpret_cast<uint8_t*>(&hkContainerHeapAllocator_s_alloc));
+        allocator->bufFree(classes.data, (capacity & 0x3fffffff) * 8);
     }
 }
 }   // namespace ns_hkDynamicClassNameRegistry_merge_hkClassNameRegistry

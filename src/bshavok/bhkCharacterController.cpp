@@ -499,7 +499,7 @@ struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
 };
-class DispatchInterface_3d {
+class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
     virtual uint64_t Invoke() = 0;
@@ -519,7 +519,7 @@ uint64_t DamageImpactData_operator_assign(uint64_t arg1, uint64_t arSource)
                 const uint32_t atomicValue521 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value211)->value));
                 if (!(atomicValue521 != 0)) {
                     const uint64_t value581 = *reinterpret_cast<const uint64_t*>(value211);
-                    reinterpret_cast<DispatchInterface_3d*>(value211)->Invoke();
+                    reinterpret_cast<NiRefObject*>(value211)->Invoke();
                 }
             }
         }
@@ -700,7 +700,7 @@ void HavokReferenceOwner::SetReference(hkReferencedObject* apManager)
 namespace ns_bhkCharacterControllerCinfo_ReleaseDefaultManager {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
-class Shared
+class hkReferencedObject
 {
 public:
     virtual void v0();
@@ -734,7 +734,7 @@ public:
     }
 };
 
-extern Shared* bhkCharacterControllerCinfo_pDefaultManager;
+extern hkReferencedObject* bhkCharacterControllerCinfo_pDefaultManager;
 
 struct ScopedMemoryContext
 {
@@ -747,7 +747,7 @@ struct ScopedMemoryContext
 void bhkCharacterControllerCinfo_ReleaseDefaultManager()
 {
     ScopedMemoryContext scope(0x35);
-    Shared* r = bhkCharacterControllerCinfo_pDefaultManager;
+    hkReferencedObject* r = bhkCharacterControllerCinfo_pDefaultManager;
     if (r)
         r->Release();
 }
@@ -1539,7 +1539,7 @@ void bhkCharacterController::SetTransform()
 namespace ns_bhkCharacterController_ClearPreviousStepCachedData {
 struct bhkCharacterController;
 struct bhkNPCollisionObject;
-struct Object3;
+struct NiRefObject;
 struct Object4;
 
 struct bhkCharacterController
@@ -1603,7 +1603,7 @@ struct bhkCharacterController
     Object4* spSupportBody; // +0x390
     uint8_t pad398[0x8];
     bhkNPCollisionObject* spBumpedBody; // +0x3a0
-    Object3* spBumpedCharCollisionObject; // +0x3a8
+    NiRefObject* spBumpedCharCollisionObject; // +0x3a8
     void ClearPreviousStepCachedData();
 };
 
@@ -1614,11 +1614,11 @@ struct bhkNPCollisionObject
     int m_uiRefCount; // +0x8
 };
 
-struct Object3
+struct NiRefObject
 {
     virtual void vf0();
     virtual void vf1();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 struct Object4
@@ -1642,9 +1642,9 @@ void bhkCharacterController::ClearPreviousStepCachedData()
     }
     if (spBumpedCharCollisionObject != 0)
     {
-        Object3* value2 = spBumpedCharCollisionObject;
+        NiRefObject* value2 = spBumpedCharCollisionObject;
         spBumpedCharCollisionObject = 0;
-        if (_InterlockedDecrement((long*)&value2->m8) == 0)
+        if (_InterlockedDecrement((long*)&value2->m_uiRefCount) == 0)
         {
             value2->vf1();
         }
@@ -2248,7 +2248,7 @@ void bhkCharacterController::SetSize(float afNewSize)
 
 // @f4 0x141d99010
 namespace ns_bhkCharacterController_GetRadius {
-class TargetObject
+class hknpShape
 {
 public:
     virtual void Slot00();
@@ -2258,13 +2258,13 @@ public:
     virtual int32_t GetKind();
 
     uint8_t unk08[0xc];
-    float value;
+    float m_convexRadius;
 };
 
 struct bhkCharacterController
 {
     uint8_t unk00[0x360];
-    TargetObject* target;
+    hknpShape* target;
     uint8_t unk368[8];
     float fRadius;
 
@@ -2276,7 +2276,7 @@ float bhkCharacterController::bhkCharacterController_GetRadius()
     float result = fRadius;
     if (target && target->GetKind() == 3)
     {
-        result = target->value;
+        result = target->m_convexRadius;
     }
     return result;
 }
@@ -2744,7 +2744,7 @@ void bhkCharacterController::EnableStepHeightMod()
 
 // @f4 0x141d9a610
 namespace ns_bhkCharacterController_Reset {
-struct Listener {
+struct bhkICharOrientationController {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -2762,7 +2762,7 @@ void bhkCharacterController_Reset(char* object)
 {
     *reinterpret_cast<uint32_t*>(object + 0x300) &= ~4u;
     *reinterpret_cast<__m128*>(object + 0x1E0) = _mm_setzero_ps();
-    (*reinterpret_cast<Listener**>(object + 0x268))->Reset();
+    (*reinterpret_cast<bhkICharOrientationController**>(object + 0x268))->Reset();
 }
 }   // namespace ns_bhkCharacterController_Reset
 
@@ -3112,7 +3112,7 @@ void bhkCharacterController::ClearHurtfulHits() throw()
 
 // @f4 0x141d9b6c0
 namespace ns_bhkCharacterController_SetNoSim {
-struct Listener {
+struct bhkICharOrientationController {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -3135,10 +3135,10 @@ void bhkCharacterController_SetNoSim(char* object, bool abNoSim)
 {
     if (abNoSim) {
         *reinterpret_cast<uint32_t*>(object + 0x300) |= 0x20000;
-        (*reinterpret_cast<Listener**>(object + 0x268))->Changed();
+        (*reinterpret_cast<bhkICharOrientationController**>(object + 0x268))->Changed();
     } else {
         *reinterpret_cast<uint32_t*>(object + 0x300) &= ~0x20000u;
-        (*reinterpret_cast<Listener**>(object + 0x268))->Changed();
+        (*reinterpret_cast<bhkICharOrientationController**>(object + 0x268))->Changed();
     }
 }
 }   // namespace ns_bhkCharacterController_SetNoSim
@@ -6807,12 +6807,12 @@ void FindCharacterWorldObjFunctor_dtor(FindCharacterWorldObjFunctor* self) {
 
 // @f4 0x141da2060
 namespace ns_bhkCharacterControllerShapeManager_dtor {
-struct Res {
+struct hkReferencedObject {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void Destroy();
     union { volatile long refs; struct { unsigned short count; unsigned short flags; } parts; };
 };
 extern void* BSTSingletonSDMBase_pinstanceS_bhkCharacterControllerShapeManager;
-inline void Release(Res* r) {
+inline void Release(hkReferencedObject* r) {
     if (r && r->parts.flags != 0) {
         long old, nv;
         do {
@@ -6823,12 +6823,12 @@ inline void Release(Res* r) {
     }
 }
 struct bhkCharacterControllerShapeManager {
-    char pad[0x170]; Res* listA[10]; char pad2[0x2e0 - 0x1c0]; Res* listB[10];
+    char pad[0x170]; hkReferencedObject* listA[10]; char pad2[0x2e0 - 0x1c0]; hkReferencedObject* listB[10];
     void bhkCharacterControllerShapeManager_dtor();
 };
 void bhkCharacterControllerShapeManager::bhkCharacterControllerShapeManager_dtor() {
-    { Res** p = listB + 10; int i = 9; do { --p; Release(*p); *p = 0; } while (--i >= 0); }
-    { Res** p = listA + 10; int i = 9; do { --p; Release(*p); *p = 0; } while (--i >= 0); }
+    { hkReferencedObject** p = listB + 10; int i = 9; do { --p; Release(*p); *p = 0; } while (--i >= 0); }
+    { hkReferencedObject** p = listA + 10; int i = 9; do { --p; Release(*p); *p = 0; } while (--i >= 0); }
     BSTSingletonSDMBase_pinstanceS_bhkCharacterControllerShapeManager = 0;
 }
 }   // namespace ns_bhkCharacterControllerShapeManager_dtor
@@ -7198,10 +7198,10 @@ extern unsigned long hkMemoryRouter_s_memoryRouter;
 struct IndexedObject;
 
 // Per-thread handler reached through the thread's TLS block.
-class IndexedObjectHandler
+class hkMemoryAllocator
 {
 public:
-    virtual ~IndexedObjectHandler();
+    virtual ~hkMemoryAllocator();
     virtual void Unk01();
     virtual void Handle(IndexedObject* object, uint32_t index);
 };
@@ -7219,7 +7219,7 @@ struct ThreadBlock
     void* unk40;
     void* unk48;
     void* unk50;
-    IndexedObjectHandler* handler;
+    hkMemoryAllocator* handler;
 };
 
 struct IndexedObject
@@ -7321,7 +7321,7 @@ void hkRefPtr_hknpConvexShape_operator_assign_bhkCharacterController(SharedObjec
 
 // @f4 0x141da25d0
 namespace ns_hkRefPtr_hknpShape_operator_assign_bhkCharacterController {
-struct RefCountedObject {
+struct hkReferencedObject {
     virtual void Unk_00();
     virtual void Unk_01();
     virtual void Unk_02();
@@ -7331,7 +7331,7 @@ struct RefCountedObject {
     uint16_t flags;
 };
 
-static inline void IncRef(RefCountedObject* obj)
+static inline void IncRef(hkReferencedObject* obj)
 {
     long* word = (long*)&obj->refCount;
     long oldValue;
@@ -7342,7 +7342,7 @@ static inline void IncRef(RefCountedObject* obj)
     } while (_InterlockedCompareExchange(word, newValue, oldValue) != oldValue);
 }
 
-static inline uint16_t DecRef(RefCountedObject* obj)
+static inline uint16_t DecRef(hkReferencedObject* obj)
 {
     long* word = (long*)&obj->refCount;
     long oldValue;
@@ -7355,16 +7355,16 @@ static inline uint16_t DecRef(RefCountedObject* obj)
 }
 
 struct RefPtr {
-    RefCountedObject* object;
+    hkReferencedObject* object;
 };
 
 void hkRefPtr_hknpShape_operator_assign_bhkCharacterController(RefPtr* self, RefPtr* rp)
 {
-    RefCountedObject* incoming = rp->object;
+    hkReferencedObject* incoming = rp->object;
     if (incoming && incoming->flags) {
         IncRef(incoming);
     }
-    RefCountedObject* old = self->object;
+    hkReferencedObject* old = self->object;
     if (old && old->flags) {
         if (DecRef(old) == 0) {
             old->DeleteThis();
@@ -7377,15 +7377,15 @@ void hkRefPtr_hknpShape_operator_assign_bhkCharacterController(RefPtr* self, Ref
 // @f4 0x141da2890
 namespace ns_BSContainer_HashMapDeleter_operator_call_bhkNPCollisionObject {
 struct Arg2;
-class Type1_30;
+class NiRefObject;
 
 struct Arg2
 {
 	char pad00[0x30];
-	Type1_30* p30;
+	NiRefObject* p30;
 };
 
-class Type1_30
+class NiRefObject
 {
 
 public:
@@ -7402,7 +7402,7 @@ unsigned int BSContainer_HashMapDeleter_operator_call_bhkNPCollisionObject(void*
 {
 	if (apItem)
 	{
-	Type1_30* p302 = apItem->p30;
+	NiRefObject* p302 = apItem->p30;
 	if (p302)
 	{
 	if (!_InterlockedDecrement(&p302->u8))
@@ -7565,7 +7565,7 @@ extern "C" char MemoryManager_Instance_cbuffer[];
 
 // A reference counted object whose Release is the second virtual.
 // src: reasoned name
-struct RefCounted {
+struct NiRefObject {
     virtual void Destroy(uint32_t flags);  // slot 0
     virtual void Release();                // slot 1
     volatile long refCount;                // +0x08
@@ -7575,14 +7575,14 @@ struct RefCounted {
 // src: reasoned name
 struct Owned {
     char pad0[0x30];
-    RefCounted* payload;  // +0x30
+    NiRefObject* payload;  // +0x30
 };
 
 // Destroys the object, releasing its payload and freeing the memory.
 // src: reasoned name
 void* DeleteOwned(Owned* self, uint32_t flags)
 {
-    RefCounted* payload = self->payload;
+    NiRefObject* payload = self->payload;
     if (payload != NULL) {
         if (_InterlockedDecrement(&payload->refCount) == 0)
             payload->Release();
@@ -7813,7 +7813,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void* hkBaseObject_vftable;
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
     virtual void v1();
     virtual void Free(void* p, uint32_t size);
@@ -7821,7 +7821,7 @@ struct Allocator {
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -8139,7 +8139,7 @@ void BSTArray_hknpBody_BSScrapArrayAllocator_Clear(Object* apArg1, unsigned char
 namespace ns_BSTArray_NiPointer_bhkNPCollisionObject_BSScrapArrayAllocator_Clear {
 struct Object;
 struct Object2;
-struct Object3;
+struct NiRefObject;
 
 struct Object
 {
@@ -8151,14 +8151,14 @@ struct Object
 
 struct Object2
 {
-    Object3* m0; // +0x0
+    NiRefObject* m0; // +0x0
 };
 
-struct Object3
+struct NiRefObject
 {
     virtual void vf0();
     virtual void vf1();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -8180,8 +8180,8 @@ void BSTArray_NiPointer_bhkNPCollisionObject_BSScrapArrayAllocator_Clear(Object*
             {
                 if (cur->m0 != 0)
                 {
-                    Object3* value5 = cur->m0;
-                    long count0 = _InterlockedDecrement((long*)&cur->m0->m8);
+                    NiRefObject* value5 = cur->m0;
+                    long count0 = _InterlockedDecrement((long*)&cur->m0->m_uiRefCount);
                     if (count0 == 0)
                     {
                         value5->vf1();
@@ -10064,7 +10064,7 @@ void DestroyINISetting_fCharControllerWarpDistSqr_HAVOK()
 
 // @f4 0x142bfffa0
 namespace ns_atexit_bhkCharacterControllerCinfo_spDefaultConvexShape {
-class RefObject {
+class hkReferencedObject {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -10091,7 +10091,7 @@ public:
     uint16_t references;  // 08
     uint16_t size;        // 0A
 };
-extern RefObject* bhkCharacterControllerCinfo_spDefaultConvexShape;
+extern hkReferencedObject* bhkCharacterControllerCinfo_spDefaultConvexShape;
 
 // Releases the reference held at 0x146543e10 and clears it.
 void atexit_bhkCharacterControllerCinfo_spDefaultConvexShape()

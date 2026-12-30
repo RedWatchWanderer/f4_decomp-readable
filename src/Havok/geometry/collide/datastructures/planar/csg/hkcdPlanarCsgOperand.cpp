@@ -324,7 +324,7 @@ struct hkcdPlanarCsgOperand;
 struct Object2;
 struct Object3;
 struct Object4;
-struct Object5;
+struct hkMemoryAllocator;
 
 struct hkcdPlanarCsgOperand
 {
@@ -352,13 +352,13 @@ struct Object4
     void* m0;
 };
 
-struct Object5
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void* vf4(void*, int);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void* bufFree(void*, int);
 };
 
 struct StackObj40
@@ -400,8 +400,8 @@ void hkcdPlanarCsgOperand::createGeometryFromGeometrySource(int geomSourceId, hk
     srcPolyIds.m8 = 0;
     if ((int)srcPolyIds.mc >= 0)
     {
-        Object5* obj = (Object5*)&hkContainerHeapAllocator_s_alloc;
-        obj->vf4(srcPolyIds.m0, (srcPolyIds.mc & 0x3fffffff) * 4);
+        hkMemoryAllocator* obj = (hkMemoryAllocator*)&hkContainerHeapAllocator_s_alloc;
+        obj->bufFree(srcPolyIds.m0, (srcPolyIds.mc & 0x3fffffff) * 4);
     }
 }
 }   // namespace ns_hkcdPlanarCsgOperand_createGeometryFromGeometrySource
@@ -827,7 +827,7 @@ template struct hkArray<Elem>;
 // @f4 0x141f00f70
 namespace ns_hkArray_dtor_hkcdConvexCellsCollection {
 // The heap every buffer's block comes from: an object with a virtual free entry.
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -836,7 +836,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-extern Allocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 // Frees the buffer's block and marks the buffer empty.
 void hkArray_dtor_hkcdConvexCellsCollection(ValueBuffer* buffer)
@@ -846,7 +846,7 @@ void hkArray_dtor_hkcdConvexCellsCollection(ValueBuffer* buffer)
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
-        Allocator* allocator = &hkContainerHeapAllocator_s_alloc;
+        hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
         allocator->Deallocate(buffer->data, bytes);
     }
     buffer->data = 0;
@@ -952,9 +952,9 @@ class hkContainerHeapAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 
@@ -1506,16 +1506,16 @@ namespace ns_hkcdConvexCellsCollection_dtor {
 // addr: 0x1415d86a0
 // src: reasoned from RTTI (hkBaseObject-derived array holder destructor)
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
-extern Allocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 extern const void* const hkBaseObject_vftable[];
 
 struct hkcdConvexCellsCollection {
@@ -1533,8 +1533,8 @@ void hkcdConvexCellsCollection_dtor(hkcdConvexCellsCollection* buffer)
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
-        Allocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->unk20(buffer->m_storage_m_data, bytes);
+        hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
+        allocator->bufFree(buffer->m_storage_m_data, bytes);
     }
     buffer->m_storage_m_data = 0;
     buffer->m_storage_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
@@ -1588,7 +1588,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -1598,7 +1598,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hkcdConvexCellsCollection_operator_new(unsigned long long nbytes)
@@ -1618,7 +1618,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -1628,7 +1628,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hkcdConvexCellsTree3D_operator_new(unsigned long long nbytes)
@@ -1648,7 +1648,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -1658,7 +1658,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hkcdPlanarCsgOperand_operator_new(unsigned long long nbytes)
@@ -1678,7 +1678,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -1688,7 +1688,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hkcdPlanarGeometry_operator_new(unsigned long long nbytes)
@@ -1729,7 +1729,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -1739,7 +1739,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hkcdPlanarGeometryPolygonCollection_operator_new(unsigned long long nbytes)
@@ -1759,7 +1759,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -1769,7 +1769,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hkcdPlanarSolid_operator_new(unsigned long long nbytes)
@@ -2218,11 +2218,11 @@ namespace ns_hkArray_scalar_deleting_dtor_hkcdPlanarGeometryPolygonCollection {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
-struct HeapAlloc {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
@@ -2230,7 +2230,7 @@ extern "C" void* hkContainerHeapAllocator_s_alloc[];
 
 struct TlsAlloc {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
@@ -2244,7 +2244,7 @@ hkArr* target(hkArr* self, uint32_t flags) {
     uint32_t cap = self->capAndFlags;
     self->size = 0;
     if ((cap & 0x80000000u) == 0) {
-        reinterpret_cast<HeapAlloc*>(hkContainerHeapAllocator_s_alloc)->Free(self->data, static_cast<uint32_t>((cap & 0x3fffffffu) * static_cast<size_t>(4)));
+        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->Free(self->data, static_cast<uint32_t>((cap & 0x3fffffffu) * static_cast<size_t>(4)));
     }
     self->data = nullptr;
     self->capAndFlags = 0x80000000u;
@@ -2279,15 +2279,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkcdPlanarSolid_ArrayMgr_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -2308,13 +2308,13 @@ namespace ns_hkcdConvexCellsCollection_scalar_deleting_dtor {
 extern "C" __declspec(dllimport) void *__stdcall TlsGetValue(unsigned long index);
 extern unsigned int hkMemoryRouter_s_memoryRouter;
 struct hkMemoryAllocatorStub {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v0(); virtual void blockAlloc(); virtual void blockFree(); virtual void bufAlloc();
     virtual void bufFree(void *p, int numBytes);
 };
 struct hkContainerHeapAllocatorStub : hkMemoryAllocatorStub { };
 extern hkContainerHeapAllocatorStub hkContainerHeapAllocator_s_alloc;
-struct hkHeapStub { virtual void v0(); virtual void v1(); virtual void blockFree(void *p, int numBytes); };
-struct hkRouterStub { char pad[0x58]; hkHeapStub *heap; };
+struct hkMemoryAllocator { virtual void v0(); virtual void blockAlloc(); virtual void blockFree(void *p, int numBytes); };
+struct hkRouterStub { char pad[0x58]; hkMemoryAllocator *heap; };
 class hkBaseObject { public: virtual ~hkBaseObject() {} };
 struct hkcdConvexCellsCollection {
     void *vtable; short pad8; unsigned short memSizeAndFlags;
@@ -2342,15 +2342,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkcdPlanarCsgOperand_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -4166,9 +4166,9 @@ class hkContainerHeapAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 
@@ -4945,13 +4945,13 @@ void hkArray<hkcdPlanarCsgOperand::GeomSource, hkContainerHeapAllocator>::pushBa
 
 // @f4 0x141f04ef0
 namespace ns_hkcdPlanarCsgOperand_removeGeometrySources {
-class MemoryAllocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t size);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t size);
 };
 
 struct Object {
@@ -4976,9 +4976,9 @@ extern uint8_t hkContainerHeapAllocator_s_alloc[];
 
 void hkcdPlanarCsgOperand_GeomSource_dtor(Object* entry);
 
-static inline MemoryAllocator* Allocator()
+static inline hkMemoryAllocator* Allocator()
 {
-    return reinterpret_cast<MemoryAllocator*>(hkContainerHeapAllocator_s_alloc);
+    return reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc);
 }
 
 void hkcdPlanarCsgOperand::removeGeometrySources()
@@ -4991,7 +4991,7 @@ void hkcdPlanarCsgOperand::removeGeometrySources()
     uint32_t capacity = this->capacity;
     size = 0;
     if ((int)capacity >= 0)
-        Allocator()->unk20(data, ((capacity & 0x3fffffff) * 3) * 8);
+        Allocator()->bufFree(data, ((capacity & 0x3fffffff) * 3) * 8);
     data = 0;
     this->capacity = 0x80000000;
 }

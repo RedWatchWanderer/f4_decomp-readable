@@ -1027,12 +1027,12 @@ extern void AIProcess_SetGreetingTimer(AIProcess *, float);
 extern void Actor_SetPlayerTeammate(Actor *, bool, bool, bool);
 extern bool bEssentialTakeNoDamage_uValue_str;
 extern unsigned hPlayer_2;
-struct RefObject {
-  virtual ~RefObject();
+struct NiRefObject {
+  virtual ~NiRefObject();
   virtual void DeleteThis();
-  long refs;
+  long m_uiRefCount;
   void Release() {
-    unsigned n = _InterlockedDecrement(&refs);
+    unsigned n = _InterlockedDecrement(&m_uiRefCount);
     if (!(n & 0x3ff))
       DeleteThis();
   }
@@ -1310,7 +1310,7 @@ public:
   virtual void VSlot260();
   virtual void SetLifeState(int);
   char form[0x18];
-  RefObject handleRef;
+  NiRefObject handleRef;
   char referenceState[0x50 - 0x30];
   KeywordInterface keywords;
   Handle GetHandle();

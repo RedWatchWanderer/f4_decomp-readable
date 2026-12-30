@@ -1372,13 +1372,13 @@ void hkgpIndexedMesh::getSetTriangles(int set,
 // @f4 0x14197aa70
 namespace ns_hkgpIndexedMesh_deleteSetTriangles {
 class hkgpIndexedMesh;
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t size);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t size);
 };
 
 struct ItemList {
@@ -1392,9 +1392,9 @@ extern uint32_t hkContainerHeapAllocator_s_alloc;
 void hkgpIndexedMesh_getSetTriangles(void* object, void* arg2, ItemList* list);
 void hkgpIndexedMesh_removeTriangle(void* object, void* element, int flags);
 
-static inline Allocator* GlobalAllocator()
+static inline hkMemoryAllocator* GlobalAllocator()
 {
-    return reinterpret_cast<Allocator*>(reinterpret_cast<uint8_t*>(&hkContainerHeapAllocator_s_alloc));
+    return reinterpret_cast<hkMemoryAllocator*>(reinterpret_cast<uint8_t*>(&hkContainerHeapAllocator_s_alloc));
 }
 
 void hkgpIndexedMesh_deleteSetTriangles(hkgpIndexedMesh* object, void* set)
@@ -1411,7 +1411,7 @@ void hkgpIndexedMesh_deleteSetTriangles(hkgpIndexedMesh* object, void* set)
     uint32_t capacity = triangles.capacity;
     triangles.size = 0;
     if ((int)capacity >= 0)
-        GlobalAllocator()->unk20(triangles.data, (capacity & 0x3fffffff) * 8);
+        GlobalAllocator()->bufFree(triangles.data, (capacity & 0x3fffffff) * 8);
 }
 }   // namespace ns_hkgpIndexedMesh_deleteSetTriangles
 
@@ -1711,13 +1711,13 @@ namespace hkAlgorithm
 // @f4 0x14197b510
 namespace ns_hkArray_dtor_hkgpIndexedMeshDefinitions {
 // The heap every array's block comes from: an object with a virtual free entry.
-class Object {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 extern uint32_t hkContainerHeapAllocator_s_alloc;
@@ -1737,8 +1737,8 @@ void hkArray_dtor_hkgpIndexedMeshDefinitions(PointerArray* array)
     if (capacityAndFlags >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(capacityAndFlags & 0x3fffffff) * sizeof(void*);
-        Object* allocator = reinterpret_cast<Object*>(&hkContainerHeapAllocator_s_alloc);
-        allocator->unk20(array->data, bytes);
+        hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc);
+        allocator->bufFree(array->data, bytes);
     }
     array->data = 0;
     array->capacityAndFlags = static_cast<int32_t>(0x80000000u);
@@ -1752,9 +1752,9 @@ class hkContainerHeapAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 
@@ -1800,13 +1800,13 @@ template hkArray<hkgpIndexedMeshDefinitions::Edge, hkContainerHeapAllocator>::~h
 // @f4 0x14197b5f0
 namespace ns_hkInplaceArray_dtor_hkgpIndexedMeshDefinitions_Triangle_64 {
 // The heap every array's block comes from: an object with a virtual free entry.
-class Object {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 extern uint32_t hkContainerHeapAllocator_s_alloc;
@@ -1826,8 +1826,8 @@ void hkInplaceArray_dtor_hkgpIndexedMeshDefinitions_Triangle_64(PointerArray* ar
     if (capacityAndFlags >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(capacityAndFlags & 0x3fffffff) * sizeof(void*);
-        Object* allocator = reinterpret_cast<Object*>(&hkContainerHeapAllocator_s_alloc);
-        allocator->unk20(array->data, bytes);
+        hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc);
+        allocator->bufFree(array->data, bytes);
     }
     array->data = 0;
     array->capacityAndFlags = static_cast<int32_t>(0x80000000u);
@@ -1837,13 +1837,13 @@ void hkInplaceArray_dtor_hkgpIndexedMeshDefinitions_Triangle_64(PointerArray* ar
 // @f4 0x14197b650
 namespace ns_hkInplaceArray_dtor_hkgpIndexedMeshDefinitions_Triangle_128 {
 // The heap every array's block comes from: an object with a virtual free entry.
-class Object {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 extern uint32_t hkContainerHeapAllocator_s_alloc;
@@ -1863,8 +1863,8 @@ void hkInplaceArray_dtor_hkgpIndexedMeshDefinitions_Triangle_128(PointerArray* a
     if (capacityAndFlags >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(capacityAndFlags & 0x3fffffff) * sizeof(void*);
-        Object* allocator = reinterpret_cast<Object*>(&hkContainerHeapAllocator_s_alloc);
-        allocator->unk20(array->data, bytes);
+        hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc);
+        allocator->bufFree(array->data, bytes);
     }
     array->data = 0;
     array->capacityAndFlags = static_cast<int32_t>(0x80000000u);
@@ -3126,13 +3126,13 @@ Node* hkGeometryProcessing_PoolAllocator_allocateItem_hkgpIndexedMeshDefinitions
 // @f4 0x14197c340
 namespace ns_hkGeometryProcessing_PoolAllocator_allocateNewPool_hkgpIndexedMeshDefinitions_Triangle {
 // hkContainerHeapAllocator::s_alloc, declared over its placeholder: only the slot this function calls is named.
-class ContainerHeapAllocator {
+class hkMemoryAllocator {
 public:
     virtual void Slot0();
     virtual void *Allocate(int size);
 };
 
-extern ContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 struct PoolSlot {
     PoolSlot *next;
@@ -3156,7 +3156,7 @@ struct PoolPageList {
 // src: PC_PDB_2019 0x14197c340
 PoolPage *PoolPageList::hkGeometryProcessing_PoolAllocator_allocateNewPool_hkgpIndexedMeshDefinitions_Triangle()
 {
-    ContainerHeapAllocator &allocator = hkContainerHeapAllocator_s_alloc;
+    hkMemoryAllocator &allocator = hkContainerHeapAllocator_s_alloc;
     PoolSlot *free = 0;
     PoolPage *page = (PoolPage *)allocator.Allocate(sizeof(PoolPage));
     if (page) {
@@ -3358,13 +3358,13 @@ template class HashTable<hkgpIndexedMesh::EdgeMatch, hkContainerHeapAllocator>;
 // @f4 0x14197c690
 namespace ns_hkArray_clearAndDeallocate_hkgpIndexedMeshDefinitions_Triangle {
 // The heap every array's block comes from: an object with a virtual free entry.
-class Object {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 extern uint32_t hkContainerHeapAllocator_s_alloc;
@@ -3384,8 +3384,8 @@ void hkArray_clearAndDeallocate_hkgpIndexedMeshDefinitions(PointerArray* array)
     if (capacityAndFlags >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(capacityAndFlags & 0x3fffffff) * sizeof(void*);
-        Object* allocator = reinterpret_cast<Object*>(&hkContainerHeapAllocator_s_alloc);
-        allocator->unk20(array->data, bytes);
+        hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc);
+        allocator->bufFree(array->data, bytes);
     }
     array->data = 0;
     array->capacityAndFlags = static_cast<int32_t>(0x80000000u);

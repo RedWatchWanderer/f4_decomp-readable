@@ -303,23 +303,23 @@ struct Owner {
 struct IObjectHandlePolicy {
     virtual void Unk00();
     virtual bool IsValidIndex(uint32_t index, void* item);  // 08
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual void Unk20();
-    virtual void Unk28();
+    virtual void GetHandleType();
+    virtual void IsHandleLoaded();
+    virtual void IsHandleObjectAvailable();
+    virtual void ShouldAttemptToCleanHandle();
     virtual void* GetEnd();                       // 30
     virtual void* Find(void* key, void* value);   // 38
 };
 
 struct Registry {
     virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual void Unk20();
-    virtual void Unk28();
-    virtual void Unk30();
-    virtual void Unk38();
+    virtual void SetLoader();
+    virtual void SetLinkedCallback();
+    virtual void Update();
+    virtual void UpdateTasklets();
+    virtual void SetOverstressed();
+    virtual void IsCompletelyFrozen();
+    virtual void RegisterObjectType();
     virtual void Unk40();
     virtual void Unk48();
     virtual void Unk50();
@@ -328,16 +328,16 @@ struct Registry {
 };
 
 struct IVirtualMachine : Registry {
-    virtual void Unk68(); virtual void Unk70(); virtual void Unk78(); virtual void Unk80();
-    virtual void Unk88(); virtual void Unk90(); virtual void Unk98(); virtual void UnkA0();
-    virtual void UnkA8(); virtual void UnkB0(); virtual void UnkB8(); virtual void UnkC0();
-    virtual void UnkC8(); virtual void UnkD0(); virtual void UnkD8(); virtual void UnkE0();
-    virtual void UnkE8(); virtual void UnkF0(); virtual void UnkF8(); virtual void Unk100();
-    virtual void Unk108(); virtual void Unk110(); virtual void Unk118(); virtual void Unk120();
-    virtual void Unk128(); virtual void Unk130(); virtual void Unk138(); virtual void Unk140();
-    virtual void Unk148(); virtual void Unk150(); virtual void Unk158(); virtual void Unk160();
-    virtual void Unk168(); virtual void Unk170(); virtual void Unk178(); virtual void Unk180();
-    virtual void Unk188(); virtual void Unk190(); virtual void Unk198(); virtual void Unk1A0();
+    virtual void GetScriptObjectsWithATypeID(); virtual void GetParentNativeType(); virtual void TypeIsValid(); virtual void ReloadType();
+    virtual void TasksToJobs(); virtual void CalculateFullReloadList(); virtual void GetScriptStructType(); virtual void GetScriptStructTypeNoLoad();
+    virtual void GetChildStructTypes(); virtual void UnkB0(); virtual void UnkB8(); virtual void CreateStruct();
+    virtual void UnkC8(); virtual void UnkD0(); virtual void BindNativeMethod(); virtual void UnkE0();
+    virtual void UnkE8(); virtual void ForEachBoundObject(); virtual void FindBoundObject(); virtual void MoveBoundObjects();
+    virtual void ResetAllBoundObjects(); virtual void CastObject(); virtual void SetPropertyValue(); virtual void GetPropertyValue();
+    virtual void Unk128(); virtual void Unk130(); virtual void HandleImplementsEvent(); virtual void AddEventRelay();
+    virtual void RemoveEventRelay(); virtual void RemoveAllEventRelays(); virtual void SendEvent(); virtual void DispatchStaticCall();
+    virtual void Unk168(); virtual void Unk170(); virtual void DispatchUnboundMethodCall(); virtual void IsWaitingOnLatent();
+    virtual void ReturnFromLatent(); virtual void GetErrorLogger(); virtual void Unk198(); virtual void Unk1A0();
     virtual void* GetManager();  // 1A8
 };
 
@@ -389,13 +389,13 @@ struct Wrapper
 struct IObjectHandlePolicy
 {
     virtual void slot_00();
-    virtual bool slot_08(uint32_t value, void* item);
-    virtual void slot_10();
-    virtual void slot_18();
-    virtual void slot_20();
-    virtual void slot_28();
-    virtual void* slot_30();
-    virtual void* slot_38(uint32_t size, void* owner);
+    virtual bool HandleIsType(uint32_t value, void* item);
+    virtual void GetHandleType();
+    virtual void IsHandleLoaded();
+    virtual void IsHandleObjectAvailable();
+    virtual void ShouldAttemptToCleanHandle();
+    virtual void* EmptyHandle();
+    virtual void* GetHandleForObject(uint32_t size, void* owner);
 };
 
 struct Registry;
@@ -404,56 +404,56 @@ extern void BSScript_ObjectBindPolicy_BindObject(Registry* registry, void* owner
 struct IVirtualMachine
 {
     virtual void slot_00();
-    virtual void slot_08();
-    virtual void slot_10();
-    virtual void slot_18();
-    virtual void slot_20();
-    virtual void slot_28();
-    virtual void slot_30();
-    virtual void slot_38();
+    virtual void SetLoader();
+    virtual void SetLinkedCallback();
+    virtual void Update();
+    virtual void UpdateTasklets();
+    virtual void SetOverstressed();
+    virtual void IsCompletelyFrozen();
+    virtual void RegisterObjectType();
     virtual void slot_40();
     virtual void slot_48();
     virtual void slot_50();
     virtual void slot_58();
-    virtual bool slot_60(void* key, uint32_t* result);
-    virtual void slot_68();
-    virtual void slot_70();
-    virtual void slot_78();
-    virtual void slot_80();
-    virtual void slot_88();
-    virtual void slot_90();
-    virtual void slot_98();
-    virtual void slot_a0();
-    virtual void slot_a8();
+    virtual bool GetTypeIDForScriptObject(void* key, uint32_t* result);
+    virtual void GetScriptObjectsWithATypeID();
+    virtual void GetParentNativeType();
+    virtual void TypeIsValid();
+    virtual void ReloadType();
+    virtual void TasksToJobs();
+    virtual void CalculateFullReloadList();
+    virtual void GetScriptStructType();
+    virtual void GetScriptStructTypeNoLoad();
+    virtual void GetChildStructTypes();
     virtual void slot_b0();
     virtual void slot_b8();
-    virtual void slot_c0();
+    virtual void CreateStruct();
     virtual void slot_c8();
     virtual void slot_d0();
-    virtual void slot_d8();
+    virtual void BindNativeMethod();
     virtual void slot_e0();
     virtual void slot_e8();
-    virtual void slot_f0();
-    virtual void slot_f8();
-    virtual void slot_100();
-    virtual void slot_108();
-    virtual void slot_110();
-    virtual void slot_118();
-    virtual void slot_120();
+    virtual void ForEachBoundObject();
+    virtual void FindBoundObject();
+    virtual void MoveBoundObjects();
+    virtual void ResetAllBoundObjects();
+    virtual void CastObject();
+    virtual void SetPropertyValue();
+    virtual void GetPropertyValue();
     virtual void slot_128();
     virtual void slot_130();
-    virtual void slot_138();
-    virtual void slot_140();
-    virtual void slot_148();
-    virtual void slot_150();
-    virtual void slot_158();
-    virtual void slot_160();
+    virtual void HandleImplementsEvent();
+    virtual void AddEventRelay();
+    virtual void RemoveEventRelay();
+    virtual void RemoveAllEventRelays();
+    virtual void SendEvent();
+    virtual void DispatchStaticCall();
     virtual void slot_168();
     virtual void slot_170();
-    virtual void slot_178();
-    virtual void slot_180();
-    virtual void slot_188();
-    virtual void slot_190();
+    virtual void DispatchUnboundMethodCall();
+    virtual void IsWaitingOnLatent();
+    virtual void ReturnFromLatent();
+    virtual void GetErrorLogger();
     virtual void slot_198();
     virtual void slot_1a0();
     virtual Registry* slot_1a8();
@@ -468,9 +468,9 @@ void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptInventoryObj(Wrapp
         shared = wrapper->node->pType;
         _InterlockedIncrement(reinterpret_cast<long*>(&shared->uiRefCount));
     }
-    if (arVM->slot_60(&shared->field_10, &value)) {
-        void* item = akHandlePolicy->slot_38(0x40, akCObj);
-        if (akHandlePolicy->slot_08(value, item) || item == akHandlePolicy->slot_30()) {
+    if (arVM->GetTypeIDForScriptObject(&shared->field_10, &value)) {
+        void* item = akHandlePolicy->GetHandleForObject(0x40, akCObj);
+        if (akHandlePolicy->HandleIsType(value, item) || item == akHandlePolicy->EmptyHandle()) {
             BSScript_ObjectBindPolicy_BindObject(arVM->slot_1a8(), wrapper, item);
         }
     }
@@ -574,19 +574,19 @@ void* BSScript_TypeTraits_TESObjectREFR_CreateVarFromValue_BGSGameScriptInventor
 
 // @f4 0x1412c7650
 namespace ns_BSScript_TypeTraits_TESForm_QTypeInfo_BGSGameScriptInventoryObj {
-struct RefObj {
+struct ObjectTypeInfo {
     virtual void* Delete(uint32_t flags);
-    long refCount;
+    long uiRefCount;
 };
-struct Src {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
-    virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8();
-    virtual bool Get(uint32_t i, RefObj** out);
+struct IVirtualMachine {
+    virtual void v0(); virtual void SetLoader(); virtual void SetLinkedCallback(); virtual void Update(); virtual void UpdateTasklets();
+    virtual void SetOverstressed(); virtual void IsCompletelyFrozen(); virtual void RegisterObjectType(); virtual void v8();
+    virtual bool Get(uint32_t i, ObjectTypeInfo** out);
 };
-extern uint64_t* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(uint64_t* out, RefObj** in, uint32_t flag);
+extern uint64_t* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(uint64_t* out, ObjectTypeInfo** in, uint32_t flag);
 
-uint64_t* BSScript_TypeTraits_TESForm_QTypeInfo_BGSGameScriptInventoryObj(uint64_t* result, Src* src) {
-    RefObj* ref = 0;
+uint64_t* BSScript_TypeTraits_TESForm_QTypeInfo_BGSGameScriptInventoryObj(uint64_t* result, IVirtualMachine* src) {
+    ObjectTypeInfo* ref = 0;
     uint64_t out;
     uint64_t tmp;
     uint64_t* pk;
@@ -598,8 +598,8 @@ uint64_t* BSScript_TypeTraits_TESForm_QTypeInfo_BGSGameScriptInventoryObj(uint64
         pk = &tmp;
     }
     *result = *pk;
-    RefObj* r = ref;
-    if (r && _InterlockedDecrement(&r->refCount) == 0)
+    ObjectTypeInfo* r = ref;
+    if (r && _InterlockedDecrement(&r->uiRefCount) == 0)
         r->Delete(1);
     return result;
 }
@@ -618,15 +618,15 @@ public:
     };
 };
 
-class IComplexType {
+class ObjectTypeInfo {
 public:
-    virtual ~IComplexType();
+    virtual ~ObjectTypeInfo();
 
-    long refCount;  // 08
+    long uiRefCount;  // 08
 };
 
 struct ComplexTypePointer {
-    IComplexType* object;
+    ObjectTypeInfo* object;
 };
 
 TypeInfo BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(const ComplexTypePointer& type, bool isArray);
@@ -634,13 +634,13 @@ TypeInfo BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(const ComplexType
 class IVirtualMachine {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
+    virtual void SetLoader();
+    virtual void SetLinkedCallback();
+    virtual void Update();
+    virtual void UpdateTasklets();
+    virtual void SetOverstressed();
+    virtual void IsCompletelyFrozen();
+    virtual void RegisterObjectType();
     virtual void Unk08();
     virtual bool GetComplexType(uint32_t index, ComplexTypePointer& type);
 };
@@ -650,8 +650,8 @@ TypeInfo BSScript_TypeTraits_TESForm_QTypeInfo_BGSGameScriptInventoryObj_2(IVirt
 {
     ComplexTypePointer pobjType = {0};
     TypeInfo result = arVM->GetComplexType(0, pobjType) ? BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(pobjType, false) : TypeInfo(1);
-    IComplexType* object = pobjType.object;
-    if (object && _InterlockedDecrement(&object->refCount) == 0)
+    ObjectTypeInfo* object = pobjType.object;
+    if (object && _InterlockedDecrement(&object->uiRefCount) == 0)
         delete object;
     return result;
 }

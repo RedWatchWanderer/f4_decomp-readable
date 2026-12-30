@@ -293,7 +293,7 @@ struct Object4_1401a5760
 struct Object5_1401a5760
 {
     virtual void* vf0(int);
-    int m8; // +0x8
+    int uiRefCount; // +0x8
 };
 
 struct Object6_1401a5760
@@ -319,7 +319,7 @@ struct Object8_1401a5760
 struct Object9_1401a5760
 {
     virtual void* vf0(int);
-    int m8; // +0x8
+    int uiRefCount; // +0x8
 };
 
 struct Object10_1401a5760
@@ -373,7 +373,7 @@ void Stack::MakeDeepCopy(Object4_1401a5760* arspOutCopy) const
         arspOutCopy->m0 = (Object5_1401a5760*)value5;
         if (value7 != 0)
         {
-            if (_InterlockedDecrement((long*)&value7->m8) == 0)
+            if (_InterlockedDecrement((long*)&value7->uiRefCount) == 0)
             {
                 value7->vf0(1);
             }
@@ -421,7 +421,7 @@ void Stack::MakeDeepCopy(Object4_1401a5760* arspOutCopy) const
             cur->m10 = (Object9_1401a5760*)value17;
             if (value19 != 0)
             {
-                if (_InterlockedDecrement((long*)&value19->m8) == 0)
+                if (_InterlockedDecrement((long*)&value19->uiRefCount) == 0)
                 {
                     value19->vf0(1);
                 }
@@ -843,19 +843,19 @@ BGSInventoryItem::BGSInventoryItem(BGSInventoryItem& arItem) : object(arItem.obj
 
 // @f4 0x1401a5ef0
 namespace ns_BGSInventoryItem_ctor_2 {
-class EntryReferencedState {
+class Stack {
 public:
-  virtual ~EntryReferencedState();
+  virtual ~Stack();
   long referenceCount;
 };
 struct EntryStatePointer {
-  EntryReferencedState *value;
+  Stack *value;
   EntryStatePointer(const EntryStatePointer &source) : value(source.value) {
     if (source.value)
       _InterlockedIncrement(&source.value->referenceCount);
   }
   void Reset() {
-    EntryReferencedState *previous = value;
+    Stack *previous = value;
     if (previous) {
       value = 0;
       if (_InterlockedDecrement(&previous->referenceCount) == 0)
@@ -906,7 +906,7 @@ extern "C" void BGSInventoryItem_dtor(void** obj_ptr_container)
 namespace ns_BGSInventoryItem_operator_assign {
 struct InventoryForm;
 
-struct InventoryStack
+struct Stack
 {
     virtual void DeleteThis(uint32_t flags);
     long references;
@@ -914,9 +914,9 @@ struct InventoryStack
 
 struct StackReference
 {
-    InventoryStack* stack;
+    Stack* stack;
 
-    static void ReleaseStack(InventoryStack* stack)
+    static void ReleaseStack(Stack* stack)
     {
         if (stack && !_InterlockedDecrement(&stack->references))
             stack->DeleteThis(1);
@@ -932,9 +932,9 @@ struct StackReference
         }
     }
 
-    void Adopt(InventoryStack* replacement)
+    void Adopt(Stack* replacement)
     {
-        InventoryStack* previous = stack;
+        Stack* previous = stack;
         if (previous != replacement)
         {
             stack = replacement;
@@ -950,7 +950,7 @@ struct StackReference
     }
 };
 
-void BGSInventoryItem_Stack_MakeDeepCopy(const InventoryStack* source, StackReference* result);
+void BGSInventoryItem_Stack_MakeDeepCopy(const Stack* source, StackReference* result);
 
 struct InventoryItem
 {
@@ -965,7 +965,7 @@ InventoryItem& InventoryItem::BGSInventoryItem_operator_assign(const InventoryIt
     InventoryItem copy = {arRhs.form, {nullptr}};
     BGSInventoryItem_Stack_MakeDeepCopy(arRhs.stacks.stack, &copy.stacks);
 
-    InventoryStack* replacement = copy.stacks.stack;
+    Stack* replacement = copy.stacks.stack;
     form = copy.form;
     copy.stacks.TakeFrom(stacks);
     stacks.Adopt(replacement);
@@ -3093,7 +3093,7 @@ struct Handle
     uint32_t value;
 };
 
-struct CheckStackIDFunctorDispatch
+struct StackDataCompareFunctor
 {
     virtual bool CompareData(BGSInventoryItem::Stack*) = 0;
     virtual bool UseDefaultStackIfNoMatch() = 0;
@@ -3130,8 +3130,8 @@ void BGSInventoryItem::Enchant(EnchantmentItem* apEnch) const
 
     while (stack)
     {
-        CheckStackIDFunctorDispatch* check =
-            reinterpret_cast<CheckStackIDFunctorDispatch*>(&useTopStack);
+        StackDataCompareFunctor* check =
+            reinterpret_cast<StackDataCompareFunctor*>(&useTopStack);
         if (check->CompareData(stack))
         {
             break;
@@ -3141,8 +3141,8 @@ void BGSInventoryItem::Enchant(EnchantmentItem* apEnch) const
 
     if (!stack)
     {
-        CheckStackIDFunctorDispatch* check =
-            reinterpret_cast<CheckStackIDFunctorDispatch*>(&useTopStack);
+        StackDataCompareFunctor* check =
+            reinterpret_cast<StackDataCompareFunctor*>(&useTopStack);
         if (check->UseDefaultStackIfNoMatch())
         {
             stack = spStackData.pPtr;
@@ -4338,21 +4338,21 @@ struct AllocatorFunctor {
     void* allocator;
 };
 
-struct InstanceData {
+struct TBO_InstanceData {
     virtual void DeleteThis(unsigned int aFlags);
-    long refCount;
+    long uiRefCount;
 };
 
 struct ObjectInstance {
     ~ObjectInstance() throw() {
-        InstanceData* data = spInstanceData;
+        TBO_InstanceData* data = spInstanceData;
         if (data) {
-            if (_InterlockedDecrement(&data->refCount) == 0)
+            if (_InterlockedDecrement(&data->uiRefCount) == 0)
                 data->DeleteThis(1);
         }
     }
     TESForm* pObject;
-    InstanceData* spInstanceData;
+    TBO_InstanceData* spInstanceData;
 };
 
 extern "C" uint32_t BSTArrayBase_AddUninitialized(void* base, AllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
@@ -5598,14 +5598,14 @@ void BGSInventoryItemEvent_EventSource::BSTEventSource_BGSInventoryItemEvent_Eve
 // @f4 0x1401a9f30
 namespace ns_BSTSmartPointer_operator_assign_BGSInventoryItem {
 // A reference-counted object; slot 0 is its deleting destructor.
-struct RefCounted {
+struct Stack {
     virtual void DeleteThis(uint32_t flags);
-    long refCount;  // 08
+    long uiRefCount;  // 08
 };
 
 // NiPointer / BSTSmartPointer.
 struct SmartPointer {
-    RefCounted* object;
+    Stack* object;
 
     SmartPointer* BSTSmartPointer_operator_assign_BGSInventoryItem(const SmartPointer& other);
 };
@@ -5613,16 +5613,16 @@ struct SmartPointer {
 // operator=: take a reference to the other pointer's object and release the old one.
 SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_BGSInventoryItem(const SmartPointer& aRhs)
 {
-    RefCounted* newObject = aRhs.object;
-    RefCounted* oldObject = object;
+    Stack* newObject = aRhs.object;
+    Stack* oldObject = object;
     if (newObject != oldObject)
     {
         if (newObject != NULL)
         {
-            _InterlockedIncrement(&newObject->refCount);
+            _InterlockedIncrement(&newObject->uiRefCount);
         }
         object = newObject;
-        if (oldObject != NULL && _InterlockedDecrement(&oldObject->refCount) == 0)
+        if (oldObject != NULL && _InterlockedDecrement(&oldObject->uiRefCount) == 0)
         {
             oldObject->DeleteThis(1);
         }

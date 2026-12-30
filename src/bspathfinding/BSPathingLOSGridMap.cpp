@@ -645,7 +645,7 @@ extern "C" void BSPathingLOSGridMap_Write(BSPathingLOSGridMap* self, void* aStre
 namespace ns_BSPathingLOSGrid_Setup_BSNavmeshInfo {
 uint64_t BSNavmeshInfo_GetNavMesh_BSTSmartPointer(uint64_t, uint64_t);
 uint64_t BSPathingLOSGrid_Setup_BSTSmartPointer(uint64_t, uint64_t);
-class DispatchInterface_59 {
+class BSNavmesh {
 public:
 
     virtual uint64_t Invoke(uint32_t) = 0;
@@ -665,7 +665,7 @@ uint64_t BSPathingLOSGrid_Setup_BSNavmeshInfo(uint64_t self, uint64_t apNavMeshI
             const uint32_t atomicValue751 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value651 + 0x8)->fetch_sub(1) - 1);
             if (!(atomicValue751 != 0)) {
                 const uint64_t value811 = *reinterpret_cast<const uint64_t*>(value651);
-                const uint64_t callResult891 = reinterpret_cast<DispatchInterface_59*>(value651)->Invoke(1);
+                const uint64_t callResult891 = reinterpret_cast<BSNavmesh*>(value651)->Invoke(1);
                 result = callResult891;
             } else {
                 result = callResult331;
@@ -680,7 +680,7 @@ uint64_t BSPathingLOSGrid_Setup_BSNavmeshInfo(uint64_t self, uint64_t apNavMeshI
             const uint32_t atomicValue751 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value651 + 0x8)->fetch_sub(1) - 1);
             if (!(atomicValue751 != 0)) {
                 const uint64_t value811 = *reinterpret_cast<const uint64_t*>(value651);
-                const uint64_t callResult891 = reinterpret_cast<DispatchInterface_59*>(value651)->Invoke(1);
+                const uint64_t callResult891 = reinterpret_cast<BSNavmesh*>(value651)->Invoke(1);
                 result = callResult891;
             } else {
                 result = callResult601;
@@ -808,9 +808,9 @@ struct BSPathingStreamRead {
 };
 
 // The resolver singleton the final value comes from.
-struct EntryResolver {
+struct BSNavmeshInfoMap {
     virtual void Reserved0();
-    virtual void Reserved1();
+    virtual void GetNavMeshInfoFixID();
     virtual void* Resolve(uint32_t count);
 };
 
@@ -822,7 +822,7 @@ struct BSPathingLOSGrid {
     void* pNavMeshInfo;
 };
 
-extern EntryResolver* BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
+extern BSNavmeshInfoMap* BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
 
 void BSTArray_BSPathingLOSGridCell_BSTArrayHeapAllocator_SetSize(BSTArrayHeapAllocator* allocator, uint32_t count);
 void BSPathingStream_Trait_BSPathingLOSGridCell_Read(BSPathingStreamRead* source, Entry* entry);
@@ -846,9 +846,9 @@ void BSPathingLOSGrid_Read(BSPathingLOSGrid* list, BSPathingStreamRead& aStream)
 // @f4 0x14251c970
 namespace ns_BSPathingLOSGrid_Write {
 // src: reasoned. The pathing save stream; vtable slot 4 writes a count and slot 11 writes an id.
-class PathingSaveStream {
+class BSPathingStreamWrite {
 public:
-    virtual ~PathingSaveStream();
+    virtual ~BSPathingStreamWrite();
     virtual void Unk01();
     virtual void Unk02();
     virtual void Unk03();
@@ -863,11 +863,11 @@ public:
 };
 
 // src: reasoned. One line-of-sight grid cell; vtable slot 2 saves it.
-class PathingLOSCell {
+class BSPathingLOSGridCell {
 public:
-    virtual ~PathingLOSCell();
-    virtual void Unk01();
-    virtual void Save(PathingSaveStream& stream);
+    virtual ~BSPathingLOSGridCell();
+    virtual void Read();
+    virtual void Save(BSPathingStreamWrite& stream);
 };
 
 
@@ -876,7 +876,7 @@ class BSPathingLOSGrid {
 public:
     virtual ~BSPathingLOSGrid();
 
-    PathingLOSCell** cells;   // 08 (array storage)
+    BSPathingLOSGridCell** cells;   // 08 (array storage)
     void* unk10;
     uint32_t cellCount;       // 18
     uint32_t unk1C;
@@ -885,7 +885,7 @@ public:
 
 // src: RTTI (slot 2 of BSPathingLOSGrid's vtable) and a reasoned name. Writes the cell count, every cell, and the
 // owner's id (0 without one).
-void Save(BSPathingLOSGrid* grid, PathingSaveStream& aStream)
+void Save(BSPathingLOSGrid* grid, BSPathingStreamWrite& aStream)
 {
     uint32_t count = grid->cellCount;
     aStream.WriteCount(count);
@@ -1341,9 +1341,9 @@ struct EntryIterator {
 struct EntryTable {
     uint32_t field_00;
     uint32_t count;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
+    uint64_t pHeap;
+    uint64_t EntryPages_Root_pVoidPrev;
+    uint64_t EntryPages_Root_pVoidNext;
     Entry* entries;
 };
 
@@ -2419,7 +2419,7 @@ struct TableEntry {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSPathingLOSGridMap_2(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
@@ -2460,7 +2460,7 @@ struct HashTable
 {
     uint32_t unk00;        // 0x00
     uint32_t mask;         // 0x04
-    uint64_t unk08;        // 0x08
+    uint64_t m_next;        // 0x08
     TableBucket* end;      // 0x10
     uint64_t unk18;        // 0x18
     TableBucket* buckets;  // 0x20
@@ -3046,21 +3046,21 @@ bool BSPathingStream_Trait_BSTArray_char_BSTArrayHeapAllocator_Write(BSPathingSt
 
 // @f4 0x14251f570
 namespace ns_BSPathingStream_Trait_Write_BSPathingLOSGridCell {
-class ItemVisitor;
+class BSPathingStreamWrite;
 
 // src: reasoned name for an element that accepts a visitor
-class VisitableItem {
+class BSPathingLOSGridCell {
 public:
     virtual void Reserved0() = 0;
-    virtual void Reserved1() = 0;
-    virtual void Accept(ItemVisitor* visitor) = 0;
+    virtual void Read() = 0;
+    virtual void Accept(BSPathingStreamWrite* visitor) = 0;
 };
 
 // src: reasoned name for the array of elements to visit
 struct VisitableItemArray : BSTArrayHeapAllocator, BSTArrayBase {};
 
 // src: reasoned name for the object notified before each batch of visits
-class ItemVisitor {
+class BSPathingStreamWrite {
 public:
     virtual void Reserved0() = 0;
     virtual void Reserved1() = 0;
@@ -3072,12 +3072,12 @@ public:
 };
 
 // src: reasoned name from the batch notification and per-item visits
-bool ItemVisitor::VisitItems(const VisitableItemArray& arVal)
+bool BSPathingStreamWrite::VisitItems(const VisitableItemArray& arVal)
 {
     const uint32_t count = arVal.size;
     BeginVisit(count);
     for (uint32_t index = 0; index < count; ++index) {
-        static_cast<VisitableItem**>(arVal.data)[index]->Accept(this);
+        static_cast<BSPathingLOSGridCell**>(arVal.data)[index]->Accept(this);
     }
     return true;
 }

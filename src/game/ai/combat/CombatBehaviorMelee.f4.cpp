@@ -438,7 +438,7 @@ public:
 	virtual void GetObjectType();
 	virtual void SaveGame();
 	virtual void LoadGame();
-	virtual void vf05();
+	virtual void GetMinRange();
 	virtual float GetReach() const;   // +0x30
 	uint8_t pad08[0x10 - 0x8];
 };

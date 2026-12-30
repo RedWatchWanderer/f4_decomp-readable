@@ -577,10 +577,10 @@ public:
     }
     BSResource::EntryBase* pEntry;
 };
-class RefCounted
+class NiRefObject
 {
 public:
-    virtual ~RefCounted();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
     unsigned DecRefCount()
     {
@@ -599,7 +599,7 @@ public:
         if (pObject)
             pObject->DecRefCount();
     }
-    RefCounted* pObject;
+    NiRefObject* pObject;
 };
 namespace BSFaceGenUtils
 {

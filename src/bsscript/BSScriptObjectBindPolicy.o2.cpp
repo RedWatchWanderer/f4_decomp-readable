@@ -9412,14 +9412,14 @@ extern __declspec(thread) int etMemContextS;
 struct IVMObjectBindInterface
 {
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08(void** item);
+    virtual void GetBoundHandle();
+    virtual void TypeCanBeBound();
+    virtual void BindObject();
+    virtual void HandleLoadedBinding();
+    virtual void RemoveAllBoundObjects();
+    virtual void RemoveAllDiskLoadedBoundObjects();
+    virtual void HandleCObjectDeletion();
+    virtual void UnbindObject(void** item);
 };
 
 struct ObjectBindPolicy
@@ -9437,7 +9437,7 @@ void ObjectBindPolicy::UnbindObject(void** apObj)
     {
         int saved = etMemContextS;
         etMemContextS = 0x16;
-        handler->Unk08(apObj);
+        handler->UnbindObject(apObj);
         etMemContextS = saved;
     }
 }
@@ -12829,22 +12829,22 @@ int BSScript_ObjBindPolicyInternal_ClearAttachedScriptsFunctor_operator_call(voi
 // @f4 0x1426e97e0
 namespace ns_BSScript_ObjBindPolicyInternal_ClearBoundInfoFunctor_operator_call {
 struct Object;
-struct Object2;
+struct IVMObjectBindInterface;
 
 struct Object
 {
-    Object2* m0; // +0x0
+    IVMObjectBindInterface* m0; // +0x0
     void* m8; // +0x8
 };
 
-struct Object2
+struct IVMObjectBindInterface
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5(void*);
+    virtual void GetBoundHandle();
+    virtual void TypeCanBeBound();
+    virtual void BindObject();
+    virtual void HandleLoadedBinding();
+    virtual void RemoveAllBoundObjects(void*);
 };
 
 extern __declspec(thread) int etMemContextS;
@@ -12855,7 +12855,7 @@ int BSScript_ObjBindPolicyInternal_ClearBoundInfoFunctor_operator_call(Object* a
     {
         int value = etMemContextS;
         etMemContextS = 0x16;
-        apArg1->m0->vf5(akHandle);
+        apArg1->m0->RemoveAllBoundObjects(akHandle);
         etMemContextS = value;
     }
     return BSContainer::Continue;

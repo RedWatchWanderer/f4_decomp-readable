@@ -1695,17 +1695,17 @@ struct Handle {
     uint32_t value;
 };
 
-struct RefCounter {
+struct NiRefObject {
     virtual void unk00();
     virtual void Release();
-    long refCount;
+    long m_uiRefCount;
 };
 
 struct TESObjectREFR {
     uint8_t unk00[0x1a];
     uint8_t cFormType;
     uint8_t unk1b[5];
-    RefCounter counter;
+    NiRefObject counter;
     uint8_t unk30[0xa0];
     uint32_t x;
     uint32_t y;
@@ -1752,13 +1752,13 @@ bool bhkUtilFunctions_IsShapecastResultBackfaceHit(ShapeCastResult* result, bhkW
 static inline void AddRef(TESObjectREFR* ref)
 {
     if (ref)
-        _InterlockedIncrement(&ref->counter.refCount);
+        _InterlockedIncrement(&ref->counter.m_uiRefCount);
 }
 
 static inline void ReleaseRef(TESObjectREFR* ref)
 {
-    RefCounter* counter = &ref->counter;
-    if ((_InterlockedDecrement(&counter->refCount) & 0x3ff) == 0)
+    NiRefObject* counter = &ref->counter;
+    if ((_InterlockedDecrement(&counter->m_uiRefCount) & 0x3ff) == 0)
         counter->Release();
 }
 
@@ -1872,33 +1872,33 @@ bool IsValidCollision(ShapeCastResult* arShapeCastResult,
 
 // @f4 0x1408266d0
 namespace ns_GetCameraTargets {
-struct HandleRefObject
+struct NiRefObject
 {
     virtual void unk00();
     virtual void DeleteThis();
 
-    long refCount;             // 0x08
+    long m_uiRefCount;             // 0x08
 };
 
-struct Reference
+struct TESObjectREFR
 {
     char unk00[0x20];
-    HandleRefObject handleRef; // 0x20
+    NiRefObject handleRef; // 0x20
 };
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
 struct ObjectHandle;
-void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(ObjectHandle* handle, Reference* reference);
+void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(ObjectHandle* handle, TESObjectREFR* reference);
 
 // A handle to a reference: the invalid handle when the reference has no handle count yet.
 struct ObjectHandle
 {
     uint32_t value;
 
-    ObjectHandle(Reference* reference)
+    ObjectHandle(TESObjectREFR* reference)
     {
-        if (reference && !(reference->handleRef.refCount & 0x3ff))
+        if (reference && !(reference->handleRef.m_uiRefCount & 0x3ff))
             value = BSUntypedPointerHandle_21_5_hNull;
         else
             BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(this, reference);
@@ -1908,13 +1908,13 @@ struct ObjectHandle
 // Owning pointer to a reference: Release drops the handle count it holds.
 struct ReferencePtr
 {
-    Reference* pointer;
+    TESObjectREFR* pointer;
 
     void Release()
     {
         if (pointer) {
-            HandleRefObject* object = &pointer->handleRef;
-            if ((_InterlockedDecrement(&object->refCount) & 0x3ff) == 0)
+            NiRefObject* object = &pointer->handleRef;
+            if ((_InterlockedDecrement(&object->m_uiRefCount) & 0x3ff) == 0)
                 object->DeleteThis();
         }
     }
@@ -1929,7 +1929,7 @@ struct RefCounted
     char unk14[0x0c];
     int type;                  // 0x20
     char unk24[0x15c];
-    Reference* target;         // 0x180
+    TESObjectREFR* target;         // 0x180
 };
 
 struct PlayerCamera
@@ -1943,7 +1943,7 @@ struct VATS
     char unk00[0x40];
     int eMode;                  // 0x40
     char unk44[0x4c];
-    Reference* spVATSTarget;       // 0x90
+    TESObjectREFR* spVATSTarget;       // 0x90
 };
 
 struct VATSCommand
@@ -1954,13 +1954,13 @@ struct VATSCommand
 
 extern VATS* BSTSingletonSDMBase_pinstanceS_VATS;
 extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
-extern Reference* pPlayer_2;
+extern TESObjectREFR* pPlayer_2;
 
 bool PlayerCamera_QCameraEquals(PlayerCamera* owner, uint32_t kind);
 void PlayerCamera_GetCameraTarget(PlayerCamera* owner, ReferencePtr* reference);
 bool VATS_GetCurrentAction(VATS* controller, VATSCommand** selection);
 void BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(VATSCommand* selection);
-uint32_t* Actor_GetInteractionHandle(Reference* reference, uint32_t* handle);
+uint32_t* Actor_GetInteractionHandle(TESObjectREFR* reference, uint32_t* handle);
 
 // src: PC_PDB_2019 0x1408266d0
 void GetCameraTargets(ObjectHandle* hrCameraTarget, uint32_t* hrCameraTargetFurniture)
@@ -6228,7 +6228,7 @@ void _dispatchClosestPointsQuery(const hknpCollisionQueryDispatcherBase::Dispatc
 
 // @f4 0x14082ce30
 namespace ns_dispatchShapeCastQuery_CameraCaster {
-class Shape
+class hknpShape
 {
 public:
     virtual void V0();
@@ -6255,7 +6255,7 @@ struct Transform
 
 struct Info
 {
-    Info(const Key& k, const Transform& t, Shape* s) throw()
+    Info(const Key& k, const Transform& t, hknpShape* s) throw()
     {
         key.a = k.a;
         key.b = k.b;
@@ -6269,10 +6269,10 @@ struct Info
 
     Key key;
     Transform transform;
-    Shape* shape;
+    hknpShape* shape;
 };
 
-class Filter
+class hknpCollisionFilter
 {
 public:
     virtual void V0();
@@ -6285,10 +6285,10 @@ public:
 
 struct Body
 {
-    Filter* filter;
+    hknpCollisionFilter* filter;
     Key key;
     uint64_t pad18;
-    Shape* shape;
+    hknpShape* shape;
 };
 
 struct Context
@@ -6297,7 +6297,7 @@ struct Context
 };
 
 typedef bool (*CollideFn)(Context* ctx, Body* a, const Transform* ta,
-    Shape* shapeB, const Key* keyB, const Transform* tb,
+    hknpShape* shapeB, const Key* keyB, const Transform* tb,
     void* p8, bool p9, void* p10, void* p11);
 
 struct Dispatcher
@@ -6306,7 +6306,7 @@ struct Dispatcher
 };
 
 void dispatchShapeCastQuery_Workshop(Dispatcher* dispatchTable, Context* queryContext, Body* query,
-    const Transform* queryShapeInfo, Shape* targetShape, const Key* targetShapeFilterData,
+    const Transform* queryShapeInfo, hknpShape* targetShape, const Key* targetShapeFilterData,
     const Transform* targetShapeInfo, void* queryToTarget, bool queryAndTargetSwapped, void* collector, void* startCollector)
 {
     if (query->filter)

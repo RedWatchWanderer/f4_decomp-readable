@@ -35,8 +35,8 @@ namespace ns_IngredientItem_lambda_b4f61d57_operator_call {
 class ObjectStatusProcessor {
 public:
     virtual ~ObjectStatusProcessor();
-    virtual void Reserved1() = 0;
-    virtual void Reserved2() = 0;
+    virtual void Add() = 0;
+    virtual void Remove() = 0;
     virtual uint8_t ProcessFirst(const void* object) = 0;
     virtual uint8_t ProcessSecond(const void* object) = 0;
 };
@@ -61,8 +61,8 @@ namespace ns_IngredientItem_lambda_8070c6ed_operator_call {
 class ObjectStatusProcessor {
 public:
     virtual ~ObjectStatusProcessor();
-    virtual void Reserved1() = 0;
-    virtual void Reserved2() = 0;
+    virtual void Add() = 0;
+    virtual void Remove() = 0;
     virtual uint8_t ProcessFirst(const void* object) = 0;
     virtual uint8_t ProcessSecond(const void* object) = 0;
 };

@@ -27,14 +27,14 @@ void finishLoadedObjecthkStringObject(uint64_t p)
 namespace ns_cleanupLoadedObjecthkStringObject {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkStringObject;
 
-struct Object
+struct hkStringObject
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkStringObject(Object* p)
+void cleanupLoadedObjecthkStringObject(hkStringObject* p)
 {
     p->vf0(0);
 }

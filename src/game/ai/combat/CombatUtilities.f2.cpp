@@ -1430,8 +1430,8 @@ public:
     virtual void GetDecalGroup();
     virtual void InitDefaultWornImpl();
     virtual void HasKeywordHelper();
-    virtual void Unk_C5();
-    virtual float Unk_C7();
+    virtual void PlayPickUpSound();
+    virtual float GetHeading();
 
     uint64_t SourceFiles_pArray;
     uint64_t unk10;
@@ -1482,14 +1482,14 @@ float CombatUtilities::CalculateAnticipatedLocationAndHeading(Actor* apActor, fl
 {
     if (afTime < fCombatAnticipatedLocationMinTime_uValue_str) {
         arLocation = apActor->location;
-        return apActor->Unk_C7();
+        return apActor->GetHeading();
     }
 
     NiPoint3A lookAtTarget;
     if (apActor->GetLookAtTarget(lookAtTarget) && apActor->CanLookAtTarget()) {
         CalculateAnticipatedLocation(apActor, afTime, arLocation);
         NiPoint3A lookatVec = lookAtTarget - arLocation;
-        float heading = apActor->Unk_C7();
+        float heading = apActor->GetHeading();
         float target;
         if (lookatVec.x == 0.0f && lookatVec.y == 0.0f) {
             target = heading;
@@ -1530,7 +1530,7 @@ float CombatUtilities::CalculateAnticipatedLocationAndHeading(Actor* apActor, fl
         CalculateAnticipatedLocationSimple(apActor, afTime, arLocation);
     }
     }
-    return apActor->Unk_C7();
+    return apActor->GetHeading();
 }
 }   // namespace ns_CombatUtilities_CalculateAnticipatedLocationAndHeading
 

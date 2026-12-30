@@ -175,7 +175,7 @@ public:
 };
 
 // src: reasoned (actor virtual calls beyond the shared declaration)
-class ActorVirtuals : public Actor
+class PlayerCharacter : public Actor
 {
 public:
     virtual void UnknownVirtual250(); virtual void UnknownVirtual258(); virtual void UnknownVirtual260(); virtual void UnknownVirtual268();
@@ -276,7 +276,7 @@ bool Script::SpawnDupeFunction(const SCRIPT_PARAMETER* apParameters, const char*
 
         NiPoint3 origin;
         NiPoint3 direction;
-        static_cast<ActorVirtuals*>(pPlayer_2)->GetEyeVector(origin, direction, true);
+        static_cast<PlayerCharacter*>(pPlayer_2)->GetEyeVector(origin, direction, true);
         origin += direction * real_43800000;
 
         BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spplacedref(

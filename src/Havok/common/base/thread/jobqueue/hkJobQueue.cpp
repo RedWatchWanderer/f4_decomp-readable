@@ -680,7 +680,7 @@ extern unsigned long hkMemoryRouter_s_memoryRouter;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-class hkChunkAllocator
+class hkMemoryAllocator
 {
 public:
     virtual void* Alloc(int numBytes, int alignment);
@@ -690,7 +690,7 @@ public:
 struct hkThreadLocalAllocator
 {
     unsigned char m_unk000[0x58];   // 0x00
-    hkChunkAllocator* m_allocator;  // 0x58
+    hkMemoryAllocator* m_allocator;  // 0x58
 };
 
 namespace hkJobQueue
@@ -725,18 +725,18 @@ public:
     struct JobQueueEntry;
 };
 
-class Allocator
+class hkMemoryAllocator
 {
 public:
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010(void* memory, uint32_t size);
+    virtual void blockAlloc();
+    virtual void blockFree(void* memory, uint32_t size);
 };
 
 struct ThreadStorage
 {
     uint8_t unknown000[0x58];
-    Allocator* allocator;
+    hkMemoryAllocator* allocator;
 };
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -744,7 +744,7 @@ extern uint32_t hkMemoryRouter_s_memoryRouter;
 void hkDeallocateChunk_hkJobQueue_JobQueueEntry(hkJobQueue::JobQueueEntry* ptr, int numberOfObjects, int cl)
 {
     ThreadStorage* storage = (ThreadStorage*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    storage->allocator->unknown010(ptr, numberOfObjects << 8);
+    storage->allocator->blockFree(ptr, numberOfObjects << 8);
 }
 }   // namespace ns_hkDeallocateChunk_hkJobQueue_JobQueueEntry
 
@@ -1024,17 +1024,17 @@ struct Queue
     uint32_t count;
 };
 
-struct Allocator
+struct hkMemoryAllocator
 {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010(void* memory, uint32_t bytes);
+    virtual void blockAlloc();
+    virtual void blockFree(void* memory, uint32_t bytes);
 };
 
 struct ThreadData
 {
     uint8_t unknown000[0x58];
-    Allocator* allocator;
+    hkMemoryAllocator* allocator;
 };
 
 void hkQueue_hkJobQueue_JobQueueEntry_dtor(Queue* queue)
@@ -1045,8 +1045,8 @@ void hkQueue_hkJobQueue_JobQueueEntry_dtor(Queue* queue)
         JobQueueEntry* entries = queue->entries;
         ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         uint32_t bytes = count << 8;
-        Allocator* allocator = data->allocator;
-        allocator->unknown010(entries, bytes);
+        hkMemoryAllocator* allocator = data->allocator;
+        allocator->blockFree(entries, bytes);
     }
 }
 }   // namespace ns_hkQueue_hkJobQueue_JobQueueEntry_dtor
@@ -1077,13 +1077,13 @@ void hkJobQueue_DynamicData_dtor(DynamicData* owner)
 
 // @f4 0x1418f0bb0
 namespace ns_hkJobQueueHwSetup_dtor {
-class MemoryAllocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t size);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t size);
 };
 
 struct hkJobQueueHwSetup {
@@ -1096,9 +1096,9 @@ struct hkJobQueueHwSetup {
 
 extern uint64_t hkContainerHeapAllocator_s_alloc;
 
-static inline MemoryAllocator* Allocator()
+static inline hkMemoryAllocator* Allocator()
 {
-    return reinterpret_cast<MemoryAllocator*>(reinterpret_cast<uint8_t*>(&hkContainerHeapAllocator_s_alloc));
+    return reinterpret_cast<hkMemoryAllocator*>(reinterpret_cast<uint8_t*>(&hkContainerHeapAllocator_s_alloc));
 }
 
 void hkJobQueueHwSetup_dtor(hkJobQueueHwSetup* array)
@@ -1109,14 +1109,14 @@ void hkJobQueueHwSetup_dtor(hkJobQueueHwSetup* array)
         uint32_t capacity = entry.capacity;
         entry.size = 0;
         if ((int)capacity >= 0)
-            Allocator()->unk20(entry.data, (capacity & 0x3fffffff) * 4);
+            Allocator()->bufFree(entry.data, (capacity & 0x3fffffff) * 4);
         entry.data = 0;
         entry.capacity = 0x80000000;
     }
     uint32_t capacity = array->capacity;
     array->size = 0;
     if ((int)capacity >= 0)
-        Allocator()->unk20(array->data, (capacity & 0x3fffffff) * 16);
+        Allocator()->bufFree(array->data, (capacity & 0x3fffffff) * 16);
     array->data = 0;
     array->capacity = 0x80000000;
 }
@@ -1166,9 +1166,9 @@ struct hkSemaphore  // src: PDB 1.10.155
     static void operator delete(void* p, unsigned __int64 size);
 };
 
-struct Alloc
+struct hkMemoryAllocator
 {
-    virtual ~Alloc();
+    virtual ~hkMemoryAllocator();
     virtual void* blockAlloc(int numBytes);
     virtual void blockFree(void* p, unsigned __int64 size);
 };
@@ -1178,7 +1178,7 @@ void hkSemaphore::operator delete(void* p, unsigned __int64 size)  // src: PC_PD
     if (p != nullptr)
     {
         void** router = (void**)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        Alloc* allocator = (Alloc*)router[11];
+        hkMemoryAllocator* allocator = (hkMemoryAllocator*)router[11];
         allocator->blockFree(p, 0x220);
     }
 }
@@ -1245,7 +1245,7 @@ struct Node {
     uint8_t unk00[0x18];
 };
 
-struct Manager {
+struct hkMemoryAllocator {
     virtual void unk00();
     virtual void unk08();
     virtual void unk10(DynamicData* object, uint32_t size);
@@ -1258,7 +1258,7 @@ struct DynamicData {
 
 struct ThreadState {
     uint8_t unk00[0x58];
-    Manager* manager;
+    hkMemoryAllocator* manager;
 };
 
 extern DWORD hkMemoryRouter_s_memoryRouter;
@@ -2220,17 +2220,17 @@ struct Queue
     uint32_t count;
 };
 
-struct Allocator
+struct hkMemoryAllocator
 {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010(void* memory, uint32_t bytes);
+    virtual void blockAlloc();
+    virtual void blockFree(void* memory, uint32_t bytes);
 };
 
 struct ThreadData
 {
     uint8_t unknown000[0x58];
-    Allocator* allocator;
+    hkMemoryAllocator* allocator;
 };
 
 void hkQueue_hkJobQueue_JobQueueEntry_releaseMemory(Queue* queue)
@@ -2241,8 +2241,8 @@ void hkQueue_hkJobQueue_JobQueueEntry_releaseMemory(Queue* queue)
         JobQueueEntry* entries = queue->entries;
         ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         uint32_t bytes = count << 8;
-        Allocator* allocator = data->allocator;
-        allocator->unknown010(entries, bytes);
+        hkMemoryAllocator* allocator = data->allocator;
+        allocator->blockFree(entries, bytes);
     }
 }
 }   // namespace ns_hkQueue_hkJobQueue_JobQueueEntry_releaseMemory

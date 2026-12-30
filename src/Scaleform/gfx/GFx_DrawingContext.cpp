@@ -275,24 +275,24 @@ void Scaleform_GFx_DrawingContext_dtor(DrawingContext* apArg1)
 
 // @f4 0x142265620
 namespace ns_Scaleform_GFx_DrawingContext_PackedShape_dtor {
-struct Object;
+struct MemoryHeap;
 struct PackedShape;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
 struct PackedShape
@@ -305,14 +305,14 @@ struct PackedShape
     void* m60; // +0x60
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_ArrayDataBase_dtor_Render_FillStyleType(void*);
 void Scaleform_ArrayDataBase_dtor_Render_StrokeStyleType(void*);
 void Scaleform_RefCountImplCore_dtor(void*);
 
 void Scaleform_GFx_DrawingContext_PackedShape_dtor(PackedShape* apArg1)
 {
-    Scaleform_Memory_pGlobalHeap->vf12(apArg1->m60);
+    Scaleform_Memory_pGlobalHeap->Free(apArg1->m60);
     Scaleform_ArrayDataBase_dtor_Render_StrokeStyleType(&apArg1->m48);
     Scaleform_ArrayDataBase_dtor_Render_FillStyleType(&apArg1->m30);
     Scaleform_RefCountImplCore_dtor(apArg1);
@@ -384,26 +384,26 @@ namespace Scaleform
 
 // @f4 0x142265740
 namespace ns_Scaleform_RefCountBaseNTS_scalar_deleting_dtor_DrawingContext {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountNTSImplCore_dtor(void*, int);
 
 void* Scaleform_RefCountBaseNTS_scalar_deleting_dtor_DrawingContext(void* apArg1, int apArg2)
@@ -411,7 +411,7 @@ void* Scaleform_RefCountBaseNTS_scalar_deleting_dtor_DrawingContext(void* apArg1
     Scaleform_RefCountNTSImplCore_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -419,26 +419,26 @@ void* Scaleform_RefCountBaseNTS_scalar_deleting_dtor_DrawingContext(void* apArg1
 
 // @f4 0x142265780
 namespace ns_Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountNTSImpl_322 {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountNTSImplCore_dtor(void*, int);
 
 void* Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountNTSImpl_322(void* apArg1, int apArg2)
@@ -446,7 +446,7 @@ void* Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountNTSImpl_322(vo
     Scaleform_RefCountNTSImplCore_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -455,7 +455,7 @@ void* Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountNTSImpl_322(vo
 // @f4 0x1422657c0
 namespace ns_Scaleform_Render_ShapeDataPacked_scalar_deleting_dtor_ArrayDH {
 struct Object;
-struct Object2;
+struct MemoryHeap;
 
 struct Object
 {
@@ -465,24 +465,24 @@ struct Object
     unsigned char m48; // +0x48
 };
 
-struct Object2
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object2* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_ArrayDataBase_dtor_Render_FillStyleType(void*);
 void Scaleform_ArrayDataBase_dtor_Render_StrokeStyleType(void*, int);
 void Scaleform_RefCountImplCore_dtor(void*);
@@ -494,7 +494,7 @@ void* Scaleform_Render_ShapeDataPacked_scalar_deleting_dtor_ArrayDH(Object* apAr
     Scaleform_RefCountImplCore_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -502,9 +502,9 @@ void* Scaleform_Render_ShapeDataPacked_scalar_deleting_dtor_ArrayDH(Object* apAr
 
 // @f4 0x142265810
 namespace ns_Scaleform_GFx_DrawingContext_scalar_deleting_dtor {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -521,7 +521,7 @@ struct Object
     virtual void vf12(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_GFx_DrawingContext_dtor(void*, int);
 
 void* Scaleform_GFx_DrawingContext_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -537,10 +537,10 @@ void* Scaleform_GFx_DrawingContext_scalar_deleting_dtor(void* apArg1, int apArg2
 
 // @f4 0x142265850
 namespace ns_Scaleform_GFx_DrawingContext_PackedShape_scalar_deleting_dtor {
-struct Object;
+struct MemoryHeap;
 struct PackedShape;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -567,7 +567,7 @@ struct PackedShape
     void* m60; // +0x60
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_ArrayDataBase_dtor_Render_FillStyleType(void*);
 void Scaleform_ArrayDataBase_dtor_Render_StrokeStyleType(void*);
 void Scaleform_RefCountImplCore_dtor(void*);

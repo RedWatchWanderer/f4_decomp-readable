@@ -89,25 +89,25 @@ void* PathingRequestLOS_operator_assign(void* apOut, Virtual3* apObject)
 
 // @f4 0x140796de0
 namespace ns_PathingRequestLOS_CopyTo {
-struct RefTarget
+struct BSPathingLOSGridMap
 {
     virtual void unk00(uint32_t flags) = 0;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t NavMeshToLOSGridMap_pTerminator;
     uint64_t unk28;
-    uint64_t unk30;
+    uint64_t NavMeshToLOSGridMap_pTable;
     uint64_t unk38;
     uint64_t unk40;
     uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
+    uint64_t Center_pNavMesh;
+    uint64_t Center_pNavMeshes;
+    uint64_t Center_spCell;
     uint64_t unk68;
     uint64_t unk70;
-    uint64_t unk78;
-    long refCount;
+    uint64_t Lock;
+    long iRefCount;
 };
 
 struct SubObject
@@ -167,7 +167,7 @@ struct State
     uint64_t unk128;
     uint64_t unk130;
     uint64_t unk138;
-    RefTarget* refObject;
+    BSPathingLOSGridMap* refObject;
     SubObject subObject;
     uint32_t unk160;
     FloatGroup floatGroup;
@@ -180,16 +180,16 @@ void PathingRequestLOS_CopyTo(State* source, State* apDest)
 {
     BSPathingRequest_CopyTo(source, apDest);
 
-    RefTarget* incoming = source->refObject;
-    RefTarget* previous = apDest->refObject;
+    BSPathingLOSGridMap* incoming = source->refObject;
+    BSPathingLOSGridMap* previous = apDest->refObject;
     if (incoming != previous)
     {
         if (incoming != 0)
-            _InterlockedIncrement(&incoming->refCount);
+            _InterlockedIncrement(&incoming->iRefCount);
 
         apDest->refObject = incoming;
 
-        if (previous != 0 && _InterlockedDecrement(&previous->refCount) == 0)
+        if (previous != 0 && _InterlockedDecrement(&previous->iRefCount) == 0)
             previous->unk00(1);
     }
 
@@ -242,7 +242,7 @@ int PathingRequestLOS_GetClassType()
 namespace ns_PathingRequestLOS_Write {
 uint64_t PathingRequest_Write();
 uint64_t BSPathingStream_Trait_BSTArray_NiPoint3_BSTArrayHeapAllocator_Write(uint64_t, uint64_t);
-class DispatchInterface_32 {
+class BSPathingStreamWrite {
 public:
     virtual void ReservedSlot0() = 0;
     virtual uint64_t Invoke(float) = 0;
@@ -273,7 +273,7 @@ uint64_t PathingRequestLOS_Write(uint64_t self, uint64_t arStream)
     PathingRequest_Write();
     BSPathingStream_Trait_BSTArray_NiPoint3_BSTArrayHeapAllocator_Write(arStream, self + 0x148);
     const float value4 = *reinterpret_cast<const float*>(self + 0x160);
-    reinterpret_cast<DispatchInterface_32*>(arStream)->Invoke(value4);
+    reinterpret_cast<BSPathingStreamWrite*>(arStream)->Invoke(value4);
     const float value7 = *reinterpret_cast<const float*>(self + 0x164);
     reinterpret_cast<DispatchInterface_43*>(arStream)->Invoke(value7);
     const float value10 = *reinterpret_cast<const float*>(self + 0x168);
@@ -537,13 +537,13 @@ public:
 };
 
 // Reference-counted object (count at +0x80, virtual destructor first).
-class Shared
+class BSPathingLOSGridMap
 {
 public:
-    virtual ~Shared();
+    virtual ~BSPathingLOSGridMap();
 
     char pad08[0x80 - 0x8];
-    uint32_t refCount;      // 0x80
+    uint32_t iRefCount;      // 0x80
 };
 
 template <class T>
@@ -553,7 +553,7 @@ public:
     ~SmartPointer() throw()
     {
         T* object = pointer;
-        if (object && _InterlockedDecrement((long*)&object->refCount) == 0)
+        if (object && _InterlockedDecrement((long*)&object->iRefCount) == 0)
             delete object;
     }
 
@@ -574,7 +574,7 @@ class Owner_PathingRequestLOS_dtor : public Base_PathingRequest_dtor
 public:
     ~Owner_PathingRequestLOS_dtor() throw();
 
-    SmartPointer<Shared> shared;    // 0x140
+    SmartPointer<BSPathingLOSGridMap> shared;    // 0x140
     LocalBSTArray<void*> items;                    // 0x148
 };
 

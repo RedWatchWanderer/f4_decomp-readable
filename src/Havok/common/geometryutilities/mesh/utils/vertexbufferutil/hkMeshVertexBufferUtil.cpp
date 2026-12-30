@@ -1790,8 +1790,8 @@ namespace ns_hkMeshVertexBufferUtil_bufferIsSkinnable {
 // src: PC_PDB_2019 0x1420031f0
 extern "C" void hkVertexFormat_ctor_hkMeshVertexBuffer(void* self);
 extern "C" int hkVertexFormat_findElementIndex(void* self, int usage, int start);
-struct Buffer { void* vtable; };
-bool hkMeshVertexBufferUtil_bufferIsSkinnable(Buffer* vertexBuffer)
+struct hkMeshVertexBuffer { void* vtable; };
+bool hkMeshVertexBufferUtil_bufferIsSkinnable(hkMeshVertexBuffer* vertexBuffer)
 {
     uint8_t vertexFmt[0x110];
     hkVertexFormat_ctor_hkMeshVertexBuffer(vertexFmt);

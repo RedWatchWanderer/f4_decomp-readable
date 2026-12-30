@@ -213,70 +213,70 @@ public:
     virtual void GetFilledSlotsImpl();  // 0x240
     virtual void GetDesirability();  // 0x248
     virtual void Predestroy();  // 0x250
-    virtual void Unk258();  // 0x258
+    virtual void PreModelLoaderQueueing();  // 0x258
     virtual void GetEditorLocation();  // 0x260
     virtual void Unk268();  // 0x268
-    virtual void Unk270();  // 0x270
-    virtual void Unk278();  // 0x278
+    virtual void IsTalking();  // 0x270
+    virtual void ForceEditorLocation();  // 0x278
     virtual void Update3DPosition();  // 0x280
     virtual void UpdateSoundCallBack();  // 0x288
-    virtual void Unk290();  // 0x290
-    virtual void Unk298();  // 0x298
-    virtual void Unk2A0();  // 0x2a0
-    virtual void Unk2A8();  // 0x2a8
-    virtual void Unk2B0();  // 0x2b0
+    virtual void SetDialoguewithPlayer();  // 0x290
+    virtual void AddDynamicIdleCRC();  // 0x298
+    virtual void GetPreviousDynamicIdleCRCS();  // 0x2a0
+    virtual void GetFullLODRef();  // 0x2a8
+    virtual void SetFullLODRef();  // 0x2b0
     virtual void GetExtraValue();  // 0x2b8
-    virtual void Unk2C0();  // 0x2c0
-    virtual void Unk2C8();  // 0x2c8
-    virtual void Unk2D0();  // 0x2d0
-    virtual void Unk2D8();  // 0x2d8
-    virtual void Unk2E0();  // 0x2e0
-    virtual void Unk2E8();  // 0x2e8
+    virtual void QCanUpdateSync();  // 0x2c0
+    virtual void GetAllowPromoteToPersistent();  // 0x2c8
+    virtual void DoesFloat();  // 0x2d0
+    virtual void CheckForCurrentAliasPackage();  // 0x2d8
+    virtual void GetCurrentScene();  // 0x2e0
+    virtual void SetCurrentScene();  // 0x2e8
     virtual void UpdateInDialogue();  // 0x2f0
-    virtual void Unk2F8();  // 0x2f8
-    virtual void Unk300();  // 0x300
+    virtual void GetExclusiveBranch();  // 0x2f8
+    virtual void SetExclusiveBranch();  // 0x300
     virtual void StopCurrentDialogue();  // 0x308
     virtual void FadeCurrentDialogue();  // 0x310
-    virtual void Unk318();  // 0x318
-    virtual void Unk320();  // 0x320
+    virtual void PauseCurrentDialogue();  // 0x318
+    virtual void ResumeCurrentDialogue();  // 0x320
     virtual void SetActorCause();  // 0x328
-    virtual void Unk330();  // 0x330
+    virtual void GetActorCause();  // 0x330
     virtual void GetActorWidthOrRefDiameter();  // 0x338
     virtual void GetActorHeightOrRefBound();  // 0x340
-    virtual void Unk348();  // 0x348
-    virtual void Unk350();  // 0x350
+    virtual void GetStartingAngle();  // 0x348
+    virtual void GetStartingLocation();  // 0x350
     virtual void SetStartingPosition();  // 0x358
     virtual void UpdateRefLight();  // 0x360
     virtual void RemoveItem();  // 0x368
-    virtual void Unk370();  // 0x370
-    virtual void Unk378();  // 0x378
+    virtual void AddWornOutfitImpl();  // 0x370
+    virtual void AddWornItem();  // 0x378
     virtual void Unk380();  // 0x380
     virtual void Unk388();  // 0x388
     virtual void DispatchToOptionalChild();  // 0x390
     virtual void SendContainerChangedEvent();  // 0x398
-    virtual void Unk3A0();  // 0x3a0
+    virtual void UnequipArmorFromSlot();  // 0x3a0
     virtual void RemoveAllObjectsWorn();  // 0x3a8
     virtual void PostRemoveWornObject();  // 0x3b0
-    virtual void Unk3B8();  // 0x3b8
-    virtual void Unk3C0();  // 0x3c0
-    virtual void Unk3C8();  // 0x3c8
+    virtual void Set3DUpdateFlag();  // 0x3b8
+    virtual void ClearAll3DUpdateFlags();  // 0x3c0
+    virtual void AdjustItemWeight();  // 0x3c8
     virtual void AddObjecttoContainer();  // 0x3d0
     virtual void GetLookingAtLocation();  // 0x3d8
     virtual void GetMagicCaster();  // 0x3e0
     virtual void GetMagicTarget();  // 0x3e8
-    virtual void Unk3F0();  // 0x3f0
-    virtual void Unk3F8();  // 0x3f8
-    virtual void Unk400();  // 0x400
-    virtual void Unk408();  // 0x408
-    virtual void Unk410();  // 0x410
-    virtual void Unk418();  // 0x418
+    virtual void IsChild();  // 0x3f0
+    virtual void GetTemplateActorBase();  // 0x3f8
+    virtual void SetTemplateActorBase();  // 0x400
+    virtual void GetFaceNodeSkinned();  // 0x408
+    virtual void GetFaceNode();  // 0x410
+    virtual void ClampToGround();  // 0x418
     virtual void DetachHavok();  // 0x420
     virtual void InitHavok();  // 0x428
     virtual void Load3D();  // 0x430
     virtual void Release3DRelatedData();  // 0x438
     virtual void Set3D();  // 0x440
     virtual void ShouldBackgroundClone();  // 0x448
-    virtual void Unk450();  // 0x450
+    virtual void IsReadyForAttach();  // 0x450
     virtual void Unk458();  // 0x458
     virtual NiAVObject* Get3D() const;  // 0x460
 
@@ -465,21 +465,21 @@ struct ScriptTypeInfo_A
 ScriptTypeInfo_A BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(void* a_objectType, bool a_isArray);
 
 // Reference-counted script object type information.
-struct ScriptObjectTypeInfo_A
+struct ObjectTypeInfo
 {
-	virtual ~ScriptObjectTypeInfo_A();
+	virtual ~ObjectTypeInfo();
 	volatile long m_refCount;
 };
 
 // Smart pointer to an object type, released by hand.
 struct ScriptObjectTypePtr_A
 {
-	ScriptObjectTypeInfo_A* m_object;
+	ObjectTypeInfo* m_object;
 
 	ScriptObjectTypePtr_A() : m_object(0) {}
 	~ScriptObjectTypePtr_A()
 	{
-		ScriptObjectTypeInfo_A* object = m_object;
+		ObjectTypeInfo* object = m_object;
 		if (object && _InterlockedDecrement(&object->m_refCount) == 0) {
 			delete object;
 		}
@@ -487,7 +487,7 @@ struct ScriptObjectTypePtr_A
 };
 
 // The script virtual machine: looks up the object type bound to a form type.
-struct ScriptVirtualMachine_A
+struct IVirtualMachine
 {
 	virtual void FUN_Unknown00();
 	virtual void FUN_Unknown08();
@@ -532,7 +532,7 @@ static ScriptTypeInfo_A RawParameterType(int a_rawType, bool a_isArray)
 	return a_isArray ? ScriptTypeInfo_A(a_rawType + 10) : ScriptTypeInfo_A(a_rawType);
 }
 
-static ScriptTypeInfo_A ObjectParameterType(ScriptVirtualMachine_A* a_vm, unsigned int a_formType)
+static ScriptTypeInfo_A ObjectParameterType(IVirtualMachine* a_vm, unsigned int a_formType)
 {
 	ScriptObjectTypePtr_A objectType;
 	return a_vm->GetScriptObjectType(a_formType, objectType) ? BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&objectType, false) : ScriptTypeInfo_A(1);
@@ -543,10 +543,10 @@ struct ScriptNativeFunction1_A : ScriptNativeFunctionBase_A
 {
 	void* m_callback;
 
-	ScriptNativeFunction1_A* BSScript_NativeFunction1_BGSSoundDescriptorForm_bool_TESObjectREFR_ctor(const char* a_name, const char* a_objectName, void* a_callback, ScriptVirtualMachine_A** a_vm);
+	ScriptNativeFunction1_A* BSScript_NativeFunction1_BGSSoundDescriptorForm_bool_TESObjectREFR_ctor(const char* a_name, const char* a_objectName, void* a_callback, IVirtualMachine** a_vm);
 };
 
-ScriptNativeFunction1_A* ScriptNativeFunction1_A::BSScript_NativeFunction1_BGSSoundDescriptorForm_bool_TESObjectREFR_ctor(const char* asName, const char* asObjName, void* apStub, ScriptVirtualMachine_A** apVM)
+ScriptNativeFunction1_A* ScriptNativeFunction1_A::BSScript_NativeFunction1_BGSSoundDescriptorForm_bool_TESObjectREFR_ctor(const char* asName, const char* asObjName, void* apStub, IVirtualMachine** apVM)
 {
 	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(asName, asObjName, false, 1);
 	m_callback = apStub;

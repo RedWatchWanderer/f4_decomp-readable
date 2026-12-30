@@ -538,7 +538,7 @@ struct CachedStringMessage {
     void* message;
 };
 
-class VirtualMachine {
+class IVirtualMachine {
 public:
     void PostError(CachedStringMessage* error, uint32_t stackID, uint32_t severity) {
         PostErrorImpl(error, stackID, severity);
@@ -637,11 +637,11 @@ struct TypeInfoPtr {
 };
 
 namespace PapyrusDebug {
-void DumpEventRegistrations(VirtualMachine* vm, uint32_t stackID, StaticFunctionTag* base, Object* script);
+void DumpEventRegistrations(IVirtualMachine* vm, uint32_t stackID, StaticFunctionTag* base, Object* script);
 }
 
 // Debug.DumpEventRegistrations: logs the event registrations of a script.
-void PapyrusDebug::DumpEventRegistrations(VirtualMachine* apVM, uint32_t auiStackID, StaticFunctionTag* base,
+void PapyrusDebug::DumpEventRegistrations(IVirtualMachine* apVM, uint32_t auiStackID, StaticFunctionTag* base,
                                           Object* arg1)  // src: STRING "DumpEventRegistrations"
 {
     if (arg1) {
@@ -1031,7 +1031,7 @@ namespace BSScript
 	}
 }
 
-class VirtualMachine
+class IVirtualMachine
 {
 public:
 	virtual void Unk00();
@@ -1108,7 +1108,7 @@ Profiler* GameVM_GetProfiler(ObjectManager* a_manager);
 
 extern const char str_Script_profiling_is_disabled_profiling_r[];  // error text
 
-void GameScript_st_Debug_StopScriptProfiling(VirtualMachine* apVM, uint32_t auiStackID, void* a_unused, void* arg1)
+void GameScript_st_Debug_StopScriptProfiling(IVirtualMachine* apVM, uint32_t auiStackID, void* a_unused, void* arg1)
 {
 	Profiler* object = GameVM_GetProfiler(BSTSingletonSDMBase_pinstanceS_GameVM);
 	if (object) {
@@ -1829,7 +1829,7 @@ public:
     virtual void Slot0D();
     virtual void Slot0E();
     virtual void Slot0F();
-    virtual void Slot10();
+    virtual void SetLinkedCallback();
     virtual void Slot11();
     virtual void Slot12();
     virtual void Slot13();
@@ -1837,7 +1837,7 @@ public:
     virtual void Slot15();
     virtual void Slot16();
     virtual void Slot17();
-    virtual void Slot18();
+    virtual void Update();
     virtual void Slot19();
     virtual void Slot1A();
     virtual void Slot1B();
@@ -1845,7 +1845,7 @@ public:
     virtual void Slot1D();
     virtual void Slot1E();
     virtual void Slot1F();
-    virtual void Slot20();
+    virtual void UpdateTasklets();
     virtual void Slot21();
     virtual void Slot22();
     virtual void Slot23();
@@ -1853,7 +1853,7 @@ public:
     virtual void Slot25();
     virtual void Slot26();
     virtual void Slot27();
-    virtual void Slot28();
+    virtual void SetOverstressed();
     virtual void Slot29();
     virtual void Slot2A();
     virtual void Slot2B();
@@ -1861,7 +1861,7 @@ public:
     virtual void Slot2D();
     virtual void Slot2E();
     virtual void Slot2F();
-    virtual void Slot30();
+    virtual void IsCompletelyFrozen();
     virtual void Slot31();
     virtual void Slot32();
     virtual void Slot33();
@@ -1869,7 +1869,7 @@ public:
     virtual void Slot35();
     virtual void Slot36();
     virtual void Slot37();
-    virtual void Slot38();
+    virtual void RegisterObjectType();
     virtual void Slot39();
     virtual void Slot3A();
     virtual void Slot3B();
@@ -1930,7 +1930,7 @@ public:
     virtual void Slot05();
     virtual void Slot06();
     virtual void Slot07();
-    virtual void Slot08();
+    virtual void SetLoader();
     virtual void Slot09();
     virtual void Slot0A();
     virtual void Slot0B();
@@ -1938,7 +1938,7 @@ public:
     virtual void Slot0D();
     virtual void Slot0E();
     virtual void Slot0F();
-    virtual void Slot10();
+    virtual void SetLinkedCallback();
     virtual void Slot11();
     virtual void Slot12();
     virtual void Slot13();
@@ -1946,7 +1946,7 @@ public:
     virtual void Slot15();
     virtual void Slot16();
     virtual void Slot17();
-    virtual void Slot18();
+    virtual void Update();
     virtual void Slot19();
     virtual void Slot1A();
     virtual void Slot1B();
@@ -1954,7 +1954,7 @@ public:
     virtual void Slot1D();
     virtual void Slot1E();
     virtual void Slot1F();
-    virtual void Slot20();
+    virtual void UpdateTasklets();
     virtual void Slot21();
     virtual void Slot22();
     virtual void Slot23();
@@ -1962,7 +1962,7 @@ public:
     virtual void Slot25();
     virtual void Slot26();
     virtual void Slot27();
-    virtual void Slot28();
+    virtual void SetOverstressed();
     virtual void Slot29();
     virtual void Slot2A();
     virtual void Slot2B();
@@ -1970,7 +1970,7 @@ public:
     virtual void Slot2D();
     virtual void Slot2E();
     virtual void Slot2F();
-    virtual void Slot30();
+    virtual void IsCompletelyFrozen();
     virtual void Slot31();
     virtual void Slot32();
     virtual void Slot33();
@@ -1978,7 +1978,7 @@ public:
     virtual void Slot35();
     virtual void Slot36();
     virtual void Slot37();
-    virtual void Slot38();
+    virtual void RegisterObjectType();
     virtual void Slot39();
     virtual void Slot3A();
     virtual void Slot3B();
@@ -2039,7 +2039,7 @@ public:
     virtual void Slot05();
     virtual void Slot06();
     virtual void Slot07();
-    virtual void Slot08();
+    virtual void SetLoader();
     virtual void Slot09();
     virtual void Slot0A();
     virtual void Slot0B();
@@ -2047,7 +2047,7 @@ public:
     virtual void Slot0D();
     virtual void Slot0E();
     virtual void Slot0F();
-    virtual void Slot10();
+    virtual void SetLinkedCallback();
     virtual void Slot11();
     virtual void Slot12();
     virtual void Slot13();
@@ -2055,7 +2055,7 @@ public:
     virtual void Slot15();
     virtual void Slot16();
     virtual void Slot17();
-    virtual void Slot18();
+    virtual void Update();
     virtual void Slot19();
     virtual void Slot1A();
     virtual void Slot1B();
@@ -2063,7 +2063,7 @@ public:
     virtual void Slot1D();
     virtual void Slot1E();
     virtual void Slot1F();
-    virtual void Slot20();
+    virtual void UpdateTasklets();
     virtual void Slot21();
     virtual void Slot22();
     virtual void Slot23();
@@ -2071,7 +2071,7 @@ public:
     virtual void Slot25();
     virtual void Slot26();
     virtual void Slot27();
-    virtual void Slot28();
+    virtual void SetOverstressed();
     virtual void Slot29();
     virtual void Slot2A();
     virtual void Slot2B();
@@ -2079,7 +2079,7 @@ public:
     virtual void Slot2D();
     virtual void Slot2E();
     virtual void Slot2F();
-    virtual void Slot30();
+    virtual void IsCompletelyFrozen();
     virtual void Slot31();
     virtual void Slot32();
     virtual void Slot33();
@@ -2087,7 +2087,7 @@ public:
     virtual void Slot35();
     virtual void Slot36();
     virtual void Slot37();
-    virtual void Slot38();
+    virtual void RegisterObjectType();
     virtual void Slot39();
     virtual void Slot3A();
     virtual void Slot3B();

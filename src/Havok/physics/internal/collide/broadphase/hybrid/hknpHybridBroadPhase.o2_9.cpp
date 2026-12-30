@@ -49,15 +49,15 @@ void hknpHybridBroadPhase::markBodiesDirty(hknpBodyId* ids, int numIds)
 // @f4 0x141795110
 struct Object {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void* unknown018(int* value);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void* bufAlloc(int* value);
 };
 
 void* hkMemoryAllocator_bufAlloc_hknpBodyId(Object* object, int& reqNumInOut)
 {
     int scaled = reqNumInOut * 4;
-    void* p = object->unknown018(&scaled);
+    void* p = object->bufAlloc(&scaled);
     reqNumInOut = scaled / 4;
     return p;
 }

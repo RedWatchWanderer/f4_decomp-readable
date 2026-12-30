@@ -221,7 +221,7 @@ public:
 class IPathSmootherTracker {
 public:
     virtual ~IPathSmootherTracker();
-    virtual void Reserved01();
+    virtual void AddPOV();
     virtual void AddSegment(const NiPoint3 &arStart, const NiPoint3 &arEnd, bool abValid);
     virtual void AddArc(const Sphere &arSphere, const AngleSinCosArc &arArc, bool abValid);
 };

@@ -109,19 +109,19 @@ extern unsigned long hkMemoryRouter_s_memoryRouter;
 extern char hkContainerHeapAllocator_s_alloc[];
 extern "C" void hkArrayUtil_reserveMore(char* alloc, void* arr, int elem);
 
-class hkBlockHeap {
+class hkMemoryAllocator {
 public:
     virtual void v0();
     virtual void* blockAlloc(int bytes);
 };
-struct hkMemRouter { char pad[0x58]; hkBlockHeap* heap; };
+struct hkMemRouter { char pad[0x58]; hkMemoryAllocator* heap; };
 
 struct hkArr { void* data; int size; unsigned int cap; hkArr() : data(0), size(0), cap(0x80000000) {} };
 class hkRefBase {
 public:
     virtual ~hkRefBase();
     virtual void v1();
-    virtual void v2();
+    virtual void getClassType();
     virtual void deleteThisReferencedObject();
     unsigned int refDword;
     int pad0;
@@ -230,7 +230,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -240,7 +240,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hkbKeyframeBonesModifier_operator_new(unsigned long long nbytes)
@@ -491,15 +491,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkbKeyframeBonesModifier_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {

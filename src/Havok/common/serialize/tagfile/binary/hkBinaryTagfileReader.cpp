@@ -440,12 +440,12 @@ extern uint32_t hkContainerTempAllocator_s_alloc;
 
 // The heap's interface as this function uses it: a virtual buffer request that
 // takes the wanted byte count and writes back the byte count it handed out.
-class BufferHeap {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void* unk18(int& byteCount);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void* bufAlloc(int& byteCount);
 };
 
 // A block of 32-bit items with its item count and its capacity, whose top bit
@@ -454,10 +454,10 @@ struct ItemArray {
     enum { kNotOwned = 0x80000000 };
 
     // Requests room for count items; count comes back as the room really given.
-    static uint32_t* Allocate(BufferHeap& heap, int& count)
+    static uint32_t* Allocate(hkMemoryAllocator& heap, int& count)
     {
         int byteCount = count * static_cast<int>(sizeof(uint32_t));
-        uint32_t* block = static_cast<uint32_t*>(heap.unk18(byteCount));
+        uint32_t* block = static_cast<uint32_t*>(heap.bufAlloc(byteCount));
         count = byteCount / static_cast<int>(sizeof(uint32_t));
         return block;
     }
@@ -475,7 +475,7 @@ ItemArray* hkArray_float_hkContainerTempAllocator_ctor(ItemArray* array, int n)
     array->capacityAndFlags = static_cast<int>(ItemArray::kNotOwned);
     int size = n;
     uint32_t* block = n != 0
-        ? ItemArray::Allocate(*reinterpret_cast<BufferHeap*>(reinterpret_cast<Allocator*>(&hkContainerTempAllocator_s_alloc)), n)
+        ? ItemArray::Allocate(*reinterpret_cast<hkMemoryAllocator*>(reinterpret_cast<Allocator*>(&hkContainerTempAllocator_s_alloc)), n)
         : 0;
     array->size = size;
     array->data = block;
@@ -542,16 +542,16 @@ namespace ns_hkArray_unsigned_char_hkContainerTempAllocator_dtor {
 // addr: 0x1416dd8e0
 // src: reasoned from disassembly
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
-extern Allocator hkContainerTempAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;
 
 void hkArray_unsigned_char_hkContainerTempAllocator_dtor(ByteBuffer* buffer)
 {
@@ -560,8 +560,8 @@ void hkArray_unsigned_char_hkContainerTempAllocator_dtor(ByteBuffer* buffer)
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff);
-        Allocator* allocator = &hkContainerTempAllocator_s_alloc;
-        allocator->unk20(buffer->data, bytes);
+        hkMemoryAllocator* allocator = &hkContainerTempAllocator_s_alloc;
+        allocator->bufFree(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -571,7 +571,7 @@ void hkArray_unsigned_char_hkContainerTempAllocator_dtor(ByteBuffer* buffer)
 // @f4 0x1417e3ab0
 namespace ns_hkArray_float_hkContainerTempAllocator_dtor {
 // The heap every buffer's block comes from: an object with a virtual free entry.
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -580,7 +580,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-extern Allocator hkContainerTempAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;
 
 // Frees the buffer's block and marks the buffer empty.
 void hkArray_float_hkContainerTempAllocator_dtor(ValueBuffer* buffer)
@@ -590,7 +590,7 @@ void hkArray_float_hkContainerTempAllocator_dtor(ValueBuffer* buffer)
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
-        Allocator* allocator = &hkContainerTempAllocator_s_alloc;
+        hkMemoryAllocator* allocator = &hkContainerTempAllocator_s_alloc;
         allocator->Deallocate(buffer->data, bytes);
     }
     buffer->data = 0;
@@ -1113,11 +1113,11 @@ extern uint32_t hkMemoryRouter_s_memoryRouter;
 
 void Reader_ForwardReferences_dtor(void* object);
 
-struct TlsContext
+struct hkMemoryAllocator
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10(void* object, uint32_t size);
+    virtual void blockAlloc();
+    virtual void blockFree(void* object, uint32_t size);
 };
 
 struct TlsBlock
@@ -1133,7 +1133,7 @@ struct TlsBlock
     void* unk40;
     void* unk48;
     void* unk50;
-    TlsContext* context;
+    hkMemoryAllocator* context;
 };
 
 void* Reader_ForwardReferences_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -1143,7 +1143,7 @@ void* Reader_ForwardReferences_scalar_deleting_dtor(void* object, uint32_t flags
     if ((flags & 1) != 0 && object != 0)
     {
         TlsBlock* tls = (TlsBlock*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        tls->context->unk10(object, 0x20);
+        tls->context->blockFree(object, 0x20);
     }
 
     return object;
@@ -1156,15 +1156,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void* hkBaseObject_vftable;
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -1548,16 +1548,16 @@ namespace ns_hkArray_unsigned_char_hkContainerTempAllocator_clearAndDeallocate {
 // addr: 0x1416dd8e0
 // src: reasoned from disassembly
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
-extern Allocator hkContainerTempAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;
 
 void hkArray_unsigned_char_hkContainerTempAllocator_clearAndDeallocate(ByteBuffer* buffer)
 {
@@ -1566,8 +1566,8 @@ void hkArray_unsigned_char_hkContainerTempAllocator_clearAndDeallocate(ByteBuffe
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff);
-        Allocator* allocator = &hkContainerTempAllocator_s_alloc;
-        allocator->unk20(buffer->data, bytes);
+        hkMemoryAllocator* allocator = &hkContainerTempAllocator_s_alloc;
+        allocator->bufFree(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -1801,23 +1801,23 @@ template struct hkArray<Elem>;
 // @f4 0x1417e59c0
 namespace ns_hkDataArray_getClass {
 struct Object;
-struct Object2;
+struct hkDataArrayImpl;
 struct Object3;
 
 struct Object
 {
-    Object2* m0; // +0x0
+    hkDataArrayImpl* m0; // +0x0
 };
 
-struct Object2
+struct hkDataArrayImpl
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void* vf6(void*);
+    virtual void getType();
+    virtual void clear();
+    virtual void reserve();
+    virtual void setSize();
+    virtual void getSize();
+    virtual void* getClass(void*);
 };
 
 struct Object3
@@ -1828,7 +1828,7 @@ struct Object3
 
 void* hkDataArray_getClass(Object* apArg1, Object3* apArg2)
 {
-    apArg2->m0 = apArg1->m0->vf6(apArg2);
+    apArg2->m0 = apArg1->m0->getClass(apArg2);
     return apArg2;
 }
 }   // namespace ns_hkDataArray_getClass

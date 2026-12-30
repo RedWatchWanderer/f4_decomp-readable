@@ -39,14 +39,14 @@ void finishLoadedObjecthkpLimitedHingeConstraintData(uint64_t *p,uint32_t finish
 namespace ns_cleanupLoadedObjecthkpLimitedHingeConstraintData {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkpLimitedHingeConstraintData;
 
-struct Object
+struct hkpLimitedHingeConstraintData
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkpLimitedHingeConstraintData(Object* p)
+void cleanupLoadedObjecthkpLimitedHingeConstraintData(hkpLimitedHingeConstraintData* p)
 {
     p->vf0(0);
 }

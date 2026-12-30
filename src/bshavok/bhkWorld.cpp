@@ -2638,15 +2638,15 @@ extern bool bEnableThreadSafetyChecks_uValue_str;
 extern hknpShapeTagCodec *BSTSingletonSDMBase_pinstanceS_hknpBSShapeCodec;
 extern bhkMultithreadedSystem *BSTSingletonSDMBase_pinstanceS_bhkMultithreadedSystem;
 extern void onBodyBufferFullSignal(), onMotionBufferFullSignal(), onConstarintBufferFullSignal(), onBreakableConstraintForceExceeded();
-struct Monitor {
-  virtual ~Monitor();
+struct hkError {
+  virtual ~hkError();
   virtual void begin();
   virtual void end();
   virtual void enter();
   virtual void leave();
   virtual void enable(unsigned, bool);
 };
-extern Monitor *hkSingleton_hkError_s_instance;
+extern hkError *hkSingleton_hkError_s_instance;
 struct MemoryContext {
   unsigned previous;
   MemoryContext() : previous(etMemContextS) { etMemContextS = 0x33; }
@@ -2910,9 +2910,9 @@ void bhkWorld_EnableObject()
 
 // @f4 0x141d71e20
 namespace ns_bhkWorld_DismemberedLimbObject {
-struct Node {
+struct bhkNPCollisionObject {
     char unk00[0x18];
-    unsigned short flags;  // 18
+    unsigned short m_uFlags;  // 18
 };
 
 struct ObjectRecData {
@@ -2921,13 +2921,13 @@ struct ObjectRecData {
 };
 
 // src: reasoned; copies the source enabled state into flag 0x800. Name unknown.
-void bhkWorld_DismemberedLimbObject(Node* apCollision, const ObjectRecData* arData)
+void bhkWorld_DismemberedLimbObject(bhkNPCollisionObject* apCollision, const ObjectRecData* arData)
 {
     if (arData->enabled) {
-        apCollision->flags |= 0x800;
+        apCollision->m_uFlags |= 0x800;
         return;
     }
-    apCollision->flags &= 0xf7ff;
+    apCollision->m_uFlags &= 0xf7ff;
 }
 }   // namespace ns_bhkWorld_DismemberedLimbObject
 
@@ -3446,7 +3446,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;
 
-struct Allocator
+struct hkMemoryAllocator
 {
     virtual void Release();
     virtual void* Allocate(size_t bytes);
@@ -3455,7 +3455,7 @@ struct Allocator
 struct ThreadData
 {
     void* allocatorSlots[11];
-    Allocator* allocator;
+    hkMemoryAllocator* allocator;
 };
 
 struct WorldLock
@@ -4523,7 +4523,7 @@ namespace ns_BSClothJobs_KillSDM {
 // Original source file: BSHavok/bhkWorld.cpp
 
 // The cloth system object: a vtable pointer at [0], the kill routine at slot 4.
-class BSClothSystem
+class hkMemoryAllocator
 {
 public:
 	virtual void Function0();
@@ -4554,7 +4554,7 @@ void BSClothJobs::KillSDM()
 	int iFlags = BSClothJobs_ClothJobA_m_capacityAndFlags;
 	BSClothJobs_ClothJobA_m_size = 0;
 	if (iFlags >= 0) {
-		((BSClothSystem*)&hkContainerHeapAllocator_s_alloc)->Kill(BSClothJobs_ClothJobA, (iFlags & 0x3fffffff) * 64);
+		((hkMemoryAllocator*)&hkContainerHeapAllocator_s_alloc)->Kill(BSClothJobs_ClothJobA, (iFlags & 0x3fffffff) * 64);
 	}
 	BSClothJobs_ClothJobA = 0;
 	BSClothJobs_ClothJobA_m_capacityAndFlags = (int)0x80000000;
@@ -4940,12 +4940,12 @@ int WorldUnlocker::bhkWorld_lambda_7f50d2d3_operator_call(LockedWorld* apWorld)
 // @f4 0x141d74790
 namespace ns_bhkWorld_lambda_7f50d2d3_helper_func_cdecl {
 
-class Shared
+class hkReferencedObject
 {
 public:
     virtual void v0();
     virtual void v1();
-    virtual void v2();
+    virtual void getClassType();
     virtual void Destroy();
 
     union
@@ -4974,7 +4974,7 @@ public:
     }
 };
 
-class hknpBSWorld : public Shared
+class hknpBSWorld : public hkReferencedObject
 {
 public:
     char pad[0x6d8 - 0x10];
@@ -5692,8 +5692,8 @@ struct EntryTable {
     uint32_t count;
     uint32_t field_08;
     uint32_t field_0c;
-    uint64_t field_10;
-    uint64_t field_18;
+    uint64_t EntryPages_Root_pVoidPrev;
+    uint64_t EntryPages_Root_pVoidNext;
     Entry* entries;
 };
 
@@ -5843,17 +5843,17 @@ extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(voi
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObjectEx(void* handle, unsigned long milliseconds, int alertable);
 extern "C" __declspec(dllimport) int __stdcall ReleaseSemaphore(void* handle, long releaseCount, long* previousCount);
 
-struct Job {
+struct hkTask {
     virtual void slot_0();
     virtual void slot_1();
-    virtual void slot_2();
+    virtual void getClassType();
     virtual void DeleteThis();
     virtual void Run();
-    uint32_t memSizeAndRefCount;
+    uint32_t m_memSizeAndRefCount;
 };
 
 struct Entry {
-    Job* job;
+    hkTask* job;
     int state;
     int field_0c;
 };
@@ -5884,15 +5884,15 @@ extern void* bhkTaskSchedule_TasksAvailSema;
 extern Group* BSTSingletonSDMBase_pinstanceS_bhkMultithreadedSystem;
 extern char ProcessTaskScheduleFn;
 
-static inline void RemoveReference(Job* job)
+static inline void RemoveReference(hkTask* job)
 {
-    if (static_cast<uint16_t>(job->memSizeAndRefCount >> 16) != 0) {
+    if (static_cast<uint16_t>(job->m_memSizeAndRefCount >> 16) != 0) {
         uint32_t oldValue;
         uint32_t newValue;
         do {
-            oldValue = job->memSizeAndRefCount;
+            oldValue = job->m_memSizeAndRefCount;
             newValue = (oldValue & 0xFFFF0000) | (((oldValue & 0xFFFF) - 1) & 0xFFFF);
-        } while (_InterlockedCompareExchange(&job->memSizeAndRefCount, newValue, oldValue) != oldValue);
+        } while (_InterlockedCompareExchange(&job->m_memSizeAndRefCount, newValue, oldValue) != oldValue);
         if ((newValue & 0xFFFF) == 0)
             job->DeleteThis();
     }
@@ -5933,7 +5933,7 @@ void StepHelper_lambda_6bb8fd84(Queue* arGraph, Pool* apJobList, uint32_t aTotal
         }
         Entry* entries = arGraph->entries;
         for (int index = arGraph->count - 1; index >= 0; --index) {
-            Job* job = entries[index].job;
+            hkTask* job = entries[index].job;
             if (job != 0)
                 RemoveReference(job);
             entries[index].job = 0;
@@ -5950,17 +5950,17 @@ extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(voi
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObjectEx(void* handle, unsigned long milliseconds, int alertable);
 extern "C" __declspec(dllimport) int __stdcall ReleaseSemaphore(void* handle, long releaseCount, long* previousCount);
 
-struct Job {
+struct hkTask {
     virtual void slot_0();
     virtual void slot_1();
-    virtual void slot_2();
+    virtual void getClassType();
     virtual void DeleteThis();
     virtual void Run();
-    uint32_t memSizeAndRefCount;
+    uint32_t m_memSizeAndRefCount;
 };
 
 struct Entry {
-    Job* job;
+    hkTask* job;
     int state;
     int field_0c;
 };
@@ -5991,15 +5991,15 @@ extern void* bhkTaskSchedule_TasksAvailSema;
 extern Group* BSTSingletonSDMBase_pinstanceS_bhkMultithreadedSystem;
 extern char ProcessTaskScheduleFn;
 
-static inline void RemoveReference(Job* job)
+static inline void RemoveReference(hkTask* job)
 {
-    if (static_cast<uint16_t>(job->memSizeAndRefCount >> 16) != 0) {
+    if (static_cast<uint16_t>(job->m_memSizeAndRefCount >> 16) != 0) {
         uint32_t oldValue;
         uint32_t newValue;
         do {
-            oldValue = job->memSizeAndRefCount;
+            oldValue = job->m_memSizeAndRefCount;
             newValue = (oldValue & 0xFFFF0000) | (((oldValue & 0xFFFF) - 1) & 0xFFFF);
-        } while (_InterlockedCompareExchange(&job->memSizeAndRefCount, newValue, oldValue) != oldValue);
+        } while (_InterlockedCompareExchange(&job->m_memSizeAndRefCount, newValue, oldValue) != oldValue);
         if ((newValue & 0xFFFF) == 0)
             job->DeleteThis();
     }
@@ -6040,7 +6040,7 @@ void StepHelper_lambda_9506c988(Queue* arGraph, Pool* apJobList, uint32_t aTotal
         }
         Entry* entries = arGraph->entries;
         for (int index = arGraph->count - 1; index >= 0; --index) {
-            Job* job = entries[index].job;
+            hkTask* job = entries[index].job;
             if (job != 0)
                 RemoveReference(job);
             entries[index].job = 0;
@@ -6057,17 +6057,17 @@ extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(voi
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObjectEx(void* handle, unsigned long milliseconds, int alertable);
 extern "C" __declspec(dllimport) int __stdcall ReleaseSemaphore(void* handle, long releaseCount, long* previousCount);
 
-struct Job {
+struct hkTask {
     virtual void slot_0();
     virtual void slot_1();
-    virtual void slot_2();
+    virtual void getClassType();
     virtual void DeleteThis();
     virtual void Run();
-    uint32_t memSizeAndRefCount;
+    uint32_t m_memSizeAndRefCount;
 };
 
 struct Entry {
-    Job* job;
+    hkTask* job;
     int state;
     int field_0c;
 };
@@ -6098,15 +6098,15 @@ extern void* bhkTaskSchedule_TasksAvailSema;
 extern Group* BSTSingletonSDMBase_pinstanceS_bhkMultithreadedSystem;
 extern char ProcessTaskScheduleFn;
 
-static inline void RemoveReference(Job* job)
+static inline void RemoveReference(hkTask* job)
 {
-    if (static_cast<uint16_t>(job->memSizeAndRefCount >> 16) != 0) {
+    if (static_cast<uint16_t>(job->m_memSizeAndRefCount >> 16) != 0) {
         uint32_t oldValue;
         uint32_t newValue;
         do {
-            oldValue = job->memSizeAndRefCount;
+            oldValue = job->m_memSizeAndRefCount;
             newValue = (oldValue & 0xFFFF0000) | (((oldValue & 0xFFFF) - 1) & 0xFFFF);
-        } while (_InterlockedCompareExchange(&job->memSizeAndRefCount, newValue, oldValue) != oldValue);
+        } while (_InterlockedCompareExchange(&job->m_memSizeAndRefCount, newValue, oldValue) != oldValue);
         if ((newValue & 0xFFFF) == 0)
             job->DeleteThis();
     }
@@ -6147,7 +6147,7 @@ void StepHelper_lambda_a931b903(Queue* arGraph, Pool* apJobList, uint32_t aTotal
         }
         Entry* entries = arGraph->entries;
         for (int index = arGraph->count - 1; index >= 0; --index) {
-            Job* job = entries[index].job;
+            hkTask* job = entries[index].job;
             if (job != 0)
                 RemoveReference(job);
             entries[index].job = 0;
@@ -6164,17 +6164,17 @@ extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(voi
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObjectEx(void* handle, unsigned long milliseconds, int alertable);
 extern "C" __declspec(dllimport) int __stdcall ReleaseSemaphore(void* handle, long releaseCount, long* previousCount);
 
-struct Job {
+struct hkTask {
     virtual void slot_0();
     virtual void slot_1();
-    virtual void slot_2();
+    virtual void getClassType();
     virtual void DeleteThis();
     virtual void Run();
-    uint32_t memSizeAndRefCount;
+    uint32_t m_memSizeAndRefCount;
 };
 
 struct Entry {
-    Job* job;
+    hkTask* job;
     int state;
     int field_0c;
 };
@@ -6205,15 +6205,15 @@ extern void* bhkTaskSchedule_TasksAvailSema;
 extern Group* BSTSingletonSDMBase_pinstanceS_bhkMultithreadedSystem;
 extern char ProcessTaskScheduleFn;
 
-static inline void RemoveReference(Job* job)
+static inline void RemoveReference(hkTask* job)
 {
-    if (static_cast<uint16_t>(job->memSizeAndRefCount >> 16) != 0) {
+    if (static_cast<uint16_t>(job->m_memSizeAndRefCount >> 16) != 0) {
         uint32_t oldValue;
         uint32_t newValue;
         do {
-            oldValue = job->memSizeAndRefCount;
+            oldValue = job->m_memSizeAndRefCount;
             newValue = (oldValue & 0xFFFF0000) | (((oldValue & 0xFFFF) - 1) & 0xFFFF);
-        } while (_InterlockedCompareExchange(&job->memSizeAndRefCount, newValue, oldValue) != oldValue);
+        } while (_InterlockedCompareExchange(&job->m_memSizeAndRefCount, newValue, oldValue) != oldValue);
         if ((newValue & 0xFFFF) == 0)
             job->DeleteThis();
     }
@@ -6254,7 +6254,7 @@ void StepHelper_lambda_b42a698c(Queue* arGraph, Pool* apJobList, uint32_t aTotal
         }
         Entry* entries = arGraph->entries;
         for (int index = arGraph->count - 1; index >= 0; --index) {
-            Job* job = entries[index].job;
+            hkTask* job = entries[index].job;
             if (job != 0)
                 RemoveReference(job);
             entries[index].job = 0;
@@ -6271,17 +6271,17 @@ extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(voi
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObjectEx(void* handle, unsigned long milliseconds, int alertable);
 extern "C" __declspec(dllimport) int __stdcall ReleaseSemaphore(void* handle, long releaseCount, long* previousCount);
 
-struct Job {
+struct hkTask {
     virtual void slot_0();
     virtual void slot_1();
-    virtual void slot_2();
+    virtual void getClassType();
     virtual void DeleteThis();
     virtual void Run();
-    uint32_t memSizeAndRefCount;
+    uint32_t m_memSizeAndRefCount;
 };
 
 struct Entry {
-    Job* job;
+    hkTask* job;
     int state;
     int field_0c;
 };
@@ -6312,15 +6312,15 @@ extern void* bhkTaskSchedule_TasksAvailSema;
 extern Group* BSTSingletonSDMBase_pinstanceS_bhkMultithreadedSystem;
 extern char ProcessTaskScheduleFn;
 
-static inline void RemoveReference(Job* job)
+static inline void RemoveReference(hkTask* job)
 {
-    if (static_cast<uint16_t>(job->memSizeAndRefCount >> 16) != 0) {
+    if (static_cast<uint16_t>(job->m_memSizeAndRefCount >> 16) != 0) {
         uint32_t oldValue;
         uint32_t newValue;
         do {
-            oldValue = job->memSizeAndRefCount;
+            oldValue = job->m_memSizeAndRefCount;
             newValue = (oldValue & 0xFFFF0000) | (((oldValue & 0xFFFF) - 1) & 0xFFFF);
-        } while (_InterlockedCompareExchange(&job->memSizeAndRefCount, newValue, oldValue) != oldValue);
+        } while (_InterlockedCompareExchange(&job->m_memSizeAndRefCount, newValue, oldValue) != oldValue);
         if ((newValue & 0xFFFF) == 0)
             job->DeleteThis();
     }
@@ -6361,7 +6361,7 @@ void StepHelper_lambda_eb280a05(Queue* arGraph, Pool* apJobList, uint32_t aTotal
         }
         Entry* entries = arGraph->entries;
         for (int index = arGraph->count - 1; index >= 0; --index) {
-            Job* job = entries[index].job;
+            hkTask* job = entries[index].job;
             if (job != 0)
                 RemoveReference(job);
             entries[index].job = 0;
@@ -6378,22 +6378,22 @@ struct NiAVObject;
 struct SceneNode;
 
 // Reference-counted base: the count follows the vtable and slot 1 frees the object.
-struct RefCountedObject
+struct NiRefObject
 {
-    virtual ~RefCountedObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
 
     void DecRefCount()
     {
-        if (_InterlockedDecrement(&refCount) == 0)
+        if (_InterlockedDecrement(&m_uiRefCount) == 0)
             DeleteThis();
     }
 
-    long refCount;
+    long m_uiRefCount;
 };
 
 // The object attached to a scene object at 0x100; it points back at its owner.
-struct NiCollisionObject : RefCountedObject
+struct NiCollisionObject : NiRefObject
 {
     virtual void GetRTTI();
     virtual void Slot18();
@@ -6438,7 +6438,7 @@ struct NiCollisionObject : RefCountedObject
     NiAVObject* m_pkSceneObject;
 };
 
-struct NiAVObject : RefCountedObject
+struct NiAVObject : NiRefObject
 {
     virtual void GetRTTI();
     virtual void Slot18();
@@ -6583,7 +6583,7 @@ extern const void* hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpBodyManager_vft
 class hknpWorld;
 class hknpBodyManager;
 
-class HeapAllocator
+class hkMemoryAllocator
 {
 public:
     virtual void V00();
@@ -6593,7 +6593,7 @@ public:
 struct MemoryRouter
 {
     uint8_t unk00[0x58];
-    HeapAllocator* heap;
+    hkMemoryAllocator* heap;
 };
 
 typedef void (*BodyManagerCallback)(hknpWorld* world, hknpBodyManager* manager);
@@ -9308,7 +9308,7 @@ class hclBSWorld {
 public:
     virtual void Fn0();
     virtual void Fn1();
-    virtual void Fn2();
+    virtual void getClassType();
     virtual void DeleteThis();
 
     union {
@@ -9368,16 +9368,16 @@ void hkRefPtr_hknpScaledConvexShape_dtor(SharedObject** slot)
 
 // @f4 0x141d78710
 namespace ns_bhkCharProxyManager_DeferredHkObjectInteractionsCmd_dtor {
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
-extern Allocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 struct DeferredHkObjectInteractionsCmd {
     uint32_t field00;
@@ -9394,8 +9394,8 @@ void bhkCharProxyManager_DeferredHkObjectInteractionsCmd_dtor(DeferredHkObjectIn
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 48;
-        Allocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->unk20(buffer->ObjectInteractionsA_m_data, bytes);
+        hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
+        allocator->bufFree(buffer->ObjectInteractionsA_m_data, bytes);
     }
     buffer->ObjectInteractionsA_m_data = 0;
     buffer->ObjectInteractionsA_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
@@ -9593,15 +9593,15 @@ void DeferredPhysicsWorld_hknpBSScaleConvexShapeCommand_dtor(hknpBSScaleConvexSh
 
 // @f4 0x141d78a90
 namespace ns_hknpBSWorld_dtor {
-class AllocatorHeap
+class hkMemoryAllocator
 {
 public:
     virtual void Slot0();
-    virtual void Slot1();
+    virtual void blockAlloc();
     virtual void Free(void* data, int size);
 };
 
-extern AllocatorHeap hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 class hknpBSWorldBase_hknpWorld_dtor
 {
@@ -9624,7 +9624,7 @@ struct Array
     {
         if (!(flags & DONT_DEALLOCATE_FLAG))
         {
-            AllocatorHeap& heap = hkContainerHeapAllocator_s_alloc;
+            hkMemoryAllocator& heap = hkContainerHeapAllocator_s_alloc;
             heap.Free(data, count * 8 + 8);
         }
     }
@@ -10577,17 +10577,17 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long a_ind
 // hknpBSWorld_operator_delete: frees a block through the current thread's allocator, using the block's
 // recorded size unless it is unknown (0xFFFF), in which case the caller's size is used.
 
-struct ThreadAllocator
+struct hkMemoryAllocator
 {
     virtual void Unk_00();
-    virtual void Unk_01();
+    virtual void blockAlloc();
     virtual void Free(void* a_block, unsigned int a_size);
 };
 
 struct ThreadMemoryContext
 {
     unsigned char pad00[0x58];
-    ThreadAllocator* allocator;
+    hkMemoryAllocator* allocator;
 };
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -11098,7 +11098,7 @@ struct Object;
 struct Result0;
 struct Result2;
 struct Result4;
-class Type4_58;
+class hkMemoryAllocator;
 
 struct Object
 {
@@ -11125,16 +11125,16 @@ struct Result2
 struct Result4
 {
 	char pad00[0x58];
-	Type4_58* p58;
+	hkMemoryAllocator* p58;
 };
 
-class Type4_58
+class hkMemoryAllocator
 {
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2(Object*, unsigned int);
+	virtual void blockAlloc();
+	virtual void blockFree(Object*, unsigned int);
 };
 
 extern unsigned int hkMemoryRouter_s_memoryRouter;
@@ -11163,7 +11163,7 @@ Object* bhkBlockStreamAllocator_2048_scalar_deleting_dtor(Object* apThis, unsign
 	v3 = (unsigned short)v2;
 	}
 	Result4* r4 = (Result4*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-	r4->p58->V2(apThis, v3);
+	r4->p58->blockFree(apThis, v3);
 	}
 	return apThis;
 }
@@ -11226,10 +11226,10 @@ namespace ns_hkSignal2_Slot_scalar_deleting_dtor_hknpConstraintManager {
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long index);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
-class MemoryAllocator
+class hkMemoryAllocator
 {
 public:
-    virtual ~MemoryAllocator();
+    virtual ~hkMemoryAllocator();
     virtual void* BlockAlloc(int32_t bytes);
     virtual void BlockFree(void* block, int32_t bytes);
 };
@@ -11243,16 +11243,16 @@ struct StackAllocator
     void* limit;
     void* firstNonLifoEnd;
     void* cachedEmptySlab;
-    MemoryAllocator* slabAllocator;
-    MemoryAllocator* largeAllocator;
-    MemoryAllocator* internalAllocator;
+    hkMemoryAllocator* slabAllocator;
+    hkMemoryAllocator* largeAllocator;
+    hkMemoryAllocator* internalAllocator;
 };
 
 struct MemoryRouter
 {
     StackAllocator stack;
-    MemoryAllocator* temporary;
-    MemoryAllocator* heap;
+    hkMemoryAllocator* temporary;
+    hkMemoryAllocator* heap;
 };
 
 class hkSlot
@@ -11562,7 +11562,7 @@ hknpBSShapeCodec g_shapeCodec;
 // @f4 0x141d7a180
 namespace ns_hknpBSWorld_scalar_deleting_dtor {
 struct hknpBSWorld;
-struct Object2;
+struct hkMemoryAllocator;
 struct Object3;
 struct Object4;
 
@@ -11579,11 +11579,11 @@ struct hknpBSWorld
     int ConstrainedBodyFromBody_m_hashMod; // +0x724
 };
 
-struct Object2
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void* vf2(void*, int);
+    virtual void blockAlloc();
+    virtual void* blockFree(void*, int);
 };
 
 struct Object3
@@ -11595,8 +11595,8 @@ struct Object3
 struct Object4
 {
     virtual void vf1() throw();
-    virtual void vf0();
-    virtual void* vf2(void*, int);
+    virtual void blockAlloc();
+    virtual void* blockFree(void*, int);
 };
 
 extern int32_t hkMemoryRouter_s_memoryRouter;
@@ -11611,9 +11611,9 @@ void* hknpBSWorld_scalar_deleting_dtor(hknpBSWorld* apArg1, unsigned int apArg2)
     apArg1->m0 = hknpBSWorld_vftable;
     if (0 == ((&apArg1->ConstrainedBodyFromBody_m_numElems)[0] & 0x80000000))
     {
-        auto t1 = (Object2*)hkContainerHeapAllocator_s_alloc;
+        auto t1 = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
         auto t2 = apArg1->ConstrainedBodyFromBody_m_elem;
-        (t1)->vf2(t2, apArg1->ConstrainedBodyFromBody_m_hashMod * 8 + 8);
+        (t1)->blockFree(t2, apArg1->ConstrainedBodyFromBody_m_hashMod * 8 + 8);
     }
     BSTScatterTableBase_dtor_hknpBodyId_BSTSetKeyValuePolicy(&apArg1->m6e8);
     hknpWorld_dtor(apArg1);
@@ -11626,7 +11626,7 @@ void* hknpBSWorld_scalar_deleting_dtor(hknpBSWorld* apArg1, unsigned int apArg2)
             value4 = apArg1->ma;
         }
         Object3* __restrict result4 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        result4->m58->vf2(apArg1, value4);
+        result4->m58->blockFree(apArg1, value4);
         value7 = value4;
     }
     return apArg1;
@@ -12315,7 +12315,7 @@ namespace ns_BSTArray_Clear_DeferredHkObjectInteractionsCmd {
 struct Object;
 struct Object2;
 struct Object3;
-struct Object4;
+struct hkMemoryAllocator;
 
 struct Object
 {
@@ -12337,13 +12337,13 @@ struct Object3
     int mc; // +0xc
 };
 
-struct Object4
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void* vf4(void*, int);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void* bufFree(void*, int);
 };
 
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
@@ -12367,7 +12367,7 @@ void BSTArray_Clear_DeferredHkObjectInteractionsCmd(Object* apArg1, unsigned cha
                 ((Object3*)((uint8_t*)cur - 0xc))->m8 = 0;
                 if (value5 >= 0)
                 {
-                    ((Object4*)hkContainerHeapAllocator_s_alloc)->vf4(((Object3*)((uint8_t*)cur - 0xc))->m0, ((value5 & 0x3fffffff) + (value5 & 0x3fffffff) * 2) * 0x10);
+                    ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(((Object3*)((uint8_t*)cur - 0xc))->m0, ((value5 & 0x3fffffff) + (value5 & 0x3fffffff) * 2) * 0x10);
                 }
                 ((Object3*)((uint8_t*)cur - 0xc))->m0 = 0;
                 ((Object3*)((uint8_t*)cur - 0xc))->mc = 0x80000000;
@@ -12599,11 +12599,11 @@ void EntryArray::BSTArray_Clear_NiPointer_bhkNPCollisionObject(bool abFreeMemory
 // @f4 0x141d7aed0
 namespace ns_BSTArray_Clear_hkRefPtr {
 // An object whose low 16 bits at +08 hold the reference count.
-class RefCountedObject {
+class hkReferencedObject {
 public:
     virtual void Unk00();
     virtual void Unk01();
-    virtual void Unk02();
+    virtual void getClassType();
     virtual void DeleteThis();
 
     void DecRef()
@@ -12629,11 +12629,11 @@ struct RefCountedArray {
 
 void BSTArray_Clear_hkRefPtr(RefCountedArray* array, bool abFreeMemory)
 {
-    RefCountedObject** item = static_cast<RefCountedObject**>(array->allocator.data);
+    hkReferencedObject** item = static_cast<hkReferencedObject**>(array->allocator.data);
     if (item) {
         uint32_t size = array->base.size;
         for (uint32_t i = 0; i < size; ++i) {
-            RefCountedObject* object = *item;
+            hkReferencedObject* object = *item;
             if (object && (uint16_t)(object->refCount >> 16) != 0) {
                 object->DecRef();
             }
@@ -13236,17 +13236,17 @@ void BSTSingletonSDMBase_InitSDM_bhkMultithreadedSystem()
 // @f4 0x141d7baa0
 namespace ns_BSTSingletonSDM_KillSDM_bhkBipedOrientationController {
 // Object held by the global pointer BSTSingletonSDMBase_pinstanceS_bhkBipedOrientationController; its first virtual slot releases it.
-class ReleasableObject
+class bhkBipedOrientationController
 {
 public:
     virtual void Release(bool freeMemory);
 };
 
-extern ReleasableObject* BSTSingletonSDMBase_pinstanceS_bhkBipedOrientationController;
+extern bhkBipedOrientationController* BSTSingletonSDMBase_pinstanceS_bhkBipedOrientationController;
 
 void BSTSingletonSDM_KillSDM_bhkBipedOrientationController(void)
 {
-    ReleasableObject* object = BSTSingletonSDMBase_pinstanceS_bhkBipedOrientationController;
+    bhkBipedOrientationController* object = BSTSingletonSDMBase_pinstanceS_bhkBipedOrientationController;
     if (object != NULL) {
         object->Release(false);
         BSTSingletonSDMBase_pinstanceS_bhkBipedOrientationController = NULL;
@@ -13257,12 +13257,12 @@ void BSTSingletonSDM_KillSDM_bhkBipedOrientationController(void)
 // @f4 0x141d7bad0
 namespace ns_BSTSingletonSDM_bhkCollisionFilter_BSTSingletonSDMOpStaticBuffer_KillSDM {
 // bhkCollisionFilter: the singleton object (destroyed through its virtual destructor).
-class BhkCollisionFilter {
+class bhkCollisionFilter {
 public:
-    virtual ~BhkCollisionFilter();
+    virtual ~bhkCollisionFilter();
 };
 
-extern BhkCollisionFilter* BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter_global;  // the singleton, constructed in a static buffer
+extern bhkCollisionFilter* BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDM<bhkCollisionFilter,BSTSingletonSDMOpStaticBuffer>
 struct BhkCollisionFilterSDM {
@@ -13274,7 +13274,7 @@ struct BhkCollisionFilterSDM {
 void BhkCollisionFilterSDM::KillSDM()
 {
     if (BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter_global) {
-        BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter_global->~BhkCollisionFilter();
+        BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter_global->~bhkCollisionFilter();
         BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter_global = nullptr;
     }
 }
@@ -13298,12 +13298,12 @@ void BSTSingletonSDM_KillSDM_bhkMultithreadedSystem()
 // @f4 0x141d7bb30
 namespace ns_BSTSingletonSDM_hknpBSShapeCodec_BSTSingletonSDMOpStaticBuffer_KillSDM {
 // hknpBSShapeCodec: the singleton object (destroyed through its virtual destructor).
-class HknpBSShapeCodec {
+class hknpBSShapeCodec {
 public:
-    virtual ~HknpBSShapeCodec();
+    virtual ~hknpBSShapeCodec();
 };
 
-extern HknpBSShapeCodec* BSTSingletonSDMBase_pinstanceS_hknpBSShapeCodec;  // the singleton, constructed in a static buffer
+extern hknpBSShapeCodec* BSTSingletonSDMBase_pinstanceS_hknpBSShapeCodec;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDM<hknpBSShapeCodec,BSTSingletonSDMOpStaticBuffer>
 struct HknpBSShapeCodecSDM {
@@ -13315,7 +13315,7 @@ struct HknpBSShapeCodecSDM {
 void HknpBSShapeCodecSDM::KillSDM()
 {
     if (BSTSingletonSDMBase_pinstanceS_hknpBSShapeCodec) {
-        BSTSingletonSDMBase_pinstanceS_hknpBSShapeCodec->~HknpBSShapeCodec();
+        BSTSingletonSDMBase_pinstanceS_hknpBSShapeCodec->~hknpBSShapeCodec();
         BSTSingletonSDMBase_pinstanceS_hknpBSShapeCodec = nullptr;
     }
 }
@@ -13324,12 +13324,12 @@ void HknpBSShapeCodecSDM::KillSDM()
 // @f4 0x141d7bb60
 namespace ns_BSTSingletonSDM_KillSDM_hknpBackfaceCollisionModifier {
 // hknpBackfaceCollisionModifier: the singleton object (destroyed through its virtual destructor).
-class HknpBackfaceCollisionModifier {
+class hknpBackfaceCollisionModifier {
 public:
-    virtual ~HknpBackfaceCollisionModifier();
+    virtual ~hknpBackfaceCollisionModifier();
 };
 
-extern HknpBackfaceCollisionModifier* BSTSingletonSDMBase_pinstanceS_hknpBackfaceCollisionModifier;  // the singleton, constructed in a static buffer
+extern hknpBackfaceCollisionModifier* BSTSingletonSDMBase_pinstanceS_hknpBackfaceCollisionModifier;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDM<hknpBackfaceCollisionModifier,BSTSingletonSDMOpStaticBuffer>
 struct HknpBackfaceCollisionModifierSDM {
@@ -13341,7 +13341,7 @@ struct HknpBackfaceCollisionModifierSDM {
 void HknpBackfaceCollisionModifierSDM::KillSDM()
 {
     if (BSTSingletonSDMBase_pinstanceS_hknpBackfaceCollisionModifier) {
-        BSTSingletonSDMBase_pinstanceS_hknpBackfaceCollisionModifier->~HknpBackfaceCollisionModifier();
+        BSTSingletonSDMBase_pinstanceS_hknpBackfaceCollisionModifier->~hknpBackfaceCollisionModifier();
         BSTSingletonSDMBase_pinstanceS_hknpBackfaceCollisionModifier = nullptr;
     }
 }
@@ -13350,12 +13350,12 @@ void HknpBackfaceCollisionModifierSDM::KillSDM()
 // @f4 0x141d7bb90
 namespace ns_BSTSingletonSDMBase_KillSDM_bhkBipedOrientationController {
 // bhkBipedOrientationController: the singleton object (destroyed through its virtual destructor).
-class BhkBipedOrientationController {
+class bhkBipedOrientationController {
 public:
-    virtual ~BhkBipedOrientationController();
+    virtual ~bhkBipedOrientationController();
 };
 
-extern BhkBipedOrientationController* BSTSingletonSDMBase_pinstanceS_bhkBipedOrientationController_global;  // the singleton, constructed in a static buffer
+extern bhkBipedOrientationController* BSTSingletonSDMBase_pinstanceS_bhkBipedOrientationController_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<bhkBipedOrientationController,BSTSingletonSDMOpStaticBuffer<bhkBipedOrientationController>>>
 struct BhkBipedOrientationControllerSDMBase {
@@ -13367,7 +13367,7 @@ struct BhkBipedOrientationControllerSDMBase {
 void BhkBipedOrientationControllerSDMBase::KillSDM()
 {
     if (BSTSingletonSDMBase_pinstanceS_bhkBipedOrientationController_global) {
-        BSTSingletonSDMBase_pinstanceS_bhkBipedOrientationController_global->~BhkBipedOrientationController();
+        BSTSingletonSDMBase_pinstanceS_bhkBipedOrientationController_global->~bhkBipedOrientationController();
         BSTSingletonSDMBase_pinstanceS_bhkBipedOrientationController_global = nullptr;
     }
 }
@@ -13376,12 +13376,12 @@ void BhkBipedOrientationControllerSDMBase::KillSDM()
 // @f4 0x141d7bbc0
 namespace ns_BSTSingletonSDMBase_KillSDM_bhkCollisionFilter {
 // bhkCollisionFilter: the singleton object (destroyed through its virtual destructor).
-class BhkCollisionFilter {
+class bhkCollisionFilter {
 public:
-    virtual ~BhkCollisionFilter();
+    virtual ~bhkCollisionFilter();
 };
 
-extern BhkCollisionFilter* BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter_global;  // the singleton, constructed in a static buffer
+extern bhkCollisionFilter* BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<bhkCollisionFilter,BSTSingletonSDMOpStaticBuffer<bhkCollisionFilter>>>
 struct BhkCollisionFilterSDMBase {
@@ -13393,7 +13393,7 @@ struct BhkCollisionFilterSDMBase {
 void BhkCollisionFilterSDMBase::KillSDM()
 {
     if (BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter_global) {
-        BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter_global->~BhkCollisionFilter();
+        BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter_global->~bhkCollisionFilter();
         BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter_global = nullptr;
     }
 }
@@ -13417,12 +13417,12 @@ void BSTSingletonSDMBase_KillSDM_bhkMultithreadedSystem()
 // @f4 0x141d7bc20
 namespace ns_BSTSingletonSDMBase_KillSDM_hknpBSShapeCodec {
 // hknpBSShapeCodec: the singleton object (destroyed through its virtual destructor).
-class HknpBSShapeCodec {
+class hknpBSShapeCodec {
 public:
-    virtual ~HknpBSShapeCodec();
+    virtual ~hknpBSShapeCodec();
 };
 
-extern HknpBSShapeCodec* BSTSingletonSDMBase_pinstanceS_hknpBSShapeCodec;  // the singleton, constructed in a static buffer
+extern hknpBSShapeCodec* BSTSingletonSDMBase_pinstanceS_hknpBSShapeCodec;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<hknpBSShapeCodec,BSTSingletonSDMOpStaticBuffer<hknpBSShapeCodec>>>
 struct HknpBSShapeCodecSDMBase {
@@ -13434,7 +13434,7 @@ struct HknpBSShapeCodecSDMBase {
 void HknpBSShapeCodecSDMBase::KillSDM()
 {
     if (BSTSingletonSDMBase_pinstanceS_hknpBSShapeCodec) {
-        BSTSingletonSDMBase_pinstanceS_hknpBSShapeCodec->~HknpBSShapeCodec();
+        BSTSingletonSDMBase_pinstanceS_hknpBSShapeCodec->~hknpBSShapeCodec();
         BSTSingletonSDMBase_pinstanceS_hknpBSShapeCodec = nullptr;
     }
 }
@@ -13443,12 +13443,12 @@ void HknpBSShapeCodecSDMBase::KillSDM()
 // @f4 0x141d7bc50
 namespace ns_BSTSingletonSDMBase_KillSDM_hknpBackfaceCollisionModifier {
 // hknpBackfaceCollisionModifier: the singleton object (destroyed through its virtual destructor).
-class HknpBackfaceCollisionModifier {
+class hknpBackfaceCollisionModifier {
 public:
-    virtual ~HknpBackfaceCollisionModifier();
+    virtual ~hknpBackfaceCollisionModifier();
 };
 
-extern HknpBackfaceCollisionModifier* BSTSingletonSDMBase_pinstanceS_hknpBackfaceCollisionModifier;  // the singleton, constructed in a static buffer
+extern hknpBackfaceCollisionModifier* BSTSingletonSDMBase_pinstanceS_hknpBackfaceCollisionModifier;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<hknpBackfaceCollisionModifier,BSTSingletonSDMOpStaticBuffer<hknpBackfaceCollisionModifier>>>
 struct HknpBackfaceCollisionModifierSDMBase {
@@ -13460,7 +13460,7 @@ struct HknpBackfaceCollisionModifierSDMBase {
 void HknpBackfaceCollisionModifierSDMBase::KillSDM()
 {
     if (BSTSingletonSDMBase_pinstanceS_hknpBackfaceCollisionModifier) {
-        BSTSingletonSDMBase_pinstanceS_hknpBackfaceCollisionModifier->~HknpBackfaceCollisionModifier();
+        BSTSingletonSDMBase_pinstanceS_hknpBackfaceCollisionModifier->~hknpBackfaceCollisionModifier();
         BSTSingletonSDMBase_pinstanceS_hknpBackfaceCollisionModifier = nullptr;
     }
 }
@@ -14065,25 +14065,25 @@ public:
 };
 
 
-struct hkRefObj {
+struct hkReferencedObject {
     virtual void v0();
     virtual void v1();
-    virtual void v2();
+    virtual void getClassType();
     virtual void removeReferenceLockUnchecked();
     union {
         struct {
             uint16_t memSizeAndFlags;
             uint16_t refCount;
         };
-        long memSizeAndRefCount;
+        long m_memSizeAndRefCount;
     };
     void removeReference() {
         if (refCount != 0) {
             long cur, next;
             do {
-                cur = memSizeAndRefCount;
+                cur = m_memSizeAndRefCount;
                 next = (cur & ~0xffff) | ((cur - 1) & 0xffff);
-            } while (_InterlockedCompareExchange(&memSizeAndRefCount, next, cur) != cur);
+            } while (_InterlockedCompareExchange(&m_memSizeAndRefCount, next, cur) != cur);
             if ((next & 0xffff) == 0) {
                 removeReferenceLockUnchecked();
             }
@@ -14092,7 +14092,7 @@ struct hkRefObj {
 };
 
 struct Elem {
-    hkRefObj* ptr;
+    hkReferencedObject* ptr;
     Elem() : ptr(0) {}
     ~Elem() {
         if (ptr) {

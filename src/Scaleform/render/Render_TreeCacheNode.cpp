@@ -419,7 +419,7 @@ struct SortKey
 struct SortKeyInterface
 {
     virtual void vf0();
-    virtual void vf1(void*, SortKey*, void*);
+    virtual void AddRef(void*, SortKey*, void*);
 };
 
 extern unsigned char Scaleform_Render_TreeCacheMeshBase_vftable[];
@@ -450,7 +450,7 @@ TreeCacheMeshBase* Scaleform_Render_TreeCacheMeshBase_ctor(TreeCacheMeshBase* ap
     SortKeyInterface* value = hoist1;
     void* hoist0 = key->Data;
     apArg1->SorterShapeNode_Key_Data = hoist0;
-    value->vf1(hoist0, key, prenderer2D);
+    value->AddRef(hoist0, key, prenderer2D);
     (&apArg1->SorterShapeNode_pBundle)[0] = 0;
     apArg1->SorterShapeNode_pSourceNode = apArg1;
     apArg1->SorterShapeNode_Removed = 0;
@@ -507,7 +507,7 @@ TreeCacheNode::TreeCacheNode(void* pnode, void* prenderer2D, unsigned int flags)
 
 // @f4 0x14235f5d0
 namespace ns_Scaleform_Render_FixedSizeArray_Scaleform_Render_Rect2F_dtor {
-class DispatchInterface_29 {
+class MemoryHeap {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -534,7 +534,7 @@ uint64_t Scaleform_Render_FixedSizeArray_Scaleform_Render_Rect2F_dtor(uint64_t s
         return (self + 0xf & 0xfffffffffffffff0ULL);
     }
     const uint64_t value3 = Scaleform_Memory_pGlobalHeap;
-    return reinterpret_cast<DispatchInterface_29*>(value3)->Invoke(value1);
+    return reinterpret_cast<MemoryHeap*>(value3)->Invoke(value1);
 }
 }   // namespace ns_Scaleform_Render_FixedSizeArray_Scaleform_Render_Rect2F_dtor
 
@@ -2759,23 +2759,23 @@ void Scaleform_Render_DepthUpdateArrayPOD_Scaleform_Render_TreeCacheNode_Link(Po
 
 // @f4 0x142361ef0
 namespace ns_Scaleform_Render_SortKey_MatchSingleItemOverlap {
-struct Target
+struct SortKeyInterface
 {
     uint8_t unknown000[0xc];
-    uint32_t unknown00c;
+    uint32_t Flags;
 };
 
 struct SortKey
 {
-    Target* pImpl;
+    SortKeyInterface* pImpl;
     uint64_t Data;
     bool MatchSingleItemOverlap(SortKey* right);
 };
 
 bool SortKey::MatchSingleItemOverlap(SortKey* other)
 {
-    Target* target = pImpl;
-    uint32_t flags = target->unknown00c;
+    SortKeyInterface* target = pImpl;
+    uint32_t flags = target->Flags;
     if (flags & 0x8000)
         return false;
     return Data == other->Data && target == other->pImpl && (flags & 0x4000) != 0;
@@ -3620,23 +3620,23 @@ namespace ns_Scaleform_Render_TreeCacheContainer_forceUpdateImages {
 struct NodeBase
 {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
+    virtual void HandleChanges();
+    virtual void UpdateChildSubtree();
+    virtual void HandleRemoveNode();
+    virtual void UpdateTransform();
+    virtual void propagateMaskFlag();
+    virtual void propagateScale9Flag();
+    virtual void propagateEdgeAA();
+    virtual void propagate3DFlag();
+    virtual void UpdateBundlePattern();
+    virtual void GetPatternChain();
+    virtual void IsPatternChainValid();
+    virtual void forceUpdateImages();
 };
 
 struct TreeCacheNode : NodeBase
 {
-    uint8_t unknown008[8];
+    uint8_t HandleChanges[8];
     TreeCacheNode* next;
 };
 
@@ -3654,7 +3654,7 @@ void Scaleform_Render_TreeCacheContainer_forceUpdateImages(TreeCacheContainer* o
     TreeCacheNode** endSlot = &object->unknown070;
     while (current != (TreeCacheNode*)(endSlot ? endSlot - 1 : nullptr))
     {
-        current->unknown060();
+        current->forceUpdateImages();
         current = current->next;
     }
 }
@@ -3688,17 +3688,17 @@ class Freer
 {
 public:
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
-    virtual void Slot8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void Slot9();
     virtual void Slot10();
-    virtual void Slot11();
+    virtual void Realloc();
     virtual void Free(void* block);
 };
 
@@ -5228,7 +5228,7 @@ struct PageEntry {
 struct EntryPage {
     uint8_t unk00[0x28];
     NodeDataTable* table;  // +0x28
-    uint64_t unk30;
+    uint64_t pTempPage;
     PageEntry entries[1];  // +0x38
 };
 
@@ -5241,9 +5241,9 @@ struct TransformArgs {
 
 struct TreeNode {
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
+    virtual void HandleChanges();
+    virtual void UpdateChildSubtree();
+    virtual void HandleRemoveNode();
     virtual void Draw(NodeData* data, TransformArgs* state, uint32_t flags);
 
     uint8_t unk08[0x18];

@@ -29,10 +29,10 @@ struct HardwareInfo
 
 extern HardwareInfo* hkSingleton_hkHardwareInfo_s_instance;
 
-struct BlockAllocator
+struct hkMemoryAllocator
 {
     virtual void unk00();
-    virtual void* unk08(int numBytes);
+    virtual void* blockAlloc(int numBytes);
 };
 
 extern DWORD hkMemoryRouter_s_memoryRouter;
@@ -40,12 +40,12 @@ extern DWORD hkMemoryRouter_s_memoryRouter;
 struct MemoryRouter
 {
     char m_pad00[0x58];
-    BlockAllocator* m_heap;
+    hkMemoryAllocator* m_heap;
 };
 
 inline void* heapAlloc(int numBytes)
 {
-    return static_cast<MemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter))->m_heap->unk08(numBytes);
+    return static_cast<MemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter))->m_heap->blockAlloc(numBytes);
 }
 
 struct Result
@@ -344,15 +344,15 @@ void hkgpJobQueue::threadMain() {
 
 // @f4 0x1419ee980
 namespace ns_hkgpJobQueue_threadStart {
-struct Object;
+struct hkMemorySystem;
 
-struct Object
+struct hkMemorySystem
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void* vf3(void*, const char*, int);
-    virtual void* vf4(void*, int);
+    virtual void mainInit();
+    virtual void mainQuit();
+    virtual void* threadInit(void*, const char*, int);
+    virtual void* threadQuit(void*, int);
 };
 
 void* hkMemoryRouter_ctor(void*);
@@ -360,20 +360,20 @@ void* hkMemoryAllocator_dtor(void*);
 void* hkBaseSystem_initThread(void*, void*);
 void* hkBaseSystem_quitThread(void*);
 void* hkgpJobQueue_threadMain(void*);
-Object* hkMemorySystem_getInstance();
+hkMemorySystem* hkMemorySystem_getInstance();
 
 int hkgpJobQueue_threadStart(void* arg)
 {
     unsigned char memoryRouter[128];
     int tmp2;
     hkMemoryRouter_ctor(memoryRouter);
-    Object* result2 = hkMemorySystem_getInstance();
-    result2->vf3(memoryRouter, "hkgpJobsQueue", 3);
+    hkMemorySystem* result2 = hkMemorySystem_getInstance();
+    result2->threadInit(memoryRouter, "hkgpJobsQueue", 3);
     hkBaseSystem_initThread(&tmp2, memoryRouter);
     hkgpJobQueue_threadMain(arg);
     hkBaseSystem_quitThread(&tmp2);
-    Object* result7 = hkMemorySystem_getInstance();
-    result7->vf4(memoryRouter, 3);
+    hkMemorySystem* result7 = hkMemorySystem_getInstance();
+    result7->threadQuit(memoryRouter, 3);
     hkMemoryAllocator_dtor(memoryRouter);
     return 0;
 }
@@ -532,15 +532,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkThread_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 void* target(void* self, uint32_t flags) {

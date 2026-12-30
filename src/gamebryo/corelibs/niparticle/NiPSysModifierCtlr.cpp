@@ -182,10 +182,10 @@ bool NiPSysModifierCtlr_IsEqual(NiPSysModifierCtlr* self, NiPSysModifierCtlr* pk
 namespace ns_NiPSysModifierCtlr_dtor {
 uint64_t BSFixedString_dtor(uint64_t);
 uint64_t NiTimeController_dtor(uint64_t);
-class DispatchInterface141c64950_2f {
+class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 
 extern unsigned char NiPSysModifierCtlr_vftable[];
@@ -202,7 +202,7 @@ uint64_t NiPSysModifierCtlr_dtor(uint64_t self)
     if (atomicValue4 != 0) {
         return NiTimeController_dtor(self);
     }
-    reinterpret_cast<DispatchInterface141c64950_2f*>(value3)->Invoke();
+    reinterpret_cast<NiRefObject*>(value3)->DeleteThis();
     return NiTimeController_dtor(self);
 }
 }   // namespace ns_NiPSysModifierCtlr_dtor

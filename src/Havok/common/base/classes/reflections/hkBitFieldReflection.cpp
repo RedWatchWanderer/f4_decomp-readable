@@ -34,7 +34,7 @@ void finishLoadedObjecthkBitField() {
 // @f4 0x141de6520
 namespace ns_cleanupLoadedObjecthkBitField {
 // The heap every buffer's block comes from: an object with a virtual free entry.
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -43,7 +43,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-extern Allocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 // Frees the buffer's block and marks the buffer empty.
 void cleanupLoadedObjecthkBitField(ValueBuffer* p)
@@ -53,7 +53,7 @@ void cleanupLoadedObjecthkBitField(ValueBuffer* p)
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
-        Allocator* allocator = &hkContainerHeapAllocator_s_alloc;
+        hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
         allocator->Deallocate(p->data, bytes);
     }
     p->data = 0;

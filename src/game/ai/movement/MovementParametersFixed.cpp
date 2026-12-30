@@ -161,14 +161,14 @@ extern "C" const float real_3f800000;
 
 // The reference header every form carries at +0x20: the deleting virtual and the
 // reference count.  src: reasoned name (shared release code)
-struct FormHandleHeader {
+struct NiRefObject {
     virtual void Unknown00();
     virtual void DeleteThis();
-    long handleAndCount;  // +0x08
+    long m_uiRefCount;  // +0x08
 
     inline void Release()
     {
-        if ((_InterlockedDecrement(&handleAndCount) & 0x3FF) == 0)
+        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0)
             DeleteThis();
     }
 };
@@ -176,7 +176,7 @@ struct FormHandleHeader {
 // A form as the handle resolver returns it.  src: reasoned name
 struct FormRef {
     char pad00[0x20];
-    FormHandleHeader header;  // +0x20
+    NiRefObject header;  // +0x20
     char pad30[0x128 - 0x30];
     char target;              // +0x128
 };

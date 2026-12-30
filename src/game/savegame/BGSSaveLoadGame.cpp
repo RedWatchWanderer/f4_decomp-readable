@@ -3061,7 +3061,7 @@ void Table::BSTScatterTableBase_ConditionalRemoveAtImpl_uint(const uint32_t& aKe
 
 // @f4 0x140ce0f90
 namespace ns_BSTArray_ForEach_LoadReconstructedFormFunctor {
-class Target {
+class TESForm {
 public:
     virtual void slot0();
     virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7(); virtual void s8(); virtual void s9(); virtual void s10();
@@ -3073,7 +3073,7 @@ public:
 };
 
 struct Member {
-    Target* target;
+    TESForm* target;
     uint64_t extra;
 };
 
@@ -3090,8 +3090,8 @@ struct LoadReconstructedFormFunctor {
 
 struct Registry;
 extern Registry* pSaveLoadGame;
-void TESObjectCELL_AddReference_TESObjectCELL_Reference(void* owner, Target* target, uint32_t flags);
-void BGSSaveLoadGame_LoadForm_BGSLoadFormBuffer(Registry* registry, Target* target, uint64_t value);
+void TESObjectCELL_AddReference_TESObjectCELL_Reference(void* owner, TESForm* target, uint32_t flags);
+void BGSSaveLoadGame_LoadForm_BGSLoadFormBuffer(Registry* registry, TESForm* target, uint64_t value);
 
 struct Range {
     Range(MemberList* list)
@@ -4693,7 +4693,7 @@ void TESObjectCELL_AddReference_TESObjectCELL_Reference(void* a, void* b, int c)
 void BGSSaveLoadGame_LoadForm_BGSLoadFormBuffer(void* a, void* b, void* c);
 extern void* pSaveLoadGame;
 
-struct Obj
+struct TESForm
 {
     virtual void d0();
     virtual void d1();
@@ -4751,7 +4751,7 @@ struct Obj
 
 struct Arg
 {
-    Obj* obj;
+    TESForm* obj;
 };
 
 int LoadReconstructedFormFunctor_operator_call(Handler* self, Arg* arFormData)

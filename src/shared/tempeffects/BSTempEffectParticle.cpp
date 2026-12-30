@@ -570,7 +570,7 @@ struct BSTempEffectParticle {
 };
 
 struct ImpactSoundData {
-    void* unkE0;
+    void* rImpactData;
     void* innerData;
     NiAVObject* inner;
     void* pSoundHandle1;
@@ -595,7 +595,7 @@ void BSTempEffectParticle::StartSounds()
     if (inner && pDecalImpactData)
     {
         ImpactSoundData soundData;
-        soundData.unkE0 = pDecalImpactData;
+        soundData.rImpactData = pDecalImpactData;
         soundData.innerData = inner->unkA0;
         soundData.inner = inner;
         soundData.pSoundHandle1 = unkF0;

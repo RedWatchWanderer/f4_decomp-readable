@@ -7,23 +7,23 @@ struct BSFixedString {
     void* pData;
 };
 
-struct LocalInterface {
+struct IAnimationGraphManagerHolder {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual void unk50();
-    virtual void unk58();
-    virtual void unk60();
-    virtual void unk68();
-    virtual void unk70();
-    virtual void unk78();
+    virtual void NotifyAnimationGraphImpl();
+    virtual void EventSuccessfullyProcessed();
+    virtual void ModifyInitialAnimationStateImpl();
+    virtual void GetAnimationGraphManagerImpl();
+    virtual void SetAnimationGraphManagerImpl();
+    virtual void PopulateGraphNodesToTarget();
+    virtual void ConstructAnimationGraph();
+    virtual void InitializeAnimationGraphVariables();
+    virtual void SetupAnimEventSinks();
+    virtual void DoFailedToLoadGraph();
+    virtual void CreateAnimationChannels();
+    virtual void PostCreateAnimationGraphManager();
+    virtual void PostChangeAnimationManager();
+    virtual void ShouldUpdateAnimation();
+    virtual void GetGraphVariableCacheSize();
     virtual void unk80();
     virtual void unk88();
     virtual void unk90();
@@ -42,7 +42,7 @@ struct Holder {
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
-    LocalInterface iface;
+    IAnimationGraphManagerHolder iface;
 };
 
 extern BSFixedString blockPipboy;

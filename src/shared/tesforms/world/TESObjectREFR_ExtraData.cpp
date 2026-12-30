@@ -270,23 +270,23 @@ struct LocalBaseExtraList { char pad[0x18]; };
 BSExtraData* BaseExtraList_GetExtraData(const LocalBaseExtraList* list, unsigned char type);
 
 // ExtraDataList
-struct LocalExtraDataList
+struct ExtraDataList
 {
   char pad00[0x08];
-  LocalBaseExtraList base;
-  LocalBSReadWriteLock lock;
+  LocalBaseExtraList ExtraData;
+  LocalBSReadWriteLock ExtraRWLock;
 };
 
 // TESBoundObject
-struct LocalTESBoundObject { char pad[0x1a]; unsigned char formType; };
+struct TESBoundObject { char pad[0x1a]; unsigned char formType; };
 
 // TESObjectREFR
 struct TESObjectREFR
 {
   char pad00[0xe0];
-  LocalTESBoundObject* data_pObjectReference;
+  TESBoundObject* data_pObjectReference;
   char pad01[0x18];
-  LocalExtraDataList* spExtraList;
+  ExtraDataList* spExtraList;
     bool HasUsersOtherThan(Actor* apOtherThanThis, bool abIgnoreReservations) const;
 };
 
@@ -305,19 +305,19 @@ void TESFurniture_ForEachEnabledMarkerIndex_lambda_0f9d7db6(TESFurniture* furnit
 bool TESObjectREFR::HasUsersOtherThan(Actor* apOtherThanThis, bool abIgnoreReservations) const
 {
   bool bresult = false;
-  const LocalTESBoundObject* object = data_pObjectReference;
+  const TESBoundObject* object = data_pObjectReference;
   if (object && (object->formType == 0x2a || object->formType == 0x37)) {
-    ReadGuard preserved = { &spExtraList->lock };
+    ReadGuard preserved = { &spExtraList->ExtraRWLock };
     BSReadWriteLock_LockForRead(preserved.pLock);
     TESFurniture* furniture = (TESFurniture*)data_pObjectReference;
     BSExtraData* reservation;
     if (abIgnoreReservations) {
       reservation = 0;
     } else {
-      LocalExtraDataList* list = spExtraList;
-      ReadGuard guard = { &list->lock };
+      ExtraDataList* list = spExtraList;
+      ReadGuard guard = { &list->ExtraRWLock };
       BSReadWriteLock_LockForRead(guard.pLock);
-      BSExtraData* extra = BaseExtraList_GetExtraData(&list->base, 0x7e);
+      BSExtraData* extra = BaseExtraList_GetExtraData(&list->ExtraData, 0x7e);
       if (guard.pLock)
         BSReadWriteLock_UnlockRead(guard.pLock);
       reservation = extra;
@@ -1526,7 +1526,7 @@ void TESObjectREFR::SetHealth(float afVal)
 namespace ns_TESObjectREFR_GetItemHealthPercent {
 // TESObjectREFR_GetItemHealthPercent: passes the call on to the object held at +0x100.
 // src: reasoned (name unknown)
-struct Inner {
+struct ExtraDataList {
     uint64_t unk00;  // 00
 
     void ExtraDataList_GetHealthPerc();
@@ -1565,7 +1565,7 @@ struct TESObjectREFR {
     uint64_t unkE8;  // E8
     uint64_t pLoadedData;  // F0
     uint64_t pInventoryList;  // F8
-    Inner* inner;  // 100
+    ExtraDataList* inner;  // 100
 
     void TESObjectREFR_GetItemHealthPercent();
 };
@@ -1600,28 +1600,28 @@ struct LocalFormTypeBits
     unsigned int rest : 8;
 };
 
-struct LocalTESForm
+struct TESBoundObject
 {
     char          padding0[0x10];
-    unsigned int  formFlags;
+    unsigned int  iFormFlags;
     char          padding14[4];
     LocalFormTypeBits  typeBits;
     char          padding1c[0x130];
     unsigned int  cellRadiusValue;
 };
 
-struct LocalLOADED_REF_DATA
+struct LOADED_REF_DATA
 {
     char  padding0[0x1c];
-    float radius;
+    float fCachedRadius;
 };
 
-struct LocalExtraDataList
+struct ExtraDataList
 {
     void SetRadius(float afVal);
 };
 
-extern LocalTESForm* pMapMarker;
+extern TESBoundObject* pMapMarker;
 extern int      iMapMarkerRevealDistance_uValue_str;
 extern float    real_3a83126f;
 
@@ -1630,11 +1630,11 @@ struct TESObjectREFR
     char              padding0[0x10];
     unsigned int      iFormFlags;
     char              padding14[0xcc];
-    LocalTESForm*          data_pObjectReference;
+    TESBoundObject*          data_pObjectReference;
     char              paddinge8[8];
-    LocalLOADED_REF_DATA*  pLoadedData;
+    LOADED_REF_DATA*  pLoadedData;
     char              paddingf8[8];
-    LocalExtraDataList*    spExtraList;
+    ExtraDataList*    spExtraList;
 
     bool IsMarker() const;
     void SetRadius(float afVal);
@@ -1648,7 +1648,7 @@ void TESObjectREFR::SetRadius(float afVal)
     if (IsMarker() && ((unsigned char)(iFormFlags >> 13) & 1))
         radius = afVal;
 
-    LocalTESForm* pParent = data_pObjectReference;
+    TESBoundObject* pParent = data_pObjectReference;
     switch (pParent->typeBits.kind)
     {
     case 0x22:
@@ -1681,7 +1681,7 @@ void TESObjectREFR::SetRadius(float afVal)
 
     spExtraList->SetRadius(radius);
     if (pLoadedData)
-        pLoadedData->radius = radius;
+        pLoadedData->fCachedRadius = radius;
 }
 }   // namespace ns_TESObjectREFR_SetRadius
 #pragma pop_macro("LocalExtraDataList")
@@ -1939,7 +1939,7 @@ void TESObjectREFR::TESObjectREFR_GetOwnerAsNPC()
 namespace ns_TESObjectREFR_GetOwnerAsFaction {
 // TESObjectREFR_GetOwnerAsFaction: passes the call on to the object held at +0x100.
 // src: reasoned (name unknown)
-struct Inner {
+struct ExtraDataList {
     uint64_t unk00;  // 00
 
     void ExtraDataList_GetOwnerFaction();
@@ -1978,7 +1978,7 @@ struct TESObjectREFR {
     uint64_t unkE8;  // E8
     uint64_t pLoadedData;  // F0
     uint64_t pInventoryList;  // F8
-    Inner* inner;  // 100
+    ExtraDataList* inner;  // 100
 
     void TESObjectREFR_GetOwnerAsFaction();
 };
@@ -1991,7 +1991,7 @@ void TESObjectREFR::TESObjectREFR_GetOwnerAsFaction()
 
 // @f4 0x14047eda0
 namespace ns_TESObjectREFR_GetOwnerRawForm {
-struct HandleRefObject
+struct NiRefObject
 {
     virtual void v0();
     virtual void DeleteThis();
@@ -2018,7 +2018,7 @@ struct TESObjectREFR
     char pad00[0x1a];
     uint8_t formType;                                // 0x1a
     char pad1b[0x20 - 0x1b];
-    HandleRefObject handleRefObject;       // 0x20
+    NiRefObject handleRefObject;       // 0x20
     char pad30[0xb8 - 0x30];
     TESObjectCELL* parentCell;                                // 0xb8
     char padc0[0xe0 - 0xc0];
@@ -2063,7 +2063,7 @@ void* TESObjectREFR::GetOwnerRawForm()
             if (ref)
             {
                 result = ExtraDataList_GetOwner(ref->extraList);
-                HandleRefObject* o = &ref->handleRefObject;
+                NiRefObject* o = &ref->handleRefObject;
                 if (((_InterlockedExchangeAdd(&o->count, -1) - 1) & 0x3ff) == 0)
                     o->DeleteThis();
             }
@@ -2098,7 +2098,7 @@ struct TESGlobal;
 struct TESObjectCELL;
 struct DoorTeleportData;
 
-struct LocalBSHandleRefObject
+struct NiRefObject
 {
     virtual void V00() throw();
     virtual void DeleteThis() throw();
@@ -2109,7 +2109,7 @@ class ExtraDataList;
 struct TESObjectREFR
 {
     char pad00[0x20];
-    LocalBSHandleRefObject handleRefObject;   // 0x20
+    NiRefObject handleRefObject;   // 0x20
     char pad30[0x88];
     TESObjectCELL* pParentCell;          // 0xb8
     char padc0[0x40];
@@ -2126,7 +2126,7 @@ struct NiPointer
     {
         if (m_pObject)
         {
-            LocalBSHandleRefObject* o = &m_pObject->handleRefObject;
+            NiRefObject* o = &m_pObject->handleRefObject;
             if ((_InterlockedDecrement(&o->m_uiRefCount) & 0x3ff) == 0)
                 o->DeleteThis();
         }
@@ -2413,10 +2413,10 @@ void TESObjectREFR::SetGlobal(__int64 apGlobal)
 
 // @f4 0x14047f320
 namespace ns_TESObjectREFR_RemoveOwner {
-struct TESObjectREFR_RemoveOwner_Counter {
+struct NiRefObject {
     virtual void Unknown00();
     virtual void Destroy();
-    uint32_t refCount;
+    uint32_t m_uiRefCount;
 };
 
 class ExtraDataList;
@@ -2441,7 +2441,7 @@ public:
     void Reset();
 
     char unknown8[0x18];
-    TESObjectREFR_RemoveOwner_Counter counter;
+    NiRefObject counter;
     char unknown30[0xd0];
     ExtraDataList* spExtraList;
 };
@@ -2475,8 +2475,8 @@ void TESObjectREFR::TESObjectREFR_RemoveOwner()
     TESObjectREFR* other = spdoor;
     if (other) {
         other->Reset();
-        TESObjectREFR_RemoveOwner_Counter* held = &other->counter;
-        if ((_InterlockedDecrement((long*)&held->refCount) & 0x3ff) == 0) {
+        NiRefObject* held = &other->counter;
+        if ((_InterlockedDecrement((long*)&held->m_uiRefCount) & 0x3ff) == 0) {
             held->Destroy();
         }
     }
@@ -3281,7 +3281,7 @@ namespace ns_TESObjectREFR_GetLock {
 struct REFR_LOCK;
 struct DoorTeleportData;
 
-struct LocalBSHandleRefObject
+struct NiRefObject
 {
     virtual void V00() throw();
     virtual void DeleteThis() throw();
@@ -3292,7 +3292,7 @@ class ExtraDataList;
 struct TESObjectREFR
 {
     char pad00[0x20];
-    LocalBSHandleRefObject handleRefObject;   // 0x20
+    NiRefObject handleRefObject;   // 0x20
     char pad30[0xd0];
     ExtraDataList* extraList;                               // 0x100
     REFR_LOCK* GetLock() const;
@@ -3307,7 +3307,7 @@ struct LocalNiPointer
     {
         if (m_pObject)
         {
-            LocalBSHandleRefObject* o = &m_pObject->handleRefObject;
+            NiRefObject* o = &m_pObject->handleRefObject;
             if ((_InterlockedDecrement(&o->m_uiRefCount) & 0x3ff) == 0)
                 o->DeleteThis();
         }
@@ -3344,7 +3344,7 @@ REFR_LOCK*TESObjectREFR::GetLock() const
 namespace ns_TESObjectREFR_GetMyLock {
 // TESObjectREFR_GetMyLock: passes the call on to the object held at +0x100.
 // src: reasoned (name unknown)
-struct Inner {
+struct ExtraDataList {
     uint64_t unk00;  // 00
 
     void ExtraDataList_GetLock();
@@ -3383,7 +3383,7 @@ struct TESObjectREFR {
     uint64_t unkE8;  // E8
     uint64_t pLoadedData;  // F0
     uint64_t pInventoryList;  // F8
-    Inner* inner;  // 100
+    ExtraDataList* inner;  // 100
 
     void TESObjectREFR_GetMyLock();
 };
@@ -3864,7 +3864,7 @@ struct Object;
 struct Object2;
 struct Object3;
 struct Object4;
-struct Object5;
+struct NiRefObject;
 
 struct Object
 {
@@ -3893,11 +3893,11 @@ struct Object4
     unsigned char m20; // +0x20
 };
 
-struct Object5
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8; // +0x8
+    virtual void* DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -3938,11 +3938,11 @@ void* TESObjectREFR_GetMultiBound(Object2* ahRef)
         value9 = value7;
         value10 = (Object4*)value8;
     }
-    Object5* sub = (Object5*)&value10->m20;
-    long result5 = _InterlockedExchangeAdd((long*)&sub->m8, -1);
+    NiRefObject* sub = (NiRefObject*)&value10->m20;
+    long result5 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
     if (((result5 - 1) & 0x3ff) == 0)
     {
-        sub->vf1();
+        sub->DeleteThis();
     }
     return value9;
 }
@@ -4150,7 +4150,7 @@ BSMultiBoundRoom* TESObjectREFR::GetMultiBoundRoom(ObjectRefHandle ahRef)
 namespace ns_TESObjectREFR_GetMultiBoundRef {
 // TESObjectREFR_GetMultiBoundRef: passes the call on to the object held at +0x100.
 // src: reasoned (name unknown)
-struct Inner {
+struct ExtraDataList {
     uint64_t unk00;  // 00
 
     void ExtraDataList_GetMultiBoundRef();
@@ -4189,7 +4189,7 @@ struct TESObjectREFR {
     uint64_t unkE8;  // E8
     uint64_t pLoadedData;  // F0
     uint64_t pInventoryList;  // F8
-    Inner* inner;  // 100
+    ExtraDataList* inner;  // 100
 
     void TESObjectREFR_GetMultiBoundRef();
 };
@@ -4570,7 +4570,7 @@ void TESObjectREFR::TESObjectREFR_GetRandomTeleportMarker()
 namespace ns_TESObjectREFR_SetRandomTeleportMarker {
 // TESObjectREFR_SetRandomTeleportMarker: passes the call on to the object held at +0x100.
 // src: reasoned (name unknown)
-struct Inner {
+struct ExtraDataList {
     uint64_t unk00;  // 00
 
     void ExtraDataList_SetRandomTeleportMarker();
@@ -4609,7 +4609,7 @@ struct TESObjectREFR {
     uint64_t unkE8;  // E8
     uint64_t pLoadedData;  // F0
     uint64_t pInventoryList;  // F8
-    Inner* inner;  // 100
+    ExtraDataList* inner;  // 100
 
     void TESObjectREFR_SetRandomTeleportMarker();
 };
@@ -4805,11 +4805,11 @@ struct Object6
     unsigned char m20;
 };
 
-struct Object7
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1();
-    int m8;
+    virtual void DeleteThis();
+    int m_uiRefCount;
 };
 
 class ExtraDataList;
@@ -4847,11 +4847,11 @@ void TESObjectREFR::SetAcousticParent(Object5 aParentSpace)
         }
         if (value5 != 0)
         {
-            Object7* sub = (Object7*)&value5->m20;
-            long result3 = _InterlockedExchangeAdd((long*)&sub->m8, -1);
+            NiRefObject* sub = (NiRefObject*)&value5->m20;
+            long result3 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
             if (((result3 - 1) & 0x3ff) == 0)
             {
-                sub->vf1();
+                sub->DeleteThis();
             }
         }
     }
@@ -4894,17 +4894,17 @@ struct ExtraDataList
     void ExtraDataList_SetActivateChildrenTimer(float timer);
 };
 
-struct CountedObject
+struct NiRefObject
 {
     virtual void unk00() {}
-    virtual void unk08() {}
+    virtual void DeleteThis() {}
 
-    long refCount;
+    long m_uiRefCount;
 
     void DecRef()
     {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
-            unk08();
+        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
+            DeleteThis();
     }
 };
 
@@ -4927,7 +4927,7 @@ struct TESObjectREFR
     virtual void RemoveChange(uint32_t flags) = 0;
 
     uint8_t pad08[0x18];
-    CountedObject counted;
+    NiRefObject counted;
     uint8_t pad30[0xd0];
     ExtraDataList* spExtraList;
 
@@ -5167,19 +5167,19 @@ void TESObjectREFR::TESObjectREFR_GetEnableStateChildList()
 // @f4 0x1404827b0
 namespace ns_TESObjectREFR_AttachAllChildRef3D {
 struct TESObjectREFR;
-struct Object3;
+struct NiObject;
 struct Object4;
 struct Object5;
 struct Object6;
 struct LOADED_REF_DATA;
 struct Object8;
-struct Object9;
+struct NiRefObject;
 
-struct Object3
+struct NiObject
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void vf3();
     virtual void* vf4();
 };
@@ -5187,144 +5187,144 @@ struct Object3
 struct Object4
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void vf5();
     virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
-    virtual void vf21();
-    virtual void vf22();
-    virtual void vf23();
-    virtual void vf24();
-    virtual void vf25();
-    virtual void vf26();
-    virtual void vf27();
-    virtual void vf28();
-    virtual void vf29();
-    virtual void vf30();
-    virtual void vf31();
-    virtual void vf32();
-    virtual void vf33();
-    virtual void vf34();
-    virtual void vf35();
-    virtual void vf36();
-    virtual void vf37();
-    virtual void vf38();
-    virtual void vf39();
-    virtual void vf40();
-    virtual void vf41();
-    virtual void vf42();
-    virtual void vf43();
-    virtual void vf44();
-    virtual void vf45();
-    virtual void vf46();
-    virtual void vf47();
-    virtual void vf48();
-    virtual void vf49();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange();
+    virtual void RemoveChange();
+    virtual void FindInFileFast();
+    virtual void CheckSaveGame();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void InitItemImpl();
+    virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType();
+    virtual void GetFormDetailedString();
+    virtual void GetKnown();
+    virtual void GetRandomAnim();
+    virtual void GetPlayable();
+    virtual void IsHeadingMarker();
+    virtual void IsHeadtrackMarker();
+    virtual void GetDangerous();
+    virtual void QHasCurrents();
+    virtual void GetObstacle();
+    virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap();
+    virtual void GetMustUpdate();
+    virtual void SetOnLocalMap();
+    virtual void GetIgnoredBySandbox();
+    virtual void SetDelete();
+    virtual void SetAltered();
+    virtual void SaveObjectBound();
+    virtual void LoadObjectBound();
+    virtual void SavePreviewTransform();
+    virtual void LoadPreviewTransform();
+    virtual void IsBoundObject();
+    virtual void IsObject();
+    virtual void IsMagicItem();
+    virtual void IsWater();
     virtual void vf50();
     virtual void vf51();
-    virtual void vf52();
-    virtual void vf53();
-    virtual void vf54();
-    virtual void vf55();
-    virtual void vf56();
-    virtual void vf57();
-    virtual void vf58();
-    virtual void vf59();
-    virtual void vf60();
-    virtual void vf61();
-    virtual void vf62();
-    virtual void vf63();
-    virtual void vf64();
-    virtual void vf65();
-    virtual void vf66();
-    virtual void vf67();
-    virtual void vf68();
-    virtual void vf69();
-    virtual void vf70();
-    virtual void vf71();
-    virtual void vf72();
-    virtual void vf73();
-    virtual void vf74();
-    virtual void vf75();
+    virtual void GetRefCount();
+    virtual void GetTextForParsedSubTag();
+    virtual void Copy();
+    virtual void BelongsInGroup();
+    virtual void CreateGroupData();
+    virtual void GetFormEditorIDLength();
+    virtual void GetFormEditorID();
+    virtual void SetFormEditorID();
+    virtual void IsParentForm();
+    virtual void IsParentFormTree();
+    virtual void IsFormTypeChild();
+    virtual void LoopingActivate();
+    virtual void Activate();
+    virtual void SetFormID();
+    virtual void GetObjectTypeName();
+    virtual void QAvailableInGame();
+    virtual void GetObjectTemplate();
+    virtual void GetPreviewTransform();
+    virtual void GetSoundTagComponent();
+    virtual void GetFilledSlots();
+    virtual void GetFilledSlotsImpl();
+    virtual void GetDesirability();
+    virtual void Predestroy();
+    virtual void PreModelLoaderQueueing();
     virtual void vf76();
     virtual void vf77();
-    virtual void vf78();
-    virtual void vf79();
-    virtual void vf80();
-    virtual void vf81();
-    virtual void vf82();
-    virtual void vf83();
-    virtual void vf84();
-    virtual void vf85();
-    virtual void vf86();
-    virtual void vf87();
-    virtual void vf88();
-    virtual void vf89();
-    virtual void vf90();
-    virtual void vf91();
-    virtual void vf92();
-    virtual void vf93();
-    virtual void vf94();
-    virtual void vf95();
-    virtual void vf96();
-    virtual void vf97();
-    virtual void vf98();
-    virtual void vf99();
-    virtual void vf100();
-    virtual void vf101();
-    virtual void vf102();
-    virtual void vf103();
-    virtual void vf104();
-    virtual void vf105();
-    virtual void vf106();
-    virtual void vf107();
-    virtual void vf108();
-    virtual void vf109();
-    virtual void vf110();
-    virtual void vf111();
+    virtual void IsTalking();
+    virtual void ForceEditorLocation();
+    virtual void Update3DPosition();
+    virtual void UpdateSoundCallBack();
+    virtual void SetDialoguewithPlayer();
+    virtual void AddDynamicIdleCRC();
+    virtual void GetPreviousDynamicIdleCRCS();
+    virtual void GetFullLODRef();
+    virtual void SetFullLODRef();
+    virtual void GetSequencer();
+    virtual void QCanUpdateSync();
+    virtual void GetAllowPromoteToPersistent();
+    virtual void DoesFloat();
+    virtual void CheckForCurrentAliasPackage();
+    virtual void GetCurrentScene();
+    virtual void SetCurrentScene();
+    virtual void UpdateInDialogue();
+    virtual void GetExclusiveBranch();
+    virtual void SetExclusiveBranch();
+    virtual void StopCurrentDialogue();
+    virtual void FadeCurrentDialogue();
+    virtual void PauseCurrentDialogue();
+    virtual void ResumeCurrentDialogue();
+    virtual void SetActorCause();
+    virtual void GetActorCause();
+    virtual void GetActorWidthOrRefDiameter();
+    virtual void GetActorHeightOrRefBound();
+    virtual void GetStartingAngle();
+    virtual void GetStartingLocation();
+    virtual void SetStartingPosition();
+    virtual void UpdateRefLight();
+    virtual void RemoveItem();
+    virtual void AddWornOutfitImpl();
+    virtual void AddWornItem();
     virtual void vf112();
     virtual void vf113();
-    virtual void vf114();
-    virtual void vf115();
-    virtual void vf116();
-    virtual void vf117();
-    virtual void vf118();
-    virtual void vf119();
-    virtual void vf120();
-    virtual void vf121();
-    virtual void vf122();
-    virtual void vf123();
-    virtual void vf124();
-    virtual void vf125();
-    virtual void vf126();
-    virtual void vf127();
-    virtual void vf128();
-    virtual void vf129();
-    virtual void vf130();
-    virtual void vf131();
-    virtual void vf132();
-    virtual void vf133();
-    virtual void vf134();
-    virtual void vf135();
-    virtual void vf136();
-    virtual void vf137();
-    virtual void vf138();
+    virtual void SetEquipStateLocked();
+    virtual void SendContainerChangedEvent();
+    virtual void UnequipArmorFromSlot();
+    virtual void RemoveAllObjectsWorn();
+    virtual void PostRemoveWornObject();
+    virtual void Set3DUpdateFlag();
+    virtual void ClearAll3DUpdateFlags();
+    virtual void AdjustItemWeight();
+    virtual void AddObjecttoContainer();
+    virtual void GetLookingAtLocation();
+    virtual void GetMagicCaster();
+    virtual void GetMagicTarget();
+    virtual void IsChild();
+    virtual void GetTemplateActorBase();
+    virtual void SetTemplateActorBase();
+    virtual void GetFaceNodeSkinned();
+    virtual void GetFaceNode();
+    virtual void ClampToGround();
+    virtual void DetachHavok();
+    virtual void InitHavok();
+    virtual void Load3D();
+    virtual void Release3DRelatedData();
+    virtual void Set3D();
+    virtual void ShouldBackgroundClone();
+    virtual void IsReadyForAttach();
     virtual void vf139();
     virtual void* vf140();
 };
@@ -5332,148 +5332,148 @@ struct Object4
 struct Object5
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void vf5();
     virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
-    virtual void vf21();
-    virtual void vf22();
-    virtual void vf23();
-    virtual void vf24();
-    virtual void vf25();
-    virtual void vf26();
-    virtual void vf27();
-    virtual void vf28();
-    virtual void vf29();
-    virtual void vf30();
-    virtual void vf31();
-    virtual void vf32();
-    virtual void vf33();
-    virtual void vf34();
-    virtual void vf35();
-    virtual void vf36();
-    virtual void vf37();
-    virtual void vf38();
-    virtual void vf39();
-    virtual void vf40();
-    virtual void vf41();
-    virtual void vf42();
-    virtual void vf43();
-    virtual void vf44();
-    virtual void vf45();
-    virtual void vf46();
-    virtual void vf47();
-    virtual void vf48();
-    virtual void vf49();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange();
+    virtual void RemoveChange();
+    virtual void FindInFileFast();
+    virtual void CheckSaveGame();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void InitItemImpl();
+    virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType();
+    virtual void GetFormDetailedString();
+    virtual void GetKnown();
+    virtual void GetRandomAnim();
+    virtual void GetPlayable();
+    virtual void IsHeadingMarker();
+    virtual void IsHeadtrackMarker();
+    virtual void GetDangerous();
+    virtual void QHasCurrents();
+    virtual void GetObstacle();
+    virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap();
+    virtual void GetMustUpdate();
+    virtual void SetOnLocalMap();
+    virtual void GetIgnoredBySandbox();
+    virtual void SetDelete();
+    virtual void SetAltered();
+    virtual void SaveObjectBound();
+    virtual void LoadObjectBound();
+    virtual void SavePreviewTransform();
+    virtual void LoadPreviewTransform();
+    virtual void IsBoundObject();
+    virtual void IsObject();
+    virtual void IsMagicItem();
+    virtual void IsWater();
     virtual void vf50();
     virtual void vf51();
-    virtual void vf52();
-    virtual void vf53();
-    virtual void vf54();
-    virtual void vf55();
-    virtual void vf56();
-    virtual void vf57();
-    virtual void vf58();
-    virtual void vf59();
-    virtual void vf60();
-    virtual void vf61();
-    virtual void vf62();
-    virtual void vf63();
-    virtual void vf64();
-    virtual void vf65();
-    virtual void vf66();
-    virtual void vf67();
-    virtual void vf68();
-    virtual void vf69();
-    virtual void vf70();
-    virtual void vf71();
-    virtual void vf72();
-    virtual void vf73();
-    virtual void vf74();
-    virtual void vf75();
+    virtual void GetRefCount();
+    virtual void GetTextForParsedSubTag();
+    virtual void Copy();
+    virtual void BelongsInGroup();
+    virtual void CreateGroupData();
+    virtual void GetFormEditorIDLength();
+    virtual void GetFormEditorID();
+    virtual void SetFormEditorID();
+    virtual void IsParentForm();
+    virtual void IsParentFormTree();
+    virtual void IsFormTypeChild();
+    virtual void LoopingActivate();
+    virtual void Activate();
+    virtual void SetFormID();
+    virtual void GetObjectTypeName();
+    virtual void QAvailableInGame();
+    virtual void GetObjectTemplate();
+    virtual void GetPreviewTransform();
+    virtual void GetSoundTagComponent();
+    virtual void GetFilledSlots();
+    virtual void GetFilledSlotsImpl();
+    virtual void GetDesirability();
+    virtual void Predestroy();
+    virtual void PreModelLoaderQueueing();
     virtual void vf76();
     virtual void vf77();
-    virtual void vf78();
-    virtual void vf79();
-    virtual void vf80();
-    virtual void vf81();
-    virtual void vf82();
-    virtual void vf83();
-    virtual void vf84();
-    virtual void vf85();
-    virtual void vf86();
-    virtual void vf87();
-    virtual void vf88();
-    virtual void vf89();
-    virtual void vf90();
-    virtual void vf91();
-    virtual void vf92();
-    virtual void vf93();
-    virtual void vf94();
-    virtual void vf95();
-    virtual void vf96();
-    virtual void vf97();
-    virtual void vf98();
-    virtual void vf99();
-    virtual void vf100();
-    virtual void vf101();
-    virtual void vf102();
-    virtual void vf103();
-    virtual void vf104();
-    virtual void vf105();
-    virtual void vf106();
-    virtual void vf107();
-    virtual void vf108();
-    virtual void vf109();
-    virtual void vf110();
-    virtual void vf111();
+    virtual void IsTalking();
+    virtual void ForceEditorLocation();
+    virtual void Update3DPosition();
+    virtual void UpdateSoundCallBack();
+    virtual void SetDialoguewithPlayer();
+    virtual void AddDynamicIdleCRC();
+    virtual void GetPreviousDynamicIdleCRCS();
+    virtual void GetFullLODRef();
+    virtual void SetFullLODRef();
+    virtual void GetSequencer();
+    virtual void QCanUpdateSync();
+    virtual void GetAllowPromoteToPersistent();
+    virtual void DoesFloat();
+    virtual void CheckForCurrentAliasPackage();
+    virtual void GetCurrentScene();
+    virtual void SetCurrentScene();
+    virtual void UpdateInDialogue();
+    virtual void GetExclusiveBranch();
+    virtual void SetExclusiveBranch();
+    virtual void StopCurrentDialogue();
+    virtual void FadeCurrentDialogue();
+    virtual void PauseCurrentDialogue();
+    virtual void ResumeCurrentDialogue();
+    virtual void SetActorCause();
+    virtual void GetActorCause();
+    virtual void GetActorWidthOrRefDiameter();
+    virtual void GetActorHeightOrRefBound();
+    virtual void GetStartingAngle();
+    virtual void GetStartingLocation();
+    virtual void SetStartingPosition();
+    virtual void UpdateRefLight();
+    virtual void RemoveItem();
+    virtual void AddWornOutfitImpl();
+    virtual void AddWornItem();
     virtual void vf112();
     virtual void vf113();
-    virtual void vf114();
-    virtual void vf115();
-    virtual void vf116();
-    virtual void vf117();
-    virtual void vf118();
-    virtual void vf119();
-    virtual void vf120();
-    virtual void vf121();
-    virtual void vf122();
-    virtual void vf123();
-    virtual void vf124();
-    virtual void vf125();
-    virtual void vf126();
-    virtual void vf127();
-    virtual void vf128();
-    virtual void vf129();
-    virtual void vf130();
-    virtual void vf131();
-    virtual void vf132();
-    virtual void vf133();
-    virtual void vf134();
-    virtual void vf135();
-    virtual void vf136();
-    virtual void vf137();
-    virtual void vf138();
+    virtual void SetEquipStateLocked();
+    virtual void SendContainerChangedEvent();
+    virtual void UnequipArmorFromSlot();
+    virtual void RemoveAllObjectsWorn();
+    virtual void PostRemoveWornObject();
+    virtual void Set3DUpdateFlag();
+    virtual void ClearAll3DUpdateFlags();
+    virtual void AdjustItemWeight();
+    virtual void AddObjecttoContainer();
+    virtual void GetLookingAtLocation();
+    virtual void GetMagicCaster();
+    virtual void GetMagicTarget();
+    virtual void IsChild();
+    virtual void GetTemplateActorBase();
+    virtual void SetTemplateActorBase();
+    virtual void GetFaceNodeSkinned();
+    virtual void GetFaceNode();
+    virtual void ClampToGround();
+    virtual void DetachHavok();
+    virtual void InitHavok();
+    virtual void Load3D();
+    virtual void Release3DRelatedData();
+    virtual void Set3D();
+    virtual void ShouldBackgroundClone();
+    virtual void IsReadyForAttach();
     virtual void vf139();
     virtual void* vf140();
     uint8_t pad8[0xe8];
-    Object6* mf0;
+    Object6* pLoadedData;
 };
 
 struct Object6
@@ -5494,11 +5494,11 @@ struct Object8
     unsigned char m20;
 };
 
-struct Object9
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8;
+    virtual void* DeleteThis();
+    int m_uiRefCount;
 };
 
 struct StackObj20
@@ -5521,7 +5521,7 @@ unsigned char TESObjectREFR_IsMarker(void*);
 void* AttachRef3DToParent3D(void*, void*, void*, void*);
 void* CreateAttachRefController(void*, void*, void*);
 void* NiAVObject_Update(void*, void*);
-Object3* BSUtilities_GetObjectByName(void*, void*, unsigned char, bool);
+NiObject* BSUtilities_GetObjectByName(void*, void*, unsigned char, bool);
 
 class ExtraDataList;
 struct TESObjectREFR
@@ -5679,7 +5679,7 @@ void TESObjectREFR::AttachAllChildRef3D()
     BSSimpleList<uint32_t>* result = ExtraDataList_GetAttachRefChildren(this->spExtraList_pPtr);
     if (result && (result->m_pkNext || result->m_item))
     {
-        Object3* result3 = BSUtilities_GetObjectByName(this->vf140(), FixedStrings_strRefAttachNode, 1, true);
+        NiObject* result3 = BSUtilities_GetObjectByName(this->vf140(), FixedStrings_strRefAttachNode, 1, true);
         if (result3)
         {
             void* ud = result3->vf4();
@@ -5704,9 +5704,9 @@ void TESObjectREFR::AttachAllChildRef3D()
                             {
                                 void* result8 = value7->vf140();
                                 AttachRef3DToParent3D(this, ud, value7, result8);
-                                if (value7->mf0 != 0)
+                                if (value7->pLoadedData != 0)
                                 {
-                                    value7->mf0->m20 |= 0x2000;
+                                    value7->pLoadedData->m20 |= 0x2000;
                                 }
                                 TESObjectREFR_UnregisterFromPrecomputedVisibility(value7);
                                 unsigned char result11 = TESObjectREFR_IsMarker(value7);
@@ -5721,11 +5721,11 @@ void TESObjectREFR::AttachAllChildRef3D()
                     BSSimpleList<uint32_t>* pkNext = result->m_pkNext;
                     if (value16 != 0)
                     {
-                        Object9* sub = (Object9*)&value16->m20;
-                        long result12 = _InterlockedExchangeAdd((long*)&sub->m8, -1);
+                        NiRefObject* sub = (NiRefObject*)&value16->m20;
+                        long result12 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
                         if (((result12 - 1) & 0x3ff) == 0)
                         {
-                            sub->vf1();
+                            sub->DeleteThis();
                         }
                     }
                     result = pkNext;
@@ -5749,7 +5749,7 @@ namespace ns_TESObjectREFR_DetachAllChildRef3D {
 // addr: 0x140482990
 // src: RTTI (BSHandleRefObject); Gamebryo (NiPointer<T>); reasoned
 
-struct LocalBSHandleRefObject
+struct NiRefObject
 {
     virtual void V00() throw();
     virtual void DeleteThis() throw();
@@ -5760,7 +5760,7 @@ class ExtraDataList;
 struct TESObjectREFR
 {
     char pad00[0x20];
-    LocalBSHandleRefObject handleRefObject;
+    NiRefObject handleRefObject;
     char pad30[0xd0];
     ExtraDataList* extraList;
     void DetachAllChildRef3D();
@@ -5775,7 +5775,7 @@ struct LocalNiPointer
     {
         if (m_pObject)
         {
-            LocalBSHandleRefObject* o = &m_pObject->handleRefObject;
+            NiRefObject* o = &m_pObject->handleRefObject;
             if (((_InterlockedExchangeAdd(&o->m_uiRefCount, -1) - 1) & 0x3ff) == 0)
                 o->DeleteThis();
         }
@@ -6064,7 +6064,7 @@ uint64_t TESObjectREFR_GetQuestObject(uint64_t);
 uint64_t ExtraDataList_AddDroppedItem(uint64_t, uint64_t);
 uint64_t TESObjectREFR_GetHandle(uint64_t, uint64_t);
 uint64_t ExtraDataList_SetItemDropper(uint64_t, uint64_t);
-class DispatchInterface_7f {
+class TESForm {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -6079,7 +6079,7 @@ public:
     virtual void ReservedSlot10() = 0;
     virtual void ReservedSlot11() = 0;
     virtual void ReservedSlot12() = 0;
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual uint64_t AddChange(uint32_t) = 0;
 };
 
 extern uint64_t TESObjectREFR_pPlayerRefr;
@@ -6104,7 +6104,7 @@ void TESObjectREFR_SetDroppedItemData(uint64_t apDropper, uint64_t apDroppedItem
                         outputValue2 = value911;
                         ExtraDataList_SetItemDropper(value951, reinterpret_cast<uintptr_t>(&outputValue2));
                         const uint64_t value1161 = *reinterpret_cast<const uint64_t*>(apDroppedItem);
-                        reinterpret_cast<DispatchInterface_7f*>(apDroppedItem)->Invoke(0x80000000u);
+                        reinterpret_cast<TESForm*>(apDroppedItem)->AddChange(0x80000000u);
                     }
                 }
             }
@@ -6217,7 +6217,7 @@ namespace ns_CheckFurnitureInteractingStateFunctor_operator_call {
 
 // A reference-counted header: vtable at +0x00, count at +0x08.
 // src: reasoned name
-class RefCounted
+class NiRefObject
 {
 public:
     virtual void Slot0() throw();        // 0x00
@@ -6231,7 +6231,7 @@ public:
 struct LookupObject
 {
     uint8_t pad000[0x20];
-    RefCounted m_kRef;      // +0x20
+    NiRefObject m_kRef;      // +0x20
     uint8_t pad030[0x104];
     uint32_t field134;      // +0x134
     uint8_t pad138[0x1c8];
@@ -6257,7 +6257,7 @@ struct Ptr
     {
         if (p)
         {
-            RefCounted* ref = &p->m_kRef;
+            NiRefObject* ref = &p->m_kRef;
             if (((_InterlockedExchangeAdd((long*)&ref->m_uiRefCount, -1) - 1) & 0x3FF) == 0)
                 ref->DeleteThis();
         }
@@ -6293,7 +6293,7 @@ struct Object;
 struct Object2;
 struct Object3;
 struct Object4;
-struct Object5;
+struct NiRefObject;
 
 struct Object
 {
@@ -6318,11 +6318,11 @@ struct Object4
     unsigned char m20;
 };
 
-struct Object5
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1();
-    int m8;
+    virtual void DeleteThis();
+    int m_uiRefCount;
 };
 
 extern void* TaskQueueInterface_pInstance;
@@ -6350,11 +6350,11 @@ int TESObjectREFR_ExtraData_lambda_d6da41d1_operator_call(Object* apArg1, int ai
                 TaskQueueInterface_QueueStopInteractingQuick(TaskQueueInterface_pInstance, &tmp, 1, 0);
             }
         }
-        Object5* sub = (Object5*)&value6->m20;
-        long result4 = _InterlockedExchangeAdd((long*)&sub->m8, -1);
+        NiRefObject* sub = (NiRefObject*)&value6->m20;
+        long result4 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
         if (((result4 - 1) & 0x3ff) == 0)
         {
-            sub->vf1();
+            sub->DeleteThis();
         }
     }
     return BSContainer::Continue;
@@ -8545,7 +8545,7 @@ namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESObjectREFR_boo
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESObjectREFR_bool_TESObjectREFR_ExtraData_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)

@@ -28,7 +28,7 @@ public:
 
     virtual uint64_t Invoke(uint32_t) = 0;
 };
-class DispatchInterface_73 {
+class BSGFxShaderFXTarget {
 public:
 
     virtual uint64_t Invoke(uint32_t) = 0;
@@ -42,10 +42,10 @@ public:
 
     virtual uint64_t Invoke(uint32_t) = 0;
 };
-class DispatchInterface_40 {
+class IFadeDoneCallback {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t OnFadeComplete() = 0;
 };
 
 extern unsigned char FaderMenu_vftable_SWFToCodeFunctionHandler[];
@@ -66,7 +66,7 @@ uint64_t FaderMenu_dtor(const FaderMenu* typed1)
     const uint64_t value491 = typed1->m_FadeCallback;
     if (!(value491 == 0)) {
         const uint64_t value611 = *reinterpret_cast<const uint64_t*>(value491);
-        reinterpret_cast<DispatchInterface_40*>(value491)->Invoke();
+        reinterpret_cast<IFadeDoneCallback*>(value491)->OnFadeComplete();
     }
     const uint64_t value671 = typed1->m_FadeCallback;
     if (!(value671 == 0)) {
@@ -79,7 +79,7 @@ uint64_t FaderMenu_dtor(const FaderMenu* typed1)
     const uint64_t value951 = typed1->LoadingIcon;
     if (!(value951 == 0)) {
         const uint64_t value1071 = *reinterpret_cast<const uint64_t*>(value951);
-        reinterpret_cast<DispatchInterface_73*>(value951)->Invoke(1);
+        reinterpret_cast<BSGFxShaderFXTarget*>(value951)->Invoke(1);
     }
     const uint64_t value1171 = typed1->FadeRect_mc;
     if (!(value1171 == 0)) {
@@ -210,9 +210,9 @@ public:
 };
 
 // The callback a fade runs when it ends.  src: reasoned (the virtual destructor, the count at +8)
-class FadeCallback {
+class IFadeDoneCallback {
 public:
-    virtual ~FadeCallback();
+    virtual ~IFadeDoneCallback();
     volatile long refCount;           // +08
 };
 
@@ -258,7 +258,7 @@ class GameMenuBase : public IMenu {
 class FaderMenu : public GameMenuBase {
 public:
     // Holds the fade's callback.  src: PC_PDB_2019 (class name)
-    class FadeCallbackAccessor : public BSTSmartPointer<FadeCallback> {
+    class FadeCallbackAccessor : public BSTSmartPointer<IFadeDoneCallback> {
     };
 
     virtual UI_MESSAGE_RESULTS ProcessMessage(UIMessage& arMessage);
@@ -338,13 +338,13 @@ void FaderMenu_MapCodeObjectFunctions(void* apArg1)
 // @f4 0x14126dab0
 namespace ns_FaderMenu_FadeCallbackAccessor_dtor {
 // Reference-counted object (NiRefObject-style: virtual destructor first, count at +8).
-class RefCounted
+class IFadeDoneCallback
 {
 public:
-    virtual ~RefCounted();
+    virtual ~IFadeDoneCallback();
     virtual void Stop();
 
-    uint32_t refCount;      // 0x08
+    uint32_t uiRefCount;      // 0x08
 };
 
 template <class T>
@@ -354,7 +354,7 @@ public:
     ~SmartPointer() throw()
     {
         T* pointer = object;
-        if (pointer && _InterlockedDecrement((long*)&pointer->refCount) == 0)
+        if (pointer && _InterlockedDecrement((long*)&pointer->uiRefCount) == 0)
             delete pointer;
     }
 
@@ -371,7 +371,7 @@ public:
             object.object->Stop();
     }
 
-    SmartPointer<RefCounted> object;
+    SmartPointer<IFadeDoneCallback> object;
 };
 
 void FaderMenu_FadeCallbackAccessor_dtor(FadeCallbackAccessor* handle)
@@ -382,20 +382,20 @@ void FaderMenu_FadeCallbackAccessor_dtor(FadeCallbackAccessor* handle)
 
 // @f4 0x14126db00
 namespace ns_FaderMenu_FadeCallbackAccessor_Set {
-struct RefCounted {
+struct IFadeDoneCallback {
     virtual void FUN_0000(int flag);
     virtual void FUN_0008();
     volatile long refCount;
 };
 
-extern "C" void FaderMenu_FadeCallbackAccessor_Set(RefCounted** self, RefCounted** arCallback)
+extern "C" void FaderMenu_FadeCallbackAccessor_Set(IFadeDoneCallback** self, IFadeDoneCallback** arCallback)
 {
-    RefCounted* old = *self;
+    IFadeDoneCallback* old = *self;
     if (old != nullptr) {
         old->FUN_0008();
     }
-    RefCounted* src = *arCallback;
-    RefCounted* cur = *self;
+    IFadeDoneCallback* src = *arCallback;
+    IFadeDoneCallback* cur = *self;
     if (src != cur) {
         if (src != nullptr) {
             _InterlockedIncrement(&src->refCount);
@@ -671,14 +671,14 @@ EventSource::~EventSource()
 // @f4 0x14126e480
 namespace ns_BSTSmartPointer_operator_assign_FaderMenu {
 // A reference-counted object; slot 0 is its deleting destructor.
-struct RefCounted {
+struct IFadeDoneCallback {
     virtual void DeleteThis(uint32_t flags);
-    long refCount;  // 08
+    long uiRefCount;  // 08
 };
 
 // NiPointer / BSTSmartPointer.
 struct SmartPointer {
-    RefCounted* object;
+    IFadeDoneCallback* object;
 
     SmartPointer* BSTSmartPointer_operator_assign_FaderMenu(const SmartPointer& other);
 };
@@ -686,16 +686,16 @@ struct SmartPointer {
 // operator=: take a reference to the other pointer's object and release the old one.
 SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_FaderMenu(const SmartPointer& aRhs)
 {
-    RefCounted* newObject = aRhs.object;
-    RefCounted* oldObject = object;
+    IFadeDoneCallback* newObject = aRhs.object;
+    IFadeDoneCallback* oldObject = object;
     if (newObject != oldObject)
     {
         if (newObject != NULL)
         {
-            _InterlockedIncrement(&newObject->refCount);
+            _InterlockedIncrement(&newObject->uiRefCount);
         }
         object = newObject;
-        if (oldObject != NULL && _InterlockedDecrement(&oldObject->refCount) == 0)
+        if (oldObject != NULL && _InterlockedDecrement(&oldObject->uiRefCount) == 0)
         {
             oldObject->DeleteThis(1);
         }
@@ -706,21 +706,21 @@ SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_FaderMenu(const Smar
 
 // @f4 0x14126e4c0
 namespace ns_BSTSmartPointer_operator_assign_FaderMenu_2 {
-struct RefCounted
+struct IFadeDoneCallback
 {
 	virtual void* Dtor(unsigned int auiFlags);
-	long iRefCount;
+	long uiRefCount;
 };
 
-RefCounted** BSTSmartPointer_operator_assign_FaderMenu_2(RefCounted** apThis, RefCounted* apRhs)
+IFadeDoneCallback** BSTSmartPointer_operator_assign_FaderMenu_2(IFadeDoneCallback** apThis, IFadeDoneCallback* apRhs)
 {
-	RefCounted* pOld = *apThis;
+	IFadeDoneCallback* pOld = *apThis;
 	if (apRhs != pOld)
 	{
 		if (apRhs)
-			_InterlockedIncrement(&apRhs->iRefCount);
+			_InterlockedIncrement(&apRhs->uiRefCount);
 		*apThis = apRhs;
-		if (pOld && !_InterlockedDecrement(&pOld->iRefCount))
+		if (pOld && !_InterlockedDecrement(&pOld->uiRefCount))
 			pOld->Dtor(1);
 	}
 	return apThis;

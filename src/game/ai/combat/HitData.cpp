@@ -265,7 +265,7 @@ void HitData_dtor(HitData* apArg1)
 
 // @f4 0x140fbdf70
 namespace ns_HitData_ClearData {
-struct RefObject
+struct TBO_InstanceData
 {
     virtual void Destroy(uint32_t flags) throw();
     volatile long refCount;     // 0x08
@@ -276,13 +276,13 @@ struct Handle
 {
     ~Handle() throw()
     {
-        RefObject* p = object;
+        TBO_InstanceData* p = object;
         if (p && _InterlockedDecrement(&p->refCount) == 0)
             p->Destroy(1);
     }
 
     void* pad00;
-    RefObject* object;    // 0x08
+    TBO_InstanceData* object;    // 0x08
 };
 
 void BGSObjectInstance_ctor_TESForm(Handle* out, void* a, void* b) throw();
@@ -361,21 +361,21 @@ public:
 };
 template <class T, class Policy> struct BSTSmartPointer { T* pPtr; };
 
-class TBOInstanceData {
+class TBO_InstanceData {
 public:
-    virtual ~TBOInstanceData() throw() {}
+    virtual ~TBO_InstanceData() throw() {}
     volatile long refCount;
 };
 template <class T> class BGSObjectInstanceT {
 public:
     ~BGSObjectInstanceT() throw()
     {
-        TBOInstanceData* pending = spInstanceData;
+        TBO_InstanceData* pending = spInstanceData;
         if (pending && !_InterlockedDecrement(&pending->refCount))
             delete pending;
     }
     void* pObject;
-    TBOInstanceData* spInstanceData;
+    TBO_InstanceData* spInstanceData;
 };
 class BSHandleRefObject {
 public:

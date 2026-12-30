@@ -896,7 +896,7 @@ bool bhkMemorySystem_heapCanAllocTotal(const bhkMemorySystem*)
 namespace ns_bhkMemorySystem_garbageCollectThread {
 class bhkMemorySystem;
 
-struct Target {
+struct hkThreadMemory {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -916,7 +916,7 @@ struct Target {
 // thirteenth virtual function of the context's object at +0x70, when there is one.
 void bhkMemorySystem_garbageCollectThread(bhkMemorySystem* object, const char* arRouter)
 {
-    Target* target = *reinterpret_cast<Target* const*>(arRouter + 0x70);
+    hkThreadMemory* target = *reinterpret_cast<hkThreadMemory* const*>(arRouter + 0x70);
     if (target) {
         target->Run();
     }

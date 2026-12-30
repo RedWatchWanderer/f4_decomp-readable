@@ -162,13 +162,13 @@ void BSMultiIndexTriShape::RemoveAdditionalTriList()
 // @f4 0x1428be1c0
 namespace ns_BSMultiIndexTriShape_CloneAdditionalShaderProperty {
 struct BSShaderProperty;
-struct Object2;
+struct BSLightingShaderProperty;
 struct BSMultiIndexTriShape;
 struct Object4;
 struct Object5;
 struct Object6;
 struct Object7;
-struct Object8;
+struct NiRefObject;
 struct Object9;
 
 struct BSShaderProperty
@@ -178,7 +178,7 @@ struct BSShaderProperty
     virtual void* GetRTTI(BSShaderProperty*);
 };
 
-struct Object2
+struct BSLightingShaderProperty
 {
     virtual void vf0();
     virtual void vf1();
@@ -240,8 +240,8 @@ struct BSMultiIndexTriShape
 struct Object4
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void* vf2();
+    virtual void DeleteThis();
+    virtual void* GetRTTI();
     uint8_t pad8[0x28];
     unsigned __int64 m30; // +0x30
     uint8_t pad38[0x20];
@@ -257,7 +257,7 @@ struct Object5
 struct Object6
 {
     uint8_t pad0[0x50];
-    Object8* m50; // +0x50
+    NiRefObject* m50; // +0x50
 };
 
 struct Object7
@@ -266,25 +266,25 @@ struct Object7
     int m8; // +0x8
 };
 
-struct Object8
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void* vf1(void*);
-    int m8; // +0x8
+    virtual void* DeleteThis(void*);
+    int m_uiRefCount; // +0x8
 };
 
 struct Object9
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8; // +0x8
+    virtual void* DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 
 extern unsigned char BSLightingShaderProperty_ms_RTTI[];
-Object2* NiObject_Clone(BSShaderProperty*);
-void* BSShaderProperty_SetFlag(Object2*, int, bool);
-void* BSShaderProperty_SetMaterial(Object2*, void*, unsigned char);
+BSLightingShaderProperty* NiObject_Clone(BSShaderProperty*);
+void* BSShaderProperty_SetFlag(BSLightingShaderProperty*, int, bool);
+void* BSShaderProperty_SetMaterial(BSLightingShaderProperty*, void*, unsigned char);
 
 void BSMultiIndexTriShape::CloneAdditionalShaderProperty(BSShaderProperty* apArg2)
 {
@@ -294,12 +294,12 @@ void BSMultiIndexTriShape::CloneAdditionalShaderProperty(BSShaderProperty* apArg
         void* value16 = apArg2;
         if (result == BSLightingShaderProperty_ms_RTTI)
         {
-            Object2* result2 = NiObject_Clone(apArg2);
+            BSLightingShaderProperty* result2 = NiObject_Clone(apArg2);
             BSShaderProperty_SetMaterial(result2, result2->m58, 1);
             void* value12 = apArg2;
             if (m138 != 0)
             {
-                void* result4 = m138->vf2();
+                void* result4 = m138->GetRTTI();
                 void* value11 = apArg2;
                 if (result4 == BSLightingShaderProperty_ms_RTTI)
                 {
@@ -309,15 +309,15 @@ void BSMultiIndexTriShape::CloneAdditionalShaderProperty(BSShaderProperty* apArg
                     {
                         Object6* value7 = result2->m58;
                         void* value8 = value5->m58->m50;
-                        Object8* value9 = result2->m58->m50;
+                        NiRefObject* value9 = result2->m58->m50;
                         _InterlockedIncrement((long*)&value5->m58->m50->m8);
-                        value7->m50 = (Object8*)value8;
+                        value7->m50 = (NiRefObject*)value8;
                         if (value9 != 0)
                         {
-                            long count0 = _InterlockedDecrement((long*)&value9->m8);
+                            long count0 = _InterlockedDecrement((long*)&value9->m_uiRefCount);
                             if (count0 == 0)
                             {
-                                value9->vf1(value8);
+                                value9->DeleteThis(value8);
                             }
                         }
                     }
@@ -333,9 +333,9 @@ void BSMultiIndexTriShape::CloneAdditionalShaderProperty(BSShaderProperty* apArg
                 spAdditionalShaderProperty = (Object9*)result2;
                 if (value14 != 0)
                 {
-                    if (_InterlockedDecrement((long*)&value14->m8) == 0)
+                    if (_InterlockedDecrement((long*)&value14->m_uiRefCount) == 0)
                     {
-                        value14->vf1();
+                        value14->DeleteThis();
                     }
                 }
             }
@@ -485,7 +485,7 @@ ResourcePointer& ResourcePointer::NiPointer_BSShaderProperty_operator_assign(Ref
 
 // @f4 0x1428be4b0
 namespace ns_BSMultiIndexTriShape_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;struct Allocator{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};extern Allocator MemoryManager_Instance_cbuffer;extern void* BSMultiIndexTriShape_vftable[];struct Manager{void BSGraphics_Renderer_DecRef_IndexBuffer(void*);};extern Manager BSGraphics_gRenderer;struct Ref{virtual void v0();virtual void DeleteThis();long count;};struct BSMultiIndexTriShape{void* vtable;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* field100;void* field108;void* field110;void* field118;void* field120;void* field128;void* field130;void* field138;void* field140;void* field148;void* field150;void* field158;void* field160;void* field168;void* handle;void* field178;void* field180;void* field188;void* field190;void* field198;void* field1a0;void* field1a8;void* field1b0;void* field1b8;Ref* reference;void BSTriShape_dtor();BSMultiIndexTriShape* BSMultiIndexTriShape_scalar_deleting_dtor(unsigned);};BSMultiIndexTriShape* BSMultiIndexTriShape::BSMultiIndexTriShape_scalar_deleting_dtor(unsigned flags){void* h=handle;vtable=BSMultiIndexTriShape_vftable;if(h){BSGraphics_gRenderer.BSGraphics_Renderer_DecRef_IndexBuffer(h);handle=0;}Ref* r=reference;if(r && !_InterlockedDecrement(&r->count))r->DeleteThis();BSTriShape_dtor();if(flags&1){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(this,true);}return this;}
+extern int MemoryManager_Instance_uiinitFence;struct Allocator{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};extern Allocator MemoryManager_Instance_cbuffer;extern void* BSMultiIndexTriShape_vftable[];struct Manager{void BSGraphics_Renderer_DecRef_IndexBuffer(void*);};extern Manager BSGraphics_gRenderer;struct NiRefObject{virtual void v0();virtual void DeleteThis();long count;};struct BSMultiIndexTriShape{void* vtable;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* field100;void* field108;void* field110;void* field118;void* field120;void* field128;void* field130;void* field138;void* field140;void* field148;void* field150;void* field158;void* field160;void* field168;void* handle;void* field178;void* field180;void* field188;void* field190;void* field198;void* field1a0;void* field1a8;void* field1b0;void* field1b8;NiRefObject* reference;void BSTriShape_dtor();BSMultiIndexTriShape* BSMultiIndexTriShape_scalar_deleting_dtor(unsigned);};BSMultiIndexTriShape* BSMultiIndexTriShape::BSMultiIndexTriShape_scalar_deleting_dtor(unsigned flags){void* h=handle;vtable=BSMultiIndexTriShape_vftable;if(h){BSGraphics_gRenderer.BSGraphics_Renderer_DecRef_IndexBuffer(h);handle=0;}NiRefObject* r=reference;if(r && !_InterlockedDecrement(&r->count))r->DeleteThis();BSTriShape_dtor();if(flags&1){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(this,true);}return this;}
 }   // namespace ns_BSMultiIndexTriShape_scalar_deleting_dtor
 
 // @f4 0x1428be560

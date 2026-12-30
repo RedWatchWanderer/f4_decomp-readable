@@ -38,15 +38,15 @@ void finishLoadedObjecthkbVariableBindingSet(void* p)
 
 // @f4 0x141a95d90
 namespace ns_cleanupLoadedObjecthkbVariableBindingSet {
-struct Object;
+struct hkbVariableBindingSet;
 
-struct Object
+struct hkbVariableBindingSet
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthkbVariableBindingSet(Object* p)
+void cleanupLoadedObjecthkbVariableBindingSet(hkbVariableBindingSet* p)
 {
     p->vf0(0);
 }

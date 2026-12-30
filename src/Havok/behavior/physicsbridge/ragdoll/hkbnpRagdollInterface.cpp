@@ -1262,16 +1262,16 @@ template void hkArrayUtil::hkArrayUtil_destruct_hkRefPtr_hkReferencedObject_hkbn
 // @f4 0x1417386a0
 namespace ns_hkArray_hkLocalFrame_hkContainerHeapAllocator_dtor {
 // The heap every array's block comes from: an object with a virtual free entry.
-class Object {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
-extern Object hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 // An array of pointers: its block, the number in use, and the capacity with its flag bits.
 struct PointerArray {
@@ -1288,8 +1288,8 @@ void hkArray_hkLocalFrame_hkContainerHeapAllocator_dtor(PointerArray* array)
     if (capacityAndFlags >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(capacityAndFlags & 0x3fffffff) * sizeof(void*);
-        Object* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->unk20(array->data, bytes);
+        hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
+        allocator->bufFree(array->data, bytes);
     }
     array->data = 0;
     array->capacityAndFlags = static_cast<int32_t>(0x80000000u);
@@ -1488,7 +1488,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -1498,7 +1498,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hkbnpRagdollInterface_operator_new(unsigned long long nbytes)
@@ -1518,7 +1518,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -1528,7 +1528,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hknpRagdoll_operator_new(unsigned long long nbytes)
@@ -1671,15 +1671,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkbnpRagdollInterface_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -1973,12 +1973,12 @@ void hkArrayBase<hkRefPtr<hknpAction>>::clear()
 
 // @f4 0x1417390e0
 namespace ns_hkArray_hkLocalFrame_hkContainerHeapAllocator_clearAndDeallocate {
-struct AllocatorStub
+struct hkMemoryAllocator
 {
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void Free(void *block, unsigned int bytes);
 };
 
@@ -2000,7 +2000,7 @@ void BufferStub::hkArray_hkLocalFrame_hkContainerHeapAllocator_clearAndDeallocat
     this->size = 0;
 
     if ((int)cap >= 0) {
-        AllocatorStub *allocator = (AllocatorStub *)&hkContainerHeapAllocator_s_alloc;
+        hkMemoryAllocator *allocator = (hkMemoryAllocator *)&hkContainerHeapAllocator_s_alloc;
         allocator->Free(this->data, (cap & 0x3fffffff) * 8);
         this->data = 0;
         this->capacity = 0x80000000;
@@ -2014,12 +2014,12 @@ void BufferStub::hkArray_hkLocalFrame_hkContainerHeapAllocator_clearAndDeallocat
 
 // @f4 0x141739140
 namespace ns_hkArray_hkReferencedObject_hkContainerHeapAllocator_clearAndDeallocate {
-struct AllocatorStub
+struct hkMemoryAllocator
 {
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void Free(void *block, unsigned int bytes);
 };
 
@@ -2041,7 +2041,7 @@ void BufferStub::hkArray_hkReferencedObject_hkContainerHeapAllocator_clearAndDea
     this->size = 0;
 
     if ((int)cap >= 0) {
-        AllocatorStub *allocator = (AllocatorStub *)&hkContainerHeapAllocator_s_alloc;
+        hkMemoryAllocator *allocator = (hkMemoryAllocator *)&hkContainerHeapAllocator_s_alloc;
         allocator->Free(this->data, (cap & 0x3fffffff) * 8);
         this->data = 0;
         this->capacity = 0x80000000;
@@ -2056,10 +2056,10 @@ void BufferStub::hkArray_hkReferencedObject_hkContainerHeapAllocator_clearAndDea
 // @f4 0x1417391a0
 namespace ns_hkArray_clearAndDeallocate_hkbnpRagdollInterface {
 // An object whose reference count lives in the low half of the word at +8.
-struct RefCountedObject {
+struct hkReferencedObject {
     virtual void Unk00();
     virtual void Unk08();
-    virtual void Unk10();
+    virtual void getClassType();
     virtual void DeleteThis();
 
     uint16_t refCount;
@@ -2067,29 +2067,29 @@ struct RefCountedObject {
 };
 
 // The allocator that owns the array's block.
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void Deallocate(void* block, uint32_t size);
 };
 
-extern Allocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 // An array of reference-counted pointers with a capacity whose top bit marks a block it does not own.
 struct PointerArray {
-    RefCountedObject** data;
+    hkReferencedObject** data;
     int32_t size;
     int32_t capacity;
 };
 
 void hkArray_clearAndDeallocate_hkReferencedObject(PointerArray* array)
 {
-    RefCountedObject** items = array->data;
+    hkReferencedObject** items = array->data;
     for (int i = array->size - 1; i >= 0; --i) {
-        RefCountedObject*& slot = items[i];
-        RefCountedObject* object = slot;
+        hkReferencedObject*& slot = items[i];
+        hkReferencedObject* object = slot;
         if (object && object->unk0A != 0) {
             long* word = (long*)&object->refCount;
             long oldValue;
@@ -2106,7 +2106,7 @@ void hkArray_clearAndDeallocate_hkReferencedObject(PointerArray* array)
     }
     array->size = 0;
     if (array->capacity >= 0) {
-        Allocator* allocator = &hkContainerHeapAllocator_s_alloc;
+        hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
         allocator->Deallocate(array->data, (array->capacity & 0x3FFFFFFF) * 8);
     }
     array->data = 0;

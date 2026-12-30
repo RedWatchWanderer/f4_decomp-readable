@@ -870,9 +870,9 @@ struct LookupResult
 struct Location
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual int unk18(void* value, void* state, void** context, bool flag, void* extra);
+    virtual void DoMount();
+    virtual void DoUnmount();
+    virtual int DoCreateStream(void* value, void* state, void** context, bool flag, void* extra);
 };
 
 extern uint8_t BSResource_AllowRuntimeStreamCreation;
@@ -899,7 +899,7 @@ int BSResource_EntryDBBaseUtil_GetOrCreateEntryStream(EntryBase* context, void* 
     {
         callContext = 0;
         if (apNameText != 0)
-            result = apSearchLocation->unk18(apNameText, arspResult, &callContext, false, 0);
+            result = apSearchLocation->DoCreateStream(apNameText, arspResult, &callContext, false, 0);
         else
             result = 2;
     }
@@ -1675,7 +1675,7 @@ void* BSResourceEntryDB_lambda_11bd7638_ctor(void* rcx, void* rdx, void* r8, voi
 
 // @f4 0x141b6e7b0
 namespace ns_BSResourceEntryDB_lambda_11bd7638_operator_call {
-struct Item
+struct PostFlushNotify
 {
     virtual void Unknown00();
     virtual bool Accept();              // 0x08
@@ -1696,10 +1696,10 @@ struct Collector
     List* list;               // 0x08
     uint32_t* count;                    // 0x10
 
-    void BSResourceEntryDB_lambda_11bd7638_operator_call(Item* item);
+    void BSResourceEntryDB_lambda_11bd7638_operator_call(PostFlushNotify* item);
 };
 
-void Collector::BSResourceEntryDB_lambda_11bd7638_operator_call(Item* apNotify)
+void Collector::BSResourceEntryDB_lambda_11bd7638_operator_call(PostFlushNotify* apNotify)
 {
     long previous = _InterlockedCompareExchange(&apNotify->state, 1, 0);
     if (previous == 0)
@@ -2168,7 +2168,7 @@ struct FreeNode {
 
 struct FreeList {
     BSSpinLock lock;
-    uint32_t unk08;
+    uint32_t m_numElem;
     uint32_t unk0c;
     void** tail;
 };

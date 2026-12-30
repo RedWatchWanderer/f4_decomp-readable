@@ -5292,23 +5292,23 @@ struct FlagHolder {
 struct WaitForResourceRecalcFunctor {
     void* vtable;
     FlagHolder holder;
-    int field0C;
-    uint32_t field10;
+    int uiStackID;
+    uint32_t RefToCheck_iBits;
     RecalcResource* resource;
-    bool field20;
+    bool Done;
 
     WaitForResourceRecalcFunctor(void* source, RecalcResource* resource, int value);
 };
 
 WaitForResourceRecalcFunctor::WaitForResourceRecalcFunctor(void* arRef, RecalcResource* apVM, int aStackID)
 {
-    this->field0C = aStackID;
+    this->uiStackID = aStackID;
     this->vtable = GameScript_WaitForResourceRecalcFunctor_vftable;
-    TESObjectREFR_GetHandle(arRef, &this->field10);
+    TESObjectREFR_GetHandle(arRef, &this->RefToCheck_iBits);
     this->resource = apVM;
     if (apVM)
         _InterlockedIncrement(&apVM->refCount);
-    this->field20 = false;
+    this->Done = false;
 }
 }   // namespace ns_GameScript_WaitForResourceRecalcFunctor_ctor
 
@@ -6894,9 +6894,9 @@ namespace std
 }
 struct Virtual3
 {
-	virtual void F0();
-	virtual void F1();
-	virtual void F2();
+	virtual void _Copy();
+	virtual void _Move();
+	virtual void _Do_call();
 };
 
 void std_Func_class_operator_call_ExtraDataList(char* apThis)
@@ -6904,7 +6904,7 @@ void std_Func_class_operator_call_ExtraDataList(char* apThis)
 	Virtual3* pImpl = *reinterpret_cast<Virtual3**>(apThis + 0x18);
 	if (!pImpl)
 		std::_Xbad_function_call();
-	pImpl->F2();
+	pImpl->_Do_call();
 }
 }   // namespace ns_std_Func_class_operator_call_ExtraDataList
 
@@ -11776,7 +11776,7 @@ struct IVirtualMachine
 struct Object3
 {
     virtual void* vf0(int);
-    int m8; // +0x8
+    int uiRefCount; // +0x8
 };
 
 
@@ -11799,7 +11799,7 @@ void* GameScript_MoveToFunctor_scalar_deleting_dtor(MoveToFunctor* apArg1, int a
     if (apArg1->spVM != 0)
     {
         Object3* value3 = apArg1->spVM;
-        if (_InterlockedDecrement((long*)&apArg1->spVM->m8) == 0)
+        if (_InterlockedDecrement((long*)&apArg1->spVM->uiRefCount) == 0)
         {
             value3->vf0(1);
         }
@@ -12497,13 +12497,13 @@ struct RefrOrInventoryObj {
     uint64_t f10;
 };
 
-struct Policy {
+struct IObjectHandlePolicy {
     virtual void v0();
     virtual bool IsValidHandle(uint32_t kind, uint64_t handle);
 };
 
 extern "C" {
-    extern Policy* BSScript_Object_pHandlePolicy;
+    extern IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
     void GameScript_RefrOrInventoryObj_ctor_BGSGameScriptInventoryObj(RefrOrInventoryObj* self);
     uint32_t BSScript_TypeInfo_GetRawType(const Variable* var);
     void** BSScript_Variable_AsObjectReference(const Variable* var);
@@ -13040,13 +13040,13 @@ struct RefrOrInventoryObj {
     uint64_t f10;
 };
 
-struct Policy {
+struct IObjectHandlePolicy {
     virtual void v0();
     virtual bool IsValidHandle(uint32_t kind, uint64_t handle);
 };
 
 extern "C" {
-    extern Policy* BSScript_Object_pHandlePolicy;
+    extern IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
     void GameScript_RefrOrInventoryObj_ctor_BGSGameScriptInventoryObj(RefrOrInventoryObj* self);
     uint32_t BSScript_TypeInfo_GetRawType(const Variable* var);
     void** BSScript_Variable_AsObjectReference(const Variable* var);
@@ -13775,13 +13775,13 @@ struct RefrOrInventoryObj {
     uint64_t f10;
 };
 
-struct Policy {
+struct IObjectHandlePolicy {
     virtual void v0();
     virtual bool IsValidHandle(uint32_t kind, uint64_t handle);
 };
 
 extern "C" {
-    extern Policy* BSScript_Object_pHandlePolicy;
+    extern IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
     void GameScript_RefrOrInventoryObj_ctor_BGSGameScriptInventoryObj(RefrOrInventoryObj* self);
     uint32_t BSScript_TypeInfo_GetRawType(const Variable* var);
     void** BSScript_Variable_AsObjectReference(const Variable* var);
@@ -14308,13 +14308,13 @@ struct RefrOrInventoryObj {
     uint64_t f10;
 };
 
-struct Policy {
+struct IObjectHandlePolicy {
     virtual void v0();
     virtual bool IsValidHandle(uint32_t kind, uint64_t handle);
 };
 
 extern "C" {
-    extern Policy* BSScript_Object_pHandlePolicy;
+    extern IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
     void GameScript_RefrOrInventoryObj_ctor_BGSGameScriptInventoryObj(RefrOrInventoryObj* self);
     uint32_t BSScript_TypeInfo_GetRawType(const Variable* var);
     void** BSScript_Variable_AsObjectReference(const Variable* var);

@@ -131,12 +131,12 @@ public:
     hkInt16 m_animationBindingIndex;            // 0xbc
 };
 
-class BSClipBindingListener {
+class IAnimationClipLoaderSingleton {
 public:
-    virtual ~BSClipBindingListener();
+    virtual ~IAnimationClipLoaderSingleton();
     virtual hkbAnimationBindingWithTriggers* getBindingForClip(const hkbContext& context, hkbClipGenerator* clip);
 };
-extern BSClipBindingListener* IAnimationClipLoaderSingleton_pInstance;
+extern IAnimationClipLoaderSingleton* IAnimationClipLoaderSingleton_pInstance;
 
 class BSOffsetAnimationGenerator : public hkbGenerator {
 private:

@@ -458,7 +458,7 @@ namespace ns_BGSProcedureTravel_InitActorAnimPose {
 struct Actor
 {
     virtual void v0(); virtual void GetFormComponentType(); virtual void InitializeDataComponent(); virtual void ClearDataComponent();
-    virtual void InitComponent(); virtual void v5(); virtual void v6(); virtual void InitializeData();
+    virtual void InitComponent(); virtual void IsRefAt(); virtual void GetOrientation(); virtual void InitializeData();
     virtual void ClearData(); virtual void Load(); virtual void LoadPartial(); virtual void LoadEdit();
     virtual void CreateDuplicateForm(); virtual void AddChange(); virtual void RemoveChange(); virtual void FindInFileFast();
     virtual void CheckSaveGame(); virtual void SaveGame();
@@ -729,7 +729,7 @@ public:
 class TravelHandleOwner {
 public:
     virtual void virt00();
-    virtual void virt01();
+    virtual void Create();
     virtual void ReleasePending(IAIWorldLocation* pending);
 };
 
@@ -1725,20 +1725,20 @@ int BGSProcedureTravel_lambda_3b1bb199_operator_call(TypeMatcher* matcher, Form*
 
 // @f4 0x140704e00
 namespace ns_BSTSmartPointer_operator_assign_PathingRequest_PathingRequestFlyLand {
-struct RefCounted
+struct PathingRequest
 {
 	virtual void* Dtor(unsigned int auiFlags);
-	long iRefCount;
+	long uiRefCount;
 };
 
-RefCounted** BSTSmartPointer_operator_assign_PathingRequest_PathingRequestFlyLand(RefCounted** apThis, RefCounted* const* aRhs)
+PathingRequest** BSTSmartPointer_operator_assign_PathingRequest_PathingRequestFlyLand(PathingRequest** apThis, PathingRequest* const* aRhs)
 {
-	RefCounted* pNew = *aRhs;
-	RefCounted* pOld = *apThis;
+	PathingRequest* pNew = *aRhs;
+	PathingRequest* pOld = *apThis;
 	if (pNew)
-		_InterlockedIncrement(&pNew->iRefCount);
+		_InterlockedIncrement(&pNew->uiRefCount);
 	*apThis = pNew;
-	if (pOld && !_InterlockedDecrement(&pOld->iRefCount))
+	if (pOld && !_InterlockedDecrement(&pOld->uiRefCount))
 		pOld->Dtor(1);
 	return apThis;
 }
@@ -2420,14 +2420,14 @@ extern "C" void* BGSProcedureTyped_QExpectedParamType_kProcedureTravelParamTypes
 namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureTravelParamTypes {
 // BGSProcedureTyped_QExpectedParamTypeName_kProcedureTravelParamTypes: calls virtual function 1 of the object in entry a_index of the table kProcedureTravelParamTypes_0_pTypeCheck.
 // src: reasoned (name unknown)
-class Inner {
+class IPackageDataTypeCheck {
 public:
     virtual void Unk00();
-    virtual void Unk01();  // 08
+    virtual void GetTypeName();  // 08
 };
 
 struct Entry {
-    Inner* object;  // 00
+    IPackageDataTypeCheck* object;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
 };
@@ -2442,7 +2442,7 @@ struct Object {
 
 void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedureTravelParamTypes(uint32_t iparamIndex)
 {
-    kProcedureTravelParamTypes_0_pTypeCheck[iparamIndex].object->Unk01();
+    kProcedureTravelParamTypes_0_pTypeCheck[iparamIndex].object->GetTypeName();
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureTravelParamTypes
 
@@ -3057,16 +3057,16 @@ void init_bhkConvert_vHk2BSScaleSC_BGSProcedureTravel()
 
 // @f4 0x142bbbc00
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureTravel {
-struct ReferenceObject
+struct NiRefObject
 {
-    virtual ~ReferenceObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
 
-    long referenceState;
+    long m_uiRefCount;
 
     void Release()
     {
-        const long remaining = _InterlockedExchangeAdd(&referenceState, -1) - 1;
+        const long remaining = _InterlockedExchangeAdd(&m_uiRefCount, -1) - 1;
         if (!(remaining & 0x3ff))
             DeleteThis();
     }
@@ -3074,7 +3074,7 @@ struct ReferenceObject
 
 struct ReferenceSlot
 {
-    ReferenceObject* object;
+    NiRefObject* object;
     uint32_t handle;
     uint32_t nextFree;
 };
@@ -3088,7 +3088,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
     ReferenceSlot* slot = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + referenceSlotCount;
     do
     {
-        ReferenceObject* object = (--slot)->object;
+        NiRefObject* object = (--slot)->object;
         if (object)
             object->Release();
     } while (--index >= 0);

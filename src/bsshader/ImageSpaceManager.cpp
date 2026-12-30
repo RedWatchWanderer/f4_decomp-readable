@@ -1964,17 +1964,17 @@ struct InterlockedWord4At8 {
 class DispatchInterface_61 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 class DispatchInterface_44 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
-class DispatchInterface_27 {
+class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 
 struct ImageSpaceManager {
@@ -1994,7 +1994,7 @@ void ImageSpaceManager::ShutdownGeometry()
         const uint32_t atomicValue301 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value131)->value));
         if (!(atomicValue301 != 0)) {
             const uint64_t value361 = *reinterpret_cast<const uint64_t*>(value131);
-            reinterpret_cast<DispatchInterface_27*>(value131)->Invoke();
+            reinterpret_cast<NiRefObject*>(value131)->DeleteThis();
         }
     }
     const uint64_t value421 = spPartialScreenTriShape;
@@ -2003,7 +2003,7 @@ void ImageSpaceManager::ShutdownGeometry()
         const uint32_t atomicValue591 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value421)->value));
         if (!(atomicValue591 != 0)) {
             const uint64_t value651 = *reinterpret_cast<const uint64_t*>(value421);
-            reinterpret_cast<DispatchInterface_44*>(value421)->Invoke();
+            reinterpret_cast<DispatchInterface_44*>(value421)->DeleteThis();
         }
     }
     const uint64_t value711 = spDynamicScreenTriShape;
@@ -2012,7 +2012,7 @@ void ImageSpaceManager::ShutdownGeometry()
         const uint32_t atomicValue881 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value711)->value));
         if (!(atomicValue881 != 0)) {
             const uint64_t value941 = *reinterpret_cast<const uint64_t*>(value711);
-            reinterpret_cast<DispatchInterface_61*>(value711)->Invoke();
+            reinterpret_cast<DispatchInterface_61*>(value711)->DeleteThis();
         }
     }
 }
@@ -2020,7 +2020,7 @@ void ImageSpaceManager::ShutdownGeometry()
 
 // @f4 0x1427e13e0
 namespace ns_ImageSpaceManager_PrepareEndOfFrameEffects {
-class DispatchInterface_40 {
+class ImageSpaceEffect {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -2030,7 +2030,7 @@ public:
     virtual void ReservedSlot5() = 0;
     virtual void ReservedSlot6() = 0;
     virtual void ReservedSlot7() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t IsActive() = 0;
 };
 
 extern uint32_t ImageSpaceManager_iLastEffect;
@@ -2047,7 +2047,7 @@ void ImageSpaceManager_PrepareEndOfFrameEffects(uint64_t self)
         const uint64_t value521 = *reinterpret_cast<const uint64_t*>(loopValue2 + value481);
         if (!(value521 == 0)) {
             const uint64_t value611 = *reinterpret_cast<const uint64_t*>(value521);
-            const uint64_t callResult641 = reinterpret_cast<DispatchInterface_40*>(value521)->Invoke();
+            const uint64_t callResult641 = reinterpret_cast<ImageSpaceEffect*>(value521)->IsActive();
             if (!(static_cast<uint8_t>(callResult641) == 0)) {
                 ImageSpaceManager_iActiveEffectsCount = (ImageSpaceManager_iActiveEffectsCount + 1);
                 ImageSpaceManager_iLastEffect = loopValue1;
@@ -2240,7 +2240,7 @@ struct NiTexture {
 
 struct Stream {
     virtual void LocalUnk00(int flags) = 0;
-    uint32_t unk08;
+    uint32_t uiTotalSize;
     long refCountAndFlags;
 
     void decRef() {
@@ -18475,9 +18475,9 @@ public:
     virtual void ReservedSlot12() = 0;
     virtual void ReservedSlot13() = 0;
     virtual void ReservedSlot14() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
+    virtual uint64_t Unmap(uint64_t, uint32_t) = 0;
 };
-class DispatchInterface_44 {
+class ID3D11DeviceContext {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -18494,7 +18494,7 @@ public:
     virtual void ReservedSlot12() = 0;
     virtual void ReservedSlot13() = 0;
     virtual void ReservedSlot14() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
+    virtual uint64_t Unmap(uint64_t, uint32_t) = 0;
 };
 
 extern __declspec(thread) uint64_t BSGraphics_pContext;
@@ -18506,13 +18506,13 @@ void BSGraphics_Renderer_FlushConstantGroup(uint64_t self, uint64_t apConstantGr
     if (!(value261 == 0)) {
         const uint64_t value611 = BSGraphics_pContext;
         const uint64_t value651 = *reinterpret_cast<const uint64_t*>(value611);
-        reinterpret_cast<DispatchInterface_44*>(value611)->Invoke(value261, 0);
+        reinterpret_cast<ID3D11DeviceContext*>(value611)->Unmap(value261, 0);
     }
     const uint64_t value711 = *reinterpret_cast<const uint64_t*>(apConstantGroup2);
     if (!(value711 == 0)) {
         const uint64_t value951 = BSGraphics_pContext;
         const uint64_t value991 = *reinterpret_cast<const uint64_t*>(value951);
-        reinterpret_cast<DispatchInterface_66*>(value951)->Invoke(value711, 0);
+        reinterpret_cast<DispatchInterface_66*>(value951)->Unmap(value711, 0);
     }
 }
 }   // namespace ns_BSGraphics_Renderer_FlushConstantGroup
@@ -18624,7 +18624,7 @@ class BSImagespaceShaderBlur11;
 struct Descriptor
 {
     const char* unknown000;
-    unsigned char* unknown008;
+    unsigned char* m_channelInfos_m_data;
     void* unknown010;
     void* unknown018;
 };
@@ -18634,7 +18634,7 @@ extern unsigned char str_11[];
 Descriptor* BSImagespaceShaderBlur11_GetImagespaceFXMacros(BSImagespaceShaderBlur11* object, Descriptor* apMacros)
 {
     apMacros->unknown000 = "TEXTAP";
-    apMacros->unknown008 = str_11;
+    apMacros->m_channelInfos_m_data = str_11;
     apMacros->unknown010 = nullptr;
     apMacros->unknown018 = nullptr;
     return apMacros;
@@ -18776,7 +18776,7 @@ class BSImagespaceShaderBlur9;
 struct Descriptor
 {
     const char* unknown000;
-    unsigned char* unknown008;
+    unsigned char* m_channelInfos_m_data;
     const char* unknown010;
     unsigned char* unknown018;
     void* unknown020;
@@ -18789,7 +18789,7 @@ extern unsigned char str_empty[];
 Descriptor* BSImagespaceShaderBlur9_GetImagespaceFXMacros(BSImagespaceShaderBlur9* object, Descriptor* apMacros)
 {
     apMacros->unknown000 = "TEXTAP";
-    apMacros->unknown008 = str_9;
+    apMacros->m_channelInfos_m_data = str_9;
     apMacros->unknown010 = "COLORRANGE";
     apMacros->unknown018 = str_empty;
     apMacros->unknown020 = nullptr;
@@ -19346,7 +19346,7 @@ class BSImagespaceShaderBrightPassBlurY11_270CS;
 struct Descriptor
 {
     const char* unknown000;
-    unsigned char* unknown008;
+    unsigned char* m_channelInfos_m_data;
     const char* unknown010;
     unsigned char* unknown018;
     const char* unknown020;
@@ -19362,7 +19362,7 @@ extern unsigned char str_empty[];
 Descriptor* BSImagespaceShaderBrightPassBlurY11_270CS_GetImagespaceFXMacros(BSImagespaceShaderBrightPassBlurY11_270CS* object, Descriptor* apMacros)
 {
     apMacros->unknown000 = "TEXTAP";
-    apMacros->unknown008 = str_11;
+    apMacros->m_channelInfos_m_data = str_11;
     apMacros->unknown010 = "GRIDSIZE_Y";
     apMacros->unknown018 = str_270;
     apMacros->unknown020 = "BRIGHTPASS";

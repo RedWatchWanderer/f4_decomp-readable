@@ -1951,31 +1951,31 @@ void UI::RemoveMenuEntry(const BSFixedString &arMenuName) {
 // @f4 0x1420450e0
 namespace ns_UI_lambda_9442a515_operator_call {
 struct Arg1;
-class Type1_0;
+class IMenu;
 struct Arg2;
 
 struct Arg1
 {
-	Type1_0* p0;
+	IMenu* p0;
 };
 
-class Type1_0
+class IMenu
 {
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11();
-	virtual void V12();
+	virtual void Call();
+	virtual void MapCodeObjectFunctions();
+	virtual void ProcessMessage();
+	virtual void AdvanceMovie();
+	virtual void PreDisplay();
+	virtual void PostDisplay();
+	virtual void PassesRenderConditionText();
+	virtual void SetIsTopButtonBar();
+	virtual void OnMenuStackChanged();
+	virtual void OnMenuDisplayStateChanged();
+	virtual void OnAddedToMenuStack();
+	virtual void OnRemovedFromMenuStack();
 };
 
 struct Arg2
@@ -1985,7 +1985,7 @@ struct Arg2
 
 unsigned int UI_lambda_9442a515_operator_call(void*, Arg1* aspMenu, Arg2* abRemove)
 {
-	aspMenu->p0->V12();
+	aspMenu->p0->OnRemovedFromMenuStack();
 	abRemove->u0 = 1;
 	return BSContainer::Continue;
 }
@@ -2196,19 +2196,19 @@ int32_t UI_lambda_9d0c2f59_helper_func_cdecl(void* parameter0, UIMenuEntry* arEn
 
 // @f4 0x1420452d0
 namespace ns_UI_lambda_5be6560c_operator_call {
-struct Object;
+struct IMenu;
 struct Object2;
 
-struct Object
+struct IMenu
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual unsigned char vf7(int, void*);
+    virtual void Call();
+    virtual void MapCodeObjectFunctions();
+    virtual void ProcessMessage();
+    virtual void AdvanceMovie();
+    virtual void PreDisplay();
+    virtual void PostDisplay();
+    virtual unsigned char PassesRenderConditionText(int, void*);
 };
 
 struct Object2
@@ -2229,7 +2229,7 @@ unsigned char IMenu_IsMenuDisplayEnabled(void*);
 void* atexit_atonexit(void (*)());
 void atexit_BSFixedString_QEmptyString_empty();
 
-int UI_lambda_5be6560c_operator_call(void* apArg1, Object* arMenu)
+int UI_lambda_5be6560c_operator_call(void* apArg1, IMenu* arMenu)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
@@ -2237,7 +2237,7 @@ int UI_lambda_5be6560c_operator_call(void* apArg1, Object* arMenu)
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
-    unsigned char result3 = arMenu->vf7(2, BSFixedString_QEmptyString_empty);
+    unsigned char result3 = arMenu->PassesRenderConditionText(2, BSFixedString_QEmptyString_empty);
     if (result3 != 0)
     {
         BSScaleformRenderer_BeginScene(BSTSingletonSDMBase_pinstanceS_BSScaleformManager->m18);
@@ -2251,28 +2251,28 @@ int UI_lambda_5be6560c_operator_call(void* apArg1, Object* arMenu)
 
 // @f4 0x1420453b0
 namespace ns_UI_lambda_b9571ee6_operator_call {
-struct Item
+struct IMenu
 {
     virtual void unk00();
-    virtual void unk01();
-    virtual void unk02();
-    virtual void unk03();
-    virtual void unk04();
-    virtual void unk05();
-    virtual void unk06();
+    virtual void Call();
+    virtual void MapCodeObjectFunctions();
+    virtual void ProcessMessage();
+    virtual void AdvanceMovie();
+    virtual void PreDisplay();
+    virtual void PostDisplay();
     virtual bool Matches(int kind, void* key); // slot 7
 };
 
 // A search functor: sets *found when an item matches the key; returns true to keep searching.
 struct Finder
 {
-    bool UI_lambda_b9571ee6_operator_call(Item* item);
+    bool UI_lambda_b9571ee6_operator_call(IMenu* item);
 
     bool* found; // 0x00
     void* key;   // 0x08
 };
 
-bool Finder::UI_lambda_b9571ee6_operator_call(Item* arMenu)
+bool Finder::UI_lambda_b9571ee6_operator_call(IMenu* arMenu)
 {
     if (arMenu->Matches(3, key))
     {
@@ -2284,7 +2284,7 @@ bool Finder::UI_lambda_b9571ee6_operator_call(Item* arMenu)
 
 // @f4 0x142045410
 namespace ns_UI_lambda_b5de1dde_operator_call {
-class DispatchInterface_1f {
+class IMenu {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -2293,14 +2293,14 @@ public:
     virtual void ReservedSlot4() = 0;
     virtual void ReservedSlot5() = 0;
     virtual void ReservedSlot6() = 0;
-    virtual uint64_t Invoke(uint32_t, uint64_t) = 0;
+    virtual uint64_t PassesRenderConditionText(uint32_t, uint64_t) = 0;
 };
 uint64_t IMenu_IsMenuDisplayEnabled(uint64_t);
 
 bool UI_lambda_b5de1dde_operator_call(uint64_t self, uint64_t arMenu)
 {
     const uint64_t value131 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    const uint64_t callResult311 = reinterpret_cast<DispatchInterface_1f*>(arMenu)->Invoke(4, value131);
+    const uint64_t callResult311 = reinterpret_cast<IMenu*>(arMenu)->PassesRenderConditionText(4, value131);
     if (!(static_cast<uint8_t>(callResult311) == 0)) {
         const uint64_t callResult411 = IMenu_IsMenuDisplayEnabled(arMenu);
         if (!(static_cast<uint8_t>(callResult411) == 0)) {
@@ -2339,16 +2339,16 @@ extern "C" int UI_lambda_cac9fe86_operator_call(Cls* self, void* arMenu)
 
 // @f4 0x142045510
 namespace ns_UI_lambda_98c18928_operator_call {
-class VisitedNode
+class IMenu
 {
 public:
-    virtual ~VisitedNode();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
+    virtual ~IMenu();
+    virtual void Call();
+    virtual void MapCodeObjectFunctions();
+    virtual void ProcessMessage();
+    virtual void AdvanceMovie();
+    virtual void PreDisplay();
+    virtual void PostDisplay();
     virtual bool Matches(uint32_t type, void* context);
 };
 
@@ -2360,8 +2360,8 @@ struct NodeLock
 
 extern NodeLock* BSTSingletonSDMBase_pinstanceS_BSScaleformManager;
 
-bool IMenu_IsMenuDisplayEnabled(VisitedNode* node);
-void IMenu_DisplayMenu(VisitedNode* node, bool enable);
+bool IMenu_IsMenuDisplayEnabled(IMenu* node);
+void IMenu_DisplayMenu(IMenu* node, bool enable);
 void BSScaleformRenderer_BeginScene(void* lock);
 void BSScaleformRenderer_EndScene(void* lock);
 
@@ -2371,10 +2371,10 @@ struct NodeStateVisitor
     bool* enable;
     void* context;
 
-    int UI_lambda_98c18928_operator_call(VisitedNode* node);
+    int UI_lambda_98c18928_operator_call(IMenu* node);
 };
 
-int NodeStateVisitor::UI_lambda_98c18928_operator_call(VisitedNode* arMenu)
+int NodeStateVisitor::UI_lambda_98c18928_operator_call(IMenu* arMenu)
 {
     if (arMenu->Matches(4, context))
     {
@@ -2391,18 +2391,18 @@ int NodeStateVisitor::UI_lambda_98c18928_operator_call(VisitedNode* arMenu)
 
 // @f4 0x1420455b0
 namespace ns_UI_lambda_608bdc14_operator_call {
-struct Object;
+struct IMenu;
 
-struct Object
+struct IMenu
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void* vf5();
-    virtual void vf6();
-    virtual unsigned char vf7(int, void*);
+    virtual void Call();
+    virtual void MapCodeObjectFunctions();
+    virtual void ProcessMessage();
+    virtual void AdvanceMovie();
+    virtual void* PreDisplay();
+    virtual void PostDisplay();
+    virtual unsigned char PassesRenderConditionText(int, void*);
 };
 
 extern int BSFixedString_QEmptyString_local_static_guard;
@@ -2413,7 +2413,7 @@ unsigned char IMenu_IsMenuDisplayEnabled(void*);
 void* atexit_atonexit(void (*)());
 void atexit_BSFixedString_QEmptyString_empty();
 
-int UI_lambda_608bdc14_operator_call(void* apArg1, Object* arMenu)
+int UI_lambda_608bdc14_operator_call(void* apArg1, IMenu* arMenu)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
@@ -2421,13 +2421,13 @@ int UI_lambda_608bdc14_operator_call(void* apArg1, Object* arMenu)
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
-    unsigned char result3 = arMenu->vf7(1, BSFixedString_QEmptyString_empty);
+    unsigned char result3 = arMenu->PassesRenderConditionText(1, BSFixedString_QEmptyString_empty);
     if (result3 != 0)
     {
         unsigned char result4 = IMenu_IsMenuDisplayEnabled(arMenu);
         if (result4 != 0)
         {
-            arMenu->vf5();
+            arMenu->PreDisplay();
         }
     }
     return BSContainer::Continue;
@@ -2436,19 +2436,19 @@ int UI_lambda_608bdc14_operator_call(void* apArg1, Object* arMenu)
 
 // @f4 0x142045650
 namespace ns_UI_lambda_ea11dcdf_operator_call {
-struct Object;
+struct IMenu;
 struct Object2;
 
-struct Object
+struct IMenu
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual unsigned char vf7(int, void*);
+    virtual void Call();
+    virtual void MapCodeObjectFunctions();
+    virtual void ProcessMessage();
+    virtual void AdvanceMovie();
+    virtual void PreDisplay();
+    virtual void PostDisplay();
+    virtual unsigned char PassesRenderConditionText(int, void*);
 };
 
 struct Object2
@@ -2468,7 +2468,7 @@ void* IMenu_DisplayMenu(void*, int);
 void* atexit_atonexit(void (*)());
 void atexit_BSFixedString_QEmptyString_empty();
 
-int UI_lambda_ea11dcdf_operator_call(void* apArg1, Object* arMenu)
+int UI_lambda_ea11dcdf_operator_call(void* apArg1, IMenu* arMenu)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
@@ -2476,7 +2476,7 @@ int UI_lambda_ea11dcdf_operator_call(void* apArg1, Object* arMenu)
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
-    unsigned char result3 = arMenu->vf7(5, BSFixedString_QEmptyString_empty);
+    unsigned char result3 = arMenu->PassesRenderConditionText(5, BSFixedString_QEmptyString_empty);
     if (result3 != 0)
     {
         BSScaleformRenderer_BeginScene(BSTSingletonSDMBase_pinstanceS_BSScaleformManager->m18);
@@ -2489,18 +2489,18 @@ int UI_lambda_ea11dcdf_operator_call(void* apArg1, Object* arMenu)
 
 // @f4 0x142045700
 namespace ns_UI_lambda_fbafdd68_operator_call {
-struct Object;
+struct IMenu;
 
-struct Object
+struct IMenu
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void* vf6();
-    virtual unsigned char vf7(int, void*);
+    virtual void Call();
+    virtual void MapCodeObjectFunctions();
+    virtual void ProcessMessage();
+    virtual void AdvanceMovie();
+    virtual void PreDisplay();
+    virtual void* PostDisplay();
+    virtual unsigned char PassesRenderConditionText(int, void*);
 };
 
 extern int BSFixedString_QEmptyString_local_static_guard;
@@ -2511,7 +2511,7 @@ unsigned char IMenu_IsMenuDisplayEnabled(void*);
 void* atexit_atonexit(void (*)());
 void atexit_BSFixedString_QEmptyString_empty();
 
-int UI_lambda_fbafdd68_operator_call(void* apArg1, Object* arMenu)
+int UI_lambda_fbafdd68_operator_call(void* apArg1, IMenu* arMenu)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
@@ -2519,13 +2519,13 @@ int UI_lambda_fbafdd68_operator_call(void* apArg1, Object* arMenu)
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
-    unsigned char result3 = arMenu->vf7(6, BSFixedString_QEmptyString_empty);
+    unsigned char result3 = arMenu->PassesRenderConditionText(6, BSFixedString_QEmptyString_empty);
     if (result3 != 0)
     {
         unsigned char result4 = IMenu_IsMenuDisplayEnabled(arMenu);
         if (result4 != 0)
         {
-            arMenu->vf6();
+            arMenu->PostDisplay();
         }
     }
     return BSContainer::Continue;
@@ -2762,7 +2762,7 @@ struct IMenu : Scaleform::RefCountVImpl {
     virtual void AdvanceMovie();
     virtual void PreDisplay();
     virtual void PostDisplay();
-    virtual bool Dispatch(unsigned int, void*);
+    virtual bool PassesRenderConditionText(unsigned int, void*);
     void DisplayMenu(bool);
     bool IsMenuDisplayEnabled() const;
 };
@@ -2797,7 +2797,7 @@ extern "C" void UI_EnumerateMenuStack_lambda_98c18928(UI* self, RenderLambda con
             entry.menu->AddRef();
         }
         IMenu * menu = entry.menu;
-        if (menu->Dispatch(4, apfRenderFunc.callback))
+        if (menu->PassesRenderConditionText(4, apfRenderFunc.callback))
         {
             uint8_t displayEnabled;
             displayEnabled =(menu->IsMenuDisplayEnabled());
@@ -2823,15 +2823,15 @@ void BSReadWriteLock_UnlockRead(BSSpinLock* a_lock);
 extern BSSpinLock MenuStackRWLock;
 
 // A reference-counted object that can be asked a question by kind.
-struct Listener
+struct IMenu
 {
 	virtual void Vfunc00();
-	virtual void Vfunc08();
-	virtual void Vfunc10();
-	virtual void Vfunc18();
-	virtual void Vfunc20();
-	virtual void Vfunc28();
-	virtual void Vfunc30();
+	virtual void Call();
+	virtual void MapCodeObjectFunctions();
+	virtual void ProcessMessage();
+	virtual void AdvanceMovie();
+	virtual void PreDisplay();
+	virtual void PostDisplay();
 	virtual bool Query(uint32_t a_kind, void* a_argument);
 
 	void Scaleform_RefCountImpl_AddRef();
@@ -2849,8 +2849,8 @@ struct QueryContext
 struct ListenerArray : public BSTArrayHeapAllocator, public BSTArrayBase
 {
 	bool empty() const { return size == 0; }
-	Listener** begin() const { return empty() ? 0 : (Listener**)data; }
-	Listener** end() const { return empty() ? 0 : (Listener**)data + size; }
+	IMenu** begin() const { return empty() ? 0 : (IMenu**)data; }
+	IMenu** end() const { return empty() ? 0 : (IMenu**)data + size; }
 };
 
 // The holder of the listener list.
@@ -2915,13 +2915,13 @@ struct UI
 void UI::UI_EnumerateMenuStack_lambda_b9571ee6(QueryContext* apfRenderFunc)
 {
 	BSReadWriteLock_LockForRead(&MenuStackRWLock);
-	Listener** it = m_listeners.begin();
-	Listener** end = m_listeners.end();
+	IMenu** it = m_listeners.begin();
+	IMenu** end = m_listeners.end();
 	for (; it != end; ++it)
 	{
 		if (*it)
 			(*it)->Scaleform_RefCountImpl_AddRef();
-		Listener* listener = *it;
+		IMenu* listener = *it;
 		if (listener->Query(3, apfRenderFunc->m_argument))
 			*apfRenderFunc->m_found = true;
 		if (*apfRenderFunc->m_found)
@@ -2944,39 +2944,39 @@ void BSReadWriteLock_UnlockRead(void* lock);
 void Scaleform_RefCountImpl_AddRef(void* object) throw();
 void Scaleform_RefCountImpl_Release(void* object) throw();
 
-class Listener
+class IMenu
 {
 public:
     virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual void Unk20();
-    virtual void Unk28();
-    virtual void Unk30();
+    virtual void Call();
+    virtual void MapCodeObjectFunctions();
+    virtual void ProcessMessage();
+    virtual void AdvanceMovie();
+    virtual void PreDisplay();
+    virtual void PostDisplay();
     virtual bool Accepts(uint32_t type, void* data);        // 0x38
-    virtual void Unk40();
-    virtual void Unk48();
-    virtual void Unk50();
-    virtual void Unk58();
-    virtual void Unk60();
-    virtual void Unk68();
-    virtual void Unk70();
-    virtual void Unk78();
-    virtual void Unk80();
+    virtual void SetIsTopButtonBar();
+    virtual void OnMenuStackChanged();
+    virtual void OnMenuDisplayStateChanged();
+    virtual void OnAddedToMenuStack();
+    virtual void OnRemovedFromMenuStack();
+    virtual void CanAdvanceMovie();
+    virtual void CanHandleWhenDisabled();
+    virtual void OnButtonEventRelease();
+    virtual void CacheShaderFXQuadsForRenderer_Impl();
     virtual void Notify(void* data);                        // 0x88
 };
 
 struct HeldListener
 {
-    HeldListener(Listener* listener) : listener(listener)
+    HeldListener(IMenu* listener) : listener(listener)
     {
         if (listener)
             Scaleform_RefCountImpl_AddRef(listener);
     }
     ~HeldListener() { Scaleform_RefCountImpl_Release(listener); }
 
-    Listener* listener;
+    IMenu* listener;
 };
 
 struct Event
@@ -2991,24 +2991,24 @@ public:
     void UI_EnumerateMenuStack_lambda_cac9fe86(Event* event);
 
     char pad00[0x190];
-    Listener** MenuStack_pBuffer;     // 0x190
+    IMenu** MenuStack_pBuffer;     // 0x190
     char pad198[0x8];
     uint32_t MenuStack_iSize;                     // 0x1A0
 
-    Listener** begin() { return MenuStack_iSize == 0 ? 0 : MenuStack_pBuffer; }
-    Listener** end() { return MenuStack_iSize == 0 ? 0 : MenuStack_pBuffer + MenuStack_iSize; }
+    IMenu** begin() { return MenuStack_iSize == 0 ? 0 : MenuStack_pBuffer; }
+    IMenu** end() { return MenuStack_iSize == 0 ? 0 : MenuStack_pBuffer + MenuStack_iSize; }
 };
 
 void UI::UI_EnumerateMenuStack_lambda_cac9fe86(Event* apfRenderFunc)
 {
     BSReadWriteLock_LockForRead(&MenuStackRWLock);
-    Listener** it = begin();
-    Listener** last = end();
+    IMenu** it = begin();
+    IMenu** last = end();
     for (; it != last; ++it)
     {
         if (*it)
             Scaleform_RefCountImpl_AddRef(*it);
-        Listener* listener = *it;
+        IMenu* listener = *it;
         if (listener->Accepts(3, apfRenderFunc->data))
         {
             *apfRenderFunc->handled = true;

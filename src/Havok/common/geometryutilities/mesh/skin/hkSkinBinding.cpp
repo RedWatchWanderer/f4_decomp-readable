@@ -188,13 +188,13 @@ int hkSkinBinding::findBone(const char* name) const
 namespace ns_hkSkinBinding_dtor {
 class LocalAllocator;
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t size);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t size);
 };
 
 struct hkStringPtr {
@@ -252,9 +252,9 @@ extern "C" uint8_t hkBaseObject_vftable[];
 
 void hkStringPtr_dtor(hkStringPtr* element);
 
-static inline Allocator* GlobalAllocator()
+static inline hkMemoryAllocator* GlobalAllocator()
 {
-    return reinterpret_cast<Allocator*>(reinterpret_cast<uint8_t*>(&hkContainerHeapAllocator_s_alloc));
+    return reinterpret_cast<hkMemoryAllocator*>(reinterpret_cast<uint8_t*>(&hkContainerHeapAllocator_s_alloc));
 }
 
 void hkSkinBinding_dtor(hkSkinBinding* object)
@@ -267,14 +267,14 @@ void hkSkinBinding_dtor(hkSkinBinding* object)
     uint32_t smallCapacity = object->m_boneNames.capacity;
     object->m_boneNames.size = 0;
     if ((int)smallCapacity >= 0)
-        GlobalAllocator()->unk20(object->m_boneNames.data, (smallCapacity & 0x3fffffff) * 8);
+        GlobalAllocator()->bufFree(object->m_boneNames.data, (smallCapacity & 0x3fffffff) * 8);
     object->m_boneNames.data = 0;
     (&object->m_boneNames.capacity)[0] = 0x80000000;
 
     uint32_t bigCapacity = object->m_worldFromBoneTransforms.capacity;
     object->m_worldFromBoneTransforms.size = 0;
     if ((int)bigCapacity >= 0)
-        GlobalAllocator()->unk20(object->m_worldFromBoneTransforms.data, (bigCapacity & 0x3fffffff) * 64);
+        GlobalAllocator()->bufFree(object->m_worldFromBoneTransforms.data, (bigCapacity & 0x3fffffff) * 64);
     object->m_worldFromBoneTransforms.data = 0;
     (&object->m_worldFromBoneTransforms.capacity)[0] = 0x80000000;
 

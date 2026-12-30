@@ -122,7 +122,7 @@ namespace ns_BShkbAnimationGraph_dtor {
 struct BShkbAnimationGraph;
 struct Object2;
 struct Object4;
-struct Object5;
+struct hkMemoryAllocator;
 struct Object6;
 struct NiAVObject;
 struct hkbBehaviorGraph;
@@ -191,14 +191,14 @@ struct Object2
 struct Object4
 {
     uint8_t pad0[0x58];
-    Object5* m58;
+    hkMemoryAllocator* m58;
 };
 
-struct Object5
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void* vf2(void*, int);
+    virtual void blockAlloc();
+    virtual void* blockFree(void*, int);
 };
 
 struct Object6
@@ -289,7 +289,7 @@ void* BShkbAnimationGraph_dtor(BShkbAnimationGraph* apArg1)
         }
         {
             Object4* result5 = (Object4*)TlsGetValue((unsigned long)hkMemoryRouter_s_memoryRouter);
-            result5->m58->vf2(value8, 0x10);
+            result5->m58->blockFree(value8, 0x10);
         }
         value11 = value8;
     }
@@ -305,7 +305,7 @@ void* BShkbAnimationGraph_dtor(BShkbAnimationGraph* apArg1)
             value16 = value12;
         }
         Object4* result9 = (Object4*)TlsGetValue((unsigned long)hkMemoryRouter_s_memoryRouter);
-        result9->m58->vf2(value16, 0x10);
+        result9->m58->blockFree(value16, 0x10);
     }
     apArg1->pLastOutput = 0;
     apArg1->pOutput = 0;
@@ -528,7 +528,7 @@ class BShkbVisitor
 
 public:
 	virtual void V0();
-	virtual void V1(unsigned __int64);
+	virtual void TraverseAnimationGraphNodes(unsigned __int64);
 };
 
 void BSAnimGraphVisit_BShkbVisitor_SetCharacter(BShkbVisitor*, void*);
@@ -536,7 +536,7 @@ void BSAnimGraphVisit_BShkbVisitor_SetCharacter(BShkbVisitor*, void*);
 void BShkbAnimationGraph::VisitGraph(BShkbVisitor* arVisitor)
 {
 	BSAnimGraphVisit_BShkbVisitor_SetCharacter(arVisitor, &CharacterInstance);
-	arVisitor->V1(sphkbBehaviorGraph);
+	arVisitor->TraverseAnimationGraphNodes(sphkbBehaviorGraph);
 }
 }   // namespace ns_BShkbAnimationGraph_VisitGraph
 
@@ -1002,7 +1002,7 @@ void BShkbAnimationGraph::PerformDeferredMove()
 // @f4 0x14161ccd0
 namespace ns_BShkbAnimationGraph_PostGenerate {
 uint64_t BShkbAnimationGraph_InterpPose(uint64_t, uint32_t, uint32_t);
-class DispatchInterface_43 {
+class BSIRagdollDriver {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -1023,7 +1023,7 @@ public:
     virtual void ReservedSlot16() = 0;
     virtual void ReservedSlot17() = 0;
     virtual void ReservedSlot18() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t IsPhysicsDrivenImpl() = 0;
 };
 uint64_t BShkbUtils_SyncSceneGraphs(uint64_t, uint64_t, uint32_t, uint64_t);
 uint64_t BShkbAnimationGraph_SyncNonTransControllers(uint64_t, uint64_t);
@@ -1039,7 +1039,7 @@ uint64_t BShkbAnimationGraph_PostGenerate(uint64_t self, uint64_t apResults)
     }
     const uint16_t value431 = *reinterpret_cast<const uint16_t*>(self + 0x3c0);
     BShkbAnimationGraph_InterpPose(self, static_cast<uint32_t>(value431), 0);
-    const uint64_t callResult671 = reinterpret_cast<DispatchInterface_43*>(self)->Invoke();
+    const uint64_t callResult671 = reinterpret_cast<BSIRagdollDriver*>(self)->IsPhysicsDrivenImpl();
     if (static_cast<uint8_t>(callResult671) != 0) {
         return callResult671;
     } else {
@@ -3807,7 +3807,7 @@ struct Block {
     char data[16];
 };
 
-class Object {
+class IAnimationStreamWrite {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -3817,7 +3817,7 @@ public:
 };
 
 // src: CRT import (memcpy_s); copies the value into a local block and hands it to vtable slot 4. Name unknown.
-void* WriteSavedHavokVectorData(Object* arWriteTo, const void* arSavedHavokVectorDataC)
+void* WriteSavedHavokVectorData(IAnimationStreamWrite* arWriteTo, const void* arSavedHavokVectorDataC)
 {
     Block tempVector;
     memcpy_s(&tempVector, 16, arSavedHavokVectorDataC, 16);
@@ -3834,10 +3834,10 @@ struct Block {
     char data[16];
 };
 
-class Object {
+class IAnimationStreamRead {
 public:
     virtual void Slot00();
-    virtual void Slot01();
+    virtual void DoGetVersion();
     virtual void Slot02();
     virtual void Slot03();
     virtual void Slot04();
@@ -3845,7 +3845,7 @@ public:
 };
 
 // src: CRT import (memcpy_s); reads the value through vtable slot 5 into a local block and copies it out. Name unknown.
-int ReadSavedHavokVectorData(Object* arReadFrom, void* arSavedHavokVectorData)
+int ReadSavedHavokVectorData(IAnimationStreamRead* arReadFrom, void* arSavedHavokVectorData)
 {
     Block tempVector;
     arReadFrom->Slot05(&tempVector);
@@ -3862,7 +3862,7 @@ struct Block {
     char data[16];
 };
 
-class Object {
+class IAnimationStreamWrite {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -3871,7 +3871,7 @@ public:
 };
 
 // src: CRT import (memcpy_s); copies the value into a local block and hands it to vtable slot 3. Name unknown.
-void* WriteSavedHavokQuaternionData(Object* arWriteTo, const void* arSavedHavokQuaternionDataC)
+void* WriteSavedHavokQuaternionData(IAnimationStreamWrite* arWriteTo, const void* arSavedHavokQuaternionDataC)
 {
     Block tempQuaternion;
     memcpy_s(&tempQuaternion, 16, arSavedHavokQuaternionDataC, 16);
@@ -3888,17 +3888,17 @@ struct Block {
     char data[16];
 };
 
-class Object {
+class IAnimationStreamRead {
 public:
     virtual void Slot00();
-    virtual void Slot01();
+    virtual void DoGetVersion();
     virtual void Slot02();
     virtual void Slot03();
     virtual void Slot04(Block* block);
 };
 
 // src: CRT import (memcpy_s); reads the value through vtable slot 4 into a local block and copies it out. Name unknown.
-int ReadSavedHavokQuaternionData(Object* arReadFrom, void* arSavedHavokQuaternionData)
+int ReadSavedHavokQuaternionData(IAnimationStreamRead* arReadFrom, void* arSavedHavokQuaternionData)
 {
     Block tempQuaternion;
     arReadFrom->Slot04(&tempQuaternion);
@@ -3915,7 +3915,7 @@ struct Block {
     char data[48];
 };
 
-class Object {
+class IAnimationStreamWrite {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -3923,7 +3923,7 @@ public:
 };
 
 // src: CRT import (memcpy_s); copies the value into a local block and hands it to vtable slot 2. Name unknown.
-void* WriteSavedHavokQsTransformData(Object* arWriteTo, const void* arSavedHavokQsTransformDataC)
+void* WriteSavedHavokQsTransformData(IAnimationStreamWrite* arWriteTo, const void* arSavedHavokQsTransformDataC)
 {
     Block tempTransf;
     memcpy_s(&tempTransf, 48, arSavedHavokQsTransformDataC, 48);
@@ -3940,16 +3940,16 @@ struct Block {
     char data[48];
 };
 
-class Object {
+class IAnimationStreamRead {
 public:
     virtual void Slot00();
-    virtual void Slot01();
+    virtual void DoGetVersion();
     virtual void Slot02();
     virtual void Slot03(Block* block);
 };
 
 // src: CRT import (memcpy_s); reads the value through vtable slot 3 into a local block and copies it out. Name unknown.
-int ReadSavedHavokQsTransformData(Object* arReadFrom, void* arSavedHavokQsTransformData)
+int ReadSavedHavokQsTransformData(IAnimationStreamRead* arReadFrom, void* arSavedHavokQsTransformData)
 {
     Block tempTransf;
     arReadFrom->Slot03(&tempTransf);
@@ -4053,11 +4053,11 @@ void WriteSavedLookAtModifierBoneData(IAnimationStreamWrite& arWriteTo, const Sa
 
 // @f4 0x1416283d0
 namespace ns_ReadSavedLookAtModifierBoneData {
-class Stream_ReadSavedLookAtModifierBoneData
+class IAnimationStreamRead
 {
 public:
     virtual void Unk_00();
-    virtual void Unk_01();
+    virtual void DoGetVersion();
     virtual void Unk_02();
     virtual void ReadMatrix(void *out);
     virtual void ReadVector4(void *out);
@@ -4069,28 +4069,28 @@ public:
 struct Quad_ReadSavedLookAtModifierBoneData { uint8_t bytes[16]; };
 struct Mat_ReadSavedLookAtModifierBoneData { uint8_t bytes[48]; };
 
-inline void ReadQuat(Stream_ReadSavedLookAtModifierBoneData *s, uint8_t *dst)
+inline void ReadQuat(IAnimationStreamRead *s, uint8_t *dst)
 {
     Quad_ReadSavedLookAtModifierBoneData tmp;
     s->ReadQuaternion(&tmp);
     memcpy_s(dst, sizeof(tmp), &tmp, sizeof(tmp));
 }
 
-inline void ReadVec(Stream_ReadSavedLookAtModifierBoneData *s, uint8_t *dst)
+inline void ReadVec(IAnimationStreamRead *s, uint8_t *dst)
 {
     Quad_ReadSavedLookAtModifierBoneData tmp;
     s->ReadVector4(&tmp);
     memcpy_s(dst, sizeof(tmp), &tmp, sizeof(tmp));
 }
 
-inline void ReadMat(Stream_ReadSavedLookAtModifierBoneData *s, uint8_t *dst)
+inline void ReadMat(IAnimationStreamRead *s, uint8_t *dst)
 {
     Mat_ReadSavedLookAtModifierBoneData tmp;
     s->ReadMatrix(&tmp);
     memcpy_s(dst, sizeof(tmp), &tmp, sizeof(tmp));
 }
 
-void ReadSavedLookAtModifierBoneData(Stream_ReadSavedLookAtModifierBoneData *arReadFrom, uint8_t *arBoneData)
+void ReadSavedLookAtModifierBoneData(IAnimationStreamRead *arReadFrom, uint8_t *arBoneData)
 {
     ReadQuat(arReadFrom, arBoneData);
     ReadVec(arReadFrom, arBoneData + 0x10);
@@ -5086,7 +5086,7 @@ namespace ns_FindFirstGreaterEqualSorted_BSTTuple_int_BShkbAnimationGraph_BShkbA
 
 struct PushediStateInfo
 {
-    uint64_t field00;
+    uint64_t pStateMachine;
     uint64_t field08;
 };
 
@@ -9877,31 +9877,31 @@ struct Visitor {
 class CollisionObject {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void unk18();
     virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual void unk50();
-    virtual void unk58();
-    virtual void unk60();
-    virtual void unk68();
-    virtual void unk70();
-    virtual void unk78();
-    virtual void unk80();
-    virtual void unk88();
-    virtual void unk90();
-    virtual void unk98();
-    virtual void unka0();
-    virtual void unka8();
-    virtual void unkb0();
-    virtual void unkb8();
-    virtual void unkc0();
-    virtual void* unkc8();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void* IsbhkNPCollisionObject();
 
     uint8_t field08[0x10];
     uint16_t flags;
@@ -9941,7 +9941,7 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_48478ede(NiAVObject* apAVObject
     if (apAVObject) {
         CollisionObject* collision = apAVObject->m_spCollisionObject;
         if (collision) {
-            if (collision->unkc8() != 0 && collision->boundObject == visitor->unk00)
+            if (collision->IsbhkNPCollisionObject() != 0 && collision->boundObject == visitor->unk00)
                 collision->flags |= 0x400;
         }
 
@@ -10370,23 +10370,23 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Slot00();
-    virtual void* Slot01(unsigned int size);
+    virtual void* blockAlloc(unsigned int size);
 };
 
 // src: reasoned; the per-thread context keeps its allocator at +0x58
 struct ThreadContext {
     char unk00[0x58];
-    Allocator* allocator;  // 58
+    hkMemoryAllocator* allocator;  // 58
 };
 
 // src: Windows import (TlsGetValue); allocates count 24-byte items from this thread allocator (slot 1). Name unknown.
 void* hkAllocateChunk_hkbEvent(unsigned int numberOfObjects)
 {
     ThreadContext* context = static_cast<ThreadContext*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    return context->allocator->Slot01(numberOfObjects * 24);
+    return context->allocator->blockAlloc(numberOfObjects * 24);
 }
 }   // namespace ns_hkAllocateChunk_hkbEvent
 
@@ -10521,15 +10521,15 @@ struct ThreadBlock {
 class Dispatcher {
 public:
     virtual void unknown00();
-    virtual void unknown08();
-    virtual void Dispatch(void* owner, uint32_t offset);  // 0x10
+    virtual void blockAlloc();
+    virtual void blockFree(void* owner, uint32_t offset);  // 0x10
 };
 
 // Hands the item to the thread's dispatcher at a 0x18-byte stride.
 void hkDeallocateChunk_hkbEvent(void* ptr, unsigned int numberOfObjects)
 {
     ThreadBlock* block = (ThreadBlock*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    block->dispatcher->Dispatch(ptr, numberOfObjects * 0x18);
+    block->dispatcher->blockFree(ptr, numberOfObjects * 0x18);
 }
 }   // namespace ns_hkDeallocateChunk_hkbEvent
 
@@ -16299,10 +16299,10 @@ void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // An object kept alive by an intrusive reference count.
-struct RefCountedItem {
-    virtual ~RefCountedItem();
+struct BShkbAnimationGraph {
+    virtual ~BShkbAnimationGraph();
 
-    long refCount;  // 08
+    long uiRefCount;  // 08
 };
 
 // A BSTArray of reference-counted pointers.
@@ -16313,13 +16313,13 @@ struct RefCountedItemArray {
 
 void BSTArray_dtor_BSTSmartPointer_BShkbAnimationGraph(RefCountedItemArray* array)
 {
-    RefCountedItem** items = static_cast<RefCountedItem**>(array->allocator.data);
+    BShkbAnimationGraph** items = static_cast<BShkbAnimationGraph**>(array->allocator.data);
     if (items) {
         uint32_t count = array->base.size;
         if (count) {
             for (uint64_t i = count; i != 0; --i) {
-                RefCountedItem* item = *items;
-                if (item && _InterlockedDecrement(&item->refCount) == 0) {
+                BShkbAnimationGraph* item = *items;
+                if (item && _InterlockedDecrement(&item->uiRefCount) == 0) {
                     delete item;
                 }
                 ++items;
@@ -17390,13 +17390,13 @@ namespace ns_BSTObjectArena_LoadedBehavior_BSTObjectArenaScrapAlloc_32_dtor {
 extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void* q, void* page);
 extern "C" void BSTObjectArenaScrapAllocBase_dtor(void* q);
 
-struct RefObj {
+struct hkReferencedObject {
     virtual void v0() {}
     virtual void v1() {}
-    virtual void v2() {}
+    virtual void getClassType() {}
     virtual void ReleaseThis() = 0;
     union {
-        long refPair;
+        long m_memSizeAndRefCount;
         struct {
             uint16_t lowRef;
             uint16_t highRef;
@@ -17407,9 +17407,9 @@ struct RefObj {
         long oldVal;
         long newVal;
         do {
-            oldVal = refPair;
+            oldVal = m_memSizeAndRefCount;
             newVal = (oldVal & ~0xffffL) | ((oldVal - 1) & 0xffffL);
-        } while (_InterlockedCompareExchange(&refPair, newVal, oldVal) != oldVal);
+        } while (_InterlockedCompareExchange(&m_memSizeAndRefCount, newVal, oldVal) != oldVal);
         if ((uint16_t)newVal == 0) {
             ReleaseThis();
         }
@@ -17417,7 +17417,7 @@ struct RefObj {
 };
 
 struct SmartPtr {
-    RefObj* ptr;
+    hkReferencedObject* ptr;
     ~SmartPtr() {
         if (ptr) ptr->DecRef();
     }

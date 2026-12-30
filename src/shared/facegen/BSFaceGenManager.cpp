@@ -831,13 +831,13 @@ extern "C" void MemoryManager_Deallocate(void* mgr, void* ptr, bool free);
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void* MemoryManager_Instance_cbuffer;
 struct FaceGenData { volatile long refcount; };
-struct ObjA {
+struct IOTask {
     uint8_t pad[0x28];
     volatile long refcount;   // +0x30
     virtual void Destroy(uint32_t forced) {}
 };
 struct ObjB { void* vtable; volatile long refcount; };
-struct PendingCustomizationData { uint8_t pad[8]; ObjB* b; ObjA* a; uint8_t pad2[0x18]; FaceGenData* face; };
+struct PendingCustomizationData { uint8_t pad[8]; ObjB* b; IOTask* a; uint8_t pad2[0x18]; FaceGenData* face; };
 void BSFaceGenManager_PendingCustomizationData_dtor(PendingCustomizationData* self)
 {
     FaceGenData* f = self->face;
@@ -849,7 +849,7 @@ void BSFaceGenManager_PendingCustomizationData_dtor(PendingCustomizationData* se
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, f, false);
         }
     }
-    ObjA* a = self->a;
+    IOTask* a = self->a;
     if (a) {
         uint32_t left = (uint32_t)_InterlockedDecrement(&a->refcount);
         if (left == 0) a->Destroy(1);
@@ -867,16 +867,16 @@ void BSFaceGenManager_PendingCustomizationData_dtor(PendingCustomizationData* se
 
 // @f4 0x14067a470
 namespace ns_BSFaceGenManager_PendingCustomizationData_operator_assign {
-struct CopyRefA {
-    virtual ~CopyRefA() {}
+struct NiRefObject {
+    virtual ~NiRefObject() {}
     virtual void DeleteThis() {}
-    uint32_t refCount; // +8
+    uint32_t m_uiRefCount; // +8
 };
 
-struct CopyRefB {
-    virtual ~CopyRefB() {}
+struct IOTask {
+    virtual ~IOTask() {}
     uint8_t pad[0x28];
-    uint32_t refCount; // +0x30
+    uint32_t iRefCount; // +0x30
 };
 
 struct CopyPart {
@@ -885,8 +885,8 @@ struct CopyPart {
 
 struct CopyRecord {
     uint64_t key;     // +0
-    CopyRefA* refA;   // +8
-    CopyRefB* refB;   // +0x10
+    NiRefObject* refA;   // +8
+    IOTask* refB;   // +0x10
     uint64_t value18; // +0x18
     uint64_t value20; // +0x20
     uint8_t flag28;
@@ -901,23 +901,23 @@ extern void BSTSmartPointer_operator_assign_BSFaceGenManager(CopyPart* dst, cons
 CopyRecord* BSFaceGenManager_PendingCustomizationData_operator_assign(CopyRecord* self, const CopyRecord* arRhs)
 {
     self->key = arRhs->key;
-    CopyRefA* oldA = self->refA;
-    CopyRefA* newA = arRhs->refA;
+    NiRefObject* oldA = self->refA;
+    NiRefObject* newA = arRhs->refA;
     if (oldA != newA) {
-        if (newA) _InterlockedIncrement((long*)&newA->refCount);
+        if (newA) _InterlockedIncrement((long*)&newA->m_uiRefCount);
         self->refA = newA;
         if (oldA) {
-            uint32_t remaining = _InterlockedDecrement((long*)&oldA->refCount);
+            uint32_t remaining = _InterlockedDecrement((long*)&oldA->m_uiRefCount);
             if (remaining == 0) oldA->DeleteThis();
         }
     }
-    CopyRefB* oldB = self->refB;
-    CopyRefB* newB = arRhs->refB;
+    IOTask* oldB = self->refB;
+    IOTask* newB = arRhs->refB;
     if (oldB != newB) {
-        if (newB) _InterlockedIncrement((long*)&newB->refCount);
+        if (newB) _InterlockedIncrement((long*)&newB->iRefCount);
         self->refB = newB;
         if (oldB) {
-            uint32_t remaining = _InterlockedDecrement((long*)&oldB->refCount);
+            uint32_t remaining = _InterlockedDecrement((long*)&oldB->iRefCount);
             if (remaining == 0) delete oldB;
         }
     }
@@ -1242,14 +1242,14 @@ LocalBSFaceGenPendingHeadData::LocalBSFaceGenPendingHeadData(TESNPC* apNPC, BSPo
 namespace ns_BSFaceGenPendingHeadData_GetDescription {
 // The reference header every form carries at +0x20: the deleting virtual and
 // the reference count.  src: reasoned name (shared release code)
-struct FormHandleHeader {
+struct NiRefObject {
     virtual void Unknown00();
     virtual void DeleteThis();
-    long handleAndCount;  // +0x08
+    long m_uiRefCount;  // +0x08
 
     inline void Release()
     {
-        if ((_InterlockedDecrement(&handleAndCount) & 0x3FF) == 0)
+        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0)
             DeleteThis();
     }
 };
@@ -1257,7 +1257,7 @@ struct FormHandleHeader {
 // A form as the handle resolver returns it.  src: reasoned name
 struct FormRef {
     char pad00[0x20];
-    FormHandleHeader header;  // +0x20
+    NiRefObject header;  // +0x20
 };
 
 // The form component that holds a form's display name.  src: reasoned name
@@ -1322,7 +1322,7 @@ bool BSFaceGenPendingHeadData_Describe(BSFaceGenPendingHeadData* self, char* apD
 
 // @f4 0x14067ad50
 namespace ns_BSFaceGenPendingHeadData_Attach_BSFaceGenManager {
-struct ReferenceState
+struct NiRefObject
 {
     virtual void Reserved();
     virtual void ReleaseObject();
@@ -1341,7 +1341,7 @@ struct ReferenceState
 struct TESObjectREFR
 {
     uint64_t objectState[4];
-    ReferenceState reference;
+    NiRefObject reference;
 };
 
 struct TargetReference
@@ -1502,7 +1502,7 @@ namespace ns_BSFaceGenManager_lambda_32f222b5_operator_call {
 struct RuntimeType;
 extern const RuntimeType BSLightingShaderProperty_ms_RTTI;
 
-struct Material
+struct BSLightingShaderMaterialBase
 {
     virtual void Destroy();
     virtual void Release();
@@ -1519,7 +1519,7 @@ struct RenderProperty
     virtual const RuntimeType* GetRuntimeType() const;
 
     uint8_t propertyData[0x50];
-    Material* material;
+    BSLightingShaderMaterialBase* material;
 };
 
 struct RenderObject
@@ -1542,7 +1542,7 @@ int32_t RenderVisitor::BSFaceGenManager_lambda_32f222b5_operator_call(RenderObje
         RenderProperty* property = apGeom->property;
         if (property && property->GetRuntimeType() == &BSLightingShaderProperty_ms_RTTI)
         {
-            Material* material = property->material;
+            BSLightingShaderMaterialBase* material = property->material;
             if (material && (material->GetKind() == 5 || material->GetKind() == 4))
                 BSShaderUtil_ClearRenderPasses(apGeom);
         }
@@ -1630,9 +1630,9 @@ struct Guard {
 
 struct Source {
     virtual void Method0();
-    virtual void Method1();
-    virtual void Method2();
-    virtual bool Method3();
+    virtual void Push();
+    virtual void TryPush();
+    virtual bool Pop();
 };
 
 class BSFaceGenManager {
@@ -1677,7 +1677,7 @@ struct Lambda {
 // src: PC_PDB_2019 0x14067b830
 bool BSFaceGenManager_lambda_dbaf74d6_operator_call(Lambda* self, BSFaceGenManager::PendingCustomizationData& arData)
 {
-    bool result = self->manager->source.Method3();
+    bool result = self->manager->source.Pop();
     if (!result) {
         Guard guard(self->manager->lock);
         if (self->manager->queue.size != 0) {
@@ -3045,23 +3045,23 @@ void** BSTSmartPointer_operator_assign_BSFaceGenManager_2(void** self, long* apR
 // @f4 0x14067d350
 namespace ns_BSTSmartPointer_operator_assign_TRI_QueuedHandles {
 // A reference-counted object with a virtual destructor; the count lives at +0x30.  src: modding community (BSIntrusiveRefCounted)
-struct RefObject {
-    virtual ~RefObject();
+struct IOTask {
+    virtual ~IOTask();
     char unknown008[0x28];
     volatile long refCount;
 };
 
 // A counted pointer.  src: modding community (BSTSmartPointer)
 struct RefPtr {
-    RefObject* object;
+    IOTask* object;
 
-    RefPtr* BSTSmartPointer_operator_assign_TRI_QueuedHandles(RefObject* other);
+    RefPtr* BSTSmartPointer_operator_assign_TRI_QueuedHandles(IOTask* other);
 };
 
 // Takes a reference to the new object and releases the old one.
-RefPtr* RefPtr::BSTSmartPointer_operator_assign_TRI_QueuedHandles(RefObject* apRhs)
+RefPtr* RefPtr::BSTSmartPointer_operator_assign_TRI_QueuedHandles(IOTask* apRhs)
 {
-    RefObject* old = object;
+    IOTask* old = object;
     if (apRhs != old) {
         if (apRhs)
             _InterlockedIncrement(&apRhs->refCount);
@@ -3078,29 +3078,29 @@ namespace ns_NiPointer_BSFaceGenModel_operator_assign_BSFaceGenManager {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+struct NiRefObject {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
+    long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* held;              // 0x00
+    NiRefObject* held;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSFaceGenModel_operator_assign_BSFaceGenManager(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_BSFaceGenModel_operator_assign_BSFaceGenManager(RefCell42a* self, NiRefObject* apObject)
 {
-    RefCounted42a* prev = self->held;
+    NiRefObject* prev = self->held;
 
     if (prev != apObject) {
         if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->count);
+            _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
         if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
+            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
                 prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
@@ -3115,29 +3115,29 @@ namespace ns_NiPointer_BSFaceGenNiNode_operator_assign {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+struct NiRefObject {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
+    long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* held;              // 0x00
+    NiRefObject* held;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSFaceGenNiNode_operator_assign(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_BSFaceGenNiNode_operator_assign(RefCell42a* self, NiRefObject* apObject)
 {
-    RefCounted42a* prev = self->held;
+    NiRefObject* prev = self->held;
 
     if (prev != apObject) {
         if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->count);
+            _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
         if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
+            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
                 prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
@@ -3188,7 +3188,7 @@ public:
 
 // A reference-counted object with its count at +0x30 that deletes itself through its first virtual (the deleting
 // destructor, flag 1 = free the memory) when the count reaches zero; DecRefCount returns the new count.
-class RefObjectCountAt30
+class IOTask
 {
 public:
 	virtual void* DeletingDestructor(unsigned int a_flags);
@@ -3202,11 +3202,11 @@ public:
 		return count;
 	}
 
-	void*         unk08;       // 08
-	void*         unk10;       // 10
-	void*         unk18;       // 18
-	void*         unk20;       // 20
-	void*         unk28;       // 28
+	void*         iKey;       // 08
+	void*         pLeft;       // 10
+	void*         pRight;       // 18
+	void*         ppRoot;       // 20
+	void*         uiParentAndBlack;       // 28
 	volatile long m_refCount;  // 30
 };
 
@@ -3216,29 +3216,29 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(MemoryManager* a_manager, int* a_state);
 
 // The constructor of the object created here (0xd0 bytes): takes the owner's word at +0x18 and pointer at +0x10.
-RefObjectCountAt30* BSFaceGenDB_TRI_QueuedHandles_ctor(void* a_memory, unsigned int a_value, void* a_pointer);
+IOTask* BSFaceGenDB_TRI_QueuedHandles_ctor(void* a_memory, unsigned int a_value, void* a_pointer);
 
 // An owner of a lazily created reference-counted object: the object pointer at +8, then the two values its
 // constructor is given.
 struct LazyObjectOwner67d4d0
 {
 	void*                         unk00;     // 00
-	NiPointer<RefObjectCountAt30> m_object;  // 08
+	NiPointer<IOTask> m_object;  // 08
 	void*                         m_pointer; // 10
 	unsigned int                  m_value;   // 18
 
-	NiPointer<RefObjectCountAt30>& BSAutoQueuedResourceCollection_operator_arrow_BSFaceGenDB();
+	NiPointer<IOTask>& BSAutoQueuedResourceCollection_operator_arrow_BSFaceGenDB();
 };
 
 // Returns the object, creating it on first use from the game's memory manager (set up first if needed).
-NiPointer<RefObjectCountAt30>& LazyObjectOwner67d4d0::BSAutoQueuedResourceCollection_operator_arrow_BSFaceGenDB()
+NiPointer<IOTask>& LazyObjectOwner67d4d0::BSAutoQueuedResourceCollection_operator_arrow_BSFaceGenDB()
 {
 	if (!m_object.m_object) {
 		if (MemoryManager_Instance_uiinitFence != 2)
 			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 		void* memory = MemoryManager_Instance_cbuffer.Allocate(0xd0, 0, false);
-		RefObjectCountAt30* object = memory ? BSFaceGenDB_TRI_QueuedHandles_ctor(memory, m_value, m_pointer) : 0;
-		RefObjectCountAt30* old = m_object.m_object;
+		IOTask* object = memory ? BSFaceGenDB_TRI_QueuedHandles_ctor(memory, m_value, m_pointer) : 0;
+		IOTask* old = m_object.m_object;
 		if (object != old) {
 			if (object) {
 				_InterlockedIncrement(&object->m_refCount);
@@ -3369,7 +3369,7 @@ extern "C" void MemoryManager_Deallocate(void* mgr, void* ptr, bool zero);
 extern "C" void QueuedFile_QueueMe(void* handles);
 
 // Reference-counted handle block owned by a queued resource collection.
-struct HandleBlock {
+struct IOTask {
     virtual void DeleteThis(uint32_t freeMem);
     uint8_t pad08[0x28];
     volatile long refCount;
@@ -3378,7 +3378,7 @@ struct HandleBlock {
 // Queued resource collection (QueuedHandles of TRI of BSFaceGenDB): vtable at 0, handle block at 8.
 struct QueuedCollection {
     void* vtbl;
-    HandleBlock* handles;
+    IOTask* handles;
 
     void* DeletingDtor(uint32_t flags);
 };
@@ -3399,7 +3399,7 @@ void* QueuedCollection::DeletingDtor(uint32_t flags)
     if (handles) {
         QueuedFile_QueueMe(handles);
     }
-    HandleBlock* block = handles;
+    IOTask* block = handles;
     if (block && _InterlockedDecrement(&block->refCount) == 0) {
         block->DeleteThis(1);
     }
@@ -3447,7 +3447,7 @@ struct PostFlushNotify {
     ~PostFlushNotify() throw() { BSResource_IEntryDB_PostFlushNotify_dtor(this); }
     void* vtable;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pNext;
     uint64_t unk18;
     uint64_t unk20;
 };
@@ -3459,7 +3459,7 @@ struct HandleArray {
         BSTArrayBase_dtor(&count);
     }
     uint64_t slot00;
-    uint64_t slot08;
+    uint64_t HandleA_pBuffer;
     uint64_t slot10;
     uint64_t slot18;
     uint64_t slot20;

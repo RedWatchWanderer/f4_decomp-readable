@@ -29,14 +29,14 @@ void finishLoadedObjecthkpFixedConstraintData(uint64_t *p)
 namespace ns_cleanupLoadedObjecthkpFixedConstraintData {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkpFixedConstraintData;
 
-struct Object
+struct hkpFixedConstraintData
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkpFixedConstraintData(Object* p)
+void cleanupLoadedObjecthkpFixedConstraintData(hkpFixedConstraintData* p)
 {
     p->vf0(0);
 }

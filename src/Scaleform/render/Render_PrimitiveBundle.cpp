@@ -348,9 +348,9 @@ namespace Scaleform
 
 // @f4 0x142397fc0
 namespace ns_Scaleform_Render_DrawableBundle_ctor {
-struct Object;
+struct DrawableBundle;
 
-struct Object
+struct DrawableBundle
 {
     void* __restrict m0; // +0x0
     uint32_t m8; // +0x8
@@ -368,8 +368,8 @@ struct Object
 
 extern bool Scaleform_Render_Bundle_vftable[];
 extern unsigned char Scaleform_Render_DrawableBundle_vftable[];
-void Scaleform_Render_Bundle_UpdateChain(Object*, int, void*) throw();
-Object* Scaleform_Render_DrawableBundle_ctor(Object* apArg1, void* proot, void* pr2d)
+void Scaleform_Render_Bundle_UpdateChain(DrawableBundle*, int, void*) throw();
+DrawableBundle* Scaleform_Render_DrawableBundle_ctor(DrawableBundle* apArg1, void* proot, void* pr2d)
 {
     apArg1->m8 = 1;
     (&apArg1->m0)[0] = Scaleform_Render_Bundle_vftable;
@@ -785,7 +785,7 @@ SortKey* Scaleform_Render_SortKey_ctor_PrimitiveFill(SortKey* self, LocalPrimiti
 
 // @f4 0x1423986d0
 namespace ns_Scaleform_Render_SortKey_ctor_SortKeyMaskType {
-class DispatchInterface_21 {
+class SortKeyInterface {
 public:
     virtual void ReservedSlot0() = 0;
     virtual uint64_t Invoke(int64_t) = 0;
@@ -798,7 +798,7 @@ uint64_t Scaleform_Render_SortKey_ctor_SortKeyMaskType(uint64_t self, uint64_t m
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uintptr_t>(SortKeyMaskInterfaces) + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(maskType)))) * 8));
     *reinterpret_cast<uint64_t*>(self + 0x8) = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(maskType))));
     *reinterpret_cast<uint64_t*>(self) = value1;
-    reinterpret_cast<DispatchInterface_21*>(value1)->Invoke(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(maskType))));
+    reinterpret_cast<SortKeyInterface*>(value1)->Invoke(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(maskType))));
     return self;
 }
 }   // namespace ns_Scaleform_Render_SortKey_ctor_SortKeyMaskType
@@ -865,7 +865,7 @@ namespace ns_Scaleform_Render_SortKey_ctor_Matrix3x4Ref {
 struct SortKeyInterface
 {
     virtual void unknown000();
-    virtual void unknown008(uint64_t value);
+    virtual void AddRef(uint64_t value);
 };
 
 extern SortKeyInterface Scaleform_Render_SKI_ViewMatrix3D_Start_Instance;
@@ -883,13 +883,13 @@ SortKey* Scaleform_Render_SortKey_ctor_Matrix3x4Ref(SortKey* object, int vm3DKey
     {
         object->target = &Scaleform_Render_SKI_ViewMatrix3D_Start_Instance;
         object->value = viewMat;
-        object->target->unknown008(viewMat);
+        object->target->AddRef(viewMat);
     }
     else
     {
         object->target = &Scaleform_Render_SKI_ViewMatrix3D_End_Instance;
         object->value = 0;
-        object->target->unknown008(0);
+        object->target->AddRef(0);
     }
     return object;
 }
@@ -938,7 +938,7 @@ SortKey* SortKey::Scaleform_Render_SortKey_ctor_Matrix4x4Ref(int32_t pm3DKeyType
 
 // @f4 0x142398820
 namespace ns_Scaleform_Render_SortKey_ctor_FilterSet {
-struct Target
+struct SortKeyInterface
 {
     virtual void unknown000();
     virtual void unknown008(void* value);
@@ -946,12 +946,12 @@ struct Target
 
 struct Object
 {
-    Target* target;
+    SortKeyInterface* target;
     void* value;
 };
 
-extern Target Scaleform_Render_SKI_Filter_Start_Instance;
-extern Target Scaleform_Render_SKI_Filter_End_Instance;
+extern SortKeyInterface Scaleform_Render_SKI_Filter_Start_Instance;
+extern SortKeyInterface Scaleform_Render_SKI_Filter_End_Instance;
 
 Object* Scaleform_Render_SortKey_ctor_FilterSet(Object* object, int filterKeyType, void* filters)
 {
@@ -1301,7 +1301,7 @@ void Scaleform_Render_Bundle_dtor(uint64_t *self)
 // @f4 0x142398f00
 namespace ns_Scaleform_Render_ComplexPrimitiveBundle_dtor {
 struct ComplexPrimitiveBundle;
-struct Object2;
+struct MemoryHeap;
 
 struct ComplexPrimitiveBundle
 {
@@ -1313,7 +1313,7 @@ struct ComplexPrimitiveBundle
     unsigned char m40; // +0x40
 };
 
-struct Object2
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -1330,7 +1330,7 @@ struct Object2
     virtual void vf12(void*);
 };
 
-extern Object2* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_Render_RenderQueueItem_Interface_vftable[];
 extern unsigned char Scaleform_Render_Bundle_vftable[];
 extern unsigned char Scaleform_Render_ComplexPrimitiveBundle_vftable_Bundle[];
@@ -1352,7 +1352,7 @@ void Scaleform_Render_ComplexPrimitiveBundle_dtor(ComplexPrimitiveBundle* apArg1
 
 // @f4 0x142398f60
 namespace ns_Scaleform_Render_DrawableBundle_dtor {
-struct Allocator
+struct MemoryHeap
 {
     virtual void unk00();
     virtual void unk01();
@@ -1369,7 +1369,7 @@ struct Allocator
     virtual void Free(void* block); // slot 12
 };
 
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern void* Scaleform_Render_Bundle_vftable[];
 
 void Scaleform_RefCountNTSImplCore_dtor(void* object); // base destructor
@@ -1381,7 +1381,7 @@ struct Buffer
     void* data;
 };
 
-struct Object
+struct DrawableBundle
 {
     void Scaleform_Render_DrawableBundle_dtor(); // destructor
 
@@ -1391,7 +1391,7 @@ struct Object
 };
 
 // Frees the buffer, then runs the base destructor.
-void Object::Scaleform_Render_DrawableBundle_dtor()
+void DrawableBundle::Scaleform_Render_DrawableBundle_dtor()
 {
     vtable = Scaleform_Render_Bundle_vftable;
     buffer.~Buffer();
@@ -1554,19 +1554,19 @@ struct Member18
 	char data[0x8];
 };
 
-struct Object
+struct MaskPrimitive
 {
 	char pad00[0x10];
 	void** pVtable10;
-	Member18 k18;
+	Member18 MaskAreas;
 };
 void Scaleform_ArrayDataBase_dtor_MatrixPoolImpl(void* apThis);
 extern void* Scaleform_Render_RenderQueueItem_Interface_vftable[];
-void Scaleform_RefCountImplCore_dtor(Object* apThis);
+void Scaleform_RefCountImplCore_dtor(MaskPrimitive* apThis);
 
-void Scaleform_Render_MaskPrimitive_dtor(Object* apThis)
+void Scaleform_Render_MaskPrimitive_dtor(MaskPrimitive* apThis)
 {
-	Scaleform_ArrayDataBase_dtor_MatrixPoolImpl(&apThis->k18);
+	Scaleform_ArrayDataBase_dtor_MatrixPoolImpl(&apThis->MaskAreas);
 	apThis->pVtable10 = Scaleform_Render_RenderQueueItem_Interface_vftable;
 	Scaleform_RefCountImplCore_dtor(apThis);
 }
@@ -1577,7 +1577,7 @@ namespace ns_Scaleform_Render_PrimitiveBundle_dtor {
 struct EntryOwner;
 void DestroyLinkedEntryOwner(EntryOwner* owner);
 
-struct Allocator
+struct MemoryHeap
 {
     virtual void unk00();
     virtual void unk01();
@@ -1594,7 +1594,7 @@ struct Allocator
     virtual void Free(void* block); // slot 12
 };
 
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern void* Scaleform_Render_Bundle_vftable[];
 
 void Scaleform_RefCountNTSImplCore_dtor(void* object); // base destructor
@@ -1630,13 +1630,13 @@ void PrimitiveBundle::Scaleform_Render_PrimitiveBundle_dtor()
 namespace ns_Scaleform_Render_ProjectionMatrix3DBundle_dtor {
 struct ProjectionMatrix3DBundle;
 struct Object2;
-struct Object3;
+struct MemoryHeap;
 
 struct ProjectionMatrix3DBundle
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    void* m10; // +0x10
+    void* Entries_Data_Data; // +0x10
     uint8_t pad18[0x28];
     unsigned char m40; // +0x40
 };
@@ -1648,7 +1648,7 @@ struct Object2
     void* m10; // +0x10
 };
 
-struct Object3
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -1665,7 +1665,7 @@ struct Object3
     virtual void vf12(void*);
 };
 
-extern Object3* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_Render_RenderQueueItem_Interface_vftable[];
 extern unsigned char Scaleform_Render_ProjectionMatrix3DPrimitive_vftable_RefCountBase[];
 extern unsigned char Scaleform_Render_Bundle_vftable[];
@@ -1679,34 +1679,34 @@ void Scaleform_Render_ProjectionMatrix3DBundle_dtor(ProjectionMatrix3DBundle* ap
     sub->m10 = Scaleform_Render_RenderQueueItem_Interface_vftable;
     Scaleform_RefCountImplCore_dtor(sub);
     apThis->m0 = Scaleform_Render_Bundle_vftable;
-    Scaleform_Memory_pGlobalHeap->vf12((&apThis->m10)[0]);
+    Scaleform_Memory_pGlobalHeap->vf12((&apThis->Entries_Data_Data)[0]);
     Scaleform_RefCountNTSImplCore_dtor(apThis);
 }
 }   // namespace ns_Scaleform_Render_ProjectionMatrix3DBundle_dtor
 
 // @f4 0x1423992f0
 namespace ns_Scaleform_Render_UserDataPrimitive_dtor {
-struct Object;
+struct UserDataPrimitive;
 
-struct Object
+struct UserDataPrimitive
 {
 	char* p0;
 	char pad08[0x8];
 	char* p10;
-	unsigned __int64 u18;
+	unsigned __int64 pUserData;
 };
 
 extern char Scaleform_Render_UserDataPrimitive_vftable_RefCountBase[];
 extern char Scaleform_Render_UserDataPrimitive_vftable_RenderQueueItem[];
 extern char Scaleform_Render_RenderQueueItem_Interface_vftable[];
 void Scaleform_RefCountImpl_Release(unsigned __int64);
-void Scaleform_RefCountImplCore_dtor(Object*);
+void Scaleform_RefCountImplCore_dtor(UserDataPrimitive*);
 
-void Scaleform_Render_UserDataPrimitive_dtor(Object* apThis)
+void Scaleform_Render_UserDataPrimitive_dtor(UserDataPrimitive* apThis)
 {
 	apThis->p0 = Scaleform_Render_UserDataPrimitive_vftable_RefCountBase;
 	apThis->p10 = Scaleform_Render_UserDataPrimitive_vftable_RenderQueueItem;
-	unsigned __int64 u182 = apThis->u18;
+	unsigned __int64 u182 = apThis->pUserData;
 	if (u182)
 	{
 	Scaleform_RefCountImpl_Release(u182);
@@ -1743,7 +1743,7 @@ void DestroyAlternateManagedDisplayNode(void *object) {
 
 // @f4 0x1423993b0
 namespace ns_Scaleform_RefCountBaseStatImpl_Scaleform_RefCountNTSImpl_67_operator_new {
-struct VTableObject
+struct MemoryHeap
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -1762,7 +1762,7 @@ struct VTableObject
     virtual void unknown070(uint64_t source, uint64_t object, uint32_t* code);
 };
 
-extern VTableObject* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_RefCountBaseStatImpl_Scaleform_RefCountNTSImpl_67_operator_new(uint64_t sz, uint64_t adr)
 {
@@ -2253,7 +2253,7 @@ uint64_t Scaleform_Render_ComplexPrimitiveBundle_InstanceEntry_scalar_deleting_d
 namespace ns_Scaleform_Render_MaskBundle_scalar_deleting_dtor {
 struct MaskBundle;
 struct Object2;
-struct Object3;
+struct MemoryHeap;
 
 struct MaskBundle
 {
@@ -2274,7 +2274,7 @@ struct Object2
     void* m10; // +0x10
 };
 
-struct Object3
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -2291,7 +2291,7 @@ struct Object3
     virtual void vf12(void*);
 };
 
-extern Object3* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_Render_RenderQueueItem_Interface_vftable[];
 extern unsigned char Scaleform_Render_Bundle_vftable[];
 void Scaleform_RefCountImplCore_dtor(Object2*);
@@ -2317,48 +2317,48 @@ void* Scaleform_Render_MaskBundle_scalar_deleting_dtor(MaskBundle* apArg1, int a
 
 // @f4 0x142399ae0
 namespace ns_Scaleform_Render_MaskPrimitive_scalar_deleting_dtor {
-struct Object;
-class Type;
+struct MaskPrimitive;
+class MemoryHeap;
 
-struct Object
+struct MaskPrimitive
 {
 	char pad00[0x10];
 	char* p10;
 	Member18_Object k18;
 };
 
-class Type
+class MemoryHeap
 {
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
+	virtual void CreateArena();
+	virtual void DestroyArena();
+	virtual void ArenaIsEmpty();
+	virtual void CreateHeap();
+	virtual void SetLimitHandler();
+	virtual void SetLimit();
+	virtual void AddRef();
+	virtual void Release();
 	virtual void V9();
 	virtual void V10();
-	virtual void V11();
-	virtual void V12(Object*);
+	virtual void Realloc();
+	virtual void Free(MaskPrimitive*);
 };
 
 extern char Scaleform_Render_RenderQueueItem_Interface_vftable[];
-extern Type* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_ArrayDataBase_dtor_MatrixPoolImpl(void*);
-void Scaleform_RefCountImplCore_dtor(Object*);
+void Scaleform_RefCountImplCore_dtor(MaskPrimitive*);
 
-Object* Scaleform_Render_MaskPrimitive_scalar_deleting_dtor(Object* apThis, unsigned int auiArg1)
+MaskPrimitive* Scaleform_Render_MaskPrimitive_scalar_deleting_dtor(MaskPrimitive* apThis, unsigned int auiArg1)
 {
 	Scaleform_ArrayDataBase_dtor_MatrixPoolImpl(&apThis->k18);
 	apThis->p10 = Scaleform_Render_RenderQueueItem_Interface_vftable;
 	Scaleform_RefCountImplCore_dtor(apThis);
 	if (((unsigned char)((unsigned int)auiArg1) & 1))
 	{
-	Scaleform_Memory_pGlobalHeap->V12(apThis);
+	Scaleform_Memory_pGlobalHeap->Free(apThis);
 	}
 	return apThis;
 }
@@ -2415,7 +2415,7 @@ PrimitiveBundle* PrimitiveBundle::Scaleform_Render_PrimitiveBundle_scalar_deleti
 namespace ns_Scaleform_Render_ProjectionMatrix3DBundle_scalar_deleting_dtor {
 struct ProjectionMatrix3DBundle;
 struct Object2;
-struct Object3;
+struct MemoryHeap;
 
 struct ProjectionMatrix3DBundle
 {
@@ -2433,7 +2433,7 @@ struct Object2
     void* m10; // +0x10
 };
 
-struct Object3
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -2450,7 +2450,7 @@ struct Object3
     virtual void vf12(void*);
 };
 
-extern Object3* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_Render_RenderQueueItem_Interface_vftable[];
 extern unsigned char Scaleform_Render_ProjectionMatrix3DPrimitive_vftable_RefCountBase[];
 extern unsigned char Scaleform_Render_Bundle_vftable[];
@@ -2704,7 +2704,7 @@ void* Scaleform_Render_UserDataBundle_scalar_deleting_dtor(void* self, uint32_t 
 // @f4 0x142399ee0
 namespace ns_Scaleform_Render_UserDataPrimitive_scalar_deleting_dtor {
 struct UserDataPrimitive;
-class Type;
+class MemoryHeap;
 
 struct UserDataPrimitive
 {
@@ -2714,7 +2714,7 @@ struct UserDataPrimitive
 	unsigned __int64 pUserData;
 };
 
-class Type
+class MemoryHeap
 {
 
 public:
@@ -2736,7 +2736,7 @@ public:
 extern char Scaleform_Render_UserDataPrimitive_vftable_RefCountBase[];
 extern char Scaleform_Render_UserDataPrimitive_vftable_RenderQueueItem[];
 extern char Scaleform_Render_RenderQueueItem_Interface_vftable[];
-extern Type* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImpl_Release(unsigned __int64);
 void Scaleform_RefCountImplCore_dtor(UserDataPrimitive*);
 
@@ -2822,9 +2822,9 @@ struct ViewMatrix3DBundle
     const void* const* vtable;
     int32_t iRefCount;
     void* pEntries;
-    void* unk18;
-    void* unk20;
-    void* unk28;
+    void* Entries_Data_Size;
+    void* Entries_Data_Policy_Capacity;
+    void* pTop;
     void* unk30;
     void* unk38;
     ViewMatrix3DPrimitive Prim;
@@ -2847,7 +2847,7 @@ void* ViewMatrix3DBundle::Scaleform_Render_ViewMatrix3DBundle_scalar_deleting_dt
 // @f4 0x142399fd0
 namespace ns_Scaleform_Render_ViewMatrix3DPrimitive_scalar_deleting_dtor {
 struct ViewMatrix3DPrimitive;
-class Type;
+class MemoryHeap;
 
 struct ViewMatrix3DPrimitive
 {
@@ -2856,7 +2856,7 @@ struct ViewMatrix3DPrimitive
 	char* p10;
 };
 
-class Type
+class MemoryHeap
 {
 
 public:
@@ -2877,7 +2877,7 @@ public:
 
 extern char Scaleform_Render_ViewMatrix3DPrimitive_vftable_RefCountBase[];
 extern char Scaleform_Render_RenderQueueItem_Interface_vftable[];
-extern Type* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImplCore_dtor();
 
 ViewMatrix3DPrimitive* Scaleform_Render_ViewMatrix3DPrimitive_scalar_deleting_dtor(ViewMatrix3DPrimitive* apThis, unsigned int auiArg1)
@@ -3119,7 +3119,7 @@ public:
     virtual void Visit(Context* context);     // slot 33 (+0x108)
 };
 
-struct Part { uint8_t bytes[0x10]; };
+struct BlendPrimitive { uint8_t bytes[0x10]; };
 
 class BlendModeBundle
 {
@@ -3127,14 +3127,14 @@ public:
     void Scaleform_Render_BlendModeBundle_Draw(HAL* visitor);
 
     uint8_t pad00[0x38];
-    Part Prim;          // 0x38
-    Part part48;          // 0x48
+    BlendPrimitive Prim;          // 0x38
+    BlendPrimitive part48;          // 0x48
 };
 
 void BlendModeBundle::Scaleform_Render_BlendModeBundle_Draw(HAL* hal)
 {
     Context context;
-    Part* p = &Prim;
+    BlendPrimitive* p = &Prim;
     if (p)
         p = &part48;
     context.object = p;
@@ -3313,7 +3313,7 @@ struct BaseB
     void* unk00;
 };
 
-struct Member : BaseA, BaseB
+struct MaskPrimitive : BaseA, BaseB
 {
 };
 
@@ -3369,7 +3369,7 @@ struct MaskBundle
     void Scaleform_Render_MaskBundle_Draw(HAL* visitor);
 
     uint8_t          unk00[0x38];
-    Member Prim; // 0x38
+    MaskPrimitive Prim; // 0x38
 };
 
 void MaskBundle::Scaleform_Render_MaskBundle_Draw(HAL* hal)
@@ -3507,38 +3507,38 @@ struct Pair {
 
 struct HAL {
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
+    virtual void initHAL();
+    virtual void initMatrices();
+    virtual void shutdownHAL();
+    virtual void IsInitialized();
+    virtual void BeginFrame();
+    virtual void EndFrame();
+    virtual void FinishFrame();
+    virtual void Flush();
+    virtual void BeginScene();
+    virtual void EndScene();
+    virtual void beginDisplay();
+    virtual void endDisplay();
     virtual void v13();
     virtual void v14();
-    virtual void v15();
-    virtual void v16();
-    virtual void v17();
-    virtual void v18();
-    virtual void v19();
-    virtual void v20();
-    virtual void v21();
-    virtual void v22();
-    virtual void v23();
-    virtual void v24();
-    virtual void v25();
-    virtual void v26();
-    virtual void v27();
-    virtual void v28();
-    virtual void v29();
-    virtual void v30();
-    virtual void v31();
-    virtual void v32();
+    virtual void CalcHWViewMatrix();
+    virtual void GetOrientationMatrix();
+    virtual void updateViewport();
+    virtual void clearSolidRectangle();
+    virtual void GetRenderBufferManager();
+    virtual void GetDefaultRenderTarget();
+    virtual void CreateRenderTarget();
+    virtual void CreateTempRenderTarget();
+    virtual void SetRenderTarget();
+    virtual void PushRenderTarget();
+    virtual void PopRenderTarget();
+    virtual void createDefaultRenderBuffer();
+    virtual void destroyRenderBuffers();
+    virtual void CreatePrimitiveFill();
+    virtual void IsPrepassRequired();
+    virtual void SetDisplayPass();
+    virtual void GetDisplayPass();
+    virtual void DrawBundleEntries();
     virtual void Visit(Pair* pair);
 };
 
@@ -3627,7 +3627,7 @@ struct BaseB
     void* unk00;
 };
 
-struct Member : BaseA, BaseB
+struct ViewMatrix3DPrimitive : BaseA, BaseB
 {
 };
 
@@ -3683,7 +3683,7 @@ struct ViewMatrix3DBundle
     void Scaleform_Render_ViewMatrix3DBundle_Draw(HAL* visitor);
 
     uint8_t          unk00[0x40];
-    Member Prim; // 0x40
+    ViewMatrix3DPrimitive Prim; // 0x40
 };
 
 void ViewMatrix3DBundle::Scaleform_Render_ViewMatrix3DBundle_Draw(HAL* hal)
@@ -3732,38 +3732,38 @@ struct ViewArg {
 class HAL {
 public:
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Unknown07();
-    virtual void Unknown08();
-    virtual void Unknown09();
-    virtual void Unknown0a();
-    virtual void Unknown0b();
-    virtual void Unknown0c();
+    virtual void initHAL();
+    virtual void initMatrices();
+    virtual void shutdownHAL();
+    virtual void IsInitialized();
+    virtual void BeginFrame();
+    virtual void EndFrame();
+    virtual void FinishFrame();
+    virtual void Flush();
+    virtual void BeginScene();
+    virtual void EndScene();
+    virtual void beginDisplay();
+    virtual void endDisplay();
     virtual void Unknown0d();
     virtual void Unknown0e();
-    virtual void Unknown0f();
-    virtual void Unknown10();
-    virtual void Unknown11();
-    virtual void Unknown12();
-    virtual void Unknown13();
-    virtual void Unknown14();
-    virtual void Unknown15();
-    virtual void Unknown16();
-    virtual void Unknown17();
-    virtual void Unknown18();
-    virtual void Unknown19();
-    virtual void Unknown1a();
-    virtual void Unknown1b();
-    virtual void Unknown1c();
-    virtual void Unknown1d();
-    virtual void Unknown1e();
-    virtual void Unknown1f();
-    virtual void Unknown20();
+    virtual void CalcHWViewMatrix();
+    virtual void GetOrientationMatrix();
+    virtual void updateViewport();
+    virtual void clearSolidRectangle();
+    virtual void GetRenderBufferManager();
+    virtual void GetDefaultRenderTarget();
+    virtual void CreateRenderTarget();
+    virtual void CreateTempRenderTarget();
+    virtual void SetRenderTarget();
+    virtual void PushRenderTarget();
+    virtual void PopRenderTarget();
+    virtual void createDefaultRenderBuffer();
+    virtual void destroyRenderBuffers();
+    virtual void CreatePrimitiveFill();
+    virtual void IsPrepassRequired();
+    virtual void SetDisplayPass();
+    virtual void GetDisplayPass();
+    virtual void DrawBundleEntries();
     virtual void Receive(const ViewArg& arg);  // vtable +0x108
 };
 
@@ -3899,7 +3899,7 @@ void Scaleform_Render_SKI_Filter_DrawBundleEntry(void* unused1, void* unused2, B
 
 // @f4 0x14239a6f0
 namespace ns_Scaleform_Render_SKI_MaskEnd_DrawBundleEntry {
-class DispatchInterface_21 {
+class HAL {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -3949,7 +3949,7 @@ uint64_t Scaleform_Render_SKI_MaskEnd_DrawBundleEntry(uint64_t self, uint64_t da
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(r2d + 0x50);
     rqi.value2 = data;
     rqi.value1 = reinterpret_cast<uintptr_t>(Scaleform_Render_SKI_MaskEnd_RQII_Instance);
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_21*>(value1)->Invoke(reinterpret_cast<uintptr_t>(&rqi));
+    const uint64_t callResult1 = reinterpret_cast<HAL*>(value1)->Invoke(reinterpret_cast<uintptr_t>(&rqi));
     return callResult1;
 }
 }   // namespace ns_Scaleform_Render_SKI_MaskEnd_DrawBundleEntry
@@ -3993,38 +3993,38 @@ struct ViewArg {
 class HAL {
 public:
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Unknown07();
-    virtual void Unknown08();
-    virtual void Unknown09();
-    virtual void Unknown0a();
-    virtual void Unknown0b();
-    virtual void Unknown0c();
+    virtual void initHAL();
+    virtual void initMatrices();
+    virtual void shutdownHAL();
+    virtual void IsInitialized();
+    virtual void BeginFrame();
+    virtual void EndFrame();
+    virtual void FinishFrame();
+    virtual void Flush();
+    virtual void BeginScene();
+    virtual void EndScene();
+    virtual void beginDisplay();
+    virtual void endDisplay();
     virtual void Unknown0d();
     virtual void Unknown0e();
-    virtual void Unknown0f();
-    virtual void Unknown10();
-    virtual void Unknown11();
-    virtual void Unknown12();
-    virtual void Unknown13();
-    virtual void Unknown14();
-    virtual void Unknown15();
-    virtual void Unknown16();
-    virtual void Unknown17();
-    virtual void Unknown18();
-    virtual void Unknown19();
-    virtual void Unknown1a();
-    virtual void Unknown1b();
-    virtual void Unknown1c();
-    virtual void Unknown1d();
-    virtual void Unknown1e();
-    virtual void Unknown1f();
-    virtual void Unknown20();
+    virtual void CalcHWViewMatrix();
+    virtual void GetOrientationMatrix();
+    virtual void updateViewport();
+    virtual void clearSolidRectangle();
+    virtual void GetRenderBufferManager();
+    virtual void GetDefaultRenderTarget();
+    virtual void CreateRenderTarget();
+    virtual void CreateTempRenderTarget();
+    virtual void SetRenderTarget();
+    virtual void PushRenderTarget();
+    virtual void PopRenderTarget();
+    virtual void createDefaultRenderBuffer();
+    virtual void destroyRenderBuffers();
+    virtual void CreatePrimitiveFill();
+    virtual void IsPrepassRequired();
+    virtual void SetDisplayPass();
+    virtual void GetDisplayPass();
+    virtual void DrawBundleEntries();
     virtual void Receive(const ViewArg& arg);  // vtable +0x108
 };
 
@@ -4270,38 +4270,38 @@ struct ViewArg {
 class HAL {
 public:
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Unknown07();
-    virtual void Unknown08();
-    virtual void Unknown09();
-    virtual void Unknown0a();
-    virtual void Unknown0b();
-    virtual void Unknown0c();
+    virtual void initHAL();
+    virtual void initMatrices();
+    virtual void shutdownHAL();
+    virtual void IsInitialized();
+    virtual void BeginFrame();
+    virtual void EndFrame();
+    virtual void FinishFrame();
+    virtual void Flush();
+    virtual void BeginScene();
+    virtual void EndScene();
+    virtual void beginDisplay();
+    virtual void endDisplay();
     virtual void Unknown0d();
     virtual void Unknown0e();
-    virtual void Unknown0f();
-    virtual void Unknown10();
-    virtual void Unknown11();
-    virtual void Unknown12();
-    virtual void Unknown13();
-    virtual void Unknown14();
-    virtual void Unknown15();
-    virtual void Unknown16();
-    virtual void Unknown17();
-    virtual void Unknown18();
-    virtual void Unknown19();
-    virtual void Unknown1a();
-    virtual void Unknown1b();
-    virtual void Unknown1c();
-    virtual void Unknown1d();
-    virtual void Unknown1e();
-    virtual void Unknown1f();
-    virtual void Unknown20();
+    virtual void CalcHWViewMatrix();
+    virtual void GetOrientationMatrix();
+    virtual void updateViewport();
+    virtual void clearSolidRectangle();
+    virtual void GetRenderBufferManager();
+    virtual void GetDefaultRenderTarget();
+    virtual void CreateRenderTarget();
+    virtual void CreateTempRenderTarget();
+    virtual void SetRenderTarget();
+    virtual void PushRenderTarget();
+    virtual void PopRenderTarget();
+    virtual void createDefaultRenderBuffer();
+    virtual void destroyRenderBuffers();
+    virtual void CreatePrimitiveFill();
+    virtual void IsPrepassRequired();
+    virtual void SetDisplayPass();
+    virtual void GetDisplayPass();
+    virtual void DrawBundleEntries();
     virtual void Receive(const ViewArg& arg);  // vtable +0x108
 };
 
@@ -5113,10 +5113,10 @@ void* Scaleform_ArrayDataBase_GetCapacity_ComplexPrimitiveBundle(UnkObject* self
 
 // @f4 0x14239aa20
 namespace ns_Scaleform_Render_DrawableBundle_GetHAL {
-struct Inner
+struct Renderer2DImpl
 {
     uint8_t unk00[0x50];
-    void* value; // 0x50
+    void* pHal; // 0x50
 };
 
 struct DrawableBundle
@@ -5124,13 +5124,13 @@ struct DrawableBundle
     void* Scaleform_Render_DrawableBundle_GetHAL() const;
 
     uint8_t unk00[0x40];
-    Inner* inner; // 0x40
+    Renderer2DImpl* inner; // 0x40
 };
 
 // Returns the inner object's value.
 void* DrawableBundle::Scaleform_Render_DrawableBundle_GetHAL() const
 {
-    return inner->value;
+    return inner->pHal;
 }
 }   // namespace ns_Scaleform_Render_DrawableBundle_GetHAL
 
@@ -5467,42 +5467,42 @@ extern "C" void Scaleform_ArrayBase_InsertAt_ComplexPrimitiveBundle(Cls* self, u
 
 // @f4 0x14239ad50
 namespace ns_Scaleform_Render_ComplexPrimitiveBundle_InsertEntry {
-struct RefBlock
+struct DataHeader
 {
-    uint64_t unk00;
-    uint32_t refCount;
+    uint64_t pHandle;
+    uint32_t RefCount;
 };
 
-struct Handle
+struct EntryHandle
 {
-    RefBlock* block;
+    DataHeader* pHeader;
 };
 
-struct Worker
+struct TreeCacheMeshBase
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual void unk50();
-    virtual void unk58();
-    virtual void unk60();
-    virtual void unk68();
-    virtual void* unk70();
+    virtual void HandleChanges();
+    virtual void UpdateChildSubtree();
+    virtual void HandleRemoveNode();
+    virtual void UpdateTransform();
+    virtual void propagateMaskFlag();
+    virtual void propagateScale9Flag();
+    virtual void propagateEdgeAA();
+    virtual void propagate3DFlag();
+    virtual void UpdateBundlePattern();
+    virtual void GetPatternChain();
+    virtual void IsPatternChainValid();
+    virtual void forceUpdateImages();
+    virtual void ComputeFinalMatrix();
+    virtual void* GetMesh();
     uint8_t padding[0xa8];
-    Handle* handle;
+    EntryHandle* handle;
 };
 
 struct BundleEntry
 {
     uint8_t unk00[0x38];
-    Worker* worker;
+    TreeCacheMeshBase* worker;
 };
 
 struct ComplexPrimitiveBundle
@@ -5511,16 +5511,16 @@ struct ComplexPrimitiveBundle
     uint64_t Instances_Data_Data;
 };
 
-struct Object
+struct InstanceEntry
 {
-    Handle* handle;
+    EntryHandle* handle;
     void* result;
 };
 
 extern void* Scaleform_Render_MatrixPoolImpl_HMatrix_NullHandle;
 void Scaleform_Render_Bundle_InsertEntry(void*, void*, void*);
 void Scaleform_RefCountImpl_AddRef(void* result);
-void Scaleform_ArrayBase_InsertAt_ComplexPrimitiveBundle(uint64_t* target, void* arg, Object* pair);
+void Scaleform_ArrayBase_InsertAt_ComplexPrimitiveBundle(uint64_t* target, void* arg, InstanceEntry* pair);
 void Scaleform_RefCountImpl_Release(void* result);
 void Scaleform_Render_MatrixPoolImpl_DataHeader_Release(void*);
 
@@ -5528,14 +5528,14 @@ void Scaleform_Render_ComplexPrimitiveBundle_InsertEntry(ComplexPrimitiveBundle*
 {
     Scaleform_Render_Bundle_InsertEntry(source, index, entry);
 
-    Worker* worker = entry->worker;
-    void* result = worker->unk70();
+    TreeCacheMeshBase* worker = entry->worker;
+    void* result = worker->GetMesh();
 
-    Object e;
+    InstanceEntry e;
     e.handle = worker->handle;
 
-    if (e.handle != reinterpret_cast<Handle*>(&Scaleform_Render_MatrixPoolImpl_HMatrix_NullHandle))
-        ++e.handle->block->refCount;
+    if (e.handle != reinterpret_cast<EntryHandle*>(&Scaleform_Render_MatrixPoolImpl_HMatrix_NullHandle))
+        ++e.handle->pHeader->RefCount;
 
     if (result)
         Scaleform_RefCountImpl_AddRef(result);
@@ -5546,8 +5546,8 @@ void Scaleform_Render_ComplexPrimitiveBundle_InsertEntry(ComplexPrimitiveBundle*
     if (e.result)
         Scaleform_RefCountImpl_Release(e.result);
 
-    if (e.handle != reinterpret_cast<Handle*>(&Scaleform_Render_MatrixPoolImpl_HMatrix_NullHandle))
-        Scaleform_Render_MatrixPoolImpl_DataHeader_Release(e.handle->block);
+    if (e.handle != reinterpret_cast<EntryHandle*>(&Scaleform_Render_MatrixPoolImpl_HMatrix_NullHandle))
+        Scaleform_Render_MatrixPoolImpl_DataHeader_Release(e.handle->pHeader);
 }
 }   // namespace ns_Scaleform_Render_ComplexPrimitiveBundle_InsertEntry
 
@@ -5555,7 +5555,7 @@ void Scaleform_Render_ComplexPrimitiveBundle_InsertEntry(ComplexPrimitiveBundle*
 namespace ns_Scaleform_Render_MaskBundle_InsertEntry {
 struct RefCounted {
     virtual void unk00();
-    virtual int unk08();
+    virtual int GetType();
     RefCounted* next;
     uint8_t unk10[0xd0];
     void* unkE0;
@@ -5585,7 +5585,7 @@ void Scaleform_Render_MaskBundle_InsertEntry(void* self, void* index, BundleEntr
     RefCounted* item = (RefCounted*)link;
     while (item != 0)
     {
-        if (item->unk08() == 4)
+        if (item->GetType() == 4)
             break;
         item = item->next;
     }
@@ -5608,22 +5608,22 @@ namespace ns_Scaleform_Render_PrimitiveBundle_InsertEntry {
 class Owner;
 
 // The object whose state is recorded.
-class Source {
+class TreeCacheMeshBase {
 public:
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Unknown07();
-    virtual void Unknown08();
-    virtual void Unknown09();
-    virtual void Unknown0A();
-    virtual void Unknown0B();
-    virtual void Unknown0C();
-    virtual void Unknown0D();
+    virtual void HandleChanges();
+    virtual void UpdateChildSubtree();
+    virtual void HandleRemoveNode();
+    virtual void UpdateTransform();
+    virtual void propagateMaskFlag();
+    virtual void propagateScale9Flag();
+    virtual void propagateEdgeAA();
+    virtual void propagate3DFlag();
+    virtual void UpdateBundlePattern();
+    virtual void GetPatternChain();
+    virtual void IsPatternChainValid();
+    virtual void forceUpdateImages();
+    virtual void ComputeFinalMatrix();
     virtual void* GetData();
 
     char unknown08[0xa8];
@@ -5632,7 +5632,7 @@ public:
 
 struct Context {
     char unknown00[0x38];
-    Source* source;
+    TreeCacheMeshBase* source;
 };
 
 void Scaleform_Render_Bundle_InsertEntry(Owner* owner, uint64_t id, Context* context);
@@ -5650,7 +5650,7 @@ public:
 void Owner::Record(uint64_t index, Context* entry)
 {
     Scaleform_Render_Bundle_InsertEntry(this, index, entry);
-    Source* source = entry->source;
+    TreeCacheMeshBase* source = entry->source;
     Scaleform_Render_Primitive_Insert(table, static_cast<uint32_t>(index), source->GetData(), source->extraData);
 }
 }   // namespace ns_Scaleform_Render_PrimitiveBundle_InsertEntry
@@ -6060,7 +6060,7 @@ void Scaleform::Render::BundleEntry::SetBundle(Scaleform::Render::Bundle * b, un
 // @f4 0x14239b570
 namespace ns_Scaleform_Render_SKI_BlendMode_UpdateBundleEntry {
 struct BundleEntry;
-struct Object2;
+struct MemoryHeap;
 
 struct BundleEntry
 {
@@ -6068,7 +6068,7 @@ struct BundleEntry
     void* m28;
 };
 
-struct Object2
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -6093,7 +6093,7 @@ struct StackObj40
     StackObj40(int a) : m0(a) {}
 };
 
-extern Object2* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountNTSImpl_Release(void*);
 bool Scaleform_Render_BlendState_IsTargetAllocationNeededForBlendMode(uint32_t);
 void* Scaleform_Render_BlendModeBundle_ctor(void*, uint32_t, bool);
@@ -6322,17 +6322,17 @@ struct AllocInfo
     uint32_t statId;
 };
 
-class ScaleformHeap
+class MemoryHeap
 {
 public:
-    virtual void Unk_00(); virtual void Unk_01(); virtual void Unk_02(); virtual void Unk_03();
-    virtual void Unk_04(); virtual void Unk_05(); virtual void Unk_06(); virtual void Unk_07();
-    virtual void Unk_08(); virtual void Unk_09(); virtual void Unk_0a(); virtual void Unk_0b();
-    virtual void Unk_0c(); virtual void Unk_0d();
+    virtual void Unk_00(); virtual void CreateArena(); virtual void DestroyArena(); virtual void ArenaIsEmpty();
+    virtual void CreateHeap(); virtual void SetLimitHandler(); virtual void SetLimit(); virtual void AddRef();
+    virtual void Release(); virtual void Unk_09(); virtual void Unk_0a(); virtual void Realloc();
+    virtual void Free(); virtual void Unk_0d();
     virtual void* AllocAutoHeap(const void* a_owner, uint64_t a_size, AllocInfo* a_info);
 };
 
-extern ScaleformHeap* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 
 CreatedObject* Scaleform_Render_MaskBundle_ctor(void* a_memory) throw();
@@ -6681,7 +6681,7 @@ extern "C" void Scaleform_Render_ComplexPrimitiveBundle_UpdateMesh(ComplexPrimit
 // @f4 0x14239bb60
 namespace ns_Scaleform_Render_PrimitiveBundle_UpdateMesh {
 uint64_t Scaleform_Render_Bundle_findEntryIndex(uint64_t, uint64_t, uint64_t);
-class DispatchInterface_28 {
+class TreeCacheMeshBase {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -6697,7 +6697,7 @@ public:
     virtual void ReservedSlot11() = 0;
     virtual void ReservedSlot12() = 0;
     virtual void ReservedSlot13() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t GetMesh() = 0;
 };
 uint64_t Scaleform_Render_Primitive_SetMesh(uint64_t, uint32_t, uint64_t);
 
@@ -6709,7 +6709,7 @@ uint64_t Scaleform_Render_PrimitiveBundle_UpdateMesh(uint64_t self, uint64_t ent
         return callResult1;
     }
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(entry + 0x38);
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_28*>(value2)->Invoke();
+    const uint64_t callResult2 = reinterpret_cast<TreeCacheMeshBase*>(value2)->GetMesh();
     const uint32_t value5 = index;
     const uint64_t callResult3 = Scaleform_Render_Primitive_SetMesh(self + 0x48, value5, callResult2);
     return callResult3;

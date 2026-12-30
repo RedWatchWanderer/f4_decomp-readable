@@ -29,15 +29,15 @@ void finishLoadedObjecthkbCompiledExpressionSet(void* p)
 
 // @f4 0x141de1010
 namespace ns_cleanupLoadedObjecthkbCompiledExpressionSet {
-struct Object;
+struct hkbCompiledExpressionSet;
 
-struct Object
+struct hkbCompiledExpressionSet
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthkbCompiledExpressionSet(Object* p)
+void cleanupLoadedObjecthkbCompiledExpressionSet(hkbCompiledExpressionSet* p)
 {
     p->vf0(0);
 }

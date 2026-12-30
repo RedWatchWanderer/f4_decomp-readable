@@ -545,9 +545,9 @@ bool DebrisInstanceNode_lambda_78ff440d_helper_func_cdecl(void* apArg)
 
 // @f4 0x142834e50
 namespace ns_NVFlex_DebrisInstanceNode_scalar_deleting_dtor {
-struct RefCountedObject
+struct NiRefObject
 {
-    virtual ~RefCountedObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
 
     volatile long references;
@@ -563,7 +563,7 @@ namespace NVFlex
 {
     struct DebrisInstanceNode : SceneNode
     {
-        RefCountedObject* instanceData;
+        NiRefObject* instanceData;
     };
 }
 
@@ -578,7 +578,7 @@ void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned
 NVFlex::DebrisInstanceNode* NVFlex_DebrisInstanceNode_scalar_deleting_dtor(NVFlex::DebrisInstanceNode* node, uint32_t flags)
 {
     node->dispatch = NVFlex_DebrisInstanceNode_vftable;
-    RefCountedObject* instance = node->instanceData;
+    NiRefObject* instance = node->instanceData;
     if (instance && !_InterlockedDecrement(&instance->references))
         instance->DeleteThis();
 

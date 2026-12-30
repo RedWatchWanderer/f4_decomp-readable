@@ -33,20 +33,20 @@ struct TempBindData
     Table* pTable;
 };
 
-struct Heap
+struct MemoryHeap
 {
     virtual void Slot00();
-    virtual void Slot08();
-    virtual void Slot10();
-    virtual void Slot18();
-    virtual void Slot20();
-    virtual void Slot28();
-    virtual void Slot30();
-    virtual void Slot38();
-    virtual void Slot40();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void Slot48();
     virtual void Slot50();
-    virtual void Slot58();
+    virtual void Realloc();
     virtual void* Free(void*);
 };
 
@@ -62,7 +62,7 @@ struct MovieBindProcess
     MovieBindProcess& operator=(const MovieBindProcess& rhs_) { pImagePacker = rhs_.pImagePacker; pTempBindData = rhs_.pTempBindData; memcpy(pad0, rhs_.pad0, sizeof(pad0)); memcpy(pad38, rhs_.pad38, sizeof(pad38)); return *this; }
 };
 
-extern Heap* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern char Scaleform_GFx_MovieBindProcess_vftable[];
 
 void* Scaleform_Mutex_DoLock(void*);

@@ -1443,20 +1443,20 @@ void* Scaleform_GFx_AS3_Classes_fl_external_ExtensionContext_scalar_deleting_dto
 // @f4 0x142401a30
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_external_ExtensionContext_scalar_deleting_dtor {
 // The global heap; slot 12 frees a block.
-class ScaleformMemoryHeap {
+class MemoryHeap {
 public:
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Unknown07();
-    virtual void Unknown08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void Unknown09();
     virtual void Unknown0A();
-    virtual void Unknown0B();
+    virtual void Realloc();
     virtual void Free(void* block);
 };
 
@@ -1465,7 +1465,7 @@ public:
     void ReleaseResources();
 };
 
-extern ScaleformMemoryHeap* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
 void* Owner_Destroy(Owner* object, unsigned int flags)
@@ -1492,20 +1492,20 @@ struct ASStringNode {
     int refCount;
 };
 
-struct Subsystem {
+struct MemoryHeap {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void unk48();
     virtual void unk50();
-    virtual void unk58();
-    virtual void unk60(void* object);
+    virtual void Realloc();
+    virtual void Free(void* object);
 };
 
 struct ExtensionContext {
@@ -1532,8 +1532,8 @@ ExtensionContext* Scaleform_GFx_AS3_Instances_fl_external_ExtensionContext_scala
     Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_dtor(self);
 
     if (freeFlags & 1) {
-        Subsystem* subsystem = (Subsystem*)Scaleform_Memory_pGlobalHeap;
-        subsystem->unk60(self);
+        MemoryHeap* subsystem = (MemoryHeap*)Scaleform_Memory_pGlobalHeap;
+        subsystem->Free(self);
     }
 
     return self;
@@ -1547,25 +1547,25 @@ struct ExternalInterface {
     int64_t tagged;
 };
 
-struct Allocator {
+struct MemoryHeap {
     virtual void slot_00();
-    virtual void slot_01();
-    virtual void slot_02();
-    virtual void slot_03();
-    virtual void slot_04();
-    virtual void slot_05();
-    virtual void slot_06();
-    virtual void slot_07();
-    virtual void slot_08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void slot_09();
     virtual void slot_0a();
-    virtual void slot_0b();
+    virtual void Realloc();
     virtual void Free(void* memory);
 };
 
 void Scaleform_GFx_AS3_Traits_dtor(ExternalInterface* object);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Counted* counted);
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // Drops a tagged reference held by the object, runs the base teardown and optionally frees the object.
 ExternalInterface* Scaleform_GFx_AS3_ClassTraits_fl_external_ExternalInterface_scalar_deleting_dtor(ExternalInterface* object, uint32_t flags)

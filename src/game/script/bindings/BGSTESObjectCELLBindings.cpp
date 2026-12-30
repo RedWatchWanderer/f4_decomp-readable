@@ -234,7 +234,7 @@ struct NativeFunction
     NativeCallback callback;
 };
 
-struct VirtualMachine
+struct IVirtualMachine
 {
     virtual void Method00();
     virtual void Method01();
@@ -272,9 +272,9 @@ NativeFunction* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_
                               uint32_t parameterCount);
 extern const void* const BSScript_NativeFunction1_TESObjectCELL_void_bool_vftable[];
 void GameScript_mem_Cell_EnableFastTravel();
-NativeFunction* BSScript_NativeFunction0_TESObjectCELL_TESNPC_ctor(NativeFunction*, const char* name, const char* scriptClass, NativeCallback callback, VirtualMachine*& machine);
+NativeFunction* BSScript_NativeFunction0_TESObjectCELL_TESNPC_ctor(NativeFunction*, const char* name, const char* scriptClass, NativeCallback callback, IVirtualMachine*& machine);
 void GameScript_mem_Cell_GetActorOwner();
-NativeFunction* BSScript_NativeFunction0_TESObjectCELL_TESFaction_ctor(NativeFunction*, const char* name, const char* scriptClass, NativeCallback callback, VirtualMachine*& machine);
+NativeFunction* BSScript_NativeFunction0_TESObjectCELL_TESFaction_ctor(NativeFunction*, const char* name, const char* scriptClass, NativeCallback callback, IVirtualMachine*& machine);
 void GameScript_mem_Cell_GetFactionOwner();
 extern const void* const BSScript_NativeFunction0_TESObjectCELL_bool_vftable[];
 void GameScript_BindTESObjectCELLToScript_mem_Cell_IsAttached_Cell_IsAttached();
@@ -282,11 +282,11 @@ void GameScript_BindTESObjectCELLToScript_mem_Cell_IsInterior_Cell_IsInterior();
 void GameScript_mem_Cell_IsLoaded();
 extern const void* const BSScript_NativeFunction0_TESObjectCELL_void_vftable[];
 void GameScript_mem_Cell_Reset();
-NativeFunction* BSScript_NativeFunction1_TESObjectCELL_void_TESNPC_ctor(NativeFunction*, const char* name, const char* scriptClass, NativeCallback callback, VirtualMachine*& machine);
+NativeFunction* BSScript_NativeFunction1_TESObjectCELL_void_TESNPC_ctor(NativeFunction*, const char* name, const char* scriptClass, NativeCallback callback, IVirtualMachine*& machine);
 void GameScript_BindTESObjectCELLToScript_mem_Cell_SetActorOwner_Cell_SetActorOwner();
-NativeFunction* BSScript_NativeFunction1_TESObjectCELL_void_TESFaction_ctor(NativeFunction*, const char* name, const char* scriptClass, NativeCallback callback, VirtualMachine*& machine);
+NativeFunction* BSScript_NativeFunction1_TESObjectCELL_void_TESFaction_ctor(NativeFunction*, const char* name, const char* scriptClass, NativeCallback callback, IVirtualMachine*& machine);
 void GameScript_BindTESObjectCELLToScript_mem_Cell_SetFactionOwner_Cell_SetFactionOwner();
-NativeFunction* BSScript_NativeFunction6_ctor_TESObjectCELL(NativeFunction*, const char* name, const char* scriptClass, NativeCallback callback, VirtualMachine*& machine);
+NativeFunction* BSScript_NativeFunction6_ctor_TESObjectCELL(NativeFunction*, const char* name, const char* scriptClass, NativeCallback callback, IVirtualMachine*& machine);
 void GameScript_mem_Cell_SetFogColor();
 extern const void* const BSScript_NativeFunction2_TESObjectCELL_void_float_float_vftable[];
 void GameScript_mem_Cell_SetFogPlanes();
@@ -318,10 +318,10 @@ inline NativeFunction* NewFunction1(const char* name, const char* scriptClass, b
 
 typedef NativeFunction* (*ObjectFunctionConstructor)(NativeFunction* function, const char* name,
                                                      const char* scriptClass, NativeCallback callback,
-                                                     VirtualMachine*& machine);
+                                                     IVirtualMachine*& machine);
 
 inline NativeFunction* NewObjectFunction(ObjectFunctionConstructor construct, const char* name,
-                                         const char* scriptClass, NativeCallback callback, VirtualMachine*& machine)
+                                         const char* scriptClass, NativeCallback callback, IVirtualMachine*& machine)
 {
     NativeFunction* function = static_cast<NativeFunction*>(AllocateScriptMemory(sizeof(NativeFunction)));
     return function ? construct(function, name, scriptClass, callback, machine) : 0;
@@ -371,7 +371,7 @@ inline NativeFunction* NewFunction2(const char* name, const char* scriptClass, b
     return function ? ConstructFunction2(function, name, scriptClass, isStatic, callback, dispatch, result, first, second) : 0;
 }
 
-void GameScript_BindTESObjectCELLToScript(VirtualMachine*& apVM)
+void GameScript_BindTESObjectCELLToScript(IVirtualMachine*& apVM)
 {
     AllocationContext context;
     context.Enter(0x17);
@@ -509,17 +509,17 @@ bool BGSTESObjectCELLBindings_lambda_c2207de8_helper_func_cdecl(void* aHandle)
 namespace ns_BSScript_Internal_BindCObject_TESNPC_BGSTESObjectCELLBindings {
 // src: reasoned from the code. Reference-counted payload: the vtable pointer sits at +0,
 // the atomic reference count at +0x08 and the value the source validates at +0x10.
-struct Payload {
-    virtual ~Payload();
+struct ObjectTypeInfo {
+    virtual ~ObjectTypeInfo();
     volatile long references;   // +0x08
     int pad0c;
-    void* value;                // +0x10
+    void* sName;                // +0x10
 };
 
 // src: reasoned from the code. The owner's link keeps the payload pointer at +0x08.
 struct PayloadLink {
     void* unk00;
-    Payload* payload;           // +0x08
+    ObjectTypeInfo* payload;           // +0x08
 };
 
 // src: reasoned from the code. Resolver: slot 1 accepts an id plus a payload handle,
@@ -602,13 +602,13 @@ void BSScript_Internal_BindCObject_TESNPC_BGSTESObjectCELLBindings(PayloadLink**
                    IVirtualMachine* arVM)
 {
     int id = 0;
-    Payload* held = 0;
+    ObjectTypeInfo* held = 0;
     if ((*self)->payload) {
         held = (*self)->payload;
         _InterlockedIncrement(&held->references);
     }
 
-    if (arVM->vm12(&held->value, &id)) {
+    if (arVM->vm12(&held->sName, &id)) {
         void* handle = akHandlePolicy->vm07(0x2d, akCObj);
         if (akHandlePolicy->vm01(id, handle) || handle == akHandlePolicy->vm06()) {
             BSScript_ObjectBindPolicy_BindObject(arVM->vm53(), self, handle);
@@ -625,17 +625,17 @@ void BSScript_Internal_BindCObject_TESNPC_BGSTESObjectCELLBindings(PayloadLink**
 namespace ns_BSScript_Internal_BindCObject_TESFaction_BGSTESObjectCELLBindings {
 // src: reasoned from the code. Reference-counted payload: the vtable pointer sits at +0,
 // the atomic reference count at +0x08 and the value the source validates at +0x10.
-struct Payload {
-    virtual ~Payload();
+struct ObjectTypeInfo {
+    virtual ~ObjectTypeInfo();
     volatile long references;   // +0x08
     int pad0c;
-    void* value;                // +0x10
+    void* sName;                // +0x10
 };
 
 // src: reasoned from the code. The owner's link keeps the payload pointer at +0x08.
 struct PayloadLink {
     void* unk00;
-    Payload* payload;           // +0x08
+    ObjectTypeInfo* payload;           // +0x08
 };
 
 // src: reasoned from the code. Resolver: slot 1 accepts an id plus a payload handle,
@@ -718,13 +718,13 @@ void BSScript_Internal_BindCObject_TESFaction_BGSTESObjectCELLBindings(PayloadLi
                    IVirtualMachine* arVM)
 {
     int id = 0;
-    Payload* held = 0;
+    ObjectTypeInfo* held = 0;
     if ((*self)->payload) {
         held = (*self)->payload;
         _InterlockedIncrement(&held->references);
     }
 
-    if (arVM->vm12(&held->value, &id)) {
+    if (arVM->vm12(&held->sName, &id)) {
         void* handle = akHandlePolicy->vm07(0xe, akCObj);
         if (akHandlePolicy->vm01(id, handle) || handle == akHandlePolicy->vm06()) {
             BSScript_ObjectBindPolicy_BindObject(arVM->vm53(), self, handle);
@@ -1930,26 +1930,26 @@ struct ValidationTarget {
 
 // The global manager the checks run through.  Its slots are called at +0x08,
 // +0x18 and +0x60 of the vtable.  src: reasoned name
-struct ValidationManager {
+struct IObjectHandlePolicy {
     virtual void slot0();
     virtual bool checkCode(int32_t code, uint64_t value);     // 0x08
-    virtual void slot2();
+    virtual void GetHandleType();
     virtual bool checkValue(uint64_t value);                  // 0x18
-    virtual void slot4();
-    virtual void slot5();
-    virtual void slot6();
-    virtual void slot7();
-    virtual void slot8();
-    virtual void slot9();
-    virtual void slot10();
-    virtual void slot11();
+    virtual void IsHandleObjectAvailable();
+    virtual void ShouldAttemptToCleanHandle();
+    virtual void EmptyHandle();
+    virtual void GetHandleForObject();
+    virtual void HasParent();
+    virtual void GetParentHandle();
+    virtual void GetHandleScriptsMovedFrom();
+    virtual void GetSaveRemappedHandle();
     virtual void* finish(int32_t code, uint64_t value);     // 0x60
 };
 
 extern "C" int32_t BSScript_TypeInfo_GetRawType(ValidationTarget* target);
 extern "C" ValidationComponent** BSScript_Variable_AsObjectReference(ValidationTarget* target);
 extern "C" uint64_t BSScript_Object_GetHandle(ValidationComponent* component);
-extern ValidationManager* BSScript_Object_pHandlePolicy;
+extern IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 
 // Runs the target through the manager's validation steps.  src: reasoned name
 void* ValidationTarget_Validate(ValidationTarget* akVar)
@@ -3027,12 +3027,12 @@ extern "C" {
     void* __fastcall BSScript_Object_GetHandle(void* sub);
 }
 
-struct Mgr {
+struct IObjectHandlePolicy {
     virtual void v0();
     virtual bool __fastcall Check(uint32_t id, void* val);
 };
 
-extern "C" Mgr* BSScript_Object_pHandlePolicy;
+extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name

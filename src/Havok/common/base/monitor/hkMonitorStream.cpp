@@ -84,13 +84,13 @@ void hkMonitorStream::setStaticBuffer(char* buffer, int bufferSize, bool clearBu
 
 // @f4 0x141699200
 namespace ns_hkMonitorStream_clear {
-class DispatchInterface_3f {
+class hkMemoryAllocator {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
+    virtual uint64_t bufFree(uint64_t, uint32_t) = 0;
 };
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -106,7 +106,7 @@ uint32_t hkMonitorStream_clear(uint64_t self)
             const uint64_t callResult421 = reinterpret_cast<uintptr_t>(TlsGetValue(static_cast<DWORD>(value361)));
             const uint64_t value531 = *reinterpret_cast<const uint64_t*>(callResult421 + 0x60);
             const uint64_t value601 = *reinterpret_cast<const uint64_t*>(value531);
-            reinterpret_cast<DispatchInterface_3f*>(value531)->Invoke(value101, (static_cast<uint32_t>(value321) - static_cast<uint32_t>(value101)));
+            reinterpret_cast<hkMemoryAllocator*>(value531)->bufFree(value101, (static_cast<uint32_t>(value321) - static_cast<uint32_t>(value101)));
         }
     }
     *reinterpret_cast<uint8_t*>(self + 0x20) = 0;
@@ -212,23 +212,23 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Slot00();
-    virtual void* Slot01(unsigned int size);
+    virtual void* blockAlloc(unsigned int size);
 };
 
 // src: reasoned; the per-thread context keeps a second allocator at +0x60
 struct ThreadContext {
     char unk00[0x60];
-    Allocator* allocator;  // 60
+    hkMemoryAllocator* allocator;  // 60
 };
 
 // src: Windows import (TlsGetValue); allocates count 40-byte items from this thread +0x60 allocator (slot 1). Name unknown.
 void* hkMemDebugBlockAlloc_hkMonitorStream(unsigned int n)
 {
     ThreadContext* context = static_cast<ThreadContext*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    return context->allocator->Slot01(n * 40);
+    return context->allocator->blockAlloc(n * 40);
 }
 }   // namespace ns_hkMemDebugBlockAlloc_hkMonitorStream
 
@@ -259,12 +259,12 @@ extern "C" void hkMemDebugBlockFree_hkMonitorStream(void* t, uint32_t n)
 
 // @f4 0x141699400
 namespace ns_hkMemDebugBufAlloc_char {
-class DispatchInterface_27 {
+class hkMemoryAllocator {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t bufAlloc(uint64_t) = 0;
 };
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -277,7 +277,7 @@ uint64_t hkMemDebugBufAlloc_char(uint64_t reqInOut)
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(callResult1 + 0x60);
     const uint32_t value4 = *reinterpret_cast<const uint32_t*>(reqInOut);
     outputValue1 = value4;
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_27*>(value3)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1));
+    const uint64_t callResult2 = reinterpret_cast<hkMemoryAllocator*>(value3)->bufAlloc(reinterpret_cast<uintptr_t>(&outputValue1));
     const uint32_t value8 = outputValue1;
     *reinterpret_cast<uint32_t*>(reqInOut) = value8;
     return callResult2;

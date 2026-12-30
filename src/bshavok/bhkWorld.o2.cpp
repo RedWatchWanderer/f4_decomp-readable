@@ -705,21 +705,21 @@ void BSTArrayHeapAllocator_dtor(void*);
 extern uint32_t bhkWorld_WindActionPoolA_iSize[];
 extern uint64_t bhkWorld_WindActionPoolA[];
 
-struct RefCounted
+struct hkReferencedObject
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    uint32_t m8;
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    uint32_t m_memSizeAndRefCount;
 };
 
 static inline void release_ref(void* p)
 {
-    RefCounted* obj = (RefCounted*)p;
-    if (((obj->m8 >> 16) & 0xffff) != 0)
+    hkReferencedObject* obj = (hkReferencedObject*)p;
+    if (((obj->m_memSizeAndRefCount >> 16) & 0xffff) != 0)
     {
-        long* addr = (long*)&obj->m8;
+        long* addr = (long*)&obj->m_memSizeAndRefCount;
         long oldValue;
         long newValue;
         do
@@ -729,7 +729,7 @@ static inline void release_ref(void* p)
         } while (_InterlockedCompareExchange(addr, newValue, oldValue) != oldValue);
         if ((newValue & 0xffff) == 0)
         {
-            obj->vf3();
+            obj->deleteThisReferencedObject();
         }
     }
 }
@@ -787,12 +787,12 @@ void DestroyINISetting_bFindContactPointsOnAdd_HAVOK()
 
 // @f4 0x142bffb00
 namespace ns_atexit_BSClothJobs_ClothJobA {
-class Heap {
+class hkMemoryAllocator {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void Free(void* block, uint32_t size);  // slot 4
 };
 struct Element {
@@ -816,7 +816,7 @@ void atexit_BSClothJobs_ClothJobA()
     Capacity capacity = BSClothJobs_ClothJobA_m_capacityAndFlags;
     BSClothJobs_ClothJobA_m_size = 0;
     if (capacity.raw >= 0) {
-        reinterpret_cast<Heap*>(hkContainerHeapAllocator_s_alloc)->Free(BSClothJobs_ClothJobA, capacity.bits.count * sizeof(Element));
+        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->Free(BSClothJobs_ClothJobA, capacity.bits.count * sizeof(Element));
     }
     BSClothJobs_ClothJobA = 0;
     BSClothJobs_ClothJobA_m_capacityAndFlags.raw = static_cast<int32_t>(0x80000000);
@@ -870,7 +870,7 @@ void atexit_DeferredPhysicsWorld_CommandA()
 namespace ns_atexit_TheadLocalColObjDeferredReleaseA {
 struct Object;
 struct Object2;
-struct Object3;
+struct NiRefObject;
 
 struct Object
 {
@@ -881,14 +881,14 @@ struct Object
 
 struct Object2
 {
-    Object3* m0; // +0x0
+    NiRefObject* m0; // +0x0
 };
 
-struct Object3
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1();
-    int m8; // +0x8
+    virtual void DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -927,11 +927,11 @@ void atexit_TheadLocalColObjDeferredReleaseA()
                         {
                             if (cur3->m0 != 0)
                             {
-                                Object3* value9 = cur3->m0;
-                                long count0 = _InterlockedDecrement((long*)&cur3->m0->m8);
+                                NiRefObject* value9 = cur3->m0;
+                                long count0 = _InterlockedDecrement((long*)&cur3->m0->m_uiRefCount);
                                 if (count0 == 0)
                                 {
-                                    value9->vf1();
+                                    value9->DeleteThis();
                                 }
                             }
                             cur3 = (Object2*)((uint8_t*)cur3 + 0x8);
@@ -1041,11 +1041,11 @@ void DestroyINISetting_bUseWorldLock_HAVOK()
 
 // @f4 0x142bffe70
 namespace ns_atexit_spBodyQualityLibrary {
-class RefObject {
+class hkReferencedObject {
 public:
     virtual void Unk00();
     virtual void Unk01();
-    virtual void Unk02();
+    virtual void getClassType();
     virtual void DeleteThis();  // slot 3
 
     // Drops one reference (the low 16 bits at +8), deleting the object on the last one; nothing when its size is 0.
@@ -1068,7 +1068,7 @@ public:
     uint16_t references;  // 08
     uint16_t size;        // 0A
 };
-extern RefObject* spBodyQualityLibrary;
+extern hkReferencedObject* spBodyQualityLibrary;
 
 // Releases the reference held at 0x146542c68 and clears it.
 void atexit_spBodyQualityLibrary()

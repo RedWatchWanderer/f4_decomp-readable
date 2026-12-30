@@ -19,14 +19,14 @@ void cleanupLoadedObjecthclBendStiffnessConstraintSetMxSingle()
 namespace ns_cleanupLoadedObjecthclBendStiffnessConstraintSetMx {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hclBendStiffnessConstraintSetMx;
 
-struct Object
+struct hclBendStiffnessConstraintSetMx
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthclBendStiffnessConstraintSetMx(Object* p)
+void cleanupLoadedObjecthclBendStiffnessConstraintSetMx(hclBendStiffnessConstraintSetMx* p)
 {
     p->vf0(0);
 }

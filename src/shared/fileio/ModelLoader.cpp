@@ -314,7 +314,7 @@ void* QueuedReference_ctor(QueuedReference* apArg1, Object2* ahRef, int32_t aePr
 
 // @f4 0x1400e0fd0
 namespace ns_QueuedReference_dtor {
-struct vc0 {
+struct NiRefObject {
     virtual void s0();
     virtual void s1();
 };
@@ -322,7 +322,7 @@ struct vc1 {
     virtual void s0();
     virtual void s1();
 };
-struct vc2 {
+struct IOTask {
     virtual void s0(int);
 };
 struct vc3 {
@@ -419,7 +419,7 @@ void QueuedReference_dtor(__int64 self)
                     t15 = (unsigned int)(interlockedDecrement & (unsigned int)1023);
                     if (t15 == (unsigned int)0) {
                         v1064 = (__int64)(*(__int64*)((char*)(v1060)));
-                        ((vc0*)(v1060))->s1();
+                        ((NiRefObject*)(v1060))->s1();
                     }
                 }
                 v1078 = (__int64)((__int64)&animloaderTask);
@@ -447,7 +447,7 @@ void QueuedReference_dtor(__int64 self)
         if (t28 == (int)0) {
             v1112 = (__int64)(*(__int64*)((char*)(v1110)));
             v1113 = (unsigned int)(v1111);
-            ((vc2*)(v1110))->s0((int)((int)(v1113)));
+            ((IOTask*)(v1110))->s0((int)((int)(v1113)));
         }
     }
     v1127 = (__int64)(*(__int64*)((char*)(v1007) + 784));
@@ -478,7 +478,7 @@ void QueuedReference_dtor(__int64 self)
 namespace ns_QueuedReference_UseDistant3D {
 struct FadeNode;
 
-struct ClonedObject
+struct NiObject
 {
     virtual void Slot0();
     virtual void Slot1();
@@ -503,7 +503,7 @@ struct Node
     long refCount;
 };
 
-struct HandleObject
+struct NiRefObject
 {
     virtual void Slot0();
     virtual void DeleteThis();
@@ -519,9 +519,9 @@ struct Reference
             this + 0xe0)[0];
     }
 
-    HandleObject* GetHandleObject()
+    NiRefObject* GetHandleObject()
     {
-        return reinterpret_cast<HandleObject*>(
+        return reinterpret_cast<NiRefObject*>(
             this + 0x20);
     }
 };
@@ -574,14 +574,14 @@ struct QueuedReference
     virtual void QueueModels();
     virtual void DoAttach();
     virtual void Slot24();
-    virtual void SetCloned3D(ClonedObject* object);
+    virtual void SetCloned3D(NiObject* object);
     virtual void UseDistant3D();
 };
 
 __declspec(noalias) bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const uint32_t*, ReferencePointer&);
 void TESModel_GetDistantModelName_TESForm(char*, TESForm*);
 bool BSModelDB_FindModel(const char*, NodePointer&);
-ClonedObject* NiObject_Clone(Node*);
+NiObject* NiObject_Clone(Node*);
 void BSFadeNode_SetLODMultType(FadeNode*, int);
 
 void QueuedReference::UseDistant3D()
@@ -602,7 +602,7 @@ void QueuedReference::UseDistant3D()
 
           if (BSModelDB_FindModel(pdistantFile, spnode) && (&spnode.pObject)[0] != 0)
           {
-              ClonedObject* clone = NiObject_Clone((&spnode.pObject)[0]);
+              NiObject* clone = NiObject_Clone((&spnode.pObject)[0]);
               if (static_cast<uint8_t>(clone->GetFlags() >> 14) & 1)
               {
                   FadeNode* fade = clone->AsFadeNode();
@@ -622,7 +622,7 @@ void QueuedReference::UseDistant3D()
             ref = spref.pObject;
         }
 
-        HandleObject* object = ref->GetHandleObject();
+        NiRefObject* object = ref->GetHandleObject();
         long count = _InterlockedDecrement(&object->refCount);
         if ((count & 0x3ff) == 0)
             object->DeleteThis();
@@ -686,10 +686,10 @@ namespace ns_QueuedReference_DoOnCanceled {
 struct QueuedReference;
 struct AttachDistant3DTask;
 struct NiAVObject;
-struct Object4;
+struct TESObjectREFR;
 struct Object5;
 struct Object6;
-struct Object7;
+struct NiRefObject;
 
 struct QueuedReference
 {
@@ -713,7 +713,7 @@ struct NiAVObject
     int m_uiRefCount;
 };
 
-struct Object4
+struct TESObjectREFR
 {
     virtual void vf0();
     virtual void vf1();
@@ -866,11 +866,11 @@ struct Object6
     unsigned char m20;
 };
 
-struct Object7
+struct NiRefObject
 {
     virtual void vf0();
     virtual void* vf1();
-    int m8;
+    int m_uiRefCount;
 };
 
 extern void* BSTSingletonSDMBase_pinstanceS_ModelLoader;
@@ -903,7 +903,7 @@ void QueuedReference_DoOnCanceled(QueuedReference* apThis)
         {
             void* value4 = spref;
             TESObjectREFR_Set3DVerySimple(spref, apThis->spCloned3D_m_pObject);
-            Object4* value8 = (Object4*)value4;
+            TESObjectREFR* value8 = (TESObjectREFR*)value4;
             if (apThis->spCloned3D_m_pObject != 0)
             {
                 NiAVObject* value6 = apThis->spCloned3D_m_pObject;
@@ -912,7 +912,7 @@ void QueuedReference_DoOnCanceled(QueuedReference* apThis)
                 {
                     value6->DeleteThis();
                 }
-                value8 = (Object4*)spref;
+                value8 = (TESObjectREFR*)spref;
             }
             value8->vf136(0, 1);
             value10 = (Object5*)value8;
@@ -937,9 +937,9 @@ void QueuedReference_DoOnCanceled(QueuedReference* apThis)
     ModelLoader_RemoveReferenceFromMap(BSTSingletonSDMBase_pinstanceS_ModelLoader, &tmp3);
     if (value16 != 0)
     {
-        Object7* sub = (Object7*)&value16->m20;
+        NiRefObject* sub = (NiRefObject*)&value16->m20;
         int value21 = -1;
-        value21 = _InterlockedExchangeAdd((long*)&sub->m8, value21) - 1;
+        value21 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, value21) - 1;
         if ((value21 & 0x3ff) == 0)
         {
             sub->vf1();
@@ -1820,7 +1820,7 @@ uint32_t ModelLoader_ResumeBackgroundProcessing(uint64_t self)
 // @f4 0x1400e47b0
 namespace ns_ModelLoader_UpdateAttachDistant3DQueue {
 struct ModelLoader;
-struct Object2;
+struct IOTask;
 
 struct ModelLoader
 {
@@ -1829,7 +1829,7 @@ struct ModelLoader
     bool UpdateAttachDistant3DQueue();
 };
 
-struct Object2
+struct IOTask
 {
     virtual void vf0();
     virtual void vf1();
@@ -1856,12 +1856,12 @@ bool ModelLoader::UpdateAttachDistant3DQueue()
     if (*taskSlot != 0)
     {
         void* value2 = *taskSlot;
-        Object2* cur = (Object2*)value2;
+        IOTask* cur = (IOTask*)value2;
         do
         {
             cur->vf6();
             IOManager_ProcessQueue_Pop(&m80, taskSlot);
-            cur = (Object2*)*taskSlot;
+            cur = (IOTask*)*taskSlot;
         } while (cur != 0);
     }
     return true;
@@ -6726,7 +6726,7 @@ void* ConfigureMemoryDefaults(void* self)
 
 // @f4 0x1400ea070
 namespace ns_BSAutoQueuedResourceCollection_BSTextureDB_QueuedHandles_dtor {
-class DispatchInterface_3d {
+class IOTask {
 public:
 
     virtual uint64_t Invoke(uint32_t) = 0;
@@ -6747,7 +6747,7 @@ void BSAutoQueuedResourceCollection_BSTextureDB_QueuedHandles_dtor(uint64_t self
         const uint32_t atomicValue421 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value331 + 0x30)->fetch_sub(1) - 1);
         if (!(atomicValue421 != 0)) {
             const uint64_t value481 = *reinterpret_cast<const uint64_t*>(value331);
-            reinterpret_cast<DispatchInterface_3d*>(value331)->Invoke(1);
+            reinterpret_cast<IOTask*>(value331)->Invoke(1);
         }
     }
 }
@@ -6761,25 +6761,25 @@ public:
     class QueuedHandles {};
 };
 
-class ResourceObject {
+class IOTask {
 public:
-    virtual ~ResourceObject() throw() {}
+    virtual ~IOTask() throw() {}
     char pad08[0x28];
     volatile long refCount;     // 0x30
 };
 
-void QueuedFile_QueueMe(ResourceObject* object);
+void QueuedFile_QueueMe(IOTask* object);
 
 class ResourceRef {
 public:
     ~ResourceRef() throw()
     {
-        ResourceObject* p = object;
+        IOTask* p = object;
         if (p && _InterlockedDecrement(&p->refCount) == 0) {
             delete p;
         }
     }
-    ResourceObject* object;
+    IOTask* object;
 };
 
 template <class T>
@@ -6804,27 +6804,27 @@ template class BSAutoQueuedResourceCollection<BShkbHkxDB::QueuedHandles>;
 namespace ns_BSAutoQueuedResourceCollection_dtor_BSTextureDB {
 extern "C" void* BSAutoQueuedResourceCollection_vftable_BSTextureDB;
 
-namespace BSTextureDB { struct QueuedHandlesWithCallback; }
+namespace BSTextureDB { struct IOTask; }
 
-struct QueuedHandlesWithCallback {
-    virtual ~QueuedHandlesWithCallback() {}
+struct IOTask {
+    virtual ~IOTask() {}
     int unk08, unk0C, unk10, unk14, unk18, unk1C, unk20, unk24, unk28, unk2C;
     volatile long refCount;
 };
 
 struct Owner {
     void* vptr;
-    QueuedHandlesWithCallback* res;
+    IOTask* res;
 };
 
-extern "C" void QueuedFile_QueueMe(QueuedHandlesWithCallback*);
+extern "C" void QueuedFile_QueueMe(IOTask*);
 
 // src: RTTI — vftable of BSAutoQueuedResourceCollection<BSTextureDB::QueuedHandlesWithCallback>
 void BSAutoQueuedResourceCollection_dtor_BSTextureDB(Owner* self)
 {
     self->vptr = &BSAutoQueuedResourceCollection_vftable_BSTextureDB;
 
-    QueuedHandlesWithCallback* r = self->res;
+    IOTask* r = self->res;
     if (r)
         QueuedFile_QueueMe(r);
 
@@ -7102,19 +7102,19 @@ void BSResource_Entry_dtor_TRI(BlockHolder20* holder)
 
 // @f4 0x1400ea7b0
 namespace ns_BSResource_Entry_dtor_NiNode {
-struct RefCounted
+struct NiRefObject
 {
 	virtual void* Dtor(unsigned int auiFlags);
 	virtual void DeleteThis();
-	long iRefCount;
+	long m_uiRefCount;
 };
 
 void BSResource_EntryBase_dtor(void* apThis);
 
 void BSResource_Entry_dtor_NiNode(char* apThis)
 {
-	RefCounted* pObject = *reinterpret_cast<RefCounted**>(apThis + 0x20);
-	if (pObject && _InterlockedDecrement(&pObject->iRefCount) == 0)
+	NiRefObject* pObject = *reinterpret_cast<NiRefObject**>(apThis + 0x20);
+	if (pObject && _InterlockedDecrement(&pObject->m_uiRefCount) == 0)
 		pObject->DeleteThis();
 	BSResource_EntryBase_dtor(apThis);
 }
@@ -7380,7 +7380,7 @@ namespace ns_CancelRefData_dtor {
 struct CancelRefData;
 struct QueuedReference;
 struct TESObjectREFR;
-struct Object4;
+struct NiRefObject;
 
 struct CancelRefData
 {
@@ -7402,11 +7402,11 @@ struct TESObjectREFR
     unsigned char m20; // +0x20
 };
 
-struct Object4
+struct NiRefObject
 {
     virtual void vf0();
     virtual void vf1();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 void CancelRefData_dtor(CancelRefData* apThis)
@@ -7423,8 +7423,8 @@ void CancelRefData_dtor(CancelRefData* apThis)
     int value4 = -1;
     if (apThis->m8 != 0)
     {
-        Object4* sub = (Object4*)&apThis->m8->m20;
-        long result = _InterlockedDecrement((long*)&sub->m8);
+        NiRefObject* sub = (NiRefObject*)&apThis->m8->m20;
+        long result = _InterlockedDecrement((long*)&sub->m_uiRefCount);
         if (((result) & 0x3ff) == 0)
         {
             sub->vf1();
@@ -7472,7 +7472,7 @@ void QueuedAnimationObject_dtor(QueuedAnimationObject* apThis)
 // @f4 0x1400eac50
 namespace ns_QueuedCharacter_dtor {
 uint64_t QueuedReference_dtor(uint64_t);
-class DispatchInterface_23 {
+class IOTask {
 public:
 
     virtual uint64_t Invoke(uint32_t) = 0;
@@ -7488,7 +7488,7 @@ uint64_t QueuedCharacter_dtor(uint64_t self)
     if (atomicValue2 != 0) {
         return QueuedReference_dtor(self);
     }
-    reinterpret_cast<DispatchInterface_23*>(value1)->Invoke(1);
+    reinterpret_cast<IOTask*>(value1)->Invoke(1);
     return QueuedReference_dtor(self);
 }
 }   // namespace ns_QueuedCharacter_dtor
@@ -7688,7 +7688,7 @@ public:
 
 // A reference-counted object with its count at +0x30 that deletes itself through its first virtual (the deleting
 // destructor, flag 1 = free the memory) when the count reaches zero; DecRefCount returns the new count.
-class RefObjectCountAt30
+class IOTask
 {
 public:
 	virtual void* DeletingDestructor(unsigned int a_flags);
@@ -7702,11 +7702,11 @@ public:
 		return count;
 	}
 
-	void*         unk08;       // 08
-	void*         unk10;       // 10
-	void*         unk18;       // 18
-	void*         unk20;       // 20
-	void*         unk28;       // 28
+	void*         iKey;       // 08
+	void*         pLeft;       // 10
+	void*         pRight;       // 18
+	void*         ppRoot;       // 20
+	void*         uiParentAndBlack;       // 28
 	volatile long m_refCount;  // 30
 };
 
@@ -7714,7 +7714,7 @@ public:
 struct PointerRecordeaee0
 {
 	unsigned int                  m_key;     // 00
-	NiPointer<RefObjectCountAt30> m_object;  // 08
+	NiPointer<IOTask> m_object;  // 08
 	void*                         m_value;   // 10
 
 	PointerRecordeaee0& BSTScatterTableEntry_operator_assign_QueuedReference(const PointerRecordeaee0& a_other);
@@ -7723,8 +7723,8 @@ struct PointerRecordeaee0
 PointerRecordeaee0& PointerRecordeaee0::BSTScatterTableEntry_operator_assign_QueuedReference(const PointerRecordeaee0& aRhs)
 {
 	m_key = aRhs.m_key;
-	RefObjectCountAt30* old = m_object.m_object;
-	RefObjectCountAt30* object = aRhs.m_object.m_object;
+	IOTask* old = m_object.m_object;
+	IOTask* object = aRhs.m_object.m_object;
 	if (old != object) {
 		if (object) {
 			_InterlockedIncrement(&object->m_refCount);
@@ -7741,29 +7741,29 @@ PointerRecordeaee0& PointerRecordeaee0::BSTScatterTableEntry_operator_assign_Que
 
 // @f4 0x1400eaf40
 namespace ns_BSTSmartPointer_operator_assign_BSTextureDB_QueuedHandles {
-struct RefObject
+struct IOTask
 {
     virtual void unknown000(uint32_t decrement) = 0;
     uint8_t unknown008[0x28];
-    long refCount;
+    long iRefCount;
 };
 
 struct RefPointerSlot
 {
-    RefObject* pointer;
+    IOTask* pointer;
 };
 
-RefPointerSlot* BSTSmartPointer_operator_assign_BSTextureDB_QueuedHandles(RefPointerSlot* self, RefObject* apRhs)
+RefPointerSlot* BSTSmartPointer_operator_assign_BSTextureDB_QueuedHandles(RefPointerSlot* self, IOTask* apRhs)
 {
-    RefObject* previous = self->pointer;
+    IOTask* previous = self->pointer;
     if (apRhs != previous)
     {
         if (apRhs != NULL)
-            _InterlockedIncrement(&apRhs->refCount);
+            _InterlockedIncrement(&apRhs->iRefCount);
         self->pointer = apRhs;
         if (previous != NULL)
         {
-            if (_InterlockedDecrement(&previous->refCount) == 0)
+            if (_InterlockedDecrement(&previous->iRefCount) == 0)
                 previous->unknown000(1);
         }
     }
@@ -7773,29 +7773,29 @@ RefPointerSlot* BSTSmartPointer_operator_assign_BSTextureDB_QueuedHandles(RefPoi
 
 // @f4 0x1400eaf80
 namespace ns_BSTSmartPointer_operator_assign_QueuedHandlesWithCallback {
-struct RefObject
+struct IOTask
 {
     virtual void unknown000(uint32_t decrement) = 0;
     uint8_t unknown008[0x28];
-    long refCount;
+    long iRefCount;
 };
 
 struct RefPointerSlot
 {
-    RefObject* pointer;
+    IOTask* pointer;
 };
 
-RefPointerSlot* BSTSmartPointer_operator_assign_QueuedHandlesWithCallback(RefPointerSlot* self, RefObject* apRhs)
+RefPointerSlot* BSTSmartPointer_operator_assign_QueuedHandlesWithCallback(RefPointerSlot* self, IOTask* apRhs)
 {
-    RefObject* previous = self->pointer;
+    IOTask* previous = self->pointer;
     if (apRhs != previous)
     {
         if (apRhs != NULL)
-            _InterlockedIncrement(&apRhs->refCount);
+            _InterlockedIncrement(&apRhs->iRefCount);
         self->pointer = apRhs;
         if (previous != NULL)
         {
-            if (_InterlockedDecrement(&previous->refCount) == 0)
+            if (_InterlockedDecrement(&previous->iRefCount) == 0)
                 previous->unknown000(1);
         }
     }
@@ -7805,16 +7805,16 @@ RefPointerSlot* BSTSmartPointer_operator_assign_QueuedHandlesWithCallback(RefPoi
 
 // @f4 0x1400eafc0
 namespace ns_NiPointer_AttachDistant3DTask_operator_assign {
-struct RefCounted
+struct IOTask
 {
 	virtual void* Dtor(unsigned int auiFlags);
 	char pad08[0x28];
 	long iRefCount;
 };
 
-RefCounted** NiPointer_AttachDistant3DTask_operator_assign(RefCounted** apThis, RefCounted* apObject)
+IOTask** NiPointer_AttachDistant3DTask_operator_assign(IOTask** apThis, IOTask* apObject)
 {
-	RefCounted* pOld = *apThis;
+	IOTask* pOld = *apThis;
 	if (pOld != apObject)
 	{
 		if (apObject)
@@ -7860,17 +7860,17 @@ EffectPointer& EffectPointer::NiPointer_QueuedHead_operator_assign(const EffectP
 
 // @f4 0x1400eb040
 namespace ns_NiPointer_QueuedReference_operator_assign_ModelLoader {
-struct RefCounted
+struct IOTask
 {
 	virtual void* Dtor(unsigned int auiFlags);
 	char pad08[0x28];
 	long iRefCount;
 };
 
-RefCounted** NiPointer_QueuedReference_operator_assign_ModelLoader(RefCounted** apThis, RefCounted* const* arPtr)
+IOTask** NiPointer_QueuedReference_operator_assign_ModelLoader(IOTask** apThis, IOTask* const* arPtr)
 {
-	RefCounted* pNew = *arPtr;
-	RefCounted* pOld = *apThis;
+	IOTask* pNew = *arPtr;
+	IOTask* pOld = *apThis;
 	if (pOld != pNew)
 	{
 		if (pNew)
@@ -7885,16 +7885,16 @@ RefCounted** NiPointer_QueuedReference_operator_assign_ModelLoader(RefCounted** 
 
 // @f4 0x1400eb080
 namespace ns_NiPointer_QueuedReference_operator_assign_ModelLoader_2 {
-struct RefCounted
+struct IOTask
 {
 	virtual void* Dtor(unsigned int auiFlags);
 	char pad08[0x28];
 	long iRefCount;
 };
 
-RefCounted** NiPointer_QueuedReference_operator_assign_ModelLoader_2(RefCounted** apThis, RefCounted* apObject)
+IOTask** NiPointer_QueuedReference_operator_assign_ModelLoader_2(IOTask** apThis, IOTask* apObject)
 {
-	RefCounted* pOld = *apThis;
+	IOTask* pOld = *apThis;
 	if (pOld != apObject)
 	{
 		if (apObject)
@@ -8065,7 +8065,7 @@ public:
 
 // A reference-counted object with its count at +0x30 that deletes itself through its first virtual (the deleting
 // destructor, flag 1 = free the memory) when the count reaches zero; DecRefCount returns the new count.
-class RefObjectCountAt30
+class IOTask
 {
 public:
 	virtual void* DeletingDestructor(unsigned int a_flags);
@@ -8079,11 +8079,11 @@ public:
 		return count;
 	}
 
-	void*         unk08;       // 08
-	void*         unk10;       // 10
-	void*         unk18;       // 18
-	void*         unk20;       // 20
-	void*         unk28;       // 28
+	void*         iKey;       // 08
+	void*         pLeft;       // 10
+	void*         pRight;       // 18
+	void*         ppRoot;       // 20
+	void*         uiParentAndBlack;       // 28
 	volatile long m_refCount;  // 30
 };
 
@@ -8093,29 +8093,29 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(MemoryManager* a_manager, int* a_state);
 
 // The constructor of the object created here (0xd0 bytes): takes the owner's word at +0x18 and pointer at +0x10.
-RefObjectCountAt30* BSTextureDB_QueuedHandles_ctor(void* a_memory, unsigned int a_value, void* a_pointer);
+IOTask* BSTextureDB_QueuedHandles_ctor(void* a_memory, unsigned int a_value, void* a_pointer);
 
 // An owner of a lazily created reference-counted object: the object pointer at +8, then the two values its
 // constructor is given.
 struct LazyObjectOwnereb450
 {
 	void*                         unk00;     // 00
-	NiPointer<RefObjectCountAt30> m_object;  // 08
+	NiPointer<IOTask> m_object;  // 08
 	void*                         m_pointer; // 10
 	unsigned int                  m_value;   // 18
 
-	NiPointer<RefObjectCountAt30>& BSAutoQueuedResourceCollection_BSTextureDB_QueuedHandles_operator_arrow();
+	NiPointer<IOTask>& BSAutoQueuedResourceCollection_BSTextureDB_QueuedHandles_operator_arrow();
 };
 
 // Returns the object, creating it on first use from the game's memory manager (set up first if needed).
-NiPointer<RefObjectCountAt30>& LazyObjectOwnereb450::BSAutoQueuedResourceCollection_BSTextureDB_QueuedHandles_operator_arrow()
+NiPointer<IOTask>& LazyObjectOwnereb450::BSAutoQueuedResourceCollection_BSTextureDB_QueuedHandles_operator_arrow()
 {
 	if (!m_object.m_object) {
 		if (MemoryManager_Instance_uiinitFence != 2)
 			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 		void* memory = MemoryManager_Instance_cbuffer.Allocate(0xd0, 0, false);
-		RefObjectCountAt30* object = memory ? BSTextureDB_QueuedHandles_ctor(memory, m_value, m_pointer) : 0;
-		RefObjectCountAt30* old = m_object.m_object;
+		IOTask* object = memory ? BSTextureDB_QueuedHandles_ctor(memory, m_value, m_pointer) : 0;
+		IOTask* old = m_object.m_object;
 		if (object != old) {
 			if (object) {
 				_InterlockedIncrement(&object->m_refCount);
@@ -8148,7 +8148,7 @@ public:
 
 // A reference-counted object with its count at +0x30 that deletes itself through its first virtual (the deleting
 // destructor, flag 1 = free the memory) when the count reaches zero; DecRefCount returns the new count.
-class RefObjectCountAt30
+class IOTask
 {
 public:
 	virtual void* DeletingDestructor(unsigned int a_flags);
@@ -8162,11 +8162,11 @@ public:
 		return count;
 	}
 
-	void*         unk08;       // 08
-	void*         unk10;       // 10
-	void*         unk18;       // 18
-	void*         unk20;       // 20
-	void*         unk28;       // 28
+	void*         iKey;       // 08
+	void*         pLeft;       // 10
+	void*         pRight;       // 18
+	void*         ppRoot;       // 20
+	void*         uiParentAndBlack;       // 28
 	volatile long m_refCount;  // 30
 };
 
@@ -8176,29 +8176,29 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(MemoryManager* a_manager, int* a_state);
 
 // The constructor of the object created here (0xe0 bytes): takes the owner's word at +0x18 and pointer at +0x10.
-RefObjectCountAt30* BShkbHkxDB_QueuedHandles_ctor(void* a_memory, unsigned int a_value, void* a_pointer);
+IOTask* BShkbHkxDB_QueuedHandles_ctor(void* a_memory, unsigned int a_value, void* a_pointer);
 
 // An owner of a lazily created reference-counted object: the object pointer at +8, then the two values its
 // constructor is given.
 struct LazyObjectOwnereb500
 {
 	void*                         unk00;     // 00
-	NiPointer<RefObjectCountAt30> m_object;  // 08
+	NiPointer<IOTask> m_object;  // 08
 	void*                         m_pointer; // 10
 	unsigned int                  m_value;   // 18
 
-	NiPointer<RefObjectCountAt30>& BSAutoQueuedResourceCollection_BShkbHkxDB_QueuedHandles_operator_arrow();
+	NiPointer<IOTask>& BSAutoQueuedResourceCollection_BShkbHkxDB_QueuedHandles_operator_arrow();
 };
 
 // Returns the object, creating it on first use from the game's memory manager (set up first if needed).
-NiPointer<RefObjectCountAt30>& LazyObjectOwnereb500::BSAutoQueuedResourceCollection_BShkbHkxDB_QueuedHandles_operator_arrow()
+NiPointer<IOTask>& LazyObjectOwnereb500::BSAutoQueuedResourceCollection_BShkbHkxDB_QueuedHandles_operator_arrow()
 {
 	if (!m_object.m_object) {
 		if (MemoryManager_Instance_uiinitFence != 2)
 			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 		void* memory = MemoryManager_Instance_cbuffer.Allocate(0xe0, 0, false);
-		RefObjectCountAt30* object = memory ? BShkbHkxDB_QueuedHandles_ctor(memory, m_value, m_pointer) : 0;
-		RefObjectCountAt30* old = m_object.m_object;
+		IOTask* object = memory ? BShkbHkxDB_QueuedHandles_ctor(memory, m_value, m_pointer) : 0;
+		IOTask* old = m_object.m_object;
 		if (object != old) {
 			if (object) {
 				_InterlockedIncrement(&object->m_refCount);
@@ -8217,12 +8217,12 @@ NiPointer<RefObjectCountAt30>& LazyObjectOwnereb500::BSAutoQueuedResourceCollect
 namespace ns_BSAutoQueuedResourceCollection_operator_arrow_BSTextureDB {
 struct Object;
 struct Object2;
-struct Object3;
+struct IOTask;
 
 struct Object
 {
     uint8_t pad0[0x8];
-    Object3* m8; // +0x8
+    IOTask* m8; // +0x8
     void* m10; // +0x10
     int m18; // +0x18
 };
@@ -8239,11 +8239,11 @@ struct Object2
     void* md8; // +0xd8
 };
 
-struct Object3
+struct IOTask
 {
     virtual void* vf0(int);
     uint8_t pad8[0x28];
-    int m30; // +0x30
+    int iRefCount; // +0x30
 };
 
 
@@ -8280,17 +8280,17 @@ void* BSAutoQueuedResourceCollection_operator_arrow_BSTextureDB(Object* apArg1)
         }
         if ((void*)value5 != apArg1->m8)
         {
-            Object3* value7 = apArg1->m8;
+            IOTask* value7 = apArg1->m8;
             if (value5 != 0)
             {
                 void* value6 = apArg1->m8;
                 _InterlockedIncrement((long*)&value5->m30);
-                value7 = (Object3*)value6;
+                value7 = (IOTask*)value6;
             }
-            apArg1->m8 = (Object3*)value5;
+            apArg1->m8 = (IOTask*)value5;
             if (value7 != 0)
             {
-                long count0 = _InterlockedDecrement((long*)&value7->m30);
+                long count0 = _InterlockedDecrement((long*)&value7->iRefCount);
                 if (count0 == 0)
                 {
                     value7->vf0(1);
@@ -8308,15 +8308,15 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 
-class SharedObject
+class IOTask
 {
 public:
-    virtual ~SharedObject();
+    virtual ~IOTask();
 
     uint8_t unk08[0x28];
-    long refCount;
+    long iRefCount;
 
-    SharedObject* BShkbHkxDB_QueuedHandles_ctor(uint32_t kind, void* owner);
+    IOTask* BShkbHkxDB_QueuedHandles_ctor(uint32_t kind, void* owner);
 };
 
 template <class T>
@@ -8329,9 +8329,9 @@ public:
         if (other != old)
         {
             if (other)
-                _InterlockedIncrement(&other->refCount);
+                _InterlockedIncrement(&other->iRefCount);
             object = other;
-            if (old && _InterlockedDecrement(&old->refCount) == 0)
+            if (old && _InterlockedDecrement(&old->iRefCount) == 0)
                 delete old;
         }
         return *this;
@@ -8343,21 +8343,21 @@ public:
 struct LazyObject
 {
     void* unk00;
-    SharedPointer<SharedObject> object;
+    SharedPointer<IOTask> object;
     void* owner;
     uint32_t kind;
 
-    SharedObject* BSAutoQueuedResourceCollection_BShkbHkxDB_QueuedHandles_operator_mul();
+    IOTask* BSAutoQueuedResourceCollection_BShkbHkxDB_QueuedHandles_operator_mul();
 };
 
-SharedObject* LazyObject::BSAutoQueuedResourceCollection_BShkbHkxDB_QueuedHandles_operator_mul()
+IOTask* LazyObject::BSAutoQueuedResourceCollection_BShkbHkxDB_QueuedHandles_operator_mul()
 {
     if (!object.object)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         void* memory = MemoryManager_Instance_cbuffer.Allocate(0xe0, 0, false);
-        object = memory ? static_cast<SharedObject*>(memory)->BShkbHkxDB_QueuedHandles_ctor(kind, owner) : 0;
+        object = memory ? static_cast<IOTask*>(memory)->BShkbHkxDB_QueuedHandles_ctor(kind, owner) : 0;
     }
     return object.object;
 }
@@ -8438,29 +8438,29 @@ HandleObject* BSAutoQueuedResourceCollection_operator_mul(Holder* holder)
 // @f4 0x1400ebab0
 namespace ns_BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_call_QueuedReference {
 // Reference-counted object: vtable pointer, payload, then the count.
-struct RefObject
+struct IOTask
 {
     virtual void Release(int flags) = 0;
 
     char pad08[0x28];
-    long refCount;              // 0x30
+    long iRefCount;              // 0x30
 };
 
 // Replaces the object a handle points at, keeping the reference counts right.
-bool BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_call_QueuedReference(RefObject*** handle, void* unusedTag, RefObject** arValue)
+bool BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_call_QueuedReference(IOTask*** handle, void* unusedTag, IOTask** arValue)
 {
-    RefObject** slot = *handle;
-    RefObject* previous = *slot;
-    RefObject* incoming = *arValue;
+    IOTask** slot = *handle;
+    IOTask* previous = *slot;
+    IOTask* incoming = *arValue;
 
     if (previous != incoming)
     {
         if (incoming != 0)
-            _InterlockedIncrement(&incoming->refCount);
+            _InterlockedIncrement(&incoming->iRefCount);
 
         *slot = incoming;
 
-        if (previous != 0 && _InterlockedDecrement(&previous->refCount) == 0)
+        if (previous != 0 && _InterlockedDecrement(&previous->iRefCount) == 0)
             previous->Release(1);
     }
 
@@ -8684,7 +8684,7 @@ extern "C" void MemoryManager_Deallocate(void* mgr, void* ptr, bool zero);
 extern "C" void QueuedFile_QueueMe(void* handles);
 
 // Reference-counted handle block owned by a queued resource collection.
-struct HandleBlock {
+struct IOTask {
     virtual void DeleteThis(uint32_t freeMem);
     uint8_t pad08[0x28];
     volatile long refCount;
@@ -8693,7 +8693,7 @@ struct HandleBlock {
 // Queued resource collection (QueuedHandles of BSTextureDB): vtable at 0, handle block at 8.
 struct QueuedCollection {
     void* vtbl;
-    HandleBlock* handles;
+    IOTask* handles;
 
     void* DeletingDtor(uint32_t flags);
 };
@@ -8714,7 +8714,7 @@ void* QueuedCollection::DeletingDtor(uint32_t flags)
     if (handles) {
         QueuedFile_QueueMe(handles);
     }
-    HandleBlock* block = handles;
+    IOTask* block = handles;
     if (block && _InterlockedDecrement(&block->refCount) == 0) {
         block->DeleteThis(1);
     }
@@ -8735,7 +8735,7 @@ extern "C" void MemoryManager_Deallocate(void* mgr, void* ptr, bool zero);
 extern "C" void QueuedFile_QueueMe(void* handles);
 
 // Reference-counted handle block owned by a queued resource collection.
-struct HandleBlock {
+struct IOTask {
     virtual void DeleteThis(uint32_t freeMem);
     uint8_t pad08[0x28];
     volatile long refCount;
@@ -8744,7 +8744,7 @@ struct HandleBlock {
 // Queued resource collection (QueuedHandles of BShkbHkxDB): vtable at 0, handle block at 8.
 struct QueuedCollection {
     void* vtbl;
-    HandleBlock* handles;
+    IOTask* handles;
 
     void* DeletingDtor(uint32_t flags);
 };
@@ -8765,7 +8765,7 @@ void* QueuedCollection::DeletingDtor(uint32_t flags)
     if (handles) {
         QueuedFile_QueueMe(handles);
     }
-    HandleBlock* block = handles;
+    IOTask* block = handles;
     if (block && _InterlockedDecrement(&block->refCount) == 0) {
         block->DeleteThis(1);
     }
@@ -8786,7 +8786,7 @@ extern "C" void MemoryManager_Deallocate(void* mgr, void* ptr, bool zero);
 extern "C" void QueuedFile_QueueMe(void* handles);
 
 // Reference-counted handle block owned by a queued resource collection.
-struct HandleBlock {
+struct IOTask {
     virtual void DeleteThis(uint32_t freeMem);
     uint8_t pad08[0x28];
     volatile long refCount;
@@ -8795,7 +8795,7 @@ struct HandleBlock {
 // Queued resource collection (QueuedHandlesWithCallback of BSTextureDB): vtable at 0, handle block at 8.
 struct QueuedCollection {
     void* vtbl;
-    HandleBlock* handles;
+    IOTask* handles;
 
     void* DeletingDtor(uint32_t flags);
 };
@@ -8816,7 +8816,7 @@ void* QueuedCollection::DeletingDtor(uint32_t flags)
     if (handles) {
         QueuedFile_QueueMe(handles);
     }
-    HandleBlock* block = handles;
+    IOTask* block = handles;
     if (block && _InterlockedDecrement(&block->refCount) == 0) {
         block->DeleteThis(1);
     }
@@ -9301,7 +9301,7 @@ namespace ns_CancelRefData_scalar_deleting_dtor {
 struct CancelRefData;
 struct QueuedReference;
 struct TESObjectREFR;
-struct Object4;
+struct NiRefObject;
 
 struct CancelRefData
 {
@@ -9323,11 +9323,11 @@ struct TESObjectREFR
     unsigned char m20; // +0x20
 };
 
-struct Object4
+struct NiRefObject
 {
     virtual void vf0();
     virtual void vf1();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -9350,8 +9350,8 @@ void* CancelRefData_scalar_deleting_dtor(CancelRefData* apArg1, int apArg2)
     int value4 = -1;
     if (apArg1->m8 != 0)
     {
-        Object4* sub = (Object4*)&apArg1->m8->m20;
-        long result = _InterlockedDecrement((long*)&sub->m8);
+        NiRefObject* sub = (NiRefObject*)&apArg1->m8->m20;
+        long result = _InterlockedDecrement((long*)&sub->m_uiRefCount);
         if (((result) & 0x3ff) == 0)
         {
             sub->vf1();
@@ -10595,7 +10595,7 @@ bool HasExceededTimeBudget(const TimeBudget* budget)
 namespace ns_BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_Clear {
 extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void* q, void* page);
 
-struct RefObjA {
+struct IOTask {
     virtual void Destroy(uint32_t flags);
     uint8_t pad08[0x28];
     volatile long refCount;
@@ -10609,7 +10609,7 @@ struct RefObjA {
     }
 };
 
-struct RefSubB {
+struct NiRefObject {
     virtual void v0();
     virtual void DeleteThis();
     volatile long refCount;
@@ -10624,7 +10624,7 @@ struct RefSubB {
 
 struct RefObjB {
     uint8_t pad00[0x20];
-    RefSubB sub;
+    NiRefObject sub;
 
     void DecRef() {
         sub.DecRef();
@@ -10634,7 +10634,7 @@ struct RefObjB {
 struct Item {
     uint64_t f00;
     RefObjB* pB;
-    RefObjA* pA;
+    IOTask* pA;
 
     ~Item() {
         if (pA) {
@@ -10793,9 +10793,9 @@ void StringQueue::BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Clear(
 namespace ns_BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_ClearFront {
 struct Object;
 struct Object2;
-struct Object3;
+struct IOTask;
 struct Object4;
-struct Object5;
+struct NiRefObject;
 struct Object6;
 
 struct Object
@@ -10811,10 +10811,10 @@ struct Object2
 {
     uint8_t pad0[0x8];
     Object4* m8; // +0x8
-    Object3* m10; // +0x10
+    IOTask* m10; // +0x10
 };
 
-struct Object3
+struct IOTask
 {
     virtual void vf0(int);
     uint8_t pad8[0x28];
@@ -10827,11 +10827,11 @@ struct Object4
     unsigned char m20; // +0x20
 };
 
-struct Object5
+struct NiRefObject
 {
     virtual void vf0();
     virtual void vf1();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 struct Object6
@@ -10849,7 +10849,7 @@ void BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_ClearFront(Object
     if (abFreeMemory->m30->m10 != 0)
     {
         void* value = abFreeMemory->m30;
-        Object3* value2 = abFreeMemory->m30->m10;
+        IOTask* value2 = abFreeMemory->m30->m10;
         long count0 = _InterlockedDecrement((long*)&abFreeMemory->m30->m10->m30);
         if (count0 == 0)
         {
@@ -10860,8 +10860,8 @@ void BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_ClearFront(Object
     int value8 = -1;
     if (value4->m8 != 0)
     {
-        Object5* sub = (Object5*)&value4->m8->m20;
-        long result2 = _InterlockedDecrement((long*)&sub->m8);
+        NiRefObject* sub = (NiRefObject*)&value4->m8->m20;
+        long result2 = _InterlockedDecrement((long*)&sub->m_uiRefCount);
         if (((result2) & 0x3ff) == 0)
         {
             sub->vf1();
@@ -10997,15 +10997,15 @@ void PooledEntryDeleter::BSResource_REntryCache_Destroy_ModelDB(PooledEntry* apE
 // @f4 0x1400ee290
 namespace ns_BSResource_REntryCache_Destroy_NiNode {
 struct Arg1;
-class Type1_20;
+class NiRefObject;
 
 struct Arg1
 {
 	char pad00[0x20];
-	Type1_20* p20;
+	NiRefObject* p20;
 };
 
-class Type1_20
+class NiRefObject
 {
 
 public:
@@ -11023,7 +11023,7 @@ void BSResource_REntryCache_Destroy_NiNode(void*, Arg1* apEntry)
 {
 	if (apEntry)
 	{
-	Type1_20* p202 = apEntry->p20;
+	NiRefObject* p202 = apEntry->p20;
 	if (p202)
 	{
 	if (!_InterlockedDecrement(&p202->u8))

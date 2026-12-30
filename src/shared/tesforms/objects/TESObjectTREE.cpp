@@ -312,13 +312,13 @@ class TESFullName
 {
 public:
     virtual ~TESFullName();
-    virtual void fn01();
-    virtual void fn02();
-    virtual void fn03();
-    virtual void fn04();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void fn05();
     virtual void fn06();
-    virtual void fn07();
+    virtual void GetFullNameLength();
     virtual const char* GetFullName();                           // slot 8
     void LoadFullNameChunk(TESFile* file);                            // loads FULL
 
@@ -501,17 +501,17 @@ void TESObjectTREE_InitializeData(TESObjectTREE* apThis)
 namespace ns_TESObjectTREE_Activate {
 struct TESObjectTREE;
 
-class Membera8_Object
+class TESFullName
 {
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
+	virtual void GetFormComponentType();
+	virtual void InitializeDataComponent();
+	virtual void ClearDataComponent();
+	virtual void InitComponent();
 	virtual void V5();
 	virtual void V6();
-	virtual unsigned int V7();
+	virtual unsigned int GetFullNameLength();
 	char data[0x8];
 };
 
@@ -523,7 +523,7 @@ struct Memberb8_Object
 struct TESObjectTREE
 {
 	char pad00[0xa8];
-	Membera8_Object ka8;
+	TESFullName ka8;
 	Memberb8_Object kb8;
 };
 
@@ -531,7 +531,7 @@ unsigned char TESProduceForm_HandleActivate(void*, unsigned __int64, unsigned __
 
 unsigned char TESObjectTREE_Activate(TESObjectTREE* apThis, unsigned __int64 apItemActivated, unsigned __int64 apActionRef)
 {
-	unsigned int r0 = apThis->ka8.V7();
+	unsigned int r0 = apThis->ka8.GetFullNameLength();
 	if ((unsigned int)r0)
 	{
 	return TESProduceForm_HandleActivate(&apThis->kb8, apItemActivated, apActionRef);

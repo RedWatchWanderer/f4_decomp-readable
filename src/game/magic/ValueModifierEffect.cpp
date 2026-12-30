@@ -102,53 +102,53 @@ uint64_t ValueModifierEffect_ctor_ActorValueInfo(uint64_t self, uint64_t apCaste
 // @f4 0x140c8a900
 namespace ns_ValueModifierEffect_ClearTargetImpl {
 // Stand-in for ActiveEffect (src: RTTI); its slot-21 implementation is ActiveEffect_ClearTargetImpl.
-class LocalActiveEffect
+class ValueModifierEffect
 {
 public:
     virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot0A();
-    virtual void Slot0B();
-    virtual void Slot0C();
-    virtual void Slot0D();
-    virtual void Slot0E();
-    virtual void Slot0F();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
-    virtual void Slot16();
-    virtual void Unk17();                  // 0xB8
-    virtual void Slot18();
-    virtual void Slot19();
-    virtual void Slot1A();
-    virtual void Slot1B();
-    virtual void Slot1C();
-    virtual void Slot1D();
-    virtual void Slot1E();
-    virtual bool Unk1F();                  // 0xF8
+    virtual void AdjustForPerks();
+    virtual void OnAdd();
+    virtual void OnRemove();
+    virtual void GetVisualsTarget();
+    virtual void Update();
+    virtual void EvaluateConditions();
+    virtual void EvaluateActiveStatus();
+    virtual void IsCausingHealthDamage();
+    virtual void IsCausingRadDamage();
+    virtual void SetLocation();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void Compare();
+    virtual void HandleEvent();
+    virtual void SwitchAttachedRoot();
+    virtual void HandleQueuedStart();
+    virtual void ShouldDispelOnDeath();
+    virtual void GetAllowMultipleCastingSourceStacking();
+    virtual void ClearTargetImpl();
+    virtual void Start();
+    virtual void Finish();                  // 0xB8
+    virtual void CanFinish();
+    virtual void CheckCustomSkillUseConditions();
+    virtual void GetCustomSkillUseMagnitudeMultiplier();
+    virtual void ShouldModifyOnStart();
+    virtual void ModifyOnStart();
+    virtual void ShouldModifyOnUpdate();
+    virtual void ModifyOnUpdate();
+    virtual bool ShouldModifyOnFinish();                  // 0xF8
 
     void ActiveEffect_ClearTargetImpl();
 
-    bool IsFlag16() const { return (flags >> 16) & 1; }
-    bool IsFlag17() const { return (flags >> 17) & 1; }
+    bool IsFlag16() const { return (uiFlags >> 16) & 1; }
+    bool IsFlag17() const { return (uiFlags >> 17) & 1; }
 
     char pad08[0x84 - 0x8];
-    uint32_t flags;             // 0x84
+    uint32_t uiFlags;             // 0x84
 };
 
 // src: RTTI (class name)
-class AbsorbEffect : public LocalActiveEffect
+class AbsorbEffect : public ValueModifierEffect
 {
 public:
     void ValueModifierEffect_ClearTargetImpl();
@@ -157,10 +157,10 @@ public:
 // Virtual slot 21: once (flag 0x20000), runs slot 23 when slot 31 allows it and flag 0x10000 is set; then the base version.
 void AbsorbEffect::ValueModifierEffect_ClearTargetImpl()
 {
-    if (Unk1F() && IsFlag16() && !IsFlag17())
+    if (ShouldModifyOnFinish() && IsFlag16() && !IsFlag17())
     {
-        Unk17();
-        flags |= 0x20000;
+        Finish();
+        uiFlags |= 0x20000;
     }
     ActiveEffect_ClearTargetImpl();
 }
@@ -173,201 +173,201 @@ struct CheckTargetArgs
     void* pTarget;
 };
 
-struct Target
+struct Actor
 {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void unknown028();
     virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078();
-    virtual void unknown080();
-    virtual void unknown088();
-    virtual void unknown090();
-    virtual void unknown098();
-    virtual void unknown0a0();
-    virtual void unknown0a8();
-    virtual void unknown0b0();
-    virtual void unknown0b8();
-    virtual void unknown0c0();
-    virtual void unknown0c8();
-    virtual void unknown0d0();
-    virtual void unknown0d8();
-    virtual void unknown0e0();
-    virtual void unknown0e8();
-    virtual void unknown0f0();
-    virtual void unknown0f8();
-    virtual void unknown100();
-    virtual void unknown108();
-    virtual void unknown110();
-    virtual void unknown118();
-    virtual void unknown120();
-    virtual void unknown128();
-    virtual void unknown130();
-    virtual void unknown138();
-    virtual void unknown140();
-    virtual void unknown148();
-    virtual void unknown150();
-    virtual void unknown158();
-    virtual void unknown160();
-    virtual void unknown168();
-    virtual void unknown170();
-    virtual void unknown178();
-    virtual void unknown180();
-    virtual void unknown188();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange();
+    virtual void RemoveChange();
+    virtual void FindInFileFast();
+    virtual void CheckSaveGame();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void InitItemImpl();
+    virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType();
+    virtual void GetFormDetailedString();
+    virtual void GetKnown();
+    virtual void GetRandomAnim();
+    virtual void GetPlayable();
+    virtual void IsHeadingMarker();
+    virtual void IsHeadtrackMarker();
+    virtual void GetDangerous();
+    virtual void QHasCurrents();
+    virtual void GetObstacle();
+    virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap();
+    virtual void GetMustUpdate();
+    virtual void SetOnLocalMap();
+    virtual void GetIgnoredBySandbox();
+    virtual void SetDelete();
+    virtual void SetAltered();
+    virtual void SaveObjectBound();
+    virtual void LoadObjectBound();
+    virtual void SavePreviewTransform();
+    virtual void LoadPreviewTransform();
+    virtual void IsBoundObject();
+    virtual void IsObject();
+    virtual void IsMagicItem();
+    virtual void IsWater();
     virtual void unknown190();
     virtual void unknown198();
-    virtual void unknown1a0();
-    virtual void unknown1a8();
-    virtual void unknown1b0();
-    virtual void unknown1b8();
-    virtual void unknown1c0();
-    virtual void unknown1c8();
-    virtual void unknown1d0();
-    virtual void unknown1d8();
-    virtual void unknown1e0();
-    virtual void unknown1e8();
-    virtual void unknown1f0();
-    virtual void unknown1f8();
-    virtual void unknown200();
-    virtual void unknown208();
-    virtual void unknown210();
-    virtual void unknown218();
-    virtual void unknown220();
-    virtual void unknown228();
-    virtual void unknown230();
-    virtual void unknown238();
-    virtual void unknown240();
-    virtual void unknown248();
-    virtual void unknown250();
-    virtual void unknown258();
+    virtual void GetRefCount();
+    virtual void GetTextForParsedSubTag();
+    virtual void Copy();
+    virtual void BelongsInGroup();
+    virtual void CreateGroupData();
+    virtual void GetFormEditorIDLength();
+    virtual void GetFormEditorID();
+    virtual void SetFormEditorID();
+    virtual void IsParentForm();
+    virtual void IsParentFormTree();
+    virtual void IsFormTypeChild();
+    virtual void LoopingActivate();
+    virtual void Activate();
+    virtual void SetFormID();
+    virtual void GetObjectTypeName();
+    virtual void QAvailableInGame();
+    virtual void GetObjectTemplate();
+    virtual void GetPreviewTransform();
+    virtual void GetSoundTagComponent();
+    virtual void GetFilledSlots();
+    virtual void GetFilledSlotsImpl();
+    virtual void GetDesirability();
+    virtual void Predestroy();
+    virtual void PreModelLoaderQueueing();
     virtual void unknown260();
     virtual void unknown268();
-    virtual void unknown270();
-    virtual void unknown278();
-    virtual void unknown280();
-    virtual void unknown288();
-    virtual void unknown290();
-    virtual void unknown298();
-    virtual void unknown2a0();
-    virtual void unknown2a8();
-    virtual void unknown2b0();
-    virtual void unknown2b8();
-    virtual void unknown2c0();
-    virtual void unknown2c8();
-    virtual void unknown2d0();
-    virtual void unknown2d8();
-    virtual void unknown2e0();
-    virtual void unknown2e8();
-    virtual void unknown2f0();
-    virtual void unknown2f8();
-    virtual void unknown300();
-    virtual void unknown308();
-    virtual void unknown310();
-    virtual void unknown318();
-    virtual void unknown320();
-    virtual void unknown328();
-    virtual void unknown330();
-    virtual void unknown338();
-    virtual void unknown340();
-    virtual void unknown348();
-    virtual void unknown350();
-    virtual void unknown358();
-    virtual void unknown360();
-    virtual void unknown368();
-    virtual void unknown370();
-    virtual void unknown378();
+    virtual void IsTalking();
+    virtual void ForceEditorLocation();
+    virtual void Update3DPosition();
+    virtual void UpdateSoundCallBack();
+    virtual void SetDialoguewithPlayer();
+    virtual void AddDynamicIdleCRC();
+    virtual void GetPreviousDynamicIdleCRCS();
+    virtual void GetFullLODRef();
+    virtual void SetFullLODRef();
+    virtual void GetSequencer();
+    virtual void QCanUpdateSync();
+    virtual void GetAllowPromoteToPersistent();
+    virtual void DoesFloat();
+    virtual void CheckForCurrentAliasPackage();
+    virtual void GetCurrentScene();
+    virtual void SetCurrentScene();
+    virtual void UpdateInDialogue();
+    virtual void GetExclusiveBranch();
+    virtual void SetExclusiveBranch();
+    virtual void StopCurrentDialogue();
+    virtual void FadeCurrentDialogue();
+    virtual void PauseCurrentDialogue();
+    virtual void ResumeCurrentDialogue();
+    virtual void SetActorCause();
+    virtual void GetActorCause();
+    virtual void GetActorWidthOrRefDiameter();
+    virtual void GetActorHeightOrRefBound();
+    virtual void GetStartingAngle();
+    virtual void GetStartingLocation();
+    virtual void SetStartingPosition();
+    virtual void UpdateRefLight();
+    virtual void RemoveItem();
+    virtual void AddWornOutfitImpl();
+    virtual void AddWornItem();
     virtual void unknown380();
     virtual void unknown388();
-    virtual void unknown390();
-    virtual void unknown398();
-    virtual void unknown3a0();
-    virtual void unknown3a8();
-    virtual void unknown3b0();
-    virtual void unknown3b8();
-    virtual void unknown3c0();
-    virtual void unknown3c8();
-    virtual void unknown3d0();
-    virtual void unknown3d8();
-    virtual void unknown3e0();
-    virtual void unknown3e8();
-    virtual void unknown3f0();
-    virtual void unknown3f8();
-    virtual void unknown400();
-    virtual void unknown408();
-    virtual void unknown410();
-    virtual void unknown418();
-    virtual void unknown420();
-    virtual void unknown428();
-    virtual void unknown430();
-    virtual void unknown438();
-    virtual void unknown440();
-    virtual void unknown448();
-    virtual void unknown450();
+    virtual void SetEquipStateLocked();
+    virtual void SendContainerChangedEvent();
+    virtual void UnequipArmorFromSlot();
+    virtual void RemoveAllObjectsWorn();
+    virtual void PostRemoveWornObject();
+    virtual void Set3DUpdateFlag();
+    virtual void ClearAll3DUpdateFlags();
+    virtual void AdjustItemWeight();
+    virtual void AddObjecttoContainer();
+    virtual void GetLookingAtLocation();
+    virtual void GetMagicCaster();
+    virtual void GetMagicTarget();
+    virtual void IsChild();
+    virtual void GetTemplateActorBase();
+    virtual void SetTemplateActorBase();
+    virtual void GetFaceNodeSkinned();
+    virtual void GetFaceNode();
+    virtual void ClampToGround();
+    virtual void DetachHavok();
+    virtual void InitHavok();
+    virtual void Load3D();
+    virtual void Release3DRelatedData();
+    virtual void Set3D();
+    virtual void ShouldBackgroundClone();
+    virtual void IsReadyForAttach();
     virtual void unknown458();
     virtual void unknown460();
-    virtual void unknown468();
-    virtual void unknown470();
-    virtual void unknown478();
-    virtual void unknown480();
-    virtual void unknown488();
-    virtual void unknown490();
-    virtual void unknown498();
-    virtual void unknown4a0();
-    virtual void unknown4a8();
-    virtual void unknown4b0();
-    virtual void unknown4b8();
-    virtual void unknown4c0();
-    virtual void unknown4c8();
-    virtual void unknown4d0();
-    virtual void unknown4d8();
-    virtual void unknown4e0();
-    virtual void unknown4e8();
-    virtual void unknown4f0();
-    virtual void unknown4f8();
-    virtual void unknown500();
+    virtual void GetFullyLoaded3D();
+    virtual void Is3rdPersonVisible();
+    virtual void PopulateGraphProjectsToLoad();
+    virtual void GetTESModel();
+    virtual void GetVisualsRace();
+    virtual void GetPhysicsTransform();
+    virtual void GetBoundMin();
+    virtual void GetBoundMax();
+    virtual void GetBehaviorRootNameOverrides();
+    virtual void GetBehaviorRootNameReplacement();
+    virtual void GetBehaviorRootData();
+    virtual void OnHeadInitialized();
+    virtual void InitNonNPCAnimation();
+    virtual void CheckAndFixSkinAndBoneOrder();
+    virtual void ModifyAnimationUpdateData();
+    virtual void ShouldSaveAnimationOnUnloading();
+    virtual void ShouldSaveAnimationOnSaving();
+    virtual void ShouldPerformRevert();
+    virtual void UpdateAnimation();
+    virtual void CollectPickNodes();
     virtual void unknown508();
     virtual void unknown510();
-    virtual void unknown518();
-    virtual void unknown520();
-    virtual void unknown528();
-    virtual void unknown530();
-    virtual void unknown538();
-    virtual void unknown540();
-    virtual void unknown548();
-    virtual void unknown550();
-    virtual void unknown558();
-    virtual void unknown560();
-    virtual void unknown568();
-    virtual void unknown570();
-    virtual void unknown578();
-    virtual void unknown580();
-    virtual void unknown588();
-    virtual void unknown590();
+    virtual void GetCurrentBiped();
+    virtual void SetBiped();
+    virtual void AttachWeapon();
+    virtual void RemoveWeapon();
+    virtual void CreateInventoryList();
+    virtual void DestroyInventoryList();
+    virtual void SetRunsInLow();
+    virtual void SetObjectReference();
+    virtual void MoveHavok();
+    virtual void GetLinearVelocity();
+    virtual void ApplyMovementDelta();
+    virtual void SetActionComplete();
+    virtual void SetMovementComplete();
+    virtual void Disable();
+    virtual void ResetInventory();
+    virtual void GetCurrent3D();
     virtual void unknown598();
     virtual void unknown5a0();
     virtual void unknown5a8();
     virtual void unknown5b0();
-    virtual void unknown5b8();
-    virtual void unknown5c0();
-    virtual void unknown5c8();
-    virtual void unknown5d0();
-    virtual void unknown5d8();
-    virtual void unknown5e0();
-    virtual void unknown5e8();
-    virtual void unknown5f0();
-    virtual void unknown5f8();
-    virtual bool unknown600(bool value);
+    virtual void OnAddCellPerformQueueReference();
+    virtual void DoMoveToHigh();
+    virtual void TryMoveToMiddleLow();
+    virtual void TryChangeSkyCellActorsProcessLevel();
+    virtual void SetDisplayGeometry();
+    virtual void TryUpdateActorLastSeenTime();
+    virtual void SaveGameTest();
+    virtual void GetSaveParentCell();
+    virtual void SetParentCell();
+    virtual bool IsDead(bool value);
 };
 
 extern void* MagicTarget_GetTargetAsActor(void* pointer);
@@ -377,8 +377,8 @@ bool ValueModifierEffect_CheckTarget(CheckTargetArgs* arArgs)
     void* pointer = arArgs->pTarget;
     if (pointer != 0)
     {
-        Target* target = (Target*)MagicTarget_GetTargetAsActor(pointer);
-        if (target != 0 && !target->unknown600(true))
+        Actor* target = (Actor*)MagicTarget_GetTargetAsActor(pointer);
+        if (target != 0 && !target->IsDead(true))
             return true;
     }
     return false;
@@ -498,9 +498,9 @@ public:
     virtual void CanFinish();
     virtual void CheckCustomSkillUseConditions();
     virtual void GetCustomSkillUseMagnitudeMultiplier();
-    virtual void Unk_27();
-    virtual void Unk_28();
-    virtual bool Unk_29();
+    virtual void ShouldModifyOnStart();
+    virtual void ModifyOnStart();
+    virtual bool ShouldModifyOnUpdate();
 
     float GetMagnitude() const;
 
@@ -517,7 +517,7 @@ bool ValueModifierEffect_IsCausingRadDamage(ValueModifierEffect* self)
     if (self->GetMagnitude() > 0.0f) {
         void* value = BSTSingletonImplicit<ActorValue>::QInstance().activeValue;
         if (value == self->actorValue) {
-            if (self->Unk_29()) {
+            if (self->ShouldModifyOnUpdate()) {
                 return true;
             }
         }
@@ -794,8 +794,8 @@ public:
     virtual void CanFinish();
     virtual void CheckCustomSkillUseConditions();
     virtual void GetCustomSkillUseMagnitudeMultiplier();
-    virtual bool unknown0D8();
-    virtual void unknown0E0();
+    virtual bool ShouldModifyOnStart();
+    virtual void ModifyOnStart();
 };
 
 // src: RTTI (ValueModifierEffect)
@@ -807,8 +807,8 @@ public:
 
 void ValueModifierEffect::Start()
 {
-    if (unknown0D8())
-        unknown0E0();
+    if (ShouldModifyOnStart())
+        ModifyOnStart();
 }
 }   // namespace ns_ValueModifierEffect_Start
 
@@ -871,10 +871,10 @@ public:
     virtual void CanFinish();
     virtual void CheckCustomSkillUseConditions();
     virtual void GetCustomSkillUseMagnitudeMultiplier();
-    virtual void unknown0D8();
-    virtual void unknown0E0();
-    virtual bool unknown0E8();                // whether the effect modifies its value on update
-    virtual void unknown0F0(float seconds);   // modifies the value on update
+    virtual void ShouldModifyOnStart();
+    virtual void ModifyOnStart();
+    virtual bool ShouldModifyOnUpdate();                // whether the effect modifies its value on update
+    virtual void ModifyOnUpdate(float seconds);   // modifies the value on update
 
     void DoStandardCustomSkillUsage(float seconds);   // counts the effect's skill use
 };
@@ -888,8 +888,8 @@ public:
 
 void ValueModifierEffect::Update(float afSecondsElapsed)
 {
-    if (unknown0E8())
-        unknown0F0(afSecondsElapsed);
+    if (ShouldModifyOnUpdate())
+        ModifyOnUpdate(afSecondsElapsed);
     DoStandardCustomSkillUsage(afSecondsElapsed);
 }
 }   // namespace ns_ValueModifierEffect_Update

@@ -1304,7 +1304,7 @@ struct Object2;
 struct Object3;
 struct Object4;
 struct Object5;
-struct Object6;
+struct NiRefObject;
 struct Object7;
 
 struct Object
@@ -1343,18 +1343,18 @@ struct Object5
     unsigned char m20;
 };
 
-struct Object6
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8;
+    virtual void* DeleteThis();
+    int m_uiRefCount;
 };
 
 struct Object7
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8;
+    virtual void* DeleteThis();
+    int m_uiRefCount;
 };
 
 void* BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(void*, void*);
@@ -1369,7 +1369,7 @@ Object* BSTCachedCalculation_lambda_ce70b206_operator_call(Object* apArg1)
     void* result2;
     Object5* value7;
     void* value6;
-    Object6* sub;
+    NiRefObject* sub;
     long result3;
     void* result4;
     int value14;
@@ -1414,11 +1414,11 @@ Object* BSTCachedCalculation_lambda_ce70b206_operator_call(Object* apArg1)
             {
                 goto L_b5;
             }
-            sub = (Object6*)&value7->m20;
-            result3 = _InterlockedDecrement((long*)&sub->m8);
+            sub = (NiRefObject*)&value7->m20;
+            result3 = _InterlockedDecrement((long*)&sub->m_uiRefCount);
             if (((result3) & 0x3ff) == 0)
             {
-                result4 = sub->vf1();
+                result4 = sub->DeleteThis();
             }
         }
         else
@@ -1436,10 +1436,10 @@ Object* BSTCachedCalculation_lambda_ce70b206_operator_call(Object* apArg1)
         if (tmp != 0)
         {
             sub2 = (Object7*)&tmp->m20;
-            result5 = _InterlockedDecrement((long*)&sub2->m8);
+            result5 = _InterlockedDecrement((long*)&sub2->m_uiRefCount);
             if (((result5) & 0x3ff) == 0)
             {
-                result6 = sub2->vf1();
+                result6 = sub2->DeleteThis();
             }
             value14 = result5;
         }
@@ -1556,7 +1556,7 @@ struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
 };
-class DispatchInterface_5e {
+class TBO_InstanceData {
 public:
 
     virtual uint64_t Invoke(uint32_t) = 0;
@@ -1588,7 +1588,7 @@ uint64_t BSTCachedCalculation_lambda_d824e8ea_operator_call(uint64_t self)
             const uint32_t atomicValue801 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value82)->value));
             if (!(atomicValue801 != 0)) {
                 const uint64_t value861 = *reinterpret_cast<const uint64_t*>(value82);
-                reinterpret_cast<DispatchInterface_5e*>(value82)->Invoke(1);
+                reinterpret_cast<TBO_InstanceData*>(value82)->Invoke(1);
             }
         }
     }
@@ -2254,7 +2254,7 @@ LazyObjectTest* BSTCachedCalculation_lambda_f1836b7b_operator_call(LazyObjectTes
 
 // @f4 0x140ac8f70
 namespace ns_BSTCachedCalculation_lambda_f2190dfd_operator_call {
-class ValueSource {
+class Actor {
 public:
     virtual void v00();
     virtual float GetValue(void* key);
@@ -2262,7 +2262,7 @@ public:
 
 struct PlayerData {
     uint8_t unk00[0x58];
-    ValueSource source;
+    Actor source;
 };
 
 extern PlayerData* pPlayer_2;

@@ -227,12 +227,12 @@ struct InterlockedWord4At8 {
 class DispatchInterface_73 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
-class DispatchInterface_2f {
+class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 
 struct NiExtraDataController {
@@ -250,7 +250,7 @@ uint64_t NiExtraDataController_SetTarget(NiExtraDataController* typed1, uint64_t
         const uint32_t atomicValue381 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value181)->value));
         if (!(atomicValue381 != 0)) {
             const uint64_t value441 = *reinterpret_cast<const uint64_t*>(value181);
-            reinterpret_cast<DispatchInterface_2f*>(value181)->Invoke();
+            reinterpret_cast<NiRefObject*>(value181)->DeleteThis();
         }
     }
     const uint64_t callResult561 = NiTimeController_SetTarget(reinterpret_cast<uintptr_t>(typed1), pkTarget);
@@ -275,7 +275,7 @@ uint64_t NiExtraDataController_SetTarget(NiExtraDataController* typed1, uint64_t
                     return callResult741;
                 } else {
                     const uint64_t value1121 = *reinterpret_cast<const uint64_t*>(value791);
-                    const uint64_t callResult1151 = reinterpret_cast<DispatchInterface_73*>(value791)->Invoke();
+                    const uint64_t callResult1151 = reinterpret_cast<DispatchInterface_73*>(value791)->DeleteThis();
                     return callResult1151;
                 }
             }

@@ -229,7 +229,7 @@ TextPrimitiveBundle* Scaleform_Render_TextPrimitiveBundle_ctor(TextPrimitiveBund
 namespace ns_Scaleform_Render_ArrayReserveLH_Mov_dtor {
 extern void* Scaleform_Memory_pGlobalHeap;
 
-struct Released {
+struct MemoryHeap {
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
@@ -270,16 +270,16 @@ void Scaleform_Render_ArrayReserveLH_Mov_dtor(InlineRefHandle* container)
     }
 
     if (container->count > 2)
-        ((Released*)Scaleform_Memory_pGlobalHeap)->unk60(container->heap.items);
+        ((MemoryHeap*)Scaleform_Memory_pGlobalHeap)->unk60(container->heap.items);
 }
 }   // namespace ns_Scaleform_Render_ArrayReserveLH_Mov_dtor
 
 // @f4 0x142477c30
 namespace ns_Scaleform_Render_TextLayerPrimitive_dtor {
-class Type;
+class MemoryHeap;
 struct TextLayerPrimitive;
 
-class Type
+class MemoryHeap
 {
 
 public:
@@ -304,7 +304,7 @@ struct TextLayerPrimitive
 	unsigned __int64 u68;
 };
 
-extern Type* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_Render_Primitive_dtor(TextLayerPrimitive*);
 
 void Scaleform_Render_TextLayerPrimitive_dtor(TextLayerPrimitive* apThis)
@@ -318,7 +318,7 @@ void Scaleform_Render_TextLayerPrimitive_dtor(TextLayerPrimitive* apThis)
 // @f4 0x142477c60
 namespace ns_Scaleform_Render_TextPrimitiveBundle_dtor {
 struct TextPrimitiveBundle;
-struct Object2;
+struct MemoryHeap;
 
 struct TextPrimitiveBundle
 {
@@ -332,7 +332,7 @@ struct TextPrimitiveBundle
     void* m58; // +0x58
 };
 
-struct Object2
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -349,7 +349,7 @@ struct Object2
     virtual void vf12(void*);
 };
 
-extern Object2* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_Render_RenderQueueItem_Interface_vftable[];
 extern unsigned char Scaleform_Render_Bundle_vftable[];
 extern unsigned char Scaleform_Render_TextPrimitiveBundle_vftable_Bundle[];
@@ -376,7 +376,7 @@ void Scaleform_Render_TextPrimitiveBundle_dtor(TextPrimitiveBundle* apArg1)
 
 // @f4 0x142477cd0
 namespace ns_Scaleform_RefCountBaseStatImpl_Scaleform_RefCountImpl_67_operator_new {
-struct VTableObject
+struct MemoryHeap
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -395,7 +395,7 @@ struct VTableObject
     virtual void unknown070(uint64_t source, uint64_t object, uint32_t* code);
 };
 
-extern VTableObject* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_RefCountBaseStatImpl_Scaleform_RefCountImpl_67_operator_new(uint64_t sz, uint64_t adr)
 {
@@ -636,7 +636,7 @@ bool Scaleform::Render::TextLayerPrimitive::AddEntry(BundleEntry* e, Mesh* pmesh
 namespace ns_Scaleform_Render_ArrayReserveLH_Mov_Clear {
 extern void* Scaleform_Memory_pGlobalHeap;
 
-struct Released {
+struct MemoryHeap {
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
@@ -677,7 +677,7 @@ void Scaleform_Render_ArrayReserveLH_Mov_Clear(InlineRefHandle* container)
     }
 
     if (container->count > 2)
-        ((Released*)Scaleform_Memory_pGlobalHeap)->unk60(container->heap.items);
+        ((MemoryHeap*)Scaleform_Memory_pGlobalHeap)->unk60(container->heap.items);
 
     container->count = 0;
 }
@@ -1321,7 +1321,7 @@ void Scaleform_ArrayData_PushBack_BundleEntry(GrowableArray* array, void** val)
 
 // @f4 0x142478510
 namespace ns_Scaleform_ArrayBase_RemoveAt_BundleEntry {
-struct Allocator
+struct MemoryHeap
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -1338,7 +1338,7 @@ struct Allocator
     virtual void unknown060(void* pointer);
 };
 
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern void* memmove_2(void* destination, const void* source, uint64_t size);
 
 void Scaleform_ArrayBase_RemoveAt_BundleEntry(ArrayData* object, uint64_t index)
@@ -1351,7 +1351,7 @@ void Scaleform_ArrayBase_RemoveAt_BundleEntry(ArrayData* object, uint64_t index)
             uint64_t* elements = object->elements;
             if (elements != NULL)
             {
-                Allocator* allocator = Scaleform_Memory_pGlobalHeap;
+                MemoryHeap* allocator = Scaleform_Memory_pGlobalHeap;
                 allocator->unknown060(elements);
                 object->elements = NULL;
             }
@@ -1372,7 +1372,7 @@ void Scaleform_ArrayBase_RemoveAt_BundleEntry(ArrayData* object, uint64_t index)
 namespace ns_Scaleform_Render_ArrayReserveLH_Mov_RemoveAt_Ptr {
 void* memmove_2(void* destination, const void* source, unsigned __int64 size);   // CRT memmove
 
-class SysAllocator
+class MemoryHeap
 {
 public:
     virtual void v0();
@@ -1389,7 +1389,7 @@ public:
     virtual void v11();
     virtual void Free(void* apMemory);
 };
-extern SysAllocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 namespace Scaleform
 {
@@ -1802,7 +1802,7 @@ struct BundleEntry {
     void* field28;
 };
 
-struct Manager {
+struct MemoryHeap {
     virtual void* unk00();
     virtual void* unk08();
     virtual void* unk10();
@@ -1820,7 +1820,7 @@ struct Manager {
     virtual void* create(void* arg, uint32_t size, uint32_t* type);
 };
 
-extern Manager* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void* Scaleform_Render_TextPrimitiveBundle_ctor(void* object);
 void Scaleform_Render_BundleEntry_SetBundle(BundleEntry* target, void* value, uint32_t flags);
@@ -2120,14 +2120,14 @@ namespace ns_Scaleform_Render_ArrayReserveLH_Mov_insertSpot_Ptr {
 extern "C" void* memmove_2(void* d, const void* s, unsigned long long n);   // memmove, src: reasoned
 
 // src: PC_PDB_2019 0x142479080 Scaleform::Render::ArrayReserveLH_Mov<Ptr<TextLayerPrimitive>,2>::insertSpot
-class SysHeapLike {
+class MemoryHeap {
 public:
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v0(); virtual void CreateArena(); virtual void DestroyArena(); virtual void ArenaIsEmpty();
+    virtual void CreateHeap(); virtual void SetLimitHandler(); virtual void SetLimit(); virtual void AddRef();
+    virtual void Release(); virtual void v9(); virtual void v10(); virtual void Realloc();
     virtual void Free(void* p);
 };
-extern SysHeapLike* Scaleform_Memory_pGlobalHeap;   // src: reasoned
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;   // src: reasoned
 
 struct MeshArr {
     unsigned long long Size;

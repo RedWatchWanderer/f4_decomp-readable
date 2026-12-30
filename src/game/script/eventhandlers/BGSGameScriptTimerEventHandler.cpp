@@ -154,7 +154,7 @@ TimerEventHandler::TimerEventHandler(GameVM* apGameVM) throw()
 namespace ns_GameScript_TimerEventHandler_dtor {
 uint64_t BSTArray_dtor_ScriptTimer(uint64_t);
 uint64_t BSTArray_dtor_TimerEventHandler(uint64_t);
-class DispatchInterface_5e {
+class IVirtualMachine {
 public:
 
     virtual uint64_t Invoke(uint32_t) = 0;
@@ -181,7 +181,7 @@ uint64_t GameScript_TimerEventHandler_dtor(uint64_t self)
         BSTSingletonSDMBase_pinstanceS_TimerEventHandler = 0;
         return callResult5;
     }
-    const uint64_t callResult6 = reinterpret_cast<DispatchInterface_5e*>(value7)->Invoke(1);
+    const uint64_t callResult6 = reinterpret_cast<IVirtualMachine*>(value7)->Invoke(1);
     BSTSingletonSDMBase_pinstanceS_TimerEventHandler = 0;
     return callResult6;
 }
@@ -280,15 +280,15 @@ struct QueueLock {
   }
 };
 
-struct Listener {
-  virtual ~Listener();
+struct IVirtualMachine {
+  virtual ~IVirtualMachine();
   long references;
 };
 struct ListenerEntry {
   void *event;
-  Listener *listener;
+  IVirtualMachine *listener;
   void release() const {
-    Listener *object = listener;
+    IVirtualMachine *object = listener;
     if (object && !_InterlockedDecrement(&object->references))
       delete object;
   }
@@ -1145,10 +1145,10 @@ namespace BSScript
 }
 
 // the timer's script receiver (intrusively ref-counted)
-class TimerTarget
+class IVirtualMachine
 {
 public:
-    virtual ~TimerTarget();
+    virtual ~IVirtualMachine();
     virtual void VirtualSlot01(); virtual void VirtualSlot02(); virtual void VirtualSlot03(); virtual void VirtualSlot04();
     virtual void VirtualSlot05(); virtual void VirtualSlot06(); virtual void VirtualSlot07(); virtual void VirtualSlot08();
     virtual void VirtualSlot09(); virtual void VirtualSlot10(); virtual void VirtualSlot11(); virtual void VirtualSlot12();
@@ -1203,7 +1203,7 @@ namespace GameScript
 
             uint32_t uiFireTime;                  // 00
             uint32_t uiTimerID;                   // 04
-            BSTSmartPointer<TimerTarget> spTarget;   // 08
+            BSTSmartPointer<IVirtualMachine> spTarget;   // 08
         };
     }
 }
@@ -1269,7 +1269,7 @@ struct CachedErrorMessage {
     uint8_t textStorage[8];
 };
 
-struct MessageStream {
+struct IVirtualMachine {
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
@@ -1338,16 +1338,16 @@ struct Provider {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    MessageStream* stream;
+    IVirtualMachine* stream;
 };
 
-struct Buffer {
+struct StreamBuffer {
     uint64_t unk00;
     uint64_t unk08;
     uint32_t* writePointer;
 };
 
-struct Storage {
+struct BSStorage {
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
@@ -1356,14 +1356,14 @@ struct Storage {
     virtual uint32_t unk28(uint32_t size, uint32_t* value);
 
     uint64_t unk08Field;
-    Buffer* buffer;
-    uint8_t useBuffer;
+    StreamBuffer* upStreamBuffer;
+    uint8_t UseStreamBuffer;
 };
 
 struct State {
     uint8_t* valid;
     Provider* provider;
-    Storage* storage;
+    BSStorage* storage;
     int32_t operator()(Source* source, uint32_t argument, uint32_t maxDifference) const;
 };
 
@@ -1372,8 +1372,8 @@ extern void* BSScript_Internal_CachedErrorMessageImpl_lambda_9bb0063a_vftable[];
 void BSScript_ICachedErrorMessage_ctor(CachedErrorMessage* message);
 void BSFixedString_ctor(BSFixedString* text);
 void BSScript_ICachedErrorMessage_dtor(CachedErrorMessage* message);
-uint32_t BSStorage_PrepareStreamBuffer(Storage* storage, uint32_t size);
-uint32_t BSStorage_Write_unsigned_int(Storage* storage, uint32_t value);
+uint32_t BSStorage_PrepareStreamBuffer(BSStorage* storage, uint32_t size);
+uint32_t BSStorage_Write_unsigned_int(BSStorage* storage, uint32_t value);
 }
 
 // src: PC_PDB_2019 0x14146f490 (<lambda_a06b4dd02a6c87285d33125163d95084>::operator(); closure type modeled as State)
@@ -1393,7 +1393,7 @@ int32_t State::operator()(Source* source, uint32_t argument, uint32_t maxDiffere
                 capture.argument = &argument;
                 capture.difference = &difference;
 
-                MessageStream* stream = state->provider->stream;
+                IVirtualMachine* stream = state->provider->stream;
 
                 BSScript_ICachedErrorMessage_ctor(&message);
                 message.vtbl = BSScript_Internal_CachedErrorMessageImpl_lambda_9bb0063a_vftable;
@@ -1407,14 +1407,14 @@ int32_t State::operator()(Source* source, uint32_t argument, uint32_t maxDiffere
             }
         }
 
-        Storage* storage = state->storage;
+        BSStorage* storage = state->storage;
         uint32_t valueToWrite = (uint32_t)difference;
 
         uint32_t result;
-        if (storage->useBuffer != 0 && storage->buffer != 0) {
+        if (storage->UseStreamBuffer != 0 && storage->upStreamBuffer != 0) {
             result = BSStorage_PrepareStreamBuffer(storage, 4);
             if (result == 0) {
-                Buffer* buffer = storage->buffer;
+                StreamBuffer* buffer = storage->upStreamBuffer;
                 uint32_t value = valueToWrite;
                 uint32_t* write = buffer->writePointer;
                 *write = value;
@@ -1803,7 +1803,7 @@ namespace ns_BGSGameScriptTimerEventHandler_lambda_0319b62d_operator_call {
 struct Object_46fa70;
 struct Object2_46fa70;
 struct Object3_46fa70;
-struct Object4_46fa70;
+struct IVirtualMachine;
 
 struct Object_46fa70
 {
@@ -1818,10 +1818,10 @@ struct Object2_46fa70
 struct Object3_46fa70
 {
     uint8_t pad0[0x18];
-    Object4_46fa70* m18;
+    IVirtualMachine* m18;
 };
 
-struct Object4_46fa70
+struct IVirtualMachine
 {
     virtual void vf0();
     virtual void vf1();
@@ -1909,7 +1909,7 @@ int BGSGameScriptTimerEventHandler_lambda_0319b62d_operator_call(Object2_46fa70*
     {
         Object3_46fa70* value = apArg1->m0;
         tmp = apArg2;
-        Object4_46fa70* value2 = value->m18;
+        IVirtualMachine* value2 = value->m18;
         BSScript_ICachedErrorMessage_ctor(&tmp2, apArg2);
         tmp2.m0 = BSScript_Internal_CachedErrorMessageImpl_lambda_7b9ecf76_vftable;
         tmp2.m8 = &tmp;
@@ -1927,7 +1927,7 @@ namespace ns_BGSGameScriptTimerEventHandler_lambda_be1fd3be_operator_call {
 struct Object;
 struct Object2;
 struct Object3;
-struct Object4;
+struct IVirtualMachine;
 
 struct Object
 {
@@ -1942,10 +1942,10 @@ struct Object2
 struct Object3
 {
     uint8_t pad0[0x18];
-    Object4* m18; // +0x18
+    IVirtualMachine* m18; // +0x18
 };
 
-struct Object4
+struct IVirtualMachine
 {
     virtual void vf0();
     virtual void vf1();
@@ -2032,7 +2032,7 @@ int BGSGameScriptTimerEventHandler_lambda_be1fd3be_operator_call(Object2* apArg1
     {
         Object3* value = apArg1->m0;
         tmp = apArg2;
-        Object4* value2 = value->m18;
+        IVirtualMachine* value2 = value->m18;
         BSScript_ICachedErrorMessage_ctor(&tmp2, apArg2);
         tmp2.m0 = BSScript_Internal_CachedErrorMessageImpl_lambda_2f99d02b_vftable;
         tmp2.m8 = &tmp;
@@ -5721,7 +5721,7 @@ RefPtr* BSTSmartPointer_operator_assign_GameScript_Internal_ScriptTimer_BGSGameS
 
 // @f4 0x1414728f0
 namespace ns_GameScript_TimerEventHandler_WaitingTimer_operator_assign {
-struct RefCounted {
+struct IVirtualMachine {
     virtual void Release(uint32_t flags);
     volatile long refCount;
 };
@@ -5729,15 +5729,15 @@ struct RefCounted {
 struct Obj {
     uint32_t field0;
     uint32_t field4;
-    RefCounted* ptr8;
+    IVirtualMachine* ptr8;
 };
 
 extern "C" Obj* GameScript_TimerEventHandler_WaitingTimer_operator_assign(Obj* self, Obj* src)
 {
     self->field0 = src->field0;
     self->field4 = src->field4;
-    RefCounted* incoming = src->ptr8;
-    RefCounted* current = self->ptr8;
+    IVirtualMachine* incoming = src->ptr8;
+    IVirtualMachine* current = self->ptr8;
     if (incoming != current) {
         if (incoming != nullptr) {
             _InterlockedIncrement(&incoming->refCount);
@@ -6564,14 +6564,14 @@ bool BSTBinaryHeap_AdjustPriorityImpl(List* list, void** arElement)
 
 // @f4 0x141473460
 namespace ns_BSTArray_Clear_TimerEventHandler {
-struct ReferencedObject
+struct IVirtualMachine
 {
-    virtual ~ReferencedObject();
-    long referenceCount;
+    virtual ~IVirtualMachine();
+    long uiRefCount;
 
     void Release()
     {
-        if (_InterlockedDecrement(&referenceCount) == 0)
+        if (_InterlockedDecrement(&uiRefCount) == 0)
             delete this;
     }
 };
@@ -6579,7 +6579,7 @@ struct ReferencedObject
 struct ObjectEntry
 {
     uint64_t key;
-    ReferencedObject* object;
+    IVirtualMachine* object;
 };
 
 struct ObjectEntries
@@ -6604,7 +6604,7 @@ void ObjectEntries::BSTArray_Clear_TimerEventHandler(bool abFreeMemory)
             size_t remaining = size;
             do
             {
-                ReferencedObject* object = entry->object;
+                IVirtualMachine* object = entry->object;
                 if (object)
                     object->Release();
                 ++entry;
@@ -6668,7 +6668,7 @@ void SharedPtr_Array::Clear(bool abFreeMemory)
 // @f4 0x1414735a0
 namespace ns_BSTArray_DestructItems_TimerEventHandler {
 // The reference counted base of a stored object.  src: reasoned name
-struct RefCounted {
+struct IVirtualMachine {
     virtual void Destroy(int aFlags);  // 0x00
     volatile long refCount;  // +0x08
 };
@@ -6676,7 +6676,7 @@ struct RefCounted {
 // One stored slot: a value and the object it owns.  src: reasoned name
 struct Slot {
     unsigned char unknown00[8];
-    RefCounted* object;  // +0x08
+    IVirtualMachine* object;  // +0x08
 };
 
 // The array the slots live in.  src: reasoned name
@@ -6690,7 +6690,7 @@ void SlotArray_Release(SlotArray* self, uint32_t aiStartIndex, uint32_t aiCount)
     Slot* slot = &self->items[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i, ++slot)
     {
-        RefCounted* object = slot->object;
+        IVirtualMachine* object = slot->object;
         if (object)
         {
             if (_InterlockedDecrement(&object->refCount) == 0)
@@ -7723,7 +7723,7 @@ bool ResourceArray::BSTBinaryHeap_PeekImpl_BSTSmartPointer(ResourceRef& arElemen
 namespace ns_BSTBinaryHeap_PopImpl_WaitingTimer {
 struct Object;
 struct Object2;
-struct Object3;
+struct IVirtualMachine;
 
 struct Object
 {
@@ -7735,10 +7735,10 @@ struct Object
 struct Object2
 {
     uint8_t pad0[0x8];
-    Object3* m8; // +0x8
+    IVirtualMachine* m8; // +0x8
 };
 
-struct Object3
+struct IVirtualMachine
 {
     virtual void* vf0(int);
     int m8; // +0x8
@@ -7765,7 +7765,7 @@ bool BSTBinaryHeap_PopImpl_GameScript(Object* apArg1)
     Object2* sub = (Object2*)((uint8_t*)apArg1->m0 + (((unsigned __int64)(unsigned int)(apArg1->m10 - 1)) << 4));
     if (sub->m8 != 0)
     {
-        Object3* value4 = sub->m8;
+        IVirtualMachine* value4 = sub->m8;
         long result3 = _InterlockedExchangeAdd((long*)&sub->m8->m8, -1);
         if ((result3 - 1) == 0)
         {
@@ -7989,7 +7989,7 @@ bool BSTBinaryHeap_PushImpl_BSTSmartPointer(TimerHeap* this_, const ScriptTimerR
 // @f4 0x141474590
 namespace ns_BSTArray_RemoveFast_TimerEventHandler {
 // Reference-counted script VM a waiting timer keeps alive.  src: PDB 1.10.155
-struct TimerVMHandle {
+struct IVirtualMachine {
     virtual void Release(int releaseKind) = 0;  // vtable slot 0
     volatile long refCount;                     // offset 8
 };
@@ -7998,7 +7998,7 @@ struct TimerVMHandle {
 struct WaitingTimer {
     uint32_t uiTargetTime;
     uint32_t uiStackID;
-    TimerVMHandle* pVM;  // offset 8
+    IVirtualMachine* pVM;  // offset 8
 };
 
 // BSTArray<WaitingTimer, BSTArrayHeapAllocator>: allocator then array base.  src: PDB 1.10.155
@@ -8018,7 +8018,7 @@ void BSTArray_RemoveFast_TimerEventHandler(WaitingTimerArray* arr, uint32_t aiIn
     if (aiHowMany != 0) {
         int64_t i = aiHowMany;
         do {
-            TimerVMHandle* vm = elem->pVM;
+            IVirtualMachine* vm = elem->pVM;
             if (vm && _InterlockedDecrement(&vm->refCount) == 0)
                 vm->Release(1);
             ++elem;
@@ -8070,7 +8070,7 @@ void BSTArray_RemoveFast_ScriptTimer(Arr* arr, uint32_t aiIndex, uint32_t aiHowM
 namespace ns_BSTArray_RemoveLast_TimerEventHandler {
 struct Object;
 struct Object2;
-struct Object3;
+struct IVirtualMachine;
 
 struct Object
 {
@@ -8082,10 +8082,10 @@ struct Object
 struct Object2
 {
     uint8_t pad0[0x8];
-    Object3* m8; // +0x8
+    IVirtualMachine* m8; // +0x8
 };
 
-struct Object3
+struct IVirtualMachine
 {
     virtual void unk0(int);
     int m8; // +0x8
@@ -8096,7 +8096,7 @@ void BSTArray_RemoveLast_TimerEventHandler(Object* apArg1)
     Object2* sub = (Object2*)((uint8_t*)apArg1->m0 + (((unsigned __int64)(unsigned int)(apArg1->m10 - 1)) << 4));
     if (sub->m8 != 0)
     {
-        Object3* value2 = sub->m8;
+        IVirtualMachine* value2 = sub->m8;
         if (_InterlockedDecrement((long*)&sub->m8->m8) == 0)
         {
             value2->unk0(1);

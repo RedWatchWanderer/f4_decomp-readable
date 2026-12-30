@@ -90,22 +90,22 @@ void hkContainerDebugAllocator_Allocator_bufFree(uint64_t self,uint64_t p,uint32
 // @f4 0x141505140
 namespace ns_hkContainerDebugAllocator_Allocator_bufRealloc {
 struct Object;
-struct Object2;
+struct hkMemoryAllocator;
 
 struct Object
 {
     uint8_t pad0[0x60];
-    Object2* m60; // +0x60
+    hkMemoryAllocator* m60; // +0x60
 };
 
-struct Object2
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5(void*, int, void*);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree();
+    virtual void bufRealloc(void*, int, void*);
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
@@ -113,7 +113,7 @@ extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int, void*, int, 
 
 void hkContainerDebugAllocator_Allocator_bufRealloc(void* apArg1, void* pold, int oldNumBytes, void* reqNumBytesInOut)
 {
-    ((TlsGetValue(hkMemoryRouter_s_memoryRouter, pold, oldNumBytes, reqNumBytesInOut))->m60)->vf5(pold, oldNumBytes, reqNumBytesInOut);
+    ((TlsGetValue(hkMemoryRouter_s_memoryRouter, pold, oldNumBytes, reqNumBytesInOut))->m60)->bufRealloc(pold, oldNumBytes, reqNumBytesInOut);
 }
 }   // namespace ns_hkContainerDebugAllocator_Allocator_bufRealloc
 
@@ -209,10 +209,10 @@ extern uint32_t hkMemoryRouter_s_memoryRouter;
 
 void hkMemoryAllocator_dtor();
 
-struct Reporter {
+struct hkMemoryAllocator {
     virtual void unk00() = 0;
-    virtual void unk08() = 0;
-    virtual void unk10(void* object, uint32_t size) = 0;
+    virtual void blockAlloc() = 0;
+    virtual void blockFree(void* object, uint32_t size) = 0;
 };
 
 struct ThreadData {
@@ -227,7 +227,7 @@ struct ThreadData {
     void* unk40;
     void* unk48;
     void* unk50;
-    Reporter* reporter;
+    hkMemoryAllocator* reporter;
 };
 
 void* hkContainerDebugAllocator_Allocator_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -235,7 +235,7 @@ void* hkContainerDebugAllocator_Allocator_scalar_deleting_dtor(void* object, uin
     hkMemoryAllocator_dtor();
     if ((flags & 1) != 0 && object != 0) {
         ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        data->reporter->unk10(object, 8);
+        data->reporter->blockFree(object, 8);
     }
     return object;
 }
@@ -247,10 +247,10 @@ extern uint32_t hkMemoryRouter_s_memoryRouter;
 
 void hkMemoryAllocator_dtor();
 
-struct Reporter {
+struct hkMemoryAllocator {
     virtual void unk00() = 0;
-    virtual void unk08() = 0;
-    virtual void unk10(void* object, uint32_t size) = 0;
+    virtual void blockAlloc() = 0;
+    virtual void blockFree(void* object, uint32_t size) = 0;
 };
 
 struct ThreadData {
@@ -265,7 +265,7 @@ struct ThreadData {
     void* unk40;
     void* unk48;
     void* unk50;
-    Reporter* reporter;
+    hkMemoryAllocator* reporter;
 };
 
 void* hkContainerHeapAllocator_Allocator_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -273,7 +273,7 @@ void* hkContainerHeapAllocator_Allocator_scalar_deleting_dtor(void* object, uint
     hkMemoryAllocator_dtor();
     if ((flags & 1) != 0 && object != 0) {
         ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        data->reporter->unk10(object, 8);
+        data->reporter->blockFree(object, 8);
     }
     return object;
 }
@@ -285,10 +285,10 @@ extern uint32_t hkMemoryRouter_s_memoryRouter;
 
 void hkMemoryAllocator_dtor();
 
-struct Reporter {
+struct hkMemoryAllocator {
     virtual void unk00() = 0;
-    virtual void unk08() = 0;
-    virtual void unk10(void* object, uint32_t size) = 0;
+    virtual void blockAlloc() = 0;
+    virtual void blockFree(void* object, uint32_t size) = 0;
 };
 
 struct ThreadData {
@@ -303,7 +303,7 @@ struct ThreadData {
     void* unk40;
     void* unk48;
     void* unk50;
-    Reporter* reporter;
+    hkMemoryAllocator* reporter;
 };
 
 void* hkContainerTempAllocator_Allocator_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -311,7 +311,7 @@ void* hkContainerTempAllocator_Allocator_scalar_deleting_dtor(void* object, uint
     hkMemoryAllocator_dtor();
     if ((flags & 1) != 0 && object != 0) {
         ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        data->reporter->unk10(object, 8);
+        data->reporter->blockFree(object, 8);
     }
     return object;
 }
@@ -432,12 +432,12 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 
 // Thread-local holder: slot +0x50 points at the allocator reached through a
 // four-entry virtual interface (the call uses vtable slot 3).
-class ThreadHolder {
+class hkMemoryAllocator {
 public:
     virtual void v00();
-    virtual void v01();
-    virtual void v02();
-    virtual void* v03(int& reqNumBytesInOut);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void* bufAlloc(int& reqNumBytesInOut);
 };
 
 
@@ -452,8 +452,8 @@ public:
 void* hkContainerTempAllocator::Allocator::bufAlloc(int& reqNumBytesInOut)
 {
     void* block = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    ThreadHolder** holder = (ThreadHolder**)((char*)block + 0x50);
-    return (*holder)->v03(reqNumBytesInOut);
+    hkMemoryAllocator** holder = (hkMemoryAllocator**)((char*)block + 0x50);
+    return (*holder)->bufAlloc(reqNumBytesInOut);
 }
 }   // namespace ns_hkContainerTempAllocator_Allocator_bufAlloc
 
@@ -585,12 +585,12 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 
 // Thread-local holder: slot +0x58 points at the allocator reached through a
 // four-entry virtual interface (the call uses vtable slot 3).
-class ThreadHolder {
+class hkMemoryAllocator {
 public:
     virtual void v00();
-    virtual void v01();
-    virtual void v02();
-    virtual void* v03(int& reqNumBytesInOut);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void* bufAlloc(int& reqNumBytesInOut);
 };
 
 
@@ -605,8 +605,8 @@ public:
 void* hkContainerHeapAllocator::Allocator::bufAlloc(int& reqNumBytesInOut)
 {
     void* block = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    ThreadHolder** holder = (ThreadHolder**)((char*)block + 0x58);
-    return (*holder)->v03(reqNumBytesInOut);
+    hkMemoryAllocator** holder = (hkMemoryAllocator**)((char*)block + 0x58);
+    return (*holder)->bufAlloc(reqNumBytesInOut);
 }
 }   // namespace ns_hkContainerHeapAllocator_Allocator_bufAlloc
 

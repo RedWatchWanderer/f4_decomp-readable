@@ -961,21 +961,21 @@ void BGSMod::Template::Item::Init(TESForm* apOwner)
 
 // @f4 0x1400510c0
 namespace ns_BGSMod_Template_Items_ClearDataComponent {
-class OwnedItem {
+class Item {
 public:
-    virtual ~OwnedItem();
+    virtual ~Item();
 };
 
 struct ItemIter {
-    OwnedItem** cur;
+    Item** cur;
     bool operator!=(const ItemIter& other) const { return cur != other.cur; }
     ItemIter& operator++() { ++cur; return *this; }
-    OwnedItem*& operator*() const { return *cur; }
+    Item*& operator*() const { return *cur; }
 };
 
 struct ItemArray : BSTArrayHeapAllocator, BSTArrayBase {
-    ItemIter begin() { ItemIter i; i.cur = size == 0 ? 0 : (OwnedItem**)data; return i; }
-    ItemIter end() { ItemIter i; i.cur = size == 0 ? 0 : (OwnedItem**)data + size; return i; }
+    ItemIter begin() { ItemIter i; i.cur = size == 0 ? 0 : (Item**)data; return i; }
+    ItemIter end() { ItemIter i; i.cur = size == 0 ? 0 : (Item**)data + size; return i; }
 };
 
 struct Items {

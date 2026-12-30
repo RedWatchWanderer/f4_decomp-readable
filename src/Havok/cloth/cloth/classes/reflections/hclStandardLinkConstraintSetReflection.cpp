@@ -45,14 +45,14 @@ void cleanupLoadedObjecthclStandardLinkConstraintSetLink()
 namespace ns_cleanupLoadedObjecthclStandardLinkConstraintSet {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hclStandardLinkConstraintSet;
 
-struct Object
+struct hclStandardLinkConstraintSet
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthclStandardLinkConstraintSet(Object* p)
+void cleanupLoadedObjecthclStandardLinkConstraintSet(hclStandardLinkConstraintSet* p)
 {
     p->vf0(0);
 }
@@ -182,7 +182,7 @@ struct ArrayAllocator {AllocatorVtable* vtable;void FreeArray(void* data,unsigne
 extern ArrayAllocator hkContainerHeapAllocator_s_alloc;
 struct ArrayStorage {void* data;int count;unsigned capacity;void release(unsigned elementSize){unsigned cap=capacity;count=0;if((cap&0x80000000u)==0)hkContainerHeapAllocator_s_alloc.FreeArray(data,(cap&0x3fffffffu)*elementSize);data=0;capacity=0x80000000u;}};
 extern unsigned hkMemoryRouter_s_memoryRouter;extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned);
-struct Callback{virtual void v0();virtual void v1();virtual void Notify(void*,unsigned);};struct ThreadData{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;Callback* callback;};struct hclStandardLinkConstraintSet{void* vtable;unsigned short field08,size;unsigned field0c;void* field10;void* field18;ArrayStorage array;void hclConstraintSet_dtor();hclStandardLinkConstraintSet* hclStandardLinkConstraintSet_scalar_deleting_dtor(unsigned);};hclStandardLinkConstraintSet* hclStandardLinkConstraintSet::hclStandardLinkConstraintSet_scalar_deleting_dtor(unsigned flags){array.release(12);hclConstraintSet_dtor();if(flags&1){unsigned bytes=size==0xffff?0x30:size;ThreadData* thread=(ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);thread->callback->Notify(this,bytes);}return this;}
+struct hkMemoryAllocator{virtual void v0();virtual void blockAlloc();virtual void Notify(void*,unsigned);};struct ThreadData{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;hkMemoryAllocator* callback;};struct hclStandardLinkConstraintSet{void* vtable;unsigned short field08,size;unsigned field0c;void* field10;void* field18;ArrayStorage array;void hclConstraintSet_dtor();hclStandardLinkConstraintSet* hclStandardLinkConstraintSet_scalar_deleting_dtor(unsigned);};hclStandardLinkConstraintSet* hclStandardLinkConstraintSet::hclStandardLinkConstraintSet_scalar_deleting_dtor(unsigned flags){array.release(12);hclConstraintSet_dtor();if(flags&1){unsigned bytes=size==0xffff?0x30:size;ThreadData* thread=(ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);thread->callback->Notify(this,bytes);}return this;}
 }   // namespace ns_hclStandardLinkConstraintSet_scalar_deleting_dtor
 
 // @f4 0x141e02440
@@ -218,17 +218,17 @@ namespace ns_hkArray_clearAndDeallocate_hclStandardLinkConstraintSet {
 // hkArray_clearAndDeallocate_hclStandardLinkConstraintSet: empties a Havok-style array of 12-byte elements and frees the storage it owns to
 // the global allocator, leaving it empty and marked as not owning storage.
 
-class HavokAllocator
+class hkMemoryAllocator
 {
 public:
     virtual void Unk_00();
-    virtual void Unk_01();
-    virtual void Unk_02();
-    virtual void Unk_03();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void BlockFree(void* a_block, int a_bytes);
 };
 
-extern HavokAllocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 struct Link
 {
@@ -248,7 +248,7 @@ void Element12Array::hkArray_clearAndDeallocate_hclStandardLinkConstraintSet()
 {
     size = 0;
     if (capacityAndFlags >= 0) {
-        HavokAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
+        hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
         allocator->BlockFree(data, (capacityAndFlags & 0x3fffffff) * sizeof(Link));
     }
     data = 0;

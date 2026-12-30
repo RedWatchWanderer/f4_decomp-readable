@@ -231,7 +231,7 @@ public:
   virtual ~IOTask();
   virtual bool GetDescription(char *apDescription, unsigned int aiSize) const;
   virtual bool Process();
-  virtual void Reserved3();
+  virtual void Finish();
   virtual void Cancel(BS_TASK_STATE aeState, void *apTaskOwner);
   unsigned __int64 iKey;
   IOTask *pLeft, *pRight, **ppRoot;
@@ -784,12 +784,12 @@ enum IO_TASK_PRIORITY : int { IO_PRIORITY_DEFAULT = 0 };
 class IOTask {
 public:
     virtual ~IOTask();
-    virtual void Reserved1();
-    virtual void Reserved2();
-    virtual void Reserved3();
-    virtual void Reserved4();
-    virtual void Reserved5();
-    virtual void Reserved6();
+    virtual void GetDescription();
+    virtual void Run();
+    virtual void Finish();
+    virtual void Cancel();
+    virtual void Process();
+    virtual void PostProcess();
     virtual void SetPriority(IO_TASK_PRIORITY priority);
     unsigned __int64 iKey;
     IOTask *pLeft, *pRight, **ppRoot;
@@ -1241,7 +1241,7 @@ class IOTask {
     virtual ~IOTask();
     virtual bool GetDescription(char *, unsigned) const;
     virtual bool Process();
-    virtual void Reserved3();
+    virtual void Finish();
     virtual void Cancel(BS_TASK_STATE, void *);
     virtual void PostProcess();
     virtual void Reserved6();

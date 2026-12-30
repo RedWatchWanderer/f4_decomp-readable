@@ -159,11 +159,11 @@ bool RagDollData::UpdateDataFromReference(TESObjectREFR *apRef) {
 namespace ns_RagDollData_CountRagDollBones {
 struct NiNode;
 
-struct Object2
+struct NiObject
 {
     virtual void unk00() = 0;
-    virtual void unk08() = 0;
-    virtual void unk10() = 0;
+    virtual void DeleteThis() = 0;
+    virtual void GetRTTI() = 0;
     virtual void unk18() = 0;
     virtual NiNode* unk20() = 0;
 };
@@ -171,20 +171,20 @@ struct Object2
 struct ObjectBase
 {
     virtual void unk00() = 0;
-    virtual void unk08() = 0;
-    virtual void unk10() = 0;
+    virtual void DeleteThis() = 0;
+    virtual void GetRTTI() = 0;
     virtual void unk18() = 0;
     virtual void unk20() = 0;
-    virtual void unk28() = 0;
-    virtual void* unk30() = 0;
+    virtual void IsSwitchNode() = 0;
+    virtual void* IsFadeNode() = 0;
 };
 
 struct NiNode : ObjectBase
 {
-    uint8_t unk08[0x100];
+    uint8_t DeleteThis[0x100];
     int32_t flags;
     uint8_t unk10c[0x1c];
-    Object2** m_kChildren_m_pBase;
+    NiObject** m_kChildren_m_pBase;
     uint8_t unk130[2];
     uint16_t m_kChildren_m_usSize;
 };
@@ -201,7 +201,7 @@ uint8_t RagDollData_CountRagDollBones(NiNode* apNode)
         uint64_t flags = apNode->flags;
         if (((uint8_t)(flags >> 14) & 1) != 0)
         {
-            if (apNode->unk30() != 0)
+            if (apNode->IsFadeNode() != 0)
                 goto done;
         }
         result = 1;
@@ -210,7 +210,7 @@ uint8_t RagDollData_CountRagDollBones(NiNode* apNode)
     uint32_t count = apNode->m_kChildren_m_usSize;
     for (uint32_t i = 0; i < count; ++i)
     {
-        Object2* entry = apNode->m_kChildren_m_pBase[i];
+        NiObject* entry = apNode->m_kChildren_m_pBase[i];
         if (entry != 0)
         {
             NiNode* sub = entry->unk20();
@@ -1010,14 +1010,14 @@ namespace ns_IAnimationGraphManagerHolder_ForEachAnimationGraph_InitRagdollFunct
 // gives one, hands it with a_arg to BSAnimationGraphManager_ForEachAnimationGraph_InitRagdollFunctor, then drops the reference (deleting the result at zero).
 // src: reasoned (the shape of a smart pointer local; name unknown)
 
-class Result {
+class BSAnimationGraphManager {
 public:
-    virtual ~Result();
+    virtual ~BSAnimationGraphManager();
 
     volatile long refCount;  // 08
 };
 
-void BSAnimationGraphManager_ForEachAnimationGraph_InitRagdollFunctor(Result* a_result, void* a_arg);
+void BSAnimationGraphManager_ForEachAnimationGraph_InitRagdollFunctor(BSAnimationGraphManager* a_result, void* a_arg);
 
 class IAnimationGraphManagerHolder {
 public:
@@ -1025,18 +1025,18 @@ public:
     virtual void NotifyAnimationGraphImpl();
     virtual void EventSuccessfullyProcessed();
     virtual void ModifyInitialAnimationStateImpl();
-    virtual bool GetAnimationGraphManagerImpl(Result** a_result);  // 20
+    virtual bool GetAnimationGraphManagerImpl(BSAnimationGraphManager** a_result);  // 20
 
     void IAnimationGraphManagerHolder_ForEachAnimationGraph_InitRagdollFunctor(void* a_arg);
 };
 
 void IAnimationGraphManagerHolder::IAnimationGraphManagerHolder_ForEachAnimationGraph_InitRagdollFunctor(void* arFunctor)
 {
-    Result* spmanager = 0;
+    BSAnimationGraphManager* spmanager = 0;
     if (GetAnimationGraphManagerImpl(&spmanager)) {
         BSAnimationGraphManager_ForEachAnimationGraph_InitRagdollFunctor(spmanager, arFunctor);
     }
-    Result* held = spmanager;
+    BSAnimationGraphManager* held = spmanager;
     if (held && _InterlockedDecrement(&held->refCount) == 0) {
         delete held;
     }
@@ -1049,14 +1049,14 @@ namespace ns_IAnimationGraphManagerHolder_ForEachAnimationGraph_SyncFromTargetFu
 // gives one, hands it with a_arg to BSAnimationGraphManager_ForEachAnimationGraph_SyncFromTargetFunctor, then drops the reference (deleting the result at zero).
 // src: reasoned (the shape of a smart pointer local; name unknown)
 
-class Result {
+class BSAnimationGraphManager {
 public:
-    virtual ~Result();
+    virtual ~BSAnimationGraphManager();
 
     volatile long refCount;  // 08
 };
 
-void BSAnimationGraphManager_ForEachAnimationGraph_SyncFromTargetFunctor(Result* a_result, void* a_arg);
+void BSAnimationGraphManager_ForEachAnimationGraph_SyncFromTargetFunctor(BSAnimationGraphManager* a_result, void* a_arg);
 
 class IAnimationGraphManagerHolder {
 public:
@@ -1064,18 +1064,18 @@ public:
     virtual void NotifyAnimationGraphImpl();
     virtual void EventSuccessfullyProcessed();
     virtual void ModifyInitialAnimationStateImpl();
-    virtual bool GetAnimationGraphManagerImpl(Result** a_result);  // 20
+    virtual bool GetAnimationGraphManagerImpl(BSAnimationGraphManager** a_result);  // 20
 
     void IAnimationGraphManagerHolder_ForEachAnimationGraph_SyncFromTargetFunctor(void* a_arg);
 };
 
 void IAnimationGraphManagerHolder::IAnimationGraphManagerHolder_ForEachAnimationGraph_SyncFromTargetFunctor(void* arFunctor)
 {
-    Result* spmanager = 0;
+    BSAnimationGraphManager* spmanager = 0;
     if (GetAnimationGraphManagerImpl(&spmanager)) {
         BSAnimationGraphManager_ForEachAnimationGraph_SyncFromTargetFunctor(spmanager, arFunctor);
     }
-    Result* held = spmanager;
+    BSAnimationGraphManager* held = spmanager;
     if (held && _InterlockedDecrement(&held->refCount) == 0) {
         delete held;
     }

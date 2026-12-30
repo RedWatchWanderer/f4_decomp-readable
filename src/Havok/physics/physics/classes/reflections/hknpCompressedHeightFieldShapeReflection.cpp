@@ -24,14 +24,14 @@ void finishLoadedObjecthknpCompressedHeightFieldShape(void* apThis)
 namespace ns_cleanupLoadedObjecthknpCompressedHeightFieldShape {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hknpCompressedHeightFieldShape;
 
-struct Object
+struct hknpCompressedHeightFieldShape
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthknpCompressedHeightFieldShape(Object* p)
+void cleanupLoadedObjecthknpCompressedHeightFieldShape(hknpCompressedHeightFieldShape* p)
 {
     p->vf0(0);
 }

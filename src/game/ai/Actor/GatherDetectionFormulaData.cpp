@@ -199,10 +199,10 @@ extern RefHandle* AIProcess_GetCurrentFurniture(const AIProcess*, RefHandle*);
 extern bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const RefHandle&, NiPointer<TESObjectREFR>&);
 
 // The controller returns an interface whose second slot queries speed.
-class MovementSpeed
+class IMovementQueryDeltas
 {
   public:
-    virtual ~MovementSpeed();
+    virtual ~IMovementQueryDeltas();
     virtual float GetSpeed() const;
 };
 class MovementControllerNPC
@@ -211,7 +211,7 @@ class MovementControllerNPC
     virtual ~MovementControllerNPC();
     virtual void RegisterInterface();
     virtual void slot2();
-    virtual MovementSpeed* GetInterface(const void*);
+    virtual IMovementQueryDeltas* GetInterface(const void*);
 };
 class PlayerCharacter : public Actor
 {
@@ -291,7 +291,7 @@ static __forceinline bool IsMoving(const Actor& actor)
     bool moving = false;
     if (controller)
     {
-        MovementSpeed* speed = controller->GetInterface(&IMovementQueryDeltas_TypeString);
+        IMovementQueryDeltas* speed = controller->GetInterface(&IMovementQueryDeltas_TypeString);
         if (!speed)
             return false;
         moving = speed->GetSpeed() >= 5.0f;

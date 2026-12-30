@@ -1315,19 +1315,19 @@ extern void BSStringT_char_1_DynamicMemoryManagementPol_Set(SoundDebugString*, c
 extern void BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(SoundDebugString*, const char*);
 extern void BSStringT_char_128_FixedLengthMemoryManagementPol_SPrintF(SoundDebugLine*, const char*, ...);
 
-struct AudioCategoryInterface {
+struct BGSSoundCategory {
     virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
-    virtual void slot4();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void slot5();
     virtual unsigned short getAttenuation(unsigned);
 };
 
 struct AudioCategory {
     unsigned char form[0x30];
-    AudioCategoryInterface category;
+    BGSSoundCategory category;
 };
 
 extern AudioCategory* BGSAudio_QFadeFXDuringDialogueSoundCategory();
@@ -3206,8 +3206,8 @@ struct TableEntry
 struct Notifier
 {
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
     virtual void SetValue(float value);     // 0x18
 };
 
@@ -4571,8 +4571,8 @@ public:
 class Foo;
 class Bar;
 
-struct HandleBase {
-  virtual ~HandleBase();
+struct NiRefObject {
+  virtual ~NiRefObject();
   virtual void DeleteThis();
   volatile long refs;
   void Release() {
@@ -4679,7 +4679,7 @@ public:
   char pad1[0x1a - 8];
   unsigned char formType;
   char pad2[0x20 - 0x1b];
-  HandleBase handle;
+  NiRefObject handle;
   char pad3[0xd0 - 0x30];
   float x, y, z;
 };
@@ -6771,9 +6771,9 @@ struct EntryIterator {
 struct EntryTable {
     uint32_t field_00;
     uint32_t count;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
+    uint64_t pHeap;
+    uint64_t EntryPages_Root_pVoidPrev;
+    uint64_t EntryPages_Root_pVoidNext;
     Entry* entries;
 };
 
@@ -7983,8 +7983,8 @@ struct EntryTable {
     uint32_t count;
     uint32_t field_08;
     uint32_t field_0c;
-    uint64_t field_10;
-    uint64_t field_18;
+    uint64_t EntryPages_Root_pVoidPrev;
+    uint64_t EntryPages_Root_pVoidNext;
     Entry* entries;
 };
 
@@ -8318,8 +8318,8 @@ struct EntryTable {
     uint32_t count;
     uint32_t field_08;
     uint32_t field_0c;
-    uint64_t field_10;
-    uint64_t field_18;
+    uint64_t EntryPages_Root_pVoidPrev;
+    uint64_t EntryPages_Root_pVoidNext;
     Entry* entries;
 };
 
@@ -11232,14 +11232,14 @@ class DispatchInterface_30 {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t Remove(uint64_t) = 0;
 };
 uint64_t Setting_dtor(uint64_t);
 class DispatchInterface_51 {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t Remove(uint64_t) = 0;
 };
 
 extern unsigned char SettingT_INIPrefSettingCollection_vftable[];
@@ -11250,12 +11250,12 @@ uint64_t AudioPrefSetting_dtor(uint64_t self)
     *reinterpret_cast<uint64_t*>(self + 0x18) = reinterpret_cast<uintptr_t>(SettingT_INIPrefSettingCollection_vftable);
     SettingT_INIPrefSettingCollection_InitCollection();
     const uint64_t value3 = SettingT_INIPrefSettingCollection_pCollection;
-    reinterpret_cast<DispatchInterface_30*>(value3)->Invoke(self + 0x18);
+    reinterpret_cast<DispatchInterface_30*>(value3)->Remove(self + 0x18);
     Setting_dtor(self + 0x18);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(SettingT_INIPrefSettingCollection_vftable);
     SettingT_INIPrefSettingCollection_InitCollection();
     const uint64_t value9 = SettingT_INIPrefSettingCollection_pCollection;
-    reinterpret_cast<DispatchInterface_51*>(value9)->Invoke(self);
+    reinterpret_cast<DispatchInterface_51*>(value9)->Remove(self);
     return Setting_dtor(self);
 }
 }   // namespace ns_AudioPrefSetting_dtor
@@ -11265,14 +11265,14 @@ namespace ns_TESAudio_DuckingMgmt_DuckingAttenSettings_dtor {
 // An INI setting entry.  src: RTTI (SettingT<INISettingCollection>)
 struct IniSetting {
     void* vtable;          // 0x00
-    uint8_t unk08[0x60];
+    uint8_t Add[0x60];
 };
 
 // The collection that settings register with.  src: RTTI
 struct IniSettingCollection {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10(IniSetting* setting);   // 0x10
+    virtual void Add();
+    virtual void Remove(IniSetting* setting);   // 0x10
 };
 
 struct DuckingAttenSettings {
@@ -11290,7 +11290,7 @@ static inline void Destroy(IniSetting* setting)
 {
     setting->vtable = SettingT_INISettingCollection_vftable;
     SettingT_INISettingCollection_InitCollection();
-    SettingT_INISettingCollection_pCollection->unk10(setting);
+    SettingT_INISettingCollection_pCollection->Remove(setting);
     Setting_dtor(setting);
 }
 
@@ -11562,9 +11562,9 @@ extern "C" Cls* BSTSmartPointer_operator_assign_TESAudio_2(Cls* self, RefCounted
 // @f4 0x140c99410
 namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_34daa4db_operator_call {
 // The handle reference count part of a reference.  src: modding community (BSHandleRefObject)
-class HandleRefObject {
+class NiRefObject {
 public:
-    virtual ~HandleRefObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
 
     void DecRefHandle() {
@@ -11576,7 +11576,7 @@ public:
     volatile long refCount;
 };
 
-class TESObjectREFR : public TESForm, public HandleRefObject {
+class TESObjectREFR : public TESForm, public NiRefObject {
 };
 
 void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(const uint32_t* handle, TESObjectREFR** ref);
@@ -13515,7 +13515,7 @@ namespace ns_BSTScatterTableKernel_GetAt_BGSScene_float_BSTScatterTableScrapAllo
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BGSScene_float_BSTScatterTableScrapAllocator(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
@@ -13545,7 +13545,7 @@ namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_Setting_TESAudio_
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_Setting_TESAudio_TESAudio_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
@@ -13582,7 +13582,7 @@ struct TableEntry {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_TESAudio_5(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
@@ -13619,7 +13619,7 @@ struct TableEntry {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_TESAudio_6(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
@@ -14891,12 +14891,12 @@ void RegisterAudioCallbackEntries(AudioCallbackEntry* entries) {
 // @f4 0x140c9c5e0
 namespace ns_BSTSingletonSDM_KillSDM_TESAudio {
 // TESAudio::ScriptedMusicState: the singleton object (destroyed through its virtual destructor).
-class TESAudio_ScriptedMusicState {
+class ScriptedMusicState {
 public:
-    virtual ~TESAudio_ScriptedMusicState();
+    virtual ~ScriptedMusicState();
 };
 
-extern TESAudio_ScriptedMusicState* BSTSingletonSDMBase_pinstanceS_TESAudio_global;  // the singleton, constructed in a static buffer
+extern ScriptedMusicState* BSTSingletonSDMBase_pinstanceS_TESAudio_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDM<TESAudio::ScriptedMusicState,BSTSingletonSDMOpStaticBuffer>
 struct TESAudio_ScriptedMusicStateSDM {
@@ -14908,7 +14908,7 @@ struct TESAudio_ScriptedMusicStateSDM {
 void TESAudio_ScriptedMusicStateSDM::KillSDM()
 {
     if (BSTSingletonSDMBase_pinstanceS_TESAudio_global) {
-        BSTSingletonSDMBase_pinstanceS_TESAudio_global->~TESAudio_ScriptedMusicState();
+        BSTSingletonSDMBase_pinstanceS_TESAudio_global->~ScriptedMusicState();
         BSTSingletonSDMBase_pinstanceS_TESAudio_global = nullptr;
     }
 }
@@ -14917,12 +14917,12 @@ void TESAudio_ScriptedMusicStateSDM::KillSDM()
 // @f4 0x140c9c610
 namespace ns_BSTSingletonSDMBase_KillSDM_TESAudio {
 // TESAudio::ScriptedMusicState: the singleton object (destroyed through its virtual destructor).
-class TESAudio_ScriptedMusicState {
+class ScriptedMusicState {
 public:
-    virtual ~TESAudio_ScriptedMusicState();
+    virtual ~ScriptedMusicState();
 };
 
-extern TESAudio_ScriptedMusicState* BSTSingletonSDMBase_pinstanceS_TESAudio_global;  // the singleton, constructed in a static buffer
+extern ScriptedMusicState* BSTSingletonSDMBase_pinstanceS_TESAudio_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<TESAudio::ScriptedMusicState,BSTSingletonSDMOpStaticBuffer<TESAudio::ScriptedMusicState>>>
 struct TESAudio_ScriptedMusicStateSDMBase {
@@ -14934,7 +14934,7 @@ struct TESAudio_ScriptedMusicStateSDMBase {
 void TESAudio_ScriptedMusicStateSDMBase::KillSDM()
 {
     if (BSTSingletonSDMBase_pinstanceS_TESAudio_global) {
-        BSTSingletonSDMBase_pinstanceS_TESAudio_global->~TESAudio_ScriptedMusicState();
+        BSTSingletonSDMBase_pinstanceS_TESAudio_global->~ScriptedMusicState();
         BSTSingletonSDMBase_pinstanceS_TESAudio_global = nullptr;
     }
 }
@@ -14942,20 +14942,20 @@ void TESAudio_ScriptedMusicStateSDMBase::KillSDM()
 
 // @f4 0x140c9c650
 namespace ns_NonDialogSubCategory_Matches {
-struct Callback
+struct BSISoundCategory
 {
     virtual void unknown000();
-    virtual bool unknown008();
+    virtual bool Matches();
 };
 
-extern Callback* NonDialogSubCategory_pNonDialogVoiceCategory;
+extern BSISoundCategory* NonDialogSubCategory_pNonDialogVoiceCategory;
 
 bool NonDialogSubCategory_Matches(const void* first, const void* apOtherCategory)
 {
     if (apOtherCategory != first)
     {
-        Callback* callback = NonDialogSubCategory_pNonDialogVoiceCategory;
-        if (callback != NULL && callback->unknown008())
+        BSISoundCategory* callback = NonDialogSubCategory_pNonDialogVoiceCategory;
+        if (callback != NULL && callback->Matches())
             return true;
         return false;
     }

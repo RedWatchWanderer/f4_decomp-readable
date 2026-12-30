@@ -68,18 +68,18 @@ public:
     virtual void CanAddActiveEffect();
     virtual ActiveEffectList *GetActiveEffectList();
 };
-struct HandleRef {
-    virtual ~HandleRef();
+struct NiRefObject {
+    virtual ~NiRefObject();
     virtual void DeleteThis();
-    long uiRefCount;
+    long m_uiRefCount;
     void Release() {
-        if (!(_InterlockedDecrement(&uiRefCount) & 0x3ff)) DeleteThis();
+        if (!(_InterlockedDecrement(&m_uiRefCount) & 0x3ff)) DeleteThis();
     }
 };
 class Actor {
 public:
     char form[0x20];
-    HandleRef handleRef;
+    NiRefObject handleRef;
 };
 struct ActorOwner {
     Actor *ptr;

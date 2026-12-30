@@ -262,14 +262,14 @@ StackFrame::StackFrame(Stack& arkParent, unsigned int auiSize)
 // @f4 0x142701d60
 namespace ns_BSScript_StackFrame_InitFrame {
 struct StackFrame;
-struct ScriptBinding {
-  virtual ~ScriptBinding();
+struct ObjectTypeInfo {
+  virtual ~ObjectTypeInfo();
   long references;
 };
 
 struct ScriptName;
 struct ScriptTypeInfo;
-struct FrameFunction : ScriptBinding {
+struct IFunction : ObjectTypeInfo {
   virtual const ScriptName &GetName() const = 0;
   virtual const ScriptName &GetObjectTypeName() const = 0;
   virtual const ScriptName &GetStateName() const = 0;
@@ -347,8 +347,8 @@ struct Stack {
 struct StackFrame {
   Stack *stack;
   StackFrame *previous;
-  ScriptPtr<FrameFunction> function;
-  ScriptPtr<ScriptBinding> owner;
+  ScriptPtr<IFunction> function;
+  ScriptPtr<ObjectTypeInfo> owner;
   unsigned instructionPointer;
   Variable self;
   unsigned variableCount;
@@ -361,8 +361,8 @@ struct FrameArgs {
   unsigned count;
 };
 
-bool BSScript_StackFrame_InitFrame(StackFrame &frame, const ScriptPtr<FrameFunction> &apFunc,
-                   const ScriptPtr<ScriptBinding> &apObjType,
+bool BSScript_StackFrame_InitFrame(StackFrame &frame, const ScriptPtr<IFunction> &apFunc,
+                   const ScriptPtr<ObjectTypeInfo> &apObjType,
                    const Variable &akSelf, const FrameArgs &akArguments) {
   frame.function.assign(apFunc.object);
   frame.owner.assign(apObjType.object);

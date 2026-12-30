@@ -4606,7 +4606,7 @@ void hkArray_bool_hkContainerHeapAllocator_dtor(BoolArray* self) {
 // @f4 0x141844cb0
 namespace ns_hkInplaceArray_int_64_hkContainerHeapAllocator_dtor {
 // The heap every buffer's block comes from: an object with a virtual free entry.
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -4615,7 +4615,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-extern Allocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 // Frees the buffer's block and marks the buffer empty.
 void hkInplaceArray_int_64_hkContainerHeapAllocator_dtor(ValueBuffer* buffer)
@@ -4625,7 +4625,7 @@ void hkInplaceArray_int_64_hkContainerHeapAllocator_dtor(ValueBuffer* buffer)
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
-        Allocator* allocator = &hkContainerHeapAllocator_s_alloc;
+        hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
         allocator->Deallocate(buffer->data, bytes);
     }
     buffer->data = 0;
@@ -4871,7 +4871,7 @@ template void hkcdSimdTreeUtils::Build::IRefit::GetClusterAabb<hkcdSimdTreeUtils
 namespace ns_hkcdSimdTreeUtils_Build_IRefit_GetClusterAabb_operator_call_GetLeafAabbFromICustomRefit {
 
 
-class hkcdSimdTreeICustomRefit
+class ICustomRefit
 {
 public:
     virtual void Slot0();
@@ -4883,7 +4883,7 @@ namespace hkcdSimdTreeUtils { namespace Build {
 struct GetLeafAabbFromICustomRefit
 {
     void operator()(unsigned int leaf, hkAabb& aabb) const { m_refit->getLeafAabb(leaf, aabb); }
-    const hkcdSimdTreeICustomRefit* m_refit;
+    const ICustomRefit* m_refit;
 };
 
 class IRefit
@@ -5636,16 +5636,16 @@ namespace ns_hkArray_bool_hkContainerHeapAllocator_clearAndDeallocate {
 // addr: 0x1416dd8e0
 // src: reasoned from disassembly
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
-extern Allocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 void hkArray_bool_hkContainerHeapAllocator_clearAndDeallocate(ByteBuffer* buffer)
 {
@@ -5654,8 +5654,8 @@ void hkArray_bool_hkContainerHeapAllocator_clearAndDeallocate(ByteBuffer* buffer
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff);
-        Allocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->unk20(buffer->data, bytes);
+        hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
+        allocator->bufFree(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);

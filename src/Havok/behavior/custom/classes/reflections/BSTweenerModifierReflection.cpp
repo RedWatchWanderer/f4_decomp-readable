@@ -17,14 +17,14 @@ void finishLoadedObjectBSTweenerModifier(void* apThis)
 namespace ns_cleanupLoadedObjectBSTweenerModifier {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct BSTweenerModifier;
 
-struct Object
+struct BSTweenerModifier
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjectBSTweenerModifier(Object* p)
+void cleanupLoadedObjectBSTweenerModifier(BSTweenerModifier* p)
 {
     p->vf0(0);
 }

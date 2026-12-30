@@ -4532,7 +4532,7 @@ public:
   NiPointer &operator=(T *t);
 };
 typedef NiPointer<NiTexture> NiTexturePtr;
-class TextureSet {
+class BSTextureSet {
 public:
   virtual void Pad0();
   virtual void Pad1();
@@ -4594,7 +4594,7 @@ public:
   char pad2[8];
   NiTexturePtr smoothSpec;
   char pad3[0x10];
-  TextureSet *textureSet;
+  BSTextureSet *textureSet;
 };
 class BSShaderProperty {
 public:

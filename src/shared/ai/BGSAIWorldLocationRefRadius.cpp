@@ -391,16 +391,16 @@ IAIWorldLocation* BGSAIWorldLocationRefRadius::BGSAIWorldLocationRefRadius_Clone
 
 // @f4 0x14000b620
 namespace ns_BGSAIWorldLocationRefRadius_GetRefDistanceSqFrom {
-struct ReferenceHandle
+struct NiRefObject
 {
-    virtual ~ReferenceHandle();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
 
-    long references;
+    long m_uiRefCount;
 
     void Release()
     {
-        if (((_InterlockedExchangeAdd(&references, -1) - 1) & 0x3ff) == 0)
+        if (((_InterlockedExchangeAdd(&m_uiRefCount, -1) - 1) & 0x3ff) == 0)
             DeleteThis();
     }
 };
@@ -431,7 +431,7 @@ struct TESObjectREFR
     uint32_t iFormFlags;
     uint32_t iFormID;
     uint64_t formRuntimeData;
-    ReferenceHandle handle;
+    NiRefObject handle;
     const void* inactiveGraphEventVtable;
     const void* animationEventVtable;
     const void* inventoryEventVtable;
@@ -499,10 +499,10 @@ extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocati
 
 // Ref-counted header at +0x20 of the resolved reference: vtable at +0x00,
 // 32-bit reference count at +0x08; releasing the last count calls slot 1.
-struct RefCountedPart {
+struct NiRefObject {
     virtual void slot0() {}
     virtual void releaseHook() {}
-    long refCount;   // +0x08
+    long m_uiRefCount;   // +0x08
 };
 
 // The resolved world-location reference object.
@@ -515,7 +515,7 @@ struct ResolvedRef {
     int unk14;   // +0x14
     int unk18;   // +0x18
     int unk1c;   // +0x1c
-    RefCountedPart counter;   // +0x20 (vtable +0x20, refCount +0x28)
+    NiRefObject counter;   // +0x20 (vtable +0x20, refCount +0x28)
     int unk30;   // +0x30
     int unk34;   // +0x34
     int unk38;   // +0x38
@@ -567,9 +567,9 @@ extern "C" float BGSAIWorldLocationRefRadius_GetOrientation(BGSAIWorldLocationRe
     ResolvedRef* ref = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&self->handle, (void**)&ref);
     if (ref) {
-        RefCountedPart* counter = &ref->counter;
+        NiRefObject* counter = &ref->counter;
         float radius = ref->radius;
-        long oldCount = _InterlockedExchangeAdd(&counter->refCount, -1);
+        long oldCount = _InterlockedExchangeAdd(&counter->m_uiRefCount, -1);
         if (((oldCount - 1) & 0x3ff) == 0) {
             counter->releaseHook();
         }
@@ -673,10 +673,10 @@ extern float NiPoint3_INFINITY_POINT3;
 extern float NiPoint3_INFINITY_POINT3_y;
 extern float NiPoint3_INFINITY_POINT3_z;
 
-struct Counter {
+struct NiRefObject {
     virtual void Func0() throw();
-    virtual void Func1() throw();
-    long count;
+    virtual void DeleteThis() throw();
+    long m_uiRefCount;
 };
 
 struct Obj {
@@ -684,7 +684,7 @@ struct Obj {
     uint64_t b;
     uint64_t c;
     uint64_t d;
-    Counter counter;
+    NiRefObject counter;
 };
 
 
@@ -699,9 +699,9 @@ struct Ptr {
     Ptr(Obj* p) throw() : ptr(p) {}
     ~Ptr() throw() {
         if (ptr) {
-            Counter* c = &ptr->counter;
-            if ((_InterlockedDecrement(&c->count) & 0x3ff) == 0) {
-                c->Func1();
+            NiRefObject* c = &ptr->counter;
+            if ((_InterlockedDecrement(&c->m_uiRefCount) & 0x3ff) == 0) {
+                c->DeleteThis();
             }
         }
     }
@@ -1479,15 +1479,15 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSAIWorldLocationRefRadius()
 // @f4 0x142b51730
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSAIWorldLocationRefRadius {
 // Reference-counted object: virtual slots, then a 32-bit count.
-struct CountedObject {
+struct NiRefObject {
     virtual void VirtualSlot0();
     virtual void VirtualSlot1();
-    long refCount;
+    long m_uiRefCount;
 };
 
 // One table entry: an object pointer and an unused 64-bit field.
 struct CountedEntry {
-    CountedObject* object;
+    NiRefObject* object;
     uint64_t field_8;
 };
 
@@ -1499,9 +1499,9 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
     CountedEntry* cursor = &BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; index >= 0; --index) {
         --cursor;
-        CountedObject* object = cursor->object;
+        NiRefObject* object = cursor->object;
         if (object != 0) {
-            if ((_InterlockedDecrement(&object->refCount) & 0x3ff) == 0) {
+            if ((_InterlockedDecrement(&object->m_uiRefCount) & 0x3ff) == 0) {
                 object->VirtualSlot1();
             }
         }

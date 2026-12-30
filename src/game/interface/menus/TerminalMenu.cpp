@@ -102,7 +102,7 @@ bool TerminalMenu_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 
 // @f4 0x140bc6d70
 namespace ns_TerminalMenu_lambda_c8d06e01_operator_call {
-struct Owner6 {
+struct BGSBaseAlias {
     virtual void Slot0() = 0;
     virtual void Slot1() = 0;
     virtual void Slot2() = 0;
@@ -113,7 +113,7 @@ struct Owner6 {
 };
 
 // TerminalMenu_lambda_c8d06e01_operator_call: notify the optional object, then report success.
-int TerminalMenu_lambda_c8d06e01_operator_call(void* self, Owner6* apAlias)
+int TerminalMenu_lambda_c8d06e01_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias) apAlias->Notify();
     return BSContainer::Continue;
@@ -1425,17 +1425,17 @@ extern "C" void Interface3D_Renderer_SetViewport(void* found, void* job, void* d
 extern "C" uint8_t TerminalMenuUtils_RenderArea[];
 
 // The job object whose virtual slot 9 is toggled.  src: reasoned name
-class Job {
+class Movie {
 public:
     virtual void unknown00();  // 0x00
-    virtual void unknown08();  // 0x08
-    virtual void unknown10();  // 0x10
-    virtual void unknown18();  // 0x18
-    virtual void unknown20();  // 0x20
-    virtual void unknown28();  // 0x28
-    virtual void unknown30();  // 0x30
-    virtual void unknown38();  // 0x38
-    virtual void unknown40();  // 0x40
+    virtual void GetMovieDef();  // 0x08
+    virtual void GetCurrentFrame();  // 0x10
+    virtual void HasLooped();  // 0x18
+    virtual void GotoFrame();  // 0x20
+    virtual void GotoLabeledFrame();  // 0x28
+    virtual void SetPlayState();  // 0x30
+    virtual void GetPlayState();  // 0x38
+    virtual void IsValid();  // 0x40
     virtual void SetFlag(bool enabled);  // 0x48
 };
 
@@ -1446,7 +1446,7 @@ struct JobOwner {
 };
 
 // Toggles both jobs around the owner lookup, feeding the found entry to the callback.  src: reasoned name
-void JobOwner_Sync(JobOwner* self, Job* arMovieToAdd, Job* arMovieToRemove)
+void JobOwner_Sync(JobOwner* self, Movie* arMovieToAdd, Movie* arMovieToRemove)
 {
     arMovieToAdd->SetFlag(true);
 
@@ -2463,55 +2463,55 @@ extern const char* TerminalMenuUtils_pTerminalCullObjNames[2];
 bool BSstrempty(const char* name);
 const char* BSstristr(const char* name, const char* candidate);
 
-struct EntryObject {
+struct NiAVObject {
     virtual void unk00() = 0;
-    virtual void unk08() = 0;
-    virtual void unk10() = 0;
+    virtual void DeleteThis() = 0;
+    virtual void GetRTTI() = 0;
     virtual void unk18() = 0;
     virtual void unk20() = 0;
-    virtual void unk28() = 0;
-    virtual void unk30() = 0;
-    virtual void unk38() = 0;
-    virtual void unk40() = 0;
-    virtual void unk48() = 0;
-    virtual void unk50() = 0;
-    virtual void unk58() = 0;
-    virtual void unk60() = 0;
-    virtual void unk68() = 0;
-    virtual void unk70() = 0;
-    virtual void unk78() = 0;
-    virtual void unk80() = 0;
-    virtual void unk88() = 0;
-    virtual void unk90() = 0;
-    virtual void unk98() = 0;
-    virtual void unka0() = 0;
-    virtual void unka8() = 0;
-    virtual void unkb0() = 0;
-    virtual void unkb8() = 0;
-    virtual void unkc0() = 0;
-    virtual void unkc8() = 0;
-    virtual void unkd0() = 0;
-    virtual void unkd8() = 0;
-    virtual void unke0() = 0;
-    virtual void unke8() = 0;
-    virtual void unkf0() = 0;
-    virtual void unkf8() = 0;
-    virtual void unk100() = 0;
-    virtual void unk108() = 0;
-    virtual void unk110() = 0;
-    virtual void unk118() = 0;
-    virtual void unk120() = 0;
-    virtual void unk128() = 0;
-    virtual void unk130() = 0;
-    virtual void unk138() = 0;
-    virtual void unk140() = 0;
-    virtual void unk148() = 0;
-    virtual void unk150() = 0;
-    virtual void unk158() = 0;
-    virtual void unk160() = 0;
+    virtual void IsSwitchNode() = 0;
+    virtual void IsFadeNode() = 0;
+    virtual void IsMultiBoundNode() = 0;
+    virtual void IsGeometry() = 0;
+    virtual void IsTriStrips() = 0;
+    virtual void IsTriShape() = 0;
+    virtual void IsDynamicTriShape() = 0;
+    virtual void IsSegmentedTriShape() = 0;
+    virtual void IsSubIndexTriShape() = 0;
+    virtual void IsNiGeometry() = 0;
+    virtual void IsNiTriBasedGeom() = 0;
+    virtual void IsNiTriShape() = 0;
+    virtual void IsParticlesGeom() = 0;
+    virtual void IsParticleSystem() = 0;
+    virtual void IsLinesGeom() = 0;
+    virtual void IsLight() = 0;
+    virtual void IsBhkNiCollisionObject() = 0;
+    virtual void IsBhkBlendCollisionObject() = 0;
+    virtual void IsBhkRigidBody() = 0;
+    virtual void IsBhkLimitedHingeConstraint() = 0;
+    virtual void IsbhkNPCollisionObject() = 0;
+    virtual void CreateClone() = 0;
+    virtual void LoadBinary() = 0;
+    virtual void LinkObject() = 0;
+    virtual void RegisterStreamables() = 0;
+    virtual void SaveBinary() = 0;
+    virtual void IsEqual() = 0;
+    virtual void ProcessClone() = 0;
+    virtual void PostLinkObject() = 0;
+    virtual void StreamCanSkip() = 0;
+    virtual void GetStreamableRTTI() = 0;
+    virtual void GetBlockAllocationSize() = 0;
+    virtual void GetGroup() = 0;
+    virtual void SetGroup() = 0;
+    virtual void IsNiControllerManager() = 0;
+    virtual void UpdateControllers() = 0;
+    virtual void PerformOp() = 0;
+    virtual void AttachProperty() = 0;
+    virtual void SetMaterialNeedsUpdate() = 0;
+    virtual void SetDefaultMaterialNeedsUpdateFlag() = 0;
     virtual void setActive(bool active) = 0;
 
-    uint32_t refCount;
+    uint32_t m_uiRefCount;
     uint32_t unk0c;
     BSFixedString nameSlot;
 };
@@ -2582,10 +2582,10 @@ struct Holder {
 
 struct Registry {
     Holder* holder;
-    EntryObject** screen;
+    NiAVObject** screen;
 };
 
-int TerminalMenu_lambda_a6a7630a_operator_call(Registry* self, EntryObject* apObject)
+int TerminalMenu_lambda_a6a7630a_operator_call(Registry* self, NiAVObject* apObject)
 {
     int status = 0;
     bool found = false;
@@ -2602,10 +2602,10 @@ int TerminalMenu_lambda_a6a7630a_operator_call(Registry* self, EntryObject* apOb
             EntryArray* array = &holder->array;
             uint32_t index = array->base.AddUninitialized(BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(&array->allocator), array->allocator.capacity, sizeof(void*));
             if (index != 0xFFFFFFFF) {
-                EntryObject** slot = (EntryObject**)array->allocator.data + index;
+                NiAVObject** slot = (NiAVObject**)array->allocator.data + index;
                 if (slot != 0) {
                     *slot = apObject;
-                    _InterlockedIncrement((long*)&apObject->refCount);
+                    _InterlockedIncrement((long*)&apObject->m_uiRefCount);
                 }
             }
             status = 2;
@@ -6667,7 +6667,7 @@ namespace ns_BSTScatterTableKernel_GetAt_TerminalMenu_2 {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_TerminalMenu_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)

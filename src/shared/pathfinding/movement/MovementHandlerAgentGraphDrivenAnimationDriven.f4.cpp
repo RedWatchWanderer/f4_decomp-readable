@@ -62,16 +62,16 @@ struct MovementHandlerAgentUpdateDataSmallDelta {
 	MovementHandlerOutputDataSmallDelta& rOutputDataSoFar;
 };
 
-class AnimationGraphControl {
+class IMovementMotionDrivenControl {
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
+	virtual void SetAnimationDriven();
+	virtual void SetMotionDriven();
+	virtual void SetAnimationDrivenAllowRotation();
+	virtual void GetMotionDriven();
+	virtual void GetAnimationDriven();
 	virtual bool IsControlled() const;
-	virtual void V7();
+	virtual void GetGraphDriven();
 	virtual void SetDriven(bool abDriven);
 };
 
@@ -80,7 +80,7 @@ public:
 	virtual void V0();
 	virtual void RegisterInterface();
 	virtual void V2();
-	virtual AnimationGraphControl* QueryInterface(MovementInterfaceId& arId);
+	virtual IMovementMotionDrivenControl* QueryInterface(MovementInterfaceId& arId);
 };
 
 class IMovementState {
@@ -128,7 +128,7 @@ public:
 };
 
 void MovementHandlerAgentGraphDrivenAnimationDriven::UpdateSmallDelta(MovementHandlerAgentUpdateDataSmallDelta& arUpdateData) {
-	AnimationGraphControl* control = pRegisterInterface ? pRegisterInterface->QueryInterface(IMovementMotionDrivenControl_TypeString) : 0;
+	IMovementMotionDrivenControl* control = pRegisterInterface ? pRegisterInterface->QueryInterface(IMovementMotionDrivenControl_TypeString) : 0;
 	if (State.state == 1) {
 		NiPointer<TESObjectREFR> sprefr;
 		BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hRefr, sprefr);

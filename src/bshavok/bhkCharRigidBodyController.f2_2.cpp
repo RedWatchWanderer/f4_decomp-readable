@@ -312,11 +312,11 @@ public:
         return 0;
     }
 };
-struct BumpListener {
-    virtual ~BumpListener();
+struct bhkCharacterCollisionHandler {
+    virtual ~bhkCharacterCollisionHandler();
     virtual void OnBump(bhkCharacterController*, bhkCharacterController*);
 };
-extern BumpListener* BSTSingletonExplicit_pInstanceS_bhkCharacterCollisionHandler;
+extern bhkCharacterCollisionHandler* BSTSingletonExplicit_pInstanceS_bhkCharacterCollisionHandler;
 struct bhkICharOrientationController {
     virtual ~bhkICharOrientationController();
     virtual void Reset();

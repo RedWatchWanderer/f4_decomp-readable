@@ -18,14 +18,14 @@ void finishLoadedObjectBSCyclicBlendTransitionGenerator(void* apThis)
 namespace ns_cleanupLoadedObjectBSCyclicBlendTransitionGenerator {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct BSCyclicBlendTransitionGenerator;
 
-struct Object
+struct BSCyclicBlendTransitionGenerator
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjectBSCyclicBlendTransitionGenerator(Object* p)
+void cleanupLoadedObjectBSCyclicBlendTransitionGenerator(BSCyclicBlendTransitionGenerator* p)
 {
     p->vf0(0);
 }

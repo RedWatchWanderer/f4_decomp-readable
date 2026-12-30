@@ -17,13 +17,13 @@ struct XAPO_PROCESS_BUFFER_PARAMETERS
 struct MonitorAPO
 {
     void* vtable;
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    uint32_t unk20;
-    int32_t unk24;
-    int32_t unk28;
-    int32_t unk2C;
+    void* m_pRegistrationProperties;
+    void* m_pfnMatrixMixFunction;
+    void* m_pfl32MatrixCoefficients;
+    uint32_t m_nSrcFormatType;
+    int32_t m_fIsScalarMatrix;
+    int32_t m_fIsLocked;
+    int32_t m_lReferenceCount;
     uint32_t channelCount;
     float peak;
     float decay;

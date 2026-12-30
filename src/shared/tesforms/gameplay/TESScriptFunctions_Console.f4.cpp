@@ -970,21 +970,21 @@ class IObjectHandlePolicy
 {
 public:
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
+    virtual void HandleIsType();
+    virtual void GetHandleType();
+    virtual void IsHandleLoaded();
+    virtual void IsHandleObjectAvailable();
+    virtual void ShouldAttemptToCleanHandle();
+    virtual void EmptyHandle();
     virtual uint64_t GetHandleForObject(uint32_t auiTypeID, const void* apSrcData) const;
 };
 
 struct ThreadScrapFunctionImpl
 {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
+    virtual void _Copy();
+    virtual void _Move();
+    virtual void _Do_call();
+    virtual void _Target_type();
     virtual void DeleteThis(bool abDealloc);
 };
 
@@ -2483,17 +2483,17 @@ extern char PrintPapyrusObjectsOnAliasToConsole_vftable;
 extern char std_Func_impl_vftable_lambda_8698aa50;
 
 // BSScript::IVirtualMachine: vptr@0, uiRefCount@8 (PDB size 16, BSIntrusiveRefCounted@8).
-class LocalIVirtualMachine
+class IVirtualMachine
 {
 public:
-    virtual ~LocalIVirtualMachine();
+    virtual ~IVirtualMachine();
     long uiRefCount;
 };
 
 // BSTSmartPointer<BSScript::IVirtualMachine,BSTSmartPointerIntrusiveRefCount>: pPtr@0.
 struct BSTSmartPointerVM
 {
-    LocalIVirtualMachine* pPtr;
+    IVirtualMachine* pPtr;
     BSTSmartPointerVM() : pPtr(0) {}
     BSTSmartPointerVM(const BSTSmartPointerVM& rhs)
     {
@@ -2503,7 +2503,7 @@ struct BSTSmartPointerVM
     }
     ~BSTSmartPointerVM()
     {
-        LocalIVirtualMachine* ptr = pPtr;
+        IVirtualMachine* ptr = pPtr;
         if (ptr && _InterlockedDecrement(&ptr->uiRefCount) == 0)
             delete ptr;
     }
@@ -3325,7 +3325,7 @@ namespace ns_TESScriptFunctions_Console_lambda_821bd9e7_operator_call {
 struct BSFixedString;
 struct ObjectTypeInfo;
 struct PropertyInfo;
-struct RefObject;
+struct IFunction;
 struct IndexArray;
 
 extern void BSFixedString_ctor(BSFixedString* str);
@@ -3357,18 +3357,18 @@ struct BSFixedString {
     const char* data;
 };
 
-struct RefObject {
+struct IFunction {
     virtual void Release(int flags) = 0;
-    long refCount;
+    long uiRefCount;
 };
 
 struct RefPtr {
     ~RefPtr() {
-        RefObject* held = ptr;
-        if (held && _InterlockedDecrement(&held->refCount) == 0)
+        IFunction* held = ptr;
+        if (held && _InterlockedDecrement(&held->uiRefCount) == 0)
             held->Release(1);
     }
-    RefObject* ptr;
+    IFunction* ptr;
 };
 
 struct PropertyInfo {
@@ -3414,14 +3414,14 @@ struct Context {
     bool* unk38;
 };
 
-static inline void AssignRef(RefObject*& slot, RefObject* incoming)
+static inline void AssignRef(IFunction*& slot, IFunction* incoming)
 {
-    RefObject* previous = slot;
+    IFunction* previous = slot;
     if (incoming != previous) {
         if (incoming)
-            _InterlockedIncrement(&incoming->refCount);
+            _InterlockedIncrement(&incoming->uiRefCount);
         slot = incoming;
-        if (previous && _InterlockedDecrement(&previous->refCount) == 0)
+        if (previous && _InterlockedDecrement(&previous->uiRefCount) == 0)
             previous->Release(1);
     }
 }
@@ -3519,7 +3519,7 @@ namespace ns_TESScriptFunctions_Console_lambda_bb6ebe36_operator_call {
 struct BSFixedString;
 struct ObjectTypeInfo;
 struct PropertyInfo;
-struct RefObject;
+struct IFunction;
 struct IndexArray;
 
 extern void BSFixedString_ctor(BSFixedString* str);
@@ -3551,18 +3551,18 @@ struct BSFixedString {
     const char* data;
 };
 
-struct RefObject {
+struct IFunction {
     virtual void Release(int flags) = 0;
-    long refCount;
+    long uiRefCount;
 };
 
 struct RefPtr {
     ~RefPtr() {
-        RefObject* held = ptr;
-        if (held && _InterlockedDecrement(&held->refCount) == 0)
+        IFunction* held = ptr;
+        if (held && _InterlockedDecrement(&held->uiRefCount) == 0)
             held->Release(1);
     }
-    RefObject* ptr;
+    IFunction* ptr;
 };
 
 struct PropertyInfo {
@@ -3608,14 +3608,14 @@ struct Context {
     bool* unk38;
 };
 
-static inline void AssignRef(RefObject*& slot, RefObject* incoming)
+static inline void AssignRef(IFunction*& slot, IFunction* incoming)
 {
-    RefObject* previous = slot;
+    IFunction* previous = slot;
     if (incoming != previous) {
         if (incoming)
-            _InterlockedIncrement(&incoming->refCount);
+            _InterlockedIncrement(&incoming->uiRefCount);
         slot = incoming;
-        if (previous && _InterlockedDecrement(&previous->refCount) == 0)
+        if (previous && _InterlockedDecrement(&previous->uiRefCount) == 0)
             previous->Release(1);
     }
 }
@@ -3713,7 +3713,7 @@ namespace ns_TESScriptFunctions_Console_lambda_e531ef80_operator_call {
 struct BSFixedString;
 struct ObjectTypeInfo;
 struct PropertyInfo;
-struct RefObject;
+struct IFunction;
 struct IndexArray;
 
 extern void BSFixedString_ctor(BSFixedString* str);
@@ -3745,18 +3745,18 @@ struct BSFixedString {
     const char* data;
 };
 
-struct RefObject {
+struct IFunction {
     virtual void Release(int flags) = 0;
-    long refCount;
+    long uiRefCount;
 };
 
 struct RefPtr {
     ~RefPtr() {
-        RefObject* held = ptr;
-        if (held && _InterlockedDecrement(&held->refCount) == 0)
+        IFunction* held = ptr;
+        if (held && _InterlockedDecrement(&held->uiRefCount) == 0)
             held->Release(1);
     }
-    RefObject* ptr;
+    IFunction* ptr;
 };
 
 struct PropertyInfo {
@@ -3802,14 +3802,14 @@ struct Context {
     bool* unk38;
 };
 
-static inline void AssignRef(RefObject*& slot, RefObject* incoming)
+static inline void AssignRef(IFunction*& slot, IFunction* incoming)
 {
-    RefObject* previous = slot;
+    IFunction* previous = slot;
     if (incoming != previous) {
         if (incoming)
-            _InterlockedIncrement(&incoming->refCount);
+            _InterlockedIncrement(&incoming->uiRefCount);
         slot = incoming;
-        if (previous && _InterlockedDecrement(&previous->refCount) == 0)
+        if (previous && _InterlockedDecrement(&previous->uiRefCount) == 0)
             previous->Release(1);
     }
 }
@@ -3907,7 +3907,7 @@ namespace ns_TESScriptFunctions_Console_lambda_1b052bf3_operator_call {
 struct BSFixedString;
 struct ObjectTypeInfo;
 struct PropertyInfo;
-struct RefObject;
+struct IFunction;
 struct IndexArray;
 
 extern void BSFixedString_ctor(BSFixedString* str);
@@ -3939,18 +3939,18 @@ struct BSFixedString {
     const char* data;
 };
 
-struct RefObject {
+struct IFunction {
     virtual void Release(int flags) = 0;
-    long refCount;
+    long uiRefCount;
 };
 
 struct RefPtr {
     ~RefPtr() {
-        RefObject* held = ptr;
-        if (held && _InterlockedDecrement(&held->refCount) == 0)
+        IFunction* held = ptr;
+        if (held && _InterlockedDecrement(&held->uiRefCount) == 0)
             held->Release(1);
     }
-    RefObject* ptr;
+    IFunction* ptr;
 };
 
 struct PropertyInfo {
@@ -3996,14 +3996,14 @@ struct Context {
     bool* unk38;
 };
 
-static inline void AssignRef(RefObject*& slot, RefObject* incoming)
+static inline void AssignRef(IFunction*& slot, IFunction* incoming)
 {
-    RefObject* previous = slot;
+    IFunction* previous = slot;
     if (incoming != previous) {
         if (incoming)
-            _InterlockedIncrement(&incoming->refCount);
+            _InterlockedIncrement(&incoming->uiRefCount);
         slot = incoming;
-        if (previous && _InterlockedDecrement(&previous->refCount) == 0)
+        if (previous && _InterlockedDecrement(&previous->uiRefCount) == 0)
             previous->Release(1);
     }
 }
@@ -4101,7 +4101,7 @@ namespace ns_TESScriptFunctions_Console_lambda_796055a1_operator_call {
 struct BSFixedString;
 struct ObjectTypeInfo;
 struct PropertyInfo;
-struct RefObject;
+struct IFunction;
 struct IndexArray;
 
 extern void BSFixedString_ctor(BSFixedString* str);
@@ -4133,18 +4133,18 @@ struct BSFixedString {
     const char* data;
 };
 
-struct RefObject {
+struct IFunction {
     virtual void Release(int flags) = 0;
-    long refCount;
+    long uiRefCount;
 };
 
 struct RefPtr {
     ~RefPtr() {
-        RefObject* held = ptr;
-        if (held && _InterlockedDecrement(&held->refCount) == 0)
+        IFunction* held = ptr;
+        if (held && _InterlockedDecrement(&held->uiRefCount) == 0)
             held->Release(1);
     }
-    RefObject* ptr;
+    IFunction* ptr;
 };
 
 struct PropertyInfo {
@@ -4190,14 +4190,14 @@ struct Context {
     bool* unk38;
 };
 
-static inline void AssignRef(RefObject*& slot, RefObject* incoming)
+static inline void AssignRef(IFunction*& slot, IFunction* incoming)
 {
-    RefObject* previous = slot;
+    IFunction* previous = slot;
     if (incoming != previous) {
         if (incoming)
-            _InterlockedIncrement(&incoming->refCount);
+            _InterlockedIncrement(&incoming->uiRefCount);
         slot = incoming;
-        if (previous && _InterlockedDecrement(&previous->refCount) == 0)
+        if (previous && _InterlockedDecrement(&previous->uiRefCount) == 0)
             previous->Release(1);
     }
 }
@@ -4527,7 +4527,7 @@ struct BSAutoLock
     BSSpinLock* lock;
 };
 
-class Sub
+class NiAVObject
 {
 public:
     virtual void S0();
@@ -4578,7 +4578,7 @@ public:
     virtual void SetFlag(bool value);
 };
 
-class Entry
+class TESObjectREFR
 {
 public:
     virtual void E0();
@@ -4721,18 +4721,18 @@ public:
     virtual void E137();
     virtual void E138();
     virtual void E139();
-    virtual Sub* GetSub();
+    virtual NiAVObject* GetSub();
 
-    Entry* AsType41() { return type == 0x41 ? this : 0; }
+    TESObjectREFR* AsType41() { return cFormType == 0x41 ? this : 0; }
 
     char pad08[0x1a - 8];
-    uint8_t type;               // 0x1a
+    uint8_t cFormType;               // 0x1a
 };
 
 struct TESObjectCELL
 {
     char pad00[0x70];
-    Entry** ReferencesA_pBuffer;     // 0x70
+    TESObjectREFR** ReferencesA_pBuffer;     // 0x70
     char pad78[8];
     int32_t ReferencesA_iSize;               // 0x80
     char pad84[0xc0 - 0x84];
@@ -4746,7 +4746,7 @@ int TESObjectCELL::TESObjectCELL_ForEachReference_lambda_a5f6bec2(const uint8_t*
     BSAutoLock guard(&lock);
     for (int i = ReferencesA_iSize - 1; i >= 0; --i)
     {
-        Entry* e = ReferencesA_pBuffer[i];
+        TESObjectREFR* e = ReferencesA_pBuffer[i];
         if (e)
         {
             if (e->AsType41() && e->GetSub())

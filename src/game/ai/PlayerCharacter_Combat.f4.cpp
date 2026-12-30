@@ -437,19 +437,19 @@ inline bool TESObjectREFR::IsDead(bool flag) {
   return (*reinterpret_cast<RefMethods **>(this))->isDead(this, flag);
 }
 
-struct InstanceData {
-  virtual ~InstanceData();
-  long count;
+struct TBO_InstanceData {
+  virtual ~TBO_InstanceData();
+  long uiRefCount;
 };
 class BGSProjectile;
 extern BGSEquipIndex BGSEquipIndex_DEFAULT;
 class WeaponInstance {
 public:
   TESObjectWEAP *object;
-  InstanceData *data;
+  TBO_InstanceData *data;
   ~WeaponInstance() {
-    InstanceData *old = data;
-    if (old && !_InterlockedDecrement(&old->count))
+    TBO_InstanceData *old = data;
+    if (old && !_InterlockedDecrement(&old->uiRefCount))
       delete old;
   }
 };
@@ -463,7 +463,7 @@ public:
   bool isHoming() const { return ((flags >> 13) & 1) != 0; }
 };
 extern BGSProjectile *TESObjectWEAP_GetProjectile(const TESObjectWEAP *, const TESAmmo *,
-                                    const InstanceData *);
+                                    const TBO_InstanceData *);
 struct VATS {
   char state[0x40];
   unsigned mode;
@@ -491,7 +491,7 @@ void PlayerCharacter::UpdateHomingTargetActor() {
   WeaponInstance weapon = GetCurrentWeapon(BGSEquipIndex_DEFAULT);
   bool homing;
   if (weapon.object) {
-    InstanceData *data = weapon.data;
+    TBO_InstanceData *data = weapon.data;
     TESAmmo *ammo = GetCurrentAmmo(BGSEquipIndex_DEFAULT);
     BGSProjectile *projectile = TESObjectWEAP_GetProjectile(weapon.object, ammo, data);
     homing = projectile && projectile->isHoming();

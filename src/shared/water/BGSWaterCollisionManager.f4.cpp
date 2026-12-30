@@ -1180,12 +1180,12 @@ namespace ns_BGSWaterCollisionManager_lambda_7caa45bb_operator_call {
 extern TESWaterSystem* BSTSingletonSDMBase_pinstanceS_TESWaterSystem;
 extern const float real_7f7fffff;
 
-struct HandleRef {
-    virtual ~HandleRef();
+struct NiRefObject {
+    virtual ~NiRefObject();
     virtual void DeleteThis();
-    long refs;
+    long m_uiRefCount;
     void Release() {
-        if (((_InterlockedDecrement(&refs)) & 0x3ff) == 0)
+        if (((_InterlockedDecrement(&m_uiRefCount)) & 0x3ff) == 0)
             DeleteThis();
     }
 };
@@ -1193,7 +1193,7 @@ class TESObjectREFR {
 public:
     void SetUnderwater(bool underwater);
     char prefix[0x20];
-    HandleRef handleRef;
+    NiRefObject handleRef;
 };
 struct SmartPtr { TESObjectREFR* pointer; SmartPtr() : pointer(nullptr) {} };
 bool ResolveHandle(const unsigned int*, SmartPtr&);

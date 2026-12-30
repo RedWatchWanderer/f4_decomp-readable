@@ -25,14 +25,14 @@ void finishLoadedObjecthkaSkeletonMapper(uint64_t p)
 namespace ns_cleanupLoadedObjecthkaSkeletonMapper {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkaSkeletonMapper;
 
-struct Object
+struct hkaSkeletonMapper
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkaSkeletonMapper(Object* p)
+void cleanupLoadedObjecthkaSkeletonMapper(hkaSkeletonMapper* p)
 {
     p->vf0(0);
 }

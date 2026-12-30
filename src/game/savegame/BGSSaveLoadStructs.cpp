@@ -534,13 +534,13 @@ extern "C" BGSSaveLoadStatsMap* BGSSaveLoadStatsMap_ctor(BGSSaveLoadStatsMap* se
 
 // @f4 0x140cffae0
 namespace ns_BGSSaveLoadStatsMap_dtor {
-extern int MemoryManager_Instance_uiinitFence;struct Allocator{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};extern Allocator MemoryManager_Instance_cbuffer;void Free(void* p){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(p,false);}void NiFree_NiMemoryDefines(void*);extern void* BGSSaveLoadStatsMap_vftable[];extern void* NiTMap_ENUM_FORM_ID_BSSimpleList_SavedFormData_vftable[];extern void* NiTMapBase_vftable_ENUM_FORM_ID[];struct List{void* data;List* next;void FreeData(){for(List* p=this;p;p=p->next)Free(p->data);}void BSSimpleList_MiscSaveStat_dtor();};struct Item{Item* next;unsigned key;List* value;};struct Owned{virtual ~Owned();};struct BGSSaveLoadStatsMap;struct MapVtable{void* slot0;unsigned (*Hash)(const BGSSaveLoadStatsMap*,unsigned);};struct BGSSaveLoadStatsMap{MapVtable* vtable;unsigned count,field0c;Item** buckets;void* field18;List list;Owned* owned;Item* First()const{for(unsigned i=0;i<count;++i)if(buckets[i])return buckets[i];return 0;}void Next(Item*& pos,unsigned& key,List*& value)const{Item* item=pos;key=item->key;value=item->value;if(item->next){pos=item->next;return;}unsigned i=vtable->Hash(this,item->key);for(++i;i<count;++i){item=buckets[i];if(item){pos=item;return;}}pos=0;}void NiTMapBase_RemoveAll_ENUM_FORM_ID();void BGSSaveLoadStatsMap_dtor();};void BGSSaveLoadStatsMap::BGSSaveLoadStatsMap_dtor(){vtable=(MapVtable*)BGSSaveLoadStatsMap_vftable;delete owned;Item* pos=First();while(pos){unsigned key;List* value;Next(pos,key,value);if(value)value->FreeData();}list.FreeData();list.BSSimpleList_MiscSaveStat_dtor();vtable=(MapVtable*)NiTMap_ENUM_FORM_ID_BSSimpleList_SavedFormData_vftable;NiTMapBase_RemoveAll_ENUM_FORM_ID();vtable=(MapVtable*)NiTMapBase_vftable_ENUM_FORM_ID;NiTMapBase_RemoveAll_ENUM_FORM_ID();NiFree_NiMemoryDefines(buckets);}
+extern int MemoryManager_Instance_uiinitFence;struct Allocator{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};extern Allocator MemoryManager_Instance_cbuffer;void Free(void* p){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(p,false);}void NiFree_NiMemoryDefines(void*);extern void* BGSSaveLoadStatsMap_vftable[];extern void* NiTMap_ENUM_FORM_ID_BSSimpleList_SavedFormData_vftable[];extern void* NiTMapBase_vftable_ENUM_FORM_ID[];struct List{void* data;List* next;void FreeData(){for(List* p=this;p;p=p->next)Free(p->data);}void BSSimpleList_MiscSaveStat_dtor();};struct Item{Item* next;unsigned key;List* value;};struct BSFile{virtual ~BSFile();};struct BGSSaveLoadStatsMap;struct MapVtable{void* slot0;unsigned (*Hash)(const BGSSaveLoadStatsMap*,unsigned);};struct BGSSaveLoadStatsMap{MapVtable* vtable;unsigned count,field0c;Item** buckets;void* field18;List list;BSFile* owned;Item* First()const{for(unsigned i=0;i<count;++i)if(buckets[i])return buckets[i];return 0;}void Next(Item*& pos,unsigned& key,List*& value)const{Item* item=pos;key=item->key;value=item->value;if(item->next){pos=item->next;return;}unsigned i=vtable->Hash(this,item->key);for(++i;i<count;++i){item=buckets[i];if(item){pos=item;return;}}pos=0;}void NiTMapBase_RemoveAll_ENUM_FORM_ID();void BGSSaveLoadStatsMap_dtor();};void BGSSaveLoadStatsMap::BGSSaveLoadStatsMap_dtor(){vtable=(MapVtable*)BGSSaveLoadStatsMap_vftable;delete owned;Item* pos=First();while(pos){unsigned key;List* value;Next(pos,key,value);if(value)value->FreeData();}list.FreeData();list.BSSimpleList_MiscSaveStat_dtor();vtable=(MapVtable*)NiTMap_ENUM_FORM_ID_BSSimpleList_SavedFormData_vftable;NiTMapBase_RemoveAll_ENUM_FORM_ID();vtable=(MapVtable*)NiTMapBase_vftable_ENUM_FORM_ID;NiTMapBase_RemoveAll_ENUM_FORM_ID();NiFree_NiMemoryDefines(buckets);}
 }   // namespace ns_BGSSaveLoadStatsMap_dtor
 
 // @f4 0x140cffc70
 namespace ns_BGSSaveLoadStatsMap_OutputSaveLoadStats {
 struct Map;
-struct StatsObject;
+struct BSFile;
 
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
@@ -554,7 +554,7 @@ void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
 void* MemoryManager_Allocate(uint64_t* heap, size_t size, uint32_t alignment, bool aligned);
 extern "C" void* NiMalloc_uint64(size_t size);
 extern "C" void* memset_2(void* destination, int value, size_t count);
-extern "C" StatsObject* BSFile_ctor_char(void* memory, const char* path, uint32_t mode, uint32_t flags, bool flag);
+extern "C" BSFile* BSFile_ctor_char(void* memory, const char* path, uint32_t mode, uint32_t flags, bool flag);
 extern "C" void BGSSaveLoadStatsMap_BuildStatsMap(Map* map);
 extern "C" void BGSSaveLoadStatsMap_OutputStats(Map* map);
 extern "C" void BGSSaveLoadStatsMap_dtor(Map* map);
@@ -575,12 +575,12 @@ struct Map
     uint32_t unk1c;
     uint64_t unk20;
     uint64_t unk28;
-    StatsObject* stats;
+    BSFile* stats;
     uint32_t arg2;
     uint32_t unk3c;
 };
 
-struct StatsObject
+struct BSFile
 {
     virtual void unk00(uint32_t flags) = 0;
 };
@@ -613,7 +613,7 @@ void BGSSaveLoadStatsMap_OutputSaveLoadStats(const char* apSaveFileName, uint32_
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x1b0, 0, false);
-    StatsObject* stats = 0;
+    BSFile* stats = 0;
     if (memory)
     {
         stats = BSFile_ctor_char(memory, pfileName, 1, 0x2800, false);
@@ -627,7 +627,7 @@ void BGSSaveLoadStatsMap_OutputSaveLoadStats(const char* apSaveFileName, uint32_
     BGSSaveLoadStatsMap_BuildStatsMap(&statsMap);
     BGSSaveLoadStatsMap_OutputStats(&statsMap);
 
-    StatsObject* released = statsMap.stats;
+    BSFile* released = statsMap.stats;
     if (released)
         released->unk00(1);
 
@@ -851,7 +851,7 @@ struct BSFile
 {
     virtual void unknown000();
     virtual void unknown008();
-    virtual void unknown010();
+    virtual void Seek();
     virtual void GetPosition();
     virtual void GetBufferInfo();
     virtual void DoRead();
@@ -3970,16 +3970,16 @@ struct MapEntry
 struct PointerMap
 {
     virtual void vf00();
-    virtual void vf04();
-    virtual void vf08();
-    virtual void vf0c();
-    virtual void vf10(MapEntry*);
-    virtual void vf14();
-    virtual void vf18(MapEntry*);
+    virtual void KeyToHashIndex();
+    virtual void IsKeysEqual();
+    virtual void SetValue();
+    virtual void ClearValue(MapEntry*);
+    virtual void NewItem();
+    virtual void DeleteItem(MapEntry*);
 
-    unsigned int unk04;
-    MapEntry** unk08;
-    int unk0C;
+    unsigned int m_uiHashSize;
+    MapEntry** m_ppkHashTable;
+    int m_kAllocator_m_uiCount;
 
     void __thiscall NiTMapBase_RemoveAll_ENUM_FORM_ID();
 };
@@ -3987,18 +3987,18 @@ void __thiscall PointerMap::NiTMapBase_RemoveAll_ENUM_FORM_ID()
 {
     unsigned int index;
 
-    for (index = 0; index < this->unk04; ++index)
+    for (index = 0; index < this->m_uiHashSize; ++index)
     {
-        while (this->unk08[index] != 0)
+        while (this->m_ppkHashTable[index] != 0)
         {
-            MapEntry* item = this->unk08[index];
-            this->unk08[index] = this->unk08[index]->next;
-            this->vf10(item);
-            this->vf18(item);
+            MapEntry* item = this->m_ppkHashTable[index];
+            this->m_ppkHashTable[index] = this->m_ppkHashTable[index]->next;
+            this->ClearValue(item);
+            this->DeleteItem(item);
         }
     }
 
-    this->unk0C = 0;
+    this->m_kAllocator_m_uiCount = 0;
 }
 }   // namespace ns_NiTMapBase_RemoveAll_ENUM_FORM_ID
 
@@ -4168,9 +4168,9 @@ struct PointerMap
     virtual void Slot0();
     virtual unsigned int Hash(unsigned int key);
     virtual bool Equal(unsigned int key, unsigned int usKey);
-    virtual void Slot3(MapEntry* node, unsigned int key, AnimSequenceBase* value);
-    virtual void Slot4();
-    virtual MapEntry* Slot5();
+    virtual void SetValue(MapEntry* node, unsigned int key, AnimSequenceBase* value);
+    virtual void ClearValue();
+    virtual MapEntry* NewItem();
     unsigned int m_uiHashSize;
     MapEntry** m_ppkHashTable;
     unsigned int m_uiCount;
@@ -4193,8 +4193,8 @@ void PointerMap::NiTMapBase_SetAt_ENUM_FORM_ID(unsigned int key, AnimSequenceBas
         }
         item = item->m_pkNext;
     }
-    item = Slot5();
-    Slot3(item, key, val);
+    item = NewItem();
+    SetValue(item, key, val);
     item->m_pkNext = m_ppkHashTable[index];
     m_ppkHashTable[index] = item;
     m_uiCount++;

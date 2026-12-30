@@ -1339,12 +1339,12 @@ template struct hkArray<Elem>;
 // @f4 0x14175d3e0
 namespace ns_hkArray_char_hkContainerTempAllocator_operator_assign {
 // src: placeholder name hkArray_char_hkContainerTempAllocator_operator_assign (the real member is an hkArray<char> assignment; shape from local disassembly)
-struct hkMemoryAllocatorStub {
-    virtual void v0(); virtual void v1(); virtual void v2();
+struct hkMemoryAllocator {
+    virtual void v0(); virtual void blockAlloc(); virtual void blockFree();
     virtual void *bufAlloc(int &numBytesInOut);
     virtual void bufFree(void *p, int numBytes);
 };
-struct hkContainerHeapAllocatorStub : hkMemoryAllocatorStub { };
+struct hkContainerHeapAllocatorStub : hkMemoryAllocator { };
 extern hkContainerHeapAllocatorStub hkContainerTempAllocator_s_alloc;
 struct hkArrayStub {
     char *data; int size; int capacityAndFlags;
@@ -1354,9 +1354,9 @@ hkArrayStub &hkArrayStub::hkArray_char_hkContainerTempAllocator_operator_assign(
 {
     if ((capacityAndFlags & 0x3fffffff) < a.size) {
         if (capacityAndFlags >= 0)
-            static_cast<hkMemoryAllocatorStub &>(hkContainerTempAllocator_s_alloc).bufFree(data, capacityAndFlags & 0x3fffffff);
+            static_cast<hkMemoryAllocator &>(hkContainerTempAllocator_s_alloc).bufFree(data, capacityAndFlags & 0x3fffffff);
         int bytes = a.size;
-        data = (char *)static_cast<hkMemoryAllocatorStub &>(hkContainerTempAllocator_s_alloc).bufAlloc(bytes);
+        data = (char *)static_cast<hkMemoryAllocator &>(hkContainerTempAllocator_s_alloc).bufAlloc(bytes);
         capacityAndFlags = bytes;
     }
     int n = a.size;

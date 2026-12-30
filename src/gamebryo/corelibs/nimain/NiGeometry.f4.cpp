@@ -5,9 +5,9 @@
 // @f4 0x141bc8730
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
-struct RefObject
+struct NiRefObject
 {
-    virtual ~RefObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
     volatile long refCount; // placeholder at 8 after vptr
 };
@@ -46,15 +46,15 @@ struct NiAVObject_ctor_
 class NiSkinInstance;
 struct NiGeometry : NiAVObject_ctor_
 {
-    Ptr<RefObject> spA;   // 0x120
-    Ptr<RefObject> spB;   // 0x128
-    Ptr<RefObject> spData; // 0x130
+    Ptr<NiRefObject> spA;   // 0x120
+    Ptr<NiRefObject> spB;   // 0x128
+    Ptr<NiRefObject> spData; // 0x130
     NiSkinInstance* m_spSkinInstance_m_pObject;
     void* pRendererData;
-    NiGeometry(RefObject* data);
+    NiGeometry(NiRefObject* data);
 };
 
-NiGeometry::NiGeometry(RefObject* pkModelData) : spData(pkModelData), m_spSkinInstance_m_pObject(0), pRendererData(0)
+NiGeometry::NiGeometry(NiRefObject* pkModelData) : spData(pkModelData), m_spSkinInstance_m_pObject(0), pRendererData(0)
 {
     spB.Reset();
     spA.Reset();

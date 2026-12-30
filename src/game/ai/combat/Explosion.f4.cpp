@@ -935,12 +935,12 @@ class TESBoundObject;
 class TESDataHandler;
 struct TESWorldSpace;
 struct TESObjectCELL;
-struct RefCount {
+struct NiRefObject {
     virtual void destroy();
     virtual void DeleteThis();
-    long count;
+    long m_uiRefCount;
     void release() {
-        long remaining = _InterlockedDecrement(&count);
+        long remaining = _InterlockedDecrement(&m_uiRefCount);
         if (!(remaining & 0x3ff))
             DeleteThis();
     }
@@ -1096,7 +1096,7 @@ class TESObjectREFR {
     char pad08[8];
     unsigned flags;
     char pad14[0xc];
-    RefCount references;
+    NiRefObject references;
     char pad30[0x88];
     TESObjectCELL *pParentCell;
     NiPoint3 angle;

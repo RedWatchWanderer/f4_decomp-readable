@@ -1133,7 +1133,7 @@ struct ChunkVisitor;
 
 struct ChunkVisitor
 {
-    virtual void vf0();
+    virtual void reset();
     virtual void vf1();
     virtual void vf2();
     virtual void vf3();
@@ -1291,13 +1291,13 @@ struct ChunkVisitor
     virtual void vf155();
     virtual void vf156();
     virtual void vf157();
-    virtual void vf158();
+    virtual void visit_chunk();
 };
 
 
 void hkbInternal_hks_ChunkVisitor_pre_HashTable(ChunkVisitor* apArg1)
 {
-    apArg1->vf158();
+    apArg1->visit_chunk();
 }
 }   // namespace ns_hkbInternal_hks_ChunkVisitor_pre_HashTable
 
@@ -1307,7 +1307,7 @@ struct ChunkVisitor;
 
 struct ChunkVisitor
 {
-    virtual void vf0();
+    virtual void reset();
     virtual void vf1();
     virtual void vf2();
     virtual void vf3();
@@ -1465,13 +1465,13 @@ struct ChunkVisitor
     virtual void vf155();
     virtual void vf156();
     virtual void vf157();
-    virtual void vf158();
+    virtual void visit_chunk();
 };
 
 
 void hkbInternal_hks_ChunkVisitor_pre_HksClosure(ChunkVisitor* apArg1)
 {
-    apArg1->vf158();
+    apArg1->visit_chunk();
 }
 }   // namespace ns_hkbInternal_hks_ChunkVisitor_pre_HksClosure
 
@@ -1489,7 +1489,7 @@ struct ChunkVisitor;
 
 struct ChunkVisitor
 {
-    virtual void vf0();
+    virtual void reset();
     virtual void vf1();
     virtual void vf2();
     virtual void vf3();
@@ -1647,13 +1647,13 @@ struct ChunkVisitor
     virtual void vf155();
     virtual void vf156();
     virtual void vf157();
-    virtual void vf158();
+    virtual void visit_chunk();
 };
 
 
 void hkbInternal_hks_ChunkVisitor_pre_Method(ChunkVisitor* apArg1)
 {
-    apArg1->vf158();
+    apArg1->visit_chunk();
 }
 }   // namespace ns_hkbInternal_hks_ChunkVisitor_pre_Method
 
@@ -1663,7 +1663,7 @@ struct ChunkVisitor;
 
 struct ChunkVisitor
 {
-    virtual void vf0();
+    virtual void reset();
     virtual void vf1();
     virtual void vf2();
     virtual void vf3();
@@ -1821,13 +1821,13 @@ struct ChunkVisitor
     virtual void vf155();
     virtual void vf156();
     virtual void vf157();
-    virtual void vf158();
+    virtual void visit_chunk();
 };
 
 
 void hkbInternal_hks_ChunkVisitor_pre_UserData(ChunkVisitor* apArg1)
 {
-    apArg1->vf158();
+    apArg1->visit_chunk();
 }
 }   // namespace ns_hkbInternal_hks_ChunkVisitor_pre_UserData
 
@@ -2011,7 +2011,7 @@ struct ChunkVisitor;
 
 struct ChunkVisitor
 {
-    virtual void vf0();
+    virtual void reset();
     virtual void vf1();
     virtual void vf2();
     virtual void vf3();
@@ -2169,13 +2169,13 @@ struct ChunkVisitor
     virtual void vf155();
     virtual void vf156();
     virtual void vf157();
-    virtual void vf158();
+    virtual void visit_chunk();
 };
 
 
 void hkbInternal_hks_ChunkVisitor_pre_lua_State(ChunkVisitor* apArg1)
 {
-    apArg1->vf158();
+    apArg1->visit_chunk();
 }
 }   // namespace ns_hkbInternal_hks_ChunkVisitor_pre_lua_State
 

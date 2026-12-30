@@ -1407,8 +1407,8 @@ void* MemoryManager_Allocate(void*, int, int, int);
 
 struct BSCompanionMessage
 {
-    uint64_t field0;
-    uint64_t field8;
+    uint64_t pData;
+    uint64_t Length;
     uint64_t field10;
 };
 
@@ -2040,7 +2040,7 @@ CopyableBlock* std_Func_impl_Move_uchar(CopyableBlock* source, CopyableBlock* _W
 namespace ns_std_Func_class_Reset_uchar_Func_class {
 struct Node
 {
-    virtual Node* unknown000(Node* other) = 0;
+    virtual Node* _Copy(Node* other) = 0;
     uint8_t unknown008[0x10];
     Node* unknown018;
 };
@@ -2054,9 +2054,9 @@ void std_Func_class_Reset_uchar_Func_class(Node* object, Node* _Right)
         return;
     }
     if (owner == _Right)
-        object->unknown018 = owner->unknown000(object);
+        object->unknown018 = owner->_Copy(object);
     else
-        object->unknown018 = owner->unknown000(NULL);
+        object->unknown018 = owner->_Copy(NULL);
 }
 }   // namespace ns_std_Func_class_Reset_uchar_Func_class
 

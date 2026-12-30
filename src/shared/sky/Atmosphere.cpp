@@ -109,7 +109,7 @@ inline long AtomicDecrement(volatile long* value)
 }
 
 
-class RefObject
+class NiRefObject
 {
 public:
     virtual void v0();
@@ -147,11 +147,11 @@ public:
 
 struct Ptr
 {
-    RefObject* p;
+    NiRefObject* p;
     Ptr() throw() : p(0) {}
     void Reset() throw()
     {
-        RefObject* old = p;
+        NiRefObject* old = p;
         if (old)
         {
             p = 0;
@@ -188,7 +188,7 @@ namespace ns_Atmosphere_dtor {
 struct Atmosphere;
 struct BSFogProperty;
 struct BSTriShape;
-struct Object4;
+struct NiRefObject;
 struct NiNode;
 
 struct Atmosphere
@@ -198,7 +198,7 @@ struct Atmosphere
     BSTriShape* spAtmosphere_m_pObject; // +0x10
     BSFogProperty* spFog_m_pObject; // +0x18
     NiNode* spSkyQuadNode_m_pObject; // +0x20
-    Object4* spSkyQuad_m_pObject; // +0x28
+    NiRefObject* spSkyQuad_m_pObject; // +0x28
 };
 
 struct BSFogProperty
@@ -215,11 +215,11 @@ struct BSTriShape
     int m_uiRefCount; // +0x8
 };
 
-struct Object4
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8; // +0x8
+    virtual void* DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 struct NiNode
@@ -257,11 +257,11 @@ void Atmosphere_dtor(Atmosphere* apThis)
     }
     if (apThis->spSkyQuad_m_pObject != 0)
     {
-        Object4* value5 = apThis->spSkyQuad_m_pObject;
+        NiRefObject* value5 = apThis->spSkyQuad_m_pObject;
         apThis->spSkyQuad_m_pObject = 0;
-        if (_InterlockedDecrement((long*)&value5->m8) == 0)
+        if (_InterlockedDecrement((long*)&value5->m_uiRefCount) == 0)
         {
-            value5->vf1();
+            value5->DeleteThis();
         }
     }
     if (apThis->spSkyQuadNode_m_pObject != 0)
@@ -275,10 +275,10 @@ void Atmosphere_dtor(Atmosphere* apThis)
     }
     if (apThis->spSkyQuad_m_pObject != 0)
     {
-        Object4* value9 = apThis->spSkyQuad_m_pObject;
-        if (_InterlockedDecrement((long*)&apThis->spSkyQuad_m_pObject->m8) == 0)
+        NiRefObject* value9 = apThis->spSkyQuad_m_pObject;
+        if (_InterlockedDecrement((long*)&apThis->spSkyQuad_m_pObject->m_uiRefCount) == 0)
         {
-            value9->vf1();
+            value9->DeleteThis();
         }
     }
     if (apThis->spSkyQuadNode_m_pObject != 0)

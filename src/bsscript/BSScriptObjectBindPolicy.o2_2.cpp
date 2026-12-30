@@ -173,7 +173,7 @@ namespace ns_BSTScatterTableKernel_GetAt_BSScriptObjectBindPolicy_2 {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSScriptObjectBindPolicy_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
@@ -203,7 +203,7 @@ namespace ns_BSTScatterTableBase_GetAtImpl_BSScript_BoundScript_BSTScatterTableS
 struct HashTable {
     uint32_t field_00;
     uint32_t capacity;
-    uint64_t field_08;
+    uint64_t m_next;
     HashEntry* sentinel;
     uint64_t field_18;
     HashEntry* entries;

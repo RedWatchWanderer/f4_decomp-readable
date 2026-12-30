@@ -184,21 +184,21 @@ public:
     virtual void unk28(void* context);
 };
 
-class Item
+class BSPathingDoor
 {
 public:
     virtual void unk00();
-    virtual void unk08(void* context);
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28(void* context);
+    virtual void GetType(void* context);
+    virtual void GetNumericID();
+    virtual void Write();
+    virtual void Read();
+    virtual void FixupNumericID(void* context);
 };
 
 struct BSNavmeshInfo
 {
     uint8_t unk00[0x10];
-    Item** pConnectedDoorsA;
+    BSPathingDoor** pConnectedDoorsA;
     uint32_t* pAdjacentMeshesA;
     uint8_t unk20[0x18];
     uint16_t usConnectedDoorCount;
@@ -221,10 +221,10 @@ void BSNavmeshInfo::FixupNumericIDs(BSPathingNumericIDVisitor& arVisitor)
     }
 
     uint32_t itemCount = usConnectedDoorCount;
-    Item** item = pConnectedDoorsA;
+    BSPathingDoor** item = pConnectedDoorsA;
     for (uint32_t i = 0; i < itemCount; ++i)
     {
-        (*item)->unk28(&arVisitor);
+        (*item)->FixupNumericID(&arVisitor);
         ++item;
     }
 
@@ -756,7 +756,7 @@ struct TableEntry {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_IBSTCreator_BSPathingDoor_BSNavmeshInfo_2(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
@@ -1111,15 +1111,15 @@ public:
 };
 
 
-struct BSIntrusiveObj {
-    virtual ~BSIntrusiveObj();
+struct BSNavmesh {
+    virtual ~BSNavmesh();
     volatile long refCount;
 };
 struct BSSmartPtr {
-    BSIntrusiveObj* ptr;
+    BSNavmesh* ptr;
     BSSmartPtr() : ptr(0) {}
     ~BSSmartPtr() {
-        BSIntrusiveObj* p = ptr;
+        BSNavmesh* p = ptr;
         if (p && _InterlockedDecrement(&p->refCount) == 0) {
             delete p;
         }

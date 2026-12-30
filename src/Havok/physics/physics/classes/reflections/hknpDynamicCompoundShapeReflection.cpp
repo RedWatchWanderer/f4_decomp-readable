@@ -21,14 +21,14 @@ void finishLoadedObjecthknpDynamicCompoundShape(void* apThis)
 namespace ns_cleanupLoadedObjecthknpDynamicCompoundShape {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hknpDynamicCompoundShape;
 
-struct Object
+struct hknpDynamicCompoundShape
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthknpDynamicCompoundShape(Object* p)
+void cleanupLoadedObjecthknpDynamicCompoundShape(hknpDynamicCompoundShape* p)
 {
     p->vf0(0);
 }

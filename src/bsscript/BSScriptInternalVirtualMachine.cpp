@@ -210,14 +210,14 @@ QueuedUnbindRefs* BSScript_Internal_VirtualMachine_QueuedUnbindRefs_ctor_BSTSmar
 
 // @f4 0x14275a6a0
 namespace ns_BSScript_Internal_VirtualMachine_QueuedUnbindRefs_ctor_uint {
-struct Object {
+struct QueuedUnbindRefs {
     void* ref;       // 00
     uint32_t value;  // 08
 };
 void BSScript_Object_IncRef(void* ref);
 
 // Constructs the object from a reference (added through BSScript_Object_IncRef) and a value.
-Object* BSScript_Internal_VirtualMachine_QueuedUnbindRefs_ctor_uint(Object* object, void** apNewObj, uint32_t auiRefCount)
+QueuedUnbindRefs* BSScript_Internal_VirtualMachine_QueuedUnbindRefs_ctor_uint(QueuedUnbindRefs* object, void** apNewObj, uint32_t auiRefCount)
 {
     object->ref = *apNewObj;
     if (*apNewObj) {
@@ -523,19 +523,19 @@ void BSTArray_dtor_Array(void* apArg1)
 
 // @f4 0x14275abe0
 namespace ns_BSTArray_dtor_ObjectTypeInfo {
-struct RefCountedResource
+struct ObjectTypeInfo
 {
-    virtual ~RefCountedResource() throw();
+    virtual ~ObjectTypeInfo() throw();
     volatile long references;
 };
 
 struct ResourcePtr
 {
-    RefCountedResource* resource;
+    ObjectTypeInfo* resource;
 
     ~ResourcePtr() throw()
     {
-        RefCountedResource* value = resource;
+        ObjectTypeInfo* value = resource;
         if (value && !_InterlockedDecrement(&value->references))
         {
             delete value;
@@ -2446,7 +2446,7 @@ extern "C" void BSTLocklessQueue_ObjQueueBase_dtor_BSScript(uint8_t* self)
 
 // @f4 0x14275c5c0
 namespace ns_std_unique_ptr_dtor_VirtualMachine {
-struct Object
+struct PendingLatentReturn
 {
     uint8_t unknown000[8];
     uint8_t unknown008;
@@ -2454,7 +2454,7 @@ struct Object
 
 struct Reference
 {
-    Object* object;
+    PendingLatentReturn* object;
 };
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -2465,7 +2465,7 @@ void MemoryManager_UpdateInitState(MemoryManager* pool, int* state);
 
 void std_unique_ptr_dtor_VirtualMachine(Reference* reference)
 {
-    Object* object = reference->object;
+    PendingLatentReturn* object = reference->object;
     if (object == NULL)
         return;
     BSScript_Variable_Cleanup(&object->unknown008);
@@ -2607,17 +2607,17 @@ void BSTBTreePolicy_EntryAccum_dtor_BSTSmartPointer(void** holder)
 // @f4 0x14275c820
 namespace ns_BSScript_Internal_FunctionMessage_dtor {
 struct FunctionMessage;
-class Type1_10;
+class IFuncCallQuery;
 struct Type2_8;
 
 struct FunctionMessage
 {
 	char pad00[0x8];
 	Type2_8* p8;
-	Type1_10* p10;
+	IFuncCallQuery* p10;
 };
 
-class Type1_10
+class IFuncCallQuery
 {
 
 public:
@@ -2637,7 +2637,7 @@ void MemoryManager_UpdateInitState(void*, void*);
 
 void BSScript_Internal_FunctionMessage_dtor(FunctionMessage* apThis)
 {
-	Type1_10* p102 = apThis->p10;
+	IFuncCallQuery* p102 = apThis->p10;
 	if (p102)
 	{
 	if (!_InterlockedDecrement(&p102->u8))
@@ -2717,13 +2717,13 @@ void BSScript_Internal_VirtualMachine_QueuedUnbindRefs_dtor(void** holder)
 // @f4 0x14275cad0
 namespace ns_BSScript_Internal_RawFuncCallQuery_dtor {
 struct RawFuncCallQuery;
-struct Object2;
+struct ObjectTypeInfo;
 
 struct RawFuncCallQuery
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
-    Object2* pObjType; // +0x18
+    ObjectTypeInfo* pObjType; // +0x18
     unsigned char m20; // +0x20
     uint8_t pad21[0x7];
     unsigned char m28; // +0x28
@@ -2733,7 +2733,7 @@ struct RawFuncCallQuery
     int kArgs_iSize; // +0x48
 };
 
-struct Object2
+struct ObjectTypeInfo
 {
     virtual void vf0(int);
     int m8; // +0x8
@@ -2775,10 +2775,10 @@ void* BSScript_Internal_RawFuncCallQuery_dtor(RawFuncCallQuery* apArg1)
     BSTArrayHeapAllocator_dtor(&apArg1->kArgs_pBuffer);
     BSScript_Variable_Cleanup(&apArg1->m28);
     BSFixedString_dtor(&apArg1->m20);
-    Object2* hoist0 = apArg1->pObjType;
+    ObjectTypeInfo* hoist0 = apArg1->pObjType;
     if (hoist0 != 0)
     {
-        Object2* value13 = hoist0;
+        ObjectTypeInfo* value13 = hoist0;
         if (_InterlockedDecrement((long*)&apArg1->pObjType->m8) == 0)
         {
             value13->vf0(1);
@@ -2813,10 +2813,10 @@ public:
     volatile long refCount;   // 0x00
 };
 
-class LocalNiObject
+class IFuncCallQuery
 {
 public:
-    virtual ~LocalNiObject();
+    virtual ~IFuncCallQuery();
 
     volatile long refCount;   // 0x08
 };
@@ -2826,13 +2826,13 @@ struct Holder
     ~Holder();
 
     Shared_BSScript_Stack_dtor* shared;   // 0x00
-    LocalNiObject* object;     // 0x08
+    IFuncCallQuery* object;     // 0x08
 };
 
 // Releases the held NiObject, then the shared object.
 Holder::~Holder()
 {
-    LocalNiObject* niObject = object;
+    IFuncCallQuery* niObject = object;
     if (niObject && _InterlockedDecrement(&niObject->refCount) == 0)
         delete niObject;
     Shared_BSScript_Stack_dtor* sharedObject = shared;
@@ -3107,21 +3107,21 @@ RefCountedPtr* BSTSmartPointer_operator_assign_BSScript_Array_BSTSmartPointerInt
 
 // @f4 0x14275d080
 namespace ns_BSTSmartPointer_operator_assign_CodeTasklet {
-struct RefCounted
+struct CodeTasklet
 {
 	virtual void* Dtor(unsigned int auiFlags);
-	long iRefCount;
+	long uiRefCount;
 };
 
-RefCounted** BSTSmartPointer_operator_assign_CodeTasklet(RefCounted** apThis, RefCounted* apRhs)
+CodeTasklet** BSTSmartPointer_operator_assign_CodeTasklet(CodeTasklet** apThis, CodeTasklet* apRhs)
 {
-	RefCounted* pOld = *apThis;
+	CodeTasklet* pOld = *apThis;
 	if (apRhs != pOld)
 	{
 		if (apRhs)
-			_InterlockedIncrement(&apRhs->iRefCount);
+			_InterlockedIncrement(&apRhs->uiRefCount);
 		*apThis = apRhs;
-		if (pOld && !_InterlockedDecrement(&pOld->iRefCount))
+		if (pOld && !_InterlockedDecrement(&pOld->uiRefCount))
 			pOld->Dtor(1);
 	}
 	return apThis;
@@ -3170,14 +3170,14 @@ SharedBlock** BSTSmartPointer_operator_assign_BSScript_EventRelay(SharedBlock** 
 // @f4 0x14275d180
 namespace ns_BSTSmartPointer_operator_assign_BSScript_Internal_IFuncCallQuery_BSScriptInternalVirtualMachine {
 // A reference-counted object; slot 0 is its deleting destructor.
-struct RefCounted {
+struct IFuncCallQuery {
     virtual void DeleteThis(uint32_t flags);
     long refCount;  // 08
 };
 
 // NiPointer / BSTSmartPointer.
 struct SmartPointer {
-    RefCounted* object;
+    IFuncCallQuery* object;
 
     SmartPointer* BSTSmartPointer_operator_assign_BSScript_Internal_IFuncCallQuery_BSScriptInternalVirtualMachine(const SmartPointer& other);
 };
@@ -3185,8 +3185,8 @@ struct SmartPointer {
 // operator=: take a reference to the other pointer's object and release the old one.
 SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_BSScript_Internal_IFuncCallQuery_BSScriptInternalVirtualMachine(const SmartPointer& aRhs)
 {
-    RefCounted* newObject = aRhs.object;
-    RefCounted* oldObject = object;
+    IFuncCallQuery* newObject = aRhs.object;
+    IFuncCallQuery* oldObject = object;
     if (newObject != oldObject)
     {
         if (newObject != NULL)
@@ -3205,15 +3205,15 @@ SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_BSScript_Internal_IF
 
 // @f4 0x14275d1c0
 namespace ns_BSTSmartPointer_operator_assign_BSScript_Internal_IFuncCallQuery_BSScriptInternalVirtualMachine_2 {
-struct RefCounted
+struct IFuncCallQuery
 {
 	virtual void* Dtor(unsigned int auiFlags);
 	long iRefCount;
 };
 
-RefCounted** BSTSmartPointer_operator_assign_BSScript_Internal_IFuncCallQuery_BSScriptInternalVirtualMachine_2(RefCounted** apThis, RefCounted* apRhs)
+IFuncCallQuery** BSTSmartPointer_operator_assign_BSScript_Internal_IFuncCallQuery_BSScriptInternalVirtualMachine_2(IFuncCallQuery** apThis, IFuncCallQuery* apRhs)
 {
-	RefCounted* pOld = *apThis;
+	IFuncCallQuery* pOld = *apThis;
 	if (apRhs != pOld)
 	{
 		if (apRhs)
@@ -3422,21 +3422,21 @@ Holder* BSTSmartPointer_operator_assign_BSScript_Struct_BSTSmartPointerIntrusive
 
 // @f4 0x14275d4a0
 namespace ns_BSTSmartPointer_operator_assign_BSScript_StructTypeInfo_BSScriptInternalVirtualMachine {
-struct RefCounted
+struct StructTypeInfo
 {
 	virtual void* Dtor(unsigned int auiFlags);
-	long iRefCount;
+	long uiRefCount;
 };
 
-RefCounted** BSTSmartPointer_operator_assign_BSScript_StructTypeInfo_BSScriptInternalVirtualMachine(RefCounted** apThis, RefCounted* apRhs)
+StructTypeInfo** BSTSmartPointer_operator_assign_BSScript_StructTypeInfo_BSScriptInternalVirtualMachine(StructTypeInfo** apThis, StructTypeInfo* apRhs)
 {
-	RefCounted* pOld = *apThis;
+	StructTypeInfo* pOld = *apThis;
 	if (apRhs != pOld)
 	{
 		if (apRhs)
-			_InterlockedIncrement(&apRhs->iRefCount);
+			_InterlockedIncrement(&apRhs->uiRefCount);
 		*apThis = apRhs;
-		if (pOld && !_InterlockedDecrement(&pOld->iRefCount))
+		if (pOld && !_InterlockedDecrement(&pOld->uiRefCount))
 			pOld->Dtor(1);
 	}
 	return apThis;
@@ -3599,7 +3599,7 @@ struct Object;
 struct Arg1;
 struct Type2_0;
 struct Type3_0;
-class Type4_98;
+class ObjectBindPolicy;
 
 struct Object
 {
@@ -3619,20 +3619,20 @@ struct Type2_0
 struct Type3_0
 {
 	char pad00[0x98];
-	Type4_98* p98;
+	ObjectBindPolicy* p98;
 };
 
-class Type4_98
+class ObjectBindPolicy
 {
 
 public:
 	virtual void V0();
-	virtual void V1(unsigned __int64);
+	virtual void EnsureBaseDataLoaded(unsigned __int64);
 };
 
 unsigned int BSTScrapSet_SetForEachConstShimFunctor_lambda_51394d9e_operator_call(Object* apThis, Arg1* akKey)
 {
-	apThis->p0->p0->p98->V1(akKey->u0);
+	apThis->p0->p0->p98->EnsureBaseDataLoaded(akKey->u0);
 	return BSContainer::Continue;
 }
 }   // namespace ns_BSTScrapSet_SetForEachConstShimFunctor_lambda_51394d9e_operator_call
@@ -3683,9 +3683,9 @@ namespace std
 }
 struct Virtual3
 {
-	virtual void F0();
-	virtual void F1();
-	virtual void F2();
+	virtual void _Copy();
+	virtual void _Move();
+	virtual void _Do_call();
 };
 
 void std_Func_class_operator_call_BSTSmartPointer_Object(char* apThis)
@@ -3693,7 +3693,7 @@ void std_Func_class_operator_call_BSTSmartPointer_Object(char* apThis)
 	Virtual3* pImpl = *reinterpret_cast<Virtual3**>(apThis + 0x18);
 	if (!pImpl)
 		std::_Xbad_function_call();
-	pImpl->F2();
+	pImpl->_Do_call();
 }
 }   // namespace ns_std_Func_class_operator_call_BSTSmartPointer_Object
 
@@ -4683,22 +4683,22 @@ namespace BSScript
 // @f4 0x14275edc0
 namespace ns_BSScript_Internal_WriteEventRelayFunctor_operator_call {
 struct Object;
-struct Object2;
+struct IHandleReaderWriter;
 struct Object3;
 
 struct Object
 {
     void* m0; // +0x0
-    Object2* m8; // +0x8
+    IHandleReaderWriter* m8; // +0x8
     void* m10; // +0x10
     unsigned char m18; // +0x18
 };
 
-struct Object2
+struct IHandleReaderWriter
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual unsigned char vf2(void*, void*);
+    virtual void GetHandleVersion();
+    virtual unsigned char WriteHandle(void*, void*);
 };
 
 struct Object3
@@ -4714,7 +4714,7 @@ unsigned int BSScript_Internal_WriteEventRelayFunctor_operator_call(Object* apAr
     int value2;
     if (apArg1->m18 != 0)
     {
-        if ((apArg1->m8->vf2(apArg1->m0, ahCObj)) != 0)
+        if ((apArg1->m8->WriteHandle(apArg1->m0, ahCObj)) != 0)
         {
             value = 0 + 1;
             goto L_3e;
@@ -8314,8 +8314,8 @@ struct StringMap {
         return root && root->BSTBTreePolicy_Search_BSFixedString_BSTScrapSet(key, index);
     }
 
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t m_id;
+    uint64_t m_string_m_stringAndFlag;
     StringTreeNode* root;
 };
 
@@ -8323,8 +8323,8 @@ struct StringMap {
 struct BuildReloadListFunctor {
     void BSScript_Internal_BuildReloadListFunctor_AddScriptToList(const BSFixedString& scriptName);
 
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t kVM;
+    uint64_t kScriptSet;
     StringArena* scriptList;
     StringMap seen;
 };
@@ -9020,7 +9020,7 @@ namespace ns_BSTArray_BSScript_Internal_SuspendedStack_BSTArrayHeapAllocator_Cle
 // generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
 struct Object;
 struct Object2;
-struct Object3;
+struct IFuncCallQuery;
 struct Object4;
 
 struct Object
@@ -9033,10 +9033,10 @@ struct Object
 struct Object2
 {
     Object4* m0; // +0x0
-    Object3* m8; // +0x8
+    IFuncCallQuery* m8; // +0x8
 };
 
-struct Object3
+struct IFuncCallQuery
 {
     virtual void* vf0(int);
     int m8; // +0x8
@@ -9073,7 +9073,7 @@ void BSTArray_BSScript_Internal_SuspendedStack_BSTArrayHeapAllocator_Clear(Objec
             {
                 if (cur->m8 != 0)
                 {
-                    Object3* value5 = cur->m8;
+                    IFuncCallQuery* value5 = cur->m8;
                     if (_InterlockedDecrement((long*)&cur->m8->m8) == 0)
                     {
                         value5->vf0(1);
@@ -9163,9 +9163,9 @@ void BSTArray_Clear_Array(FreeArray* self, bool abFreeMemory)
 
 // @f4 0x142762f80
 namespace ns_BSTArray_Clear_ObjectTypeInfo {
-struct RefCountedObject {
+struct ObjectTypeInfo {
     virtual void DeleteThis(uint32_t flags);
-    uint32_t refCount;
+    uint32_t uiRefCount;
 };
 
 struct RefCountedArray {
@@ -9179,10 +9179,10 @@ void BSTArray_Clear_ObjectTypeInfo(RefCountedArray* array, bool abFreeMemory)
         uint32_t count = array->base.size;
         if (count != 0) {
             size_t remaining = count;
-            RefCountedObject** entry = static_cast<RefCountedObject**>(array->allocator.data);
+            ObjectTypeInfo** entry = static_cast<ObjectTypeInfo**>(array->allocator.data);
             do {
-                RefCountedObject* object = *entry;
-                if (object && _InterlockedDecrement(reinterpret_cast<long*>(&object->refCount)) == 0) {
+                ObjectTypeInfo* object = *entry;
+                if (object && _InterlockedDecrement(reinterpret_cast<long*>(&object->uiRefCount)) == 0) {
                     object->DeleteThis(1);
                 }
                 ++entry;
@@ -9971,10 +9971,10 @@ void BSTBTreePolicy_DeleteNode_BSScript(void* apArg1, void* apNode, uint8_t abFr
 
 // @f4 0x142763d60
 namespace ns_BSTScatterTableKernel_DestructEntry_BSScript_ObjectTypeInfo_BSTSmartPointerIntrusiveRefCount {
-struct RefCounted
+struct ObjectTypeInfo
 {
 	virtual void* Dtor(unsigned int auiFlags);
-	long iRefCount;
+	long uiRefCount;
 };
 
 class BSFixedString
@@ -9992,8 +9992,8 @@ inline void* operator new(unsigned __int64, void* apWhere) throw()
 void BSTScatterTableKernel_DestructEntry_BSTSmartPointer_BSScript_ObjectTypeInfo(void** apEntry)
 {
 	apEntry[2] = 0;
-	RefCounted* pObject = static_cast<RefCounted*>(apEntry[1]);
-	if (pObject && !_InterlockedDecrement(&pObject->iRefCount))
+	ObjectTypeInfo* pObject = static_cast<ObjectTypeInfo*>(apEntry[1]);
+	if (pObject && !_InterlockedDecrement(&pObject->uiRefCount))
 		pObject->Dtor(1);
 	reinterpret_cast<BSFixedString*>(apEntry)->~BSFixedString();
 }
@@ -10391,7 +10391,7 @@ namespace BSScript
     struct Stack;
 }
 
-struct RefCountedObject
+struct IFuncCallQuery
 {
     virtual void Destroy(int);
     int refCount;
@@ -10455,8 +10455,8 @@ bool BSTCommonLLMessageQueueFunctionMessage::DoTryPop(BSScript::Internal::Functi
         aMessage.eType = elem->value.eType;
         BSTSmartPointer_operator_assign_BSScript_Stack_BSTSmartPointerIntrusiveRefCount_BSScriptInternalVirtualMachine((BSTSmartPointerStack*)((uint8_t*)&aMessage + 8), (BSTSmartPointerStack*)((uint8_t*)&elem->value + 8));
 
-        RefCountedObject* newRef = (RefCountedObject*)elem->value.pFuncQuery.ptr;
-        RefCountedObject* oldRef = (RefCountedObject*)aMessage.pFuncQuery.ptr;
+        IFuncCallQuery* newRef = (IFuncCallQuery*)elem->value.pFuncQuery.ptr;
+        IFuncCallQuery* oldRef = (IFuncCallQuery*)aMessage.pFuncQuery.ptr;
         if (newRef != oldRef)
         {
             if (newRef != 0)
@@ -10473,7 +10473,7 @@ bool BSTCommonLLMessageQueueFunctionMessage::DoTryPop(BSScript::Internal::Functi
             }
         }
 
-        RefCountedObject* freeList = (RefCountedObject*)this->pFreeList;
+        IFuncCallQuery* freeList = (IFuncCallQuery*)this->pFreeList;
         this->pHead = elem->next;
         BSScript_Internal_FunctionMessage_dtor(&elem->value);
 
@@ -11234,7 +11234,7 @@ struct TableEntry {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BSScriptInternalVirtualMachine_2(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
@@ -11264,7 +11264,7 @@ namespace ns_BSTScatterTableKernel_GetAt_BSScriptInternalVirtualMachine_5 {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSScriptInternalVirtualMachine_5(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
@@ -11294,7 +11294,7 @@ namespace ns_BSTScatterTableKernel_GetAt_BSScriptInternalVirtualMachine_6 {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSScriptInternalVirtualMachine_6(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
@@ -11324,7 +11324,7 @@ namespace ns_BSTScatterTableKernel_GetAt_BSScriptInternalVirtualMachine_7 {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSScriptInternalVirtualMachine_7(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
@@ -11354,7 +11354,7 @@ namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTSmartPo
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BSScriptInternalVirtualMachine_4(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
@@ -11417,7 +11417,7 @@ namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTSmartPo
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BSScriptInternalVirtualMachine_6(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
@@ -11447,7 +11447,7 @@ namespace ns_BSTScatterTableKernel_GetAt_BSScriptInternalVirtualMachine_8 {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSScriptInternalVirtualMachine_8(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
@@ -11554,7 +11554,7 @@ namespace ns_BSTScatterTableBase_GetAtImpl_ScriptNode {
 struct HashTable {
     uint32_t field_00;
     uint32_t capacity;
-    uint64_t field_08;
+    uint64_t m_next;
     HashEntry* sentinel;
     uint64_t field_18;
     HashEntry* entries;
@@ -11718,7 +11718,7 @@ namespace ns_BSTScatterTableBase_GetAtImpl_Internal_EventRelay {
 struct HashTable {
     uint32_t field_00;
     uint32_t capacity;
-    uint64_t field_08;
+    uint64_t m_next;
     HashEntry* sentinel;
     uint64_t field_18;
     HashEntry* entries;
@@ -11759,7 +11759,7 @@ namespace ns_BSTScatterTableBase_GetAtImpl_uint64_Object {
 struct HashTable {
     uint32_t field_00;
     uint32_t capacity;
-    uint64_t field_08;
+    uint64_t m_next;
     HashEntry* sentinel;
     uint64_t field_18;
     HashEntry* entries;
@@ -11800,7 +11800,7 @@ namespace ns_BSTScatterTableBase_GetAtImpl_Struct {
 struct HashTable {
     uint32_t field_00;
     uint32_t capacity;
-    uint64_t field_08;
+    uint64_t m_next;
     HashEntry* sentinel;
     uint64_t field_18;
     HashEntry* entries;
@@ -11894,7 +11894,7 @@ namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_0333d019_GetErrorMs
 
 struct MessageSource
 {
-    void* unk00;
+    void* mLock_CriticalSection_DebugInfo;
     void*** context;
     BSFixedString message;
 

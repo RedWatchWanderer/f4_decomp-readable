@@ -42,14 +42,14 @@ extern "C" void finishLoadedObjecthclScratchBufferDefinition(void* self)
 namespace ns_cleanupLoadedObjecthclScratchBufferDefinition {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hclScratchBufferDefinition;
 
-struct Object
+struct hclScratchBufferDefinition
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthclScratchBufferDefinition(Object* p)
+void cleanupLoadedObjecthclScratchBufferDefinition(hclScratchBufferDefinition* p)
 {
     p->vf0(0);
 }
@@ -113,11 +113,11 @@ namespace ns_hclScratchBufferDefinition_dtor {
 extern const void* const hkBaseObject_vftable[];
 
 // The Havok container heap allocator; slot 4 frees a buffer.
-struct HeapAllocator {
+struct hkMemoryAllocator {
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void BufFree(void* buffer, int32_t bytes);
 };
 // The allocator instance (hkContainerHeapAllocator::s_alloc).
@@ -143,7 +143,7 @@ void hclScratchBufferDefinition::hclScratchBufferDefinition_dtor()
     m_triangleIndices_m_size = 0;
     if (m_triangleIndices_m_capacityAndFlags >= 0)
     {
-        reinterpret_cast<HeapAllocator*>(hkContainerHeapAllocator_s_alloc)->BufFree(m_triangleIndices_m_data, (m_triangleIndices_m_capacityAndFlags & 0x3fffffff) * static_cast<int32_t>(sizeof(uint16_t)));
+        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->BufFree(m_triangleIndices_m_data, (m_triangleIndices_m_capacityAndFlags & 0x3fffffff) * static_cast<int32_t>(sizeof(uint16_t)));
     }
     m_triangleIndices_m_data = NULL;
     m_triangleIndices_m_capacityAndFlags = static_cast<int32_t>(0x80000000);
@@ -183,10 +183,10 @@ void hclScratchBufferDefinition_operator_delete(void* p, hk_size_t nbytes)
 // @f4 0x141dffcb0
 namespace ns_hclScratchBufferDefinition_scalar_deleting_dtor {
 // Reference: saved FNV hkxmaterialeffectclass.cpp ClearAndNotify; local task-0851 allocator/TLS helpers. Target final vtable is RTTI hkBaseObject.
-struct Allocator {virtual void slot0();virtual void slot1();virtual void slot2();virtual void slot3();virtual void ReturnMemory(void*,unsigned);};extern Allocator hkContainerHeapAllocator_s_alloc;
-struct Array {unsigned short* data;int count;unsigned capacity;void Clear(Allocator* allocator){unsigned cap=capacity;count=0;if((cap&0x80000000)==0)allocator->ReturnMemory(data,(cap&0x3fffffff)*2);data=0;capacity=0x80000000;}};
+struct hkMemoryAllocator {virtual void slot0();virtual void blockAlloc();virtual void blockFree();virtual void bufAlloc();virtual void ReturnMemory(void*,unsigned);};extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
+struct Array {unsigned short* data;int count;unsigned capacity;void Clear(hkMemoryAllocator* allocator){unsigned cap=capacity;count=0;if((cap&0x80000000)==0)allocator->ReturnMemory(data,(cap&0x3fffffff)*2);data=0;capacity=0x80000000;}};
 extern unsigned hkMemoryRouter_s_memoryRouter;extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned);
-struct Callback{virtual void slot0();virtual void slot1();virtual void Notify(void*,unsigned);};
+struct Callback{virtual void slot0();virtual void blockAlloc();virtual void Notify(void*,unsigned);};
 struct ThreadData{
 void* field0;
 void* field8;

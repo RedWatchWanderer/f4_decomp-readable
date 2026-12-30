@@ -243,8 +243,8 @@ struct PipboyArray : PipboyValue {
   PipboyObject **items;
 };
 
-struct ValueOwner {
-  virtual ~ValueOwner();
+struct Actor {
+  virtual ~Actor();
   virtual float current(const ActorValue *);
   virtual float permanent(const ActorValue *);
   virtual float base(const ActorValue *);
@@ -261,7 +261,7 @@ struct ValueOwner {
 };
 struct PlayerValues {
   char actorState[0x58];
-  ValueOwner values;
+  Actor values;
 };
 struct PipboySpecialData {
   void *vtable;
@@ -289,7 +289,7 @@ unsigned PipboySpecialData_ProcessEvent(PipboySpecialData *sink, ActorValue *con
       float current = pPlayer_2->values.current(attribute);
       item->get<PipboyScalar<int>>(PipboySpecialData_SpecialValueKeySC)
           ->set(static_cast<int>(current));
-      ValueOwner &owner = pPlayer_2->values;
+      Actor &owner = pPlayer_2->values;
       float total = owner.totalModifier(attribute);
       item->get<PipboyScalar<int>>(PipboySpecialData_SpecialModifierKeySC)->set(static_cast<int>(total));
       PipboyDataGroup_UnlockDataGroup(group);

@@ -2411,7 +2411,7 @@ struct HashTable
     uint32_t limit;    // 08
     uint32_t unk0C;    // 0C
     void* end;         // 10
-    int unk18;
+    int m_version;
     HashEntry* buckets;  // 20
 };
 

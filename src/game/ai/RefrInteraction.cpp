@@ -454,7 +454,7 @@ struct RefrInteraction;
 struct Object2;
 struct Object3;
 struct Actor;
-struct Object5;
+struct NiRefObject;
 struct Object6;
 
 struct RefrInteraction
@@ -483,18 +483,18 @@ struct Actor
     unsigned char m20; // +0x20
 };
 
-struct Object5
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8; // +0x8
+    virtual void* DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 struct Object6
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8; // +0x8
+    virtual void* DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -517,11 +517,11 @@ bool RefrInteraction::GetActor(Object2* arspActor)
         arspActor->m0 = (Actor*)tmp;
         if (value3 != 0)
         {
-            Object5* sub = (Object5*)&value3->m20;
-            long result2 = _InterlockedDecrement((long*)&sub->m8);
+            NiRefObject* sub = (NiRefObject*)&value3->m20;
+            long result2 = _InterlockedDecrement((long*)&sub->m_uiRefCount);
             if (((result2) & 0x3ff) == 0)
             {
-                sub->vf1();
+                sub->DeleteThis();
             }
         }
     }
@@ -529,10 +529,10 @@ bool RefrInteraction::GetActor(Object2* arspActor)
     if (tmp != 0)
     {
         Object6* sub2 = (Object6*)&tmp->m20;
-        long result4 = _InterlockedDecrement((long*)&sub2->m8);
+        long result4 = _InterlockedDecrement((long*)&sub2->m_uiRefCount);
         if (((result4) & 0x3ff) == 0)
         {
-            sub2->vf1();
+            sub2->DeleteThis();
         }
         value10 = result4;
     }
@@ -2394,7 +2394,7 @@ struct TableEntry {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_RefrInteraction_2(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)

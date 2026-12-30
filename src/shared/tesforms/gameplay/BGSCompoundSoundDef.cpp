@@ -878,30 +878,30 @@ void BSTArrayBase_dtor(BSTArrayBase* base);
 
 struct Resolution;
 
-struct Attenuation {
+struct BSIAttenuationCharacteristics {
     virtual void reserved0();
-    virtual void reserved1();
-    virtual void reserved2();
+    virtual void GetMaxDistance();
+    virtual void GetAttenCurve();
     virtual float getVolume(float value);
 };
 
-struct OutputModel {
+struct BSISoundOutputModel {
     virtual void reserved0();
-    virtual void reserved1();
-    virtual void reserved2();
-    virtual void reserved3();
-    virtual void reserved4();
-    virtual void reserved5();
-    virtual void reserved6();
-    virtual void reserved7();
-    virtual void reserved8();
-    virtual Attenuation* getAttenuation();
+    virtual void DoGetUsesHRTF();
+    virtual void DoGetHasSpeakerBias();
+    virtual void DoGetSpeakerBias();
+    virtual void DoGetAttenuatesWithDistance();
+    virtual void DoGetUseDoppler();
+    virtual void DoGetUseSoSDelay();
+    virtual void DoGetAudibility();
+    virtual void DoGetSupportedInputChannels();
+    virtual BSIAttenuationCharacteristics* getAttenuation();
 };
 
-struct DescriptorInterface {
+struct BSISoundDescriptor {
     virtual void reserved0();
     virtual bool resolve(Resolution* resolution, float value, void* extraData);
-    virtual void reserved2();
+    virtual void DoMultiResolve();
     virtual bool audibilityTest(float value);
 };
 
@@ -933,7 +933,7 @@ struct Resolution {
     unsigned alternateID;
     unsigned flags;
     void* playback;
-    OutputModel* output;
+    BSISoundOutputModel* output;
     void* category;
     Monitors monitors;
 };
@@ -952,7 +952,7 @@ struct Descriptor {
 
 struct Owner {
     unsigned char reserved[0x20];
-    DescriptorInterface descriptor;
+    BSISoundDescriptor descriptor;
 };
 
 void BSTArray_CopyTo_BSAudioMonitor(Monitors* source, Monitors* destination);
@@ -960,7 +960,7 @@ void BSTArray_CopyTo_BSAudioMonitor(Monitors* source, Monitors* destination);
 __int64 BGSCompoundSoundDef_lambda_517a2518_operator_call(Descriptor* descriptor, Owner* apDescriptor)  // src: PC_PDB_2019 0x1402ce950
 {
     if (apDescriptor != 0) {
-        DescriptorInterface* iface = &apDescriptor->descriptor;
+        BSISoundDescriptor* iface = &apDescriptor->descriptor;
         if (iface->audibilityTest(*descriptor->volume)) {
             if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
                 BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -985,7 +985,7 @@ __int64 BGSCompoundSoundDef_lambda_517a2518_operator_call(Descriptor* descriptor
             void* files = descriptor->sources->elements;
             if (iface->resolve(&knewResolution, *descriptor->volume, files) && knewResolution.output != 0) {
                 float volume;
-                Attenuation* attenuation = knewResolution.output->getAttenuation();
+                BSIAttenuationCharacteristics* attenuation = knewResolution.output->getAttenuation();
                 if (attenuation != 0)
                     volume = attenuation->getVolume(*descriptor->volume);
                 else
@@ -2193,8 +2193,8 @@ struct EntryTable {
     uint32_t count;
     uint32_t field_08;
     uint32_t field_0c;
-    uint64_t field_10;
-    uint64_t field_18;
+    uint64_t EntryPages_Root_pVoidPrev;
+    uint64_t EntryPages_Root_pVoidNext;
     Entry* entries;
 };
 
@@ -2586,8 +2586,8 @@ extern "C" int BSTSetBase_SetForEachShimFunctor_MaxAudibleDistanceFunctor_operat
 
 // @f4 0x1402cff40
 namespace ns_AudibilityTestFunctor_operator_call {
-struct Handler { virtual void Method0(); virtual void Method1(); virtual void Method2(); virtual bool Test(float); };
-struct Object { uint64_t a, b, c, d; Handler handler; };
+struct BSISoundDescriptor { virtual void Method0(); virtual void DoResolve(); virtual void DoMultiResolve(); virtual bool Test(float); };
+struct Object { uint64_t a, b, c, d; BSISoundDescriptor handler; };
 struct State { float value; bool result; };
 int AudibilityTestFunctor_operator_call(State* state, Object* apDescriptor)
 {

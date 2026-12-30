@@ -736,9 +736,9 @@ void ScaleformGFxAS3AvmDisplayObjSetAS3Obj(AvmDisplayObj* obj, DisplayObject* p)
 
 // @f4 0x1420ce2d0
 namespace ns_Scaleform_GFx_AS3_AvmDisplayObj_SetAS3ObjCollectible {
-struct Object;
+struct AvmDisplayObj;
 
-struct Object
+struct AvmDisplayObj
 {
     uint8_t pad0[0x8];
     unsigned char m8; // +0x8
@@ -748,7 +748,7 @@ struct Object
 
 void Scaleform_GFx_AS3_SPtr_SetPtr_DisplayObject(void*);
 
-void Scaleform_GFx_AS3_AvmDisplayObj_SetAS3ObjCollectible(Object* apArg1)
+void Scaleform_GFx_AS3_AvmDisplayObj_SetAS3ObjCollectible(AvmDisplayObj* apArg1)
 {
     Scaleform_GFx_AS3_SPtr_SetPtr_DisplayObject(&apArg1->m8);
     apArg1->m10 = 0;
@@ -1497,7 +1497,7 @@ void Value::SetBoolUnsafe(bool v)
 namespace ns_Scaleform_GFx_AS3_AvmDisplayObjContainer_SetChildIndex {
 struct Outer;
 
-struct Object;
+struct AvmDisplayObjContainer;
 
 struct DisplayObjectBase {
     virtual void unk00();
@@ -1576,7 +1576,7 @@ struct Container {
     uint8_t flags;
 };
 
-struct Object {
+struct AvmDisplayObjContainer {
     uint8_t unk00[0x18];
     Container* container;
 };
@@ -1586,7 +1586,7 @@ void Scaleform_GFx_DisplayList_RemoveEntryAtIndex(Container* container, Containe
 void Scaleform_GFx_DisplayList_AddEntryAtIndex(Container* container, Container* container2, uint64_t index, DisplayObjectBase* entry);
 void Scaleform_RefCountNTSImpl_Release(Outer*);
 
-bool Scaleform_GFx_AS3_AvmDisplayObjContainer_SetChildIndex(Object* object, DisplayObjectBase* ch, uint32_t index)
+bool Scaleform_GFx_AS3_AvmDisplayObjContainer_SetChildIndex(AvmDisplayObjContainer* object, DisplayObjectBase* ch, uint32_t index)
 {
     Container* container = object->container;
     if (index >= container->count)
@@ -1731,7 +1731,7 @@ struct Source
     void* worker;
 };
 
-struct Worker
+struct DisplayObject
 {
     virtual void unk00();
     virtual void unk08();
@@ -1804,7 +1804,7 @@ bool Scaleform_GFx_Value_ObjectInterface_SetCxform(void* unusedTag, Source* pdat
             void* worker = pdata->worker;
             Scaleform_GFx_DisplayObjectBase_SetCxform(worker, cx);
 
-            ((Worker*)worker)->unk1a8(0);
+            ((DisplayObject*)worker)->unk1a8(0);
             return true;
         }
     }
@@ -3098,15 +3098,15 @@ namespace Scaleform
 // @f4 0x1420d05b0
 namespace ns_Scaleform_Render_ImageDelegate_SetMatrix {
 struct ImageDelegate;
-struct Object2;
+struct Image;
 
 struct ImageDelegate
 {
     uint8_t pad0[0x28];
-    Object2* pImage; // +0x28
+    Image* pImage; // +0x28
 };
 
-struct Object2
+struct Image
 {
     virtual void vf0();
     virtual void vf1();
@@ -3133,7 +3133,7 @@ void Scaleform_Render_ImageDelegate_SetMatrix(ImageDelegate* apArg1)
 
 // @f4 0x1420d05c0
 namespace ns_Scaleform_Render_ImageDelegate_SetMatrixInverse {
-struct Object {
+struct Image {
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
@@ -3158,7 +3158,7 @@ struct ImageDelegate {
     uint64_t pTexture;
     uint64_t pUpdateSync;
     uint64_t pInverseMatrix;
-    Object* pImage;
+    Image* pImage;
 };
 
 void Scaleform_Render_ImageDelegate_SetMatrixInverse(ImageDelegate* holder)
@@ -5683,7 +5683,7 @@ struct MemoryManagerVtbl
     void (*unk60)(MemoryManager* self, void* block);
 };
 
-struct Object
+struct Value
 {
     uint32_t flags;
     RefCountedBlock* block;
@@ -5693,9 +5693,9 @@ struct Object
 
 extern MemoryManager* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_GFx_AS3_Value_ReleaseInternal(Object* object);
+void Scaleform_GFx_AS3_Value_ReleaseInternal(Value* object);
 
-void Scaleform_GFx_AS3_Value_SetUndefined(Object* object)
+void Scaleform_GFx_AS3_Value_SetUndefined(Value* object)
 {
     uint32_t flags = object->flags;
     int type = flags & 0x1f;
@@ -8435,16 +8435,16 @@ void Scaleform_Render_Image_TextureLost(void* self, int flag)
 
 // @f4 0x1420d83b0
 namespace ns_Scaleform_Render_ImageDelegate_TextureLost {
-struct Object;
-struct Object2;
+struct ImageDelegate;
+struct Image;
 
-struct Object
+struct ImageDelegate
 {
     uint8_t pad0[0x28];
-    Object2* m28; // +0x28
+    Image* pImage; // +0x28
 };
 
-struct Object2
+struct Image
 {
     virtual void vf0();
     virtual void vf1();
@@ -8474,9 +8474,9 @@ struct Object2
 };
 
 
-void Scaleform_Render_ImageDelegate_TextureLost(Object* apArg1)
+void Scaleform_Render_ImageDelegate_TextureLost(ImageDelegate* apArg1)
 {
-    apArg1->m28->vf24();
+    apArg1->pImage->vf24();
 }
 }   // namespace ns_Scaleform_Render_ImageDelegate_TextureLost
 
@@ -8937,16 +8937,16 @@ template void InstantiateVtable<ThunkOwner>();
 
 // @f4 0x1420d8980
 namespace ns_Scaleform_GFx_AS3_AvmSprite_ToAvmDispContainerBase_AS3_All {
-struct Object;
+struct AvmSprite;
 
-struct Object
+struct AvmSprite
 {
     uint8_t pad0[0x48];
     unsigned char m48; // +0x48
 };
 
 
-void* Scaleform_GFx_AS3_AvmSprite_ToAvmDispContainerBase(Object* apArg1)
+void* Scaleform_GFx_AS3_AvmSprite_ToAvmDispContainerBase(AvmSprite* apArg1)
 {
     if (apArg1 != 0)
     {
@@ -11202,15 +11202,15 @@ bool Scaleform_Render_Image_Unmap()
 // @f4 0x1420da730
 namespace ns_Scaleform_Render_ImageDelegate_Unmap {
 struct ImageDelegate;
-struct Object2;
+struct Image;
 
 struct ImageDelegate
 {
     uint8_t pad0[0x28];
-    Object2* pImage; // +0x28
+    Image* pImage; // +0x28
 };
 
-struct Object2
+struct Image
 {
     virtual void vf0();
     virtual void vf1();
@@ -11563,7 +11563,7 @@ struct Image
     void* unknown018;
 };
 
-struct Interface
+struct ImageUpdateSync
 {
     virtual void unknown000() = 0;
     virtual void unknown008(ImageUpdate* update) = 0;
@@ -11571,7 +11571,7 @@ struct Interface
 
 bool Scaleform_Render_Image_Update_ImageUpdate(Image* object, ImageUpdate* pupdate)
 {
-    Interface* pointer = (Interface*)object->unknown018;
+    ImageUpdateSync* pointer = (ImageUpdateSync*)object->unknown018;
     if (pointer != NULL)
     {
         pointer->unknown008(pupdate);
@@ -15439,7 +15439,7 @@ void VM::exec_dxns(CallFrame* cf, unsigned long index)
 namespace ns_Scaleform_GFx_AS3_VM_exec_equals {
 struct Object;
 struct Object2;
-struct Object3;
+struct MemoryHeap;
 struct VM;
 
 struct Object
@@ -15456,7 +15456,7 @@ struct Object2
     int32_t m0;
 };
 
-struct Object3
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -15485,7 +15485,7 @@ struct Object5
     uint8_t m0;
 };
 
-extern Object3* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" Object5* Scaleform_GFx_AS3_AbstractEqual(void*, void*, void*, void*);
 extern "C" void Scaleform_GFx_AS3_Value_SetBool(void*, uint8_t);
 extern "C" void Scaleform_GFx_AS3_Value_ReleaseInternal(void*);
@@ -15709,10 +15709,10 @@ struct TypeInfo;
 extern TypeInfo Scaleform_GFx_AS3_fl_VerifyErrorTI;
 
 
-class Callable
+class XMLSupport
 {
 public:
-    virtual ~Callable();
+    virtual ~XMLSupport();
     virtual void Slot01();
     virtual void Slot02();
     virtual void Slot03();
@@ -15723,7 +15723,7 @@ public:
     virtual CheckResult Slot08(VM& vm, void* argument);
 
     uint8_t unk08[0x20];
-    bool enabled;  // 28
+    bool Enabled;  // 28
 };
 
 class VM
@@ -15733,13 +15733,13 @@ public:
     void exec_esc_xelem();
 
     uint8_t unk00[0x38];
-    Callable* callable;  // 38
+    XMLSupport* callable;  // 38
     void* argument;      // 40
 };
 
 void VM::exec_esc_xelem()
 {
-    if (!callable->enabled) {
+    if (!callable->Enabled) {
         Error error;
         ThrowErrorInternal(*Scaleform_GFx_AS3_VM_Error_ctor(&error, 1001, *this), Scaleform_GFx_AS3_fl_VerifyErrorTI);
         error.message.Release();
@@ -18027,7 +18027,7 @@ struct VM;
 struct Object2;
 struct Object3;
 struct Object4;
-struct Object5;
+struct MemoryHeap;
 
 struct VM
 {
@@ -18055,7 +18055,7 @@ struct Object4
     int m0;
 };
 
-struct Object5
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -18072,7 +18072,7 @@ struct Object5
     virtual void vf12(Object4*);
 };
 
-extern Object5* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 Object2* Scaleform_GFx_AS3_AbstractEqual(void*, void*, void*, void*);
 void Scaleform_GFx_AS3_Value_ReleaseInternal(Object3*);
 
@@ -18260,7 +18260,7 @@ int VM::exec_ifge(long v)
 
 // @f4 0x1420e6b80
 namespace ns_Scaleform_GFx_AS3_VM_exec_ifgt {
-class Allocator
+class MemoryHeap
 {
 public:
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
@@ -18269,7 +18269,7 @@ public:
     virtual void Free(void* block);     // 0x60
 };
 
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct Value
 {
@@ -18342,7 +18342,7 @@ struct VM;
 struct Object2;
 struct Object3;
 struct Object4;
-struct Object5;
+struct MemoryHeap;
 
 struct VM
 {
@@ -18370,7 +18370,7 @@ struct Object4
     int32_t m0;
 };
 
-struct Object5
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -18387,7 +18387,7 @@ struct Object5
     virtual void vf12(Object4*);
 };
 
-extern Object5* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 Object2* Scaleform_GFx_AS3_AbstractLessThan(void*, void*, void*, void*);
 void Scaleform_GFx_AS3_Value_ReleaseInternal(Object3*);
 
@@ -18443,7 +18443,7 @@ struct VM;
 struct Object2;
 struct Object3;
 struct Object4;
-struct Object5;
+struct MemoryHeap;
 
 struct VM
 {
@@ -18471,7 +18471,7 @@ struct Object4
     int m0;
 };
 
-struct Object5
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -18488,7 +18488,7 @@ struct Object5
     virtual void vf12(Object4*);
 };
 
-extern Object5* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 Object2* Scaleform_GFx_AS3_AbstractLessThan(void*, void*, void*, void*);
 void Scaleform_GFx_AS3_Value_ReleaseInternal(Object3*);
 
@@ -18835,7 +18835,7 @@ int VM::exec_ifngt(long v)
 
 // @f4 0x1420e71f0
 namespace ns_Scaleform_GFx_AS3_VM_exec_ifnle {
-class Allocator
+class MemoryHeap
 {
 public:
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
@@ -18844,7 +18844,7 @@ public:
     virtual void Free(void* block);     // 0x60
 };
 
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct Value
 {
@@ -18999,12 +18999,12 @@ int32_t VM::exec_ifnlt(long v)
 
 // @f4 0x1420e7410
 namespace ns_Scaleform_GFx_AS3_VM_exec_ifstricteq {
-struct Object;
+struct MemoryHeap;
 struct Object2;
 struct VM;
 struct Object4;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -19042,7 +19042,7 @@ struct Object4
     void* m0;
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 bool Scaleform_GFx_AS3_StrictEqual(Object4*, Object4*);
 void Scaleform_GFx_AS3_Value_ReleaseInternal(void*);
 
@@ -19870,7 +19870,7 @@ namespace ns_Scaleform_GFx_AS3_VM_exec_lookupswitch {
 struct VM;
 struct Object2;
 struct Object3;
-struct Object4;
+struct MemoryHeap;
 
 struct VM
 {
@@ -19894,7 +19894,7 @@ struct Object3
     int m0; // +0x0
 };
 
-struct Object4
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -19911,7 +19911,7 @@ struct Object4
     virtual void vf12(void*);
 };
 
-extern Object4* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_GFx_AS3_Value_ReleaseInternal(void*);
 
 int32_t VM::exec_lookupswitch()
@@ -21911,7 +21911,7 @@ void State::exec_pop()
 
 // @f4 0x1420eb5d0
 namespace ns_Scaleform_GFx_AS3_VM_exec_pop {
-struct VObject {
+struct MemoryHeap {
     virtual void Unk_00();
     virtual void Unk_01();
     virtual void Unk_02();
@@ -21941,7 +21941,7 @@ __int64 Scaleform_GFx_AS3_VM_exec_pop(__int64 obj)
             ptr2 = *(__int64*)(ptr + 8);
             *(int*)ptr2 -= 1;
             if (*(int*)ptr2 == 0) {
-                ((VObject*)Scaleform_Memory_pGlobalHeap)->Unk_0C(ptr2);
+                ((MemoryHeap*)Scaleform_Memory_pGlobalHeap)->Unk_0C(ptr2);
             }
             *(int*)ptr &= -544;
             *(__int64*)(ptr + 8) = 0;
@@ -23936,7 +23936,7 @@ namespace Scaleform
 
 // @f4 0x1420ec710
 namespace ns_Scaleform_GFx_AS3_VM_exec_returnvalue {
-class Allocator
+class MemoryHeap
 {
 public:
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
@@ -23945,7 +23945,7 @@ public:
     virtual void Free(void* block);     // 0x60
 };
 
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct Value
 {

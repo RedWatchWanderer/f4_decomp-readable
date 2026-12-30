@@ -1256,7 +1256,7 @@ uint32_t FormNameCollector::Console_lambda_02321fea_operator_call(TESForm* apFor
 // @f4 0x14125f710
 namespace ns_Console_lambda_8a87c8c0_operator_call {
 struct Object;
-struct Object2;
+struct NiRefObject;
 
 struct Object
 {
@@ -1266,11 +1266,11 @@ struct Object
     unsigned char m20;
 };
 
-struct Object2
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1();
-    int m8;
+    virtual void DeleteThis();
+    int m_uiRefCount;
 };
 
 extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(void*, void*);
@@ -1278,7 +1278,7 @@ extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocati
 unsigned char Console_lambda_8a87c8c0_operator_call(void* apArg1, void* ahRef, void* apArg3)
 {
     Object* spref;
-    Object2* sub;
+    NiRefObject* sub;
     long result2;
     spref = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(ahRef, &spref);
@@ -1298,11 +1298,11 @@ unsigned char Console_lambda_8a87c8c0_operator_call(void* apArg1, void* ahRef, v
     }
     if (spref != 0)
     {
-        sub = (Object2*)&spref->m20;
-        result2 = _InterlockedExchangeAdd((long*)&sub->m8, -1);
+        sub = (NiRefObject*)&spref->m20;
+        result2 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
         if (((result2 - 1) & 0x3ff) == 0)
         {
-            sub->vf1();
+            sub->DeleteThis();
         }
     }
     return value3;
@@ -1312,7 +1312,7 @@ unsigned char Console_lambda_8a87c8c0_operator_call(void* apArg1, void* ahRef, v
 // @f4 0x14125f780
 namespace ns_Console_lambda_8a87c8c0_helper_func_cdecl {
 struct Object;
-struct Object2;
+struct NiRefObject;
 
 struct Object
 {
@@ -1322,11 +1322,11 @@ struct Object
     unsigned char m20;
 };
 
-struct Object2
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8;
+    virtual void* DeleteThis();
+    int m_uiRefCount;
 };
 
 void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(void*, void*);
@@ -1334,7 +1334,7 @@ void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive
 unsigned char Console_lambda_8a87c8c0_helper_func_cdecl(void* ahRef, void* apArg2)
 {
     Object* tmp;
-    Object2* sub;
+    NiRefObject* sub;
     long result2;
     void* result3;
     tmp = 0;
@@ -1355,11 +1355,11 @@ unsigned char Console_lambda_8a87c8c0_helper_func_cdecl(void* ahRef, void* apArg
     }
     if (tmp != 0)
     {
-        sub = (Object2*)&tmp->m20;
-        result2 = _InterlockedExchangeAdd((long*)&sub->m8, -1);
+        sub = (NiRefObject*)&tmp->m20;
+        result2 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
         if (((result2 - 1) & 0x3ff) == 0)
         {
-            result3 = sub->vf1();
+            result3 = sub->DeleteThis();
         }
     }
     return value3;
@@ -4692,17 +4692,17 @@ void atexit_Console_QueuedCommandArray()
 
 // @f4 0x142bf0af0
 namespace ns_atexit_Console_spNonRefPick3D {
-struct RefObject
+struct NiRefObject
 {
-    virtual ~RefObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
     volatile long refs;
 };
-extern RefObject* Console_spNonRefPick3D;
+extern NiRefObject* Console_spNonRefPick3D;
 
 void atexit_Console_spNonRefPick3D()
 {
-    RefObject* object = Console_spNonRefPick3D;
+    NiRefObject* object = Console_spNonRefPick3D;
     if (object && _InterlockedDecrement(&object->refs) == 0)
         object->DeleteThis();
 }

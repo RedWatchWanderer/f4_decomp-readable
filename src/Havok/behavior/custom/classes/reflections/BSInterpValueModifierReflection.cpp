@@ -18,14 +18,14 @@ void finishLoadedObjectBSInterpValueModifier(void* apThis)
 namespace ns_cleanupLoadedObjectBSInterpValueModifier {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct BSInterpValueModifier;
 
-struct Object
+struct BSInterpValueModifier
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjectBSInterpValueModifier(Object* p)
+void cleanupLoadedObjectBSInterpValueModifier(BSInterpValueModifier* p)
 {
     p->vf0(0);
 }

@@ -28,16 +28,16 @@ void hkVdbCommandWriter_flush(hkVdbCommandWriter* self)
 namespace ns_hkVdbCommandWriter_dtor {
 struct Object;
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
-extern Allocator hkContainerDebugAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerDebugAllocator_s_alloc;
 extern const void* const hkVdbCommandWriter_vftable[];
 extern const void* const hkBaseObject_vftable[];
 void hkVdbCommandWriter_flush(Object*);
@@ -60,8 +60,8 @@ void hkVdbCommandWriter_dtor(hkVdbCommandWriter* writer)
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff);
-        Allocator* allocator = &hkContainerDebugAllocator_s_alloc;
-        allocator->unk20(writer->data, bytes);
+        hkMemoryAllocator* allocator = &hkContainerDebugAllocator_s_alloc;
+        allocator->bufFree(writer->data, bytes);
     }
     writer->data = 0;
     writer->count = static_cast<int32_t>(0x80000000u);
@@ -72,27 +72,27 @@ void hkVdbCommandWriter_dtor(hkVdbCommandWriter* writer)
 // @f4 0x141a9e090
 namespace ns_hkVdbCommandWriter_isOk {
 struct Object;
-struct Object2;
+struct hkStreamWriter;
 
 struct Object
 {
     uint8_t pad0[0x20];
-    Object2* m20; // +0x20
+    hkStreamWriter* m20; // +0x20
 };
 
-struct Object2
+struct hkStreamWriter
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4(void*);
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void isOk(void*);
 };
 
 
 void* hkVdbCommandWriter_isOk(Object* apArg1, void* apArg2)
 {
-    apArg1->m20->vf4(apArg2);
+    apArg1->m20->isOk(apArg2);
     return apArg2;
 }
 }   // namespace ns_hkVdbCommandWriter_isOk
@@ -141,16 +141,16 @@ namespace ns_hkArray_char_hkContainerDebugAllocator_dtor {
 // addr: 0x1416dd8e0
 // src: reasoned from disassembly
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
-extern Allocator hkContainerDebugAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerDebugAllocator_s_alloc;
 
 void hkArray_char_hkContainerDebugAllocator_dtor(ByteBuffer* buffer)
 {
@@ -159,8 +159,8 @@ void hkArray_char_hkContainerDebugAllocator_dtor(ByteBuffer* buffer)
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff);
-        Allocator* allocator = &hkContainerDebugAllocator_s_alloc;
-        allocator->unk20(buffer->data, bytes);
+        hkMemoryAllocator* allocator = &hkContainerDebugAllocator_s_alloc;
+        allocator->bufFree(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -188,15 +188,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkVdbCommandWriter_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -216,16 +216,16 @@ namespace ns_hkArray_char_hkContainerDebugAllocator_clearAndDeallocate {
 // addr: 0x1416dd8e0
 // src: reasoned from disassembly
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
-extern Allocator hkContainerDebugAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerDebugAllocator_s_alloc;
 
 void hkArray_char_hkContainerDebugAllocator_clearAndDeallocate(ByteBuffer* buffer)
 {
@@ -234,8 +234,8 @@ void hkArray_char_hkContainerDebugAllocator_clearAndDeallocate(ByteBuffer* buffe
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff);
-        Allocator* allocator = &hkContainerDebugAllocator_s_alloc;
-        allocator->unk20(buffer->data, bytes);
+        hkMemoryAllocator* allocator = &hkContainerDebugAllocator_s_alloc;
+        allocator->bufFree(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);

@@ -1312,11 +1312,11 @@ namespace ns_BSTIntrusiveRBTree_Rotate_ScrapHeap_FreeTreeNode_uint64_FreeTreeNod
 // Left rotation of a red-black tree about a_node: the parent pointer shares its word with the colour bit (bit 0).
 struct TreeNode
 {
-	void* unk00;
-	void* unk08;
-	void* unk10;
-	void* unk18;
-	void* unk20;
+	void* pChange;
+	void* RefCount;
+	void* pNative;
+	void* pRenderer;
+	void* pParent;
 	TreeNode* left;
 	TreeNode* right;
 	uintptr_t parentAndColor;

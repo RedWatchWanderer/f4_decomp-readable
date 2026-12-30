@@ -543,7 +543,7 @@ void hkTrackerTypeTreeCache_operator_delete(GameObject* object, uint64_t index)
 namespace ns_hkTrackerTypeTreeCache_scalar_deleting_dtor {
 struct hkTrackerTypeTreeCache;
 struct Object2;
-struct Object3;
+struct hkMemoryAllocator;
 
 struct hkTrackerTypeTreeCache
 {
@@ -563,14 +563,14 @@ struct hkTrackerTypeTreeCache
 struct Object2
 {
     uint8_t pad0[0x58];
-    Object3* m58; // +0x58
+    hkMemoryAllocator* m58; // +0x58
 };
 
-struct Object3
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2(void*, int);
+    virtual void blockAlloc();
+    virtual void blockFree(void*, int);
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
@@ -596,7 +596,7 @@ void* hkTrackerTypeTreeCache_scalar_deleting_dtor(hkTrackerTypeTreeCache* apArg1
             value6 = apArg1->ma;
         }
         Object2* result6 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        result6->m58->vf2(apArg1, value6);
+        result6->m58->blockFree(apArg1, value6);
     }
     return apArg1;
 }

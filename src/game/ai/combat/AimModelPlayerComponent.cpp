@@ -750,22 +750,22 @@ extern "C" BSTArray_ctor_AimModelPlayerComponent_Struct* BSTSmallArray_AimModelP
 
 // @f4 0x1408457a0
 namespace ns_BSTArray_dtor_AimModelPlayerComponent {
-struct ObjectReferenceCount {
+struct NiRefObject {
     virtual void Destroy();
     virtual void DeleteThis();
 
-    long referenceCount;
+    long m_uiRefCount;
 
     void Release()
     {
-        if (((_InterlockedExchangeAdd(&referenceCount, -1) - 1) & 0x3ff) == 0)
+        if (((_InterlockedExchangeAdd(&m_uiRefCount, -1) - 1) & 0x3ff) == 0)
             DeleteThis();
     }
 };
 
 struct WorldObject {
     unsigned char objectState[0x20];
-    ObjectReferenceCount handle;
+    NiRefObject handle;
 };
 
 struct TrackedEntry {
@@ -829,9 +829,9 @@ void TrackedArray::BSTArray_dtor_AimModelPlayerComponent()
 // @f4 0x1408458a0
 namespace ns_AimModelPlayerComponent_dtor {
 // src: modding community (BSHandleRefObject: reference count in the low 10 bits at +8, DeleteThis is vtable slot 1)
-class HandleRefObject {
+class NiRefObject {
 public:
-    virtual ~HandleRefObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
 
     volatile long handleRefCount;  // 08
@@ -840,7 +840,7 @@ public:
 // src: modding community (TESObjectREFR: its BSHandleRefObject base at +0x20)
 struct Actor {
     uint8_t unk00[0x20];
-    HandleRefObject handleRef;  // 20
+    NiRefObject handleRef;  // 20
 };
 
 // src: reasoned name. An object with a member at +0x10 and a reference at +0xe0.
@@ -858,7 +858,7 @@ void AimModel_Component_dtor(AimModelPlayerComponent* object);  // the base part
 void AimModelPlayerComponent_dtor(AimModelPlayerComponent* object)
 {
     if (object->spSnapTarget) {
-        HandleRefObject* ref = &object->spSnapTarget->handleRef;
+        NiRefObject* ref = &object->spSnapTarget->handleRef;
         if ((_InterlockedDecrement(&ref->handleRefCount) & 0x3FF) == 0) {
             ref->DeleteThis();
         }
@@ -942,7 +942,7 @@ extern "C" ActorTarget* AimModelPlayerComponent_ActorTarget_scalar_deleting_dtor
 namespace ns_AimModelPlayerComponent_scalar_deleting_dtor {
 struct AimModelPlayerComponent;
 struct Actor;
-struct Object3;
+struct NiRefObject;
 
 struct AimModelPlayerComponent
 {
@@ -958,11 +958,11 @@ struct Actor
     unsigned char m20; // +0x20
 };
 
-struct Object3
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void* vf1(int);
-    int m8; // +0x8
+    virtual void* DeleteThis(int);
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -977,11 +977,11 @@ void* AimModelPlayerComponent_scalar_deleting_dtor(AimModelPlayerComponent* apAr
 {
     if (apArg1->spSnapTarget != 0)
     {
-        Object3* sub = (Object3*)&apArg1->spSnapTarget->m20;
-        long result = _InterlockedExchangeAdd((long*)&sub->m8, -1);
+        NiRefObject* sub = (NiRefObject*)&apArg1->spSnapTarget->m20;
+        long result = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
         if (((result - 1) & 0x3ff) == 0)
         {
-            sub->vf1(apArg2);
+            sub->DeleteThis(apArg2);
         }
     }
     BSTArray_dtor_AimModelPlayerComponent(&apArg1->m10);

@@ -26,24 +26,24 @@ public:
 extern BSAudio& BSAudioManager_QInstance() throw();
 extern bool BSAudioManager_GetSoundHandleFromResolution(BSAudio* self, BSSoundHandle& arHandle, const BSISoundDescriptor::Resolution& arRes, unsigned int auiUsageFlags) throw();
 
-struct Attenuation {
+struct BSIAttenuationCharacteristics {
     virtual void Unk_00();
-    virtual void Unk_01();
-    virtual void Unk_02();
+    virtual void GetMaxDistance();
+    virtual void GetAttenCurve();
     virtual float GetAttenuation(float afDist);
 };
 
-struct OutputModel {
+struct BSISoundOutputModel {
     virtual void Unk_00();
-    virtual void Unk_01();
-    virtual void Unk_02();
-    virtual void Unk_03();
-    virtual void Unk_04();
-    virtual void Unk_05();
-    virtual void Unk_06();
-    virtual void Unk_07();
-    virtual void Unk_08();
-    virtual Attenuation* GetAttenuation();
+    virtual void DoGetUsesHRTF();
+    virtual void DoGetHasSpeakerBias();
+    virtual void DoGetSpeakerBias();
+    virtual void DoGetAttenuatesWithDistance();
+    virtual void DoGetUseDoppler();
+    virtual void DoGetUseSoSDelay();
+    virtual void DoGetAudibility();
+    virtual void DoGetSupportedInputChannels();
+    virtual BSIAttenuationCharacteristics* GetAttenuation();
 };
 
 struct RequestArray {
@@ -65,7 +65,7 @@ struct BSISoundDescriptor::Resolution {
     uint32_t unk10;
     uint32_t unk14;
     void* unk18;
-    OutputModel* pOutputModel;
+    BSISoundOutputModel* pOutputModel;
     void* unk28;
     RequestArray requests;
 
@@ -195,7 +195,7 @@ static __forceinline float ComputeAttenuation(const BSISoundDescriptor::Resoluti
 {
     float atten = 0.0f;
     if (arRes.pOutputModel) {
-        Attenuation* pAtten = arRes.pOutputModel->GetAttenuation();
+        BSIAttenuationCharacteristics* pAtten = arRes.pOutputModel->GetAttenuation();
         if (pAtten)
             atten = pAtten->GetAttenuation(afDist);
         else

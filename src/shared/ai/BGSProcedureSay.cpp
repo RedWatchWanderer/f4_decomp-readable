@@ -1021,16 +1021,16 @@ extern "C" void* BGSProcedureTyped_QExpectedParamType_kProcedureSayParamTypes(vo
 namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureSayParamTypes {
 class BGSProcedureBase;
 
-class ProcedureParameter
+class IPackageDataTypeCheck
 {
 public:
-    virtual ~ProcedureParameter();
+    virtual ~IPackageDataTypeCheck();
     virtual uint32_t GetType() const;
 };
 
 struct ProcedureParameterInfo
 {
-    const ProcedureParameter* parameter;
+    const IPackageDataTypeCheck* parameter;
     const char* name;
     const char* description;
 };

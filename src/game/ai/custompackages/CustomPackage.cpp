@@ -127,7 +127,7 @@ void CustomActorPackageData_dtor(CustomActorPackageData* apThis)
 namespace ns_CustomActorPackageData_SaveGame {
 struct BGSSaveFormBuffer;
 struct PackageData;
-struct ProcState;
+struct IProcedureTreeExecState;
 
 struct BGSSaveFormBuffer
 {
@@ -146,7 +146,7 @@ struct PackageData
     unsigned short m38;
 };
 
-struct ProcState
+struct IProcedureTreeExecState
 {
     virtual void s0();
     virtual void s1();
@@ -198,10 +198,10 @@ void CustomActorPackageData_SaveGame(char* thisPtr, BGSSaveFormBuffer* apSaveGam
     }
     if (*(void* *)&((fields::CustomActorPackageData *)thisPtr)->pProcedureExecState != 0)
     {
-        void* name = ((ProcState*)*(void* *)&((fields::CustomActorPackageData *)thisPtr)->pProcedureExecState)->s5();
+        void* name = ((IProcedureTreeExecState*)*(void* *)&((fields::CustomActorPackageData *)thisPtr)->pProcedureExecState)->s5();
         const char* str = (const char*)BSFixedString_QString(name);
         BGSSaveGameBuffer_SaveString(apSaveGameBuffer, str, 0);
-        ((ProcState*)*(void* *)&((fields::CustomActorPackageData *)thisPtr)->pProcedureExecState)->s6(apSaveGameBuffer, thisPtr);
+        ((IProcedureTreeExecState*)*(void* *)&((fields::CustomActorPackageData *)thisPtr)->pProcedureExecState)->s6(apSaveGameBuffer, thisPtr);
     }
     else
     {
@@ -373,8 +373,8 @@ public:
 // src: reasoned layout from this function: the handler for that type (slot 2 takes the object)
 class CustomPackageHandler {
 public:
-    virtual void v00(); virtual void v01();
-    virtual void v02(IProcedureTreeExecState* object);
+    virtual void v00(); virtual void Create();
+    virtual void Destroy(IProcedureTreeExecState* object);
 };
 
 class CustomPackageRegistry;
@@ -396,7 +396,7 @@ void CustomActorPackageData_ClearProcedureExecState(CustomActorPackageData* data
         void* key = object->QType();
         CustomPackageHandler* handler = BSTFactoryManager_GetFactory_IProcedureTreeExecState(BSTSingletonImplicit_QInstance_IProcedureTreeExecState(), key);
         if (handler) {
-            handler->v02(object);
+            handler->Destroy(object);
         }
     }
     data->pProcedureExecState = 0;

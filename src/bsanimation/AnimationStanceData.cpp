@@ -782,88 +782,88 @@ void NiBinaryStreamLoad<AnimationBoneTransform>(NiBinaryStream& stream, Animatio
 
 // @f4 0x1416af390
 namespace ns_NiBinaryStreamLoad_NiPoint3 {
-class Stream {
+class NiBinaryStream {
 public:
     virtual void Unknown00();
     virtual void Unknown08();
-    virtual void Unknown10();
-    virtual void Unknown18();
-    virtual void Unknown20();
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
     virtual uint64_t Read(void* buffer, uint64_t size);   // 0x28
 
-    uint64_t position;   // 0x08
+    uint64_t m_uiAbsoluteCurrentPos;   // 0x08
     void NiBinaryStreamLoad_NiPoint3(void* buffer, uint32_t count);
 };
 
-void Stream::NiBinaryStreamLoad_NiPoint3(void* apValue, uint32_t auiNumEls)
+void NiBinaryStream::NiBinaryStreamLoad_NiPoint3(void* apValue, uint32_t auiNumEls)
 {
-    position += Read(apValue, (uint64_t)auiNumEls * 12);
+    m_uiAbsoluteCurrentPos += Read(apValue, (uint64_t)auiNumEls * 12);
 }
 }   // namespace ns_NiBinaryStreamLoad_NiPoint3
 
 // @f4 0x1416af3c0
 namespace ns_NiStreamLoadBinary_char_NiBinaryStream {
 // A byte stream.  src: reasoned name
-struct Stream {
+struct NiBinaryStream {
     virtual void Unknown00();
     virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
     virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x28
-    uint64_t position;
+    uint64_t m_uiAbsoluteCurrentPos;
 
     void NiStreamLoadBinary_char_AnimationStanceData(void* buffer);
 };
 
 // Reads 1 bytes and moves on by what was read.
-void Stream::NiStreamLoadBinary_char_AnimationStanceData(void* value)
+void NiBinaryStream::NiStreamLoadBinary_char_AnimationStanceData(void* value)
 {
-    position += Read(value, 1);
+    m_uiAbsoluteCurrentPos += Read(value, 1);
 }
 }   // namespace ns_NiStreamLoadBinary_char_NiBinaryStream
 
 // @f4 0x1416af3e0
 namespace ns_NiStreamLoadBinary_AnimationBoneTransform {
 // A byte stream.  src: reasoned name
-struct Stream {
+struct NiBinaryStream {
     virtual void Unknown00();
     virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
     virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x28
-    uint64_t position;
+    uint64_t m_uiAbsoluteCurrentPos;
 
     void NiStreamLoadBinary_AnimationBoneTransform(void* buffer);
 };
 
 // Reads 28 bytes and moves on by what was read.
-void Stream::NiStreamLoadBinary_AnimationBoneTransform(void* value)
+void NiBinaryStream::NiStreamLoadBinary_AnimationBoneTransform(void* value)
 {
-    position += Read(value, 28);
+    m_uiAbsoluteCurrentPos += Read(value, 28);
 }
 }   // namespace ns_NiStreamLoadBinary_AnimationBoneTransform
 
 // @f4 0x1416af400
 namespace ns_NiStreamLoadBinary_NiPoint3 {
 // A byte stream.  src: reasoned name
-struct Stream {
+struct NiBinaryStream {
     virtual void Unknown00();
     virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
     virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x28
-    uint64_t position;
+    uint64_t m_uiAbsoluteCurrentPos;
 
     void NiStreamLoadBinary_NiPoint3(void* buffer);
 };
 
 // Reads 12 bytes and moves on by what was read.
-void Stream::NiStreamLoadBinary_NiPoint3(void* value)
+void NiBinaryStream::NiStreamLoadBinary_NiPoint3(void* value)
 {
-    position += Read(value, 12);
+    m_uiAbsoluteCurrentPos += Read(value, 12);
 }
 }   // namespace ns_NiStreamLoadBinary_NiPoint3
 

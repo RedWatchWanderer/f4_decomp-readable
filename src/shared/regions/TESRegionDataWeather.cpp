@@ -77,12 +77,12 @@ TESRegionDataWeather* TESRegionDataWeather::TESRegionDataWeather_ctor_2(const TE
 namespace ns_TESRegionDataWeather_ctor_TESRegionData {
 uint64_t TESRegionData_ctor_2();
 uint64_t TESWeatherList_ctor(uint64_t);
-class DispatchInterface_41 {
+class TESRegionDataWeather {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t GetID() = 0;
 };
 uint64_t TESWeatherList_CopyComponent(uint64_t, uint64_t, uint32_t);
 
@@ -97,7 +97,7 @@ uint64_t TESRegionDataWeather_ctor_TESRegionData(uint64_t self, const TESRegionD
     *reinterpret_cast<uint8_t*>(self + 0x8) = static_cast<uint8_t>(static_cast<uint32_t>(value4));
     const uint8_t value6 = aData->cPriority;
     *reinterpret_cast<uint8_t*>(self + 0xa) = static_cast<uint8_t>(static_cast<uint32_t>(value6));
-    const uint64_t callResult3 = reinterpret_cast<DispatchInterface_41*>(reinterpret_cast<uint64_t>(aData))->Invoke();
+    const uint64_t callResult3 = reinterpret_cast<TESRegionDataWeather*>(reinterpret_cast<uint64_t>(aData))->GetID();
     if (static_cast<uint32_t>(callResult3) != 3) {
         return self;
     }

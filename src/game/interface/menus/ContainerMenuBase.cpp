@@ -137,10 +137,10 @@ bool DisableHeavyItemsFunc::IsItemTooHeavy(const BGSInventoryItem& arItem, unsig
 
 // @f4 0x140b0a090
 namespace ns_ContainerMenuBase_dtor {
-struct VObject {
+struct FXQuantityMenu {
     virtual void Unk_00(int);
 };
-struct VObject2 {
+struct BSGFxShaderFXTarget {
     virtual void Unk_00(int);
 };
 struct VObject3 {
@@ -254,12 +254,12 @@ void ContainerMenuBase_dtor(__int64 obj)
     __int64 ptr = *(__int64 *)&((fields::ContainerMenuBase *)obj)->pQuantityMenu_mc__Myptr;
     if (ptr != 0) {
         *(__int64*)ptr;
-        ((VObject*)ptr)->Unk_00(1);
+        ((FXQuantityMenu*)ptr)->Unk_00(1);
     }
     __int64 ptr2 = *(__int64 *)&((fields::ContainerMenuBase *)obj)->pItemCard_mc__Myptr;
     if (ptr2 != 0) {
         *(__int64*)ptr2;
-        ((VObject2*)ptr2)->Unk_00(1);
+        ((BSGFxShaderFXTarget*)ptr2)->Unk_00(1);
     }
     __int64 ptr3 = *(__int64 *)&((fields::ContainerMenuBase *)obj)->pContainerInventory_mc__Myptr;
     if (ptr3 != 0) {
@@ -1623,7 +1623,7 @@ namespace ns_ContainerMenuBase_lambda_7fe1c1d2_operator_call {
 // Lambda comparing an inventory item with its successor (src: PDB 1.10.155).
 
 // src: PDB 1.10.155 - BGSInventoryItem::Stack
-struct InventoryStack
+struct IValidFunc
 {
     virtual bool dtr_Stack(const void** auiStackID, unsigned int a3) = 0; // src: PDB 1.10.155
 };
@@ -1632,9 +1632,9 @@ struct InventoryStack
 struct InventoryItemPair
 {
     const void* pObject;        // +0x00 item[0].pObject
-    InventoryStack* pStack;     // +0x08 item[0].spStackData.pPtr
+    IValidFunc* pStack;     // +0x08 item[0].spStackData.pPtr
     const void* pNextObject;    // +0x10 item[1].pObject
-    InventoryStack* pNextStack; // +0x18 item[1].spStackData.pPtr
+    IValidFunc* pNextStack; // +0x18 item[1].spStackData.pPtr
 };
 
 extern "C" bool InventoryUserUIUtils_ShouldPerformPartialUpdate(const void* aStackID, const void* aItems, bool aStackHasVtable,
@@ -1770,14 +1770,14 @@ struct Stack {
 struct InventoryItem {
   TESBoundObject *object;
 };
-struct StackFilter {
+struct IValidFunc {
   virtual bool Accept(InventoryItem &, unsigned);
 };
 extern bool InventoryUserUIUtils_ShouldPerformPartialUpdate(const TESBoundObject *, void *, bool, bool);
 struct UpdateFilter {
   void *items;
   bool *updateWeapons, *updateArmor;
-  StackFilter *filter;
+  IValidFunc *filter;
   bool accept(InventoryItem &item, unsigned index) const {
     const TESBoundObject *object = item.object;
     return InventoryUserUIUtils_ShouldPerformPartialUpdate(object, items, *updateWeapons, *updateArmor) &&
@@ -2508,14 +2508,14 @@ struct Stack {
 struct InventoryItem {
   TESBoundObject *object;
 };
-struct StackFilter {
+struct IValidFunc {
   virtual bool Accept(InventoryItem &, unsigned);
 };
 extern bool InventoryUserUIUtils_ShouldPerformPartialUpdate(const TESBoundObject *, void *, bool, bool);
 struct UpdateFilter {
   void *items;
   bool *updateWeapons, *updateArmor;
-  StackFilter *filter;
+  IValidFunc *filter;
   bool accept(InventoryItem &item, unsigned index) const {
     const TESBoundObject *object = item.object;
     return InventoryUserUIUtils_ShouldPerformPartialUpdate(object, items, *updateWeapons, *updateArmor) &&
@@ -2739,23 +2739,23 @@ void InventoryUserUIInterface_UpdateInventory_Full_ContainerMenuBase(char* self,
 
 // @f4 0x140b0fbe0
 namespace ns_BSGFxObject_make_unique_ptr_char_20 {
-struct Object {
+struct BSGFxShaderFXTarget {
     virtual void* Destroy(unsigned int flags);
 };
 
-Object* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* source, void* argument);
+BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* source, void* argument);
 void* MemoryManager_Allocate(void* heap, unsigned __int64 size, unsigned int alignment, bool flag);
 void MemoryManager_UpdateInitState(void* heap, void* state);
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
 // Constructs a new object from a source and stores it in a smart-pointer slot, releasing the old one.
-void BSGFxObject_make_unique_ptr_char_20(Object** arPointer, char* arParam1, void* arParam2)
+void BSGFxObject_make_unique_ptr_char_20(BSGFxShaderFXTarget** arPointer, char* arParam1, void* arParam2)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
-    Object* created;
+    BSGFxShaderFXTarget* created;
     if (memory) {
         if (arParam1)
             arParam1 += 8;
@@ -2814,23 +2814,23 @@ void BSGFxObject_make_unique_ptr_char_25(std::unique_ptr<BSGFxShaderFXTarget>& a
 
 // @f4 0x140b0fd80
 namespace ns_BSGFxObject_make_unique_ptr_char_27 {
-struct Object {
+struct BSGFxShaderFXTarget {
     virtual void* Destroy(unsigned int flags);
 };
 
-Object* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* source, void* argument);
+BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* source, void* argument);
 void* MemoryManager_Allocate(void* heap, unsigned __int64 size, unsigned int alignment, bool flag);
 void MemoryManager_UpdateInitState(void* heap, void* state);
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
 // Constructs a new object from a source and stores it in a smart-pointer slot, releasing the old one.
-void BSGFxObject_make_unique_ptr_char_27(Object** arPointer, char* arParam1, void* arParam2)
+void BSGFxObject_make_unique_ptr_char_27(BSGFxShaderFXTarget** arPointer, char* arParam1, void* arParam2)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
-    Object* created;
+    BSGFxShaderFXTarget* created;
     if (memory) {
         if (arParam1)
             arParam1 += 8;
@@ -2853,23 +2853,23 @@ void BSGFxObject_make_unique_ptr_char_27(Object** arPointer, char* arParam1, voi
 
 // @f4 0x140b0fe50
 namespace ns_BSGFxObject_make_unique_ptr_char_30 {
-struct Object {
+struct BSGFxShaderFXTarget {
     virtual void* Destroy(unsigned int flags);
 };
 
-Object* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* source, void* argument);
+BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* source, void* argument);
 void* MemoryManager_Allocate(void* heap, unsigned __int64 size, unsigned int alignment, bool flag);
 void MemoryManager_UpdateInitState(void* heap, void* state);
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
 // Constructs a new object from a source and stores it in a smart-pointer slot, releasing the old one.
-void BSGFxObject_make_unique_ptr_char_30(Object** arPointer, char* arParam1, void* arParam2)
+void BSGFxObject_make_unique_ptr_char_30(BSGFxShaderFXTarget** arPointer, char* arParam1, void* arParam2)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
-    Object* created;
+    BSGFxShaderFXTarget* created;
     if (memory) {
         if (arParam1)
             arParam1 += 8;
@@ -2928,23 +2928,23 @@ void BSGFxObject_make_unique_ptr_char_54(std::unique_ptr<BSGFxShaderFXTarget>& a
 
 // @f4 0x140b0fff0
 namespace ns_BSGFxObject_make_unique_ptr_char_60 {
-struct Object {
+struct BSGFxShaderFXTarget {
     virtual void* Destroy(unsigned int flags);
 };
 
-Object* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* source, void* argument);
+BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* source, void* argument);
 void* MemoryManager_Allocate(void* heap, unsigned __int64 size, unsigned int alignment, bool flag);
 void MemoryManager_UpdateInitState(void* heap, void* state);
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
 // Constructs a new object from a source and stores it in a smart-pointer slot, releasing the old one.
-void BSGFxObject_make_unique_ptr_char_60(Object** arPointer, char* arParam1, void* arParam2)
+void BSGFxObject_make_unique_ptr_char_60(BSGFxShaderFXTarget** arPointer, char* arParam1, void* arParam2)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
-    Object* created;
+    BSGFxShaderFXTarget* created;
     if (memory) {
         if (arParam1)
             arParam1 += 8;

@@ -585,20 +585,20 @@ void RegisterForCellReadyToApplyDecals(BSTEventSink<TESCellReadyToApplyDecalsEve
 
 // @f4 0x140435280
 namespace ns_TESObjectREFR_Events_SendCommandModeEnter {
-struct RefCounted
+struct NiRefObject
 {
     virtual void field_00();
     virtual void DeleteThis();
-    long refCount;
+    long m_uiRefCount;
 
     void AddRef()
     {
-        _InterlockedIncrement(&refCount);
+        _InterlockedIncrement(&m_uiRefCount);
     }
 
     void Release()
     {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
+        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
             DeleteThis();
     }
 };
@@ -609,7 +609,7 @@ struct TESObjectREFR
     uint64_t SourceFiles;
     uint64_t field_10;
     uint64_t field_18;
-    RefCounted base;
+    NiRefObject base;
 };
 
 struct ObjectRef
@@ -651,20 +651,20 @@ void TESObjectREFR_Events_SendCommandModeEnter(const ObjectRef* reference)
 // @f4 0x140435340
 namespace ns_TESObjectREFR_Events_SendCommandModeExit {
 
-struct RefCounted
+struct NiRefObject
 {
     virtual void field_00();
     virtual void DeleteThis();
-    long refCount;
+    long m_uiRefCount;
 
     void AddRef()
     {
-        _InterlockedIncrement(&refCount);
+        _InterlockedIncrement(&m_uiRefCount);
     }
 
     void Release()
     {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
+        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
             DeleteThis();
     }
 };
@@ -675,7 +675,7 @@ struct TESObjectREFR
     uint64_t SourceFiles;
     uint64_t field_10;
     uint64_t field_18;
-    RefCounted base;
+    NiRefObject base;
 };
 
 struct ObjectRef
@@ -718,20 +718,20 @@ void TESObjectREFR_Events_SendCommandModeExit(const ObjectRef* reference)
 // @f4 0x1404359b0
 namespace ns_TESObjectREFR_Events_SendEnterBleedout {
 
-struct RefCounted
+struct NiRefObject
 {
     virtual void field_00();
     virtual void DeleteThis();
-    long refCount;
+    long m_uiRefCount;
 
     void AddRef()
     {
-        _InterlockedIncrement(&refCount);
+        _InterlockedIncrement(&m_uiRefCount);
     }
 
     void Release()
     {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
+        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
             DeleteThis();
     }
 };
@@ -742,7 +742,7 @@ struct TESObjectREFR
     uint64_t SourceFiles;
     uint64_t field_10;
     uint64_t field_18;
-    RefCounted base;
+    NiRefObject base;
 };
 
 struct ObjectRef
@@ -785,20 +785,20 @@ void TESObjectREFR_Events_SendEnterBleedout(const ObjectRef* reference)
 // @f4 0x140435a70
 namespace ns_TESObjectREFR_Events_SendEnterSneaking {
 
-struct RefCounted
+struct NiRefObject
 {
     virtual void field_00();
     virtual void DeleteThis();
-    long refCount;
+    long m_uiRefCount;
 
     void AddRef()
     {
-        _InterlockedIncrement(&refCount);
+        _InterlockedIncrement(&m_uiRefCount);
     }
 
     void Release()
     {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
+        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
             DeleteThis();
     }
 };
@@ -809,7 +809,7 @@ struct TESObjectREFR
     uint64_t SourceFiles;
     uint64_t field_10;
     uint64_t field_18;
-    RefCounted base;
+    NiRefObject base;
 };
 
 struct ObjectRef
@@ -852,20 +852,20 @@ void TESObjectREFR_Events_SendEnterSneaking(const ObjectRef* reference)
 // @f4 0x140435b30
 namespace ns_TESObjectREFR_Events_SendEscortWaitStart {
 
-struct RefCounted
+struct NiRefObject
 {
     virtual void field_00();
     virtual void DeleteThis();
-    long refCount;
+    long m_uiRefCount;
 
     void AddRef()
     {
-        _InterlockedIncrement(&refCount);
+        _InterlockedIncrement(&m_uiRefCount);
     }
 
     void Release()
     {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
+        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
             DeleteThis();
     }
 };
@@ -876,7 +876,7 @@ struct TESObjectREFR
     uint64_t SourceFiles;
     uint64_t field_10;
     uint64_t field_18;
-    RefCounted base;
+    NiRefObject base;
 };
 
 struct ObjectRef
@@ -919,20 +919,20 @@ void TESObjectREFR_Events_SendEscortWaitStart(const ObjectRef* reference)
 // @f4 0x140435bf0
 namespace ns_TESObjectREFR_Events_SendEscortWaitStop {
 
-struct RefCounted
+struct NiRefObject
 {
     virtual void field_00();
     virtual void DeleteThis();
-    long refCount;
+    long m_uiRefCount;
 
     void AddRef()
     {
-        _InterlockedIncrement(&refCount);
+        _InterlockedIncrement(&m_uiRefCount);
     }
 
     void Release()
     {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
+        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
             DeleteThis();
     }
 };
@@ -943,7 +943,7 @@ struct TESObjectREFR
     uint64_t SourceFiles;
     uint64_t field_10;
     uint64_t field_18;
-    RefCounted base;
+    NiRefObject base;
 };
 
 struct ObjectRef
@@ -1071,20 +1071,20 @@ void TESObjectREFR_Events::SendHit(const HitData& arHitData)
 
 // @f4 0x1404365f0
 namespace ns_TESObjectREFR_Events_SendInitScript {
-struct RefCounted
+struct NiRefObject
 {
     virtual void field_00();
     virtual void DeleteThis();
-    long refCount;
+    long m_uiRefCount;
 
     void AddRef()
     {
-        _InterlockedIncrement(&refCount);
+        _InterlockedIncrement(&m_uiRefCount);
     }
 
     void Release()
     {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
+        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
             DeleteThis();
     }
 };
@@ -1095,7 +1095,7 @@ struct TESObjectREFR
     uint64_t SourceFiles;
     uint64_t field_10;
     uint64_t field_18;
-    RefCounted base;
+    NiRefObject base;
 };
 
 struct ObjectRef
@@ -1136,20 +1136,20 @@ void TESObjectREFR_Events_SendInitScript(const ObjectRef* reference)
 
 // @f4 0x140436e10
 namespace ns_TESObjectREFR_Events_SendPickpocketFailed {
-struct RefCounted
+struct NiRefObject
 {
     virtual void field_00();
     virtual void DeleteThis();
-    long refCount;
+    long m_uiRefCount;
 
     void AddRef()
     {
-        _InterlockedIncrement(&refCount);
+        _InterlockedIncrement(&m_uiRefCount);
     }
 
     void Release()
     {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
+        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
             DeleteThis();
     }
 };
@@ -1160,7 +1160,7 @@ struct TESObjectREFR
     uint64_t SourceFiles;
     uint64_t field_10;
     uint64_t field_18;
-    RefCounted base;
+    NiRefObject base;
 };
 
 struct ObjectRef
@@ -1202,20 +1202,20 @@ void TESObjectREFR_Events_SendPickpocketFailed(const ObjectRef* reference)
 // @f4 0x140437140
 namespace ns_TESObjectREFR_Events_SendReset {
 
-struct RefCounted
+struct NiRefObject
 {
     virtual void field_00();
     virtual void DeleteThis();
-    long refCount;
+    long m_uiRefCount;
 
     void AddRef()
     {
-        _InterlockedIncrement(&refCount);
+        _InterlockedIncrement(&m_uiRefCount);
     }
 
     void Release()
     {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
+        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
             DeleteThis();
     }
 };
@@ -1226,7 +1226,7 @@ struct TESObjectREFR
     uint64_t SourceFiles;
     uint64_t field_10;
     uint64_t field_18;
-    RefCounted base;
+    NiRefObject base;
 };
 
 struct ObjectRef
@@ -1282,20 +1282,20 @@ void TESObjectREFR_Events_SendSwitchRaceCompleteEvent(const NiPointer<TESObjectR
 
 // @f4 0x140438460
 namespace ns_TESObjectREFR_Events_SendActorForOnPCDialogueTarget {
-struct RefCounted
+struct NiRefObject
 {
     virtual void field_00();
     virtual void DeleteThis();
-    long refCount;
+    long m_uiRefCount;
 
     void AddRef()
     {
-        _InterlockedIncrement(&refCount);
+        _InterlockedIncrement(&m_uiRefCount);
     }
 
     void Release()
     {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
+        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
             DeleteThis();
     }
 };
@@ -1306,7 +1306,7 @@ struct TESObjectREFR
     uint64_t SourceFiles;
     uint64_t field_10;
     uint64_t field_18;
-    RefCounted base;
+    NiRefObject base;
 };
 
 struct ObjectRef
@@ -1347,20 +1347,20 @@ void TESObjectREFR_Events_SendActorForOnPCDialogueTarget(const ObjectRef* refere
 
 // @f4 0x1404385e0
 namespace ns_TESObjectREFR_Events_SendOnPlayerHealTeammate {
-struct RefCounted
+struct NiRefObject
 {
     virtual void field_00();
     virtual void DeleteThis();
-    long refCount;
+    long m_uiRefCount;
 
     void AddRef()
     {
-        _InterlockedIncrement(&refCount);
+        _InterlockedIncrement(&m_uiRefCount);
     }
 
     void Release()
     {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
+        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
             DeleteThis();
     }
 };
@@ -1371,7 +1371,7 @@ struct TESObjectREFR
     uint64_t SourceFiles;
     uint64_t field_10;
     uint64_t field_18;
-    RefCounted base;
+    NiRefObject base;
 };
 
 struct ObjectRef
@@ -1412,20 +1412,20 @@ void TESObjectREFR_Events_SendOnPlayerHealTeammate(const ObjectRef* reference)
 
 // @f4 0x1404386a0
 namespace ns_TESObjectREFR_Events_SendOnPlayerCompanionDismiss {
-struct RefCounted
+struct NiRefObject
 {
     virtual void field_00();
     virtual void DeleteThis();
-    long refCount;
+    long m_uiRefCount;
 
     void AddRef()
     {
-        _InterlockedIncrement(&refCount);
+        _InterlockedIncrement(&m_uiRefCount);
     }
 
     void Release()
     {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
+        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
             DeleteThis();
     }
 };
@@ -1436,7 +1436,7 @@ struct TESObjectREFR
     uint64_t SourceFiles;
     uint64_t field_10;
     uint64_t field_18;
-    RefCounted base;
+    NiRefObject base;
 };
 
 struct ObjectRef
@@ -1477,20 +1477,20 @@ void TESObjectREFR_Events_SendOnPlayerCompanionDismiss(const ObjectRef* referenc
 
 // @f4 0x140438880
 namespace ns_TESObjectREFR_Events_SendOnPlayerCreateRobot {
-struct RefCounted
+struct NiRefObject
 {
     virtual void field_00();
     virtual void DeleteThis();
-    long refCount;
+    long m_uiRefCount;
 
     void AddRef()
     {
-        _InterlockedIncrement(&refCount);
+        _InterlockedIncrement(&m_uiRefCount);
     }
 
     void Release()
     {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
+        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
             DeleteThis();
     }
 };
@@ -1501,7 +1501,7 @@ struct TESObjectREFR
     uint64_t SourceFiles;
     uint64_t field_10;
     uint64_t field_18;
-    RefCounted base;
+    NiRefObject base;
 };
 
 struct ObjectRef
@@ -1542,20 +1542,20 @@ void TESObjectREFR_Events_SendOnPlayerCreateRobot(const ObjectRef* reference)
 
 // @f4 0x140438b30
 namespace ns_TESObjectREFR_Events_SendOnPlayerEnterVertibird {
-struct RefCounted
+struct NiRefObject
 {
     virtual void field_00();
     virtual void DeleteThis();
-    long refCount;
+    long m_uiRefCount;
 
     void AddRef()
     {
-        _InterlockedIncrement(&refCount);
+        _InterlockedIncrement(&m_uiRefCount);
     }
 
     void Release()
     {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
+        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
             DeleteThis();
     }
 };
@@ -1566,7 +1566,7 @@ struct TESObjectREFR
     uint64_t SourceFiles;
     uint64_t field_10;
     uint64_t field_18;
-    RefCounted base;
+    NiRefObject base;
 };
 
 struct ObjectRef
@@ -1607,20 +1607,20 @@ void TESObjectREFR_Events_SendOnPlayerEnterVertibird(const ObjectRef* reference)
 
 // @f4 0x140438bf0
 namespace ns_TESObjectREFR_Events_SendOnPlayerUseWorkBench {
-struct RefCounted
+struct NiRefObject
 {
     virtual void field_00();
     virtual void DeleteThis();
-    long refCount;
+    long m_uiRefCount;
 
     void AddRef()
     {
-        _InterlockedIncrement(&refCount);
+        _InterlockedIncrement(&m_uiRefCount);
     }
 
     void Release()
     {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
+        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
             DeleteThis();
     }
 };
@@ -1631,7 +1631,7 @@ struct TESObjectREFR
     uint64_t SourceFiles;
     uint64_t field_10;
     uint64_t field_18;
-    RefCounted base;
+    NiRefObject base;
 };
 
 struct ObjectRef
@@ -1672,20 +1672,20 @@ void TESObjectREFR_Events_SendOnPlayerUseWorkBench(const ObjectRef* reference)
 
 // @f4 0x140438cb0
 namespace ns_TESObjectREFR_Events_SendOnSpeechChallengeAvailable {
-struct RefCounted
+struct NiRefObject
 {
     virtual void field_00();
     virtual void DeleteThis();
-    long refCount;
+    long m_uiRefCount;
 
     void AddRef()
     {
-        _InterlockedIncrement(&refCount);
+        _InterlockedIncrement(&m_uiRefCount);
     }
 
     void Release()
     {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
+        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
             DeleteThis();
     }
 };
@@ -1696,7 +1696,7 @@ struct TESObjectREFR
     uint64_t SourceFiles;
     uint64_t field_10;
     uint64_t field_18;
-    RefCounted base;
+    NiRefObject base;
 };
 
 struct ObjectRef

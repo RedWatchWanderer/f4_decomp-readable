@@ -1412,9 +1412,9 @@ class hkContainerHeapAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 
@@ -1637,7 +1637,7 @@ template struct hkArray<Elem>;
 // @f4 0x1418f5c40
 namespace ns_hknpCdPairStream_dtor {
 struct hknpCdPairStream;
-struct Object2;
+struct hkMemoryAllocator;
 
 struct hknpCdPairStream
 {
@@ -1647,13 +1647,13 @@ struct hknpCdPairStream
     int m_blocks_m_capacityAndFlags; // +0x2c
 };
 
-struct Object2
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4(void*, int);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void*, int);
 };
 
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
@@ -1664,7 +1664,7 @@ void hknpCdPairStream_dtor(hknpCdPairStream* apArg1)
     apArg1->m_blocks_m_size = 0;
     if (value >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_blocks_m_data, (value & 0x3fffffff) * 8);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_blocks_m_data, (value & 0x3fffffff) * 8);
     }
     apArg1->m_blocks_m_data = 0;
     apArg1->m_blocks_m_capacityAndFlags = 0x80000000;
@@ -1743,11 +1743,11 @@ struct ThreadContext
     void* unk58;
 };
 
-struct AllocatorObject
+struct hkMemoryAllocator
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10(void* object, unsigned int size);
+    virtual void blockAlloc();
+    virtual void blockFree(void* object, unsigned int size);
 };
 
 void hknpSolverData_ThreadData_operator_delete(void* p)
@@ -1755,8 +1755,8 @@ void hknpSolverData_ThreadData_operator_delete(void* p)
     if (p != 0)
     {
         ThreadContext* context = (ThreadContext*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        AllocatorObject* allocator = (AllocatorObject*)context->unk58;
-        allocator->unk10(p, 0x500);
+        hkMemoryAllocator* allocator = (hkMemoryAllocator*)context->unk58;
+        allocator->blockFree(p, 0x500);
     }
 }
 }   // namespace ns_hknpSolverData_ThreadData_operator_delete
@@ -1809,15 +1809,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hknpSolverData_ThreadData_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 void* target(void* self, uint32_t flags) {
@@ -1836,15 +1836,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hknpSolverData_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 void* target(void* self, uint32_t flags) {
@@ -1863,15 +1863,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hknpSolverData_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 void* target(void* self, uint32_t flags) {
@@ -2585,9 +2585,9 @@ class hkContainerHeapAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 

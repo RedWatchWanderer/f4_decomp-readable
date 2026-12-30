@@ -989,25 +989,25 @@ bool CleanupQueue::ProcessNextItem()
 
 // @f4 0x140d32ec0
 namespace ns_CleanupQueue_ProcessNextItem_TempEffectQueuePolicy {
-struct TempEffect
+struct NiRefObject
 {
     virtual void unk00();
     virtual void Release();
 
-    long refCount;
+    long m_uiRefCount;
 };
 
-static inline void IncRef(TempEffect* object)
+static inline void IncRef(NiRefObject* object)
 {
     if (object)
-        _InterlockedIncrement(&object->refCount);
+        _InterlockedIncrement(&object->m_uiRefCount);
 }
 
-static inline void DecRef(TempEffect* object)
+static inline void DecRef(NiRefObject* object)
 {
     if (object)
     {
-        long remaining = _InterlockedDecrement(&object->refCount);
+        long remaining = _InterlockedDecrement(&object->m_uiRefCount);
         if (remaining == 0)
             object->Release();
     }
@@ -1020,7 +1020,7 @@ struct OverflowQueue
 
 struct Filter
 {
-    virtual bool unk00(TempEffect** popped, TempEffect** output);
+    virtual bool ProcessItemImpl(NiRefObject** popped, NiRefObject** output);
 
     uint8_t unk08[0x78];
     OverflowQueue overflow;
@@ -1041,10 +1041,10 @@ struct Arena
     uint8_t unk00[0x80];
 };
 
-bool QueueWithOverflow_NiPointer_BSTempEffect_2048_Pop(OverflowQueue* queue, TempEffect** result);
-TempEffect** BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSTempEffect_32_0_Next(NextQueue* queue);
-void BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSTempEffect_32_0_Add(PrimaryQueue* queue, TempEffect** slot);
-TempEffect** BSTObjectArena_Reserve_BSTempEffect(Arena* arena);
+bool QueueWithOverflow_NiPointer_BSTempEffect_2048_Pop(OverflowQueue* queue, NiRefObject** result);
+NiRefObject** BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSTempEffect_32_0_Next(NextQueue* queue);
+void BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSTempEffect_32_0_Add(PrimaryQueue* queue, NiRefObject** slot);
+NiRefObject** BSTObjectArena_Reserve_BSTempEffect(Arena* arena);
 
 struct Processor
 {
@@ -1062,21 +1062,21 @@ struct Processor
 bool CleanupQueue_ProcessNextItem_TempEffectQueuePolicy(Processor* processor)
 {
     Filter* filter = &processor->filter;
-    TempEffect* topItem = 0;
-    TempEffect* popped = 0;
+    NiRefObject* topItem = 0;
+    NiRefObject* popped = 0;
     int status = 2;
 
     if (QueueWithOverflow_NiPointer_BSTempEffect_2048_Pop(&filter->overflow, &popped))
-        status = !filter->unk00(&popped, &topItem);
+        status = !filter->ProcessItemImpl(&popped, &topItem);
     DecRef(popped);
 
     if (status == 0)
     {
-        TempEffect** slot = BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSTempEffect_32_0_Next(&processor->nextQueue);
+        NiRefObject** slot = BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSTempEffect_32_0_Next(&processor->nextQueue);
         if (slot)
         {
-            TempEffect* previous = (&slot[0])[0];
-            TempEffect* outgoing = (&topItem)[0];
+            NiRefObject* previous = (&slot[0])[0];
+            NiRefObject* outgoing = (&topItem)[0];
             if (previous != outgoing)
             {
                 IncRef(outgoing);
@@ -1089,11 +1089,11 @@ bool CleanupQueue_ProcessNextItem_TempEffectQueuePolicy(Processor* processor)
         {
             BSSpinLock* lock = &processor->lock;
             lock->Lock();
-            TempEffect** freeSlot = BSTObjectArena_Reserve_BSTempEffect(&processor->arena);
+            NiRefObject** freeSlot = BSTObjectArena_Reserve_BSTempEffect(&processor->arena);
             if (freeSlot)
             {
                 (&freeSlot[0])[0] = topItem;
-                TempEffect* held = topItem;
+                NiRefObject* held = topItem;
                 IncRef(held);
                 (&freeSlot[0])[0] = held;
             }

@@ -25,15 +25,15 @@ void finishLoadedObjecthkcdSimdTree(void* object)
 
 // @f4 0x141dea200
 namespace ns_cleanupLoadedObjecthkcdSimdTree {
-struct Object;
+struct hkcdSimdTree;
 
-struct Object
+struct hkcdSimdTree
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthkcdSimdTree(Object* p)
+void cleanupLoadedObjecthkcdSimdTree(hkcdSimdTree* p)
 {
     p->vf0(0);
 }

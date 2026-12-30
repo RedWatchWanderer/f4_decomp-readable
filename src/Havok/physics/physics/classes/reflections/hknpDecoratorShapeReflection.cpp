@@ -24,14 +24,14 @@ void finishLoadedObjecthknpDecoratorShape(void* apThis)
 namespace ns_cleanupLoadedObjecthknpDecoratorShape {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hknpDecoratorShape;
 
-struct Object
+struct hknpDecoratorShape
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthknpDecoratorShape(Object* p)
+void cleanupLoadedObjecthknpDecoratorShape(hknpDecoratorShape* p)
 {
     p->vf0(0);
 }

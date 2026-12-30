@@ -378,13 +378,13 @@ namespace ns_BSTArray_NiPointer_Actor_BSScrapArrayAllocator_dtor {
 // BSTArray<NiPointer<Actor>, BSScrapArrayAllocator>::~BSTArray<NiPointer<Actor>, BSScrapArrayAllocator>()
 // Original source file: Game/Magic/CloakEffect.cpp
 
-class BSReferredObject
+class NiRefObject
 {
 public:
-	virtual ~BSReferredObject();
+	virtual ~NiRefObject();
 	virtual void Destroy();
 
-	unsigned int uiReferenceCount;
+	unsigned int m_uiRefCount;
 };
 
 class Actor
@@ -394,7 +394,7 @@ public:
 
 	void* pPad[3];
 
-	BSReferredObject referred;
+	NiRefObject referred;
 };
 
 class BSTArrayScrapBase
@@ -430,8 +430,8 @@ BSTArray::~BSTArray()
 			for (size_t i = uiSize; i > 0; --i) {
 				Actor* pObj = *iter;
 				if (pObj) {
-					BSReferredObject* pRef = &pObj->referred;
-					if ((_InterlockedDecrement((long*)&pRef->uiReferenceCount) & 0x3ff) == 0) {
+					NiRefObject* pRef = &pObj->referred;
+					if ((_InterlockedDecrement((long*)&pRef->m_uiRefCount) & 0x3ff) == 0) {
 						pRef->Destroy();
 					}
 				}

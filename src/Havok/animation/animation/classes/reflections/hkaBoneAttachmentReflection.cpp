@@ -44,14 +44,14 @@ void finishLoadedObjecthkaBoneAttachment(BoneAttachment* p, int finishing)
 namespace ns_cleanupLoadedObjecthkaBoneAttachment {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkaBoneAttachment;
 
-struct Object
+struct hkaBoneAttachment
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkaBoneAttachment(Object* p)
+void cleanupLoadedObjecthkaBoneAttachment(hkaBoneAttachment* p)
 {
     p->vf0(0);
 }

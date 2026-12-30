@@ -742,7 +742,7 @@ void IMenu_OnRemovedFromMenuStack(IMenu* apThis)
 
 // @f4 0x14210f5f0
 namespace ns_IMenu_ReleaseMenu {
-class DispatchInterface_10 {
+class IMenu {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -754,14 +754,14 @@ public:
     virtual void ReservedSlot7() = 0;
     virtual void ReservedSlot8() = 0;
     virtual void ReservedSlot9() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t OnMenuDisplayStateChanged() = 0;
 };
 uint64_t SWFToCodeFunctionHandler_UnregisterCodeObject(uint64_t, uint64_t);
 uint64_t Scaleform_GFx_Value_ObjectInterface_ObjectRelease(uint64_t, uint64_t, uint64_t);
 
 uint32_t IMenu_ReleaseMenu(uint64_t self)
 {
-    reinterpret_cast<DispatchInterface_10*>(self)->Invoke();
+    reinterpret_cast<IMenu*>(self)->OnMenuDisplayStateChanged();
     SWFToCodeFunctionHandler_UnregisterCodeObject(self, self + 0x20);
     const uint32_t value4 = *reinterpret_cast<const uint32_t*>(self + 0x28);
     if (!((static_cast<uint8_t>((value4 >> 6)) & 1) == 0)) {

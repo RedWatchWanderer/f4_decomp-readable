@@ -366,12 +366,12 @@ namespace ns_BSTScatterTableKernel_GetAt_AnimationStanceDataSingleton {
 // The table is a private stand-in of BSTScatterTable (field names after CommonLibF4 BSTHashMap.h); the counted object
 // and its pointer are private stand-ins (BSTSmartPointer-style: the last release deletes the object).
 
-class RefCounted
+class IAnimationStanceData
 {
 public:
-    virtual ~RefCounted();
+    virtual ~IAnimationStanceData();
 
-    long refCount;
+    long uiRefCount;
 };
 
 template <class T>
@@ -384,9 +384,9 @@ public:
         if (ptr != old)
         {
             if (ptr)
-                _InterlockedIncrement(&ptr->refCount);
+                _InterlockedIncrement(&ptr->uiRefCount);
             _ptr = ptr;
-            if (old && _InterlockedDecrement(&old->refCount) == 0)
+            if (old && _InterlockedDecrement(&old->uiRefCount) == 0)
                 delete old;
         }
         return *this;
@@ -403,11 +403,11 @@ public:
     struct Entry
     {
         uint64_t key;
-        CountedPointer<RefCounted> value;
+        CountedPointer<IAnimationStanceData> value;
         Entry* next;
     };
 
-    bool BSTScatterTableKernel_GetAt_AnimationStanceDataSingleton(Entry* table, uint32_t hash, const uint64_t& key, CountedPointer<RefCounted>& value) const;
+    bool BSTScatterTableKernel_GetAt_AnimationStanceDataSingleton(Entry* table, uint32_t hash, const uint64_t& key, CountedPointer<IAnimationStanceData>& value) const;
 
     unsigned char unknown000[4];
     uint32_t capacity;
@@ -417,7 +417,7 @@ public:
 };
 
 bool ScatterTable::BSTScatterTableKernel_GetAt_AnimationStanceDataSingleton(Entry* apTable, uint32_t auiHashValue, const uint64_t& aKey,
-                                 CountedPointer<RefCounted>& aValue) const
+                                 CountedPointer<IAnimationStanceData>& aValue) const
 {
     Entry* result = 0;
     if (apTable)
@@ -1047,7 +1047,7 @@ AnimationStanceDataSingletonDBData::~AnimationStanceDataSingletonDBData()
 
 // @f4 0x1416ac750
 namespace ns_BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_call_SubgraphIdentifier {
-struct RefCounted {
+struct IAnimationStanceData {
     virtual void Release(uint32_t flags);
     volatile long refCount;
 };
@@ -1055,8 +1055,8 @@ struct RefCounted {
 extern "C" bool BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_call_SubgraphIdentifier(void** slot, void* unused, void** arValue)
 {
     void** target = *reinterpret_cast<void***>(slot);
-    RefCounted* incoming = *reinterpret_cast<RefCounted**>(arValue);
-    RefCounted* current = *reinterpret_cast<RefCounted**>(target);
+    IAnimationStanceData* incoming = *reinterpret_cast<IAnimationStanceData**>(arValue);
+    IAnimationStanceData* current = *reinterpret_cast<IAnimationStanceData**>(target);
     if (incoming != current) {
         if (incoming != nullptr) {
             _InterlockedIncrement(&incoming->refCount);
@@ -1497,7 +1497,7 @@ namespace ns_BSTScatterTableKernel_GetAt_AnimationStanceDataSingleton_2 {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_AnimationStanceDataSingleton_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
@@ -1527,7 +1527,7 @@ namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBS
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationStanceDataSingleton_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)

@@ -152,11 +152,11 @@ public:
 	virtual void OnPreDisplay();
 	virtual void IsStreamable();
 	virtual void TargetIsRequiredType();
-	virtual void Unk32();
-	virtual void Unk33();
-	virtual void Unk34();
-	virtual void Unk35();
-	virtual void Unk36();
+	virtual void GetInterpolatorCount();
+	virtual void GetInterpolatorID();
+	virtual void GetInterpolatorIndex();
+	virtual void GetInterpolatorIndexFx();
+	virtual void GetInterpolator();
 	virtual void SetInterpolator(NiInterpolator* a_interpolator, uint16_t a_index);  // 1B8
 
 	void CopyMembers(NiTimeController* a_dest, NiCloningProcess& a_cloning);
@@ -335,11 +335,11 @@ public:
     virtual void OnPreDisplay();
     virtual void IsStreamable();
     virtual void TargetIsRequiredType();
-    virtual void Slot50();
-    virtual void Slot51();
-    virtual void Slot52();
-    virtual void Slot53();
-    virtual void Slot54();
+    virtual void GetInterpolatorCount();
+    virtual void GetInterpolatorID();
+    virtual void GetInterpolatorIndex();
+    virtual void GetInterpolatorIndexFx();
+    virtual void GetInterpolator();
     virtual void SetInterpolator(NiObject* apInterpolator, unsigned short ausIndex);
 
     char pad08[0x120 - 0x08];
@@ -1319,49 +1319,49 @@ void BSProceduralLightningController::UpdateGenerationParams(float afScaledTime)
 
 // @f4 0x141cf63a0
 namespace ns_BSProceduralLightningController_UpdateProcessParams {
-class FloatController
+class NiInterpolator
 {
 public:
     virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void Slot03();
     virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot0A();
-    virtual void Slot0B();
-    virtual void Slot0C();
-    virtual void Slot0D();
-    virtual void Slot0E();
-    virtual void Slot0F();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
-    virtual void Slot16();
-    virtual void Slot17();
-    virtual void Slot18();
-    virtual void Slot19();
-    virtual void Slot1A();
-    virtual void Slot1B();
-    virtual void Slot1C();
-    virtual void Slot1D();
-    virtual void Slot1E();
-    virtual void Slot1F();
-    virtual void Slot20();
-    virtual void Slot21();
-    virtual void Slot22();
-    virtual void Slot23();
-    virtual void Slot24();
-    virtual void Slot25();
-    virtual void Slot26();
-    virtual void Slot27();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
     virtual void Slot28();
     virtual void Slot29();
     virtual void Slot2A();
@@ -1372,10 +1372,10 @@ public:
 struct BSProceduralLightningController
 {
     char field_0[0x150];
-    FloatController* firstController;
-    FloatController* secondController;
-    FloatController* thirdController;
-    FloatController* fourthController;
+    NiInterpolator* firstController;
+    NiInterpolator* secondController;
+    NiInterpolator* thirdController;
+    NiInterpolator* fourthController;
     char field_170[0x8];
     float ProcParams_fLength;
     float ProcParams_fLengthVar;
@@ -1415,23 +1415,23 @@ uint64_t BSProceduralLightningController_SendGeomEvent(uint64_t self)
 
 // @f4 0x141cf64c0
 namespace ns_BSProceduralLightningController_GetPropertyHolder {
-struct Item
+struct NiObject
 {
     virtual void v00();
-    virtual void v01();
-    virtual void v02();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void v03();
     virtual void v04();
-    virtual void v05();
-    virtual void v06();
-    virtual void v07();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
     virtual void* GetResult();
 };
 
 struct Group
 {
     char pad[0x128];
-    Item** items;
+    NiObject** items;
     char pad2[2];
     uint16_t count;
 };
@@ -1460,7 +1460,7 @@ void* BSProceduralLightningController::BSProceduralLightningController_GetProper
         Group* group = provider->GetGroup();
         if (group && group->count > 0)
         {
-            Item* item = *group->items;
+            NiObject* item = *group->items;
             if (item)
                 return item->GetResult();
         }
@@ -1999,29 +1999,29 @@ namespace ns_NiPointer_BSDynamicTriShape_operator_assign_BSProceduralLightningCo
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+struct NiRefObject {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
+    long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* held;              // 0x00
+    NiRefObject* held;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSDynamicTriShape_operator_assign_BSProceduralLightningController_2(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_BSDynamicTriShape_operator_assign_BSProceduralLightningController_2(RefCell42a* self, NiRefObject* apObject)
 {
-    RefCounted42a* prev = self->held;
+    NiRefObject* prev = self->held;
 
     if (prev != apObject) {
         if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->count);
+            _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
         if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
+            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
                 prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
@@ -2332,19 +2332,19 @@ bool InterpolatorIsCorrectType(const BSProceduralLightningController* controller
 
 // @f4 0x141cf71a0
 namespace ns_BSTSingletonSDM_Jobber_BSTSingletonSDMOpStaticBuffer_KillSDM {
-class SingletonObject
+class Jobber
 {
 public:
-    virtual ~SingletonObject();
+    virtual ~Jobber();
 };
 
-extern SingletonObject* BSTSingletonSDMBase_pinstanceS_Jobber;
+extern Jobber* BSTSingletonSDMBase_pinstanceS_Jobber;
 
 // src: reasoned name (destroys the singleton in place and clears its pointer)
 void BSTSingletonSDM_Jobber_BSTSingletonSDMOpStaticBuffer_KillSDM()
 {
     if (BSTSingletonSDMBase_pinstanceS_Jobber) {
-        BSTSingletonSDMBase_pinstanceS_Jobber->~SingletonObject();
+        BSTSingletonSDMBase_pinstanceS_Jobber->~Jobber();
         BSTSingletonSDMBase_pinstanceS_Jobber = 0;
     }
 }
@@ -2353,12 +2353,12 @@ void BSTSingletonSDM_Jobber_BSTSingletonSDMOpStaticBuffer_KillSDM()
 // @f4 0x141cf71d0
 namespace ns_BSTSingletonSDMBase_KillSDM_Jobber {
 // `anonymous_namespace'::Jobber: the singleton object (destroyed through its virtual destructor).
-class Anonymous_namespace_Jobber {
+class Jobber {
 public:
-    virtual ~Anonymous_namespace_Jobber();
+    virtual ~Jobber();
 };
 
-extern Anonymous_namespace_Jobber* BSTSingletonSDMBase_pinstanceS_Jobber_global;  // the singleton, constructed in a static buffer
+extern Jobber* BSTSingletonSDMBase_pinstanceS_Jobber_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<`anonymous_namespace'::Jobber,BSTSingletonSDMOpStaticBuffer<`anonymous_namespace'::Jobber>>>
 struct Anonymous_namespace_JobberSDMBase {
@@ -2370,7 +2370,7 @@ struct Anonymous_namespace_JobberSDMBase {
 void Anonymous_namespace_JobberSDMBase::KillSDM()
 {
     if (BSTSingletonSDMBase_pinstanceS_Jobber_global) {
-        BSTSingletonSDMBase_pinstanceS_Jobber_global->~Anonymous_namespace_Jobber();
+        BSTSingletonSDMBase_pinstanceS_Jobber_global->~Jobber();
         BSTSingletonSDMBase_pinstanceS_Jobber_global = nullptr;
     }
 }

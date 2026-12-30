@@ -2611,7 +2611,7 @@ void BSScript::Internal::WritableTypeTable::AddToTypeTable(
 
 // @f4 0x14270fcf0
 namespace ns_BSScript_Internal_WritableTypeTable_AddToTypeTable_StructTypeInfo {
-class DispatchInterface_1b {
+class IVMSaveLoadInterface {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -2649,7 +2649,7 @@ uint64_t BSScript_Internal_WritableTypeTable_AddToTypeTable_StructTypeInfo(uint6
     LocalHelperState1 localState1;
     uint64_t localState2;
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(aSaveLoadInterface);
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_1b*>(aSaveLoadInterface)->Invoke();
+    const uint64_t callResult1 = reinterpret_cast<IVMSaveLoadInterface*>(aSaveLoadInterface)->Invoke();
     const uint64_t callResult2 = BSScript_Internal_WritableTypeTable_GetStructMap(self);
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(apType);
     if (value4 == 0) {
@@ -3850,11 +3850,11 @@ __int64 BSScript_MakeFullyQualifiedStructName(__int64 a0, __int64 asParentObjTyp
 
 // @f4 0x142710cc0
 namespace ns_BSScript_IsTypeOrParentType {
-struct RefNode {
-    virtual ~RefNode();
-    long refCount;
-    void* target;
-    RefNode* next;
+struct ObjectTypeInfo {
+    virtual ~ObjectTypeInfo();
+    long uiRefCount;
+    void* sName;
+    ObjectTypeInfo* pParentTypeInfo;
 };
 
 struct RefOwner {
@@ -3863,7 +3863,7 @@ struct RefOwner {
 
 struct RefHolder {
     void* reserved;
-    RefNode* head;
+    ObjectTypeInfo* head;
 };
 
 // FindRefCountedOwner: walks a refcounted node chain looking for the owner key.
@@ -3871,25 +3871,25 @@ struct RefHolder {
 bool FindRefCountedOwner(RefOwner* asType, RefHolder* arObjToCheck)
 {
     bool matched = false;
-    RefNode* node = arObjToCheck->head;
+    ObjectTypeInfo* node = arObjToCheck->head;
     if (node != nullptr) {
-        _InterlockedIncrement(&node->refCount);
+        _InterlockedIncrement(&node->uiRefCount);
         while (node != nullptr) {
             if (matched) {
-                if (node != nullptr && _InterlockedDecrement(&node->refCount) == 0)
+                if (node != nullptr && _InterlockedDecrement(&node->uiRefCount) == 0)
                     delete node;
                 break;
             }
 
             void* key = asType->key;
-            matched = (node->target == key);
-            RefNode* next = node->next;
+            matched = (node->sName == key);
+            ObjectTypeInfo* next = node->pParentTypeInfo;
             if (next != node) {
-                RefNode* old = node;
+                ObjectTypeInfo* old = node;
                 node = next;
                 if (node != nullptr)
-                    _InterlockedIncrement(&node->refCount);
-                if (old != nullptr && _InterlockedDecrement(&old->refCount) == 0)
+                    _InterlockedIncrement(&node->uiRefCount);
+                if (old != nullptr && _InterlockedDecrement(&old->uiRefCount) == 0)
                     delete old;
             }
         }
@@ -5210,65 +5210,65 @@ struct MessageObject {
 class IVirtualMachine {
 public:
     virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
+    virtual void SetLoader();
+    virtual void SetLinkedCallback();
+    virtual void Update();
+    virtual void UpdateTasklets();
+    virtual void SetOverstressed();
+    virtual void IsCompletelyFrozen();
+    virtual void RegisterObjectType();
     virtual void Slot08();
     virtual void Slot09();
     virtual void Slot0A();
     virtual void Slot0B();
-    virtual void Slot0C();
-    virtual void Slot0D();
-    virtual void Slot0E();
-    virtual void Slot0F();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
+    virtual void GetTypeIDForScriptObject();
+    virtual void GetScriptObjectsWithATypeID();
+    virtual void GetParentNativeType();
+    virtual void TypeIsValid();
+    virtual void ReloadType();
+    virtual void TasksToJobs();
+    virtual void CalculateFullReloadList();
+    virtual void GetScriptStructType();
+    virtual void GetScriptStructTypeNoLoad();
+    virtual void GetChildStructTypes();
     virtual void Slot16();
     virtual void Slot17();
-    virtual void Slot18();
+    virtual void CreateStruct();
     virtual void Slot19();
     virtual void Slot1A();
-    virtual void Slot1B();
+    virtual void BindNativeMethod();
     virtual void Slot1C();
     virtual void Slot1D();
-    virtual void Slot1E();
-    virtual void Slot1F();
-    virtual void Slot20();
-    virtual void Slot21();
-    virtual void Slot22();
-    virtual void Slot23();
-    virtual void Slot24();
+    virtual void ForEachBoundObject();
+    virtual void FindBoundObject();
+    virtual void MoveBoundObjects();
+    virtual void ResetAllBoundObjects();
+    virtual void CastObject();
+    virtual void SetPropertyValue();
+    virtual void GetPropertyValue();
     virtual void Slot25();
     virtual void Slot26();
-    virtual void Slot27();
-    virtual void Slot28();
-    virtual void Slot29();
-    virtual void Slot2A();
-    virtual void Slot2B();
-    virtual void Slot2C();
+    virtual void HandleImplementsEvent();
+    virtual void AddEventRelay();
+    virtual void RemoveEventRelay();
+    virtual void RemoveAllEventRelays();
+    virtual void SendEvent();
+    virtual void DispatchStaticCall();
     virtual void Slot2D();
     virtual void Slot2E();
-    virtual void Slot2F();
-    virtual void Slot30();
-    virtual void Slot31();
-    virtual void Slot32();
+    virtual void DispatchUnboundMethodCall();
+    virtual void IsWaitingOnLatent();
+    virtual void ReturnFromLatent();
+    virtual void GetErrorLogger();
     virtual void Slot33();
     virtual void Slot34();
     virtual void Slot35();
     virtual void Slot36();
-    virtual void Slot37();
-    virtual void Slot38();
-    virtual void Slot39();
-    virtual void Slot3A();
-    virtual void Slot3B();
+    virtual void GetSavePatcherInterface();
+    virtual void RegisterForLogEvent();
+    virtual void UnregisterForLogEvent();
+    virtual void RegisterForStatsEvent();
+    virtual void UnregisterForStatsEvent();
     virtual void Slot3C();
     virtual void Report(MessageObject* message, uint32_t flags);
 public:
@@ -5306,65 +5306,65 @@ struct MessageObject {
 class IVirtualMachine {
 public:
     virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
+    virtual void SetLoader();
+    virtual void SetLinkedCallback();
+    virtual void Update();
+    virtual void UpdateTasklets();
+    virtual void SetOverstressed();
+    virtual void IsCompletelyFrozen();
+    virtual void RegisterObjectType();
     virtual void Slot08();
     virtual void Slot09();
     virtual void Slot0A();
     virtual void Slot0B();
-    virtual void Slot0C();
-    virtual void Slot0D();
-    virtual void Slot0E();
-    virtual void Slot0F();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
+    virtual void GetTypeIDForScriptObject();
+    virtual void GetScriptObjectsWithATypeID();
+    virtual void GetParentNativeType();
+    virtual void TypeIsValid();
+    virtual void ReloadType();
+    virtual void TasksToJobs();
+    virtual void CalculateFullReloadList();
+    virtual void GetScriptStructType();
+    virtual void GetScriptStructTypeNoLoad();
+    virtual void GetChildStructTypes();
     virtual void Slot16();
     virtual void Slot17();
-    virtual void Slot18();
+    virtual void CreateStruct();
     virtual void Slot19();
     virtual void Slot1A();
-    virtual void Slot1B();
+    virtual void BindNativeMethod();
     virtual void Slot1C();
     virtual void Slot1D();
-    virtual void Slot1E();
-    virtual void Slot1F();
-    virtual void Slot20();
-    virtual void Slot21();
-    virtual void Slot22();
-    virtual void Slot23();
-    virtual void Slot24();
+    virtual void ForEachBoundObject();
+    virtual void FindBoundObject();
+    virtual void MoveBoundObjects();
+    virtual void ResetAllBoundObjects();
+    virtual void CastObject();
+    virtual void SetPropertyValue();
+    virtual void GetPropertyValue();
     virtual void Slot25();
     virtual void Slot26();
-    virtual void Slot27();
-    virtual void Slot28();
-    virtual void Slot29();
-    virtual void Slot2A();
-    virtual void Slot2B();
-    virtual void Slot2C();
+    virtual void HandleImplementsEvent();
+    virtual void AddEventRelay();
+    virtual void RemoveEventRelay();
+    virtual void RemoveAllEventRelays();
+    virtual void SendEvent();
+    virtual void DispatchStaticCall();
     virtual void Slot2D();
     virtual void Slot2E();
-    virtual void Slot2F();
-    virtual void Slot30();
-    virtual void Slot31();
-    virtual void Slot32();
+    virtual void DispatchUnboundMethodCall();
+    virtual void IsWaitingOnLatent();
+    virtual void ReturnFromLatent();
+    virtual void GetErrorLogger();
     virtual void Slot33();
     virtual void Slot34();
     virtual void Slot35();
     virtual void Slot36();
-    virtual void Slot37();
-    virtual void Slot38();
-    virtual void Slot39();
-    virtual void Slot3A();
-    virtual void Slot3B();
+    virtual void GetSavePatcherInterface();
+    virtual void RegisterForLogEvent();
+    virtual void UnregisterForLogEvent();
+    virtual void RegisterForStatsEvent();
+    virtual void UnregisterForStatsEvent();
     virtual void Slot3C();
     virtual void Report(MessageObject* message, uint32_t flags);
 public:
@@ -5402,65 +5402,65 @@ struct MessageObject {
 class IVirtualMachine {
 public:
     virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
+    virtual void SetLoader();
+    virtual void SetLinkedCallback();
+    virtual void Update();
+    virtual void UpdateTasklets();
+    virtual void SetOverstressed();
+    virtual void IsCompletelyFrozen();
+    virtual void RegisterObjectType();
     virtual void Slot08();
     virtual void Slot09();
     virtual void Slot0A();
     virtual void Slot0B();
-    virtual void Slot0C();
-    virtual void Slot0D();
-    virtual void Slot0E();
-    virtual void Slot0F();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
+    virtual void GetTypeIDForScriptObject();
+    virtual void GetScriptObjectsWithATypeID();
+    virtual void GetParentNativeType();
+    virtual void TypeIsValid();
+    virtual void ReloadType();
+    virtual void TasksToJobs();
+    virtual void CalculateFullReloadList();
+    virtual void GetScriptStructType();
+    virtual void GetScriptStructTypeNoLoad();
+    virtual void GetChildStructTypes();
     virtual void Slot16();
     virtual void Slot17();
-    virtual void Slot18();
+    virtual void CreateStruct();
     virtual void Slot19();
     virtual void Slot1A();
-    virtual void Slot1B();
+    virtual void BindNativeMethod();
     virtual void Slot1C();
     virtual void Slot1D();
-    virtual void Slot1E();
-    virtual void Slot1F();
-    virtual void Slot20();
-    virtual void Slot21();
-    virtual void Slot22();
-    virtual void Slot23();
-    virtual void Slot24();
+    virtual void ForEachBoundObject();
+    virtual void FindBoundObject();
+    virtual void MoveBoundObjects();
+    virtual void ResetAllBoundObjects();
+    virtual void CastObject();
+    virtual void SetPropertyValue();
+    virtual void GetPropertyValue();
     virtual void Slot25();
     virtual void Slot26();
-    virtual void Slot27();
-    virtual void Slot28();
-    virtual void Slot29();
-    virtual void Slot2A();
-    virtual void Slot2B();
-    virtual void Slot2C();
+    virtual void HandleImplementsEvent();
+    virtual void AddEventRelay();
+    virtual void RemoveEventRelay();
+    virtual void RemoveAllEventRelays();
+    virtual void SendEvent();
+    virtual void DispatchStaticCall();
     virtual void Slot2D();
     virtual void Slot2E();
-    virtual void Slot2F();
-    virtual void Slot30();
-    virtual void Slot31();
-    virtual void Slot32();
+    virtual void DispatchUnboundMethodCall();
+    virtual void IsWaitingOnLatent();
+    virtual void ReturnFromLatent();
+    virtual void GetErrorLogger();
     virtual void Slot33();
     virtual void Slot34();
     virtual void Slot35();
     virtual void Slot36();
-    virtual void Slot37();
-    virtual void Slot38();
-    virtual void Slot39();
-    virtual void Slot3A();
-    virtual void Slot3B();
+    virtual void GetSavePatcherInterface();
+    virtual void RegisterForLogEvent();
+    virtual void UnregisterForLogEvent();
+    virtual void RegisterForStatsEvent();
+    virtual void UnregisterForStatsEvent();
     virtual void Slot3C();
     virtual void Report(MessageObject* message, uint32_t flags);
 public:
@@ -5498,65 +5498,65 @@ struct MessageObject {
 class IVirtualMachine {
 public:
     virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
+    virtual void SetLoader();
+    virtual void SetLinkedCallback();
+    virtual void Update();
+    virtual void UpdateTasklets();
+    virtual void SetOverstressed();
+    virtual void IsCompletelyFrozen();
+    virtual void RegisterObjectType();
     virtual void Slot08();
     virtual void Slot09();
     virtual void Slot0A();
     virtual void Slot0B();
-    virtual void Slot0C();
-    virtual void Slot0D();
-    virtual void Slot0E();
-    virtual void Slot0F();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
+    virtual void GetTypeIDForScriptObject();
+    virtual void GetScriptObjectsWithATypeID();
+    virtual void GetParentNativeType();
+    virtual void TypeIsValid();
+    virtual void ReloadType();
+    virtual void TasksToJobs();
+    virtual void CalculateFullReloadList();
+    virtual void GetScriptStructType();
+    virtual void GetScriptStructTypeNoLoad();
+    virtual void GetChildStructTypes();
     virtual void Slot16();
     virtual void Slot17();
-    virtual void Slot18();
+    virtual void CreateStruct();
     virtual void Slot19();
     virtual void Slot1A();
-    virtual void Slot1B();
+    virtual void BindNativeMethod();
     virtual void Slot1C();
     virtual void Slot1D();
-    virtual void Slot1E();
-    virtual void Slot1F();
-    virtual void Slot20();
-    virtual void Slot21();
-    virtual void Slot22();
-    virtual void Slot23();
-    virtual void Slot24();
+    virtual void ForEachBoundObject();
+    virtual void FindBoundObject();
+    virtual void MoveBoundObjects();
+    virtual void ResetAllBoundObjects();
+    virtual void CastObject();
+    virtual void SetPropertyValue();
+    virtual void GetPropertyValue();
     virtual void Slot25();
     virtual void Slot26();
-    virtual void Slot27();
-    virtual void Slot28();
-    virtual void Slot29();
-    virtual void Slot2A();
-    virtual void Slot2B();
-    virtual void Slot2C();
+    virtual void HandleImplementsEvent();
+    virtual void AddEventRelay();
+    virtual void RemoveEventRelay();
+    virtual void RemoveAllEventRelays();
+    virtual void SendEvent();
+    virtual void DispatchStaticCall();
     virtual void Slot2D();
     virtual void Slot2E();
-    virtual void Slot2F();
-    virtual void Slot30();
-    virtual void Slot31();
-    virtual void Slot32();
+    virtual void DispatchUnboundMethodCall();
+    virtual void IsWaitingOnLatent();
+    virtual void ReturnFromLatent();
+    virtual void GetErrorLogger();
     virtual void Slot33();
     virtual void Slot34();
     virtual void Slot35();
     virtual void Slot36();
-    virtual void Slot37();
-    virtual void Slot38();
-    virtual void Slot39();
-    virtual void Slot3A();
-    virtual void Slot3B();
+    virtual void GetSavePatcherInterface();
+    virtual void RegisterForLogEvent();
+    virtual void UnregisterForLogEvent();
+    virtual void RegisterForStatsEvent();
+    virtual void UnregisterForStatsEvent();
     virtual void Slot3C();
     virtual void Report(MessageObject* message, uint32_t flags);
 public:
@@ -5594,65 +5594,65 @@ struct MessageObject {
 class IVirtualMachine {
 public:
     virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
+    virtual void SetLoader();
+    virtual void SetLinkedCallback();
+    virtual void Update();
+    virtual void UpdateTasklets();
+    virtual void SetOverstressed();
+    virtual void IsCompletelyFrozen();
+    virtual void RegisterObjectType();
     virtual void Slot08();
     virtual void Slot09();
     virtual void Slot0A();
     virtual void Slot0B();
-    virtual void Slot0C();
-    virtual void Slot0D();
-    virtual void Slot0E();
-    virtual void Slot0F();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
+    virtual void GetTypeIDForScriptObject();
+    virtual void GetScriptObjectsWithATypeID();
+    virtual void GetParentNativeType();
+    virtual void TypeIsValid();
+    virtual void ReloadType();
+    virtual void TasksToJobs();
+    virtual void CalculateFullReloadList();
+    virtual void GetScriptStructType();
+    virtual void GetScriptStructTypeNoLoad();
+    virtual void GetChildStructTypes();
     virtual void Slot16();
     virtual void Slot17();
-    virtual void Slot18();
+    virtual void CreateStruct();
     virtual void Slot19();
     virtual void Slot1A();
-    virtual void Slot1B();
+    virtual void BindNativeMethod();
     virtual void Slot1C();
     virtual void Slot1D();
-    virtual void Slot1E();
-    virtual void Slot1F();
-    virtual void Slot20();
-    virtual void Slot21();
-    virtual void Slot22();
-    virtual void Slot23();
-    virtual void Slot24();
+    virtual void ForEachBoundObject();
+    virtual void FindBoundObject();
+    virtual void MoveBoundObjects();
+    virtual void ResetAllBoundObjects();
+    virtual void CastObject();
+    virtual void SetPropertyValue();
+    virtual void GetPropertyValue();
     virtual void Slot25();
     virtual void Slot26();
-    virtual void Slot27();
-    virtual void Slot28();
-    virtual void Slot29();
-    virtual void Slot2A();
-    virtual void Slot2B();
-    virtual void Slot2C();
+    virtual void HandleImplementsEvent();
+    virtual void AddEventRelay();
+    virtual void RemoveEventRelay();
+    virtual void RemoveAllEventRelays();
+    virtual void SendEvent();
+    virtual void DispatchStaticCall();
     virtual void Slot2D();
     virtual void Slot2E();
-    virtual void Slot2F();
-    virtual void Slot30();
-    virtual void Slot31();
-    virtual void Slot32();
+    virtual void DispatchUnboundMethodCall();
+    virtual void IsWaitingOnLatent();
+    virtual void ReturnFromLatent();
+    virtual void GetErrorLogger();
     virtual void Slot33();
     virtual void Slot34();
     virtual void Slot35();
     virtual void Slot36();
-    virtual void Slot37();
-    virtual void Slot38();
-    virtual void Slot39();
-    virtual void Slot3A();
-    virtual void Slot3B();
+    virtual void GetSavePatcherInterface();
+    virtual void RegisterForLogEvent();
+    virtual void UnregisterForLogEvent();
+    virtual void RegisterForStatsEvent();
+    virtual void UnregisterForStatsEvent();
     virtual void Slot3C();
     virtual void Report(MessageObject* message, uint32_t flags);
 public:
@@ -5690,65 +5690,65 @@ struct MessageObject {
 class IVirtualMachine {
 public:
     virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
+    virtual void SetLoader();
+    virtual void SetLinkedCallback();
+    virtual void Update();
+    virtual void UpdateTasklets();
+    virtual void SetOverstressed();
+    virtual void IsCompletelyFrozen();
+    virtual void RegisterObjectType();
     virtual void Slot08();
     virtual void Slot09();
     virtual void Slot0A();
     virtual void Slot0B();
-    virtual void Slot0C();
-    virtual void Slot0D();
-    virtual void Slot0E();
-    virtual void Slot0F();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
+    virtual void GetTypeIDForScriptObject();
+    virtual void GetScriptObjectsWithATypeID();
+    virtual void GetParentNativeType();
+    virtual void TypeIsValid();
+    virtual void ReloadType();
+    virtual void TasksToJobs();
+    virtual void CalculateFullReloadList();
+    virtual void GetScriptStructType();
+    virtual void GetScriptStructTypeNoLoad();
+    virtual void GetChildStructTypes();
     virtual void Slot16();
     virtual void Slot17();
-    virtual void Slot18();
+    virtual void CreateStruct();
     virtual void Slot19();
     virtual void Slot1A();
-    virtual void Slot1B();
+    virtual void BindNativeMethod();
     virtual void Slot1C();
     virtual void Slot1D();
-    virtual void Slot1E();
-    virtual void Slot1F();
-    virtual void Slot20();
-    virtual void Slot21();
-    virtual void Slot22();
-    virtual void Slot23();
-    virtual void Slot24();
+    virtual void ForEachBoundObject();
+    virtual void FindBoundObject();
+    virtual void MoveBoundObjects();
+    virtual void ResetAllBoundObjects();
+    virtual void CastObject();
+    virtual void SetPropertyValue();
+    virtual void GetPropertyValue();
     virtual void Slot25();
     virtual void Slot26();
-    virtual void Slot27();
-    virtual void Slot28();
-    virtual void Slot29();
-    virtual void Slot2A();
-    virtual void Slot2B();
-    virtual void Slot2C();
+    virtual void HandleImplementsEvent();
+    virtual void AddEventRelay();
+    virtual void RemoveEventRelay();
+    virtual void RemoveAllEventRelays();
+    virtual void SendEvent();
+    virtual void DispatchStaticCall();
     virtual void Slot2D();
     virtual void Slot2E();
-    virtual void Slot2F();
-    virtual void Slot30();
-    virtual void Slot31();
-    virtual void Slot32();
+    virtual void DispatchUnboundMethodCall();
+    virtual void IsWaitingOnLatent();
+    virtual void ReturnFromLatent();
+    virtual void GetErrorLogger();
     virtual void Slot33();
     virtual void Slot34();
     virtual void Slot35();
     virtual void Slot36();
-    virtual void Slot37();
-    virtual void Slot38();
-    virtual void Slot39();
-    virtual void Slot3A();
-    virtual void Slot3B();
+    virtual void GetSavePatcherInterface();
+    virtual void RegisterForLogEvent();
+    virtual void UnregisterForLogEvent();
+    virtual void RegisterForStatsEvent();
+    virtual void UnregisterForStatsEvent();
     virtual void Slot3C();
     virtual void Report(MessageObject* message, uint32_t flags);
 public:
@@ -5786,65 +5786,65 @@ struct MessageObject {
 class IVirtualMachine {
 public:
     virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
+    virtual void SetLoader();
+    virtual void SetLinkedCallback();
+    virtual void Update();
+    virtual void UpdateTasklets();
+    virtual void SetOverstressed();
+    virtual void IsCompletelyFrozen();
+    virtual void RegisterObjectType();
     virtual void Slot08();
     virtual void Slot09();
     virtual void Slot0A();
     virtual void Slot0B();
-    virtual void Slot0C();
-    virtual void Slot0D();
-    virtual void Slot0E();
-    virtual void Slot0F();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
+    virtual void GetTypeIDForScriptObject();
+    virtual void GetScriptObjectsWithATypeID();
+    virtual void GetParentNativeType();
+    virtual void TypeIsValid();
+    virtual void ReloadType();
+    virtual void TasksToJobs();
+    virtual void CalculateFullReloadList();
+    virtual void GetScriptStructType();
+    virtual void GetScriptStructTypeNoLoad();
+    virtual void GetChildStructTypes();
     virtual void Slot16();
     virtual void Slot17();
-    virtual void Slot18();
+    virtual void CreateStruct();
     virtual void Slot19();
     virtual void Slot1A();
-    virtual void Slot1B();
+    virtual void BindNativeMethod();
     virtual void Slot1C();
     virtual void Slot1D();
-    virtual void Slot1E();
-    virtual void Slot1F();
-    virtual void Slot20();
-    virtual void Slot21();
-    virtual void Slot22();
-    virtual void Slot23();
-    virtual void Slot24();
+    virtual void ForEachBoundObject();
+    virtual void FindBoundObject();
+    virtual void MoveBoundObjects();
+    virtual void ResetAllBoundObjects();
+    virtual void CastObject();
+    virtual void SetPropertyValue();
+    virtual void GetPropertyValue();
     virtual void Slot25();
     virtual void Slot26();
-    virtual void Slot27();
-    virtual void Slot28();
-    virtual void Slot29();
-    virtual void Slot2A();
-    virtual void Slot2B();
-    virtual void Slot2C();
+    virtual void HandleImplementsEvent();
+    virtual void AddEventRelay();
+    virtual void RemoveEventRelay();
+    virtual void RemoveAllEventRelays();
+    virtual void SendEvent();
+    virtual void DispatchStaticCall();
     virtual void Slot2D();
     virtual void Slot2E();
-    virtual void Slot2F();
-    virtual void Slot30();
-    virtual void Slot31();
-    virtual void Slot32();
+    virtual void DispatchUnboundMethodCall();
+    virtual void IsWaitingOnLatent();
+    virtual void ReturnFromLatent();
+    virtual void GetErrorLogger();
     virtual void Slot33();
     virtual void Slot34();
     virtual void Slot35();
     virtual void Slot36();
-    virtual void Slot37();
-    virtual void Slot38();
-    virtual void Slot39();
-    virtual void Slot3A();
-    virtual void Slot3B();
+    virtual void GetSavePatcherInterface();
+    virtual void RegisterForLogEvent();
+    virtual void UnregisterForLogEvent();
+    virtual void RegisterForStatsEvent();
+    virtual void UnregisterForStatsEvent();
     virtual void Slot3C();
     virtual void Report(MessageObject* message, uint32_t flags);
 public:
@@ -5882,65 +5882,65 @@ struct MessageObject {
 class IVirtualMachine {
 public:
     virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
+    virtual void SetLoader();
+    virtual void SetLinkedCallback();
+    virtual void Update();
+    virtual void UpdateTasklets();
+    virtual void SetOverstressed();
+    virtual void IsCompletelyFrozen();
+    virtual void RegisterObjectType();
     virtual void Slot08();
     virtual void Slot09();
     virtual void Slot0A();
     virtual void Slot0B();
-    virtual void Slot0C();
-    virtual void Slot0D();
-    virtual void Slot0E();
-    virtual void Slot0F();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
+    virtual void GetTypeIDForScriptObject();
+    virtual void GetScriptObjectsWithATypeID();
+    virtual void GetParentNativeType();
+    virtual void TypeIsValid();
+    virtual void ReloadType();
+    virtual void TasksToJobs();
+    virtual void CalculateFullReloadList();
+    virtual void GetScriptStructType();
+    virtual void GetScriptStructTypeNoLoad();
+    virtual void GetChildStructTypes();
     virtual void Slot16();
     virtual void Slot17();
-    virtual void Slot18();
+    virtual void CreateStruct();
     virtual void Slot19();
     virtual void Slot1A();
-    virtual void Slot1B();
+    virtual void BindNativeMethod();
     virtual void Slot1C();
     virtual void Slot1D();
-    virtual void Slot1E();
-    virtual void Slot1F();
-    virtual void Slot20();
-    virtual void Slot21();
-    virtual void Slot22();
-    virtual void Slot23();
-    virtual void Slot24();
+    virtual void ForEachBoundObject();
+    virtual void FindBoundObject();
+    virtual void MoveBoundObjects();
+    virtual void ResetAllBoundObjects();
+    virtual void CastObject();
+    virtual void SetPropertyValue();
+    virtual void GetPropertyValue();
     virtual void Slot25();
     virtual void Slot26();
-    virtual void Slot27();
-    virtual void Slot28();
-    virtual void Slot29();
-    virtual void Slot2A();
-    virtual void Slot2B();
-    virtual void Slot2C();
+    virtual void HandleImplementsEvent();
+    virtual void AddEventRelay();
+    virtual void RemoveEventRelay();
+    virtual void RemoveAllEventRelays();
+    virtual void SendEvent();
+    virtual void DispatchStaticCall();
     virtual void Slot2D();
     virtual void Slot2E();
-    virtual void Slot2F();
-    virtual void Slot30();
-    virtual void Slot31();
-    virtual void Slot32();
+    virtual void DispatchUnboundMethodCall();
+    virtual void IsWaitingOnLatent();
+    virtual void ReturnFromLatent();
+    virtual void GetErrorLogger();
     virtual void Slot33();
     virtual void Slot34();
     virtual void Slot35();
     virtual void Slot36();
-    virtual void Slot37();
-    virtual void Slot38();
-    virtual void Slot39();
-    virtual void Slot3A();
-    virtual void Slot3B();
+    virtual void GetSavePatcherInterface();
+    virtual void RegisterForLogEvent();
+    virtual void UnregisterForLogEvent();
+    virtual void RegisterForStatsEvent();
+    virtual void UnregisterForStatsEvent();
     virtual void Slot3C();
     virtual void Report(MessageObject* message, uint32_t flags);
 public:
@@ -7187,7 +7187,7 @@ struct ObjectTypeInfo
 // One chained hash-table slot.  src: reasoned name
 struct MapEntry
 {
-    uint64_t unk00;                  // 0x00
+    uint64_t Name_HeapTypeBits;                  // 0x00
     ObjectTypeInfo* value;   // 0x08
     MapEntry* next;        // 0x10
 };
@@ -7356,12 +7356,12 @@ void Holder::BSTScatterTableDefaultKVStorage_dtor_StructTypeInfo()
 // @f4 0x142715330
 namespace ns_BSTScatterTableEntry_dtor_ObjectTypeInfo {
 // NiRefObject-style: virtual destructor first, count at +8.
-class RefCounted
+class ObjectTypeInfo
 {
 public:
-    virtual ~RefCounted();
+    virtual ~ObjectTypeInfo();
 
-    uint32_t refCount;          // 0x08
+    uint32_t uiRefCount;          // 0x08
 };
 
 template <class T>
@@ -7371,7 +7371,7 @@ public:
     ~NiPointer() throw()
     {
         T* pointer = object;
-        if (pointer && _InterlockedDecrement((long*)&pointer->refCount) == 0)
+        if (pointer && _InterlockedDecrement((long*)&pointer->uiRefCount) == 0)
             delete pointer;
     }
 
@@ -7384,7 +7384,7 @@ public:
     ~Entry_BSTScatterTableEntry_dtor_ObjectTypeInfo() throw();
 
     BSFixedString_dtor_ name;               // 0x00
-    NiPointer<RefCounted> object;   // 0x08
+    NiPointer<ObjectTypeInfo> object;   // 0x08
     void* owner;                                    // 0x10
 };
 
@@ -7396,10 +7396,10 @@ Entry_BSTScatterTableEntry_dtor_ObjectTypeInfo::~Entry_BSTScatterTableEntry_dtor
 
 // @f4 0x142715380
 namespace ns_BSTScatterTableEntry_dtor_StructTypeInfo {
-struct RefCounted
+struct StructTypeInfo
 {
 	virtual void* Dtor(unsigned int auiFlags);
-	long iRefCount;
+	long uiRefCount;
 };
 
 class BSFixedString
@@ -7417,8 +7417,8 @@ inline void* operator new(unsigned __int64, void* apWhere) throw()
 void BSTScatterTableEntry_dtor_StructTypeInfo(void** apThis)
 {
 	apThis[2] = 0;
-	RefCounted* pObject = static_cast<RefCounted*>(apThis[1]);
-	if (pObject && !_InterlockedDecrement(&pObject->iRefCount))
+	StructTypeInfo* pObject = static_cast<StructTypeInfo*>(apThis[1]);
+	if (pObject && !_InterlockedDecrement(&pObject->uiRefCount))
 		pObject->Dtor(1);
 	reinterpret_cast<BSFixedString*>(apThis)->~BSFixedString();
 }
@@ -8557,10 +8557,10 @@ void BSTScatterTableKernel_ConstructEntry_BSFixedString_BSTSmartPointer_BSScript
 
 // @f4 0x142716770
 namespace ns_BSTScatterTableKernel_DestructEntry_BSScript_ObjectTypeInfo_BSTScatterTableScrapAllocator {
-struct RefCounted
+struct ObjectTypeInfo
 {
 	virtual void* Dtor(unsigned int auiFlags);
-	long iRefCount;
+	long uiRefCount;
 };
 
 class BSFixedString
@@ -8578,8 +8578,8 @@ inline void* operator new(unsigned __int64, void* apWhere) throw()
 void BSTScatterTableKernel_DestructEntry_BSScript_ObjectTypeInfo_BSTScatterTableScrapAllocator(void** apEntry)
 {
 	apEntry[2] = 0;
-	RefCounted* pObject = static_cast<RefCounted*>(apEntry[1]);
-	if (pObject && !_InterlockedDecrement(&pObject->iRefCount))
+	ObjectTypeInfo* pObject = static_cast<ObjectTypeInfo*>(apEntry[1]);
+	if (pObject && !_InterlockedDecrement(&pObject->uiRefCount))
 		pObject->Dtor(1);
 	reinterpret_cast<BSFixedString*>(apEntry)->~BSFixedString();
 }
@@ -8587,10 +8587,10 @@ void BSTScatterTableKernel_DestructEntry_BSScript_ObjectTypeInfo_BSTScatterTable
 
 // @f4 0x1427167c0
 namespace ns_BSTScatterTableKernel_DestructEntry_BSScript_StructTypeInfo_BSTScatterTableScrapAllocator {
-struct RefCounted
+struct StructTypeInfo
 {
 	virtual void* Dtor(unsigned int auiFlags);
-	long iRefCount;
+	long uiRefCount;
 };
 
 class BSFixedString
@@ -8608,8 +8608,8 @@ inline void* operator new(unsigned __int64, void* apWhere) throw()
 void BSTScatterTableKernel_DestructEntry_BSScript_StructTypeInfo_BSTScatterTableScrapAllocator(void** apEntry)
 {
 	apEntry[2] = 0;
-	RefCounted* pObject = static_cast<RefCounted*>(apEntry[1]);
-	if (pObject && !_InterlockedDecrement(&pObject->iRefCount))
+	StructTypeInfo* pObject = static_cast<StructTypeInfo*>(apEntry[1]);
+	if (pObject && !_InterlockedDecrement(&pObject->uiRefCount))
 		pObject->Dtor(1);
 	reinterpret_cast<BSFixedString*>(apEntry)->~BSFixedString();
 }
@@ -8656,7 +8656,7 @@ namespace ns_BSTScatterTableBase_GetAtImpl_ReadableTypeTable {
 struct HashTable {
     uint32_t field_00;
     uint32_t capacity;
-    uint64_t field_08;
+    uint64_t m_next;
     HashEntry* sentinel;
     uint64_t field_18;
     HashEntry* entries;

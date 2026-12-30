@@ -33,14 +33,14 @@ ImageSpaceEffectUpsampleDynamicResolution* ImageSpaceEffectUpsampleDynamicResolu
 // @f4 0x1428d8de0
 namespace ns_ImageSpaceEffectUpsampleDynamicResolution_dtor {
 // An object held in an image space effect's array, deleted through its virtual destructor.  src: reasoned
-class ImageSpaceEffectItem {
+class ImageSpaceEffectParam {
 public:
-    virtual ~ImageSpaceEffectItem();
+    virtual ~ImageSpaceEffectParam();
 };
 
 // NiTArray<ImageSpaceEffectItem*> (Gamebryo array: base, max size, size, used size, grow-by).  src: reasoned (layout)
 struct ImageSpaceEffectItemArray {
-    void SetAt(uint16_t index, ImageSpaceEffectItem* element)
+    void SetAt(uint16_t index, ImageSpaceEffectParam* element)
     {
         if (index >= m_usSize) {
             m_usSize = index + 1;
@@ -54,7 +54,7 @@ struct ImageSpaceEffectItemArray {
     }
 
     const void* const* vtable;
-    ImageSpaceEffectItem** m_pBase;
+    ImageSpaceEffectParam** m_pBase;
     uint16_t m_usMaxSize;
     uint16_t m_usSize;
     uint16_t m_usESize;
@@ -77,7 +77,7 @@ void ImageSpaceEffect_dtor(void* effect);
 void DestroyImageSpaceEffectUpsampleDynamicResolution(ImageSpaceEffectUpsampleDynamicResolution_Object* effect)
 {
     effect->vtable = ImageSpaceEffectUpsampleDynamicResolution_vftable;
-    if (ImageSpaceEffectItem* item = effect->items.m_pBase[0]) {
+    if (ImageSpaceEffectParam* item = effect->items.m_pBase[0]) {
         delete item;
         effect->items.SetAt(0, nullptr);
     }

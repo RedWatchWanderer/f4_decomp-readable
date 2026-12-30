@@ -365,7 +365,7 @@ void NiMeshParticleSystem_UpdateRigidDownwardPass(MeshParticleSystem* system, Pa
 namespace ns_NiMeshParticleSystem_OnVisible {
 struct NiMeshParticleSystem;
 struct Type1_160;
-class Type2_b0;
+class NiNode;
 
 struct NiMeshParticleSystem
 {
@@ -376,76 +376,76 @@ struct NiMeshParticleSystem
 struct Type1_160
 {
 	char pad00[0xb0];
-	Type2_b0* pb0;
+	NiNode* pb0;
 };
 
-class Type2_b0
+class NiNode
 {
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
+	virtual void DeleteThis();
+	virtual void GetRTTI();
 	virtual void V3();
 	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11();
-	virtual void V12();
-	virtual void V13();
-	virtual void V14();
-	virtual void V15();
-	virtual void V16();
-	virtual void V17();
-	virtual void V18();
-	virtual void V19();
-	virtual void V20();
-	virtual void V21();
-	virtual void V22();
-	virtual void V23();
-	virtual void V24();
-	virtual void V25();
-	virtual void V26();
-	virtual void V27();
-	virtual void V28();
-	virtual void V29();
-	virtual void V30();
-	virtual void V31();
-	virtual void V32();
-	virtual void V33();
-	virtual void V34();
-	virtual void V35();
-	virtual void V36();
-	virtual void V37();
-	virtual void V38();
-	virtual void V39();
-	virtual void V40();
-	virtual void V41();
-	virtual void V42();
-	virtual void V43();
-	virtual void V44();
-	virtual void V45();
-	virtual void V46();
-	virtual void V47();
-	virtual void V48();
-	virtual void V49();
-	virtual void V50();
-	virtual void V51();
-	virtual void V52();
-	virtual void V53();
-	virtual void V54();
-	virtual void V55();
-	virtual void V56();
-	virtual void V57();
+	virtual void IsSwitchNode();
+	virtual void IsFadeNode();
+	virtual void IsMultiBoundNode();
+	virtual void IsGeometry();
+	virtual void IsTriStrips();
+	virtual void IsTriShape();
+	virtual void IsDynamicTriShape();
+	virtual void IsSegmentedTriShape();
+	virtual void IsSubIndexTriShape();
+	virtual void IsNiGeometry();
+	virtual void IsNiTriBasedGeom();
+	virtual void IsNiTriShape();
+	virtual void IsParticlesGeom();
+	virtual void IsParticleSystem();
+	virtual void IsLinesGeom();
+	virtual void IsLight();
+	virtual void IsBhkNiCollisionObject();
+	virtual void IsBhkBlendCollisionObject();
+	virtual void IsBhkRigidBody();
+	virtual void IsBhkLimitedHingeConstraint();
+	virtual void IsbhkNPCollisionObject();
+	virtual void CreateClone();
+	virtual void LoadBinary();
+	virtual void LinkObject();
+	virtual void RegisterStreamables();
+	virtual void SaveBinary();
+	virtual void IsEqual();
+	virtual void ProcessClone();
+	virtual void PostLinkObject();
+	virtual void StreamCanSkip();
+	virtual void GetStreamableRTTI();
+	virtual void GetBlockAllocationSize();
+	virtual void GetGroup();
+	virtual void SetGroup();
+	virtual void IsNiControllerManager();
+	virtual void UpdateControllers();
+	virtual void PerformOp();
+	virtual void AttachProperty();
+	virtual void SetMaterialNeedsUpdate();
+	virtual void SetDefaultMaterialNeedsUpdateFlag();
+	virtual void SetAppCulled();
+	virtual void GetObjectByName();
+	virtual void SetSelectiveUpdateFlags();
+	virtual void UpdateDownwardPass();
+	virtual void UpdateSelectedDownwardPass();
+	virtual void UpdateRigidDownwardPass();
+	virtual void UpdateWorldBound();
+	virtual void UpdateWorldData();
+	virtual void UpdateTransformAndBounds();
+	virtual void UpdateTransforms();
+	virtual void PreAttachUpdate();
+	virtual void PostAttachUpdate();
+	virtual void OnVisible();
 };
 
 void NiMeshParticleSystem_OnVisible(NiMeshParticleSystem* apThis)
 {
-	apThis->m_spModelData->pb0->V57();
+	apThis->m_spModelData->pb0->OnVisible();
 }
 }   // namespace ns_NiMeshParticleSystem_OnVisible
 
@@ -521,22 +521,22 @@ private:
     char padTail[0xb0];
 };
 
-class MeshTarget
+class NiAVObject
 {
 public:
-    virtual void slot00(); virtual void slot01(); virtual void slot02(); virtual void slot03();
-    virtual void slot04(); virtual void slot05(); virtual void slot06(); virtual void slot07();
-    virtual void slot08(); virtual void slot09(); virtual void slot10(); virtual void slot11();
-    virtual void slot12(); virtual void slot13(); virtual void slot14(); virtual void slot15();
-    virtual void slot16(); virtual void slot17(); virtual void slot18(); virtual void slot19();
-    virtual void slot20(); virtual void slot21(); virtual void slot22(); virtual void slot23();
-    virtual void slot24(); virtual void slot25(); virtual void slot26(); virtual void slot27();
-    virtual void slot28(); virtual void slot29(); virtual void slot30(); virtual void slot31();
-    virtual void slot32(); virtual void slot33(); virtual void slot34(); virtual void slot35();
-    virtual void slot36(); virtual void slot37(); virtual void slot38(); virtual void slot39();
-    virtual void slot40(); virtual void slot41(); virtual void slot42(); virtual void slot43();
-    virtual void slot44(); virtual void slot45(); virtual void slot46(); virtual void slot47();
-    virtual void slot48(); virtual void slot49(); virtual void slot50(); virtual void slot51();
+    virtual void slot00(); virtual void DeleteThis(); virtual void GetRTTI(); virtual void slot03();
+    virtual void slot04(); virtual void IsSwitchNode(); virtual void IsFadeNode(); virtual void IsMultiBoundNode();
+    virtual void IsGeometry(); virtual void IsTriStrips(); virtual void IsTriShape(); virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape(); virtual void IsSubIndexTriShape(); virtual void IsNiGeometry(); virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape(); virtual void IsParticlesGeom(); virtual void IsParticleSystem(); virtual void IsLinesGeom();
+    virtual void IsLight(); virtual void IsBhkNiCollisionObject(); virtual void IsBhkBlendCollisionObject(); virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint(); virtual void IsbhkNPCollisionObject(); virtual void CreateClone(); virtual void LoadBinary();
+    virtual void LinkObject(); virtual void RegisterStreamables(); virtual void SaveBinary(); virtual void IsEqual();
+    virtual void ProcessClone(); virtual void PostLinkObject(); virtual void StreamCanSkip(); virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize(); virtual void GetGroup(); virtual void SetGroup(); virtual void IsNiControllerManager();
+    virtual void UpdateControllers(); virtual void PerformOp(); virtual void AttachProperty(); virtual void SetMaterialNeedsUpdate();
+    virtual void SetDefaultMaterialNeedsUpdateFlag(); virtual void SetAppCulled(); virtual void GetObjectByName(); virtual void SetSelectiveUpdateFlags();
+    virtual void UpdateDownwardPass(); virtual void UpdateSelectedDownwardPass(); virtual void UpdateRigidDownwardPass(); virtual void UpdateWorldBound();
     virtual void UpdateWorldData(NiUpdateData* apData);
 
 private:
@@ -548,10 +548,10 @@ public:
     Float3 m_v2;
     int    m_n2;
     Float3 m_v3;
-    int    m_n3;
-    int    m_n4;
-    int    m_n5;
-    float  m_f10;
+    int    m_kLocal_m_Translate_x;
+    int    m_kLocal_m_Translate_y;
+    int    m_kLocal_m_Translate_z;
+    float  m_kLocal_m_fScale;
 };
 
 class MeshHolder
@@ -559,7 +559,7 @@ class MeshHolder
 private:
     char padHead[0xb0];
 public:
-    MeshTarget* m_pkMesh;
+    NiAVObject* m_pkMesh;
 };
 
 class NiMeshParticleSystem : public NiParticleSystem
@@ -581,7 +581,7 @@ void NiMeshParticleSystem::UpdateWorldData(NiUpdateData* apData)
     NiParticleSystem::UpdateWorldData(apData);
 
     MeshHolder* pkHolder = m_pkHolder;
-    MeshTarget* pkMesh = pkHolder->m_pkMesh;
+    NiAVObject* pkMesh = pkHolder->m_pkMesh;
 
     {
         const int n0 = m_n0;
@@ -619,10 +619,10 @@ void NiMeshParticleSystem::UpdateWorldData(NiUpdateData* apData)
         pkMesh->m_v3.z = z3 * 1.0f;
     }
 
-    pkMesh->m_n3 = m_n3;
-    pkMesh->m_n4 = m_n4;
-    pkMesh->m_n5 = m_n5;
-    _mm_store_ss(&pkMesh->m_f10, _mm_and_ps(_mm_load_ss(&m_kWorld_m_fScale),
+    pkMesh->m_kLocal_m_Translate_x = m_n3;
+    pkMesh->m_kLocal_m_Translate_y = m_n4;
+    pkMesh->m_kLocal_m_Translate_z = m_n5;
+    _mm_store_ss(&pkMesh->m_kLocal_m_fScale, _mm_and_ps(_mm_load_ss(&m_kWorld_m_fScale),
         _mm_castsi128_ps(_mm_set1_epi32(0x7fffffff))));
 
     pkHolder->m_pkMesh->UpdateWorldData(apData);

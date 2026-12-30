@@ -1307,7 +1307,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSScaleformImageLoader(Object* a
 // @f4 0x1422e6950
 namespace ns_BSScaleformImageLoader_scalar_deleting_dtor {
 struct BSScaleformImageLoader;
-struct Object2;
+struct MemoryHeap;
 
 struct BSScaleformImageLoader
 {
@@ -1318,24 +1318,24 @@ struct BSScaleformImageLoader
     unsigned char m28; // +0x28
 };
 
-struct Object2
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object2* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_GFx_State_vftable[];
 extern unsigned char BSScaleformImageLoader_vftable[];
 void Scaleform_RefCountImplCore_dtor(void*);
@@ -1354,7 +1354,7 @@ void* BSScaleformImageLoader_scalar_deleting_dtor(BSScaleformImageLoader* apArg1
     Scaleform_RefCountImplCore_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }

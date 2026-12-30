@@ -371,7 +371,7 @@ uint32_t TESAIForm::TESAIForm_GetAssistance() const
 
 // @f4 0x14014cac0
 namespace ns_TESAIForm_SetAssistance {
-class DispatchInterface_24 {
+class TESForm {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -386,7 +386,7 @@ public:
     virtual void ReservedSlot10() = 0;
     virtual void ReservedSlot11() = 0;
     virtual void ReservedSlot12() = 0;
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual uint64_t AddChange(uint32_t) = 0;
 };
 
 uint64_t TESAIForm_SetAssistance(uint64_t self, uint64_t acAssistance)
@@ -396,7 +396,7 @@ uint64_t TESAIForm_SetAssistance(uint64_t self, uint64_t acAssistance)
     if ((self + 0xffffffffffffff08ULL) == 0) {
         return static_cast<uint64_t>(((static_cast<uint32_t>(static_cast<uint8_t>(acAssistance)) & 3) << 0x12));
     }
-    return reinterpret_cast<DispatchInterface_24*>((self + 0xffffffffffffff08ULL))->Invoke(8);
+    return reinterpret_cast<TESForm*>((self + 0xffffffffffffff08ULL))->AddChange(8);
 }
 }   // namespace ns_TESAIForm_SetAssistance
 
@@ -774,7 +774,7 @@ uint32_t TESAIForm::TESAIForm_HasAnAggroRadius() const
 
 // @f4 0x14014ce80
 namespace ns_TESAIForm_SetHasAggroRadius {
-class DispatchInterface_24 {
+class TESForm {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -789,7 +789,7 @@ public:
     virtual void ReservedSlot10() = 0;
     virtual void ReservedSlot11() = 0;
     virtual void ReservedSlot12() = 0;
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual uint64_t AddChange(uint32_t) = 0;
 };
 
 uint64_t TESAIForm_SetHasAggroRadius(uint64_t self, uint64_t abAggro)
@@ -799,7 +799,7 @@ uint64_t TESAIForm_SetHasAggroRadius(uint64_t self, uint64_t abAggro)
     if ((self + 0xffffffffffffff08ULL) == 0) {
         return static_cast<uint64_t>(((static_cast<uint32_t>(static_cast<uint8_t>(abAggro)) & 1) << 0x14));
     }
-    return reinterpret_cast<DispatchInterface_24*>((self + 0xffffffffffffff08ULL))->Invoke(8);
+    return reinterpret_cast<TESForm*>((self + 0xffffffffffffff08ULL))->AddChange(8);
 }
 }   // namespace ns_TESAIForm_SetHasAggroRadius
 

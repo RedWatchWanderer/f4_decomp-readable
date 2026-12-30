@@ -123,14 +123,14 @@ struct InputEvent {
     InputEvent* pNext;
     int uiTimeCode;
     int deviceType;
-    void* unk28;
+    void* strUserEvent_pData;
     void* unk30;
     float x;
     float y;
 };
 
-struct ViewNotifier {
-    virtual ~ViewNotifier();
+struct VatsMenuObj {
+    virtual ~VatsMenuObj();
     virtual void Unk01();
     virtual void Unk02();
     virtual void Unk03();
@@ -145,7 +145,7 @@ struct ViewOwner {
     void VATSMenuPrivate_VatsMenuObj_SetMenuState(int mode);
 
     // Deep fields of an otherwise unknown object.
-    ViewNotifier* Notifier() { return reinterpret_cast<ViewNotifier*>(reinterpret_cast<char*>(this) + 0xb0); }
+    VatsMenuObj* Notifier() { return reinterpret_cast<VatsMenuObj*>(reinterpret_cast<char*>(this) + 0xb0); }
     int PendingState() const { return *reinterpret_cast<const int*>(reinterpret_cast<const char*>(this) + 0x230); }
     int Mode() const { return *reinterpret_cast<const int*>(reinterpret_cast<const char*>(this) + 0x1238); }
 };
@@ -257,37 +257,37 @@ public:
 class ActorBase {
 public:
     virtual ~ActorBase();
-    virtual void VF001(); virtual void VF002(); virtual void VF003(); virtual void VF004();
-    virtual void VF005(); virtual void VF006(); virtual void VF007(); virtual void VF008();
-    virtual void VF009(); virtual void VF010(); virtual void VF011(); virtual void VF012();
-    virtual void VF013(); virtual void VF014(); virtual void VF015(); virtual void VF016();
-    virtual void VF017(); virtual void VF018(); virtual void VF019(); virtual void VF020();
-    virtual void VF021(); virtual void VF022(); virtual void VF023(); virtual void VF024();
-    virtual void VF025(); virtual void VF026(); virtual void VF027(); virtual void VF028();
-    virtual void VF029(); virtual void VF030(); virtual void VF031(); virtual void VF032();
-    virtual void VF033(); virtual void VF034(); virtual void VF035(); virtual void VF036();
-    virtual void VF037(); virtual void VF038(); virtual void VF039(); virtual void VF040();
-    virtual void VF041(); virtual void VF042(); virtual void VF043(); virtual void VF044();
-    virtual void VF045(); virtual void VF046(); virtual void VF047(); virtual void VF048();
-    virtual void VF049(); virtual void VF050(); virtual void VF051(); virtual void VF052();
-    virtual void VF053(); virtual void VF054(); virtual void VF055(); virtual void VF056();
-    virtual void VF057(); virtual void VF058(); virtual void VF059(); virtual void VF060();
-    virtual void VF061(); virtual void VF062(); virtual void VF063(); virtual void VF064();
-    virtual void VF065(); virtual void VF066(); virtual void VF067(); virtual void VF068();
-    virtual void VF069(); virtual void VF070(); virtual void VF071(); virtual void VF072();
-    virtual void VF073(); virtual void VF074(); virtual void VF075(); virtual void VF076();
-    virtual void VF077(); virtual void VF078(); virtual void VF079(); virtual void VF080();
-    virtual void VF081(); virtual void VF082(); virtual void VF083(); virtual void VF084();
-    virtual void VF085(); virtual void VF086(); virtual void VF087(); virtual void VF088();
-    virtual void VF089(); virtual void VF090(); virtual void VF091(); virtual void VF092();
-    virtual void VF093(); virtual void VF094(); virtual void VF095(); virtual void VF096();
-    virtual void VF097(); virtual void VF098(); virtual void VF099(); virtual void VF100();
-    virtual void VF101(); virtual void VF102(); virtual void VF103(); virtual void VF104();
-    virtual void VF105(); virtual void VF106(); virtual void VF107(); virtual void VF108();
-    virtual void VF109(); virtual void VF110(); virtual void VF111(); virtual void VF112();
-    virtual void VF113(); virtual void VF114(); virtual void VF115(); virtual void VF116();
-    virtual void VF117(); virtual void VF118(); virtual void VF119(); virtual void VF120();
-    virtual void VF121(); virtual void VF122(); virtual void VF123();
+    virtual void GetFormComponentType(); virtual void InitializeDataComponent(); virtual void ClearDataComponent(); virtual void InitComponent();
+    virtual void VF005(); virtual void VF006(); virtual void InitializeData(); virtual void ClearData();
+    virtual void Load(); virtual void LoadPartial(); virtual void LoadEdit(); virtual void CreateDuplicateForm();
+    virtual void AddChange(); virtual void RemoveChange(); virtual void FindInFileFast(); virtual void CheckSaveGame();
+    virtual void SaveGame(); virtual void LoadGame(); virtual void InitLoadGame(); virtual void FinishLoadGame();
+    virtual void Revert(); virtual void InitItemImpl(); virtual void GetRevertFile(); virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType(); virtual void GetFormDetailedString(); virtual void GetKnown(); virtual void GetRandomAnim();
+    virtual void GetPlayable(); virtual void IsHeadingMarker(); virtual void IsHeadtrackMarker(); virtual void GetDangerous();
+    virtual void QHasCurrents(); virtual void GetObstacle(); virtual void QIsLODLandObject(); virtual void GetOnLocalMap();
+    virtual void GetMustUpdate(); virtual void SetOnLocalMap(); virtual void GetIgnoredBySandbox(); virtual void SetDelete();
+    virtual void SetAltered(); virtual void SaveObjectBound(); virtual void LoadObjectBound(); virtual void SavePreviewTransform();
+    virtual void LoadPreviewTransform(); virtual void IsBoundObject(); virtual void IsObject(); virtual void IsMagicItem();
+    virtual void IsWater(); virtual void VF050(); virtual void VF051(); virtual void GetRefCount();
+    virtual void GetTextForParsedSubTag(); virtual void Copy(); virtual void BelongsInGroup(); virtual void CreateGroupData();
+    virtual void GetFormEditorIDLength(); virtual void GetFormEditorID(); virtual void SetFormEditorID(); virtual void IsParentForm();
+    virtual void IsParentFormTree(); virtual void IsFormTypeChild(); virtual void LoopingActivate(); virtual void Activate();
+    virtual void SetFormID(); virtual void GetObjectTypeName(); virtual void QAvailableInGame(); virtual void GetObjectTemplate();
+    virtual void GetPreviewTransform(); virtual void GetSoundTagComponent(); virtual void GetFilledSlots(); virtual void GetFilledSlotsImpl();
+    virtual void GetDesirability(); virtual void Predestroy(); virtual void PreModelLoaderQueueing(); virtual void VF076();
+    virtual void VF077(); virtual void IsTalking(); virtual void ForceEditorLocation(); virtual void Update3DPosition();
+    virtual void UpdateSoundCallBack(); virtual void SetDialoguewithPlayer(); virtual void AddDynamicIdleCRC(); virtual void GetPreviousDynamicIdleCRCS();
+    virtual void GetFullLODRef(); virtual void SetFullLODRef(); virtual void GetSequencer(); virtual void QCanUpdateSync();
+    virtual void GetAllowPromoteToPersistent(); virtual void DoesFloat(); virtual void CheckForCurrentAliasPackage(); virtual void GetCurrentScene();
+    virtual void SetCurrentScene(); virtual void UpdateInDialogue(); virtual void GetExclusiveBranch(); virtual void SetExclusiveBranch();
+    virtual void StopCurrentDialogue(); virtual void FadeCurrentDialogue(); virtual void PauseCurrentDialogue(); virtual void ResumeCurrentDialogue();
+    virtual void SetActorCause(); virtual void GetActorCause(); virtual void GetActorWidthOrRefDiameter(); virtual void GetActorHeightOrRefBound();
+    virtual void GetStartingAngle(); virtual void GetStartingLocation(); virtual void SetStartingPosition(); virtual void UpdateRefLight();
+    virtual void RemoveItem(); virtual void AddWornOutfitImpl(); virtual void AddWornItem(); virtual void VF112();
+    virtual void VF113(); virtual void SetEquipStateLocked(); virtual void SendContainerChangedEvent(); virtual void UnequipArmorFromSlot();
+    virtual void RemoveAllObjectsWorn(); virtual void PostRemoveWornObject(); virtual void Set3DUpdateFlag(); virtual void ClearAll3DUpdateFlags();
+    virtual void AdjustItemWeight(); virtual void AddObjecttoContainer(); virtual void GetLookingAtLocation();
     virtual MagicCaster* GetMagicCaster(int aeSource);
 
     uint64_t unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50;

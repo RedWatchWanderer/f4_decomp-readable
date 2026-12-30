@@ -3417,17 +3417,17 @@ void RotateTreeRightWithParentTagAt28(uintptr_t* root, uintptr_t* node) {
 // @f4 0x1407aa4a0
 namespace ns_BSResource_StreamRequestGetStreamKey_BGSDistantObjectBlock {
 // Hands out a value.  src: reasoned name
-struct Stream {
+struct StreamBase {
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
+    virtual void DoOpen();
+    virtual void DoClose();
     virtual void* Get() = 0;  // vtable +0x18
 };
 
 // An object with an optional part at +0x10.  src: reasoned name
 struct Owner {
     char unknown000[0x10];
-    Stream* part;
+    StreamBase* part;
 
     void* BSResource_StreamRequestGetStreamKey_BGSDistantObjectBlock();
 };
@@ -4467,38 +4467,38 @@ Object* BSResource_EntryDBTraits_CArgs_operator_assign_BGSBtoDB(Object* apThis, 
 
 // @f4 0x1407ab530
 namespace ns_BGSBtoDB_DisableBlockVisibilityFunctor_operator_call {
-class Thing;
+class BSSubIndexTriShape;
 
 struct Node
 {
     char pad000[0x128];
-    Thing** children;     // 0x128
+    BSSubIndexTriShape** children;     // 0x128
     char pad130[4];
     uint16_t count;                 // 0x134
 };
 
-class Thing
+class BSSubIndexTriShape
 {
 public:
-    virtual void V00(); virtual void V01(); virtual void V02(); virtual void V03();
+    virtual void V00(); virtual void DeleteThis(); virtual void GetRTTI(); virtual void V03();
     virtual Node* GetNode();                  // 0x20
-    virtual void V05(); virtual void V06(); virtual void V07();
-    virtual void V08(); virtual void V09(); virtual void V0a(); virtual void V0b();
-    virtual void V0c();
-    virtual Thing* Next();                    // 0x68
-    virtual void V0e(); virtual void V0f();
-    virtual void V10(); virtual void V11(); virtual void V12(); virtual void V13();
-    virtual void V14(); virtual void V15(); virtual void V16(); virtual void V17();
-    virtual void V18(); virtual void V19(); virtual void V1a(); virtual void V1b();
-    virtual void V1c(); virtual void V1d(); virtual void V1e(); virtual void V1f();
-    virtual void V20(); virtual void V21(); virtual void V22(); virtual void V23();
-    virtual void V24(); virtual void V25(); virtual void V26(); virtual void V27();
-    virtual void V28(); virtual void V29(); virtual void V2a(); virtual void V2b();
-    virtual void V2c(); virtual void V2d(); virtual void V2e(); virtual void V2f();
-    virtual void V30(); virtual void V31(); virtual void V32(); virtual void V33();
-    virtual void V34(); virtual void V35(); virtual void V36(); virtual void V37();
-    virtual void V38(); virtual void V39(); virtual void V3a();
-    virtual Thing* Resolve();                 // 0x1d8
+    virtual void IsSwitchNode(); virtual void IsFadeNode(); virtual void IsMultiBoundNode();
+    virtual void IsGeometry(); virtual void IsTriStrips(); virtual void IsTriShape(); virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual BSSubIndexTriShape* Next();                    // 0x68
+    virtual void IsNiGeometry(); virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape(); virtual void IsParticlesGeom(); virtual void IsParticleSystem(); virtual void IsLinesGeom();
+    virtual void IsLight(); virtual void IsBhkNiCollisionObject(); virtual void IsBhkBlendCollisionObject(); virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint(); virtual void IsbhkNPCollisionObject(); virtual void CreateClone(); virtual void LoadBinary();
+    virtual void LinkObject(); virtual void RegisterStreamables(); virtual void SaveBinary(); virtual void IsEqual();
+    virtual void ProcessClone(); virtual void PostLinkObject(); virtual void StreamCanSkip(); virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize(); virtual void GetGroup(); virtual void SetGroup(); virtual void IsNiControllerManager();
+    virtual void UpdateControllers(); virtual void PerformOp(); virtual void AttachProperty(); virtual void SetMaterialNeedsUpdate();
+    virtual void SetDefaultMaterialNeedsUpdateFlag(); virtual void SetAppCulled(); virtual void GetObjectByName(); virtual void SetSelectiveUpdateFlags();
+    virtual void UpdateDownwardPass(); virtual void UpdateSelectedDownwardPass(); virtual void UpdateRigidDownwardPass(); virtual void UpdateWorldBound();
+    virtual void UpdateWorldData(); virtual void UpdateTransformAndBounds(); virtual void UpdateTransforms(); virtual void PreAttachUpdate();
+    virtual void PostAttachUpdate(); virtual void OnVisible(); virtual void UpdatePropertyControllers();
+    virtual BSSubIndexTriShape* Resolve();                 // 0x1d8
 
     char pad08[0x3d - 8];
     uint8_t flag;                   // 0x3d
@@ -4521,8 +4521,8 @@ int BGSBtoDB_DisableBlockVisibilityFunctor_operator_call(void* a, void* b, Owner
     for (uint32_t i = 0; i < (*aHandle)->holder->node->count; ++i)
     {
         Holder* holder = (*aHandle)->holder;
-        Thing* w = i < holder->node->count ? holder->node->children[i]->GetNode()->children[0]->Next() : 0;
-        Thing* v = w->Next();
+        BSSubIndexTriShape* w = i < holder->node->count ? holder->node->children[i]->GetNode()->children[0]->Next() : 0;
+        BSSubIndexTriShape* v = w->Next();
         if (v)
             v->Resolve()->flag = 0;
     }
@@ -4536,12 +4536,12 @@ struct Object;
 struct Object2;
 struct Object3;
 struct Object4;
-struct Object5;
+struct NiObject;
 struct Object6;
 struct Object7;
 struct Object8;
 struct Object9;
-struct Object10;
+struct BSSubIndexTriShape;
 struct Object11;
 
 struct Object
@@ -4569,11 +4569,11 @@ struct Object4
     uint16_t m134;
 };
 
-struct Object5
+struct NiObject
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void vf3();
     virtual Object6* vf4(Object3*, void*);
 };
@@ -4592,101 +4592,101 @@ struct Object7
 struct Object8
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void vf3();
     virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual Object9* vf13();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual Object9* IsSubIndexTriShape();
 };
 
 struct Object9
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void vf3();
     virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual Object10* vf13();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual BSSubIndexTriShape* IsSubIndexTriShape();
 };
 
-struct Object10
+struct BSSubIndexTriShape
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void vf3();
     virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
-    virtual void vf21();
-    virtual void vf22();
-    virtual void vf23();
-    virtual void vf24();
-    virtual void vf25();
-    virtual void vf26();
-    virtual void vf27();
-    virtual void vf28();
-    virtual void vf29();
-    virtual void vf30();
-    virtual void vf31();
-    virtual void vf32();
-    virtual void vf33();
-    virtual void vf34();
-    virtual void vf35();
-    virtual void vf36();
-    virtual void vf37();
-    virtual void vf38();
-    virtual void vf39();
-    virtual void vf40();
-    virtual void vf41();
-    virtual void vf42();
-    virtual void vf43();
-    virtual void vf44();
-    virtual void vf45();
-    virtual void vf46();
-    virtual void vf47();
-    virtual void vf48();
-    virtual void vf49();
-    virtual void vf50();
-    virtual void vf51();
-    virtual void vf52();
-    virtual void vf53();
-    virtual void vf54();
-    virtual void vf55();
-    virtual void vf56();
-    virtual void vf57();
-    virtual void vf58();
-    virtual Object11* vf59();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
+    virtual void UpdateControllers();
+    virtual void PerformOp();
+    virtual void AttachProperty();
+    virtual void SetMaterialNeedsUpdate();
+    virtual void SetDefaultMaterialNeedsUpdateFlag();
+    virtual void SetAppCulled();
+    virtual void GetObjectByName();
+    virtual void SetSelectiveUpdateFlags();
+    virtual void UpdateDownwardPass();
+    virtual void UpdateSelectedDownwardPass();
+    virtual void UpdateRigidDownwardPass();
+    virtual void UpdateWorldBound();
+    virtual void UpdateWorldData();
+    virtual void UpdateTransformAndBounds();
+    virtual void UpdateTransforms();
+    virtual void PreAttachUpdate();
+    virtual void PostAttachUpdate();
+    virtual void OnVisible();
+    virtual void UpdatePropertyControllers();
+    virtual Object11* GetSegmentData();
 };
 
 struct Object11
@@ -4706,18 +4706,18 @@ unsigned int BGSBtoDB_EnableBlockVisibilityFunctor_operator_call(void* apArg1, v
             Object9* value9;
             if (cur < cur2->m8->m134)
             {
-                Object5* sub = (Object5*)(((void**)cur2->m8->m128)[cur]);
+                NiObject* sub = (NiObject*)(((void**)cur2->m8->m128)[cur]);
                 Object6* result = sub->vf4(cur2, cur2->m8);
-                value9 = result->m128->m0->vf13();
+                value9 = result->m128->m0->IsSubIndexTriShape();
             }
             else
             {
                 value9 = 0;
             }
-            Object10* result3 = value9->vf13();
+            BSSubIndexTriShape* result3 = value9->IsSubIndexTriShape();
             if (result3 != 0)
             {
-                Object11* result4 = result3->vf59();
+                Object11* result4 = result3->GetSegmentData();
                 result4->m3d = 1;
             }
             ++cur;
@@ -5771,26 +5771,26 @@ void BSResource_EntryDBBase_Demand_BGSBtoDB_char_BGSDistantObjectBlock(void* tar
 // @f4 0x1407ac610
 namespace ns_BSResource_EntryDBBase_DemandEntry_BGSBtoDB {
 // Reference-counted object (count word at +0xc, release through slot 0).
-struct RefCountedObject {
-    virtual ~RefCountedObject();
-    virtual void slot_1();
-    virtual void slot_2();
-    virtual void slot_3();
-    virtual void slot_4();
-    virtual void slot_5();
-    virtual void slot_6();
-    virtual void slot_7();
-    virtual void slot_8();
-    virtual void slot_9();
-    virtual void slot_10();
-    virtual void slot_11();
-    virtual void slot_12();
-    virtual void slot_13();
-    virtual void slot_14();
+struct Stream {
+    virtual ~Stream();
+    virtual void DoOpen();
+    virtual void DoClose();
+    virtual void DoGetKey();
+    virtual void DoGetInfo();
+    virtual void DoClone();
+    virtual void DoRead();
+    virtual void DoReadAt();
+    virtual void DoWrite();
+    virtual void DoSeek();
+    virtual void DoSetEndOfStream();
+    virtual void DoPrefetchAt();
+    virtual void DoStartTaggedPrioritizedRead();
+    virtual void DoWaitTags();
+    virtual void DoPrefetchAll();
     virtual bool Matches(BSFixedString* name);
 
-    uint32_t field_08;
-    uint32_t refCount;
+    uint32_t uiTotalSize;
+    uint32_t uiFlags;
 };
 
 struct Context {
@@ -5804,17 +5804,17 @@ struct Context {
     uint64_t field_38;
 };
 
-int BSResource_EntryDBBaseUtil_DemandEntryAction(void* first, const char* name, Context* second, RefCountedObject** found, int* state, uint8_t flag);
+int BSResource_EntryDBBaseUtil_DemandEntryAction(void* first, const char* name, Context* second, Stream** found, int* state, uint8_t flag);
 int BSResource_RHandleType_operator_assign_BGSDistantObjectBlock_BGSDistantObjectBlock(void* owner, Context* second);
 void BSFixedString_ctor(BSFixedString* text);
 void BSFixedString_dtor(BSFixedString* text);
 const char* BSFixedString_QString(BSFixedString* text);
-void BGSBtoDB_DBTraits_Create(RefCountedObject** slot, const char* name, void* extra, void* target);
+void BGSBtoDB_DBTraits_Create(Stream** slot, const char* name, void* extra, void* target);
 void BSResource_EntryDBBaseUtil_PostDemandEntryAction(Context* object);
 
 int BSResource_EntryDBBase_DemandEntry_BGSBtoDB(void* first, const char* apNameText, Context* apEntry, void* arResult, void* arUserArgs, uint8_t abSearchIfNoStream)
 {
-    RefCountedObject* pcurr = nullptr;
+    Stream* pcurr = nullptr;
     int eaction = 0;
     int result = BSResource_EntryDBBaseUtil_DemandEntryAction(first, apNameText, apEntry, &pcurr, &eaction, abSearchIfNoStream);
     BSResource_RHandleType_operator_assign_BGSDistantObjectBlock_BGSDistantObjectBlock(arResult, apEntry);
@@ -5830,15 +5830,15 @@ int BSResource_EntryDBBase_DemandEntry_BGSBtoDB(void* first, const char* apNameT
         BSResource_EntryDBBaseUtil_PostDemandEntryAction(apEntry);
         BSFixedString_dtor(&streamName);
     }
-    RefCountedObject* owned = pcurr;
+    Stream* owned = pcurr;
     if (owned) {
-        uint32_t current = owned->refCount;
+        uint32_t current = owned->uiFlags;
         uint32_t seen;
         uint32_t desired;
         do {
             seen = current;
             desired = seen - 0x1000;
-            current = static_cast<uint32_t>(_InterlockedCompareExchange(&owned->refCount, desired, seen));
+            current = static_cast<uint32_t>(_InterlockedCompareExchange(&owned->uiFlags, desired, seen));
         } while (current != seen);
         if ((desired & 0xfffff000) == 0) {
             delete owned;
@@ -6944,7 +6944,7 @@ struct Iter {
 };
 
 struct Alloc {
-    uint64_t unk00;
+    uint64_t m_addr;
     Alloc() { BSTObjectArenaScrapAllocBase_ctor(this); }
 };
 
@@ -7595,7 +7595,7 @@ struct HashKey
 
 struct HashTable
 {
-    void* unk00;            // 00
+    void* m_flags;            // 00
     HashKey** entries;      // 08
     unsigned int capacity;  // 10
 };

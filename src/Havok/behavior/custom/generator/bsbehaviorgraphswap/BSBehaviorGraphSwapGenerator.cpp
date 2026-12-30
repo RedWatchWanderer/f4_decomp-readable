@@ -139,21 +139,21 @@ BSBehaviorGraphSwapGenerator* BSBehaviorGraphSwapGenerator::BSBehaviorGraphSwapG
 namespace ns_BSBehaviorGraphSwapGenerator_activate {
 class BSBehaviorGraphSwapGenerator;
 // src: reasoned; the global listener at 0x145b072d0 (slots 1 and 2 take the event and its sender)
-class Listener {
+class IBehaviorGraphSwapSingleton {
 public:
     virtual void Slot00();
-    virtual void Slot01(void* event, void* sender);
-    virtual void Slot02(void* event, void* sender);
+    virtual void OnActivateImpl(void* event, void* sender);
+    virtual void OnDeactivateImpl(void* event, void* sender);
 };
 
-extern Listener* IBehaviorGraphSwapSingleton_pInstance;
+extern IBehaviorGraphSwapSingleton* IBehaviorGraphSwapSingleton_pInstance;
 
 // src: reasoned; passes the event to slot 1 of the global listener, when there is one. Name unknown.
 void BSBehaviorGraphSwapGenerator_activate(BSBehaviorGraphSwapGenerator* sender, void* arContext)
 {
-    Listener* listener = IBehaviorGraphSwapSingleton_pInstance;
+    IBehaviorGraphSwapSingleton* listener = IBehaviorGraphSwapSingleton_pInstance;
     if (listener) {
-        listener->Slot01(arContext, sender);
+        listener->OnActivateImpl(arContext, sender);
     }
 }
 }   // namespace ns_BSBehaviorGraphSwapGenerator_activate
@@ -162,21 +162,21 @@ void BSBehaviorGraphSwapGenerator_activate(BSBehaviorGraphSwapGenerator* sender,
 namespace ns_BSBehaviorGraphSwapGenerator_deactivate {
 class BSBehaviorGraphSwapGenerator;
 // src: reasoned; the global listener at 0x145b072d0 (slots 1 and 2 take the event and its sender)
-class Listener {
+class IBehaviorGraphSwapSingleton {
 public:
     virtual void Slot00();
-    virtual void Slot01(void* event, void* sender);
-    virtual void Slot02(void* event, void* sender);
+    virtual void OnActivateImpl(void* event, void* sender);
+    virtual void OnDeactivateImpl(void* event, void* sender);
 };
 
-extern Listener* IBehaviorGraphSwapSingleton_pInstance;
+extern IBehaviorGraphSwapSingleton* IBehaviorGraphSwapSingleton_pInstance;
 
 // src: reasoned; passes the event to slot 2 of the global listener, when there is one. Name unknown.
 void BSBehaviorGraphSwapGenerator_deactivate(BSBehaviorGraphSwapGenerator* sender, void* arContext)
 {
-    Listener* listener = IBehaviorGraphSwapSingleton_pInstance;
+    IBehaviorGraphSwapSingleton* listener = IBehaviorGraphSwapSingleton_pInstance;
     if (listener) {
-        listener->Slot02(arContext, sender);
+        listener->OnDeactivateImpl(arContext, sender);
     }
 }
 }   // namespace ns_BSBehaviorGraphSwapGenerator_deactivate

@@ -270,7 +270,7 @@ extern "C" void Scaleform_RefCountImplCore_dtor(void* object);
 
 // A reference-counted Scaleform object: the first virtual slot is its destructor.
 // src: Scaleform vtable layout.
-struct RefCounted {
+struct RenderTargetData {
     virtual void destroy(int flag) = 0;  // slot 0: virtual destructor, flag 1 = delete
 };
 
@@ -281,7 +281,7 @@ struct RenderTarget {
     uint64_t field08;           // 0x08
     uint64_t field10;           // 0x10
     uint64_t field18;           // 0x18
-    RefCounted* child;          // 0x20
+    RenderTargetData* child;          // 0x20
     uint64_t field28;           // 0x28
     uint64_t field30;           // 0x30
     uint64_t field38;           // 0x38
@@ -290,18 +290,18 @@ struct RenderTarget {
     uint64_t field50;           // 0x50
     uint64_t field58;           // 0x58
     uint64_t field60;           // 0x60
-    RefCounted* member;         // 0x68
+    RenderTargetData* member;         // 0x68
 };
 
 // Release the owned references and install this object's vtable before the
 // base RefCountImplCore destructor runs.
 void Scaleform_Render_RBGenericImpl_RenderTarget_dtor(RenderTarget* self)
 {
-    RefCounted* member = self->member;
+    RenderTargetData* member = self->member;
     if (member)
         Scaleform_RefCountImpl_Release(member);
 
-    RefCounted* child = self->child;
+    RenderTargetData* child = self->child;
     self->vptr = &Scaleform_Render_RenderBuffer_vftable;
     if (child) {
         child->destroy(1);
@@ -491,7 +491,7 @@ extern "C" RenderBufferManager* Scaleform_Render_RenderBufferManager_scalar_dele
 // @f4 0x14233d0a0
 namespace ns_Scaleform_Render_RBGenericImpl_RenderTarget_scalar_deleting_dtor {
 uint64_t Scaleform_RefCountImplCore_dtor(uint64_t);
-class DispatchInterface_5d {
+class MemoryHeap {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -507,7 +507,7 @@ public:
     virtual void ReservedSlot11() = 0;
     virtual uint64_t Invoke(uint64_t) = 0;
 };
-class DispatchInterface_38 {
+class RenderTargetData {
 public:
 
     virtual uint64_t Invoke(uint32_t) = 0;
@@ -527,14 +527,14 @@ uint64_t Scaleform_Render_RBGenericImpl_RenderTarget_scalar_deleting_dtor(uint64
     *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(Scaleform_Render_RenderBuffer_vftable);
     if (!(value291 == 0)) {
         const uint64_t value481 = *reinterpret_cast<const uint64_t*>(value291);
-        reinterpret_cast<DispatchInterface_38*>(value291)->Invoke(1);
+        reinterpret_cast<RenderTargetData*>(value291)->Invoke(1);
         *reinterpret_cast<uint64_t*>(arg1 + 0x20) = 0;
     }
     Scaleform_RefCountImplCore_dtor(arg1);
     if (!((static_cast<uint8_t>(arg2) & 1) == 0)) {
         const uint64_t value801 = Scaleform_Memory_pGlobalHeap;
         const uint64_t value901 = *reinterpret_cast<const uint64_t*>(value801);
-        reinterpret_cast<DispatchInterface_5d*>(value801)->Invoke(arg1);
+        reinterpret_cast<MemoryHeap*>(value801)->Invoke(arg1);
     }
     return arg1;
 }
@@ -1921,10 +1921,10 @@ enum LocalRBCacheListType
 };
 
 // Scaleform::Render::RenderBuffer
-class LocalRenderBuffer
+class DepthStencilBuffer
 {
 public:
-    virtual ~LocalRenderBuffer();
+    virtual ~DepthStencilBuffer();
 
     RenderBufferType GetType() const { return Type; }
 
@@ -1934,10 +1934,10 @@ public:
 };
 
 // Scaleform::Render::RenderTargetData
-class LocalRenderTargetData
+class RenderTargetData
 {
 public:
-    virtual ~LocalRenderTargetData();
+    virtual ~RenderTargetData();
 };
 
 // Scaleform::Ptr<Texture>
@@ -1953,7 +1953,7 @@ struct TexturePtr
 };
 
 // Scaleform::Render::RBGenericImpl::RenderTarget
-class LocalRenderTarget : public LocalRenderBuffer
+class LocalRenderTarget : public DepthStencilBuffer
 {
 public:
     void onEvict()
@@ -1970,7 +1970,7 @@ public:
     }
 
     uint8_t pad18[0x08];
-    LocalRenderTargetData* pRenderTargetData;   // 0x20
+    RenderTargetData* pRenderTargetData;   // 0x20
     uint8_t pad28[0x40];
     TexturePtr pTexture;                   // 0x68
     uint32_t Status;                                // 0x70
@@ -1981,7 +1981,7 @@ struct LocalCacheData
 {
     LocalCacheData* pPrev;
     LocalCacheData* pNext;
-    LocalRenderBuffer* pBuffer;     // 0x10
+    DepthStencilBuffer* pBuffer;     // 0x10
     LocalRBCacheListType ListType;  // 0x18
     size_t BufferSize;                  // 0x20
 

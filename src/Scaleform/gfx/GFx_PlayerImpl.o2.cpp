@@ -943,24 +943,24 @@ namespace ns_Scaleform_GFx_MovieImpl_SetMultitouchInputMode {
 // Scaleform::RefCountVImpl::Release, bound to 0x14210ec90 by the shared symbol map.
 extern "C" void Scaleform_RefCountImpl_Release(void* object);
 
-class MmtInterface {
+class MultitouchInterface {
 public:
-    virtual ~MmtInterface();
+    virtual ~MultitouchInterface();
     virtual void AddRef();
     virtual void GetRefCount();
     virtual bool SetMultitouchInputMode(int mode);
 };
 
-class MmtGetter {
+class StateBag {
 public:
-    virtual ~MmtGetter();
+    virtual ~StateBag();
     virtual void AddRef();
     virtual void GetRefCount();
-    virtual MmtInterface* GetInterface(int id);
+    virtual MultitouchInterface* GetInterface(int id);
 };
 
 struct MmtCtx {
-    MmtInterface* interface;
+    MultitouchInterface* interface;
 };
 
 namespace Scaleform { namespace GFx {
@@ -977,8 +977,8 @@ public:
 
 private:
     char _movieBase[0x10];
-    MmtGetter _objectInterface;
-    char _fields[0x3110 - 0x10 - sizeof(MmtGetter)];
+    StateBag _objectInterface;
+    char _fields[0x3110 - 0x10 - sizeof(StateBag)];
     MultitouchInputMode MultitouchMode;
 };
 
@@ -1428,26 +1428,26 @@ void SetDwordBitAt2F80Mask4000(uint32_t* fields, bool enabled) {
 
 // @f4 0x14210a100
 namespace ns_Scaleform_GFx_MouseState_SetTopmostEntity {
-class Allocator_14210a100
+class MemoryHeap
 {
 public:
     virtual void v00();
-    virtual void v01();
-    virtual void v02();
-    virtual void v03();
-    virtual void v04();
-    virtual void v05();
-    virtual void v06();
-    virtual void v07();
-    virtual void v08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void v09();
     virtual void v0a();
-    virtual void v0b();
+    virtual void Realloc();
     virtual void Free(void* block);     // 0x60
 };
 
-extern Allocator_14210a100* Scaleform_Memory_pGlobalHeap;
-inline Allocator_14210a100& GetAllocator_14210a100() { return *Scaleform_Memory_pGlobalHeap; }
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
+inline MemoryHeap& GetAllocator_14210a100() { return *Scaleform_Memory_pGlobalHeap; }
 
 namespace Scaleform {
 
@@ -2147,72 +2147,72 @@ void MovieImpl::SetViewport(const Viewport& viewDesc)
 namespace ns_Scaleform_GFx_MovieImpl_SetVisible {
 struct Arg;
 // Takes the forwarded argument.  src: reasoned name
-struct InteractiveObject {
+struct DisplayObjectBase {
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Unknown07();
-    virtual void Unknown08();
-    virtual void Unknown09();
-    virtual void Unknown10();
-    virtual void Unknown11();
-    virtual void Unknown12();
-    virtual void Unknown13();
-    virtual void Unknown14();
-    virtual void Unknown15();
-    virtual void Unknown16();
-    virtual void Unknown17();
-    virtual void Unknown18();
-    virtual void Unknown19();
-    virtual void Unknown20();
-    virtual void Unknown21();
-    virtual void Unknown22();
-    virtual void Unknown23();
-    virtual void Unknown24();
-    virtual void Unknown25();
-    virtual void Unknown26();
-    virtual void Unknown27();
-    virtual void Unknown28();
-    virtual void Unknown29();
-    virtual void Unknown30();
-    virtual void Unknown31();
-    virtual void Unknown32();
-    virtual void Unknown33();
-    virtual void Unknown34();
-    virtual void Unknown35();
-    virtual void Unknown36();
-    virtual void Unknown37();
-    virtual void Unknown38();
-    virtual void Unknown39();
-    virtual void Unknown40();
-    virtual void Unknown41();
-    virtual void Unknown42();
-    virtual void Unknown43();
-    virtual void Unknown44();
-    virtual void Unknown45();
-    virtual void Unknown46();
-    virtual void Unknown47();
-    virtual void Unknown48();
-    virtual void Unknown49();
-    virtual void Unknown50();
-    virtual void Unknown51();
-    virtual void Unknown52();
-    virtual void Unknown53();
-    virtual void Unknown54();
-    virtual void Unknown55();
-    virtual void Unknown56();
-    virtual void Unknown57();
+    virtual void CreateRenderNode();
+    virtual void GetMatrix();
+    virtual void SetMatrix();
+    virtual void GetMatrix3D();
+    virtual void SetMatrix3D();
+    virtual void GetProjectionMatrix3D();
+    virtual void SetProjectionMatrix3D();
+    virtual void ClearProjectionMatrix3D();
+    virtual void GetViewMatrix3D();
+    virtual void SetViewMatrix3D();
+    virtual void ClearViewMatrix3D();
+    virtual void UpdateViewAndPerspective();
+    virtual void UpdateTransform3D();
+    virtual void Has3D();
+    virtual void GetBlendMode();
+    virtual void SetBlendMode();
+    virtual void GetRatio();
+    virtual void SetRatio();
+    virtual void SetScale9Grid();
+    virtual void PropagateScale9GridExists();
+    virtual void SetX();
+    virtual void GetX();
+    virtual void SetY();
+    virtual void GetY();
+    virtual void SetZ();
+    virtual void GetZ();
+    virtual void SetXScale();
+    virtual void GetXScale();
+    virtual void SetYScale();
+    virtual void GetYScale();
+    virtual void SetZScale();
+    virtual void GetZScale();
+    virtual void SetRotation();
+    virtual void GetRotation();
+    virtual void SetXRotation();
+    virtual void GetXRotation();
+    virtual void SetYRotation();
+    virtual void GetYRotation();
+    virtual void SetFOV();
+    virtual void GetFOV();
+    virtual void SetFocalLength();
+    virtual void GetFocalLength();
+    virtual void SetProjectionCenter();
+    virtual void GetProjectionCenter();
+    virtual void SetWidth();
+    virtual void GetWidth();
+    virtual void SetHeight();
+    virtual void GetHeight();
+    virtual void GetMouseX();
+    virtual void GetMouseY();
+    virtual void GetAcceptAnimMoves();
+    virtual void GetContinueAnimationFlag();
+    virtual void SetAcceptAnimMoves();
+    virtual void GetCacheAsBitmap();
+    virtual void SetCacheAsBitmap();
+    virtual void SetFilters();
+    virtual void GetFilters();
     virtual void Handle(Arg* arg) = 0;  // vtable +0x1d0
 };
 
 // An object with an optional part at +0x50.  src: reasoned name
 struct MovieImpl {
     char unknown000[0x50];
-    InteractiveObject* part;
+    DisplayObjectBase* part;
 
     void Scaleform_GFx_MovieImpl_SetVisible(Arg* arg);
 };
@@ -2260,47 +2260,47 @@ void Scaleform_GFx_MovieImpl_ShutdownRendering(MovieImpl* apArg1)
 
 // @f4 0x14210a6f0
 namespace ns_Scaleform_GFx_MovieImpl_ShutdownTimers {
-class Element
+class ASIntervalTimerIntf
 {
 public:
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
+    virtual void Start();
+    virtual void Invoke();
+    virtual void IsActive();
+    virtual void Clear();
 };
 
 struct MovieImpl
 {
     uint8_t unknown000[0x2928];
-    Element** elements;
+    ASIntervalTimerIntf** elements;
     uint64_t IntervalTimers_Data_Size;
     void ShutdownTimers();
 };
 
-void Scaleform_ArrayDataBase_ResizeNoConstruct_ASIntervalTimerIntf(Element*** array, Element*** begin, uint32_t flags);
+void Scaleform_ArrayDataBase_ResizeNoConstruct_ASIntervalTimerIntf(ASIntervalTimerIntf*** array, ASIntervalTimerIntf*** begin, uint32_t flags);
 
 void MovieImpl::ShutdownTimers()
 {
     uint64_t count = IntervalTimers_Data_Size;
     for (uint64_t index = 0; index < count; ++index)
-        elements[index]->unknown020();
+        elements[index]->Clear();
     Scaleform_ArrayDataBase_ResizeNoConstruct_ASIntervalTimerIntf(&elements, &elements, 0);
 }
 }   // namespace ns_Scaleform_GFx_MovieImpl_ShutdownTimers
 
 // @f4 0x14210a750
 namespace ns_Scaleform_GFx_MovieImpl_ShutdownTimersForMovieDef {
-struct Handler_14210a750 {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+struct ASIntervalTimerIntf {
+    virtual void v0(); virtual void Start(); virtual void Invoke(); virtual void IsActive(); virtual void Clear();
     virtual bool Process(void* owner, void* arg);
 };
 
-void Scaleform_RefCountImpl_Release(Handler_14210a750* h);
+void Scaleform_RefCountImpl_Release(ASIntervalTimerIntf* h);
 
 struct MovieImpl {
     char pad[0x2928];
-    Handler_14210a750** handlers;
+    ASIntervalTimerIntf** handlers;
     uint64_t count;
 
     void Scaleform_GFx_MovieImpl_ShutdownTimersForMovieDef(void* arg);
@@ -2311,8 +2311,8 @@ void MovieImpl::Scaleform_GFx_MovieImpl_ShutdownTimersForMovieDef(void* defimpl)
     uint64_t n = count;
     for (uint64_t i = 0; i < n; ++i) {
         if (handlers[i]->Process(this, defimpl)) {
-            Handler_14210a750* h = handlers[i];
-            Handler_14210a750** slot = &handlers[i];
+            ASIntervalTimerIntf* h = handlers[i];
+            ASIntervalTimerIntf** slot = &handlers[i];
             if (h)
                 Scaleform_RefCountImpl_Release(h);
             *slot = 0;
@@ -2393,14 +2393,14 @@ struct StringRef_14210ab00 {
     StringNode_14210ab00* Node() const { return (StringNode_14210ab00*)(tagged & ~(uintptr_t)3); }
 };
 
-struct Allocator_14210ab00 {
-    virtual void V00(); virtual void V01(); virtual void V02(); virtual void V03();
-    virtual void V04(); virtual void V05(); virtual void V06(); virtual void V07();
-    virtual void V08(); virtual void V09(); virtual void V0A(); virtual void V0B();
+struct MemoryHeap {
+    virtual void V00(); virtual void CreateArena(); virtual void DestroyArena(); virtual void ArenaIsEmpty();
+    virtual void CreateHeap(); virtual void SetLimitHandler(); virtual void SetLimit(); virtual void AddRef();
+    virtual void Release(); virtual void V09(); virtual void V0A(); virtual void Realloc();
     virtual void Free(void* block);
 };
 
-extern Allocator_14210ab00* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct String_14210ab00 {
     uintptr_t tagged;
@@ -2678,7 +2678,7 @@ void MovieImpl::UpdateTransformParent(void* obj, void* transfParent)
 
 // @f4 0x14210c140
 namespace ns_Scaleform_GFx_MovieImpl_UpdateViewAndPerspective {
-class InteractiveObject {
+class DisplayObjectBase {
 public:
     virtual void s0();
     virtual void s1();
@@ -2697,7 +2697,7 @@ public:
 
 struct LevelInfo {
     uint64_t key;
-    InteractiveObject* pSprite;
+    DisplayObjectBase* pSprite;
 };
 
 struct MovieImpl {
@@ -2717,7 +2717,7 @@ void MovieImpl::UpdateViewAndPerspective()
     if (targetX == currentX && targetY == currentY)
         return;
     for (uint32_t i = 0; i < count; ++i) {
-        InteractiveObject* child = entries[i].pSprite;
+        DisplayObjectBase* child = entries[i].pSprite;
         if (child)
             child->Refresh();
     }

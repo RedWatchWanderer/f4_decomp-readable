@@ -15,7 +15,7 @@ struct Data {
     void* payload;
     uint32_t unk08;
     int32_t code;
-    uint8_t unk10[0x80];
+    uint8_t blockFree[0x80];
 };
 
 struct Context;
@@ -25,16 +25,16 @@ struct Container {
     Object* object;
 };
 
-class Manager {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* data, uint32_t code);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* data, uint32_t code);
 };
 
-extern Manager hkContainerTempAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;
 
 void hkStringBuf_ctor_char(Data* data, void* source);
 void s_convertFileNameToNative(Data* data);
@@ -52,8 +52,8 @@ Container* hkWin32FileSystem_openReader(Context* context, Container* container, 
     container->object = object;
     if (code >= 0)
     {
-        Manager* manager = &hkContainerTempAllocator_s_alloc;
-        manager->unk20(sb.payload, static_cast<uint32_t>(code) & 0x3fffffffu);
+        hkMemoryAllocator* manager = &hkContainerTempAllocator_s_alloc;
+        manager->bufFree(sb.payload, static_cast<uint32_t>(code) & 0x3fffffffu);
     }
     return container;
 }
@@ -62,20 +62,20 @@ Container* hkWin32FileSystem_openReader(Context* context, Container* container, 
 // @f4 0x1416dd130
 namespace ns_hkWin32FileSystem_remove {
 struct Object;
-struct Object2;
+struct hkMemoryAllocator;
 
 struct Object
 {
     void* m0;
 };
 
-struct Object2
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void* vf4(void*, int);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void* bufFree(void*, int);
 };
 
 struct StackObj20
@@ -111,14 +111,14 @@ int hkWin32FileSystem_remove()
     int result5 = result4 == 0;
     if (wide.mc >= 0)
     {
-        ((Object2*)hkContainerTempAllocator_s_alloc)->vf4(wide.m0, (wide.mc & 0x3fffffff) + (wide.mc & 0x3fffffff));
+        ((hkMemoryAllocator*)hkContainerTempAllocator_s_alloc)->bufFree(wide.m0, (wide.mc & 0x3fffffff) + (wide.mc & 0x3fffffff));
     }
     wide.m0 = 0;
     wide.mc = (int32_t)0x80000000;
     sb.m8 = 0;
     if (sb.mc >= 0)
     {
-        ((Object2*)hkContainerTempAllocator_s_alloc)->vf4(sb.m0, sb.mc & 0x3fffffff);
+        ((hkMemoryAllocator*)hkContainerTempAllocator_s_alloc)->bufFree(sb.m0, sb.mc & 0x3fffffff);
     }
     return result5;
 }
@@ -142,20 +142,20 @@ struct StackObj30
 };
 
 struct Object;
-struct Object2;
+struct hkMemoryAllocator;
 
 struct Object
 {
     void* m0;
 };
 
-struct Object2
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4(void*, int);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void*, int);
 };
 
 extern unsigned char hkContainerTempAllocator_s_alloc[];
@@ -175,14 +175,14 @@ int hkWin32FileSystem_mkdir()
     tmp2.m8 = 0;
     if (tmp2.mc >= 0)
     {
-        ((Object2*)hkContainerTempAllocator_s_alloc)->vf4(tmp2.m0, (tmp2.mc & 0x3fffffff) + (tmp2.mc & 0x3fffffff));
+        ((hkMemoryAllocator*)hkContainerTempAllocator_s_alloc)->bufFree(tmp2.m0, (tmp2.mc & 0x3fffffff) + (tmp2.mc & 0x3fffffff));
     }
     tmp2.m0 = 0;
     tmp2.mc = 0x80000000;
     sb.m8 = 0;
     if (sb.mc >= 0)
     {
-        ((Object2*)hkContainerTempAllocator_s_alloc)->vf4(sb.m0, sb.mc & 0x3fffffff);
+        ((hkMemoryAllocator*)hkContainerTempAllocator_s_alloc)->bufFree(sb.m0, sb.mc & 0x3fffffff);
     }
     return result4;
 }
@@ -213,9 +213,9 @@ struct Win32Impl {
     uint32_t status;
     uint8_t unk0c[4];
     void* owner;
-    void* unk18;
-    void* unk20;
-    void* unk28;
+    void* m_top_m_stringAndFlag;
+    void* m_wildcard_m_stringAndFlag;
+    void* m_handle;
 };
 
 void hkStringPtr_ctor_char(void* dest, const void* source);
@@ -231,9 +231,9 @@ void* hkWin32FileSystem_createIterator(void* owner, Win32Impl** out, const void*
         impl->status = 0xffff0001;
         impl->vtable = (void*)&Win32Impl_vftable;
         impl->owner = owner;
-        hkStringPtr_ctor_char(&impl->unk18, top);
-        hkStringPtr_ctor_char(&impl->unk20, wildcard);
-        impl->unk28 = 0;
+        hkStringPtr_ctor_char(&impl->m_top_m_stringAndFlag, top);
+        hkStringPtr_ctor_char(&impl->m_wildcard_m_stringAndFlag, wildcard);
+        impl->m_handle = 0;
         *out = impl;
     }
     else
@@ -288,9 +288,9 @@ class hkContainerTempAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 
@@ -345,16 +345,16 @@ namespace ns_hkUtf8_Utf8FromWide_dtor {
 // addr: 0x1416dd8e0
 // src: reasoned from disassembly
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
-extern Allocator hkContainerTempAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;
 
 void hkUtf8_Utf8FromWide_dtor(ByteBuffer* buffer)
 {
@@ -363,8 +363,8 @@ void hkUtf8_Utf8FromWide_dtor(ByteBuffer* buffer)
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff);
-        Allocator* allocator = &hkContainerTempAllocator_s_alloc;
-        allocator->unk20(buffer->data, bytes);
+        hkMemoryAllocator* allocator = &hkContainerTempAllocator_s_alloc;
+        allocator->bufFree(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -378,9 +378,9 @@ class hkContainerTempAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 
@@ -455,7 +455,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -465,7 +465,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hkFileSystem_Iterator_Impl_operator_new(unsigned long long nbytes)
@@ -496,15 +496,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void* hkBaseObject_vftable;
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -523,7 +523,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 namespace ns_Win32Impl_scalar_deleting_dtor {
 extern "C" __declspec(dllimport) int __stdcall FindClose(void*);extern void* Win32Impl_vftable[];struct Part{void* field0;void hkStringPtr_dtor();};
 extern unsigned hkMemoryRouter_s_memoryRouter;extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned);
-struct Callback{virtual void v0();virtual void v1();virtual void Notify(void*,unsigned);};struct ThreadData{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;Callback* callback;};extern void* hkBaseObject_vftable[];struct Win32Impl{void* vtable;unsigned short field08,size;unsigned field0c;void* field10;Part a;Part b;void* handle;Win32Impl* Win32Impl_scalar_deleting_dtor(unsigned);};Win32Impl* Win32Impl::Win32Impl_scalar_deleting_dtor(unsigned flags){vtable=Win32Impl_vftable;if((size_t)handle-1<=(size_t)-3)FindClose(handle);b.hkStringPtr_dtor();a.hkStringPtr_dtor();vtable=hkBaseObject_vftable;if(flags&1){unsigned bytes=size==0xffff?0x30:size;ThreadData* thread=(ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);thread->callback->Notify(this,bytes);}return this;}
+struct hkMemoryAllocator{virtual void v0();virtual void blockAlloc();virtual void Notify(void*,unsigned);};struct ThreadData{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;hkMemoryAllocator* callback;};extern void* hkBaseObject_vftable[];struct Win32Impl{void* vtable;unsigned short field08,size;unsigned field0c;void* field10;Part a;Part b;void* handle;Win32Impl* Win32Impl_scalar_deleting_dtor(unsigned);};Win32Impl* Win32Impl::Win32Impl_scalar_deleting_dtor(unsigned flags){vtable=Win32Impl_vftable;if((size_t)handle-1<=(size_t)-3)FindClose(handle);b.hkStringPtr_dtor();a.hkStringPtr_dtor();vtable=hkBaseObject_vftable;if(flags&1){unsigned bytes=size==0xffff?0x30:size;ThreadData* thread=(ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);thread->callback->Notify(this,bytes);}return this;}
 }   // namespace ns_Win32Impl_scalar_deleting_dtor
 
 // @f4 0x1416ddb90

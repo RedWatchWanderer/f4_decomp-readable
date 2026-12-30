@@ -923,7 +923,7 @@ void hclClothInstance_operator_delete(void* p, hk_size_t nbytes)
 namespace ns_hclClothInstance_scalar_deleting_dtor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
-struct ClothAllocator
+struct hkMemoryAllocator
 {
     virtual void Destroy(unsigned flags);
     virtual void* Allocate(int bytes);
@@ -933,7 +933,7 @@ struct ClothAllocator
 struct ClothMemoryRouter
 {
     void* routerState[11];
-    ClothAllocator* heap;
+    hkMemoryAllocator* heap;
 };
 
 struct hclClothInstance
@@ -1201,17 +1201,17 @@ void hkArrayBase_hclTransformSet_setSize(hkArray8* self, void* alloc, int numEle
 // @f4 0x141dddc30
 namespace ns_hkArray_hclBuffer_hkContainerHeapAllocator_clearAndDeallocate {
 // Allocator interface; slot 4 frees a block of the given size.
-class BlockAllocator
+class hkMemoryAllocator
 {
 public:
-    virtual ~BlockAllocator();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
+    virtual ~hkMemoryAllocator();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void Free(void* memory, uint32_t size);
 };
 
-extern BlockAllocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 // Array of 8-byte items: bit 31 of capacity marks storage the array does not own.
 struct ItemArray
@@ -1227,7 +1227,7 @@ void hkArray_hclBuffer_hkContainerHeapAllocator_clearAndDeallocate(ItemArray* ar
     array->size = 0;
     if (array->capacity >= 0)
     {
-        BlockAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
+        hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
         allocator->Free(array->items, (array->capacity & 0x3fffffff) * sizeof(uint64_t));
     }
     array->items = 0;
@@ -1237,12 +1237,12 @@ void hkArray_hclBuffer_hkContainerHeapAllocator_clearAndDeallocate(ItemArray* ar
 
 // @f4 0x141dddc90
 namespace ns_hkArray_hclSimClothInstance_hkContainerHeapAllocator_clearAndDeallocate {
-struct AllocatorStub
+struct hkMemoryAllocator
 {
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void Free(void *block, unsigned int bytes);
 };
 
@@ -1264,7 +1264,7 @@ void BufferStub::FreeBlock()
     this->size = 0;
 
     if ((int)cap >= 0) {
-        AllocatorStub *allocator = (AllocatorStub *)&hkContainerHeapAllocator_s_alloc;
+        hkMemoryAllocator *allocator = (hkMemoryAllocator *)&hkContainerHeapAllocator_s_alloc;
         allocator->Free(this->data, (cap & 0x3fffffff) * 8);
         this->data = 0;
         this->capacity = 0x80000000;

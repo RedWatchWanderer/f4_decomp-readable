@@ -82,22 +82,22 @@ struct PathIdleData {
   float fEndParameter;
 };
 
-struct IAgentQuery {
+struct IMovementSelectIdle {
   virtual void vf0();
-  virtual void vf1();
-  virtual void vf2();
-  virtual void vf3();
-  virtual void vf4();
-  virtual void vf5();
-  virtual void vf6();
-  virtual void vf7();
+  virtual void SelectIdle();
+  virtual void RetrieveIdleData();
+  virtual void PlayIdle();
+  virtual void StopIdle();
+  virtual void FlushIdle();
+  virtual void IsWaitingForIdle();
+  virtual void IsPlayingPathingInterruptibleIdle();
   virtual void ProjectToEnd(float afSpeed, float afDistance, const float *apParameter, float &arResult);
 };
 struct IMovementControllerRegisterInterface {
   virtual void vf0();
   virtual void RegisterInterface();
   virtual void vf2();
-  virtual IAgentQuery *Query(const void *apType);
+  virtual IMovementSelectIdle *Query(const void *apType);
 };
 
 struct PathPoints {
@@ -314,7 +314,7 @@ PathFollowerStateFollowPathToParameter::Update(const PathFollowerStateUpdateData
       }
       status = PFSR_CONTINUE;
       if (spAnimationAtEndParameter && arData.pContext) {
-        IAgentQuery *query = arData.pContext->Query(IMovementSelectIdle_TypeString);
+        IMovementSelectIdle *query = arData.pContext->Query(IMovementSelectIdle_TypeString);
         if (query) {
           float speed = IMovementState_DenormalizeSpeed(arData.pState, fsyncSpeedSpeedC);
           union {

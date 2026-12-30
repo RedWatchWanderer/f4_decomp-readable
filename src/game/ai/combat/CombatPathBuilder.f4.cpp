@@ -532,7 +532,7 @@ public:
     CombatRayCastPath RayCastPathArray[2];
     CombatPathBuilderStandard(const BSTSmartPointer<CombatPathingRequest>& arspRequest, const BSTSmartPointer<BSPathingSolution>& arspSolution) throw();
 };
-class WaterQuery {
+class Pathing {
 public:
     virtual void PathingSlot0();
     virtual void PathingSlot1();
@@ -547,7 +547,7 @@ public:
 };
 struct PathingSystem {
     char state[0x38];
-    WaterQuery water;
+    Pathing water;
 };
 extern PathingSystem* BSTSingletonSDMBase_pinstanceS_Pathing;
 extern const float real_42800000, real_41200000;
@@ -562,7 +562,7 @@ CombatPathBuilderStandard::CombatPathBuilderStandard(const BSTSmartPointer<Comba
     RayCastPathArray[0].spRequest = spRequest;
     RayCastPathArray[1].spRequest = spRequest;
     BSPathingLocation& goal = spRequest.pObject->GetGoalLocation();
-    WaterQuery& water = BSTSingletonSDMBase_pinstanceS_Pathing->water;
+    Pathing& water = BSTSingletonSDMBase_pinstanceS_Pathing->water;
     FindTriangleForLocationWaterFilter filter(water.GetWaterHeight(goal), spRequest.pObject->GetTraversalFlags(), 0, real_42800000);
     goal.ResolveNavMeshInfo(filter);
     GoalLocation = spRequest.pObject->goalLocation;

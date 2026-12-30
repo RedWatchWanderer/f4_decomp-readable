@@ -27,7 +27,7 @@ void finishLoadedObjecthknpDefaultBroadPhaseConfig(void* object)
 
 // @f4 0x141dffff0
 namespace ns_cleanupLoadedObjecthknpDefaultBroadPhaseConfig {
-struct Object
+struct hknpDefaultBroadPhaseConfig
 {
     virtual void Call(uint32_t flags); // slot 0
 
@@ -35,7 +35,7 @@ struct Object
 };
 
 // Calls virtual function 0 with 0.
-void Object::cleanupLoadedObjecthknpDefaultBroadPhaseConfig()
+void hknpDefaultBroadPhaseConfig::cleanupLoadedObjecthknpDefaultBroadPhaseConfig()
 {
     Call(0);
 }

@@ -54,7 +54,7 @@ int TESConditionFunctions_lambda_151a48a7_operator_call(Target** slot)
 // @f4 0x1404da6a0
 namespace ns_TESConditionFunctions_lambda_2fbf3144_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -65,7 +65,7 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int TESConditionFunctions_lambda_2fbf3144_operator_call(void* self, Closable21e* apAlias)
+int TESConditionFunctions_lambda_2fbf3144_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->close();
@@ -97,21 +97,21 @@ int TESConditionFunctions_lambda_2fbf3144_helper_func_cdecl(Closable221* self)
 
 // @f4 0x1404da760
 namespace ns_ScriptIsOrExtends {
-struct Node
+struct ObjectTypeInfo
 {
     virtual void* Dtor(unsigned int flags);
     volatile long refCount;
     uint32_t pad;
-    uint64_t key;
-    Node* next;
+    uint64_t sName;
+    ObjectTypeInfo* pParentTypeInfo;
 };
 
 struct List
 {
-    Node* head;
+    ObjectTypeInfo* head;
 };
 
-static inline void Release(Node* p)
+static inline void Release(ObjectTypeInfo* p)
 {
     if (p)
     {
@@ -123,7 +123,7 @@ static inline void Release(Node* p)
 bool ScriptIsOrExtends(List* apObjType, uint64_t* asParentScript)
 {
     bool found = false;
-    Node* node = apObjType->head;
+    ObjectTypeInfo* node = apObjType->head;
     if (node)
         _InterlockedIncrement(&node->refCount);
     bool done = false;
@@ -135,11 +135,11 @@ bool ScriptIsOrExtends(List* apObjType, uint64_t* asParentScript)
         }
         else
         {
-            found = node->key == *asParentScript;
-            Node* next = node->next;
+            found = node->sName == *asParentScript;
+            ObjectTypeInfo* next = node->pParentTypeInfo;
             if (next != node)
             {
-                Node* old = node;
+                ObjectTypeInfo* old = node;
                 node = next;
                 if (next)
                     _InterlockedIncrement(&next->refCount);
@@ -1335,53 +1335,53 @@ int AIProcess::ForEachEquippedWeapon(void* arFunctor)
 
 // @f4 0x1404dc970
 namespace ns_BGSListForm_ForEachInList_CheckIfItemIsEquippedFunctor {
-struct Elem {
+struct TESForm {
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void v5();
     virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
-    virtual void v13();
-    virtual void v14();
-    virtual void v15();
-    virtual void v16();
-    virtual void v17();
-    virtual void v18();
-    virtual void v19();
-    virtual void v20();
-    virtual void v21();
-    virtual void v22();
-    virtual void v23();
-    virtual void v24();
-    virtual void v25();
-    virtual void v26();
-    virtual void v27();
-    virtual void v28();
-    virtual void v29();
-    virtual void v30();
-    virtual void v31();
-    virtual void v32();
-    virtual void v33();
-    virtual void v34();
-    virtual void v35();
-    virtual void v36();
-    virtual void v37();
-    virtual void v38();
-    virtual void v39();
-    virtual void v40();
-    virtual void v41();
-    virtual void v42();
-    virtual void v43();
-    virtual void v44();
-    virtual void v45();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange();
+    virtual void RemoveChange();
+    virtual void FindInFileFast();
+    virtual void CheckSaveGame();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void InitItemImpl();
+    virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType();
+    virtual void GetFormDetailedString();
+    virtual void GetKnown();
+    virtual void GetRandomAnim();
+    virtual void GetPlayable();
+    virtual void IsHeadingMarker();
+    virtual void IsHeadtrackMarker();
+    virtual void GetDangerous();
+    virtual void QHasCurrents();
+    virtual void GetObstacle();
+    virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap();
+    virtual void GetMustUpdate();
+    virtual void SetOnLocalMap();
+    virtual void GetIgnoredBySandbox();
+    virtual void SetDelete();
+    virtual void SetAltered();
+    virtual void SaveObjectBound();
+    virtual void LoadObjectBound();
+    virtual void SavePreviewTransform();
+    virtual void LoadPreviewTransform();
     virtual bool Test();
 };
 
@@ -1393,24 +1393,24 @@ struct CheckIfItemIsEquippedFunctor {
 
 struct BGSListForm {
     char pad[0x20];
-    Elem** ArrayOfForms_pBuffer;
+    TESForm** ArrayOfForms_pBuffer;
     uint32_t ArrayOfForms_iAllocSize;
     uint32_t pad3;
     uint32_t ArrayOfForms_iSize;
 
-    Elem** begin() { return ArrayOfForms_iSize == 0 ? 0 : ArrayOfForms_pBuffer; }
-    Elem** end() { return ArrayOfForms_iSize == 0 ? 0 : ArrayOfForms_pBuffer + ArrayOfForms_iSize; }
+    TESForm** begin() { return ArrayOfForms_iSize == 0 ? 0 : ArrayOfForms_pBuffer; }
+    TESForm** end() { return ArrayOfForms_iSize == 0 ? 0 : ArrayOfForms_pBuffer + ArrayOfForms_iSize; }
     void ForEachInList(CheckIfItemIsEquippedFunctor* ctx);
 };
 
-bool TESObjectREFR_WearingObject(void* target, Elem* e, int flag);
+bool TESObjectREFR_WearingObject(void* target, TESForm* e, int flag);
 
 void BGSListForm::ForEachInList(CheckIfItemIsEquippedFunctor* arFunc)
 {
-    Elem** it = begin();
-    Elem** last = end();
+    TESForm** it = begin();
+    TESForm** last = end();
     for (; it != last; ++it) {
-        Elem* e = *it;
+        TESForm* e = *it;
         if (e->Test() && TESObjectREFR_WearingObject(arFunc->rRef, e, 0)) {
             arFunc->fReturn = 1.0f;
             break;
@@ -1861,20 +1861,20 @@ namespace ns_BSTArray_EquippedItem_BSScrapArrayAllocator_dtor {
 
 // The reference-counted head of every referred object: its own vtable pointer, the destroy routine at
 // vtable slot 1, the deleting destructor at slot 0, and the reference count at 8.
-class BSReferredObject
+class NiRefObject
 {
 public:
-	virtual ~BSReferredObject();
+	virtual ~NiRefObject();
 	virtual void Destroy();
 
-	unsigned int uiReferenceCount;
+	unsigned int m_uiRefCount;
 };
 
-class SettingStub : public BSReferredObject
+class SettingStub : public NiRefObject
 {
 };
 
-class TESForm : public BSReferredObject
+class TESForm : public NiRefObject
 {
 };
 
@@ -1924,14 +1924,14 @@ BSTArray<T, Allocator>::~BSTArray()
 			do {
 				SettingStub* pSetting = pItem->pGameSetting;
 				if (pSetting) {
-					long lCount = _InterlockedDecrement((long*)&pSetting->uiReferenceCount);
+					long lCount = _InterlockedDecrement((long*)&pSetting->m_uiRefCount);
 					if (lCount == 0) {
 						pSetting->Destroy();
 					}
 				}
 				TESForm* pForm = pItem->pForm;
 				if (pForm) {
-					long lFormCount = _InterlockedDecrement((long*)&pForm->uiReferenceCount);
+					long lFormCount = _InterlockedDecrement((long*)&pForm->m_uiRefCount);
 					if (lFormCount == 0) {
 						delete pForm;
 					}
@@ -2187,60 +2187,60 @@ SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_TESConditionFunction
 
 // @f4 0x1404dd700
 namespace ns_CheckIfItemIsEquippedFunctor_operator_call {
-class Arg1;
+class TESForm;
 struct Object;
 
-class Arg1
+class TESForm
 {
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
+	virtual void GetFormComponentType();
+	virtual void InitializeDataComponent();
+	virtual void ClearDataComponent();
+	virtual void InitComponent();
 	virtual void V5();
 	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11();
-	virtual void V12();
-	virtual void V13();
-	virtual void V14();
-	virtual void V15();
-	virtual void V16();
-	virtual void V17();
-	virtual void V18();
-	virtual void V19();
-	virtual void V20();
-	virtual void V21();
-	virtual void V22();
-	virtual void V23();
-	virtual void V24();
-	virtual void V25();
-	virtual void V26();
-	virtual void V27();
-	virtual void V28();
-	virtual void V29();
-	virtual void V30();
-	virtual void V31();
-	virtual void V32();
-	virtual void V33();
-	virtual void V34();
-	virtual void V35();
-	virtual void V36();
-	virtual void V37();
-	virtual void V38();
-	virtual void V39();
-	virtual void V40();
-	virtual void V41();
-	virtual void V42();
-	virtual void V43();
-	virtual void V44();
-	virtual void V45();
-	virtual unsigned char V46();
+	virtual void InitializeData();
+	virtual void ClearData();
+	virtual void Load();
+	virtual void LoadPartial();
+	virtual void LoadEdit();
+	virtual void CreateDuplicateForm();
+	virtual void AddChange();
+	virtual void RemoveChange();
+	virtual void FindInFileFast();
+	virtual void CheckSaveGame();
+	virtual void SaveGame();
+	virtual void LoadGame();
+	virtual void InitLoadGame();
+	virtual void FinishLoadGame();
+	virtual void Revert();
+	virtual void InitItemImpl();
+	virtual void GetRevertFile();
+	virtual void GetDescriptionOwnerFile();
+	virtual void GetSavedFormType();
+	virtual void GetFormDetailedString();
+	virtual void GetKnown();
+	virtual void GetRandomAnim();
+	virtual void GetPlayable();
+	virtual void IsHeadingMarker();
+	virtual void IsHeadtrackMarker();
+	virtual void GetDangerous();
+	virtual void QHasCurrents();
+	virtual void GetObstacle();
+	virtual void QIsLODLandObject();
+	virtual void GetOnLocalMap();
+	virtual void GetMustUpdate();
+	virtual void SetOnLocalMap();
+	virtual void GetIgnoredBySandbox();
+	virtual void SetDelete();
+	virtual void SetAltered();
+	virtual void SaveObjectBound();
+	virtual void LoadObjectBound();
+	virtual void SavePreviewTransform();
+	virtual void LoadPreviewTransform();
+	virtual unsigned char IsBoundObject();
 };
 
 struct Object
@@ -2250,11 +2250,11 @@ struct Object
 	unsigned __int64 u8;
 };
 
-unsigned char TESObjectREFR_WearingObject(unsigned __int64, Arg1*, unsigned int);
+unsigned char TESObjectREFR_WearingObject(unsigned __int64, TESForm*, unsigned int);
 
-unsigned int CheckIfItemIsEquippedFunctor_operator_call(Object* apThis, Arg1* apForm)
+unsigned int CheckIfItemIsEquippedFunctor_operator_call(Object* apThis, TESForm* apForm)
 {
-	unsigned char r0 = apForm->V46();
+	unsigned char r0 = apForm->IsBoundObject();
 	if ((unsigned char)r0)
 	{
 	unsigned char wearingObject = TESObjectREFR_WearingObject(apThis->u8, apForm, 0);
@@ -2754,8 +2754,8 @@ namespace ns_BSTArray_EquippedItem_BSScrapArrayAllocator_Clear {
 struct Object;
 struct Object2;
 struct Object3;
-struct Object4;
-struct Object5;
+struct NiRefObject;
+struct TBO_InstanceData;
 
 struct Object
 {
@@ -2773,22 +2773,22 @@ struct Object2
 
 struct Object3
 {
-    Object5* m0; // +0x0
+    TBO_InstanceData* m0; // +0x0
     uint8_t pad8[0x10];
-    Object4* m18; // +0x18
+    NiRefObject* m18; // +0x18
 };
 
-struct Object4
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1();
-    int m8; // +0x8
+    virtual void DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
-struct Object5
+struct TBO_InstanceData
 {
     virtual void vf0(int);
-    int m8; // +0x8
+    int uiRefCount; // +0x8
 };
 
 
@@ -2810,17 +2810,17 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Clear(Object* apArg1, unsigned 
             {
                 if (cur->m18 != 0)
                 {
-                    Object4* value5 = cur->m18;
-                    long count0 = _InterlockedDecrement((long*)&cur->m18->m8);
+                    NiRefObject* value5 = cur->m18;
+                    long count0 = _InterlockedDecrement((long*)&cur->m18->m_uiRefCount);
                     if (count0 == 0)
                     {
-                        value5->vf1();
+                        value5->DeleteThis();
                     }
                 }
                 if (cur->m0 != 0)
                 {
-                    Object5* value6 = cur->m0;
-                    if (_InterlockedDecrement((long*)&cur->m0->m8) == 0)
+                    TBO_InstanceData* value6 = cur->m0;
+                    if (_InterlockedDecrement((long*)&cur->m0->uiRefCount) == 0)
                     {
                         value6->vf0(1);
                     }
@@ -2842,13 +2842,13 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Clear(Object* apArg1, unsigned 
 
 // @f4 0x1404ddd70
 namespace ns_BSTArray_EquippedItem_BSScrapArrayAllocator_DestructItems {
-struct Ref1
+struct TBO_InstanceData
 {
     virtual void* Delete(uint32_t flags);
     volatile long refCount;         // 0x08
 };
 
-struct Ref2
+struct NiRefObject
 {
     virtual void Dummy0();
     virtual void Destroy();
@@ -2858,16 +2858,16 @@ struct Ref2
 struct Element
 {
     uint8_t pad00[8];
-    Ref1* first;          // 0x08
+    TBO_InstanceData* first;          // 0x08
     uint8_t pad10[0x10];
-    Ref2* second;         // 0x20
+    NiRefObject* second;         // 0x20
 
     ~Element() throw()
     {
-        Ref2* b = second;
+        NiRefObject* b = second;
         if (b && _InterlockedDecrement(&b->refCount) == 0)
             b->Destroy();
-        Ref1* a = first;
+        TBO_InstanceData* a = first;
         if (a && _InterlockedDecrement(&a->refCount) == 0)
             a->Delete(1);
     }
@@ -3035,7 +3035,7 @@ extern "C" bool ActorState_GetFlying(TargetStruct* self)
 
 // @f4 0x1404de1a0
 namespace ns_BSScript_TypeInfo_GetRawType {
-struct vc0 {
+struct IComplexType {
     virtual void s0();
     virtual int s1(__int64, int);
 };
@@ -3107,7 +3107,7 @@ unsigned int BSScript_TypeInfo_GetRawType(__int64 self)
         v1008 = (unsigned int)((int)1);
         LCopy:;
         v1009 = (__int64)(*(__int64*)((char*)(v1005)));
-        v1014 = (int)((vc0*)(v1005))->s1((__int64)(v1004), (int)((unsigned int)(v1002)));
+        v1014 = (int)((IComplexType*)(v1005))->s1((__int64)(v1004), (int)((unsigned int)(v1002)));
         {
             unsigned char& v1023_in1 = v1023;
             int& v1008_in1 = v1008;

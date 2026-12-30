@@ -1631,7 +1631,7 @@ class ShapeInterface
 {
 public:
     virtual void unk00() const = 0;
-    virtual void unk08(const void* shapeA, const hkVector4f& directionA, const void* shapeB,
+    virtual void getSupportingVertices(const void* shapeA, const hkVector4f& directionA, const void* shapeB,
                                        const Transform& aTb, hkcdVertex& vertexAinA,
                                        hkcdVertex& vertexBinB, hkVector4f& vertexBinA) const = 0;
 };
@@ -1653,7 +1653,7 @@ void hkcdCvxCvxDistByHeuristicSamplingSample::performSample(const ShapeInterface
     hkcdVertex vertexAinA;
     hkcdVertex vertexBinB;
     hkVector4f vertexBinA;
-    shapeInterface->unk08(shapeA, negDir, shapeB, aTb, vertexAinA, vertexBinB, vertexBinA);
+    shapeInterface->getSupportingVertices(shapeA, negDir, shapeB, aTb, vertexAinA, vertexBinB, vertexBinA);
     __m128 diffInA = _mm_sub_ps(vertexAinA.m_quad, vertexBinA.m_quad);
     __m128 x2 = _mm_mul_ps(diffInA, direction.m_quad);
     __m128 xySum = _mm_add_ps(_mm_shuffle_ps(x2, x2, _MM_SHUFFLE(1, 1, 1, 1)), _mm_shuffle_ps(x2, x2, _MM_SHUFFLE(0, 0, 0, 0)));

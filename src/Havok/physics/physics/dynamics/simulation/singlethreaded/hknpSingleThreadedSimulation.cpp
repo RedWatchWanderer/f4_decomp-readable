@@ -223,17 +223,17 @@ void hknpSingleThreadedSolverData_operator_new(void)
 namespace ns_hknpDeactivationStepInfo_operator_delete {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
-struct Object
+struct hkMemoryAllocator
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10(void* ptr, uint32_t size);
+    virtual void blockAlloc();
+    virtual void blockFree(void* ptr, uint32_t size);
 };
 
 struct ThreadState
 {
     uint8_t unk00[0x58];
-    Object* allocator;
+    hkMemoryAllocator* allocator;
 };
 
 void hknpDeactivationStepInfo_operator_delete(void* p)
@@ -243,8 +243,8 @@ void hknpDeactivationStepInfo_operator_delete(void* p)
 
     void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
     ThreadState* state = (ThreadState*)tls;
-    Object* allocator = state->allocator;
-    allocator->unk10(p, 0x1a0);
+    hkMemoryAllocator* allocator = state->allocator;
+    allocator->blockFree(p, 0x1a0);
 }
 }   // namespace ns_hknpDeactivationStepInfo_operator_delete
 
@@ -254,11 +254,11 @@ extern uint32_t hkMemoryRouter_s_memoryRouter;
 
 void hknpDeactivationStepInfo_dtor(void* object);
 
-struct TaskQueue
+struct hkMemoryAllocator
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10(void* object, uint32_t size);
+    virtual void blockAlloc();
+    virtual void blockFree(void* object, uint32_t size);
 };
 
 struct ThreadData
@@ -274,7 +274,7 @@ struct ThreadData
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    TaskQueue* taskQueue;
+    hkMemoryAllocator* taskQueue;
 };
 
 void* hknpDeactivationStepInfo_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -284,7 +284,7 @@ void* hknpDeactivationStepInfo_scalar_deleting_dtor(void* object, uint32_t flags
     if ((flags & 1) != 0 && object != 0)
     {
         ThreadData* threadData = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        threadData->taskQueue->unk10(object, 0x1a0);
+        threadData->taskQueue->blockFree(object, 0x1a0);
     }
 
     return object;

@@ -21,14 +21,14 @@ void finishLoadedObjecthknpExternMeshShape(void* apThis)
 namespace ns_cleanupLoadedObjecthknpExternMeshShape {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hknpExternMeshShape;
 
-struct Object
+struct hknpExternMeshShape
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthknpExternMeshShape(Object* p)
+void cleanupLoadedObjecthknpExternMeshShape(hknpExternMeshShape* p)
 {
     p->vf0(0);
 }

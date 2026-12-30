@@ -329,17 +329,17 @@ void CallNumberMethodThunk(void* context, ScaleformVMState* vm, ScaleformValue* 
 
 // @f4 0x1423d7600
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_DropShadowFilter_12 {
-struct ASStringNode : NativeBaseA, NativeBaseB
+struct DropShadowFilter : NativeBaseA, NativeBaseB
 {
 };
 
-extern void (ASStringNode::*Scaleform_GFx_AS3_ThunkFunc0_Method_DropShadowFilter_12)(bool& result);
+extern void (DropShadowFilter::*Scaleform_GFx_AS3_ThunkFunc0_Method_DropShadowFilter_12)(bool& result);
 
 struct Value
 {
     uint64_t unknown00;
     uint64_t unknown08;
-    ASStringNode* target;  // 0x10
+    DropShadowFilter* target;  // 0x10
 };
 
 void Scaleform_GFx_AS3_ThunkFunc0_Func_DropShadowFilter_12(void* self, CallState* vm, Value* obj, ResultSlot* out)
@@ -1163,17 +1163,17 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_BevelFilter_3(const void* formal, VM* vm,
 
 // @f4 0x1423d7e40
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_GlowFilter_8 {
-struct ASStringNode : NativeBaseA, NativeBaseB
+struct GlowFilter : NativeBaseA, NativeBaseB
 {
 };
 
-extern void (ASStringNode::*Scaleform_GFx_AS3_ThunkFunc0_Method_GlowFilter_8)(bool& result);
+extern void (GlowFilter::*Scaleform_GFx_AS3_ThunkFunc0_Method_GlowFilter_8)(bool& result);
 
 struct Value
 {
     uint64_t unknown00;
     uint64_t unknown08;
-    ASStringNode* target;  // 0x10
+    GlowFilter* target;  // 0x10
 };
 
 void Scaleform_GFx_AS3_ThunkFunc0_Func_GlowFilter_8(void* self, CallState* vm, Value* obj, ResultSlot* out)
@@ -1192,17 +1192,17 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_GlowFilter_8(void* self, CallState* vm, V
 
 // @f4 0x1423d7eb0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_DropShadowFilter_16 {
-struct ASStringNode : NativeBaseA, NativeBaseB
+struct DropShadowFilter : NativeBaseA, NativeBaseB
 {
 };
 
-extern void (ASStringNode::*Scaleform_GFx_AS3_ThunkFunc0_Method_DropShadowFilter_16)(bool& result);
+extern void (DropShadowFilter::*Scaleform_GFx_AS3_ThunkFunc0_Method_DropShadowFilter_16)(bool& result);
 
 struct Value
 {
     uint64_t unknown00;
     uint64_t unknown08;
-    ASStringNode* target;  // 0x10
+    DropShadowFilter* target;  // 0x10
 };
 
 void Scaleform_GFx_AS3_ThunkFunc0_Func_DropShadowFilter_16(void* self, CallState* vm, Value* obj, ResultSlot* out)
@@ -1604,17 +1604,17 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_BevelFilter_5(void* handler, VM* vm, cons
 
 // @f4 0x1423d82c0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_GlowFilter_10 {
-struct ASStringNode : NativeBaseA, NativeBaseB
+struct GlowFilter : NativeBaseA, NativeBaseB
 {
 };
 
-extern void (ASStringNode::*Scaleform_GFx_AS3_ThunkFunc0_Method_GlowFilter_10)(bool& result);
+extern void (GlowFilter::*Scaleform_GFx_AS3_ThunkFunc0_Method_GlowFilter_10)(bool& result);
 
 struct Value
 {
     uint64_t unknown00;
     uint64_t unknown08;
-    ASStringNode* target;  // 0x10
+    GlowFilter* target;  // 0x10
 };
 
 void Scaleform_GFx_AS3_ThunkFunc0_Func_GlowFilter_10(void* self, CallState* vm, Value* obj, ResultSlot* out)
@@ -3077,17 +3077,17 @@ Pickable<ClassTraits::fl_filters::DisplacementMapFilterMode> ClassTraits::fl_fil
 
 // @f4 0x1423d8f70
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_BevelFilter_12 {
-struct ASStringNode : NativeBaseA, NativeBaseB
+struct BevelFilter : NativeBaseA, NativeBaseB
 {
 };
 
-extern void (ASStringNode::*Scaleform_GFx_AS3_ThunkFunc0_Method_BevelFilter_12)(bool& result);
+extern void (BevelFilter::*Scaleform_GFx_AS3_ThunkFunc0_Method_BevelFilter_12)(bool& result);
 
 struct Value
 {
     uint64_t unknown00;
     uint64_t unknown08;
-    ASStringNode* target;  // 0x10
+    BevelFilter* target;  // 0x10
 };
 
 void Scaleform_GFx_AS3_ThunkFunc0_Func_BevelFilter_12(void* self, CallState* vm, Value* obj, ResultSlot* out)
@@ -3522,7 +3522,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_fl_filters_DisplacementMapFilter(void* fi
 // @f4 0x1423d9390
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_BevelFilter_19 {
 
-class ScriptObject;
+class BevelFilter;
 
 // A script value.
 struct Value {
@@ -3530,7 +3530,7 @@ struct Value {
 
     uint64_t unk00;
     uint64_t unk08;
-    ScriptObject* object;
+    BevelFilter* object;
     uint64_t unk18;
 };
 
@@ -3540,25 +3540,25 @@ struct VM {
 
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t StringManagerRef;
+    uint64_t GC_GC;
+    uint64_t UI;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
+    uint64_t MHeap;
+    uint64_t XMLSupport__pObject;
+    uint64_t OpStack_pCurrent;
+    uint64_t OpStack_pStack;
+    uint64_t OpStack_pCurrentPage;
+    uint64_t OpStack_pReserved;
     uint64_t unk60;
-    uint64_t unk68;
+    uint64_t RegisterFile_pRF;
     uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
-    uint64_t unkA0;
+    uint64_t RegisterFile_pCurrentPage;
+    uint64_t RegisterFile_pReserved;
+    uint64_t ScopeStack_Data_Data;
+    uint64_t ScopeStack_Data_Size;
+    uint64_t ScopeStack_Data_Policy_Capacity;
+    uint64_t ScopeStack_Data_pHeap;
     bool exception;
 };
 
@@ -3571,10 +3571,10 @@ struct ScriptObjectBase {
 struct ScriptObjectSecondBase {
     uint64_t unk00;
 };
-class ScriptObject : public ScriptObjectBase, public ScriptObjectSecondBase {};
+class BevelFilter : public ScriptObjectBase, public ScriptObjectSecondBase {};
 
 // The member function this thunk calls.
-extern void (ScriptObject::*Scaleform_GFx_AS3_ThunkFunc1_Method_BevelFilter_19)(Value& result, uint32_t number);
+extern void (BevelFilter::*Scaleform_GFx_AS3_ThunkFunc1_Method_BevelFilter_19)(Value& result, uint32_t number);
 
 // The arguments of a one-number call, converted from script values.
 struct NumberArgument {
@@ -3595,7 +3595,7 @@ struct NumberArgument {
 // unless the conversion raised an error.
 void Scaleform_GFx_AS3_ThunkFunc1_Func_19_ulong(const ThunkInfo& info, VM& vm, const Value& obj, Value& result, uint32_t argc, const Value* argv)
 {
-    ScriptObject* object = obj.object;
+    BevelFilter* object = obj.object;
     NumberArgument args(vm, result, argc, argv);
     if (vm.IsException()) {
         return;
@@ -4185,11 +4185,11 @@ struct Value
 };
 
 
-struct ASStringNode : public HandlerBaseA, public HandlerBaseB
+struct DisplacementMapFilter : public HandlerBaseA, public HandlerBaseB
 {
 };
 
-typedef void (ASStringNode::*HandlerMethod)(void* data, uint32_t value);
+typedef void (DisplacementMapFilter::*HandlerMethod)(void* data, uint32_t value);
 
 extern HandlerMethod Scaleform_GFx_AS3_ThunkFunc1_Method_DisplacementMapFilter_5;
 
@@ -4197,7 +4197,7 @@ struct Owner
 {
     uint64_t unk00;
     uint64_t unk08;
-    ASStringNode* handler;
+    DisplacementMapFilter* handler;
 };
 
 struct VM
@@ -4235,7 +4235,7 @@ struct CallArgs
 
 void Scaleform_GFx_AS3_ThunkFunc1_Func_DisplacementMapFilter_5_ulong(void* self, VM* vm, Owner* obj, void* result, uint32_t argc, const Value* argv)
 {
-    ASStringNode* handler = obj->handler;
+    DisplacementMapFilter* handler = obj->handler;
     CallArgs args = { vm, result, 0 };
     if (argc > 0)
     {
@@ -4562,11 +4562,11 @@ struct Value
 };
 
 
-struct ASStringNode : public HandlerBaseA, public HandlerBaseB
+struct DisplacementMapFilter : public HandlerBaseA, public HandlerBaseB
 {
 };
 
-typedef void (ASStringNode::*HandlerMethod)(void* data, uint32_t value);
+typedef void (DisplacementMapFilter::*HandlerMethod)(void* data, uint32_t value);
 
 extern HandlerMethod Scaleform_GFx_AS3_ThunkFunc1_Method_DisplacementMapFilter_7;
 
@@ -4574,7 +4574,7 @@ struct Owner
 {
     uint64_t unk00;
     uint64_t unk08;
-    ASStringNode* handler;
+    DisplacementMapFilter* handler;
 };
 
 struct VM
@@ -4612,7 +4612,7 @@ struct CallArgs
 
 void Scaleform_GFx_AS3_ThunkFunc1_Func_DisplacementMapFilter_7_ulong(void* self, VM* vm, Owner* obj, void* result, uint32_t argc, const Value* argv)
 {
-    ASStringNode* handler = obj->handler;
+    DisplacementMapFilter* handler = obj->handler;
     CallArgs args = { vm, result, 0 };
     if (argc > 0)
     {
@@ -6253,7 +6253,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_DisplacementMapFilter_BitmapFilter(void* 
 
 // @f4 0x1423dadc0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_DropShadowFilter_7 {
-struct Instance;
+struct DropShadowFilter;
 
 struct VM {
     bool IsException() const { return *(reinterpret_cast<const uint8_t*>(this) + 0xa8) != 0; }
@@ -6264,7 +6264,7 @@ struct Value {
     uint32_t flags;
     uint32_t unk04;
     void* bonus;
-    Instance* object;
+    DropShadowFilter* object;
 
     CheckResult Scaleform_GFx_AS3_Value_Convert2Number(double& number) const;
 };
@@ -6277,12 +6277,12 @@ struct InstanceBase1 {
     void* unk08;
 };
 
-struct Instance : InstanceBase0, InstanceBase1 {
+struct DropShadowFilter : InstanceBase0, InstanceBase1 {
 };
 
 double Scaleform_GFx_NumberUtil_NaN();
 
-extern void (Instance::*Scaleform_GFx_AS3_ThunkFunc1_Method_DropShadowFilter_7)(Value& result, double a0);
+extern void (DropShadowFilter::*Scaleform_GFx_AS3_ThunkFunc1_Method_DropShadowFilter_7)(Value& result, double a0);
 
 struct DefaultArgs1 {
     double a0;
@@ -6308,7 +6308,7 @@ struct UnboxArgs1 : UnboxArgs0 {
 // Calls the bound one-number method on the instance held by the this value.
 void Scaleform_GFx_AS3_ThunkFunc1_Func_DropShadowFilter_7(const ThunkInfo& info, VM& vm, const Value& obj, Value& result, unsigned argc, const Value* argv)
 {
-    Instance* object = obj.object;
+    DropShadowFilter* object = obj.object;
     UnboxArgs1 args(vm, result, argc, argv, DefaultArgs1(Scaleform_GFx_NumberUtil_NaN()));
     if (!vm.IsException())
         (object->*Scaleform_GFx_AS3_ThunkFunc1_Method_DropShadowFilter_7)(args.result, args.a0);
@@ -7043,7 +7043,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_InstanceTraits_fl_fi
 // @f4 0x1423db7b0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_ctor {
 struct BevelFilter;
-struct Object2;
+struct MemoryHeap;
 
 struct BevelFilter
 {
@@ -7052,22 +7052,22 @@ struct BevelFilter
     void* m40; // +0x40
 };
 
-struct Object2
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void* vf10(int, int);
 };
 
-extern Object2* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_vftable[];
 void Scaleform_RefCountImpl_Release(void*);
 void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(void*);
@@ -7595,38 +7595,38 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_InstanceTraits_fl_fi
 
 // @f4 0x1423dbb60
 namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_ColorMatrixFilter_ctor {
-struct Object;
-struct Object2;
+struct ColorMatrixFilter;
+struct MemoryHeap;
 
-struct Object
+struct ColorMatrixFilter
 {
     void* m0; // +0x0
     uint8_t pad8[0x38];
     void* m40; // +0x40
 };
 
-struct Object2
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void* vf10(int, int);
 };
 
-extern Object2* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_GFx_AS3_Instances_fl_filters_ColorMatrixFilter_vftable[];
 void Scaleform_RefCountImpl_Release(void*);
 void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(void*);
 void* Scaleform_Render_ColorMatrixFilter_ctor(void*);
 
-void* Scaleform_GFx_AS3_Instances_fl_filters_ColorMatrixFilter_ctor(Object* apArg1)
+void* Scaleform_GFx_AS3_Instances_fl_filters_ColorMatrixFilter_ctor(ColorMatrixFilter* apArg1)
 {
     Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(apArg1);
     apArg1->m40 = 0;
@@ -7847,30 +7847,30 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_filte
 
 // @f4 0x1423dbd40
 namespace ns_Scaleform_GFx_AS3_Classes_fl_filters_DisplacementMapFilterMode_ctor {
-struct Object
+struct DisplacementMapFilterMode
 {
 	void** pVtable;
 	char pad08[0x48];
-	void** pVtable50;
-	void** pVtable58;
-	void** pVtable60;
-	void** pVtable68;
+	void** CLAMP;
+	void** COLOR;
+	void** IGNORE;
+	void** WRAP;
 };
 extern void* Scaleform_GFx_AS3_Classes_fl_filters_DisplacementMapFilterMode_vftable[];
-void Scaleform_GFx_AS3_Class_ctor(Object* apThis);
+void Scaleform_GFx_AS3_Class_ctor(DisplacementMapFilterMode* apThis);
 extern void* str_clamp[];
 extern void* str_color[];
 extern void* str_ignore[];
 extern void* str_wrap[];
 
-Object* Scaleform_GFx_AS3_Classes_fl_filters_DisplacementMapFilterMode_ctor(Object* apThis)
+DisplacementMapFilterMode* Scaleform_GFx_AS3_Classes_fl_filters_DisplacementMapFilterMode_ctor(DisplacementMapFilterMode* apThis)
 {
 	Scaleform_GFx_AS3_Class_ctor(apThis);
 	apThis->pVtable = Scaleform_GFx_AS3_Classes_fl_filters_DisplacementMapFilterMode_vftable;
-	apThis->pVtable50 = str_clamp;
-	apThis->pVtable58 = str_color;
-	apThis->pVtable60 = str_ignore;
-	apThis->pVtable68 = str_wrap;
+	apThis->CLAMP = str_clamp;
+	apThis->COLOR = str_color;
+	apThis->IGNORE = str_ignore;
+	apThis->WRAP = str_wrap;
 	return apThis;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_filters_DisplacementMapFilterMode_ctor
@@ -7921,17 +7921,17 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_InstanceTraits_fl_fi
 
 // @f4 0x1423dbdf0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_ctor {
-struct Object;
-struct Object2;
+struct DropShadowFilter;
+struct MemoryHeap;
 
-struct Object
+struct DropShadowFilter
 {
     void* m0; // +0x0
     uint8_t pad8[0x38];
     void* m40; // +0x40
 };
 
-struct Object2
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -7943,21 +7943,21 @@ struct Object2
     virtual void vf7();
     virtual void vf8();
     virtual void vf9();
-    virtual void* vf10(int, int);
+    virtual void* DestroyArena(int, int);
 };
 
-extern Object2* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_vftable[];
 void Scaleform_RefCountImpl_Release(void*);
 void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(void*);
 void* Scaleform_Render_ShadowFilter_ctor_uint(void*, float, float, float, float, int);
 
-void* Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_ctor(Object* apArg1)
+void* Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_ctor(DropShadowFilter* apArg1)
 {
     Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(apArg1);
     apArg1->m40 = 0;
     (&apArg1->m0)[0] = Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_vftable;
-    void* result2 = Scaleform_Memory_pGlobalHeap->vf10(0 + 0x48, 0);
+    void* result2 = Scaleform_Memory_pGlobalHeap->DestroyArena(0 + 0x48, 0);
     void* value4 = 0;
     if (result2 != 0)
     {
@@ -8357,7 +8357,7 @@ struct VM
     uint8_t skip;
 };
 
-struct Object
+struct BitmapFilter
 {
     char field_00[0x20];
     uint32_t refs;
@@ -8367,18 +8367,18 @@ struct Holder
 {
     VM* context;
     void* target;
-    Object* object;
+    BitmapFilter* object;
 };
 
-extern void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(void* target, Object* object);
-extern void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Object* object);
+extern void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(void* target, BitmapFilter* object);
+extern void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(BitmapFilter* object);
 
-inline bool IsTagged(Object* object)
+inline bool IsTagged(BitmapFilter* object)
 {
     return (reinterpret_cast<uintptr_t>(object) & 1) != 0;
 }
 
-inline void Release(Object* object)
+inline void Release(BitmapFilter* object)
 {
     if (object && !IsTagged(object)) {
         uint32_t refs = object->refs;
@@ -8394,17 +8394,17 @@ void Scaleform_GFx_AS3_UnboxArgV0_dtor_fl_filters(Holder* holder)
 {
     if (!holder->context->skip) {
         void* target = holder->target;
-        Object* object = holder->object;
+        BitmapFilter* object = holder->object;
         if (object) {
             object->refs = (object->refs + 1) & 0x8fbfffff;
         }
         Scaleform_GFx_AS3_Value_AssignUnsafe_Object(target, object);
         Release(object);
     }
-    Object* held = holder->object;
+    BitmapFilter* held = holder->object;
     if (held) {
         if (IsTagged(held)) {
-            holder->object = reinterpret_cast<Object*>(reinterpret_cast<uintptr_t>(held) - 1);
+            holder->object = reinterpret_cast<BitmapFilter*>(reinterpret_cast<uintptr_t>(held) - 1);
             return;
         }
         uint32_t refs = held->refs;
@@ -9173,25 +9173,25 @@ struct BevelFilter {
     int64_t tagged;
 };
 
-struct Allocator {
+struct MemoryHeap {
     virtual void slot_00();
-    virtual void slot_01();
-    virtual void slot_02();
-    virtual void slot_03();
-    virtual void slot_04();
-    virtual void slot_05();
-    virtual void slot_06();
-    virtual void slot_07();
-    virtual void slot_08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void slot_09();
     virtual void slot_0a();
-    virtual void slot_0b();
+    virtual void Realloc();
     virtual void Free(void* memory);
 };
 
 void Scaleform_GFx_AS3_Traits_dtor(BevelFilter* object);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Counted* counted);
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // Drops a tagged reference held by the object, runs the base teardown and optionally frees the object.
 BevelFilter* Scaleform_GFx_AS3_ClassTraits_fl_filters_BevelFilter_scalar_deleting_dtor(BevelFilter* object, uint32_t flags)
@@ -9219,20 +9219,20 @@ BevelFilter* Scaleform_GFx_AS3_ClassTraits_fl_filters_BevelFilter_scalar_deletin
 // @f4 0x1423dca20
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_filters_BevelFilter_scalar_deleting_dtor {
 // The global heap; slot 12 frees a block.
-class ScaleformMemoryHeap {
+class MemoryHeap {
 public:
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Unknown07();
-    virtual void Unknown08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void Unknown09();
     virtual void Unknown0A();
-    virtual void Unknown0B();
+    virtual void Realloc();
     virtual void Free(void* block);
 };
 
@@ -9241,7 +9241,7 @@ public:
     void ReleaseResources();
 };
 
-extern ScaleformMemoryHeap* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
 void* Owner_Destroy(Owner* object, unsigned int flags)
@@ -9287,25 +9287,25 @@ struct BitmapFilter {
     int64_t tagged;
 };
 
-struct Allocator {
+struct MemoryHeap {
     virtual void slot_00();
-    virtual void slot_01();
-    virtual void slot_02();
-    virtual void slot_03();
-    virtual void slot_04();
-    virtual void slot_05();
-    virtual void slot_06();
-    virtual void slot_07();
-    virtual void slot_08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void slot_09();
     virtual void slot_0a();
-    virtual void slot_0b();
+    virtual void Realloc();
     virtual void Free(void* memory);
 };
 
 void Scaleform_GFx_AS3_Traits_dtor(BitmapFilter* object);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Counted* counted);
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // Drops a tagged reference held by the object, runs the base teardown and optionally frees the object.
 BitmapFilter* Scaleform_GFx_AS3_ClassTraits_fl_filters_BitmapFilter_scalar_deleting_dtor(BitmapFilter* object, uint32_t flags)
@@ -9333,20 +9333,20 @@ BitmapFilter* Scaleform_GFx_AS3_ClassTraits_fl_filters_BitmapFilter_scalar_delet
 // @f4 0x1423dcb20
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_filters_BitmapFilter_scalar_deleting_dtor {
 // The global heap; slot 12 frees a block.
-class ScaleformMemoryHeap {
+class MemoryHeap {
 public:
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Unknown07();
-    virtual void Unknown08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void Unknown09();
     virtual void Unknown0A();
-    virtual void Unknown0B();
+    virtual void Realloc();
     virtual void Free(void* block);
 };
 
@@ -9355,7 +9355,7 @@ public:
     void ReleaseResources();
 };
 
-extern ScaleformMemoryHeap* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
 void* Owner_Destroy(Owner* object, unsigned int flags)
@@ -9401,25 +9401,25 @@ struct BitmapFilterQuality {
     int64_t ITraits;
 };
 
-struct Allocator {
+struct MemoryHeap {
     virtual void slot_00();
-    virtual void slot_01();
-    virtual void slot_02();
-    virtual void slot_03();
-    virtual void slot_04();
-    virtual void slot_05();
-    virtual void slot_06();
-    virtual void slot_07();
-    virtual void slot_08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void slot_09();
     virtual void slot_0a();
-    virtual void slot_0b();
+    virtual void Realloc();
     virtual void Free(void* memory);
 };
 
 void Scaleform_GFx_AS3_Traits_dtor(BitmapFilterQuality* object);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Counted* counted);
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // Drops a tagged reference held by the object, runs the base teardown and optionally frees the object.
 BitmapFilterQuality* Scaleform_GFx_AS3_ClassTraits_fl_filters_BitmapFilterQuality_scalar_deleting_dtor(BitmapFilterQuality* object, uint32_t flags)
@@ -9483,25 +9483,25 @@ struct BitmapFilterType {
     int64_t ITraits;
 };
 
-struct Allocator {
+struct MemoryHeap {
     virtual void slot_00();
-    virtual void slot_01();
-    virtual void slot_02();
-    virtual void slot_03();
-    virtual void slot_04();
-    virtual void slot_05();
-    virtual void slot_06();
-    virtual void slot_07();
-    virtual void slot_08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void slot_09();
     virtual void slot_0a();
-    virtual void slot_0b();
+    virtual void Realloc();
     virtual void Free(void* memory);
 };
 
 void Scaleform_GFx_AS3_Traits_dtor(BitmapFilterType* object);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Counted* counted);
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // Drops a tagged reference held by the object, runs the base teardown and optionally frees the object.
 BitmapFilterType* Scaleform_GFx_AS3_ClassTraits_fl_filters_BitmapFilterType_scalar_deleting_dtor(BitmapFilterType* object, uint32_t flags)
@@ -9565,25 +9565,25 @@ struct BlurFilter {
     int64_t tagged;
 };
 
-struct Allocator {
+struct MemoryHeap {
     virtual void slot_00();
-    virtual void slot_01();
-    virtual void slot_02();
-    virtual void slot_03();
-    virtual void slot_04();
-    virtual void slot_05();
-    virtual void slot_06();
-    virtual void slot_07();
-    virtual void slot_08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void slot_09();
     virtual void slot_0a();
-    virtual void slot_0b();
+    virtual void Realloc();
     virtual void Free(void* memory);
 };
 
 void Scaleform_GFx_AS3_Traits_dtor(BlurFilter* object);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Counted* counted);
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // Drops a tagged reference held by the object, runs the base teardown and optionally frees the object.
 BlurFilter* Scaleform_GFx_AS3_ClassTraits_fl_filters_BlurFilter_scalar_deleting_dtor(BlurFilter* object, uint32_t flags)
@@ -9611,20 +9611,20 @@ BlurFilter* Scaleform_GFx_AS3_ClassTraits_fl_filters_BlurFilter_scalar_deleting_
 // @f4 0x1423dcd80
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_filters_BlurFilter_scalar_deleting_dtor {
 // The global heap; slot 12 frees a block.
-class ScaleformMemoryHeap {
+class MemoryHeap {
 public:
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Unknown07();
-    virtual void Unknown08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void Unknown09();
     virtual void Unknown0A();
-    virtual void Unknown0B();
+    virtual void Realloc();
     virtual void Free(void* block);
 };
 
@@ -9633,7 +9633,7 @@ public:
     void ReleaseResources();
 };
 
-extern ScaleformMemoryHeap* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
 void* Owner_Destroy(Owner* object, unsigned int flags)
@@ -9647,24 +9647,24 @@ void* Owner_Destroy(Owner* object, unsigned int flags)
 
 // @f4 0x1423dcdc0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BlurFilter_scalar_deleting_dtor {
-class ObjectHeap
+class MemoryHeap
 {
 public:
-    virtual ~ObjectHeap();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
+    virtual ~MemoryHeap();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void Unk09();
     virtual void Unk0A();
-    virtual void Unk0B();
+    virtual void Realloc();
     virtual void Free(void* object);  // 0C
 };
-extern ObjectHeap* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct SharedData;
 void Scaleform_RefCountImpl_Release(SharedData* data);
@@ -9705,25 +9705,25 @@ struct ColorMatrixFilter {
     int64_t tagged;
 };
 
-struct Allocator {
+struct MemoryHeap {
     virtual void slot_00();
-    virtual void slot_01();
-    virtual void slot_02();
-    virtual void slot_03();
-    virtual void slot_04();
-    virtual void slot_05();
-    virtual void slot_06();
-    virtual void slot_07();
-    virtual void slot_08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void slot_09();
     virtual void slot_0a();
-    virtual void slot_0b();
+    virtual void Realloc();
     virtual void Free(void* memory);
 };
 
 void Scaleform_GFx_AS3_Traits_dtor(ColorMatrixFilter* object);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Counted* counted);
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // Drops a tagged reference held by the object, runs the base teardown and optionally frees the object.
 ColorMatrixFilter* Scaleform_GFx_AS3_ClassTraits_fl_filters_ColorMatrixFilter_scalar_deleting_dtor(ColorMatrixFilter* object, uint32_t flags)
@@ -9751,20 +9751,20 @@ ColorMatrixFilter* Scaleform_GFx_AS3_ClassTraits_fl_filters_ColorMatrixFilter_sc
 // @f4 0x1423dce80
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_filters_ColorMatrixFilter_scalar_deleting_dtor {
 // The global heap; slot 12 frees a block.
-class ScaleformMemoryHeap {
+class MemoryHeap {
 public:
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Unknown07();
-    virtual void Unknown08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void Unknown09();
     virtual void Unknown0A();
-    virtual void Unknown0B();
+    virtual void Realloc();
     virtual void Free(void* block);
 };
 
@@ -9773,7 +9773,7 @@ public:
     void ReleaseResources();
 };
 
-extern ScaleformMemoryHeap* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
 void* Owner_Destroy(Owner* object, unsigned int flags)
@@ -9838,25 +9838,25 @@ struct ConvolutionFilter {
     int64_t ITraits;
 };
 
-struct Allocator {
+struct MemoryHeap {
     virtual void slot_00();
-    virtual void slot_01();
-    virtual void slot_02();
-    virtual void slot_03();
-    virtual void slot_04();
-    virtual void slot_05();
-    virtual void slot_06();
-    virtual void slot_07();
-    virtual void slot_08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void slot_09();
     virtual void slot_0a();
-    virtual void slot_0b();
+    virtual void Realloc();
     virtual void Free(void* memory);
 };
 
 void Scaleform_GFx_AS3_Traits_dtor(ConvolutionFilter* object);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Counted* counted);
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // Drops a tagged reference held by the object, runs the base teardown and optionally frees the object.
 ConvolutionFilter* Scaleform_GFx_AS3_ClassTraits_fl_filters_ConvolutionFilter_scalar_deleting_dtor(ConvolutionFilter* object, uint32_t flags)
@@ -9952,20 +9952,20 @@ DisplacementMapFilter* DisplacementMapFilter::Scaleform_GFx_AS3_ClassTraits_fl_f
 // @f4 0x1423dcff0
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_filters_DisplacementMapFilter_scalar_deleting_dtor {
 // The global heap; slot 12 frees a block.
-class ScaleformMemoryHeap {
+class MemoryHeap {
 public:
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Unknown07();
-    virtual void Unknown08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void Unknown09();
     virtual void Unknown0A();
-    virtual void Unknown0B();
+    virtual void Realloc();
     virtual void Free(void* block);
 };
 
@@ -9974,7 +9974,7 @@ public:
     void ReleaseResources();
 };
 
-extern ScaleformMemoryHeap* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
 void* Owner_Destroy(Owner* object, unsigned int flags)
@@ -9989,7 +9989,7 @@ void* Owner_Destroy(Owner* object, unsigned int flags)
 // @f4 0x1423dd030
 namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_scalar_deleting_dtor {
 uint64_t Scaleform_GFx_AS3_Instance_dtor(uint64_t);
-class DispatchInterface_64 {
+class MemoryHeap {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -10003,7 +10003,7 @@ public:
     virtual void ReservedSlot9() = 0;
     virtual void ReservedSlot10() = 0;
     virtual void ReservedSlot11() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t Free(uint64_t) = 0;
 };
 uint64_t Scaleform_RefCountImpl_Release(uint64_t);
 uint64_t Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(uint64_t);
@@ -10032,7 +10032,7 @@ uint64_t Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_scalar_del
     if (!((static_cast<uint8_t>(arg2) & 1) == 0)) {
         const uint64_t value871 = Scaleform_Memory_pGlobalHeap;
         const uint64_t value971 = *reinterpret_cast<const uint64_t*>(value871);
-        reinterpret_cast<DispatchInterface_64*>(value871)->Invoke(arg1);
+        reinterpret_cast<MemoryHeap*>(value871)->Free(arg1);
     }
     return arg1;
 }
@@ -10045,25 +10045,25 @@ struct DisplacementMapFilterMode {
     int64_t ITraits;
 };
 
-struct Allocator {
+struct MemoryHeap {
     virtual void slot_00();
-    virtual void slot_01();
-    virtual void slot_02();
-    virtual void slot_03();
-    virtual void slot_04();
-    virtual void slot_05();
-    virtual void slot_06();
-    virtual void slot_07();
-    virtual void slot_08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void slot_09();
     virtual void slot_0a();
-    virtual void slot_0b();
+    virtual void Realloc();
     virtual void Free(void* memory);
 };
 
 void Scaleform_GFx_AS3_Traits_dtor(DisplacementMapFilterMode* object);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Counted* counted);
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // Drops a tagged reference held by the object, runs the base teardown and optionally frees the object.
 DisplacementMapFilterMode* Scaleform_GFx_AS3_ClassTraits_fl_filters_DisplacementMapFilterMode_scalar_deleting_dtor(DisplacementMapFilterMode* object, uint32_t flags)
@@ -10127,25 +10127,25 @@ struct DropShadowFilter {
     int64_t tagged;
 };
 
-struct Allocator {
+struct MemoryHeap {
     virtual void slot_00();
-    virtual void slot_01();
-    virtual void slot_02();
-    virtual void slot_03();
-    virtual void slot_04();
-    virtual void slot_05();
-    virtual void slot_06();
-    virtual void slot_07();
-    virtual void slot_08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void slot_09();
     virtual void slot_0a();
-    virtual void slot_0b();
+    virtual void Realloc();
     virtual void Free(void* memory);
 };
 
 void Scaleform_GFx_AS3_Traits_dtor(DropShadowFilter* object);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Counted* counted);
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // Drops a tagged reference held by the object, runs the base teardown and optionally frees the object.
 DropShadowFilter* Scaleform_GFx_AS3_ClassTraits_fl_filters_DropShadowFilter_scalar_deleting_dtor(DropShadowFilter* object, uint32_t flags)
@@ -10173,20 +10173,20 @@ DropShadowFilter* Scaleform_GFx_AS3_ClassTraits_fl_filters_DropShadowFilter_scal
 // @f4 0x1423dd1d0
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_filters_DropShadowFilter_scalar_deleting_dtor {
 // The global heap; slot 12 frees a block.
-class ScaleformMemoryHeap {
+class MemoryHeap {
 public:
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Unknown07();
-    virtual void Unknown08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void Unknown09();
     virtual void Unknown0A();
-    virtual void Unknown0B();
+    virtual void Realloc();
     virtual void Free(void* block);
 };
 
@@ -10195,7 +10195,7 @@ public:
     void ReleaseResources();
 };
 
-extern ScaleformMemoryHeap* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
 void* Owner_Destroy(Owner* object, unsigned int flags)
@@ -10212,7 +10212,7 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_scalar_dele
 struct Attachment;
 struct Object;
 
-struct Allocator
+struct MemoryHeap
 {
     virtual void Destroy();
     virtual void Initialize();
@@ -10229,7 +10229,7 @@ struct Allocator
     virtual void Free(void* memory);
 };
 
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImpl_Release(Attachment* attachment);
 void Scaleform_GFx_AS3_Instance_dtor(Object* object);
 
@@ -10256,35 +10256,35 @@ void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void* ref);
 
 // Object whose intrusive reference count lives at offset 0x20.
 struct Traits {
-    uint32_t unk00, unk04, unk08, unk0c;
-    uint32_t unk10, unk14, unk18, unk1c;
+    uint32_t unk00, unk04, CreateArena, unk0c;
+    uint32_t DestroyArena, unk14, unk18, unk1c;
     uint32_t refCount; // +0x20
 };
 
 // Manager notified when a reference is dropped; the notification is virtual slot 0x60.
-class RefManager {
+class MemoryHeap {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void unk48();
     virtual void unk50();
-    virtual void unk58();
+    virtual void Realloc();
     virtual void NotifyDropped(void* owner); // +0x60
 };
 
-extern RefManager* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct GlowFilter {
-    uint64_t unk00, unk08, unk10, unk18;
-    uint64_t unk20, unk28, unk30, unk38;
-    uint64_t unk40, unk48, unk50, unk58;
+    uint64_t unk00, CreateArena, DestroyArena, unk18;
+    uint64_t CreateHeap, SetLimitHandler, SetLimit, unk38;
+    uint64_t Release, unk48, unk50, unk58;
     uint64_t unk60, unk68, unk70, unk78;
     uint64_t unk80, unk88, unk90, unk98;
     uint64_t unka0, unka8, unkb0, unkb8;
@@ -10312,20 +10312,20 @@ GlowFilter* Scaleform_GFx_AS3_ClassTraits_fl_filters_GlowFilter_scalar_deleting_
 // @f4 0x1423dd2d0
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_filters_GlowFilter_scalar_deleting_dtor {
 // The global heap; slot 12 frees a block.
-class ScaleformMemoryHeap {
+class MemoryHeap {
 public:
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Unknown07();
-    virtual void Unknown08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void Unknown09();
     virtual void Unknown0A();
-    virtual void Unknown0B();
+    virtual void Realloc();
     virtual void Free(void* block);
 };
 
@@ -10334,7 +10334,7 @@ public:
     void ReleaseResources();
 };
 
-extern ScaleformMemoryHeap* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
 void* Owner_Destroy(Owner* object, unsigned int flags)
@@ -10350,25 +10350,25 @@ void* Owner_Destroy(Owner* object, unsigned int flags)
 namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_GlowFilter_scalar_deleting_dtor {
 void Scaleform_RefCountImpl_Release(void* object);
 
-class Allocator
+class MemoryHeap
 {
 public:
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void v9();
     virtual void v10();
-    virtual void v11();
+    virtual void Realloc();
     virtual void Free(void* memory);
 };
 
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 class Base_Scaleform_GFx_AS3_Instance_dtor
 {
@@ -10408,25 +10408,25 @@ struct GradientBevelFilter {
     int64_t ITraits;
 };
 
-struct Allocator {
+struct MemoryHeap {
     virtual void slot_00();
-    virtual void slot_01();
-    virtual void slot_02();
-    virtual void slot_03();
-    virtual void slot_04();
-    virtual void slot_05();
-    virtual void slot_06();
-    virtual void slot_07();
-    virtual void slot_08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void slot_09();
     virtual void slot_0a();
-    virtual void slot_0b();
+    virtual void Realloc();
     virtual void Free(void* memory);
 };
 
 void Scaleform_GFx_AS3_Traits_dtor(GradientBevelFilter* object);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Counted* counted);
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // Drops a tagged reference held by the object, runs the base teardown and optionally frees the object.
 GradientBevelFilter* Scaleform_GFx_AS3_ClassTraits_fl_filters_GradientBevelFilter_scalar_deleting_dtor(GradientBevelFilter* object, uint32_t flags)
@@ -10458,25 +10458,25 @@ struct GradientGlowFilter {
     int64_t ITraits;
 };
 
-struct Allocator {
+struct MemoryHeap {
     virtual void slot_00();
-    virtual void slot_01();
-    virtual void slot_02();
-    virtual void slot_03();
-    virtual void slot_04();
-    virtual void slot_05();
-    virtual void slot_06();
-    virtual void slot_07();
-    virtual void slot_08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void slot_09();
     virtual void slot_0a();
-    virtual void slot_0b();
+    virtual void Realloc();
     virtual void Free(void* memory);
 };
 
 void Scaleform_GFx_AS3_Traits_dtor(GradientGlowFilter* object);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Counted* counted);
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // Drops a tagged reference held by the object, runs the base teardown and optionally frees the object.
 GradientGlowFilter* Scaleform_GFx_AS3_ClassTraits_fl_filters_GradientGlowFilter_scalar_deleting_dtor(GradientGlowFilter* object, uint32_t flags)
@@ -10505,12 +10505,12 @@ GradientGlowFilter* Scaleform_GFx_AS3_ClassTraits_fl_filters_GradientGlowFilter_
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_filters_ShaderFilter_scalar_deleting_dtor {
 // Scaleform AS3 reference-counted object; a stored pointer with bit 0 set is a weak
 // (non-owning) reference and is released by clearing that bit.  // src: PDB 1.10.155
-struct InstanceTraits
+struct Traits
 {
     void** vfTable;
     void* pRCC;
-    InstanceTraits* pNext;
-    InstanceTraits* pPrev;
+    Traits* pNext;
+    Traits* pPrev;
     unsigned int RefCount;
 };
 
@@ -10518,25 +10518,25 @@ struct InstanceTraits
 struct ShaderFilter
 {
     unsigned char traitsData[0xc8];
-    InstanceTraits* ITraits;
+    Traits* ITraits;
 };
 
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;  // src: PDB 1.10.155 pGlobalHeap
 
 void Scaleform_GFx_AS3_Traits_dtor(ShaderFilter* self);      // src: PDB 1.10.155 Traits::~Traits
-void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(InstanceTraits* self);   // src: PDB 1.10.155 ReleaseInternal
+void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Traits* self);   // src: PDB 1.10.155 ReleaseInternal
 
 // Scalar deleting destructor of the ShaderFilter class traits.  // src: PDB 1.10.155
 void* Scaleform_GFx_AS3_ClassTraits_fl_filters_ShaderFilter_scalar_deleting_dtor(ShaderFilter* self, int flags)
 {
-    InstanceTraits* itraits = self->ITraits;
+    Traits* itraits = self->ITraits;
 
     if (itraits != nullptr)
     {
         if (((unsigned __int64)itraits & 1) != 0)
         {
-            self->ITraits = (InstanceTraits*)((char*)itraits - 1);
+            self->ITraits = (Traits*)((char*)itraits - 1);
         }
         else
         {
@@ -12851,34 +12851,34 @@ void GlowFilter::blurXGet(double& result)
 
 // @f4 0x1423ded70
 namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_blurXSet {
-class Object;
+class BevelFilter;
 struct Result0;
 
-class Object
+class BevelFilter
 {
 
 public:
-	virtual void V0();
+	virtual void ForEachChild_GC();
 	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11();
-	virtual void V12();
-	virtual void V13();
-	virtual void V14();
-	virtual void V15();
-	virtual void V16();
-	virtual void V17();
-	virtual void V18();
-	virtual void V19();
-	virtual Result0* V20();
+	virtual void Finalize_GC();
+	virtual void SetProperty();
+	virtual void GetProperty();
+	virtual void GetDynamicProperty();
+	virtual void HasProperty();
+	virtual void GetDescendants();
+	virtual void DeleteProperty();
+	virtual void Call();
+	virtual void ExecutePropertyUnsafe();
+	virtual void AS3Constructor();
+	virtual void Construct();
+	virtual void InitInstance();
+	virtual void AddDynamicSlotValuePair();
+	virtual void GetNextPropertyName();
+	virtual void GetNextDynPropIndex();
+	virtual void GetNextPropertyValue();
+	virtual void FindDynamicSlot();
+	virtual void InitializeOnDemand();
+	virtual Result0* GetBevelFilterData();
 };
 
 struct Result0
@@ -12887,9 +12887,9 @@ struct Result0
 	float f20;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_blurXSet(Object* apThis, void*, double value)
+void Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_blurXSet(BevelFilter* apThis, void*, double value)
 {
-	Result0* r0 = apThis->V20();
+	Result0* r0 = apThis->GetBevelFilterData();
 	Result0* v0 = r0;
 	r0->f20 = (float)value * 20.0f;
 }
@@ -13121,10 +13121,10 @@ void GlowFilter::blurYGet(double& result)
 
 // @f4 0x1423dee90
 namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_blurYSet {
-class Object;
+class BevelFilter;
 struct Result0;
 
-class Object
+class BevelFilter
 {
 
 public:
@@ -13157,7 +13157,7 @@ struct Result0
 	float f24;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_blurYSet(Object* apThis, void*, double value)
+void Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_blurYSet(BevelFilter* apThis, void*, double value)
 {
 	Result0* r0 = apThis->V20();
 	Result0* v0 = r0;
@@ -13218,12 +13218,12 @@ Result** Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_clone_AS3_Obj_Filter
 
 // @f4 0x1423df460
 namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BitmapFilter_clone {
-struct Log
+struct FlashUI
 {
-    virtual ~Log();
+    virtual ~FlashUI();
     virtual void Write(unsigned level, const char* message);
 };
-struct Services { unsigned char unknown[0x20]; Log* log; };
+struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct BitmapFilter { unsigned char unknown[0x28]; Runtime* runtime;
     void clone() const;
@@ -14849,7 +14849,7 @@ void BevelFilter::highlightAlphaSet(uint32_t index, double scale)
 
 // @f4 0x1423e0230
 namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_highlightColorGet {
-class DispatchInterface_c {
+class BevelFilter {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -14871,12 +14871,12 @@ public:
     virtual void ReservedSlot17() = 0;
     virtual void ReservedSlot18() = 0;
     virtual void ReservedSlot19() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t GetBevelFilterData() = 0;
 };
 
 uint64_t Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_highlightColorGet(uint64_t self, uint64_t result)
 {
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_c*>(self)->Invoke();
+    const uint64_t callResult1 = reinterpret_cast<BevelFilter*>(self)->GetBevelFilterData();
     const uint32_t value3 = *reinterpret_cast<const uint32_t*>(callResult1 + 0x38);
     *reinterpret_cast<uint32_t*>(result) = (value3 & 0xffffff);
     return callResult1;
@@ -15105,7 +15105,7 @@ void GlowFilter::innerSet(const Value&, bool value)
 
 // @f4 0x1423e02d0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_knockoutGet {
-class DispatchInterface_c {
+class BevelFilter {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -15127,12 +15127,12 @@ public:
     virtual void ReservedSlot17() = 0;
     virtual void ReservedSlot18() = 0;
     virtual void ReservedSlot19() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t GetBevelFilterData() = 0;
 };
 
 uint64_t Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_knockoutGet(uint64_t self, uint64_t result)
 {
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_c*>(self)->Invoke();
+    const uint64_t callResult1 = reinterpret_cast<BevelFilter*>(self)->GetBevelFilterData();
     const uint32_t value3 = *reinterpret_cast<const uint32_t*>(callResult1 + 0x18);
     *reinterpret_cast<uint8_t*>(result) = (static_cast<uint8_t>((value3 >> 4)) & 1);
     return callResult1;
@@ -15857,7 +15857,7 @@ void DisplacementMapFilter::modeSet(const Value&, const ASString& value)
 
 // @f4 0x1423e08f0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_qualityGet {
-class DispatchInterface_c {
+class BevelFilter {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -15884,7 +15884,7 @@ public:
 
 uint64_t Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_qualityGet(uint64_t self, uint64_t result)
 {
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_c*>(self)->Invoke();
+    const uint64_t callResult1 = reinterpret_cast<BevelFilter*>(self)->Invoke();
     const uint32_t value3 = *reinterpret_cast<const uint32_t*>(callResult1 + 0x1c);
     *reinterpret_cast<uint32_t*>(result) = value3;
     return callResult1;
@@ -16295,26 +16295,26 @@ struct ColorRecord
 // An object whose record comes from virtual slot 20.
 struct BevelFilter
 {
-	virtual void Slot00();
+	virtual void ForEachChild_GC();
 	virtual void Slot01();
-	virtual void Slot02();
-	virtual void Slot03();
-	virtual void Slot04();
-	virtual void Slot05();
-	virtual void Slot06();
-	virtual void Slot07();
-	virtual void Slot08();
-	virtual void Slot09();
-	virtual void Slot10();
-	virtual void Slot11();
-	virtual void Slot12();
-	virtual void Slot13();
-	virtual void Slot14();
-	virtual void Slot15();
-	virtual void Slot16();
-	virtual void Slot17();
-	virtual void Slot18();
-	virtual void Slot19();
+	virtual void Finalize_GC();
+	virtual void SetProperty();
+	virtual void GetProperty();
+	virtual void GetDynamicProperty();
+	virtual void HasProperty();
+	virtual void GetDescendants();
+	virtual void DeleteProperty();
+	virtual void Call();
+	virtual void ExecutePropertyUnsafe();
+	virtual void AS3Constructor();
+	virtual void Construct();
+	virtual void InitInstance();
+	virtual void AddDynamicSlotValuePair();
+	virtual void GetNextPropertyName();
+	virtual void GetNextDynPropIndex();
+	virtual void GetNextPropertyValue();
+	virtual void FindDynamicSlot();
+	virtual void InitializeOnDemand();
 	virtual ColorRecord* GetRecord();
     void shadowAlphaGet(double* a_result);
 };
@@ -16365,7 +16365,7 @@ void BevelFilter::shadowAlphaSet(int32_t, double value)
 
 // @f4 0x1423e0ab0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_shadowColorGet {
-class DispatchInterface_c {
+class BevelFilter {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -16392,7 +16392,7 @@ public:
 
 uint64_t Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_shadowColorGet(uint64_t self, uint64_t result)
 {
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_c*>(self)->Invoke();
+    const uint64_t callResult1 = reinterpret_cast<BevelFilter*>(self)->Invoke();
     const uint32_t value3 = *reinterpret_cast<const uint32_t*>(callResult1 + 0x34);
     *reinterpret_cast<uint32_t*>(result) = (value3 & 0xffffff);
     return callResult1;
@@ -16415,26 +16415,26 @@ struct Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_shadowColorSet_Entry
 class BevelFilter
 {
 public:
-    virtual void Unk000();
+    virtual void ForEachChild_GC();
     virtual void Unk001();
-    virtual void Unk002();
-    virtual void Unk003();
-    virtual void Unk004();
-    virtual void Unk005();
-    virtual void Unk006();
-    virtual void Unk007();
-    virtual void Unk008();
-    virtual void Unk009();
-    virtual void Unk00A();
-    virtual void Unk00B();
-    virtual void Unk00C();
-    virtual void Unk00D();
-    virtual void Unk00E();
-    virtual void Unk00F();
-    virtual void Unk010();
-    virtual void Unk011();
-    virtual void Unk012();
-    virtual void Unk013();    virtual Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_shadowColorSet_Entry* Get(void* key); // 0xa0
+    virtual void Finalize_GC();
+    virtual void SetProperty();
+    virtual void GetProperty();
+    virtual void GetDynamicProperty();
+    virtual void HasProperty();
+    virtual void GetDescendants();
+    virtual void DeleteProperty();
+    virtual void Call();
+    virtual void ExecutePropertyUnsafe();
+    virtual void AS3Constructor();
+    virtual void Construct();
+    virtual void InitInstance();
+    virtual void AddDynamicSlotValuePair();
+    virtual void GetNextPropertyName();
+    virtual void GetNextDynPropIndex();
+    virtual void GetNextPropertyValue();
+    virtual void FindDynamicSlot();
+    virtual void InitializeOnDemand();    virtual Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_shadowColorSet_Entry* Get(void* key); // 0xa0
 
     void Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_shadowColorSet(void* key, unsigned long value);
 };
@@ -16687,7 +16687,7 @@ void GlowFilter::strengthSet(const Value&, double value)
 
 // @f4 0x1423e0bf0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_typeGet {
-class DispatchInterface_c {
+class BevelFilter {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -16718,7 +16718,7 @@ extern unsigned char str_outer[];
 
 uint64_t Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_typeGet(uint64_t self, uint64_t result)
 {
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_c*>(self)->Invoke();
+    const uint64_t callResult1 = reinterpret_cast<BevelFilter*>(self)->Invoke();
     const uint8_t value3 = *reinterpret_cast<const uint8_t*>(callResult1 + 0x18);
     if ((value3 & 0x20) != 0) {
         return Scaleform_GFx_ASString_operator_assign_char(result, reinterpret_cast<uintptr_t>(str_inner));

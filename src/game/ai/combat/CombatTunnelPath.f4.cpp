@@ -1111,11 +1111,11 @@ struct CombatObject
     long refCount;
 };
 
-struct RefCountedMember
+struct NiRefObject
 {
     virtual void unk00() {}
     virtual void DeleteThis() {}
-    long refCount;
+    long m_uiRefCount;
 };
 
 struct CombatDelegate;
@@ -1128,7 +1128,7 @@ struct EventSource
 struct LocalActor
 {
     uint8_t unk00[0x20];
-    RefCountedMember pathRef;
+    NiRefObject pathRef;
     uint8_t unk30[0x2f8];
     EventSource* pCombatController;
 };
@@ -1256,8 +1256,8 @@ void CombatTunnelPathController::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 
     if (spactor.p)
     {
-        RefCountedMember* obj = &spactor.p->pathRef;
-        if ((_InterlockedDecrement(&obj->refCount) & 0x3ff) == 0)
+        NiRefObject* obj = &spactor.p->pathRef;
+        if ((_InterlockedDecrement(&obj->m_uiRefCount) & 0x3ff) == 0)
             obj->DeleteThis();
     }
 }

@@ -8496,7 +8496,7 @@ struct GridAdjacencyCallable
 {
     virtual void Copy();
     virtual void Move();
-    virtual void Invoke();
+    virtual void _Do_call();
     virtual void TargetType();
     virtual void DestroyAndDeallocate();
     virtual void Destroy(bool deallocate);
@@ -8528,11 +8528,11 @@ void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 struct CallableImpl {
-    virtual void Slot0() = 0;
-    virtual void Slot1() = 0;
-    virtual void Slot2() = 0;
-    virtual void Slot3() = 0;
-    virtual void Slot4() = 0;
+    virtual void _Copy() = 0;
+    virtual void _Move() = 0;
+    virtual void _Do_call() = 0;
+    virtual void _Target_type() = 0;
+    virtual void _Delete_this() = 0;
     virtual void Slot5(bool deallocate) = 0;
 };
 
@@ -10388,13 +10388,13 @@ void _dispatchClosestPointsQuery(const hknpCollisionQueryDispatcherBase::Dispatc
 
 // @f4 0x140250370
 namespace ns_dispatchShapeCastQuery_Workshop {
-class Shape
+class hknpShape
 {
 public:
     virtual void V0();
     virtual void V1();
-    virtual void V2();
-    virtual void V3();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
     virtual unsigned int GetType();
 };
 
@@ -10415,7 +10415,7 @@ struct Transform
 
 struct Info
 {
-    Info(const Key& k, const Transform& t, Shape* s) throw()
+    Info(const Key& k, const Transform& t, hknpShape* s) throw()
     {
         key.a = k.a;
         key.b = k.b;
@@ -10429,26 +10429,26 @@ struct Info
 
     Key key;
     Transform transform;
-    Shape* shape;
+    hknpShape* shape;
 };
 
-class Filter
+class hknpCollisionFilter
 {
 public:
     virtual void V0();
     virtual void V1();
-    virtual void V2();
-    virtual void V3();
-    virtual void V4();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void filterBodyPairs();
     virtual bool Check(int mode, bool flag, const Info* a, const Info* b);
 };
 
 struct Body
 {
-    Filter* filter;
+    hknpCollisionFilter* filter;
     Key key;
     uint64_t pad18;
-    Shape* shape;
+    hknpShape* shape;
 };
 
 struct Context
@@ -10457,7 +10457,7 @@ struct Context
 };
 
 typedef bool (*CollideFn)(Context* ctx, Body* a, const Transform* ta,
-    Shape* shapeB, const Key* keyB, const Transform* tb,
+    hknpShape* shapeB, const Key* keyB, const Transform* tb,
     void* p8, bool p9, void* p10, void* p11);
 
 struct Dispatcher
@@ -10466,7 +10466,7 @@ struct Dispatcher
 };
 
 void dispatchShapeCastQuery_Workshop(Dispatcher* dispatchTable, Context* queryContext, Body* query,
-    const Transform* queryShapeInfo, Shape* targetShape, const Key* targetShapeFilterData,
+    const Transform* queryShapeInfo, hknpShape* targetShape, const Key* targetShapeFilterData,
     const Transform* targetShapeInfo, void* queryToTarget, bool queryAndTargetSwapped, void* collector, void* startCollector)
 {
     if (query->filter)
@@ -12949,9 +12949,9 @@ class hkContainerHeapAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 

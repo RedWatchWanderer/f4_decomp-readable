@@ -16,14 +16,14 @@ void finishLoadedObjecthknpCompressedMeshShape(void* apThis)
 namespace ns_cleanupLoadedObjecthknpCompressedMeshShape {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hknpCompressedMeshShape;
 
-struct Object
+struct hknpCompressedMeshShape
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthknpCompressedMeshShape(Object* p)
+void cleanupLoadedObjecthknpCompressedMeshShape(hknpCompressedMeshShape* p)
 {
     p->vf0(0);
 }

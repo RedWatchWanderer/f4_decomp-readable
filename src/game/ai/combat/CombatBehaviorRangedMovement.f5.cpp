@@ -1604,20 +1604,20 @@ class CombatAimSource
 {
 public:
     virtual void v00();
-    virtual void v08();
-    virtual void v10();
-    virtual void v18();
-    virtual void v20();
+    virtual void DeleteThis();
+    virtual void GetObjectType();
+    virtual void SaveGame();
+    virtual void LoadGame();
     virtual void v28();
     virtual void v30();
     virtual void v38();
     virtual void v40();
     virtual void v48();
     virtual void v50();
-    virtual void v58();
-    virtual void v60();
-    virtual void v68();
-    virtual void v70();
+    virtual void CheckExactAim();
+    virtual void GetTargetLocation();
+    virtual void Update();
+    virtual void ClearCombatController();
     virtual CombatAimController* CreateAimController();
 };
 

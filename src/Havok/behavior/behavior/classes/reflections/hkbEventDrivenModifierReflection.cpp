@@ -22,14 +22,14 @@ void finishLoadedObjecthkbEventDrivenModifier(void* apThis)
 namespace ns_cleanupLoadedObjecthkbEventDrivenModifier {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkbEventDrivenModifier;
 
-struct Object
+struct hkbEventDrivenModifier
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbEventDrivenModifier(Object* p)
+void cleanupLoadedObjecthkbEventDrivenModifier(hkbEventDrivenModifier* p)
 {
     p->vf0(0);
 }

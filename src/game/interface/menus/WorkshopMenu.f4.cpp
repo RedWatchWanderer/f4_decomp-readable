@@ -525,26 +525,26 @@ public:
 };
 
 // The image space effect the menu turns off while it is open.
-class MotionBlurEffect
+class ImageSpaceEffect
 {
 public:
     virtual void Reserved0();
-    virtual void Reserved1();
-    virtual void Reserved2();
-    virtual void Reserved3();
-    virtual void Reserved4();
-    virtual void Reserved5();
-    virtual void Reserved6();
-    virtual void Reserved7();
+    virtual void Render();
+    virtual void Dispatch();
+    virtual void Setup();
+    virtual void Shutdown();
+    virtual void BorrowTextures();
+    virtual void ReturnTextures();
+    virtual void UpdateComputeShaderParam();
     virtual bool IsActive();
 
-    bool bActive;    // 0x08
+    bool bIsActive;    // 0x08
 };
 
 struct ImageSpaceEffects
 {
     void* pEffects[10];
-    MotionBlurEffect* pMotionBlur;    // 0x50
+    ImageSpaceEffect* pMotionBlur;    // 0x50
 };
 
 struct ImageSpaceManager
@@ -665,7 +665,7 @@ WorkshopMenu::WorkshopMenu(const UIMessage& arMessage)
     pMessageQueue->AddMessage(InterfaceStrings::QPromptMenu(), UMT_HIDE);
 
     bMotionBlurActive = ImageSpaceManager_pInstance->pEffects->pMotionBlur->IsActive();
-    ImageSpaceManager_pInstance->pEffects->pMotionBlur->bActive = false;
+    ImageSpaceManager_pInstance->pEffects->pMotionBlur->bIsActive = false;
 
     NiPointer<TESObjectREFR> spworkshop;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(Workshop_hCurrentWorkshop, spworkshop);

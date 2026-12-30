@@ -33,7 +33,7 @@
 // @f4 0x1417d8c20
 namespace ns_hkDataWorldNative_getContents {
 struct Object;
-struct Object2;
+struct hkMemoryAllocator;
 struct Object3;
 struct Object4;
 struct Object5;
@@ -41,13 +41,13 @@ struct Object5;
 struct Object
 {
     uint8_t pad0[0x58];
-    Object2* m58; // +0x58
+    hkMemoryAllocator* m58; // +0x58
 };
 
-struct Object2
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual Object3* vf1(int);
+    virtual Object3* blockAlloc(int);
 };
 
 struct Object3
@@ -80,7 +80,7 @@ extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int, void*);
 void* hkDataWorldNative_getContents(Object4* apArg1, Object5* apArg2)
 {
     Object* result = (Object*)(TlsGetValue(hkMemoryRouter_s_memoryRouter, apArg2));
-    Object3* result2 = result->m58->vf1(0x30);
+    Object3* result2 = result->m58->blockAlloc(0x30);
     Object3* value5;
     if (result2 != 0)
     {
@@ -111,9 +111,9 @@ namespace ns_hkDataWorldNative_newObject {
 struct hkClassNameRegistry;
 struct hkDataClassImpl;
 struct hkClass;
-struct Registry;
-struct Factory;
-struct GlobalObject;
+struct hkMemoryAllocator;
+struct hkTypeInfoRegistry;
+struct hkBuiltinTypeRegistry;
 
 struct hkDataWorldNative {
     void* unk00;
@@ -143,9 +143,9 @@ struct hkClassNameRegistry {
 struct hkClass {
 };
 
-struct Registry {
+struct hkMemoryAllocator {
     virtual void unk00();
-    virtual void* unk08(uint32_t key);
+    virtual void* blockAlloc(uint32_t key);
 };
 
 struct TlsBlock {
@@ -160,27 +160,27 @@ struct TlsBlock {
     void* unk40;
     void* unk48;
     void* unk50;
-    Registry* unk58;
+    hkMemoryAllocator* unk58;
 };
 
-struct GlobalObject {
+struct hkBuiltinTypeRegistry {
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual Factory* unk20();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual hkTypeInfoRegistry* getTypeInfoRegistry();
 };
 
-struct Factory {
+struct hkTypeInfoRegistry {
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void* unk40(void* arg);
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void registerTypeInfo();
+    virtual void finishLoadedObject();
+    virtual void cleanupLoadedObject();
+    virtual void merge();
+    virtual void* getTypeInfo(void* arg);
 };
 
 struct Local {
@@ -205,16 +205,16 @@ void hkDataWorldNative_newObject(hkDataWorldNative* context, hkDataClass* klass)
     hkClass* item = target->getClassByName(value);
     uint32_t key = hkClass_getObjectSize(item);
     TlsBlock* tls = static_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    void* result = tls->unk58->unk08(key);
+    void* result = tls->unk58->blockAlloc(key);
     Local v;
     v.unk08 = item;
     v.unk00 = result;
     if (result != 0) {
         uint32_t code = hkClass_getObjectSize(item);
         hkString_memSet(v.unk00, nullptr, code);
-        Factory* factory = (*reinterpret_cast<GlobalObject**>(&hkSingleton_hkBuiltinTypeRegistry_s_instance))->unk20();
+        hkTypeInfoRegistry* factory = (*reinterpret_cast<hkBuiltinTypeRegistry**>(&hkSingleton_hkBuiltinTypeRegistry_s_instance))->getTypeInfoRegistry();
         void* value2 = klass->m_impl->getName();
-        void* derived = factory->unk40(value2);
+        void* derived = factory->getTypeInfo(value2);
         if (derived != 0)
             hkTypeInfo_finishLoadedObject(derived, v.unk00, 0);
     }
@@ -359,7 +359,7 @@ namespace ns_hkDataWorldNative_findClass {
 struct hkDataWorldNative;
 struct hkClassNameRegistry;
 struct Object3;
-struct Object4;
+struct hkMemoryAllocator;
 struct Object5;
 
 struct hkDataWorldNative
@@ -383,13 +383,13 @@ struct hkClassNameRegistry
 struct Object3
 {
     uint8_t pad0[0x58];
-    Object4* m58;
+    hkMemoryAllocator* m58;
 };
 
-struct Object4
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual Object5* vf1(int);
+    virtual Object5* blockAlloc(int);
 };
 
 struct Object5
@@ -425,7 +425,7 @@ void* hkDataWorldNative_findClass(hkDataWorldNative* apArg1, void* name)
         value3 = 0;
     }
     Object3* result3 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    Object5* result4 = result3->m58->vf1(0x20);
+    Object5* result4 = result3->m58->blockAlloc(0x20);
     Object5* value7;
     if (result4 != 0)
     {
@@ -448,20 +448,20 @@ void* hkDataWorldNative_findClass(hkDataWorldNative* apArg1, void* name)
 // @f4 0x1417d8fd0
 namespace ns_hkDataWorldNative_findObject {
 struct Object;
-struct Object2;
+struct hkMemoryAllocator;
 struct Object3;
 struct Object4;
 
 struct Object
 {
     uint8_t pad0[0x58];
-    Object2* m58; // +0x58
+    hkMemoryAllocator* m58; // +0x58
 };
 
-struct Object2
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void* vf1(int);
+    virtual void* blockAlloc(int);
 };
 
 struct Object3
@@ -484,7 +484,7 @@ extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int, void*, void*
 void* hkDataWorldNative_findObject(void* apArg1, Object3* apArg2, void* handle)
 {
     Object* result = (Object*)(TlsGetValue(hkMemoryRouter_s_memoryRouter, apArg2, handle));
-    void* result2 = result->m58->vf1(0x30);
+    void* result2 = result->m58->blockAlloc(0x30);
     Object4* value4 = (Object4*)result2;
     if (result2 != 0)
     {
@@ -589,22 +589,22 @@ struct hkDataWorldNative
     void setClassRegistry(void* apArg2);
 };
 
-struct HkReferencedObject
+struct hkReferencedObject
 {
     virtual void vf0();
     virtual void vf2();
-    virtual void vf1();
-    virtual void vf3();
-    int m8; // +0x8
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    int m_memSizeAndRefCount; // +0x8
 };
 
 static inline void HkAddReference(void* __restrict p)
 {
-    HkReferencedObject* __restrict o = (HkReferencedObject*)p;
-    if ((((&o->m8)[0] >> 16) & 0xffff) != 0)
+    hkReferencedObject* __restrict o = (hkReferencedObject*)p;
+    if ((((&o->m_memSizeAndRefCount)[0] >> 16) & 0xffff) != 0)
     {
         long oldVal, newVal;
-        long* word = (long*)&o->m8;
+        long* word = (long*)&o->m_memSizeAndRefCount;
         do
         {
             oldVal = *word;
@@ -615,10 +615,10 @@ static inline void HkAddReference(void* __restrict p)
 
 static inline void HkRemoveReference(void* __restrict p)
 {
-    HkReferencedObject* o = (HkReferencedObject*)p;
-    if ((((&o->m8)[0] >> 16) & 0xffff) != 0)
+    hkReferencedObject* o = (hkReferencedObject*)p;
+    if ((((&o->m_memSizeAndRefCount)[0] >> 16) & 0xffff) != 0)
     {
-        long* __restrict word = (long*)&o->m8;
+        long* __restrict word = (long*)&o->m_memSizeAndRefCount;
         long oldVal, newVal;
         do
         {
@@ -627,7 +627,7 @@ static inline void HkRemoveReference(void* __restrict p)
         } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
         if ((newVal & 0xffff) == 0)
         {
-            o->vf3();
+            o->deleteThisReferencedObject();
         }
     }
 }
@@ -658,21 +658,21 @@ struct hkDataWorldNative
     void setVtableRegistry(void* apArg2);
 };
 
-struct HkReferencedObject
+struct hkReferencedObject
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    int m8; // +0x8
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    int m_memSizeAndRefCount; // +0x8
 };
 
 static inline void HkAddReference(void* p)
 {
-    HkReferencedObject* o = (HkReferencedObject*)p;
-    if (((o->m8 >> 16) & 0xffff) != 0)
+    hkReferencedObject* o = (hkReferencedObject*)p;
+    if (((o->m_memSizeAndRefCount >> 16) & 0xffff) != 0)
     {
-        long* word = (long*)&o->m8;
+        long* word = (long*)&o->m_memSizeAndRefCount;
         long oldVal, newVal;
         do
         {
@@ -684,10 +684,10 @@ static inline void HkAddReference(void* p)
 
 static inline void HkRemoveReference(void* p)
 {
-    HkReferencedObject* o = (HkReferencedObject*)p;
-    if (((o->m8 >> 16) & 0xffff) != 0)
+    hkReferencedObject* o = (hkReferencedObject*)p;
+    if (((o->m_memSizeAndRefCount >> 16) & 0xffff) != 0)
     {
-        long* word = (long*)&o->m8;
+        long* word = (long*)&o->m_memSizeAndRefCount;
         long oldVal, newVal;
         do
         {
@@ -696,7 +696,7 @@ static inline void HkRemoveReference(void* p)
         } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
         if ((newVal & 0xffff) == 0)
         {
-            o->vf3();
+            o->deleteThisReferencedObject();
         }
     }
 }
@@ -1160,15 +1160,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void* hkDataRefCounted_vftable;
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -1189,15 +1189,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void* hkDataRefCounted_vftable;
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -1221,17 +1221,17 @@ extern int hkMemoryRouter_s_memoryRouter;
 
 extern void hkDataObjectNative_dtor(void* self);
 
-class FreeAllocator {
+class hkMemoryAllocator {
 public:
     virtual void Method0();
-    virtual void Method1();
+    virtual void blockAlloc();
     virtual void Free(void* p, unsigned int size);
 };
 
 class MemoryRouter {
 public:
     char m_pad[0x58];
-    FreeAllocator* m_allocator;
+    hkMemoryAllocator* m_allocator;
 };
 
 class hkDataObjectNative {
@@ -1261,15 +1261,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkDataWorldNative_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -3457,32 +3457,32 @@ public:
     int m_referenceCount;
 
     virtual void dummy0();
-    virtual void dummy1();
-    virtual void dummy2();
-    virtual void dummy3();
+    virtual void getType();
+    virtual void clear();
+    virtual void reserve();
     virtual void setSize(int n);
-    virtual void dummy5();
-    virtual void dummy6();
-    virtual void dummy7();
-    virtual void dummy8();
-    virtual void dummy9();
-    virtual void dummy10();
-    virtual void dummy11();
-    virtual void dummy12();
-    virtual void dummy13();
-    virtual void dummy14();
-    virtual void dummy15();
-    virtual void dummy16();
-    virtual void dummy17();
-    virtual void dummy18();
-    virtual void dummy19();
-    virtual void dummy20();
-    virtual void dummy21();
-    virtual void dummy22();
-    virtual void dummy23();
-    virtual void dummy24();
-    virtual void dummy25();
-    virtual void dummy26();
+    virtual void getSize();
+    virtual void getClass();
+    virtual void getWorld();
+    virtual void asStridedBasicArray();
+    virtual void getUnderlyingIntegerSize();
+    virtual void swizzleObjectMember();
+    virtual void asVec();
+    virtual void setVec();
+    virtual void asString();
+    virtual void setString();
+    virtual void asReal();
+    virtual void setReal();
+    virtual void asInt();
+    virtual void setInt();
+    virtual void asInt64();
+    virtual void setInt64();
+    virtual void asObject();
+    virtual void setObject();
+    virtual void asArray();
+    virtual void setArray();
+    virtual void asHalf();
+    virtual void setHalf();
     virtual void dummy27();
     virtual void dummy28();
     virtual void dummy29();

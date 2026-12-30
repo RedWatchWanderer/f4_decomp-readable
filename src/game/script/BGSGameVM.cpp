@@ -103,7 +103,7 @@ bool BGSGameVM_lambda_4b841932_operator_call(void* context, ManagedObject* const
 // @f4 0x141370d00
 namespace ns_BGSGameVM_lambda_f2f156f7_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -114,7 +114,7 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int BGSGameVM_lambda_f2f156f7_operator_call(void* self, Closable21e* apAlias)
+int BGSGameVM_lambda_f2f156f7_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->close();
@@ -364,7 +364,7 @@ struct StrRef_1371c50 {
     uint64_t bsStr;
 };
 
-struct VObj_1371c50 {
+struct IVirtualMachine {
     virtual void v0();
     virtual void v8();
     virtual void v10();
@@ -376,7 +376,7 @@ struct VObj_1371c50 {
 
 struct Obj_1371c50 {
     uint8_t unk00[0xb0];
-    VObj_1371c50* vobj;
+    IVirtualMachine* vobj;
     uint8_t unkB8[0x130 - 0xb8];
     uint8_t sub130[0x5f8 - 0x130];
     BSSpinLock lock;
@@ -572,9 +572,9 @@ void GameVM::UpdateGameTime() {
 // @f4 0x1413723b0
 namespace ns_GameVM_UpdateTasklets {
 extern float fVMExtraTaskletBudgetMS_uValue_str;
-struct Fader { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void Start(float); };
+struct IVirtualMachine { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void Start(float); };
 struct GameVM {
-    char pad[0xb0]; Fader* fader;
+    char pad[0xb0]; IVirtualMachine* fader;
     void GameVM_UpdateTasklets(float duration);
 };
 void GameVM::GameVM_UpdateTasklets(float afTimeOverrideMS) {
@@ -1552,7 +1552,7 @@ struct IVMDebugInterface {
     virtual void Unused00();
     virtual void Unused01();
     virtual void Unused02();
-    virtual void Dispatch(int first, int second, int zero, BSFixedString* name);
+    virtual void GetStackFrame(int first, int second, int zero, BSFixedString* name);
 };
 
 // The owner of the handler.  src: reasoned name
@@ -1589,7 +1589,7 @@ void GameVM::GetStackFrame(unsigned int auiStackID, unsigned int auiFrame, BSFix
 
     IVMDebugInterface* handler = pDebugInterface;
     if (handler != NULL)
-        handler->Dispatch(auiStackID, auiFrame, 0, arsFrame);
+        handler->GetStackFrame(auiStackID, auiFrame, 0, arsFrame);
 }
 }   // namespace ns_GameVM_GetStackFrame
 
@@ -1638,19 +1638,19 @@ extern char BSScript_Internal_CachedErrorMessageImpl_lambda_381c7b3e_vftable[];
 struct IVirtualMachine
 {
     virtual void unk00() = 0;
-    virtual void unk08() = 0;
-    virtual void unk10() = 0;
-    virtual void unk18() = 0;
-    virtual void unk20(float dt) = 0;
+    virtual void SetLoader() = 0;
+    virtual void SetLinkedCallback() = 0;
+    virtual void Update() = 0;
+    virtual void UpdateTasklets(float dt) = 0;
 };
 
 struct IVMDebugInterface
 {
     virtual void unk00() = 0;
-    virtual void unk08() = 0;
-    virtual void unk10() = 0;
-    virtual void unk18() = 0;
-    virtual void unk20(const char* name, uint64_t arg) = 0;
+    virtual void DumpRunningStacksToLog() = 0;
+    virtual void DumpStackFrameToLog() = 0;
+    virtual void GetStackFrame() = 0;
+    virtual void DumpPersistenceInformationToLog(const char* name, uint64_t arg) = 0;
 };
 
 struct HandlePolicy
@@ -1739,7 +1739,7 @@ void GameVM::DumpPersistenceInformationToLog(uint64_t aObject)
             if (timedOut)
                 break;
             GameVM_Update(this, 0.0f);
-            tickObject->unk20(0.0f);
+            tickObject->UpdateTasklets(0.0f);
             if (BSPrecisionTimer_GetTimer() - startTime > timeout)
             {
                 BSFixedString str;
@@ -1770,7 +1770,7 @@ void GameVM::DumpPersistenceInformationToLog(uint64_t aObject)
         BSScript_ICachedErrorMessage_dtor(&mos.first.message);
     }
 
-    dumpObject->unk20(str_empty_25, aObject);
+    dumpObject->DumpPersistenceInformationToLog(str_empty_25, aObject);
     void* animMgr = BSTSingletonSDMBase_pinstanceS_AnimCallbackMgr;
     GameScript_AnimCallbackMgr_DumpEventInformationToLog(animMgr, str_empty_25, aObject, BSFixedString_QEmptyString(), logger);
     void* tick = tickObject;
@@ -4381,10 +4381,10 @@ struct StreamBuffer {
 class BSStorage {
 public:
     virtual void Method0();
-    virtual void Method1();
-    virtual void Method2();
-    virtual void Method3();
-    virtual void Method4();
+    virtual void GetSize();
+    virtual void GetPosition();
+    virtual void Seek();
+    virtual void Read();
     virtual int WriteBytes(uint64_t count, const void* data);
 protected:
     BSStorageDefs::ErrorCode PrepareStreamBuffer(uint64_t count);
@@ -4412,10 +4412,10 @@ namespace {
 class BaseCallbackAdapter {
 public:
     virtual void Method0();
-    virtual void Method1();
-    virtual void Method2();
-    virtual void Method3();
-    virtual void Method4();
+    virtual void GetSize();
+    virtual void GetPosition();
+    virtual void Seek();
+    virtual void Read();
     virtual void Method5();
     virtual void Method6();
     virtual int GetType() const;
@@ -4531,7 +4531,7 @@ extern "C" void BSScript_Variable_Assign(PapyrusVariable* variable, const Papyru
 extern "C" void BSScript_Variable_Cleanup(PapyrusVariable* variable);
 
 // An object waiting on several pending results: when the last one arrives, it is notified with the stored value.  src: reasoned (layout from use)
-class PendingResultCounter {
+class BaseCallbackAdapter {
 public:
     virtual void Unknown00();
     virtual void Unknown01();
@@ -4555,7 +4555,7 @@ public:
 };
 
 // src: reasoned name (under the lock, counts one pending result down; when none remain, notifies with a copy of the stored value)
-void PendingResultCounter::ReleasePendingResult()
+void BaseCallbackAdapter::ReleasePendingResult()
 {
     PapyrusVariable retVal;
     uint32_t remaining;
@@ -4712,8 +4712,8 @@ struct IVirtualMachine
 struct Global
 {
     void* unk00;
-    void* unk08;
-    void* unk10;
+    void* m_toAddress;
+    void* m_toClass;
     void* unk18;
     void* unk20;
     void* unk28;
@@ -6317,10 +6317,10 @@ int32_t Find_BSTEventSink_GameScript_StatsEvent(PointerArray* arArray, void* con
 namespace ns_BSTArray_ForEach_EffectEventRelayFunctor {
 struct Target { virtual void v0(); };
 
-struct Sub {
+struct IObjectHandlePolicy {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6();
-    virtual Sub* Add(uint32_t id, void* item);
+    virtual IObjectHandlePolicy* Add(uint32_t id, void* item);
 };
 
 struct IVirtualMachine {
@@ -6335,10 +6335,10 @@ struct IVirtualMachine {
     virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
     virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
     virtual void v40(); virtual void v41(); virtual void v42();
-    virtual void Apply(Sub* s, void* ctx, void* a, void* b, void* c);
+    virtual void Apply(IObjectHandlePolicy* s, void* ctx, void* a, void* b, void* c);
     virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47();
     virtual void v48(); virtual void v49(); virtual void v50();
-    virtual Sub* GetSub();
+    virtual IObjectHandlePolicy* GetSub();
 };
 
 struct Item {
@@ -6370,8 +6370,8 @@ int BSTArray_ForEach_EffectEventRelayFunctor(List* list, EffectEventRelayFunctor
     for (; it != last; ++it) {
         Item* item = *it;
         if (item && item->count) {
-            Sub* s = functor->rVM->GetSub();
-            Sub* r = s->Add(0xa3, *it);
+            IObjectHandlePolicy* s = functor->rVM->GetSub();
+            IObjectHandlePolicy* r = s->Add(0xa3, *it);
             functor->rVM->Apply(r, functor, functor->ArgsGenerator, functor->EventFilter, functor->p20);
         }
     }
@@ -6912,8 +6912,8 @@ struct EntryTable {
     uint32_t count;
     uint32_t unk08;
     uint32_t unk0c;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t EntryPages_Root_pVoidPrev;
+    uint64_t EntryPages_Root_pVoidNext;
     Entry* entries;
 };
 
@@ -7100,8 +7100,8 @@ struct EntryTable {
     uint32_t count;
     uint32_t field_08;
     uint32_t field_0c;
-    void* field_10;
-    void* field_18;
+    void* EntryPages_Root_pVoidPrev;
+    void* EntryPages_Root_pVoidNext;
     Entry* entries;
 };
 
@@ -7175,8 +7175,8 @@ struct EntryTable {
     uint32_t count;
     uint32_t field_08;
     uint32_t field_0c;
-    void* field_10;
-    void* field_18;
+    void* EntryPages_Root_pVoidPrev;
+    void* EntryPages_Root_pVoidNext;
     Entry* entries;
 };
 
@@ -7336,8 +7336,8 @@ struct EntryTable {
     uint32_t count;
     uint32_t field_08;
     uint32_t field_0c;
-    void* field_10;
-    void* field_18;
+    void* EntryPages_Root_pVoidPrev;
+    void* EntryPages_Root_pVoidNext;
     Entry* entries;
 };
 
@@ -7655,16 +7655,16 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* manager, int* state) throw();
 void MemoryManager_Deallocate(void* manager, void* memory, bool aligned) throw();
 
-class Owned
+class ErrorLogger
 {
 public:
-    virtual ~Owned();
+    virtual ~ErrorLogger();
 };
 
 struct Entry
 {
     BSFixedString_dtor_ name;   // 0x00
-    Owned* object;            // 0x08
+    ErrorLogger* object;            // 0x08
     void* handle;                       // 0x10
 };
 
@@ -9302,10 +9302,10 @@ struct EventRelayFunctor
 {
     const void* const* vtable;
     BSFixedString eventName;
-    const void* unk10;
-    const void* unk18;
-    const void* unk20;
-    const void* unk28;
+    const void* ArgsGenerator;
+    const void* pSender;
+    const void* rVM;
+    const void* EventFilter;
     TargetPointer target;
 
     EventRelayFunctor* EventRelayFunctor_ctor(const BSFixedString& name, const void* a, const TESObjectREFR* b, const void* c,
@@ -9317,10 +9317,10 @@ EventRelayFunctor* EventRelayFunctor::EventRelayFunctor_ctor(const BSFixedString
 {
     vtable = EventRelayFunctor_vftable;
     BSFixedString_ctor_2(&eventName, asEventName);
-    unk10 = aArgs;
-    unk18 = apSender;
-    unk20 = arVM;
-    unk28 = aFilter;
+    ArgsGenerator = aArgs;
+    pSender = apSender;
+    rVM = arVM;
+    EventFilter = aFilter;
     target.object = apCallback.object;
     if (apCallback.object)
         _InterlockedIncrement(&apCallback.object->refCount);
@@ -11294,14 +11294,14 @@ void ScriptFoundCallback_dtor(void** object)
 // @f4 0x14137f1c0
 namespace ns_BSTSmartPointer_operator_assign_BGSGameVM {
 // A reference-counted object; slot 0 is its deleting destructor.
-struct RefCounted {
+struct DelayFunctor {
     virtual void DeleteThis(uint32_t flags);
     long refCount;  // 08
 };
 
 // NiPointer / BSTSmartPointer.
 struct SmartPointer {
-    RefCounted* object;
+    DelayFunctor* object;
 
     SmartPointer* BSTSmartPointer_operator_assign_BGSGameVM(const SmartPointer& other);
 };
@@ -11309,8 +11309,8 @@ struct SmartPointer {
 // operator=: take a reference to the other pointer's object and release the old one.
 SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_BGSGameVM(const SmartPointer& aRhs)
 {
-    RefCounted* newObject = aRhs.object;
-    RefCounted* oldObject = object;
+    DelayFunctor* newObject = aRhs.object;
+    DelayFunctor* oldObject = object;
     if (newObject != oldObject)
     {
         if (newObject != NULL)
@@ -11335,9 +11335,9 @@ namespace std
 }
 struct Virtual3
 {
-	virtual void F0();
-	virtual void F1();
-	virtual void F2();
+	virtual void _Copy();
+	virtual void _Move();
+	virtual void _Do_call();
 };
 
 void std_Func_class_operator_call_BGSGameVM(char* apThis)
@@ -11345,7 +11345,7 @@ void std_Func_class_operator_call_BGSGameVM(char* apThis)
 	Virtual3* pImpl = *reinterpret_cast<Virtual3**>(apThis + 0x18);
 	if (!pImpl)
 		std::_Xbad_function_call();
-	pImpl->F2();
+	pImpl->_Do_call();
 }
 }   // namespace ns_std_Func_class_operator_call_BGSGameVM
 
@@ -11357,9 +11357,9 @@ namespace std
 }
 struct Virtual3
 {
-	virtual void F0();
-	virtual void F1();
-	virtual void F2();
+	virtual void _Copy();
+	virtual void _Move();
+	virtual void _Do_call();
 };
 
 void std_Func_class_operator_call_BSScrapArray(char* apThis)
@@ -11367,7 +11367,7 @@ void std_Func_class_operator_call_BSScrapArray(char* apThis)
 	Virtual3* pImpl = *reinterpret_cast<Virtual3**>(apThis + 0x18);
 	if (!pImpl)
 		std::_Xbad_function_call();
-	pImpl->F2();
+	pImpl->_Do_call();
 }
 }   // namespace ns_std_Func_class_operator_call_BSScrapArray
 
@@ -11549,15 +11549,15 @@ struct ScriptTypeInfo {
 
 extern const void* BGSRefAlias_CollType;
 
-struct ScriptObject {
+struct BGSBaseAlias {
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
+    virtual void Load();
+    virtual void InitItem();
     virtual ScriptTypeInfo* GetTypeInfo();
 };
 
 // Converts game objects to script handles.
-struct HandlePolicy {
+struct IObjectHandlePolicy {
     virtual void Unk00();
     virtual void Unk01();
     virtual void Unk02();
@@ -11570,10 +11570,10 @@ struct HandlePolicy {
 
 // Base of a stored callable; slot 4 destroys it (freeing heap storage when asked).
 struct FunctionImpl {
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
+    virtual void _Copy();
+    virtual void _Move();
+    virtual void _Do_call();
+    virtual void _Target_type();
     virtual void DeleteThis(bool deallocate);
 };
 
@@ -11603,59 +11603,59 @@ struct ScriptArgsFunction {
     FunctionImpl* impl;
 };
 
-struct VirtualMachine {
+struct IVirtualMachine {
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
+    virtual void SetLoader();
+    virtual void SetLinkedCallback();
+    virtual void Update();
+    virtual void UpdateTasklets();
+    virtual void SetOverstressed();
+    virtual void IsCompletelyFrozen();
+    virtual void RegisterObjectType();
     virtual void Unk08();
     virtual void Unk09();
     virtual void Unk0A();
     virtual void Unk0B();
-    virtual void Unk0C();
-    virtual void Unk0D();
-    virtual void Unk0E();
-    virtual void Unk0F();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void Unk13();
-    virtual void Unk14();
-    virtual void Unk15();
+    virtual void GetTypeIDForScriptObject();
+    virtual void GetScriptObjectsWithATypeID();
+    virtual void GetParentNativeType();
+    virtual void TypeIsValid();
+    virtual void ReloadType();
+    virtual void TasksToJobs();
+    virtual void CalculateFullReloadList();
+    virtual void GetScriptStructType();
+    virtual void GetScriptStructTypeNoLoad();
+    virtual void GetChildStructTypes();
     virtual void Unk16();
     virtual void Unk17();
-    virtual void Unk18();
+    virtual void CreateStruct();
     virtual void Unk19();
     virtual void Unk1A();
-    virtual void Unk1B();
+    virtual void BindNativeMethod();
     virtual void Unk1C();
     virtual void Unk1D();
-    virtual void Unk1E();
-    virtual void Unk1F();
-    virtual void Unk20();
-    virtual void Unk21();
-    virtual void Unk22();
-    virtual void Unk23();
-    virtual void Unk24();
+    virtual void ForEachBoundObject();
+    virtual void FindBoundObject();
+    virtual void MoveBoundObjects();
+    virtual void ResetAllBoundObjects();
+    virtual void CastObject();
+    virtual void SetPropertyValue();
+    virtual void GetPropertyValue();
     virtual void Unk25();
     virtual void Unk26();
-    virtual void Unk27();
-    virtual void Unk28();
-    virtual void Unk29();
-    virtual void Unk2A();
+    virtual void HandleImplementsEvent();
+    virtual void AddEventRelay();
+    virtual void RemoveEventRelay();
+    virtual void RemoveAllEventRelays();
     virtual bool DispatchMethodCall(uint64_t handle, const FixedString& objectName, const ScriptArgsFunction& arguments, const void* functionName, const CallbackPointer& callback);
-    virtual void Unk2C();
+    virtual void DispatchStaticCall();
     virtual void Unk2D();
     virtual void Unk2E();
-    virtual void Unk2F();
-    virtual void Unk30();
-    virtual void Unk31();
-    virtual void Unk32();
-    virtual HandlePolicy* GetObjectHandlePolicy();
+    virtual void DispatchUnboundMethodCall();
+    virtual void IsWaitingOnLatent();
+    virtual void ReturnFromLatent();
+    virtual void GetErrorLogger();
+    virtual IObjectHandlePolicy* GetObjectHandlePolicy();
 };
 
 struct ScriptEventSender {
@@ -11663,18 +11663,18 @@ struct ScriptEventSender {
     FixedString objectName;
     const ScriptArgsFunction* arguments;
     uint64_t unk18;
-    VirtualMachine* vm;
+    IVirtualMachine* vm;
     const void* functionName;
     CallbackPointer callback;
 
-    uint32_t EventRelayFunctor_operator_call(ScriptObject* object);
+    uint32_t EventRelayFunctor_operator_call(BGSBaseAlias* object);
 };
 
 // Sends the event to the script attached to object; typed objects get arguments built from this sender.
-uint32_t ScriptEventSender::EventRelayFunctor_operator_call(ScriptObject* arRefAlias) {
-    ScriptObject* typed = 0;
+uint32_t ScriptEventSender::EventRelayFunctor_operator_call(BGSBaseAlias* arRefAlias) {
+    BGSBaseAlias* typed = 0;
     if (arRefAlias && arRefAlias->GetTypeInfo()->id == BGSRefAlias_CollType) typed = arRefAlias;
-    HandlePolicy* policy = vm->GetObjectHandlePolicy();
+    IObjectHandlePolicy* policy = vm->GetObjectHandlePolicy();
     uint64_t handle = policy->EmptyHandle();
     if (typed) {
         handle = policy->GetHandle(0xA5, arRefAlias);
@@ -11874,12 +11874,12 @@ namespace
 
 // @f4 0x14137fa10
 namespace ns_UserLogDeleteFunctor_operator_call {
-struct Obj
+struct ErrorLogger
 {
     virtual void* Destroy(uint32_t flags);
 };
 
-int UserLogDeleteFunctor_operator_call(void* a, void* b, Obj* apLogger)
+int UserLogDeleteFunctor_operator_call(void* a, void* b, ErrorLogger* apLogger)
 {
     if (apLogger)
         apLogger->Destroy(1);
@@ -14108,9 +14108,9 @@ void BSTScatterTableKernel_ConstructEntry_ErrorLogger(ChainTarget* apEntry, void
 // @f4 0x141381600
 namespace ns_BSTFreeList_Deallocate {
 // Reference-counted object deleted through its virtual destructor.
-struct RefCounted
+struct DelayFunctor
 {
-    virtual ~RefCounted();
+    virtual ~DelayFunctor();
 
     long refCount;  // 0x08
 };
@@ -14118,7 +14118,7 @@ struct RefCounted
 // Pooled node holding one reference.
 struct PoolNode
 {
-    RefCounted* object;  // 0x00
+    DelayFunctor* object;  // 0x00
     PoolNode* next;      // 0x08
 };
 
@@ -14136,7 +14136,7 @@ struct NodePool
 // Drops the node's reference and returns the node to the free list, clearing the caller's pointer.
 void NodePool::BSTFreeList_Deallocate(PoolNode*& apElem)
 {
-    RefCounted* object = apElem->object;
+    DelayFunctor* object = apElem->object;
     if (object && _InterlockedDecrement(&object->refCount) == 0)
         delete object;
 
@@ -14520,7 +14520,7 @@ namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_BSS
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_BSScript_BGSGameVM_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
@@ -15505,11 +15505,11 @@ void BSTSingletonSDMBase_InitSDM_WaitEventHandler()
 
 // @f4 0x141382770
 namespace ns_BSTSingletonSDM_KillSDM_BasicEventHandler {
-class SharedObjectForShutdown {
+class BasicEventHandler {
 public:
     virtual void Destroy(bool releaseStorage);
 };
-extern SharedObjectForShutdown* BSTSingletonSDMBase_pinstanceS_BasicEventHandler;
+extern BasicEventHandler* BSTSingletonSDMBase_pinstanceS_BasicEventHandler;
 
 // src: REASONED; Runs the virtual destructor and clears the static pointer.
 void BSTSingletonSDM_KillSDM_BasicEventHandler() {
@@ -15523,12 +15523,12 @@ void BSTSingletonSDM_KillSDM_BasicEventHandler() {
 // @f4 0x1413827a0
 namespace ns_BSTSingletonSDM_KillSDM_CombatEventHandler {
 // GameScript::CombatEventHandler: the singleton object (destroyed through its virtual destructor).
-class GameScript_CombatEventHandler {
+class CombatEventHandler {
 public:
-    virtual ~GameScript_CombatEventHandler();
+    virtual ~CombatEventHandler();
 };
 
-extern GameScript_CombatEventHandler* BSTSingletonSDMBase_pinstanceS_CombatEventHandler_global;  // the singleton, constructed in a static buffer
+extern CombatEventHandler* BSTSingletonSDMBase_pinstanceS_CombatEventHandler_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDM<GameScript::CombatEventHandler,BSTSingletonSDMOpStaticBuffer>
 struct GameScript_CombatEventHandlerSDM {
@@ -15540,7 +15540,7 @@ struct GameScript_CombatEventHandlerSDM {
 void GameScript_CombatEventHandlerSDM::KillSDM()
 {
     if (BSTSingletonSDMBase_pinstanceS_CombatEventHandler_global) {
-        BSTSingletonSDMBase_pinstanceS_CombatEventHandler_global->~GameScript_CombatEventHandler();
+        BSTSingletonSDMBase_pinstanceS_CombatEventHandler_global->~CombatEventHandler();
         BSTSingletonSDMBase_pinstanceS_CombatEventHandler_global = nullptr;
     }
 }
@@ -15549,12 +15549,12 @@ void GameScript_CombatEventHandlerSDM::KillSDM()
 // @f4 0x1413827d0
 namespace ns_BSTSingletonSDM_KillSDM_CustomEventHandler {
 // GameScript::CustomEventHandler: the singleton object (destroyed through its virtual destructor).
-class GameScript_CustomEventHandler {
+class CustomEventHandler {
 public:
-    virtual ~GameScript_CustomEventHandler();
+    virtual ~CustomEventHandler();
 };
 
-extern GameScript_CustomEventHandler* BSTSingletonSDMBase_pinstanceS_CustomEventHandler_global;  // the singleton, constructed in a static buffer
+extern CustomEventHandler* BSTSingletonSDMBase_pinstanceS_CustomEventHandler_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDM<GameScript::CustomEventHandler,BSTSingletonSDMOpStaticBuffer>
 struct GameScript_CustomEventHandlerSDM {
@@ -15566,7 +15566,7 @@ struct GameScript_CustomEventHandlerSDM {
 void GameScript_CustomEventHandlerSDM::KillSDM()
 {
     if (BSTSingletonSDMBase_pinstanceS_CustomEventHandler_global) {
-        BSTSingletonSDMBase_pinstanceS_CustomEventHandler_global->~GameScript_CustomEventHandler();
+        BSTSingletonSDMBase_pinstanceS_CustomEventHandler_global->~CustomEventHandler();
         BSTSingletonSDMBase_pinstanceS_CustomEventHandler_global = nullptr;
     }
 }
@@ -15575,12 +15575,12 @@ void GameScript_CustomEventHandlerSDM::KillSDM()
 // @f4 0x141382800
 namespace ns_BSTSingletonSDM_KillSDM_DistanceEventHandler {
 // GameScript::DistanceEventHandler: the singleton object (destroyed through its virtual destructor).
-class GameScript_DistanceEventHandler {
+class DistanceEventHandler {
 public:
-    virtual ~GameScript_DistanceEventHandler();
+    virtual ~DistanceEventHandler();
 };
 
-extern GameScript_DistanceEventHandler* BSTSingletonSDMBase_pinstanceS_DistanceEventHandler_global;  // the singleton, constructed in a static buffer
+extern DistanceEventHandler* BSTSingletonSDMBase_pinstanceS_DistanceEventHandler_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDM<GameScript::DistanceEventHandler,BSTSingletonSDMOpStaticBuffer>
 struct GameScript_DistanceEventHandlerSDM {
@@ -15592,7 +15592,7 @@ struct GameScript_DistanceEventHandlerSDM {
 void GameScript_DistanceEventHandlerSDM::KillSDM()
 {
     if (BSTSingletonSDMBase_pinstanceS_DistanceEventHandler_global) {
-        BSTSingletonSDMBase_pinstanceS_DistanceEventHandler_global->~GameScript_DistanceEventHandler();
+        BSTSingletonSDMBase_pinstanceS_DistanceEventHandler_global->~DistanceEventHandler();
         BSTSingletonSDMBase_pinstanceS_DistanceEventHandler_global = nullptr;
     }
 }
@@ -15601,12 +15601,12 @@ void GameScript_DistanceEventHandlerSDM::KillSDM()
 // @f4 0x141382830
 namespace ns_BSTSingletonSDM_KillSDM_FragmentEventHandler {
 // GameScript::FragmentEventHandler: the singleton object (destroyed through its virtual destructor).
-class GameScript_FragmentEventHandler {
+class FragmentEventHandler {
 public:
-    virtual ~GameScript_FragmentEventHandler();
+    virtual ~FragmentEventHandler();
 };
 
-extern GameScript_FragmentEventHandler* BSTSingletonSDMBase_pinstanceS_FragmentEventHandler;  // the singleton, constructed in a static buffer
+extern FragmentEventHandler* BSTSingletonSDMBase_pinstanceS_FragmentEventHandler;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDM<GameScript::FragmentEventHandler,BSTSingletonSDMOpStaticBuffer>
 struct GameScript_FragmentEventHandlerSDM {
@@ -15618,7 +15618,7 @@ struct GameScript_FragmentEventHandlerSDM {
 void GameScript_FragmentEventHandlerSDM::KillSDM()
 {
     if (BSTSingletonSDMBase_pinstanceS_FragmentEventHandler) {
-        BSTSingletonSDMBase_pinstanceS_FragmentEventHandler->~GameScript_FragmentEventHandler();
+        BSTSingletonSDMBase_pinstanceS_FragmentEventHandler->~FragmentEventHandler();
         BSTSingletonSDMBase_pinstanceS_FragmentEventHandler = nullptr;
     }
 }
@@ -15627,12 +15627,12 @@ void GameScript_FragmentEventHandlerSDM::KillSDM()
 // @f4 0x141382860
 namespace ns_BSTSingletonSDM_KillSDM_InventoryEventHandler {
 // GameScript::InventoryEventHandler: the singleton object (destroyed through its virtual destructor).
-class GameScript_InventoryEventHandler {
+class InventoryEventHandler {
 public:
-    virtual ~GameScript_InventoryEventHandler();
+    virtual ~InventoryEventHandler();
 };
 
-extern GameScript_InventoryEventHandler* BSTSingletonSDMBase_pinstanceS_InventoryEventHandler;  // the singleton, constructed in a static buffer
+extern InventoryEventHandler* BSTSingletonSDMBase_pinstanceS_InventoryEventHandler;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDM<GameScript::InventoryEventHandler,BSTSingletonSDMOpStaticBuffer>
 struct GameScript_InventoryEventHandlerSDM {
@@ -15644,7 +15644,7 @@ struct GameScript_InventoryEventHandlerSDM {
 void GameScript_InventoryEventHandlerSDM::KillSDM()
 {
     if (BSTSingletonSDMBase_pinstanceS_InventoryEventHandler) {
-        BSTSingletonSDMBase_pinstanceS_InventoryEventHandler->~GameScript_InventoryEventHandler();
+        BSTSingletonSDMBase_pinstanceS_InventoryEventHandler->~InventoryEventHandler();
         BSTSingletonSDMBase_pinstanceS_InventoryEventHandler = nullptr;
     }
 }
@@ -15653,12 +15653,12 @@ void GameScript_InventoryEventHandlerSDM::KillSDM()
 // @f4 0x141382890
 namespace ns_BSTSingletonSDM_KillSDM_LOSEventHandler {
 // GameScript::LOSEventHandler: the singleton object (destroyed through its virtual destructor).
-class GameScript_LOSEventHandler {
+class LOSEventHandler {
 public:
-    virtual ~GameScript_LOSEventHandler();
+    virtual ~LOSEventHandler();
 };
 
-extern GameScript_LOSEventHandler* BSTSingletonSDMBase_pinstanceS_LOSEventHandler_global;  // the singleton, constructed in a static buffer
+extern LOSEventHandler* BSTSingletonSDMBase_pinstanceS_LOSEventHandler_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDM<GameScript::LOSEventHandler,BSTSingletonSDMOpStaticBuffer>
 struct GameScript_LOSEventHandlerSDM {
@@ -15670,7 +15670,7 @@ struct GameScript_LOSEventHandlerSDM {
 void GameScript_LOSEventHandlerSDM::KillSDM()
 {
     if (BSTSingletonSDMBase_pinstanceS_LOSEventHandler_global) {
-        BSTSingletonSDMBase_pinstanceS_LOSEventHandler_global->~GameScript_LOSEventHandler();
+        BSTSingletonSDMBase_pinstanceS_LOSEventHandler_global->~LOSEventHandler();
         BSTSingletonSDMBase_pinstanceS_LOSEventHandler_global = nullptr;
     }
 }
@@ -15679,12 +15679,12 @@ void GameScript_LOSEventHandlerSDM::KillSDM()
 // @f4 0x1413828c0
 namespace ns_BSTSingletonSDM_KillSDM_MenuEventHandler {
 // GameScript::MenuEventHandler: the singleton object (destroyed through its virtual destructor).
-class GameScript_MenuEventHandler {
+class MenuEventHandler {
 public:
-    virtual ~GameScript_MenuEventHandler();
+    virtual ~MenuEventHandler();
 };
 
-extern GameScript_MenuEventHandler* BSTSingletonSDMBase_pinstanceS_MenuEventHandler_global;  // the singleton, constructed in a static buffer
+extern MenuEventHandler* BSTSingletonSDMBase_pinstanceS_MenuEventHandler_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDM<GameScript::MenuEventHandler,BSTSingletonSDMOpStaticBuffer>
 struct GameScript_MenuEventHandlerSDM {
@@ -15696,7 +15696,7 @@ struct GameScript_MenuEventHandlerSDM {
 void GameScript_MenuEventHandlerSDM::KillSDM()
 {
     if (BSTSingletonSDMBase_pinstanceS_MenuEventHandler_global) {
-        BSTSingletonSDMBase_pinstanceS_MenuEventHandler_global->~GameScript_MenuEventHandler();
+        BSTSingletonSDMBase_pinstanceS_MenuEventHandler_global->~MenuEventHandler();
         BSTSingletonSDMBase_pinstanceS_MenuEventHandler_global = nullptr;
     }
 }
@@ -15705,12 +15705,12 @@ void GameScript_MenuEventHandlerSDM::KillSDM()
 // @f4 0x1413828f0
 namespace ns_BSTSingletonSDM_KillSDM_SleepEventHandler {
 // GameScript::SleepEventHandler: the singleton object (destroyed through its virtual destructor).
-class GameScript_SleepEventHandler {
+class SleepEventHandler {
 public:
-    virtual ~GameScript_SleepEventHandler();
+    virtual ~SleepEventHandler();
 };
 
-extern GameScript_SleepEventHandler* BSTSingletonSDMBase_pinstanceS_SleepEventHandler_global;  // the singleton, constructed in a static buffer
+extern SleepEventHandler* BSTSingletonSDMBase_pinstanceS_SleepEventHandler_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDM<GameScript::SleepEventHandler,BSTSingletonSDMOpStaticBuffer>
 struct GameScript_SleepEventHandlerSDM {
@@ -15722,7 +15722,7 @@ struct GameScript_SleepEventHandlerSDM {
 void GameScript_SleepEventHandlerSDM::KillSDM()
 {
     if (BSTSingletonSDMBase_pinstanceS_SleepEventHandler_global) {
-        BSTSingletonSDMBase_pinstanceS_SleepEventHandler_global->~GameScript_SleepEventHandler();
+        BSTSingletonSDMBase_pinstanceS_SleepEventHandler_global->~SleepEventHandler();
         BSTSingletonSDMBase_pinstanceS_SleepEventHandler_global = nullptr;
     }
 }
@@ -15730,11 +15730,11 @@ void GameScript_SleepEventHandlerSDM::KillSDM()
 
 // @f4 0x141382920
 namespace ns_BSTSingletonSDM_KillSDM_TeleportEventHandler {
-struct ScriptRegistration {
+struct TeleportEventHandler {
     virtual void Destroy(uint32_t deleteFlags);
 };
 
-extern ScriptRegistration* BSTSingletonSDMBase_pinstanceS_TeleportEventHandler;
+extern TeleportEventHandler* BSTSingletonSDMBase_pinstanceS_TeleportEventHandler;
 
 void BSTSingletonSDM_KillSDM_TeleportEventHandler()
 {
@@ -15748,12 +15748,12 @@ void BSTSingletonSDM_KillSDM_TeleportEventHandler()
 // @f4 0x141382950
 namespace ns_BSTSingletonSDM_KillSDM_TimerEventHandler {
 // GameScript::TimerEventHandler: the singleton object (destroyed through its virtual destructor).
-class GameScript_TimerEventHandler {
+class TimerEventHandler {
 public:
-    virtual ~GameScript_TimerEventHandler();
+    virtual ~TimerEventHandler();
 };
 
-extern GameScript_TimerEventHandler* BSTSingletonSDMBase_pinstanceS_TimerEventHandler;  // the singleton, constructed in a static buffer
+extern TimerEventHandler* BSTSingletonSDMBase_pinstanceS_TimerEventHandler;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDM<GameScript::TimerEventHandler,BSTSingletonSDMOpStaticBuffer>
 struct GameScript_TimerEventHandlerSDM {
@@ -15765,7 +15765,7 @@ struct GameScript_TimerEventHandlerSDM {
 void GameScript_TimerEventHandlerSDM::KillSDM()
 {
     if (BSTSingletonSDMBase_pinstanceS_TimerEventHandler) {
-        BSTSingletonSDMBase_pinstanceS_TimerEventHandler->~GameScript_TimerEventHandler();
+        BSTSingletonSDMBase_pinstanceS_TimerEventHandler->~TimerEventHandler();
         BSTSingletonSDMBase_pinstanceS_TimerEventHandler = nullptr;
     }
 }
@@ -15774,12 +15774,12 @@ void GameScript_TimerEventHandlerSDM::KillSDM()
 // @f4 0x141382980
 namespace ns_BSTSingletonSDM_KillSDM_TrackedStatsEventHandler {
 // GameScript::TrackedStatsEventHandler: the singleton object (destroyed through its virtual destructor).
-class GameScript_TrackedStatsEventHandler {
+class TrackedStatsEventHandler {
 public:
-    virtual ~GameScript_TrackedStatsEventHandler();
+    virtual ~TrackedStatsEventHandler();
 };
 
-extern GameScript_TrackedStatsEventHandler* BSTSingletonSDMBase_pinstanceS_TrackedStatsEventHandler_global;  // the singleton, constructed in a static buffer
+extern TrackedStatsEventHandler* BSTSingletonSDMBase_pinstanceS_TrackedStatsEventHandler_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDM<GameScript::TrackedStatsEventHandler,BSTSingletonSDMOpStaticBuffer>
 struct GameScript_TrackedStatsEventHandlerSDM {
@@ -15791,7 +15791,7 @@ struct GameScript_TrackedStatsEventHandlerSDM {
 void GameScript_TrackedStatsEventHandlerSDM::KillSDM()
 {
     if (BSTSingletonSDMBase_pinstanceS_TrackedStatsEventHandler_global) {
-        BSTSingletonSDMBase_pinstanceS_TrackedStatsEventHandler_global->~GameScript_TrackedStatsEventHandler();
+        BSTSingletonSDMBase_pinstanceS_TrackedStatsEventHandler_global->~TrackedStatsEventHandler();
         BSTSingletonSDMBase_pinstanceS_TrackedStatsEventHandler_global = nullptr;
     }
 }
@@ -15800,12 +15800,12 @@ void GameScript_TrackedStatsEventHandlerSDM::KillSDM()
 // @f4 0x1413829b0
 namespace ns_BSTSingletonSDM_KillSDM_WaitEventHandler {
 // GameScript::WaitEventHandler: the singleton object (destroyed through its virtual destructor).
-class GameScript_WaitEventHandler {
+class WaitEventHandler {
 public:
-    virtual ~GameScript_WaitEventHandler();
+    virtual ~WaitEventHandler();
 };
 
-extern GameScript_WaitEventHandler* BSTSingletonSDMBase_pinstanceS_WaitEventHandler_global;  // the singleton, constructed in a static buffer
+extern WaitEventHandler* BSTSingletonSDMBase_pinstanceS_WaitEventHandler_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDM<GameScript::WaitEventHandler,BSTSingletonSDMOpStaticBuffer>
 struct GameScript_WaitEventHandlerSDM {
@@ -15817,7 +15817,7 @@ struct GameScript_WaitEventHandlerSDM {
 void GameScript_WaitEventHandlerSDM::KillSDM()
 {
     if (BSTSingletonSDMBase_pinstanceS_WaitEventHandler_global) {
-        BSTSingletonSDMBase_pinstanceS_WaitEventHandler_global->~GameScript_WaitEventHandler();
+        BSTSingletonSDMBase_pinstanceS_WaitEventHandler_global->~WaitEventHandler();
         BSTSingletonSDMBase_pinstanceS_WaitEventHandler_global = nullptr;
     }
 }
@@ -15826,12 +15826,12 @@ void GameScript_WaitEventHandlerSDM::KillSDM()
 // @f4 0x1413829e0
 namespace ns_BSTSingletonSDMBase_KillSDM_BasicEventHandler {
 // GameScript::BasicEventHandler: the singleton object (destroyed through its virtual destructor).
-class GameScript_BasicEventHandler {
+class BasicEventHandler {
 public:
-    virtual ~GameScript_BasicEventHandler();
+    virtual ~BasicEventHandler();
 };
 
-extern GameScript_BasicEventHandler* BSTSingletonSDMBase_pinstanceS_BasicEventHandler_global;  // the singleton, constructed in a static buffer
+extern BasicEventHandler* BSTSingletonSDMBase_pinstanceS_BasicEventHandler_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<GameScript::BasicEventHandler,BSTSingletonSDMOpStaticBuffer<GameScript::BasicEventHandler>>>
 struct GameScript_BasicEventHandlerSDMBase {
@@ -15843,7 +15843,7 @@ struct GameScript_BasicEventHandlerSDMBase {
 void GameScript_BasicEventHandlerSDMBase::KillSDM()
 {
     if (BSTSingletonSDMBase_pinstanceS_BasicEventHandler_global) {
-        BSTSingletonSDMBase_pinstanceS_BasicEventHandler_global->~GameScript_BasicEventHandler();
+        BSTSingletonSDMBase_pinstanceS_BasicEventHandler_global->~BasicEventHandler();
         BSTSingletonSDMBase_pinstanceS_BasicEventHandler_global = nullptr;
     }
 }
@@ -15852,12 +15852,12 @@ void GameScript_BasicEventHandlerSDMBase::KillSDM()
 // @f4 0x141382a10
 namespace ns_BSTSingletonSDMBase_KillSDM_CombatEventHandler {
 // GameScript::CombatEventHandler: the singleton object (destroyed through its virtual destructor).
-class GameScript_CombatEventHandler {
+class CombatEventHandler {
 public:
-    virtual ~GameScript_CombatEventHandler();
+    virtual ~CombatEventHandler();
 };
 
-extern GameScript_CombatEventHandler* BSTSingletonSDMBase_pinstanceS_CombatEventHandler_global;  // the singleton, constructed in a static buffer
+extern CombatEventHandler* BSTSingletonSDMBase_pinstanceS_CombatEventHandler_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<GameScript::CombatEventHandler,BSTSingletonSDMOpStaticBuffer<GameScript::CombatEventHandler>>>
 struct GameScript_CombatEventHandlerSDMBase {
@@ -15869,7 +15869,7 @@ struct GameScript_CombatEventHandlerSDMBase {
 void GameScript_CombatEventHandlerSDMBase::KillSDM()
 {
     if (BSTSingletonSDMBase_pinstanceS_CombatEventHandler_global) {
-        BSTSingletonSDMBase_pinstanceS_CombatEventHandler_global->~GameScript_CombatEventHandler();
+        BSTSingletonSDMBase_pinstanceS_CombatEventHandler_global->~CombatEventHandler();
         BSTSingletonSDMBase_pinstanceS_CombatEventHandler_global = nullptr;
     }
 }
@@ -15878,12 +15878,12 @@ void GameScript_CombatEventHandlerSDMBase::KillSDM()
 // @f4 0x141382a40
 namespace ns_BSTSingletonSDMBase_KillSDM_CustomEventHandler {
 // GameScript::CustomEventHandler: the singleton object (destroyed through its virtual destructor).
-class GameScript_CustomEventHandler {
+class CustomEventHandler {
 public:
-    virtual ~GameScript_CustomEventHandler();
+    virtual ~CustomEventHandler();
 };
 
-extern GameScript_CustomEventHandler* BSTSingletonSDMBase_pinstanceS_CustomEventHandler_global;  // the singleton, constructed in a static buffer
+extern CustomEventHandler* BSTSingletonSDMBase_pinstanceS_CustomEventHandler_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<GameScript::CustomEventHandler,BSTSingletonSDMOpStaticBuffer<GameScript::CustomEventHandler>>>
 struct GameScript_CustomEventHandlerSDMBase {
@@ -15895,7 +15895,7 @@ struct GameScript_CustomEventHandlerSDMBase {
 void GameScript_CustomEventHandlerSDMBase::KillSDM()
 {
     if (BSTSingletonSDMBase_pinstanceS_CustomEventHandler_global) {
-        BSTSingletonSDMBase_pinstanceS_CustomEventHandler_global->~GameScript_CustomEventHandler();
+        BSTSingletonSDMBase_pinstanceS_CustomEventHandler_global->~CustomEventHandler();
         BSTSingletonSDMBase_pinstanceS_CustomEventHandler_global = nullptr;
     }
 }
@@ -15904,12 +15904,12 @@ void GameScript_CustomEventHandlerSDMBase::KillSDM()
 // @f4 0x141382a70
 namespace ns_BSTSingletonSDMBase_KillSDM_DistanceEventHandler {
 // GameScript::DistanceEventHandler: the singleton object (destroyed through its virtual destructor).
-class GameScript_DistanceEventHandler {
+class DistanceEventHandler {
 public:
-    virtual ~GameScript_DistanceEventHandler();
+    virtual ~DistanceEventHandler();
 };
 
-extern GameScript_DistanceEventHandler* BSTSingletonSDMBase_pinstanceS_DistanceEventHandler_global;  // the singleton, constructed in a static buffer
+extern DistanceEventHandler* BSTSingletonSDMBase_pinstanceS_DistanceEventHandler_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<GameScript::DistanceEventHandler,BSTSingletonSDMOpStaticBuffer<GameScript::DistanceEventHandler>>>
 struct GameScript_DistanceEventHandlerSDMBase {
@@ -15921,7 +15921,7 @@ struct GameScript_DistanceEventHandlerSDMBase {
 void GameScript_DistanceEventHandlerSDMBase::KillSDM()
 {
     if (BSTSingletonSDMBase_pinstanceS_DistanceEventHandler_global) {
-        BSTSingletonSDMBase_pinstanceS_DistanceEventHandler_global->~GameScript_DistanceEventHandler();
+        BSTSingletonSDMBase_pinstanceS_DistanceEventHandler_global->~DistanceEventHandler();
         BSTSingletonSDMBase_pinstanceS_DistanceEventHandler_global = nullptr;
     }
 }
@@ -15930,12 +15930,12 @@ void GameScript_DistanceEventHandlerSDMBase::KillSDM()
 // @f4 0x141382aa0
 namespace ns_BSTSingletonSDMBase_KillSDM_FragmentEventHandler {
 // GameScript::FragmentEventHandler: the singleton object (destroyed through its virtual destructor).
-class GameScript_FragmentEventHandler {
+class FragmentEventHandler {
 public:
-    virtual ~GameScript_FragmentEventHandler();
+    virtual ~FragmentEventHandler();
 };
 
-extern GameScript_FragmentEventHandler* BSTSingletonSDMBase_pinstanceS_FragmentEventHandler;  // the singleton, constructed in a static buffer
+extern FragmentEventHandler* BSTSingletonSDMBase_pinstanceS_FragmentEventHandler;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<GameScript::FragmentEventHandler,BSTSingletonSDMOpStaticBuffer<GameScript::FragmentEventHandler>>>
 struct GameScript_FragmentEventHandlerSDMBase {
@@ -15947,7 +15947,7 @@ struct GameScript_FragmentEventHandlerSDMBase {
 void GameScript_FragmentEventHandlerSDMBase::KillSDM()
 {
     if (BSTSingletonSDMBase_pinstanceS_FragmentEventHandler) {
-        BSTSingletonSDMBase_pinstanceS_FragmentEventHandler->~GameScript_FragmentEventHandler();
+        BSTSingletonSDMBase_pinstanceS_FragmentEventHandler->~FragmentEventHandler();
         BSTSingletonSDMBase_pinstanceS_FragmentEventHandler = nullptr;
     }
 }
@@ -15956,12 +15956,12 @@ void GameScript_FragmentEventHandlerSDMBase::KillSDM()
 // @f4 0x141382ad0
 namespace ns_BSTSingletonSDMBase_KillSDM_InventoryEventHandler {
 // GameScript::InventoryEventHandler: the singleton object (destroyed through its virtual destructor).
-class GameScript_InventoryEventHandler {
+class InventoryEventHandler {
 public:
-    virtual ~GameScript_InventoryEventHandler();
+    virtual ~InventoryEventHandler();
 };
 
-extern GameScript_InventoryEventHandler* BSTSingletonSDMBase_pinstanceS_InventoryEventHandler;  // the singleton, constructed in a static buffer
+extern InventoryEventHandler* BSTSingletonSDMBase_pinstanceS_InventoryEventHandler;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<GameScript::InventoryEventHandler,BSTSingletonSDMOpStaticBuffer<GameScript::InventoryEventHandler>>>
 struct GameScript_InventoryEventHandlerSDMBase {
@@ -15973,7 +15973,7 @@ struct GameScript_InventoryEventHandlerSDMBase {
 void GameScript_InventoryEventHandlerSDMBase::KillSDM()
 {
     if (BSTSingletonSDMBase_pinstanceS_InventoryEventHandler) {
-        BSTSingletonSDMBase_pinstanceS_InventoryEventHandler->~GameScript_InventoryEventHandler();
+        BSTSingletonSDMBase_pinstanceS_InventoryEventHandler->~InventoryEventHandler();
         BSTSingletonSDMBase_pinstanceS_InventoryEventHandler = nullptr;
     }
 }
@@ -15982,12 +15982,12 @@ void GameScript_InventoryEventHandlerSDMBase::KillSDM()
 // @f4 0x141382b00
 namespace ns_BSTSingletonSDMBase_KillSDM_LOSEventHandler {
 // GameScript::LOSEventHandler: the singleton object (destroyed through its virtual destructor).
-class GameScript_LOSEventHandler {
+class LOSEventHandler {
 public:
-    virtual ~GameScript_LOSEventHandler();
+    virtual ~LOSEventHandler();
 };
 
-extern GameScript_LOSEventHandler* BSTSingletonSDMBase_pinstanceS_LOSEventHandler_global;  // the singleton, constructed in a static buffer
+extern LOSEventHandler* BSTSingletonSDMBase_pinstanceS_LOSEventHandler_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<GameScript::LOSEventHandler,BSTSingletonSDMOpStaticBuffer<GameScript::LOSEventHandler>>>
 struct GameScript_LOSEventHandlerSDMBase {
@@ -15999,7 +15999,7 @@ struct GameScript_LOSEventHandlerSDMBase {
 void GameScript_LOSEventHandlerSDMBase::KillSDM()
 {
     if (BSTSingletonSDMBase_pinstanceS_LOSEventHandler_global) {
-        BSTSingletonSDMBase_pinstanceS_LOSEventHandler_global->~GameScript_LOSEventHandler();
+        BSTSingletonSDMBase_pinstanceS_LOSEventHandler_global->~LOSEventHandler();
         BSTSingletonSDMBase_pinstanceS_LOSEventHandler_global = nullptr;
     }
 }
@@ -16008,12 +16008,12 @@ void GameScript_LOSEventHandlerSDMBase::KillSDM()
 // @f4 0x141382b30
 namespace ns_BSTSingletonSDMBase_KillSDM_MenuEventHandler {
 // GameScript::MenuEventHandler: the singleton object (destroyed through its virtual destructor).
-class GameScript_MenuEventHandler {
+class MenuEventHandler {
 public:
-    virtual ~GameScript_MenuEventHandler();
+    virtual ~MenuEventHandler();
 };
 
-extern GameScript_MenuEventHandler* BSTSingletonSDMBase_pinstanceS_MenuEventHandler_global;  // the singleton, constructed in a static buffer
+extern MenuEventHandler* BSTSingletonSDMBase_pinstanceS_MenuEventHandler_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<GameScript::MenuEventHandler,BSTSingletonSDMOpStaticBuffer<GameScript::MenuEventHandler>>>
 struct GameScript_MenuEventHandlerSDMBase {
@@ -16025,7 +16025,7 @@ struct GameScript_MenuEventHandlerSDMBase {
 void GameScript_MenuEventHandlerSDMBase::KillSDM()
 {
     if (BSTSingletonSDMBase_pinstanceS_MenuEventHandler_global) {
-        BSTSingletonSDMBase_pinstanceS_MenuEventHandler_global->~GameScript_MenuEventHandler();
+        BSTSingletonSDMBase_pinstanceS_MenuEventHandler_global->~MenuEventHandler();
         BSTSingletonSDMBase_pinstanceS_MenuEventHandler_global = nullptr;
     }
 }
@@ -16034,12 +16034,12 @@ void GameScript_MenuEventHandlerSDMBase::KillSDM()
 // @f4 0x141382b60
 namespace ns_BSTSingletonSDMBase_KillSDM_SleepEventHandler {
 // GameScript::SleepEventHandler: the singleton object (destroyed through its virtual destructor).
-class GameScript_SleepEventHandler {
+class SleepEventHandler {
 public:
-    virtual ~GameScript_SleepEventHandler();
+    virtual ~SleepEventHandler();
 };
 
-extern GameScript_SleepEventHandler* BSTSingletonSDMBase_pinstanceS_SleepEventHandler_global;  // the singleton, constructed in a static buffer
+extern SleepEventHandler* BSTSingletonSDMBase_pinstanceS_SleepEventHandler_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<GameScript::SleepEventHandler,BSTSingletonSDMOpStaticBuffer<GameScript::SleepEventHandler>>>
 struct GameScript_SleepEventHandlerSDMBase {
@@ -16051,7 +16051,7 @@ struct GameScript_SleepEventHandlerSDMBase {
 void GameScript_SleepEventHandlerSDMBase::KillSDM()
 {
     if (BSTSingletonSDMBase_pinstanceS_SleepEventHandler_global) {
-        BSTSingletonSDMBase_pinstanceS_SleepEventHandler_global->~GameScript_SleepEventHandler();
+        BSTSingletonSDMBase_pinstanceS_SleepEventHandler_global->~SleepEventHandler();
         BSTSingletonSDMBase_pinstanceS_SleepEventHandler_global = nullptr;
     }
 }
@@ -16060,12 +16060,12 @@ void GameScript_SleepEventHandlerSDMBase::KillSDM()
 // @f4 0x141382b90
 namespace ns_BSTSingletonSDMBase_KillSDM_TeleportEventHandler {
 // GameScript::TeleportEventHandler: the singleton object (destroyed through its virtual destructor).
-class GameScript_TeleportEventHandler {
+class TeleportEventHandler {
 public:
-    virtual ~GameScript_TeleportEventHandler();
+    virtual ~TeleportEventHandler();
 };
 
-extern GameScript_TeleportEventHandler* BSTSingletonSDMBase_pinstanceS_TeleportEventHandler_global;  // the singleton, constructed in a static buffer
+extern TeleportEventHandler* BSTSingletonSDMBase_pinstanceS_TeleportEventHandler_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<GameScript::TeleportEventHandler,BSTSingletonSDMOpStaticBuffer<GameScript::TeleportEventHandler>>>
 struct GameScript_TeleportEventHandlerSDMBase {
@@ -16077,7 +16077,7 @@ struct GameScript_TeleportEventHandlerSDMBase {
 void GameScript_TeleportEventHandlerSDMBase::KillSDM()
 {
     if (BSTSingletonSDMBase_pinstanceS_TeleportEventHandler_global) {
-        BSTSingletonSDMBase_pinstanceS_TeleportEventHandler_global->~GameScript_TeleportEventHandler();
+        BSTSingletonSDMBase_pinstanceS_TeleportEventHandler_global->~TeleportEventHandler();
         BSTSingletonSDMBase_pinstanceS_TeleportEventHandler_global = nullptr;
     }
 }
@@ -16086,12 +16086,12 @@ void GameScript_TeleportEventHandlerSDMBase::KillSDM()
 // @f4 0x141382bc0
 namespace ns_BSTSingletonSDMBase_KillSDM_TimerEventHandler {
 // GameScript::TimerEventHandler: the singleton object (destroyed through its virtual destructor).
-class GameScript_TimerEventHandler {
+class TimerEventHandler {
 public:
-    virtual ~GameScript_TimerEventHandler();
+    virtual ~TimerEventHandler();
 };
 
-extern GameScript_TimerEventHandler* BSTSingletonSDMBase_pinstanceS_TimerEventHandler;  // the singleton, constructed in a static buffer
+extern TimerEventHandler* BSTSingletonSDMBase_pinstanceS_TimerEventHandler;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<GameScript::TimerEventHandler,BSTSingletonSDMOpStaticBuffer<GameScript::TimerEventHandler>>>
 struct GameScript_TimerEventHandlerSDMBase {
@@ -16103,7 +16103,7 @@ struct GameScript_TimerEventHandlerSDMBase {
 void GameScript_TimerEventHandlerSDMBase::KillSDM()
 {
     if (BSTSingletonSDMBase_pinstanceS_TimerEventHandler) {
-        BSTSingletonSDMBase_pinstanceS_TimerEventHandler->~GameScript_TimerEventHandler();
+        BSTSingletonSDMBase_pinstanceS_TimerEventHandler->~TimerEventHandler();
         BSTSingletonSDMBase_pinstanceS_TimerEventHandler = nullptr;
     }
 }
@@ -16112,12 +16112,12 @@ void GameScript_TimerEventHandlerSDMBase::KillSDM()
 // @f4 0x141382bf0
 namespace ns_BSTSingletonSDMBase_KillSDM_TrackedStatsEventHandler {
 // GameScript::TrackedStatsEventHandler: the singleton object (destroyed through its virtual destructor).
-class GameScript_TrackedStatsEventHandler {
+class TrackedStatsEventHandler {
 public:
-    virtual ~GameScript_TrackedStatsEventHandler();
+    virtual ~TrackedStatsEventHandler();
 };
 
-extern GameScript_TrackedStatsEventHandler* BSTSingletonSDMBase_pinstanceS_TrackedStatsEventHandler_global;  // the singleton, constructed in a static buffer
+extern TrackedStatsEventHandler* BSTSingletonSDMBase_pinstanceS_TrackedStatsEventHandler_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<GameScript::TrackedStatsEventHandler,BSTSingletonSDMOpStaticBuffer<GameScript::TrackedStatsEventHandler>>>
 struct GameScript_TrackedStatsEventHandlerSDMBase {
@@ -16129,7 +16129,7 @@ struct GameScript_TrackedStatsEventHandlerSDMBase {
 void GameScript_TrackedStatsEventHandlerSDMBase::KillSDM()
 {
     if (BSTSingletonSDMBase_pinstanceS_TrackedStatsEventHandler_global) {
-        BSTSingletonSDMBase_pinstanceS_TrackedStatsEventHandler_global->~GameScript_TrackedStatsEventHandler();
+        BSTSingletonSDMBase_pinstanceS_TrackedStatsEventHandler_global->~TrackedStatsEventHandler();
         BSTSingletonSDMBase_pinstanceS_TrackedStatsEventHandler_global = nullptr;
     }
 }
@@ -16138,12 +16138,12 @@ void GameScript_TrackedStatsEventHandlerSDMBase::KillSDM()
 // @f4 0x141382c20
 namespace ns_BSTSingletonSDMBase_KillSDM_WaitEventHandler {
 // GameScript::WaitEventHandler: the singleton object (destroyed through its virtual destructor).
-class GameScript_WaitEventHandler {
+class WaitEventHandler {
 public:
-    virtual ~GameScript_WaitEventHandler();
+    virtual ~WaitEventHandler();
 };
 
-extern GameScript_WaitEventHandler* BSTSingletonSDMBase_pinstanceS_WaitEventHandler_global;  // the singleton, constructed in a static buffer
+extern WaitEventHandler* BSTSingletonSDMBase_pinstanceS_WaitEventHandler_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<GameScript::WaitEventHandler,BSTSingletonSDMOpStaticBuffer<GameScript::WaitEventHandler>>>
 struct GameScript_WaitEventHandlerSDMBase {
@@ -16155,7 +16155,7 @@ struct GameScript_WaitEventHandlerSDMBase {
 void GameScript_WaitEventHandlerSDMBase::KillSDM()
 {
     if (BSTSingletonSDMBase_pinstanceS_WaitEventHandler_global) {
-        BSTSingletonSDMBase_pinstanceS_WaitEventHandler_global->~GameScript_WaitEventHandler();
+        BSTSingletonSDMBase_pinstanceS_WaitEventHandler_global->~WaitEventHandler();
         BSTSingletonSDMBase_pinstanceS_WaitEventHandler_global = nullptr;
     }
 }
@@ -16412,9 +16412,9 @@ class Queue
 public:
 	virtual void v00();
 	virtual bool Push(const void* item);
-	virtual void v10();
-	virtual void v18();
-	virtual void v20();
+	virtual void TryPush();
+	virtual void Pop();
+	virtual void TryPop();
 	virtual bool PushInternal(const void* item);
 	bool BSTCommonMessageQueue_Push(const void* item);
 

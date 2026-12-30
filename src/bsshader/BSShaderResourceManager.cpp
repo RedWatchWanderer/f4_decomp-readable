@@ -167,24 +167,24 @@ namespace ns_BSShaderResourceManager_ConvertBSTriShapeToBSDynamicTriShape {
 struct NiNode;
 struct BSTriShape;
 
-class Object {
+class NiObject {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void unk18();
     virtual NiNode* unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual BSTriShape* unk50();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual BSTriShape* IsTriShape();
 };
 
 struct NiNode {
     uint8_t unk00[0x128];
-    Object** m_kChildren_m_pBase;
+    NiObject** m_kChildren_m_pBase;
     uint16_t m_kChildren_m_usMaxSize;
     uint16_t m_kChildren_m_usSize;
 };
@@ -216,12 +216,12 @@ void* BSGraphics_Utility_ConvertBSTriShapeToBSDynamicTriShape(BSTriShape* leaf, 
 void BSShaderResourceManager_ConvertBSTriShapeToBSDynamicTriShape(BSShaderResourceManager* visitor, NiNode* apRoot, NiDefaultAVObjectPalette* apObjectPal)
 {
     for (uint32_t i = 0; i < apRoot->m_kChildren_m_usSize; ++i) {
-        Object* child = apRoot->m_kChildren_m_pBase[i];
+        NiObject* child = apRoot->m_kChildren_m_pBase[i];
         if (!child)
             continue;
 
         NiNode* childNode = child->unk20();
-        BSTriShape* childLeaf = child->unk50();
+        BSTriShape* childLeaf = child->IsTriShape();
 
         if (childNode) {
             visitor->ConvertBSTriShapeToBSDynamicTriShape(childNode, apObjectPal);

@@ -1622,17 +1622,17 @@ Object* NiTPointerListBase_ctor(Object* apThis)
 
 // @f4 0x141c58350
 namespace ns_NiPointer_NiPSysModifier_dtor {
-struct RefCounted
+struct NiRefObject
 {
 	virtual void* Dtor(unsigned int auiFlags);
 	virtual void DeleteThis();
-	long iRefCount;
+	long m_uiRefCount;
 };
 
-void NiPointer_NiPSysModifier_dtor(RefCounted** apObject)
+void NiPointer_NiPSysModifier_dtor(NiRefObject** apObject)
 {
-	RefCounted* pObject = *apObject;
-	if (pObject && _InterlockedDecrement(&pObject->iRefCount) == 0)
+	NiRefObject* pObject = *apObject;
+	if (pObject && _InterlockedDecrement(&pObject->m_uiRefCount) == 0)
 		pObject->DeleteThis();
 }
 }   // namespace ns_NiPointer_NiPSysModifier_dtor
@@ -1828,10 +1828,10 @@ struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
 };
-class DispatchInterface_4d {
+class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 
 struct ObservedLayout1 {
@@ -1854,7 +1854,7 @@ uint64_t NiTPointerListBase_AddHead_NiPSysModifier(ObservedLayout1* typed1, uint
             const uint32_t atomicValue681 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value381)->value));
             if (!(atomicValue681 != 0)) {
                 const uint64_t value741 = *reinterpret_cast<const uint64_t*>(value381);
-                reinterpret_cast<DispatchInterface_4d*>(value381)->Invoke();
+                reinterpret_cast<NiRefObject*>(value381)->DeleteThis();
             }
         }
     }
@@ -2068,10 +2068,10 @@ struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
 };
-class DispatchInterface_4e {
+class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 
 struct ObservedLayout1 {
@@ -2094,7 +2094,7 @@ uint64_t NiTPointerListBase_InsertBefore(ObservedLayout1* typed1, uint64_t kPos,
             const uint32_t atomicValue691 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value361)->value));
             if (!(atomicValue691 != 0)) {
                 const uint64_t value751 = *reinterpret_cast<const uint64_t*>(value361);
-                reinterpret_cast<DispatchInterface_4e*>(value361)->Invoke();
+                reinterpret_cast<NiRefObject*>(value361)->DeleteThis();
             }
         }
     }

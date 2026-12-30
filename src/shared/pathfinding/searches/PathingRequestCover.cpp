@@ -214,7 +214,7 @@ namespace ns_PathingCoverLocation_ctor_TESObjectREFR {
 uint64_t BSPathingLocation_ctor(uint64_t);
 uint64_t Pathing_GetPathingCell_TESObjectREFR(uint64_t, uint64_t, uint64_t);
 uint64_t BSPathingLocation_SetLocationAndCell(uint64_t, uint64_t, uint64_t);
-class DispatchInterface_72 {
+class BSPathingCell {
 public:
 
     virtual uint64_t Invoke(uint32_t) = 0;
@@ -240,7 +240,7 @@ uint64_t PathingCoverLocation_ctor_TESObjectREFR(uint64_t self, uint64_t apRef)
     if (atomicValue8 != 0) {
         return self;
     }
-    reinterpret_cast<DispatchInterface_72*>(value7)->Invoke(1);
+    reinterpret_cast<BSPathingCell*>(value7)->Invoke(1);
     return self;
 }
 }   // namespace ns_PathingCoverLocation_ctor_TESObjectREFR
@@ -250,7 +250,7 @@ namespace ns_PathingCoverLocation_ctor_TESObjectCELL {
 uint64_t BSPathingLocation_ctor(uint64_t);
 uint64_t Pathing_GetPathingCell_TESObjectCELL(uint64_t, uint64_t, uint64_t);
 uint64_t BSPathingLocation_SetLocationAndCell(uint64_t, uint64_t, uint64_t);
-class DispatchInterface_77 {
+class BSPathingCell {
 public:
 
     virtual uint64_t Invoke(uint32_t) = 0;
@@ -276,7 +276,7 @@ uint64_t PathingCoverLocation_ctor_TESObjectCELL(uint64_t self, uint64_t aLocati
     if (atomicValue8 != 0) {
         return self;
     }
-    reinterpret_cast<DispatchInterface_77*>(value7)->Invoke(1);
+    reinterpret_cast<BSPathingCell*>(value7)->Invoke(1);
     return self;
 }
 }   // namespace ns_PathingCoverLocation_ctor_TESObjectCELL
@@ -286,7 +286,7 @@ namespace ns_PathingCoverLocation_ctor_TESWorldSpace {
 uint64_t BSPathingLocation_ctor(uint64_t);
 uint64_t Pathing_GetPathingCell_NiPoint3_TESWorldSpace(uint64_t, uint64_t, uint64_t, uint64_t);
 uint64_t BSPathingLocation_SetLocationAndCell(uint64_t, uint64_t, uint64_t);
-class DispatchInterface_7a {
+class BSPathingCell {
 public:
 
     virtual uint64_t Invoke(uint32_t) = 0;
@@ -312,7 +312,7 @@ uint64_t PathingCoverLocation_ctor_TESWorldSpace(uint64_t self, uint64_t aLocati
     if (atomicValue8 != 0) {
         return self;
     }
-    reinterpret_cast<DispatchInterface_7a*>(value7)->Invoke(1);
+    reinterpret_cast<BSPathingCell*>(value7)->Invoke(1);
     return self;
 }
 }   // namespace ns_PathingCoverLocation_ctor_TESWorldSpace
@@ -968,7 +968,7 @@ void BSTDerivedCreator_PathingRequestCover_BSPathingRequest_Destroy(void*, BSPat
 
 // @f4 0x140791dd0
 namespace ns_BSPathingStream_Trait_unsigned_char_Read {
-struct vc0 {
+struct BSPathingStreamRead {
     virtual void s0();
     virtual void s1();
     virtual void s2();
@@ -984,7 +984,7 @@ struct vc0 {
 void BSPathingStream_Trait_unsigned_char_Read(__int64 arStream)
 {
     (*(__int64*)((char*)((__int64)(arStream))));
-    ((vc0*)((__int64)(arStream)))->s8();
+    ((BSPathingStreamRead*)((__int64)(arStream)))->s8();
     return;
 }
 }   // namespace ns_BSPathingStream_Trait_unsigned_char_Read
@@ -1102,7 +1102,7 @@ void CopyDword0To140And4To144And8To148(uint32_t* dest, const uint32_t* src) {
 
 // @f4 0x140791ed0
 namespace ns_BSPathingStream_Trait_unsigned_char_Write {
-struct vc0 {
+struct BSPathingStreamWrite {
     virtual void s0();
     virtual void s1();
     virtual void s2();
@@ -1118,7 +1118,7 @@ struct vc0 {
 void BSPathingStream_Trait_unsigned_char_Write(__int64 arStream)
 {
     (*(__int64*)((char*)((__int64)(arStream))));
-    ((vc0*)((__int64)(arStream)))->s8();
+    ((BSPathingStreamWrite*)((__int64)(arStream)))->s8();
     return;
 }
 }   // namespace ns_BSPathingStream_Trait_unsigned_char_Write

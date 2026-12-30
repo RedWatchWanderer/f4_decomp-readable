@@ -448,19 +448,19 @@ void BGSStoryManager::GetQuestsForEvent(const BGSStoryEvent *apEvent,
 
 // @f4 0x1407eebb0
 namespace ns_BGSStoryManager_Revert {
-class DispatchInterface_10 {
+class BGSStoryManagerQuestFinder {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t Revert() = 0;
 };
 
 uint64_t BGSStoryManager_Revert(uint64_t self)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x48);
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_10*>(value1)->Invoke();
+    const uint64_t callResult1 = reinterpret_cast<BGSStoryManagerQuestFinder*>(value1)->Revert();
     *reinterpret_cast<uint32_t*>(self + 0x50) = (*reinterpret_cast<const uint32_t*>(self + 0x50) + 1);
     return callResult1;
 }
@@ -1268,8 +1268,8 @@ struct EntryTable {
     uint32_t count;
     uint32_t field_08;
     uint32_t field_0c;
-    uint64_t field_10;
-    uint64_t field_18;
+    uint64_t EntryPages_Root_pVoidPrev;
+    uint64_t EntryPages_Root_pVoidNext;
     Entry* entries;
 };
 

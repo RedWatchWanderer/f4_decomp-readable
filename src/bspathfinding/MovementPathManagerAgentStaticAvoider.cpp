@@ -217,7 +217,7 @@ unsigned char MovementPathManagerAgentStaticAvoider_QClassAgentSaveType()
 namespace ns_MovementPathManagerAgentStaticAvoider_Activate {
 class MovementPathManagerAgentStaticAvoider;
 
-struct Source {
+struct IMovementState {
     virtual void Unused0();
     virtual uint32_t GetValue();
 };
@@ -227,7 +227,7 @@ struct Source {
 void MovementPathManagerAgentStaticAvoider_Activate(MovementPathManagerAgentStaticAvoider* object)
 {
     char* bytes = reinterpret_cast<char*>(object);
-    *reinterpret_cast<uint32_t*>(bytes + 0x30) = (*reinterpret_cast<Source**>(bytes + 0x10))->GetValue();
+    *reinterpret_cast<uint32_t*>(bytes + 0x30) = (*reinterpret_cast<IMovementState**>(bytes + 0x10))->GetValue();
 }
 }   // namespace ns_MovementPathManagerAgentStaticAvoider_Activate
 
@@ -283,7 +283,7 @@ class MovementPathManagerAgentStaticAvoider;
 extern const void* IMovementQueryStaticAvoider_TypeString;  // an interface id
 extern const void* IMovementSetStaticAvoider_TypeString;  // an interface id
 
-struct Registry {
+struct IMovementControllerRegisterInterface {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -295,7 +295,7 @@ struct Registry {
 // its two interfaces from the registry kept at +0x38 and forgets the registry.
 void MovementPathManagerAgentStaticAvoider_UnregisterWithController(MovementPathManagerAgentStaticAvoider* object)
 {
-    Registry*& registry = *reinterpret_cast<Registry**>(reinterpret_cast<char*>(object) + 0x38);
+    IMovementControllerRegisterInterface*& registry = *reinterpret_cast<IMovementControllerRegisterInterface**>(reinterpret_cast<char*>(object) + 0x38);
     if (registry) {
         registry->Remove(&IMovementQueryStaticAvoider_TypeString);
         registry->Remove(&IMovementSetStaticAvoider_TypeString);
@@ -366,22 +366,22 @@ bool EstimateTransitionDistance(float afCurrentSpeed, float afTargetSpeed, float
 class IMovementInterface {
 public:
   virtual void v00();
-  virtual void v01();
-  virtual void v02();
-  virtual void v03();
-  virtual void v04();
+  virtual void DoGetNumericID();
+  virtual void DoGetPathingLocation();
+  virtual void DoGetLocation();
+  virtual void DoGetEulerAngles();
   virtual float GetCurrentSpeed() const;
-  virtual void v06();
-  virtual void v07();
-  virtual void v08();
-  virtual void v09();
+  virtual void DoGetAnimationSpeed();
+  virtual void DoGetCurrentSpeed();
+  virtual void DoGetRotationSpeed();
+  virtual void DoGetMovementRotation();
   virtual void GetMaxSpeeds(Movement::MaxSpeeds &arMaxSpeeds) const;
-  virtual void v11();
-  virtual void v12();
-  virtual void v13();
-  virtual void v14();
-  virtual void v15();
-  virtual void v16();
+  virtual void DoGetMovementRadius();
+  virtual void DoGetMovementWidth();
+  virtual void DoGetMovementLength();
+  virtual void DoGetMovementHeight();
+  virtual void DoGetMovementPitch();
+  virtual void DoGetLookingHeight();
   virtual float GetScale() const;
 };
 
@@ -462,7 +462,7 @@ void MovementPathManagerAgentStaticAvoider::SetNewPath(
 // @f4 0x14252ebb0
 namespace ns_MovementPathManagerAgentStaticAvoider_ClearPath {
 // src: modding community (a reference-counted object, deleting destructor in slot 0)
-struct Object
+struct BSPathingRequest
 {
     virtual void DeleteThis(uint32_t free); // slot 0
 
@@ -476,13 +476,13 @@ public:
     void ClearPath();
 
     uint8_t           unk00[0x98];
-    Object* path; // 0x98
+    BSPathingRequest* path; // 0x98
 };
 
 // Virtual slot 6: drops the path.
 void MovementPathManagerAgentStaticAvoider::ClearPath()
 {
-    Object* old = path;
+    BSPathingRequest* old = path;
     if (old)
     {
         path = NULL;

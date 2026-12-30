@@ -486,18 +486,18 @@ public:
 class NiNode : public NiAVObject
 {
 public:
-    virtual void Dummy03(); virtual void Dummy04(); virtual void Dummy05(); virtual void Dummy06(); virtual void Dummy07();
-    virtual void Dummy08(); virtual void Dummy09(); virtual void Dummy10(); virtual void Dummy11(); virtual void Dummy12();
-    virtual void Dummy13(); virtual void Dummy14(); virtual void Dummy15(); virtual void Dummy16(); virtual void Dummy17();
-    virtual void Dummy18(); virtual void Dummy19(); virtual void Dummy20(); virtual void Dummy21(); virtual void Dummy22();
-    virtual void Dummy23(); virtual void Dummy24(); virtual void Dummy25(); virtual void Dummy26(); virtual void Dummy27();
-    virtual void Dummy28(); virtual void Dummy29(); virtual void Dummy30(); virtual void Dummy31(); virtual void Dummy32();
-    virtual void Dummy33(); virtual void Dummy34(); virtual void Dummy35(); virtual void Dummy36(); virtual void Dummy37();
-    virtual void Dummy38(); virtual void Dummy39(); virtual void Dummy40(); virtual void Dummy41(); virtual void Dummy42();
-    virtual void Dummy43(); virtual void Dummy44(); virtual void Dummy45(); virtual void Dummy46(); virtual void Dummy47();
-    virtual void Dummy48(); virtual void Dummy49(); virtual void Dummy50(); virtual void Dummy51(); virtual void Dummy52();
-    virtual void Dummy53(); virtual void Dummy54(); virtual void Dummy55(); virtual void Dummy56(); virtual void Dummy57();
-    virtual void Dummy58(); virtual void Dummy59(); virtual void Dummy60(); virtual void Dummy61(); virtual void Dummy62();
+    virtual void GetRTTI(); virtual void Dummy04(); virtual void Dummy05(); virtual void IsSwitchNode(); virtual void IsFadeNode();
+    virtual void IsMultiBoundNode(); virtual void IsGeometry(); virtual void IsTriStrips(); virtual void IsTriShape(); virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape(); virtual void IsSubIndexTriShape(); virtual void IsNiGeometry(); virtual void IsNiTriBasedGeom(); virtual void IsNiTriShape();
+    virtual void IsParticlesGeom(); virtual void IsParticleSystem(); virtual void IsLinesGeom(); virtual void IsLight(); virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject(); virtual void IsBhkRigidBody(); virtual void IsBhkLimitedHingeConstraint(); virtual void IsbhkNPCollisionObject(); virtual void CreateClone();
+    virtual void LoadBinary(); virtual void LinkObject(); virtual void RegisterStreamables(); virtual void SaveBinary(); virtual void IsEqual();
+    virtual void ProcessClone(); virtual void PostLinkObject(); virtual void StreamCanSkip(); virtual void GetStreamableRTTI(); virtual void GetBlockAllocationSize();
+    virtual void GetGroup(); virtual void SetGroup(); virtual void IsNiControllerManager(); virtual void UpdateControllers(); virtual void PerformOp();
+    virtual void AttachProperty(); virtual void SetMaterialNeedsUpdate(); virtual void SetDefaultMaterialNeedsUpdateFlag(); virtual void SetAppCulled(); virtual void GetObjectByName();
+    virtual void SetSelectiveUpdateFlags(); virtual void UpdateDownwardPass(); virtual void UpdateSelectedDownwardPass(); virtual void UpdateRigidDownwardPass(); virtual void UpdateWorldBound();
+    virtual void UpdateWorldData(); virtual void UpdateTransformAndBounds(); virtual void UpdateTransforms(); virtual void PreAttachUpdate(); virtual void PostAttachUpdate();
+    virtual void OnVisible(); virtual void AttachChild(); virtual void InsertChildAt(); virtual void Dummy61(); virtual void Dummy62();
     virtual void DetachChildAt(unsigned int i, NiPointer<NiAVObject>& spChild);   // slot 63
 };
 

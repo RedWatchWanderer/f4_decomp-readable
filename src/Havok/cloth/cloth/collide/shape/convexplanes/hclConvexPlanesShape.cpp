@@ -12,13 +12,13 @@ class LocalAllocator;
 extern LocalAllocator hkContainerHeapAllocator_s_alloc;
 extern uint8_t hclConvexPlanesShape_vftable[];
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void* unk18(int32_t& byteCount);
-    virtual void unk20(void* block, uint32_t byteCount);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void* bufAlloc(int32_t& byteCount);
+    virtual void bufFree(void* block, uint32_t byteCount);
 };
 
 struct Source {
@@ -77,14 +77,14 @@ hclConvexPlanesShape* hclConvexPlanesShape_ctor_hkArray(hclConvexPlanesShape* ob
     _mm_storeu_ps(&object->m_objAabb_m_max.unk00, aabb[1]);
     _mm_storeu_ps(&object->m_geomCentroid.unk00, centroid[0]);
 
-    Allocator* allocator = reinterpret_cast<Allocator*>(reinterpret_cast<uint8_t*>(&hkContainerHeapAllocator_s_alloc));
+    hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(reinterpret_cast<uint8_t*>(&hkContainerHeapAllocator_s_alloc));
     uint32_t cap = (uint32_t)object->m_planeEquations_m_capacityAndFlags & 0x3fffffff;
     if ((int32_t)cap < planeEquations->count)
     {
         if (object->m_planeEquations_m_capacityAndFlags >= 0)
-            allocator->unk20(object->m_planeEquations_m_data, cap * 16);
+            allocator->bufFree(object->m_planeEquations_m_data, cap * 16);
         int32_t byteCount = planeEquations->count * 16;
-        object->m_planeEquations_m_data = static_cast<__m128*>(allocator->unk18(byteCount));
+        object->m_planeEquations_m_data = static_cast<__m128*>(allocator->bufAlloc(byteCount));
         object->m_planeEquations_m_capacityAndFlags = byteCount / 16;
     }
 

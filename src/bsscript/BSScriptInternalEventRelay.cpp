@@ -427,7 +427,7 @@ int BSScript_Internal_EventRelay_RemoveObjectFunctor_operator_call(const void* c
 
 // @f4 0x1427960c0
 namespace ns_BSScript_Internal_EventRelay_PreSaveRelayFunctor_operator_call {
-class Source {
+class IVMSaveLoadInterface {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -454,7 +454,7 @@ public:
 void BSScript_Internal_WritableStringTable_AddToStringTable(void* object, void* argument);
 
 // Passes what slot 20 of the held source returns to BSScript_Internal_WritableStringTable_AddToStringTable; answers 1.
-uint32_t BSScript_Internal_EventRelay_PreSaveRelayFunctor_operator_call(Source** holder, void* asEventName)
+uint32_t BSScript_Internal_EventRelay_PreSaveRelayFunctor_operator_call(IVMSaveLoadInterface** holder, void* asEventName)
 {
     BSScript_Internal_WritableStringTable_AddToStringTable((*holder)->Get(), asEventName);
     return BSContainer::Continue;
@@ -671,7 +671,7 @@ struct SmartPtr {
     void* object; // +0x0
 };
 
-struct vc0 {
+struct IVirtualMachine {
     virtual void s0();
     virtual void s1();
     virtual void s2();
@@ -793,7 +793,7 @@ struct vc3 {
     virtual unsigned char s2(__int64);
 };
 
-static __forceinline unsigned char DoPolicyCall(vc0* policy, SmartPtr* typePtr, void* name, int zero, SmartPtr* args, unsigned char flag)
+static __forceinline unsigned char DoPolicyCall(IVirtualMachine* policy, SmartPtr* typePtr, void* name, int zero, SmartPtr* args, unsigned char flag)
 {
     return policy->s31((__int64)typePtr->object, (__int64)name, zero, (__int64)args->object, flag);
 }
@@ -904,7 +904,7 @@ uint8_t BSScriptInternalEventRelay_lambda_52f4adbe_operator_call(__int64 self, _
         v1030 = (__int64)(string);
         v1031 = (__int64)(*(__int64*)((char*)(v1009)));
         v1032 = (int)0;
-        v1037 = (unsigned char)DoPolicyCall((vc0*)(v1026), (SmartPtr*)(v1027), (void*)(v1030), (int)(v1032), (SmartPtr*)(v1009), (unsigned char)(v1007));
+        v1037 = (unsigned char)DoPolicyCall((IVirtualMachine*)(v1026), (SmartPtr*)(v1027), (void*)(v1030), (int)(v1032), (SmartPtr*)(v1009), (unsigned char)(v1007));
         if (v1037 != (unsigned char)0) {
             v1046 = (__int64)(*(__int64*)((char*)(v1009)));
             if ((__int64)*(__int64*)((char*)(v1046)) != 0) goto LocalL;
@@ -1135,7 +1135,7 @@ ForEachResult BSScriptInternalEventRelay_lambda_035a5b9a_operator_call::operator
 namespace ns_BSScriptInternalEventRelay_lambda_42d55911_operator_call {
 extern "C" const void* const BSScript_Internal_CachedErrorMessageImpl_lambda_3a5d9d4f_vftable[];
 
-struct VirtualTarget {
+struct IVirtualMachine {
     virtual void unk00() = 0;
     virtual void unk08() = 0;
     virtual void unk10() = 0;
@@ -1198,7 +1198,7 @@ struct Worker {
     void* unk08;
     void* unk10;
     void* unk18;
-    VirtualTarget* unk20;
+    IVirtualMachine* unk20;
     void* unk28;
 };
 
@@ -1251,7 +1251,7 @@ int BSScriptInternalEventRelay_lambda_42d55911_operator_call(Worker* worker, Par
     Frame frame;
 
     void* v0 = worker->unk00;
-    VirtualTarget* v4 = worker->unk20;
+    IVirtualMachine* v4 = worker->unk20;
     frame.captured.unk10 = aspEventTarget;
     frame.captured.unk00 = v0;
     void* v1 = worker->unk08;
@@ -2387,15 +2387,15 @@ CountedPointer& CountedPointer::BSTSmartPointer_operator_assign_BSScript_Interna
 namespace ns_BSScript_Internal_SaveTargetFunctor_operator_call {
 struct Object;
 struct Object2;
-struct Object3;
-struct Object4;
-struct Object5;
+struct IVMSaveLoadInterface;
+struct BSStorage;
+struct StreamBuffer;
 struct Object6;
 
 struct Object
 {
-    Object4* m0; // +0x0
-    Object3* m8; // +0x8
+    BSStorage* m0; // +0x0
+    IVMSaveLoadInterface* m8; // +0x8
     uint8_t m10; // +0x10
     unsigned int BSScript_Internal_SaveTargetFunctor_operator_call(Object2* apArg2);
 };
@@ -2405,7 +2405,7 @@ struct Object2
     void* m0; // +0x0
 };
 
-struct Object3
+struct IVMSaveLoadInterface
 {
     virtual void vf0();
     virtual void vf1();
@@ -2418,7 +2418,7 @@ struct Object3
     virtual void* vf8(void*);
 };
 
-struct Object4
+struct BSStorage
 {
     virtual void vf0();
     virtual void vf1();
@@ -2427,11 +2427,11 @@ struct Object4
     virtual void vf4();
     virtual uint32_t vf5(int, void*);
     uint8_t pad8[0x8];
-    Object5* m10; // +0x10
+    StreamBuffer* m10; // +0x10
     unsigned char m18; // +0x18
 };
 
-struct Object5
+struct StreamBuffer
 {
     uint8_t pad0[0x10];
     Object6* m10; // +0x10
@@ -2448,8 +2448,8 @@ unsigned int Object::BSScript_Internal_SaveTargetFunctor_operator_call(Object2* 
 {
     void* tmp;
     int value5;
-    Object4* value;
-    Object5* value2;
+    BSStorage* value;
+    StreamBuffer* value2;
     void* value3;
     if (this->m10 != 0) {
         tmp = this->m8->vf8(akObj->m0);

@@ -1380,7 +1380,7 @@ int bhkNPCollisionObject::BSRagdollContactListenerModifierInterfac_lambda_b2dc71
 // @f4 0x140f9cbd0
 namespace ns_BSRagdollContactListenerModifierInterfac_lambda_500810f2_operator_call {
 struct Object;
-struct Object2;
+struct NiRefObject;
 struct Object3;
 struct Object4;
 struct Object5;
@@ -1389,14 +1389,14 @@ struct Object6;
 struct Object
 {
     uint8_t pad0[0x20];
-    Object2* m20; // +0x20
+    NiRefObject* m20; // +0x20
 };
 
-struct Object2
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8; // +0x8
+    virtual void* DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 struct Object3
@@ -1437,12 +1437,12 @@ int BSRagdollContactListenerModifierInterfac_lambda_500810f2_operator_call(Objec
     char tmp3;
     int tmp4;
     tmp = apArg2->m20;
-    Object2* value2 = apArg2->m20;
+    NiRefObject* value2 = apArg2->m20;
     if (apArg2->m20 != 0)
     {
         void* value = apArg2->m20;
-        _InterlockedIncrement((long*)&apArg2->m20->m8);
-        value2 = (Object2*)value;
+        _InterlockedIncrement((long*)&apArg2->m20->m_uiRefCount);
+        value2 = (NiRefObject*)value;
     }
     Object5* value3 = (Object5*)&apArg1->m8->m8;
     BSCRC32_GenerateCRC_uint64(&tmp2, value2, 0);
@@ -1459,9 +1459,9 @@ int BSRagdollContactListenerModifierInterfac_lambda_500810f2_operator_call(Objec
     }
     if (value2 != 0)
     {
-        if (_InterlockedDecrement((long*)&value2->m8) == 0)
+        if (_InterlockedDecrement((long*)&value2->m_uiRefCount) == 0)
         {
-            value2->vf1();
+            value2->DeleteThis();
         }
     }
     Object6* result6 = (Object6*)(bhkNPCollisionObject_GetBodyId(apArg2, &tmp4));
@@ -2785,30 +2785,30 @@ extern "C" void BSTBTreePolicy_SetAtIfNotPresentImpl_bhkPhysicsSystem_BSTScrapSe
 struct NiNode;
 struct ColObj {
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void v3();
     virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
-    virtual void v13();
-    virtual void v14();
-    virtual void v15();
-    virtual void v16();
-    virtual void v17();
-    virtual void v18();
-    virtual void v19();
-    virtual void v20();
-    virtual void v21();
-    virtual void v22();
-    virtual void v23();
-    virtual void v24();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
     virtual void* Check();
     uint8_t pad08[0x18];
     void* p20;
@@ -3030,12 +3030,12 @@ extern Allocator hkContainerHeapAllocator_s_alloc;
 
 // The heap's interface as this function uses it: a virtual buffer request that
 // takes the wanted byte count and writes back the byte count it handed out.
-class BufferHeap {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void* unk18(int& byteCount);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void* bufAlloc(int& byteCount);
 };
 
 // A block of 32-bit items with its item count and its capacity, whose top bit
@@ -3044,10 +3044,10 @@ struct ItemArray {
     enum { kNotOwned = 0x80000000 };
 
     // Requests room for count items; count comes back as the room really given.
-    static uint32_t* Allocate(BufferHeap& heap, int& count)
+    static uint32_t* Allocate(hkMemoryAllocator& heap, int& count)
     {
         int byteCount = count * static_cast<int>(sizeof(uint32_t));
-        uint32_t* block = static_cast<uint32_t*>(heap.unk18(byteCount));
+        uint32_t* block = static_cast<uint32_t*>(heap.bufAlloc(byteCount));
         count = byteCount / static_cast<int>(sizeof(uint32_t));
         return block;
     }
@@ -3065,7 +3065,7 @@ ItemArray* hkArray_unsigned_int_hkContainerHeapAllocator_ctor(ItemArray* array, 
     array->capacityAndFlags = static_cast<int>(ItemArray::kNotOwned);
     int size = n;
     uint32_t* block = n != 0
-        ? ItemArray::Allocate(*reinterpret_cast<BufferHeap*>(&hkContainerHeapAllocator_s_alloc), n)
+        ? ItemArray::Allocate(*reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc), n)
         : 0;
     array->size = size;
     array->data = block;
@@ -3249,7 +3249,7 @@ void Table::BSTScatterTableBase_dtor_NiPointer_bhkPhysicsSystem()
 // @f4 0x140f9edc0
 namespace ns_hkBitFieldBase_dtor_hkBitFieldStorage {
 // The heap every buffer's block comes from: an object with a virtual free entry.
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -3258,7 +3258,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-extern Allocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 // Frees the buffer's block and marks the buffer empty.
 void hkBitFieldBase_dtor(ValueBuffer* buffer)
@@ -3268,7 +3268,7 @@ void hkBitFieldBase_dtor(ValueBuffer* buffer)
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
-        Allocator* allocator = &hkContainerHeapAllocator_s_alloc;
+        hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
         allocator->Deallocate(buffer->data, bytes);
     }
     buffer->data = 0;
@@ -3386,17 +3386,17 @@ void ResetHavokReferenceSlot(hkReferencedObject*& slot)
 
 // @f4 0x140f9ef50
 namespace ns_ContactListenerData_dtor {
-struct Ref_hknpWorldCinfo_dtor {
- virtual void Delete(unsigned); virtual void slot1(); virtual void slot2(); virtual void Release();
+struct hkReferencedObject {
+ virtual void Delete(unsigned); virtual void slot1(); virtual void getClassType(); virtual void Release();
  union { long refs; struct { unsigned short count, flags; }; };
  void Drop() { if(flags) { long old,next; do { old=refs; next=(old&0xffff0000)|((old-1)&0xffff); } while(_InterlockedCompareExchange(&refs,next,old)!=old); if((unsigned short)next==0) Release(); } }
 };
-inline void Reset(Ref_hknpWorldCinfo_dtor*& ptr) { if(ptr)ptr->Drop();ptr=0; }
+inline void Reset(hkReferencedObject*& ptr) { if(ptr)ptr->Drop();ptr=0; }
 
 struct Heap;struct HeapVtable{void* s0;void* s1;void* s2;void* s3;void(*Free)(Heap*,void*,int);};struct Heap{HeapVtable* vtable;void Free(void* p,int bytes){vtable->Free(this,p,bytes);}};extern Heap hkContainerHeapAllocator_s_alloc;
 struct Array {void* data;int count,capacity;void Clear(){count=0;if(capacity>=0)hkContainerHeapAllocator_s_alloc.Free(data,(capacity&0x3fffffff)*4);data=0;capacity=0x80000000u;}};
 struct Part_BSTScatterTableBase_dtor_NiPointer_bhkPhysicsSystem {char bytes[0x28];void BSTScatterTableBase_dtor_NiPointer_bhkPhysicsSystem();};
-struct ContactListenerData {void* first;Part_BSTScatterTableBase_dtor_NiPointer_bhkPhysicsSystem part;Ref_hknpWorldCinfo_dtor* p30;Ref_hknpWorldCinfo_dtor* p38;Array array;void ContactListenerData_dtor();};
+struct ContactListenerData {void* first;Part_BSTScatterTableBase_dtor_NiPointer_bhkPhysicsSystem part;hkReferencedObject* p30;hkReferencedObject* p38;Array array;void ContactListenerData_dtor();};
 void ContactListenerData::ContactListenerData_dtor(){array.Clear();Reset(p38);Reset(p30);part.BSTScatterTableBase_dtor_NiPointer_bhkPhysicsSystem();}
 }   // namespace ns_ContactListenerData_dtor
 
@@ -4090,11 +4090,11 @@ uint32_t BSTScatterTableDefaultHashPolicy_NiPointer_bhkPhysicsSystem_Hash(void* 
 
 // @f4 0x140f9fd50
 namespace ns_BSTSingletonSDM_KillSDM_BSRagdollContactListenerModifierInterface {
-class SharedObjectForShutdown {
+class BSRagdollContactListenerModifierInterface {
 public:
     virtual void Destroy(bool releaseStorage);
 };
-extern SharedObjectForShutdown* BSTSingletonSDMBase_pinstanceS_BSRagdollContactListenerModifierInterface;
+extern BSRagdollContactListenerModifierInterface* BSTSingletonSDMBase_pinstanceS_BSRagdollContactListenerModifierInterface;
 
 // src: REASONED; Runs the virtual destructor and clears the static pointer.
 void BSTSingletonSDM_KillSDM_BSRagdollContactListenerModifierInterface() {

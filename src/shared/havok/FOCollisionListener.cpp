@@ -717,10 +717,10 @@ void FOCollisionListener::StoreObjectDamage(float afProjectedVelocity, bhkNPColl
 
 // @f4 0x140631620
 namespace ns_FOCollisionListener_ObjectDamageImpactData_dtor {
-class DispatchInterface_2d {
+class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 uint64_t ActorCause_DecRefCount(uint64_t);
 
@@ -737,7 +737,7 @@ void FOCollisionListener_ObjectDamageImpactData_dtor(uint64_t self)
             return;
         }
         const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value2);
-        reinterpret_cast<DispatchInterface_2d*>(value2)->Invoke();
+        reinterpret_cast<NiRefObject*>(value2)->DeleteThis();
         return;
     }
     ActorCause_DecRefCount(value1);
@@ -749,7 +749,7 @@ void FOCollisionListener_ObjectDamageImpactData_dtor(uint64_t self)
     if (atomicValue4 != 0) {
         return;
     }
-    reinterpret_cast<DispatchInterface_2d*>(value3)->Invoke();
+    reinterpret_cast<NiRefObject*>(value3)->DeleteThis();
     return;
 }
 }   // namespace ns_FOCollisionListener_ObjectDamageImpactData_dtor
@@ -872,7 +872,7 @@ Obj* BSTArray_ctor_FOCollisionListener(Obj* self)
 namespace ns_BSTArray_dtor_FOCollisionListener {
 struct Object;
 struct Object2;
-struct Object3;
+struct NiRefObject;
 
 struct Object
 {
@@ -883,16 +883,16 @@ struct Object
 
 struct Object2
 {
-    Object3* m0; // +0x0
+    NiRefObject* m0; // +0x0
     uint8_t pad8[0x8];
     void* m10; // +0x10
 };
 
-struct Object3
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1();
-    int m8; // +0x8
+    virtual void DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -921,11 +921,11 @@ void BSTArray_dtor_FOCollisionListener(Object* apArg1)
                 }
                 if (cur->m0 != 0)
                 {
-                    Object3* value6 = cur->m0;
-                    long count0 = _InterlockedDecrement((long*)&cur->m0->m8);
+                    NiRefObject* value6 = cur->m0;
+                    long count0 = _InterlockedDecrement((long*)&cur->m0->m_uiRefCount);
                     if (count0 == 0)
                     {
-                        value6->vf1();
+                        value6->DeleteThis();
                     }
                 }
                 cur = (Object2*)((uint8_t*)cur + 0x18);
@@ -1073,7 +1073,7 @@ inline long AtomicDecrement(volatile long* value)
 }
 
 
-struct RefObject
+struct NiRefObject
 {
     virtual void Unused() throw();
     virtual void Destroy() throw();
@@ -1084,10 +1084,10 @@ void ActorCause_DecRefCount(void* handle) throw();
 
 struct Ptr
 {
-    RefObject* object;
+    NiRefObject* object;
     ~Ptr() throw()
     {
-        RefObject* p = object;
+        NiRefObject* p = object;
         if (p && AtomicDecrement(&p->refCount) == 0)
             p->Destroy();
     }
@@ -1394,10 +1394,10 @@ void init_bhkConvert_vHk2BSScaleSC_FOCollisionListener()
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FOCollisionListener {
 
 // A reference-counted object with a virtual "delete this" at vtable slot 1.
-struct RefObject {
+struct NiRefObject {
     virtual void Unused00();
     virtual void DeleteThis();
-    uint32_t refCount;
+    uint32_t m_uiRefCount;
 };
 
 extern HandleEntry BSTSingletonSDMBase_pinstanceS_Pathing[];
@@ -1410,8 +1410,8 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FOC
     for (; i >= 0; --i)
     {
         --slot;
-        RefObject* object = (RefObject*)slot->object;
-        if (object && ((uint32_t)_InterlockedDecrement((long*)&object->refCount) & 0x3FF) == 0)
+        NiRefObject* object = (NiRefObject*)slot->object;
+        if (object && ((uint32_t)_InterlockedDecrement((long*)&object->m_uiRefCount) & 0x3FF) == 0)
             object->DeleteThis();
     }
 }

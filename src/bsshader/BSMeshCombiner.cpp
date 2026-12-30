@@ -306,17 +306,17 @@ BSVisit::BSVisitControl lambda_54fc6ccbc9d5f7f52cf768c3a8d4082c::operator()(NiAV
 // @f4 0x14283e890
 namespace ns_BSMeshCombiner_lambda_3b1d1956_operator_call {
 
-struct Source {
+struct NiObject {
     virtual void Vfunc0();
-    virtual void Vfunc1();
-    virtual void Vfunc2();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void Vfunc3();
     virtual void Vfunc4();
-    virtual void Vfunc5();
-    virtual void Vfunc6();
-    virtual void Vfunc7();
-    virtual void Vfunc8();
-    virtual void Vfunc9();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
     virtual BSMeshLODTriShape* GetTarget();
 };
 
@@ -330,7 +330,7 @@ struct Captures {
     int* counter;
 };
 
-int BSMeshCombiner_lambda_3b1d1956_operator_call(Captures* c, Source* apGeometry) {
+int BSMeshCombiner_lambda_3b1d1956_operator_call(Captures* c, NiObject* apGeometry) {
     BSMeshLODTriShape* target = apGeometry->GetTarget();
     if (target) {
         if (target->ucType == 5)

@@ -22,14 +22,14 @@ void finishLoadedObjecthknpBodyQualityLibrary(void* p)
 namespace ns_cleanupLoadedObjecthknpBodyQualityLibrary {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hknpBodyQualityLibrary;
 
-struct Object
+struct hknpBodyQualityLibrary
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthknpBodyQualityLibrary(Object* p)
+void cleanupLoadedObjecthknpBodyQualityLibrary(hknpBodyQualityLibrary* p)
 {
     p->vf0(0);
 }

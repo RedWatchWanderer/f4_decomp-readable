@@ -48,7 +48,7 @@ struct LOADED_REF_DATA;
 struct OBJ_REFR;
 struct IKeywordFormBase;
 struct GenerationParams;
-struct BSModelDBArgs;
+struct ArgsType;
 struct NavMeshObstacleManager;
 
 extern __declspec(thread) NiAVObject *TESObjectREFR_pBackgroundLoading3D;
@@ -674,7 +674,7 @@ struct GenerationParams
 };
 
 // BSModelDB::DBTraits::ArgsType
-struct BSModelDBArgs
+struct ArgsType
 {
     unsigned int eLODFadeMult;
     unsigned int uiLoadLevel;
@@ -841,7 +841,7 @@ void TESObjectREFR_CreateLoadedData(TESObjectREFR *apRef);
 TBO_InstanceData *ExtraDataList_GetInstanceData(ExtraDataList *apExtraList);
 void *ExtraDataList_GetPrimitive(ExtraDataList *apExtraList);
 static_assert(sizeof(TESObjectREFR) == 0x110, "TESObjectREFR size");
-static_assert(sizeof(BSModelDBArgs) == 0xC, "ArgsType size");
+static_assert(sizeof(ArgsType) == 0xC, "ArgsType size");
 static_assert(sizeof(GenerationParams) == 0x48, "GenerationParams size");
 static_assert(sizeof(NiAVObject) == 0x120, "NiAVObject size");
 static_assert(sizeof(BSFadeNode) == 0x1C0, "BSFadeNode size");
@@ -889,7 +889,7 @@ void *DoorTeleportData_GetTeleportCell(void *apTeleport);
 void TESObjectCELL_SetLowestProcessToMiddleLow(void *apCell, bool abSet);
 
 void *ExtraDataList_GetExtraData(ExtraDataList *apExtraList, unsigned char aucType);
-uint32 BGSObjectInstanceExtra_LoadAndAttach3D(void *apInstanceExtra, NiAVObject *apParent, BSModelDBArgs *apArgs, TESObjectREFR *apRef,
+uint32 BGSObjectInstanceExtra_LoadAndAttach3D(void *apInstanceExtra, NiAVObject *apParent, ArgsType *apArgs, TESObjectREFR *apRef,
                      LOADED_REF_DATA *apLoadedData, bool abForceHiRes, void *apOverride, bool abForceHiRes2);
 void TESObjectREFR_AttachEmbeddedWeapons(TESObjectREFR *apRef, NiAVObject *ap3D);
 void TESObjectREFR_Set3DSimple(TESObjectREFR *apRef, NiAVObject *ap3D, bool abUnk);
@@ -1238,7 +1238,7 @@ NiAVObject *TESObjectREFR::Load3D(bool abBackgroundLoading)
                         void *pInstanceExtra = ExtraDataList_GetExtraData(spExtraList, 0x35);
                         if (pInstanceExtra != nullptr)
                         {
-                            BSModelDBArgs args;
+                            ArgsType args;
                             args.eLODFadeMult = LOD_MULT_NONE;
                             args.uiLoadLevel = 0;
                             args.bPrepareAfterLoad = true;

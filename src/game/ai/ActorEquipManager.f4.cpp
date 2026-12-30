@@ -1424,10 +1424,10 @@ public:
     static BGSEquipType* GetFormAsEquipType(TESForm* apForm);
 
     virtual ~BGSEquipType();
-    virtual void Virtual01();
-    virtual void Virtual02();
-    virtual void Virtual03();
-    virtual void Virtual04();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void Virtual05();
     virtual void Virtual06();
     virtual const BGSEquipSlot* GetEquipSlot(const TBO_InstanceData* apInstanceData) const;   // slot 7 (+0x38)

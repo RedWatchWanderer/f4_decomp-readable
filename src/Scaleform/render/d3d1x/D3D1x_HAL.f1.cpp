@@ -2307,7 +2307,7 @@ struct MatrixState;
 struct RefCountImpl;
 struct RenderTargetEntry;
 struct RenderTargetArray;
-struct RenderContext;
+struct ID3D11DeviceContext;
 struct HAL;
 
 void Scaleform_Render_MatrixState_ctor_Render_HAL(MatrixState* state);
@@ -2333,41 +2333,41 @@ struct RenderTarget {
     RenderTargetState* state;
 };
 
-struct RenderContext {
-    virtual void unk00() = 0;
-    virtual void unk08() = 0;
-    virtual void unk10() = 0;
-    virtual void unk18() = 0;
-    virtual void unk20() = 0;
-    virtual void unk28() = 0;
-    virtual void unk30() = 0;
-    virtual void unk38() = 0;
-    virtual void unk40() = 0;
-    virtual void unk48() = 0;
-    virtual void unk50() = 0;
-    virtual void unk58() = 0;
-    virtual void unk60() = 0;
-    virtual void unk68() = 0;
-    virtual void unk70() = 0;
-    virtual void unk78() = 0;
-    virtual void unk80() = 0;
-    virtual void unk88() = 0;
-    virtual void unk90() = 0;
-    virtual void unk98() = 0;
-    virtual void unka0() = 0;
-    virtual void unka8() = 0;
-    virtual void unkb0() = 0;
-    virtual void unkb8() = 0;
-    virtual void unkc0() = 0;
-    virtual void unkc8() = 0;
-    virtual void unkd0() = 0;
-    virtual void unkd8() = 0;
-    virtual void unke0() = 0;
-    virtual void unke8() = 0;
-    virtual void unkf0() = 0;
-    virtual void unkf8() = 0;
-    virtual void unk100() = 0;
-    virtual void unk108(uint32_t flags, void* data, void* extra) = 0;
+struct ID3D11DeviceContext {
+    virtual void QueryInterface() = 0;
+    virtual void AddRef() = 0;
+    virtual void Release() = 0;
+    virtual void GetDevice() = 0;
+    virtual void GetPrivateData() = 0;
+    virtual void SetPrivateData() = 0;
+    virtual void SetPrivateDataInterface() = 0;
+    virtual void VSSetConstantBuffers() = 0;
+    virtual void PSSetShaderResources() = 0;
+    virtual void PSSetShader() = 0;
+    virtual void PSSetSamplers() = 0;
+    virtual void VSSetShader() = 0;
+    virtual void DrawIndexed() = 0;
+    virtual void Draw() = 0;
+    virtual void Map() = 0;
+    virtual void Unmap() = 0;
+    virtual void PSSetConstantBuffers() = 0;
+    virtual void IASetInputLayout() = 0;
+    virtual void IASetVertexBuffers() = 0;
+    virtual void IASetIndexBuffer() = 0;
+    virtual void DrawIndexedInstanced() = 0;
+    virtual void DrawInstanced() = 0;
+    virtual void GSSetConstantBuffers() = 0;
+    virtual void GSSetShader() = 0;
+    virtual void IASetPrimitiveTopology() = 0;
+    virtual void VSSetShaderResources() = 0;
+    virtual void VSSetSamplers() = 0;
+    virtual void Begin() = 0;
+    virtual void End() = 0;
+    virtual void GetData() = 0;
+    virtual void SetPredication() = 0;
+    virtual void GSSetShaderResources() = 0;
+    virtual void GSSetSamplers() = 0;
+    virtual void OMSetRenderTargets(uint32_t flags, void* data, void* extra) = 0;
 };
 
 struct RefCountImpl {
@@ -2422,7 +2422,7 @@ struct HAL {
     uint8_t unk11[0x267];
     RenderTargetArray renderTargets;
     uint8_t unk288[0x38408];
-    RenderContext* context;
+    ID3D11DeviceContext* context;
 };
 
 // src: PC_PDB_2019 0x142151cf0
@@ -2451,7 +2451,7 @@ bool Scaleform_Render_D3D1x_HAL_SetRenderTarget(HAL* hal, RenderTarget* ptarget,
 
     if (setState) {
         void* extra = state->unk28;
-        hal->context->unk108(1, &prtView, extra);
+        hal->context->OMSetRenderTargets(1, &prtView, extra);
     }
 
     ptarget->addRef();

@@ -48,13 +48,13 @@ void finishLoadedObjecthclConvexHeightFieldShape(LocalHclConvexHeightFieldShape*
 namespace ns_cleanupLoadedObjecthclConvexHeightFieldShape {
 // Tail call through the object's vtable: the first virtual slot is invoked
 // with a single zeroed integer argument.  src: instruction bytes at 0x141dfb0f0
-struct DispatchHost {
+struct hclConvexHeightFieldShape {
     virtual void primary(int arg);
 
     void cleanupLoadedObjecthclConvexHeightFieldShape();
 };
 
-void DispatchHost::cleanupLoadedObjecthclConvexHeightFieldShape() {
+void hclConvexHeightFieldShape::cleanupLoadedObjecthclConvexHeightFieldShape() {
     primary(0);
 }
 }   // namespace ns_cleanupLoadedObjecthclConvexHeightFieldShape

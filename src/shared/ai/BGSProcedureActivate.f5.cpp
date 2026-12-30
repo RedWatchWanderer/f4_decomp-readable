@@ -584,7 +584,7 @@ class IMovementInterface
 {
 public:
     virtual void M00();
-    virtual void M01();
+    virtual void GetCurrentRequest();
     virtual bool GetPathingSolution(BSTSmartPointerPathingSolution& arSolution);
 };
 

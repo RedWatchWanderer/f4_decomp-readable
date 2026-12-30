@@ -583,25 +583,25 @@ struct BSPathingSolutionPointer
     BSPathingSolution& operator*() const { return *pPtr; }
 };
 // The movement state's virtual at slot 17 (+0x88), which the shared header leaves unresolved.
-struct MovementStateSpeedView
+struct IMovementState
 {
-    virtual ~MovementStateSpeedView();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
-    virtual void Slot8();
-    virtual void Slot9();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
-    virtual void Slot16();
+    virtual ~IMovementState();
+    virtual void DoGetNumericID();
+    virtual void DoGetPathingLocation();
+    virtual void DoGetLocation();
+    virtual void DoGetEulerAngles();
+    virtual void DoGetMovementSpeed();
+    virtual void DoGetAnimationSpeed();
+    virtual void DoGetCurrentSpeed();
+    virtual void DoGetRotationSpeed();
+    virtual void DoGetMovementRotation();
+    virtual void DoGetCurrentMaxSpeeds();
+    virtual void DoGetMovementRadius();
+    virtual void DoGetMovementWidth();
+    virtual void DoGetMovementLength();
+    virtual void DoGetMovementHeight();
+    virtual void DoGetMovementPitch();
+    virtual void DoGetLookingHeight();
     virtual float GetSlot17() const;
 };
 bool IMovementState_IsCharacterStateGroundBased(const IMovementState* apMovementState);
@@ -664,7 +664,7 @@ contributing:
         {
             float fScale = fDistFromPathForFollowingRadiusMultSC_uValue_str;
             XMVECTOR vDirection = XMVectorMultiply(XMVectorReciprocal(XMVectorReplicate(fDistanceToPath)), actorToPathVector);
-            float fRatio = fDistanceToPath / (reinterpret_cast<const MovementStateSpeedView&>(arData.rMovementState).GetSlot17() * fScale);
+            float fRatio = fDistanceToPath / (reinterpret_cast<const IMovementState&>(arData.rMovementState).GetSlot17() * fScale);
             if (fRatio > 1.0f)
                 fRatio = 1.0f;
             else if (!(fRatio >= 0.0f))

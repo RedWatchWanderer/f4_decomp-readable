@@ -150,7 +150,7 @@ struct BSPSysRecycleBoundModifier;
 class NiStream;
 
 
-struct Member3c_Object
+struct NiPoint3
 {
 	char data[0xc];
 };
@@ -159,7 +159,7 @@ struct BSPSysRecycleBoundModifier
 {
 	char pad00[0x30];
 	NiPoint3 BoundOffset;
-	Member3c_Object BoundExtents;
+	NiPoint3 BoundExtents;
 	unsigned __int64 spBound;
 };
 

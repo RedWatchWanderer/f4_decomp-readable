@@ -63,8 +63,8 @@ public:
     MemoryManager_Deallocate(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer), mem, false);
   }
 };
-struct TintEntry {
-  virtual ~TintEntry();
+struct Entry {
+  virtual ~Entry();
 };
 struct PresetTable {
   struct Slot {
@@ -82,14 +82,14 @@ public:
   char customization[752];
   PresetTable MorphPresets;
   MetadataArray<void *> FacePartCustomizationGroupsA;
-  MetadataArray<MetadataArray<TintEntry *> *>
+  MetadataArray<MetadataArray<Entry *> *>
       FacePartCustomizationGroupEntriesA;
   void *pSkinToneCustomizationPalette;
   MetadataArray<void *> FaceExtraGroupsA;
-  MetadataArray<MetadataArray<TintEntry *> *> FaceExtraEntriesA;
+  MetadataArray<MetadataArray<Entry *> *> FaceExtraEntriesA;
   void ClearMetadata();
 };
-struct GroupIterator { MetadataArray<TintEntry *> **p; };
+struct GroupIterator { MetadataArray<Entry *> **p; };
 // src: PC_PDB_2019 0x140cac870
 void BGSChargenUtils::ClearMetadata() {
   FacePartCustomizationGroupsA.clear();
@@ -99,13 +99,13 @@ void BGSChargenUtils::ClearMetadata() {
   BSTArray_ForEach_BGSCharacterTint_Template_Entry_ChargenUtils_2(&FacePartCustomizationGroupEntriesA, &deleter);
   FacePartCustomizationGroupEntriesA.clear();
   for (unsigned i = 0; i < FaceExtraEntriesA.size; ++i) {
-    MetadataArray<TintEntry *> *group = FaceExtraEntriesA.items()[i];
-    for (TintEntry *item : *group)
+    MetadataArray<Entry *> *group = FaceExtraEntriesA.items()[i];
+    for (Entry *item : *group)
       delete item;
     group->clear();
   }
   GroupIterator it = { FaceExtraEntriesA.begin() };
-  MetadataArray<TintEntry *> **end = FaceExtraEntriesA.end();
+  MetadataArray<Entry *> **end = FaceExtraEntriesA.end();
   for (; it.p != end; ++it.p)
     delete *it.p;
   FaceExtraEntriesA.clear();

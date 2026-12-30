@@ -537,7 +537,7 @@ public:
     int m_refCount;   // +0x00
 };
 
-class RefCountManager
+class MemoryHeap
 {
 public:
     virtual void Slot0();
@@ -555,7 +555,7 @@ public:
     virtual void Release(WeakPtrProxy* pTarget);   // +0x60
 };
 
-extern RefCountManager* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct WeakPtrTo
 {

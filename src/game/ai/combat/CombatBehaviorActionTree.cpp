@@ -1246,10 +1246,10 @@ void CombatBehaviorTreeNode_ctor(void* node);
 // Node with a vtable, a 64-bit value and a flag byte, 0x38 bytes.
 struct TreeNode {
     void* vtable;
-    void* field_08;
-    void* field_10;
-    void* field_18;
-    void* field_20;
+    void* RefCount;
+    void* pNative;
+    void* pRenderer;
+    void* pParent;
     uint64_t value;
     bool flag;
 };
@@ -2429,7 +2429,7 @@ namespace ns_CombatStaticBlackboard_ctor_CombatBehaviorEquipContext {
 class LayoutField {
 public:
     virtual void Unk00();
-    virtual void Unk01();
+    virtual void GetObjectSize();
     virtual void Unk02();
     virtual void Construct(void* part);  // 03 (reasoned name)
 
@@ -2679,7 +2679,7 @@ public:
 
 struct BehaviorSink {
     virtual ~BehaviorSink();
-    virtual void Slot08();
+    virtual void GetObjectSize();
     virtual void Slot10();
     virtual void Slot18();
     virtual void Apply(void* apTarget);

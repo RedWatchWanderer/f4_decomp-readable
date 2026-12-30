@@ -26,7 +26,7 @@ struct TESCondition
 };
 
 
-struct Member50
+struct BSFixedString
 {
 	char data[0x8];
 };
@@ -46,7 +46,7 @@ struct TESIdleForm
 	volatile unsigned __int64 u30;
 	char pad38[0x10];
 	BSFixedString BehaviorGraphName;
-	Member50 AnimEventName;
+	BSFixedString AnimEventName;
 	Member58 AnimFileName;
 	volatile unsigned __int64 u60;
 	volatile unsigned int u68;
@@ -356,9 +356,9 @@ struct RemapMap
 class IdleChild
 {
 public:
-    virtual void V00(); virtual void V01(); virtual void V02(); virtual void V03();
-    virtual void V04(); virtual void V05(); virtual void V06(); virtual void V07();
-    virtual void V08(); virtual void V09(); virtual void V10(); virtual void V11();
+    virtual void V00(); virtual void GetFormComponentType(); virtual void InitializeDataComponent(); virtual void ClearDataComponent();
+    virtual void InitComponent(); virtual void V05(); virtual void V06(); virtual void InitializeData();
+    virtual void ClearData(); virtual void Load(); virtual void LoadPartial(); virtual void LoadEdit();
     virtual IdleChild* Duplicate(bool deep, RemapMap* map);   // +0x60
 };
 
@@ -601,13 +601,13 @@ class TESFullName
 {
 public:
     virtual ~TESFullName();
-    virtual void fn01();
-    virtual void fn02();
-    virtual void fn03();
-    virtual void fn04();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void fn05();
     virtual void fn06();
-    virtual void fn07();
+    virtual void GetFullNameLength();
     virtual const char* GetFullName();                           // slot 8
     void TESFullName_LoadFullNameChunk(TESFile* file);                            // loads FULL
 

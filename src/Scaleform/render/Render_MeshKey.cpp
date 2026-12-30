@@ -216,7 +216,7 @@ uint64_t Scaleform_Render_MeshKeySet_dtor(uint64_t self)
 // @f4 0x14236d900
 namespace ns_Scaleform_Render_MeshKeySet_scalar_deleting_dtor {
 struct MeshKeySet;
-class Type;
+class MemoryHeap;
 
 struct MeshKeySet
 {
@@ -225,7 +225,7 @@ struct MeshKeySet
 	unsigned __int64 u18;
 };
 
-class Type
+class MemoryHeap
 {
 
 public:
@@ -246,7 +246,7 @@ public:
 
 extern char Scaleform_Render_MeshKeySet_vftable[];
 extern char Scaleform_Render_MeshProvider_vftable[];
-extern Type* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_Render_MeshKeySet_DestroyAllKeys();
 void Scaleform_RefCountImpl_Release(unsigned __int64);
 
@@ -829,7 +829,7 @@ void MeshKeySet::DestroyAllKeys()
 
 // @f4 0x14236e240
 namespace ns_Scaleform_Render_MeshKeySet_DestroyKey {
-class Heap
+class MemoryHeap
 {
 public:
     virtual void v00();
@@ -847,7 +847,7 @@ public:
     virtual void Free(void* apMemory);
 };
 
-extern Heap* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 namespace Scaleform {
 
@@ -936,7 +936,7 @@ void MeshKeySet::DestroyKey(MeshKey* key)
 
 // @f4 0x14236e310
 namespace ns_Scaleform_Render_MeshKeySet_GetBounds {
-struct VirtualObject
+struct MeshProvider
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -950,7 +950,7 @@ struct VirtualObject
 struct MeshProvider_KeySupport
 {
     uint8_t unknown000[0x10];
-    VirtualObject unknown010;
+    MeshProvider unknown010;
 };
 
 struct MeshKeySet
@@ -1061,7 +1061,7 @@ void Scaleform_Render_MeshKeySet_GetData(void* self)
 // @f4 0x14236e390
 namespace ns_Scaleform_Render_MeshKeySet_GetFillCount {
 // The interface held at +0x10 of the shared part; only the slots called here are named.
-class Interface
+class MeshProvider
 {
 public:
 	virtual void Slot00();  // 00
@@ -1082,7 +1082,7 @@ struct MeshProvider_KeySupport
 {
 	void* m_first;                    // 00
 	void* m_second;                   // 08
-	Interface m_interface;  // 10
+	MeshProvider m_interface;  // 10
 };
 
 // The owner: the shared part's pointer at +0x20.
@@ -1107,20 +1107,20 @@ void MeshKeySet::Scaleform_Render_MeshKeySet_GetFillCount()
 // @f4 0x14236e3a0
 namespace ns_Scaleform_Render_MeshKeySet_GetFillData {
 // The interface held at +0x10 of the shared part; only the slots called here are named.
-class Interface
+class MeshProvider
 {
 public:
 	virtual void Slot00();  // 00
-	virtual void Slot01();  // 08
-	virtual void Slot02();  // 10
-	virtual void Slot03();  // 18
-	virtual void Slot04();  // 20
-	virtual void Slot05();  // 28
-	virtual void Slot06();  // 30
-	virtual void Slot07();  // 38
-	virtual void Slot08();  // 40
-	virtual void Slot09();  // 48
-	virtual void Slot10();  // 50
+	virtual void AddRef();  // 08
+	virtual void Release();  // 10
+	virtual void GetData();  // 18
+	virtual void OnEvict();  // 20
+	virtual void GetIdentityBounds();  // 28
+	virtual void GetBounds();  // 30
+	virtual void GetCorrectBounds();  // 38
+	virtual void HitTestShape();  // 40
+	virtual void GetLayerCount();  // 48
+	virtual void GetFillCount();  // 50
 	virtual void Slot11(void* a_first, void* a_second, void* a_third, void* a_fourth);  // 58
 };
 
@@ -1129,7 +1129,7 @@ struct MeshProvider_KeySupport
 {
 	void* m_first;                    // 00
 	void* m_second;                   // 08
-	Interface m_interface;  // 10
+	MeshProvider m_interface;  // 10
 };
 
 // The owner: the shared part's pointer at +0x20.
@@ -1154,7 +1154,7 @@ void MeshKeySet::Scaleform_Render_MeshKeySet_GetFillData(void* data, void* layer
 // @f4 0x14236e3b0
 namespace ns_Scaleform_Render_MeshKeySet_GetFillMatrix {
 // The interface held at +0x10 of the shared part; only the slots called here are named.
-class Interface
+class MeshProvider
 {
 public:
 	virtual void Slot00();  // 00
@@ -1177,7 +1177,7 @@ struct MeshProvider_KeySupport
 {
 	void* m_first;                    // 00
 	void* m_second;                   // 08
-	Interface m_interface;  // 10
+	MeshProvider m_interface;  // 10
 };
 
 // The owner: the shared part's pointer at +0x20.
@@ -1224,7 +1224,7 @@ void* Scaleform_List_GetFirst_MeshKeySet(Getter* self) {
 
 // @f4 0x14236e3e0
 namespace ns_Scaleform_Render_MeshKeySet_GetIdentityBounds {
-struct VirtualClass
+struct MeshProvider
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -1237,7 +1237,7 @@ struct VirtualClass
 struct Inner
 {
     uint8_t unknown000[0x10];
-    VirtualClass unknown010;
+    MeshProvider unknown010;
 };
 
 struct Object
@@ -1279,7 +1279,7 @@ uint64_t Scaleform_List_GetLast_MeshKeySet(const Object* object)
 // @f4 0x14236e440
 namespace ns_Scaleform_Render_MeshKeySet_GetLayerCount {
 // The interface held at +0x10 of the shared part; only the slots called here are named.
-class Interface
+class MeshProvider
 {
 public:
 	virtual void Slot00();  // 00
@@ -1300,7 +1300,7 @@ struct MeshProvider_KeySupport
 {
 	void* m_first;                    // 00
 	void* m_second;                   // 08
-	Interface m_interface;  // 10
+	MeshProvider m_interface;  // 10
 };
 
 // The owner: the shared part's pointer at +0x20.

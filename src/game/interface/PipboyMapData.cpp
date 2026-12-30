@@ -1881,7 +1881,7 @@ struct Object;
 struct Object2;
 struct Object3;
 struct Object4;
-struct Object5;
+struct NiRefObject;
 
 struct Object
 {
@@ -1908,11 +1908,11 @@ struct Object4
     unsigned char m20;
 };
 
-struct Object5
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8;
+    virtual void* DeleteThis();
+    int m_uiRefCount;
 };
 
 struct StackObj28
@@ -1950,11 +1950,11 @@ void PipboyMapData_UpdateMarkerPositionFromRef(void* rMarker, Object* aObjectRef
     }
     if (value5 != 0)
     {
-        Object5* sub = (Object5*)&value5->m20;
-        long result4 = _InterlockedExchangeAdd((long*)&sub->m8, -1);
+        NiRefObject* sub = (NiRefObject*)&value5->m20;
+        long result4 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
         if (((result4 - 1) & 0x3ff) == 0)
         {
-            sub->vf1();
+            sub->DeleteThis();
         }
     }
     PipboyMapData_UpdateMarkerPosition(rMarker, &tmp3, afHeightReference);
@@ -2290,7 +2290,7 @@ struct FormEvent
     uint32_t formID;
 };
 
-struct FormMatcher
+struct TESObjectREFR
 {
     virtual void Unk00();
     virtual bool Matches(TESObjectREFR* ref, void* context);
@@ -2313,7 +2313,7 @@ struct TESForm
     uint64_t unk38;
     uint64_t unk40;
     uint64_t unk48;
-    FormMatcher matcher;
+    TESObjectREFR matcher;
 };
 
 extern void* WorkshopLocRefType_DO_pForm;
@@ -2538,7 +2538,7 @@ struct FormEntry
 };
 
 // The interface at +0x50 of the form that answers the test.
-struct FormTest
+struct TESObjectREFR
 {
 	virtual void Vfunc00();
 	virtual bool Test(void* a_subject, void* a_extra);
@@ -2560,7 +2560,7 @@ struct Form
 	uint64_t m_unk38;
 	uint64_t m_unk40;
 	uint64_t m_unk48;
-	FormTest m_test;
+	TESObjectREFR m_test;
 };
 
 Form* TESForm_GetFormByNumericID(uint32_t a_formID);
@@ -3567,9 +3567,9 @@ int BGSLocation::ForEachSpecialRef(void* aVisitor)
 
 // @f4 0x140c2a430
 namespace ns_BGSLocation_ForEachSpecialRef_lambda_f6114e88 {
-struct HandlerInterface {
+struct TESObjectREFR {
     virtual void Unk00();
-    virtual bool Unk01(void* target, uint32_t flags);
+    virtual bool GetFormComponentType(void* target, uint32_t flags);
 };
 
 struct FormStandIn {
@@ -3587,7 +3587,7 @@ struct FormStandIn {
     uint64_t unk38;
     uint64_t unk40;
     uint64_t unk48;
-    HandlerInterface handler;
+    TESObjectREFR handler;
 };
 
 struct Entry {
@@ -3627,7 +3627,7 @@ static inline uint32_t VisitEntry(const Entry& entry, VisitContext* context)
     if (WorkshopLocRefType_DO_pForm && entry.key == WorkshopLocRefType_DO_pForm) {
         FormStandIn* form = TESForm_GetFormByNumericID(entry.formID);
         if (form && form->formType == 0x40) {
-            if (form->handler.Unk01(*context->target, 0)) {
+            if (form->handler.GetFormComponentType(*context->target, 0)) {
                 *context->found = true;
             }
         }
@@ -4148,8 +4148,8 @@ struct EntryTable {
     uint32_t count;
     uint32_t field_08;
     uint32_t field_0c;
-    uint64_t field_10;
-    uint64_t field_18;
+    uint64_t EntryPages_Root_pVoidPrev;
+    uint64_t EntryPages_Root_pVoidNext;
     Entry* entries;
 };
 
@@ -5856,8 +5856,8 @@ namespace std
 
 struct Impl
 {
-    virtual void V0();
-    virtual void V1();
+    virtual void _Copy();
+    virtual void _Move();
     virtual void DoCall(char& a2, char& a3);
 };
 
@@ -6633,7 +6633,7 @@ namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_MapMarkerData_Pip
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_MapMarkerData_PipboyObject_PipboyMapData_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
@@ -6670,7 +6670,7 @@ struct TableEntry {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_PipboyMapData_2(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
@@ -9411,7 +9411,7 @@ Object* std_Func_impl_Move_lambda_ed11d247(Object* apThis, void* _Where)
 namespace ns_std_Func_class_Reset_bool_uchar {
 struct Node
 {
-    virtual Node* unknown000(Node* other) = 0;
+    virtual Node* _Copy(Node* other) = 0;
     uint8_t unknown008[0x10];
     Node* unknown018;
 };
@@ -9425,9 +9425,9 @@ void std_Func_class_Reset_bool_uchar(Node* object, Node* _Right)
         return;
     }
     if (owner == _Right)
-        object->unknown018 = owner->unknown000(object);
+        object->unknown018 = owner->_Copy(object);
     else
-        object->unknown018 = owner->unknown000(NULL);
+        object->unknown018 = owner->_Copy(NULL);
 }
 }   // namespace ns_std_Func_class_Reset_bool_uchar
 
@@ -9435,7 +9435,7 @@ void std_Func_class_Reset_bool_uchar(Node* object, Node* _Right)
 namespace ns_std_Func_class_Reset_bool_float {
 struct Node
 {
-    virtual Node* unknown000(Node* other) = 0;
+    virtual Node* _Copy(Node* other) = 0;
     uint8_t unknown008[0x10];
     Node* unknown018;
 };
@@ -9449,9 +9449,9 @@ void std_Func_class_Reset_bool_float(Node* object, Node* _Right)
         return;
     }
     if (owner == _Right)
-        object->unknown018 = owner->unknown000(object);
+        object->unknown018 = owner->_Copy(object);
     else
-        object->unknown018 = owner->unknown000(NULL);
+        object->unknown018 = owner->_Copy(NULL);
 }
 }   // namespace ns_std_Func_class_Reset_bool_float
 
@@ -9459,7 +9459,7 @@ void std_Func_class_Reset_bool_float(Node* object, Node* _Right)
 namespace ns_std_Func_class_Reset_bool_Func_class {
 struct Node
 {
-    virtual Node* unknown000(Node* other) = 0;
+    virtual Node* _Copy(Node* other) = 0;
     uint8_t unknown008[0x10];
     Node* unknown018;
 };
@@ -9473,9 +9473,9 @@ void std_Func_class_Reset_bool_Func_class(Node* object, Node* _Right)
         return;
     }
     if (owner == _Right)
-        object->unknown018 = owner->unknown000(object);
+        object->unknown018 = owner->_Copy(object);
     else
-        object->unknown018 = owner->unknown000(NULL);
+        object->unknown018 = owner->_Copy(NULL);
 }
 }   // namespace ns_std_Func_class_Reset_bool_Func_class
 

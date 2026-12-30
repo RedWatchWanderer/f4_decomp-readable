@@ -36,14 +36,14 @@ void finishLoadedObjecthclConvexGeometryShape(Object* p)
 namespace ns_cleanupLoadedObjecthclConvexGeometryShape {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hclConvexGeometryShape;
 
-struct Object
+struct hclConvexGeometryShape
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthclConvexGeometryShape(Object* p)
+void cleanupLoadedObjecthclConvexGeometryShape(hclConvexGeometryShape* p)
 {
     p->vf0(0);
 }

@@ -144,7 +144,7 @@ void hkArray_dtor_ControlData(hkArray48* self) {
 // @f4 0x1419c1860
 namespace ns_hkArray_dtor_Output {
 // The heap every buffer's block comes from: an object with a virtual free entry.
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -153,7 +153,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-extern Allocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 // Frees the buffer's block and marks the buffer empty.
 void hkArray_dtor_Output(ValueBuffer* buffer)
@@ -163,7 +163,7 @@ void hkArray_dtor_Output(ValueBuffer* buffer)
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
-        Allocator* allocator = &hkContainerHeapAllocator_s_alloc;
+        hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
         allocator->Deallocate(buffer->data, bytes);
     }
     buffer->data = 0;
@@ -208,7 +208,7 @@ void hknpRagdollKeyFrameHierarchyController::hknpRagdollKeyFrameHierarchyControl
 namespace ns_hknpRagdollKeyFrameHierarchyController_operator_new {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
-struct Handler
+struct hkMemoryAllocator
 {
     virtual void Unknown00();
     virtual void Handle(uint32_t value);   // 0x08
@@ -217,7 +217,7 @@ struct Handler
 struct ThreadData
 {
     char pad00[0x58];
-    Handler* handler;   // 0x58
+    hkMemoryAllocator* handler;   // 0x58
 };
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -300,10 +300,10 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
 // Per-thread block allocator interface.
-class BlockAllocator
+class hkMemoryAllocator
 {
 public:
-    virtual ~BlockAllocator();
+    virtual ~hkMemoryAllocator();
     virtual void* Allocate(uint32_t size);
     virtual void Free(void* memory, uint32_t size);
 };
@@ -312,7 +312,7 @@ public:
 struct ThreadState
 {
     uint8_t unknown00[0x58];
-    BlockAllocator* allocator;  // 0x58
+    hkMemoryAllocator* allocator;  // 0x58
 };
 
 // keyframe hierarchy controller whose allocation size is recorded at 0x0a (0xffff means the default 0xe0 bytes).
@@ -347,15 +347,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkbnpRagdollRigidBodyController_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {

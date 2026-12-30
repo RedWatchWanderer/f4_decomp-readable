@@ -239,23 +239,23 @@ struct Float4
 extern uint8_t NiDirectionalLight_ms_RTTI;
 extern __m128 DirectX_g_XMInfinity;
 
-class Light
+class NiLight
 {
 public:
     virtual void unk00();
-    virtual void unk01();
-    virtual void* unk02();
+    virtual void DeleteThis();
+    virtual void* GetRTTI();
 
     uint8_t unk08[0x98];
-    Float4 center;
+    Float4 m_kWorld_m_Translate;
     uint8_t unkb0[0x88];
-    float radius;
+    float m_kSpec_r;
 };
 
-static inline bool DistanceWithin(const Float4* bound, const Float4* offset, float radius, Light* light)
+static inline bool DistanceWithin(const Float4* bound, const Float4* offset, float radius, NiLight* light)
 {
     __m128 constant = DirectX_g_XMInfinity;
-    __m128 center = _mm_load_ps(&light->center.x);
+    __m128 center = _mm_load_ps(&light->m_kWorld_m_Translate.x);
     __m128 delta = _mm_sub_ps(center, _mm_load_ps(&bound->x));
     delta = _mm_sub_ps(delta, _mm_load_ps(&offset->x));
     __m128 squared = _mm_mul_ps(delta, delta);
@@ -268,13 +268,13 @@ static inline bool DistanceWithin(const Float4* bound, const Float4* offset, flo
     __m128 different = _mm_cmpneq_ps(constant, root);
     __m128 distance = _mm_and_ps(different, root);
     float d = _mm_cvtss_f32(distance) - radius;
-    return d < light->radius;
+    return d < light->m_kSpec_r;
 }
 
 // src: PC_PDB_2019 0x1428140d0
-bool BoundLightRadiusTest(const Float4* aBoundCenter, float aBoundRadius, const Float4* aLightingOffset, Light* apLight)
+bool BoundLightRadiusTest(const Float4* aBoundCenter, float aBoundRadius, const Float4* aLightingOffset, NiLight* apLight)
 {
-    bool equal = apLight->unk02() == &NiDirectionalLight_ms_RTTI;
+    bool equal = apLight->GetRTTI() == &NiDirectionalLight_ms_RTTI;
     if (!equal)
         equal = DistanceWithin(aBoundCenter, aLightingOffset, aBoundRadius, apLight);
     return equal;
@@ -294,28 +294,28 @@ struct SceneType;
 extern SceneType NiDirectionalLight_ms_RTTI;
 extern const __m128 DirectX_g_XMInfinity;
 struct LightBase { virtual void destroy() = 0; };
-struct SourceLight : LightBase {
+struct NiLight : LightBase {
   virtual void release() = 0;
   virtual SceneType *type() const = 0;
   char transformState[0x98];
   __m128 position;
   char lightState[0x88];
-  float radius;
+  float m_kSpec_r;
 };
-struct LightEntry {
+struct BSLight {
   virtual void destroy() = 0;
   virtual void release() = 0;
   virtual void update() = 0;
   virtual bool disabled() const = 0;
-  void retain() { _InterlockedIncrement(&refs); }
+  void retain() { _InterlockedIncrement(&m_uiRefCount); }
   void drop() {
-    long count = _InterlockedDecrement(&refs);
+    long count = _InterlockedDecrement(&m_uiRefCount);
     if (!count)
       release();
   }
-  long refs;
+  long m_uiRefCount;
   char lightState[0xb8 - 0xc];
-  SourceLight *source;
+  NiLight *spLight;
 };
 template <class T> struct LightIterator {
   T *current;
@@ -337,7 +337,7 @@ template <class T> struct SceneList : BSTArrayHeapAllocator, BSTArrayBase {
   iterator begin() const { return empty() ? 0 : entries(); }
   iterator end() const { return empty() ? 0 : entries() + size; }
 };
-typedef SceneList<LightEntry *> LightList;
+typedef SceneList<BSLight *> LightList;
 // src: Public fade-node layout identifies the world bound and light list.
 struct BSFadeNode {
   char nodeState[0xb0];
@@ -367,7 +367,7 @@ extern void BSShaderPropertyLightData_RemoveFencedLights(BSShaderPropertyLightDa
 extern bool BSDynamicObjectQueryManager_QEnabled();
 extern bool BSDynamicObjectQueryManager_QActive();
 extern void BSDynamicObjectQueryManager_RemoveFencedLights(BSFadeNode *);
-extern void AddFadeNodeHelper_1(LightEntry *, BSFadeNode *);
+extern void AddFadeNodeHelper_1(BSLight *, BSFadeNode *);
 
 static inline float lightDistance(__m128 delta) {
   __m128 square = _mm_mul_ps(delta, delta);
@@ -380,13 +380,13 @@ static inline float lightDistance(__m128 delta) {
       _mm_and_ps(_mm_cmpneq_ps(length, DirectX_g_XMInfinity), length));
 }
 
-static inline bool inLightRange(const SourceLight *light,
+static inline bool inLightRange(const NiLight *light,
                                 const SceneVector &center,
                                 const SceneVector &origin, float radius) {
   bool inRange = light->type() == &NiDirectionalLight_ms_RTTI;
   if (!inRange) {
     SceneVector delta(_mm_sub_ps(_mm_sub_ps(light->position, center), origin));
-    inRange = lightDistance(delta) - radius < light->radius;
+    inRange = lightDistance(delta) - radius < light->m_kSpec_r;
   }
   return inRange;
 }
@@ -399,27 +399,27 @@ bool ShadowSceneNode_UpdateQueuedObjectLightingT_1(BSFadeNode *apFadeNode, Shado
     float m_kWorldBound_m_fRadius = apFadeNode->m_kWorldBound_m_fRadius;
     SceneVector lightingOffset(apSceneNode->origin.x, apSceneNode->origin.y, apSceneNode->origin.z);
     if (apRoom) {
-      for (LightEntry *entry : apRoom->lights) {
+      for (BSLight *entry : apRoom->lights) {
         if (entry && !entry->disabled()) {
-          SourceLight *light = entry->source;
+          NiLight *light = entry->spLight;
           if (inLightRange(light, boundCenter, lightingOffset, m_kWorldBound_m_fRadius))
             AddFadeNodeHelper_1(entry, apFadeNode);
         }
       }
     } else if (apPortal) {
-      for (LightEntry *entry : apPortal->lights) {
+      for (BSLight *entry : apPortal->lights) {
         if (entry && !entry->disabled()) {
-          SourceLight *light = entry->source;
+          NiLight *light = entry->spLight;
           if (inLightRange(light, boundCenter, lightingOffset, m_kWorldBound_m_fRadius))
             AddFadeNodeHelper_1(entry, apFadeNode);
         }
       }
     } else {
-      for (LightEntry *entry : apSceneNode->lights) {
+      for (BSLight *entry : apSceneNode->lights) {
         if (entry) {
           entry->retain();
           if (!entry->disabled()) {
-            SourceLight *light = entry->source;
+            NiLight *light = entry->spLight;
             if (inLightRange(light, boundCenter, lightingOffset, m_kWorldBound_m_fRadius))
               AddFadeNodeHelper_1(entry, apFadeNode);
           }
@@ -450,28 +450,28 @@ struct SceneType;
 extern SceneType NiDirectionalLight_ms_RTTI;
 extern const __m128 DirectX_g_XMInfinity;
 struct LightBase { virtual void destroy() = 0; };
-struct SourceLight : LightBase {
+struct NiLight : LightBase {
   virtual void release() = 0;
   virtual SceneType *type() const = 0;
   char transformState[0x98];
   __m128 position;
   char lightState[0x88];
-  float radius;
+  float m_kSpec_r;
 };
-struct LightEntry {
+struct BSLight {
   virtual void destroy() = 0;
   virtual void release() = 0;
   virtual void update() = 0;
   virtual bool disabled() const = 0;
-  void retain() { _InterlockedIncrement(&refs); }
+  void retain() { _InterlockedIncrement(&m_uiRefCount); }
   void drop() {
-    long count = _InterlockedDecrement(&refs);
+    long count = _InterlockedDecrement(&m_uiRefCount);
     if (!count)
       release();
   }
-  long refs;
+  long m_uiRefCount;
   char lightState[0xb8 - 0xc];
-  SourceLight *source;
+  NiLight *spLight;
 };
 template <class T> struct LightIterator {
   T *current;
@@ -493,7 +493,7 @@ template <class T> struct SceneList : BSTArrayHeapAllocator, BSTArrayBase {
   iterator begin() const { return empty() ? 0 : entries(); }
   iterator end() const { return empty() ? 0 : entries() + size; }
 };
-typedef SceneList<LightEntry *> LightList;
+typedef SceneList<BSLight *> LightList;
 // src: Public fade-node layout identifies the world bound and light list.
 struct BSFadeNode {
   char nodeState[0xb0];
@@ -523,7 +523,7 @@ extern void BSShaderPropertyLightData_RemoveFencedLights(BSShaderPropertyLightDa
 extern bool BSDynamicObjectQueryManager_QEnabled();
 extern bool BSDynamicObjectQueryManager_QActive();
 extern void BSDynamicObjectQueryManager_RemoveFencedLights(BSFadeNode *);
-extern void AddFadeNodeHelper_0(LightEntry *, BSFadeNode *);
+extern void AddFadeNodeHelper_0(BSLight *, BSFadeNode *);
 
 static inline float lightDistance(__m128 delta) {
   __m128 square = _mm_mul_ps(delta, delta);
@@ -536,13 +536,13 @@ static inline float lightDistance(__m128 delta) {
       _mm_and_ps(_mm_cmpneq_ps(length, DirectX_g_XMInfinity), length));
 }
 
-static inline bool inLightRange(const SourceLight *light,
+static inline bool inLightRange(const NiLight *light,
                                 const SceneVector &center,
                                 const SceneVector &origin, float radius) {
   bool inRange = light->type() == &NiDirectionalLight_ms_RTTI;
   if (!inRange) {
     SceneVector delta(_mm_sub_ps(_mm_sub_ps(light->position, center), origin));
-    inRange = lightDistance(delta) - radius < light->radius;
+    inRange = lightDistance(delta) - radius < light->m_kSpec_r;
   }
   return inRange;
 }
@@ -555,27 +555,27 @@ bool ShadowSceneNode_UpdateQueuedObjectLightingT_0(BSFadeNode *apFadeNode, Shado
     float m_kWorldBound_m_fRadius = apFadeNode->m_kWorldBound_m_fRadius;
     SceneVector lightingOffset(apSceneNode->origin.x, apSceneNode->origin.y, apSceneNode->origin.z);
     if (apRoom) {
-      for (LightEntry *entry : apRoom->lights) {
+      for (BSLight *entry : apRoom->lights) {
         if (entry && !entry->disabled()) {
-          SourceLight *light = entry->source;
+          NiLight *light = entry->spLight;
           if (inLightRange(light, boundCenter, lightingOffset, m_kWorldBound_m_fRadius))
             AddFadeNodeHelper_0(entry, apFadeNode);
         }
       }
     } else if (apPortal) {
-      for (LightEntry *entry : apPortal->lights) {
+      for (BSLight *entry : apPortal->lights) {
         if (entry && !entry->disabled()) {
-          SourceLight *light = entry->source;
+          NiLight *light = entry->spLight;
           if (inLightRange(light, boundCenter, lightingOffset, m_kWorldBound_m_fRadius))
             AddFadeNodeHelper_0(entry, apFadeNode);
         }
       }
     } else {
-      for (LightEntry *entry : apSceneNode->lights) {
+      for (BSLight *entry : apSceneNode->lights) {
         if (entry) {
           entry->retain();
           if (!entry->disabled()) {
-            SourceLight *light = entry->source;
+            NiLight *light = entry->spLight;
             if (inLightRange(light, boundCenter, lightingOffset, m_kWorldBound_m_fRadius))
               AddFadeNodeHelper_0(entry, apFadeNode);
           }

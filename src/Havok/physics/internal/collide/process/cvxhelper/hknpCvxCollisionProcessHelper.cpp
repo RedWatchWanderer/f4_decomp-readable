@@ -189,7 +189,7 @@ void hknpConvexConvexShapeBaseInterface::_unpackCacheInlinedImpl(const hkcdGsk::
 // @f4 0x1419083b0
 namespace ns_hknpConvexConvexShapeBaseInterface_getSupportingVertices {
 
-class hkcdShapeWithSupport
+class hknpShape
 {
 public:
     virtual void UnknownVirtual00();
@@ -215,13 +215,13 @@ public:
 // src: PC_PDB_2019 0x1419083b0
 void hknpConvexConvexShapeBaseInterface::getSupportingVertices(const void* __restrict shapeA, const hkVector4f& directionA, const void* __restrict shapeB, const hkTransformf& aTb, hkcdVertex* __restrict vertexAinAOut, hkcdVertex* __restrict vertexBinBOut, hkVector4f* vertexBinAout) const
 {
-    static_cast<const hkcdShapeWithSupport*>(shapeA)->getSupportingVertex(directionA, *vertexAinAOut);
+    static_cast<const hknpShape*>(shapeA)->getSupportingVertex(directionA, *vertexAinAOut);
 
     hkVector4f negDir;
     negDir.setNeg<4>(directionA);
     hkVector4f directionB;
     directionB._setRotatedInverseDir(aTb.getRotation(), negDir);
-    static_cast<const hkcdShapeWithSupport*>(shapeB)->getSupportingVertex(directionB, *vertexBinBOut);
+    static_cast<const hknpShape*>(shapeB)->getSupportingVertex(directionB, *vertexBinBOut);
 
     const hkcdVertex& vertexBinB = *vertexBinBOut;
     hkVector4f vertexB;

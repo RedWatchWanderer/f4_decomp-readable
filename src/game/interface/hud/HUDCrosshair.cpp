@@ -1285,7 +1285,7 @@ struct Memberb0
 };
 
 
-struct Member210
+struct BSGFxShaderFXTarget
 {
 	char data[0xb0];
 };
@@ -1300,7 +1300,7 @@ struct FXCrosshairTicks
 	char pad00[0xb0];
 	Memberb0 Tick_Up_mc;
 	BSGFxShaderFXTarget Tick_Down_mc;
-	Member210 Tick_Left_mc;
+	BSGFxShaderFXTarget Tick_Left_mc;
 	Member2c0 Tick_Right_mc;
 };
 void BSGFxShaderFXTarget_dtor(void* apThis);

@@ -1416,14 +1416,14 @@ Element* Scaleform_HashSetBase_GetAlt_ResourceId(Object* object)
 
 // @f4 0x1421ee090
 namespace ns_Scaleform_HashSetBase_Set_ShapeMeshProvider {
-struct RefBase {
+struct MeshProvider_RCImpl {
     virtual void V0();
     virtual void AddRef();
     virtual void Release();
 };
 struct ShapeMeshProvider {
     uint64_t u00, u08;
-    RefBase ref;
+    MeshProvider_RCImpl ref;
 };
 struct PtrShape { ShapeMeshProvider* pObject; };
 struct NodeRef { ShapeMeshProvider* const* pFirst; const PtrShape* pSecond; };
@@ -4651,7 +4651,7 @@ ObjectSlot* Scaleform_Ptr_Scaleform_GFx_MovieDefBindStates_ctor(ObjectSlot* slot
 
 // @f4 0x1421f0fa0
 namespace ns_Scaleform_Ptr_Scaleform_Render_ShapeMeshProvider_ctor_GFx_MovieDef_2 {
-struct RefIface
+struct MeshProvider_RCImpl
 {
     virtual void v0();
     virtual void AddRef();
@@ -4662,7 +4662,7 @@ struct ShapeMeshProvider
     virtual void v0();
     virtual void v1();
     char unk08[8];
-    RefIface ref;
+    MeshProvider_RCImpl ref;
 };
 
 struct Ptr
@@ -5452,7 +5452,7 @@ struct PointerArray
     uint64_t count;
 };
 
-struct VirtualObject
+struct MemoryHeap
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -5469,7 +5469,7 @@ struct VirtualObject
     virtual void unknown060(void* memory);
 };
 
-extern VirtualObject* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_Array_dtor_MovieDefImpl_264(PointerArray* array)
 {
@@ -5491,7 +5491,7 @@ void Scaleform_Array_dtor_MovieDefImpl_264(PointerArray* array)
 // @f4 0x1421f2750
 namespace ns_Scaleform_ArrayBase_dtor_SceneInfo {
 struct Object;
-struct Object2;
+struct MemoryHeap;
 
 struct Object
 {
@@ -5499,7 +5499,7 @@ struct Object
     void* m8; // +0x8
 };
 
-struct Object2
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -5516,7 +5516,7 @@ struct Object2
     virtual void vf12(void*);
 };
 
-extern Object2* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_ConstructorMov_DestructArray_SceneInfo(void*, void*);
 
 void Scaleform_ArrayBase_dtor_SceneInfo(Object* apArg1)
@@ -5536,7 +5536,7 @@ struct PointerArray
     uint64_t count;
 };
 
-struct VirtualObject
+struct MemoryHeap
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -5553,7 +5553,7 @@ struct VirtualObject
     virtual void unknown060(void* memory);
 };
 
-extern VirtualObject* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ArrayBase_dtor_MovieDefImpl_264(PointerArray* array)
 {
@@ -5574,7 +5574,7 @@ void Scaleform_ArrayBase_dtor_MovieDefImpl_264(PointerArray* array)
 
 // @f4 0x1421f27f0
 namespace ns_Scaleform_ArrayBase_dtor_Ptr_MovieDefImpl_264 {
-class Allocator
+class MemoryHeap
 {
 public:
     virtual void v00();
@@ -5592,8 +5592,8 @@ public:
     virtual void Free(void* block);     // 0x60
 };
 
-extern Allocator* Scaleform_Memory_pGlobalHeap;
-inline Allocator& GetAllocator() { return *Scaleform_Memory_pGlobalHeap; }
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
+inline MemoryHeap& GetAllocator() { return *Scaleform_Memory_pGlobalHeap; }
 
 namespace Scaleform { namespace GFx { class Resource { public: void Release(); }; } }
 
@@ -5624,7 +5624,7 @@ ArrayBase::~ArrayBase() throw()
 // @f4 0x1421f28b0
 namespace ns_Scaleform_ArrayData_dtor_SceneInfo {
 struct Object;
-struct Object2;
+struct MemoryHeap;
 
 struct Object
 {
@@ -5632,7 +5632,7 @@ struct Object
     void* m8; // +0x8
 };
 
-struct Object2
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -5644,12 +5644,12 @@ struct Object2
     virtual void vf7();
     virtual void vf8();
     virtual void vf9();
-    virtual void vf10();
+    virtual void DestroyArena();
     virtual void vf11();
     virtual void vf12(void*);
 };
 
-extern Object2* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_ConstructorMov_DestructArray_SceneInfo(void*, void*);
 
 void Scaleform_ArrayData_dtor_SceneInfo(Object* apArg1)
@@ -5669,7 +5669,7 @@ struct PointerArray
     uint64_t count;
 };
 
-struct VirtualObject
+struct MemoryHeap
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -5686,7 +5686,7 @@ struct VirtualObject
     virtual void unknown060(void* memory);
 };
 
-extern VirtualObject* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ArrayData_dtor_MovieDefImpl_264(PointerArray* array)
 {
@@ -5780,7 +5780,7 @@ extern "C" long _InterlockedDecrement(long* value);
 struct FrameLabelInfo
 {
     void* allocation;
-    uint8_t unknown008[0x10];
+    uint8_t CreateArena[0x10];
 };
 
 struct ArrayDataBase
@@ -5795,25 +5795,25 @@ struct AllocationHeader
     long refCount;
 };
 
-class VirtualObject
+class MemoryHeap
 {
 public:
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void unknown048();
     virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060(void* memory);
+    virtual void Realloc();
+    virtual void Free(void* memory);
 };
 
-extern VirtualObject* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ArrayDataBase_dtor_FrameLabelInfo(ArrayDataBase* object)
 {
@@ -5825,19 +5825,19 @@ void Scaleform_ArrayDataBase_dtor_FrameLabelInfo(ArrayDataBase* object)
         {
             void* header = (void*)((uint64_t)current->allocation & 0xfffffffffffffffcULL);
             if (_InterlockedDecrement(&((AllocationHeader*)header)->refCount) == 0)
-                Scaleform_Memory_pGlobalHeap->unknown060(header);
+                Scaleform_Memory_pGlobalHeap->Free(header);
             --count;
             --current;
         } while (count != 0);
     }
-    Scaleform_Memory_pGlobalHeap->unknown060(object->elements);
+    Scaleform_Memory_pGlobalHeap->Free(object->elements);
 }
 }   // namespace ns_Scaleform_ArrayDataBase_dtor_FrameLabelInfo
 
 // @f4 0x1421f2a70
 namespace ns_Scaleform_ArrayDataBase_dtor_SceneInfo {
 struct Object;
-struct Object2;
+struct MemoryHeap;
 
 struct Object
 {
@@ -5845,30 +5845,30 @@ struct Object
     void* m8; // +0x8
 };
 
-struct Object2
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object2* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_ConstructorMov_DestructArray_SceneInfo(void*, void*);
 
 void Scaleform_ArrayDataBase_dtor_SceneInfo(Object* apArg1)
 {
     Scaleform_ConstructorMov_DestructArray_SceneInfo(apArg1->m0, apArg1->m8);
-    Scaleform_Memory_pGlobalHeap->vf12(apArg1->m0);
+    Scaleform_Memory_pGlobalHeap->Free(apArg1->m0);
 }
 }   // namespace ns_Scaleform_ArrayDataBase_dtor_SceneInfo
 
@@ -5882,7 +5882,7 @@ struct PointerArray
     uint64_t count;
 };
 
-struct VirtualObject
+struct MemoryHeap
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -5899,7 +5899,7 @@ struct VirtualObject
     virtual void unknown060(void* memory);
 };
 
-extern VirtualObject* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ArrayDataBase_dtor_MovieDefImpl_AllocatorGH_264(PointerArray* array)
 {
@@ -5922,7 +5922,7 @@ void Scaleform_ArrayDataBase_dtor_MovieDefImpl_AllocatorGH_264(PointerArray* arr
 namespace ns_Scaleform_ArrayDataBase_dtor_Ptr_MovieDefImpl_264 {
 struct Object;
 struct Object2;
-struct Object3;
+struct MemoryHeap;
 
 struct Object
 {
@@ -5935,7 +5935,7 @@ struct Object2
     void* m0; // +0x0
 };
 
-struct Object3
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -5952,7 +5952,7 @@ struct Object3
     virtual void vf12(void*);
 };
 
-extern Object3* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_GFx_Resource_Release(void*);
 
 void Scaleform_ArrayDataBase_dtor_Ptr_MovieDefImpl_264(Object* apArg1)
@@ -5977,7 +5977,7 @@ void Scaleform_ArrayDataBase_dtor_Ptr_MovieDefImpl_264(Object* apArg1)
 // @f4 0x1421f2ba0
 namespace ns_Scaleform_ArrayLH_dtor_MovieDataDef {
 struct Object;
-struct Object2;
+struct MemoryHeap;
 
 struct Object
 {
@@ -5985,7 +5985,7 @@ struct Object
     void* m8; // +0x8
 };
 
-struct Object2
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -6002,7 +6002,7 @@ struct Object2
     virtual void vf12(void*);
 };
 
-extern Object2* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_ConstructorMov_DestructArray_SceneInfo(void*, void*);
 
 void Scaleform_ArrayLH_dtor_MovieDataDef(Object* apArg1)
@@ -6016,7 +6016,7 @@ void Scaleform_ArrayLH_dtor_MovieDataDef(Object* apArg1)
 namespace ns_Scaleform_ArrayLH_dtor_MovieDefImpl {
 struct Object;
 struct Object2;
-struct Object3;
+struct MemoryHeap;
 
 struct Object
 {
@@ -6029,7 +6029,7 @@ struct Object2
     void* m0; // +0x0
 };
 
-struct Object3
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -6046,7 +6046,7 @@ struct Object3
     virtual void vf12(void*);
 };
 
-extern Object3* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_GFx_Resource_Release(void*);
 
 void Scaleform_ArrayLH_dtor_MovieDefImpl(Object* apArg1)
@@ -6242,7 +6242,7 @@ template class HashSetBase<unsigned int, FixedSizeHash<unsigned int>, FixedSizeH
 
 // @f4 0x1421f2eb0
 namespace ns_Scaleform_HashSetBase_dtor_ShapeMeshProvider {
-struct VObject {
+struct MemoryHeap {
     virtual void Unk_00();
     virtual void Unk_01();
     virtual void Unk_02();
@@ -6285,7 +6285,7 @@ __int64 Scaleform_HashSetBase_dtor_ShapeMeshProvider(__int64 obj)
             index += 32;
             --count;
         } while (count != 0);
-        result = ((VObject*)Scaleform_Memory_pGlobalHeap)->Unk_0C(*(__int64*)obj);
+        result = ((MemoryHeap*)Scaleform_Memory_pGlobalHeap)->Unk_0C(*(__int64*)obj);
         *(__int64*)obj = count;
     }
     return result;
@@ -6299,18 +6299,18 @@ struct LocalMemoryManager;
 class MemoryManager {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void unk48();
     virtual void unk50();
-    virtual void unk58();
-    virtual void unk60(void* block);
+    virtual void Realloc();
+    virtual void Free(void* block);
 };
 
 struct Slot {
@@ -6346,7 +6346,7 @@ void Scaleform_HashSetBase_dtor_HashOp(Table** self)
                 slot->key = -2;
             }
         }
-        ((MemoryManager*)Scaleform_Memory_pGlobalHeap)->unk60(*self);
+        ((MemoryManager*)Scaleform_Memory_pGlobalHeap)->Free(*self);
         *self = 0;
     }
 }
@@ -6776,7 +6776,7 @@ namespace Scaleform
 namespace ns_Scaleform_HashSetBase_dtor_StringLH_HashNode_ResourceHandle {
 struct LocalMemoryManager;
 
-class Manager {
+class MemoryHeap {
 public:
     virtual void unk00();
     virtual void unk08();
@@ -6829,11 +6829,11 @@ void Scaleform_HashSetBase_dtor_StringLH_HashNode_ResourceHandle(Table** self)
 
             RefCounted* ref = (RefCounted*)((uintptr_t)slot.ref & ~(uintptr_t)3);
             if (_InterlockedDecrement(&ref->refCount) == 0)
-                ((Manager*)(*&Scaleform_Memory_pGlobalHeap))->unk60(ref);
+                ((MemoryHeap*)(*&Scaleform_Memory_pGlobalHeap))->unk60(ref);
 
             slot.key = -2;
         }
-        ((Manager*)(*&Scaleform_Memory_pGlobalHeap))->unk60(*self);
+        ((MemoryHeap*)(*&Scaleform_Memory_pGlobalHeap))->unk60(*self);
         *self = 0;
     }
 }
@@ -6847,18 +6847,18 @@ struct LocalMemoryManager;
 class MemoryManager {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void unk48();
     virtual void unk50();
-    virtual void unk58();
-    virtual void unk60(void* block);
+    virtual void Realloc();
+    virtual void Free(void* block);
 };
 
 extern LocalMemoryManager* Scaleform_Memory_pGlobalHeap;
@@ -6889,12 +6889,12 @@ void Scaleform_HashSetBase_dtor_String_NoCaseHashFunctor_AllocatorGH_HashsetCach
             {
                 RefObject* obj = (RefObject*)((uintptr_t)slot.obj & ~(uintptr_t)3);
                 if (_InterlockedDecrement(&obj->refCount) == 0)
-                    ((MemoryManager*)(*&Scaleform_Memory_pGlobalHeap))->unk60(obj);
+                    ((MemoryManager*)(*&Scaleform_Memory_pGlobalHeap))->Free(obj);
                 slot.key = -2;
             }
         }
         if (*self)
-            ((MemoryManager*)(*&Scaleform_Memory_pGlobalHeap))->unk60(*self);
+            ((MemoryManager*)(*&Scaleform_Memory_pGlobalHeap))->Free(*self);
         *self = 0;
     }
 }
@@ -7008,7 +7008,7 @@ struct HashNode
     Scaleform::GFx::Resource* resource;
 };
 
-class Allocator
+class MemoryHeap
 {
 public:
     virtual void unknown000();
@@ -7026,7 +7026,7 @@ public:
     virtual void unknown060(void* memory);
 };
 
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_StringLH_HashNode_dtor_ResourceHandle(HashNode* object)
 {
@@ -7047,7 +7047,7 @@ namespace ns_Scaleform_GFx_MovieDefImpl_BindTaskData_dtor {
 struct BindTaskData;
 struct LoadUpdateSync;
 struct Object3;
-struct Object4;
+struct MemoryHeap;
 struct Object5;
 
 struct BindTaskData
@@ -7082,7 +7082,7 @@ struct Object3
     void* m0; // +0x0
 };
 
-struct Object4
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -7104,7 +7104,7 @@ struct Object5
     void* m0; // +0x0
 };
 
-extern Object4* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_GFx_MovieDefImpl_BindTaskData_vftable[];
 void* Scaleform_Mutex_DoLock(void*);
 void* Scaleform_Mutex_Unlock(void*);
@@ -7174,7 +7174,7 @@ void Scaleform_GFx_MovieDefImpl_BindTaskData_dtor(BindTaskData* apArg1)
 // @f4 0x1421f3690
 namespace ns_Scaleform_GFx_DataAllocator_dtor {
 // src: PC_PDB_2019 0x1421f3690
-class MemMgr
+class MemoryHeap
 {
 public:
 	virtual void Unknown00();
@@ -7192,7 +7192,7 @@ public:
 	virtual void Free(void* p);
 };
 
-extern MemMgr* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct Holder
 {
@@ -7206,7 +7206,7 @@ void FreeList(Holder* pC)
 	while (pC->m_pList != 0)
 	{
 		void* pNext = *(void**)pC->m_pList;
-		MemMgr& mgr = *Scaleform_Memory_pGlobalHeap;
+		MemoryHeap& mgr = *Scaleform_Memory_pGlobalHeap;
 		mgr.Free(pC->m_pList);
 		pC->m_pList = pNext;
 	}
@@ -7233,7 +7233,7 @@ struct GFxMovieDataDefFileKeyData
     void* pImageCreator;
 };
 
-struct Allocator
+struct MemoryHeap
 {
     virtual void unk00();
     virtual void unk08();
@@ -7264,7 +7264,7 @@ void Scaleform_GFx_GFxMovieDataDefFileKeyData_dtor(GFxMovieDataDefFileKeyData* o
 
     Block* block = (Block*)(owner->FileName & ~(uint64_t)3);
     if (_InterlockedDecrement(&block->refCount) == 0)
-        (*reinterpret_cast<Allocator**>(&Scaleform_Memory_pGlobalHeap))->unk60(block);
+        (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->unk60(block);
 
     Scaleform_RefCountImplCore_dtor(reinterpret_cast<Object*>(owner));
 }
@@ -7328,7 +7328,7 @@ void* Scaleform_GFx_GFxPlaceObjectUnpacked_dtor(GFxPlaceObjectUnpacked* apArg1)
 
 // @f4 0x1421f3980
 namespace ns_Scaleform_GFx_ImportData_dtor {
-struct Allocator
+struct MemoryHeap
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -7351,7 +7351,7 @@ struct ImportData
     void* target;
 };
 
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ArrayDataBase_dtor_ImportData(ImportData* object);
 
@@ -7381,7 +7381,7 @@ struct LoadTaskDataBase
     Node* head;
 };
 
-class Manager
+class MemoryHeap
 {
 public:
     virtual void unk00();
@@ -7407,7 +7407,7 @@ void Scaleform_GFx_MovieDataDef_LoadTaskDataBase_dtor(LoadTaskDataBase* containe
     while (container->head != 0)
     {
         Node* next = container->head->next;
-        (*reinterpret_cast<Manager**>(&Scaleform_Memory_pGlobalHeap))->process(container->head);
+        (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->process(container->head);
         container->head = next;
     }
     return Scaleform_RefCountImplCore_dtor(reinterpret_cast<Object*>(container));
@@ -7554,7 +7554,7 @@ void* Scaleform_GFx_MovieDefImpl_dtor(MovieDefImpl* apArg1)
 
 // @f4 0x1421f4080
 namespace ns_Scaleform_GFx_MovieDataDef_SceneInfo_dtor {
-struct Allocator
+struct MemoryHeap
 {
     virtual void unk00();
     virtual void unk08();
@@ -7571,7 +7571,7 @@ struct Allocator
     virtual void unk60(void* block);
 };
 
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct Block
 {
@@ -7642,7 +7642,7 @@ void Scaleform_GFx_TempBindData_dtor(TempBindData* p)
 namespace ns_Scaleform_AutoPtr_operator_assign_MovieDataDef {
 struct Object;
 struct Object2;
-struct Object3;
+struct MemoryHeap;
 
 struct Object
 {
@@ -7656,24 +7656,24 @@ struct Object2
     void* m8; // +0x8
 };
 
-struct Object3
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object3* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_ConstructorMov_DestructArray_SceneInfo(void*, void*);
 
 Object* Scaleform_AutoPtr_operator_assign_MovieDataDef(Object* apArg1, void* p)
@@ -7690,8 +7690,8 @@ Object* Scaleform_AutoPtr_operator_assign_MovieDataDef(Object* apArg1, void* p)
                 Object2* value = apArg1->m0;
                 apArg1->m8 = 0;
                 Scaleform_ConstructorMov_DestructArray_SceneInfo(value->m0, value->m8);
-                Scaleform_Memory_pGlobalHeap->vf12(value->m0);
-                Scaleform_Memory_pGlobalHeap->vf12(value);
+                Scaleform_Memory_pGlobalHeap->Free(value->m0);
+                Scaleform_Memory_pGlobalHeap->Free(value);
                 value2 = value;
             }
             value3 = value2;
@@ -8925,7 +8925,7 @@ Object* Scaleform_HashNode_scalar_deleting_dtor_ResourceHandle(Object* apArg1, i
 namespace ns_Scaleform_HashNode_scalar_deleting_dtor_StringLH {
 struct Object;
 struct Object2;
-struct Object3;
+struct MemoryHeap;
 
 struct Object
 {
@@ -8939,7 +8939,7 @@ struct Object2
     int m8; // +0x8
 };
 
-struct Object3
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -8957,7 +8957,7 @@ struct Object3
 };
 
 
-extern Object3* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void operator_delete_BGSAIWorldLocation(Object*);
 
 Object* Scaleform_HashNode_scalar_deleting_dtor_StringLH(Object* apArg1, int apArg2)
@@ -8978,13 +8978,13 @@ Object* Scaleform_HashNode_scalar_deleting_dtor_StringLH(Object* apArg1, int apA
 // @f4 0x1421f57e0
 namespace ns_Scaleform_HashNode_scalar_deleting_dtor_String_bool {
 // src: reasoned
-struct Heap {
+struct MemoryHeap {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
     virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
     virtual void Free(void* p);
 };
-extern Heap* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 struct String {
     uint64_t HeapTypeBits;
 };
@@ -9027,26 +9027,26 @@ void* Scaleform_Ptr_Scaleform_GFx_MovieDefImpl_scalar_deleting_dtor(Object* apAr
 
 // @f4 0x1421f5870
 namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_MovieDefImpl {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImplCore_dtor(void*, int);
 
 void* Scaleform_RefCountBase_scalar_deleting_dtor_MovieDefImpl(void* apArg1, int apArg2)
@@ -9054,7 +9054,7 @@ void* Scaleform_RefCountBase_scalar_deleting_dtor_MovieDefImpl(void* apArg1, int
     Scaleform_RefCountImplCore_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -9062,26 +9062,26 @@ void* Scaleform_RefCountBase_scalar_deleting_dtor_MovieDefImpl(void* apArg1, int
 
 // @f4 0x1421f58b0
 namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_GFxMovieDataDefFileKeyData {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImplCore_dtor(void*, int);
 
 void* Scaleform_RefCountBase_scalar_deleting_dtor_GFxMovieDataDefFileKeyData(void* apArg1, int apArg2)
@@ -9089,7 +9089,7 @@ void* Scaleform_RefCountBase_scalar_deleting_dtor_GFxMovieDataDefFileKeyData(voi
     Scaleform_RefCountImplCore_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -9097,26 +9097,26 @@ void* Scaleform_RefCountBase_scalar_deleting_dtor_GFxMovieDataDefFileKeyData(voi
 
 // @f4 0x1421f58f0
 namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_GFxMovieDefImplKey {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImplCore_dtor(void*, int);
 
 void* Scaleform_RefCountBase_scalar_deleting_dtor_GFxMovieDefImplKey(void* apArg1, int apArg2)
@@ -9124,7 +9124,7 @@ void* Scaleform_RefCountBase_scalar_deleting_dtor_GFxMovieDefImplKey(void* apArg
     Scaleform_RefCountImplCore_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -9132,9 +9132,9 @@ void* Scaleform_RefCountBase_scalar_deleting_dtor_GFxMovieDefImplKey(void* apArg
 
 // @f4 0x1421f5930
 namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_MovieDataDef {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -9151,7 +9151,7 @@ struct Object
     virtual void vf12(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImplCore_dtor(void*, int);
 
 void* Scaleform_RefCountBase_scalar_deleting_dtor_MovieDataDef(void* apArg1, int apArg2)
@@ -9167,26 +9167,26 @@ void* Scaleform_RefCountBase_scalar_deleting_dtor_MovieDataDef(void* apArg1, int
 
 // @f4 0x1421f5970
 namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_LoadUpdateSync {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImplCore_dtor(void*, int);
 
 void* Scaleform_RefCountBase_scalar_deleting_dtor_LoadUpdateSync(void* apArg1, int apArg2)
@@ -9194,7 +9194,7 @@ void* Scaleform_RefCountBase_scalar_deleting_dtor_LoadUpdateSync(void* apArg1, i
     Scaleform_RefCountImplCore_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -9202,26 +9202,26 @@ void* Scaleform_RefCountBase_scalar_deleting_dtor_LoadUpdateSync(void* apArg1, i
 
 // @f4 0x1421f59b0
 namespace ns_Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountImpl_264 {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImplCore_dtor(void*, int);
 
 void* Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountImpl_264(void* apArg1, int apArg2)
@@ -9229,7 +9229,7 @@ void* Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountImpl_264(void*
     Scaleform_RefCountImplCore_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -9238,13 +9238,13 @@ void* Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountImpl_264(void*
 // @f4 0x1421f59f0
 namespace ns_Scaleform_StringLH_HashNode_scalar_deleting_dtor_GFx_MovieDef {
 // src: reasoned
-struct Heap {
+struct MemoryHeap {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
     virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
     virtual void Free(void* p);
 };
-extern Heap* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 struct String {
     uint64_t HeapTypeBits;
 };
@@ -9263,7 +9263,7 @@ String* Scaleform_StringLH_HashNode_scalar_deleting_dtor_GFx_MovieDef(String* se
 namespace ns_Scaleform_StringLH_HashNode_scalar_deleting_dtor_ResourceHandle {
 struct Object;
 struct Object2;
-struct Object3;
+struct MemoryHeap;
 
 struct Object
 {
@@ -9279,25 +9279,25 @@ struct Object2
     int m8; // +0x8
 };
 
-struct Object3
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(Object2*);
+    virtual void Realloc();
+    virtual void Free(Object2*);
 };
 
 
-extern Object3* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void operator_delete_BGSAIWorldLocation(Object*);
 void Scaleform_GFx_Resource_Release(void*, int);
 
@@ -9310,7 +9310,7 @@ Object* Scaleform_StringLH_HashNode_scalar_deleting_dtor_ResourceHandle(Object* 
     Object2* sub = (Object2*)(((unsigned __int64)apArg1->m0) & 0xfffffffffffffffc);
     if (_InterlockedDecrement((long*)&sub->m8) == 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(sub);
+        Scaleform_Memory_pGlobalHeap->Free(sub);
     }
     if ((apArg2 & 1) != 0)
     {
@@ -9322,26 +9322,26 @@ Object* Scaleform_StringLH_HashNode_scalar_deleting_dtor_ResourceHandle(Object* 
 
 // @f4 0x1421f5aa0
 namespace ns_Scaleform_GFx_MovieDefImpl_BindTaskData_scalar_deleting_dtor {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_GFx_MovieDefImpl_BindTaskData_dtor(void*, int);
 
 void* Scaleform_GFx_MovieDefImpl_BindTaskData_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -9349,7 +9349,7 @@ void* Scaleform_GFx_MovieDefImpl_BindTaskData_scalar_deleting_dtor(void* apArg1,
     Scaleform_GFx_MovieDefImpl_BindTaskData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -9358,31 +9358,31 @@ void* Scaleform_GFx_MovieDefImpl_BindTaskData_scalar_deleting_dtor(void* apArg1,
 // @f4 0x1421f5ae0
 namespace ns_Scaleform_GFx_CharacterDef_scalar_deleting_dtor {
 struct CharacterDef;
-struct Object2;
+struct MemoryHeap;
 
 struct CharacterDef
 {
     void* m0; // +0x0
 };
 
-struct Object2
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object2* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_GFx_Resource_vftable[];
 
 void* Scaleform_GFx_CharacterDef_scalar_deleting_dtor(CharacterDef* apArg1, unsigned char apArg2)
@@ -9390,7 +9390,7 @@ void* Scaleform_GFx_CharacterDef_scalar_deleting_dtor(CharacterDef* apArg1, unsi
     apArg1->m0 = Scaleform_GFx_Resource_vftable;
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -9398,26 +9398,26 @@ void* Scaleform_GFx_CharacterDef_scalar_deleting_dtor(CharacterDef* apArg1, unsi
 
 // @f4 0x1421f5b20
 namespace ns_Scaleform_GFx_ConstShapeNoStyles_scalar_deleting_dtor {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImplCore_dtor(void*, int);
 
 void* Scaleform_GFx_ConstShapeNoStyles_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -9425,7 +9425,7 @@ void* Scaleform_GFx_ConstShapeNoStyles_scalar_deleting_dtor(void* apArg1, int ap
     Scaleform_RefCountImplCore_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -9473,7 +9473,7 @@ struct GFxMovieDataDefFileKeyData
     void* pImageCreator;
 };
 
-struct Allocator
+struct MemoryHeap
 {
     virtual void Unk000();
     virtual void Unk008();
@@ -9504,12 +9504,12 @@ GFxMovieDataDefFileKeyData* Scaleform_GFx_GFxMovieDataDefFileKeyData_scalar_dele
 
     RefCounted* ref = (RefCounted*)(object->FileName & 0xfffffffffffffffc);
     if (_InterlockedDecrement((long*)&ref->refCount) == 0)
-        (*reinterpret_cast<Allocator**>(&Scaleform_Memory_pGlobalHeap))->Free(ref);
+        (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->Free(ref);
 
     Scaleform_RefCountImplCore_dtor(reinterpret_cast<Object*>(object));
 
     if (flags & 1)
-        (*reinterpret_cast<Allocator**>(&Scaleform_Memory_pGlobalHeap))->Free(object);
+        (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->Free(object);
 
     return object;
 }
@@ -9538,7 +9538,7 @@ GFxMovieDataDefFileKeyInterface *Scaleform_GFx_GFxMovieDataDefFileKeyInterface_s
 // @f4 0x1421f5c50
 namespace ns_Scaleform_GFx_GFxMovieDefImplKey_scalar_deleting_dtor {
 struct GFxMovieDefImplKey;
-struct Object2;
+struct MemoryHeap;
 
 struct GFxMovieDefImplKey
 {
@@ -9547,7 +9547,7 @@ struct GFxMovieDefImplKey
     void* pBindStates; // +0x18
 };
 
-struct Object2
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -9564,7 +9564,7 @@ struct Object2
     virtual void vf12(void*);
 };
 
-extern Object2* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImplCore_dtor(void*);
 void Scaleform_RefCountImpl_Release(void*, int);
 void Scaleform_GFx_Resource_Release(void*);
@@ -9732,26 +9732,26 @@ void* Scaleform_GFx_ResourceKey_KeyInterface_scalar_deleting_dtor(KeyInterface* 
 
 // @f4 0x1421f5de0
 namespace ns_Scaleform_GFx_MovieDataDef_LoadTaskData_scalar_deleting_dtor {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_GFx_MovieDataDef_LoadTaskData_dtor(void*, int);
 
 void* Scaleform_GFx_MovieDataDef_LoadTaskData_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -9759,7 +9759,7 @@ void* Scaleform_GFx_MovieDataDef_LoadTaskData_scalar_deleting_dtor(void* apArg1,
     Scaleform_GFx_MovieDataDef_LoadTaskData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -9855,9 +9855,9 @@ LoadUpdateSync* Scaleform_GFx_LoadUpdateSync_scalar_deleting_dtor(LoadUpdateSync
 
 // @f4 0x1421f5f00
 namespace ns_Scaleform_GFx_MovieBindProcess_scalar_deleting_dtor {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -9869,12 +9869,12 @@ struct Object
     virtual void vf7();
     virtual void vf8();
     virtual void vf9();
-    virtual void vf10();
+    virtual void DestroyArena();
     virtual void vf11();
     virtual void vf12(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_GFx_MovieBindProcess_dtor(void*, int);
 
 void* Scaleform_GFx_MovieBindProcess_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -9890,9 +9890,9 @@ void* Scaleform_GFx_MovieBindProcess_scalar_deleting_dtor(void* apArg1, int apAr
 
 // @f4 0x1421f5f40
 namespace ns_Scaleform_GFx_MovieDataDef_scalar_deleting_dtor {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -9909,7 +9909,7 @@ struct Object
     virtual void vf12(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_GFx_MovieDataDef_dtor(void*, int);
 
 void* Scaleform_GFx_MovieDataDef_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -9926,7 +9926,7 @@ void* Scaleform_GFx_MovieDataDef_scalar_deleting_dtor(void* apArg1, int apArg2)
 // @f4 0x1421f5f80
 namespace ns_Scaleform_GFx_MovieDef_scalar_deleting_dtor {
 struct MovieDef;
-struct Object2;
+struct MemoryHeap;
 
 struct MovieDef
 {
@@ -9935,7 +9935,7 @@ struct MovieDef
     void* m18; // +0x18
 };
 
-struct Object2
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -9947,12 +9947,12 @@ struct Object2
     virtual void vf7();
     virtual void vf8();
     virtual void vf9();
-    virtual void vf10();
+    virtual void DestroyArena();
     virtual void vf11();
     virtual void vf12(void*);
 };
 
-extern Object2* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_GFx_StateBag_vftable[];
 extern unsigned char Scaleform_GFx_Resource_vftable[];
 
@@ -9970,26 +9970,26 @@ void* Scaleform_GFx_MovieDef_scalar_deleting_dtor(MovieDef* apArg1, unsigned cha
 
 // @f4 0x1421f5fc0
 namespace ns_Scaleform_GFx_MovieDefImpl_scalar_deleting_dtor {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
     virtual void vf12(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_GFx_MovieDefImpl_dtor(void*, int);
 
 void* Scaleform_GFx_MovieDefImpl_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -10005,9 +10005,9 @@ void* Scaleform_GFx_MovieDefImpl_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x1421f6000
 namespace ns_Scaleform_GFx_PathAllocator_scalar_deleting_dtor {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -10024,7 +10024,7 @@ struct Object
     virtual void vf12(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_GFx_PathAllocator_dtor(void*, int);
 
 void* Scaleform_GFx_PathAllocator_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -10122,7 +10122,7 @@ void* Scaleform_GFx_MovieDef_ResourceVisitor_scalar_deleting_dtor(ResourceVisito
 namespace ns_Scaleform_GFx_MovieDataDef_SceneInfo_scalar_deleting_dtor {
 struct SceneInfo;
 struct Object2;
-struct Object3;
+struct MemoryHeap;
 
 struct SceneInfo
 {
@@ -10137,25 +10137,25 @@ struct Object2
     int m8; // +0x8
 };
 
-struct Object3
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(Object2*);
+    virtual void Realloc();
+    virtual void Free(Object2*);
 };
 
 
-extern Object3* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void operator_delete_BGSAIWorldLocation(void*);
 void Scaleform_ArrayDataBase_dtor_FrameLabelInfo(void*, int);
 
@@ -10165,7 +10165,7 @@ void* Scaleform_GFx_MovieDataDef_SceneInfo_scalar_deleting_dtor(SceneInfo* apArg
     Object2* sub = (Object2*)(((unsigned __int64)apArg1->Name_pData) & 0xfffffffffffffffc);
     if (_InterlockedDecrement((long*)&sub->m8) == 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(sub);
+        Scaleform_Memory_pGlobalHeap->Free(sub);
     }
     if ((apArg2 & 1) != 0)
     {
@@ -10249,14 +10249,14 @@ void* TempBindData::Scaleform_GFx_TempBindData_scalar_deleting_dtor(unsigned int
 // @f4 0x1421f61b0
 namespace ns_Scaleform_GFx_TimelineDef_scalar_deleting_dtor {
 struct TimelineDef;
-struct Object2;
+struct MemoryHeap;
 
 struct TimelineDef
 {
     void* m0; // +0x0
 };
 
-struct Object2
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -10273,7 +10273,7 @@ struct Object2
     virtual void vf12(void*);
 };
 
-extern Object2* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_GFx_Resource_vftable[];
 
 void* Scaleform_GFx_TimelineDef_scalar_deleting_dtor(TimelineDef* apArg1, unsigned char apArg2)
@@ -11133,18 +11133,18 @@ struct LocalMemoryManager;
 class MemoryManager {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void unk48();
     virtual void unk50();
-    virtual void unk58();
-    virtual void unk60(void* block);
+    virtual void Realloc();
+    virtual void Free(void* block);
 };
 
 struct Slot {
@@ -11179,7 +11179,7 @@ void Scaleform_HashSetBase_Clear_ResourceId(Table** self)
                 slot->key = -2;
             }
         }
-        ((MemoryManager*)Scaleform_Memory_pGlobalHeap)->unk60(*self);
+        ((MemoryManager*)Scaleform_Memory_pGlobalHeap)->Free(*self);
         *self = 0;
     }
 }
@@ -12060,8 +12060,8 @@ struct SceneInfo
 {
     uint64_t Name_pData;
     void* Name_pHeap;
-    uint32_t unk10;
-    uint32_t unk14;
+    uint32_t Offset;
+    uint32_t NumFrames;
     void* Labels_Data_Data;
     void* Labels_Data_Size;
     uint64_t Labels_Data_Policy;
@@ -12088,8 +12088,8 @@ void Scaleform_ConstructorMov_Scaleform_GFx_MovieDataDef_SceneInfo_Construct(Des
         return;
 
     Scaleform_StringDH_CopyConstructHelper(p, source, source->Name_pHeap);
-    p->unk10 = source->unk10;
-    p->unk14 = source->unk14;
+    p->unk10 = source->Offset;
+    p->unk14 = source->NumFrames;
     void** slot = &p->unk18;
     slot[0] = 0;
     slot[1] = 0;
@@ -12185,9 +12185,9 @@ Result* Scaleform_GFx_MovieDataDef_CreateMovieFileKey(Result* result, Arg1* pfil
 
 // @f4 0x1421f84f0
 namespace ns_Scaleform_GFx_MovieDefImpl_CreateMovieKey {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -12202,7 +12202,7 @@ struct Object
     virtual void* vf10(int, int);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern unsigned char GFxMovieDefImplKeyInterface_Instance[];
 void Scaleform_RefCountImpl_Release(void*);
 void Scaleform_GFx_ResourceKey_ctor_KeyInterface(void*, void*, void*);
@@ -12570,37 +12570,37 @@ struct Root {
 };
 
 struct Movie {
-    virtual void v00(); virtual void ProcessEvent(); virtual void v10(); virtual void v18();
-    virtual void v20(); virtual void v28(); virtual void v30(); virtual void v38();
-    virtual void v40(); virtual void v48(); virtual void v50(); virtual void v58();
-    virtual void v60(); virtual void v68(); virtual void v70(); virtual void v78();
-    virtual void v80(); virtual void v88(); virtual void v90(); virtual void v98();
-    virtual void va0(); virtual void va8(); virtual void vb0(); virtual void vb8();
-    virtual void vc0(); virtual void vc8(); virtual void vd0(); virtual void vd8();
-    virtual void ve0(); virtual void ve8(); virtual void vf0(); virtual void vf8();
-    virtual void v100(); virtual void v108(); virtual void v110(); virtual void v118();
-    virtual void v120(); virtual void v128(); virtual void v130(); virtual void v138();
-    virtual void v140(); virtual void v148(); virtual void v150(); virtual void v158();
-    virtual void v160(); virtual void v168(); virtual void v170(); virtual void v178();
-    virtual void v180(); virtual void v188(); virtual void v190(); virtual void v198();
-    virtual void v1a0(); virtual void v1a8(); virtual void v1b0(); virtual void v1b8();
-    virtual void v1c0(); virtual void v1c8(); virtual void v1d0(); virtual void v1d8();
-    virtual void v1e0(); virtual void v1e8(); virtual void v1f0(); virtual void v1f8();
-    virtual void v200(); virtual void v208();
+    virtual void v00(); virtual void ProcessEvent(); virtual void GetMatrix(); virtual void SetMatrix();
+    virtual void GetMatrix3D(); virtual void SetMatrix3D(); virtual void GetProjectionMatrix3D(); virtual void SetProjectionMatrix3D();
+    virtual void ClearProjectionMatrix3D(); virtual void GetViewMatrix3D(); virtual void SetViewMatrix3D(); virtual void ClearViewMatrix3D();
+    virtual void UpdateViewAndPerspective(); virtual void UpdateTransform3D(); virtual void Has3D(); virtual void GetBlendMode();
+    virtual void SetBlendMode(); virtual void GetRatio(); virtual void SetRatio(); virtual void SetScale9Grid();
+    virtual void PropagateScale9GridExists(); virtual void SetX(); virtual void GetX(); virtual void SetY();
+    virtual void GetY(); virtual void SetZ(); virtual void GetZ(); virtual void SetXScale();
+    virtual void GetXScale(); virtual void SetYScale(); virtual void GetYScale(); virtual void SetZScale();
+    virtual void GetZScale(); virtual void SetRotation(); virtual void GetRotation(); virtual void SetXRotation();
+    virtual void GetXRotation(); virtual void SetYRotation(); virtual void GetYRotation(); virtual void SetFOV();
+    virtual void GetFOV(); virtual void SetFocalLength(); virtual void GetFocalLength(); virtual void SetProjectionCenter();
+    virtual void GetProjectionCenter(); virtual void SetWidth(); virtual void GetWidth(); virtual void SetHeight();
+    virtual void GetHeight(); virtual void GetMouseX(); virtual void GetMouseY(); virtual void GetAcceptAnimMoves();
+    virtual void GetContinueAnimationFlag(); virtual void SetAcceptAnimMoves(); virtual void GetCacheAsBitmap(); virtual void SetCacheAsBitmap();
+    virtual void SetFilters(); virtual void GetFilters(); virtual void SetVisible(); virtual void GetVisible();
+    virtual void ForceShutdown(); virtual void GetBounds(); virtual void GetRectBounds(); virtual void PointTestLocal();
+    virtual void GetTopMostMouseEntity(); virtual void GetCharacterDef();
     virtual Root* GetRoot(); // +0x210
-    virtual void v218(); virtual void v220(); virtual void v228(); virtual void v230();
-    virtual void v238(); virtual void v240(); virtual void v248(); virtual void v250();
-    virtual void v258(); virtual void v260(); virtual void v268(); virtual void v270();
-    virtual void v278(); virtual void v280(); virtual void v288(); virtual void v290();
-    virtual void v298(); virtual void v2a0(); virtual void v2a8(); virtual void v2b0();
-    virtual void v2b8(); virtual void v2c0(); virtual void v2c8(); virtual void v2d0();
-    virtual void v2d8(); virtual void v2e0(); virtual void v2e8(); virtual void v2f0();
-    virtual void v2f8(); virtual void v300(); virtual void v308(); virtual void v310();
-    virtual void v318(); virtual void v320(); virtual void v328(); virtual void v330();
-    virtual void v338(); virtual void v340(); virtual void v348(); virtual void v350();
-    virtual void v358(); virtual void v360(); virtual void v368(); virtual void v370();
-    virtual void v378(); virtual void v380(); virtual void v388(); virtual void v390();
-    virtual void v398(); virtual void v3a0(); virtual void v3a8(); virtual void v3b0();
+    virtual void GetFontManager(); virtual void GetTopParent(); virtual void GetRenderContainer(); virtual void Restart();
+    virtual void AdvanceFrame(); virtual void OnEvent(); virtual void OnEventLoad(); virtual void OnUnloading();
+    virtual void OnEventUnload(); virtual void GetLog(); virtual void IsVerboseAction(); virtual void IsUsedAsMask();
+    virtual void SetStateChangeFlags(); virtual void GetStateChangeFlags(); virtual void GetType(); virtual void CreateNewInstanceName();
+    virtual void GetDrawingContext(); virtual void DoDisplayCallback(); virtual void v2a8(); virtual void v2b0();
+    virtual void IsTabable(); virtual void IsFocusRectEnabled(); virtual void IsFocusEnabled(); virtual void OnFocus();
+    virtual void OnGettingKeyboardFocus(); virtual void OnLosingKeyboardFocus(); virtual void GetFocusRect(); virtual void CloneInternalData();
+    virtual void SetPause(); virtual void OnKeyEvent(); virtual void OnCharEvent(); virtual void OnMouseWheelEvent();
+    virtual void PropagateMouseEvent(); virtual void OnMouseEvent(); virtual void PropagateKeyEvent(); virtual void SetDisplayCallback();
+    virtual void CheckAdvanceStatus(); virtual void PropagateNoAdvanceGlobalFlag(); virtual void PropagateNoAdvanceLocalFlag(); virtual void PropagateFocusGroupMask();
+    virtual void GetCurrentFrame(); virtual void GetLabeledFrame(); virtual void GetFrameLabel(); virtual void GotoFrame();
+    virtual void GetLoadingFrame(); virtual void ExecuteFrame0Events(); virtual void HasLooped(); virtual void SetPlayState();
+    virtual void GetPlayState(); virtual void GetCursorType(); virtual void RemoveDisplayObject(); virtual void AddDisplayObject();
     virtual void OnTarget(Target* t); // +0x3b8
 };
 
@@ -12688,37 +12688,37 @@ struct Root {
 };
 
 struct Movie {
-    virtual void v00(); virtual void ProcessEvent(); virtual void v10(); virtual void v18();
-    virtual void v20(); virtual void v28(); virtual void v30(); virtual void v38();
-    virtual void v40(); virtual void v48(); virtual void v50(); virtual void v58();
-    virtual void v60(); virtual void v68(); virtual void v70(); virtual void v78();
-    virtual void v80(); virtual void v88(); virtual void v90(); virtual void v98();
-    virtual void va0(); virtual void va8(); virtual void vb0(); virtual void vb8();
-    virtual void vc0(); virtual void vc8(); virtual void vd0(); virtual void vd8();
-    virtual void ve0(); virtual void ve8(); virtual void vf0(); virtual void vf8();
-    virtual void v100(); virtual void v108(); virtual void v110(); virtual void v118();
-    virtual void v120(); virtual void v128(); virtual void v130(); virtual void v138();
-    virtual void v140(); virtual void v148(); virtual void v150(); virtual void v158();
-    virtual void v160(); virtual void v168(); virtual void v170(); virtual void v178();
-    virtual void v180(); virtual void v188(); virtual void v190(); virtual void v198();
-    virtual void v1a0(); virtual void v1a8(); virtual void v1b0(); virtual void v1b8();
-    virtual void v1c0(); virtual void v1c8(); virtual void v1d0(); virtual void v1d8();
-    virtual void v1e0(); virtual void v1e8(); virtual void v1f0(); virtual void v1f8();
-    virtual void v200(); virtual void v208();
+    virtual void v00(); virtual void ProcessEvent(); virtual void GetMatrix(); virtual void SetMatrix();
+    virtual void GetMatrix3D(); virtual void SetMatrix3D(); virtual void GetProjectionMatrix3D(); virtual void SetProjectionMatrix3D();
+    virtual void ClearProjectionMatrix3D(); virtual void GetViewMatrix3D(); virtual void SetViewMatrix3D(); virtual void ClearViewMatrix3D();
+    virtual void UpdateViewAndPerspective(); virtual void UpdateTransform3D(); virtual void Has3D(); virtual void GetBlendMode();
+    virtual void SetBlendMode(); virtual void GetRatio(); virtual void SetRatio(); virtual void SetScale9Grid();
+    virtual void PropagateScale9GridExists(); virtual void SetX(); virtual void GetX(); virtual void SetY();
+    virtual void GetY(); virtual void SetZ(); virtual void GetZ(); virtual void SetXScale();
+    virtual void GetXScale(); virtual void SetYScale(); virtual void GetYScale(); virtual void SetZScale();
+    virtual void GetZScale(); virtual void SetRotation(); virtual void GetRotation(); virtual void SetXRotation();
+    virtual void GetXRotation(); virtual void SetYRotation(); virtual void GetYRotation(); virtual void SetFOV();
+    virtual void GetFOV(); virtual void SetFocalLength(); virtual void GetFocalLength(); virtual void SetProjectionCenter();
+    virtual void GetProjectionCenter(); virtual void SetWidth(); virtual void GetWidth(); virtual void SetHeight();
+    virtual void GetHeight(); virtual void GetMouseX(); virtual void GetMouseY(); virtual void GetAcceptAnimMoves();
+    virtual void GetContinueAnimationFlag(); virtual void SetAcceptAnimMoves(); virtual void GetCacheAsBitmap(); virtual void SetCacheAsBitmap();
+    virtual void SetFilters(); virtual void GetFilters(); virtual void SetVisible(); virtual void GetVisible();
+    virtual void ForceShutdown(); virtual void GetBounds(); virtual void GetRectBounds(); virtual void PointTestLocal();
+    virtual void GetTopMostMouseEntity(); virtual void GetCharacterDef();
     virtual Target* GetRoot(); // +0x210
-    virtual void v218(); virtual void v220(); virtual void v228(); virtual void v230();
-    virtual void v238(); virtual void v240(); virtual void v248(); virtual void v250();
-    virtual void v258(); virtual void v260(); virtual void v268(); virtual void v270();
-    virtual void v278(); virtual void v280(); virtual void v288(); virtual void v290();
-    virtual void v298(); virtual void v2a0(); virtual void v2a8(); virtual void v2b0();
-    virtual void v2b8(); virtual void v2c0(); virtual void v2c8(); virtual void v2d0();
-    virtual void v2d8(); virtual void v2e0(); virtual void v2e8(); virtual void v2f0();
-    virtual void v2f8(); virtual void v300(); virtual void v308(); virtual void v310();
-    virtual void v318(); virtual void v320(); virtual void v328(); virtual void v330();
-    virtual void v338(); virtual void v340(); virtual void v348(); virtual void v350();
-    virtual void v358(); virtual void v360(); virtual void v368(); virtual void v370();
-    virtual void v378(); virtual void v380(); virtual void v388(); virtual void v390();
-    virtual void v398(); virtual void v3a0(); virtual void v3a8(); virtual void v3b0();
+    virtual void GetFontManager(); virtual void GetTopParent(); virtual void GetRenderContainer(); virtual void Restart();
+    virtual void AdvanceFrame(); virtual void OnEvent(); virtual void OnEventLoad(); virtual void OnUnloading();
+    virtual void OnEventUnload(); virtual void GetLog(); virtual void IsVerboseAction(); virtual void IsUsedAsMask();
+    virtual void SetStateChangeFlags(); virtual void GetStateChangeFlags(); virtual void GetType(); virtual void CreateNewInstanceName();
+    virtual void GetDrawingContext(); virtual void DoDisplayCallback(); virtual void v2a8(); virtual void v2b0();
+    virtual void IsTabable(); virtual void IsFocusRectEnabled(); virtual void IsFocusEnabled(); virtual void OnFocus();
+    virtual void OnGettingKeyboardFocus(); virtual void OnLosingKeyboardFocus(); virtual void GetFocusRect(); virtual void CloneInternalData();
+    virtual void SetPause(); virtual void OnKeyEvent(); virtual void OnCharEvent(); virtual void OnMouseWheelEvent();
+    virtual void PropagateMouseEvent(); virtual void OnMouseEvent(); virtual void PropagateKeyEvent(); virtual void SetDisplayCallback();
+    virtual void CheckAdvanceStatus(); virtual void PropagateNoAdvanceGlobalFlag(); virtual void PropagateNoAdvanceLocalFlag(); virtual void PropagateFocusGroupMask();
+    virtual void GetCurrentFrame(); virtual void GetLabeledFrame(); virtual void GetFrameLabel(); virtual void GotoFrame();
+    virtual void GetLoadingFrame(); virtual void ExecuteFrame0Events(); virtual void HasLooped(); virtual void SetPlayState();
+    virtual void GetPlayState(); virtual void GetCursorType(); virtual void RemoveDisplayObject(); virtual void AddDisplayObject();
     virtual void OnTarget(Target* t); // +0x3b8
 };
 
@@ -13137,7 +13137,7 @@ namespace ns_Scaleform_HashsetCachedNodeEntry_Free_StringLH {
 // generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
 struct Object;
 struct Object2;
-struct Object3;
+struct MemoryHeap;
 
 struct Object
 {
@@ -13152,7 +13152,7 @@ struct Object2
     int m8; // +0x8
 };
 
-struct Object3
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -13170,7 +13170,7 @@ struct Object3
 };
 
 
-extern Object3* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // src: PC_PDB_2019 names a HashsetCachedNodeEntry<HashNode<String, bool, ...>>::Free here, but that layout keeps the
 // string at +0x10 while this body frees one at +0x18 (a shared folded body), so the placeholder stays
@@ -13490,10 +13490,10 @@ uint64_t * Scaleform_GFx_StateBag_GetAS2Support(int64_t *argument1,uint64_t *arg
 
 // @f4 0x1421f93e0
 namespace ns_Scaleform_GFx_StateBag_GetAS3Support {
-struct Object;
+struct StateBag;
 struct Object2;
 
-struct Object
+struct StateBag
 {
     virtual void vf0();
     virtual void vf1();
@@ -13507,7 +13507,7 @@ struct Object2
 };
 
 
-void* Scaleform_GFx_StateBag_GetAS3Support(Object* apArg1, Object2* apArg2)
+void* Scaleform_GFx_StateBag_GetAS3Support(StateBag* apArg1, Object2* apArg2)
 {
     apArg2->m0 = apArg1->vf3(0x27);
     return apArg2;
@@ -17224,15 +17224,15 @@ struct Resource;
 struct Resource
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual unsigned char vf2();
+    virtual void GetKey();
+    virtual unsigned char GetResourceTypeCode();
     int GetResourceUse();
 };
 
 
 int Resource::GetResourceUse()
 {
-    return vf2();
+    return GetResourceTypeCode();
 }
 }   // namespace ns_Scaleform_GFx_Resource_GetResourceUse
 
@@ -17281,29 +17281,29 @@ struct BindTaskData
 struct MovieDataDef
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
+    virtual void GetKey();
+    virtual void GetResourceTypeCode();
+    virtual void GetResourceReport();
+    virtual void GetType();
+    virtual void Display();
+    virtual void DefPointTestLocal();
+    virtual void GetBoundsLocal();
+    virtual void GetRectBoundsLocal();
+    virtual void GetVersion();
+    virtual void GetFrameCount();
+    virtual void GetPlaylist();
+    virtual void GetInitActions();
+    virtual void GetLabeledFrame();
+    virtual void GetFrameLabel();
+    virtual void GetFrameLabels();
+    virtual void GetLoadingFrame();
+    virtual void GetSWFFlags();
 };
 
 
 void Scaleform_GFx_MovieDefImpl_GetSWFFlags(MovieDefImpl* apArg1)
 {
-    apArg1->m38->pDataDef->vf17();
+    apArg1->m38->pDataDef->GetSWFFlags();
 }
 }   // namespace ns_Scaleform_GFx_MovieDefImpl_GetSWFFlags
 

@@ -731,18 +731,18 @@ extern "C" int BSPackedCombinedGeomDataExtra_lambda_39f59bf9_operator_call(Cls* 
 
 // @f4 0x1428465c0
 namespace ns_BSPackedCombinedGeomDataExtra_lambda_ac2aa2e0_operator_call {
-class Service {
+class IRendererResourceManager {
 public:
     virtual void Unk00();
     virtual void Unk01();
     virtual void Unk02();
     virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
+    virtual void CreateTriShapeRendererData();
+    virtual void CreateSubIndexTriShape();
+    virtual void IncRefTriShape();
     virtual void Notify();  // slot 7
 };
-extern Service* IRendererResourceManager_pInstance;
+extern IRendererResourceManager* IRendererResourceManager_pInstance;
 struct Object {
     char pad00[0xa8];
     bool active;  // A8
@@ -1518,26 +1518,26 @@ void CreateNS_BSPackedCombinedSharedGeomDataExtra_Create(void)
 
 // @f4 0x1428476f0
 namespace ns_BSPackedCombinedGeomDataExtra_lambda_77732676_operator_call {
-struct OutputStream {
+struct NiBinaryStream {
     virtual void slot_00();
     virtual void slot_08();
-    virtual void slot_10();
-    virtual void slot_18();
-    virtual void slot_20();
-    virtual void slot_28();
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
+    virtual void DoRead();
     virtual uint64_t Write(const void* source, uint64_t size);
 
-    uint64_t bytesWritten;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
 struct SaveContext {
-    uint64_t field_00;
+    uint64_t m_options;
     char field_08[0x398];
-    OutputStream* stream;
+    NiBinaryStream* stream;
 
     void Write(const void* source, uint64_t size) {
-        OutputStream* output = stream;
-        output->bytesWritten += output->Write(source, size);
+        NiBinaryStream* output = stream;
+        output->m_uiAbsoluteCurrentPos += output->Write(source, size);
     }
 };
 
@@ -2714,7 +2714,7 @@ struct MapEntry
 {
     void* key;                      // 0x00
     uint32_t value;                 // 0x08
-    uint32_t unk0c;
+    uint32_t Flags;
     MapEntry* next;       // 0x10
 };
 
@@ -2798,20 +2798,20 @@ protected:
 extern MemoryManager MemoryManager_Instance_cbuffer;   // the engine memory manager
 extern unsigned int MemoryManager_Instance_uiinitFence;    // its initialisation state
 
-class Renderer
+class IRendererResourceManager
 {
 public:
     virtual void v00();
     virtual void v08();
     virtual void v10();
     virtual void v18();
-    virtual void v20();
-    virtual void v28();
-    virtual void v30();
+    virtual void CreateTriShapeRendererData();
+    virtual void CreateSubIndexTriShape();
+    virtual void IncRefTriShape();
     virtual void ReleaseTriShape(BSGraphics::TriShape* apShape);
 };
 
-extern Renderer* IRendererResourceManager_pInstance;
+extern IRendererResourceManager* IRendererResourceManager_pInstance;
 
 
 // The KillTable functor (a lambda capturing its owner).
@@ -3410,7 +3410,7 @@ namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSGraphics_TriSha
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSGraphics_TriShape_BSPackedCombinedGeomDataExtra_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)

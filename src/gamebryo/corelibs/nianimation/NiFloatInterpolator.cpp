@@ -670,19 +670,19 @@ void CreateNS_NiFloatInterpolator_Create(void)
 
 // @f4 0x141c1e330
 namespace ns_NiFloatInterpolator_dtor {
-struct RefCounted
+struct NiRefObject
 {
 	virtual void* Dtor(unsigned int auiFlags);
 	virtual void DeleteThis();
-	long iRefCount;
+	long m_uiRefCount;
 };
 
 void NiKeyBasedInterpolator_dtor(void* apThis);
 
 void NiFloatInterpolator_dtor(char* apThis)
 {
-	RefCounted* pObject = *reinterpret_cast<RefCounted**>(apThis + 0x20);
-	if (pObject && _InterlockedDecrement(&pObject->iRefCount) == 0)
+	NiRefObject* pObject = *reinterpret_cast<NiRefObject**>(apThis + 0x20);
+	if (pObject && _InterlockedDecrement(&pObject->m_uiRefCount) == 0)
 		pObject->DeleteThis();
 	NiKeyBasedInterpolator_dtor(apThis);
 }
@@ -735,9 +735,9 @@ class NiKeyBasedInterpolator;
 void NiKeyBasedInterpolator_dtor(NiKeyBasedInterpolator* object);  // NiKeyBasedInterpolator's destructor
 
 // src: modding community (NiRefObject: reference count at +8, DeleteThis is vtable slot 1)
-class NiFloatInterpolatorMemberRef {
+class NiRefObject {
 public:
-    virtual ~NiFloatInterpolatorMemberRef();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
 
     volatile long refCount;  // 08
@@ -749,14 +749,14 @@ struct NiFloatInterpolatorDtorView {
     void* unk08;
     void* unk10;
     void* unk18;
-    NiFloatInterpolatorMemberRef* member;  // 20
+    NiRefObject* member;  // 20
 };
 
 // src: RTTI (slot 0 of NiFloatInterpolator's vtable: its scalar deleting destructor, written out). Releases the reference at
 // +0x20 (an NiPointer), runs NiKeyBasedInterpolator's destructor, and returns the memory to the engine heap when bit 0 of flags is set.
 void* ScalarDeletingDestructor(NiFloatInterpolatorDtorView* object, unsigned int flags)
 {
-    NiFloatInterpolatorMemberRef* member = object->member;
+    NiRefObject* member = object->member;
     if (member && _InterlockedDecrement(&member->refCount) == 0) {
         member->DeleteThis();
     }

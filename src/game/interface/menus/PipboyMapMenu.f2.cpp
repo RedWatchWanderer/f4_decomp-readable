@@ -46,8 +46,8 @@ struct CameraNode {
   char transformState[0x54];
   NiPoint3 translation;
 };
-struct CameraController {
-  virtual ~CameraController();
+struct TESCamera {
+  virtual ~TESCamera();
   virtual void update();
   virtual void reset();
   virtual void initialize();
@@ -55,14 +55,14 @@ struct CameraController {
 };
 struct Viewport {
   char viewState[0x1a0];
-  CameraController controller;
+  TESCamera controller;
   Camera *camera;
 };
 extern Viewport *nsPipboy_LocalMap_pMapRenderer;
 extern BSSpinLock nsPipboy_LocalMap_RendererLock;
 extern const NiPoint3 NiPoint3_ZERO;
 extern void BSSpinLock_Lock(BSSpinLock *, const char *);
-extern bool TESCamera_GetCameraRoot(CameraController *, CameraNode **);
+extern bool TESCamera_GetCameraRoot(TESCamera *, CameraNode **);
 
 void nsPipboy_LocalMap_GetLocalMapCameraExtents(NiPoint3 &arTopLeft, NiPoint3 &arTopRight, NiPoint3 &arBottomLeft) {
   if (nsPipboy_LocalMap_pMapRenderer) {

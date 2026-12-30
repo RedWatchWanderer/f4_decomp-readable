@@ -57,15 +57,15 @@ void finishLoadedObjecthkbFootIkDriverInfo(void* p)
 
 // @f4 0x1419b40d0
 namespace ns_cleanupLoadedObjecthkbFootIkDriverInfo {
-struct Object;
+struct hkbFootIkDriverInfo;
 
-struct Object
+struct hkbFootIkDriverInfo
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthkbFootIkDriverInfo(Object* p)
+void cleanupLoadedObjecthkbFootIkDriverInfo(hkbFootIkDriverInfo* p)
 {
     p->vf0(0);
 }
@@ -199,16 +199,16 @@ template struct hkArray<Elem>;
 
 // @f4 0x1419b41b0
 namespace ns_hkbFootIkDriverInfo_dtor {
-class Object {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
-extern Object hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 extern const void* const hkBaseObject_vftable[];
 
 struct Leg {
@@ -230,8 +230,8 @@ void hkbFootIkDriverInfo_dtor(hkbFootIkDriverInfo* object)
     {
         uint32_t entryCount = static_cast<uint32_t>(object->m_legs_m_capacityAndFlags) & 0x3fffffffu;
         uint32_t bytes = entryCount * 80;
-        Object* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->unk20(object->m_legs_m_data, bytes);
+        hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
+        allocator->bufFree(object->m_legs_m_data, bytes);
     }
     object->m_legs_m_data = 0;
     object->m_legs_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);

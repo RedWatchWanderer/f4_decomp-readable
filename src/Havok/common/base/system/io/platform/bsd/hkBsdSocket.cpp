@@ -154,7 +154,7 @@ struct Object2;
 struct Object3;
 struct Object4;
 struct Object5;
-struct Object6;
+struct hkBsdSocket;
 struct Object7;
 
 struct Object
@@ -185,14 +185,14 @@ struct Object5
     void* m0;
 };
 
-struct Object6
+struct hkBsdSocket
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void isOk();
+    virtual void close();
     uint8_t pad8[0x38];
     unsigned long long m40;
 };
@@ -222,7 +222,7 @@ extern "C" __declspec(dllimport) Object4* __stdcall gethostbyname(const char*);
 extern "C" __declspec(dllimport) int __stdcall connect(unsigned long long, void*, int);
 extern "C" __declspec(dllimport) int __stdcall WSAGetLastError();
 
-void* hkBsdSocket_connect(Object6* self, Object3* ret, Object* servername, int portNumber)
+void* hkBsdSocket_connect(hkBsdSocket* self, Object3* ret, Object* servername, int portNumber)
 {
     SockAddrIn server;
     char scratch;
@@ -275,7 +275,7 @@ doconnect:
             ret->m0 = 0;
             return ret;
         }
-        self->vf5();
+        self->close();
         tail_p2:
         ret->m0 = 1;
     return ret;
@@ -488,15 +488,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkBsdSocket_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {

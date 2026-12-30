@@ -38,14 +38,14 @@ void finishLoadedObjecthclCapsuleShape(Object* p)
 namespace ns_cleanupLoadedObjecthclCapsuleShape {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hclCapsuleShape;
 
-struct Object
+struct hclCapsuleShape
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthclCapsuleShape(Object* p)
+void cleanupLoadedObjecthclCapsuleShape(hclCapsuleShape* p)
 {
     p->vf0(0);
 }
@@ -155,11 +155,11 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
 // Stand-ins (Q5 flagged until include/ has the classes).
-class DispatchTarget {
+class hkMemoryAllocator {
 public:
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2(void*, uint32_t);
+    virtual void blockAlloc();
+    virtual void blockFree(void*, uint32_t);
 };
 
 class Cls {
@@ -179,8 +179,8 @@ void Cls::hclShape_operator_delete(uint64_t nbytes)
         idx = w;
     }
     void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    DispatchTarget* tgt = *(DispatchTarget**)((char*)tls + 0x58);
-    tgt->Slot2(this, (uint32_t)idx);
+    hkMemoryAllocator* tgt = *(hkMemoryAllocator**)((char*)tls + 0x58);
+    tgt->blockFree(this, (uint32_t)idx);
 }
 }   // namespace ns_hclShape_operator_delete
 

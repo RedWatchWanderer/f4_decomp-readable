@@ -227,7 +227,7 @@ struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
 };
-class DispatchInterface_34 {
+class BSAnimationGraphManager {
 public:
 
     virtual uint64_t Invoke(uint32_t) = 0;
@@ -246,7 +246,7 @@ bool ExtraAnimGraphManager_QAnimationGraphManager(uint64_t self, uint64_t arRetu
             const uint32_t atomicValue381 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value101)->value));
             if (!(atomicValue381 != 0)) {
                 const uint64_t value441 = *reinterpret_cast<const uint64_t*>(value101);
-                reinterpret_cast<DispatchInterface_34*>(value101)->Invoke(1);
+                reinterpret_cast<BSAnimationGraphManager*>(value101)->Invoke(1);
             }
         }
     }
@@ -6261,10 +6261,10 @@ void ExtraSavedAnimation::DeleteBuffer()
 
 // @f4 0x1400bcbb0
 namespace ns_ExtraSavedHavokData_ctor {
-struct Ptr { void* p; Ptr() : p(0) {} };
+struct BGSLoadGameSubBuffer { void* p; BGSLoadGameSubBuffer() : p(0) {} };
 struct BSExtraData { virtual ~BSExtraData(); BSExtraData* next; unsigned short flags; unsigned char type;
   BSExtraData(unsigned char t) : next(0), flags(0), type(t) {} };
-struct ExtraSavedHavokData : BSExtraData { Ptr data; ExtraSavedHavokData(); virtual ~ExtraSavedHavokData(); };
+struct ExtraSavedHavokData : BSExtraData { BGSLoadGameSubBuffer data; ExtraSavedHavokData(); virtual ~ExtraSavedHavokData(); };
 ExtraSavedHavokData::ExtraSavedHavokData() : BSExtraData(0x3c) {  }
 }   // namespace ns_ExtraSavedHavokData_ctor
 
@@ -10015,7 +10015,7 @@ bool ExtraModRank_CompareImpl(char* apA, char* apB)
 namespace ns_ExtraTextDisplayData_ParseDisplayName {
 class TESQuest;
 // Stand-in for the polymorphic source object reached through the second argument.
-struct SourceFunctor {
+struct TESFullName {
     virtual void step0();
     virtual void step1();
     virtual void step2();
@@ -10033,7 +10033,7 @@ struct BGSMessage {
     TESFileArray* SourceFiles;
     void* unk10;
     void* unk18;
-    SourceFunctor functor;
+    TESFullName functor;
 };
 
 struct NameValue {
@@ -12887,12 +12887,12 @@ extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
 // A BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>, its vtable set by hand.
-struct Unknown_Functor {
+struct IAllocatorFunctor {
     const void* const* vtable;
     BSTArrayHeapAllocator* allocator;
 };
 
-bool BSTArrayBase_SetAllocSize(BSTArrayBase* base, Unknown_Functor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
+bool BSTArrayBase_SetAllocSize(BSTArrayBase* base, IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 
 // The base of every form.  src: RTTI (TESForm), modding community (layout)
@@ -12961,7 +12961,7 @@ struct Unknown_Array {
 public:
     void SetAllocSize(uint32_t count)
     {
-        Unknown_Functor functor;
+        IAllocatorFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         functor.allocator = &allocator;
         BSTArrayBase_SetAllocSize(&base, functor, allocator.capacity, count, sizeof(Unknown_Tuple));
@@ -12969,7 +12969,7 @@ public:
 
     void Add(const Unknown_Tuple& item)
     {
-        Unknown_Functor functor;
+        IAllocatorFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         functor.allocator = &allocator;
         uint32_t index = base.AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), allocator.capacity, sizeof(Unknown_Tuple));
@@ -13145,7 +13145,7 @@ struct BSAnimationGraphManager
     long uiRefCount;
 };
 
-struct ManagerProvider
+struct IAnimationGraphManagerHolder
 {
     virtual void unk00();
     virtual void unk08();
@@ -13154,25 +13154,25 @@ struct ManagerProvider
     virtual bool unk20(BSAnimationGraphManager*& manager);
 };
 
-struct HandleRef
+struct NiRefObject
 {
     virtual void unk00();
     virtual void unk08();
-    long refCount;
+    long m_uiRefCount;
 };
 
 struct ReferenceObject
 {
     char unk00[0x20];
-    HandleRef handleRef;
+    NiRefObject handleRef;
     char unk30[0x18];
-    ManagerProvider provider;
+    IAnimationGraphManagerHolder provider;
 };
 
 struct TESObjectREFR
 {
     char unk00[0x48];
-    ManagerProvider provider;
+    IAnimationGraphManagerHolder provider;
 };
 
 struct ExtraScriptedAnimDependence
@@ -13220,8 +13220,8 @@ void ExtraScriptedAnimDependence::FinishLoadGame(TESObjectREFR& holder)
                     if (refr->provider.unk20(dependentManager))
                         BSAnimationGraphManager_AddDependentManager(spselfManager, &dependentManager, true);
 
-                    HandleRef* handleRef = &refr->handleRef;
-                    long remaining = _InterlockedExchangeAdd(&handleRef->refCount, -1);
+                    NiRefObject* handleRef = &refr->handleRef;
+                    long remaining = _InterlockedExchangeAdd(&handleRef->m_uiRefCount, -1);
                     if ((remaining - 1) & 0x3ff)
                     {
                     }
@@ -13407,7 +13407,7 @@ public:
 
     virtual uint64_t Invoke(uint32_t) = 0;
 };
-class DispatchInterface_36 {
+class IOTask {
 public:
 
     virtual uint64_t Invoke(uint32_t) = 0;
@@ -13425,7 +13425,7 @@ void ExtraRaceData_dtor(uint64_t self)
         const uint32_t atomicValue401 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At30*>(value231)->value));
         if (!(atomicValue401 != 0)) {
             const uint64_t value461 = *reinterpret_cast<const uint64_t*>(value231);
-            reinterpret_cast<DispatchInterface_36*>(value231)->Invoke(1);
+            reinterpret_cast<IOTask*>(value231)->Invoke(1);
         }
     }
     const uint64_t value561 = *reinterpret_cast<const uint64_t*>(self + 0x18);
@@ -14312,7 +14312,7 @@ public:
 
     virtual uint64_t Invoke(uint32_t) = 0;
 };
-class DispatchInterface_36 {
+class IOTask {
 public:
 
     virtual uint64_t Invoke(uint32_t) = 0;
@@ -14330,7 +14330,7 @@ void ExtraPowerArmorPreload_dtor(uint64_t self)
         const uint32_t atomicValue401 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At30*>(value231)->value));
         if (!(atomicValue401 != 0)) {
             const uint64_t value461 = *reinterpret_cast<const uint64_t*>(value231);
-            reinterpret_cast<DispatchInterface_36*>(value231)->Invoke(1);
+            reinterpret_cast<IOTask*>(value231)->Invoke(1);
         }
     }
     const uint64_t value561 = *reinterpret_cast<const uint64_t*>(self + 0x18);

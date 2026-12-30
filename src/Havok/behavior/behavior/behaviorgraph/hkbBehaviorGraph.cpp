@@ -27,19 +27,19 @@ namespace ns_hkbBehaviorGraph_dtor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned);
 extern unsigned hkMemoryRouter_s_memoryRouter;
 extern void* hkbBehaviorGraph_vftable[];extern void* hkBaseObject_vftable[];
-struct Heap;struct HeapVtable{void* v0;void* v1;void* v2;void* v3;void (*Free)(Heap*,void*,int);};struct Heap{HeapVtable* vtable;void Free(void* p,int n){vtable->Free(this,p,n);}};extern Heap hkContainerHeapAllocator_s_alloc;
+struct Heap;struct HeapVtable{void* v0;void* v1;void* getClassType;void* v3;void (*Free)(Heap*,void*,int);};struct Heap{HeapVtable* vtable;void Free(void* p,int n){vtable->Free(this,p,n);}};extern Heap hkContainerHeapAllocator_s_alloc;
 struct Array{void* data;int count,capacity;void Clear(int stride){count=0;if(capacity>=0)hkContainerHeapAllocator_s_alloc.Free(data,(capacity&0x3fffffff)*stride);data=0;capacity=0x80000000u;}};
-struct Ref {virtual void Delete(unsigned);virtual void v1();virtual void v2();virtual void Release();union{long refs;struct{unsigned short count,flags;};};void Drop(){if(flags){long old,next;do{old=refs;next=(old&0xffff0000)|((old-1)&0xffff);}while(_InterlockedCompareExchange(&refs,next,old)!=old);if((unsigned short)next==0)Release();}}};
-inline void Reset(Ref*& p){if(p)p->Drop();p=0;}
-struct Pool {virtual void v0();virtual void v1();virtual void Free(void*,unsigned);};struct TLS {void* fields[11];Pool* pool;};
+struct hkbNode {virtual void Delete(unsigned);virtual void v1();virtual void getClassType();virtual void Release();union{long refs;struct{unsigned short count,flags;};};void Drop(){if(flags){long old,next;do{old=refs;next=(old&0xffff0000)|((old-1)&0xffff);}while(_InterlockedCompareExchange(&refs,next,old)!=old);if((unsigned short)next==0)Release();}}};
+inline void Reset(hkbNode*& p){if(p)p->Drop();p=0;}
+struct hkMemoryAllocator {virtual void v0();virtual void blockAlloc();virtual void Free(void*,unsigned);};struct TLS {void* fields[11];hkMemoryAllocator* pool;};
 inline void PoolFree(void* p,unsigned bytes){((TLS*)TlsGetValue(hkMemoryRouter_s_memoryRouter))->pool->Free(p,bytes);}
 extern Heap hkContainerTempAllocator_s_alloc;
-struct TypedRef:Ref {char fields10[0x32];unsigned char kind;};
+struct TypedRef:hkbNode {char fields10[0x32];unsigned char kind;};
 struct hkbNodeInfo{void* unknown;TypedRef* target;};struct Entries{hkbNodeInfo** data;int count,capacity;};
-struct MapPair{long long key;Ref* value;};
+struct MapPair{long long key;hkbNode* value;};
 struct Map{MapPair* data;int count,last;int Next(int i){for(;i<=last;++i){if(data[i].key!=-1)break;}return i;}void hkMapBase_clearAndDeallocate_uint64(Heap*);void hkMapBase_dtor_uint64();void Destroy(){hkMapBase_clearAndDeallocate_uint64(&hkContainerHeapAllocator_s_alloc);hkMapBase_dtor_uint64();PoolFree(this,16);}};
 struct hkbBehaviorGraph;
-struct LocalPair{Ref* object;void* value;};
+struct LocalPair{hkbNode* object;void* value;};
 struct LocalArray{LocalPair* data;int count,capacity;LocalArray():data(0),count(0),capacity(0x80000000u){}void Clear(){count=0;if(capacity>=0)hkContainerTempAllocator_s_alloc.Free(data,(capacity&0x3fffffff)*16);}};
 struct hkbGenerator{void hkbUtils_collectNodesLeafFirst(hkbBehaviorGraph*,unsigned,LocalArray*);};
 void hkDeepCopier_freeDeepCopy(void*,hkbGenerator*);
@@ -51,17 +51,17 @@ Array a90;
 Map* pa0;
 Array aa8;
 hkPseudoRandomGenerator* m_pseudoRandomGenerator;
-Ref* pc0;
-Ref* pc8;
-Ref* pd0;
+hkbNode* pc0;
+hkbNode* pc8;
+hkbNode* pd0;
 hkbGenerator* pd8;
 Entries* pe0;
-Ref* pe8;
-Ref* pf0;
-Ref* pf8;
-Ref* p100;
-Ref* p108;
-Ref* p110;
+hkbNode* pe8;
+hkbNode* pf0;
+hkbNode* pf8;
+hkbNode* p100;
+hkbNode* p108;
+hkbNode* p110;
 Map* p118;
 Map* p120;
 Array a128;
@@ -1074,7 +1074,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -1084,7 +1084,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hkaDefaultAnimationControl_operator_new(unsigned long long nbytes)
@@ -1104,7 +1104,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -1114,7 +1114,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hkbBehaviorGraph_operator_new(unsigned long long nbytes)
@@ -1150,7 +1150,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -1160,7 +1160,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hkbNodeInternalStateInfo_operator_new(unsigned long long nbytes)
@@ -1180,7 +1180,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -1190,7 +1190,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hkbReferencedGeneratorSyncInfo_operator_new(unsigned long long nbytes)
@@ -1210,7 +1210,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -1220,7 +1220,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hkbVariableValueSet_operator_new_hkbBehaviorGraph(unsigned long long nbytes)
@@ -1681,17 +1681,17 @@ public:
     unsigned short m_memSizeAndFlags;
 };
 
-class MemoryAllocator {
+class hkMemoryAllocator {
 public:
     virtual void Method0();
-    virtual void Method1();
+    virtual void blockAlloc();
     virtual void Free(void* p, unsigned int size);
 };
 
 class MemoryRouter {
 public:
     char m_pad[0x58];
-    MemoryAllocator* m_allocator;
+    hkMemoryAllocator* m_allocator;
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
@@ -2131,7 +2131,7 @@ int64_t hkPointerMap_scalar_deleting_dtor_hkbStateListener(int64_t argument1,uin
 namespace ns_hkRefVariant_scalar_deleting_dtor {
 struct hkRefVariant;
 struct Object2;
-struct Object3;
+struct hkMemoryAllocator;
 
 class hkReferencedObject;
 struct hkRefVariant
@@ -2142,14 +2142,14 @@ struct hkRefVariant
 struct Object2
 {
     uint8_t pad0[0x58];
-    Object3* m58; // +0x58
+    hkMemoryAllocator* m58; // +0x58
 };
 
-struct Object3
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2(hkRefVariant*, int);
+    virtual void blockAlloc();
+    virtual void blockFree(hkRefVariant*, int);
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
@@ -2183,7 +2183,7 @@ hkRefVariant* hkRefVariant_scalar_deleting_dtor(hkRefVariant* apArg1, int apArg2
     apArg1->m_pntr = 0;
     if ((apArg2 & 1) != 0)
     {
-        TlsGetValue(hkMemoryRouter_s_memoryRouter)->m58->vf2(apArg1, 8);
+        TlsGetValue(hkMemoryRouter_s_memoryRouter)->m58->blockFree(apArg1, 8);
     }
     return apArg1;
 }
@@ -2195,15 +2195,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkbBehaviorGraph_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -2224,15 +2224,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkbNodeInternalStateInfo_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -2253,15 +2253,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkbVariableValueSet_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -3785,14 +3785,14 @@ public:
     hkbBehaviorGraph* m_behavior;           // 0x10
 };
 
-class hkbListener
+class IBehaviorGraphSymbolSwapSingleton
 {
 public:
     virtual void v0();
-    virtual void v1();
+    virtual void OnCloneImpl();
     virtual void OnBehaviorActivated(const hkbContext& context, hkbBehaviorGraph* graph);   // 0x10
 };
-extern hkbListener* IBehaviorGraphSymbolSwapSingleton_pInstance;
+extern IBehaviorGraphSymbolSwapSingleton* IBehaviorGraphSymbolSwapSingleton_pInstance;
 
 template <class T>
 struct hkArrayOfPointers
@@ -3942,14 +3942,14 @@ public:
 class hkbGenerator : public hkbNode {
 };
 class hkbVariableValueSet : public hkReferencedObject {};
-class hkbBehaviorGraphListener {
+class IBehaviorGraphSymbolSwapSingleton {
 public:
     virtual void VUnk000();
     virtual void VUnk001();
     virtual void VUnk002();
     virtual void deactivated(const hkbContext& context, class hkbBehaviorGraph* graph);
 };
-extern hkbBehaviorGraphListener* IBehaviorGraphSymbolSwapSingleton_pInstance;
+extern IBehaviorGraphSymbolSwapSingleton* IBehaviorGraphSymbolSwapSingleton_pInstance;
 
 class hkbBehaviorGraph : public hkbGenerator {
 public:
@@ -4096,20 +4096,20 @@ void hkbBehaviorGraph::getChildren(int flags, ChildrenInfo& childrenInfo) {
 // @f4 0x14173bb90
 namespace ns_hkbBehaviorGraph_cloneNode {
 struct Object;
-struct Object2;
+struct hkMemoryAllocator;
 struct hkbBehaviorGraph;
-struct Object4;
+struct IBehaviorGraphSymbolSwapSingleton;
 
 struct Object
 {
     uint8_t pad0[0x58];
-    Object2* m58; // +0x58
+    hkMemoryAllocator* m58; // +0x58
 };
 
-struct Object2
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void* vf1(int);
+    virtual void* blockAlloc(int);
 };
 
 struct hkbBehaviorGraph
@@ -4118,13 +4118,13 @@ struct hkbBehaviorGraph
     void* m_userData; // +0x30
 };
 
-struct Object4
+struct IBehaviorGraphSymbolSwapSingleton
 {
     virtual void vf0();
-    virtual void vf1(void*, void*, void*);
+    virtual void OnCloneImpl(void*, void*, void*);
 };
 
-extern Object4* IBehaviorGraphSymbolSwapSingleton_pInstance;
+extern IBehaviorGraphSymbolSwapSingleton* IBehaviorGraphSymbolSwapSingleton_pInstance;
 extern int hkMemoryRouter_s_memoryRouter;
 void* hkbBehaviorGraph_ctor(void*, void*);
 extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int, void*);
@@ -4132,7 +4132,7 @@ extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int, void*);
 void* hkbBehaviorGraph_cloneNode(hkbBehaviorGraph* apArg1, void* rootBehavior)
 {
     Object* result = (Object*)(TlsGetValue(hkMemoryRouter_s_memoryRouter, rootBehavior));
-    void* result2 = result->m58->vf1(0x1b0);
+    void* result2 = result->m58->blockAlloc(0x1b0);
     void* value5;
     if (result2 != 0)
     {
@@ -4145,7 +4145,7 @@ void* hkbBehaviorGraph_cloneNode(hkbBehaviorGraph* apArg1, void* rootBehavior)
     }
     if ((apArg1->m_userData != 0 && value5 != 0) && IBehaviorGraphSymbolSwapSingleton_pInstance != 0)
     {
-        IBehaviorGraphSymbolSwapSingleton_pInstance->vf1(rootBehavior, apArg1, value5);
+        IBehaviorGraphSymbolSwapSingleton_pInstance->OnCloneImpl(rootBehavior, apArg1, value5);
     }
     return value5;
 }
@@ -4186,7 +4186,7 @@ struct hkbCharacter;
 struct hkbBehaviorGraph;
 struct Object4;
 struct Object5;
-struct Object6;
+struct hkMemoryAllocator;
 struct hkbGeneratorSyncInfo;
 
 struct hkbContext
@@ -4220,13 +4220,13 @@ struct Object4
 struct Object5
 {
     uint8_t pad0[0x58];
-    Object6* m58; // +0x58
+    hkMemoryAllocator* m58; // +0x58
 };
 
-struct Object6
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void* vf1(int);
+    virtual void* blockAlloc(int);
 };
 
 struct hkbGeneratorSyncInfo
@@ -4255,7 +4255,7 @@ void hkbBehaviorGraph::updateSync(const hkbContext& context)
     {
         void* value3 = result->m78;
         Object5* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        void* result3 = result2->m58->vf1(0xa8);
+        void* result3 = result2->m58->blockAlloc(0xa8);
         void* value7 = result3;
         if (result3 != 0)
         {

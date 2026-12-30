@@ -509,7 +509,7 @@ CombatInventoryItem::TYPE CombatEquipment::GetItemType(unsigned short ausSlots) 
 namespace ns_CombatEquipment_Clear {
 struct CombatEquipment;
 struct Object2;
-struct Object3;
+struct NiRefObject;
 
 struct CombatEquipment
 {
@@ -527,14 +527,14 @@ struct CombatEquipment
 
 struct Object2
 {
-    Object3* m0;
+    NiRefObject* m0;
 };
 
-struct Object3
+struct NiRefObject
 {
     virtual void vf0() throw();
-    virtual void vf1();
-    int m8;
+    virtual void DeleteThis();
+    int m_uiRefCount;
 };
 
 extern float fCombatMaximumRange_uValue_str;
@@ -554,11 +554,11 @@ void CombatEquipment::Clear()
             {
                 if (cur->m0 != 0)
                 {
-                    Object3* value5 = (&cur->m0)[0];
-                    long count0 = _InterlockedDecrement((long*)&cur->m0->m8);
+                    NiRefObject* value5 = (&cur->m0)[0];
+                    long count0 = _InterlockedDecrement((long*)&cur->m0->m_uiRefCount);
                     if (0 == count0)
                     {
-                        value5->vf1();
+                        value5->DeleteThis();
                     }
                 }
                 cur = (Object2*)(0x8 + (uint8_t*)cur);
@@ -643,7 +643,7 @@ class BGSLoadFormBuffer;
 struct CombatEquipment;
 struct Object2;
 struct Object3;
-struct Object4;
+struct CombatInventoryItem;
 
 struct CombatEquipment
 {
@@ -663,7 +663,7 @@ struct CombatEquipment
 
 struct Object2
 {
-    Object4* m0;
+    CombatInventoryItem* m0;
 };
 
 struct Object3
@@ -672,26 +672,26 @@ struct Object3
     int m8;
 };
 
-struct Object4
+struct CombatInventoryItem
 {
     virtual void vf0();
-    virtual void* vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual unsigned char vf16();
-    int m8;
+    virtual void* DeleteThis();
+    virtual void GetObjectType();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void GetMinRange();
+    virtual void GetMaxRange();
+    virtual void GetOptimalRange();
+    virtual void GetEquipRange();
+    virtual void CalculateScore();
+    virtual void Clone();
+    virtual void CheckBusy();
+    virtual void CheckShouldEquip();
+    virtual void GetResource();
+    virtual void Equip();
+    virtual void Unequip();
+    virtual unsigned char IsValid();
+    int m_uiRefCount;
 };
 
 extern "C" int BGSLoadGameBuffer_LoadVariableSizedValue(void*);
@@ -714,22 +714,22 @@ void CombatEquipment::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
             Object3* loaded = CombatObjectT_Load_CombatFormObject_BGSSaveFormBuffer(apLoadGameBuffer);
             if (item->m0 != (void*)loaded)
             {
-                Object4* old = item->m0;
+                CombatInventoryItem* old = item->m0;
                 if (loaded != 0)
                 {
                     _InterlockedIncrement((long*)&loaded->m8);
                 }
-                item->m0 = (Object4*)loaded;
+                item->m0 = (CombatInventoryItem*)loaded;
                 if (old != 0)
                 {
-                    long count0 = _InterlockedDecrement((long*)&old->m8);
+                    long count0 = _InterlockedDecrement((long*)&old->m_uiRefCount);
                     if (count0 == 0)
                     {
-                        old->vf1();
+                        old->DeleteThis();
                     }
                 }
             }
-            if (item->m0->vf16() == 0)
+            if (item->m0->IsValid() == 0)
             {
                 BSTArray_NiPointer_CombatInventoryItem_BSTArrayHeapAllocator_Remove(this, index, 1);
                 remaining--;
@@ -1122,20 +1122,20 @@ void CombatInventory_dtor(CombatInventory* apThis)
 
 // @f4 0x14103e300
 namespace ns_CombatInventory_Clear {
-struct Counted {
+struct NiRefObject {
     virtual void Dtor0();
     virtual void DeleteThis();
-    uint32_t refCount;
+    uint32_t m_uiRefCount;
 };
 
 struct PtrArray : BSTArrayHeapAllocator, BSTArrayBase {};
 
 struct Elem8 {
-    Counted* object;
+    NiRefObject* object;
 };
 
 struct Elem16 {
-    Counted* object;
+    NiRefObject* object;
     void* extra;
 };
 
@@ -1175,10 +1175,10 @@ struct CombatInventory {
     void Clear();
 };
 
-static inline void Release(Counted* c)
+static inline void Release(NiRefObject* c)
 {
     if (c) {
-        uint32_t remaining = _InterlockedDecrement((long*)&c->refCount);
+        uint32_t remaining = _InterlockedDecrement((long*)&c->m_uiRefCount);
         if (remaining == 0)
             c->DeleteThis();
     }
@@ -1336,19 +1336,19 @@ class CombatController;
 class CombatInventoryItem {
 public:
   virtual ~CombatInventoryItem();
-  virtual void Method01();
-  virtual void Method02();
-  virtual void Method03();
-  virtual void Method04();
-  virtual void Method05();
-  virtual void Method06();
-  virtual void Method07();
-  virtual void Method08();
-  virtual void Method09();
-  virtual void Method10();
-  virtual void Method11();
-  virtual void Method12();
-  virtual void Method13();
+  virtual void DeleteThis();
+  virtual void GetObjectType();
+  virtual void SaveGame();
+  virtual void LoadGame();
+  virtual void GetMinRange();
+  virtual void GetMaxRange();
+  virtual void GetOptimalRange();
+  virtual void GetEquipRange();
+  virtual void CalculateScore();
+  virtual void Clone();
+  virtual void CheckBusy();
+  virtual void CheckShouldEquip();
+  virtual void GetResource();
   virtual void Equip(CombatController *apCombatController);
   virtual void Unequip(CombatController *apCombatController);
   long refCount;   // 8
@@ -1816,10 +1816,10 @@ struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
 };
-class DispatchInterface_47 {
+class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 
 void CombatInventory_ForceEquipmentUpdate(uint64_t self, uint64_t arg2, uint64_t arg3, uint64_t arg4)
@@ -1846,7 +1846,7 @@ void CombatInventory_ForceEquipmentUpdate(uint64_t self, uint64_t arg2, uint64_t
                     if (!(atomicValue621 != 0)) {
                         const uint64_t value681 = *reinterpret_cast<const uint64_t*>(value541);
                         loopValue1 = value681;
-                        const uint64_t callResult711 = reinterpret_cast<DispatchInterface_47*>(value541)->Invoke();
+                        const uint64_t callResult711 = reinterpret_cast<NiRefObject*>(value541)->DeleteThis();
                         loopValue1 = callResult711;
                     }
                 }
@@ -2000,7 +2000,7 @@ struct BGSEquipSlot
 struct MaskEntry
 {
 	BGSEquipSlot* node;   // 00
-	uint64_t  unk08;  // 08
+	uint64_t  pTemplate;  // 08
 };
 
 struct MaskEntryArray
@@ -3355,27 +3355,27 @@ namespace ns_CombatInventory_CalculateMaximumRange {
 // Largest value (virtual slot 6) among the items of list `index` (arrays of item pointers from +0x08, 0x18 bytes
 // apiece) that CombatInventory_CalculateMaximumRange's owner accepts (CombatInventory_IsItemValid); 0 when none qualifies. Real names unknown.
 
-class Item
+class CombatInventoryItem
 {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
+    virtual void DeleteThis();
+    virtual void GetObjectType();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void GetMinRange();
     virtual float GetValue();   // slot 6
 };
 
 struct List : BSTArrayHeapAllocator, BSTArrayBase
 {
-    Item* operator[](uint32_t i) const { return ((Item**)data)[i]; }
+    CombatInventoryItem* operator[](uint32_t i) const { return ((CombatInventoryItem**)data)[i]; }
 };
 
 struct Owner
 {
     float GetLargestValue(int32_t index);
-    bool CombatInventory_IsItemValid(Item* item);
+    bool CombatInventory_IsItemValid(CombatInventoryItem* item);
 
     void* vtable;                 // 00
     List lists[1];       // 08
@@ -3385,7 +3385,7 @@ float Owner::GetLargestValue(int32_t aeCategory)
 {
     float largest = 0.0f;
     for (uint32_t i = 0; i < lists[aeCategory].size; ++i) {
-        Item* item = lists[aeCategory][i];
+        CombatInventoryItem* item = lists[aeCategory][i];
         if (CombatInventory_IsItemValid(item)) {
             float value = item->GetValue();
             largest = value < largest ? largest : value;
@@ -3820,7 +3820,7 @@ int CombatInventory_lambda_259552b6_operator_call(void* self, void* arItem)
 
 // @f4 0x141045700
 namespace ns_CombatInventory_lambda_74d47e06_operator_call {
-struct RefObject
+struct TBO_InstanceData
 {
     virtual void Destroy(uint32_t flags) throw();
     volatile long refCount;     // 0x08
@@ -3830,13 +3830,13 @@ struct Handle
 {
     ~Handle() throw()
     {
-        RefObject* p = object;
+        TBO_InstanceData* p = object;
         if (p && _InterlockedDecrement(&p->refCount) == 0)
             p->Destroy(1);
     }
 
     void* pad00;
-    RefObject* object;    // 0x08
+    TBO_InstanceData* object;    // 0x08
 };
 
 struct Owner
@@ -4020,7 +4020,7 @@ namespace ns_CombatInventory_lambda_7f2e9e90_operator_call {
 struct Object;
 struct Object2;
 struct Object3;
-struct Object4;
+struct TBO_InstanceData;
 struct Object5;
 
 struct Object
@@ -4046,16 +4046,16 @@ struct Object3
     virtual void* vf0(int);
 };
 
-struct Object4
+struct TBO_InstanceData
 {
     virtual void* vf0(int);
-    int m8;
+    int uiRefCount;
 };
 
 struct StackObj40
 {
     uint8_t pad0[0x8];
-    Object4* m8;
+    TBO_InstanceData* m8;
 };
 
 struct StackObj30
@@ -4080,11 +4080,11 @@ int CombatInventory_lambda_7f2e9e90_operator_call(Object* apArg1, void* arSpell)
     Object5* sub = &value2->m8;
     BSCRC32_GenerateCRC(&tmp2, &tmp, 0 + 0x10, 0);
     unsigned char result3 = BSTScatterTableKernel_ConditionalRemoveAt_BGSObjectInstance(sub, (&sub->m20)[0], tmp2, &tmp, &tmp3);
-    Object4* value4 = (Object4*)(tmp.m8);
+    TBO_InstanceData* value4 = (TBO_InstanceData*)(tmp.m8);
     bool removed = (result3 == 0);
     if (value4 != 0)
     {
-        if (_InterlockedDecrement((long*)&value4->m8) == 0)
+        if (_InterlockedDecrement((long*)&value4->uiRefCount) == 0)
         {
             value4->vf0(1);
         }
@@ -4093,10 +4093,10 @@ int CombatInventory_lambda_7f2e9e90_operator_call(Object* apArg1, void* arSpell)
     {
         BGSObjectInstance_ctor_TESForm(&tmp4, arSpell, 0);
         CombatInventory_AddItem_BGSObjectInstance(apArg1->m8, &tmp4);
-        Object4* value5 = tmp4.m8;
+        TBO_InstanceData* value5 = tmp4.m8;
         if (value5 != 0)
         {
-            if (_InterlockedDecrement((long*)&value5->m8) == 0)
+            if (_InterlockedDecrement((long*)&value5->uiRefCount) == 0)
             {
                 value5->vf0(1);
             }
@@ -6854,25 +6854,25 @@ void BSTScatterTableBase_KillTable_BGSObjectInstance_uint(HashMap* map, EntryCal
 
 // @f4 0x141048f80
 namespace ns_CombatObjectT_Load_CombatInventoryItem {
-struct RefCounted
+struct NiRefObject
 {
 	virtual void* Dtor(unsigned int auiFlags);
 	virtual void DeleteThis();
-	long iRefCount;
+	long m_uiRefCount;
 };
 
-RefCounted* CombatObjectT_Load_CombatFormObject_BGSSaveFormBuffer(void* apThis);
+NiRefObject* CombatObjectT_Load_CombatFormObject_BGSSaveFormBuffer(void* apThis);
 
-void CombatObjectT_Load_CombatInventoryItem(void* apLoadGameBuffer, RefCounted** arspCombatObject)
+void CombatObjectT_Load_CombatInventoryItem(void* apLoadGameBuffer, NiRefObject** arspCombatObject)
 {
-	RefCounted* pNew = CombatObjectT_Load_CombatFormObject_BGSSaveFormBuffer(apLoadGameBuffer);
-	RefCounted* pOld = *arspCombatObject;
+	NiRefObject* pNew = CombatObjectT_Load_CombatFormObject_BGSSaveFormBuffer(apLoadGameBuffer);
+	NiRefObject* pOld = *arspCombatObject;
 	if (pOld != pNew)
 	{
 		if (pNew)
-			_InterlockedIncrement(&pNew->iRefCount);
+			_InterlockedIncrement(&pNew->m_uiRefCount);
 		*arspCombatObject = pNew;
-		if (pOld && !_InterlockedDecrement(&pOld->iRefCount))
+		if (pOld && !_InterlockedDecrement(&pOld->m_uiRefCount))
 			pOld->DeleteThis();
 	}
 }
@@ -8548,14 +8548,14 @@ int32_t LocalVisitor::BSTHashMapBase_CopyKV_operator_call_BGSObjectInstance(void
 
 // @f4 0x14104a9c0
 namespace ns_ForEachFunctorAdapter_operator_call_lambda_74d47e06 {
-struct Counted {
+struct TBO_InstanceData {
     virtual void* Delete(uint32_t flags);
-    long refCount;
+    long uiRefCount;
 };
 
 struct Handle {
     void* object;
-    Counted* counted;
+    TBO_InstanceData* counted;
 };
 
 void BGSObjectInstance_ctor_TESForm(Handle* out, void* item, uint32_t flag);
@@ -8573,9 +8573,9 @@ int Adapter::ForEachFunctorAdapter_operator_call_lambda_74d47e06(void* arArg)
     Handle handle;
     BGSObjectInstance_ctor_TESForm(&handle, arArg, 0);
     CombatInventory_AddItem_BGSObjectInstance(target, &handle);
-    Counted* c = handle.counted;
+    TBO_InstanceData* c = handle.counted;
     if (c) {
-        if (_InterlockedDecrement(&c->refCount) == 0)
+        if (_InterlockedDecrement(&c->uiRefCount) == 0)
             c->Delete(1);
     }
     return BSContainer::Continue;
@@ -9540,20 +9540,20 @@ void CombatInventoryItemDataMap::DecrementCount(const BGSObjectInstance& arItem)
 
 // @f4 0x14104b6a0
 namespace ns_BSTArray_DestructItems_CombatInventoryItem {
-struct RefCounted
+struct NiRefObject
 {
 	virtual void* Dtor(unsigned int auiFlags);
 	virtual void DeleteThis();
-	long iRefCount;
+	long m_uiRefCount;
 };
 
-void BSTArray_DestructItems_CombatInventoryItem(RefCounted*** apThis, unsigned int aiStartIndex, unsigned int aiCount)
+void BSTArray_DestructItems_CombatInventoryItem(NiRefObject*** apThis, unsigned int aiStartIndex, unsigned int aiCount)
 {
-	RefCounted** ppEntry = *apThis + aiStartIndex;
+	NiRefObject** ppEntry = *apThis + aiStartIndex;
 	for (unsigned int i = 0; i < aiCount; ++i)
 	{
-		RefCounted* pObject = ppEntry[i];
-		if (pObject && !_InterlockedDecrement(&pObject->iRefCount))
+		NiRefObject* pObject = ppEntry[i];
+		if (pObject && !_InterlockedDecrement(&pObject->m_uiRefCount))
 			pObject->DeleteThis();
 	}
 }
@@ -10799,14 +10799,14 @@ void NiPointerCombatInventoryItemArray::Remove(uint32_t aiIndex, uint32_t aiHowM
 
 // @f4 0x14104c970
 namespace ns_BSTArray_BGSObjectInstance_BSTArrayHeapAllocator_Remove {
-struct Ref {
+struct TBO_InstanceData {
     virtual void Destroy(uint32_t flags);
-    long refCount;
+    long uiRefCount;
 };
 
 struct Item {
     uint64_t unk00;
-    Ref* ptr;
+    TBO_InstanceData* ptr;
 };
 
 struct Arr {
@@ -10823,11 +10823,11 @@ void BSTArray_BGSObjectInstance_BSTArrayHeapAllocator_Remove(Arr* arr, uint32_t 
         Item* it = arr->data;
         if (it) {
             if (size) {
-                Ref** pIt = &it->ptr;
+                TBO_InstanceData** pIt = &it->ptr;
                 size_t i = size;
                 do {
-                    Ref* p = *pIt;
-                    if (p && _InterlockedDecrement(&p->refCount) == 0) {
+                    TBO_InstanceData* p = *pIt;
+                    if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
                         p->Destroy(1);
                     }
                     pIt += 2;
@@ -10842,8 +10842,8 @@ void BSTArray_BGSObjectInstance_BSTArrayHeapAllocator_Remove(Arr* arr, uint32_t 
     if (aiHowMany) {
         size_t i = aiHowMany;
         do {
-            Ref* p = it->ptr;
-            if (p && _InterlockedDecrement(&p->refCount) == 0) {
+            TBO_InstanceData* p = it->ptr;
+            if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
                 p->Destroy(1);
             }
             ++it;

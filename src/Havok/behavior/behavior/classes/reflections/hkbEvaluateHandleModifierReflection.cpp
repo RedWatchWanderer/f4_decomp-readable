@@ -20,14 +20,14 @@ void finishLoadedObjecthkbEvaluateHandleModifier(void* apThis)
 namespace ns_cleanupLoadedObjecthkbEvaluateHandleModifier {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkbEvaluateHandleModifier;
 
-struct Object
+struct hkbEvaluateHandleModifier
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbEvaluateHandleModifier(Object* p)
+void cleanupLoadedObjecthkbEvaluateHandleModifier(hkbEvaluateHandleModifier* p)
 {
     p->vf0(0);
 }

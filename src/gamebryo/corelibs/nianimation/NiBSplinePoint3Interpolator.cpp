@@ -77,20 +77,20 @@ void NiBSplineInterpolator_LoadBinary(void* a1, void* a2);
 void NiPoint3_LoadBinary(void* a1, void* a2);
 
 // The spline basis object stored on a data source at +0x398.  src: RTTI + executable offsets
-struct BSplineBasis {
+struct NiBinaryStream {
     virtual void slot0() = 0;
     virtual void slot1() = 0;
-    virtual void slot2() = 0;
-    virtual void slot3() = 0;
-    virtual void slot4() = 0;
+    virtual void Seek() = 0;
+    virtual void GetPosition() = 0;
+    virtual void GetBufferInfo() = 0;
     virtual size_t AccumulateControlPoints(float* out, int count) = 0; // vtable +0x28
-    size_t m_accumulated; // +8
+    size_t m_uiAbsoluteCurrentPos; // +8
 };
 
 // The data object handed to the interpolator.  src: executable offsets
 struct SplineDataSource {
     char _pad[0x398];
-    BSplineBasis* basis; // +0x398
+    NiBinaryStream* basis; // +0x398
 };
 
 // The point-3 spline interpolator.  src: RTTI (owner)
@@ -105,8 +105,8 @@ void NiBSplinePoint3Interpolator__Update(NiBSplinePoint3Interpolator* self, Spli
     NiBSplineInterpolator_LoadBinary(self, kStream);
     NiPoint3_LoadBinary(self->_controlPoints, kStream);
 
-    BSplineBasis* basis = kStream->basis;
-    basis->m_accumulated += basis->AccumulateControlPoints(&self->m_value, 4);
+    NiBinaryStream* basis = kStream->basis;
+    basis->m_uiAbsoluteCurrentPos += basis->AccumulateControlPoints(&self->m_value, 4);
 }
 }   // namespace ns_NiBSplinePoint3Interpolator_LoadBinary
 

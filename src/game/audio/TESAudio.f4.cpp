@@ -127,7 +127,7 @@ struct AllocationTagScope
 };
 
 // The scripted-music state object; vtable slot 0 releases the load-game sink.  // src: PDB 1.10.155
-struct MusicStateSink
+struct ScriptedMusicState
 {
     virtual void Release(unsigned __int64);   // 0x00
 };
@@ -183,7 +183,7 @@ void KillSDM()
     void* musicState = BSTSingletonSDMBase_pinstanceS_TESAudio;
     if (musicState != nullptr)
     {
-        ((MusicStateSink*)musicState)->Release(0);
+        ((ScriptedMusicState*)musicState)->Release(0);
         BSTSingletonSDMBase_pinstanceS_TESAudio = nullptr;
     }
 

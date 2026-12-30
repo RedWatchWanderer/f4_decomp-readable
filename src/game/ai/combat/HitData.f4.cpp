@@ -1442,7 +1442,7 @@ struct ActorValueOwner {
 class MagicCaster {
 public:
   virtual void Reserved0();
-  virtual void Reserved1();
+  virtual void Update();
   virtual bool CastSpellImmediate(SpellItem *, bool, TESForm *, float, bool,
                                   float, class Actor *);
 };

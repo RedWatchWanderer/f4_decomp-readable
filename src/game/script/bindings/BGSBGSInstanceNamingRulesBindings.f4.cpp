@@ -389,15 +389,15 @@ struct TypePtr {
     }
 };
 
-struct LocalVM {
+struct IVirtualMachine {
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
+    virtual void SetLoader();
+    virtual void SetLinkedCallback();
+    virtual void Update();
+    virtual void UpdateTasklets();
+    virtual void SetOverstressed();
+    virtual void IsCompletelyFrozen();
+    virtual void RegisterObjectType();
     virtual void v8();
     virtual bool ResolveType(uint32_t kind, ObjectTypeInfo** out);
 };
@@ -407,7 +407,7 @@ extern "C" VarType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(VarTyp
 
 // Resolves script object type 0x93 with fallback to raw type 1.
 // src: reasoned name
-VarType* ResolveScriptVarType(VarType* out, LocalVM* vm) {
+VarType* ResolveScriptVarType(VarType* out, IVirtualMachine* vm) {
     TypePtr tp;
     VarType tmp;
     VarType def;

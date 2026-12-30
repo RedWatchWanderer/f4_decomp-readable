@@ -44,15 +44,15 @@ void finishLoadedObjecthkbReferencedGeneratorSyncInfo(void* object)
 
 // @f4 0x141de60c0
 namespace ns_cleanupLoadedObjecthkbReferencedGeneratorSyncInfo {
-struct Object;
+struct hkbReferencedGeneratorSyncInfo;
 
-struct Object
+struct hkbReferencedGeneratorSyncInfo
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthkbReferencedGeneratorSyncInfo(Object* p)
+void cleanupLoadedObjecthkbReferencedGeneratorSyncInfo(hkbReferencedGeneratorSyncInfo* p)
 {
     p->vf0(0);
 }

@@ -92,19 +92,19 @@ void hkRefPtr<Obj>::operator=(Obj* e) {
 namespace ns_hkRefVariant_getClass {
 // src: PC_PDB_2019 0x1418e1fd0
 
-class hkClassTypeRegistry
+class hkVtableClassRegistry
 {
 public:
     virtual void Slot0();
     virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void registerVtable();
+    virtual void getClassFromVtable();
     virtual const void* GetClassOf(const void* type);   // +0x30
 };
 
-extern hkClassTypeRegistry* hkSingleton_hkVtableClassRegistry_s_instance;
+extern hkVtableClassRegistry* hkSingleton_hkVtableClassRegistry_s_instance;
 
 class hkRefVariant
 {

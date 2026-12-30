@@ -814,8 +814,8 @@ class BGSSceneAction
 {
 public:
     virtual ~BGSSceneAction();
-    virtual void Virtual01(); virtual void Virtual02(); virtual void Virtual03(); virtual void Virtual04();
-    virtual void Virtual05(); virtual void Virtual06();
+    virtual void Load(); virtual void InitItem(); virtual void OnDelete(); virtual void ClearData();
+    virtual void Copy(); virtual void QIsLooping();
     virtual bool AllowFaceTarget(BGSScene* apScene);    // 07
 
     unsigned int iActorID;          // 08
@@ -1732,11 +1732,11 @@ class BGSSceneAction
 {
 public:
     virtual ~BGSSceneAction();
-    virtual void Virtual01(); virtual void Virtual02(); virtual void Virtual03(); virtual void Virtual04();
-    virtual void Virtual05(); virtual void Virtual06(); virtual void Virtual07(); virtual void Virtual08();
-    virtual void Virtual09(); virtual void Virtual0a(); virtual void Virtual0b(); virtual void Virtual0c();
-    virtual void Virtual0d(); virtual void Virtual0e(); virtual void Virtual0f(); virtual void Virtual10();
-    virtual void Virtual11();
+    virtual void Load(); virtual void InitItem(); virtual void OnDelete(); virtual void ClearData();
+    virtual void Copy(); virtual void QIsLooping(); virtual void QFaceHeadTrackTarget(); virtual void GetActionType();
+    virtual void QActionCanEnd(); virtual void Virtual0a(); virtual void Virtual0b(); virtual void Virtual0c();
+    virtual void Virtual0d(); virtual void Virtual0e(); virtual void Virtual0f(); virtual void SetInput();
+    virtual void GetActionPercentDone();
     // src: reasoned name (starts the action again for its scene)
     virtual void RestartAction(BGSScene* apScene);     // 12
 
@@ -3703,54 +3703,54 @@ public:
     virtual void GetDecalGroup();
     virtual void InitDefaultWornImpl();
     virtual void HasKeywordHelper();
-    virtual void V198();
-    virtual void V199();
-    virtual void V200();
-    virtual void V201();
-    virtual void V202();
-    virtual void V203();
-    virtual void V204();
-    virtual void V205();
-    virtual void V206();
-    virtual void V207();
-    virtual void V208();
-    virtual void V209();
-    virtual void V210();
-    virtual void V211();
-    virtual void V212();
-    virtual void V213();
-    virtual void V214();
-    virtual void V215();
-    virtual void V216();
-    virtual void V217();
-    virtual void V218();
-    virtual void V219();
-    virtual void V220();
-    virtual void V221();
-    virtual void V222();
-    virtual void V223();
-    virtual void V224();
-    virtual void V225();
-    virtual void V226();
-    virtual void V227();
-    virtual void V228();
-    virtual void V229();
-    virtual void V230();
-    virtual void V231();
-    virtual void V232();
-    virtual void V233();
-    virtual void V234();
-    virtual void V235();
-    virtual void V236();
-    virtual void V237();
-    virtual void V238();
-    virtual void V239();
-    virtual void V240();
-    virtual void V241();
-    virtual void V242();
-    virtual void V243();
-    virtual void V244();
-    virtual void V245();
+    virtual void PlayPickUpSound();
+    virtual void GetHeading();
+    virtual void SetAvoidanceDisabled();
+    virtual void DrawWeaponMagicHands();
+    virtual void SetPosition();
+    virtual void KillDying();
+    virtual void Resurrect();
+    virtual void PutActorInChairBedQuick();
+    virtual void PutActorOnMountQuick();
+    virtual void Update();
+    virtual void UpdateNoAI();
+    virtual void UpdateMotionDrivenState();
+    virtual void UpdateCharacterControllerSimulationSettings();
+    virtual void PotentiallyFixRagdollState();
+    virtual void UpdateNonRenderSafe();
+    virtual void ShouldHandleEquipNow();
+    virtual void SetCrimeGoldValue();
+    virtual void ModCrimeGoldValue();
+    virtual void RemoveCrimeGoldValue();
+    virtual void GetCrimeGoldValue();
+    virtual void GoToPrison();
+    virtual void ServePrisonTime();
+    virtual void PayFine();
+    virtual void GetCurrentEyeLevel();
+    virtual void SetInDialoguewithPlayer();
+    virtual void GetCannibal();
+    virtual void SetCannibal();
+    virtual void GetVampireFeed();
+    virtual void SetVampireFeed();
+    virtual void InitiateVampireFeedPackage();
+    virtual void InitiateCannibalPackage();
+    virtual void GetEyeHeading();
+    virtual void GetEyeAngles();
+    virtual void GetEyeVector();
+    virtual void SetRefraction();
+    virtual void GetAcrobatics();
+    virtual void Get3DUpdateFlag();
+    virtual void DropObject();
+    virtual void PickUpObject();
+    virtual void AttachArrow();
+    virtual void DetachArrow();
+    virtual void ReloadWeapon();
+    virtual void UseAmmo();
+    virtual void CalculateCachedOwnerIsInCombatantFaction();
+    virtual void GetCombatGroup();
+    virtual void SetCombatGroup();
+    virtual void CheckValidTarget();
+    virtual void InitiateDialogue();
     virtual void ClearGroupState();
 
     uint8_t  unk08[0x12];
@@ -4160,15 +4160,15 @@ class BGSSceneAction
 {
 public:
     virtual ~BGSSceneAction();
-    virtual void Virtual01(); virtual void Virtual02(); virtual void Virtual03(); virtual void Virtual04();
-    virtual void Virtual05();
+    virtual void Load(); virtual void InitItem(); virtual void OnDelete(); virtual void ClearData();
+    virtual void Copy();
     virtual bool IsPlayerAction();                  // 06
-    virtual void Virtual07();
+    virtual void QFaceHeadTrackTarget();
     virtual int GetActionType() const;              // 08
-    virtual void Virtual09(); virtual void Virtual0a();
+    virtual void QActionCanEnd(); virtual void Virtual0a();
     virtual void Virtual0b(); virtual void Virtual0c(); virtual void Virtual0d(); virtual void Virtual0e();
     virtual void ResetActionData(BGSScene* apScene);    // 0f
-    virtual void Virtual10(); virtual void Virtual11(); virtual void Virtual12();
+    virtual void SetInput(); virtual void GetActionPercentDone(); virtual void StartAction();
     virtual void EndAction(BGSScene* apScene);          // 13
 
     unsigned int iActorID;          // 08
@@ -4344,13 +4344,13 @@ class BGSSceneAction
 {
 public:
     virtual ~BGSSceneAction();
-    virtual void Virtual01(); virtual void Virtual02(); virtual void Virtual03(); virtual void Virtual04();
-    virtual void Virtual05();
+    virtual void Load(); virtual void InitItem(); virtual void OnDelete(); virtual void ClearData();
+    virtual void Copy();
     virtual bool IsPlayerAction();                  // 06
-    virtual void Virtual07(); virtual void Virtual08(); virtual void Virtual09(); virtual void Virtual0a();
+    virtual void QFaceHeadTrackTarget(); virtual void GetActionType(); virtual void QActionCanEnd(); virtual void Virtual0a();
     virtual void Virtual0b(); virtual void Virtual0c(); virtual void Virtual0d(); virtual void Virtual0e();
     virtual void ResetActionData(BGSScene* apScene);    // 0f
-    virtual void Virtual10(); virtual void Virtual11(); virtual void Virtual12();
+    virtual void SetInput(); virtual void GetActionPercentDone(); virtual void StartAction();
     virtual void EndAction(BGSScene* apScene);          // 13
 
     unsigned int iActorID;          // 08

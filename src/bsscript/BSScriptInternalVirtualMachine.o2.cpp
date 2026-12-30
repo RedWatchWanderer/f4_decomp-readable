@@ -2938,7 +2938,7 @@ struct EntryTable
 {
 	void BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy(void (*a_destroy)(void*), bool a_freeMemory);
 
-	uint64_t unk00;  // 00
+	uint64_t pContext;  // 00
 };
 
 struct TargetList
@@ -4957,12 +4957,12 @@ bool BSTScatterTableKernel_SetAt_BSScriptInternalVirtualMachine_6(ScatterTable* 
 namespace ns_BSTBTreePolicy_SetAtImpl_BSTSmartPointer_BSScript_Object_BSScriptInternalVirtualMachine_2 {
 struct TreeNode
 {
-    void* unk00;
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
+    void* pChange;
+    void* RefCount;
+    void* pNative;
+    void* pRenderer;
+    void* pParent;
+    void* PNode_pVoidPrev;
     TreeNode* next;
     void* unk38;
     void* unk40;

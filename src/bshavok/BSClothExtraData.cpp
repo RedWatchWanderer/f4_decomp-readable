@@ -709,11 +709,11 @@ union RefCountWord {
 };
 
 // Object with a 16-bit reference count in the low half of its count word.
-class SharedResource {
+class hkReferencedObject {
 public:
     virtual void V00();
     virtual void V01();
-    virtual void V02();
+    virtual void getClassType();
     virtual void DeleteThis();
 
     bool IsCounted() const { return refFlags != 0; }
@@ -752,13 +752,13 @@ public:
 
 struct ResourceInsertHint {};
 
-void BSCRC32_GenerateCRC_uint64(uint32_t& crc, SharedResource* key, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t& crc, hkReferencedObject* key, uint32_t seed);
 
 struct ResourceSet {
     uint8_t unk00[0x20];
     void* entries;
 
-    bool BSTScatterTableKernel_SetAt_hkRefPtr_hkaSkeleton_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(void* tableEntries, uint32_t hash, SharedResource* const& key, SharedResource* const& value,
+    bool BSTScatterTableKernel_SetAt_hkRefPtr_hkaSkeleton_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(void* tableEntries, uint32_t hash, hkReferencedObject* const& key, hkReferencedObject* const& value,
                        ResourceInsertHint& hint);
     void BSTScatterTableBase_Rehash_hkRefPtr();
 };
@@ -771,14 +771,14 @@ struct ResourceOwner {
 struct ResourceRegistrar {
     ResourceOwner* owner;
 
-    int BSClothExtraData_lambda_85e82267_operator_call(SharedResource* resource);
+    int BSClothExtraData_lambda_85e82267_operator_call(hkReferencedObject* resource);
 };
 
 // Adds the resource to the owner's set, growing the set until the insert succeeds.
-int ResourceRegistrar::BSClothExtraData_lambda_85e82267_operator_call(SharedResource* resource) {
+int ResourceRegistrar::BSClothExtraData_lambda_85e82267_operator_call(hkReferencedObject* resource) {
     if (resource && resource->IsCounted())
         resource->IncRef();
-    SharedResource* key = resource;
+    hkReferencedObject* key = resource;
     ResourceSet& set = owner->resources;
     ResourceInsertHint hint;
     uint32_t crc;
@@ -1465,21 +1465,21 @@ struct Object2
     void* m8;
 };
 
-struct HkObj
+struct hkReferencedObject
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8;
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    unsigned int m_memSizeAndRefCount;
 };
 
 static inline void HkRemoveReference(void* p)
 {
-    HkObj* o = (HkObj*)p;
-    if (((o->m8 >> 16) & 0xffff) != 0)
+    hkReferencedObject* o = (hkReferencedObject*)p;
+    if (((o->m_memSizeAndRefCount >> 16) & 0xffff) != 0)
     {
-        long* word = (long*)&o->m8;
+        long* word = (long*)&o->m_memSizeAndRefCount;
         long oldVal, newVal;
         do
         {
@@ -1488,7 +1488,7 @@ static inline void HkRemoveReference(void* p)
         } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
         if ((newVal & 0xffff) == 0)
         {
-            o->vf3();
+            o->deleteThisReferencedObject();
         }
     }
 }
@@ -1799,7 +1799,7 @@ struct NamedVariant
     uint8_t pad0[0x8];
     unsigned char m8; // +0x8
     uint8_t pad9[0x7];
-    void* m10; // +0x10
+    void* m_variant_m_pntr; // +0x10
 };
 
 struct Object2
@@ -1831,11 +1831,11 @@ void* hkRootLevelContainer_NamedVariant_ctor_BSClothExtraData(Object2* apArg1, N
 {
     hkStringPtr_ctor_2(apArg1, apArg2);
     hkStringPtr_ctor_2(&apArg1->m8, &apArg2->m8);
-    if (apArg2->m10 != 0)
+    if (apArg2->m_variant_m_pntr != 0)
     {
-        HkAddReference(apArg2->m10);
+        HkAddReference(apArg2->m_variant_m_pntr);
     }
-    apArg1->m10 = apArg2->m10;
+    apArg1->m10 = apArg2->m_variant_m_pntr;
     return apArg1;
 }
 }   // namespace ns_hkRootLevelContainer_NamedVariant_ctor_BSClothExtraData
@@ -2614,11 +2614,11 @@ void NiCamera::BSTArray_BSDynamicTriShape_BSScrapArrayAllocator_Clear(bool abFre
 // @f4 0x141da9d20
 namespace ns_BSTArray_hkRefPtr_hclClothData_BSTArrayHeapAllocator_Clear {
 // An object whose low 16 bits at +08 hold the reference count.
-class RefCountedObject {
+class hkReferencedObject {
 public:
     virtual void Unk00();
     virtual void Unk01();
-    virtual void Unk02();
+    virtual void getClassType();
     virtual void DeleteThis();
 
     void DecRef()
@@ -2644,11 +2644,11 @@ struct RefCountedArray {
 
 void BSTArray_hkRefPtr_hclClothData_BSTArrayHeapAllocator_Clear(RefCountedArray* array, bool abFreeMemory)
 {
-    RefCountedObject** item = static_cast<RefCountedObject**>(array->allocator.data);
+    hkReferencedObject** item = static_cast<hkReferencedObject**>(array->allocator.data);
     if (item) {
         uint32_t size = array->base.size;
         for (uint32_t i = 0; i < size; ++i) {
-            RefCountedObject* object = *item;
+            hkReferencedObject* object = *item;
             if (object && (uint16_t)(object->refCount >> 16) != 0) {
                 object->DecRef();
             }
@@ -3382,25 +3382,25 @@ public:
 };
 
 
-struct hkRefObj {
+struct hkReferencedObject {
     virtual void v0();
     virtual void v1();
-    virtual void v2();
+    virtual void getClassType();
     virtual void removeReferenceLockUnchecked();
     union {
         struct {
             uint16_t memSizeAndFlags;
             uint16_t refCount;
         };
-        long memSizeAndRefCount;
+        long m_memSizeAndRefCount;
     };
     void removeReference() {
         if (refCount != 0) {
             long cur, next;
             do {
-                cur = memSizeAndRefCount;
+                cur = m_memSizeAndRefCount;
                 next = (cur & ~0xffff) | ((cur - 1) & 0xffff);
-            } while (_InterlockedCompareExchange(&memSizeAndRefCount, next, cur) != cur);
+            } while (_InterlockedCompareExchange(&m_memSizeAndRefCount, next, cur) != cur);
             if ((next & 0xffff) == 0) {
                 removeReferenceLockUnchecked();
             }
@@ -3409,7 +3409,7 @@ struct hkRefObj {
 };
 
 struct Elem {
-    hkRefObj* ptr;
+    hkReferencedObject* ptr;
     Elem() : ptr(0) {}
     ~Elem() {
         if (ptr) {

@@ -465,7 +465,7 @@ public:
     static void DeallocateTextures(TPtrAllocation<NiPoint2>& kAlloc);
 };
 
-class TriShapeFactory
+class IRendererResourceManager
 {
 public:
     virtual void unknown000();
@@ -496,7 +496,7 @@ public:
     T* QBuffer() { return static_cast<T*>(Allocator::QBuffer()); }
 };
 
-extern TriShapeFactory* IRendererResourceManager_pInstance;
+extern IRendererResourceManager* IRendererResourceManager_pInstance;
 extern NiTexture* ScreenSplatter_spTextures;
 extern NiTexture* ScreenSplatter_spTextures_1_m_pObject;
 extern NiTexture* ScreenSplatter_spTextures_2_m_pObject;

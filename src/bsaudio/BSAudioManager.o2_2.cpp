@@ -69,15 +69,15 @@ static __forceinline void FreeMemory(void *mem) {
   MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, mem, false);
 }
 
-class SoundReleaser {
+class BSAudio {
 public:
   virtual void v0();
-  virtual void v1();
-  virtual void v2();
-  virtual void v3();
+  virtual void Init();
+  virtual void Shutdown();
+  virtual void GetGameSound();
   virtual void Release(void *sound);
 };
-extern SoundReleaser *tPlatformInstanceS;
+extern BSAudio *tPlatformInstanceS;
 
 class NiAVObject {
 public:
@@ -377,17 +377,17 @@ public:
     unsigned char ucReverbIndex;
 };
 
-class BSGameSoundFactory
+class BSAudio
 {
 public:
-    virtual ~BSGameSoundFactory();
+    virtual ~BSAudio();
     virtual void ReservedSlot01();
     virtual void ReservedSlot02();
     virtual BSGameSound* Create(const void* apType);
     virtual void Destroy(BSGameSound* apSound);
 };
 
-extern BSGameSoundFactory* tPlatformInstanceS;
+extern BSAudio* tPlatformInstanceS;
 extern volatile long uiNextID;
 extern const char NullID;
 extern BSSpinLock CacheSpinLock;

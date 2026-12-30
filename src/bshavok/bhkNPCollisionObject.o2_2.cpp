@@ -269,7 +269,7 @@ void bhkPhysicsSystem::ForEachBody()
 namespace ns_BSTScatterTableBase_KillTable_bhkNPCollisionObjectUnlinked {
 struct Object;
 struct Object2;
-struct Object3;
+struct NiRefObject;
 
 struct Object
 {
@@ -283,15 +283,15 @@ struct Object
 
 struct Object2
 {
-    Object3* m0;
+    NiRefObject* m0;
     void* m8;
 };
 
-struct Object3
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1();
-    int m8;
+    virtual void DeleteThis();
+    int m_uiRefCount;
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -314,14 +314,14 @@ void BSTScatterTableBase_KillTable_bhkNPCollisionObjectUnlinked(Object* apArg1, 
                 if (pTable->m8 != zero)
                 {
                     ((void (*)(void*, void*))aFunctor)(pTable, pTable);
-                    Object3* value = pTable->m0;
+                    NiRefObject* value = pTable->m0;
                     pTable->m8 = zero;
                     if (value != nullptr)
                     {
-                        long refCount = _InterlockedDecrement((long*)&value->m8);
+                        long refCount = _InterlockedDecrement((long*)&value->m_uiRefCount);
                         if (refCount == 0)
                         {
-                            value->vf1();
+                            value->DeleteThis();
                         }
                     }
                 }
@@ -423,20 +423,20 @@ void NiBinaryStreamSave<NiTFlags<uint16_t, bhkNPCollisionObjectBase>>(NiBinarySt
 // @f4 0x141d82500
 namespace ns_NiStreamLoadBinary_NiTFlags_unsigned_short_bhkNPCollisionObjectBase {
 // A byte stream.  src: reasoned name
-struct Stream {
+struct NiBinaryStream {
     virtual void Unknown00();
     virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
     virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x28
-    uint64_t position;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
 // The reader's stream sits at +0x398.  src: reasoned name
 struct Reader {
     char unknown000[0x398];
-    Stream* stream;
+    NiBinaryStream* stream;
 
     void NiStreamLoadBinary_NiTFlags_unsigned_short_bhkNPCollisionObjectBase(void* buffer);
 };
@@ -444,29 +444,29 @@ struct Reader {
 // Reads 2 bytes and moves the stream on by what was read.
 void Reader::NiStreamLoadBinary_NiTFlags_unsigned_short_bhkNPCollisionObjectBase(void* value)
 {
-    Stream* s = stream;
-    s->position += s->Read(value, 2);
+    NiBinaryStream* s = stream;
+    s->m_uiAbsoluteCurrentPos += s->Read(value, 2);
 }
 }   // namespace ns_NiStreamLoadBinary_NiTFlags_unsigned_short_bhkNPCollisionObjectBase
 
 // @f4 0x141d82530
 namespace ns_NiStreamSaveBinary_NiTFlags_unsigned_short_bhkNPCollisionObjectBase {
 // A byte stream.  src: reasoned name
-struct Stream {
+struct NiBinaryStream {
     virtual void Unknown00();
     virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
+    virtual void DoRead();
     virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x30
-    uint64_t position;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
 // The reader's stream sits at +0x3a0.  src: reasoned name
 struct Reader {
     char unknown000[0x3a0];
-    Stream* stream;
+    NiBinaryStream* stream;
 
     void NiStreamSaveBinary_NiTFlags_unsigned_short_bhkNPCollisionObjectBase(void* buffer);
 };
@@ -474,8 +474,8 @@ struct Reader {
 // Reads 2 bytes and moves the stream on by what was read.
 void Reader::NiStreamSaveBinary_NiTFlags_unsigned_short_bhkNPCollisionObjectBase(void* value)
 {
-    Stream* s = stream;
-    s->position += s->Read(value, 2);
+    NiBinaryStream* s = stream;
+    s->m_uiAbsoluteCurrentPos += s->Read(value, 2);
 }
 }   // namespace ns_NiStreamSaveBinary_NiTFlags_unsigned_short_bhkNPCollisionObjectBase
 
@@ -601,30 +601,30 @@ public:
 struct CollisionObject
 {
     virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void Slot03();
     virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
-    virtual void Slot16();
-    virtual void Slot17();
-    virtual void Slot18();
-    virtual void Slot19();
-    virtual void Slot20();
-    virtual void Slot21();
-    virtual void Slot22();
-    virtual void Slot23();
-    virtual void Slot24();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
     virtual void* GetBody();
 
     uint8_t pad08[0x10];
@@ -748,16 +748,16 @@ bhkNPCollisionObjectBase* bhkNPCollisionObjectBase::bhkNPCollisionObjectBase_cto
 
 // @f4 0x141d82a40
 namespace ns_BSTScatterTableBase_dtor_bhkNPCollisionObjectUnlinked {
-struct Object3
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8;
+    virtual void* DeleteThis();
+    int m_uiRefCount;
 };
 
 struct Object2
 {
-    Object3* m0;
+    NiRefObject* m0;
     void* m8;
 };
 
@@ -792,14 +792,14 @@ void BSTScatterTableBase_dtor_bhkNPCollisionObjectUnlinked(Object* apArg1)
                 if (pTable->m8 != zero)
                 {
                     BSTScatterTableKernel_NoOpFunctor_bhkNPCollisionObjectUnlinked(pTable, pTable);
-                    Object3* value = pTable->m0;
+                    NiRefObject* value = pTable->m0;
                     pTable->m8 = zero;
                     if (value != nullptr)
                     {
-                        long refCount = _InterlockedDecrement((long*)&value->m8);
+                        long refCount = _InterlockedDecrement((long*)&value->m_uiRefCount);
                         if (refCount == 0)
                         {
-                            value->vf1();
+                            value->DeleteThis();
                         }
                     }
                 }

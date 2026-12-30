@@ -321,31 +321,31 @@ extern "C" void BGSCombinedCellGeometryDB_ModelDB_DBTraits_ArgsType_dtor(Contain
 
 // @f4 0x14035c130
 namespace ns_BGSCombinedCellGeometryDB_ModelDB_DBTraits_ArgsType_operator_assign {
-struct RefObject {
+struct IOTask {
     virtual void unk00(int flags) = 0;
 
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    long refCount;
+    uint64_t iKey;
+    uint64_t pLeft;
+    uint64_t pRight;
+    uint64_t ppRoot;
+    uint64_t uiParentAndBlack;
+    long iRefCount;
 };
 
 struct RefPtr {
-    RefObject* ptr;
+    IOTask* ptr;
 
     RefPtr& operator=(const RefPtr& rhs)
     {
-        RefObject* current = ptr;
+        IOTask* current = ptr;
         if (current != rhs.ptr) {
-            RefObject* incoming = rhs.ptr;
+            IOTask* incoming = rhs.ptr;
             if (incoming != 0) {
-                _InterlockedIncrement(&incoming->refCount);
+                _InterlockedIncrement(&incoming->iRefCount);
             }
             ptr = incoming;
             if (current != 0) {
-                if (_InterlockedDecrement(&current->refCount) == 0) {
+                if (_InterlockedDecrement(&current->iRefCount) == 0) {
                     current->unk00(1);
                 }
             }
@@ -411,7 +411,7 @@ public:
 
 // A reference-counted object whose count sits at +0x30; it deletes itself through its first virtual (the deleting
 // destructor, flag 1 = free the memory) when the count reaches zero.
-class DeletedRefObject30
+class IOTask
 {
 public:
 	virtual void* DeletingDestructor(unsigned int a_flags);
@@ -425,11 +425,11 @@ public:
 		return count;
 	}
 
-	void* m_unk08;  // 08
-	void* m_unk10;  // 10
-	void* m_unk18;  // 18
-	void* m_unk20;  // 20
-	void* m_unk28;  // 28
+	void* iKey;  // 08
+	void* pLeft;  // 10
+	void* pRight;  // 18
+	void* ppRoot;  // 20
+	void* uiParentAndBlack;  // 28
 	volatile long m_refCount;  // 30
 };
 
@@ -438,7 +438,7 @@ public:
 struct StorageType
 {
 	NiPointer<NiRefObject>        m_first;   // 0
-	NiPointer<DeletedRefObject30> m_second;  // 8
+	NiPointer<IOTask> m_second;  // 8
 
 	void BGSCombinedCellGeometryDB_ModelDB_DBTraits_StorageType_dtor();
 };
@@ -461,7 +461,7 @@ inline long AtomicDecrement(volatile long* value)
 }
 
 
-class First
+class NiRefObject
 {
 public:
     virtual void Unused0();
@@ -469,7 +469,7 @@ public:
     volatile long refCount;                 // 0x08
 };
 
-class Second
+class IOTask
 {
 public:
     virtual void* Delete(uint32_t flags);   // +0
@@ -479,16 +479,16 @@ public:
 
 struct Handles
 {
-    First* first;
-    Second* second;
+    NiRefObject* first;
+    IOTask* second;
 
     Handles* BGSCombinedCellGeometryDB_ModelDB_DBTraits_StorageType_operator_assign(Handles* other);
 };
 
 Handles* Handles::BGSCombinedCellGeometryDB_ModelDB_DBTraits_StorageType_operator_assign(Handles* arRhs)
 {
-    First* oldFirst = first;
-    First* newFirst = arRhs->first;
+    NiRefObject* oldFirst = first;
+    NiRefObject* newFirst = arRhs->first;
     if (oldFirst != newFirst)
     {
         if (newFirst)
@@ -497,8 +497,8 @@ Handles* Handles::BGSCombinedCellGeometryDB_ModelDB_DBTraits_StorageType_operato
         if (oldFirst && AtomicDecrement(&oldFirst->refCount) == 0)
             oldFirst->Destroy();
     }
-    Second* oldSecond = second;
-    Second* newSecond = arRhs->second;
+    IOTask* oldSecond = second;
+    IOTask* newSecond = arRhs->second;
     if (oldSecond != newSecond)
     {
         if (newSecond)
@@ -540,8 +540,8 @@ struct Object4
 {
     virtual void* vf0(int);
     uint8_t pad8[0x28];
-    int m30; // +0x30
-    int m34; // +0x34
+    int iRefCount; // +0x30
+    int eState; // +0x34
     uint8_t pad38[0xf4];
     int m12c; // +0x12c
 };
@@ -570,13 +570,13 @@ void BGSCombinedCellGeometryDB_ModelDB_DBTraits_Create(void* arspStream, void* a
         arStorage->m8 = (Object4*)value4;
         if (value5 != 0)
         {
-            if (_InterlockedDecrement((long*)&value5->m30) == 0)
+            if (_InterlockedDecrement((long*)&value5->iRefCount) == 0)
             {
                 value5->vf0(1);
             }
         }
     }
-    if (arStorage->m8->m34 != 6)
+    if (arStorage->m8->eState != 6)
     {
         _InterlockedIncrement((long*)&arStorage->m8->m12c);
         BGSCombinedCellGeometryDB_Unpacker_AddTask(BSTSingletonSDMBase_pinstanceS_Unpacker, arStorage);
@@ -585,7 +585,7 @@ void BGSCombinedCellGeometryDB_ModelDB_DBTraits_Create(void* arspStream, void* a
     {
         Object4* value9 = arStorage->m8;
         arStorage->m8 = 0;
-        if (_InterlockedDecrement((long*)&value9->m30) == 0)
+        if (_InterlockedDecrement((long*)&value9->iRefCount) == 0)
         {
             value9->vf0(1);
         }
@@ -599,7 +599,7 @@ struct InterlockedWord4At30 {
     uint8_t precedingFields[48];
     volatile long value;
 };
-class DispatchInterface_47 {
+class IOTask {
 public:
 
     virtual uint64_t Invoke(uint32_t) = 0;
@@ -608,10 +608,10 @@ struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
 };
-class DispatchInterface_25 {
+class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 
 void BGSCombinedCellGeometryDB_ModelDB_DBTraits_Destroy(uint64_t arStorage)
@@ -622,7 +622,7 @@ void BGSCombinedCellGeometryDB_ModelDB_DBTraits_Destroy(uint64_t arStorage)
         const uint32_t atomicValue281 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value131)->value));
         if (!(atomicValue281 != 0)) {
             const uint64_t value341 = *reinterpret_cast<const uint64_t*>(value131);
-            reinterpret_cast<DispatchInterface_25*>(value131)->Invoke();
+            reinterpret_cast<NiRefObject*>(value131)->DeleteThis();
         }
     }
     const uint64_t value401 = *reinterpret_cast<const uint64_t*>(arStorage + 0x8);
@@ -631,7 +631,7 @@ void BGSCombinedCellGeometryDB_ModelDB_DBTraits_Destroy(uint64_t arStorage)
         const uint32_t atomicValue571 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At30*>(value401)->value));
         if (!(atomicValue571 != 0)) {
             const uint64_t value631 = *reinterpret_cast<const uint64_t*>(value401);
-            reinterpret_cast<DispatchInterface_47*>(value401)->Invoke(1);
+            reinterpret_cast<IOTask*>(value401)->Invoke(1);
         }
     }
 }
@@ -968,9 +968,9 @@ void BSTScatterTableBase_dtor_NiPointer_NiNode(void* member);
 void BSTScatterTableBase_dtor_BSFadeNode(void* member);
 
 // src: modding community (NiRefObject: reference count at 0x08)
-struct LocalNiRefObject
+struct NiRefObject
 {
-    virtual ~LocalNiRefObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis(); // slot 1
 
     volatile long refCount; // 0x08
@@ -982,7 +982,7 @@ struct Data
     uint64_t               unk00;
     uint8_t                list08[0x30]; // 0x08
     uint8_t                list38[0x28]; // 0x38
-    LocalNiRefObject* object;       // 0x60
+    NiRefObject* object;       // 0x60
 };
 
 // src: reasoned
@@ -999,7 +999,7 @@ void Holder::BGSCombinedCellGeometryDB_DBTraits_Destroy()
     Data* d = data;
     if (d)
     {
-        LocalNiRefObject* object = d->object;
+        NiRefObject* object = d->object;
         if (object && _InterlockedDecrement(&object->refCount) == 0)
         {
             object->DeleteThis();
@@ -1133,7 +1133,7 @@ struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
 };
-class DispatchInterface_7a {
+class PreloadTask {
 public:
 
     virtual uint64_t Invoke(uint32_t) = 0;
@@ -1180,7 +1180,7 @@ void BGSCombinedCellGeometryDB_KillSDM()
         const uint32_t atomicValue1031 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value841)->value));
         if (!(atomicValue1031 != 0)) {
             const uint64_t value1091 = *reinterpret_cast<const uint64_t*>(value841);
-            reinterpret_cast<DispatchInterface_7a*>(value841)->Invoke(1);
+            reinterpret_cast<PreloadTask*>(value841)->Invoke(1);
         }
     }
 }
@@ -1523,50 +1523,50 @@ typedef BSTBTreePolicy<TESBoundObject*, TESBoundObject*, BSTScrapSet<TESBoundObj
                        BSTObjectArenaScrapAlloc, 128, 0> BoundObjectSet;
 
 // Reference view: base object at 0xe0, model lookup in vtable slot 144.
-class Ref
+class TESObjectREFR
 {
 public:
-    virtual void unk00(); virtual void unk08(); virtual void unk10(); virtual void unk18();
-    virtual void unk20(); virtual void unk28(); virtual void unk30(); virtual void unk38();
-    virtual void unk40(); virtual void unk48(); virtual void unk50(); virtual void unk58();
-    virtual void unk60(); virtual void unk68(); virtual void unk70(); virtual void unk78();
-    virtual void unk80(); virtual void unk88(); virtual void unk90(); virtual void unk98();
-    virtual void unka0(); virtual void unka8(); virtual void unkb0(); virtual void unkb8();
-    virtual void unkc0(); virtual void unkc8(); virtual void unkd0(); virtual void unkd8();
-    virtual void unke0(); virtual void unke8(); virtual void unkf0(); virtual void unkf8();
-    virtual void unk100(); virtual void unk108(); virtual void unk110(); virtual void unk118();
-    virtual void unk120(); virtual void unk128(); virtual void unk130(); virtual void unk138();
-    virtual void unk140(); virtual void unk148(); virtual void unk150(); virtual void unk158();
-    virtual void unk160(); virtual void unk168(); virtual void unk170(); virtual void unk178();
-    virtual void unk180(); virtual void unk188(); virtual void unk190();
-    virtual Ref* unk198();
-    virtual void unk1a0(); virtual void unk1a8(); virtual void unk1b0(); virtual void unk1b8();
-    virtual void unk1c0(); virtual void unk1c8(); virtual void unk1d0(); virtual void unk1d8();
-    virtual void unk1e0(); virtual void unk1e8(); virtual void unk1f0(); virtual void unk1f8();
-    virtual void unk200(); virtual void unk208(); virtual void unk210(); virtual void unk218();
-    virtual void unk220(); virtual void unk228(); virtual void unk230(); virtual void unk238();
-    virtual void unk240(); virtual void unk248(); virtual void unk250(); virtual void unk258();
-    virtual void unk260(); virtual void unk268(); virtual void unk270(); virtual void unk278();
-    virtual void unk280(); virtual void unk288(); virtual void unk290(); virtual void unk298();
-    virtual void unk2a0(); virtual void unk2a8(); virtual void unk2b0(); virtual void unk2b8();
-    virtual void unk2c0(); virtual void unk2c8(); virtual void unk2d0(); virtual void unk2d8();
-    virtual void unk2e0(); virtual void unk2e8(); virtual void unk2f0(); virtual void unk2f8();
-    virtual void unk300(); virtual void unk308(); virtual void unk310(); virtual void unk318();
-    virtual void unk320(); virtual void unk328(); virtual void unk330(); virtual void unk338();
-    virtual void unk340(); virtual void unk348(); virtual void unk350(); virtual void unk358();
-    virtual void unk360(); virtual void unk368(); virtual void unk370(); virtual void unk378();
-    virtual void unk380(); virtual void unk388(); virtual void unk390(); virtual void unk398();
-    virtual void unk3a0(); virtual void unk3a8(); virtual void unk3b0(); virtual void unk3b8();
-    virtual void unk3c0(); virtual void unk3c8(); virtual void unk3d0(); virtual void unk3d8();
-    virtual void unk3e0(); virtual void unk3e8(); virtual void unk3f0(); virtual void unk3f8();
-    virtual void unk400(); virtual void unk408(); virtual void unk410(); virtual void unk418();
-    virtual void unk420(); virtual void unk428(); virtual void unk430(); virtual void unk438();
-    virtual void unk440(); virtual void unk448(); virtual void unk450(); virtual void unk458();
-    virtual void unk460(); virtual void unk468(); virtual void unk470(); virtual void unk478();
-    virtual TESModel* unk480() const;
+    virtual void unk00(); virtual void GetFormComponentType(); virtual void InitializeDataComponent(); virtual void ClearDataComponent();
+    virtual void InitComponent(); virtual void unk28(); virtual void unk30(); virtual void InitializeData();
+    virtual void ClearData(); virtual void Load(); virtual void LoadPartial(); virtual void LoadEdit();
+    virtual void CreateDuplicateForm(); virtual void AddChange(); virtual void RemoveChange(); virtual void FindInFileFast();
+    virtual void CheckSaveGame(); virtual void SaveGame(); virtual void LoadGame(); virtual void InitLoadGame();
+    virtual void FinishLoadGame(); virtual void Revert(); virtual void InitItemImpl(); virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile(); virtual void GetSavedFormType(); virtual void GetFormDetailedString(); virtual void GetKnown();
+    virtual void GetRandomAnim(); virtual void GetPlayable(); virtual void IsHeadingMarker(); virtual void IsHeadtrackMarker();
+    virtual void GetDangerous(); virtual void QHasCurrents(); virtual void GetObstacle(); virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap(); virtual void GetMustUpdate(); virtual void SetOnLocalMap(); virtual void GetIgnoredBySandbox();
+    virtual void SetDelete(); virtual void SetAltered(); virtual void SaveObjectBound(); virtual void LoadObjectBound();
+    virtual void SavePreviewTransform(); virtual void LoadPreviewTransform(); virtual void IsBoundObject(); virtual void IsObject();
+    virtual void IsMagicItem(); virtual void IsWater(); virtual void unk190();
+    virtual TESObjectREFR* unk198();
+    virtual void GetRefCount(); virtual void GetTextForParsedSubTag(); virtual void Copy(); virtual void BelongsInGroup();
+    virtual void CreateGroupData(); virtual void GetFormEditorIDLength(); virtual void GetFormEditorID(); virtual void SetFormEditorID();
+    virtual void IsParentForm(); virtual void IsParentFormTree(); virtual void IsFormTypeChild(); virtual void LoopingActivate();
+    virtual void Activate(); virtual void SetFormID(); virtual void GetObjectTypeName(); virtual void QAvailableInGame();
+    virtual void GetObjectTemplate(); virtual void GetPreviewTransform(); virtual void GetSoundTagComponent(); virtual void GetFilledSlots();
+    virtual void GetFilledSlotsImpl(); virtual void GetDesirability(); virtual void Predestroy(); virtual void PreModelLoaderQueueing();
+    virtual void unk260(); virtual void unk268(); virtual void IsTalking(); virtual void ForceEditorLocation();
+    virtual void Update3DPosition(); virtual void UpdateSoundCallBack(); virtual void SetDialoguewithPlayer(); virtual void AddDynamicIdleCRC();
+    virtual void GetPreviousDynamicIdleCRCS(); virtual void GetFullLODRef(); virtual void SetFullLODRef(); virtual void GetSequencer();
+    virtual void QCanUpdateSync(); virtual void GetAllowPromoteToPersistent(); virtual void DoesFloat(); virtual void CheckForCurrentAliasPackage();
+    virtual void GetCurrentScene(); virtual void SetCurrentScene(); virtual void UpdateInDialogue(); virtual void GetExclusiveBranch();
+    virtual void SetExclusiveBranch(); virtual void StopCurrentDialogue(); virtual void FadeCurrentDialogue(); virtual void PauseCurrentDialogue();
+    virtual void ResumeCurrentDialogue(); virtual void SetActorCause(); virtual void GetActorCause(); virtual void GetActorWidthOrRefDiameter();
+    virtual void GetActorHeightOrRefBound(); virtual void GetStartingAngle(); virtual void GetStartingLocation(); virtual void SetStartingPosition();
+    virtual void UpdateRefLight(); virtual void RemoveItem(); virtual void AddWornOutfitImpl(); virtual void AddWornItem();
+    virtual void unk380(); virtual void unk388(); virtual void SetEquipStateLocked(); virtual void SendContainerChangedEvent();
+    virtual void UnequipArmorFromSlot(); virtual void RemoveAllObjectsWorn(); virtual void PostRemoveWornObject(); virtual void Set3DUpdateFlag();
+    virtual void ClearAll3DUpdateFlags(); virtual void AdjustItemWeight(); virtual void AddObjecttoContainer(); virtual void GetLookingAtLocation();
+    virtual void GetMagicCaster(); virtual void GetMagicTarget(); virtual void IsChild(); virtual void GetTemplateActorBase();
+    virtual void SetTemplateActorBase(); virtual void GetFaceNodeSkinned(); virtual void GetFaceNode(); virtual void ClampToGround();
+    virtual void DetachHavok(); virtual void InitHavok(); virtual void Load3D(); virtual void Release3DRelatedData();
+    virtual void Set3D(); virtual void ShouldBackgroundClone(); virtual void IsReadyForAttach(); virtual void unk458();
+    virtual void unk460(); virtual void GetFullyLoaded3D(); virtual void Is3rdPersonVisible(); virtual void PopulateGraphProjectsToLoad();
+    virtual TESModel* GetTESModel() const;
 
     uint8_t pad08[0xe0 - 0x08];
-    TESBoundObject* pBaseObject;
+    TESBoundObject* data_pObjectReference;
 };
 
 // Captured state: queued file (by reference), visited set, queue flags.
@@ -1581,15 +1581,15 @@ struct Captures
 // src: PC_PDB_2019 0x14035ef10
 int BGSCombinedCellGeometryDB_lambda_c1dcb444_operator_call(const Captures* self, uint32_t aID, void* __formal)
 {
-    Ref* form = (Ref*)TESForm::GetFormByNumericID(aID);
+    TESObjectREFR* form = (TESObjectREFR*)TESForm::GetFormByNumericID(aID);
     if (form)
     {
-        Ref* ref = form->unk198();
+        TESObjectREFR* ref = form->unk198();
         if (ref)
         {
-            if (self->pVisited->Insert(ref->pBaseObject))
+            if (self->pVisited->Insert(ref->data_pObjectReference))
             {
-                if (const TESModel* model = ref->unk480())
+                if (const TESModel* model = ref->GetTESModel())
                     model->QueueChildData(*self->ppFile, self->uiFlags);
             }
         }
@@ -6531,18 +6531,18 @@ void BSTObjectArena_dtor_ModelDB(BlockQueue* queue)
 namespace ns_BSTObjectArena_dtor_CDXInfoKey {
 extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void* q, void* page);
 extern "C" void BSTObjectArenaScrapAllocBase_dtor(void* q);
-struct RefObj {
+struct IOTask {
     virtual void ReleaseThis(uint32_t flags) = 0;
     uint8_t pad08[0x28];
-    long refCount;
+    long iRefCount;
     uint32_t DecRef() {
-        uint32_t r = (uint32_t)_InterlockedDecrement(&refCount);
+        uint32_t r = (uint32_t)_InterlockedDecrement(&iRefCount);
         if (r == 0) ReleaseThis(1);
         return r;
     }
 };
 struct SmartPtr {
-    RefObj* ptr;
+    IOTask* ptr;
     ~SmartPtr() { if (ptr) ptr->DecRef(); }
 };
 struct Item {
@@ -7159,10 +7159,10 @@ public:
 void BSResource_REntryCache_Clear_ModelDB(void* member) throw();
 void BSResource_DAP_Deallocate(void* value) throw();
 
-class RefCounted
+class IOTask
 {
 public:
-    virtual ~RefCounted() throw();
+    virtual ~IOTask() throw();
     char pad08[0x28];
     volatile long refCount;     // 0x30
 };
@@ -7171,12 +7171,12 @@ struct Ref
 {
     ~Ref() throw()
     {
-        RefCounted* p = ptr;
+        IOTask* p = ptr;
         if (p && AtomicDecrement(&p->refCount) == 0)
             delete p;
     }
 
-    RefCounted* ptr;
+    IOTask* ptr;
 };
 
 struct Slot
@@ -7214,14 +7214,14 @@ Cache::~Cache() throw()
 
 // @f4 0x140365400
 namespace ns_BSTLocklessQueue_ObjQueueBase_dtor_PreloadTask {
-struct RefObject {
+struct IOTask {
     virtual void Destroy(unsigned flags);
     char pad8[0x28];
     volatile long refCount;
 };
 
 struct Slot {
-    RefObject* object;
+    IOTask* object;
     char pad[0x10];
 };
 
@@ -7235,7 +7235,7 @@ void BSTLocklessQueue_ObjQueueBase_dtor_PreloadTask(SlotTable* self) {
     Slot* slot = self->slots + 0x400;
     for (; i >= 0; i--) {
         --slot;
-        RefObject* object = slot->object;
+        IOTask* object = slot->object;
         if (object) {
             long count = _InterlockedDecrement(&object->refCount);
             if (count == 0)
@@ -7251,10 +7251,10 @@ namespace ns_BSTLocklessQueue_ObjQueueBase_dtor_ModelDB {
 // counted pointer to an object with its own reference count at +0x30 (deleted through its virtual destructor).
 
 // src: Gamebryo (NiRefObject)
-class LocalNiRefObject
+class NiRefObject
 {
 public:
-    virtual ~LocalNiRefObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
 
     void DecRefCount() throw()
@@ -7266,10 +7266,10 @@ public:
     volatile long m_uiRefCount;   // 08
 };
 
-class CountedObject
+class IOTask
 {
 public:
-    virtual ~CountedObject();
+    virtual ~IOTask();
 
     char unk08[0x30 - 0x08];
     volatile long refCount;   // 30
@@ -7308,8 +7308,8 @@ public:
 
 struct Entry
 {
-    LocalNiPointer<LocalNiRefObject> node;      // 00
-    CountedPtr<CountedObject> data;   // 08
+    LocalNiPointer<NiRefObject> node;      // 00
+    CountedPtr<IOTask> data;   // 08
 };
 
 struct Table
@@ -7688,10 +7688,10 @@ void BGSCombinedCellGeometryDB_Unpacker_dtor(Unpacker* worker)
 namespace ns_BSTSmartPointer_operator_assign_BGSCombinedCellGeometryDB {
 // src: reasoned name. Reference-counted object with a virtual destructor first in its
 // vtable and an interlocked reference count right after the vtable pointer.
-class RefCountedObject
+class PreloadTask
 {
 public:
-    virtual ~RefCountedObject();
+    virtual ~PreloadTask();
 
     void IncRef() { _InterlockedIncrement(&refCount); }
     void DecRef()
@@ -7707,14 +7707,14 @@ public:
 class RefCountedObjectPtr
 {
 public:
-    RefCountedObjectPtr& operator=(RefCountedObject* object);
+    RefCountedObjectPtr& operator=(PreloadTask* object);
 
-    RefCountedObject* ptr;  // 00
+    PreloadTask* ptr;  // 00
 };
 
-RefCountedObjectPtr& RefCountedObjectPtr::operator=(RefCountedObject* object)
+RefCountedObjectPtr& RefCountedObjectPtr::operator=(PreloadTask* object)
 {
-    RefCountedObject* old = ptr;
+    PreloadTask* old = ptr;
     if (object != old)
     {
         if (object)
@@ -7746,17 +7746,17 @@ OwnedRef** NiPointer_BSFadeNode_operator_assign_BGSCombinedCellGeometryDB(OwnedR
 
 // @f4 0x140365b80
 namespace ns_NiPointer_BGSCombinedCellGeometryDB_LoadTask_operator_assign {
-struct RefCounted
+struct IOTask
 {
 	virtual void* Dtor(unsigned int auiFlags);
 	char pad08[0x28];
 	long iRefCount;
 };
 
-RefCounted** NiPointer_BGSCombinedCellGeometryDB_LoadTask_operator_assign(RefCounted** apThis, RefCounted* const* arPtr)
+IOTask** NiPointer_BGSCombinedCellGeometryDB_LoadTask_operator_assign(IOTask** apThis, IOTask* const* arPtr)
 {
-	RefCounted* pNew = *arPtr;
-	RefCounted* pOld = *apThis;
+	IOTask* pNew = *arPtr;
+	IOTask* pOld = *apThis;
 	if (pOld != pNew)
 	{
 		if (pNew)
@@ -7771,16 +7771,16 @@ RefCounted** NiPointer_BGSCombinedCellGeometryDB_LoadTask_operator_assign(RefCou
 
 // @f4 0x140365bc0
 namespace ns_NiPointer_BGSCombinedCellGeometryDB_LoadTask_operator_assign_2 {
-struct RefCounted
+struct IOTask
 {
 	virtual void* Dtor(unsigned int auiFlags);
 	char pad08[0x28];
 	long iRefCount;
 };
 
-RefCounted** NiPointer_BGSCombinedCellGeometryDB_LoadTask_operator_assign_2(RefCounted** apThis, RefCounted* apObject)
+IOTask** NiPointer_BGSCombinedCellGeometryDB_LoadTask_operator_assign_2(IOTask** apThis, IOTask* apObject)
 {
-	RefCounted* pOld = *apThis;
+	IOTask* pOld = *apThis;
 	if (pOld != apObject)
 	{
 		if (apObject)
@@ -8036,7 +8036,7 @@ struct PostFlushNotify {
     ~PostFlushNotify() throw() { BSResource_IEntryDB_PostFlushNotify_dtor(this); }
     void* vtable;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pNext;
     uint64_t unk18;
     uint64_t unk20;
 };
@@ -8048,7 +8048,7 @@ struct HandleArray {
         BSTArrayBase_dtor(&count);
     }
     uint64_t slot00;
-    uint64_t slot08;
+    uint64_t HandleA_pBuffer;
     uint64_t slot10;
     uint64_t slot18;
     uint64_t slot20;
@@ -8807,27 +8807,27 @@ QueuedHandles* BGSCombinedCellGeometryDB_ModelDB_QueuedHandles_scalar_deleting_d
 // @f4 0x140366c70
 namespace ns_BGSCombinedCellGeometryDB_ModelDB_DBTraits_StorageType_scalar_deleting_dtor {
 struct Object;
-struct Object2;
-struct Object3;
+struct IOTask;
+struct NiRefObject;
 
 struct Object
 {
-    Object3* m0; // +0x0
-    Object2* m8; // +0x8
+    NiRefObject* m0; // +0x0
+    IOTask* m8; // +0x8
 };
 
-struct Object2
+struct IOTask
 {
     virtual void vf0(int);
     uint8_t pad8[0x28];
-    int m30; // +0x30
+    int iRefCount; // +0x30
 };
 
-struct Object3
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1();
-    int m8; // +0x8
+    virtual void DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -8840,8 +8840,8 @@ void* BGSCombinedCellGeometryDB_ModelDB_DBTraits_StorageType_scalar_deleting_dto
 {
     if (apArg1->m8 != 0)
     {
-        Object2* value = apArg1->m8;
-        long count0 = _InterlockedDecrement((long*)&apArg1->m8->m30);
+        IOTask* value = apArg1->m8;
+        long count0 = _InterlockedDecrement((long*)&apArg1->m8->iRefCount);
         if (count0 == 0)
         {
             value->vf0(1);
@@ -8849,10 +8849,10 @@ void* BGSCombinedCellGeometryDB_ModelDB_DBTraits_StorageType_scalar_deleting_dto
     }
     if (apArg1->m0 != 0)
     {
-        Object3* value2 = apArg1->m0;
-        if (_InterlockedDecrement((long*)&apArg1->m0->m8) == 0)
+        NiRefObject* value2 = apArg1->m0;
+        if (_InterlockedDecrement((long*)&apArg1->m0->m_uiRefCount) == 0)
         {
-            value2->vf1();
+            value2->DeleteThis();
         }
     }
     if ((apArg2 & 1) != 0)

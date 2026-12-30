@@ -87,15 +87,15 @@ void finishLoadedObjecthkbEventPayload(void* p)
 
 // @f4 0x141986100
 namespace ns_cleanupLoadedObjecthkbEventPayload {
-struct Object;
+struct hkbEventPayload;
 
-struct Object
+struct hkbEventPayload
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthkbEventPayload(Object* p)
+void cleanupLoadedObjecthkbEventPayload(hkbEventPayload* p)
 {
     p->vf0(0);
 }
@@ -124,15 +124,15 @@ void finishLoadedObjecthkbEventPayloadList(void* p)
 
 // @f4 0x141986140
 namespace ns_cleanupLoadedObjecthkbEventPayloadList {
-struct Object;
+struct hkbEventPayloadList;
 
-struct Object
+struct hkbEventPayloadList
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthkbEventPayloadList(Object* p)
+void cleanupLoadedObjecthkbEventPayloadList(hkbEventPayloadList* p)
 {
     p->vf0(0);
 }
@@ -163,15 +163,15 @@ void finishLoadedObjecthkbIntEventPayload(void* p)
 
 // @f4 0x141986180
 namespace ns_cleanupLoadedObjecthkbIntEventPayload {
-struct Object;
+struct hkbIntEventPayload;
 
-struct Object
+struct hkbIntEventPayload
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthkbIntEventPayload(Object* p)
+void cleanupLoadedObjecthkbIntEventPayload(hkbIntEventPayload* p)
 {
     p->vf0(0);
 }
@@ -205,15 +205,15 @@ void finishLoadedObjecthkbNamedEventPayload(void* p)
 
 // @f4 0x1419861d0
 namespace ns_cleanupLoadedObjecthkbNamedEventPayload {
-struct Object;
+struct hkbNamedEventPayload;
 
-struct Object
+struct hkbNamedEventPayload
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthkbNamedEventPayload(Object* p)
+void cleanupLoadedObjecthkbNamedEventPayload(hkbNamedEventPayload* p)
 {
     p->vf0(0);
 }
@@ -279,14 +279,14 @@ void finishLoadedObjecthkbNamedIntEventPayload(hkbNamedIntEventPayload* p)
 namespace ns_cleanupLoadedObjecthkbNamedIntEventPayload {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkbNamedIntEventPayload;
 
-struct Object
+struct hkbNamedIntEventPayload
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbNamedIntEventPayload(Object* p)
+void cleanupLoadedObjecthkbNamedIntEventPayload(hkbNamedIntEventPayload* p)
 {
     p->vf0(0);
 }
@@ -345,14 +345,14 @@ void finishLoadedObjecthkbNamedRealEventPayload(Object* p)
 namespace ns_cleanupLoadedObjecthkbNamedRealEventPayload {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkbNamedRealEventPayload;
 
-struct Object
+struct hkbNamedRealEventPayload
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbNamedRealEventPayload(Object* p)
+void cleanupLoadedObjecthkbNamedRealEventPayload(hkbNamedRealEventPayload* p)
 {
     p->vf0(0);
 }
@@ -429,14 +429,14 @@ void finishLoadedObjecthkbNamedStringEventPayload(void* p, int finishing)
 namespace ns_cleanupLoadedObjecthkbNamedStringEventPayload {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkbNamedStringEventPayload;
 
-struct Object
+struct hkbNamedStringEventPayload
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbNamedStringEventPayload(Object* p)
+void cleanupLoadedObjecthkbNamedStringEventPayload(hkbNamedStringEventPayload* p)
 {
     p->vf0(0);
 }
@@ -495,14 +495,14 @@ void finishLoadedObjecthkbRealEventPayload(void* p)
 namespace ns_cleanupLoadedObjecthkbRealEventPayload {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkbRealEventPayload;
 
-struct Object
+struct hkbRealEventPayload
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbRealEventPayload(Object* p)
+void cleanupLoadedObjecthkbRealEventPayload(hkbRealEventPayload* p)
 {
     p->vf0(0);
 }
@@ -534,15 +534,15 @@ void finishLoadedObjecthkbStringEventPayload(void* self)
 
 // @f4 0x141986430
 namespace ns_cleanupLoadedObjecthkbStringEventPayload {
-struct Object;
+struct hkbStringEventPayload;
 
-struct Object
+struct hkbStringEventPayload
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthkbStringEventPayload(Object* p)
+void cleanupLoadedObjecthkbStringEventPayload(hkbStringEventPayload* p)
 {
     p->vf0(0);
 }
@@ -804,10 +804,10 @@ namespace ns_hkbNamedIntEventPayload_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 // Havok's memory allocator interface: a payload is handed back with blockFree.
-class MemoryAllocator
+class hkMemoryAllocator
 {
 public:
-    virtual ~MemoryAllocator();                    // 0x00
+    virtual ~hkMemoryAllocator();                    // 0x00
     virtual void* BlockAlloc(int numBytes);        // 0x08
     virtual void BlockFree(void* p, int numBytes); // 0x10
 };
@@ -818,7 +818,7 @@ class ThreadMemory
 {
 public:
     unsigned char unknown_00[0x58]; // 0x00: thread memory state
-    MemoryAllocator* pAllocator;    // 0x58
+    hkMemoryAllocator* pAllocator;    // 0x58
 };
 
 // The TLS index of the thread memory state.
@@ -908,15 +908,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void* hkBaseObject_vftable;
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -984,7 +984,7 @@ void* hkbNamedIntEventPayload_VectorDeletingDestructor(hkbNamedIntEventPayload* 
 namespace ns_hkbNamedRealEventPayload_scalar_deleting_dtor {
 struct hkbNamedRealEventPayload;
 struct Object2;
-struct Object3;
+struct hkMemoryAllocator;
 
 struct hkbNamedRealEventPayload
 {
@@ -998,14 +998,14 @@ struct hkbNamedRealEventPayload
 struct Object2
 {
     uint8_t pad0[0x58];
-    Object3* m58; // +0x58
+    hkMemoryAllocator* m58; // +0x58
 };
 
-struct Object3
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void* vf2(void*, int);
+    virtual void blockAlloc();
+    virtual void* blockFree(void*, int);
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
@@ -1026,7 +1026,7 @@ void* hkbNamedRealEventPayload_scalar_deleting_dtor(hkbNamedRealEventPayload* ap
             value2 = apArg1->ma;
         }
         Object2* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        result2->m58->vf2(apArg1, value2);
+        result2->m58->blockFree(apArg1, value2);
         value5 = value2;
     }
     return apArg1;
@@ -1039,15 +1039,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void* hkBaseObject_vftable;
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {

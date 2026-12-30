@@ -20,14 +20,14 @@ void finishLoadedObjecthknpDummyShape(void* apThis)
 namespace ns_cleanupLoadedObjecthknpDummyShape {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hknpDummyShape;
 
-struct Object
+struct hknpDummyShape
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthknpDummyShape(Object* p)
+void cleanupLoadedObjecthknpDummyShape(hknpDummyShape* p)
 {
     p->vf0(0);
 }

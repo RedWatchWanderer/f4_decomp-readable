@@ -55,14 +55,14 @@ extern "C" void finishLoadedObjecthkxMeshUserChannelInfo(void* p, int finishing)
 namespace ns_cleanupLoadedObjecthkxMeshUserChannelInfo {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct UserChannelInfo;
 
-struct Object
+struct UserChannelInfo
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkxMeshUserChannelInfo(Object* p)
+void cleanupLoadedObjecthkxMeshUserChannelInfo(UserChannelInfo* p)
 {
     p->vf0(0);
 }
@@ -109,14 +109,14 @@ void finishLoadedObjecthkxMesh(void* apThis)
 namespace ns_cleanupLoadedObjecthkxMesh {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkxMesh;
 
-struct Object
+struct hkxMesh
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkxMesh(Object* p)
+void cleanupLoadedObjecthkxMesh(hkxMesh* p)
 {
     p->vf0(0);
 }
@@ -172,9 +172,9 @@ class hkContainerHeapAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 
@@ -326,7 +326,7 @@ void hkxAttributeHolder_operator_delete(GameObject* object, uint64_t index)
 namespace ns_hkxMesh_UserChannelInfo_scalar_deleting_dtor {
 struct UserChannelInfo;
 struct Object2;
-struct Object3;
+struct hkMemoryAllocator;
 
 struct UserChannelInfo
 {
@@ -341,14 +341,14 @@ struct UserChannelInfo
 struct Object2
 {
     uint8_t pad0[0x58];
-    Object3* m58; // +0x58
+    hkMemoryAllocator* m58; // +0x58
 };
 
-struct Object3
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2(void*, int);
+    virtual void blockAlloc();
+    virtual void blockFree(void*, int);
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
@@ -369,7 +369,7 @@ void* hkxMesh_UserChannelInfo_scalar_deleting_dtor(UserChannelInfo* apArg1, int 
             value4 = apArg1->ma;
         }
         Object2* result4 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        result4->m58->vf2(apArg1, value4);
+        result4->m58->blockFree(apArg1, value4);
     }
     return apArg1;
 }
@@ -379,7 +379,7 @@ void* hkxMesh_UserChannelInfo_scalar_deleting_dtor(UserChannelInfo* apArg1, int 
 namespace ns_hkxAttribute_scalar_deleting_dtor {
 struct hkxAttribute;
 struct Object2;
-struct Object3;
+struct hkMemoryAllocator;
 
 struct hkxAttribute
 {
@@ -390,14 +390,14 @@ struct hkxAttribute
 struct Object2
 {
     uint8_t pad0[0x58];
-    Object3* m58; // +0x58
+    hkMemoryAllocator* m58; // +0x58
 };
 
-struct Object3
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2(hkxAttribute*, int);
+    virtual void blockAlloc();
+    virtual void blockFree(hkxAttribute*, int);
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
@@ -434,7 +434,7 @@ hkxAttribute* hkxAttribute_scalar_deleting_dtor(hkxAttribute* apArg1, int apArg2
     if ((apArg2 & 1) != 0)
     {
         Object2* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        result2->m58->vf2(apArg1, 0x10);
+        result2->m58->blockFree(apArg1, 0x10);
     }
     return apArg1;
 }
@@ -446,15 +446,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkxAttributeGroup_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 void* target(void* self, uint32_t flags) {

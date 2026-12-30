@@ -20,14 +20,14 @@ void finishLoadedObjecthknpBreakableConstraintData(void* apThis)
 namespace ns_cleanupLoadedObjecthknpBreakableConstraintData {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hknpBreakableConstraintData;
 
-struct Object
+struct hknpBreakableConstraintData
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthknpBreakableConstraintData(Object* p)
+void cleanupLoadedObjecthknpBreakableConstraintData(hknpBreakableConstraintData* p)
 {
     p->vf0(0);
 }

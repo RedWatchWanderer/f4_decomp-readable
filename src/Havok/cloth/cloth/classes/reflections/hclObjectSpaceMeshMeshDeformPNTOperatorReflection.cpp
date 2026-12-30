@@ -8,14 +8,14 @@
 namespace ns_cleanupLoadedObjecthclObjectSpaceMeshMeshDeformPNTOperator {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hclObjectSpaceMeshMeshDeformPNTOperator;
 
-struct Object
+struct hclObjectSpaceMeshMeshDeformPNTOperator
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthclObjectSpaceMeshMeshDeformPNTOperator(Object* p)
+void cleanupLoadedObjecthclObjectSpaceMeshMeshDeformPNTOperator(hclObjectSpaceMeshMeshDeformPNTOperator* p)
 {
     p->vf0(0);
 }

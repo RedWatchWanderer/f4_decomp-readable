@@ -439,7 +439,7 @@ struct Object;
 struct Object2;
 struct bhkCharRigidBodyController;
 struct Object4;
-struct Object5;
+struct hkMemoryAllocator;
 
 struct Object
 {
@@ -536,13 +536,13 @@ struct Object4
     void* m60;
 };
 
-struct Object5
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void* vf4(void*, unsigned int);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void* bufFree(void*, unsigned int);
 };
 
 struct StackObj30
@@ -587,8 +587,8 @@ void bhkCharRigidBodyController::BetweenPhysicsCollideAndSolve(void* arCollideOu
             newContactPointsA.m8 = 0;
             if ((int)newContactPointsA.mc >= 0)
             {
-                Object5* obj = (Object5*)hkContainerHeapAllocator_s_alloc;
-                obj->vf4(newContactPointsA.m0, (newContactPointsA.mc & 0x3fffffff) * 0x40);
+                hkMemoryAllocator* obj = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
+                obj->bufFree(newContactPointsA.m0, (newContactPointsA.mc & 0x3fffffff) * 0x40);
             }
             value9 = value4;
         }
@@ -854,22 +854,22 @@ public:
 	virtual void AddToWorld();
 	virtual void RemoveFromWorld();
 	virtual void SetCollisionFilterInfo();
-	virtual void v49();
-	virtual void v50();
-	virtual void v51();
-	virtual void v52();
-	virtual void v53();
-	virtual void v54();
-	virtual void v55();
-	virtual void v56();
-	virtual void v57();
-	virtual void v58();
-	virtual void v59();
-	virtual void v60();
-	virtual void v61();
-	virtual void v62();
-	virtual void v63();
-	virtual void v64();    // slot 64
+	virtual void GetKeepDistanceImpl();
+	virtual void InitPhysicsSystemImpl();
+	virtual void GetPositionImpl();
+	virtual void SetPositionImpl();
+	virtual void GetPredictedPositionImpl();
+	virtual void ClearPreviousStepCachedDataImpl();
+	virtual void GetTransformImpl();
+	virtual void SetTransformImpl();
+	virtual void GetLinearVelocityImpl();
+	virtual void SetLinearVelocityImpl();
+	virtual void CheckPenetrationImpl();
+	virtual void IntegrateStepImpl();
+	virtual void FinishMoveImpl();
+	virtual void CheckSupportImpl();
+	virtual void SetWorldImpl();
+	virtual void GetWorldImpl();    // slot 64
 	virtual void GetMark(int* apValue);   // slot 65: 0x208
 };
 
@@ -2388,80 +2388,80 @@ extern float bhkWorld_fInitialStepTimeSC;
 
 void bhkCharacterRigidBody_SetLinearVelocity(bhkCharacterRigidBody* subObject, void* source, float value);
 
-class ObjectBase
+class bhkCharacterController
 {
 public:
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void unknown018();
     virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078();
-    virtual void unknown080();
-    virtual void unknown088();
-    virtual void unknown090();
-    virtual void unknown098();
-    virtual void unknown0a0();
-    virtual void unknown0a8();
-    virtual void unknown0b0();
-    virtual void unknown0b8();
-    virtual void unknown0c0();
-    virtual void unknown0c8();
-    virtual void unknown0d0();
-    virtual void unknown0d8();
-    virtual void unknown0e0();
-    virtual void unknown0e8();
-    virtual void unknown0f0();
-    virtual void unknown0f8();
-    virtual void unknown100();
-    virtual void unknown108();
-    virtual void unknown110();
-    virtual void unknown118();
-    virtual void unknown120();
-    virtual void unknown128();
-    virtual void unknown130();
-    virtual void unknown138();
-    virtual void unknown140();
-    virtual void unknown148();
-    virtual void unknown150();
-    virtual void unknown158();
-    virtual void unknown160();
-    virtual void unknown168();
-    virtual void unknown170();
-    virtual void unknown178();
-    virtual void unknown180();
-    virtual void unknown188();
-    virtual void unknown190();
-    virtual void unknown198();
-    virtual void unknown1a0();
-    virtual void unknown1a8();
-    virtual void unknown1b0();
-    virtual void unknown1b8();
-    virtual void unknown1c0();
-    virtual void unknown1c8();
-    virtual void unknown1d0();
-    virtual void unknown1d8();
-    virtual void unknown1e0();
-    virtual void unknown1e8();
-    virtual void unknown1f0();
-    virtual void unknown1f8();
-    virtual void* unknown200();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
+    virtual void SetSceneGraphObject();
+    virtual void UpdateWorldData();
+    virtual void Initialize();
+    virtual void Convert();
+    virtual void LockMotionImpl();
+    virtual void CreateInstance();
+    virtual void AddToWorld();
+    virtual void RemoveFromWorld();
+    virtual void SetCollisionFilterInfo();
+    virtual void GetKeepDistanceImpl();
+    virtual void InitPhysicsSystemImpl();
+    virtual void GetPositionImpl();
+    virtual void SetPositionImpl();
+    virtual void GetPredictedPositionImpl();
+    virtual void ClearPreviousStepCachedDataImpl();
+    virtual void GetTransformImpl();
+    virtual void SetTransformImpl();
+    virtual void GetLinearVelocityImpl();
+    virtual void SetLinearVelocityImpl();
+    virtual void CheckPenetrationImpl();
+    virtual void IntegrateStepImpl();
+    virtual void FinishMoveImpl();
+    virtual void CheckSupportImpl();
+    virtual void SetWorldImpl();
+    virtual void* GetWorldImpl();
 };
 
 
-struct bhkCharRigidBodyController : ObjectBase
+struct bhkCharRigidBodyController : bhkCharacterController
 {
-    uint8_t unknown008[0x150];
+    uint8_t DeleteThis[0x150];
     float StepInfo_m_deltaTime;
     uint8_t unknown15c[0x304];
     bhkCharacterRigidBody CharRigidBody;
@@ -2469,7 +2469,7 @@ struct bhkCharRigidBodyController : ObjectBase
 
 void bhkCharRigidBodyController_SetLinearVelocityImpl(bhkCharRigidBodyController* object, void* arLinVelC)
 {
-    if (object->unknown200())
+    if (object->GetWorldImpl())
     {
         float value = object->StepInfo_m_deltaTime > 0.0f ? object->StepInfo_m_deltaTime : bhkWorld_fInitialStepTimeSC;
         bhkCharacterRigidBody_SetLinearVelocity(&object->CharRigidBody, arLinVelC, value);
@@ -2635,7 +2635,7 @@ void bhkCharRigidBodyController_FinishMoveImpl(bhkCharRigidBodyController* objec
 
 // @f4 0x141dcb650
 namespace ns_bhkCharRigidBodyController_CheckSupportImpl {
-struct Body {
+struct hknpCharacterRigidBody {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -2653,7 +2653,7 @@ void bhkCharRigidBodyController_CheckSupportImpl(bhkCharRigidBodyController* obj
 {
     char* bytes = reinterpret_cast<char*>(object);
     *reinterpret_cast<uint32_t*>(bytes + 0x300) &= ~0x400u;
-    (*reinterpret_cast<Body**>(bytes + 0x470))->GetState(bytes + 0x150, bytes + 0x270);
+    (*reinterpret_cast<hknpCharacterRigidBody**>(bytes + 0x470))->GetState(bytes + 0x150, bytes + 0x270);
     *reinterpret_cast<__m128*>(bytes + 0x1E0) = *reinterpret_cast<__m128*>(bytes + 0x280);
 }
 }   // namespace ns_bhkCharRigidBodyController_CheckSupportImpl
@@ -2750,7 +2750,7 @@ struct CollectedObject
 
 struct ScrapAllocator
 {
-    void* unk00;
+    void* BufferA;
     CollectedObject** data;
     uint32_t capacity;
 };
@@ -2780,7 +2780,7 @@ bool bhkCharRigidBodyController_CheckPenetrationImpl(bhkCharRigidBodyController*
 {
     bool found = false;
     LocalArray colA;
-    colA.allocator.unk00 = 0;
+    colA.allocator.BufferA = 0;
     colA.allocator.data = 0;
     colA.allocator.capacity = 0;
     BSTArrayBase_ctor(&colA.base);
@@ -3751,9 +3751,9 @@ struct ThreadScratchAllocator
     char* slabStart;
 };
 
-struct HeapAllocator
+struct hkMemoryAllocator
 {
-    virtual ~HeapAllocator();
+    virtual ~hkMemoryAllocator();
     virtual void* BlockAllocate(int32_t bytes);
     virtual void BlockFree(void* memory, int32_t bytes);
     virtual void* BufferAllocate(int32_t& bytes);
@@ -3761,7 +3761,7 @@ struct HeapAllocator
 };
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
-extern HeapAllocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 void hkLifoAllocator_slowBlockFree(ThreadScratchAllocator* allocator, char* memory, int32_t bytes);
 
@@ -3795,7 +3795,7 @@ void SolverBuffer::hkLocalArray_hknpCharacterRigidBody_ContactPointInfo_dtor()
     count = 0;
     if (capacity >= 0)
     {
-        HeapAllocator* heap = &hkContainerHeapAllocator_s_alloc;
+        hkMemoryAllocator* heap = &hkContainerHeapAllocator_s_alloc;
         heap->BufferFree(blocks, (capacity & 0x3fffffff) * sizeof(ContactPointInfo));
     }
     blocks = 0;

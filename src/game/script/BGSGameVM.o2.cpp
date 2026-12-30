@@ -1334,13 +1334,13 @@ namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEnt
 // An entry of the slot array released by this routine.  src: reasoned name from the
 // layout decoded at the call site (16-byte stride, leading object pointer).
 struct LockSlot {
-    struct Lockable* object;   // +0
+    struct NiRefObject* object;   // +0
     uint64_t reserved;         // +8
 };
 
 // An object whose reference/lock count is released.  src: reasoned name; the second
 // virtual slot is invoked when the decremented count reaches a 0x400 boundary.
-struct Lockable {
+struct NiRefObject {
     virtual void notifyA() = 0;                  // vtable slot 0
     virtual void notifyB() = 0;                  // vtable slot 1
     volatile long lockCount;                     // +8
@@ -1356,7 +1356,7 @@ void ReleaseAllSlotLocks()
     LockSlot* slot = &BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         LockSlot* cur = --slot;
-        Lockable* obj = cur->object;
+        NiRefObject* obj = cur->object;
         if (obj) {
             if ((_InterlockedDecrement(&obj->lockCount) & 0x3ff) == 0)
                 obj->notifyB();

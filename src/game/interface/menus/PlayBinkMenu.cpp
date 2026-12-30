@@ -1370,16 +1370,16 @@ uint64_t init_g_PlayBinkMenuFactory()
 // @f4 0x142bcfa50
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PlayBinkMenu {
 // Object whose reference count is kept in the low ten bits of a flags word.
-struct CountedObject
+struct NiRefObject
 {
-    virtual ~CountedObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
 
-    long refCountAndFlags;  // 0x08
+    long m_uiRefCount;  // 0x08
 
     void DecRef()
     {
-        if (((_InterlockedExchangeAdd(&refCountAndFlags, -1) - 1) & 0x3ff) == 0)
+        if (((_InterlockedExchangeAdd(&m_uiRefCount, -1) - 1) & 0x3ff) == 0)
             DeleteThis();
     }
 };
@@ -1387,7 +1387,7 @@ struct CountedObject
 // One slot of the global table.
 struct TableSlot
 {
-    CountedObject* object;
+    NiRefObject* object;
     uint64_t data;
 
     ~TableSlot()

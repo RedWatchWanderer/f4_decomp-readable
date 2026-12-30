@@ -20,7 +20,7 @@ namespace ns_hkbnpCharacterRigidBodyController_ctor {
 struct hkbnpCharacterRigidBodyController;
 struct hknpCharacterRigidBodyCinfo;
 struct Object3;
-struct Object4;
+struct hkMemoryAllocator;
 
 class hknpCharacterRigidBody;
 struct hkbnpCharacterRigidBodyController
@@ -39,10 +39,10 @@ struct hknpCharacterRigidBodyCinfo
 struct Object3
 {
     uint8_t pad0[0x58];
-    Object4* m58; // +0x58
+    hkMemoryAllocator* m58; // +0x58
 };
 
-struct Object4
+struct hkMemoryAllocator
 {
     virtual void vf0();
     virtual void* vf1(int);
@@ -559,7 +559,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -569,7 +569,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hknpCharacterRigidBody_operator_new(unsigned long long nbytes)

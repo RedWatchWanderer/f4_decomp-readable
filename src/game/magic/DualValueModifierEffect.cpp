@@ -109,7 +109,7 @@ namespace ns_DualValueModifierEffect_AdjustForPerks {
 struct DualValueModifierEffect;
 struct Localm18;
 struct Localm28;
-class Type3_8;
+class TBO_InstanceData;
 class Type4_8;
 
 struct Memberb0_Object
@@ -134,10 +134,10 @@ struct Localm18
 struct Localm28
 {
 	char pad00[0x8];
-	Type3_8* p8;
+	TBO_InstanceData* p8;
 };
 
-class Type3_8
+class TBO_InstanceData
 {
 
 public:
@@ -178,7 +178,7 @@ void DualValueModifierEffect_AdjustForPerks(DualValueModifierEffect* apThis, uns
 	BGSObjectInstance_ctor_TESForm(&spellInstance, apThis->u48, 0);
 	BGSObjectInstance_ctor_TESForm(&targetInstance, v0, 0);
 	BGSEntryPoint_HandleEntryPoint(0x1f, apCaster, &spellInstance, &targetInstance, &apThis->kb0);
-	Type3_8* v1 = targetInstance.p8;
+	TBO_InstanceData* v1 = targetInstance.p8;
 	if (v1)
 	{
 	if (!_InterlockedDecrement(&v1->u8))
@@ -332,14 +332,14 @@ public:
     virtual void* CanFinish();
     virtual void* CheckCustomSkillUseConditions();
     virtual void* GetCustomSkillUseMagnitudeMultiplier();
-    virtual void* Slot27();
-    virtual void* Slot28();
-    virtual void* Slot29();
-    virtual void* Slot30();
-    virtual void* Slot31();
-    virtual void* Slot32();
-    virtual void* Slot33();
-    virtual void* Slot34();
+    virtual void* ShouldModifyOnStart();
+    virtual void* ModifyOnStart();
+    virtual void* ShouldModifyOnUpdate();
+    virtual void* ModifyOnUpdate();
+    virtual void* ShouldModifyOnFinish();
+    virtual void* ModifyOnFinish();
+    virtual void* ModifyActorValue();
+    virtual void* GetAdditionalActorValue();
     virtual float GetPrimaryMagnitude() const;
     EffectSetting* QEffectSetting() const;
     float GetMagnitude() const;

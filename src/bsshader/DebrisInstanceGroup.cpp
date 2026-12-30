@@ -30,13 +30,13 @@
 namespace ns_NVFlex_DebrisInstanceGroup_dtor {
 struct DebrisInstanceGroup;
 struct BSGeometry;
-struct DebrisInstanceData;
+struct NiRefObject;
 
 struct DebrisInstanceGroup
 {
     void* m0; // +0x0
     uint8_t pad8[0x178];
-    DebrisInstanceData* m180; // +0x180
+    NiRefObject* m180; // +0x180
     BSGeometry* m188; // +0x188
     unsigned char m190; // +0x190
 };
@@ -48,11 +48,11 @@ struct BSGeometry
     int m_uiRefCount; // +0x8
 };
 
-struct DebrisInstanceData
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1();
-    int m8; // +0x8
+    virtual void DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -78,10 +78,10 @@ void NVFlex_DebrisInstanceGroup_dtor(DebrisInstanceGroup* apArg1)
     }
     if (apArg1->m180 != 0)
     {
-        DebrisInstanceData* value5 = apArg1->m180;
-        if (_InterlockedDecrement((long*)&apArg1->m180->m8) == 0)
+        NiRefObject* value5 = apArg1->m180;
+        if (_InterlockedDecrement((long*)&apArg1->m180->m_uiRefCount) == 0)
         {
-            value5->vf1();
+            value5->DeleteThis();
         }
     }
     NVFlex_DebrisInstanceDataOwner_dtor(apArg1);
@@ -1861,9 +1861,9 @@ namespace std
 }
 struct Virtual3
 {
-	virtual void F0();
-	virtual void F1();
-	virtual void F2();
+	virtual void _Copy();
+	virtual void _Move();
+	virtual void _Do_call();
 };
 
 void std_Func_class_operator_call_BSShaderProperty(char* apThis)
@@ -1871,7 +1871,7 @@ void std_Func_class_operator_call_BSShaderProperty(char* apThis)
 	Virtual3* pImpl = *reinterpret_cast<Virtual3**>(apThis + 0x18);
 	if (!pImpl)
 		std::_Xbad_function_call();
-	pImpl->F2();
+	pImpl->_Do_call();
 }
 }   // namespace ns_std_Func_class_operator_call_BSShaderProperty
 
@@ -1895,9 +1895,9 @@ namespace std
 }
 struct Virtual3
 {
-	virtual void F0();
-	virtual void F1();
-	virtual void F2();
+	virtual void _Copy();
+	virtual void _Move();
+	virtual void _Do_call();
 };
 
 void std_Func_class_operator_call_DebrisInstanceNode(char* apThis)
@@ -1905,7 +1905,7 @@ void std_Func_class_operator_call_DebrisInstanceNode(char* apThis)
 	Virtual3* pImpl = *reinterpret_cast<Virtual3**>(apThis + 0x18);
 	if (!pImpl)
 		std::_Xbad_function_call();
-	pImpl->F2();
+	pImpl->_Do_call();
 }
 }   // namespace ns_std_Func_class_operator_call_DebrisInstanceNode
 

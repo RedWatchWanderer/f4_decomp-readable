@@ -1154,8 +1154,8 @@ extern int MemoryManager_Instance_uiinitFence;
 
 struct Singleton {
 	virtual void v0();
-	virtual void v1();
-	virtual void v2();
+	virtual void CancelLoads();
+	virtual void FlushReleases();
 };
 extern Singleton* BSTSingletonSDMBase_pinstanceS_LipSynchAnimDB;
 
@@ -1175,7 +1175,7 @@ void JobListManager_MemCleanup_LipSynch()
 	if (MemoryManager_Instance_uiinitFence != 2)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	MemoryManager_BeginBatchDeallocateCompactable(&MemoryManager_Instance_cbuffer, &op);
-	BSTSingletonSDMBase_pinstanceS_LipSynchAnimDB->v2();
+	BSTSingletonSDMBase_pinstanceS_LipSynchAnimDB->FlushReleases();
 	CompactingStore_BatchDeallocateOperation_dtor(&op);
 }
 }   // namespace ns_JobListManager_MemCleanup_LipSynch
@@ -2426,11 +2426,11 @@ void BSTSingletonSDMBase_InitSDM_JobListManager()
 
 // @f4 0x140cc0170
 namespace ns_BSTSingletonSDM_KillSDM_JobListManager {
-class SharedObjectForShutdown {
+class ServingThread {
 public:
     virtual void Destroy(bool releaseStorage);
 };
-extern SharedObjectForShutdown* BSTSingletonSDMBase_pinstanceS_JobListManager;
+extern ServingThread* BSTSingletonSDMBase_pinstanceS_JobListManager;
 
 // src: REASONED; Runs the virtual destructor and clears the static pointer.
 void BSTSingletonSDM_KillSDM_JobListManager() {
@@ -3772,7 +3772,7 @@ class SettingCollection
 {
 public:
     virtual void Unk_00();
-    virtual void Unk_01();
+    virtual void Add();
     virtual void RemoveSetting(void* a_setting);
 };
 

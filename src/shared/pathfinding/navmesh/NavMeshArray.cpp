@@ -50,14 +50,14 @@ int NavMeshArray::NavMeshArray_GetNonDeletedNavMeshCount()
 // @f4 0x14074b570
 namespace ns_NavMeshArray_RemoveNavMesh {
 struct Object;
-struct Object2;
+struct NavMesh;
 
 struct Object
 {
-    Object2* m0; // +0x0
+    NavMesh* m0; // +0x0
 };
 
-struct Object2
+struct NavMesh
 {
     virtual void vf0(int);
     uint8_t pad8[0x28];
@@ -88,7 +88,7 @@ void NavMeshArray_RemoveNavMesh(void* apArg1, Object* apArg2, void* unusedArg3)
     }
     if (apArg2->m0 != 0)
     {
-        Object2* value6 = apArg2->m0;
+        NavMesh* value6 = apArg2->m0;
         if (_InterlockedDecrement((long*)&apArg2->m0->m30) == 0)
         {
             value6->vf0(1);
@@ -431,7 +431,7 @@ struct BSAutoWriteLock
 
 struct BSNavmesh { char pad[8]; };
 
-class Entry
+class NavMesh
 {
 public:
     virtual void* Delete(uint32_t flags);
@@ -443,15 +443,15 @@ public:
 struct NavMeshArray
 {
     void* data;                 // 0x00
-    Entry* At(uint32_t i) const { return ((Entry**)data)[i]; }
+    NavMesh* At(uint32_t i) const { return ((NavMesh**)data)[i]; }
     uint32_t pad08[2];
     uint32_t size;              // 0x10
-    bool FindNavmeshAndTriangleForPoint(void* key, Entry** out, uint16_t* index);
+    bool FindNavmeshAndTriangleForPoint(void* key, NavMesh** out, uint16_t* index);
 };
 
 uint16_t BSNavmesh_FindTriangleForLocation(BSNavmesh* sub, void* key);
 
-bool NavMeshArray::FindNavmeshAndTriangleForPoint(void* aPoint, Entry** aReturnNavMeshPtr, uint16_t* arReturnTriangle)
+bool NavMeshArray::FindNavmeshAndTriangleForPoint(void* aPoint, NavMesh** aReturnNavMeshPtr, uint16_t* arReturnTriangle)
 {
     NavMeshArray_ArrayAccessLock.BSReadWriteLock_LockForRead();
     bool found = false;
@@ -461,8 +461,8 @@ bool NavMeshArray::FindNavmeshAndTriangleForPoint(void* aPoint, Entry** aReturnN
         *arReturnTriangle = idx;
         if (idx != 0xffff)
         {
-            Entry* e = At(i);
-            Entry* old = *aReturnNavMeshPtr;
+            NavMesh* e = At(i);
+            NavMesh* old = *aReturnNavMeshPtr;
             if (e != old)
             {
                 if (e)
@@ -709,14 +709,14 @@ void BSTArray_MoveItems_NavMesh(CharPtrArray* array, uint32_t aiDestIndex, uint3
 
 // @f4 0x14074c060
 namespace ns_BSTArray_Remove_NavMesh {
-struct RefObj {
-    virtual ~RefObj();
+struct NavMesh {
+    virtual ~NavMesh();
     uint8_t unk08[0x28];
     volatile long refCount;
 };
 
 struct Arr {
-    RefObj** data;
+    NavMesh** data;
     uint32_t capacity;
     uint32_t unk0C;
     BSTArrayBase base;
@@ -725,12 +725,12 @@ struct Arr {
 void BSTArray_Remove_NavMesh(Arr* arr, uint32_t aiIndex, uint32_t aiHowMany) {
     uint32_t size = arr->base.size;
     if (aiHowMany == size) {
-        RefObj** p = arr->data;
+        NavMesh** p = arr->data;
         if (p) {
             if (size) {
                 size_t i = size;
                 do {
-                    RefObj* obj = *p;
+                    NavMesh* obj = *p;
                     if (obj) {
                         if (_InterlockedDecrement(&obj->refCount) == 0) {
                             delete obj;
@@ -743,11 +743,11 @@ void BSTArray_Remove_NavMesh(Arr* arr, uint32_t aiIndex, uint32_t aiHowMany) {
             arr->base.size = 0;
         }
     } else {
-        RefObj** p = arr->data + aiIndex;
+        NavMesh** p = arr->data + aiIndex;
         if (aiHowMany) {
             size_t i = aiHowMany;
             do {
-                RefObj* obj = *p;
+                NavMesh* obj = *p;
                 if (obj) {
                     if (_InterlockedDecrement(&obj->refCount) == 0) {
                         delete obj;
@@ -757,7 +757,7 @@ void BSTArray_Remove_NavMesh(Arr* arr, uint32_t aiIndex, uint32_t aiHowMany) {
                 --i;
             } while (i);
         }
-        arr->base.MoveItems(arr->data, aiIndex, aiIndex + aiHowMany, arr->base.size - aiIndex - aiHowMany, sizeof(RefObj*));
+        arr->base.MoveItems(arr->data, aiIndex, aiIndex + aiHowMany, arr->base.size - aiIndex - aiHowMany, sizeof(NavMesh*));
         arr->base.size -= aiHowMany;
     }
 }

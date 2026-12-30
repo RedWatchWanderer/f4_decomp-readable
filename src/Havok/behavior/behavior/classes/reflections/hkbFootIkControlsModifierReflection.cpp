@@ -49,14 +49,14 @@ void finishLoadedObjecthkbFootIkControlsModifier(void* apThis)
 namespace ns_cleanupLoadedObjecthkbFootIkControlsModifier {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkbFootIkControlsModifier;
 
-struct Object
+struct hkbFootIkControlsModifier
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbFootIkControlsModifier(Object* p)
+void cleanupLoadedObjecthkbFootIkControlsModifier(hkbFootIkControlsModifier* p)
 {
     p->vf0(0);
 }
@@ -121,11 +121,11 @@ struct ThreadData
     void* unk58;
 };
 
-struct Allocator
+struct hkMemoryAllocator
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10(void* object, uint32_t size);
+    virtual void blockAlloc();
+    virtual void blockFree(void* object, uint32_t size);
 };
 
 void hkbFootIkControlsModifier_Leg_operator_delete(void* p)
@@ -134,8 +134,8 @@ void hkbFootIkControlsModifier_Leg_operator_delete(void* p)
     {
         void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         ThreadData* threadData = (ThreadData*)tls;
-        Allocator* allocator = (Allocator*)threadData->unk58;
-        allocator->unk10(p, 0x30);
+        hkMemoryAllocator* allocator = (hkMemoryAllocator*)threadData->unk58;
+        allocator->blockFree(p, 0x30);
     }
 }
 }   // namespace ns_hkbFootIkControlsModifier_Leg_operator_delete

@@ -1025,9 +1025,9 @@ class hkContainerHeapAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 
@@ -1414,7 +1414,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -1424,7 +1424,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hkbCustomTestGenerator_operator_new(unsigned long long nbytes)
@@ -1557,12 +1557,12 @@ void hkbCustomTestGeneratorSimpleTypes_operator_delete(GameObject* object, uint6
 // @f4 0x141f4cff0
 namespace ns_hkArray_signed_char_hkContainerHeapAllocator_operator_assign {
 // src: placeholder name hkArray_signed_char_hkContainerHeapAllocator_operator_assign (the real member is an hkArray<char> assignment; shape from local disassembly)
-struct hkMemoryAllocatorStub {
-    virtual void v0(); virtual void v1(); virtual void v2();
+struct hkMemoryAllocator {
+    virtual void v0(); virtual void blockAlloc(); virtual void blockFree();
     virtual void *bufAlloc(int &numBytesInOut);
     virtual void bufFree(void *p, int numBytes);
 };
-struct hkContainerHeapAllocatorStub : hkMemoryAllocatorStub { };
+struct hkContainerHeapAllocatorStub : hkMemoryAllocator { };
 extern hkContainerHeapAllocatorStub hkContainerHeapAllocator_s_alloc;
 struct hkArrayStub {
     char *data; int size; int capacityAndFlags;
@@ -1572,9 +1572,9 @@ hkArrayStub &hkArrayStub::hkArray_signed_char_hkContainerHeapAllocator_operator_
 {
     if ((capacityAndFlags & 0x3fffffff) < a.size) {
         if (capacityAndFlags >= 0)
-            static_cast<hkMemoryAllocatorStub &>(hkContainerHeapAllocator_s_alloc).bufFree(data, capacityAndFlags & 0x3fffffff);
+            static_cast<hkMemoryAllocator &>(hkContainerHeapAllocator_s_alloc).bufFree(data, capacityAndFlags & 0x3fffffff);
         int bytes = a.size;
-        data = (char *)static_cast<hkMemoryAllocatorStub &>(hkContainerHeapAllocator_s_alloc).bufAlloc(bytes);
+        data = (char *)static_cast<hkMemoryAllocator &>(hkContainerHeapAllocator_s_alloc).bufAlloc(bytes);
         capacityAndFlags = bytes;
     }
     int n = a.size;
@@ -2024,12 +2024,12 @@ hkArray<hkRefPtr<hkbModifier>, hkContainerHeapAllocator>::operator=(const hkArra
 // @f4 0x141f4d750
 namespace ns_hkArray_hkBool_hkContainerHeapAllocator_operator_assign {
 // src: placeholder name hkArray_hkBool_hkContainerHeapAllocator_operator_assign (the real member is an hkArray<char> assignment; shape from local disassembly)
-struct hkMemoryAllocatorStub {
-    virtual void v0(); virtual void v1(); virtual void v2();
+struct hkMemoryAllocator {
+    virtual void v0(); virtual void blockAlloc(); virtual void blockFree();
     virtual void *bufAlloc(int &numBytesInOut);
     virtual void bufFree(void *p, int numBytes);
 };
-struct hkContainerHeapAllocatorStub : hkMemoryAllocatorStub { };
+struct hkContainerHeapAllocatorStub : hkMemoryAllocator { };
 extern hkContainerHeapAllocatorStub hkContainerHeapAllocator_s_alloc;
 struct hkArrayStub {
     char *data; int size; int capacityAndFlags;
@@ -2039,9 +2039,9 @@ hkArrayStub &hkArrayStub::hkArray_hkBool_hkContainerHeapAllocator_operator_assig
 {
     if ((capacityAndFlags & 0x3fffffff) < a.size) {
         if (capacityAndFlags >= 0)
-            static_cast<hkMemoryAllocatorStub &>(hkContainerHeapAllocator_s_alloc).bufFree(data, capacityAndFlags & 0x3fffffff);
+            static_cast<hkMemoryAllocator &>(hkContainerHeapAllocator_s_alloc).bufFree(data, capacityAndFlags & 0x3fffffff);
         int bytes = a.size;
-        data = (char *)static_cast<hkMemoryAllocatorStub &>(hkContainerHeapAllocator_s_alloc).bufAlloc(bytes);
+        data = (char *)static_cast<hkMemoryAllocator &>(hkContainerHeapAllocator_s_alloc).bufAlloc(bytes);
         capacityAndFlags = bytes;
     }
     int n = a.size;
@@ -2057,12 +2057,12 @@ hkArrayStub &hkArrayStub::hkArray_hkBool_hkContainerHeapAllocator_operator_assig
 // @f4 0x141f4d7f0
 namespace ns_hkArray_bool_hkContainerHeapAllocator_operator_assign {
 // src: placeholder name hkArray_bool_hkContainerHeapAllocator_operator_assign (the real member is an hkArray<char> assignment; shape from local disassembly)
-struct hkMemoryAllocatorStub {
-    virtual void v0(); virtual void v1(); virtual void v2();
+struct hkMemoryAllocator {
+    virtual void v0(); virtual void blockAlloc(); virtual void blockFree();
     virtual void *bufAlloc(int &numBytesInOut);
     virtual void bufFree(void *p, int numBytes);
 };
-struct hkContainerHeapAllocatorStub : hkMemoryAllocatorStub { };
+struct hkContainerHeapAllocatorStub : hkMemoryAllocator { };
 extern hkContainerHeapAllocatorStub hkContainerHeapAllocator_s_alloc;
 struct hkArrayStub {
     char *data; int size; int capacityAndFlags;
@@ -2072,9 +2072,9 @@ hkArrayStub &hkArrayStub::hkArray_bool_hkContainerHeapAllocator_operator_assign(
 {
     if ((capacityAndFlags & 0x3fffffff) < a.size) {
         if (capacityAndFlags >= 0)
-            static_cast<hkMemoryAllocatorStub &>(hkContainerHeapAllocator_s_alloc).bufFree(data, capacityAndFlags & 0x3fffffff);
+            static_cast<hkMemoryAllocator &>(hkContainerHeapAllocator_s_alloc).bufFree(data, capacityAndFlags & 0x3fffffff);
         int bytes = a.size;
-        data = (char *)static_cast<hkMemoryAllocatorStub &>(hkContainerHeapAllocator_s_alloc).bufAlloc(bytes);
+        data = (char *)static_cast<hkMemoryAllocator &>(hkContainerHeapAllocator_s_alloc).bufAlloc(bytes);
         capacityAndFlags = bytes;
     }
     int n = a.size;
@@ -2569,15 +2569,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkbCustomTestGeneratorBoneTypes_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -2598,15 +2598,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkbCustomTestGeneratorComplexTypes_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -2627,15 +2627,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkbGenerator_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -2656,15 +2656,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkbCustomTestGeneratorNestedTypes_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -2685,15 +2685,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkbCustomTestGeneratorNestedTypesBase_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -2730,10 +2730,10 @@ struct TlsHolder {
     void* unk58;
 };
 
-struct TlsObject {
+struct hkMemoryAllocator {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10(void* object, uint32_t id);
+    virtual void blockAlloc();
+    virtual void blockFree(void* object, uint32_t id);
 };
 
 struct hkbCustomTestGeneratorSimpleTypes {
@@ -2754,8 +2754,8 @@ hkbCustomTestGeneratorSimpleTypes* hkbCustomTestGeneratorSimpleTypes_scalar_dele
             id = raw;
 
         TlsHolder* holder = (TlsHolder*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        TlsObject* tls = (TlsObject*)holder->unk58;
-        tls->unk10(object, id);
+        hkMemoryAllocator* tls = (hkMemoryAllocator*)holder->unk58;
+        tls->blockFree(object, id);
     }
 
     return object;
@@ -2803,9 +2803,9 @@ public:
 	virtual void Free(void* p, int numBytes);
 };
 
-struct Elem
+struct hkbCustomTestGeneratorNestedTypesBase
 {
-	virtual ~Elem();
+	virtual ~hkbCustomTestGeneratorNestedTypesBase();
 
 	char m_pad[696];
 };
@@ -2834,7 +2834,7 @@ void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
 	m_data = 0;
 	m_capacityAndFlags = 0x80000000;
 }
-template class hkArrayBase<Elem>;
+template class hkArrayBase<hkbCustomTestGeneratorNestedTypesBase>;
 }   // namespace ns_hkArrayBase_hkbCustomTestGeneratorNestedTypesBase_clearAndDeallocate
 
 // @f4 0x141f4f820
@@ -3261,9 +3261,9 @@ class hkContainerHeapAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 
@@ -3483,25 +3483,25 @@ void hkArrayBase_hkbCustomTestGeneratorNestedTypesBase_copy(unsigned __int64 apA
 namespace ns_hkArrayBase_hkRefPtr_hkbCustomIdSelector_copy {
 // src: PC_PDB_2019 0x141f50020
 
-struct hkRefObj {
+struct hkReferencedObject {
     virtual void v0();
     virtual void v1();
-    virtual void v2();
+    virtual void getClassType();
     virtual void destroy();
     union {
         struct {
             uint16_t refCount;
             uint16_t memSizeAndFlags;
         };
-        long combined;
+        long m_memSizeAndRefCount;
     };
 
     void addReference() const {
         if (memSizeAndFlags != 0) {
             for (;;) {
-                long oldVal = combined;
+                long oldVal = m_memSizeAndRefCount;
                 long newVal = (oldVal & 0xFFFF0000) | ((oldVal + 1) & 0xFFFF);
-                if (_InterlockedCompareExchange(const_cast<long*>(&combined), newVal, oldVal) == oldVal) {
+                if (_InterlockedCompareExchange(const_cast<long*>(&m_memSizeAndRefCount), newVal, oldVal) == oldVal) {
                     break;
                 }
             }
@@ -3511,11 +3511,11 @@ struct hkRefObj {
     void removeReference() const {
         if (memSizeAndFlags != 0) {
             for (;;) {
-                long oldVal = combined;
+                long oldVal = m_memSizeAndRefCount;
                 long newVal = (oldVal & 0xFFFF0000) | ((oldVal - 1) & 0xFFFF);
-                if (_InterlockedCompareExchange(const_cast<long*>(&combined), newVal, oldVal) == oldVal) {
+                if (_InterlockedCompareExchange(const_cast<long*>(&m_memSizeAndRefCount), newVal, oldVal) == oldVal) {
                     if (static_cast<uint16_t>(newVal) == 0) {
-                        const_cast<hkRefObj*>(this)->destroy();
+                        const_cast<hkReferencedObject*>(this)->destroy();
                     }
                     break;
                 }
@@ -3525,7 +3525,7 @@ struct hkRefObj {
 };
 
 struct hkRefPtr {
-    const hkRefObj* m_pntr;
+    const hkReferencedObject* m_pntr;
     void operator=(const hkRefPtr& other) {
         if (other.m_pntr) {
             other.m_pntr->addReference();
@@ -3548,25 +3548,25 @@ void target(hkRefPtr* dst, const hkRefPtr* src, int32_t n) {
 namespace ns_hkArrayBase_hkRefPtr_hkbModifier_copy {
 // src: PC_PDB_2019 0x141f500e0
 
-struct hkRefObj {
+struct hkReferencedObject {
     virtual void v0();
     virtual void v1();
-    virtual void v2();
+    virtual void getClassType();
     virtual void destroy();
     union {
         struct {
             uint16_t refCount;
             uint16_t memSizeAndFlags;
         };
-        long combined;
+        long m_memSizeAndRefCount;
     };
 
     void addReference() const {
         if (memSizeAndFlags != 0) {
             for (;;) {
-                long oldVal = combined;
+                long oldVal = m_memSizeAndRefCount;
                 long newVal = (oldVal & 0xFFFF0000) | ((oldVal + 1) & 0xFFFF);
-                if (_InterlockedCompareExchange(const_cast<long*>(&combined), newVal, oldVal) == oldVal) {
+                if (_InterlockedCompareExchange(const_cast<long*>(&m_memSizeAndRefCount), newVal, oldVal) == oldVal) {
                     break;
                 }
             }
@@ -3576,11 +3576,11 @@ struct hkRefObj {
     void removeReference() const {
         if (memSizeAndFlags != 0) {
             for (;;) {
-                long oldVal = combined;
+                long oldVal = m_memSizeAndRefCount;
                 long newVal = (oldVal & 0xFFFF0000) | ((oldVal - 1) & 0xFFFF);
-                if (_InterlockedCompareExchange(const_cast<long*>(&combined), newVal, oldVal) == oldVal) {
+                if (_InterlockedCompareExchange(const_cast<long*>(&m_memSizeAndRefCount), newVal, oldVal) == oldVal) {
                     if (static_cast<uint16_t>(newVal) == 0) {
-                        const_cast<hkRefObj*>(this)->destroy();
+                        const_cast<hkReferencedObject*>(this)->destroy();
                     }
                     break;
                 }
@@ -3590,7 +3590,7 @@ struct hkRefObj {
 };
 
 struct hkRefPtr {
-    const hkRefObj* m_pntr;
+    const hkReferencedObject* m_pntr;
     void operator=(const hkRefPtr& other) {
         if (other.m_pntr) {
             other.m_pntr->addReference();

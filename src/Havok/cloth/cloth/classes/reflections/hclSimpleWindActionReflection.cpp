@@ -24,14 +24,14 @@ void finishLoadedObjecthclSimpleWindAction(void* p)
 namespace ns_cleanupLoadedObjecthclSimpleWindAction {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hclSimpleWindAction;
 
-struct Object
+struct hclSimpleWindAction
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthclSimpleWindAction(Object* p)
+void cleanupLoadedObjecthclSimpleWindAction(hclSimpleWindAction* p)
 {
     p->vf0(0);
 }

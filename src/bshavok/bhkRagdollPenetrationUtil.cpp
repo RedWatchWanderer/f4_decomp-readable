@@ -1513,9 +1513,9 @@ class hkContainerHeapAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 
@@ -1577,15 +1577,15 @@ struct BonePenetration {
 };
 
 // Global heap allocator; the fifth virtual frees a buffer of a given byte size.
-struct Allocator {
-    virtual ~Allocator();
+struct hkMemoryAllocator {
+    virtual ~hkMemoryAllocator();
     virtual void* BlockAlloc(int32_t numBytes);
     virtual void BlockFree(void* p, int32_t numBytes);
     virtual void* BufAlloc(int32_t& reqNumBytes);
     virtual void BufFree(void* p, int32_t numBytes);
 };
 
-extern Allocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 // Runs the destructors of count elements, last first.
 template <typename T>
@@ -1610,7 +1610,7 @@ struct Output {
 
     int32_t GetCapacity() const { return m_penetrations_m_capacityAndFlags & 0x3fffffff; }
 
-    void ClearAndDeallocate(Allocator& alloc)
+    void ClearAndDeallocate(hkMemoryAllocator& alloc)
     {
         Clear();
         if ((m_penetrations_m_capacityAndFlags & 0x80000000) == 0) {
@@ -1807,21 +1807,21 @@ RefCell42a* NiPointer_bhkRagdollSystem_operator_assign(RefCell42a* self, RefCoun
 // @f4 0x141db7f90
 namespace ns_hkaNpRagdollPenetrationDetector_BonePenetration_scalar_deleting_dtor {
 struct Result1;
-class Type1_58;
+class hkMemoryAllocator;
 
 struct Result1
 {
 	char pad00[0x58];
-	Type1_58* p58;
+	hkMemoryAllocator* p58;
 };
 
-class Type1_58
+class hkMemoryAllocator
 {
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2(unsigned __int64, unsigned int);
+	virtual void blockAlloc();
+	virtual void blockFree(unsigned __int64, unsigned int);
 };
 
 extern unsigned int hkMemoryRouter_s_memoryRouter;
@@ -1836,7 +1836,7 @@ unsigned __int64 hkaNpRagdollPenetrationDetector_BonePenetration_scalar_deleting
 	if (auiArg0)
 	{
 	Result1* r1 = (Result1*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-	r1->p58->V2(auiArg0, 0x30);
+	r1->p58->blockFree(auiArg0, 0x30);
 	}
 	}
 	return auiArg0;
@@ -3197,9 +3197,9 @@ class hkContainerHeapAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 

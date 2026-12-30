@@ -23,7 +23,7 @@ struct BSPathingLocation {
 struct Door { char referenceData[0xd0]; Point position; };
 struct NavLink;
 struct ObjectHandle { unsigned value; };
-struct AttachedData { virtual ~AttachedData(); volatile long references; };
+struct BSPathingCell { virtual ~BSPathingCell(); volatile long references; };
 struct DoorStep { Door* door; void* cell; void* context; };
 template<class T> struct ScrapArray {
     void* heap; T* data; unsigned capacity, flags, count;
@@ -61,8 +61,8 @@ bool TeleportDoorSearch_BuildNodePath(TeleportDoorSearch*, const BSPathingLocati
 ObjectHandle* TESObjectREFR_GetHandle(Door*, ObjectHandle*);
 void BSNavmeshInfoSearch_ctor(BSNavmeshInfoSearch*);
 void BSNavmeshInfoSearch_dtor(BSNavmeshInfoSearch*);
-void Pathing_GetPathingCell_TESObjectREFR(RouteManager*, Door*, AttachedData**);
-void BSPathingLocation_ctor_BSTSmartPointer(BSPathingLocation*, const Point*, AttachedData**);
+void Pathing_GetPathingCell_TESObjectREFR(RouteManager*, Door*, BSPathingCell**);
+void BSPathingLocation_ctor_BSTSmartPointer(BSPathingLocation*, const Point*, BSPathingCell**);
 void BSPathingLocation_dtor(BSPathingLocation*);
 bool BSNavmeshInfoSearch_Pathfind(BSNavmeshInfoSearch*, unsigned, const Point*, MeshInfo*, const Point*, MeshInfo*, Route*, unsigned, bool);
 const Point* TESObjectREFR_GetLinkedDoorTeleportPosition(Door*);
@@ -122,11 +122,11 @@ bool Pathing_FindFirstDoorToGoal(RouteManager* manager, BSPathingLocation& arSta
                     BSNavmeshInfoSearch_ctor(&infoSearch);
                     Route infoPath;
                     BSScrapNavmeshInfoPath_ctor(&infoPath);
-                    AttachedData* attached = 0;
+                    BSPathingCell* attached = 0;
                     Pathing_GetPathingCell_TESObjectREFR(manager, first, &attached);
                     BSPathingLocation doorLoc;
                     BSPathingLocation_ctor_BSTSmartPointer(&doorLoc, &first->position, &attached);
-                    AttachedData* held = attached;
+                    BSPathingCell* held = attached;
                     if (held && !_InterlockedDecrement(&held->references))
                         delete held;
                     if (BSPathingLocation_ResolveNavMeshInfo(&doorLoc) &&
@@ -221,7 +221,7 @@ public:
 
 // The polymorphic sub-object of an actor that reports the radius used for avoid nodes.  Only the
 // slot this function calls is modelled; the preceding slots keep it at 0x58.
-class BSActorRadiusSource
+class IMovementState
 {
 public:
     virtual void Unused00();
@@ -244,7 +244,7 @@ public:
     uint8_t aucUnk30[0xa0];             // 0x30
     NiPoint3 kLocation;                 // 0xd0
     uint8_t aucUnkDC[0x48];             // 0xe0
-    BSActorRadiusSource kRadiusSource;  // 0x128
+    IMovementState kRadiusSource;  // 0x128
 };
 
 // The handle manager of actors and the way to turn a handle into a pointer.

@@ -2348,7 +2348,7 @@ namespace ns_RadioManager_lambda_d6be22a3_operator_call {
 struct SoundData
 {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t NodeName_pData;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
@@ -5498,9 +5498,9 @@ struct EntryIterator {
 struct EntryTable {
     uint32_t field_00;
     uint32_t count;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
+    uint64_t pHeap;
+    uint64_t EntryPages_Root_pVoidPrev;
+    uint64_t EntryPages_Root_pVoidNext;
     Entry* entries;
 };
 
@@ -6141,9 +6141,9 @@ struct EntryIterator {
 struct EntryTable {
     uint32_t field_00;
     uint32_t count;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
+    uint64_t pHeap;
+    uint64_t EntryPages_Root_pVoidPrev;
+    uint64_t EntryPages_Root_pVoidNext;
     Entry* entries;
 };
 
@@ -8016,7 +8016,7 @@ struct HashTable {
 	uint32_t limit;     // 08
 	uint32_t unk0C;     // 0C
 	void* end;          // 10
-	int unk18;
+	int m_version;
 	HashEntry* buckets; // 20
 };
 
@@ -8166,7 +8166,7 @@ struct HashTable {
 	uint32_t limit;     // 08
 	uint32_t unk0C;     // 0C
 	void* end;          // 10
-	int unk18;
+	int m_version;
 	HashEntry* buckets; // 20
 };
 
@@ -8225,7 +8225,7 @@ struct HashTable {
 	uint32_t limit;     // 08
 	uint32_t unk0C;     // 0C
 	void* end;          // 10
-	int unk18;
+	int m_version;
 	HashEntry* buckets; // 20
 };
 
@@ -8420,7 +8420,7 @@ struct HashTable {
 	uint32_t limit;     // 08
 	uint32_t unk0C;     // 0C
 	void* end;          // 10
-	int unk18;
+	int m_version;
 	HashEntry* buckets; // 20
 };
 
@@ -10940,7 +10940,7 @@ struct HashTable {
 	uint32_t limit;     // 08
 	uint32_t unk0C;     // 0C
 	void* end;          // 10
-	int unk18;
+	int m_version;
 	HashEntry* buckets; // 20
 };
 
@@ -13655,7 +13655,7 @@ struct TableEntry {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_RadioManager_6(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
@@ -13692,7 +13692,7 @@ struct TableEntry {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_RadioManager_7(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
@@ -13729,7 +13729,7 @@ struct TableEntry {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_RadioManager_8(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
@@ -13766,7 +13766,7 @@ struct TableEntry {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_RadioManager_9(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
@@ -13803,7 +13803,7 @@ struct TableEntry {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_RadioManager_10(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
@@ -13886,7 +13886,7 @@ struct HashTable
 {
     uint32_t unk00;        // 0x00
     uint32_t mask;         // 0x04
-    uint64_t unk08;        // 0x08
+    uint64_t m_next;        // 0x08
     TableBucket* end;      // 0x10
     uint64_t unk18;        // 0x18
     TableBucket* buckets;  // 0x20

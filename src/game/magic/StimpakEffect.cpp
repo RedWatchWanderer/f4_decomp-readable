@@ -581,10 +581,10 @@ public:
     virtual void FinishLoadGame(); virtual void Revert(); virtual void Compare(); virtual void HandleEvent();
     virtual void SwitchAttachedRoot(); virtual void HandleQueuedStart(); virtual void ShouldDispelOnDeath(); virtual void GetAllowMultipleCastingSourceStacking();
     virtual void ClearTargetImpl(); virtual void Start(); virtual void Finish(); virtual void CanFinish();
-    virtual void CheckCustomSkillUseConditions(); virtual void GetCustomSkillUseMagnitudeMultiplier(); virtual void V27(); virtual void V28();
-    virtual void V29(); virtual void V30(); virtual void V31(); virtual void V32();
-    virtual void V33();
-    virtual void V34();
+    virtual void CheckCustomSkillUseConditions(); virtual void GetCustomSkillUseMagnitudeMultiplier(); virtual void ShouldModifyOnStart(); virtual void ModifyOnStart();
+    virtual void ShouldModifyOnUpdate(); virtual void ModifyOnUpdate(); virtual void ShouldModifyOnFinish(); virtual void ModifyOnFinish();
+    virtual void ModifyActorValue();
+    virtual void GetAdditionalActorValue();
     virtual float GetSecondaryMagnitude();      // slot 35
 
     char pad08[0x90];

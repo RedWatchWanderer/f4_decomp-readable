@@ -121,10 +121,10 @@ class __declspec(align(16)) hknpShape
 public:
     virtual void reserved00();
     virtual void reserved01();
-    virtual void reserved02();
-    virtual void reserved03();
-    virtual void reserved04();
-    virtual void reserved05();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void getType();
+    virtual void calcSize();
     virtual void calcAabb(const hkTransformf& transform, hkAabb* aabbOut) const;
 };
 

@@ -115,12 +115,12 @@ public:
 };
 
 // view of IAnimationGraphManagerHolder's slot 4, which the shared header leaves unresolved
-class AnimationGraphManagerSource {
+class IAnimationGraphManagerHolder {
 public:
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
+    virtual void NotifyAnimationGraphImpl();
+    virtual void EventSuccessfullyProcessed();
+    virtual void ModifyInitialAnimationStateImpl();
     virtual bool GetAnimationGraphManagerImpl(BSTSmartPointer<BSAnimationGraphManager> &arspGraphManager) const;
 };
 
@@ -152,7 +152,7 @@ bool GetDeltaTransform(const IAnimationGraphManagerHolder &arHolder, float afSca
 {
     bool bresult = false;
     BSTSmartPointer<BSAnimationGraphManager> spgraphManager;
-    reinterpret_cast<const AnimationGraphManagerSource &>(arHolder).GetAnimationGraphManagerImpl(spgraphManager);
+    reinterpret_cast<const IAnimationGraphManagerHolder &>(arHolder).GetAnimationGraphManagerImpl(spgraphManager);
     arbInBlendOnlyTransition = false;
     if (spgraphManager) {
         BSTObjectArena<AnimationGraphData::WeightedClipData, BSTObjectArenaScrapAlloc, 32> clipsA;

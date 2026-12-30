@@ -1699,12 +1699,12 @@ public:
     BSPortalGraph* GetPortalGraph();
 };
 
-class BGSCombinedCellGeometryDB_Data
+class IOTask
 {
 public:
-    virtual ~BGSCombinedCellGeometryDB_Data();
+    virtual ~IOTask();
     uint8_t aPad08[0x28];
-    uint32_t uiRefCount; // +0x30
+    uint32_t iRefCount; // +0x30
 };
 
 namespace BGSCombinedCellGeometryDB
@@ -1772,7 +1772,7 @@ struct LOADED_CELL_DATA
     BSTArray<NiPointer<NiAVObject> > CombinedObjects;   // +0xc0 (size 0x18: 0xc0..0xd8)
     uint8_t aPadD8[0xb0];                               // +0xd8..0x188
     CombinedGeoEntry* pCombinedGeoEntry;                // +0x188
-    BGSCombinedCellGeometryDB_Data* pCombinedGeoData;   // +0x190
+    IOTask* pCombinedGeoData;   // +0x190
     uint8_t aPad198[0x20];                              // +0x198..0x1b8
     BSPortalGraph* pPortalGraph;                        // +0x1b8
     uint8_t aPad1C0[0x28];                              // +0x1c0..0x1e8
@@ -1867,11 +1867,11 @@ void TESObjectCELL::DetachCombinedObjectArt()
         }
     }
 
-    BGSCombinedCellGeometryDB_Data* pGeoData = pLoadedData->pCombinedGeoData;
+    IOTask* pGeoData = pLoadedData->pCombinedGeoData;
     if (pGeoData)
     {
         pLoadedData->pCombinedGeoData = 0;
-        if (_InterlockedDecrement(reinterpret_cast<long*>(&pGeoData->uiRefCount)) == 0)
+        if (_InterlockedDecrement(reinterpret_cast<long*>(&pGeoData->iRefCount)) == 0)
             delete pGeoData;
     }
 
@@ -7531,7 +7531,7 @@ void TESObjectCELL::ClearPortalGraph()
 namespace ns_TESObjectCELL_GetWaterHeightForLoadedData {
 
 class TESObjectREFR;
-class hkShapeWrapper;
+class BSMultiBoundNode;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
@@ -7560,7 +7560,7 @@ void BSReadWriteLock_UnlockRead(BSReadWriteLock* apLock);
 class NiAVObject {
 public:
     virtual void VSlot000(); virtual void VSlot001(); virtual void VSlot002(); virtual void VSlot003();
-    virtual NiNode* AsNode(); virtual void VSlot005(); virtual void VSlot006(); virtual hkShapeWrapper* GetShape();
+    virtual NiNode* AsNode(); virtual void VSlot005(); virtual void VSlot006(); virtual BSMultiBoundNode* GetShape();
 };
 
 class TESObjectREFRFormPart {
@@ -7601,7 +7601,7 @@ public:
     virtual void VSlot132(); virtual void VSlot133(); virtual void VSlot134(); virtual void VSlot135();
     virtual void VSlot136(); virtual void VSlot137(); virtual void VSlot138(); virtual void VSlot139();
     virtual NiAVObject* Get3D() const;
-    uint64_t unk08;
+    uint64_t SourceFiles_pArray;
     uint64_t unk10;
     uint64_t unk18;
 };
@@ -7974,12 +7974,12 @@ struct ChainInner {
     float fDepth;
 };
 
-struct ChainHolder {
+struct BSMultiBound {
     unsigned char pad_00[0x18];
-    ChainInner* pInner;
+    ChainInner* spShape;
 };
 
-class hkShapeWrapper {
+class BSMultiBoundNode {
 public:
     virtual void VSlot00();
     virtual void VSlot01();
@@ -8051,7 +8051,7 @@ public:
     virtual void VSlot67();
     virtual bool ContainsPoint(NiPoint3* apPoint);
     unsigned char pad_08[0x138];
-    ChainHolder* pHolder;
+    BSMultiBound* spMultiBound;
 };
 
 struct ChainA {
@@ -8117,7 +8117,7 @@ bool TESObjectCELL::GetWaterHeightForLoadedData(LOADED_CELL_DATA* apLoadedData, 
                     CollisionLambda kLambda = { &pcol };
                     BSVisit_TraverseScenegraphNPCollision_lambda_5939b18c(spref->Get3D(), kLambda);
                     NiNode* pRoot = spref->Get3D()->AsNode();
-                    hkShapeWrapper* pChainShape = pRoot->m_kChildren[0]->GetShape();
+                    BSMultiBoundNode* pChainShape = pRoot->m_kChildren[0]->GetShape();
                     if (pcol && bhkNPCollisionObject_GetBody(pcol)) {
                         hknpAnyHitCollector collector;
                         __m128 targetPointHK;
@@ -8155,7 +8155,7 @@ bool TESObjectCELL::GetWaterHeightForLoadedData(LOADED_CELL_DATA* apLoadedData, 
                             bFound = true;
                         }
                     } else if (pChainShape) {
-                        ChainInner* pInner = pChainShape->pHolder->pInner;
+                        ChainInner* pInner = pChainShape->spMultiBound->spShape;
                         if (pInner->GetType() == 1)
                             pt.z = pInner->fDepth;
                         if (pInner->GetType() == 2)
@@ -8799,71 +8799,71 @@ public:
   long references;
   virtual ~BSMultiBoundNode();
   virtual void DeleteThis();
-  virtual void Reserved2();
+  virtual void GetRTTI();
   virtual void Reserved3();
   virtual void Reserved4();
-  virtual void Reserved5();
-  virtual void Reserved6();
-  virtual void Reserved7();
-  virtual void Reserved8();
-  virtual void Reserved9();
-  virtual void Reserved10();
-  virtual void Reserved11();
-  virtual void Reserved12();
-  virtual void Reserved13();
-  virtual void Reserved14();
-  virtual void Reserved15();
-  virtual void Reserved16();
-  virtual void Reserved17();
-  virtual void Reserved18();
-  virtual void Reserved19();
-  virtual void Reserved20();
-  virtual void Reserved21();
-  virtual void Reserved22();
-  virtual void Reserved23();
-  virtual void Reserved24();
-  virtual void Reserved25();
-  virtual void Reserved26();
-  virtual void Reserved27();
-  virtual void Reserved28();
-  virtual void Reserved29();
-  virtual void Reserved30();
-  virtual void Reserved31();
-  virtual void Reserved32();
-  virtual void Reserved33();
-  virtual void Reserved34();
-  virtual void Reserved35();
-  virtual void Reserved36();
-  virtual void Reserved37();
-  virtual void Reserved38();
-  virtual void Reserved39();
-  virtual void Reserved40();
-  virtual void Reserved41();
-  virtual void Reserved42();
-  virtual void Reserved43();
-  virtual void Reserved44();
-  virtual void Reserved45();
-  virtual void Reserved46();
-  virtual void Reserved47();
-  virtual void Reserved48();
-  virtual void Reserved49();
-  virtual void Reserved50();
-  virtual void Reserved51();
-  virtual void Reserved52();
-  virtual void Reserved53();
-  virtual void Reserved54();
-  virtual void Reserved55();
-  virtual void Reserved56();
-  virtual void Reserved57();
-  virtual void Reserved58();
-  virtual void Reserved59();
+  virtual void IsSwitchNode();
+  virtual void IsFadeNode();
+  virtual void IsMultiBoundNode();
+  virtual void IsGeometry();
+  virtual void IsTriStrips();
+  virtual void IsTriShape();
+  virtual void IsDynamicTriShape();
+  virtual void IsSegmentedTriShape();
+  virtual void IsSubIndexTriShape();
+  virtual void IsNiGeometry();
+  virtual void IsNiTriBasedGeom();
+  virtual void IsNiTriShape();
+  virtual void IsParticlesGeom();
+  virtual void IsParticleSystem();
+  virtual void IsLinesGeom();
+  virtual void IsLight();
+  virtual void IsBhkNiCollisionObject();
+  virtual void IsBhkBlendCollisionObject();
+  virtual void IsBhkRigidBody();
+  virtual void IsBhkLimitedHingeConstraint();
+  virtual void IsbhkNPCollisionObject();
+  virtual void CreateClone();
+  virtual void LoadBinary();
+  virtual void LinkObject();
+  virtual void RegisterStreamables();
+  virtual void SaveBinary();
+  virtual void IsEqual();
+  virtual void ProcessClone();
+  virtual void PostLinkObject();
+  virtual void StreamCanSkip();
+  virtual void GetStreamableRTTI();
+  virtual void GetBlockAllocationSize();
+  virtual void GetGroup();
+  virtual void SetGroup();
+  virtual void IsNiControllerManager();
+  virtual void UpdateControllers();
+  virtual void PerformOp();
+  virtual void AttachProperty();
+  virtual void SetMaterialNeedsUpdate();
+  virtual void SetDefaultMaterialNeedsUpdateFlag();
+  virtual void SetAppCulled();
+  virtual void GetObjectByName();
+  virtual void SetSelectiveUpdateFlags();
+  virtual void UpdateDownwardPass();
+  virtual void UpdateSelectedDownwardPass();
+  virtual void UpdateRigidDownwardPass();
+  virtual void UpdateWorldBound();
+  virtual void UpdateWorldData();
+  virtual void UpdateTransformAndBounds();
+  virtual void UpdateTransforms();
+  virtual void PreAttachUpdate();
+  virtual void PostAttachUpdate();
+  virtual void OnVisible();
+  virtual void AttachChild();
+  virtual void InsertChildAt();
   virtual void Reserved60();
   virtual void Reserved61();
   virtual void Reserved62();
   virtual void Reserved63();
   virtual void Reserved64();
   virtual void Reserved65();
-  virtual void Reserved66();
+  virtual void UpdateUpwardPass();
   virtual BSMultiBoundRoom *GetMultiBound();
   virtual bool Test(const NiPoint3 &);
   virtual void Reserved69();

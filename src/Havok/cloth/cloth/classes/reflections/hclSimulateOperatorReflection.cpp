@@ -8,14 +8,14 @@
 namespace ns_cleanupLoadedObjecthclSimulateOperator {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hclSimulateOperator;
 
-struct Object
+struct hclSimulateOperator
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthclSimulateOperator(Object* p)
+void cleanupLoadedObjecthclSimulateOperator(hclSimulateOperator* p)
 {
     p->vf0(0);
 }

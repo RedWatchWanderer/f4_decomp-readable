@@ -773,7 +773,7 @@ FontLibStub* Scaleform_GFx_FontLibImpl_ctor(FontLibStub* self)
 
 // @f4 0x1422e8610
 namespace ns_Scaleform_HashNode_dtor_String {
-struct Allocator
+struct MemoryHeap
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -790,7 +790,7 @@ struct Allocator
     virtual void unknown060(void* refCounted);
 };
 
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct FontMapNode
 {
@@ -816,18 +816,18 @@ namespace ns_Scaleform_HashSetBase_dtor_String_NoCaseHashFunctor_AllocatorGH_Has
 class MemoryManager {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void unk48();
     virtual void unk50();
-    virtual void unk58();
-    virtual void unk60(void* block);
+    virtual void Realloc();
+    virtual void Free(void* block);
 };
 
 extern void* Scaleform_Memory_pGlobalHeap;
@@ -860,17 +860,17 @@ void Scaleform_HashSetBase_dtor_String_NoCaseHashFunctor_AllocatorGH_HashsetCach
             if (slot.key != -2) {
                 RefBlock* refB = (RefBlock*)(slot.refB & ~(uint64_t)3);
                 if (_InterlockedDecrement(&refB->refCount) == 0)
-                    ((MemoryManager*)Scaleform_Memory_pGlobalHeap)->unk60(refB);
+                    ((MemoryManager*)Scaleform_Memory_pGlobalHeap)->Free(refB);
 
                 RefBlock* refA = (RefBlock*)(slot.refA & ~(uint64_t)3);
                 if (_InterlockedDecrement(&refA->refCount) == 0)
-                    ((MemoryManager*)Scaleform_Memory_pGlobalHeap)->unk60(refA);
+                    ((MemoryManager*)Scaleform_Memory_pGlobalHeap)->Free(refA);
 
                 slot.key = -2;
             }
         }
         if (*self)
-            ((MemoryManager*)Scaleform_Memory_pGlobalHeap)->unk60(*self);
+            ((MemoryManager*)Scaleform_Memory_pGlobalHeap)->Free(*self);
         *self = 0;
     }
 }
@@ -912,7 +912,7 @@ void Scaleform_GFx_DefaultFontLibNameState_dtor(DefaultFontLibNameState* self)
 // @f4 0x1422e8780
 namespace ns_Scaleform_GFx_FontLib_dtor {
 struct FontLib;
-struct Object2;
+struct MemoryHeap;
 
 struct FontLib
 {
@@ -921,7 +921,7 @@ struct FontLib
     void* m18; // +0x18
 };
 
-struct Object2
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -938,7 +938,7 @@ struct Object2
     virtual void vf12(void*);
 };
 
-extern Object2* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_GFx_State_vftable[];
 extern unsigned char Scaleform_GFx_FontLib_vftable[];
 void Scaleform_RefCountImplCore_dtor(FontLib*);
@@ -962,7 +962,7 @@ void Scaleform_GFx_FontLib_dtor(FontLib* apArg1)
 namespace ns_Scaleform_GFx_FontLibImpl_dtor {
 struct FontLibImpl;
 struct Object2;
-struct Object3;
+struct MemoryHeap;
 struct Object4;
 
 struct FontLibImpl
@@ -979,7 +979,7 @@ struct Object2
     int m8; // +0x8
 };
 
-struct Object3
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -1002,7 +1002,7 @@ struct Object4
 };
 
 
-extern Object3* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_GFx_Resource_Release(void*);
 
 void Scaleform_GFx_FontLibImpl_dtor(FontLibImpl* apArg1)
@@ -1263,7 +1263,7 @@ struct DefaultFontLibNameState
     DataDesc* Name;
 };
 
-struct Allocator
+struct MemoryHeap
 {
     virtual void unk00();
     virtual void unk08();
@@ -1293,7 +1293,7 @@ DefaultFontLibNameState* Scaleform_GFx_DefaultFontLibNameState_scalar_deleting_d
 
     if (_InterlockedDecrement(&block->RefCount) == 0)
     {
-        Allocator* allocator = *reinterpret_cast<Allocator**>(&Scaleform_Memory_pGlobalHeap);
+        MemoryHeap* allocator = *reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap);
         allocator->unk60(block);
     }
 
@@ -1302,7 +1302,7 @@ DefaultFontLibNameState* Scaleform_GFx_DefaultFontLibNameState_scalar_deleting_d
 
     if (flags & 1)
     {
-        Allocator* allocator = *reinterpret_cast<Allocator**>(&Scaleform_Memory_pGlobalHeap);
+        MemoryHeap* allocator = *reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap);
         allocator->unk60(state);
     }
 
@@ -1352,9 +1352,9 @@ FontLib* Scaleform_GFx_FontLib_scalar_deleting_dtor(FontLib* state, int flags)
 
 // @f4 0x1422e8aa0
 namespace ns_Scaleform_GFx_FontLibImpl_scalar_deleting_dtor {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -1371,7 +1371,7 @@ struct Object
     virtual void vf12(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_GFx_FontLibImpl_dtor(void*, int);
 
 void* Scaleform_GFx_FontLibImpl_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1458,18 +1458,18 @@ namespace ns_Scaleform_HashSetBase_Clear_String_NoCaseHashFunctor_AllocatorGH_Ha
 class MemoryManager {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void unk48();
     virtual void unk50();
-    virtual void unk58();
-    virtual void unk60(void* block);
+    virtual void Realloc();
+    virtual void Free(void* block);
 };
 
 extern void* Scaleform_Memory_pGlobalHeap;
@@ -1502,17 +1502,17 @@ void Scaleform_HashSetBase_Clear_String_NoCaseHashFunctor_AllocatorGH_HashsetCac
             if (slot.key != -2) {
                 RefBlock* refB = (RefBlock*)(slot.refB & ~(uint64_t)3);
                 if (_InterlockedDecrement(&refB->refCount) == 0)
-                    ((MemoryManager*)Scaleform_Memory_pGlobalHeap)->unk60(refB);
+                    ((MemoryManager*)Scaleform_Memory_pGlobalHeap)->Free(refB);
 
                 RefBlock* refA = (RefBlock*)(slot.refA & ~(uint64_t)3);
                 if (_InterlockedDecrement(&refA->refCount) == 0)
-                    ((MemoryManager*)Scaleform_Memory_pGlobalHeap)->unk60(refA);
+                    ((MemoryManager*)Scaleform_Memory_pGlobalHeap)->Free(refA);
 
                 slot.key = -2;
             }
         }
         if (*self)
-            ((MemoryManager*)Scaleform_Memory_pGlobalHeap)->unk60(*self);
+            ((MemoryManager*)Scaleform_Memory_pGlobalHeap)->Free(*self);
         *self = 0;
     }
 }
@@ -1520,7 +1520,7 @@ void Scaleform_HashSetBase_Clear_String_NoCaseHashFunctor_AllocatorGH_HashsetCac
 
 // @f4 0x1422e8d00
 namespace ns_Scaleform_HashsetCachedNodeEntry_Clear_String_NoCaseHashFunctor {
-struct Allocator
+struct MemoryHeap
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -1545,7 +1545,7 @@ struct Entry
     void* unknown018;
 };
 
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_HashsetCachedNodeEntry_Clear_String_NoCaseHashFunctor(Entry* object)
 {
@@ -1586,10 +1586,10 @@ void Scaleform_ConstructorMov_Construct_Ptr_MovieDataDef(ReferenceHolder* p, Ref
 // @f4 0x1422e91c0
 namespace ns_Scaleform_GFx_StateBag_GetDefaultFontLibName {
 struct StateBag {
-    virtual void unk00() = 0;
+    virtual void GetStateBagImpl() = 0;
     virtual void unk08() = 0;
-    virtual void unk10() = 0;
-    virtual void* unk18(int index) = 0;
+    virtual void SetState() = 0;
+    virtual void* GetStateAddRef(int index) = 0;
     void* GetDefaultFontLibName();
 };
 
@@ -1597,7 +1597,7 @@ void* Scaleform_RefCountImpl_Release(void* obj);
 
 void* StateBag::GetDefaultFontLibName()
 {
-    void* result = unk18(0x15);
+    void* result = GetStateAddRef(0x15);
     if (result != 0) {
         uint64_t flags = *(uint64_t*)((char*)result + 0x18) & 0xfffffffffffffffc;
         Scaleform_RefCountImpl_Release(result);

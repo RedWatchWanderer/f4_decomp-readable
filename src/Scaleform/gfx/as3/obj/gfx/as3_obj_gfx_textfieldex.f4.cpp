@@ -82,9 +82,9 @@ struct LocalVM {
 
 struct BaseA { uint64_t a; };
 struct BaseB { uint64_t b; };
-struct Target : BaseA, BaseB {};
+struct Extensions : BaseA, BaseB {};
 
-typedef void (Target::*MethodPtr)(SPtr&, bool, uint32_t);
+typedef void (Extensions::*MethodPtr)(SPtr&, bool, uint32_t);
 extern MethodPtr Scaleform_GFx_AS3_ThunkFunc2_Method_Extensions_5;
 
 struct UnboxBase {
@@ -128,7 +128,7 @@ struct ThunkInfo {
 
 // src: PC_PDB_2019 0x142406230
 void ThunkInfo::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
-    Target* obj = (Target*)_this.value.vptr.p1;
+    Extensions* obj = (Extensions*)_this.value.vptr.p1;
     UnboxArgV2 args(vm, result, argc, argv, false, 0u);
     if (!vm.handleException) {
         (obj->*Scaleform_GFx_AS3_ThunkFunc2_Method_Extensions_5)(args.r, args.a1, args.a2);
@@ -223,9 +223,9 @@ struct LocalVM {
 
 struct BaseA { uint64_t a; };
 struct BaseB { uint64_t b; };
-struct Target : BaseA, BaseB {};
+struct Extensions : BaseA, BaseB {};
 
-typedef void (Target::*MethodPtr)(Value&, const ASString&, uint32_t);
+typedef void (Extensions::*MethodPtr)(Value&, const ASString&, uint32_t);
 extern MethodPtr Scaleform_GFx_AS3_ThunkFunc2_Method_Extensions_6;
 
 struct UnboxBase {
@@ -269,7 +269,7 @@ struct ThunkInfo {
 
 // src: PC_PDB_2019 0x1424064b0
 void ThunkInfo::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
-    Target* obj = (Target*)_this.value.vptr.p1;
+    Extensions* obj = (Extensions*)_this.value.vptr.p1;
     ASString def1(&vm.strHolder->stringMgr->emptyNode);
     UnboxArgV2 args(vm, result, argc, argv, def1, 0u);
     if (!vm.handleException) {
@@ -2077,9 +2077,9 @@ struct DefArgs {
 
 struct BaseA { uint64_t a; };
 struct BaseB { uint64_t b; };
-struct Target : BaseA, BaseB {};
+struct SystemEx : BaseA, BaseB {};
 
-typedef void (Target::*MethodPtr)(ASString&, const Value&);
+typedef void (SystemEx::*MethodPtr)(ASString&, const Value&);
 extern MethodPtr Scaleform_GFx_AS3_ThunkFunc1_Method_SystemEx_6;
 
 struct UnboxBase {
@@ -2102,7 +2102,7 @@ struct ThunkInfo {
 
 // src: PC_PDB_2019 0x142407540
 void ThunkInfo::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
-    Target* obj = (Target*)_this.value.vptr.p1;
+    SystemEx* obj = (SystemEx*)_this.value.vptr.p1;
     DefArgs def_ags = DefArgs(Value(Scaleform_GFx_AS3_Value_GetUndefined()));
     UnboxArgV1 args(vm, result, argc, argv, def_ags);
     if (!vm.handleException) {
@@ -3003,7 +3003,7 @@ struct BaseB
     int32_t field_04;
 };
 
-struct Target : BaseA, BaseB
+struct TextFieldEx : BaseA, BaseB
 {
     uint8_t field_08[0x10];
 };
@@ -3011,7 +3011,7 @@ struct Target : BaseA, BaseB
 struct Value
 {
     uint8_t field_00[0x10];
-    Target* target;
+    TextFieldEx* target;
 };
 
 struct CounterRef
@@ -3020,7 +3020,7 @@ struct CounterRef
 };
 
 extern char Scaleform_GFx_AS3_fl_text_TextFieldTI;
-extern void (Target::*Scaleform_GFx_AS3_ThunkFunc1_Method_TextFieldEx_2)(CounterRef*, uint64_t);
+extern void (TextFieldEx::*Scaleform_GFx_AS3_ThunkFunc1_Method_TextFieldEx_2)(CounterRef*, uint64_t);
 
 void Scaleform_GFx_AS3_Impl_CoerceInternal(VM* object, void* name, Variable* result, void* argument);
 void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Variable* variable);
@@ -3056,7 +3056,7 @@ struct Guard
 // Runs a script call and forwards its result through a pointer-to-member callback unless notification is suppressed.
 void Scaleform_GFx_AS3_ThunkFunc1_Func_TextFieldEx_2(void* unused, VM* vm, Value* obj, void* argument, uint32_t argc, void* argv)
 {
-    Target* target = obj->target;
+    TextFieldEx* target = obj->target;
     Guard args(vm, argument);
     if (argc > 0)
     {
@@ -3558,7 +3558,7 @@ struct BaseB
     int32_t field_04;
 };
 
-struct Target : BaseA, BaseB
+struct TextFieldEx : BaseA, BaseB
 {
     uint8_t field_08[0x10];
 };
@@ -3566,7 +3566,7 @@ struct Target : BaseA, BaseB
 struct Value
 {
     uint8_t field_00[0x10];
-    Target* target;
+    TextFieldEx* target;
 };
 
 struct CounterRef
@@ -3575,7 +3575,7 @@ struct CounterRef
 };
 
 extern char Scaleform_GFx_AS3_fl_text_TextFieldTI;
-extern void (Target::*Scaleform_GFx_AS3_ThunkFunc1_Method_TextFieldEx_4)(CounterRef*, uint64_t);
+extern void (TextFieldEx::*Scaleform_GFx_AS3_ThunkFunc1_Method_TextFieldEx_4)(CounterRef*, uint64_t);
 
 void Scaleform_GFx_AS3_Impl_CoerceInternal(VM* object, void* name, Variable* result, void* argument);
 void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Variable* variable);
@@ -3611,7 +3611,7 @@ struct Guard
 // Runs a script call and forwards its result through a pointer-to-member callback unless notification is suppressed.
 void Scaleform_GFx_AS3_ThunkFunc1_Func_TextFieldEx_4(void* unused, VM* vm, Value* obj, void* argument, uint32_t argc, void* argv)
 {
-    Target* target = obj->target;
+    TextFieldEx* target = obj->target;
     Guard args(vm, argument);
     if (argc > 0)
     {
@@ -3992,7 +3992,7 @@ struct BaseB
     int32_t field_04;
 };
 
-struct Target : BaseA, BaseB
+struct TextFieldEx : BaseA, BaseB
 {
     uint8_t field_08[0x10];
 };
@@ -4000,7 +4000,7 @@ struct Target : BaseA, BaseB
 struct Value
 {
     uint8_t field_00[0x10];
-    Target* target;
+    TextFieldEx* target;
 };
 
 struct CounterRef
@@ -4009,7 +4009,7 @@ struct CounterRef
 };
 
 extern char Scaleform_GFx_AS3_fl_text_TextFieldTI;
-extern void (Target::*Scaleform_GFx_AS3_ThunkFunc1_Method_TextFieldEx_6)(CounterRef*, uint64_t);
+extern void (TextFieldEx::*Scaleform_GFx_AS3_ThunkFunc1_Method_TextFieldEx_6)(CounterRef*, uint64_t);
 
 void Scaleform_GFx_AS3_Impl_CoerceInternal(VM* object, void* name, Variable* result, void* argument);
 void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Variable* variable);
@@ -4045,7 +4045,7 @@ struct Guard
 // Runs a script call and forwards its result through a pointer-to-member callback unless notification is suppressed.
 void Scaleform_GFx_AS3_ThunkFunc1_Func_TextFieldEx_6(void* unused, VM* vm, Value* obj, void* argument, uint32_t argc, void* argv)
 {
-    Target* target = obj->target;
+    TextFieldEx* target = obj->target;
     Guard args(vm, argument);
     if (argc > 0)
     {
@@ -4295,7 +4295,7 @@ extern void Scaleform_GFx_AS3_Value_AddRefInternal(const Value* v);
 extern void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Value* val);
 extern void Scaleform_GFx_AS3_Value_ReleaseInternal(Value* val);
 
-struct LocalVU {
+struct VU {
     union {
         bool vbool;
         int32_t vint;
@@ -4306,14 +4306,14 @@ struct LocalVU {
             void* p2;
         } vptr;
     };
-    __forceinline LocalVU() {}
+    __forceinline VU() {}
 };
 
 struct Value {
     uint32_t flags;
     uint32_t unk04;
     void* bonus;
-    LocalVU value;
+    VU value;
     __forceinline Value() : flags(0), bonus(0) {}
     __forceinline bool IsWeakRef() const { return (flags & 0x200u) == 0x200u; }
     __forceinline Value(const Value& o)
@@ -4349,9 +4349,9 @@ struct DefArgs {
 
 struct BaseA { uint64_t a; };
 struct BaseB { uint64_t b; };
-struct Target : BaseA, BaseB {};
+struct TextFieldEx : BaseA, BaseB {};
 
-typedef void (Target::*MethodPtr)(Value&, void*, const Value&);
+typedef void (TextFieldEx::*MethodPtr)(Value&, void*, const Value&);
 extern MethodPtr Scaleform_GFx_AS3_ThunkFunc2_Method_TextFieldEx_8;
 
 struct UnboxBase {
@@ -4386,7 +4386,7 @@ struct ThunkInfo {
 
 // src: PC_PDB_2019 0x142408ca0
 void ThunkInfo::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
-    Target* obj = (Target*)_this.value.vptr.p1;
+    TextFieldEx* obj = (TextFieldEx*)_this.value.vptr.p1;
     DefArgs def_ags(0, Value(Scaleform_GFx_AS3_Value_GetUndefined()));
     UnboxArgV2 args(vm, result, argc, argv, def_ags);
     if (!vm.handleException) {
@@ -7836,7 +7836,7 @@ struct BaseB
     int32_t field_04;
 };
 
-struct Target : BaseA, BaseB
+struct DisplayObjectEx : BaseA, BaseB
 {
     uint8_t field_08[0x10];
 };
@@ -7844,7 +7844,7 @@ struct Target : BaseA, BaseB
 struct Value
 {
     uint8_t field_00[0x10];
-    Target* target;
+    DisplayObjectEx* target;
 };
 
 struct CounterRef
@@ -7853,7 +7853,7 @@ struct CounterRef
 };
 
 extern char Scaleform_GFx_AS3_fl_display_DisplayObjectTI;
-extern void (Target::*Scaleform_GFx_AS3_ThunkFunc1_Method_fl_gfx_DisplayObjectEx_3)(CounterRef*, uint64_t);
+extern void (DisplayObjectEx::*Scaleform_GFx_AS3_ThunkFunc1_Method_fl_gfx_DisplayObjectEx_3)(CounterRef*, uint64_t);
 
 void Scaleform_GFx_AS3_Impl_CoerceInternal(VM* object, void* name, Variable* result, void* argument);
 void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Variable* variable);
@@ -7889,7 +7889,7 @@ struct Guard
 // Runs a script call and forwards its result through a pointer-to-member callback unless notification is suppressed.
 void Scaleform_GFx_AS3_ThunkFunc1_Func_Classes_fl_gfx_DisplayObjectEx_3(void* unused, VM* vm, Value* obj, void* argument, uint32_t argc, void* argv)
 {
-    Target* target = obj->target;
+    DisplayObjectEx* target = obj->target;
     Guard args(vm, argument);
     if (argc > 0)
     {
@@ -8836,9 +8836,9 @@ struct LocalVM {
 
 struct BaseA { uint64_t a; };
 struct BaseB { uint64_t b; };
-struct Target : BaseA, BaseB {};
+struct Extensions : BaseA, BaseB {};
 
-typedef void (Target::*MethodPtr)(SPtr&, double, double, bool);
+typedef void (Extensions::*MethodPtr)(SPtr&, double, double, bool);
 extern MethodPtr Scaleform_GFx_AS3_ThunkFunc3_Method_Extensions;
 
 struct UnboxBase {
@@ -8892,7 +8892,7 @@ struct ThunkInfo {
 
 // src: PC_PDB_2019 0x14240b410
 void ThunkInfo::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
-    Target* obj = (Target*)_this.value.vptr.p1;
+    Extensions* obj = (Extensions*)_this.value.vptr.p1;
     UnboxArgV3 args(vm, result, argc, argv, Scaleform_GFx_NumberUtil_NaN(), Scaleform_GFx_NumberUtil_NaN(), false);
     if (!vm.handleException) {
         (obj->*Scaleform_GFx_AS3_ThunkFunc3_Method_Extensions)(args.r, args.a1, args.a2, args.a3);

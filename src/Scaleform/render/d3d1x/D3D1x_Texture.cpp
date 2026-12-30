@@ -643,7 +643,7 @@ void Scaleform_Render_Texture_dtor(Texture* apArg1)
 namespace ns_Scaleform_Render_D3D1x_TextureManager_dtor {
 struct TextureManager;
 struct TextureManagerLocks;
-struct Object3;
+struct MemoryHeap;
 struct Palette;
 
 struct TextureManager
@@ -675,21 +675,21 @@ struct TextureManagerLocks
     unsigned char m40;
 };
 
-struct Object3
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
 struct Palette
@@ -697,7 +697,7 @@ struct Palette
     int RefCount;
 };
 
-extern Object3* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_Render_MappedTextureBase_vftable[];
 extern unsigned char Scaleform_Render_D3D1x_TextureManager_vftable_RefCountBase[];
 extern unsigned char Scaleform_Render_D3D1x_TextureManager_vftable_ImageUpdateSync[];
@@ -716,8 +716,8 @@ void TextureManager::Scaleform_Render_D3D1x_TextureManager_dtor()
     Scaleform_Render_D3D1x_TextureManager_Reset(this);
     m48->m10 = 0;
     Scaleform_Mutex_Unlock(&value->m40);
-    Scaleform_Memory_pGlobalHeap->vf12(m1b0);
-    Scaleform_Memory_pGlobalHeap->vf12(m198);
+    Scaleform_Memory_pGlobalHeap->Free(m1b0);
+    Scaleform_Memory_pGlobalHeap->Free(m198);
     mc0 = Scaleform_Render_MappedTextureBase_vftable;
     Scaleform_Render_ImageData_freePlanes(&md8);
     if (mf0 != 0)
@@ -725,7 +725,7 @@ void TextureManager::Scaleform_Render_D3D1x_TextureManager_dtor()
         void* value8 = mf0;
         if (_InterlockedDecrement((long*)&mf0->RefCount) == 0)
         {
-            Scaleform_Memory_pGlobalHeap->vf12(value8);
+            Scaleform_Memory_pGlobalHeap->Free(value8);
         }
     }
     Scaleform_Render_TextureManager_dtor(this);
@@ -734,9 +734,9 @@ void TextureManager::Scaleform_Render_D3D1x_TextureManager_dtor()
 
 // @f4 0x142143050
 namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_DepthStencilSurface {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -753,7 +753,7 @@ struct Object
     virtual void vf12(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImplCore_dtor(void*, int);
 
 void* Scaleform_RefCountBase_scalar_deleting_dtor_DepthStencilSurface(void* apArg1, int apArg2)
@@ -769,9 +769,9 @@ void* Scaleform_RefCountBase_scalar_deleting_dtor_DepthStencilSurface(void* apAr
 
 // @f4 0x142143090
 namespace ns_Scaleform_RefCountBase_Scaleform_Render_Texture_72_scalar_deleting_dtor {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -788,7 +788,7 @@ struct Object
     virtual void vf12(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImplCore_dtor(void*, int);
 
 void* Scaleform_RefCountBase_Scaleform_Render_Texture_72_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -807,7 +807,7 @@ namespace ns_Scaleform_Render_D3D1x_DepthStencilSurface_scalar_deleting_dtor {
 struct DepthStencilSurface;
 struct ID3D11Texture2D;
 struct ID3D11DepthStencilView;
-struct Object4;
+struct MemoryHeap;
 
 struct DepthStencilSurface
 {
@@ -833,24 +833,24 @@ struct ID3D11DepthStencilView
     virtual void Release();
 };
 
-struct Object4
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void CreateHeap();
+    virtual void ArenaIsEmpty();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
+    virtual void Realloc();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
-extern Object4* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_Render_D3D1x_DepthStencilSurface_vftable[];
 void Scaleform_RefCountImplCore_dtor(void*);
 void Scaleform_RefCountImpl_Release(void*);
@@ -873,7 +873,7 @@ void* Scaleform_Render_D3D1x_DepthStencilSurface_scalar_deleting_dtor(DepthStenc
     Scaleform_RefCountImplCore_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -882,7 +882,7 @@ void* Scaleform_Render_D3D1x_DepthStencilSurface_scalar_deleting_dtor(DepthStenc
 // @f4 0x142143150
 namespace ns_Scaleform_Render_DepthStencilSurface_scalar_deleting_dtor {
 struct DepthStencilSurface;
-struct Object2;
+struct MemoryHeap;
 
 struct DepthStencilSurface
 {
@@ -890,7 +890,7 @@ struct DepthStencilSurface
     void* m20; // +0x20
 };
 
-struct Object2
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -907,7 +907,7 @@ struct Object2
     virtual void vf12(void*);
 };
 
-extern Object2* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImplCore_dtor(void*);
 void Scaleform_RefCountImpl_Release(void*, int);
 
@@ -928,9 +928,9 @@ void* Scaleform_Render_DepthStencilSurface_scalar_deleting_dtor(DepthStencilSurf
 
 // @f4 0x1421431a0
 namespace ns_Scaleform_Render_D3D1x_Texture_scalar_deleting_dtor {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -947,7 +947,7 @@ struct Object
     virtual void vf12(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_Render_D3D1x_Texture_dtor(void*, int);
 
 void* Scaleform_Render_D3D1x_Texture_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -964,7 +964,7 @@ void* Scaleform_Render_D3D1x_Texture_scalar_deleting_dtor(void* apArg1, int apAr
 // @f4 0x1421431e0
 namespace ns_Scaleform_Render_Texture_scalar_deleting_dtor {
 struct Texture;
-struct Object2;
+struct MemoryHeap;
 
 struct Texture
 {
@@ -973,7 +973,7 @@ struct Texture
     void* m20; // +0x20
 };
 
-struct Object2
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -990,7 +990,7 @@ struct Object2
     virtual void vf12(void*);
 };
 
-extern Object2* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_Render_Texture_vftable[];
 void Scaleform_RefCountImplCore_dtor(void*);
 void Scaleform_RefCountImpl_Release(void*, int);
@@ -1014,14 +1014,14 @@ void* Scaleform_Render_Texture_scalar_deleting_dtor(Texture* apArg1, int apArg2)
 // @f4 0x142143240
 namespace ns_Scaleform_Render_D3D1x_TextureFormat_scalar_deleting_dtor {
 struct TextureFormat;
-struct Object2;
+struct MemoryHeap;
 
 struct TextureFormat
 {
     void* m0; // +0x0
 };
 
-struct Object2
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -1038,7 +1038,7 @@ struct Object2
     virtual void vf12(void*);
 };
 
-extern Object2* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_Render_TextureFormat_vftable[];
 
 void* Scaleform_Render_D3D1x_TextureFormat_scalar_deleting_dtor(TextureFormat* apArg1, unsigned char apArg2)
@@ -1055,14 +1055,14 @@ void* Scaleform_Render_D3D1x_TextureFormat_scalar_deleting_dtor(TextureFormat* a
 // @f4 0x142143280
 namespace ns_Scaleform_Render_TextureFormat_scalar_deleting_dtor {
 struct TextureFormat;
-struct Object2;
+struct MemoryHeap;
 
 struct TextureFormat
 {
     void* m0; // +0x0
 };
 
-struct Object2
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -1079,7 +1079,7 @@ struct Object2
     virtual void vf12(void*);
 };
 
-extern Object2* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_Render_TextureFormat_vftable[];
 
 void* Scaleform_Render_TextureFormat_scalar_deleting_dtor(TextureFormat* apArg1, unsigned char apArg2)
@@ -1095,9 +1095,9 @@ void* Scaleform_Render_TextureFormat_scalar_deleting_dtor(TextureFormat* apArg1,
 
 // @f4 0x1421432c0
 namespace ns_Scaleform_Render_D3D1x_TextureManager_scalar_deleting_dtor {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -1114,7 +1114,7 @@ struct Object
     virtual void vf12(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_Render_D3D1x_TextureManager_dtor(void*, int);
 
 void* Scaleform_Render_D3D1x_TextureManager_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1719,7 +1719,7 @@ namespace Scaleform {
 // @f4 0x142143660
 namespace ns_Scaleform_Render_D3D1x_TextureManager_CreateDepthStencilSurface_Size {
 struct TextureManager;
-struct Object2;
+struct MemoryHeap;
 
 struct TextureManager
 {
@@ -1729,7 +1729,7 @@ struct TextureManager
     void* mb0; // +0xb0
 };
 
-struct Object2
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -1748,7 +1748,7 @@ struct Object2
     virtual void* vf14(TextureManager*, int, void*);
 };
 
-extern Object2* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 int Scaleform_Render_TextureManager_postCreateDepthStencilSurface(TextureManager*, void*);
 void* Scaleform_Render_D3D1x_DepthStencilSurface_ctor(void*, void*, void*);
 
@@ -1894,7 +1894,7 @@ Render::Texture* TextureManager::CreateTexture(ImageFormat format, unsigned mipL
 
 // @f4 0x142143af0
 namespace ns_Scaleform_Render_D3D1x_Texture_GetFormat {
-struct vc0 {
+struct Texture {
     virtual void s0();
     virtual void s1();
     virtual void s2();
@@ -1907,7 +1907,7 @@ struct vc0 {
 void Scaleform_Render_D3D1x_Texture_GetFormat(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->s5();
+    ((Texture*)((__int64)(self)))->s5();
     return;
 }
 }   // namespace ns_Scaleform_Render_D3D1x_Texture_GetFormat

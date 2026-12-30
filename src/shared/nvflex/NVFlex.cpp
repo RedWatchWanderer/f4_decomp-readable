@@ -1579,10 +1579,10 @@ template void BSTSingletonSDM<NVFlex::DebrisInstanceManager,
 
 // @f4 0x14026a9d0
 namespace ns_BSTSingletonSDMBase_KillSDM_NVFlex {
-class DispatchInterface_35 {
+class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 
 extern uint64_t BSTSingletonSDMBase_pinstanceS_NVFlex;
@@ -1609,7 +1609,7 @@ void BSTSingletonSDMBase_KillSDM_NVFlex()
         BSTSingletonSDMBase_pinstanceS_NVFlex = 0;
         return;
     }
-    reinterpret_cast<DispatchInterface_35*>(value2)->Invoke();
+    reinterpret_cast<NiRefObject*>(value2)->DeleteThis();
     BSTSingletonSDMBase_pinstanceS_NVFlex = 0;
     return;
 }
@@ -2192,17 +2192,17 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NVFlex()
 
 // @f4 0x142b60e60
 namespace ns_atexit_NVFlex_SingletonSDMOpShared_NVFlex_DebrisInstanceManager_s_instance {
-struct RefObject
+struct NiRefObject
 {
-    virtual ~RefObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
     volatile long refs;
 };
-extern RefObject* NVFlex_SingletonSDMOpShared_NVFlex_DebrisInstanceManager_s_instance;
+extern NiRefObject* NVFlex_SingletonSDMOpShared_NVFlex_DebrisInstanceManager_s_instance;
 
 void atexit_NVFlex_SingletonSDMOpShared_NVFlex_DebrisInstanceManager_s_instance()
 {
-    RefObject* object = NVFlex_SingletonSDMOpShared_NVFlex_DebrisInstanceManager_s_instance;
+    NiRefObject* object = NVFlex_SingletonSDMOpShared_NVFlex_DebrisInstanceManager_s_instance;
     if (object && _InterlockedDecrement(&object->refs) == 0)
         object->DeleteThis();
 }

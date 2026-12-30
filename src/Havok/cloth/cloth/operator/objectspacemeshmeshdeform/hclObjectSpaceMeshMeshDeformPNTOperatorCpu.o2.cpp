@@ -49,16 +49,16 @@ LocalOp::LocalOp() : Mid(0x20) {
 
 // @f4 0x141eb9630
 namespace ns_hclObjectSpaceMeshMeshDeformPNTOperator_dtor {
-struct HavokAllocator
+struct hkMemoryAllocator
 {
-    virtual ~HavokAllocator();
+    virtual ~hkMemoryAllocator();
     virtual void* BlockAllocate(int32_t bytes);
     virtual void BlockFree(void* buffer, int32_t bytes);
     virtual void* BufferAllocate(int32_t& bytes);
     virtual void BufferFree(void* buffer, int32_t bytes);
 };
 
-extern HavokAllocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 extern const void* const hclObjectSpaceMeshMeshDeformPNTOperator_vftable[];
 
 struct DeformOperator
@@ -81,7 +81,7 @@ struct DeformationBuffer
         count = 0;
         if (capacity >= 0)
         {
-            HavokAllocator* heap = &hkContainerHeapAllocator_s_alloc;
+            hkMemoryAllocator* heap = &hkContainerHeapAllocator_s_alloc;
             heap->BufferFree(entries, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(Entry)));
         }
         entries = 0;

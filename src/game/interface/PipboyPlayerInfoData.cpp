@@ -824,7 +824,7 @@ public:
     virtual void Serialize();
     virtual void SerializeChanges();
     virtual void GetType();
-    virtual void Unk28();
+    virtual void OnValueChanged();
 
     uint32_t uiId;
     bool IsDirtyToGame;
@@ -840,7 +840,7 @@ public:
     {
         if (Value != aValue) {
             Value = aValue;
-            Unk28();
+            OnValueChanged();
         }
         return *this;
     }
@@ -1030,7 +1030,7 @@ public:
     virtual void Serialize();
     virtual void SerializeChanges();
     virtual void GetType();
-    virtual void Unk28();
+    virtual void OnValueChanged();
 
     uint32_t uiId;
     bool IsDirtyToGame;
@@ -1046,7 +1046,7 @@ public:
     {
         if (Value != aValue) {
             Value = aValue;
-            Unk28();
+            OnValueChanged();
         }
         return *this;
     }

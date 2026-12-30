@@ -3016,73 +3016,73 @@ struct BGSObjectInstance0600 {
     TBO_InstanceData* data;
 };
 
-struct WeightHandler {
-    virtual void unk00() = 0;       virtual void unk08() = 0;
-    virtual void unk10() = 0;       virtual void unk18() = 0;
-    virtual void unk20() = 0;       virtual void unk28() = 0;
-    virtual void unk30() = 0;       virtual void unk38() = 0;
-    virtual void unk40() = 0;       virtual void unk48() = 0;
-    virtual void unk50() = 0;       virtual void unk58() = 0;
-    virtual void unk60() = 0;       virtual void unk68() = 0;
-    virtual void unk70() = 0;       virtual void unk78() = 0;
-    virtual void unk80() = 0;       virtual void unk88() = 0;
-    virtual void unk90() = 0;       virtual void unk98() = 0;
-    virtual void unka0() = 0;       virtual void unka8() = 0;
-    virtual void unkb0() = 0;       virtual void unkb8() = 0;
-    virtual void unkc0() = 0;       virtual void unkc8() = 0;
-    virtual void unkd0() = 0;       virtual void unkd8() = 0;
-    virtual void unke0() = 0;       virtual void unke8() = 0;
-    virtual void unkf0() = 0;       virtual void unkf8() = 0;
-    virtual void unk100() = 0;      virtual void unk108() = 0;
-    virtual void unk110() = 0;      virtual void unk118() = 0;
-    virtual void unk120() = 0;      virtual void unk128() = 0;
-    virtual void unk130() = 0;      virtual void unk138() = 0;
-    virtual void unk140() = 0;      virtual void unk148() = 0;
-    virtual void unk150() = 0;      virtual void unk158() = 0;
-    virtual void unk160() = 0;      virtual void unk168() = 0;
-    virtual void unk170() = 0;      virtual void unk178() = 0;
-    virtual void unk180() = 0;      virtual void unk188() = 0;
+struct Actor {
+    virtual void unk00() = 0;       virtual void GetFormComponentType() = 0;
+    virtual void InitializeDataComponent() = 0;       virtual void ClearDataComponent() = 0;
+    virtual void InitComponent() = 0;       virtual void unk28() = 0;
+    virtual void unk30() = 0;       virtual void InitializeData() = 0;
+    virtual void ClearData() = 0;       virtual void Load() = 0;
+    virtual void LoadPartial() = 0;       virtual void LoadEdit() = 0;
+    virtual void CreateDuplicateForm() = 0;       virtual void AddChange() = 0;
+    virtual void RemoveChange() = 0;       virtual void FindInFileFast() = 0;
+    virtual void CheckSaveGame() = 0;       virtual void SaveGame() = 0;
+    virtual void LoadGame() = 0;       virtual void InitLoadGame() = 0;
+    virtual void FinishLoadGame() = 0;       virtual void Revert() = 0;
+    virtual void InitItemImpl() = 0;       virtual void GetRevertFile() = 0;
+    virtual void GetDescriptionOwnerFile() = 0;       virtual void GetSavedFormType() = 0;
+    virtual void GetFormDetailedString() = 0;       virtual void GetKnown() = 0;
+    virtual void GetRandomAnim() = 0;       virtual void GetPlayable() = 0;
+    virtual void IsHeadingMarker() = 0;       virtual void IsHeadtrackMarker() = 0;
+    virtual void GetDangerous() = 0;      virtual void QHasCurrents() = 0;
+    virtual void GetObstacle() = 0;      virtual void QIsLODLandObject() = 0;
+    virtual void GetOnLocalMap() = 0;      virtual void GetMustUpdate() = 0;
+    virtual void SetOnLocalMap() = 0;      virtual void GetIgnoredBySandbox() = 0;
+    virtual void SetDelete() = 0;      virtual void SetAltered() = 0;
+    virtual void SaveObjectBound() = 0;      virtual void LoadObjectBound() = 0;
+    virtual void SavePreviewTransform() = 0;      virtual void LoadPreviewTransform() = 0;
+    virtual void IsBoundObject() = 0;      virtual void IsObject() = 0;
+    virtual void IsMagicItem() = 0;      virtual void IsWater() = 0;
     virtual void unk190() = 0;      virtual void unk198() = 0;
-    virtual void unk1a0() = 0;      virtual void unk1a8() = 0;
-    virtual void unk1b0() = 0;      virtual void unk1b8() = 0;
-    virtual void unk1c0() = 0;      virtual void unk1c8() = 0;
-    virtual void unk1d0() = 0;      virtual void unk1d8() = 0;
-    virtual void unk1e0() = 0;      virtual void unk1e8() = 0;
-    virtual void unk1f0() = 0;      virtual void unk1f8() = 0;
-    virtual void unk200() = 0;      virtual void unk208() = 0;
-    virtual void unk210() = 0;      virtual void unk218() = 0;
-    virtual void unk220() = 0;      virtual void unk228() = 0;
-    virtual void unk230() = 0;      virtual void unk238() = 0;
-    virtual void unk240() = 0;      virtual void unk248() = 0;
-    virtual void unk250() = 0;      virtual void unk258() = 0;
+    virtual void GetRefCount() = 0;      virtual void GetTextForParsedSubTag() = 0;
+    virtual void Copy() = 0;      virtual void BelongsInGroup() = 0;
+    virtual void CreateGroupData() = 0;      virtual void GetFormEditorIDLength() = 0;
+    virtual void GetFormEditorID() = 0;      virtual void SetFormEditorID() = 0;
+    virtual void IsParentForm() = 0;      virtual void IsParentFormTree() = 0;
+    virtual void IsFormTypeChild() = 0;      virtual void LoopingActivate() = 0;
+    virtual void Activate() = 0;      virtual void SetFormID() = 0;
+    virtual void GetObjectTypeName() = 0;      virtual void QAvailableInGame() = 0;
+    virtual void GetObjectTemplate() = 0;      virtual void GetPreviewTransform() = 0;
+    virtual void GetSoundTagComponent() = 0;      virtual void GetFilledSlots() = 0;
+    virtual void GetFilledSlotsImpl() = 0;      virtual void GetDesirability() = 0;
+    virtual void Predestroy() = 0;      virtual void PreModelLoaderQueueing() = 0;
     virtual void unk260() = 0;      virtual void unk268() = 0;
-    virtual void unk270() = 0;      virtual void unk278() = 0;
-    virtual void unk280() = 0;      virtual void unk288() = 0;
-    virtual void unk290() = 0;      virtual void unk298() = 0;
-    virtual void unk2a0() = 0;      virtual void unk2a8() = 0;
-    virtual void unk2b0() = 0;      virtual void unk2b8() = 0;
-    virtual void unk2c0() = 0;      virtual void unk2c8() = 0;
-    virtual void unk2d0() = 0;      virtual void unk2d8() = 0;
-    virtual void unk2e0() = 0;      virtual void unk2e8() = 0;
-    virtual void unk2f0() = 0;      virtual void unk2f8() = 0;
-    virtual void unk300() = 0;      virtual void unk308() = 0;
-    virtual void unk310() = 0;      virtual void unk318() = 0;
-    virtual void unk320() = 0;      virtual void unk328() = 0;
-    virtual void unk330() = 0;      virtual void unk338() = 0;
-    virtual void unk340() = 0;      virtual void unk348() = 0;
-    virtual void unk350() = 0;      virtual void unk358() = 0;
-    virtual void unk360() = 0;      virtual void unk368() = 0;
-    virtual void unk370() = 0;      virtual void unk378() = 0;
+    virtual void IsTalking() = 0;      virtual void ForceEditorLocation() = 0;
+    virtual void Update3DPosition() = 0;      virtual void UpdateSoundCallBack() = 0;
+    virtual void SetDialoguewithPlayer() = 0;      virtual void AddDynamicIdleCRC() = 0;
+    virtual void GetPreviousDynamicIdleCRCS() = 0;      virtual void GetFullLODRef() = 0;
+    virtual void SetFullLODRef() = 0;      virtual void GetSequencer() = 0;
+    virtual void QCanUpdateSync() = 0;      virtual void GetAllowPromoteToPersistent() = 0;
+    virtual void DoesFloat() = 0;      virtual void CheckForCurrentAliasPackage() = 0;
+    virtual void GetCurrentScene() = 0;      virtual void SetCurrentScene() = 0;
+    virtual void UpdateInDialogue() = 0;      virtual void GetExclusiveBranch() = 0;
+    virtual void SetExclusiveBranch() = 0;      virtual void StopCurrentDialogue() = 0;
+    virtual void FadeCurrentDialogue() = 0;      virtual void PauseCurrentDialogue() = 0;
+    virtual void ResumeCurrentDialogue() = 0;      virtual void SetActorCause() = 0;
+    virtual void GetActorCause() = 0;      virtual void GetActorWidthOrRefDiameter() = 0;
+    virtual void GetActorHeightOrRefBound() = 0;      virtual void GetStartingAngle() = 0;
+    virtual void GetStartingLocation() = 0;      virtual void SetStartingPosition() = 0;
+    virtual void UpdateRefLight() = 0;      virtual void RemoveItem() = 0;
+    virtual void AddWornOutfitImpl() = 0;      virtual void AddWornItem() = 0;
     virtual void unk380() = 0;      virtual void unk388() = 0;
-    virtual void unk390() = 0;      virtual void unk398() = 0;
-    virtual void unk3a0() = 0;      virtual void unk3a8() = 0;
-    virtual void unk3b0() = 0;      virtual void unk3b8() = 0;
-    virtual void unk3c0() = 0;
-    virtual float unk3c8(const TESForm0600* form, const BGSInventoryItemStack0600* stack,
+    virtual void SetEquipStateLocked() = 0;      virtual void SendContainerChangedEvent() = 0;
+    virtual void UnequipArmorFromSlot() = 0;      virtual void RemoveAllObjectsWorn() = 0;
+    virtual void PostRemoveWornObject() = 0;      virtual void Set3DUpdateFlag() = 0;
+    virtual void ClearAll3DUpdateFlags() = 0;
+    virtual float AdjustItemWeight(const TESForm0600* form, const BGSInventoryItemStack0600* stack,
                          float weight, void* extra) = 0;
 };
 
-extern WeightHandler* pPlayer_2;
+extern Actor* pPlayer_2;
 
 int32_t ContainerMenuBase_lambda_45b371ad_operator_call(void* context, BGSInventoryItem0600* apItem1, uint32_t auiStackID1,
                       BGSInventoryItem0600* apItem2, uint32_t auiStackID2)
@@ -3105,16 +3105,16 @@ int32_t ContainerMenuBase_lambda_45b371ad_operator_call(void* context, BGSInvent
 
         if (apItem1->form && BGSInventoryItem_GetStackAt(apItem1, auiStackID1))
             {
-                WeightHandler* h = pPlayer_2;
+                Actor* h = pPlayer_2;
                 TESForm0600* f1 = apItem1->form;
-                weight1 = h->unk3c8(f1, static_cast<const BGSInventoryItemStack0600*>(BGSInventoryItem_GetStackAt(apItem1, auiStackID1)), weight1, 0);
+                weight1 = h->AdjustItemWeight(f1, static_cast<const BGSInventoryItemStack0600*>(BGSInventoryItem_GetStackAt(apItem1, auiStackID1)), weight1, 0);
             }
 
         if (apItem1->form && BGSInventoryItem_GetStackAt(apItem1, auiStackID2))
             {
-                WeightHandler* h = pPlayer_2;
+                Actor* h = pPlayer_2;
                 TESForm0600* f2 = apItem2->form;
-                weight2 = h->unk3c8(f2, static_cast<const BGSInventoryItemStack0600*>(BGSInventoryItem_GetStackAt(apItem2, auiStackID2)), weight2, 0);
+                weight2 = h->AdjustItemWeight(f2, static_cast<const BGSInventoryItemStack0600*>(BGSInventoryItem_GetStackAt(apItem2, auiStackID2)), weight2, 0);
             }
 
         if (weight2 > weight1) result = 1; else result = (weight1 > weight2) ? -1 : 0;
@@ -4722,7 +4722,7 @@ struct QuickContainerGroupedStack
 };
 
 // The item filter the grouping lambda consults: one virtual test per stack.
-class InventoryStackFilter
+class IValidFunc
 {
 public:
     virtual bool operator()(const BGSInventoryItem& arItem, uint16_t auiStackIndex) const;
@@ -4733,7 +4733,7 @@ struct lambda_626af7a893d60168d168f63050b8f707
 {
     BSTArray<QuickContainerGroupedStack, BSScrapArrayAllocator>& rGroupedStacks;
     uint16_t& rStackIndex;
-    const InventoryStackFilter& rFilter;
+    const IValidFunc& rFilter;
     const BGSInventoryItem& rItem;
 
     BSContainer::ForEachResult operator()(const BGSInventoryItem::Stack& arStack) const

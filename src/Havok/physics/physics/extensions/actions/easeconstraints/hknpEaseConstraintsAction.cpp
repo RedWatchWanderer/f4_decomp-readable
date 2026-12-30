@@ -287,16 +287,16 @@ int hknpEaseConstraintsAction_partiallyRestoreConstraint(const hknpConstraint& a
 
 // @f4 0x141884eb0
 namespace ns_hknpArrayAction_dtor {
-class Object {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
-extern Object hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 extern const void* const hkBaseObject_vftable[];
 
 class hknpBodyId;
@@ -316,8 +316,8 @@ void hknpArrayAction_dtor(hknpArrayAction* buffer)
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
-        Object* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->unk20(buffer->data, bytes);
+        hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
+        allocator->bufFree(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->m_bodyIds_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
@@ -328,7 +328,7 @@ void hknpArrayAction_dtor(hknpArrayAction* buffer)
 // @f4 0x141884f10
 namespace ns_hknpEaseConstraintsAction_dtor {
 struct hknpEaseConstraintsAction;
-struct Object2;
+struct hkMemoryAllocator;
 
 struct hknpEaseConstraintsAction
 {
@@ -346,13 +346,13 @@ struct hknpEaseConstraintsAction
     int m_originalLimits_m_capacityAndFlags; // +0x4c
 };
 
-struct Object2
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4(void*, int);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void*, int);
 };
 
 extern unsigned char hkBaseObject_vftable[];
@@ -364,7 +364,7 @@ void* hknpEaseConstraintsAction_dtor(hknpEaseConstraintsAction* apArg1)
     apArg1->m_originalLimits_m_size = 0;
     if (value >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_originalLimits_m_data, (value & 0x3fffffff) * 4);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_originalLimits_m_data, (value & 0x3fffffff) * 4);
     }
     apArg1->m_originalLimits_m_data = 0;
     apArg1->m_originalLimits_m_capacityAndFlags = 0x80000000;
@@ -372,7 +372,7 @@ void* hknpEaseConstraintsAction_dtor(hknpEaseConstraintsAction* apArg1)
     apArg1->m_constraintIds_m_size = 0;
     if (value2 >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_constraintIds_m_data, (value2 & 0x3fffffff) * 4);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_constraintIds_m_data, (value2 & 0x3fffffff) * 4);
     }
     apArg1->m_constraintIds_m_data = 0;
     (&apArg1->m_constraintIds_m_capacityAndFlags)[0] = 0x80000000;
@@ -380,7 +380,7 @@ void* hknpEaseConstraintsAction_dtor(hknpEaseConstraintsAction* apArg1)
     apArg1->m_bodyIds_m_size = 0;
     if (value3 >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_bodyIds_m_data, (value3 & 0x3fffffff) * 4);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_bodyIds_m_data, (value3 & 0x3fffffff) * 4);
     }
     apArg1->m_bodyIds_m_data = 0;
     (&apArg1->m_bodyIds_m_capacityAndFlags)[0] = 0x80000000;
@@ -425,15 +425,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hknpEaseConstraintsAction_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {

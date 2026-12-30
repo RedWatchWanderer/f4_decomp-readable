@@ -914,10 +914,10 @@ extern DWORD hkMemoryRouter_s_memoryRouter;
 
 void hkStackTracer_dtor();
 
-struct Reporter {
+struct hkMemoryAllocator {
     virtual void unk00() = 0;
-    virtual void unk08() = 0;
-    virtual void unk10(void* object, uint32_t size) = 0;
+    virtual void blockAlloc() = 0;
+    virtual void blockFree(void* object, uint32_t size) = 0;
 };
 
 struct ThreadData {
@@ -932,7 +932,7 @@ struct ThreadData {
     void* unk40;
     void* unk48;
     void* unk50;
-    Reporter* reporter;
+    hkMemoryAllocator* reporter;
 };
 
 void* hkStackTracer_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -940,7 +940,7 @@ void* hkStackTracer_scalar_deleting_dtor(void* object, uint32_t flags)
     hkStackTracer_dtor();
     if ((flags & 1) != 0 && object != 0) {
         ThreadData* data = (ThreadData*)TlsGetValue((*&hkMemoryRouter_s_memoryRouter));
-        data->reporter->unk10(object, 8);
+        data->reporter->blockFree(object, 8);
     }
     return object;
 }

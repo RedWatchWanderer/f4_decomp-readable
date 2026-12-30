@@ -131,21 +131,21 @@ public:
     void* pContextData;
 };
 
-class BGSProcedureTargetBase {
+class IAITarget {
 public:
-    virtual ~BGSProcedureTargetBase();
-    virtual void VFunc1();
-    virtual void VFunc2();
-    virtual void VFunc3();
+    virtual ~IAITarget();
+    virtual void AllocateLocation();
+    virtual void GetAsPackageLocation();
+    virtual void IsRefAtLocation();
     virtual BSPointerHandle<TESObjectREFR> GetTargetHandle(const BGSProcedureTargetContext& arContext) const;
-    virtual void VFunc5();
-    virtual void VFunc6();
-    virtual void VFunc7();
+    virtual void GetObjectA();
+    virtual void GetAcquireType();
+    virtual void IsValidTarget();
     virtual bool HasMoreTargets() const;
     virtual void AdvanceTarget();
 };
 
-class BGSProcedureDataTarget : public BGSProcedureTargetBase, public IPackageData {
+class BGSProcedureDataTarget : public IAITarget, public IPackageData {
 public:
 };
 
@@ -607,19 +607,19 @@ void BGSProcedureFollowTo::InitExecState(BGSProcessContext &arContext) const {
 
 // @f4 0x1406deed0
 namespace ns_BGSProcedureFollowExecState_UseTargetNotFollowingPathRequest {
-class RefCountedBase
+class PathingRequest
 {
 public:
 	virtual void DeletingDestructor(uint32_t a_flags);  // 00 (scalar deleting destructor)
 
-	void IncRef() { _InterlockedIncrement(&refCount); }
+	void IncRef() { _InterlockedIncrement(&uiRefCount); }
 	void DecRef()
 	{
-		if (_InterlockedDecrement(&refCount) == 0)
+		if (_InterlockedDecrement(&uiRefCount) == 0)
 			DeletingDestructor(1);
 	}
 
-	long refCount;  // 08
+	long uiRefCount;  // 08
 };
 
 template <class T>
@@ -655,33 +655,33 @@ public:
 	T* ptr;
 };
 
-class HandlerData : public RefCountedBase
+class HandlerData : public PathingRequest
 {
 public:
 	uint8_t  unk10[0x80];
 	uint32_t pending;  // 90
 };
 
-class IHandlerSink
+class IMovementSetGoal
 {
 public:
 	virtual void Unk00();
-	virtual void Unk01();
-	virtual void Unk02();
-	virtual void Notify(void* a_key, const BSTSmartPointer<RefCountedBase>& a_data);  // 18
+	virtual void SetGoal();
+	virtual void SetRequestRestrictions();
+	virtual void Notify(void* a_key, const BSTSmartPointer<PathingRequest>& a_data);  // 18
 };
 
-class IInterfaceSource
+class MovementControllerAI
 {
 public:
 	virtual void Unk00();
-	virtual void Unk01();
+	virtual void RegisterInterface();
 	virtual void Unk02();
-	virtual IHandlerSink* QueryInterface(const void* a_id);  // 18
+	virtual IMovementSetGoal* QueryInterface(const void* a_id);  // 18
 };
 
 struct HandlerSource;
-IInterfaceSource** Actor_QMovementControllerNPC(HandlerSource* a_source);
+MovementControllerAI** Actor_QMovementControllerNPC(HandlerSource* a_source);
 
 extern const uint8_t IMovementSetGoal_TypeString;  // interface id
 
@@ -706,7 +706,7 @@ void BGSProcedureFollowExecState::BGSProcedureFollowExecState_UseTargetNotFollow
 {
 	current->pending = 0;
 	if (*Actor_QMovementControllerNPC(arActorC)) {
-		IHandlerSink* sink = (*Actor_QMovementControllerNPC(arActorC))->QueryInterface(&IMovementSetGoal_TypeString);
+		IMovementSetGoal* sink = (*Actor_QMovementControllerNPC(arActorC))->QueryInterface(&IMovementSetGoal_TypeString);
 		if (sink)
 			sink->Notify(key, current);
 	}

@@ -9575,7 +9575,7 @@ struct Entry {
 
 // Inner object of the manager that queues entries.
 struct Sink {
-    uint32_t unk00;
+    uint32_t Type;
 };
 
 // Queues work entries; the sink sits at +0x10.
@@ -9687,7 +9687,7 @@ struct TaskManager
 {
     uint32_t unk00;
     uint32_t unk04;
-    uint32_t unk08;
+    uint32_t RefCount;
     uint32_t unk0c;
     TaskSink sink;    // 10
 };
@@ -9702,8 +9702,8 @@ struct BSSpinLock
 // The object the entry point works on.
 struct Publisher
 {
-    uint32_t unk00;
-    uint32_t unk04;
+    uint32_t m_status;
+    uint32_t m_id;
     RequestKey key;    // 08
     bool enabled;      // 10
     uint8_t unk11;

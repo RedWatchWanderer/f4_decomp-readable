@@ -298,22 +298,22 @@ namespace ns_TMenuFactory_CreateMenu_PipboyOpeningSequenceMenu {
 extern __declspec(thread) uint32_t etMemContextS; // per-thread memory context id
 
 // The global UI memory heap.
-class UIMemoryHeap {
+class MemoryHeap {
 public:
     virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void Slot09();
     virtual void* Alloc(size_t size, size_t align);
 };
 
-extern UIMemoryHeap* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // Sets the thread's current memory context for the lifetime of the scope.
 struct ScopedMemoryContext {

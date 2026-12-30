@@ -158,7 +158,7 @@ void NiPSysTurbulenceFieldModifier_RegisterStreamables(void)
 
 // @f4 0x141c7af30
 namespace ns_NiPSysTurbulenceFieldModifier_SaveBinary {
-struct BinaryStream
+struct NiBinaryStream
 {
     virtual void Destroy();
     virtual bool IsValid() const;
@@ -168,16 +168,16 @@ struct BinaryStream
     virtual size_t Read(void* data, size_t size);
     virtual size_t Write(const void* data, size_t size);
 
-    size_t bytesTransferred;
+    size_t m_uiAbsoluteCurrentPos;
 };
 
 struct NiStream
 {
-    BinaryStream* Output() const
+    NiBinaryStream* Output() const
     {
         const size_t outputOffset = 0x3a0;
         const char* storage = reinterpret_cast<const char*>(this);
-        return *reinterpret_cast<BinaryStream* const*>(storage + outputOffset);
+        return *reinterpret_cast<NiBinaryStream* const*>(storage + outputOffset);
     }
 };
 
@@ -198,8 +198,8 @@ void NiPSysFieldModifier_SaveBinary(NiPSysTurbulenceFieldModifier* modifier, NiS
 void NiPSysTurbulenceFieldModifier::SaveBinary(NiStream& kStream)
 {
     NiPSysFieldModifier_SaveBinary(this, &kStream);
-    BinaryStream* output = kStream.Output();
-    output->bytesTransferred += output->Write(&Frequency(), sizeof(float));
+    NiBinaryStream* output = kStream.Output();
+    output->m_uiAbsoluteCurrentPos += output->Write(&Frequency(), sizeof(float));
 }
 }   // namespace ns_NiPSysTurbulenceFieldModifier_SaveBinary
 

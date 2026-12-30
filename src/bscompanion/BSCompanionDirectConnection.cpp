@@ -92,15 +92,15 @@ void BSCompanionDirectConnection_UnregisterOnDisconnect(BSCompanionDirectConnect
 
 // @f4 0x141b0ce00
 namespace ns_BSCompanionDirectConnection_SendCore {
-class DispatchInterface_27 {
+class BSCompanionSocket {
 public:
 
-    virtual uint64_t Invoke(uint64_t, uint64_t, uint64_t) = 0;
+    virtual uint64_t Send(uint64_t, uint64_t, uint64_t) = 0;
 };
-class DispatchInterface_3b {
+class BSCompanionDirectConnection {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t IsConnected() = 0;
 };
 
 extern uint32_t BSSocketError_NONE;
@@ -111,12 +111,12 @@ void BSCompanionDirectConnection_SendCore(uint64_t self, uint64_t apData, uint64
     if (!(apData == 0)) {
         if (!(aLength == 0)) {
             const uint64_t value311 = *reinterpret_cast<const uint64_t*>((self + 0x98));
-            reinterpret_cast<DispatchInterface_27*>((self + 0x98))->Invoke(reinterpret_cast<uintptr_t>(&errorCode), apData, aLength);
+            reinterpret_cast<BSCompanionSocket*>((self + 0x98))->Send(reinterpret_cast<uintptr_t>(&errorCode), apData, aLength);
             const uint32_t value411 = errorCode;
             const uint32_t value451 = BSSocketError_NONE;
             if (!(value451 == value411)) {
                 const uint64_t value531 = *reinterpret_cast<const uint64_t*>(self);
-                reinterpret_cast<DispatchInterface_3b*>(self)->Invoke();
+                reinterpret_cast<BSCompanionDirectConnection*>(self)->IsConnected();
             }
         }
     }
@@ -125,15 +125,15 @@ void BSCompanionDirectConnection_SendCore(uint64_t self, uint64_t apData, uint64
 
 // @f4 0x141b0ce50
 namespace ns_BSCompanionDirectConnection_ReceiveCore {
-class DispatchInterface_2a {
+class BSCompanionSocket {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke(uint64_t, uint64_t, uint64_t, uint64_t) = 0;
+    virtual uint64_t Receive(uint64_t, uint64_t, uint64_t, uint64_t) = 0;
 };
-class DispatchInterface_55 {
+class BSCompanionDirectConnection {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t IsConnected() = 0;
 };
 
 extern uint32_t BSSocketError_NONE;
@@ -143,7 +143,7 @@ extern uint32_t BSSocketError_WOULDBLOCK;
 uint64_t BSCompanionDirectConnection_ReceiveCore(uint64_t self, uint64_t apData, uint64_t aLength, uint64_t arBytesReceived)
 {
     uint32_t outputValue1;
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_2a*>((self + 0x98))->Invoke(reinterpret_cast<uintptr_t>(&outputValue1), apData, aLength, arBytesReceived);
+    const uint64_t callResult1 = reinterpret_cast<BSCompanionSocket*>((self + 0x98))->Receive(reinterpret_cast<uintptr_t>(&outputValue1), apData, aLength, arBytesReceived);
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arBytesReceived);
     if (value3 <= 0) {
         return callResult1;
@@ -161,7 +161,7 @@ uint64_t BSCompanionDirectConnection_ReceiveCore(uint64_t self, uint64_t apData,
     if (value7 == value4) {
         return static_cast<uint64_t>(value4);
     }
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_55*>(self)->Invoke();
+    const uint64_t callResult2 = reinterpret_cast<BSCompanionDirectConnection*>(self)->IsConnected();
     return callResult2;
 }
 }   // namespace ns_BSCompanionDirectConnection_ReceiveCore

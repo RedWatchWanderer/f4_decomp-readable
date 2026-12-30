@@ -96,10 +96,10 @@ struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
 };
-class DispatchInterface_6d {
+class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 uint64_t NiQuaternion_FromRotation(uint64_t, uint64_t);
 
@@ -122,7 +122,7 @@ uint64_t PlayerCameraTransitionState_GetRotation(uint64_t self, uint64_t arRotat
             const uint32_t atomicValue1001 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value901)->value));
             if (!(atomicValue1001 != 0)) {
                 const uint64_t value1061 = *reinterpret_cast<const uint64_t*>(value901);
-                const uint64_t callResult1091 = reinterpret_cast<DispatchInterface_6d*>(value901)->Invoke();
+                const uint64_t callResult1091 = reinterpret_cast<NiRefObject*>(value901)->DeleteThis();
                 return callResult1091;
             } else {
                 return callResult481;
@@ -144,7 +144,7 @@ uint64_t PlayerCameraTransitionState_GetRotation(uint64_t self, uint64_t arRotat
             const uint32_t atomicValue1001 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value901)->value));
             if (!(atomicValue1001 != 0)) {
                 const uint64_t value1061 = *reinterpret_cast<const uint64_t*>(value901);
-                const uint64_t callResult1091 = reinterpret_cast<DispatchInterface_6d*>(value901)->Invoke();
+                const uint64_t callResult1091 = reinterpret_cast<NiRefObject*>(value901)->DeleteThis();
                 return callResult1091;
             } else {
                 return static_cast<uint64_t>(value811);

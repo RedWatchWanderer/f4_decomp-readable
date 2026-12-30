@@ -499,13 +499,13 @@ extern "C" void BSSoundHandle_Pause(void* value);
 class Track {
 public:
     virtual void unknown00();
-    virtual void unknown08();
-    virtual void unknown10();
-    virtual void unknown18();
-    virtual void unknown20();
-    virtual void unknown28();
-    virtual void unknown30();
-    virtual void unknown38();
+    virtual void DoUpdate();
+    virtual void DoPlay();
+    virtual void DoPause();
+    virtual void DoFinish();
+    virtual void GetDurationImpl();
+    virtual void GetType();
+    virtual void TestCanPlay();
     virtual int32_t GetKind(int32_t argument);  // 0x40
 
     int32_t state;        // 0x08

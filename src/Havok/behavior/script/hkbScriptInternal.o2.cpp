@@ -10318,16 +10318,16 @@ uint32_t hkbInternal_hks_CodeGenerator_int2fb(void* unused, uint32_t x)
 // @f4 0x141a2ba30
 namespace ns_hkbInternal_hks_CodeGenerator_signalError_hkbScriptInternal {
 struct CodeGenerator;
-struct Object2;
+struct CompilerStateInterface;
 
 struct CodeGenerator
 {
     uint8_t pad0[0x20];
-    Object2* m20; // +0x20
+    CompilerStateInterface* m20; // +0x20
     void signalError();
 };
 
-struct Object2
+struct CompilerStateInterface
 {
     virtual void vf0();
     virtual void vf1();
@@ -11235,15 +11235,15 @@ void hkbInternal_hks_Preprocessor_dtor(Preprocessor* self)
 // @f4 0x141a2c320
 namespace ns_hkbInternal_hks_Preprocessor_getCompiledFunction {
 struct Preprocessor;
-struct Object2;
+struct CompilerParseAcceptor;
 
 struct Preprocessor
 {
     uint8_t pad0[0x18];
-    Object2* m18; // +0x18
+    CompilerParseAcceptor* m18; // +0x18
 };
 
-struct Object2
+struct CompilerParseAcceptor
 {
     virtual void vf0();
     virtual void vf1();
@@ -13990,7 +13990,7 @@ void vm_call_internal(lua_State* s, void* nargs, int nresults, const hksInstruct
 // @f4 0x141a2e6a0
 namespace ns_hkbInternal_hks_CompilerFuncInner {
 // src: reasoned
-class CompilerStateInterface {
+class CompilerParseAcceptor {
 public:
   virtual void VSlot0();
   virtual void VSlot1();
@@ -14143,7 +14143,7 @@ public:
 struct Parser;
 struct HksObject { int type; int pad; void* value; };
 struct lua_State { char pad0[0x48]; HksObject* top; char pad1[0x28]; void* m_context; };
-struct CompilerFuncData { Parser* parser; CompilerStateInterface* iface; };
+struct CompilerFuncData { Parser* parser; CompilerParseAcceptor* iface; };
 void hkbInternal_hks_Parser_parse(Parser* p);
 void* hkbInternal_hks_createHksClosure(lua_State* L, void* fn, void* ctx);
 void hkbInternal_hks_CompilerFuncInner(lua_State* s, CompilerFuncData* arg)
@@ -18485,23 +18485,23 @@ namespace ns_hkbInternal_hks_freq_comparison {
 // addr: 0x141a323b0
 // src: reasoned from the disassembly with address-suffixed stand-in types
 
-struct Comparable
+struct IProfiler
 {
     virtual uint64_t unk00();
-    virtual uint64_t unk08();
-    virtual uint64_t unk10();
-    virtual uint64_t unk18();
+    virtual uint64_t destroy();
+    virtual uint64_t profile();
+    virtual uint64_t dump();
     virtual uint64_t getKey();
 };
 
 struct RefWrapper
 {
-    Comparable* object;
+    IProfiler* object;
 };
 
 uint32_t hkbInternal_hks_freq_comparison(RefWrapper* a, RefWrapper* b)
 {
-    Comparable* objA = b ? a->object : a->object;
+    IProfiler* objA = b ? a->object : a->object;
     uint64_t keyB = b->object->getKey();
     return (uint32_t)(keyB - objA->getKey());
 }
@@ -24001,7 +24001,7 @@ struct LuaObject
 
 struct Visitor
 {
-    virtual void vf0();
+    virtual void reset();
     virtual void vf1();
     virtual void vf2();
     virtual void vf3();

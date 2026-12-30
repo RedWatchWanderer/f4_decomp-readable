@@ -372,10 +372,10 @@ void RegisterProcedureSandboxFactory() // src: RTTI
 // @f4 0x1406f4490
 namespace ns_BGSProcedureSandboxExecState_CleanUp {
 uint64_t BGSSceneFillerSingleton_UnRegisterSceneFiller(uint64_t, uint64_t);
-class DispatchInterface_2e {
+class IProcedureTreeExecState {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t CleanUp(uint64_t) = 0;
 };
 uint64_t AIProcess_SetSandboxLocation(uint64_t, uint32_t);
 
@@ -390,7 +390,7 @@ uint64_t BGSProcedureSandboxExecState_CleanUp(BGSProcedureSandboxExecState* self
     if (value4 == 0) {
         return callResult1;
     }
-    reinterpret_cast<DispatchInterface_2e*>(value4)->Invoke(arContext);
+    reinterpret_cast<IProcedureTreeExecState*>(value4)->CleanUp(arContext);
     const uint64_t value7 = *reinterpret_cast<const uint64_t*>(arContext);
     const uint64_t value8 = *reinterpret_cast<const uint64_t*>(value7 + 0x300);
     if (value8 == 0) {
@@ -452,7 +452,7 @@ public:
 };
 
 // A reference-counted object (count at +0x08; slot 0 deletes it).
-class SandboxExecRefCounted {
+class BSPathingRequest {
 public:
     virtual void DeleteThis(uint32_t flags);  // 0
     volatile long refCount;  // 08
@@ -466,7 +466,7 @@ struct BSActorPathingMessageQueue {
 // One 0x50-byte sandbox entry: a counted object at +0x08.
 struct SandboxExecEntry {
     void* unk00;                   // 00
-    SandboxExecRefCounted* item;   // 08
+    BSPathingRequest* item;   // 08
     char unk10[0x40];              // 10
 };
 
@@ -532,7 +532,7 @@ void BGSProcedureSandboxExecState_RecycleChildren(BGSProcedureSandboxExecState* 
     if (entries) {
         const uint32_t count = state->PotentialFurnitures.size;
         for (uint32_t i = 0; i < count; ++i) {
-            SandboxExecRefCounted* item = entries[i].item;
+            BSPathingRequest* item = entries[i].item;
             if (item && _InterlockedDecrement(&item->refCount) == 0) {
                 item->DeleteThis(1);
             }
@@ -2690,7 +2690,7 @@ namespace ns_BSTArray_SandboxFurnitureInfo_BSTArrayHeapAllocator_dtor {
 struct Object;
 struct Object2;
 struct Object3;
-struct Object4;
+struct BSPathingRequest;
 
 struct Object
 {
@@ -2707,13 +2707,13 @@ struct Object2
 
 struct Object3
 {
-    Object4* m0; // +0x0
+    BSPathingRequest* m0; // +0x0
 };
 
-struct Object4
+struct BSPathingRequest
 {
     virtual void unk0(int);
-    int m8; // +0x8
+    int uiRefCount; // +0x8
 };
 
 
@@ -2737,8 +2737,8 @@ void BSTArray_SandboxFurnitureInfo_BSTArrayHeapAllocator_dtor(Object* apArg1)
             {
                 if (cur->m0 != 0)
                 {
-                    Object4* value5 = cur->m0;
-                    if (_InterlockedDecrement((long*)&cur->m0->m8) == 0)
+                    BSPathingRequest* value5 = cur->m0;
+                    if (_InterlockedDecrement((long*)&cur->m0->uiRefCount) == 0)
                     {
                         value5->unk0(1);
                     }
@@ -3313,14 +3313,14 @@ void SandBoxTargetArray::Clear(bool abFreeMemory)
 
 // @f4 0x1406fcde0
 namespace ns_BSTArray_SandboxFurnitureInfo_BSTArrayHeapAllocator_Clear {
-struct Shared_BSTArray_SandboxFurnitureInfo_BSTArrayHeapAllocator_Clear {
+struct BSPathingRequest {
     virtual void* Destroy(uint32_t flags);
-    uint32_t refCount;
+    uint32_t uiRefCount;
 };
 
 struct Slot_BSTArray_SandboxFurnitureInfo_BSTArrayHeapAllocator_Clear {
     void* field0;
-    Shared_BSTArray_SandboxFurnitureInfo_BSTArrayHeapAllocator_Clear* shared;
+    BSPathingRequest* shared;
     void* field10;
     void* field18;
     void* field20;
@@ -3342,9 +3342,9 @@ void List_BSTArray_SandboxFurnitureInfo_BSTArrayHeapAllocator_Clear::BSTArray_Sa
         if (size) {
             size_t n = size;
             do {
-                Shared_BSTArray_SandboxFurnitureInfo_BSTArrayHeapAllocator_Clear* held = slot->shared;
+                BSPathingRequest* held = slot->shared;
                 if (held) {
-                    if (_InterlockedDecrement((long*)&held->refCount) == 0)
+                    if (_InterlockedDecrement((long*)&held->uiRefCount) == 0)
                         held->Destroy(1);
                 }
                 ++slot;
@@ -3473,7 +3473,7 @@ void BSTArray_SandBoxTarget_BSTArrayHeapAllocator_DestructItems()
 
 // @f4 0x1406fcff0
 namespace ns_BSTArray_SandboxFurnitureInfo_BSTArrayHeapAllocator_DestructItems {
-struct RefObject
+struct BSPathingRequest
 {
     virtual void Destroy(uint32_t flags) throw();
     volatile long refCount;     // 0x08
@@ -3481,10 +3481,10 @@ struct RefObject
 
 struct Ptr
 {
-    RefObject* object;
+    BSPathingRequest* object;
     ~Ptr() throw()
     {
-        RefObject* p = object;
+        BSPathingRequest* p = object;
         if (p && _InterlockedDecrement(&p->refCount) == 0)
             p->Destroy(1);
     }
@@ -4077,14 +4077,14 @@ void* GetIndexedObjectRecord(void* context, unsigned int iparamIndex)
 namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureSandboxParamTypes {
 // BGSProcedureTyped_QExpectedParamTypeName_kProcedureSandboxParamTypes: calls virtual function 1 of the object in entry a_index of the table kProcedureSandboxParamTypes_0_pTypeCheck.
 // src: reasoned (name unknown)
-class Inner {
+class IPackageDataTypeCheck {
 public:
     virtual void Unk00();
-    virtual void Unk01();  // 08
+    virtual void GetTypeName();  // 08
 };
 
 struct Entry {
-    Inner* object;  // 00
+    IPackageDataTypeCheck* object;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
 };
@@ -4099,7 +4099,7 @@ struct Object {
 
 void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedureSandboxParamTypes(uint32_t iparamIndex)
 {
-    kProcedureSandboxParamTypes_0_pTypeCheck[iparamIndex].object->Unk01();
+    kProcedureSandboxParamTypes_0_pTypeCheck[iparamIndex].object->GetTypeName();
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureSandboxParamTypes
 

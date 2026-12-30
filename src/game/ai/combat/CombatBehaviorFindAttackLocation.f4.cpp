@@ -1633,26 +1633,26 @@ void* MemoryManager_Allocate(uint64_t* heap, size_t size, uint32_t alignment, bo
 void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);                      // src: symbol map (MemoryManager::Deallocate)
 
 // Reference-counted object (count at 0x08), released through its first virtual function.
-class Shared {
+class BSPathingRequest {
 public:
     virtual void Unk00(uint32_t flags);     // called with 1 when the last reference goes
 
     // Drops one reference; the last one releases the object.
     void DecRef()
     {
-        if (_InterlockedDecrement(reinterpret_cast<long*>(&unk08)) == 0)
+        if (_InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)) == 0)
             Unk00(1);
     }
 
-    uint32_t unk08;                 // 0x08  reference count
+    uint32_t uiRefCount;                 // 0x08  reference count
 };
 
 // Owning reference to a Shared.
 struct SharedRef {
-    SharedRef(Shared* target) : object(target)
+    SharedRef(BSPathingRequest* target) : object(target)
     {
         if (object)
-            _InterlockedIncrement(reinterpret_cast<long*>(&object->unk08));
+            _InterlockedIncrement(reinterpret_cast<long*>(&object->uiRefCount));
     }
     ~SharedRef()
     {
@@ -1660,7 +1660,7 @@ struct SharedRef {
             object->DecRef();
     }
 
-    Shared* object;
+    BSPathingRequest* object;
 };
 
 // The 0xB0-byte request object, reference counted at 0x00.
@@ -1694,7 +1694,7 @@ struct RequestRef {
 
 // The object whose first field the request is made for.
 struct Source {
-    Shared* target;       // 0x00
+    BSPathingRequest* target;       // 0x00
 };
 
 struct Queue;
@@ -2524,19 +2524,19 @@ void CombatPathRequest_LoadGame_CombatPathingGoalPolicyFindAttackLocation(RefPtr
 
 // @f4 0x141115bc0
 namespace ns_CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyFindAttackLocation {
-class RefCountedBase
+class BSPathingRequest
 {
 public:
 	virtual void DeletingDestructor(uint32_t a_flags);  // 00
 
-	void IncRef() { _InterlockedIncrement(&refCount); }
+	void IncRef() { _InterlockedIncrement(&uiRefCount); }
 	void DecRef()
 	{
-		if (_InterlockedDecrement(&refCount) == 0)
+		if (_InterlockedDecrement(&uiRefCount) == 0)
 			DeletingDestructor(1);
 	}
 
-	long refCount;  // 08
+	long uiRefCount;  // 08
 };
 
 template <class T>
@@ -2558,7 +2558,7 @@ public:
 	T* ptr;
 };
 
-class SavedObject : public RefCountedBase
+class SavedObject : public BSPathingRequest
 {
 };
 
@@ -2583,7 +2583,7 @@ public:
 	virtual void Unk09();
 	virtual void Unk0A();
 	virtual void DoWriteNumericID();
-	virtual void Visit(const BSTSmartPointer<RefCountedBase>& a_object);  // 60
+	virtual void Visit(const BSTSmartPointer<BSPathingRequest>& a_object);  // 60
 
 	BGSSaveGameBuffer* buffer;  // 08
 };

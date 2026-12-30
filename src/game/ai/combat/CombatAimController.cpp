@@ -131,17 +131,17 @@ bool CombatAimController_CheckAim_2(const CombatAimController*)
 
 // @f4 0x140fef470
 namespace ns_CombatAimController_CheckAim_ActorStance_NiPoint3 {
-class Object;
+class CombatAimController;
 
-class Object
+class CombatAimController
 {
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
+	virtual void DeleteThis();
+	virtual void GetObjectType();
+	virtual void SaveGame();
+	virtual void LoadGame();
 	virtual void V5();
 	virtual void V6();
 	virtual void V7();
@@ -149,7 +149,7 @@ public:
 	virtual void V9(unsigned __int64);
 };
 
-void CombatAimController_CheckAim_ActorStance(Object* apThis, void*, unsigned __int64 arLocation)
+void CombatAimController_CheckAim_ActorStance(CombatAimController* apThis, void*, unsigned __int64 arLocation)
 {
 	apThis->V9(arLocation);
 }
@@ -157,24 +157,24 @@ void CombatAimController_CheckAim_ActorStance(Object* apThis, void*, unsigned __
 
 // @f4 0x140fef480
 namespace ns_CombatAimController_CheckAim_ActorStance_NiPoint3_2 {
-class Object;
+class CombatAimController;
 
-class Object
+class CombatAimController
 {
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
+	virtual void DeleteThis();
+	virtual void GetObjectType();
+	virtual void SaveGame();
+	virtual void LoadGame();
 	virtual void V5();
 	virtual void V6();
 	virtual void V7();
 	virtual void V8(unsigned __int64, unsigned __int64);
 };
 
-void CombatAimController_CheckAim_ActorStance_2(Object* apThis, void*, unsigned __int64 arLocation, unsigned __int64 arTargetLocation)
+void CombatAimController_CheckAim_ActorStance_2(CombatAimController* apThis, void*, unsigned __int64 arLocation, unsigned __int64 arTargetLocation)
 {
 	apThis->V8(arLocation, arTargetLocation);
 }
@@ -182,18 +182,18 @@ void CombatAimController_CheckAim_ActorStance_2(Object* apThis, void*, unsigned 
 
 // @f4 0x140fef4a0
 namespace ns_CombatAimController_CheckAim_TESObjectREFR {
-class Object;
+class CombatAimController;
 struct Arg3;
 
-class Object
+class CombatAimController
 {
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
+	virtual void DeleteThis();
+	virtual void GetObjectType();
+	virtual void SaveGame();
+	virtual void LoadGame();
 	virtual void V5();
 	virtual void V6();
 	virtual void V7();
@@ -211,7 +211,7 @@ struct Arg3
 	Memberd0_Arg3 kd0;
 };
 
-void CombatAimController_CheckAim_TESObjectREFR(Object* apThis, void*, unsigned __int64 arLocation, Arg3* arTarget)
+void CombatAimController_CheckAim_TESObjectREFR(CombatAimController* apThis, void*, unsigned __int64 arLocation, Arg3* arTarget)
 {
 	apThis->V8(arLocation, &arTarget->kd0);
 }
@@ -219,24 +219,24 @@ void CombatAimController_CheckAim_TESObjectREFR(Object* apThis, void*, unsigned 
 
 // @f4 0x140fef4c0
 namespace ns_CombatAimController_CheckExactAim {
-class Object;
+class CombatAimController;
 
-class Object
+class CombatAimController
 {
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
+	virtual void DeleteThis();
+	virtual void GetObjectType();
+	virtual void SaveGame();
+	virtual void LoadGame();
 	virtual void V5();
 	virtual void V6();
 	virtual void V7();
 	virtual void V8(unsigned __int64, unsigned __int64);
 };
 
-void CombatAimController_CheckExactAim(Object* apThis, void*, unsigned __int64 arLocation, void*, unsigned __int64 arAimLocation)
+void CombatAimController_CheckExactAim(CombatAimController* apThis, void*, unsigned __int64 arLocation, void*, unsigned __int64 arAimLocation)
 {
 	apThis->V8(arLocation, arAimLocation);
 }
@@ -529,7 +529,7 @@ struct ActorHandle
 
 // Refcounted subobject embedded 0x20 bytes into the game's handle objects.
 // src: PDB 1.10.155
-struct RefCountedObject
+struct NiRefObject
 {
     virtual void destroying();
     virtual void DeleteThis();
@@ -660,7 +660,7 @@ bool CombatAimController::IsTargetObstructed() const  // src: PC_PDB_2019 0x140f
 
         if (heldActor != nullptr)
         {
-            RefCountedObject* ref = (RefCountedObject*)((char*)heldActor + 0x20);
+            NiRefObject* ref = (NiRefObject*)((char*)heldActor + 0x20);
             if ((_InterlockedDecrement(&ref->m_uiRefCount) & 0x3ff) == 0)
                 ref->DeleteThis();
         }
@@ -668,7 +668,7 @@ bool CombatAimController::IsTargetObstructed() const  // src: PC_PDB_2019 0x140f
 
     if (sptarget.spObject != nullptr)
     {
-        RefCountedObject* ref = (RefCountedObject*)((char*)sptarget.spObject + 0x20);
+        NiRefObject* ref = (NiRefObject*)((char*)sptarget.spObject + 0x20);
         if ((_InterlockedDecrement(&ref->m_uiRefCount) & 0x3ff) == 0)
             ref->DeleteThis();
     }
@@ -678,8 +678,8 @@ bool CombatAimController::IsTargetObstructed() const  // src: PC_PDB_2019 0x140f
 
 // @f4 0x140ff01f0
 namespace ns_CombatAimController_GetTargetLastVisibleLocation {
-struct HandleBase {
-  virtual ~HandleBase();
+struct NiRefObject {
+  virtual ~NiRefObject();
   virtual void destroy();
   volatile long count;
   void release() {
@@ -701,7 +701,7 @@ public:
 class TESObjectREFR {
 public:
   char formData[0x20];
-  HandleBase handle;
+  NiRefObject handle;
   char refData[0xa0];
   NiPoint3 location;
 };
@@ -1478,14 +1478,14 @@ class CombatMeleeAimController {
 public:
     uint64_t reserved0;
     uint64_t reserved1;
-    uint64_t reserved2;
+    uint64_t pCombatController;
     uint64_t reserved3;
     uint64_t reserved4;
     uint64_t reserved5;
-    uint32_t reserved6;
+    uint32_t uiOwnerID;
     uint32_t uiFlags;
-    uint32_t reserved7;
-    uint32_t reserved8;
+    uint32_t UpdateTimer_fStartTime;
+    uint32_t UpdateTimer_fTargetTime;
     float fMaxDistance;
     uint8_t bFlag;
     uint8_t pad45[0x3];
@@ -1509,9 +1509,9 @@ CombatMeleeAimController* CombatMeleeAimController::CombatMeleeAimController_cto
 // @f4 0x140ff1640
 namespace ns_CombatMeleeAimController_CheckAim_CombatAimController {
 // src: modding community (BSHandleRefObject: reference count in the low 10 bits at +8, DeleteThis is vtable slot 1)
-class MeleeHandleRefObject {
+class NiRefObject {
 public:
-    virtual ~MeleeHandleRefObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
 
     volatile long handleRefCount;  // 08
@@ -1520,7 +1520,7 @@ public:
 // src: modding community (TESObjectREFR: its BSHandleRefObject base at +0x20)
 struct MeleeReference {
     uint8_t unk00[0x20];
-    MeleeHandleRefObject handleRef;  // 20
+    NiRefObject handleRef;  // 20
 };
 
 // src: reasoned layout from CombatTargetPtr_ctor: the target (a held reference, then two plain pointers)
@@ -1533,7 +1533,7 @@ struct MeleeTarget {
     void Release() throw()
     {
         if (held) {
-            MeleeHandleRefObject* ref = &held->handleRef;
+            NiRefObject* ref = &held->handleRef;
             if ((_InterlockedDecrement(&ref->handleRefCount) & 0x3FF) == 0) {
                 ref->DeleteThis();
             }
@@ -2545,7 +2545,7 @@ apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&field48,4,4);apLoadGameBuffe
 
 // @f4 0x140ff3700
 namespace ns_CombatProjectileAimController_FinishLoadGame {
-struct vc0 {
+struct NiRefObject {
     virtual void s0();
     virtual __int64 s1();
 };
@@ -2709,7 +2709,7 @@ __int64 CombatProjectileAimController_FinishLoadGame(__int64 self)
             t33 = (unsigned int)((unsigned int)(v1039) & 1023);
             if (t33 == (unsigned int)0) {
                 v1163 = (__int64)(*(__int64*)((char*)(v1160)));
-                v1039 = (__int64)((vc0*)(v1160))->s1();
+                v1039 = (__int64)((NiRefObject*)(v1160))->s1();
             }
         }
     }
@@ -3404,10 +3404,10 @@ ProjectileData::~ProjectileData() throw()
 // @f4 0x140ff5a60
 namespace ns_CombatProjectileDebugData_LoadGame {
 struct Reader;
-struct CountedReference { virtual ~CountedReference(); virtual void Delete() = 0; long count; };
-static CountedReference* GetReference(Projectile* projectile)
+struct NiRefObject { virtual ~NiRefObject(); virtual void Delete() = 0; long count; };
+static NiRefObject* GetReference(Projectile* projectile)
 {
-    return reinterpret_cast<CountedReference*>(reinterpret_cast<char*>(projectile) + 0x20);
+    return reinterpret_cast<NiRefObject*>(reinterpret_cast<char*>(projectile) + 0x20);
 }
 struct Segment { NiPoint3 start, end; };
 struct Samples { BSTArrayHeapAllocator storage; BSTArrayBase base; };
@@ -3483,7 +3483,7 @@ static inline void AssignProjectile(Projectile*& slot, Projectile* projectile)
         if (projectile) _InterlockedIncrement(&GetReference(projectile)->count);
         slot = projectile;
         if (previous) {
-            CountedReference* ref = GetReference(previous);
+            NiRefObject* ref = GetReference(previous);
             if (!(_InterlockedDecrement(&ref->count) & 0x3ff)) ref->Delete();
         }
     }
@@ -5326,10 +5326,10 @@ namespace ns_CombatProjectileAimController_dtor {
 uint64_t BSFixedString_dtor(uint64_t);
 uint64_t CombatObjectBase_dtor(uint64_t);
 uint64_t CombatController_RemoveAimController(uint64_t, uint64_t);
-class DispatchInterface_2a {
+class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 
 extern unsigned char CombatAimController_vftable[];
@@ -5363,7 +5363,7 @@ uint64_t CombatProjectileAimController_dtor(uint64_t self)
         return CombatObjectBase_dtor(self);
     }
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value2);
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_2a*>(value2)->Invoke();
+    const uint64_t callResult2 = reinterpret_cast<NiRefObject*>(value2)->DeleteThis();
     const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0x10);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(CombatAimController_vftable);
     if (value6 == 0) {
@@ -5463,7 +5463,7 @@ extern "C" void CombatTrackTargetAimController_dtor(void* self)
 namespace ns_BSContainer_ArrayElementDeleter_operator_call_CombatProjectileDebugData {
 struct Object;
 struct Object2;
-struct Object3;
+struct NiRefObject;
 
 struct Object
 {
@@ -5480,11 +5480,11 @@ struct Object2
     unsigned char m20; // +0x20
 };
 
-struct Object3
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void* vf1(Object*);
-    int m8; // +0x8
+    virtual void* DeleteThis(Object*);
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -5502,11 +5502,11 @@ int BSContainer_ArrayElementDeleter_operator_call_CombatProjectileDebugData(void
     {
         if (apThing->m18 != 0)
         {
-            Object3* sub = (Object3*)&apThing->m18->m20;
-            long result = _InterlockedExchangeAdd((long*)&sub->m8, -1);
+            NiRefObject* sub = (NiRefObject*)&apThing->m18->m20;
+            long result = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
             if (((result - 1) & 0x3ff) == 0)
             {
-                sub->vf1(apThing);
+                sub->DeleteThis(apThing);
             }
         }
         if (apThing->m0 != 0)
@@ -7521,7 +7521,7 @@ void* CombatTrackTargetAimController::Destroy(unsigned int flags)
 namespace ns_CombatProjectileDebugData_ProjectileData_scalar_deleting_dtor {
 struct ProjectileData;
 struct Projectile;
-struct Object3;
+struct NiRefObject;
 
 struct ProjectileData
 {
@@ -7538,11 +7538,11 @@ struct Projectile
     unsigned char m20; // +0x20
 };
 
-struct Object3
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void* vf1(int);
-    int m8; // +0x8
+    virtual void* DeleteThis(int);
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -7558,11 +7558,11 @@ void* CombatProjectileDebugData_ProjectileData_scalar_deleting_dtor(ProjectileDa
 {
     if (apArg1->spProjectile != 0)
     {
-        Object3* sub = (Object3*)&apArg1->spProjectile->m20;
-        long result = _InterlockedExchangeAdd((long*)&sub->m8, -1);
+        NiRefObject* sub = (NiRefObject*)&apArg1->spProjectile->m20;
+        long result = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
         if (((result - 1) & 0x3ff) == 0)
         {
-            sub->vf1(apArg2);
+            sub->DeleteThis(apArg2);
         }
     }
     if (apArg1->LocationArray_pBuffer != 0)

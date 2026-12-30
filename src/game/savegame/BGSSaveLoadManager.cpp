@@ -159,7 +159,7 @@ void BGSSaveLoadThread::BGSSaveLoadThread_RequestTask(void* aRequest)
 
 // @f4 0x140ceca80
 namespace ns_BGSSaveLoadManager_Destroy {
-struct Object{virtual ~Object();};extern Object* pSaveLoadManager;void BGSSaveLoadManager_Destroy(){delete pSaveLoadManager;pSaveLoadManager=0;}
+struct BGSSaveLoadManager{virtual ~BGSSaveLoadManager();};extern BGSSaveLoadManager* pSaveLoadManager;void BGSSaveLoadManager_Destroy(){delete pSaveLoadManager;pSaveLoadManager=0;}
 }   // namespace ns_BGSSaveLoadManager_Destroy
 
 // @f4 0x140cecab0
@@ -1870,15 +1870,15 @@ struct BGSSaveLoadManager {
     char scheduling[0x20]; SaveQueue queue;
     bool ExecuteSystemUtilitySave(int type,bool background);
 };
-struct SaveService {
-    virtual ~SaveService();
-    virtual void m1(); virtual void m2(); virtual void m3(); virtual void m4(); virtual void m5(); virtual void m6(); virtual void m7();
+struct BSSaveDataSystemUtility {
+    virtual ~BSSaveDataSystemUtility();
+    virtual void Initialize(); virtual void Destroy(); virtual void FillPlayerIDNameMap(); virtual void CreateUtilFile(); virtual void GetSaveDataEntries(); virtual void GetMostRecentSaveDataEntry(); virtual void FormatSaveDataName();
     virtual void Save(SaveFile*);
     char backing[0x248]; unsigned busy,failed;
 };
 extern Platform* BSSystemUtility_QInstance();
-extern SaveService* BSSaveDataSystemUtility_QInstance();
-inline SaveService* Service() { BSSystemUtility_QInstance(); return BSSaveDataSystemUtility_QInstance(); }
+extern BSSaveDataSystemUtility* BSSaveDataSystemUtility_QInstance();
+inline BSSaveDataSystemUtility* Service() { BSSystemUtility_QInstance(); return BSSaveDataSystemUtility_QInstance(); }
 extern void BSSystemUtility_SetLostFocus(Platform*,bool);
 extern void BGSSaveLoadManager_GenerateSaveFileName(BGSSaveLoadManager*,char*,unsigned,int),BGSSaveLoadManager_StartSaveGame(BGSSaveLoadManager*),BGSSaveLoadManager_EndSaveGame(BGSSaveLoadManager*);
 extern void* pSaveLoadGame;
@@ -5233,8 +5233,8 @@ struct EntryTable {
     uint32_t count;
     uint32_t field_08;
     uint32_t field_0c;
-    uint64_t field_10;
-    uint64_t field_18;
+    uint64_t EntryPages_Root_pVoidPrev;
+    uint64_t EntryPages_Root_pVoidNext;
     Entry* entries;
 };
 
@@ -6571,7 +6571,7 @@ void BGSSaveLoadFileEntryPtrArray::BSTArray_BGSSaveLoadFileEntry_BSTArrayHeapAll
 namespace ns_BSTArray_NiPointer_bhkCharProxyController_BSScrapArrayAllocator_dtor {
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
-struct RefCounted {
+struct NiRefObject {
     virtual void Slot0();
     virtual void DeleteThis();
     volatile long refCount;             // 0x08
@@ -6579,7 +6579,7 @@ struct RefCounted {
 
 struct Item {
     char pad00[0x10];
-    RefCounted handle;        // 0x10
+    NiRefObject handle;        // 0x10
 };
 
 void BSTArrayBase_dtor(BSTArrayBase*) throw();
@@ -6603,7 +6603,7 @@ void ItemArray::BSTArray_NiPointer_bhkCharProxyController_BSScrapArrayAllocator_
                 Item* item = *p;
                 if (item)
                 {
-                    RefCounted* handle = &item->handle;
+                    NiRefObject* handle = &item->handle;
                     if (AtomicDecrement(&handle->refCount) == 0)
                         handle->DeleteThis();
                 }
@@ -7381,7 +7381,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_uint64_BSFixedString(void* apArg
 namespace ns_NiPointer_bhkCharProxyController_scalar_deleting_dtor {
 struct Object;
 struct bhkCharProxyController;
-struct Object3;
+struct NiRefObject;
 
 struct Object
 {
@@ -7394,11 +7394,11 @@ struct bhkCharProxyController
     unsigned char m10; // +0x10
 };
 
-struct Object3
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1(int);
-    int m8; // +0x8
+    virtual void DeleteThis(int);
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -7411,10 +7411,10 @@ void* NiPointer_bhkCharProxyController_scalar_deleting_dtor(Object* apArg1, int 
 {
     if (apArg1->m0 != 0)
     {
-        Object3* sub = (Object3*)&apArg1->m0->m10;
-        if (_InterlockedDecrement((long*)&sub->m8) == 0)
+        NiRefObject* sub = (NiRefObject*)&apArg1->m0->m10;
+        if (_InterlockedDecrement((long*)&sub->m_uiRefCount) == 0)
         {
-            sub->vf1(apArg2);
+            sub->DeleteThis(apArg2);
         }
     }
     if ((apArg2 & 1) != 0)
@@ -7761,7 +7761,7 @@ struct Tag {};
 
 struct ScrapAllocator
 {
-    uint64_t unk00;
+    uint64_t BufferA;
     void* data;
     uint32_t capacity;
 };
@@ -8409,7 +8409,7 @@ namespace ns_BSTScatterTableBase_GetAtImpl_uint64_BSFixedString {
 struct HashTable {
     uint32_t field_00;
     uint32_t capacity;
-    uint64_t field_08;
+    uint64_t m_next;
     HashEntry* sentinel;
     uint64_t field_18;
     HashEntry* entries;
@@ -10656,7 +10656,7 @@ extern "C" char SettingT_INISettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_INISettingCollection_pCollection;

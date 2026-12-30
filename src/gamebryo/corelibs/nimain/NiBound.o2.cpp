@@ -48,21 +48,21 @@ extern "C" void NiBound_ComputeMinimalBound(Cls* self, Arg* arg)
 // @f4 0x141bb2520
 namespace ns_NiBound_LoadBinary {
 uint64_t NiPoint3_LoadBinary();
-class DispatchInterface_2c {
+class NiBinaryStream {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
+    virtual uint64_t DoRead(uint64_t, uint32_t) = 0;
 };
 
 uint64_t NiBound_LoadBinary(uint64_t self, NiStream* kStream)
 {
     NiPoint3_LoadBinary();
     const uint64_t value2 = reinterpret_cast<uint64_t>(kStream->m_pkIstr);
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_2c*>(value2)->Invoke(self + 0xc, 4);
+    const uint64_t callResult2 = reinterpret_cast<NiBinaryStream*>(value2)->DoRead(self + 0xc, 4);
     *reinterpret_cast<uint64_t*>(value2 + 0x8) = (*reinterpret_cast<const uint64_t*>(value2 + 0x8) + callResult2);
     return callResult2;
 }
@@ -71,7 +71,7 @@ uint64_t NiBound_LoadBinary(uint64_t self, NiStream* kStream)
 // @f4 0x141bb2570
 namespace ns_NiBound_SaveBinary {
 uint64_t NiPoint3_SaveBinary();
-class DispatchInterface_2c {
+class NiBinaryStream {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -79,14 +79,14 @@ public:
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
     virtual void ReservedSlot5() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
+    virtual uint64_t DoWrite(uint64_t, uint32_t) = 0;
 };
 
 uint64_t NiBound_SaveBinary(uint64_t self, NiStream* kStream)
 {
     NiPoint3_SaveBinary();
     const uint64_t value2 = reinterpret_cast<uint64_t>(kStream->m_pkOstr);
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_2c*>(value2)->Invoke(self + 0xc, 4);
+    const uint64_t callResult2 = reinterpret_cast<NiBinaryStream*>(value2)->DoWrite(self + 0xc, 4);
     *reinterpret_cast<uint64_t*>(value2 + 0x8) = (*reinterpret_cast<const uint64_t*>(value2 + 0x8) + callResult2);
     return callResult2;
 }

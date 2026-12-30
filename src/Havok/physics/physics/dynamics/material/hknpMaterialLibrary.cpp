@@ -284,13 +284,13 @@ struct Element {
 };
 void hkStringPtr_dtor(void*);
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 extern char hkContainerHeapAllocator_s_alloc;
@@ -314,8 +314,8 @@ void hkFreeListArray_dtor_hknpMaterial(Object* array)
     if (array->capacity >= 0) {
         uint32_t elementCount = static_cast<uint32_t>(array->capacity) & 0x3fffffffu;
         uint32_t bytes = elementCount * 80;
-        Allocator* allocator = reinterpret_cast<Allocator*>(&hkContainerHeapAllocator_s_alloc);
-        allocator->unk20(array->data, bytes);
+        hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc);
+        allocator->bufFree(array->data, bytes);
     }
 
     array->data = 0;
@@ -325,13 +325,13 @@ void hkFreeListArray_dtor_hknpMaterial(Object* array)
 
 // @f4 0x1414b1ad0
 namespace ns_hknpMaterialLibrary_dtor {
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t size);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t size);
 };
 
 struct Item {
@@ -368,9 +368,9 @@ extern char hkBaseObject_vftable;
 void hkStringPtr_dtor(void*);
 void hkSignal_destroy(void* object);
 
-static inline Allocator* GlobalAllocator()
+static inline hkMemoryAllocator* GlobalAllocator()
 {
-    return reinterpret_cast<Allocator*>(reinterpret_cast<uint8_t*>(&hkContainerHeapAllocator_s_alloc));
+    return reinterpret_cast<hkMemoryAllocator*>(reinterpret_cast<uint8_t*>(&hkContainerHeapAllocator_s_alloc));
 }
 
 void hknpMaterialLibrary_dtor(hknpMaterialLibrary* object)
@@ -383,7 +383,7 @@ void hknpMaterialLibrary_dtor(hknpMaterialLibrary* object)
     (&object->m_entries_m_elements_m_size)[0] = 0;
     uint32_t capacity = object->m_entries_m_elements_m_capacityAndFlags;
     if ((int32_t)capacity >= 0)
-        GlobalAllocator()->unk20(object->m_entries_m_elements_m_data, (capacity & 0x3fffffff) * 80);
+        GlobalAllocator()->bufFree(object->m_entries_m_elements_m_data, (capacity & 0x3fffffff) * 80);
     object->m_entries_m_elements_m_data = 0;
     object->m_entries_m_elements_m_capacityAndFlags = 0x80000000;
     hkSignal_destroy(&object->m_materialRemovedSignal);
@@ -414,15 +414,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hknpMaterialLibrary_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {

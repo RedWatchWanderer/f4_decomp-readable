@@ -480,10 +480,10 @@ int BSiStateTaggingStateListener_clone(const BSiStateTaggingStateListener*)
 
 // @f4 0x14171c9d0
 namespace ns_BSiStateTaggingStateListener_onEnterImplementation {
-class DispatchInterface_22 {
+class IiStateTaggingListenerSingleton {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke(uint64_t, uint64_t, uint32_t, uint32_t) = 0;
+    virtual uint64_t OnStateListenerEnterImpl(uint64_t, uint64_t, uint32_t, uint32_t) = 0;
 };
 
 extern uint64_t IiStateTaggingListenerSingleton_pInstance;
@@ -496,18 +496,18 @@ void BSiStateTaggingStateListener_onEnterImplementation(BSiStateTaggingStateList
     }
     const uint32_t value2 = self->m_iPriority;
     const uint32_t value4 = self->m_iStateToSetAs;
-    reinterpret_cast<DispatchInterface_22*>(value1)->Invoke(arContext, arStateMachine, value4, value2);
+    reinterpret_cast<IiStateTaggingListenerSingleton*>(value1)->OnStateListenerEnterImpl(arContext, arStateMachine, value4, value2);
     return;
 }
 }   // namespace ns_BSiStateTaggingStateListener_onEnterImplementation
 
 // @f4 0x14171ca10
 namespace ns_BSiStateTaggingStateListener_onExitImplementation {
-class DispatchInterface_22 {
+class IiStateTaggingListenerSingleton {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
-    virtual uint64_t Invoke(uint64_t, uint64_t, uint32_t, uint32_t) = 0;
+    virtual uint64_t OnStateListenerExitImpl(uint64_t, uint64_t, uint32_t, uint32_t) = 0;
 };
 
 extern uint64_t IiStateTaggingListenerSingleton_pInstance;
@@ -520,7 +520,7 @@ void BSiStateTaggingStateListener_onExitImplementation(BSiStateTaggingStateListe
     }
     const uint32_t value2 = self->m_iPriority;
     const uint32_t value4 = self->m_iStateToSetAs;
-    reinterpret_cast<DispatchInterface_22*>(value1)->Invoke(arContext, arStateMachine, value4, value2);
+    reinterpret_cast<IiStateTaggingListenerSingleton*>(value1)->OnStateListenerExitImpl(arContext, arStateMachine, value4, value2);
     return;
 }
 }   // namespace ns_BSiStateTaggingStateListener_onExitImplementation
@@ -544,14 +544,14 @@ namespace ns_hkbBehaviorGraph_accessSyncInfo_1 {
 
 struct hkbGeneratorSyncInfo;
 
-struct IThreadAllocator {
+struct hkMemoryAllocator {
     virtual void* Reserved() = 0;
     virtual void* Allocate(unsigned int size) = 0;
 };
 
 struct hkbThreadContext {
     char pad_00[0x58];
-    IThreadAllocator* allocator;
+    hkMemoryAllocator* allocator;
 };
 
 struct hkbGenerator {
@@ -1061,15 +1061,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkbGenerator_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -1090,15 +1090,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkbNode_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -1115,22 +1115,22 @@ hkObj* target(hkObj* self, uint32_t flags) {
 
 // @f4 0x14171d1e0
 namespace ns_hkbNodeInfo_scalar_deleting_dtor {
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
-extern Allocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
 struct WorkDispatcher {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10(void* object, uint32_t size);
+    virtual void blockAlloc();
+    virtual void blockFree(void* object, uint32_t size);
 };
 
 struct ThreadLocalData {
@@ -1167,8 +1167,8 @@ hkbNodeInfo* hkbNodeInfo_scalar_deleting_dtor(hkbNodeInfo* buffer, uint32_t flag
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 24;
-        Allocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->unk20(buffer->m_activeChildren_m_data, bytes);
+        hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
+        allocator->bufFree(buffer->m_activeChildren_m_data, bytes);
     }
     buffer->m_activeChildren_m_data = 0;
     buffer->m_activeChildren_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
@@ -1176,7 +1176,7 @@ hkbNodeInfo* hkbNodeInfo_scalar_deleting_dtor(hkbNodeInfo* buffer, uint32_t flag
     if (flags & 1)
     {
         ThreadLocalData* tls = (ThreadLocalData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        tls->dispatcher->unk10(buffer, 0x40);
+        tls->dispatcher->blockFree(buffer, 0x40);
     }
 
     return buffer;
@@ -1189,15 +1189,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void* hkBaseObject_vftable;
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -1240,21 +1240,21 @@ void IiStateTaggingListenerSingleton_OnStateListenerEnter(const hkbContext& arCo
 
 // @f4 0x14171d300
 namespace ns_IiStateTaggingListenerSingleton_OnStateListenerExit {
-struct Service
+struct IiStateTaggingListenerSingleton
 {
     virtual void unknown000() = 0;
-    virtual void unknown008() = 0;
-    virtual void unknown010(void* object, void* data, uint32_t first, uint32_t second) = 0;
+    virtual void OnStateListenerEnterImpl() = 0;
+    virtual void OnStateListenerExitImpl(void* object, void* data, uint32_t first, uint32_t second) = 0;
 };
 
-extern Service* IiStateTaggingListenerSingleton_pInstance;
+extern IiStateTaggingListenerSingleton* IiStateTaggingListenerSingleton_pInstance;
 
 void IiStateTaggingListenerSingleton_OnStateListenerExit(void* arContext, void* arStateMachine, int aiState, int aiPriority)
 {
-    Service* service = IiStateTaggingListenerSingleton_pInstance;
+    IiStateTaggingListenerSingleton* service = IiStateTaggingListenerSingleton_pInstance;
     if (service != NULL)
     {
-        service->unknown010(arContext, arStateMachine, aiState, aiPriority);
+        service->OnStateListenerExitImpl(arContext, arStateMachine, aiState, aiPriority);
     }
 }
 }   // namespace ns_IiStateTaggingListenerSingleton_OnStateListenerExit
@@ -1362,7 +1362,7 @@ void hkbNode::deactivate(hkbContext const& context)
 namespace ns_hkbNode_discardNodeInfo {
 struct hkbNode;
 struct hkbNodeInfo;
-struct Object3;
+struct hkMemoryAllocator;
 struct Object4;
 struct Object5;
 
@@ -1382,13 +1382,13 @@ struct hkbNodeInfo
     int m_activeChildren_m_capacityAndFlags; // +0x34
 };
 
-struct Object3
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void* vf4(void*, int);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void* bufFree(void*, int);
 };
 
 struct Object4
@@ -1400,8 +1400,8 @@ struct Object4
 struct Object5
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void* vf2(void*, int);
+    virtual void blockAlloc();
+    virtual void* blockFree(void*, int);
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
@@ -1417,12 +1417,12 @@ void hkbNode::discardNodeInfo()
         m48->m_activeChildren_m_size = 0;
         if (value2 >= 0)
         {
-            ((Object3*)hkContainerHeapAllocator_s_alloc)->vf4(value->m_activeChildren_m_data, ((value2 & 0x3fffffff) + (value2 & 0x3fffffff) * 2) * 8);
+            ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(value->m_activeChildren_m_data, ((value2 & 0x3fffffff) + (value2 & 0x3fffffff) * 2) * 8);
         }
         value->m_activeChildren_m_data = 0;
         value->m_activeChildren_m_capacityAndFlags = 0x80000000;
         Object4* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        result2->m58->vf2(value, 0x40);
+        result2->m58->blockFree(value, 0x40);
         m48 = 0;
         return;
     }

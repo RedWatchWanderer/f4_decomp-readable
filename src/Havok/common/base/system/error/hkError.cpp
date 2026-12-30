@@ -11,49 +11,49 @@
 
 // @f4 0x1416ddf70
 namespace ns_hkError_messageReport {
-class Type;
+class hkError;
 
-class Type
+class hkError
 {
 
 public:
 	virtual void V0();
 	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4(unsigned int, unsigned int, unsigned __int64, unsigned __int64, unsigned int);
+	virtual void getClassType();
+	virtual void deleteThisReferencedObject();
+	virtual void message(unsigned int, unsigned int, unsigned __int64, unsigned __int64, unsigned int);
 };
 
-extern Type* hkSingleton_hkError_s_instance;
+extern hkError* hkSingleton_hkError_s_instance;
 
 void hkError_messageReport(int id, unsigned __int64 description, unsigned __int64 file, int line)
 {
-	Type* v0 = hkSingleton_hkError_s_instance;
-	v0->V4(0, (unsigned int)id, description, file, (unsigned int)line);
+	hkError* v0 = hkSingleton_hkError_s_instance;
+	v0->message(0, (unsigned int)id, description, file, (unsigned int)line);
 }
 }   // namespace ns_hkError_messageReport
 
 // @f4 0x1416ddfb0
 namespace ns_hkError_messageWarning {
-class Type;
+class hkError;
 
-class Type
+class hkError
 {
 
 public:
 	virtual void V0();
 	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4(unsigned int, unsigned int, unsigned __int64, unsigned __int64, unsigned int);
+	virtual void getClassType();
+	virtual void deleteThisReferencedObject();
+	virtual void message(unsigned int, unsigned int, unsigned __int64, unsigned __int64, unsigned int);
 };
 
-extern Type* hkSingleton_hkError_s_instance;
+extern hkError* hkSingleton_hkError_s_instance;
 
 void hkError_messageWarning(int id, unsigned __int64 description, unsigned __int64 file, int line)
 {
-	Type* v0 = hkSingleton_hkError_s_instance;
-	v0->V4(1, (unsigned int)id, description, file, (unsigned int)line);
+	hkError* v0 = hkSingleton_hkError_s_instance;
+	v0->message(1, (unsigned int)id, description, file, (unsigned int)line);
 }
 }   // namespace ns_hkError_messageWarning
 
@@ -84,25 +84,25 @@ void hkError_messageAssert(int id, int64_t description, void* file, int line) //
 
 // @f4 0x1416de030
 namespace ns_hkError_messageError {
-class Type;
+class hkError;
 
-class Type
+class hkError
 {
 
 public:
 	virtual void V0();
 	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4(unsigned int, unsigned int, unsigned __int64, unsigned __int64, unsigned int);
+	virtual void getClassType();
+	virtual void deleteThisReferencedObject();
+	virtual void message(unsigned int, unsigned int, unsigned __int64, unsigned __int64, unsigned int);
 };
 
-extern Type* hkSingleton_hkError_s_instance;
+extern hkError* hkSingleton_hkError_s_instance;
 
 void hkError_messageError(int id, unsigned __int64 description, unsigned __int64 file, int line)
 {
-	Type* v0 = hkSingleton_hkError_s_instance;
-	v0->V4(3, (unsigned int)id, description, file, (unsigned int)line);
+	hkError* v0 = hkSingleton_hkError_s_instance;
+	v0->message(3, (unsigned int)id, description, file, (unsigned int)line);
 }
 }   // namespace ns_hkError_messageError
 
@@ -275,15 +275,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkErrStream_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {

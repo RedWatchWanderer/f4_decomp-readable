@@ -1927,22 +1927,22 @@ struct Event;
 struct AttackBlockHandler;
 struct BSFixedString;
 
-struct RefCounted
+struct TBO_InstanceData
 {
     virtual void unk00(int flags);
 
-    long refCount;
+    long uiRefCount;
 };
 
 struct HandleGuard
 {
     void* object;
-    RefCounted* owner;
+    TBO_InstanceData* owner;
 
     ~HandleGuard()
     {
-        RefCounted* held = owner;
-        if (held && _InterlockedDecrement(&held->refCount) == 0)
+        TBO_InstanceData* held = owner;
+        if (held && _InterlockedDecrement(&held->uiRefCount) == 0)
             held->unk00(1);
     }
 };
@@ -2064,7 +2064,7 @@ void AttackBlockHandler_PerFrameUpdate(AttackBlockHandler* object)
 
 // @f4 0x140f4bd00
 namespace ns_AttackBlockHandler_PerformDualAttackCheck {
-struct RefObject
+struct TBO_InstanceData
 {
     virtual void Destroy(uint32_t flags);
     volatile long refCount;
@@ -2079,12 +2079,12 @@ struct Result
 {
     ~Result() throw()
     {
-        RefObject* o = owner;
+        TBO_InstanceData* o = owner;
         if (o && _InterlockedDecrement(&o->refCount) == 0)
             o->Destroy(1);
     }
     Item* item;
-    RefObject* owner;
+    TBO_InstanceData* owner;
 };
 
 extern void* pPlayer_2;

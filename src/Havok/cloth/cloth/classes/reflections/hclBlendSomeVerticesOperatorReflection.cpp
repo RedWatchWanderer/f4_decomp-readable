@@ -13,14 +13,14 @@ void cleanupLoadedObjecthclBlendSomeVerticesOperatorBlendEntry()
 namespace ns_cleanupLoadedObjecthclBlendSomeVerticesOperator {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hclBlendSomeVerticesOperator;
 
-struct Object
+struct hclBlendSomeVerticesOperator
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthclBlendSomeVerticesOperator(Object* p)
+void cleanupLoadedObjecthclBlendSomeVerticesOperator(hclBlendSomeVerticesOperator* p)
 {
     p->vf0(0);
 }

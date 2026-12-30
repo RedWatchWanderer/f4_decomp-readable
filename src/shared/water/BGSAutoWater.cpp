@@ -54,7 +54,7 @@ bool BGSAutoWater_lambda_3763db3e_operator_call(Finder_BGSAutoWater_lambda_3763d
 namespace ns_BGSAutoWater_dtor {
 struct BGSAutoWater;
 struct NiAVObject;
-struct Object3;
+struct NiRefObject;
 
 struct BGSAutoWater
 {
@@ -62,7 +62,7 @@ struct BGSAutoWater
     unsigned char m8; // +0x8
     uint8_t pad9[0x17];
     NiAVObject* spDefaultCellWaterObject; // +0x20
-    Object3* spDefaultCellWaterRipplesObject; // +0x28
+    NiRefObject* spDefaultCellWaterRipplesObject; // +0x28
 };
 
 struct NiAVObject
@@ -72,11 +72,11 @@ struct NiAVObject
     int m_uiRefCount; // +0x8
 };
 
-struct Object3
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1();
-    int m8; // +0x8
+    virtual void DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -97,19 +97,19 @@ void BGSAutoWater_dtor(BGSAutoWater* apArg1)
     }
     if (apArg1->spDefaultCellWaterRipplesObject != 0)
     {
-        Object3* value2 = apArg1->spDefaultCellWaterRipplesObject;
+        NiRefObject* value2 = apArg1->spDefaultCellWaterRipplesObject;
         apArg1->spDefaultCellWaterRipplesObject = 0;
-        if (_InterlockedDecrement((long*)&value2->m8) == 0)
+        if (_InterlockedDecrement((long*)&value2->m_uiRefCount) == 0)
         {
-            value2->vf1();
+            value2->DeleteThis();
         }
     }
     if (apArg1->spDefaultCellWaterRipplesObject != 0)
     {
-        Object3* value3 = apArg1->spDefaultCellWaterRipplesObject;
-        if (_InterlockedDecrement((long*)&apArg1->spDefaultCellWaterRipplesObject->m8) == 0)
+        NiRefObject* value3 = apArg1->spDefaultCellWaterRipplesObject;
+        if (_InterlockedDecrement((long*)&apArg1->spDefaultCellWaterRipplesObject->m_uiRefCount) == 0)
         {
-            value3->vf1();
+            value3->DeleteThis();
         }
     }
     if (apArg1->spDefaultCellWaterObject != 0)

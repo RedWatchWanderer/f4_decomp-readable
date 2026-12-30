@@ -391,7 +391,7 @@ void* AllocWithTag()
 namespace ns_NiControllerSequence_CreateSequenceFromFile_char {
 struct Object;
 struct NiControllerSequence;
-struct Object3;
+struct NiRefObject;
 
 struct Object
 {
@@ -405,11 +405,11 @@ struct NiControllerSequence
     int m_uiRefCount; // +0x8
 };
 
-struct Object3
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8; // +0x8
+    virtual void* DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -421,7 +421,7 @@ void* NiControllerSequence_CreateSequenceFromFile_NiStream(void*, int, void*);
 void NiControllerSequence_CreateSequenceFromFile_char(void* pcFilename, unsigned int uiIndex, Object* apArg3)
 {
     unsigned char kStream[1792];
-    Object3* spTempControllerSequence;
+    NiRefObject* spTempControllerSequence;
     NiStream_ctor(kStream, uiIndex, apArg3);
     spTempControllerSequence = 0;
     unsigned char result2 = NiStream_Load_char(kStream, pcFilename);
@@ -442,7 +442,7 @@ void NiControllerSequence_CreateSequenceFromFile_char(void* pcFilename, unsigned
         if (spTempControllerSequence != 0)
         {
             void* value6 = apArg3->m0;
-            _InterlockedIncrement((long*)&spTempControllerSequence->m8);
+            _InterlockedIncrement((long*)&spTempControllerSequence->m_uiRefCount);
             value7 = (NiControllerSequence*)value6;
         }
         apArg3->m0 = (NiControllerSequence*)spTempControllerSequence;
@@ -456,9 +456,9 @@ void NiControllerSequence_CreateSequenceFromFile_char(void* pcFilename, unsigned
     }
     if (spTempControllerSequence != 0)
     {
-        if (_InterlockedDecrement((long*)&spTempControllerSequence->m8) == 0)
+        if (_InterlockedDecrement((long*)&spTempControllerSequence->m_uiRefCount) == 0)
         {
-            spTempControllerSequence->vf1();
+            spTempControllerSequence->DeleteThis();
         }
     }
     NiStream_dtor(kStream);
@@ -1024,7 +1024,7 @@ void NiControllerSequence::GetObjectNameAt(uint32_t uiIndex, char* pcObjectName)
 
 // @f4 0x141c14840
 namespace ns_NiControllerSequence_IDTag_RegisterStreamables {
-class DispatchInterface_19 {
+class NiStream {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -1033,7 +1033,7 @@ public:
     virtual void ReservedSlot4() = 0;
     virtual void ReservedSlot5() = 0;
     virtual void ReservedSlot6() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t RegisterFixedString(uint64_t) = 0;
 };
 class DispatchInterface_26 {
 public:
@@ -1044,7 +1044,7 @@ public:
     virtual void ReservedSlot4() = 0;
     virtual void ReservedSlot5() = 0;
     virtual void ReservedSlot6() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t RegisterFixedString(uint64_t) = 0;
 };
 class DispatchInterface_33 {
 public:
@@ -1055,7 +1055,7 @@ public:
     virtual void ReservedSlot4() = 0;
     virtual void ReservedSlot5() = 0;
     virtual void ReservedSlot6() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t RegisterFixedString(uint64_t) = 0;
 };
 class DispatchInterface_40 {
 public:
@@ -1066,7 +1066,7 @@ public:
     virtual void ReservedSlot4() = 0;
     virtual void ReservedSlot5() = 0;
     virtual void ReservedSlot6() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t RegisterFixedString(uint64_t) = 0;
 };
 class DispatchInterface_57 {
 public:
@@ -1077,16 +1077,16 @@ public:
     virtual void ReservedSlot4() = 0;
     virtual void ReservedSlot5() = 0;
     virtual void ReservedSlot6() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t RegisterFixedString(uint64_t) = 0;
 };
 
 uint64_t NiControllerSequence_IDTag_RegisterStreamables(uint64_t self, uint64_t kStream)
 {
-    reinterpret_cast<DispatchInterface_19*>(kStream)->Invoke(self);
-    reinterpret_cast<DispatchInterface_26*>(kStream)->Invoke(self + 0x8);
-    reinterpret_cast<DispatchInterface_33*>(kStream)->Invoke(self + 0x10);
-    reinterpret_cast<DispatchInterface_40*>(kStream)->Invoke(self + 0x18);
-    return reinterpret_cast<DispatchInterface_57*>(kStream)->Invoke(self + 0x20);
+    reinterpret_cast<NiStream*>(kStream)->RegisterFixedString(self);
+    reinterpret_cast<DispatchInterface_26*>(kStream)->RegisterFixedString(self + 0x8);
+    reinterpret_cast<DispatchInterface_33*>(kStream)->RegisterFixedString(self + 0x10);
+    reinterpret_cast<DispatchInterface_40*>(kStream)->RegisterFixedString(self + 0x18);
+    return reinterpret_cast<DispatchInterface_57*>(kStream)->RegisterFixedString(self + 0x20);
 }
 }   // namespace ns_NiControllerSequence_IDTag_RegisterStreamables
 
@@ -1752,11 +1752,11 @@ struct NiControllerSequence
     void ClearTargets(void* extra1, void* extra2, void* extra3);
 };
 
-struct Object2
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1();
-    long m8;
+    virtual void DeleteThis();
+    long m_uiRefCount;
 };
 
 void NiControllerSequence::ClearTargets(void* extra1, void* extra2, void* extra3)
@@ -1767,14 +1767,14 @@ void NiControllerSequence::ClearTargets(void* extra1, void* extra2, void* extra3
     }
     for (unsigned int cur = 0; cur < m_uiArraySize; cur++)
     {
-        Object2* target = (Object2*)(*(void**)((uint8_t*)m_pkInterpArray + ((uint64_t)cur << 5) + 0x8));
+        NiRefObject* target = (NiRefObject*)(*(void**)((uint8_t*)m_pkInterpArray + ((uint64_t)cur << 5) + 0x8));
         if (target != 0)
         {
             (*(void**)((uint8_t*)m_pkInterpArray + ((uint64_t)cur << 5) + 0x8)) = 0;
-            long count = _InterlockedDecrement(&target->m8);
+            long count = _InterlockedDecrement(&target->m_uiRefCount);
             if (count == 0)
             {
-                target->vf1();
+                target->DeleteThis();
             }
         }
         (*(void**)((uint8_t*)m_pkInterpArray + ((uint64_t)cur << 5) + 0x10)) = 0;
@@ -2679,7 +2679,7 @@ void InterpArrayItem::RegisterStreamables(unsigned __int64 kStream)
 
 // @f4 0x141c174e0
 namespace ns_NiControllerSequence_InterpArrayItem_SaveBinary {
-class DispatchInterface_19 {
+class NiStream {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -2692,7 +2692,7 @@ public:
     virtual void ReservedSlot8() = 0;
     virtual void ReservedSlot9() = 0;
     virtual void ReservedSlot10() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t SaveLinkID(uint64_t) = 0;
 };
 class DispatchInterface_26 {
 public:
@@ -2707,9 +2707,9 @@ public:
     virtual void ReservedSlot8() = 0;
     virtual void ReservedSlot9() = 0;
     virtual void ReservedSlot10() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t SaveLinkID(uint64_t) = 0;
 };
-class DispatchInterface_40 {
+class NiBinaryStream {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -2717,17 +2717,17 @@ public:
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
     virtual void ReservedSlot5() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
+    virtual uint64_t DoWrite(uint64_t, uint32_t) = 0;
 };
 
 uint64_t NiControllerSequence_InterpArrayItem_SaveBinary(uint64_t self, uint64_t kStream)
 {
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
-    reinterpret_cast<DispatchInterface_19*>(kStream)->Invoke(value2);
+    reinterpret_cast<NiStream*>(kStream)->SaveLinkID(value2);
     const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    reinterpret_cast<DispatchInterface_26*>(kStream)->Invoke(value5);
+    reinterpret_cast<DispatchInterface_26*>(kStream)->SaveLinkID(value5);
     const uint64_t value7 = *reinterpret_cast<const uint64_t*>(kStream + 0x3a0);
-    const uint64_t callResult3 = reinterpret_cast<DispatchInterface_40*>(value7)->Invoke(self + 0x19, 1);
+    const uint64_t callResult3 = reinterpret_cast<NiBinaryStream*>(value7)->DoWrite(self + 0x19, 1);
     *reinterpret_cast<uint64_t*>(value7 + 0x8) = (*reinterpret_cast<const uint64_t*>(value7 + 0x8) + callResult3);
     return callResult3;
 }
@@ -2885,7 +2885,7 @@ struct NiControllerSequence {
 };
 
 // Stand-in for the object reached through Entry::field10; only slot 0x1e0 is known.
-struct SlotHolder {
+struct NiBlendInterpolator {
     virtual void vm00();
     virtual void vm01();
     virtual void vm02();
@@ -2963,7 +2963,7 @@ void NiControllerSequence::AttachInterpolators(char cPriority)
             InterpArrayItem* e = &m_pkInterpArray[i];
             if (e->m_spInterpolator && e->m_pkBlendInterp) {
                 int idx = e->m_ucPriority == 0xff ? cPriority : e->m_ucPriority;
-                e->m_ucBlendIdx = ((SlotHolder*)e->m_pkBlendInterp)->vm60(e->m_spInterpolator, m_fSeqWeight,
+                e->m_ucBlendIdx = ((NiBlendInterpolator*)e->m_pkBlendInterp)->vm60(e->m_spInterpolator, m_fSeqWeight,
                                                           (unsigned char)idx, scale);
             }
             ++i;
@@ -3595,29 +3595,29 @@ namespace ns_NiPointer_BSAnimNote_operator_assign_NiControllerSequence_2 {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+struct NiRefObject {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
+    long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* held;              // 0x00
+    NiRefObject* held;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSAnimNote_operator_assign_NiControllerSequence_2(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_BSAnimNote_operator_assign_NiControllerSequence_2(RefCell42a* self, NiRefObject* apObject)
 {
-    RefCounted42a* prev = self->held;
+    NiRefObject* prev = self->held;
 
     if (prev != apObject) {
         if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->count);
+            _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
         if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
+            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
                 prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
@@ -3632,29 +3632,29 @@ namespace ns_NiPointer_BSMultiTargetTreadTransfController_operator_assign {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+struct NiRefObject {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
+    long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* held;              // 0x00
+    NiRefObject* held;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSMultiTargetTreadTransfController_operator_assign(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_BSMultiTargetTreadTransfController_operator_assign(RefCell42a* self, NiRefObject* apObject)
 {
-    RefCounted42a* prev = self->held;
+    NiRefObject* prev = self->held;
 
     if (prev != apObject) {
         if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->count);
+            _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
         if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
+            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
                 prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
@@ -3686,29 +3686,29 @@ namespace ns_NiPointer_NiInterpController_operator_assign_NiControllerSequence_2
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+struct NiRefObject {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
+    long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* held;              // 0x00
+    NiRefObject* held;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiInterpController_operator_assign_NiControllerSequence_2(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_NiInterpController_operator_assign_NiControllerSequence_2(RefCell42a* self, NiRefObject* apObject)
 {
-    RefCounted42a* prev = self->held;
+    NiRefObject* prev = self->held;
 
     if (prev != apObject) {
         if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->count);
+            _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
         if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
+            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
                 prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
@@ -3755,29 +3755,29 @@ namespace ns_NiPointer_NiInterpolator_operator_assign_NiControllerSequence_2 {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+struct NiRefObject {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
+    long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* held;              // 0x00
+    NiRefObject* held;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiInterpolator_operator_assign(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_NiInterpolator_operator_assign(RefCell42a* self, NiRefObject* apObject)
 {
-    RefCounted42a* prev = self->held;
+    NiRefObject* prev = self->held;
 
     if (prev != apObject) {
         if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->count);
+            _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
         if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
+            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
                 prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
@@ -3792,29 +3792,29 @@ namespace ns_NiPointer_NiMultiTargetTransformController_operator_assign {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+struct NiRefObject {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
+    long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* held;              // 0x00
+    NiRefObject* held;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiMultiTargetTransformController_operator_assign(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_NiMultiTargetTransformController_operator_assign(RefCell42a* self, NiRefObject* apObject)
 {
-    RefCounted42a* prev = self->held;
+    NiRefObject* prev = self->held;
 
     if (prev != apObject) {
         if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->count);
+            _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
         if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
+            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
                 prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
@@ -3829,29 +3829,29 @@ namespace ns_NiPointer_NiStringPalette_operator_assign {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+struct NiRefObject {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
+    long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* held;              // 0x00
+    NiRefObject* held;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiStringPalette_operator_assign(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_NiStringPalette_operator_assign(RefCell42a* self, NiRefObject* apObject)
 {
-    RefCounted42a* prev = self->held;
+    NiRefObject* prev = self->held;
 
     if (prev != apObject) {
         if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->count);
+            _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
         if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
+            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
                 prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
@@ -3904,29 +3904,29 @@ namespace ns_NiPointer_NiTextKeyExtraData_operator_assign_NiControllerSequence_2
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+struct NiRefObject {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
+    long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* held;              // 0x00
+    NiRefObject* held;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiTextKeyExtraData_operator_assign_NiControllerSequence_2(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_NiTextKeyExtraData_operator_assign_NiControllerSequence_2(RefCell42a* self, NiRefObject* apObject)
 {
-    RefCounted42a* prev = self->held;
+    NiRefObject* prev = self->held;
 
     if (prev != apObject) {
         if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->count);
+            _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
         if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
+            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
                 prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
@@ -4416,12 +4416,12 @@ struct InterlockedWord4At8 {
 class DispatchInterface_42 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
-class DispatchInterface_25 {
+class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 
 extern uint8_t NiBlendInterpolator_INVALID_INDEX;
@@ -4434,7 +4434,7 @@ uint32_t NiControllerSequence_InterpArrayItem_ClearValues(uint64_t self)
         const uint32_t atomicValue281 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value131)->value));
         if (!(atomicValue281 != 0)) {
             const uint64_t value341 = *reinterpret_cast<const uint64_t*>(value131);
-            reinterpret_cast<DispatchInterface_25*>(value131)->Invoke();
+            reinterpret_cast<NiRefObject*>(value131)->DeleteThis();
         }
     }
     const uint64_t value401 = *reinterpret_cast<const uint64_t*>(self + 0x8);
@@ -4443,7 +4443,7 @@ uint32_t NiControllerSequence_InterpArrayItem_ClearValues(uint64_t self)
         const uint32_t atomicValue571 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value401)->value));
         if (!(atomicValue571 != 0)) {
             const uint64_t value631 = *reinterpret_cast<const uint64_t*>(value401);
-            reinterpret_cast<DispatchInterface_42*>(value401)->Invoke();
+            reinterpret_cast<DispatchInterface_42*>(value401)->DeleteThis();
         }
     }
     *reinterpret_cast<uint64_t*>(self + 0x10) = 0;

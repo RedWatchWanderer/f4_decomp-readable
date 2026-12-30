@@ -21,14 +21,14 @@ void finishLoadedObjecthknpTriangleShape(void* apThis)
 namespace ns_cleanupLoadedObjecthknpTriangleShape {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hknpTriangleShape;
 
-struct Object
+struct hknpTriangleShape
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthknpTriangleShape(Object* p)
+void cleanupLoadedObjecthknpTriangleShape(hknpTriangleShape* p)
 {
     p->vf0(0);
 }

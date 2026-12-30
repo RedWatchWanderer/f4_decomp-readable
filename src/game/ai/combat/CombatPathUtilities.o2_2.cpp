@@ -5853,7 +5853,7 @@ CombatPathT_CoveredPath_RequestGeneric_GoalPolicyFollow_SearchPolicyStandard_Des
 namespace ns_CombatPathT_scalar_deleting_dtor_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationActor {
 struct MemoryManager;
 
-struct PathDestination
+struct CombatPathingRequest
 {
     virtual void Destroy(uint32_t flags);
     volatile long references;
@@ -5863,7 +5863,7 @@ struct FlightRequest
 {
     const void* dispatch;
     uint8_t requestState[0x38];
-    PathDestination* destination;
+    CombatPathingRequest* destination;
 };
 
 struct FlightCombatPath
@@ -5893,7 +5893,7 @@ FlightCombatPath* CombatPathT_scalar_deleting_dtor_CombatPathRequestFlight(Fligh
     if (path->state - 1u <= 3u)
         CombatPath_Fail(path);
 
-    PathDestination* destination = path->request.destination;
+    CombatPathingRequest* destination = path->request.destination;
     if (destination && !_InterlockedDecrement(&destination->references))
         destination->Destroy(1);
 
@@ -6694,7 +6694,7 @@ inline void GameHeapFree(void* memory)
 }
 
 // Intrusively counted object deleted through its first virtual (the deleting destructor).
-class RefObject
+class CombatPathingRequest
 {
 public:
     virtual void DeleteThis(uint32_t flags);
@@ -6707,12 +6707,12 @@ struct RefPointer
 {
     ~RefPointer()
     {
-        RefObject* current = object;
+        CombatPathingRequest* current = object;
         if (current && _InterlockedDecrement(&current->refCount) == 0)
             current->DeleteThis(1);
     }
 
-    RefObject* object;
+    CombatPathingRequest* object;
 };
 
 struct PathSmoother;
@@ -7457,8 +7457,8 @@ struct Container {
 
 struct Handler {
     virtual void slot_0();
-    virtual void slot_1();
-    virtual void slot_2();
+    virtual void GetNodeConnections();
+    virtual void IsGoalNode();
     virtual void process(Element* element, float value);
 };
 
@@ -7500,8 +7500,8 @@ struct Container {
 
 struct Handler {
     virtual void slot_0();
-    virtual void slot_1();
-    virtual void slot_2();
+    virtual void GetNodeConnections();
+    virtual void IsGoalNode();
     virtual void process(Element* element, float value);
 };
 
@@ -8487,21 +8487,21 @@ void* __fastcall MemoryManager_Allocate(void* mgr, uint64_t size, uint32_t align
 void* CombatPathingRequestGeneric_ctor_CombatPathUtilities_2(void* mem);
 }
 
-struct Ref {
+struct CombatPathingRequest {
     virtual void DeleteThis(uint32_t flags);
-    virtual void v1();
-    virtual void Attach(Ref* other);
-    long refCount;
+    virtual void GetType();
+    virtual void Attach(CombatPathingRequest* other);
+    long uiRefCount;
 };
 
 struct Ptr {
-    Ref* ptr;
-    Ref* Assign(Ref* rhs) {
-        Ref* old = ptr;
+    CombatPathingRequest* ptr;
+    CombatPathingRequest* Assign(CombatPathingRequest* rhs) {
+        CombatPathingRequest* old = ptr;
         if (rhs != old) {
-            if (rhs) _InterlockedIncrement(&rhs->refCount);
+            if (rhs) _InterlockedIncrement(&rhs->uiRefCount);
             ptr = rhs;
-            if (old && _InterlockedDecrement(&old->refCount) == 0) {
+            if (old && _InterlockedDecrement(&old->uiRefCount) == 0) {
                 old->DeleteThis(1);
             }
         }
@@ -8511,12 +8511,12 @@ struct Ptr {
 
 // Allocates a child object of size 0x1e8, attaches it, and updates the pointer.
 // src: reasoned name
-Ref* AttachNewChild(Ptr* self) {
+CombatPathingRequest* AttachNewChild(Ptr* self) {
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* mem = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x1e8, 0, false);
-    Ref* obj = mem ? (Ref*)CombatPathingRequestGeneric_ctor_CombatPathUtilities_2(mem) : 0;
+    CombatPathingRequest* obj = mem ? (CombatPathingRequest*)CombatPathingRequestGeneric_ctor_CombatPathUtilities_2(mem) : 0;
     self->ptr->Attach(obj);
     return self->Assign(obj);
 }
@@ -8612,21 +8612,21 @@ void* __fastcall MemoryManager_Allocate(void* mgr, uint64_t size, uint32_t align
 void* CombatPathingRequestMultiGoal_ctor(void* mem);
 }
 
-struct Ref {
+struct CombatPathingRequest {
     virtual void DeleteThis(uint32_t flags);
-    virtual void v1();
-    virtual void Attach(Ref* other);
-    long refCount;
+    virtual void GetType();
+    virtual void Attach(CombatPathingRequest* other);
+    long uiRefCount;
 };
 
 struct Ptr {
-    Ref* ptr;
-    Ref* Assign(Ref* rhs) {
-        Ref* old = ptr;
+    CombatPathingRequest* ptr;
+    CombatPathingRequest* Assign(CombatPathingRequest* rhs) {
+        CombatPathingRequest* old = ptr;
         if (rhs != old) {
-            if (rhs) _InterlockedIncrement(&rhs->refCount);
+            if (rhs) _InterlockedIncrement(&rhs->uiRefCount);
             ptr = rhs;
-            if (old && _InterlockedDecrement(&old->refCount) == 0) {
+            if (old && _InterlockedDecrement(&old->uiRefCount) == 0) {
                 old->DeleteThis(1);
             }
         }
@@ -8636,12 +8636,12 @@ struct Ptr {
 
 // Allocates a child object of size 0x1a0, attaches it, and updates the pointer.
 // src: reasoned name
-Ref* AttachNewChild(Ptr* self) {
+CombatPathingRequest* AttachNewChild(Ptr* self) {
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* mem = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x1a0, 0, false);
-    Ref* obj = mem ? (Ref*)CombatPathingRequestMultiGoal_ctor(mem) : 0;
+    CombatPathingRequest* obj = mem ? (CombatPathingRequest*)CombatPathingRequestMultiGoal_ctor(mem) : 0;
     self->ptr->Attach(obj);
     return self->Assign(obj);
 }

@@ -142,10 +142,10 @@ void hkArrayUtil_destruct_hkRefPtr_hclCollidable(hclCollidableRef* t, int n)
 // @f4 0x141f80ac0
 namespace ns_hkArray_hkRefPtr_hclClothData_hkContainerHeapAllocator_dtor {
 // An object whose reference count lives in the low half of the word at +8.
-struct RefCountedObject {
+struct hkReferencedObject {
     virtual void Unk00();
     virtual void Unk08();
-    virtual void Unk10();
+    virtual void getClassType();
     virtual void DeleteThis();
 
     uint16_t refCount;
@@ -153,29 +153,29 @@ struct RefCountedObject {
 };
 
 // The allocator that owns the array's block.
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void Deallocate(void* block, uint32_t size);
 };
 
-extern Allocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 // An array of reference-counted pointers with a capacity whose top bit marks a block it does not own.
 struct PointerArray {
-    RefCountedObject** data;
+    hkReferencedObject** data;
     int32_t size;
     int32_t capacity;
 };
 
 void hkArray_hkRefPtr_hclClothData_hkContainerHeapAllocator_dtor(PointerArray* array)
 {
-    RefCountedObject** items = array->data;
+    hkReferencedObject** items = array->data;
     for (int i = array->size - 1; i >= 0; --i) {
-        RefCountedObject*& slot = items[i];
-        RefCountedObject* object = slot;
+        hkReferencedObject*& slot = items[i];
+        hkReferencedObject* object = slot;
         if (object && object->unk0A != 0) {
             long* word = (long*)&object->refCount;
             long oldValue;
@@ -192,7 +192,7 @@ void hkArray_hkRefPtr_hclClothData_hkContainerHeapAllocator_dtor(PointerArray* a
     }
     array->size = 0;
     if (array->capacity >= 0) {
-        Allocator* allocator = &hkContainerHeapAllocator_s_alloc;
+        hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
         allocator->Deallocate(array->data, (array->capacity & 0x3FFFFFFF) * 8);
     }
     array->data = 0;
@@ -203,10 +203,10 @@ void hkArray_hkRefPtr_hclClothData_hkContainerHeapAllocator_dtor(PointerArray* a
 // @f4 0x141f80b90
 namespace ns_hkArray_hkRefPtr_hclCollidable_hkContainerHeapAllocator_dtor {
 // An object whose reference count lives in the low half of the word at +8.
-struct RefCountedObject {
+struct hkReferencedObject {
     virtual void Unk00();
     virtual void Unk08();
-    virtual void Unk10();
+    virtual void getClassType();
     virtual void DeleteThis();
 
     uint16_t refCount;
@@ -214,29 +214,29 @@ struct RefCountedObject {
 };
 
 // The allocator that owns the array's block.
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void Deallocate(void* block, uint32_t size);
 };
 
-extern Allocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 // An array of reference-counted pointers with a capacity whose top bit marks a block it does not own.
 struct PointerArray {
-    RefCountedObject** data;
+    hkReferencedObject** data;
     int32_t size;
     int32_t capacity;
 };
 
 void hkArray_hkRefPtr_hclCollidable_hkContainerHeapAllocator_dtor(PointerArray* array)
 {
-    RefCountedObject** items = array->data;
+    hkReferencedObject** items = array->data;
     for (int i = array->size - 1; i >= 0; --i) {
-        RefCountedObject*& slot = items[i];
-        RefCountedObject* object = slot;
+        hkReferencedObject*& slot = items[i];
+        hkReferencedObject* object = slot;
         if (object && object->unk0A != 0) {
             long* word = (long*)&object->refCount;
             long oldValue;
@@ -253,7 +253,7 @@ void hkArray_hkRefPtr_hclCollidable_hkContainerHeapAllocator_dtor(PointerArray* 
     }
     array->size = 0;
     if (array->capacity >= 0) {
-        Allocator* allocator = &hkContainerHeapAllocator_s_alloc;
+        hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
         allocator->Deallocate(array->data, (array->capacity & 0x3FFFFFFF) * 8);
     }
     array->data = 0;
@@ -400,12 +400,12 @@ void hkArrayBase<hkRefPtr<hclClothData>>::_clearAndDeallocate(hkMemoryAllocator&
 
 // @f4 0x141f81050
 namespace ns_hkArrayBase_hkRefPtr_hclCollidable_clearAndDeallocate {
-class Shared
+class hkReferencedObject
 {
 public:
     virtual void v0();
     virtual void v1();
-    virtual void v2();
+    virtual void getClassType();
     virtual void Destroy();
 
     union
@@ -446,7 +446,7 @@ public:
 
 struct Array
 {
-    Shared** data;    // 0x00
+    hkReferencedObject** data;    // 0x00
     int size;                   // 0x08
     int capacityAndFlags;       // 0x0c
 
@@ -455,12 +455,12 @@ struct Array
 
 void Array::hkArrayBase_hkRefPtr_hclCollidable_clearAndDeallocate(hkMemoryAllocator* alloc)
 {
-    Shared** base = data;
+    hkReferencedObject** base = data;
     int n = size;
     for (int i = n - 1; i >= 0; --i)
     {
-        Shared** pp = &base[i];
-        Shared* p = *pp;
+        hkReferencedObject** pp = &base[i];
+        hkReferencedObject* p = *pp;
         if (p)
             p->Release();
         *pp = 0;
@@ -704,10 +704,10 @@ void hkArrayBase<hkRefPtr<hknpAction>>::clear()
 // @f4 0x141f81280
 namespace ns_hkArray_clearAndDeallocate_hclClothData {
 // An object whose reference count lives in the low half of the word at +8.
-struct RefCountedObject {
+struct hkReferencedObject {
     virtual void Unk00();
     virtual void Unk08();
-    virtual void Unk10();
+    virtual void getClassType();
     virtual void DeleteThis();
 
     uint16_t refCount;
@@ -715,29 +715,29 @@ struct RefCountedObject {
 };
 
 // The allocator that owns the array's block.
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void Deallocate(void* block, uint32_t size);
 };
 
-extern Allocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 // An array of reference-counted pointers with a capacity whose top bit marks a block it does not own.
 struct PointerArray {
-    RefCountedObject** data;
+    hkReferencedObject** data;
     int32_t size;
     int32_t capacity;
 };
 
 void hkArray_clearAndDeallocate_hclClothData(PointerArray* array)
 {
-    RefCountedObject** items = array->data;
+    hkReferencedObject** items = array->data;
     for (int i = array->size - 1; i >= 0; --i) {
-        RefCountedObject*& slot = items[i];
-        RefCountedObject* object = slot;
+        hkReferencedObject*& slot = items[i];
+        hkReferencedObject* object = slot;
         if (object && object->unk0A != 0) {
             long* word = (long*)&object->refCount;
             long oldValue;
@@ -754,7 +754,7 @@ void hkArray_clearAndDeallocate_hclClothData(PointerArray* array)
     }
     array->size = 0;
     if (array->capacity >= 0) {
-        Allocator* allocator = &hkContainerHeapAllocator_s_alloc;
+        hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
         allocator->Deallocate(array->data, (array->capacity & 0x3FFFFFFF) * 8);
     }
     array->data = 0;
@@ -765,10 +765,10 @@ void hkArray_clearAndDeallocate_hclClothData(PointerArray* array)
 // @f4 0x141f81350
 namespace ns_hkArray_clearAndDeallocate_hclCollidable {
 // An object whose reference count lives in the low half of the word at +8.
-struct RefCountedObject {
+struct hkReferencedObject {
     virtual void Unk00();
     virtual void Unk08();
-    virtual void Unk10();
+    virtual void getClassType();
     virtual void DeleteThis();
 
     uint16_t refCount;
@@ -776,29 +776,29 @@ struct RefCountedObject {
 };
 
 // The allocator that owns the array's block.
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void Deallocate(void* block, uint32_t size);
 };
 
-extern Allocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 // An array of reference-counted pointers with a capacity whose top bit marks a block it does not own.
 struct PointerArray {
-    RefCountedObject** data;
+    hkReferencedObject** data;
     int32_t size;
     int32_t capacity;
 };
 
 void hkArray_clearAndDeallocate_hclCollidable(PointerArray* array)
 {
-    RefCountedObject** items = array->data;
+    hkReferencedObject** items = array->data;
     for (int i = array->size - 1; i >= 0; --i) {
-        RefCountedObject*& slot = items[i];
-        RefCountedObject* object = slot;
+        hkReferencedObject*& slot = items[i];
+        hkReferencedObject* object = slot;
         if (object && object->unk0A != 0) {
             long* word = (long*)&object->refCount;
             long oldValue;
@@ -815,7 +815,7 @@ void hkArray_clearAndDeallocate_hclCollidable(PointerArray* array)
     }
     array->size = 0;
     if (array->capacity >= 0) {
-        Allocator* allocator = &hkContainerHeapAllocator_s_alloc;
+        hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
         allocator->Deallocate(array->data, (array->capacity & 0x3FFFFFFF) * 8);
     }
     array->data = 0;

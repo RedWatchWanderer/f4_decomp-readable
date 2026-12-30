@@ -34,14 +34,14 @@ void finishLoadedObjecthknpCompositeShape(CompositeShape* p, int finishing)
 namespace ns_cleanupLoadedObjecthknpCompositeShape {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hknpCompositeShape;
 
-struct Object
+struct hknpCompositeShape
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthknpCompositeShape(Object* p)
+void cleanupLoadedObjecthknpCompositeShape(hknpCompositeShape* p)
 {
     p->vf0(0);
 }

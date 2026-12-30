@@ -225,7 +225,7 @@ struct BSLight {
     virtual void SetLight() = 0;
     virtual void GetIsShadowLight() = 0;
     virtual void GetProjection() = 0;
-    virtual void VFunc28() = 0;
+    virtual void GetIsFrustumLight() = 0;
     virtual bool IsDirectional() = 0;
 
     char pad08[0xB0];
@@ -1261,20 +1261,20 @@ void ScrapArr::BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_Clear(boo
 
 // @f4 0x140f61730
 namespace ns_BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_DestructItems {
-struct RefCounted
+struct NiRefObject
 {
 	virtual void* Dtor(unsigned int auiFlags);
 	virtual void DeleteThis();
-	long iRefCount;
+	long m_uiRefCount;
 };
 
-void BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_DestructItems(RefCounted*** apThis, unsigned int aiStartIndex, unsigned int aiCount)
+void BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_DestructItems(NiRefObject*** apThis, unsigned int aiStartIndex, unsigned int aiCount)
 {
-	RefCounted** ppEntry = *apThis + aiStartIndex;
+	NiRefObject** ppEntry = *apThis + aiStartIndex;
 	for (unsigned int i = 0; i < aiCount; ++i)
 	{
-		RefCounted* pObject = ppEntry[i];
-		if (pObject && !_InterlockedDecrement(&pObject->iRefCount))
+		NiRefObject* pObject = ppEntry[i];
+		if (pObject && !_InterlockedDecrement(&pObject->m_uiRefCount))
 			pObject->DeleteThis();
 	}
 }
@@ -1900,7 +1900,7 @@ void BSTArray<NiPointer<ActorKnowledge>, BSTArrayHeapAllocator>::RemoveFast(unsi
 // @f4 0x140f61cf0
 namespace ns_BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_RemoveLast {
 // A reference-counted engine object with the count at +0x08.  src: reasoned name
-struct RefCounted
+struct NiRefObject
 {
     virtual void Unknown0();  // +0x00
     virtual void Destroy();   // +0x08
@@ -1910,7 +1910,7 @@ struct RefCounted
 // A count-prefixed array of reference-counted pointers.  src: reasoned name
 struct PointerArray
 {
-    RefCounted** m_pData;   // +0x00
+    NiRefObject** m_pData;   // +0x00
     uint32_t m_uiUnused08;  // +0x08
     uint32_t m_uiUnused0c;  // +0x0c
     uint32_t m_uiCount;     // +0x10
@@ -1921,7 +1921,7 @@ struct PointerArray
 // Releases the last element and shrinks the array by one.  src: reasoned name
 void PointerArray::Pop()
 {
-    RefCounted* p = m_pData[m_uiCount - 1];
+    NiRefObject* p = m_pData[m_uiCount - 1];
     if (p)
     {
         if (_InterlockedDecrement(&p->refCount) == 0)
@@ -1933,28 +1933,28 @@ void PointerArray::Pop()
 
 // @f4 0x140f61d20
 namespace ns_BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_RemoveLast {
-struct Element
+struct NiRefObject
 {
     virtual void unknown000();
-    virtual void unknown008();
-    long refCount;
+    virtual void DeleteThis();
+    long m_uiRefCount;
 };
 
 struct Container
 {
-    Element** elements;
-    uint8_t unknown008[8];
+    NiRefObject** elements;
+    uint8_t DeleteThis[8];
     uint32_t count;
 };
 
 void BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_RemoveLast(Container* container)
 {
     uint32_t index = container->count - 1;
-    Element* element = container->elements[index];
+    NiRefObject* element = container->elements[index];
     if (element != NULL)
     {
-        if (_InterlockedDecrement(&element->refCount) == 0)
-            element->unknown008();
+        if (_InterlockedDecrement(&element->m_uiRefCount) == 0)
+            element->DeleteThis();
     }
     --container->count;
 }

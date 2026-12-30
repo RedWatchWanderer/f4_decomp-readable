@@ -21,15 +21,15 @@ void finishLoadedObjecthknpPairCollisionFilter(void* object)
 
 // @f4 0x141e06e00
 namespace ns_cleanupLoadedObjecthknpPairCollisionFilter {
-struct Object;
+struct hknpPairCollisionFilter;
 
-struct Object
+struct hknpPairCollisionFilter
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthknpPairCollisionFilter(Object* p)
+void cleanupLoadedObjecthknpPairCollisionFilter(hknpPairCollisionFilter* p)
 {
     p->vf0(0);
 }

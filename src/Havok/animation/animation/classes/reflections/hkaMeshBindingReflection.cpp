@@ -17,9 +17,9 @@ class hkContainerHeapAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 
@@ -87,14 +87,14 @@ void finishLoadedObjecthkaMeshBinding(void* apThis)
 namespace ns_cleanupLoadedObjecthkaMeshBinding {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkaMeshBinding;
 
-struct Object
+struct hkaMeshBinding
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkaMeshBinding(Object* p)
+void cleanupLoadedObjecthkaMeshBinding(hkaMeshBinding* p)
 {
     p->vf0(0);
 }
@@ -123,9 +123,9 @@ class hkContainerHeapAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 
@@ -214,7 +214,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t index);
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
-class hkContainerAllocator
+class hkMemoryAllocator
 {
 public:
     virtual void* blockAlloc(int bytes);
@@ -222,11 +222,11 @@ public:
     virtual void* bufAlloc(int& bytes);
     virtual void* bufRealloc(void* block, int oldBytes, int& newBytes);
     virtual void bufFree(void* block, int bytes);
-    static hkContainerAllocator& get();
+    static hkMemoryAllocator& get();
 };
 
-extern hkContainerAllocator hkContainerHeapAllocator_s_alloc;
-inline hkContainerAllocator& hkContainerAllocator::get() { return hkContainerHeapAllocator_s_alloc; }
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
+inline hkMemoryAllocator& hkMemoryAllocator::get() { return hkContainerHeapAllocator_s_alloc; }
 
 
 
@@ -236,7 +236,7 @@ struct hkArrayShort
     {
         m_size = 0;
         if (m_capacityAndFlags >= 0)
-            hkContainerAllocator::get().bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * (int)sizeof(short));
+            hkMemoryAllocator::get().bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * (int)sizeof(short));
         m_data = 0;
         m_capacityAndFlags = 0x80000000;
     }

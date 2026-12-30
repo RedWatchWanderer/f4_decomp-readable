@@ -711,8 +711,8 @@ bool CombatBehaviorContextAvoidThreat::CheckShouldUseCover() const
 
 // @f4 0x1410e15f0
 namespace ns_CombatBehaviorEvadeThreat_Update {
-struct HandleBase {
-  virtual ~HandleBase();
+struct NiRefObject {
+  virtual ~NiRefObject();
   virtual void destroy();
   volatile long count;
   void release() {
@@ -723,7 +723,7 @@ struct HandleBase {
 class TESObjectREFR {
 public:
   char objectData[0x20];
-  HandleBase handle;
+  NiRefObject handle;
 };
 class Actor : public TESObjectREFR {
 public:
@@ -1911,26 +1911,26 @@ void* MemoryManager_Allocate(uint64_t* heap, size_t size, uint32_t alignment, bo
 void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);                      // src: symbol map (MemoryManager::Deallocate)
 
 // Reference-counted object (count at 0x08), released through its first virtual function.
-class Shared {
+class BSPathingRequest {
 public:
     virtual void Unk00(uint32_t flags);     // called with 1 when the last reference goes
 
     // Drops one reference; the last one releases the object.
     void DecRef()
     {
-        if (_InterlockedDecrement(reinterpret_cast<long*>(&unk08)) == 0)
+        if (_InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)) == 0)
             Unk00(1);
     }
 
-    uint32_t unk08;                 // 0x08  reference count
+    uint32_t uiRefCount;                 // 0x08  reference count
 };
 
 // Owning reference to a Shared.
 struct SharedRef {
-    SharedRef(Shared* target) : object(target)
+    SharedRef(BSPathingRequest* target) : object(target)
     {
         if (object)
-            _InterlockedIncrement(reinterpret_cast<long*>(&object->unk08));
+            _InterlockedIncrement(reinterpret_cast<long*>(&object->uiRefCount));
     }
     ~SharedRef()
     {
@@ -1938,7 +1938,7 @@ struct SharedRef {
             object->DecRef();
     }
 
-    Shared* object;
+    BSPathingRequest* object;
 };
 
 // The 0xB0-byte request object, reference counted at 0x00.
@@ -1972,7 +1972,7 @@ struct RequestRef {
 
 // The object whose first field the request is made for.
 struct Source {
-    Shared* target;       // 0x00
+    BSPathingRequest* target;       // 0x00
 };
 
 struct Queue;
@@ -2395,15 +2395,15 @@ public:
 };
 
 
-class CombatRefBase {
+class NiRefObject {
 public:
-    virtual ~CombatRefBase();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
     volatile long uiRefCount;
 };
 
-class CombatObject : public CombatRefBase {};
-class CombatThreat : public CombatRefBase {};
+class CombatObject : public NiRefObject {};
+class CombatThreat : public NiRefObject {};
 
 class CombatThreatMap {
 public:
@@ -2411,7 +2411,7 @@ public:
 };
 
 extern CombatThreatMap* BSTSingletonSDMBase_pinstanceS_CombatThreatMap;
-class CombatSharedObject : public CombatRefBase {};
+class CombatSharedObject : public NiRefObject {};
 
 template <class ObjT, class MgrT, class SaveT, class LoadT>
 class CombatObjectT {

@@ -649,161 +649,161 @@ struct B09C0Part {
 };
 
 // The type data of a base object: its kind at +0x44.
-struct B09C0TypeData {
+struct TESObjectCELL {
     char unk00[0x44];     // 00
-    uint8_t kind;         // 44
+    uint8_t cCellState;         // 44
 };
 
 // A base object: form flags at +0x10 (bits 5 and 11) and type data at +0xB8; slot 140 (vtable offset 0x460) gives
 // its part.
-class B09C0Base {
+class TESObjectREFR {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void Unk05();
     virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void Unk13();
-    virtual void Unk14();
-    virtual void Unk15();
-    virtual void Unk16();
-    virtual void Unk17();
-    virtual void Unk18();
-    virtual void Unk19();
-    virtual void Unk20();
-    virtual void Unk21();
-    virtual void Unk22();
-    virtual void Unk23();
-    virtual void Unk24();
-    virtual void Unk25();
-    virtual void Unk26();
-    virtual void Unk27();
-    virtual void Unk28();
-    virtual void Unk29();
-    virtual void Unk30();
-    virtual void Unk31();
-    virtual void Unk32();
-    virtual void Unk33();
-    virtual void Unk34();
-    virtual void Unk35();
-    virtual void Unk36();
-    virtual void Unk37();
-    virtual void Unk38();
-    virtual void Unk39();
-    virtual void Unk40();
-    virtual void Unk41();
-    virtual void Unk42();
-    virtual void Unk43();
-    virtual void Unk44();
-    virtual void Unk45();
-    virtual void Unk46();
-    virtual void Unk47();
-    virtual void Unk48();
-    virtual void Unk49();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange();
+    virtual void RemoveChange();
+    virtual void FindInFileFast();
+    virtual void CheckSaveGame();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void InitItemImpl();
+    virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType();
+    virtual void GetFormDetailedString();
+    virtual void GetKnown();
+    virtual void GetRandomAnim();
+    virtual void GetPlayable();
+    virtual void IsHeadingMarker();
+    virtual void IsHeadtrackMarker();
+    virtual void GetDangerous();
+    virtual void QHasCurrents();
+    virtual void GetObstacle();
+    virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap();
+    virtual void GetMustUpdate();
+    virtual void SetOnLocalMap();
+    virtual void GetIgnoredBySandbox();
+    virtual void SetDelete();
+    virtual void SetAltered();
+    virtual void SaveObjectBound();
+    virtual void LoadObjectBound();
+    virtual void SavePreviewTransform();
+    virtual void LoadPreviewTransform();
+    virtual void IsBoundObject();
+    virtual void IsObject();
+    virtual void IsMagicItem();
+    virtual void IsWater();
     virtual void Unk50();
     virtual void Unk051();
-    virtual void Unk052();
-    virtual void Unk053();
-    virtual void Unk054();
-    virtual void Unk055();
-    virtual void Unk056();
-    virtual void Unk057();
-    virtual void Unk058();
-    virtual void Unk059();
-    virtual void Unk060();
-    virtual void Unk061();
-    virtual void Unk062();
-    virtual void Unk063();
-    virtual void Unk064();
-    virtual void Unk065();
-    virtual void Unk066();
-    virtual void Unk067();
-    virtual void Unk068();
-    virtual void Unk069();
-    virtual void Unk070();
-    virtual void Unk071();
-    virtual void Unk072();
-    virtual void Unk073();
-    virtual void Unk074();
-    virtual void Unk075();
+    virtual void GetRefCount();
+    virtual void GetTextForParsedSubTag();
+    virtual void Copy();
+    virtual void BelongsInGroup();
+    virtual void CreateGroupData();
+    virtual void GetFormEditorIDLength();
+    virtual void GetFormEditorID();
+    virtual void SetFormEditorID();
+    virtual void IsParentForm();
+    virtual void IsParentFormTree();
+    virtual void IsFormTypeChild();
+    virtual void LoopingActivate();
+    virtual void Activate();
+    virtual void SetFormID();
+    virtual void GetObjectTypeName();
+    virtual void QAvailableInGame();
+    virtual void GetObjectTemplate();
+    virtual void GetPreviewTransform();
+    virtual void GetSoundTagComponent();
+    virtual void GetFilledSlots();
+    virtual void GetFilledSlotsImpl();
+    virtual void GetDesirability();
+    virtual void Predestroy();
+    virtual void PreModelLoaderQueueing();
     virtual void Unk076();
     virtual void Unk077();
-    virtual void Unk078();
-    virtual void Unk079();
-    virtual void Unk080();
-    virtual void Unk081();
-    virtual void Unk082();
-    virtual void Unk083();
-    virtual void Unk084();
-    virtual void Unk085();
-    virtual void Unk086();
-    virtual void Unk087();
-    virtual void Unk088();
-    virtual void Unk089();
-    virtual void Unk090();
-    virtual void Unk091();
-    virtual void Unk092();
-    virtual void Unk093();
-    virtual void Unk094();
-    virtual void Unk095();
-    virtual void Unk096();
-    virtual void Unk097();
-    virtual void Unk098();
-    virtual void Unk099();
-    virtual void Unk100();
-    virtual void Unk101();
-    virtual void Unk102();
-    virtual void Unk103();
-    virtual void Unk104();
-    virtual void Unk105();
-    virtual void Unk106();
-    virtual void Unk107();
-    virtual void Unk108();
-    virtual void Unk109();
-    virtual void Unk110();
-    virtual void Unk111();
+    virtual void IsTalking();
+    virtual void ForceEditorLocation();
+    virtual void Update3DPosition();
+    virtual void UpdateSoundCallBack();
+    virtual void SetDialoguewithPlayer();
+    virtual void AddDynamicIdleCRC();
+    virtual void GetPreviousDynamicIdleCRCS();
+    virtual void GetFullLODRef();
+    virtual void SetFullLODRef();
+    virtual void GetSequencer();
+    virtual void QCanUpdateSync();
+    virtual void GetAllowPromoteToPersistent();
+    virtual void DoesFloat();
+    virtual void CheckForCurrentAliasPackage();
+    virtual void GetCurrentScene();
+    virtual void SetCurrentScene();
+    virtual void UpdateInDialogue();
+    virtual void GetExclusiveBranch();
+    virtual void SetExclusiveBranch();
+    virtual void StopCurrentDialogue();
+    virtual void FadeCurrentDialogue();
+    virtual void PauseCurrentDialogue();
+    virtual void ResumeCurrentDialogue();
+    virtual void SetActorCause();
+    virtual void GetActorCause();
+    virtual void GetActorWidthOrRefDiameter();
+    virtual void GetActorHeightOrRefBound();
+    virtual void GetStartingAngle();
+    virtual void GetStartingLocation();
+    virtual void SetStartingPosition();
+    virtual void UpdateRefLight();
+    virtual void RemoveItem();
+    virtual void AddWornOutfitImpl();
+    virtual void AddWornItem();
     virtual void Unk112();
     virtual void Unk113();
-    virtual void Unk114();
-    virtual void Unk115();
-    virtual void Unk116();
-    virtual void Unk117();
-    virtual void Unk118();
-    virtual void Unk119();
-    virtual void Unk120();
-    virtual void Unk121();
-    virtual void Unk122();
-    virtual void Unk123();
-    virtual void Unk124();
-    virtual void Unk125();
-    virtual void Unk126();
-    virtual void Unk127();
-    virtual void Unk128();
-    virtual void Unk129();
-    virtual void Unk130();
-    virtual void Unk131();
-    virtual void Unk132();
-    virtual void Unk133();
-    virtual void Unk134();
-    virtual void Unk135();
-    virtual void Unk136();
-    virtual void Unk137();
-    virtual void Unk138();
+    virtual void SetEquipStateLocked();
+    virtual void SendContainerChangedEvent();
+    virtual void UnequipArmorFromSlot();
+    virtual void RemoveAllObjectsWorn();
+    virtual void PostRemoveWornObject();
+    virtual void Set3DUpdateFlag();
+    virtual void ClearAll3DUpdateFlags();
+    virtual void AdjustItemWeight();
+    virtual void AddObjecttoContainer();
+    virtual void GetLookingAtLocation();
+    virtual void GetMagicCaster();
+    virtual void GetMagicTarget();
+    virtual void IsChild();
+    virtual void GetTemplateActorBase();
+    virtual void SetTemplateActorBase();
+    virtual void GetFaceNodeSkinned();
+    virtual void GetFaceNode();
+    virtual void ClampToGround();
+    virtual void DetachHavok();
+    virtual void InitHavok();
+    virtual void Load3D();
+    virtual void Release3DRelatedData();
+    virtual void Set3D();
+    virtual void ShouldBackgroundClone();
+    virtual void IsReadyForAttach();
     virtual void Unk139();
     virtual B09C0Part* GetPart();  // 140
 
     char unk08[0x08];             // 08
-    uint32_t flags;               // 10
+    uint32_t iFormFlags;               // 10
     char unk14[0xA4];             // 14
-    B09C0TypeData* typeData;      // B8
+    TESObjectCELL* pParentCell;      // B8
 };
 
 // A form as looked up: slot 51 (vtable offset 0x198) gives its base object.
@@ -860,7 +860,7 @@ public:
     virtual void IsMagicItem();
     virtual void IsWater();
     virtual void Unk50();
-    virtual B09C0Base* GetBase();  // 51
+    virtual TESObjectREFR* GetBase();  // 51
 };
 
 // A slot of a group (16 bytes): the form id and a cached flag at +0x0E.
@@ -917,7 +917,7 @@ void BGSDistantTreeBlock::UpdateTreeVisibility()
         B09C0Group* group = TreeGroups_pBuffer[i];
         for (uint32_t j = 0; j < group->count; ++j) {
             B09C0Slot* slot = &group->slots[j];
-            B09C0Base* base = NULL;
+            TESObjectREFR* base = NULL;
             for (uint32_t file = 0; file < BSTSingletonSDMBase_pinstanceS_TESDataHandler->fileCount && !base; ++file) {
                 TESForm* form = TESForm_GetFormByNumericID((slot->formID & 0xFFFFFF) | (file << 24));
                 base = form ? form->GetBase() : NULL;
@@ -926,11 +926,11 @@ void BGSDistantTreeBlock::UpdateTreeVisibility()
             bool flag = false;
             if (base) {
                 if (base->GetPart() && !B09C0Bit(base->GetPart()->flags, 0)) {
-                    if (base->typeData->kind == 8) {
+                    if (base->pParentCell->cCellState == 8) {
                         flag = true;
                     }
                 }
-                if (B09C0Bit(base->flags, 11) || B09C0Bit(base->flags, 5)) {
+                if (B09C0Bit(base->iFormFlags, 11) || B09C0Bit(base->iFormFlags, 5)) {
                     flag = true;
                 }
             }
@@ -1990,22 +1990,22 @@ void NiStreamLoadBinary_float_NiBinaryStream(NiBinaryStream* binstream, void* va
 // @f4 0x1407b22f0
 namespace ns_NiStreamLoadBinary_NiPointer_BSTriShape {
 // A byte stream.  src: reasoned name
-struct Stream {
+struct NiBinaryStream {
     virtual void Unknown00();
     virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
     virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x28
-    uint64_t position;
+    uint64_t m_uiAbsoluteCurrentPos;
 
     void NiStreamLoadBinary_NiPointer_BSTriShape(void* buffer);
 };
 
 // Reads 8 bytes and moves on by what was read.
-void Stream::NiStreamLoadBinary_NiPointer_BSTriShape(void* value)
+void NiBinaryStream::NiStreamLoadBinary_NiPointer_BSTriShape(void* value)
 {
-    position += Read(value, 8);
+    m_uiAbsoluteCurrentPos += Read(value, 8);
 }
 }   // namespace ns_NiStreamLoadBinary_NiPointer_BSTriShape
 
@@ -3203,22 +3203,22 @@ struct BSTArrayBase_dtor_ : public BSTArrayBase
     ~BSTArrayBase_dtor_() throw();
 };
 
-class RefCounted
+class NiRefObject
 {
 public:
     virtual void Slot0();
     virtual void DeleteThis() throw();
-    long count;
+    long m_uiRefCount;
 };
 
 struct Entry
 {
     char pad[0x20];
-    RefCounted* object;
+    NiRefObject* object;
     ~Entry() throw()
     {
-        RefCounted* p = object;
-        if (p && AtomicDecrement(&p->count) == 0)
+        NiRefObject* p = object;
+        if (p && AtomicDecrement(&p->m_uiRefCount) == 0)
             p->DeleteThis();
     }
 };
@@ -5196,7 +5196,7 @@ struct HashEntry {
 struct HashTable {
     uint32_t unknown00;   // 0x00
     uint32_t bucketCount; // 0x04
-    uint64_t unknown08;   // 0x08
+    uint64_t m_next;   // 0x08
     HashEntry* chainEnd;  // 0x10
 };
 
@@ -5237,7 +5237,7 @@ struct HashTable
 {
     uint32_t unk00;        // 0x00
     uint32_t mask;         // 0x04
-    uint64_t unk08;        // 0x08
+    uint64_t m_next;        // 0x08
     TableBucket* end;      // 0x10
     uint64_t unk18;        // 0x18
     TableBucket* buckets;  // 0x20
@@ -6568,7 +6568,7 @@ struct Iter {
 };
 
 struct Alloc {
-    uint64_t unk00;
+    uint64_t m_addr;
     Alloc() { BSTObjectArenaScrapAllocBase_ctor(this); }
 };
 
@@ -7221,7 +7221,7 @@ struct HashKey
 
 struct HashTable
 {
-    void* unk00;            // 00
+    void* m_flags;            // 00
     HashKey** entries;      // 08
     unsigned int capacity;  // 10
 };
@@ -7705,7 +7705,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSDistantTree
 namespace ns_atexit_BGSDistantTreeBlock_TreeTypes {
 struct Object;
 struct Object2;
-struct Object3;
+struct NiRefObject;
 
 struct Object
 {
@@ -7715,14 +7715,14 @@ struct Object
 
 struct Object2
 {
-    Object3* m0; // +0x0
+    NiRefObject* m0; // +0x0
 };
 
-struct Object3
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1();
-    int m8; // +0x8
+    virtual void DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -7747,11 +7747,11 @@ void atexit_BGSDistantTreeBlock_TreeTypes()
             {
                 if (cur->m0 != 0)
                 {
-                    Object3* value4 = cur->m0;
-                    long count0 = _InterlockedDecrement((long*)&cur->m0->m8);
+                    NiRefObject* value4 = cur->m0;
+                    long count0 = _InterlockedDecrement((long*)&cur->m0->m_uiRefCount);
                     if (count0 == 0)
                     {
-                        value4->vf1();
+                        value4->DeleteThis();
                     }
                 }
                 cur = (Object2*)((uint8_t*)cur + 0x28);
@@ -7770,17 +7770,17 @@ void atexit_BGSDistantTreeBlock_TreeTypes()
 
 // @f4 0x142bbe980
 namespace ns_atexit_BGSDistantTreeBlock_spAtlasTexture {
-struct RefObject
+struct NiRefObject
 {
-    virtual ~RefObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
     volatile long refs;
 };
-extern RefObject* BGSDistantTreeBlock_spAtlasTexture;
+extern NiRefObject* BGSDistantTreeBlock_spAtlasTexture;
 
 void atexit_BGSDistantTreeBlock_spAtlasTexture()
 {
-    RefObject* object = BGSDistantTreeBlock_spAtlasTexture;
+    NiRefObject* object = BGSDistantTreeBlock_spAtlasTexture;
     if (object && _InterlockedDecrement(&object->refs) == 0)
         object->DeleteThis();
 }
@@ -7788,17 +7788,17 @@ void atexit_BGSDistantTreeBlock_spAtlasTexture()
 
 // @f4 0x142bbe9a0
 namespace ns_atexit_BGSDistantTreeBlock_spSharedAlpha {
-struct RefObject
+struct NiRefObject
 {
-    virtual ~RefObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
     volatile long refs;
 };
-extern RefObject* BGSDistantTreeBlock_spSharedAlpha;
+extern NiRefObject* BGSDistantTreeBlock_spSharedAlpha;
 
 void atexit_BGSDistantTreeBlock_spSharedAlpha()
 {
-    RefObject* object = BGSDistantTreeBlock_spSharedAlpha;
+    NiRefObject* object = BGSDistantTreeBlock_spSharedAlpha;
     if (object && _InterlockedDecrement(&object->refs) == 0)
         object->DeleteThis();
 }

@@ -17,14 +17,14 @@ void finishLoadedObjectBSLookAtModifier(void* apThis)
 namespace ns_cleanupLoadedObjectBSLookAtModifier {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct BSLookAtModifier;
 
-struct Object
+struct BSLookAtModifier
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjectBSLookAtModifier(Object* p)
+void cleanupLoadedObjectBSLookAtModifier(BSLookAtModifier* p)
 {
     p->vf0(0);
 }

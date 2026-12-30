@@ -364,12 +364,12 @@ void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
 void MemoryManager_Deallocate(uint64_t* heap, void* object, int mode);
 void BSShaderProperty_dtor(void* object);
 
-struct RefCountedHandle
+struct NiRefObject
 {
     virtual void unk00();
-    virtual void unk08();
+    virtual void DeleteThis();
 
-    long refCount;
+    long m_uiRefCount;
 };
 
 struct BSDistantTreeShaderProperty
@@ -389,25 +389,25 @@ struct BSDistantTreeShaderProperty
     uint64_t unk60;
     uint64_t unk68;
     uint64_t unk70;
-    RefCountedHandle* spTexture;
+    NiRefObject* spTexture;
 };
 
 void* BSDistantTreeShaderProperty_scalar_deleting_dtor(BSDistantTreeShaderProperty* object, uint32_t flags)
 {
     object->vtable = BSDistantTreeShaderProperty_vftable;
 
-    RefCountedHandle* first = object->spTexture;
+    NiRefObject* first = object->spTexture;
     if (first)
     {
         object->spTexture = 0;
-        long count0 = _InterlockedDecrement(&first->refCount);
+        long count0 = _InterlockedDecrement(&first->m_uiRefCount);
         if (count0 == 0)
-            first->unk08();
+            first->DeleteThis();
     }
 
-    RefCountedHandle* second = object->spTexture;
-    if (second && _InterlockedDecrement(&second->refCount) == 0)
-        second->unk08();
+    NiRefObject* second = object->spTexture;
+    if (second && _InterlockedDecrement(&second->m_uiRefCount) == 0)
+        second->DeleteThis();
 
     BSShaderProperty_dtor(object);
 

@@ -125,9 +125,9 @@ void NiPSysMeshUpdateModifier_LoadBinary(NiPSysMeshUpdateModifier* self, NiStrea
 // @f4 0x141c65640
 namespace ns_NiPSysMeshUpdateModifier_RegisterStreamables {
 // src: modding community (Gamebryo NiObject: vtable slot 29, here the per-mesh step the modifier forwards)
-class NiAVObjectMesh {
+class NiAVObject {
 public:
-    virtual ~NiAVObjectMesh();
+    virtual ~NiAVObject();
     virtual void Unk01();
     virtual void Unk02();
     virtual void Unk03();
@@ -171,7 +171,7 @@ public:
     NiParticleSystem* m_pkTarget;
     void* unk28;
     void* unk30;
-    NiAVObjectMesh** meshes;  // 38 (array storage)
+    NiAVObject** meshes;  // 38 (array storage)
     uint16_t m_kMeshes_m_usMaxSize;
     uint16_t meshCount;       // 42
 };
@@ -637,7 +637,7 @@ namespace ns_NiMeshPSysData_FillPool {
 class NiAVObject;
 struct NiMeshPSysData;
 struct Object2;
-struct Object3;
+struct NiRefObject;
 
 struct NiMeshPSysData
 {
@@ -654,15 +654,15 @@ struct Object2
     unsigned short m10; // +0x10
 };
 
-struct Object3
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8; // +0x8
+    virtual void* DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 
-Object3* NiObject_Clone(void*);
+NiRefObject* NiObject_Clone(void*);
 void* NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt(Object2*, int, void*);
 
 void NiMeshPSysData::FillPool(unsigned int apArg2, NiAVObject* pkOriginal)
@@ -678,22 +678,22 @@ void NiMeshPSysData::FillPool(unsigned int apArg2, NiAVObject* pkOriginal)
             if (0 < sub->m10)
             {
                 int cur = 0;
-                Object3* result;
+                NiRefObject* result;
                 do
                 {
                     result = NiObject_Clone(pkOriginal);
                     tmp = result;
                     if (result != 0)
                     {
-                        _InterlockedIncrement((long*)&result->m8);
+                        _InterlockedIncrement((long*)&result->m_uiRefCount);
                     }
                     NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt(sub, cur, &tmp);
                     if (result != 0)
                     {
-                        long count0 = _InterlockedDecrement((long*)&result->m8);
+                        long count0 = _InterlockedDecrement((long*)&result->m_uiRefCount);
                         if (count0 == 0)
                         {
-                            result->vf1();
+                            result->DeleteThis();
                         }
                     }
                     cur = cur + 1;

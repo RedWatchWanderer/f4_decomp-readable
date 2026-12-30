@@ -340,12 +340,12 @@ void BSPSysArrayEmitter_SetEmitterObj(BSPSysArrayEmitter* record, NiAVObject* ap
 // @f4 0x141cc1c20
 namespace ns_BSPSysArrayEmitter_SetupArray {
 
-struct Ref
+struct NiRefObject
 {
     virtual void unk00() = 0;
     virtual void Release() = 0;
 
-    long refCount;
+    long m_uiRefCount;
 };
 
 struct Node
@@ -356,11 +356,11 @@ struct Node
     uint16_t count;
 };
 
-struct Source
+struct NiObject
 {
     virtual void unk00() = 0;
-    virtual void unk08() = 0;
-    virtual void unk10() = 0;
+    virtual void DeleteThis() = 0;
+    virtual void GetRTTI() = 0;
     virtual void unk18() = 0;
     virtual Node* GetCollection() = 0;
 };
@@ -377,9 +377,9 @@ struct NiUpdateData
 struct BSPSysArrayEmitter
 {
     char unk00[0x70];
-    Source* m_pkEmitterObj;
+    NiObject* m_pkEmitterObj;
     char unk78[0x10];
-    Ref** refs;
+    NiRefObject** refs;
     char unk90[2];
     uint16_t aObjects_m_usSize;
     uint16_t aObjects_m_usESize;
@@ -395,10 +395,10 @@ void BSPSysArrayEmitter::SetupArray()
 {
     uint16_t i = 0;
     while (i < aObjects_m_usSize) {
-        Ref* ref = refs[i];
+        NiRefObject* ref = refs[i];
         if (ref != 0) {
             refs[i] = 0;
-            long count0 = _InterlockedDecrement(&ref->refCount);
+            long count0 = _InterlockedDecrement(&ref->m_uiRefCount);
             if (count0 == 0)
                 ref->Release();
         }
@@ -407,7 +407,7 @@ void BSPSysArrayEmitter::SetupArray()
     (&aObjects_m_usSize)[0] = 0;
     aObjects_m_usESize = 0;
 
-    Source* source = m_pkEmitterObj;
+    NiObject* source = m_pkEmitterObj;
     if (source == 0)
         return;
 
@@ -1415,17 +1415,17 @@ void atexit_PArrayPoint_TagS() { BSFixedString_dtor(&PArrayPoint_TagS); }
 
 // @f4 0x142bfe540
 namespace ns_atexit_NiTArray_tcmp_NiTMallocInterface {
-struct RefObject
+struct NiRefObject
 {
-    virtual ~RefObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
     volatile long refs;
 };
-extern RefObject* NiTArray_tcmp_NiTMallocInterface;
+extern NiRefObject* NiTArray_tcmp_NiTMallocInterface;
 
 void atexit_NiTArray_tcmp_NiTMallocInterface()
 {
-    RefObject* object = NiTArray_tcmp_NiTMallocInterface;
+    NiRefObject* object = NiTArray_tcmp_NiTMallocInterface;
     if (object && _InterlockedDecrement(&object->refs) == 0)
         object->DeleteThis();
 }

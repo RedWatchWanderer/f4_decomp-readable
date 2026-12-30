@@ -249,7 +249,7 @@ public:
 
 
 // Q14: stand-in for the object behind the global that builds tri shapes from raw arrays (slot 1)
-class TriShapeFactory
+class IRendererResourceManager
 {
 public:
     virtual void unknown000();
@@ -259,7 +259,7 @@ public:
         void* pEyeData, void* pRemap, bool bDynamic);
 };
 
-extern TriShapeFactory* IRendererResourceManager_pInstance;
+extern IRendererResourceManager* IRendererResourceManager_pInstance;
 extern bool BSProceduralGeometry_BendableSpline_bCreateDynamic;
 extern NiPointer<NiTexture> BSGraphics_gState_pDefaultSplineMap_m_pObject;
 extern NiPointer<NiTexture> BSGraphics_gState_pDefaultTextureNormalMap_m_pObject;

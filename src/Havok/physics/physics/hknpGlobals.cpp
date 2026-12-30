@@ -32,17 +32,17 @@ struct ThreadContext2e10 {
     void* unk58;
 };
 
-struct Allocator2e10 {
+struct hkMemoryAllocator {
     virtual void unk00();
-    virtual void* unk08(uint32_t size);
+    virtual void* blockAlloc(uint32_t size);
 };
 
 void* hknpGlobalscreate()
 {
     void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
     ThreadContext2e10* context = (ThreadContext2e10*)tls;
-    Allocator2e10* allocator = (Allocator2e10*)context->unk58;
-    void* result = allocator->unk08(0x110);
+    hkMemoryAllocator* allocator = (hkMemoryAllocator*)context->unk58;
+    void* result = allocator->blockAlloc(0x110);
     if (result != 0)
         return hknpGlobals_ctor(result);
     return 0;
@@ -51,13 +51,13 @@ void* hknpGlobalscreate()
 
 // @f4 0x141802e60
 namespace ns_hknpGlobals_dtor {
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
@@ -66,7 +66,7 @@ extern void* hkBaseObject_vftable;
 class hkVector4f;
 struct hknpGlobals {
     const void* const* vtable;
-    uint8_t unk08[0xf8];
+    uint8_t blockAlloc[0xf8];
     hkVector4f* m_convexShapeDisplayExpansionNormals_m_data;
     uint32_t m_convexShapeDisplayExpansionNormals_m_size;
     int32_t m_convexShapeDisplayExpansionNormals_m_capacityAndFlags;
@@ -79,8 +79,8 @@ void hknpGlobals_dtor(hknpGlobals* buffer)
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 16;
-        Allocator* allocator = reinterpret_cast<Allocator*>(hkContainerHeapAllocator_s_alloc);
-        allocator->unk20(buffer->m_convexShapeDisplayExpansionNormals_m_data, bytes);
+        hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc);
+        allocator->bufFree(buffer->m_convexShapeDisplayExpansionNormals_m_data, bytes);
     }
     buffer->m_convexShapeDisplayExpansionNormals_m_data = 0;
     buffer->m_convexShapeDisplayExpansionNormals_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
@@ -98,7 +98,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -108,7 +108,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hknpGlobals_operator_new(unsigned long long nbytes)
@@ -139,15 +139,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hknpGlobals_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {

@@ -5273,37 +5273,37 @@ bool MovieImpl::IsAccelerometerSupported() const
 
 // @f4 0x142103700
 namespace ns_Scaleform_GFx_MovieImpl_IsGeolocationMuted {
-class Value
+class GeolocationInterface
 {
 public:
-    virtual void Slot00(); virtual void Slot01(); virtual void Slot02();
+    virtual void Slot00(); virtual void RegisterGeolocation(); virtual void UnregisterGeolocation();
     virtual bool GetBool();
 };
 
-class Source
+class StateBag
 {
 public:
     virtual void Slot00(); virtual void Slot01(); virtual void Slot02();
-    virtual Value* Get(uint32_t id);
+    virtual GeolocationInterface* Get(uint32_t id);
 };
 
 struct MovieImpl
 {
     char pad00[0x10];
-    Source source;        // 0x10
+    StateBag source;        // 0x10
 
     bool Scaleform_GFx_MovieImpl_IsGeolocationMuted();
 };
 
-void Scaleform_RefCountImpl_Release(Value* value);
+void Scaleform_RefCountImpl_Release(GeolocationInterface* value);
 
 struct Ref
 {
-    Value* ptr;
-    explicit Ref(Value* p) throw() : ptr(p) {}
+    GeolocationInterface* ptr;
+    explicit Ref(GeolocationInterface* p) throw() : ptr(p) {}
     ~Ref() throw() { if (ptr) Scaleform_RefCountImpl_Release(ptr); }
-    Value* operator->() const { return ptr; }
-    operator Value*() const { return ptr; }
+    GeolocationInterface* operator->() const { return ptr; }
+    operator GeolocationInterface*() const { return ptr; }
 };
 
 bool MovieImpl::Scaleform_GFx_MovieImpl_IsGeolocationMuted()

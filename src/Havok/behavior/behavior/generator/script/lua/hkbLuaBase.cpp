@@ -1967,9 +1967,9 @@ class hkbBehaviorGraph;
 class hkbCharacter;
 class hkbWorld;
 
-struct VariableTable
+struct hkbSymbolIdMap
 {
-    virtual ~VariableTable() {}
+    virtual ~hkbSymbolIdMap() {}
     virtual int unused1() = 0;
     virtual int unused2() = 0;
     virtual int unused3() = 0;
@@ -1983,7 +1983,7 @@ public:
     char m_reserved0[0x10];
     hkbContext* m_context;
     char m_reserved1[0xe8];
-    VariableTable* m_table;
+    hkbSymbolIdMap* m_table;
 };
 
 class hkbBehaviorGraph : public hkbContext
@@ -5147,7 +5147,7 @@ int hkbLuaBase::hkVector4_getMajorAxis3(hkbInternal::lua_State* L)
 // @f4 0x1419fdd80
 namespace ns_hkbLuaBase_hkVector4_push {
 struct Object;
-struct Object2;
+struct hkMemoryAllocator;
 struct hkVector4f;
 struct Object4;
 struct Object5;
@@ -5155,13 +5155,13 @@ struct Object5;
 struct Object
 {
     uint8_t pad0[0x58];
-    Object2* m58; // +0x58
+    hkMemoryAllocator* m58; // +0x58
 };
 
-struct Object2
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual Object4* vf1(int);
+    virtual Object4* blockAlloc(int);
 };
 
 struct hkVector4f
@@ -5190,7 +5190,7 @@ void* hkbLuaBase_hkVector4_push(void* L, const hkVector4f& vv)
 {
     Object5* result = (Object5*)(hkbInternal_lua_newuserdata(L, 8));
     Object* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    Object4* result3 = result2->m58->vf1(0x10);
+    Object4* result3 = result2->m58->blockAlloc(0x10);
     if (result3 != 0)
     {
         result3->m0 = vv.m0;
@@ -6327,7 +6327,7 @@ int hkbLuaBase_hkQuaternion_isOk(void* L)
 // @f4 0x1419fee90
 namespace ns_hkbLuaBase_hkQuaternion_push {
 struct Object;
-struct Object2;
+struct hkMemoryAllocator;
 struct hkQuaternionf;
 struct Object4;
 struct Object5;
@@ -6335,13 +6335,13 @@ struct Object5;
 struct Object
 {
     uint8_t pad0[0x58];
-    Object2* m58; // +0x58
+    hkMemoryAllocator* m58; // +0x58
 };
 
-struct Object2
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual Object4* vf1(int);
+    virtual Object4* blockAlloc(int);
 };
 
 struct hkQuaternionf
@@ -6370,7 +6370,7 @@ void* hkbLuaBase_hkQuaternion_push(void* L, const hkQuaternionf& vv)
 {
     Object5* result = (Object5*)(hkbInternal_lua_newuserdata(L, 8));
     Object* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    Object4* result3 = result2->m58->vf1(0x10);
+    Object4* result3 = result2->m58->blockAlloc(0x10);
     if (result3 != 0)
     {
         result3->m0 = vv.m0;
@@ -8349,7 +8349,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -8359,7 +8359,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hkbLineDockingTarget_operator_new(unsigned long long nbytes)
@@ -8379,7 +8379,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -8389,7 +8389,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hkbPlaneDockingTarget_operator_new(unsigned long long nbytes)
@@ -8413,11 +8413,11 @@ struct ThreadData
     void* unk58;
 };
 
-struct Allocator
+struct hkMemoryAllocator
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10(void* object, uint32_t size);
+    virtual void blockAlloc();
+    virtual void blockFree(void* object, uint32_t size);
 };
 
 void hkQsTransformf_operator_delete(void* p)
@@ -8426,8 +8426,8 @@ void hkQsTransformf_operator_delete(void* p)
     {
         void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         ThreadData* threadData = (ThreadData*)tls;
-        Allocator* allocator = (Allocator*)threadData->unk58;
-        allocator->unk10(p, 0x30);
+        hkMemoryAllocator* allocator = (hkMemoryAllocator*)threadData->unk58;
+        allocator->blockFree(p, 0x30);
     }
 }
 }   // namespace ns_hkQsTransformf_operator_delete

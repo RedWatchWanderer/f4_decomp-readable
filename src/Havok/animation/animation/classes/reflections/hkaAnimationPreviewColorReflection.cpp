@@ -30,14 +30,14 @@ void finishLoadedObjecthkaAnimationPreviewColorContainer(void* p)
 namespace ns_cleanupLoadedObjecthkaAnimationPreviewColorContainer {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkaAnimationPreviewColorContainer;
 
-struct Object
+struct hkaAnimationPreviewColorContainer
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkaAnimationPreviewColorContainer(Object* p)
+void cleanupLoadedObjecthkaAnimationPreviewColorContainer(hkaAnimationPreviewColorContainer* p)
 {
     p->vf0(0);
 }

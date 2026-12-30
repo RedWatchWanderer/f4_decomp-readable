@@ -1003,7 +1003,7 @@ void TextStyleParserHandlerBase::Scaleform_GFx_Text_TextStyleParserHandlerBase_A
 
 // @f4 0x1424546d0
 namespace ns_Scaleform_AllocatorBaseLH_325_Alloc {
-struct Allocator
+struct MemoryHeap
 {
     virtual void unk00();
     virtual void unk01();
@@ -1013,7 +1013,7 @@ struct Allocator
     virtual void unk05();
     virtual void unk06();
     virtual void unk07();
-    virtual void unk08();
+    virtual void CreateArena();
     virtual void unk09();
     virtual void unk0A();
     virtual void unk0B();
@@ -1022,7 +1022,7 @@ struct Allocator
     virtual void* Allocate(void* a, void* b, const int& tag); // slot 14
 };
 
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // Allocates through the global allocator with tag 0x145.
 void* Scaleform_AllocatorBaseLH_325_Alloc(void* pheapAddr, void* size, void* c, void* d)
@@ -1065,7 +1065,7 @@ void Scaleform_HashSetBase_CheckExpand_StyleKey(Container* object, void* pmemAdd
 
 // @f4 0x142454790
 namespace ns_Scaleform_ArrayBase_Clear_Style {
-struct Manager
+struct MemoryHeap
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -1089,7 +1089,7 @@ struct Object
     uint64_t unknown010;
 };
 
-extern Manager* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ArrayBase_Clear_Style(Object* object)
 {
@@ -1350,9 +1350,9 @@ struct Object
 
 struct HashTable
 {
-    void* unk00;
+    void* m_flags;
     uint64_t mask;
-    uint64_t unk10;
+    uint64_t m_meta;
     Object nodes[1];
 };
 
@@ -1370,7 +1370,7 @@ struct StyleManager
     void ClearStyle(int type, const String* name);
 };
 
-struct Allocator
+struct MemoryHeap
 {
     virtual void unk00() = 0;
     virtual void unk08() = 0;
@@ -1433,7 +1433,7 @@ void StyleManager::ClearStyle(int type, const String* name)
     if (style != nullptr) {
         Scaleform_Render_Text_ParagraphFormat_dtor(&style->paragraphFormat);
         Scaleform_Render_Text_TextFormat_dtor(style);
-        (*reinterpret_cast<Allocator**>(&Scaleform_Memory_pGlobalHeap))->unk60(style);
+        (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->unk60(style);
     }
 
     Scaleform_HashSetBase_RemoveAlt_StyleKey(&styles, &tempKey);
@@ -1887,7 +1887,7 @@ struct StyleManager {
     virtual void* unk18(int value, CountedObject** handle) = 0;
 };
 
-struct ReleaseManager {
+struct MemoryHeap {
     virtual void unk00() = 0;
     virtual void unk08() = 0;
     virtual void unk10() = 0;
@@ -1903,7 +1903,7 @@ struct ReleaseManager {
     virtual void unk60(CountedObject* object) = 0;
 };
 
-extern ReleaseManager* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_String_ctor_uint64(CountedObject** result, const char* string, size_t length);
 
@@ -1944,14 +1944,14 @@ struct String {
     uint64_t pData;
 };
 
-struct Heap {
+struct MemoryHeap {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
     virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
     virtual void Free(void* p);
 };
 
-extern Heap* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 uint64_t Scaleform_SFwcslen(const char* s);
 void Scaleform_String_ctor_SF_String_2(String* s);

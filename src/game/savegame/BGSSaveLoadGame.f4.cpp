@@ -1673,7 +1673,7 @@ struct Key {
 
 struct HashTable {
     char field_00[0x20];
-    void* field_20;
+    void* m_hashPart;
 };
 
 struct BGSSaveLoadReferencesMap {
@@ -1703,7 +1703,7 @@ void BGSSaveLoadReferencesMap::AddMovedReference(uint32_t aiFormID)
     HashTable* table = &this->table;
     BSCRC32_GenerateCRC_2(&key, entry, 0);
     uint32_t hash = key.value;
-    while (!BSTScatterTableKernel_SetAt_BGSAnimationSubGraphDataSingleton(table, table->field_20, hash, &aiFormID, &aiFormID, &previous))
+    while (!BSTScatterTableKernel_SetAt_BGSAnimationSubGraphDataSingleton(table, table->m_hashPart, hash, &aiFormID, &aiFormID, &previous))
         BSTScatterTableBase_Rehash_BGSAnimationSubGraphDataSingleton(table);
 }
 

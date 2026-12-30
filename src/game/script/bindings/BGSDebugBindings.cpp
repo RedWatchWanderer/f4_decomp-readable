@@ -173,57 +173,57 @@ int BGSDebugBindings_lambda_9cd50435_helper_func_cdecl(Closable221* self)
 namespace ns_GameScript_latentST_Debug_CenterOnCellAndWait {
 struct Variable;
 
-struct Obj {
+struct IVirtualMachine {
     virtual void unk00() = 0;
-    virtual void unk08() = 0;
-    virtual void unk10() = 0;
-    virtual void unk18() = 0;
-    virtual void unk20() = 0;
-    virtual void unk28() = 0;
-    virtual void unk30() = 0;
-    virtual void unk38() = 0;
+    virtual void SetLoader() = 0;
+    virtual void SetLinkedCallback() = 0;
+    virtual void Update() = 0;
+    virtual void UpdateTasklets() = 0;
+    virtual void SetOverstressed() = 0;
+    virtual void IsCompletelyFrozen() = 0;
+    virtual void RegisterObjectType() = 0;
     virtual void unk40() = 0;
     virtual void unk48() = 0;
     virtual void unk50() = 0;
     virtual void unk58() = 0;
-    virtual void unk60() = 0;
-    virtual void unk68() = 0;
-    virtual void unk70() = 0;
-    virtual void unk78() = 0;
-    virtual void unk80() = 0;
-    virtual void unk88() = 0;
-    virtual void unk90() = 0;
-    virtual void unk98() = 0;
-    virtual void unka0() = 0;
-    virtual void unka8() = 0;
+    virtual void GetTypeIDForScriptObject() = 0;
+    virtual void GetScriptObjectsWithATypeID() = 0;
+    virtual void GetParentNativeType() = 0;
+    virtual void TypeIsValid() = 0;
+    virtual void ReloadType() = 0;
+    virtual void TasksToJobs() = 0;
+    virtual void CalculateFullReloadList() = 0;
+    virtual void GetScriptStructType() = 0;
+    virtual void GetScriptStructTypeNoLoad() = 0;
+    virtual void GetChildStructTypes() = 0;
     virtual void unkb0() = 0;
     virtual void unkb8() = 0;
-    virtual void unkc0() = 0;
+    virtual void CreateStruct() = 0;
     virtual void unkc8() = 0;
     virtual void unkd0() = 0;
-    virtual void unkd8() = 0;
+    virtual void BindNativeMethod() = 0;
     virtual void unke0() = 0;
     virtual void unke8() = 0;
-    virtual void unkf0() = 0;
-    virtual void unkf8() = 0;
-    virtual void unk100() = 0;
-    virtual void unk108() = 0;
-    virtual void unk110() = 0;
-    virtual void unk118() = 0;
-    virtual void unk120() = 0;
+    virtual void ForEachBoundObject() = 0;
+    virtual void FindBoundObject() = 0;
+    virtual void MoveBoundObjects() = 0;
+    virtual void ResetAllBoundObjects() = 0;
+    virtual void CastObject() = 0;
+    virtual void SetPropertyValue() = 0;
+    virtual void GetPropertyValue() = 0;
     virtual void unk128() = 0;
     virtual void unk130() = 0;
-    virtual void unk138() = 0;
-    virtual void unk140() = 0;
-    virtual void unk148() = 0;
-    virtual void unk150() = 0;
-    virtual void unk158() = 0;
-    virtual void unk160() = 0;
+    virtual void HandleImplementsEvent() = 0;
+    virtual void AddEventRelay() = 0;
+    virtual void RemoveEventRelay() = 0;
+    virtual void RemoveAllEventRelays() = 0;
+    virtual void SendEvent() = 0;
+    virtual void DispatchStaticCall() = 0;
     virtual void unk168() = 0;
     virtual void unk170() = 0;
-    virtual void unk178() = 0;
-    virtual void unk180() = 0;
-    virtual void unk188(uint32_t arg, void* data) = 0;
+    virtual void DispatchUnboundMethodCall() = 0;
+    virtual void IsWaitingOnLatent() = 0;
+    virtual void ReturnFromLatent(uint32_t arg, void* data) = 0;
 };
 
 union First {
@@ -238,12 +238,12 @@ struct Block {
     uint64_t unk10;
 };
 
-void* BSTSingletonImplicit_GameScript_LatentPlayerMover_QInstance(Obj* obj, uint32_t arg2, void* arg3, void* arg4);
-bool GameScript_LatentPlayerMover_TryMovePlayer(void* result, void* arg4, uint32_t zero, uint32_t arg2, Obj* obj);
+void* BSTSingletonImplicit_GameScript_LatentPlayerMover_QInstance(IVirtualMachine* obj, uint32_t arg2, void* arg3, void* arg4);
+bool GameScript_LatentPlayerMover_TryMovePlayer(void* result, void* arg4, uint32_t zero, uint32_t arg2, IVirtualMachine* obj);
 int BSScript_TypeInfo_GetRawType(void* data);
 void BSScript_Variable_Cleanup(Variable*);
 
-bool GameScript_latentST_Debug_CenterOnCellAndWait(Obj* apVM, uint32_t auiStackID, void* arg3, void* arg1)
+bool GameScript_latentST_Debug_CenterOnCellAndWait(IVirtualMachine* apVM, uint32_t auiStackID, void* arg3, void* arg1)
 {
     void* result = BSTSingletonImplicit_GameScript_LatentPlayerMover_QInstance(apVM, auiStackID, arg3, arg1);
     if (GameScript_LatentPlayerMover_TryMovePlayer(result, arg1, 0, auiStackID, apVM))
@@ -260,7 +260,7 @@ bool GameScript_latentST_Debug_CenterOnCellAndWait(Obj* apVM, uint32_t auiStackI
     if (BSScript_TypeInfo_GetRawType(&block.unk08) == 4)
         block.unk10 = block.first.tag;
 
-    apVM->unk188(auiStackID, &block.unk08);
+    apVM->ReturnFromLatent(auiStackID, &block.unk08);
     BSScript_Variable_Cleanup((Variable*)&block.unk08);
     return true;
 }
@@ -920,83 +920,83 @@ void GameScript_st_Debug_StopStackProfiling(void* apVM, uint32_t auiStackID, voi
 
 // @f4 0x1413ba040
 namespace ns_GameScript_st_Debug_StopStackRootProfiling {
-struct Object;
-struct Object2;
+struct IVirtualMachine;
+struct IObjectHandlePolicy;
 
-struct Object
+struct IVirtualMachine
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
+    virtual void SetLoader();
+    virtual void SetLinkedCallback();
+    virtual void Update();
+    virtual void UpdateTasklets();
+    virtual void SetOverstressed();
+    virtual void IsCompletelyFrozen();
+    virtual void RegisterObjectType();
     virtual void vf8();
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
-    virtual void vf21();
+    virtual void GetTypeIDForScriptObject();
+    virtual void GetScriptObjectsWithATypeID();
+    virtual void GetParentNativeType();
+    virtual void TypeIsValid();
+    virtual void ReloadType();
+    virtual void TasksToJobs();
+    virtual void CalculateFullReloadList();
+    virtual void GetScriptStructType();
+    virtual void GetScriptStructTypeNoLoad();
+    virtual void GetChildStructTypes();
     virtual void vf22();
     virtual void vf23();
-    virtual void vf24();
+    virtual void CreateStruct();
     virtual void vf25();
     virtual void vf26();
-    virtual void vf27();
+    virtual void BindNativeMethod();
     virtual void vf28();
     virtual void vf29();
-    virtual void vf30();
-    virtual void vf31();
-    virtual void vf32();
-    virtual void vf33();
-    virtual void vf34();
-    virtual void vf35();
-    virtual void vf36();
+    virtual void ForEachBoundObject();
+    virtual void FindBoundObject();
+    virtual void MoveBoundObjects();
+    virtual void ResetAllBoundObjects();
+    virtual void CastObject();
+    virtual void SetPropertyValue();
+    virtual void GetPropertyValue();
     virtual void vf37();
     virtual void vf38();
-    virtual void vf39();
-    virtual void vf40();
-    virtual void vf41();
-    virtual void vf42();
-    virtual void vf43();
-    virtual void vf44();
+    virtual void HandleImplementsEvent();
+    virtual void AddEventRelay();
+    virtual void RemoveEventRelay();
+    virtual void RemoveAllEventRelays();
+    virtual void SendEvent();
+    virtual void DispatchStaticCall();
     virtual void vf45();
     virtual void vf46();
-    virtual void vf47();
-    virtual void vf48();
-    virtual void vf49();
-    virtual void vf50();
-    virtual Object2* vf51();
+    virtual void DispatchUnboundMethodCall();
+    virtual void IsWaitingOnLatent();
+    virtual void ReturnFromLatent();
+    virtual void GetErrorLogger();
+    virtual IObjectHandlePolicy* vf51();
     virtual void vf52();
     virtual void vf53();
     virtual void vf54();
-    virtual void vf55();
-    virtual void vf56();
-    virtual void vf57();
-    virtual void vf58();
-    virtual void vf59();
+    virtual void GetSavePatcherInterface();
+    virtual void RegisterForLogEvent();
+    virtual void UnregisterForLogEvent();
+    virtual void RegisterForStatsEvent();
+    virtual void UnregisterForStatsEvent();
     virtual void* vf60(void*, int, int);
 };
 
-struct Object2
+struct IObjectHandlePolicy
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void* vf6();
+    virtual void HandleIsType();
+    virtual void GetHandleType();
+    virtual void IsHandleLoaded();
+    virtual void IsHandleObjectAvailable();
+    virtual void ShouldAttemptToCleanHandle();
+    virtual void* EmptyHandle();
 };
 
 struct StackObj20
@@ -1015,7 +1015,7 @@ void* BSScript_Object_GetHandle(void*);
 void* BSScript_ICachedErrorMessage_ctor(void*);
 void* BSScript_ICachedErrorMessage_dtor(void*);
 
-void GameScript_st_Debug_StopStackRootProfiling(Object* apVM, int auiStackID, void* apArg3, void* arg1, void* arg2)
+void GameScript_st_Debug_StopStackRootProfiling(IVirtualMachine* apVM, int auiStackID, void* apArg3, void* arg1, void* arg2)
 {
     StackObj20 tmp;
     unsigned char tmp2[16];
@@ -1028,8 +1028,8 @@ void GameScript_st_Debug_StopStackRootProfiling(Object* apVM, int auiStackID, vo
             GameScript_Profiler_UnregisterStackRootForProfile(result, arg1, result2);
             return;
         }
-        Object2* result4 = apVM->vf51();
-        void* result5 = result4->vf6();
+        IObjectHandlePolicy* result4 = apVM->vf51();
+        void* result5 = result4->EmptyHandle();
         GameScript_Profiler_UnregisterStackRootForProfile(result, arg1, result5);
     }
     else
@@ -1110,67 +1110,67 @@ struct CachedErrorMessage {
 
 struct StaticFunctionTag;
 
-struct VirtualMachine {
+struct IVirtualMachine {
     virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
+    virtual void SetLoader();
+    virtual void SetLinkedCallback();
+    virtual void Update();
+    virtual void UpdateTasklets();
+    virtual void SetOverstressed();
+    virtual void IsCompletelyFrozen();
+    virtual void RegisterObjectType();
     virtual void Slot08();
     virtual void Slot09();
     virtual void Slot10();
     virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
-    virtual void Slot16();
-    virtual void Slot17();
-    virtual void Slot18();
-    virtual void Slot19();
-    virtual void Slot20();
-    virtual void Slot21();
+    virtual void GetTypeIDForScriptObject();
+    virtual void GetScriptObjectsWithATypeID();
+    virtual void GetParentNativeType();
+    virtual void TypeIsValid();
+    virtual void ReloadType();
+    virtual void TasksToJobs();
+    virtual void CalculateFullReloadList();
+    virtual void GetScriptStructType();
+    virtual void GetScriptStructTypeNoLoad();
+    virtual void GetChildStructTypes();
     virtual void Slot22();
     virtual void Slot23();
-    virtual void Slot24();
+    virtual void CreateStruct();
     virtual void Slot25();
     virtual void Slot26();
-    virtual void Slot27();
+    virtual void BindNativeMethod();
     virtual void Slot28();
     virtual void Slot29();
-    virtual void Slot30();
-    virtual void Slot31();
-    virtual void Slot32();
-    virtual void Slot33();
-    virtual void Slot34();
-    virtual void Slot35();
-    virtual void Slot36();
+    virtual void ForEachBoundObject();
+    virtual void FindBoundObject();
+    virtual void MoveBoundObjects();
+    virtual void ResetAllBoundObjects();
+    virtual void CastObject();
+    virtual void SetPropertyValue();
+    virtual void GetPropertyValue();
     virtual void Slot37();
     virtual void Slot38();
-    virtual void Slot39();
-    virtual void Slot40();
-    virtual void Slot41();
-    virtual void Slot42();
-    virtual void Slot43();
-    virtual void Slot44();
+    virtual void HandleImplementsEvent();
+    virtual void AddEventRelay();
+    virtual void RemoveEventRelay();
+    virtual void RemoveAllEventRelays();
+    virtual void SendEvent();
+    virtual void DispatchStaticCall();
     virtual void Slot45();
     virtual void Slot46();
-    virtual void Slot47();
-    virtual void Slot48();
-    virtual void Slot49();
-    virtual void Slot50();
+    virtual void DispatchUnboundMethodCall();
+    virtual void IsWaitingOnLatent();
+    virtual void ReturnFromLatent();
+    virtual void GetErrorLogger();
     virtual void Slot51();
     virtual void Slot52();
     virtual void Slot53();
     virtual void Slot54();
-    virtual void Slot55();
-    virtual void Slot56();
-    virtual void Slot57();
-    virtual void Slot58();
-    virtual void Slot59();
+    virtual void GetSavePatcherInterface();
+    virtual void RegisterForLogEvent();
+    virtual void UnregisterForLogEvent();
+    virtual void RegisterForStatsEvent();
+    virtual void UnregisterForStatsEvent();
     virtual void TraceStack(const CachedErrorMessage& message, unsigned int stackId, int severity);
 };
 
@@ -1184,7 +1184,7 @@ void GameVM_LogMessage(void* gameVM, const char* text, unsigned int severity);
 void GameVM_DumpStackFrameToLog(void* gameVM, unsigned int stackId, int flag);
 
 // Papyrus native body: traces a message through the game VM, or traces a range error when the severity is 3 or more.
-void GameScript_st_Debug_TraceFunction(VirtualMachine* apVM, unsigned int auiStackID, StaticFunctionTag* tag, const BSFixedString* arg1, unsigned int arg2)
+void GameScript_st_Debug_TraceFunction(IVirtualMachine* apVM, unsigned int auiStackID, StaticFunctionTag* tag, const BSFixedString* arg1, unsigned int arg2)
 {
     if (bVMEnableTrace_uValue_str != 0) {
         if (arg2 >= 3) {
@@ -1210,70 +1210,70 @@ void GameScript_st_Debug_TraceFunction(VirtualMachine* apVM, unsigned int auiSta
 
 // @f4 0x1413ba320
 namespace ns_GameScript_st_Debug_TraceStack {
-struct Object;
+struct IVirtualMachine;
 
-struct Object
+struct IVirtualMachine
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
+    virtual void SetLoader();
+    virtual void SetLinkedCallback();
+    virtual void Update();
+    virtual void UpdateTasklets();
+    virtual void SetOverstressed();
+    virtual void IsCompletelyFrozen();
+    virtual void RegisterObjectType();
     virtual void vf8();
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
-    virtual void vf21();
+    virtual void GetTypeIDForScriptObject();
+    virtual void GetScriptObjectsWithATypeID();
+    virtual void GetParentNativeType();
+    virtual void TypeIsValid();
+    virtual void ReloadType();
+    virtual void TasksToJobs();
+    virtual void CalculateFullReloadList();
+    virtual void GetScriptStructType();
+    virtual void GetScriptStructTypeNoLoad();
+    virtual void GetChildStructTypes();
     virtual void vf22();
     virtual void vf23();
-    virtual void vf24();
+    virtual void CreateStruct();
     virtual void vf25();
     virtual void vf26();
-    virtual void vf27();
+    virtual void BindNativeMethod();
     virtual void vf28();
     virtual void vf29();
-    virtual void vf30();
-    virtual void vf31();
-    virtual void vf32();
-    virtual void vf33();
-    virtual void vf34();
-    virtual void vf35();
-    virtual void vf36();
+    virtual void ForEachBoundObject();
+    virtual void FindBoundObject();
+    virtual void MoveBoundObjects();
+    virtual void ResetAllBoundObjects();
+    virtual void CastObject();
+    virtual void SetPropertyValue();
+    virtual void GetPropertyValue();
     virtual void vf37();
     virtual void vf38();
-    virtual void vf39();
-    virtual void vf40();
-    virtual void vf41();
-    virtual void vf42();
-    virtual void vf43();
-    virtual void vf44();
+    virtual void HandleImplementsEvent();
+    virtual void AddEventRelay();
+    virtual void RemoveEventRelay();
+    virtual void RemoveAllEventRelays();
+    virtual void SendEvent();
+    virtual void DispatchStaticCall();
     virtual void vf45();
     virtual void vf46();
-    virtual void vf47();
-    virtual void vf48();
-    virtual void vf49();
-    virtual void vf50();
+    virtual void DispatchUnboundMethodCall();
+    virtual void IsWaitingOnLatent();
+    virtual void ReturnFromLatent();
+    virtual void GetErrorLogger();
     virtual void vf51();
     virtual void vf52();
     virtual void vf53();
     virtual void vf54();
-    virtual void vf55();
-    virtual void vf56();
-    virtual void vf57();
-    virtual void vf58();
-    virtual void vf59();
+    virtual void GetSavePatcherInterface();
+    virtual void RegisterForLogEvent();
+    virtual void UnregisterForLogEvent();
+    virtual void RegisterForStatsEvent();
+    virtual void UnregisterForStatsEvent();
     virtual void* vf60(void*, int, uint32_t);
 };
 
@@ -1293,7 +1293,7 @@ void* BSFixedString_QString(void*, int, void*, void*);
 void* BSScript_ICachedErrorMessage_ctor(void*);
 void* BSScript_ICachedErrorMessage_dtor(void*);
 
-void GameScript_st_Debug_TraceStack(Object* apVM, int auiStackID, void* apArg3, void* arg1, uint32_t arg2)
+void GameScript_st_Debug_TraceStack(IVirtualMachine* apVM, int auiStackID, void* apArg3, void* arg1, uint32_t arg2)
 {
     unsigned char sbuffer[128];
     StackObj20 tmp2;
@@ -1415,33 +1415,33 @@ struct NativeFunction
     NativeCallback callback;
 };
 
-struct VirtualMachine
+struct IVirtualMachine
 {
     virtual void Method00();
-    virtual void Method01();
-    virtual void Method02();
-    virtual void Method03();
-    virtual void Method04();
-    virtual void Method05();
-    virtual void Method06();
-    virtual void Method07();
+    virtual void SetLoader();
+    virtual void SetLinkedCallback();
+    virtual void Update();
+    virtual void UpdateTasklets();
+    virtual void SetOverstressed();
+    virtual void IsCompletelyFrozen();
+    virtual void RegisterObjectType();
     virtual void Method08();
     virtual void Method09();
     virtual void Method10();
     virtual void Method11();
-    virtual void Method12();
-    virtual void Method13();
-    virtual void Method14();
-    virtual void Method15();
-    virtual void Method16();
-    virtual void Method17();
-    virtual void Method18();
-    virtual void Method19();
-    virtual void Method20();
-    virtual void Method21();
+    virtual void GetTypeIDForScriptObject();
+    virtual void GetScriptObjectsWithATypeID();
+    virtual void GetParentNativeType();
+    virtual void TypeIsValid();
+    virtual void ReloadType();
+    virtual void TasksToJobs();
+    virtual void CalculateFullReloadList();
+    virtual void GetScriptStructType();
+    virtual void GetScriptStructTypeNoLoad();
+    virtual void GetChildStructTypes();
     virtual void Method22();
     virtual void Method23();
-    virtual void Method24();
+    virtual void CreateStruct();
     virtual void Method25();
     virtual void Method26();
     virtual void BindNativeMethod(NativeFunction* function);
@@ -1464,13 +1464,13 @@ NativeFunction* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_
 
 // Out-of-line constructors of the functions whose parameter is a script object type.
 NativeFunction* BSScript_NativeFunction1_BSScript_StaticFunctionTag_void_TESQuest_ctor(NativeFunction* function, const char* name, const char* scriptClass,
-                              NativeCallback callback, VirtualMachine*& machine);
+                              NativeCallback callback, IVirtualMachine*& machine);
 NativeFunction* BSScript_NativeFunction1_ctor_StaticFunctionTag_Object(NativeFunction* function, const char* name, const char* scriptClass,
-                              NativeCallback callback, VirtualMachine*& machine);
+                              NativeCallback callback, IVirtualMachine*& machine);
 NativeFunction* BSScript_NativeFunction1_ctor_StaticFunctionTag_TESObjectREFR(NativeFunction* function, const char* name, const char* scriptClass,
-                              NativeCallback callback, VirtualMachine*& machine);
+                              NativeCallback callback, IVirtualMachine*& machine);
 NativeFunction* BSScript_NativeFunction2_ctor_StaticFunctionTag_Object(NativeFunction* function, const char* name, const char* scriptClass,
-                              NativeCallback callback, VirtualMachine*& machine);
+                              NativeCallback callback, IVirtualMachine*& machine);
 
 // Native implementations of the Debug script functions.
 void GameScript_st_Debug_CenterOnCell();
@@ -1619,17 +1619,17 @@ inline NativeFunction* NewFunction3(const char* name, const char* scriptClass, N
 
 typedef NativeFunction* (*ObjectFunctionConstructor)(NativeFunction* function, const char* name,
                                                      const char* scriptClass, NativeCallback callback,
-                                                     VirtualMachine*& machine);
+                                                     IVirtualMachine*& machine);
 
 inline NativeFunction* NewObjectFunction(ObjectFunctionConstructor construct, const char* name,
-                                         const char* scriptClass, NativeCallback callback, VirtualMachine*& machine)
+                                         const char* scriptClass, NativeCallback callback, IVirtualMachine*& machine)
 {
     NativeFunction* function = static_cast<NativeFunction*>(AllocateScriptMemory(sizeof(NativeFunction)));
     return function ? construct(function, name, scriptClass, callback, machine) : 0;
 }
 
 // Registers the native functions of the Debug script with the virtual machine.
-void GameScript_BindDebugToScript(VirtualMachine*& apVM)
+void GameScript_BindDebugToScript(IVirtualMachine*& apVM)
 {
     AllocationContext context;
     context.Enter(0x17);
@@ -4577,12 +4577,12 @@ extern "C" {
     void* __fastcall BSScript_Object_GetHandle(void* sub);
 }
 
-struct Mgr {
+struct IObjectHandlePolicy {
     virtual void v0();
     virtual bool __fastcall Check(uint32_t id, void* val);
 };
 
-extern "C" Mgr* BSScript_Object_pHandlePolicy;
+extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
@@ -4824,14 +4824,14 @@ extern "C" void* BSTSingletonImplicit_GameScript_LatentPlayerMover_QInstance_ins
 extern "C" void* GameScript_LatentPlayerMover_vftable;
 extern "C" void* BSTEventSink_BGSActorCellEvent_vftable;
 
-struct RefCounted {
+struct IVirtualMachine {
     virtual void Destroy(int flag);
     volatile long refCount;
 };
 
 extern "C" void atexit_BSTSingletonImplicit_instance_GameScript()
 {
-    RefCounted* obj = static_cast<RefCounted*>(instance_pVM_pPtr);
+    IVirtualMachine* obj = static_cast<IVirtualMachine*>(instance_pVM_pPtr);
     BSTSingletonImplicit_GameScript_LatentPlayerMover_QInstance_instance = &GameScript_LatentPlayerMover_vftable;
     if (obj != nullptr) {
         if (_InterlockedDecrement(&obj->refCount) == 0) {

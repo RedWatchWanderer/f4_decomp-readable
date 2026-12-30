@@ -1331,7 +1331,7 @@ ConstantGroup* BSGraphics_Renderer_GetShaderConstantGroup_PixelShader(void* self
 namespace ns_BSGraphics_Renderer_GetShaderConstantGroup_VertexShader {
 struct ConstantGroup;
 struct Localm18;
-class Type;
+class ID3D11DeviceContext;
 
 struct ConstantGroup
 {
@@ -1345,29 +1345,29 @@ struct Localm18
 	char pad08[0x8];
 };
 
-class Type
+class ID3D11DeviceContext
 {
 
 public:
-	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11();
-	virtual void V12();
-	virtual void V13();
-	virtual void V14(unsigned __int64, unsigned int, unsigned int, unsigned int, void*);
+	virtual void QueryInterface();
+	virtual void AddRef();
+	virtual void Release();
+	virtual void GetDevice();
+	virtual void GetPrivateData();
+	virtual void SetPrivateData();
+	virtual void SetPrivateDataInterface();
+	virtual void VSSetConstantBuffers();
+	virtual void PSSetShaderResources();
+	virtual void PSSetShader();
+	virtual void PSSetSamplers();
+	virtual void VSSetShader();
+	virtual void DrawIndexed();
+	virtual void Draw();
+	virtual void Map(unsigned __int64, unsigned int, unsigned int, unsigned int, void*);
 };
 
 extern __declspec(thread) unsigned __int64 BSGraphics_pCurContext;
-extern __declspec(thread) Type* BSGraphics_pContext;
+extern __declspec(thread) ID3D11DeviceContext* BSGraphics_pContext;
 void BSGraphics_CheckCurrentThread();
 ConstantGroup* BSGraphics_Context_GetConstantBuffer_VertexShader(unsigned __int64, unsigned __int64, unsigned int);
 
@@ -1379,7 +1379,7 @@ ConstantGroup* BSGraphics_Renderer_GetShaderConstantGroup_VertexShader(void*, un
 	unsigned __int64 v0 = vertexShader->u0;
 	if (v0)
 	{
-	BSGraphics_pContext->V14(v0, 0, 4, 0, &mappedData);
+	BSGraphics_pContext->Map(v0, 0, 4, 0, &mappedData);
 	vertexShader->u8 = mappedData.u0;
 	}
 	return vertexShader;
@@ -5568,7 +5568,7 @@ struct ShaderProgram
 };
 
 // The device context the renderer issues its calls through.
-class RendererDeviceContext
+class ID3D11DeviceContext
 {
 public:
     virtual void vfn00();
@@ -5608,7 +5608,7 @@ struct RenderCameraState
 };
 
 extern __declspec(thread) RenderContext* BSGraphics_pCurContext;
-extern __declspec(thread) RendererDeviceContext* BSGraphics_pContext;
+extern __declspec(thread) ID3D11DeviceContext* BSGraphics_pContext;
 extern RenderContext* BSGraphics_pDefaultContext;
 
 extern const uint32_t BSImagespaceShader_kAlphaBlendWriteMode;

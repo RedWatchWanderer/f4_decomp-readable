@@ -3855,7 +3855,7 @@ struct Object2;
 struct Object3;
 struct Object4;
 struct Object5;
-struct Object6;
+struct NiRefObject;
 
 class MiddleHighProcessData;
 class TESPackage;
@@ -3893,11 +3893,11 @@ struct Object5
     unsigned char m20;
 };
 
-struct Object6
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8;
+    virtual void* DeleteThis();
+    int m_uiRefCount;
 };
 
 void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(void*, void*);
@@ -3952,11 +3952,11 @@ void AIProcess::ResetTarget(Actor* apActor)
                     }
                     value10 = (Object5*)value9;
                 }
-                Object6* sub = (Object6*)&value10->m20;
-                long result6 = _InterlockedExchangeAdd((long*)&sub->m8, -1);
+                NiRefObject* sub = (NiRefObject*)&value10->m20;
+                long result6 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
                 if (((result6 - 1) & 0x3ff) == 0)
                 {
-                    sub->vf1();
+                    sub->DeleteThis();
                 }
                 value14 = value10;
             }
@@ -4184,57 +4184,57 @@ public:
     virtual void GetDecalGroup();
     virtual void InitDefaultWornImpl();
     virtual void HasKeywordHelper();
-    virtual void v198();
-    virtual void v199();
-    virtual void v200();
-    virtual void v201();
-    virtual void v202();
-    virtual void v203();
-    virtual void v204();
-    virtual void v205();
-    virtual void v206();
-    virtual void v207();
-    virtual void v208();
-    virtual void v209();
-    virtual void v210();
-    virtual void v211();
-    virtual void v212();
-    virtual void v213();
-    virtual void v214();
-    virtual void v215();
-    virtual void v216();
-    virtual void v217();
-    virtual void v218();
-    virtual void v219();
-    virtual void v220();
-    virtual void v221();
-    virtual void v222();
-    virtual void v223();
-    virtual void v224();
-    virtual void v225();
-    virtual void v226();
-    virtual void v227();
-    virtual void v228();
-    virtual void v229();
-    virtual void v230();
-    virtual void v231();
-    virtual void v232();
-    virtual void v233();
-    virtual void v234();
-    virtual void v235();
-    virtual void v236();
-    virtual void v237();
-    virtual void v238();
-    virtual void v239();
-    virtual void v240();
-    virtual void v241();
-    virtual void v242();
-    virtual void v243();
-    virtual void v244();
-    virtual void v245();
-    virtual void v246();
-    virtual void v247();
-    virtual void v248();
+    virtual void PlayPickUpSound();
+    virtual void GetHeading();
+    virtual void SetAvoidanceDisabled();
+    virtual void DrawWeaponMagicHands();
+    virtual void SetPosition();
+    virtual void KillDying();
+    virtual void Resurrect();
+    virtual void PutActorInChairBedQuick();
+    virtual void PutActorOnMountQuick();
+    virtual void Update();
+    virtual void UpdateNoAI();
+    virtual void UpdateMotionDrivenState();
+    virtual void UpdateCharacterControllerSimulationSettings();
+    virtual void PotentiallyFixRagdollState();
+    virtual void UpdateNonRenderSafe();
+    virtual void ShouldHandleEquipNow();
+    virtual void SetCrimeGoldValue();
+    virtual void ModCrimeGoldValue();
+    virtual void RemoveCrimeGoldValue();
+    virtual void GetCrimeGoldValue();
+    virtual void GoToPrison();
+    virtual void ServePrisonTime();
+    virtual void PayFine();
+    virtual void GetCurrentEyeLevel();
+    virtual void SetInDialoguewithPlayer();
+    virtual void GetCannibal();
+    virtual void SetCannibal();
+    virtual void GetVampireFeed();
+    virtual void SetVampireFeed();
+    virtual void InitiateVampireFeedPackage();
+    virtual void InitiateCannibalPackage();
+    virtual void GetEyeHeading();
+    virtual void GetEyeAngles();
+    virtual void GetEyeVector();
+    virtual void SetRefraction();
+    virtual void GetAcrobatics();
+    virtual void Get3DUpdateFlag();
+    virtual void DropObject();
+    virtual void PickUpObject();
+    virtual void AttachArrow();
+    virtual void DetachArrow();
+    virtual void ReloadWeapon();
+    virtual void UseAmmo();
+    virtual void CalculateCachedOwnerIsInCombatantFaction();
+    virtual void GetCombatGroup();
+    virtual void SetCombatGroup();
+    virtual void CheckValidTarget();
+    virtual void InitiateDialogue();
+    virtual void EndDialogue();
+    virtual void SetUpTalkingActivatorActor();
+    virtual void InitiateFlee();
     virtual void StopPathing();     // slot 249
     char pad08[0x110 - 8];
 };
@@ -4532,7 +4532,7 @@ struct Object2;
 struct Object3;
 struct Object4;
 struct Object5;
-struct Object6;
+struct NiRefObject;
 
 class MiddleHighProcessData;
 class HighProcessData;
@@ -4570,11 +4570,11 @@ struct Object5
     unsigned char m20; // +0x20
 };
 
-struct Object6
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8; // +0x8
+    virtual void* DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -4612,7 +4612,7 @@ void AIProcess::ProcessPursue_Low(Actor* apActor, int emovemode)
     void* result12;
     void* result13;
     void* result14;
-    Object6* sub2;
+    NiRefObject* sub2;
     long result15;
     void* result16;
     sptarget = 0;
@@ -4680,11 +4680,11 @@ void AIProcess::ProcessPursue_Low(Actor* apActor, int emovemode)
         }
         value22 = (Object5*)value21;
         L_140: ;
-        sub2 = (Object6*)&value22->m20;
-        result15 = _InterlockedExchangeAdd((long*)&sub2->m8, -1);
+        sub2 = (NiRefObject*)&value22->m20;
+        result15 = _InterlockedExchangeAdd((long*)&sub2->m_uiRefCount, -1);
         if (((result15 - 1) & 0x3ff) == 0)
         {
-            result16 = sub2->vf1();
+            result16 = sub2->DeleteThis();
         }
     }
 }
@@ -7769,8 +7769,8 @@ namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_Clear {
 struct Object;
 struct Object2;
 struct Object3;
-struct Object4;
-struct Object5;
+struct NiRefObject;
+struct TBO_InstanceData;
 
 struct Object
 {
@@ -7787,22 +7787,22 @@ struct Object2
 
 struct Object3
 {
-    Object5* m0; // +0x0
+    TBO_InstanceData* m0; // +0x0
     uint8_t pad8[0x10];
-    Object4* m18; // +0x18
+    NiRefObject* m18; // +0x18
 };
 
-struct Object4
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1();
-    int m8; // +0x8
+    virtual void DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
-struct Object5
+struct TBO_InstanceData
 {
     virtual void vf0(int);
-    int m8; // +0x8
+    int uiRefCount; // +0x8
 };
 
 
@@ -7824,17 +7824,17 @@ void BSTArray_EquippedItem_BSTArrayHeapAllocator_Clear(Object* apArg1, unsigned 
             {
                 if (cur->m18 != 0)
                 {
-                    Object4* value5 = cur->m18;
-                    long count0 = _InterlockedDecrement((long*)&cur->m18->m8);
+                    NiRefObject* value5 = cur->m18;
+                    long count0 = _InterlockedDecrement((long*)&cur->m18->m_uiRefCount);
                     if (count0 == 0)
                     {
-                        value5->vf1();
+                        value5->DeleteThis();
                     }
                 }
                 if (cur->m0 != 0)
                 {
-                    Object5* value6 = cur->m0;
-                    if (_InterlockedDecrement((long*)&cur->m0->m8) == 0)
+                    TBO_InstanceData* value6 = cur->m0;
+                    if (_InterlockedDecrement((long*)&cur->m0->uiRefCount) == 0)
                     {
                         value6->vf0(1);
                     }
@@ -8127,13 +8127,13 @@ void BSSimpleList_ObjectstoAcquire_Remove(ListNode* list, void* const* item, Nod
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_Remove {
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
-struct Released
+struct TBO_InstanceData
 {
     virtual void* DeleteThis(uint32_t flags);
     volatile long refCount;
 };
 
-struct Counted
+struct NiRefObject
 {
     virtual void Unknown00();
     virtual void Destroy();
@@ -8143,16 +8143,16 @@ struct Counted
 struct Entry
 {
     void* pad00;
-    Released* object;     // 0x08
+    TBO_InstanceData* object;     // 0x08
     char pad10[0x10];
-    Counted* counted;     // 0x20
+    NiRefObject* counted;     // 0x20
 };
 
 struct Slot
 {
-    Released* object;
+    TBO_InstanceData* object;
     char pad08[0x10];
-    Counted* counted;
+    NiRefObject* counted;
     char pad20[8];
 };
 
@@ -8180,10 +8180,10 @@ void EntryArray::BSTArray_EquippedItem_BSTArrayHeapAllocator_Remove(uint32_t aiI
                 uint64_t i = base.size;
                 do
                 {
-                    Counted* counted = it->counted;
+                    NiRefObject* counted = it->counted;
                     if (counted && AtomicDecrement(&counted->refCount) == 0)
                         counted->Destroy();
-                    Released* object = it->object;
+                    TBO_InstanceData* object = it->object;
                     if (object && AtomicDecrement(&object->refCount) == 0)
                         object->DeleteThis(1);
                     ++it;

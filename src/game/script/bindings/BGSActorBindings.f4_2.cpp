@@ -77,21 +77,21 @@ class GameScript_mem_Actor_RemoveFromAllFactions_
 {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void Unk05();
     virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0A();
-    virtual void Unk0B();
-    virtual void Unk0C();
-    virtual void Unk0D(uint32_t flags);
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange(uint32_t flags);
 
-    uint64_t unk08;
+    uint64_t SourceFiles_pArray;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
@@ -186,7 +186,7 @@ void Actor_UpdateCachedFactionData(GameScript_mem_Actor_RemoveFromAllFactions_* 
 
 void GameScript_mem_Actor_RemoveFromAllFactions(void* apVM, void* auiStackID, GameScript_mem_Actor_RemoveFromAllFactions_* apSelf)
 {
-    apSelf->Unk0D(0x80000000);
+    apSelf->AddChange(0x80000000);
     TESNPC_GameScript_mem_Actor_RemoveFromAllFactions* npc = Actor_GetNPC(apSelf);
     if (npc && npc->actorData.IsFlag5() && !npc->actorData.GetUsesLeveledTemplate(0xffffffff)) {
         FactionSource_GameScript_mem_Actor_RemoveFromAllFactions* source = Actor_GetActorBase(apSelf);

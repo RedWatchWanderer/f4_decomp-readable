@@ -21,16 +21,16 @@
 
 // @f4 0x142050370
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Class_1358 {
-struct Object
+struct Value
 {
     uint8_t unknown000[0x10];
     uint64_t unknown010;
 };
 
 extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_Class_1358_at_8;
-extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_Class_1358)(uint64_t, void*, Object*, void*);
+extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_Class_1358)(uint64_t, void*, Value*, void*);
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_Class(int32_t first, void* vm, Object* obj, void* result)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_Class(int32_t first, void* vm, Value* obj, void* result)
 {
     Scaleform_GFx_AS3_ThunkFunc0_Method_Class_1358(Scaleform_GFx_AS3_ThunkFunc0_Method_Class_1358_at_8 + obj->unknown010, result, obj, result);
 }
@@ -762,7 +762,7 @@ NodeData* Scaleform_Construct_Scaleform_Render_TreeShape_NodeData(NodeData* p)
 // @f4 0x142051ba0
 namespace ns_Scaleform_ConstructAlt_TreeShape_NodeData {
 // A reference-counted subobject of the payload.  src: reasoned name
-struct RefCounted
+struct MeshProvider_RCImpl
 {
     virtual void Unknown0();  // +0x00
     virtual void IncRef();    // +0x08
@@ -772,7 +772,7 @@ struct RefCounted
 struct Payload
 {
     unsigned char unknown00[0x10];
-    RefCounted object;  // +0x10
+    MeshProvider_RCImpl object;  // +0x10
 };
 
 // The object being copy-constructed and the object copied from.  src: reasoned name
@@ -886,7 +886,7 @@ extern char Scaleform_Render_TreeShape_NodeData_vftable;
 }
 
 // Source of per-object storage; the allocation entry is virtual slot 10.
-struct StorageProvider {
+struct MemoryHeap {
     virtual void slot0() = 0;
     virtual void slot1() = 0;
     virtual void slot2() = 0;
@@ -901,7 +901,7 @@ struct StorageProvider {
 };
 
 struct Owner {
-    StorageProvider* storage;
+    MemoryHeap* storage;
 };
 
 struct Item {
@@ -914,7 +914,7 @@ struct Item {
 
 // Creates one item from the owner's storage provider and registers it.
 void* Scaleform_Render_ContextImpl_Context_CreateEntry_TreeShape(Owner* owner) {
-    StorageProvider* storage = owner->storage;
+    MemoryHeap* storage = owner->storage;
     Item* item = static_cast<Item*>(storage->allocate(0xa0, 0));
     if (item) {
         Scaleform_Render_TreeNode_NodeData_ctor_EntryData(item, 3);
@@ -10768,7 +10768,7 @@ BitSet::BitSet(MemoryHeap* pheapAddr, uint32_t bitsCount) : bitCount(bitsCount)
 
 // @f4 0x14205aa60
 namespace ns_Scaleform_FixedBitSetBase_Scaleform_AllocatorLH_unsigned_char_323_ctor {
-class BufferAllocator {
+class MemoryHeap {
 public:
     virtual void v00();
     virtual void v01();
@@ -10787,7 +10787,7 @@ public:
     virtual void* Allocate(void* owner, size_t size, int32_t* flags);
 };
 
-extern BufferAllocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct BitArray {
     BitArray* Scaleform_FixedBitSetBase_Scaleform_AllocatorLH_unsigned_char_323_ctor(void* owner, uint32_t count);
@@ -13689,7 +13689,7 @@ AbcFileWithMovieDef* Scaleform_GFx_AS3_ASVM_AbcFileWithMovieDef_ctor(AbcFileWith
 namespace ns_Scaleform_GFx_AS3_MovieRoot_ActionEntry_ctor {
 struct ActionEntry;
 struct Object2;
-struct Object3;
+struct MemoryHeap;
 
 struct ActionEntry
 {
@@ -13719,7 +13719,7 @@ struct Object2
     int m20;
 };
 
-struct Object3
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -13736,7 +13736,7 @@ struct Object3
     virtual void vf12(void*);
 };
 
-extern Object3* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Object2*);
 void Scaleform_GFx_AS3_Value_ReleaseInternal(void*);
 void Scaleform_RefCountImpl_Release(void*);
@@ -16516,7 +16516,7 @@ struct Object;
 struct Object2;
 struct LoadQueueEntry;
 struct Object4;
-struct Object5;
+struct MemoryHeap;
 struct Object6;
 
 struct Object
@@ -16558,7 +16558,7 @@ struct Object4
     int m8;
 };
 
-struct Object5
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -16585,7 +16585,7 @@ struct StackObj40
     void* m0;
 };
 
-extern Object5* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern unsigned char str_empty[];
 extern unsigned char Scaleform_GFx_LoadQueueEntry_vftable[];
 extern unsigned char Scaleform_GFx_AS3_LoadQueueEntry_vftable[];
@@ -16654,7 +16654,7 @@ struct Object;
 struct Object2;
 struct LoadQueueEntry;
 struct Object4;
-struct Object5;
+struct MemoryHeap;
 struct Object6;
 
 struct Object
@@ -16696,7 +16696,7 @@ struct Object4
     int m8; // +0x8
 };
 
-struct Object5
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -16724,7 +16724,7 @@ struct StackObj40
 };
 
 
-extern Object5* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern unsigned char str_empty[];
 extern unsigned char Scaleform_GFx_LoadQueueEntry_vftable[];
 extern unsigned char Scaleform_GFx_AS3_LoadQueueEntry_vftable[];

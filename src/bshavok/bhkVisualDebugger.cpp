@@ -147,7 +147,7 @@ void UpdateDebugColor()
 
 // @f4 0x141dc9770
 namespace ns_GetLocalShapeViewer {
-class Node
+class hkProcess
 {
 public:
     virtual void Dummy();
@@ -157,10 +157,10 @@ public:
 struct Result
 {
     char pad[0x10];
-    Node node;
+    hkProcess node;
 };
 
-extern Node** LocalProcessA;
+extern hkProcess** LocalProcessA;
 extern int LocalProcessA_m_size;
 extern void* hkSingleton_hkProcessFactory_s_instance;
 
@@ -171,7 +171,7 @@ extern const char str_NP_Shapes[];  // "NP Shapes"
 
 inline bool HasShapeId(int i, const char* name)
 {
-    Node* node = LocalProcessA[i];
+    hkProcess* node = LocalProcessA[i];
     int id = hkProcessFactory_getProcessId(hkSingleton_hkProcessFactory_s_instance, name);
     return node->GetId() == id;
 }
@@ -186,7 +186,7 @@ Result* GetLocalShapeViewer()
             break;
         if (HasShapeId(i, str_NP_Shapes_All) || HasShapeId(i, str_NP_Shapes))
         {
-            Node* n = LocalProcessA[i];
+            hkProcess* n = LocalProcessA[i];
             result = n ? (Result*)((char*)n - 0x10) : 0;
         }
         ++i;
@@ -409,16 +409,16 @@ void init_bhkConvert_vHk2BSScaleSC_bhkVisualDebugger()
 // @f4 0x142c00760
 namespace ns_atexit_LocalProcessA {
 // Stand-in (Q5 flagged until include/ has the class).
-class Obj {
+class hkMemoryAllocator {
 public:
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4(void*, uint32_t);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void*, uint32_t);
 };
 
-extern Obj hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 extern void* LocalProcessA;
 extern uint32_t LocalProcessA_m_size;
 extern uint32_t LocalProcessA_m_capacityAndFlags;
@@ -428,8 +428,8 @@ void atexit_LocalProcessA()
     uint32_t v = LocalProcessA_m_capacityAndFlags;
     LocalProcessA_m_size = 0;
     if ((int)v >= 0) {
-        Obj* gp = &hkContainerHeapAllocator_s_alloc;
-        gp->Slot4(LocalProcessA, (v & 0x3fffffff) * 8);
+        hkMemoryAllocator* gp = &hkContainerHeapAllocator_s_alloc;
+        gp->bufFree(LocalProcessA, (v & 0x3fffffff) * 8);
     }
     LocalProcessA = 0;
     LocalProcessA_m_capacityAndFlags = 0x80000000u;

@@ -46,7 +46,7 @@ BGSDialogueBranch* BGSDialogueBranch_ctor(BGSDialogueBranch* apThis)
 
 // @f4 0x140560230
 namespace ns_BGSDialogueBranch_dtor {
-class DispatchInterface_2d {
+class BGSDialogueBranch {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -55,7 +55,7 @@ public:
     virtual void ReservedSlot4() = 0;
     virtual void ReservedSlot5() = 0;
     virtual void ReservedSlot6() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t InitializeData() = 0;
 };
 uint64_t TESForm_dtor(uint64_t);
 uint64_t TESQuest_RemoveBranch(uint64_t, uint32_t, uint64_t);
@@ -70,7 +70,7 @@ uint64_t BGSDialogueBranch_dtor(uint64_t self)
         const uint32_t value281 = *reinterpret_cast<const uint32_t*>(self + 0x38);
         TESQuest_RemoveBranch(value191, value281, self);
     }
-    reinterpret_cast<DispatchInterface_2d*>(self)->Invoke();
+    reinterpret_cast<BGSDialogueBranch*>(self)->InitializeData();
     return TESForm_dtor(self);
 }
 }   // namespace ns_BGSDialogueBranch_dtor
@@ -278,13 +278,13 @@ class TESFullName
 {
 public:
     virtual ~TESFullName();
-    virtual void fn01();
-    virtual void fn02();
-    virtual void fn03();
-    virtual void fn04();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void fn05();
     virtual void fn06();
-    virtual void fn07();
+    virtual void GetFullNameLength();
     virtual const char* GetFullName();                           // slot 8
     void TESFullName_LoadFullNameChunk(TESFile* file);                            // loads FULL
 
@@ -908,13 +908,13 @@ class Base_TESForm_dtor
 {
 public:
     virtual ~Base_TESForm_dtor() throw();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void v5();
     virtual void v6();
-    virtual void v7();
+    virtual void InitializeData();
 
     char pad08[0x28 - 0x8];
 };
@@ -938,7 +938,7 @@ public:
         if (child)
             TESQuest_RemoveBranch(child, id, this);
         Base_TESForm_dtor* b = this;
-        b->v7();
+        b->InitializeData();
     }
 
     void* BGSDialogueBranch_scalar_deleting_dtor(uint32_t flags);

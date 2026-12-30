@@ -604,21 +604,21 @@ int hkClass::hkClass_hasDeclaredDefault(int declaredIndex)
 
 // @f4 0x1414ffb60
 namespace ns_hkClass_getDefault_hkStreamWriter {
-class Sink
+class hkStreamWriter
 {
 public:
     virtual void v00();
     virtual void v08();
-    virtual void v10();
-    virtual void v18();
-    virtual void v20();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void isOk();
     virtual void Put(void* object, uint32_t value);     // 0x28
 };
 
 void hkClass_retrieveMember(void* self, int* result, uint32_t arg, void** first, void** second);
 uint32_t hkClassMember_getSizeInBytes(void* object);
 
-int* hkClass_getDefault_hkStreamWriter(void* self, int* result, uint32_t memberIndex, Sink* writer)
+int* hkClass_getDefault_hkStreamWriter(void* self, int* result, uint32_t memberIndex, hkStreamWriter* writer)
 {
     void* defaultPtr = 0;
     void* second = 0;
@@ -1115,9 +1115,9 @@ hkResult hkClass::retrieveMember(int memberIndex, const void*& defaultOut, const
 namespace ns_hkCrc32StreamWriter_operator_delete {
 struct ScriptReference;
 
-struct ScriptDispatcher
+struct hkMemoryAllocator
 {
-    virtual ~ScriptDispatcher();
+    virtual ~hkMemoryAllocator();
     virtual void Reset();
     virtual void Resolve(ScriptReference* reference, uint32_t index);
 };
@@ -1125,7 +1125,7 @@ struct ScriptDispatcher
 struct ThreadScriptState
 {
     uint64_t executionState[11];
-    ScriptDispatcher* dispatcher;
+    hkMemoryAllocator* dispatcher;
 };
 
 struct ScriptReference
@@ -1177,15 +1177,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void* hkBaseObject_vftable;
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {

@@ -733,7 +733,7 @@ struct Object
     Entry* buffer;
 };
 
-struct Allocator
+struct MemoryHeap
 {
     virtual void unknown000() = 0;
     virtual void unknown008() = 0;
@@ -750,7 +750,7 @@ struct Allocator
     virtual void unknown060(Entry* buffer) = 0;
 };
 
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_Hash_dtor_FontGlyphPacker(Object* object)
 {
@@ -784,7 +784,7 @@ struct Object
     Entry* buffer;
 };
 
-struct Allocator
+struct MemoryHeap
 {
     virtual void unknown000() = 0;
     virtual void unknown008() = 0;
@@ -801,7 +801,7 @@ struct Allocator
     virtual void unknown060(Entry* buffer) = 0;
 };
 
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_HashLH_dtor_FontGlyphPacker(Object* object)
 {
@@ -827,7 +827,7 @@ struct Entry
     uint8_t unknown000[8];
     uint64_t count;
     int64_t unknown010;
-    uint8_t unknown018[0x18];
+    uint8_t ArenaIsEmpty[0x18];
 };
 
 struct Object
@@ -835,24 +835,24 @@ struct Object
     Entry* buffer;
 };
 
-struct Allocator
+struct MemoryHeap
 {
     virtual void unknown000() = 0;
-    virtual void unknown008() = 0;
-    virtual void unknown010() = 0;
-    virtual void unknown018() = 0;
-    virtual void unknown020() = 0;
-    virtual void unknown028() = 0;
-    virtual void unknown030() = 0;
-    virtual void unknown038() = 0;
-    virtual void unknown040() = 0;
+    virtual void CreateArena() = 0;
+    virtual void DestroyArena() = 0;
+    virtual void ArenaIsEmpty() = 0;
+    virtual void CreateHeap() = 0;
+    virtual void SetLimitHandler() = 0;
+    virtual void SetLimit() = 0;
+    virtual void AddRef() = 0;
+    virtual void Release() = 0;
     virtual void unknown048() = 0;
     virtual void unknown050() = 0;
-    virtual void unknown058() = 0;
-    virtual void unknown060(Entry* buffer) = 0;
+    virtual void Realloc() = 0;
+    virtual void Free(Entry* buffer) = 0;
 };
 
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_HashSet_dtor_FontGlyphPacker(Object* object)
 {
@@ -865,7 +865,7 @@ void Scaleform_HashSet_dtor_FontGlyphPacker(Object* object)
                 object->buffer[i].unknown010 = -2;
         }
         Entry* buffer = object->buffer;
-        Scaleform_Memory_pGlobalHeap->unknown060(buffer);
+        Scaleform_Memory_pGlobalHeap->Free(buffer);
         object->buffer = NULL;
     }
 }
@@ -886,7 +886,7 @@ struct Object
     Entry* buffer;
 };
 
-struct Allocator
+struct MemoryHeap
 {
     virtual void unknown000() = 0;
     virtual void unknown008() = 0;
@@ -903,7 +903,7 @@ struct Allocator
     virtual void unknown060(Entry* buffer) = 0;
 };
 
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_HashSetBase_dtor_FontGlyphPacker(Object* object)
 {
@@ -925,7 +925,7 @@ void Scaleform_HashSetBase_dtor_FontGlyphPacker(Object* object)
 // @f4 0x14239ef40
 namespace ns_Scaleform_GFx_FontGlyphPacker_dtor {
 
-class Manager
+class MemoryHeap
 {
 public:
     virtual void unk00();
@@ -976,7 +976,7 @@ struct TableRef
                 if (table->entries[index].key != -2)
                     table->entries[index].key = -2;
             }
-            ((Manager*)Scaleform_Memory_pGlobalHeap)->unk60(table);
+            ((MemoryHeap*)Scaleform_Memory_pGlobalHeap)->unk60(table);
             table = 0;
         }
     }
@@ -1178,7 +1178,7 @@ void* Scaleform_RefCountBaseNTS_scalar_deleting_dtor_FontGlyphPacker(void* apThi
 
 // @f4 0x14239f1e0
 namespace ns_Scaleform_GFx_FontGlyphPacker_scalar_deleting_dtor {
-struct DeletingDestructorAllocator
+struct MemoryHeap
 {
     virtual void Slot00() = 0;
     virtual void Slot01() = 0;
@@ -1195,7 +1195,7 @@ struct DeletingDestructorAllocator
     virtual void Free(void* object) = 0;
 };
 
-extern DeletingDestructorAllocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_GFx_FontGlyphPacker_dtor(void* object);
 
 // src: REASONED (destruction followed by optional storage release)
@@ -1376,7 +1376,7 @@ struct Object
     Entry* buffer;
 };
 
-struct Allocator
+struct MemoryHeap
 {
     virtual void unknown000() = 0;
     virtual void unknown008() = 0;
@@ -1393,7 +1393,7 @@ struct Allocator
     virtual void unknown060(Entry* buffer) = 0;
 };
 
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_Hash_Clear_GFx(Object* object)
 {
@@ -1612,7 +1612,7 @@ void Scaleform_ArrayPagedBase_ClearAndRelease_PackType(HeapPointerBlock* self)
 
 // @f4 0x14239f660
 namespace ns_Scaleform_ArrayPagedBase_ClearAndRelease_RectType {
-class GlobalHeap
+class MemoryHeap
 {
 public:
     virtual void V00();
@@ -1630,7 +1630,7 @@ public:
     virtual void Free(void* memory);
 };
 
-extern GlobalHeap* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct PageArray
 {
@@ -2427,7 +2427,7 @@ void* Scaleform_ArrayPagedBase_acquireDataPtr_RectType(Table* self)
 
 // @f4 0x1423a04c0
 namespace ns_Scaleform_ArrayPagedBase_allocatePage_uint {
-class Allocator
+class MemoryHeap
 {
 public:
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
@@ -2438,7 +2438,7 @@ public:
     virtual void* Allocate(void* owner, uint64_t size, uint32_t* event);    // 0x70
 };
 
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct PagedArray
 {

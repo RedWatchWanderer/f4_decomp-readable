@@ -279,13 +279,13 @@ struct __declspec(align(16)) NiPoint3A
 };
 
 // The reference count base inside a reference.
-class CountedBase
+class NiRefObject
 {
 public:
     virtual void Unused();
     virtual void Delete();
 
-    long refCount;
+    long m_uiRefCount;
 };
 
 class TESObjectREFR
@@ -295,7 +295,7 @@ public:
     unsigned long long unk08;
     unsigned long long unk10;
     unsigned long long unk18;
-    CountedBase counted;        // 0x20
+    NiRefObject counted;        // 0x20
     unsigned long long unk30;
     unsigned long long unk38;
     unsigned long long unk40;
@@ -338,12 +338,12 @@ NiPointer<T>& NiPointer<T>::operator=(const NiPointer<T>& rhs)
     if (old != p)
     {
         if (p)
-            _InterlockedIncrement(&p->counted.refCount);
+            _InterlockedIncrement(&p->counted.m_uiRefCount);
         m_pObject = p;
         if (old)
         {
-            CountedBase* pBase = &old->counted;
-            if ((_InterlockedDecrement(&pBase->refCount) & 0x3ff) == 0)
+            NiRefObject* pBase = &old->counted;
+            if ((_InterlockedDecrement(&pBase->m_uiRefCount) & 0x3ff) == 0)
                 pBase->Delete();
         }
     }
@@ -356,13 +356,13 @@ NiPointer<T>& NiPointer<T>::operator=(T* p)
     if (m_pObject != p)
     {
         if (p)
-            _InterlockedIncrement(&p->counted.refCount);
+            _InterlockedIncrement(&p->counted.m_uiRefCount);
         T* old = m_pObject;
         m_pObject = p;
         if (old)
         {
-            CountedBase* pBase = &old->counted;
-            if ((_InterlockedDecrement(&pBase->refCount) & 0x3ff) == 0)
+            NiRefObject* pBase = &old->counted;
+            if ((_InterlockedDecrement(&pBase->m_uiRefCount) & 0x3ff) == 0)
                 pBase->Delete();
         }
     }
@@ -634,7 +634,7 @@ extern "C" void MemoryManager_Deallocate(void* mgr, void* ptr, bool zero);
 extern "C" void QueuedFile_QueueMe(void* handles);
 
 // Reference-counted handle block owned by a queued resource collection.
-struct HandleBlock {
+struct IOTask {
     virtual void DeleteThis(uint32_t freeMem);
     uint8_t pad08[0x28];
     volatile long refCount;
@@ -643,7 +643,7 @@ struct HandleBlock {
 // Queued resource collection (TESQueuedHandles of TESModelDB): vtable at 0, handle block at 8.
 struct QueuedCollection {
     void* vtbl;
-    HandleBlock* handles;
+    IOTask* handles;
 
     void* DeletingDtor(uint32_t flags);
 };
@@ -664,7 +664,7 @@ void* QueuedCollection::DeletingDtor(uint32_t flags)
     if (handles) {
         QueuedFile_QueueMe(handles);
     }
-    HandleBlock* block = handles;
+    IOTask* block = handles;
     if (block && _InterlockedDecrement(&block->refCount) == 0) {
         block->DeleteThis(1);
     }

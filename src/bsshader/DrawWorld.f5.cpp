@@ -1266,7 +1266,7 @@ public:
   struct EffectDesc;
   virtual ~ImageSpaceEffect();
   virtual void Render(BSTriShape *apTriShape, ImageSpaceEffectParam *apParam);
-  virtual void Dispatch(ImageSpaceEffectParam *apParam, bool abCompute, unsigned int auiIndex, EffectDesc *apDesc);
+  virtual void SetupTechnique(ImageSpaceEffectParam *apParam, bool abCompute, unsigned int auiIndex, EffectDesc *apDesc);
   virtual void Setup(ImageSpaceManager *apManager, ImageSpaceEffectParam *apParam);
   virtual void Shutdown();
   virtual void BorrowTextures(ImageSpaceEffectParam *apParam);

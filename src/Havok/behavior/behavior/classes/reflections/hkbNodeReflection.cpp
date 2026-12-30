@@ -23,14 +23,14 @@ void finishLoadedObjecthkbNode(void* apThis)
 namespace ns_cleanupLoadedObjecthkbNode {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkbNode;
 
-struct Object
+struct hkbNode
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbNode(Object* p)
+void cleanupLoadedObjecthkbNode(hkbNode* p)
 {
     p->vf0(0);
 }

@@ -302,31 +302,31 @@ public:
     virtual void GetActive(bool* active);
 };
 
-class MovementGraphInterface
+class IMovementSelectIdle
 {
 public:
-    virtual ~MovementGraphInterface();
-    virtual void V01();
-    virtual void V02();
-    virtual void V03();
-    virtual void V04();
+    virtual ~IMovementSelectIdle();
+    virtual void SelectIdle();
+    virtual void RetrieveIdleData();
+    virtual void PlayIdle();
+    virtual void StopIdle();
     virtual void Activate();
     virtual bool IsReady();
 };
 
-class MovementInterfaceProvider
+class IMovementControllerRegisterInterface
 {
 public:
-    virtual ~MovementInterfaceProvider();
-    virtual void V01();
+    virtual ~IMovementControllerRegisterInterface();
+    virtual void RegisterInterface();
     virtual void V02();
-    virtual MovementGraphInterface* QueryInterface(const void* id);
+    virtual IMovementSelectIdle* QueryInterface(const void* id);
 };
 
-class MovementController
+class IMovementState
 {
 public:
-    virtual ~MovementController();
+    virtual ~IMovementState();
     virtual void V01();
     virtual void V02();
     virtual void V03();
@@ -342,7 +342,7 @@ class MovementHandlerAgentStandard
 public:
     const void* const* vtable;
     void* unk08;
-    MovementController* controller;
+    IMovementState* controller;
     void* unk18;
     void* unk20;
     void* unk28;
@@ -357,7 +357,7 @@ public:
     int state;
     bool unk74;
     void* unk78;
-    MovementInterfaceProvider* provider;
+    IMovementControllerRegisterInterface* provider;
 
     void Init(BSPathingStreamRead& source);
 };
@@ -367,7 +367,7 @@ void MovementHandlerAgentStandard::Init(BSPathingStreamRead& arInitStream)
     bool bmotionDriven = true;
     arInitStream.GetActive(&bmotionDriven);
     if (state == 2 || state == 3) {
-        MovementGraphInterface* graph;
+        IMovementSelectIdle* graph;
         if (provider && (graph = provider->QueryInterface(&IMovementSelectIdle_TypeString)) != 0) {
             if (state == 3 && !graph->IsReady())
                 state = 2;

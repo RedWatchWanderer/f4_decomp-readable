@@ -1556,18 +1556,18 @@ extern "C" void BGSStoryManagerQuestNode_LoadGame(Cls* self, void* stream)
 
 // @f4 0x1407f6580
 namespace ns_BGSStoryManagerQuestNode_lambda_44efb4e8_operator_call {
-struct Owner6 {
+struct BGSBaseAlias {
     virtual void Slot0() = 0;
-    virtual void Slot1() = 0;
-    virtual void Slot2() = 0;
-    virtual void Slot3() = 0;
-    virtual void Slot4() = 0;
-    virtual void Slot5() = 0;
+    virtual void Load() = 0;
+    virtual void InitItem() = 0;
+    virtual void QType() = 0;
+    virtual void QExternalQuest() = 0;
+    virtual void ClearExternalQuest() = 0;
     virtual void Notify() = 0;
 };
 
 // BGSStoryManagerQuestNode_lambda_44efb4e8_operator_call: notify the optional object, then report success.
-int BGSStoryManagerQuestNode_lambda_44efb4e8_operator_call(void* self, Owner6* apAlias)
+int BGSStoryManagerQuestNode_lambda_44efb4e8_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias) apAlias->Notify();
     return BSContainer::Continue;

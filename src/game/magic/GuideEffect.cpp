@@ -449,7 +449,7 @@ namespace ns_BGSSaveGameBuffer_SaveFormID_Hazard_BSUntypedPointerHandle_21_5 {
 // addr: 0x140c5e2b0
 // src: reasoned (BGSSaveGameBuffer::SaveFormID for a Hazard handle; BSHandleRefObject refcount)
 
-struct LocalBSHandleRefObject {
+struct NiRefObject {
     virtual void V00() throw();
     virtual void DeleteThis() throw();
     long m_uiRefCount;                          // 0x08
@@ -457,7 +457,7 @@ struct LocalBSHandleRefObject {
 
 struct LocalHazard {
     char pad00[0x20];
-    LocalBSHandleRefObject handleRefObject; // 0x20
+    NiRefObject handleRefObject; // 0x20
 };
 
 struct LocalBGSSaveGameBuffer;
@@ -472,7 +472,7 @@ void BGSSaveGameBuffer_SaveFormID_Hazard_BSUntypedPointerHandle_21_5(LocalBGSSav
     BGSSaveGameBuffer_SaveFormID_TESForm(buffer, spForm, aiUnusuedMetaDataArg);
     if (spForm)
     {
-        LocalBSHandleRefObject* ref = &spForm->handleRefObject;
+        NiRefObject* ref = &spForm->handleRefObject;
         if ((_InterlockedDecrement(&ref->m_uiRefCount) & 0x3ff) == 0)
             ref->DeleteThis();
     }

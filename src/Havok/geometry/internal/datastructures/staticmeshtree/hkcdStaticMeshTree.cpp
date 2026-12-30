@@ -10,11 +10,11 @@
 
 // @f4 0x14186f230
 namespace ns_hkcdStaticMeshTreeBase_Connectivity_reset {
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void f0() {}
-    virtual void f1() {}
-    virtual void f2() {}
-    virtual void f3() {}
+    virtual void blockAlloc() {}
+    virtual void blockFree() {}
+    virtual void bufAlloc() {}
     virtual void Free(void* ptr, int size) {}
 };
 
@@ -30,7 +30,7 @@ struct hkArray {
     {
         size = 0;
         if (capacityAndFlags >= 0) {
-            ((Allocator*)&hkContainerHeapAllocator_s_alloc)->Free(data, (capacityAndFlags & 0x3fffffff) * (int)sizeof(T));
+            ((hkMemoryAllocator*)&hkContainerHeapAllocator_s_alloc)->Free(data, (capacityAndFlags & 0x3fffffff) * (int)sizeof(T));
         }
         data = 0;
         capacityAndFlags = (int32_t)0x80000000;

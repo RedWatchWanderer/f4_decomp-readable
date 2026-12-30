@@ -22,9 +22,9 @@ public:
     virtual void IsbhkNPCollisionObject(); virtual void CreateClone(); virtual void LoadBinary(); virtual void LinkObject();
     virtual void RegisterStreamables(); virtual void SaveBinary(); virtual void IsEqual(); virtual void ProcessClone();
     virtual void PostLinkObject(); virtual void StreamCanSkip(); virtual void GetStreamableRTTI(); virtual void GetBlockAllocationSize();
-    virtual void GetGroup(); virtual void SetGroup(); virtual void IsNiControllerManager(); virtual void V40();
-    virtual void V41(); virtual void V42(); virtual void V43(); virtual void V44();
-    virtual void V45();
+    virtual void GetGroup(); virtual void SetGroup(); virtual void IsNiControllerManager(); virtual void Start();
+    virtual void Stop(); virtual void Update(); virtual void SetTarget(); virtual void IsTransformController();
+    virtual void IsVertexController();
     virtual float ComputeScaledTime(float fTime);
 
     uint64_t pad08;

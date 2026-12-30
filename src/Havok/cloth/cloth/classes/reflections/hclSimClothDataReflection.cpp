@@ -91,7 +91,7 @@ void finishLoadedObjecthclSimClothData(uint64_t p)
 
 // @f4 0x141e00190
 namespace ns_cleanupLoadedObjecthclSimClothData {
-struct Object
+struct hclSimClothData
 {
     virtual void Call(uint32_t flags); // slot 0
 
@@ -99,7 +99,7 @@ struct Object
 };
 
 // Calls virtual function 0 with 0.
-void Object::cleanupLoadedObjecthclSimClothData()
+void hclSimClothData::cleanupLoadedObjecthclSimClothData()
 {
     Call(0);
 }
@@ -179,11 +179,11 @@ struct TargetArray {
     int32_t count;
 };
 
-struct AllocFunctor {
+struct hkMemoryAllocator {
     virtual void slot0() = 0;
-    virtual void slot1() = 0;
-    virtual void slot2() = 0;
-    virtual void slot3() = 0;
+    virtual void blockAlloc() = 0;
+    virtual void blockFree() = 0;
+    virtual void bufAlloc() = 0;
     virtual void Release(void* block, uint32_t byteCount) = 0;
 };
 
@@ -195,7 +195,7 @@ void hkArray_hclSimClothPose_hkContainerHeapAllocator_dtor(TargetArray* array)
     array->unused = 0;
 
     if (count >= 0) {
-        reinterpret_cast<AllocFunctor&>(hkContainerHeapAllocator_s_alloc).Release(array->data, ((uint32_t)count & 0x3fffffff) * 8);
+        reinterpret_cast<hkMemoryAllocator&>(hkContainerHeapAllocator_s_alloc).Release(array->data, ((uint32_t)count & 0x3fffffff) * 8);
         array->data = 0;
         array->count = (int32_t)0x80000000;
     } else {
@@ -207,16 +207,16 @@ void hkArray_hclSimClothPose_hkContainerHeapAllocator_dtor(TargetArray* array)
 
 // @f4 0x141e003f0
 namespace ns_hkArray_dtor_hclSimClothData {
-struct ScratchAllocator
+struct hkMemoryAllocator
 {
-    virtual ~ScratchAllocator();
+    virtual ~hkMemoryAllocator();
     virtual void* Allocate(uint32_t bytes);
     virtual void Reset();
     virtual void Trim();
     virtual void Release(void* memory, uint32_t bytes);
 };
 
-extern ScratchAllocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 struct ScratchArray
 {
@@ -229,7 +229,7 @@ struct ScratchArray
 
 inline void ReleaseScratchBuffer(void* buffer, uint32_t bytes)
 {
-    ScratchAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
+    hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
     allocator->Release(buffer, bytes);
 }
 
@@ -271,7 +271,7 @@ void hkArray_hclSimClothData_ParticleData_hkContainerHeapAllocator_dtor(PhysicsA
 // @f4 0x141e004f0
 namespace ns_hclSimClothData_CollidableTransformMap_dtor {
 struct CollidableTransformMap;
-struct Object2;
+struct hkMemoryAllocator;
 
 struct CollidableTransformMap
 {
@@ -284,13 +284,13 @@ struct CollidableTransformMap
     int m_offsets_m_capacityAndFlags; // +0x24
 };
 
-struct Object2
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4(void*, int);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void*, int);
 };
 
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
@@ -301,7 +301,7 @@ void hclSimClothData_CollidableTransformMap_dtor(CollidableTransformMap* apArg1)
     apArg1->m_offsets_m_size = 0;
     if (value >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_offsets_m_data, (value & 0x3fffffff) * 0x40);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_offsets_m_data, (value & 0x3fffffff) * 0x40);
     }
     apArg1->m_offsets_m_data = 0;
     apArg1->m_offsets_m_capacityAndFlags = 0x80000000;
@@ -309,7 +309,7 @@ void hclSimClothData_CollidableTransformMap_dtor(CollidableTransformMap* apArg1)
     apArg1->m_transformIndices_m_size = 0;
     if (value2 >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_transformIndices_m_data, (value2 & 0x3fffffff) * 4);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_transformIndices_m_data, (value2 & 0x3fffffff) * 4);
     }
     (&apArg1->m_transformIndices_m_capacityAndFlags)[0] = 0x80000000;
     apArg1->m_transformIndices_m_data = 0;
@@ -611,18 +611,18 @@ void Buffer_Clear(Buffer* self)
 
 // @f4 0x141e00a00
 namespace ns_hkArray_clearAndDeallocate_ParticleData {
-struct Allocator
+struct hkMemoryAllocator
 {
     virtual void unk00();
-    virtual void unk01();
-    virtual void unk02();
-    virtual void unk03();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void Free(void* block, int32_t size); // slot 4
 };
 
-extern Allocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-inline Allocator& GetAllocator()
+inline hkMemoryAllocator& GetAllocator()
 {
     return hkContainerHeapAllocator_s_alloc;
 }

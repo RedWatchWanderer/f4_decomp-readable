@@ -249,7 +249,7 @@ void MovementPlannerAgentNavmeshBounds_UnregisterWithController(Obj* self) { if 
 namespace ns_MovementPlannerAgentNavmeshBounds_Activate {
 class MovementPlannerAgentNavmeshBounds;
 
-struct Source {
+struct IMovementState {
     virtual void Unused0();
     virtual uint32_t GetValue();
 };
@@ -259,7 +259,7 @@ struct Source {
 void MovementPlannerAgentNavmeshBounds_Activate(MovementPlannerAgentNavmeshBounds* object)
 {
     char* bytes = reinterpret_cast<char*>(object);
-    *reinterpret_cast<uint32_t*>(bytes + 0x28) = (*reinterpret_cast<Source**>(bytes + 0x10))->GetValue();
+    *reinterpret_cast<uint32_t*>(bytes + 0x28) = (*reinterpret_cast<IMovementState**>(bytes + 0x10))->GetValue();
 }
 }   // namespace ns_MovementPlannerAgentNavmeshBounds_Activate
 
@@ -339,7 +339,7 @@ void MovementPlannerAgentNavmeshBounds_GetPathManagerAgentType(LocalBSTArray* se
 
 // @f4 0x1425493b0
 namespace ns_MovementPlannerAgentNavmeshBounds_UpdateSmallDelta {
-struct Owner {
+struct IMovementState {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -371,7 +371,7 @@ void BSTArray_AppendTo_VelocityObstacle(void* bounds, void* navmesh);
 // (the pointer just before this base) is active, adds the context's navmesh (+0x58) to the bounds at +0x40.
 void MovementPlannerAgentNavmeshBounds_UpdateSmallDelta(char* base, void* unused, char* arRetData)
 {
-    Owner* owner = *reinterpret_cast<Owner**>(base - 8);
+    IMovementState* owner = *reinterpret_cast<IMovementState**>(base - 8);
     if (owner->IsActive()) {
         BSTArray_AppendTo_VelocityObstacle(base + 0x40, *reinterpret_cast<void**>(arRetData + 0x58));
     }

@@ -38,7 +38,7 @@
 namespace ns_BSPortalGraphEntry_dtor {
 struct BSPortalGraphEntry;
 struct Object2;
-struct Object3;
+struct NiRefObject;
 struct BSMultiBoundRoom;
 
 class BSPortalGraph;
@@ -62,14 +62,14 @@ struct BSPortalGraphEntry
 
 struct Object2
 {
-    Object3* m0;
+    NiRefObject* m0;
 };
 
-struct Object3
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8;
+    virtual void* DeleteThis();
+    int m_uiRefCount;
 };
 
 struct BSMultiBoundRoom
@@ -103,13 +103,13 @@ void BSPortalGraphEntry_dtor(BSPortalGraphEntry* apArg1)
             uint64_t count = (uint32_t)thisPtr->lMultiBoundRoomAccumList_iSize;
             do
             {
-                Object3* ptr = value8->m0;
+                NiRefObject* ptr = value8->m0;
                 if (ptr != 0)
                 {
-                    long refCount = _InterlockedDecrement((long*)&ptr->m8);
+                    long refCount = _InterlockedDecrement((long*)&ptr->m_uiRefCount);
                     if (refCount == 0)
                     {
-                        ptr->vf1();
+                        ptr->DeleteThis();
                     }
                 }
                 value8 = (Object2*)((uint8_t*)value8 + 8);
@@ -411,10 +411,10 @@ void BSPortalGraphEntry::ClearVisibility()
 
 // @f4 0x141cbc080
 namespace ns_BSPortalGraphEntry_SetPortalGraph {
-class DispatchInterface_21 {
+class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 
 void BSPortalGraphEntry_SetPortalGraph(uint64_t self, uint64_t apPortalGraph)
@@ -429,7 +429,7 @@ void BSPortalGraphEntry_SetPortalGraph(uint64_t self, uint64_t apPortalGraph)
     if (atomicValue4 != 0) {
         return;
     }
-    reinterpret_cast<DispatchInterface_21*>(value2)->Invoke();
+    reinterpret_cast<NiRefObject*>(value2)->DeleteThis();
     return;
 }
 }   // namespace ns_BSPortalGraphEntry_SetPortalGraph
@@ -2635,7 +2635,7 @@ namespace ns_BSTScatterTableKernel_GetAt_BSPortalGraph_2 {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSPortalGraph_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)

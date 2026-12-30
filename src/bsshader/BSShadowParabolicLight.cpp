@@ -6,7 +6,7 @@
 // @f4 0x1428dad50
 namespace ns_BSShadowParabolicLight_dtor {
 uint64_t BSShadowLight_dtor(uint64_t);
-class DispatchInterface_2e {
+class BSCullingProcess {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -44,7 +44,7 @@ uint64_t BSShadowParabolicLight_dtor(uint64_t self)
     const uint64_t value261 = *reinterpret_cast<const uint64_t*>(value191 + 0xe0);
     if (!(value261 == 0)) {
         const uint64_t value381 = *reinterpret_cast<const uint64_t*>(value261);
-        reinterpret_cast<DispatchInterface_2e*>(value261)->Invoke(1);
+        reinterpret_cast<BSCullingProcess*>(value261)->Invoke(1);
     }
     const uint64_t value521 = *reinterpret_cast<const uint64_t*>(self + 0x198);
     *reinterpret_cast<uint64_t*>(value521 + 0xe0) = static_cast<uint64_t>(0);

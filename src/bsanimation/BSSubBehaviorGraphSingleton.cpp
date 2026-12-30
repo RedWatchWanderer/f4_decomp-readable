@@ -1508,7 +1508,7 @@ bool NameArray::IsInArray_BSFixedString_BSTArrayHeapAllocator_hkStringPtr(const 
 namespace ns_BSTScatterTableBase_KillTable_SubgraphHandle {
 struct Object;
 struct Object2;
-struct Object3;
+struct IOTask;
 
 struct Object
 {
@@ -1523,15 +1523,15 @@ struct Object
 struct Object2
 {
     uint8_t pad0[0x8];
-    Object3* m8;
+    IOTask* m8;
     void* m10;
 };
 
-struct Object3
+struct IOTask
 {
     virtual void* vf0(int);
     uint8_t pad8[0x28];
-    long m30;
+    long iRefCount;
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -1554,11 +1554,11 @@ void BSTScatterTableBase_KillTable_SubgraphHandle(Object* apArg1, void* aFunctor
                 if (pTable->m10 != zero)
                 {
                     ((void (*)(void*, void*))aFunctor)(pTable, (uint8_t*)pTable + 8);
-                    Object3* value = pTable->m8;
+                    IOTask* value = pTable->m8;
                     pTable->m10 = zero;
                     if (value != nullptr)
                     {
-                        long refCount = _InterlockedDecrement(&value->m30);
+                        long refCount = _InterlockedDecrement(&value->iRefCount);
                         if (refCount == 0)
                         {
                             value->vf0(1);
@@ -2275,7 +2275,7 @@ QueuedSubBehaviorHandles* QueuedSubBehaviorHandles_ctor(QueuedSubBehaviorHandles
 
 // @f4 0x141713460
 namespace ns_BSAutoQueuedResourceCollection_QueuedSubBehaviorHandles_dtor {
-class DispatchInterface_3d {
+class IOTask {
 public:
 
     virtual uint64_t Invoke(uint32_t) = 0;
@@ -2296,7 +2296,7 @@ void BSAutoQueuedResourceCollection_QueuedSubBehaviorHandles_dtor(uint64_t self)
         const uint32_t atomicValue421 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value331 + 0x30)->fetch_sub(1) - 1);
         if (!(atomicValue421 != 0)) {
             const uint64_t value481 = *reinterpret_cast<const uint64_t*>(value331);
-            reinterpret_cast<DispatchInterface_3d*>(value331)->Invoke(1);
+            reinterpret_cast<IOTask*>(value331)->Invoke(1);
         }
     }
 }
@@ -2304,7 +2304,7 @@ void BSAutoQueuedResourceCollection_QueuedSubBehaviorHandles_dtor(uint64_t self)
 
 // @f4 0x141713530
 namespace ns_BSTObjectArena_dtor_BSSubBehaviorGraphSingletonData {
-struct RefObj {
+struct IOTask {
     virtual void DeleteObj(int freeMem);
     uint64_t headerFields[5];
     volatile long refCount;
@@ -2317,7 +2317,7 @@ struct RefObj {
     }
 };
 struct QueueElem {
-    RefObj* ptr;
+    IOTask* ptr;
     ~QueueElem() {
         if (ptr != 0) {
             ptr->DecRef();
@@ -2404,7 +2404,7 @@ struct BSSubBehaviorGraphSingletonData
 
 struct MapEntry
 {
-    uint64_t unk00;
+    uint64_t Name_HeapTypeBits;
     BSSubBehaviorGraphSingletonData* value;
     MapEntry* next;
 };
@@ -2512,7 +2512,7 @@ void NameRefHolder::BSTScatterTableEntry_dtor_hkbAnimationBindingWithTriggers()
 
 // @f4 0x141713920
 namespace ns_CleanupQueue_dtor_BSSubBehaviorGraphSingletonDataQueuePolicy {
-struct RefCounted {
+struct IOTask {
     virtual void DeleteThis(int);
 };
 
@@ -2529,11 +2529,11 @@ __int64 CleanupQueue_dtor_BSSubBehaviorGraphSingletonDataQueuePolicy(__int64 sel
 {
     __int64 zero;
     union {
-    RefCounted* item;
+    IOTask* item;
     unsigned char pad_1[4]; };
     long refs;
 
-    RefCounted** p;
+    IOTask** p;
     int i;
 
 
@@ -2543,7 +2543,7 @@ __int64 CleanupQueue_dtor_BSSubBehaviorGraphSingletonDataQueuePolicy(__int64 sel
     unsigned char popped;
 
     do {
-        item = (RefCounted*)zero;
+        item = (IOTask*)zero;
         popped = QueueWithOverflow_NiPointer_BSSubBehaviorGraphSingletonData_64_Pop(self + 0x80, (__int64)&item);
         if (item != 0) {
             refs = _InterlockedDecrement((long*)((char*)item + 0x30));
@@ -2559,10 +2559,10 @@ __int64 CleanupQueue_dtor_BSSubBehaviorGraphSingletonDataQueuePolicy(__int64 sel
 
     BSTObjectArena_dtor_BSSubBehaviorGraphSingletonData(self + 0xe88);
 
-    p = (RefCounted**)(self + 0x280);
+    p = (IOTask**)(self + 0x280);
     i = 63;
     do {
-        RefCounted* obj = *--p;
+        IOTask* obj = *--p;
         if (obj != 0) {
             refs = _InterlockedDecrement((long*)((char*)obj + 0x30));
             if (refs == 0)
@@ -2596,7 +2596,7 @@ public:
 
 // A reference-counted object with its count at +0x30 that deletes itself through its first virtual (the deleting
 // destructor, flag 1 = free the memory) when the count reaches zero; DecRefCount returns the new count.
-class RefObjectCountAt30
+class IOTask
 {
 public:
 	virtual void* DeletingDestructor(unsigned int a_flags);
@@ -2610,25 +2610,25 @@ public:
 		return count;
 	}
 
-	void*         unk08;       // 08
-	void*         unk10;       // 10
-	void*         unk18;       // 18
-	void*         unk20;       // 20
-	void*         unk28;       // 28
+	void*         iKey;       // 08
+	void*         pLeft;       // 10
+	void*         pRight;       // 18
+	void*         ppRoot;       // 20
+	void*         uiParentAndBlack;       // 28
 	volatile long m_refCount;  // 30
 };
 
 // Sixty-four pointers to such objects; BSTLocklessQueue_ObjMultiProdCons_dtor_NiPointer releases them last to first.
 struct CountAt30PointerArray13a50
 {
-	NiPointer<RefObjectCountAt30> m_items[64];  // 000
+	NiPointer<IOTask> m_items[64];  // 000
 
 	void BSTLocklessQueue_ObjMultiProdCons_dtor_NiPointer();
 };
 
 void CountAt30PointerArray13a50::BSTLocklessQueue_ObjMultiProdCons_dtor_NiPointer()
 {
-	NiPointer<RefObjectCountAt30>* item = m_items + 64;
+	NiPointer<IOTask>* item = m_items + 64;
 	for (int i = 63; i >= 0; --i) {
 		--item;
 		item->Release();
@@ -2654,7 +2654,7 @@ public:
 
 // A reference-counted object with its count at +0x30 that deletes itself through its first virtual (the deleting
 // destructor, flag 1 = free the memory) when the count reaches zero; DecRefCount returns the new count.
-class RefObjectCountAt30
+class IOTask
 {
 public:
 	virtual void* DeletingDestructor(unsigned int a_flags);
@@ -2668,25 +2668,25 @@ public:
 		return count;
 	}
 
-	void*         unk08;       // 08
-	void*         unk10;       // 10
-	void*         unk18;       // 18
-	void*         unk20;       // 20
-	void*         unk28;       // 28
+	void*         iKey;       // 08
+	void*         pLeft;       // 10
+	void*         pRight;       // 18
+	void*         ppRoot;       // 20
+	void*         uiParentAndBlack;       // 28
 	volatile long m_refCount;  // 30
 };
 
 // Sixty-four pointers to such objects; BSTLocklessQueue_ObjQueueBase_dtor_BSSubBehaviorGraphSingletonData releases them last to first.
 struct CountAt30PointerArray13aa0
 {
-	NiPointer<RefObjectCountAt30> m_items[64];  // 000
+	NiPointer<IOTask> m_items[64];  // 000
 
 	void BSTLocklessQueue_ObjQueueBase_dtor_BSSubBehaviorGraphSingletonData();
 };
 
 void CountAt30PointerArray13aa0::BSTLocklessQueue_ObjQueueBase_dtor_BSSubBehaviorGraphSingletonData()
 {
-	NiPointer<RefObjectCountAt30>* item = m_items + 64;
+	NiPointer<IOTask>* item = m_items + 64;
 	for (int i = 63; i >= 0; --i) {
 		--item;
 		item->Release();
@@ -2699,7 +2699,7 @@ namespace ns_BSSubBehaviorGraphSingletonData_dtor {
 struct BSSubBehaviorGraphSingletonData;
 struct Object2;
 struct Object3;
-struct QueuedSubBehaviorHandles;
+struct IOTask;
 
 struct BSSubBehaviorGraphSingletonData
 {
@@ -2707,7 +2707,7 @@ struct BSSubBehaviorGraphSingletonData
     uint8_t pad8[0x38];
     unsigned char m40; // +0x40
     uint8_t pad41[0x117];
-    QueuedSubBehaviorHandles* spSubBehaviorHandles_m_pObject; // +0x158
+    IOTask* spSubBehaviorHandles_m_pObject; // +0x158
     unsigned char m160; // +0x160
     uint8_t pad161[0x17];
     unsigned char m178; // +0x178
@@ -2729,7 +2729,7 @@ struct Object3
     int m10; // +0x10
 };
 
-struct QueuedSubBehaviorHandles
+struct IOTask
 {
     virtual void* vf0(int);
     uint8_t pad8[0x28];
@@ -2801,7 +2801,7 @@ void BSSubBehaviorGraphSingletonData_dtor(BSSubBehaviorGraphSingletonData* apThi
     BSTArrayHeapAllocator_dtor(sub2);
     if (apThis->spSubBehaviorHandles_m_pObject != 0)
     {
-        QueuedSubBehaviorHandles* value24 = apThis->spSubBehaviorHandles_m_pObject;
+        IOTask* value24 = apThis->spSubBehaviorHandles_m_pObject;
         long count0 = _InterlockedDecrement((long*)&apThis->spSubBehaviorHandles_m_pObject->iRefCount);
         if (count0 == 0)
         {
@@ -2907,23 +2907,23 @@ void QueuedSubBehaviorHandles::QueuedSubBehaviorHandles_dtor()
 // @f4 0x141713df0
 namespace ns_BSTSmartPointer_operator_assign_QueuedSubBehaviorHandles {
 // A reference-counted object with a virtual destructor; the count lives at +0x30.  src: modding community (BSIntrusiveRefCounted)
-struct RefObject {
-    virtual ~RefObject();
+struct IOTask {
+    virtual ~IOTask();
     char unknown008[0x28];
     volatile long refCount;
 };
 
 // A counted pointer.  src: modding community (BSTSmartPointer)
 struct RefPtr {
-    RefObject* object;
+    IOTask* object;
 
-    RefPtr* BSTSmartPointer_operator_assign_QueuedSubBehaviorHandles(RefObject* other);
+    RefPtr* BSTSmartPointer_operator_assign_QueuedSubBehaviorHandles(IOTask* other);
 };
 
 // Takes a reference to the new object and releases the old one.
-RefPtr* RefPtr::BSTSmartPointer_operator_assign_QueuedSubBehaviorHandles(RefObject* apRhs)
+RefPtr* RefPtr::BSTSmartPointer_operator_assign_QueuedSubBehaviorHandles(IOTask* apRhs)
 {
-    RefObject* old = object;
+    IOTask* old = object;
     if (apRhs != old) {
         if (apRhs)
             _InterlockedIncrement(&apRhs->refCount);
@@ -2941,7 +2941,7 @@ class hkReferencedObject {
 public:
     virtual void Reserved0();
     virtual void Reserved1();
-    virtual void Reserved2();
+    virtual void getClassType();
     virtual void Destroy();
     union {
         volatile long referenceState;
@@ -2993,17 +2993,17 @@ Reference* Reference::BSTSmartPointer_operator_assign_BSSubBehaviorGraphSingleto
 
 // @f4 0x141713ec0
 namespace ns_NiPointer_BSSubBehaviorGraphSingletonData_operator_assign {
-struct RefCounted
+struct IOTask
 {
 	virtual void* Dtor(unsigned int auiFlags);
 	char pad08[0x28];
 	long iRefCount;
 };
 
-RefCounted** NiPointer_BSSubBehaviorGraphSingletonData_operator_assign(RefCounted** apThis, RefCounted* const* arPtr)
+IOTask** NiPointer_BSSubBehaviorGraphSingletonData_operator_assign(IOTask** apThis, IOTask* const* arPtr)
 {
-	RefCounted* pNew = *arPtr;
-	RefCounted* pOld = *apThis;
+	IOTask* pNew = *arPtr;
+	IOTask* pOld = *apThis;
 	if (pOld != pNew)
 	{
 		if (pNew)
@@ -3018,16 +3018,16 @@ RefCounted** NiPointer_BSSubBehaviorGraphSingletonData_operator_assign(RefCounte
 
 // @f4 0x141713f00
 namespace ns_NiPointer_BSSubBehaviorGraphSingletonData_operator_assign_2 {
-struct RefCounted
+struct IOTask
 {
 	virtual void* Dtor(unsigned int auiFlags);
 	char pad08[0x28];
 	long iRefCount;
 };
 
-RefCounted** NiPointer_BSSubBehaviorGraphSingletonData_operator_assign_2(RefCounted** apThis, RefCounted* apObject)
+IOTask** NiPointer_BSSubBehaviorGraphSingletonData_operator_assign_2(IOTask** apThis, IOTask* apObject)
 {
-	RefCounted* pOld = *apThis;
+	IOTask* pOld = *apThis;
 	if (pOld != apObject)
 	{
 		if (apObject)
@@ -3042,16 +3042,16 @@ RefCounted** NiPointer_BSSubBehaviorGraphSingletonData_operator_assign_2(RefCoun
 
 // @f4 0x141713f40
 namespace ns_NiPointer_QueuedSubBehaviorHandles_operator_assign {
-struct RefCounted
+struct IOTask
 {
 	virtual void* Dtor(unsigned int auiFlags);
 	char pad08[0x28];
 	long iRefCount;
 };
 
-RefCounted** NiPointer_QueuedSubBehaviorHandles_operator_assign(RefCounted** apThis, RefCounted* apObject)
+IOTask** NiPointer_QueuedSubBehaviorHandles_operator_assign(IOTask** apThis, IOTask* apObject)
 {
-	RefCounted* pOld = *apThis;
+	IOTask* pOld = *apThis;
 	if (pOld != apObject)
 	{
 		if (apObject)
@@ -3068,12 +3068,12 @@ RefCounted** NiPointer_QueuedSubBehaviorHandles_operator_assign(RefCounted** apT
 namespace ns_BSAutoQueuedResourceCollection_QueuedSubBehaviorHandles_operator_arrow {
 struct Object;
 struct Object2;
-struct Object3;
+struct IOTask;
 
 struct Object
 {
     uint8_t pad0[0x8];
-    Object3* m8; // +0x8
+    IOTask* m8; // +0x8
     void* m10; // +0x10
     int m18; // +0x18
 };
@@ -3091,11 +3091,11 @@ struct Object2
     void* me0; // +0xe0
 };
 
-struct Object3
+struct IOTask
 {
     virtual void* vf0(int);
     uint8_t pad8[0x28];
-    int m30; // +0x30
+    int iRefCount; // +0x30
 };
 
 
@@ -3132,17 +3132,17 @@ void* BSAutoQueuedResourceCollection_QueuedSubBehaviorHandles_operator_arrow(Obj
         }
         if ((void*)value5 != apArg1->m8)
         {
-            Object3* value7 = apArg1->m8;
+            IOTask* value7 = apArg1->m8;
             if (value5 != 0)
             {
                 void* value6 = apArg1->m8;
                 _InterlockedIncrement((long*)&value5->m30);
-                value7 = (Object3*)value6;
+                value7 = (IOTask*)value6;
             }
-            apArg1->m8 = (Object3*)value5;
+            apArg1->m8 = (IOTask*)value5;
             if (value7 != 0)
             {
-                long count0 = _InterlockedDecrement((long*)&value7->m30);
+                long count0 = _InterlockedDecrement((long*)&value7->iRefCount);
                 if (count0 == 0)
                 {
                     value7->vf0(1);
@@ -3164,7 +3164,7 @@ extern "C" void MemoryManager_Deallocate(void* mgr, void* ptr, bool zero);
 extern "C" void QueuedFile_QueueMe(void* handles);
 
 // Reference-counted handle block owned by a queued resource collection.
-struct HandleBlock {
+struct IOTask {
     virtual void DeleteThis(uint32_t freeMem);
     uint8_t pad08[0x28];
     volatile long refCount;
@@ -3173,7 +3173,7 @@ struct HandleBlock {
 // Queued resource collection (QueuedSubBehaviorHandles of anon b32c14a7): vtable at 0, handle block at 8.
 struct QueuedCollection {
     void* vtbl;
-    HandleBlock* handles;
+    IOTask* handles;
 
     void* DeletingDtor(uint32_t flags);
 };
@@ -3194,7 +3194,7 @@ void* QueuedCollection::DeletingDtor(uint32_t flags)
     if (handles) {
         QueuedFile_QueueMe(handles);
     }
-    HandleBlock* block = handles;
+    IOTask* block = handles;
     if (block && _InterlockedDecrement(&block->refCount) == 0) {
         block->DeleteThis(1);
     }
@@ -3809,7 +3809,7 @@ void BSSubBehaviorGraphSingletonData_CancelSingletonDataTask(void* apArg1)
 // @f4 0x1417153c0
 namespace ns_CleanupQueue_CleanNextItem_BSSubBehaviorGraphSingletonDataQueuePolicy {
 struct Object;
-struct Object2;
+struct IOTask;
 
 struct Object
 {
@@ -3817,22 +3817,22 @@ struct Object
     unsigned char m80; // +0x80
 };
 
-struct Object2
+struct IOTask
 {
     virtual void* unk0(int);
     uint8_t pad8[0x28];
-    int m30; // +0x30
+    int iRefCount; // +0x30
 };
 
 struct Holder
 {
-    Object2* ptr;
+    IOTask* ptr;
 
     void Release()
     {
         if (ptr != 0)
         {
-            long count0 = _InterlockedDecrement((long*)&ptr->m30);
+            long count0 = _InterlockedDecrement((long*)&ptr->iRefCount);
             if (count0 == 0)
                 ptr->unk0(1);
         }
@@ -3854,7 +3854,7 @@ int CleanupQueue_CleanNextItem_BSSubBehaviorGraphSingletonDataQueuePolicy(Object
 
 // @f4 0x1417154a0
 namespace ns_BSTObjectArena_Clear_BSSubBehaviorGraphSingletonData {
-struct RefObj {
+struct IOTask {
     virtual void DeleteObj(int freeMem);
     uint64_t headerFields[5];
     volatile long refCount;
@@ -3867,7 +3867,7 @@ struct RefObj {
     }
 };
 struct QueueElem {
-    RefObj* ptr;
+    IOTask* ptr;
     ~QueueElem() {
         if (ptr != 0) {
             ptr->DecRef();
@@ -3972,7 +3972,7 @@ public:
 
 // A reference-counted object with its count at +0x30 that deletes itself through its first virtual (the deleting
 // destructor, flag 1 = free the memory) when the count reaches zero; DecRefCount returns the new count.
-class RefObjectCountAt30
+class IOTask
 {
 public:
 	virtual void* DeletingDestructor(unsigned int a_flags);
@@ -3986,18 +3986,18 @@ public:
 		return count;
 	}
 
-	void*         unk08;       // 08
-	void*         unk10;       // 10
-	void*         unk18;       // 18
-	void*         unk20;       // 20
-	void*         unk28;       // 28
+	void*         iKey;       // 08
+	void*         pLeft;       // 10
+	void*         pRight;       // 18
+	void*         ppRoot;       // 20
+	void*         uiParentAndBlack;       // 28
 	volatile long m_refCount;  // 30
 };
 
 // One page of the queue: 256 pointers, then the link to the next page.
 struct PointerQueuePageEB30
 {
-	NiPointer<RefObjectCountAt30> m_items[256];  // 000
+	NiPointer<IOTask> m_items[256];  // 000
 	PointerQueuePageEB30*  m_next;        // 800
 };
 
@@ -4013,7 +4013,7 @@ struct PointerQueueEB30
 	void*                   unk10;        // 10
 	void*                   unk18;        // 18
 	void*                   unk20;        // 20
-	NiPointer<RefObjectCountAt30>* m_front;      // 28
+	NiPointer<IOTask>* m_front;      // 28
 	int                     m_count;      // 30
 
 	void BSTObjectArena_ClearFront_BSSubBehaviorGraphSingletonData(bool a_arg);
@@ -4135,16 +4135,16 @@ public:
 };
 
 // Reference counts share one word: the low half counts references, the high half must be non-zero to count.
-class SharedBlock
+class hkReferencedObject
 {
 public:
     virtual void Unk00() = 0;
     virtual void Unk08() = 0;
-    virtual void Unk10() = 0;
+    virtual void getClassType() = 0;
     virtual void DeleteThis() throw() = 0;
 
     union {
-        long counts;  // 08
+        long m_memSizeAndRefCount;  // 08
         struct {
             uint16_t references;  // 08
             uint16_t holders;     // 0A
@@ -4157,20 +4157,20 @@ class SharedRef
 public:
     ~SharedRef() throw()
     {
-        SharedBlock* shared = block;
+        hkReferencedObject* shared = block;
         if (shared && shared->holders != 0) {
             long old;
             long now;
             do {
-                old = shared->counts;
+                old = shared->m_memSizeAndRefCount;
                 now = ((old - 1) ^ old) & 0xffff ^ old;
-            } while (_InterlockedCompareExchange(&shared->counts, now, old) != old);
+            } while (_InterlockedCompareExchange(&shared->m_memSizeAndRefCount, now, old) != old);
             if (static_cast<uint16_t>(now) == 0)
                 shared->DeleteThis();
         }
     }
 
-    SharedBlock* block;  // 00
+    hkReferencedObject* block;  // 00
 };
 
 class NamedSharedEntry
@@ -4363,7 +4363,7 @@ namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_SubgraphHandle_Ni
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_SubgraphHandle_NiPointer_BSSubBehaviorGraphSingleton_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
@@ -4828,30 +4828,30 @@ bool CleanupQueue_ProcessNextItem_BSSubBehaviorGraphSingletonDataQueuePolicy()
 
 // @f4 0x1417168c0
 namespace ns_DoNothingProcessPolicy_ProcessNow {
-struct RefObject
+struct IOTask
 {
     virtual void unknown000(uint32_t decrement) = 0;
     uint8_t unknown008[0x28];
-    long refCount;
+    long iRefCount;
 };
 
 struct RefPointerSlot
 {
-    RefObject* pointer;
+    IOTask* pointer;
 };
 
 uint32_t DoNothingProcessPolicy_ProcessNow(RefPointerSlot* self, RefPointerSlot* aItem, RefPointerSlot* arProcessedItem)
 {
-    RefObject* oldPointer = arProcessedItem->pointer;
-    RefObject* newPointer = aItem->pointer;
+    IOTask* oldPointer = arProcessedItem->pointer;
+    IOTask* newPointer = aItem->pointer;
     if (oldPointer != newPointer)
     {
         if (newPointer != NULL)
-            _InterlockedIncrement(&newPointer->refCount);
+            _InterlockedIncrement(&newPointer->iRefCount);
         arProcessedItem->pointer = newPointer;
         if (oldPointer != NULL)
         {
-            if (_InterlockedDecrement(&oldPointer->refCount) == 0)
+            if (_InterlockedDecrement(&oldPointer->iRefCount) == 0)
                 oldPointer->unknown000(1);
         }
     }

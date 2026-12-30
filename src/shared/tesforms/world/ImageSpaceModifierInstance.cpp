@@ -636,9 +636,9 @@ void ImageSpaceModifierInstanceForm_SetPreviousCrossFadeFromSaveGame(void* objec
 
 // @f4 0x140396f60
 namespace ns_ImageSpaceModifierInstanceForm_TriggerCrossFade {
-struct VObject {
+struct NiRefObject {
     virtual void Unk_00();
-    virtual void Unk_01();
+    virtual void DeleteThis();
 };
 
 extern __int64 ImageSpaceModifierInstanceForm_pCurrentCrossFadeInstance;
@@ -666,7 +666,7 @@ __int64 ImageSpaceModifierInstanceForm_TriggerCrossFade(__int64 apMod, float afF
             if (_InterlockedDecrement((long*)(ptr + 8)) == 0) {
                 ptr3 = ptr2;
                 *(__int64*)ptr3;
-                ((VObject*)ptr3)->Unk_01();
+                ((NiRefObject*)ptr3)->DeleteThis();
             }
         }
     }
@@ -1414,12 +1414,12 @@ struct InterlockedWord4At8 {
 class DispatchInterface_46 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
-class DispatchInterface_31 {
+class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 
 extern unsigned char ImageSpaceModifierInstance_vftable[];
@@ -1435,7 +1435,7 @@ uint64_t ImageSpaceModifierInstance_dtor(uint64_t self)
         const uint32_t atomicValue401 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value231)->value));
         if (!(atomicValue401 != 0)) {
             const uint64_t value461 = *reinterpret_cast<const uint64_t*>(value231);
-            reinterpret_cast<DispatchInterface_31*>(value231)->Invoke();
+            reinterpret_cast<NiRefObject*>(value231)->DeleteThis();
         }
     }
     const uint64_t value521 = *reinterpret_cast<const uint64_t*>(self + 0x18);
@@ -1443,7 +1443,7 @@ uint64_t ImageSpaceModifierInstance_dtor(uint64_t self)
         const uint32_t atomicValue611 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value521)->value));
         if (!(atomicValue611 != 0)) {
             const uint64_t value671 = *reinterpret_cast<const uint64_t*>(value521);
-            reinterpret_cast<DispatchInterface_46*>(value521)->Invoke();
+            reinterpret_cast<DispatchInterface_46*>(value521)->DeleteThis();
         }
     }
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NiRefObject_vftable);

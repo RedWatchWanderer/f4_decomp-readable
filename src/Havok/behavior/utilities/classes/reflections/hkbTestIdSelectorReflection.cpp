@@ -40,14 +40,14 @@ void finishLoadedObjecthkbTestIdSelector(Object* p)
 namespace ns_cleanupLoadedObjecthkbTestIdSelector {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkbTestIdSelector;
 
-struct Object
+struct hkbTestIdSelector
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbTestIdSelector(Object* p)
+void cleanupLoadedObjecthkbTestIdSelector(hkbTestIdSelector* p)
 {
     p->vf0(0);
 }

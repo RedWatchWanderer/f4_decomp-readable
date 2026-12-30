@@ -1188,19 +1188,19 @@ public:
     char worldState[0x80];
     BSReadWriteLock WorldLock;
 };
-class WindListener {
+class hclBSClothParameterizedWindAction {
 public:
     virtual void Slot0();
     virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void apply();
+    virtual void getSpuDispatchId();
+    virtual void isActive();
     virtual void Update(float frameDelta);
 };
 extern hkArray<hclFullClothJob> BSClothJobs_ClothJobA;
-extern WindListener **bhkWorld_WindActionPoolA;
+extern hclBSClothParameterizedWindAction **bhkWorld_WindActionPoolA;
 extern unsigned bhkWorld_uiactionPoolSize, bhkWorld_uiNumClothStepsS;
 extern float bhkWorld_fDeltaTimeS, bhkWorld_fStepTimeS, bhkWorld_fClothUpdateRemainderS, BSTimer_fGlobalTimeMultiplier;
 extern const hkQsTransformf hkQsTransformf_identityStorage_2;
@@ -1237,7 +1237,7 @@ void bhkWorld::InitializeClothJobs(unsigned auiThreadCount) {
         }
         if (bGlobalWindActivated) {
             for (unsigned i = 0; i < bhkWorld_uiactionPoolSize; ++i) {
-                WindListener *listener = bhkWorld_WindActionPoolA[i];
+                hclBSClothParameterizedWindAction *listener = bhkWorld_WindActionPoolA[i];
                 if (listener)
                     listener->Update(delta);
             }

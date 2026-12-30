@@ -634,16 +634,16 @@ void init_bhkConvert_vHk2BSScaleSC_BSAlignBoneModifierInterface()
 
 // @f4 0x142bc3550
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSAlignBoneModifierInterface {
-struct HandleObject
+struct NiRefObject
 {
     virtual void Destroy(uint32_t flags);
     virtual void ReleaseHandle();
-    long referenceState;
+    long m_uiRefCount;
 };
 
 struct HandleEntry
 {
-    HandleObject* object;
+    NiRefObject* object;
     uint64_t handleState;
 };
 
@@ -656,8 +656,8 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSA
     HandleEntry* cursor = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + handleCount;
     do
     {
-        HandleObject* object = (--cursor)->object;
-        if (object && (_InterlockedDecrement(&object->referenceState) & 0x3ff) == 0)
+        NiRefObject* object = (--cursor)->object;
+        if (object && (_InterlockedDecrement(&object->m_uiRefCount) & 0x3ff) == 0)
             object->ReleaseHandle();
     }
     while (--remaining >= 0);

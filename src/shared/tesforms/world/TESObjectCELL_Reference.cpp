@@ -139,7 +139,7 @@ extern "C" uint8_t TESObjectCELL_HasUndeletedReferences(const TESObjectCELL* sel
 namespace ns_TESObjectCELL_CollectRefCounts {
 class TESObjectREFR;
 
-struct HandleRefObject
+struct NiRefObject
 {
     virtual void Unk00();
     virtual void DeleteThis();
@@ -164,7 +164,7 @@ public:
     char pad00[0x10];
     uint32_t flags;                 // 0x10
     char pad14[0x20 - 0x14];
-    HandleRefObject handleRef;   // 0x20
+    NiRefObject handleRef;   // 0x20
     char pad30[0xe0 - 0x30];
     TESObject* pBaseObject;         // 0xe0
 
@@ -957,10 +957,10 @@ struct TESObjectREFR {
     virtual void* v140();
 };
 
-struct Inner {
+struct NiObject {
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void v3();
     virtual void* v4();
 };
@@ -983,13 +983,13 @@ void TESObjectCELL::AddAnimatedRef(TESObjectREFR* apRef)
 {
     ContextSlot context(0x67);
     if (pLoadedData && apRef) {
-        Inner* first = (Inner*)apRef->v140();
+        NiObject* first = (NiObject*)apRef->v140();
         if (first) {
             Key animatedRef;
             uint32_t handle = TESObjectREFR_GetHandle(apRef, &animatedRef)->value;
             animatedRef.extra = 0;
             animatedRef.value = handle;
-            Inner* other = (Inner*)apRef->v140();
+            NiObject* other = (NiObject*)apRef->v140();
             void* obj = other->v4();
             if (obj) {
                 AddUnique_LOADED_CELL_DATA_AnimatedRefObject_BSTArrayHeapAllocator(pLoadedData + 0xf0, &animatedRef);
@@ -2224,22 +2224,22 @@ struct TESBoundObject
     uint8_t cFormType;
 };
 
-struct ReferenceHandle
+struct NiRefObject
 {
-    virtual ~ReferenceHandle();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
 
-    long references;
+    long m_uiRefCount;
 
     void Retain()
     {
-        _InterlockedIncrement(&references);
+        _InterlockedIncrement(&m_uiRefCount);
     }
 
     void Release()
     {
         const long countMask = 0x3ff;
-        if (((_InterlockedExchangeAdd(&references, -1) - 1) & countMask) == 0)
+        if (((_InterlockedExchangeAdd(&m_uiRefCount, -1) - 1) & countMask) == 0)
             DeleteThis();
     }
 };
@@ -2247,7 +2247,7 @@ struct ReferenceHandle
 struct TESObjectREFR
 {
     TESBoundObject form;
-    ReferenceHandle handle;
+    NiRefObject handle;
     uint64_t referenceStorage30;
     uint64_t referenceStorage38;
     uint64_t referenceStorage40;
@@ -2348,10 +2348,10 @@ TESObjectREFR* TESObjectCELL::GetFirstRefrType(uint8_t aType, bool abSkipDeleted
 
 // @f4 0x1403e3500
 namespace ns_TESObjectCELL_RemoveDuplicateReferences {
-struct RefCountBlock {
+struct NiRefObject {
     virtual void unk00();
-    virtual void unk08();
-    long refCount;
+    virtual void DeleteThis();
+    long m_uiRefCount;
 };
 
 struct Object {
@@ -2359,7 +2359,7 @@ struct Object {
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    RefCountBlock refBlock;
+    NiRefObject refBlock;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
@@ -2415,7 +2415,7 @@ int TESObjectCELL_RemoveDuplicateReferences(Object* obj)
     for (; index >= 0; --index) {
         Object* item = obj->array[index];
         if (item) {
-            _InterlockedIncrement(&item->refBlock.refCount);
+            _InterlockedIncrement(&item->refBlock.m_uiRefCount);
 
             void* typeInfo = item->typeInfo;
             if (typeInfo != pDoorMarker &&
@@ -2425,10 +2425,10 @@ int TESObjectCELL_RemoveDuplicateReferences(Object* obj)
                 ExtraDataList_GetPrimitive(item->unk100);
             }
 
-            RefCountBlock* refBlock = &item->refBlock;
-            long remaining = _InterlockedDecrement(&refBlock->refCount);
+            NiRefObject* refBlock = &item->refBlock;
+            long remaining = _InterlockedDecrement(&refBlock->m_uiRefCount);
             if ((remaining & 0x3ff) == 0) {
-                refBlock->unk08();
+                refBlock->DeleteThis();
             }
         }
     }
@@ -3473,7 +3473,7 @@ extern int MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(void* manager, int* state) throw();
 
-class RefCounted
+class NiRefObject
 {
 public:
     virtual void Unk00();
@@ -3492,11 +3492,11 @@ struct Member_BSTObjectArena_QueuedAttachData_BSTObjectArenaHeapAlloc_128_dtor
 
 struct Ptr
 {
-    RefCounted* object;
+    NiRefObject* object;
 
     ~Ptr() throw()
     {
-        RefCounted* p = object;
+        NiRefObject* p = object;
         if (p && AtomicDecrement(&p->refCount) == 0)
             p->DeleteThis();
     }
@@ -3633,156 +3633,156 @@ uint64_t TESObjectCELL_Reference_lambda_929c5b2e_helper_func_cdecl(uint64_t aRef
 
 // @f4 0x1403e4d00
 namespace ns_IsValidAnimRef {
-class Arg1;
+class TESObjectREFR;
 
-class Arg1
+class TESObjectREFR
 {
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
+	virtual void GetFormComponentType();
+	virtual void InitializeDataComponent();
+	virtual void ClearDataComponent();
+	virtual void InitComponent();
 	virtual void V5();
 	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11();
-	virtual void V12();
-	virtual void V13();
-	virtual void V14();
-	virtual void V15();
-	virtual void V16();
-	virtual void V17();
-	virtual void V18();
-	virtual void V19();
-	virtual void V20();
-	virtual void V21();
-	virtual void V22();
-	virtual void V23();
-	virtual void V24();
-	virtual void V25();
-	virtual void V26();
-	virtual void V27();
-	virtual void V28();
-	virtual void V29();
-	virtual void V30();
-	virtual void V31();
-	virtual void V32();
-	virtual void V33();
-	virtual void V34();
-	virtual void V35();
-	virtual void V36();
-	virtual void V37();
-	virtual void V38();
-	virtual void V39();
-	virtual void V40();
-	virtual void V41();
-	virtual void V42();
-	virtual void V43();
-	virtual void V44();
-	virtual void V45();
-	virtual void V46();
-	virtual void V47();
-	virtual void V48();
-	virtual void V49();
+	virtual void InitializeData();
+	virtual void ClearData();
+	virtual void Load();
+	virtual void LoadPartial();
+	virtual void LoadEdit();
+	virtual void CreateDuplicateForm();
+	virtual void AddChange();
+	virtual void RemoveChange();
+	virtual void FindInFileFast();
+	virtual void CheckSaveGame();
+	virtual void SaveGame();
+	virtual void LoadGame();
+	virtual void InitLoadGame();
+	virtual void FinishLoadGame();
+	virtual void Revert();
+	virtual void InitItemImpl();
+	virtual void GetRevertFile();
+	virtual void GetDescriptionOwnerFile();
+	virtual void GetSavedFormType();
+	virtual void GetFormDetailedString();
+	virtual void GetKnown();
+	virtual void GetRandomAnim();
+	virtual void GetPlayable();
+	virtual void IsHeadingMarker();
+	virtual void IsHeadtrackMarker();
+	virtual void GetDangerous();
+	virtual void QHasCurrents();
+	virtual void GetObstacle();
+	virtual void QIsLODLandObject();
+	virtual void GetOnLocalMap();
+	virtual void GetMustUpdate();
+	virtual void SetOnLocalMap();
+	virtual void GetIgnoredBySandbox();
+	virtual void SetDelete();
+	virtual void SetAltered();
+	virtual void SaveObjectBound();
+	virtual void LoadObjectBound();
+	virtual void SavePreviewTransform();
+	virtual void LoadPreviewTransform();
+	virtual void IsBoundObject();
+	virtual void IsObject();
+	virtual void IsMagicItem();
+	virtual void IsWater();
 	virtual void V50();
 	virtual void V51();
-	virtual void V52();
-	virtual void V53();
-	virtual void V54();
-	virtual void V55();
-	virtual void V56();
-	virtual void V57();
-	virtual void V58();
-	virtual void V59();
-	virtual void V60();
-	virtual void V61();
-	virtual void V62();
-	virtual void V63();
-	virtual void V64();
-	virtual void V65();
-	virtual void V66();
-	virtual void V67();
-	virtual void V68();
-	virtual void V69();
-	virtual void V70();
-	virtual void V71();
-	virtual void V72();
-	virtual void V73();
-	virtual void V74();
-	virtual void V75();
+	virtual void GetRefCount();
+	virtual void GetTextForParsedSubTag();
+	virtual void Copy();
+	virtual void BelongsInGroup();
+	virtual void CreateGroupData();
+	virtual void GetFormEditorIDLength();
+	virtual void GetFormEditorID();
+	virtual void SetFormEditorID();
+	virtual void IsParentForm();
+	virtual void IsParentFormTree();
+	virtual void IsFormTypeChild();
+	virtual void LoopingActivate();
+	virtual void Activate();
+	virtual void SetFormID();
+	virtual void GetObjectTypeName();
+	virtual void QAvailableInGame();
+	virtual void GetObjectTemplate();
+	virtual void GetPreviewTransform();
+	virtual void GetSoundTagComponent();
+	virtual void GetFilledSlots();
+	virtual void GetFilledSlotsImpl();
+	virtual void GetDesirability();
+	virtual void Predestroy();
+	virtual void PreModelLoaderQueueing();
 	virtual void V76();
 	virtual void V77();
-	virtual void V78();
-	virtual void V79();
-	virtual void V80();
-	virtual void V81();
-	virtual void V82();
-	virtual void V83();
-	virtual void V84();
-	virtual void V85();
-	virtual void V86();
-	virtual void V87();
-	virtual void V88();
-	virtual void V89();
-	virtual void V90();
-	virtual void V91();
-	virtual void V92();
-	virtual void V93();
-	virtual void V94();
-	virtual void V95();
-	virtual void V96();
-	virtual void V97();
-	virtual void V98();
-	virtual void V99();
-	virtual void V100();
-	virtual void V101();
-	virtual void V102();
-	virtual void V103();
-	virtual void V104();
-	virtual void V105();
-	virtual void V106();
-	virtual void V107();
-	virtual void V108();
-	virtual void V109();
-	virtual void V110();
-	virtual void V111();
+	virtual void IsTalking();
+	virtual void ForceEditorLocation();
+	virtual void Update3DPosition();
+	virtual void UpdateSoundCallBack();
+	virtual void SetDialoguewithPlayer();
+	virtual void AddDynamicIdleCRC();
+	virtual void GetPreviousDynamicIdleCRCS();
+	virtual void GetFullLODRef();
+	virtual void SetFullLODRef();
+	virtual void GetSequencer();
+	virtual void QCanUpdateSync();
+	virtual void GetAllowPromoteToPersistent();
+	virtual void DoesFloat();
+	virtual void CheckForCurrentAliasPackage();
+	virtual void GetCurrentScene();
+	virtual void SetCurrentScene();
+	virtual void UpdateInDialogue();
+	virtual void GetExclusiveBranch();
+	virtual void SetExclusiveBranch();
+	virtual void StopCurrentDialogue();
+	virtual void FadeCurrentDialogue();
+	virtual void PauseCurrentDialogue();
+	virtual void ResumeCurrentDialogue();
+	virtual void SetActorCause();
+	virtual void GetActorCause();
+	virtual void GetActorWidthOrRefDiameter();
+	virtual void GetActorHeightOrRefBound();
+	virtual void GetStartingAngle();
+	virtual void GetStartingLocation();
+	virtual void SetStartingPosition();
+	virtual void UpdateRefLight();
+	virtual void RemoveItem();
+	virtual void AddWornOutfitImpl();
+	virtual void AddWornItem();
 	virtual void V112();
 	virtual void V113();
-	virtual void V114();
-	virtual void V115();
-	virtual void V116();
-	virtual void V117();
-	virtual void V118();
-	virtual void V119();
-	virtual void V120();
-	virtual void V121();
-	virtual void V122();
-	virtual void V123();
-	virtual void V124();
-	virtual void V125();
-	virtual void V126();
-	virtual void V127();
-	virtual void V128();
-	virtual void V129();
-	virtual void V130();
-	virtual void V131();
-	virtual void V132();
-	virtual void V133();
-	virtual void V134();
-	virtual void V135();
-	virtual void V136();
-	virtual void V137();
-	virtual void V138();
+	virtual void SetEquipStateLocked();
+	virtual void SendContainerChangedEvent();
+	virtual void UnequipArmorFromSlot();
+	virtual void RemoveAllObjectsWorn();
+	virtual void PostRemoveWornObject();
+	virtual void Set3DUpdateFlag();
+	virtual void ClearAll3DUpdateFlags();
+	virtual void AdjustItemWeight();
+	virtual void AddObjecttoContainer();
+	virtual void GetLookingAtLocation();
+	virtual void GetMagicCaster();
+	virtual void GetMagicTarget();
+	virtual void IsChild();
+	virtual void GetTemplateActorBase();
+	virtual void SetTemplateActorBase();
+	virtual void GetFaceNodeSkinned();
+	virtual void GetFaceNode();
+	virtual void ClampToGround();
+	virtual void DetachHavok();
+	virtual void InitHavok();
+	virtual void Load3D();
+	virtual void Release3DRelatedData();
+	virtual void Set3D();
+	virtual void ShouldBackgroundClone();
+	virtual void IsReadyForAttach();
 	virtual void V139();
 	virtual unsigned __int64 V140();
 };
 
-unsigned char IsValidAnimRef(unsigned __int64 apData, Arg1* apRef)
+unsigned char IsValidAnimRef(unsigned __int64 apData, TESObjectREFR* apRef)
 {
 	if (apData)
 	{
@@ -4716,7 +4716,7 @@ struct MapKey {
 struct MapEntry {
     MapKey key;
     uint32_t value;
-    uint32_t unk0c;
+    uint32_t Flags;
     MapEntry* next;
 };
 
@@ -5871,7 +5871,7 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* manager, int* state) throw();
 void MemoryManager_Deallocate(void* manager, void* memory, bool aligned) throw();
 
-class Counted
+class NiRefObject
 {
 public:
     virtual void v0();
@@ -5884,7 +5884,7 @@ void BSTObjectArena_QueuedAttachData_BSTObjectArenaHeapAlloc_128_dtor(Member* me
 
 struct Node
 {
-    Counted* owner;   // 0x00
+    NiRefObject* owner;   // 0x00
     char pad08[8];
     char member[1];             // 0x10
 };
@@ -5895,7 +5895,7 @@ void std_unique_ptr_dtor_QueuedNodeAttaches(Node** holder)
     if (node)
     {
         BSTObjectArena_QueuedAttachData_BSTObjectArenaHeapAlloc_128_dtor((Member*)node->member);
-        Counted* o = node->owner;
+        NiRefObject* o = node->owner;
         if (o && _InterlockedDecrement(&o->refCount) == 0)
             o->Destroy();
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -5908,10 +5908,10 @@ void std_unique_ptr_dtor_QueuedNodeAttaches(Node** holder)
 // @f4 0x1403e7750
 namespace ns_QueuedNodeAttaches_dtor {
 uint64_t BSTObjectArena_QueuedAttachData_BSTObjectArenaHeapAlloc_128_dtor(uint64_t);
-class DispatchInterface_28 {
+class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 
 uint64_t QueuedNodeAttaches_dtor(uint64_t self)
@@ -5925,7 +5925,7 @@ uint64_t QueuedNodeAttaches_dtor(uint64_t self)
     if (atomicValue3 != 0) {
         return callResult1;
     }
-    return reinterpret_cast<DispatchInterface_28*>(value2)->Invoke();
+    return reinterpret_cast<NiRefObject*>(value2)->DeleteThis();
 }
 }   // namespace ns_QueuedNodeAttaches_dtor
 
@@ -6057,7 +6057,7 @@ int AnimationSystemUtils_VisithkbGraphFunctor_operator_call_FindUserControlledCl
 // @f4 0x1403e7a60
 namespace ns_std_default_delete_QueuedNodeAttaches_operator_call {
 struct Arg1;
-class Type1_0;
+class NiRefObject;
 
 struct Member10_Arg1
 {
@@ -6066,17 +6066,17 @@ struct Member10_Arg1
 
 struct Arg1
 {
-	Type1_0* p0;
+	NiRefObject* p0;
 	char pad08[0x8];
 	Member10_Arg1 k10;
 };
 
-class Type1_0
+class NiRefObject
 {
 
 public:
 	virtual void V0();
-	virtual void V1();
+	virtual void DeleteThis();
 	volatile long u8;
 };
 
@@ -6090,12 +6090,12 @@ void std_default_delete_QueuedNodeAttaches_operator_call(void*, Arg1* _Ptr)
 	if (_Ptr)
 	{
 	BSTObjectArena_QueuedAttachData_BSTObjectArenaHeapAlloc_128_dtor(&_Ptr->k10);
-	Type1_0* v0 = _Ptr->p0;
+	NiRefObject* v0 = _Ptr->p0;
 	if (v0)
 	{
 	if (!_InterlockedDecrement(&v0->u8))
 	{
-	v0->V1();
+	v0->DeleteThis();
 	}
 	}
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -7020,7 +7020,7 @@ namespace ns_BSTArray_Clear_QueuedNodeAttaches {
 struct Object;
 struct Object2;
 struct Object3;
-struct Object4;
+struct NiRefObject;
 
 struct Object
 {
@@ -7036,16 +7036,16 @@ struct Object2
 
 struct Object3
 {
-    Object4* m0; // +0x0
+    NiRefObject* m0; // +0x0
     uint8_t pad8[0x8];
     unsigned char m10; // +0x10
 };
 
-struct Object4
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8; // +0x8
+    virtual void* DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -7078,11 +7078,11 @@ void BSTArray_Clear_QueuedNodeAttaches(Object* apArg1, unsigned char abFreeMemor
                     BSTObjectArena_QueuedAttachData_BSTObjectArenaHeapAlloc_128_dtor(&cur->m0->m10);
                     if (value5->m0 != 0)
                     {
-                        Object4* value7 = value5->m0;
-                        long count0 = _InterlockedDecrement((long*)&value5->m0->m8);
+                        NiRefObject* value7 = value5->m0;
+                        long count0 = _InterlockedDecrement((long*)&value5->m0->m_uiRefCount);
                         if (count0 == 0)
                         {
-                            value7->vf1();
+                            value7->DeleteThis();
                         }
                     }
                     if (MemoryManager_Instance_uiinitFence != 2)

@@ -87,13 +87,13 @@ uint32_t RagdollSystemUtils_AddRagdollToWorldFunctor_operator_call(AnyPassedVisi
 // @f4 0x140821160
 namespace ns_RagdollSystemUtils_SetPhysicsWorldFunctor_operator_call {
 // src: reasoned name. The items visited (virtual slot 5).
-class VisitedSlot5 {
+class BSIRagdollDriver {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
+    virtual void HasRagdollImpl();
+    virtual void GetWroteTransformToCharacterImpl();
+    virtual void AddRagdollToPhysicsWorldImpl();
+    virtual void RemoveRagdollFromPhysicsWorldImpl();
     virtual void Visit(void* argument);  // 05 (reasoned name)
 };
 
@@ -105,7 +105,7 @@ struct VisitFunctor {
 
 // src: reasoned name (one instance of a functor template). Visits the item with the stored argument when there is
 // one and notes it; asks to continue.
-uint32_t RagdollSystemUtils_SetPhysicsWorldFunctor_operator_call(VisitFunctor* functor, VisitedSlot5* const* aspGraph)
+uint32_t RagdollSystemUtils_SetPhysicsWorldFunctor_operator_call(VisitFunctor* functor, BSIRagdollDriver* const* aspGraph)
 {
     if (*aspGraph) {
         (*aspGraph)->Visit(functor->argument);
@@ -147,15 +147,15 @@ uint32_t RagdollSystemUtils_ResetRagdollFunctor_operator_call(FlaggedRunVisitor*
 // @f4 0x1408211c0
 namespace ns_RagdollSystemUtils_InitRagdollFunctor_operator_call {
 // src: reasoned name. The objects the functor visits; it calls their virtual slot 7.
-class VisitedObjectSlot7 {
+class BSIRagdollDriver {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
+    virtual void HasRagdollImpl();
+    virtual void GetWroteTransformToCharacterImpl();
+    virtual void AddRagdollToPhysicsWorldImpl();
+    virtual void RemoveRagdollFromPhysicsWorldImpl();
+    virtual void SetPhysicsWorldImpl();
+    virtual void ResetRagdollImpl();
     virtual void Visit();  // 07 (reasoned name)
 };
 
@@ -166,7 +166,7 @@ struct VisitAnyFunctor {
 
 // src: reasoned name (one instance of a functor template). Visits the object when there is one and notes it;
 // always asks to continue.
-uint32_t RagdollSystemUtils_InitRagdollFunctor_operator_call(VisitAnyFunctor* functor, VisitedObjectSlot7** aspGraph)
+uint32_t RagdollSystemUtils_InitRagdollFunctor_operator_call(VisitAnyFunctor* functor, BSIRagdollDriver** aspGraph)
 {
     if (*aspGraph) {
         (*aspGraph)->Visit();
@@ -179,16 +179,16 @@ uint32_t RagdollSystemUtils_InitRagdollFunctor_operator_call(VisitAnyFunctor* fu
 // @f4 0x1408211f0
 namespace ns_RagdollSystemUtils_UpdateRagdollConstraints_operator_call {
 // src: reasoned name. The objects the functor visits; it calls their virtual slot 8.
-class VisitedObjectSlot8 {
+class BSIRagdollDriver {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
+    virtual void HasRagdollImpl();
+    virtual void GetWroteTransformToCharacterImpl();
+    virtual void AddRagdollToPhysicsWorldImpl();
+    virtual void RemoveRagdollFromPhysicsWorldImpl();
+    virtual void SetPhysicsWorldImpl();
+    virtual void ResetRagdollImpl();
+    virtual void InitRagdollImpl();
     virtual void Visit();  // 08 (reasoned name)
 };
 
@@ -199,7 +199,7 @@ struct VisitAnyFunctor {
 
 // src: reasoned name (one instance of a functor template). Visits the object when there is one and notes it;
 // always asks to continue.
-uint32_t RagdollSystemUtils_UpdateRagdollConstraints_operator_call(VisitAnyFunctor* functor, VisitedObjectSlot8** aspGraph)
+uint32_t RagdollSystemUtils_UpdateRagdollConstraints_operator_call(VisitAnyFunctor* functor, BSIRagdollDriver** aspGraph)
 {
     if (*aspGraph) {
         (*aspGraph)->Visit();
@@ -250,17 +250,17 @@ uint32_t ApplyModeVisitor::RagdollSystemUtils_SetRagdollGraphSyncFunctor_operato
 // @f4 0x140821250
 namespace ns_RagdollSystemUtils_ChangeMotionOnAttachments_operator_call {
 // src: reasoned name. The items visited (virtual slot 9).
-class VisitedSlot9 {
+class BSIRagdollDriver {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
+    virtual void HasRagdollImpl();
+    virtual void GetWroteTransformToCharacterImpl();
+    virtual void AddRagdollToPhysicsWorldImpl();
+    virtual void RemoveRagdollFromPhysicsWorldImpl();
+    virtual void SetPhysicsWorldImpl();
+    virtual void ResetRagdollImpl();
+    virtual void InitRagdollImpl();
+    virtual void UpdateRagdollConstraintsImpl();
     virtual void Visit(uint32_t argument);  // 09 (reasoned name)
 };
 
@@ -272,7 +272,7 @@ struct VisitFunctor {
 
 // src: reasoned name (one instance of a functor template). Visits the item with the stored argument when there is
 // one and notes it; asks to continue.
-uint32_t RagdollSystemUtils_ChangeMotionOnAttachments_operator_call(VisitFunctor* functor, VisitedSlot9* const* aspGraph)
+uint32_t RagdollSystemUtils_ChangeMotionOnAttachments_operator_call(VisitFunctor* functor, BSIRagdollDriver* const* aspGraph)
 {
     if (*aspGraph) {
         (*aspGraph)->Visit(functor->argument);
@@ -285,18 +285,18 @@ uint32_t RagdollSystemUtils_ChangeMotionOnAttachments_operator_call(VisitFunctor
 // @f4 0x140821280
 namespace ns_RagdollSystemUtils_RemoveAttachmentsFromWorldFunctor_operator_call {
 // src: reasoned name. The objects the functor visits; it calls their virtual slot 10.
-class VisitedObjectSlot10 {
+class BSIRagdollDriver {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
+    virtual void HasRagdollImpl();
+    virtual void GetWroteTransformToCharacterImpl();
+    virtual void AddRagdollToPhysicsWorldImpl();
+    virtual void RemoveRagdollFromPhysicsWorldImpl();
+    virtual void SetPhysicsWorldImpl();
+    virtual void ResetRagdollImpl();
+    virtual void InitRagdollImpl();
+    virtual void UpdateRagdollConstraintsImpl();
+    virtual void ChangeMotionOnAttachmentsImpl();
     virtual void Visit();  // 0A (reasoned name)
 };
 
@@ -307,7 +307,7 @@ struct VisitAnyFunctor {
 
 // src: reasoned name (one instance of a functor template). Visits the object when there is one and notes it;
 // always asks to continue.
-uint32_t RagdollSystemUtils_RemoveAttachmentsFromWorldFunctor_operator_call(VisitAnyFunctor* functor, VisitedObjectSlot10** aspGraph)
+uint32_t RagdollSystemUtils_RemoveAttachmentsFromWorldFunctor_operator_call(VisitAnyFunctor* functor, BSIRagdollDriver** aspGraph)
 {
     if (*aspGraph) {
         (*aspGraph)->Visit();
@@ -320,19 +320,19 @@ uint32_t RagdollSystemUtils_RemoveAttachmentsFromWorldFunctor_operator_call(Visi
 // @f4 0x1408212b0
 namespace ns_RagdollSystemUtils_RestoreOriginalMassInRagdollFunctor_operator_call {
 // src: reasoned name. The objects the functor visits; it calls their virtual slot 11.
-class VisitedObjectSlot11 {
+class BSIRagdollDriver {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0A();
+    virtual void HasRagdollImpl();
+    virtual void GetWroteTransformToCharacterImpl();
+    virtual void AddRagdollToPhysicsWorldImpl();
+    virtual void RemoveRagdollFromPhysicsWorldImpl();
+    virtual void SetPhysicsWorldImpl();
+    virtual void ResetRagdollImpl();
+    virtual void InitRagdollImpl();
+    virtual void UpdateRagdollConstraintsImpl();
+    virtual void ChangeMotionOnAttachmentsImpl();
+    virtual void RemoveAttachmentsFromWorldImpl();
     virtual void Visit();  // 0B (reasoned name)
 };
 
@@ -343,7 +343,7 @@ struct VisitAnyFunctor {
 
 // src: reasoned name (one instance of a functor template). Visits the object when there is one and notes it;
 // always asks to continue.
-uint32_t RagdollSystemUtils_RestoreOriginalMassInRagdollFunctor_operator_call(VisitAnyFunctor* functor, VisitedObjectSlot11** aspGraph)
+uint32_t RagdollSystemUtils_RestoreOriginalMassInRagdollFunctor_operator_call(VisitAnyFunctor* functor, BSIRagdollDriver** aspGraph)
 {
     if (*aspGraph) {
         (*aspGraph)->Visit();
@@ -356,21 +356,21 @@ uint32_t RagdollSystemUtils_RestoreOriginalMassInRagdollFunctor_operator_call(Vi
 // @f4 0x1408212e0
 namespace ns_RagdollSystemUtils_EaseInRagdollConstraints_operator_call {
 // src: reasoned name. The items visited (virtual slot 13).
-class VisitedSlot13 {
+class BSIRagdollDriver {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0A();
-    virtual void Unk0B();
-    virtual void Unk0C();
+    virtual void HasRagdollImpl();
+    virtual void GetWroteTransformToCharacterImpl();
+    virtual void AddRagdollToPhysicsWorldImpl();
+    virtual void RemoveRagdollFromPhysicsWorldImpl();
+    virtual void SetPhysicsWorldImpl();
+    virtual void ResetRagdollImpl();
+    virtual void InitRagdollImpl();
+    virtual void UpdateRagdollConstraintsImpl();
+    virtual void ChangeMotionOnAttachmentsImpl();
+    virtual void RemoveAttachmentsFromWorldImpl();
+    virtual void RestoreOriginalMassInRagdollImpl();
+    virtual void SetRagdollTargetSyncImpl();
     virtual void Visit(float argument);  // 0D (reasoned name)
 };
 
@@ -382,7 +382,7 @@ struct VisitFunctor {
 
 // src: reasoned name (one instance of a functor template). Visits the item with the stored argument when there is
 // one and notes it; asks to continue.
-uint32_t RagdollSystemUtils_EaseInRagdollConstraints_operator_call(VisitFunctor* functor, VisitedSlot13* const* aspGraph)
+uint32_t RagdollSystemUtils_EaseInRagdollConstraints_operator_call(VisitFunctor* functor, BSIRagdollDriver* const* aspGraph)
 {
     if (*aspGraph) {
         (*aspGraph)->Visit(functor->argument);
@@ -395,22 +395,22 @@ uint32_t RagdollSystemUtils_EaseInRagdollConstraints_operator_call(VisitFunctor*
 // @f4 0x140821310
 namespace ns_RagdollSystemUtils_SetUnlockedBoneConstraintsEnabledFunctor_operator_call {
 // src: reasoned name. The items visited (virtual slot 14).
-class VisitedSlot14 {
+class BSIRagdollDriver {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0A();
-    virtual void Unk0B();
-    virtual void Unk0C();
-    virtual void Unk0D();
+    virtual void HasRagdollImpl();
+    virtual void GetWroteTransformToCharacterImpl();
+    virtual void AddRagdollToPhysicsWorldImpl();
+    virtual void RemoveRagdollFromPhysicsWorldImpl();
+    virtual void SetPhysicsWorldImpl();
+    virtual void ResetRagdollImpl();
+    virtual void InitRagdollImpl();
+    virtual void UpdateRagdollConstraintsImpl();
+    virtual void ChangeMotionOnAttachmentsImpl();
+    virtual void RemoveAttachmentsFromWorldImpl();
+    virtual void RestoreOriginalMassInRagdollImpl();
+    virtual void SetRagdollTargetSyncImpl();
+    virtual void EaseInConstraintsImpl();
     virtual void Visit(uint8_t argument);  // 0E (reasoned name)
 };
 
@@ -422,7 +422,7 @@ struct VisitFunctor {
 
 // src: reasoned name (one instance of a functor template). Visits the item with the stored argument when there is
 // one and notes it; asks to continue.
-uint32_t RagdollSystemUtils_SetUnlockedBoneConstraintsEnabledFunctor_operator_call(VisitFunctor* functor, VisitedSlot14* const* aspGraph)
+uint32_t RagdollSystemUtils_SetUnlockedBoneConstraintsEnabledFunctor_operator_call(VisitFunctor* functor, BSIRagdollDriver* const* aspGraph)
 {
     if (*aspGraph) {
         (*aspGraph)->Visit(functor->argument);
@@ -435,23 +435,23 @@ uint32_t RagdollSystemUtils_SetUnlockedBoneConstraintsEnabledFunctor_operator_ca
 // @f4 0x140821340
 namespace ns_RagdollSystemUtils_UpdateRagdollConstraintStateFunctor_operator_call {
 // src: reasoned name. The objects the functor visits; it calls their virtual slot 15.
-class VisitedObjectSlot15 {
+class BSIRagdollDriver {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0A();
-    virtual void Unk0B();
-    virtual void Unk0C();
-    virtual void Unk0D();
-    virtual void Unk0E();
+    virtual void HasRagdollImpl();
+    virtual void GetWroteTransformToCharacterImpl();
+    virtual void AddRagdollToPhysicsWorldImpl();
+    virtual void RemoveRagdollFromPhysicsWorldImpl();
+    virtual void SetPhysicsWorldImpl();
+    virtual void ResetRagdollImpl();
+    virtual void InitRagdollImpl();
+    virtual void UpdateRagdollConstraintsImpl();
+    virtual void ChangeMotionOnAttachmentsImpl();
+    virtual void RemoveAttachmentsFromWorldImpl();
+    virtual void RestoreOriginalMassInRagdollImpl();
+    virtual void SetRagdollTargetSyncImpl();
+    virtual void EaseInConstraintsImpl();
+    virtual void SetConstraintsEnabledForUnlockedBonesImpl();
     virtual void Visit();  // 0F (reasoned name)
 };
 
@@ -462,7 +462,7 @@ struct VisitAnyFunctor {
 
 // src: reasoned name (one instance of a functor template). Visits the object when there is one and notes it;
 // always asks to continue.
-uint32_t RagdollSystemUtils_UpdateRagdollConstraintStateFunctor_operator_call(VisitAnyFunctor* functor, VisitedObjectSlot15** aspGraph)
+uint32_t RagdollSystemUtils_UpdateRagdollConstraintStateFunctor_operator_call(VisitAnyFunctor* functor, BSIRagdollDriver** aspGraph)
 {
     if (*aspGraph) {
         (*aspGraph)->Visit();
@@ -475,24 +475,24 @@ uint32_t RagdollSystemUtils_UpdateRagdollConstraintStateFunctor_operator_call(Vi
 // @f4 0x140821370
 namespace ns_RagdollSystemUtils_GetRagdollPoseAABBFunctor_operator_call {
 // src: reasoned name. The items visited (virtual slot 16).
-class VisitedSlot16 {
+class BSIRagdollDriver {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0A();
-    virtual void Unk0B();
-    virtual void Unk0C();
-    virtual void Unk0D();
-    virtual void Unk0E();
-    virtual void Unk0F();
+    virtual void HasRagdollImpl();
+    virtual void GetWroteTransformToCharacterImpl();
+    virtual void AddRagdollToPhysicsWorldImpl();
+    virtual void RemoveRagdollFromPhysicsWorldImpl();
+    virtual void SetPhysicsWorldImpl();
+    virtual void ResetRagdollImpl();
+    virtual void InitRagdollImpl();
+    virtual void UpdateRagdollConstraintsImpl();
+    virtual void ChangeMotionOnAttachmentsImpl();
+    virtual void RemoveAttachmentsFromWorldImpl();
+    virtual void RestoreOriginalMassInRagdollImpl();
+    virtual void SetRagdollTargetSyncImpl();
+    virtual void EaseInConstraintsImpl();
+    virtual void SetConstraintsEnabledForUnlockedBonesImpl();
+    virtual void UpdateRagdollConstraintStateImpl();
     virtual void Visit(void* argument);  // 10 (reasoned name)
 };
 
@@ -504,7 +504,7 @@ struct VisitFunctor {
 
 // src: reasoned name (one instance of a functor template). Visits the item with the stored argument when there is
 // one and notes it; asks to continue.
-uint32_t RagdollSystemUtils_GetRagdollPoseAABBFunctor_operator_call(VisitFunctor* functor, VisitedSlot16* const* aspGraph)
+uint32_t RagdollSystemUtils_GetRagdollPoseAABBFunctor_operator_call(VisitFunctor* functor, BSIRagdollDriver* const* aspGraph)
 {
     if (*aspGraph) {
         (*aspGraph)->Visit(functor->argument);
@@ -611,29 +611,29 @@ uint32_t OfferVisitor::RagdollSystemUtils_RagdollInstanceCreated_operator_call(O
 // @f4 0x140821430
 namespace ns_RagdollSystemUtils_SetRagdollInWorldCacheValue_operator_call {
 // src: reasoned name. The items visited (virtual slot 21).
-class VisitedSlot21 {
+class BSIRagdollDriver {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0A();
-    virtual void Unk0B();
-    virtual void Unk0C();
-    virtual void Unk0D();
-    virtual void Unk0E();
-    virtual void Unk0F();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void Unk13();
-    virtual void Unk14();
+    virtual void HasRagdollImpl();
+    virtual void GetWroteTransformToCharacterImpl();
+    virtual void AddRagdollToPhysicsWorldImpl();
+    virtual void RemoveRagdollFromPhysicsWorldImpl();
+    virtual void SetPhysicsWorldImpl();
+    virtual void ResetRagdollImpl();
+    virtual void InitRagdollImpl();
+    virtual void UpdateRagdollConstraintsImpl();
+    virtual void ChangeMotionOnAttachmentsImpl();
+    virtual void RemoveAttachmentsFromWorldImpl();
+    virtual void RestoreOriginalMassInRagdollImpl();
+    virtual void SetRagdollTargetSyncImpl();
+    virtual void EaseInConstraintsImpl();
+    virtual void SetConstraintsEnabledForUnlockedBonesImpl();
+    virtual void UpdateRagdollConstraintStateImpl();
+    virtual void GetRagdollPoseAABBImpl();
+    virtual void GetRagdollPhysicsWorldImpl();
+    virtual void RagdollInstanceCreatedImpl();
+    virtual void IsPhysicsDrivenImpl();
+    virtual void ReleaseRagdollImpl();
     virtual void Visit(uint8_t argument);  // 15 (reasoned name)
 };
 
@@ -645,7 +645,7 @@ struct VisitFunctor {
 
 // src: reasoned name (one instance of a functor template). Visits the item with the stored argument when there is
 // one and notes it; asks to continue.
-uint32_t RagdollSystemUtils_SetRagdollInWorldCacheValue_operator_call(VisitFunctor* functor, VisitedSlot21* const* aspGraph)
+uint32_t RagdollSystemUtils_SetRagdollInWorldCacheValue_operator_call(VisitFunctor* functor, BSIRagdollDriver* const* aspGraph)
 {
     if (*aspGraph) {
         (*aspGraph)->Visit(functor->argument);

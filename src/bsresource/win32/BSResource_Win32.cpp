@@ -263,20 +263,20 @@ extern "C" void BSFixedString_ctor_char(void* self);
 
 struct LooseFileLocation {
     void* vtable;
-    uint8_t unk08;
+    uint8_t bMounted;
     uint8_t unk09[7];
-    uint64_t unk10;
-    uint32_t unk18;
-    uint8_t unk1c;
+    uint64_t Prefix_pData;
+    uint32_t uiMinimumAsyncPacketSize;
+    uint8_t bAsyncSupported;
 };
 
 extern "C" LooseFileLocation* BSResource_LooseFileLocation_ctor_uint(LooseFileLocation* self, uint32_t apPrefix, uint32_t auiMinimumAsyncPacketSize, bool abAsyncSupported)
 {
-    self->unk08 = 0;
+    self->bMounted = 0;
     self->vtable = &BSResource_LooseFileLocation_vftable;
-    BSFixedString_ctor_char(&self->unk10);
-    self->unk18 = auiMinimumAsyncPacketSize;
-    self->unk1c = abAsyncSupported;
+    BSFixedString_ctor_char(&self->Prefix_pData);
+    self->uiMinimumAsyncPacketSize = auiMinimumAsyncPacketSize;
+    self->bAsyncSupported = abAsyncSupported;
     return self;
 }
 }   // namespace ns_BSResource_LooseFileLocation_ctor_uint
@@ -355,12 +355,12 @@ void BSTSingletonSDMBase_InitSDM_DefaultLocationData()
 // @f4 0x141b885b0
 namespace ns_BSTSingletonSDM_KillSDM_DefaultLocationData {
 // BSResource::`anonymous_namespace'::DefaultLocationData: the singleton object (destroyed through its virtual destructor).
-class BSResource_Anonymous_namespace_DefaultLocationData {
+class DefaultLocationData {
 public:
-    virtual ~BSResource_Anonymous_namespace_DefaultLocationData();
+    virtual ~DefaultLocationData();
 };
 
-extern BSResource_Anonymous_namespace_DefaultLocationData* BSTSingletonSDMBase_pinstanceS_DefaultLocationData_global;  // the singleton, constructed in a static buffer
+extern DefaultLocationData* BSTSingletonSDMBase_pinstanceS_DefaultLocationData_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDM<BSResource::`anonymous_namespace'::DefaultLocationData,BSTSingletonSDMOpStaticBuffer>
 struct BSResource_Anonymous_namespace_DefaultLocationDataSDM {
@@ -372,7 +372,7 @@ struct BSResource_Anonymous_namespace_DefaultLocationDataSDM {
 void BSResource_Anonymous_namespace_DefaultLocationDataSDM::KillSDM()
 {
     if (BSTSingletonSDMBase_pinstanceS_DefaultLocationData_global) {
-        BSTSingletonSDMBase_pinstanceS_DefaultLocationData_global->~BSResource_Anonymous_namespace_DefaultLocationData();
+        BSTSingletonSDMBase_pinstanceS_DefaultLocationData_global->~DefaultLocationData();
         BSTSingletonSDMBase_pinstanceS_DefaultLocationData_global = nullptr;
     }
 }
@@ -381,12 +381,12 @@ void BSResource_Anonymous_namespace_DefaultLocationDataSDM::KillSDM()
 // @f4 0x141b885e0
 namespace ns_BSTSingletonSDMBase_KillSDM_DefaultLocationData {
 // BSResource::`anonymous_namespace'::DefaultLocationData: the singleton object (destroyed through its virtual destructor).
-class BSResource_Anonymous_namespace_DefaultLocationData {
+class DefaultLocationData {
 public:
-    virtual ~BSResource_Anonymous_namespace_DefaultLocationData();
+    virtual ~DefaultLocationData();
 };
 
-extern BSResource_Anonymous_namespace_DefaultLocationData* BSTSingletonSDMBase_pinstanceS_DefaultLocationData_global;  // the singleton, constructed in a static buffer
+extern DefaultLocationData* BSTSingletonSDMBase_pinstanceS_DefaultLocationData_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<BSResource::`anonymous_namespace'::DefaultLocationData,BSTSingletonSDMOpStaticBuffer<BSResource::`anonymous_namespace'::DefaultLocationData>>>
 struct BSResource_Anonymous_namespace_DefaultLocationDataSDMBase {
@@ -398,7 +398,7 @@ struct BSResource_Anonymous_namespace_DefaultLocationDataSDMBase {
 void BSResource_Anonymous_namespace_DefaultLocationDataSDMBase::KillSDM()
 {
     if (BSTSingletonSDMBase_pinstanceS_DefaultLocationData_global) {
-        BSTSingletonSDMBase_pinstanceS_DefaultLocationData_global->~BSResource_Anonymous_namespace_DefaultLocationData();
+        BSTSingletonSDMBase_pinstanceS_DefaultLocationData_global->~DefaultLocationData();
         BSTSingletonSDMBase_pinstanceS_DefaultLocationData_global = nullptr;
     }
 }

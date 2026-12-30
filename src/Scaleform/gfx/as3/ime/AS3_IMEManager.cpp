@@ -126,7 +126,7 @@ NotifyLoadInitCandidateList* Scaleform_GFx_AS3_NotifyLoadInitCandidateList_ctor(
 namespace ns_Scaleform_GFx_ASIMEManager_dtor {
 struct ASIMEManager;
 struct Object2;
-struct Object3;
+struct MemoryHeap;
 struct Object4;
 
 struct ASIMEManager
@@ -156,7 +156,7 @@ struct Object2
     unsigned int m8; // +0x8
 };
 
-struct Object3
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -180,7 +180,7 @@ struct Object4
 };
 
 
-extern Object3* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_GFx_ASIMEManager_vftable[];
 void* Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void*, void*, void*);
 void Scaleform_RefCountImplCore_dtor(void*);
@@ -492,7 +492,7 @@ void* Scaleform_GFx_AS3_NotifyLoadInitC_scalar_deleting_dtor(void* apThis, unsig
 // @f4 0x142419de0
 namespace ns_Scaleform_GFx_AS3_NotifyLoadInitCandidateList_scalar_deleting_dtor {
 uint64_t Scaleform_RefCountImplCore_dtor(uint64_t);
-class DispatchInterface_64 {
+class MemoryHeap {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -535,7 +535,7 @@ uint64_t Scaleform_GFx_AS3_NotifyLoadInitCandidateList_scalar_deleting_dtor(uint
     if (!((static_cast<uint8_t>(arg2) & 1) == 0)) {
         const uint64_t value871 = Scaleform_Memory_pGlobalHeap;
         const uint64_t value971 = *reinterpret_cast<const uint64_t*>(value871);
-        reinterpret_cast<DispatchInterface_64*>(value871)->Invoke(arg1);
+        reinterpret_cast<MemoryHeap*>(value871)->Invoke(arg1);
     }
     return arg1;
 }
@@ -544,14 +544,14 @@ uint64_t Scaleform_GFx_AS3_NotifyLoadInitCandidateList_scalar_deleting_dtor(uint
 // @f4 0x142419e60
 namespace ns_Scaleform_GFx_URLBuilder_scalar_deleting_dtor {
 struct URLBuilder;
-class Type;
+class MemoryHeap;
 
 struct URLBuilder
 {
 	void** pVtable;
 };
 
-class Type
+class MemoryHeap
 {
 
 public:
@@ -570,7 +570,7 @@ public:
 	virtual void V12(URLBuilder*);
 };
 
-extern Type* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern void* Scaleform_GFx_State_vftable[];
 void Scaleform_RefCountImplCore_dtor();
 
@@ -715,12 +715,12 @@ struct IMEManager
 }
 }
 
-struct InvokeObject
+struct Object
 {
   virtual void unused0() = 0;
   virtual void unused1() = 0;
   virtual void unused2() = 0;
-  virtual unsigned char* Invoke(ASString* name, Multiname* multiname, ASValue* result) = 0;
+  virtual unsigned char* SetProperty(ASString* name, Multiname* multiname, ASValue* result) = 0;
 };
 
 extern "C"
@@ -796,8 +796,8 @@ void Scaleform::GFx::AS3::IMEManager::ASRootMovieCreated(Scaleform::Ptr<Scalefor
         functionAddress = entry->fallback;
       if ((functionAddress & 1) != 0)
         --functionAddress;
-      InvokeObject* invokeObject = reinterpret_cast<InvokeObject*>(functionAddress);
-      if (*invokeObject->Invoke(reinterpret_cast<ASString*>(&thisa), &mn1, &asFunc) == 0 && vm->HandleException != 0)
+      Object* invokeObject = reinterpret_cast<Object*>(functionAddress);
+      if (*invokeObject->SetProperty(reinterpret_cast<ASString*>(&thisa), &mn1, &asFunc) == 0 && vm->HandleException != 0)
         Scaleform_GFx_AS3_VM_OutputAndIgnoreException(vm);
     }
 

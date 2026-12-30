@@ -7,14 +7,14 @@
 namespace ns_cleanupLoadedObjecthclUpdateAllVertexFramesOperator {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hclUpdateAllVertexFramesOperator;
 
-struct Object
+struct hclUpdateAllVertexFramesOperator
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthclUpdateAllVertexFramesOperator(Object* p)
+void cleanupLoadedObjecthclUpdateAllVertexFramesOperator(hclUpdateAllVertexFramesOperator* p)
 {
     p->vf0(0);
 }
@@ -87,7 +87,7 @@ void hclUpdateAllVertexFramesOperator_operator_delete(void* p, hk_size_t nbytes)
 
 // @f4 0x141e04390
 namespace ns_hclUpdateAllVertexFramesOperator_scalar_deleting_dtor {
-struct PhysicsAllocator {
+struct hkMemoryAllocator {
     virtual void* Allocate(uint32_t bytes);
     virtual void* Reallocate(void* storage, uint32_t bytes);
     virtual void Free(void* storage, uint32_t bytes);
@@ -95,7 +95,7 @@ struct PhysicsAllocator {
 
 struct PhysicsMemoryRouter {
     unsigned char routerState[0x58];
-    PhysicsAllocator* heap;
+    hkMemoryAllocator* heap;
 };
 
 struct hclUpdateAllVertexFramesOperator {

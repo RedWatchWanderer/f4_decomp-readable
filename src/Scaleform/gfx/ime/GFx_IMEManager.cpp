@@ -743,14 +743,14 @@ void* Scaleform_HashNode_scalar_deleting_dtor_Movie(Object* apArg1, int apArg2)
 // @f4 0x1422e2c70
 namespace ns_Scaleform_GFx_ASIMEManager_IMEFuncHandler_scalar_deleting_dtor {
 struct IMEFuncHandler;
-struct Object2;
+struct MemoryHeap;
 
 struct IMEFuncHandler
 {
     void* m0; // +0x0
 };
 
-struct Object2
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -767,7 +767,7 @@ struct Object2
     virtual void vf12(void*);
 };
 
-extern Object2* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_GFx_FunctionHandler_vftable[];
 void Scaleform_RefCountImplCore_dtor(IMEFuncHandler*, int);
 
@@ -785,9 +785,9 @@ void* Scaleform_GFx_ASIMEManager_IMEFuncHandler_scalar_deleting_dtor(IMEFuncHand
 
 // @f4 0x1422e2cc0
 namespace ns_Scaleform_GFx_IMEManagerBase_scalar_deleting_dtor {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -804,7 +804,7 @@ struct Object
     virtual void vf12(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_GFx_IMEManagerBase_dtor(void*, int);
 
 void* Scaleform_GFx_IMEManagerBase_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1456,8 +1456,8 @@ struct Object;
 struct Object2;
 struct Object3;
 struct Object4;
-struct Object5;
-struct Object6;
+struct DisplayObjectBase;
+struct MemoryHeap;
 
 struct Object3
 {
@@ -1477,10 +1477,10 @@ struct Object4
 {
     int m0;
     uint8_t pad4[0x4];
-    Object5* m8;
+    DisplayObjectBase* m8;
 };
 
-struct Object5
+struct DisplayObjectBase
 {
     virtual void vf0();
     virtual void vf1();
@@ -1567,7 +1567,7 @@ struct Object5
     int m8;
 };
 
-struct Object6
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -1584,7 +1584,7 @@ struct Object6
     virtual void vf12(void*);
 };
 
-extern "C" Object6* Scaleform_Memory_pGlobalHeap;
+extern "C" MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountNTSImpl_Release(void*);
 void Scaleform_GFx_TextField_CommitCompositionString(void*, const wchar_t*, uint64_t);
 uint64_t Scaleform_GFx_TextField_GetBeginIndex(void*);
@@ -1621,7 +1621,7 @@ void IMEManagerBase::FinalizeComposition(const wchar_t* pstr, uint64_t len)
                 {
                     return;
                 }
-                Object5* value3 = hoist0->m8;
+                DisplayObjectBase* value3 = hoist0->m8;
                 hoist0->m8->m8 = hoist0->m8->m8 + 1;
                 ++value3->m8;
                 Scaleform_RefCountNTSImpl_Release(value3);
@@ -1813,8 +1813,8 @@ struct IMEManagerBase;
 struct Object2;
 struct Object3;
 struct Object4;
-struct Object5;
-struct Object6;
+struct DisplayObjectBase;
+struct MemoryHeap;
 
 struct IMEManagerBase
 {
@@ -1838,10 +1838,10 @@ struct Object4
 {
     int m0; // +0x0
     uint8_t pad4[0x4];
-    Object5* m8; // +0x8
+    DisplayObjectBase* m8; // +0x8
 };
 
-struct Object5
+struct DisplayObjectBase
 {
     virtual void vf0();
     virtual void vf1();
@@ -1928,7 +1928,7 @@ struct Object5
     int m8; // +0x8
 };
 
-struct Object6
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -1945,7 +1945,7 @@ struct Object6
     virtual void* vf12(void*);
 };
 
-extern Object6* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void* Scaleform_RefCountNTSImpl_Release(void*);
 void* Scaleform_GFx_TextField_GetCompositionString(void*);
 
@@ -1962,7 +1962,7 @@ void* Scaleform_GFx_IMEManagerBase_GetCompositionString(IMEManagerBase* apArg1)
                 {
                     return 0;
                 }
-                Object5* value3 = sub->m2978->m8;
+                DisplayObjectBase* value3 = sub->m2978->m8;
                 sub->m2978->m8->m8 = sub->m2978->m8->m8 + 1;
                 ++value3->m8;
                 Scaleform_RefCountNTSImpl_Release(value3);
@@ -2205,7 +2205,7 @@ unsigned long Scaleform_GFx_IMEManagerBase_Init(Scaleform::GFx::IMEManagerBase* 
 namespace ns_Scaleform_GFx_IMEManagerBase_IsCandidateListLoaded {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
-struct CandidateList
+struct ASIMEManager
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -2226,13 +2226,13 @@ struct CandidateList
 struct IMEManagerBase
 {
     uint8_t unknown000[0x18];
-    CandidateList* candidateList;
+    ASIMEManager* candidateList;
     bool IsCandidateListLoaded();
 };
 
 bool IMEManagerBase::IsCandidateListLoaded()
 {
-    CandidateList* candidateList = this->candidateList;
+    ASIMEManager* candidateList = this->candidateList;
     if (candidateList != nullptr)
         return candidateList->unknown068();
     return false;

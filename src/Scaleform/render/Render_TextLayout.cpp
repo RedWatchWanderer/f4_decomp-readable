@@ -79,7 +79,7 @@ Builder* Scaleform_Render_TextLayout_Builder_ctor(Builder* self, Allocator* heap
 // @f4 0x1423e5ff0
 namespace ns_Scaleform_Render_TextLayout_dtor {
 struct TextLayout;
-class Type;
+class MemoryHeap;
 
 struct TextLayout
 {
@@ -88,7 +88,7 @@ struct TextLayout
 	unsigned __int64 u70;
 };
 
-class Type
+class MemoryHeap
 {
 
 public:
@@ -108,7 +108,7 @@ public:
 };
 
 extern char Scaleform_Render_TextLayout_vftable[];
-extern Type* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_Render_TextLayout_Clear();
 void Scaleform_RefCountImplCore_dtor(TextLayout*);
 
@@ -1687,7 +1687,7 @@ extern "C" uint64_t Scaleform_Render_TextLayout_ReadNext(TextLayout* self, uint6
 // @f4 0x1423e70c0
 namespace ns_Scaleform_AllocatorBaseLH_74_Realloc {
 // src: Scaleform MemoryHeap (Realloc is virtual 0x58)
-class LocalMemoryHeap
+class MemoryHeap
 {
 public:
     virtual void Unk000();
@@ -1703,7 +1703,7 @@ public:
     virtual void Unk00A();    virtual void* Realloc(void* block, uint64_t newSize); // 0x58
 };
 
-extern LocalMemoryHeap* Scaleform_Memory_pGlobalHeap; // Scaleform::Memory::pGlobalHeap
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap; // Scaleform::Memory::pGlobalHeap
 
 // Reasoned: Scaleform::Memory::Realloc on the global heap.
 void* Scaleform_AllocatorBaseLH_74_Realloc(void* p, uint64_t newSize)

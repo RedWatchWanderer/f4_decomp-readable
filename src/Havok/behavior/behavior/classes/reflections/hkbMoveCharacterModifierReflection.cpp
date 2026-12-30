@@ -21,14 +21,14 @@ void finishLoadedObjecthkbMoveCharacterModifier(void* p)
 namespace ns_cleanupLoadedObjecthkbMoveCharacterModifier {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkbMoveCharacterModifier;
 
-struct Object
+struct hkbMoveCharacterModifier
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbMoveCharacterModifier(Object* p)
+void cleanupLoadedObjecthkbMoveCharacterModifier(hkbMoveCharacterModifier* p)
 {
     p->vf0(0);
 }

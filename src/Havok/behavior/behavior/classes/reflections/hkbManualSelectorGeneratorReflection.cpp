@@ -19,14 +19,14 @@ void finishLoadedObjecthkbManualSelectorGenerator(void* apThis)
 namespace ns_cleanupLoadedObjecthkbManualSelectorGenerator {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkbManualSelectorGenerator;
 
-struct Object
+struct hkbManualSelectorGenerator
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbManualSelectorGenerator(Object* p)
+void cleanupLoadedObjecthkbManualSelectorGenerator(hkbManualSelectorGenerator* p)
 {
     p->vf0(0);
 }

@@ -142,17 +142,17 @@ struct StatBindings;
 struct StatBinding;
 typedef void (*ReleaseStatBinding)(StatBinding*, void**);
 
-struct RefCounted
+struct IVirtualMachine
 {
-    virtual ~RefCounted();
-    long referenceCount;
+    virtual ~IVirtualMachine();
+    long uiRefCount;
 };
 
 struct TrackedStatsEventHandler
 {
     const void* const* dispatch;
     ScriptVM* vm;
-    RefCounted* listener;
+    IVirtualMachine* listener;
     void* eventSource;
     void* subscription;
 
@@ -175,8 +175,8 @@ void GameScript_TrackedStatsEventHandler_dtor(TrackedStatsEventHandler* handler)
     handler->dispatch = GameScript_TrackedStatsEventHandler_vftable;
     BSTScatterTableBase_KillTable_StatsEventList(handler->Bindings(), BSTScatterTableKernel_NoOpFunctor_StatsEventList_address, true);
 
-    RefCounted* listener = handler->listener;
-    if (listener && _InterlockedDecrement(&listener->referenceCount) == 0)
+    IVirtualMachine* listener = handler->listener;
+    if (listener && _InterlockedDecrement(&listener->uiRefCount) == 0)
         delete listener;
 
     handler->dispatch = BSTEventSink_TESTrackedStatsEvent_vftable;
@@ -880,10 +880,10 @@ namespace Internal
 
 // @f4 0x141475550
 namespace ns_GameScript_Internal_StatsEventList_SaveEmpty {
-struct WriteBuffer
+struct StreamBuffer
 {
     uint8_t unknown000[0x10];
-    int* writePointer;
+    int* pHead;
 };
 
 class BSStorage
@@ -897,7 +897,7 @@ public:
     virtual int Write(int count, int* value);
 
     uint8_t unknown008Bytes[0x8];
-    WriteBuffer* upStreamBuffer;
+    StreamBuffer* upStreamBuffer;
     uint8_t UseStreamBuffer;
 };
 
@@ -912,9 +912,9 @@ bool GameScript_Internal_StatsEventList_SaveEmpty(BSStorage& object)
     int result = BSStorage_PrepareStreamBuffer(&object, 4);
     if (result == 0)
     {
-        WriteBuffer* buffer = object.upStreamBuffer;
-        *buffer->writePointer = value;
-        ++buffer->writePointer;
+        StreamBuffer* buffer = object.upStreamBuffer;
+        *buffer->pHead = value;
+        ++buffer->pHead;
     }
     return result == 0;
 }
@@ -1351,9 +1351,9 @@ namespace ns_BGSGameScriptTrackedStatsEventHandler_lambda_a46d6316_operator_call
 extern "C" void BSTArray_ConditionalRemove_lambda_1c5c8b85(void* self, void* desc, uint8_t flag);
 
 struct Desc {
-    void* unk00;
-    uint32_t unk08;
-    uint32_t unk0c;
+    void* pJobList;
+    uint32_t JobIndexStart;
+    uint32_t SignalIndexStart;
     void* unk10;
 };
 
@@ -1361,8 +1361,8 @@ extern "C" void BGSGameScriptTrackedStatsEventHandler_lambda_a46d6316_operator_c
 {
     Desc desc;
     void* a = *reinterpret_cast<void**>(self);
-    desc.unk00 = a;
-    desc.unk08 = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(a) + 8);
+    desc.pJobList = a;
+    desc.JobIndexStart = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(a) + 8);
     void* b = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 8);
     desc.unk10 = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(b) + 0x10);
     void* target = *reinterpret_cast<void**>(aspList);
@@ -1873,14 +1873,14 @@ struct Holder {
 
 struct Visitor {
     uint64_t f00;
-    void* f08;
-    void* f10;
+    void* visited;
+    void* m_state;
     Holder* f18;
 };
 
 extern "C" {
 const char* __fastcall BSFixedString_QString(const BSFixedString* s);
-void __fastcall GameScript_Internal_StatsEventList_DumpEventInformationToLog(void* obj, const char* name, const char* keyStr, uint64_t f00, void* f08, void* f10);
+void __fastcall GameScript_Internal_StatsEventList_DumpEventInformationToLog(void* obj, const char* name, const char* keyStr, uint64_t f00, void* visited, void* m_state);
 }
 
 void BSTScatterTableBase_ForEachImpl_lambda_0fa7dd75(Table* table, Visitor* aFunctor) {
@@ -1890,7 +1890,7 @@ void BSTScatterTableBase_ForEachImpl_lambda_0fa7dd75(Table* table, Visitor* aFun
         if (it.cur->val) {
             const char* keyStr = BSFixedString_QString(&it.cur->key);
             const char* name = aFunctor->f18->name ? aFunctor->f18->name : "";
-            GameScript_Internal_StatsEventList_DumpEventInformationToLog(it.cur->val, name, keyStr, aFunctor->f00, aFunctor->f08, aFunctor->f10);
+            GameScript_Internal_StatsEventList_DumpEventInformationToLog(it.cur->val, name, keyStr, aFunctor->f00, aFunctor->visited, aFunctor->m_state);
         }
         it.Advance();
     }
@@ -2176,65 +2176,65 @@ struct MessageObject {
 class IVirtualMachine {
 public:
     virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
+    virtual void SetLoader();
+    virtual void SetLinkedCallback();
+    virtual void Update();
+    virtual void UpdateTasklets();
+    virtual void SetOverstressed();
+    virtual void IsCompletelyFrozen();
+    virtual void RegisterObjectType();
     virtual void Slot08();
     virtual void Slot09();
     virtual void Slot0A();
     virtual void Slot0B();
-    virtual void Slot0C();
-    virtual void Slot0D();
-    virtual void Slot0E();
-    virtual void Slot0F();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
+    virtual void GetTypeIDForScriptObject();
+    virtual void GetScriptObjectsWithATypeID();
+    virtual void GetParentNativeType();
+    virtual void TypeIsValid();
+    virtual void ReloadType();
+    virtual void TasksToJobs();
+    virtual void CalculateFullReloadList();
+    virtual void GetScriptStructType();
+    virtual void GetScriptStructTypeNoLoad();
+    virtual void GetChildStructTypes();
     virtual void Slot16();
     virtual void Slot17();
-    virtual void Slot18();
+    virtual void CreateStruct();
     virtual void Slot19();
     virtual void Slot1A();
-    virtual void Slot1B();
+    virtual void BindNativeMethod();
     virtual void Slot1C();
     virtual void Slot1D();
-    virtual void Slot1E();
-    virtual void Slot1F();
-    virtual void Slot20();
-    virtual void Slot21();
-    virtual void Slot22();
-    virtual void Slot23();
-    virtual void Slot24();
+    virtual void ForEachBoundObject();
+    virtual void FindBoundObject();
+    virtual void MoveBoundObjects();
+    virtual void ResetAllBoundObjects();
+    virtual void CastObject();
+    virtual void SetPropertyValue();
+    virtual void GetPropertyValue();
     virtual void Slot25();
     virtual void Slot26();
-    virtual void Slot27();
-    virtual void Slot28();
-    virtual void Slot29();
-    virtual void Slot2A();
-    virtual void Slot2B();
-    virtual void Slot2C();
+    virtual void HandleImplementsEvent();
+    virtual void AddEventRelay();
+    virtual void RemoveEventRelay();
+    virtual void RemoveAllEventRelays();
+    virtual void SendEvent();
+    virtual void DispatchStaticCall();
     virtual void Slot2D();
     virtual void Slot2E();
-    virtual void Slot2F();
-    virtual void Slot30();
-    virtual void Slot31();
-    virtual void Slot32();
+    virtual void DispatchUnboundMethodCall();
+    virtual void IsWaitingOnLatent();
+    virtual void ReturnFromLatent();
+    virtual void GetErrorLogger();
     virtual void Slot33();
     virtual void Slot34();
     virtual void Slot35();
     virtual void Slot36();
-    virtual void Slot37();
-    virtual void Slot38();
-    virtual void Slot39();
-    virtual void Slot3A();
-    virtual void Slot3B();
+    virtual void GetSavePatcherInterface();
+    virtual void RegisterForLogEvent();
+    virtual void UnregisterForLogEvent();
+    virtual void RegisterForStatsEvent();
+    virtual void UnregisterForStatsEvent();
     virtual void Slot3C();
     virtual void Report(MessageObject* message, uint32_t flags);
 public:
@@ -3664,7 +3664,7 @@ namespace ns_BSTScatterTableKernel_GetAt_BGSGameScriptTrackedStatsEventHandler_2
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BGSGameScriptTrackedStatsEventHandler_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)

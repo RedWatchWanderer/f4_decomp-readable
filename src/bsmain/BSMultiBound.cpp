@@ -15,7 +15,7 @@
 // @f4 0x141caa600
 namespace ns_BSMultiBound_CopyMembers {
 uint64_t NiObject_CopyMembers();
-class DispatchInterface_27 {
+class BSMultiBoundShape {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -43,23 +43,23 @@ public:
     virtual void ReservedSlot23() = 0;
     virtual void ReservedSlot24() = 0;
     virtual void ReservedSlot25() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t CreateClone(uint64_t) = 0;
 };
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
 };
-class DispatchInterface_51 {
+class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 
 uint64_t BSMultiBound_CopyMembers(uint64_t self, uint64_t pDest, uint64_t arCloneData)
 {
     NiObject_CopyMembers();
     const uint64_t value291 = *reinterpret_cast<const uint64_t*>(self + 0x18);
-    const uint64_t callResult391 = reinterpret_cast<DispatchInterface_27*>(value291)->Invoke(arCloneData);
+    const uint64_t callResult391 = reinterpret_cast<BSMultiBoundShape*>(value291)->CreateClone(arCloneData);
     const uint64_t value451 = *reinterpret_cast<const uint64_t*>(pDest + 0x18);
     if (!(value451 == callResult391)) {
         if (!(callResult391 == 0)) {
@@ -70,7 +70,7 @@ uint64_t BSMultiBound_CopyMembers(uint64_t self, uint64_t pDest, uint64_t arClon
             const uint32_t atomicValue721 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value451)->value));
             if (!(atomicValue721 != 0)) {
                 const uint64_t value781 = *reinterpret_cast<const uint64_t*>(value451);
-                const uint64_t callResult811 = reinterpret_cast<DispatchInterface_51*>(value451)->Invoke();
+                const uint64_t callResult811 = reinterpret_cast<NiRefObject*>(value451)->DeleteThis();
                 return callResult811;
             } else {
                 return callResult391;
@@ -281,12 +281,12 @@ struct InterlockedWord4At8 {
 class DispatchInterface_46 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
-class DispatchInterface_31 {
+class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 
 extern unsigned char BSMultiBound_vftable[];
@@ -302,7 +302,7 @@ uint64_t BSMultiBound_dtor(uint64_t self)
         const uint32_t atomicValue401 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value231)->value));
         if (!(atomicValue401 != 0)) {
             const uint64_t value461 = *reinterpret_cast<const uint64_t*>(value231);
-            reinterpret_cast<DispatchInterface_31*>(value231)->Invoke();
+            reinterpret_cast<NiRefObject*>(value231)->DeleteThis();
         }
     }
     const uint64_t value521 = *reinterpret_cast<const uint64_t*>(self + 0x18);
@@ -310,7 +310,7 @@ uint64_t BSMultiBound_dtor(uint64_t self)
         const uint32_t atomicValue611 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value521)->value));
         if (!(atomicValue611 != 0)) {
             const uint64_t value671 = *reinterpret_cast<const uint64_t*>(value521);
-            reinterpret_cast<DispatchInterface_46*>(value521)->Invoke();
+            reinterpret_cast<DispatchInterface_46*>(value521)->DeleteThis();
         }
     }
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NiRefObject_vftable);
@@ -408,17 +408,17 @@ Pointer* NiPointer_BSMultiBoundShape_ctor(Pointer* ptr)
 
 // @f4 0x141caa970
 namespace ns_NiPointer_BSMultiBoundShape_dtor {
-struct RefCounted
+struct NiRefObject
 {
 	virtual void* Dtor(unsigned int auiFlags);
 	virtual void DeleteThis();
-	long iRefCount;
+	long m_uiRefCount;
 };
 
-void NiPointer_BSMultiBoundShape_dtor(RefCounted** apObject)
+void NiPointer_BSMultiBoundShape_dtor(NiRefObject** apObject)
 {
-	RefCounted* pObject = *apObject;
-	if (pObject && _InterlockedDecrement(&pObject->iRefCount) == 0)
+	NiRefObject* pObject = *apObject;
+	if (pObject && _InterlockedDecrement(&pObject->m_uiRefCount) == 0)
 		pObject->DeleteThis();
 }
 }   // namespace ns_NiPointer_BSMultiBoundShape_dtor

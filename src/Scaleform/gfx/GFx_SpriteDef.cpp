@@ -940,7 +940,7 @@ SpriteDef* SpriteDef::Scaleform_GFx_SpriteDef_scalar_deleting_dtor(uint32_t flag
 
 // @f4 0x1423149e0
 namespace ns_Scaleform_GFx_TimelineIODef_scalar_deleting_dtor {
-class DispatchInterface1423149e0_25 {
+class MemoryHeap {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -967,7 +967,7 @@ uint64_t Scaleform_GFx_TimelineIODef_scalar_deleting_dtor(uint64_t arg1, uint64_
         return arg1;
     }
     const uint64_t value2 = Scaleform_Memory_pGlobalHeap;
-    reinterpret_cast<DispatchInterface1423149e0_25*>(value2)->Invoke(arg1);
+    reinterpret_cast<MemoryHeap*>(value2)->Invoke(arg1);
     return arg1;
 }
 }   // namespace ns_Scaleform_GFx_TimelineIODef_scalar_deleting_dtor
@@ -2707,7 +2707,7 @@ SnapshotElement* Scaleform_ListAllocBase_Alloc_GFx() {
 
 // @f4 0x142315750
 namespace ns_Scaleform_ArrayBase_Clear_TimelineSnapshot {
-struct Manager
+struct MemoryHeap
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -2731,7 +2731,7 @@ struct Object
     uint64_t unknown010;
 };
 
-extern Manager* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ArrayBase_Clear_TimelineSnapshot(Object* object)
 {
@@ -2870,124 +2870,124 @@ struct ASStringManager {
 class DisplayObjContainer {
 public:
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
-    virtual void Slot8();
-    virtual void Slot9();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
-    virtual void Slot16();
-    virtual void Slot17();
-    virtual void Slot18();
-    virtual void Slot19();
-    virtual void Slot20();
-    virtual void Slot21();
-    virtual void Slot22();
-    virtual void Slot23();
-    virtual void Slot24();
-    virtual void Slot25();
-    virtual void Slot26();
-    virtual void Slot27();
-    virtual void Slot28();
-    virtual void Slot29();
-    virtual void Slot30();
-    virtual void Slot31();
-    virtual void Slot32();
-    virtual void Slot33();
-    virtual void Slot34();
-    virtual void Slot35();
-    virtual void Slot36();
-    virtual void Slot37();
-    virtual void Slot38();
-    virtual void Slot39();
-    virtual void Slot40();
-    virtual void Slot41();
-    virtual void Slot42();
-    virtual void Slot43();
-    virtual void Slot44();
-    virtual void Slot45();
-    virtual void Slot46();
-    virtual void Slot47();
-    virtual void Slot48();
-    virtual void Slot49();
-    virtual void Slot50();
-    virtual void Slot51();
-    virtual void Slot52();
-    virtual void Slot53();
-    virtual void Slot54();
-    virtual void Slot55();
-    virtual void Slot56();
-    virtual void Slot57();
-    virtual void Slot58();
-    virtual void Slot59();
-    virtual void Slot60();
-    virtual void Slot61();
-    virtual void Slot62();
-    virtual void Slot63();
-    virtual void Slot64();
-    virtual void Slot65();
-    virtual void Slot66();
-    virtual void Slot67();
-    virtual void Slot68();
-    virtual void Slot69();
-    virtual void Slot70();
-    virtual void Slot71();
-    virtual void Slot72();
-    virtual void Slot73();
-    virtual void Slot74();
-    virtual void Slot75();
-    virtual void Slot76();
-    virtual void Slot77();
-    virtual void Slot78();
-    virtual void Slot79();
-    virtual void Slot80();
-    virtual void Slot81();
-    virtual void Slot82();
-    virtual void Slot83();
-    virtual void Slot84();
+    virtual void CreateRenderNode();
+    virtual void GetMatrix();
+    virtual void SetMatrix();
+    virtual void GetMatrix3D();
+    virtual void SetMatrix3D();
+    virtual void GetProjectionMatrix3D();
+    virtual void SetProjectionMatrix3D();
+    virtual void ClearProjectionMatrix3D();
+    virtual void GetViewMatrix3D();
+    virtual void SetViewMatrix3D();
+    virtual void ClearViewMatrix3D();
+    virtual void UpdateViewAndPerspective();
+    virtual void UpdateTransform3D();
+    virtual void Has3D();
+    virtual void GetBlendMode();
+    virtual void SetBlendMode();
+    virtual void GetRatio();
+    virtual void SetRatio();
+    virtual void SetScale9Grid();
+    virtual void PropagateScale9GridExists();
+    virtual void SetX();
+    virtual void GetX();
+    virtual void SetY();
+    virtual void GetY();
+    virtual void SetZ();
+    virtual void GetZ();
+    virtual void SetXScale();
+    virtual void GetXScale();
+    virtual void SetYScale();
+    virtual void GetYScale();
+    virtual void SetZScale();
+    virtual void GetZScale();
+    virtual void SetRotation();
+    virtual void GetRotation();
+    virtual void SetXRotation();
+    virtual void GetXRotation();
+    virtual void SetYRotation();
+    virtual void GetYRotation();
+    virtual void SetFOV();
+    virtual void GetFOV();
+    virtual void SetFocalLength();
+    virtual void GetFocalLength();
+    virtual void SetProjectionCenter();
+    virtual void GetProjectionCenter();
+    virtual void SetWidth();
+    virtual void GetWidth();
+    virtual void SetHeight();
+    virtual void GetHeight();
+    virtual void GetMouseX();
+    virtual void GetMouseY();
+    virtual void GetAcceptAnimMoves();
+    virtual void GetContinueAnimationFlag();
+    virtual void SetAcceptAnimMoves();
+    virtual void GetCacheAsBitmap();
+    virtual void SetCacheAsBitmap();
+    virtual void SetFilters();
+    virtual void GetFilters();
+    virtual void SetVisible();
+    virtual void GetVisible();
+    virtual void ForceShutdown();
+    virtual void GetBounds();
+    virtual void GetRectBounds();
+    virtual void PointTestLocal();
+    virtual void GetTopMostMouseEntity();
+    virtual void GetCharacterDef();
+    virtual void GetResourceMovieDef();
+    virtual void GetFontManager();
+    virtual void GetTopParent();
+    virtual void GetRenderContainer();
+    virtual void Restart();
+    virtual void AdvanceFrame();
+    virtual void OnEvent();
+    virtual void OnEventLoad();
+    virtual void OnUnloading();
+    virtual void OnEventUnload();
+    virtual void GetLog();
+    virtual void IsVerboseAction();
+    virtual void IsUsedAsMask();
+    virtual void SetStateChangeFlags();
+    virtual void GetStateChangeFlags();
+    virtual void GetType();
+    virtual void CreateNewInstanceName();
+    virtual void GetDrawingContext();
+    virtual void DoDisplayCallback();
     virtual void Slot85();
     virtual void Slot86();
-    virtual void Slot87();
-    virtual void Slot88();
-    virtual void Slot89();
-    virtual void Slot90();
-    virtual void Slot91();
-    virtual void Slot92();
-    virtual void Slot93();
-    virtual void Slot94();
-    virtual void Slot95();
-    virtual void Slot96();
-    virtual void Slot97();
-    virtual void Slot98();
-    virtual void Slot99();
-    virtual void Slot100();
-    virtual void Slot101();
-    virtual void Slot102();
-    virtual void Slot103();
-    virtual void Slot104();
-    virtual void Slot105();
-    virtual void Slot106();
-    virtual void Slot107();
-    virtual void Slot108();
-    virtual void Slot109();
-    virtual void Slot110();
-    virtual void Slot111();
-    virtual void Slot112();
-    virtual void Slot113();
-    virtual void Slot114();
-    virtual void Slot115();
-    virtual void Slot116();
-    virtual void Slot117();
-    virtual void Dispatch(void* a, ASStringNode** held, uint64_t b, uint64_t c, int32_t d, int32_t e, uint64_t f, uint64_t g);
+    virtual void IsTabable();
+    virtual void IsFocusRectEnabled();
+    virtual void IsFocusEnabled();
+    virtual void OnFocus();
+    virtual void OnGettingKeyboardFocus();
+    virtual void OnLosingKeyboardFocus();
+    virtual void GetFocusRect();
+    virtual void CloneInternalData();
+    virtual void SetPause();
+    virtual void OnKeyEvent();
+    virtual void OnCharEvent();
+    virtual void OnMouseWheelEvent();
+    virtual void PropagateMouseEvent();
+    virtual void OnMouseEvent();
+    virtual void PropagateKeyEvent();
+    virtual void SetDisplayCallback();
+    virtual void CheckAdvanceStatus();
+    virtual void PropagateNoAdvanceGlobalFlag();
+    virtual void PropagateNoAdvanceLocalFlag();
+    virtual void PropagateFocusGroupMask();
+    virtual void GetCurrentFrame();
+    virtual void GetLabeledFrame();
+    virtual void GetFrameLabel();
+    virtual void GotoFrame();
+    virtual void GetLoadingFrame();
+    virtual void ExecuteFrame0Events();
+    virtual void HasLooped();
+    virtual void SetPlayState();
+    virtual void GetPlayState();
+    virtual void GetCursorType();
+    virtual void RemoveDisplayObject();
+    virtual void AddDisplayObject(void* a, ASStringNode** held, uint64_t b, uint64_t c, int32_t d, int32_t e, uint64_t f, uint64_t g);
 };
 
 struct GFxPlaceObjectUnpacked {
@@ -3003,7 +3003,7 @@ void Scaleform_GFx_GFxPlaceObjectUnpacked_Execute(GFxPlaceObjectUnpacked* self, 
 {
     ASStringNode* held = &Scaleform_GFx_InteractiveObject_GetStringManager(m)->EmptyStringNode;
     ++held->RefCount;
-    m->Dispatch(&self->unk10, &held, 0, 0, -1, 4, 0, 0);
+    m->AddDisplayObject(&self->unk10, &held, 0, 0, -1, 4, 0, 0);
     ASStringNode* part = held;
     if (--part->RefCount == 0)
         Scaleform_GFx_ASStringNode_ReleaseNode(part);
@@ -3043,45 +3043,45 @@ void Scaleform_GFx_RemoveObjectTag_Execute(RemoveObjectTag* object, uint64_t m)
 
 // @f4 0x142315d60
 namespace ns_Scaleform_GFx_SetBackgroundColorTag_Execute {
-struct Target
+struct MovieImpl
 {
     virtual void unk00() = 0;
-    virtual void unk08() = 0;
-    virtual void unk10() = 0;
-    virtual void unk18() = 0;
-    virtual void unk20() = 0;
-    virtual void unk28() = 0;
-    virtual void unk30() = 0;
-    virtual void unk38() = 0;
-    virtual void unk40() = 0;
-    virtual void unk48() = 0;
-    virtual void unk50() = 0;
-    virtual void unk58() = 0;
-    virtual void unk60() = 0;
-    virtual void unk68() = 0;
-    virtual void unk70() = 0;
-    virtual void unk78() = 0;
-    virtual void unk80() = 0;
-    virtual void unk88() = 0;
-    virtual void unk90() = 0;
-    virtual void unk98() = 0;
-    virtual void unka0() = 0;
-    virtual void unka8() = 0;
-    virtual void unkb0() = 0;
-    virtual void unkb8() = 0;
-    virtual void unkc0() = 0;
-    virtual void unkc8() = 0;
-    virtual void unkd0() = 0;
-    virtual void unkd8() = 0;
-    virtual void unke0() = 0;
-    virtual void unke8() = 0;
-    virtual void unkf0() = 0;
-    virtual void unkf8() = 0;
-    virtual void unk100(uint32_t* value) = 0;
-    virtual void unk108() = 0;
-    virtual float unk110() = 0;
+    virtual void GetMovieDef() = 0;
+    virtual void GetCurrentFrame() = 0;
+    virtual void HasLooped() = 0;
+    virtual void GotoFrame() = 0;
+    virtual void GotoLabeledFrame() = 0;
+    virtual void SetPlayState() = 0;
+    virtual void GetPlayState() = 0;
+    virtual void IsValid() = 0;
+    virtual void SetVisible() = 0;
+    virtual void GetVisible() = 0;
+    virtual void GetASTimerMs() = 0;
+    virtual void SetViewport() = 0;
+    virtual void GetViewport() = 0;
+    virtual void SetViewScaleMode() = 0;
+    virtual void GetViewScaleMode() = 0;
+    virtual void SetViewAlignment() = 0;
+    virtual void GetViewAlignment() = 0;
+    virtual void GetVisibleFrameRect() = 0;
+    virtual void GetSafeRect() = 0;
+    virtual void SetSafeRect() = 0;
+    virtual void SetEdgeAAMode() = 0;
+    virtual void GetEdgeAAMode() = 0;
+    virtual void Restart() = 0;
+    virtual void Advance() = 0;
+    virtual void Capture() = 0;
+    virtual void GetDisplayHandle() = 0;
+    virtual void SetCaptureThread() = 0;
+    virtual void ShutdownRendering() = 0;
+    virtual void IsShutdownRenderingComplete() = 0;
+    virtual void SetPause() = 0;
+    virtual void IsPaused() = 0;
+    virtual void SetBackgroundColor(uint32_t* value) = 0;
+    virtual void SetBackgroundAlpha() = 0;
+    virtual float GetBackgroundAlpha() = 0;
     uint8_t unk08Data[0x2f78];
-    uint32_t flags;
+    uint32_t Flags;
 };
 
 union Color
@@ -3096,25 +3096,25 @@ struct SetBackgroundColorTag
     Color color;
 };
 
-struct Holder
+struct ASMovieRootBase
 {
     uint8_t unk00[0x10];
-    Target* target;
+    MovieImpl* pMovieImpl;
 };
 
 struct DisplayObjContainer
 {
     uint8_t unk00[0x20];
-    Holder* pASRoot;
+    ASMovieRootBase* pASRoot;
 };
 
 void Scaleform_GFx_SetBackgroundColorTag_Execute(SetBackgroundColorTag* output, DisplayObjContainer* context)
 {
-    Target* target = context->pASRoot->target;
-    if ((uint8_t)(target->flags >> 17) & 1)
+    MovieImpl* target = context->pASRoot->pMovieImpl;
+    if ((uint8_t)(target->Flags >> 17) & 1)
         return;
 
-    float scaled = target->unk110() * 255.0f;
+    float scaled = target->GetBackgroundAlpha() * 255.0f;
     double adjusted;
     if (scaled > 0.0f)
         adjusted = scaled + 0.5;
@@ -3124,8 +3124,8 @@ void Scaleform_GFx_SetBackgroundColorTag_Execute(SetBackgroundColorTag* output, 
 
     output->color.bytes[3] = (uint8_t)rounded;
     uint32_t packed = output->color.value;
-    target->unk100(&packed);
-    target->flags |= 0x20000;
+    target->SetBackgroundColor(&packed);
+    target->Flags |= 0x20000;
 }
 }   // namespace ns_Scaleform_GFx_SetBackgroundColorTag_Execute
 
@@ -3782,15 +3782,15 @@ namespace ns_Scaleform_GFx_SpriteDef_GetVersion {
 class MovieDataDef {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();  // 48
+    virtual void GetKey();
+    virtual void GetResourceTypeCode();
+    virtual void GetResourceReport();
+    virtual void GetType();
+    virtual void Display();
+    virtual void DefPointTestLocal();
+    virtual void GetBoundsLocal();
+    virtual void GetRectBoundsLocal();
+    virtual void GetVersion();  // 48
 };
 
 struct SpriteDef {
@@ -3805,7 +3805,7 @@ struct SpriteDef {
 
 void SpriteDef::Scaleform_GFx_SpriteDef_GetVersion()
 {
-    inner->Unk09();
+    inner->GetVersion();
 }
 }   // namespace ns_Scaleform_GFx_SpriteDef_GetVersion
 
@@ -3922,7 +3922,7 @@ void Scaleform_ArrayBase_InsertAt_TimelineSnapshot(PointerVector* vector, size_t
 
 // @f4 0x142316a30
 namespace ns_Scaleform_GFx_TimelineSnapshot_MakeSnapshot {
-struct Element {
+struct ExecuteTag {
     virtual void unk00();
     virtual void unk01();
     virtual void unk02();
@@ -3933,7 +3933,7 @@ struct Element {
 };
 
 struct ElementArray {
-    Element** data;
+    ExecuteTag** data;
     uint32_t size;
     uint32_t unk0c;
 };
@@ -4232,7 +4232,7 @@ void Scaleform::GFx::TimelineSnapshot::Remove(int depth)  // src: PC_PDB_2019 0x
 
 // @f4 0x142317110
 namespace ns_Scaleform_ArrayBase_RemoveAt_TimelineSnapshot {
-struct Allocator
+struct MemoryHeap
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -4249,7 +4249,7 @@ struct Allocator
     virtual void unknown060(void* pointer);
 };
 
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern void* memmove_2(void* destination, const void* source, uint64_t size);
 
 void Scaleform_ArrayBase_RemoveAt_TimelineSnapshot(ArrayData* object, uint64_t index)
@@ -4262,7 +4262,7 @@ void Scaleform_ArrayBase_RemoveAt_TimelineSnapshot(ArrayData* object, uint64_t i
             uint64_t* elements = object->elements;
             if (elements != NULL)
             {
-                Allocator* allocator = Scaleform_Memory_pGlobalHeap;
+                MemoryHeap* allocator = Scaleform_Memory_pGlobalHeap;
                 allocator->unknown060(elements);
                 object->elements = NULL;
             }

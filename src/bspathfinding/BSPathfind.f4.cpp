@@ -174,15 +174,15 @@ struct Unknown_Query {
 };
 
 // The global collector.
-class LocalUnknown {
+class BSPathingCellManager {
 public:
-    virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
+    virtual void GetExteriorCellWidth();
+    virtual void GetPathingCell();
+    virtual void IsCloseTo();
     virtual void Unk18(Unknown_Object* object, float radius, Unknown_Query* query);
 };
 
-extern LocalUnknown* BSTSingletonExplicit_BSPathingCellManager_QinstancePtr_pInstanceS;
+extern BSPathingCellManager* BSTSingletonExplicit_BSPathingCellManager_QinstancePtr_pInstanceS;
 extern float fFindClosestEdgesRadius_uValue_str;
 
 void BSPathingLocation_ResolveNavMeshInfo(Unknown_Object* object);

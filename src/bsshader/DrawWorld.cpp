@@ -134,38 +134,38 @@ namespace ns_DrawWorld_Shutdown {
 
 
 // A render object the draw pass holds; the class is not identified yet.
-class Unknown_Object
+class BSGeometryListCullingProcess
 {
 public:
-    virtual void Unk00();
+    virtual void GetRTTI();
     virtual void Unk01();
     virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0A();
-    virtual void Unk0B();
-    virtual void Unk0C();
-    virtual void Unk0D();
-    virtual void Unk0E();
-    virtual void Unk0F();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void Unk13();
-    virtual void Unk14();
-    virtual void Unk15();
-    virtual void Unk16();
-    virtual void Unk17();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
     virtual void Unk18(int value);
 };
 
 // A render object whose pointer at +0x150 the draw pass clears; the class is not identified yet.
-class Unknown_Object2 : public Unknown_Object
+class Unknown_Object2 : public BSGeometryListCullingProcess
 {
 public:
     uint64_t unk008;
@@ -219,7 +219,7 @@ extern NiPointer<NiRefObject> DrawWorld_spPathingDebugAccum;
 extern NiPointer<NiRefObject> DrawWorld_spCombatDebugAccum;
 extern NiPointer<NiRefObject> DrawWorld_spLookAtDebugAccum;
 extern NiPointer<NiRefObject> DrawWorld_spScreenSplatterAccum;
-extern Unknown_Object* DrawWorld_pDrawWorldGeomListCullProc0;
+extern BSGeometryListCullingProcess* DrawWorld_pDrawWorldGeomListCullProc0;
 extern Unknown_Object2* DrawWorld_pDrawWorldGeomListCullProc1;
 extern NiPointer<NiRefObject> DrawWorld_spUnitBox;
 extern NiPointer<NiRefObject> DrawWorld_sp1stPersonCamera;
@@ -1014,7 +1014,7 @@ void DrawWorld_AccumulateSunShadowLightImpl()
 namespace ns_DrawWorld_AccumulateSunShadowLight {
 uint64_t CullingJob_QBatchEnabled();
 uint64_t BSShadowDirectionalLight_AccumulateFromLists(uint64_t, uint64_t);
-class DispatchInterface_2e {
+class BSShadowLight {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -1030,7 +1030,7 @@ public:
     virtual void ReservedSlot11() = 0;
     virtual void ReservedSlot12() = 0;
     virtual void ReservedSlot13() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t UpdateCamerasI(uint64_t) = 0;
 };
 
 extern uint8_t DrawWorld_bShadows;
@@ -1074,7 +1074,7 @@ void DrawWorld_AccumulateSunShadowLight()
     const uint64_t value4 = DrawWorld_pVisCamera;
     const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value3 + 0x208);
     const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value5);
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_2e*>(value5)->Invoke(value4);
+    const uint64_t callResult2 = reinterpret_cast<BSShadowLight*>(value5)->UpdateCamerasI(value4);
     const uint64_t callResult3 = CullingJob_QBatchEnabled();
     if (static_cast<uint8_t>(callResult3) == 0) {
         return;
@@ -1863,7 +1863,7 @@ namespace ns_DrawWorld_ImagespaceAO {
 
 struct Object;
 struct Object2;
-struct Object3;
+struct ImageSpaceEffect;
 
 struct Object
 {
@@ -1874,20 +1874,20 @@ struct Object
 struct Object2
 {
     uint8_t pad0[0x228];
-    Object3* m228; // +0x228
+    ImageSpaceEffect* m228; // +0x228
 };
 
-struct Object3
+struct ImageSpaceEffect
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual unsigned char vf8();
+    virtual void Render();
+    virtual void Dispatch();
+    virtual void Setup();
+    virtual void Shutdown();
+    virtual void BorrowTextures();
+    virtual void ReturnTextures();
+    virtual void UpdateComputeShaderParam();
+    virtual unsigned char IsActive();
 };
 
 extern Object* ImageSpaceManager_pInstance;
@@ -1902,7 +1902,7 @@ namespace DrawWorld
 // src: PC_PDB_2019 0x142851430
 void ImagespaceAO()
 {
-    if (ImageSpaceManager_pInstance->m18->m228->vf8() != 0)
+    if (ImageSpaceManager_pInstance->m18->m228->IsActive() != 0)
     {
         BSGraphics_RenderTargetManager_SetCurrentRenderTarget(BSGraphics_gRenderTargetManager, 0, -1, BSGraphics::SRTM_NO_CLEAR);
         BSGraphics_RenderTargetManager_SetCurrentRenderTarget(BSGraphics_gRenderTargetManager, 3 - 2, -1, BSGraphics::SRTM_NO_CLEAR);
@@ -2588,59 +2588,59 @@ void DrawWorld_Forward()
 
 // @f4 0x142856fa0
 namespace ns_DrawWorld_Refraction {
-struct Object;
+struct NiAVObject;
 
-struct Object
+struct NiAVObject
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void vf3();
     virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
-    virtual void vf21();
-    virtual void vf22();
-    virtual void vf23();
-    virtual void vf24();
-    virtual void vf25();
-    virtual void vf26();
-    virtual void vf27();
-    virtual void vf28();
-    virtual void vf29();
-    virtual void vf30();
-    virtual void vf31();
-    virtual void vf32();
-    virtual void vf33();
-    virtual void vf34();
-    virtual void vf35();
-    virtual void vf36();
-    virtual void vf37();
-    virtual void vf38();
-    virtual void vf39();
-    virtual void vf40();
-    virtual void vf41();
-    virtual void vf42();
-    virtual void vf43();
-    virtual void vf44();
-    virtual void vf45(unsigned char);
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
+    virtual void UpdateControllers();
+    virtual void PerformOp();
+    virtual void AttachProperty();
+    virtual void SetMaterialNeedsUpdate();
+    virtual void SetDefaultMaterialNeedsUpdateFlag();
+    virtual void SetAppCulled(unsigned char);
 };
 
-extern Object* DrawWorld_pSunQueryGeom;
+extern NiAVObject* DrawWorld_pSunQueryGeom;
 extern float DrawWorld_f1stPersonFar;
 extern float DrawWorld_fFullFar;
 extern float DrawWorld_f1stPersonNear;
@@ -2676,9 +2676,9 @@ void DrawWorld_Refraction()
     }
     if (DrawWorld_pSunQueryGeom != 0)
     {
-        DrawWorld_pSunQueryGeom->vf45(0);
+        DrawWorld_pSunQueryGeom->SetAppCulled(0);
         BSShaderAccumulator_DoSunOcclusionQueury(DrawWorld_spDrawWorldAccum, DrawWorld_pSunQueryGeom, 1, DrawWorld_pCamera);
-        DrawWorld_pSunQueryGeom->vf45(1);
+        DrawWorld_pSunQueryGeom->SetAppCulled(1);
         return;
     }
 }
@@ -6497,18 +6497,18 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_DrawWorld(
 // @f4 0x142c095c0
 namespace ns_atexit_DrawWorld_Additional1stPersonGeom {
 struct Object;
-struct Object2;
+struct NiRefObject;
 
 struct Object
 {
-    Object2* m0; // +0x0
+    NiRefObject* m0; // +0x0
 };
 
-struct Object2
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1();
-    int m8; // +0x8
+    virtual void DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -6534,11 +6534,11 @@ void atexit_DrawWorld_Additional1stPersonGeom()
             {
                 if (cur->m0 != 0)
                 {
-                    Object2* value5 = cur->m0;
-                    long count0 = _InterlockedDecrement((long*)&cur->m0->m8);
+                    NiRefObject* value5 = cur->m0;
+                    long count0 = _InterlockedDecrement((long*)&cur->m0->m_uiRefCount);
                     if (count0 == 0)
                     {
-                        value5->vf1();
+                        value5->DeleteThis();
                     }
                 }
                 cur = (Object*)((uint8_t*)cur + 0x8);
@@ -6590,18 +6590,18 @@ void atexit_DrawWorld_k1stPersonCullingGroup()
 // @f4 0x142c09920
 namespace ns_atexit_DrawWorld_kAccumNonShadowA {
 struct Object;
-struct Object2;
+struct NiRefObject;
 
 struct Object
 {
-    Object2* m0; // +0x0
+    NiRefObject* m0; // +0x0
 };
 
-struct Object2
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1();
-    int m8; // +0x8
+    virtual void DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -6627,11 +6627,11 @@ void atexit_DrawWorld_kAccumNonShadowA()
             {
                 if (cur->m0 != 0)
                 {
-                    Object2* value5 = cur->m0;
-                    long count0 = _InterlockedDecrement((long*)&cur->m0->m8);
+                    NiRefObject* value5 = cur->m0;
+                    long count0 = _InterlockedDecrement((long*)&cur->m0->m_uiRefCount);
                     if (count0 == 0)
                     {
-                        value5->vf1();
+                        value5->DeleteThis();
                     }
                 }
                 cur = (Object*)((uint8_t*)cur + 0x8);
@@ -6651,18 +6651,18 @@ void atexit_DrawWorld_kAccumNonShadowA()
 // @f4 0x142c099a0
 namespace ns_atexit_DrawWorld_kAccumOneA {
 struct Object;
-struct Object2;
+struct NiRefObject;
 
 struct Object
 {
-    Object2* m0; // +0x0
+    NiRefObject* m0; // +0x0
 };
 
-struct Object2
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1();
-    int m8; // +0x8
+    virtual void DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -6688,11 +6688,11 @@ void atexit_DrawWorld_kAccumOneA()
             {
                 if (cur->m0 != 0)
                 {
-                    Object2* value5 = cur->m0;
-                    long count0 = _InterlockedDecrement((long*)&cur->m0->m8);
+                    NiRefObject* value5 = cur->m0;
+                    long count0 = _InterlockedDecrement((long*)&cur->m0->m_uiRefCount);
                     if (count0 == 0)
                     {
-                        value5->vf1();
+                        value5->DeleteThis();
                     }
                 }
                 cur = (Object*)((uint8_t*)cur + 0x8);
@@ -6712,18 +6712,18 @@ void atexit_DrawWorld_kAccumOneA()
 // @f4 0x142c09a20
 namespace ns_atexit_DrawWorld_kAccumTwoA {
 struct Object;
-struct Object2;
+struct NiRefObject;
 
 struct Object
 {
-    Object2* m0; // +0x0
+    NiRefObject* m0; // +0x0
 };
 
-struct Object2
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1();
-    int m8; // +0x8
+    virtual void DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -6749,11 +6749,11 @@ void atexit_DrawWorld_kAccumTwoA()
             {
                 if (cur->m0 != 0)
                 {
-                    Object2* value5 = cur->m0;
-                    long count0 = _InterlockedDecrement((long*)&cur->m0->m8);
+                    NiRefObject* value5 = cur->m0;
+                    long count0 = _InterlockedDecrement((long*)&cur->m0->m_uiRefCount);
                     if (count0 == 0)
                     {
-                        value5->vf1();
+                        value5->DeleteThis();
                     }
                 }
                 cur = (Object*)((uint8_t*)cur + 0x8);
@@ -6903,17 +6903,17 @@ void DestroyGlobal()
 
 // @f4 0x142c09c40
 namespace ns_atexit_DrawWorld_sp1stPersonCamera {
-struct RefObject
+struct NiRefObject
 {
-    virtual ~RefObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
     volatile long refs;
 };
-extern RefObject* DrawWorld_sp1stPersonCamera;
+extern NiRefObject* DrawWorld_sp1stPersonCamera;
 
 void atexit_DrawWorld_sp1stPersonCamera()
 {
-    RefObject* object = DrawWorld_sp1stPersonCamera;
+    NiRefObject* object = DrawWorld_sp1stPersonCamera;
     if (object && _InterlockedDecrement(&object->refs) == 0)
         object->DeleteThis();
 }
@@ -6921,17 +6921,17 @@ void atexit_DrawWorld_sp1stPersonCamera()
 
 // @f4 0x142c09c60
 namespace ns_atexit_DrawWorld_spCombatDebugAccum {
-struct RefObject
+struct NiRefObject
 {
-    virtual ~RefObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
     volatile long refs;
 };
-extern RefObject* DrawWorld_spCombatDebugAccum;
+extern NiRefObject* DrawWorld_spCombatDebugAccum;
 
 void atexit_DrawWorld_spCombatDebugAccum()
 {
-    RefObject* object = DrawWorld_spCombatDebugAccum;
+    NiRefObject* object = DrawWorld_spCombatDebugAccum;
     if (object && _InterlockedDecrement(&object->refs) == 0)
         object->DeleteThis();
 }
@@ -6939,17 +6939,17 @@ void atexit_DrawWorld_spCombatDebugAccum()
 
 // @f4 0x142c09c80
 namespace ns_atexit_DrawWorld_spDraw1stPersonAccum {
-struct RefObject
+struct NiRefObject
 {
-    virtual ~RefObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
     volatile long refs;
 };
-extern RefObject* DrawWorld_spDraw1stPersonAccum;
+extern NiRefObject* DrawWorld_spDraw1stPersonAccum;
 
 void atexit_DrawWorld_spDraw1stPersonAccum()
 {
-    RefObject* object = DrawWorld_spDraw1stPersonAccum;
+    NiRefObject* object = DrawWorld_spDraw1stPersonAccum;
     if (object && _InterlockedDecrement(&object->refs) == 0)
         object->DeleteThis();
 }
@@ -6957,17 +6957,17 @@ void atexit_DrawWorld_spDraw1stPersonAccum()
 
 // @f4 0x142c09ca0
 namespace ns_atexit_DrawWorld_spDrawWorldAccum {
-struct RefObject
+struct NiRefObject
 {
-    virtual ~RefObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
     volatile long refs;
 };
-extern RefObject* DrawWorld_spDrawWorldAccum;
+extern NiRefObject* DrawWorld_spDrawWorldAccum;
 
 void atexit_DrawWorld_spDrawWorldAccum()
 {
-    RefObject* object = DrawWorld_spDrawWorldAccum;
+    NiRefObject* object = DrawWorld_spDrawWorldAccum;
     if (object && _InterlockedDecrement(&object->refs) == 0)
         object->DeleteThis();
 }
@@ -6975,17 +6975,17 @@ void atexit_DrawWorld_spDrawWorldAccum()
 
 // @f4 0x142c09cc0
 namespace ns_atexit_DrawWorld_spLookAtDebugAccum {
-struct RefObject
+struct NiRefObject
 {
-    virtual ~RefObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
     volatile long refs;
 };
-extern RefObject* DrawWorld_spLookAtDebugAccum;
+extern NiRefObject* DrawWorld_spLookAtDebugAccum;
 
 void atexit_DrawWorld_spLookAtDebugAccum()
 {
-    RefObject* object = DrawWorld_spLookAtDebugAccum;
+    NiRefObject* object = DrawWorld_spLookAtDebugAccum;
     if (object && _InterlockedDecrement(&object->refs) == 0)
         object->DeleteThis();
 }
@@ -6993,17 +6993,17 @@ void atexit_DrawWorld_spLookAtDebugAccum()
 
 // @f4 0x142c09ce0
 namespace ns_atexit_DrawWorld_spPathingDebugAccum {
-struct RefObject
+struct NiRefObject
 {
-    virtual ~RefObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
     volatile long refs;
 };
-extern RefObject* DrawWorld_spPathingDebugAccum;
+extern NiRefObject* DrawWorld_spPathingDebugAccum;
 
 void atexit_DrawWorld_spPathingDebugAccum()
 {
-    RefObject* object = DrawWorld_spPathingDebugAccum;
+    NiRefObject* object = DrawWorld_spPathingDebugAccum;
     if (object && _InterlockedDecrement(&object->refs) == 0)
         object->DeleteThis();
 }
@@ -7011,17 +7011,17 @@ void atexit_DrawWorld_spPathingDebugAccum()
 
 // @f4 0x142c09d00
 namespace ns_atexit_DrawWorld_spScreenSplatterAccum {
-struct RefObject
+struct NiRefObject
 {
-    virtual ~RefObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
     volatile long refs;
 };
-extern RefObject* DrawWorld_spScreenSplatterAccum;
+extern NiRefObject* DrawWorld_spScreenSplatterAccum;
 
 void atexit_DrawWorld_spScreenSplatterAccum()
 {
-    RefObject* object = DrawWorld_spScreenSplatterAccum;
+    NiRefObject* object = DrawWorld_spScreenSplatterAccum;
     if (object && _InterlockedDecrement(&object->refs) == 0)
         object->DeleteThis();
 }
@@ -7029,17 +7029,17 @@ void atexit_DrawWorld_spScreenSplatterAccum()
 
 // @f4 0x142c09d20
 namespace ns_atexit_DrawWorld_spUnitBox {
-struct RefObject
+struct NiRefObject
 {
-    virtual ~RefObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
     volatile long refs;
 };
-extern RefObject* DrawWorld_spUnitBox;
+extern NiRefObject* DrawWorld_spUnitBox;
 
 void atexit_DrawWorld_spUnitBox()
 {
-    RefObject* object = DrawWorld_spUnitBox;
+    NiRefObject* object = DrawWorld_spUnitBox;
     if (object && _InterlockedDecrement(&object->refs) == 0)
         object->DeleteThis();
 }

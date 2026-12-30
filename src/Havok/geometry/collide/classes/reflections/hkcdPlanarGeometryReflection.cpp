@@ -26,15 +26,15 @@ void finishLoadedObjecthkcdPlanarGeometry(void* p) {
 
 // @f4 0x141de9750
 namespace ns_cleanupLoadedObjecthkcdPlanarGeometry {
-struct Object;
+struct hkcdPlanarGeometry;
 
-struct Object
+struct hkcdPlanarGeometry
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthkcdPlanarGeometry(Object* p)
+void cleanupLoadedObjecthkcdPlanarGeometry(hkcdPlanarGeometry* p)
 {
     p->vf0(0);
 }

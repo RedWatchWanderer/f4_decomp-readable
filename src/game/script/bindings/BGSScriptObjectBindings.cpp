@@ -412,15 +412,15 @@ bool GameScript_latentMem_ScriptObject_GetPropertyValue(VirtualMachine* apVM, ui
 
 // @f4 0x1413d7030
 namespace ns_GameScript_mem_ScriptObject_IsBoundGameObjectAvailable {
-struct Sink {
+struct IObjectHandlePolicy {
     virtual void Vfunc0();
-    virtual void Vfunc1();
-    virtual void Vfunc2();
-    virtual void Vfunc3();
+    virtual void HandleIsType();
+    virtual void GetHandleType();
+    virtual void IsHandleLoaded();
     virtual void* Accept(void* value);
 };
 
-struct Provider {
+struct IVirtualMachine {
     virtual void Vfunc0();
     virtual void Vfunc1();
     virtual void Vfunc2();
@@ -472,14 +472,14 @@ struct Provider {
     virtual void Vfunc48();
     virtual void Vfunc49();
     virtual void Vfunc50();
-    virtual Sink* GetSink();
+    virtual IObjectHandlePolicy* GetSink();
 };
 
 void* BSScript_Object_GetHandle(void* key);
 
-void* GameScript_mem_ScriptObject_IsBoundGameObjectAvailable(Provider* apVM, void* auiStackID, void* apSelf)
+void* GameScript_mem_ScriptObject_IsBoundGameObjectAvailable(IVirtualMachine* apVM, void* auiStackID, void* apSelf)
 {
-    Sink* sink = apVM->GetSink();
+    IObjectHandlePolicy* sink = apVM->GetSink();
     return sink->Accept(BSScript_Object_GetHandle(apSelf));
 }
 }   // namespace ns_GameScript_mem_ScriptObject_IsBoundGameObjectAvailable
@@ -500,11 +500,11 @@ extern unsigned __int64 BSScript_Object_pHandlePolicy;
 struct IObjectHandlePolicy
 {
     virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void v4() = 0;
-    virtual void v5() = 0;
+    virtual void HandleIsType() = 0;
+    virtual void GetHandleType() = 0;
+    virtual void IsHandleLoaded() = 0;
+    virtual void IsHandleObjectAvailable() = 0;
+    virtual void ShouldAttemptToCleanHandle() = 0;
     virtual unsigned __int64 EmptyHandle() = 0;
 };
 
@@ -943,8 +943,8 @@ namespace ns_GameScript_mem_ScriptObject_RegisterForTutorialEvent {
 // src: PC_PDB_2019 0x1413d91b0
 
 struct Unknown;
-struct Manager;
-struct ScriptObject;
+struct IObjectHandlePolicy;
+struct IVirtualMachine;
 struct ResultHolder;
 
 extern "C" void BSScript_ICachedErrorMessage_ctor(void* message);
@@ -960,20 +960,20 @@ extern "C" void BSScript_Object_IncRef(Unknown* source);
 extern "C" int BSScript_Object_DecRef(Unknown* object);
 extern "C" void BSScript_Object_dtor(Unknown* object);
 extern "C" void GameScript_MenuEventHandler_RegisterForTutorialEvent(void* manager, ResultHolder* result, BSFixedString* name);
-extern "C" void BSScript_IVirtualMachine_PostErrorToLogger_char_69(ScriptObject* object, const char* text, int index, int mode);
+extern "C" void BSScript_IVirtualMachine_PostErrorToLogger_char_69(IVirtualMachine* object, const char* text, int index, int mode);
 
-struct Manager {
+struct IObjectHandlePolicy {
     virtual void unk00() = 0;
-    virtual void unk08() = 0;
-    virtual void unk10() = 0;
-    virtual void unk18() = 0;
-    virtual void unk20() = 0;
-    virtual void unk28() = 0;
-    virtual void* unk30() = 0;
+    virtual void HandleIsType() = 0;
+    virtual void GetHandleType() = 0;
+    virtual void IsHandleLoaded() = 0;
+    virtual void IsHandleObjectAvailable() = 0;
+    virtual void ShouldAttemptToCleanHandle() = 0;
+    virtual void* EmptyHandle() = 0;
 };
 
 
-struct ScriptObject {
+struct IVirtualMachine {
     virtual void unk00() = 0;
     virtual void unk08() = 0;
     virtual void unk10() = 0;
@@ -1063,7 +1063,7 @@ struct ResultHolder {
     ResultHolder(Unknown* value) : object(value) {}
 };
 
-extern Manager* BSScript_Object_pHandlePolicy;
+extern IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 extern BSFixedString BSFixedString_QEmptyString_empty;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern char str_empty;
@@ -1075,9 +1075,9 @@ extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
 extern uint8_t BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
 
-void GameScript_mem_ScriptObject_RegisterForTutorialEvent(ScriptObject* apVM, int auiStackID, Unknown* apSelf, BSFixedString* arg1)
+void GameScript_mem_ScriptObject_RegisterForTutorialEvent(IVirtualMachine* apVM, int auiStackID, Unknown* apSelf, BSFixedString* arg1)
 {
-    void* expected = BSScript_Object_pHandlePolicy->unk30();
+    void* expected = BSScript_Object_pHandlePolicy->EmptyHandle();
     void* actual = BSScript_Object_GetHandle(apSelf);
 
     if (actual == expected)
@@ -1488,7 +1488,7 @@ void BSScript_Object_IncRef(Shared_GameScript_mem_ScriptObject_UnregisterForAllR
 int32_t BSScript_Object_DecRef(Shared_GameScript_mem_ScriptObject_UnregisterForAllRemoteEvents* obj) throw();
 void BSScript_Object_dtor(Shared_GameScript_mem_ScriptObject_UnregisterForAllRemoteEvents* obj) throw();
 
-class Handler_GameScript_mem_ScriptObject_UnregisterForAllRemoteEvents {
+class IVirtualMachine {
 public:
     void GameScript_mem_ScriptObject_UnregisterForAllRemoteEvents(void* unused, Shared_GameScript_mem_ScriptObject_UnregisterForAllRemoteEvents* arg);
     virtual void Slot00();
@@ -1536,7 +1536,7 @@ public:
     virtual void Slot42(Shared_GameScript_mem_ScriptObject_UnregisterForAllRemoteEvents** held);
 };
 
-void Handler_GameScript_mem_ScriptObject_UnregisterForAllRemoteEvents::GameScript_mem_ScriptObject_UnregisterForAllRemoteEvents(void* auiStackID, Shared_GameScript_mem_ScriptObject_UnregisterForAllRemoteEvents* apSelf)
+void IVirtualMachine::GameScript_mem_ScriptObject_UnregisterForAllRemoteEvents(void* auiStackID, Shared_GameScript_mem_ScriptObject_UnregisterForAllRemoteEvents* apSelf)
 {
     Shared_GameScript_mem_ScriptObject_UnregisterForAllRemoteEvents* held = apSelf;
     if (held)
@@ -2146,7 +2146,7 @@ struct NativeFunction
     NativeCallback callback;
 };
 
-struct VirtualMachine
+struct IVirtualMachine
 {
     virtual void Method00();
     virtual void Method01();
@@ -2184,7 +2184,7 @@ NativeFunction* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_
                               uint32_t parameterCount);
 
 void GameScript_mem_ScriptObject_AddInventoryEventFilter();
-NativeFunction* BSScript_NativeFunction1_BSScript_Object_void_TESForm_ctor(NativeFunction*, const char*, const char*, NativeCallback, VirtualMachine*&);
+NativeFunction* BSScript_NativeFunction1_BSScript_Object_void_TESForm_ctor(NativeFunction*, const char*, const char*, NativeCallback, IVirtualMachine*&);
 void GameScript_latentMem_ScriptObject_CallFunction();
 extern const void* const BSScript_NativeFunction2_vftable_Object_bool_ArrayWrapper_Variable[];
 extern const void* const BSScript_NativeLatentFunction2_vftable_ArrayWrapper[];
@@ -2194,40 +2194,40 @@ void GameScript_mem_ScriptObject_CancelTimer();
 extern const void* const BSScript_NativeFunction1_BSScript_Object_void_unsigned_int_vftable[];
 void GameScript_mem_ScriptObject_CancelTimerGameTime();
 void GameScript_mem_ScriptObject_CastAs();
-NativeFunction* BSScript_NativeFunction1_ctor_Object_BSFixedString(NativeFunction*, const char*, const char*, NativeCallback, VirtualMachine*&);
+NativeFunction* BSScript_NativeFunction1_ctor_Object_BSFixedString(NativeFunction*, const char*, const char*, NativeCallback, IVirtualMachine*&);
 void GameScript_latentMem_ScriptObject_GetPropertyValue();
 extern const void* const BSScript_NativeFunction1_BSScript_Object_bool_BSFixedString_vftable[];
 extern const void* const BSScript_NativeLatentFunction1_vftable_Object[];
 void GameScript_mem_ScriptObject_IsBoundGameObjectAvailable();
 extern const void* const BSScript_NativeFunction0_BSScript_Object_bool_vftable[];
 void GameScript_mem_ScriptObject_RegisterForAnimationEvent();
-NativeFunction* BSScript_NativeFunction2_ctor_Object_bool_TESObjectREFR_BSFixedString(NativeFunction*, const char*, const char*, NativeCallback, VirtualMachine*&);
+NativeFunction* BSScript_NativeFunction2_ctor_Object_bool_TESObjectREFR_BSFixedString(NativeFunction*, const char*, const char*, NativeCallback, IVirtualMachine*&);
 void GameScript_mem_ScriptObject_RegisterForCustomEvent();
-NativeFunction* BSScript_NativeFunction2_ctor_Object_BSFixedString(NativeFunction*, const char*, const char*, NativeCallback, VirtualMachine*&);
+NativeFunction* BSScript_NativeFunction2_ctor_Object_BSFixedString(NativeFunction*, const char*, const char*, NativeCallback, IVirtualMachine*&);
 void GameScript_mem_ScriptObject_RegisterForDetectionLOSGain();
-NativeFunction* BSScript_NativeFunction2_BSScript_Object_void_Actor_TESObjectREFR_ctor(NativeFunction*, const char*, const char*, NativeCallback, VirtualMachine*&);
+NativeFunction* BSScript_NativeFunction2_BSScript_Object_void_Actor_TESObjectREFR_ctor(NativeFunction*, const char*, const char*, NativeCallback, IVirtualMachine*&);
 void GameScript_mem_ScriptObject_RegisterForDetectionLOSLost();
 void GameScript_mem_ScriptObject_RegisterForDirectLOSGain();
-NativeFunction* BSScript_NativeFunction4_ctor_BSFixedString(NativeFunction*, const char*, const char*, NativeCallback, VirtualMachine*&);
+NativeFunction* BSScript_NativeFunction4_ctor_BSFixedString(NativeFunction*, const char*, const char*, NativeCallback, IVirtualMachine*&);
 void GameScript_mem_ScriptObject_RegisterForDirectLOSLost();
 void GameScript_mem_ScriptObject_RegisterForDistanceLessThanEvent();
-NativeFunction* BSScript_NativeFunction3_ctor_Object(NativeFunction*, const char*, const char*, NativeCallback, VirtualMachine*&);
+NativeFunction* BSScript_NativeFunction3_ctor_Object(NativeFunction*, const char*, const char*, NativeCallback, IVirtualMachine*&);
 void GameScript_mem_ScriptObject_RegisterForDistanceGreaterThanEvent();
 void GameScript_mem_ScriptObject_RegisterForHitEvent();
-NativeFunction* BSScript_NativeFunction9_ctor_Object(NativeFunction*, const char*, const char*, NativeCallback, VirtualMachine*&);
+NativeFunction* BSScript_NativeFunction9_ctor_Object(NativeFunction*, const char*, const char*, NativeCallback, IVirtualMachine*&);
 void GameScript_mem_ScriptObject_RegisterForLooksMenuEvent();
 extern const void* const BSScript_NativeFunction0_BSScript_Object_void_vftable[];
 void GameScript_mem_ScriptObject_RegisterForMagicEffectApplyEvent();
-NativeFunction* BSScript_NativeFunction4_ctor_Object_TESForm(NativeFunction*, const char*, const char*, NativeCallback, VirtualMachine*&);
+NativeFunction* BSScript_NativeFunction4_ctor_Object_TESForm(NativeFunction*, const char*, const char*, NativeCallback, IVirtualMachine*&);
 void GameScript_mem_ScriptObject_RegisterForMenuOpenCloseEvent();
 extern const void* const BSScript_NativeFunction1_BSScript_Object_void_BSFixedString_vftable[];
 void GameScript_mem_ScriptObject_RegisterForPlayerSleep();
 void GameScript_mem_ScriptObject_RegisterForPlayerTeleport();
 void GameScript_mem_ScriptObject_RegisterForPlayerWait();
 void GameScript_mem_ScriptObject_RegisterForRadiationDamageEvent();
-NativeFunction* BSScript_NativeFunction1_BSScript_Object_void_BSScript_Object_ctor(NativeFunction*, const char*, const char*, NativeCallback, VirtualMachine*&);
+NativeFunction* BSScript_NativeFunction1_BSScript_Object_void_BSScript_Object_ctor(NativeFunction*, const char*, const char*, NativeCallback, IVirtualMachine*&);
 void GameScript_mem_ScriptObject_RegisterForRemoteEvent();
-NativeFunction* BSScript_NativeFunction2_ctor_Object_bool(NativeFunction*, const char*, const char*, NativeCallback, VirtualMachine*&);
+NativeFunction* BSScript_NativeFunction2_ctor_Object_bool(NativeFunction*, const char*, const char*, NativeCallback, IVirtualMachine*&);
 void GameScript_mem_ScriptObject_RegisterForTrackedStatsEvent();
 extern const void* const BSScript_NativeFunction2_BSScript_Object_void_BSFixedString_int_vftable[];
 void GameScript_mem_ScriptObject_RegisterForTutorialEvent();
@@ -2251,17 +2251,17 @@ void GameScript_mem_ScriptObject_UnregisterForAllRadiationDamageEvents();
 void GameScript_mem_ScriptObject_UnregisterForAllRemoteEvents();
 void GameScript_mem_ScriptObject_UnregisterForAllTrackedStatsEvents();
 void GameScript_mem_ScriptObject_UnregisterForAnimationEvent();
-NativeFunction* BSScript_NativeFunction2_ctor_Object_TESObjectREFR_BSFixedString(NativeFunction*, const char*, const char*, NativeCallback, VirtualMachine*&);
+NativeFunction* BSScript_NativeFunction2_ctor_Object_TESObjectREFR_BSFixedString(NativeFunction*, const char*, const char*, NativeCallback, IVirtualMachine*&);
 void GameScript_mem_ScriptObject_UnregisterForCustomEvent();
 void GameScript_mem_ScriptObject_UnregisterForDistanceEvents();
-NativeFunction* BSScript_NativeFunction2_ctor_BGSScriptObjectBindings(NativeFunction*, const char*, const char*, NativeCallback, VirtualMachine*&);
+NativeFunction* BSScript_NativeFunction2_ctor_BGSScriptObjectBindings(NativeFunction*, const char*, const char*, NativeCallback, IVirtualMachine*&);
 void GameScript_mem_ScriptObject_UnregisterForHitEvent();
 void GameScript_mem_ScriptObject_UnregisterForLooksMenuEvent();
 void GameScript_mem_ScriptObject_UnregisterForLOS();
-NativeFunction* BSScript_NativeFunction2_ctor_Object_TESObjectREFR(NativeFunction*, const char*, const char*, NativeCallback, VirtualMachine*&);
+NativeFunction* BSScript_NativeFunction2_ctor_Object_TESObjectREFR(NativeFunction*, const char*, const char*, NativeCallback, IVirtualMachine*&);
 void GameScript_mem_ScriptObject_UnregisterForMagicEffectApplyEvent();
 void GameScript_mem_ScriptObject_UnregisterForMenuOpenCloseEvent();
-NativeFunction* BSScript_NativeFunction1_BSScript_Object_void_BSFixedString_ctor(NativeFunction*, const char*, const char*, NativeCallback, VirtualMachine*&);
+NativeFunction* BSScript_NativeFunction1_BSScript_Object_void_BSFixedString_ctor(NativeFunction*, const char*, const char*, NativeCallback, IVirtualMachine*&);
 void GameScript_mem_ScriptObject_UnregisterForPlayerSleep();
 void GameScript_mem_ScriptObject_UnregisterForPlayerTeleport();
 void GameScript_mem_ScriptObject_UnregisterForPlayerWait();
@@ -2359,10 +2359,10 @@ inline NativeFunction* NewFunction2(const char* name, const char* scriptClass, N
 
 typedef NativeFunction* (*ObjectFunctionConstructor)(NativeFunction* function, const char* name,
                                                      const char* scriptClass, NativeCallback callback,
-                                                     VirtualMachine*& machine);
+                                                     IVirtualMachine*& machine);
 
 inline NativeFunction* NewObjectFunction(ObjectFunctionConstructor construct, const char* name,
-                                         const char* scriptClass, NativeCallback callback, VirtualMachine*& machine)
+                                         const char* scriptClass, NativeCallback callback, IVirtualMachine*& machine)
 {
     NativeFunction* function = static_cast<NativeFunction*>(AllocateScriptMemory(sizeof(NativeFunction)));
     return function ? construct(function, name, scriptClass, callback, machine) : 0;
@@ -2390,7 +2390,7 @@ inline NativeFunction* NewLatentFunction2(const char* name, const char* scriptCl
 }
 
 
-void GameScript_BindScriptObjectToScript(VirtualMachine*& apVM)
+void GameScript_BindScriptObjectToScript(IVirtualMachine*& apVM)
 {
     AllocationContext context;
     context.Enter(0x17);
@@ -6300,15 +6300,15 @@ namespace ns_BSScript_TypeTraits_CreateVarFromValue_Object {
 extern uint8_t sBaseObjectNameC_BGSScriptObjectBindings;
 
 // Reference-counted description of a script object type.
-struct ObjectType
+struct ObjectTypeInfo
 {
-    virtual ~ObjectType();
-    long references;
+    virtual ~ObjectTypeInfo();
+    long uiRefCount;
 };
 
-inline void ReleaseObjectType(ObjectType* type)
+inline void ReleaseObjectType(ObjectTypeInfo* type)
 {
-    if (type && _InterlockedDecrement(&type->references) == 0)
+    if (type && _InterlockedDecrement(&type->uiRefCount) == 0)
         delete type;
 }
 
@@ -6338,7 +6338,7 @@ struct ScriptType
     ScriptType& operator=(const ScriptType& other) { encoding = other.encoding; return *this; }
 };
 
-struct VirtualMachine
+struct IVirtualMachine
 {
     virtual void Method00();
     virtual void Method01();
@@ -6348,7 +6348,7 @@ struct VirtualMachine
     virtual void Method05();
     virtual void Method06();
     virtual void Method07();
-    virtual bool FindObjectType(const void* name, ObjectType*& type);
+    virtual bool FindObjectType(const void* name, ObjectTypeInfo*& type);
 };
 
 struct Variable
@@ -6357,12 +6357,12 @@ struct Variable
     uint64_t extra;
 };
 
-ScriptType BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(ObjectType*& type, bool constant);
+ScriptType BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(ObjectTypeInfo*& type, bool constant);
 void BSScript_Variable_FromObject_BSScriptVariable(Variable* info, const void* source);
 
-Variable* BSScript_TypeTraits_CreateVarFromValue_BSTSmartPointer(Variable* out, const void* akValue, VirtualMachine* arVM)
+Variable* BSScript_TypeTraits_CreateVarFromValue_BSTSmartPointer(Variable* out, const void* akValue, IVirtualMachine* arVM)
 {
-    ObjectType* type = 0;
+    ObjectTypeInfo* type = 0;
     ScriptType result = arVM->FindObjectType(&sBaseObjectNameC_BGSScriptObjectBindings, type) ? BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(type, false) : ScriptType(ScriptType::kObject);
     ReleaseObjectType(type);
     out->VarType = result;
@@ -7918,7 +7918,7 @@ struct Context
 
 struct StackFrame
 {
-    void* unk00;
+    void* rkParent;
     void* pPreviousFrame;
     void* pOwningFunction;
     void* pOwningObjectType;
@@ -7951,18 +7951,18 @@ int BSScript_NativeFunction2_StubHandler_CallStub_Object_BSFixedString_0(void* a
 
 int BSScript_NativeFunction2_MarshallAndDispatch_Object_BSFixedString(Context* ctx, void* arSelf, void* arVM, uint32_t auiStackID, void* arRetVal, StackFrame* arStackFrame)
 {
-    uint32_t index = BSScript_Stack_GetPageForFrame(arStackFrame->unk00, arStackFrame);
+    uint32_t index = BSScript_Stack_GetPageForFrame(arStackFrame->rkParent, arStackFrame);
 
     void* first;
     if (arStackFrame->uiSize > 0)
-        first = BSScript_Variable_AsObjectReference(BSScript_Stack_GetStackFrameVariable(arStackFrame->unk00, arStackFrame, 0, index))->unk00;
+        first = BSScript_Variable_AsObjectReference(BSScript_Stack_GetStackFrameVariable(arStackFrame->rkParent, arStackFrame, 0, index))->unk00;
     else
         first = 0;
 
     BSFixedString* second;
     if (arStackFrame->uiSize > 1)
     {
-        second = BSScript_Variable_AsStringReference(BSScript_Stack_GetStackFrameVariable(arStackFrame->unk00, arStackFrame, 1, index));
+        second = BSScript_Variable_AsStringReference(BSScript_Stack_GetStackFrameVariable(arStackFrame->rkParent, arStackFrame, 1, index));
     }
     else
     {

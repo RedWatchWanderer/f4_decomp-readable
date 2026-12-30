@@ -536,8 +536,8 @@ struct Stream
     virtual void unk08();
     virtual void unk09();
     virtual void unk0A();
-    virtual void unk0B();
-    virtual void unk0C();
+    virtual void DoWriteNumericID();
+    virtual void DoWritePathingRequest();
     virtual void Transfer(SharedPath** path); // slot 13
 
     uint64_t field08;

@@ -621,7 +621,7 @@ BSClothExtraData::BSClothExtraData(BSTObjectArena<hkRefPtr<hclClothData>, BSTObj
 
 // @f4 0x141da6720
 namespace ns_BSClothExtraData_dtor {
-struct Ref { virtual void Delete(unsigned);virtual void slot1();virtual void slot2();virtual void Release();
+struct hkReferencedObject { virtual void Delete(unsigned);virtual void slot1();virtual void getClassType();virtual void Release();
  union {long refs;struct {unsigned short count,flags;};};unsigned unk0c;
  void Add(){if(flags){long old,next;do{old=refs;next=(old&0xffff0000)|((old+1)&0xffff);}while(_InterlockedCompareExchange(&refs,next,old)!=old);}}
  void Drop(){if(flags){long old,next;do{old=refs;next=(old&0xffff0000)|((old-1)&0xffff);}while(_InterlockedCompareExchange(&refs,next,old)!=old);if((unsigned short)next==0)Release();}}
@@ -629,7 +629,7 @@ struct Ref { virtual void Delete(unsigned);virtual void slot1();virtual void slo
 
 extern __declspec(thread) unsigned etMemContextS;struct Tag{unsigned old;Tag(unsigned n):old(etMemContextS){etMemContextS=n;}~Tag(){etMemContextS=old;}};
 struct Array{BSTArrayHeapAllocator allocator;BSTArrayBase base;void BSTArray_hkRefPtr_hclClothInstance_BSTArrayHeapAllocator_Clear(bool);void BSTArray_hkRefPtr_hclClothData_BSTArrayHeapAllocator_Clear(bool);};void BSTArrayBase_dtor(BSTArrayBase*);void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator*);
-struct World:Ref{void hclBSWorld_RemoveClothInstances(Array*);};
+struct World:hkReferencedObject{void hclBSWorld_RemoveClothInstances(Array*);};
 struct Table{void* unk00;unsigned long long kernel00,kernel08,kernel10,kernel18,kernel20;};void BSTScatterTableBase_KillTable_hkRefPtr(void*,void(*)(),bool);void BSTScatterTableKernel_NoOpFunctor_hkRefPtr();extern void* BSClothExtraData_vftable[];
 struct BSClothExtraData{void** vtable;unsigned long long unk08,unk10;Array clothData;Table skeletons;Array instances;World* world;void NiExtraData_dtor();void BSClothExtraData_dtor();};
 // src: PC_PDB_2019 0x141da6720
@@ -996,10 +996,10 @@ void hkArrayUtil_reserveMore(void* alloc, void* arr, int32_t elemSize);
 void hkStringPtr_ctor_2(void* dst, const void* src);
 void hkStringPtr_dtor(void* str);
 
-struct RefObj {
+struct hkReferencedObject {
     virtual void Unk00();
     virtual void Unk08();
-    virtual void Unk10();
+    virtual void getClassType();
     virtual void DeleteThis(); // +0x18
 
     volatile long m_refAndFlags; // +0x08 (low 16 = refcount, high 16 = memSizeAndFlags)
@@ -1036,7 +1036,7 @@ struct Str {
 };
 
 struct RefPtr {
-    RefObj* ptr;
+    hkReferencedObject* ptr;
     __forceinline RefPtr() {}
     __forceinline RefPtr(const RefPtr& o) {
         if (o.ptr) o.ptr->addReference();
@@ -1096,10 +1096,10 @@ void hkArrayUtil_reserveMore(void* alloc, void* arr, int32_t elemSize);
 void hkStringPtr_ctor_2(void* dst, const void* src);
 void hkStringPtr_dtor(void* str);
 
-struct RefObj {
+struct hkReferencedObject {
     virtual void Unk00();
     virtual void Unk08();
-    virtual void Unk10();
+    virtual void getClassType();
     virtual void DeleteThis(); // +0x18
 
     volatile long m_refAndFlags; // +0x08 (low 16 = refcount, high 16 = memSizeAndFlags)
@@ -1136,7 +1136,7 @@ struct Str {
 };
 
 struct RefPtr {
-    RefObj* ptr;
+    hkReferencedObject* ptr;
     __forceinline RefPtr() {}
     __forceinline RefPtr(const RefPtr& o) {
         if (o.ptr) o.ptr->addReference();

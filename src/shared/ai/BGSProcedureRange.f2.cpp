@@ -354,17 +354,17 @@ public:
 typedef BSTObjectArena<BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32> Unknown_NavmeshArena;
 
 // The holder of the loaded navmeshes.
-class Unknown_NavmeshManager {
+class Pathing {
 public:
     virtual void Unk00();
-    virtual void Unk08();
+    virtual void GetPotentialNavMeshInfoForLocation();
     virtual void Unk10();
     virtual void Unk18();
     virtual void Unk20();
     virtual void GetLoadedNavmeshes(Unknown_NavmeshArena& arNavmeshes);
 };
 
-extern Unknown_NavmeshManager* BSTSingletonSDMBase_pinstanceS_Pathing;
+extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;
 
 // The navmesh arena's destructor.  src: f4decomp_symbols.json (BSTObjectArena<BSTSmartPointer<BSNavmesh>,...>::~BSTObjectArena)
 void BSTObjectArena_dtor_BSNavmesh(Unknown_NavmeshArena* apArena) throw();

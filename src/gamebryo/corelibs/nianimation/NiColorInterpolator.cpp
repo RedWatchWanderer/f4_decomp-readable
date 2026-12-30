@@ -737,9 +737,9 @@ class NiKeyBasedInterpolator;
 void NiKeyBasedInterpolator_dtor(NiKeyBasedInterpolator* object);  // NiKeyBasedInterpolator's destructor
 
 // src: modding community (NiRefObject: reference count at +8, DeleteThis is vtable slot 1)
-class NiColorInterpolatorMemberRef {
+class NiRefObject {
 public:
-    virtual ~NiColorInterpolatorMemberRef();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
 
     volatile long refCount;  // 08
@@ -752,14 +752,14 @@ struct NiColorInterpolatorDtorView {
     void* unk10;
     void* unk18;
     void* unk20;
-    NiColorInterpolatorMemberRef* member;  // 28
+    NiRefObject* member;  // 28
 };
 
 // src: RTTI (slot 0 of NiColorInterpolator's vtable: its scalar deleting destructor, written out). Releases the reference at
 // +0x28 (an NiPointer), runs NiKeyBasedInterpolator's destructor, and returns the memory to the engine heap when bit 0 of flags is set.
 void* ScalarDeletingDestructor(NiColorInterpolatorDtorView* object, unsigned int flags)
 {
-    NiColorInterpolatorMemberRef* member = object->member;
+    NiRefObject* member = object->member;
     if (member && _InterlockedDecrement(&member->refCount) == 0) {
         member->DeleteThis();
     }

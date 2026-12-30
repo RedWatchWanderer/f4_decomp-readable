@@ -966,11 +966,11 @@ struct ResultHolder
     uint8_t* volatile ptr; // +0
 };
 
-struct RefObj
+struct StreamBase
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
+    virtual void DoOpen();
+    virtual void DoClose();
     uint8_t pad[4];        // +8
     volatile long flags;   // +0xc
 };
@@ -1068,14 +1068,14 @@ int Lambda::AnimationEventLookupSingleton_lambda_cffafe94_operator_call(IDPair* 
             BSTScatterTableBase_Rehash_BehaviorGraphSpecificData(tbl);
         }
     }
-    RefObj* ref = *(RefObj**)arspStream;
+    StreamBase* ref = *(StreamBase**)arspStream;
     long oldFlags;
     do
     {
         oldFlags = ref->flags;
     }
     while (_InterlockedCompareExchange(&ref->flags, oldFlags & 0xfffffff1, oldFlags) != oldFlags);
-    ref->vf2();
+    ref->DoClose();
     BSFixedString_dtor(behaviorName);
     BSFixedString_dtor(graphData.wrapped);
     if (*(void**)graphData.alloc != 0)
@@ -1354,9 +1354,9 @@ struct EntryKey
 };
 
 // Shared entry; the upper 20 bits of the word at 0C count references.
-struct SharedEntry
+struct Stream
 {
-    virtual ~SharedEntry();
+    virtual ~Stream();
 
     // Drops one reference and deletes the entry when none are left.
     void DecRef()
@@ -1374,14 +1374,14 @@ struct SharedEntry
         }
     }
 
-    uint32_t      unk08;
+    uint32_t      uiTotalSize;
     volatile long refCountAndFlags;  // 0C
 };
 
 struct EntryDatabase
 {
     void BSResource_SDirectory2_Goto(const EntryKey* start);                   // positions the cursor at start
-    bool BSResource_SDirectory2_Next_BSTSmartPointer(EntryKey* key, SharedEntry** entry);    // next entry, false at the end
+    bool BSResource_SDirectory2_Next_BSTSmartPointer(EntryKey* key, Stream** entry);    // next entry, false at the end
     void BSResource_SDirectory2_HandlePolicy_ReleaseReader();                                        // releases the database
 };
 
@@ -1389,7 +1389,7 @@ void BSResource_SDirectory2_GetReader(EntryDatabase** database);  // acquires th
 
 struct EntryCollector
 {
-    void AnimationEventLookupSingleton_lambda_cffafe94_operator_call(EntryKey* key, SharedEntry** entry);
+    void AnimationEventLookupSingleton_lambda_cffafe94_operator_call(EntryKey* key, Stream** entry);
 };
 
 struct EntryTypeQuery
@@ -1401,7 +1401,7 @@ struct EntryTypeQuery
 uint32_t EntryTypeQuery::BSResource_EntryDBBase_DirectoryForEachStream_lambda_cffafe94(uint32_t auiDirectoryID, EntryCollector* arFunctor)
 {
     EntryKey id;
-    SharedEntry* spstream = 0;
+    Stream* spstream = 0;
     EntryDatabase* hr;
     BSResource_SDirectory2_GetReader(&hr);
 
@@ -3626,7 +3626,7 @@ class StreamBase
 {
 public:
     virtual void Unk000();
-    virtual void Unk001();
+    virtual void DoOpen();
     virtual void Changed(); // 0x10
 
     void BSResource_StreamBase_Close();
@@ -3966,12 +3966,12 @@ void BSTGlobalEvent_EventSourceAnimationDataSetupEventSingleton::KillSDM()
 // @f4 0x14002ed20
 namespace ns_BSTSingletonSDM_KillSDM_BehaviorGraphSpecificDataLookupSingleton {
 // `anonymous_namespace'::BehaviorGraphSpecificDataLookupSingleton: the singleton object (destroyed through its virtual destructor).
-class Anonymous_namespace_BehaviorGraphSpecificDataLookupSingleton {
+class BehaviorGraphSpecificDataLookupSingleton {
 public:
-    virtual ~Anonymous_namespace_BehaviorGraphSpecificDataLookupSingleton();
+    virtual ~BehaviorGraphSpecificDataLookupSingleton();
 };
 
-extern Anonymous_namespace_BehaviorGraphSpecificDataLookupSingleton* BSTSingletonSDMBase_pinstanceS_BehaviorGraphSpecificDataLookupSingleton_global;  // the singleton, constructed in a static buffer
+extern BehaviorGraphSpecificDataLookupSingleton* BSTSingletonSDMBase_pinstanceS_BehaviorGraphSpecificDataLookupSingleton_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDM<`anonymous_namespace'::BehaviorGraphSpecificDataLookupSingleton,BSTSingletonSDMOpStaticBuffer>
 struct Anonymous_namespace_BehaviorGraphSpecificDataLookupSingletonSingleton {
@@ -3983,7 +3983,7 @@ struct Anonymous_namespace_BehaviorGraphSpecificDataLookupSingletonSingleton {
 void Anonymous_namespace_BehaviorGraphSpecificDataLookupSingletonSingleton::KillSDM()
 {
     if (BSTSingletonSDMBase_pinstanceS_BehaviorGraphSpecificDataLookupSingleton_global) {
-        BSTSingletonSDMBase_pinstanceS_BehaviorGraphSpecificDataLookupSingleton_global->~Anonymous_namespace_BehaviorGraphSpecificDataLookupSingleton();
+        BSTSingletonSDMBase_pinstanceS_BehaviorGraphSpecificDataLookupSingleton_global->~BehaviorGraphSpecificDataLookupSingleton();
         BSTSingletonSDMBase_pinstanceS_BehaviorGraphSpecificDataLookupSingleton_global = nullptr;
     }
 }
@@ -4044,12 +4044,12 @@ void BSTGlobalEvent_EventSourceAnimationDataSetupEventSDMBase::KillSDM()
 // @f4 0x14002edb0
 namespace ns_BSTSingletonSDMBase_KillSDM_BehaviorGraphSpecificDataLookupSingleton {
 // `anonymous_namespace'::BehaviorGraphSpecificDataLookupSingleton: the singleton object (destroyed through its virtual destructor).
-class Anonymous_namespace_BehaviorGraphSpecificDataLookupSingleton {
+class BehaviorGraphSpecificDataLookupSingleton {
 public:
-    virtual ~Anonymous_namespace_BehaviorGraphSpecificDataLookupSingleton();
+    virtual ~BehaviorGraphSpecificDataLookupSingleton();
 };
 
-extern Anonymous_namespace_BehaviorGraphSpecificDataLookupSingleton* BSTSingletonSDMBase_pinstanceS_BehaviorGraphSpecificDataLookupSingleton_global;  // the singleton, constructed in a static buffer
+extern BehaviorGraphSpecificDataLookupSingleton* BSTSingletonSDMBase_pinstanceS_BehaviorGraphSpecificDataLookupSingleton_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<`anonymous_namespace'::BehaviorGraphSpecificDataLookupSingleton,BSTSingletonSDMOpStaticBuffer<`anonymous_namespace'::BehaviorGraphSpecificDataLookupSingleton>>>
 struct Anonymous_namespace_BehaviorGraphSpecificDataLookupSingletonSDMBase {
@@ -4061,7 +4061,7 @@ struct Anonymous_namespace_BehaviorGraphSpecificDataLookupSingletonSDMBase {
 void Anonymous_namespace_BehaviorGraphSpecificDataLookupSingletonSDMBase::KillSDM()
 {
     if (BSTSingletonSDMBase_pinstanceS_BehaviorGraphSpecificDataLookupSingleton_global) {
-        BSTSingletonSDMBase_pinstanceS_BehaviorGraphSpecificDataLookupSingleton_global->~Anonymous_namespace_BehaviorGraphSpecificDataLookupSingleton();
+        BSTSingletonSDMBase_pinstanceS_BehaviorGraphSpecificDataLookupSingleton_global->~BehaviorGraphSpecificDataLookupSingleton();
         BSTSingletonSDMBase_pinstanceS_BehaviorGraphSpecificDataLookupSingleton_global = nullptr;
     }
 }

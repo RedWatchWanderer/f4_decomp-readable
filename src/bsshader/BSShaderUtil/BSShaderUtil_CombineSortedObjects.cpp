@@ -81,44 +81,44 @@ namespace BSGraphics
 class NiObject : public NiRefObject
 {
 public:
-    virtual void Virtual02();
+    virtual void GetRTTI();
     virtual void Virtual03();
     virtual void Virtual04();
-    virtual void Virtual05();
-    virtual void Virtual06();
-    virtual void Virtual07();
-    virtual void Virtual08();
-    virtual void Virtual09();
-    virtual void Virtual10();
-    virtual void Virtual11();
-    virtual void Virtual12();
-    virtual void Virtual13();
-    virtual void Virtual14();
-    virtual void Virtual15();
-    virtual void Virtual16();
-    virtual void Virtual17();
-    virtual void Virtual18();
-    virtual void Virtual19();
-    virtual void Virtual20();
-    virtual void Virtual21();
-    virtual void Virtual22();
-    virtual void Virtual23();
-    virtual void Virtual24();
-    virtual void Virtual25();
-    virtual void Virtual26();
-    virtual void Virtual27();
-    virtual void Virtual28();
-    virtual void Virtual29();
-    virtual void Virtual30();
-    virtual void Virtual31();
-    virtual void Virtual32();
-    virtual void Virtual33();
-    virtual void Virtual34();
-    virtual void Virtual35();
-    virtual void Virtual36();
-    virtual void Virtual37();
-    virtual void Virtual38();
-    virtual void Virtual39();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
 
 protected:
     NiObject();
@@ -141,7 +141,7 @@ class BSTextureSet : public NiObject
 {
 public:
     virtual const BSFixedString* GetTextureFilenameFS(unsigned int aeType);   // slot 40
-    virtual void Virtual41();
+    virtual void GetTextureFilename();
     virtual void Virtual42();
     virtual void Virtual43();
     virtual void SetTextureFilename(unsigned int aeType, const char* apName);   // slot 44
@@ -164,14 +164,14 @@ class BSLightingShaderMaterialBase
 public:
     BSLightingShaderMaterialBase();
     virtual ~BSLightingShaderMaterialBase();
-    virtual void Virtual01();
-    virtual void Virtual02();
-    virtual void Virtual03();
-    virtual void Virtual04();
-    virtual void Virtual05();
-    virtual void Virtual06();
-    virtual void Virtual07();
-    virtual void Virtual08();
+    virtual void Create();
+    virtual void CopyMembers();
+    virtual void ComputeCRC32();
+    virtual void GetDefault();
+    virtual void GetFeature();
+    virtual void GetType();
+    virtual void ReceiveValuesFromRootMaterial();
+    virtual void DoIsCopy();
     virtual BSLightingShaderMaterialEnvmap* GetEnvmapMaterial();   // slot 9
 
     uint64_t unk08;
@@ -244,20 +244,20 @@ public:
     void SetFlag(unsigned int auiFlag, bool abValue);
     void SetMaterial(BSShaderMaterial* apMaterial, bool abUnique);
 
-    virtual void Virtual40();
-    virtual void Virtual41();
-    virtual void Virtual42();
-    virtual void Virtual43();
-    virtual void Virtual44();
-    virtual void Virtual45();
-    virtual void Virtual46();
-    virtual void Virtual47();
-    virtual void Virtual48();
-    virtual void Virtual49();
-    virtual void Virtual50();
-    virtual void Virtual51();
-    virtual void Virtual52();
-    virtual void Virtual53();
+    virtual void Type();
+    virtual void Update();
+    virtual void SetupGeometry();
+    virtual void GetRenderPasses();
+    virtual void GetRenderPasses_ShadowMapOrMask();
+    virtual void GetRenderPasses_LocalMap();
+    virtual void CreateVatsMaskRenderPass();
+    virtual void GetNumberofPasses();
+    virtual void GetRenderDepthPass();
+    virtual void CanMerge();
+    virtual void SetMaterialAlpha();
+    virtual void QMaterialAlpha();
+    virtual void GetRootName();
+    virtual void ForEachTexture();
     virtual unsigned int GetType() const;   // slot 54
 
     uint64_t m_kName_pData;
@@ -338,17 +338,17 @@ class NiNode;
 class NiAVObject : public NiObject
 {
 public:
-    virtual void Virtual40();
-    virtual void Virtual41();
-    virtual void Virtual42();
-    virtual void Virtual43();
-    virtual void Virtual44();
+    virtual void UpdateControllers();
+    virtual void PerformOp();
+    virtual void AttachProperty();
+    virtual void SetMaterialNeedsUpdate();
+    virtual void SetDefaultMaterialNeedsUpdateFlag();
     virtual void SetAppCulled(bool abAppCulled);   // slot 45
-    virtual void Virtual46();
-    virtual void Virtual47();
-    virtual void Virtual48();
-    virtual void Virtual49();
-    virtual void Virtual50();
+    virtual void GetObjectByName();
+    virtual void SetSelectiveUpdateFlags();
+    virtual void UpdateDownwardPass();
+    virtual void UpdateSelectedDownwardPass();
+    virtual void UpdateRigidDownwardPass();
     virtual void UpdateBound();   // slot 51
 
     uint64_t m_kName_pData;
@@ -370,14 +370,14 @@ public:
 class NiNode : public NiAVObject
 {
 public:
-    virtual void Virtual52();
-    virtual void Virtual53();
-    virtual void Virtual54();
-    virtual void Virtual55();
-    virtual void Virtual56();
-    virtual void Virtual57();
+    virtual void UpdateWorldData();
+    virtual void UpdateTransformAndBounds();
+    virtual void UpdateTransforms();
+    virtual void PreAttachUpdate();
+    virtual void PostAttachUpdate();
+    virtual void OnVisible();
     virtual void AttachChild(NiAVObject* apChild, bool abFirstAvail);   // slot 58
-    virtual void Virtual59();
+    virtual void InsertChildAt();
     virtual void Virtual60();
     virtual void DetachChild(NiAVObject* apChild);   // slot 61
 };

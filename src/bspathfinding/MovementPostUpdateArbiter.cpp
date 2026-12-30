@@ -63,7 +63,7 @@ class __declspec(novtable) MovementArbiter : public MovementArbiter_ctor_
 {
 public:
     MovementArbiter() throw() {}
-    virtual void Dummy1();
+    virtual void GetPipelineStage();
 };
 
 
@@ -263,7 +263,7 @@ class MovementPostUpdateArbiter;
 extern const void* IMovementQueryDeltas_TypeString;  // an interface id
 extern const void* IMovementDeltaStore_TypeString;  // an interface id
 
-struct Registry {
+struct IMovementControllerRegisterInterface {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -275,7 +275,7 @@ struct Registry {
 // registry kept at +0xA0 and forgets the registry.
 void MovementPostUpdateArbiter_UnregisterWithController(MovementPostUpdateArbiter* object)
 {
-    Registry*& registry = *reinterpret_cast<Registry**>(reinterpret_cast<char*>(object) + 0xA0);
+    IMovementControllerRegisterInterface*& registry = *reinterpret_cast<IMovementControllerRegisterInterface**>(reinterpret_cast<char*>(object) + 0xA0);
     if (registry) {
         registry->Remove(&IMovementQueryDeltas_TypeString);
         registry->Remove(&IMovementDeltaStore_TypeString);

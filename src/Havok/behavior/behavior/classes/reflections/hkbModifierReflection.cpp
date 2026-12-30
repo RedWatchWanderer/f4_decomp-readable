@@ -25,14 +25,14 @@ void finishLoadedObjecthkbModifier(uint64_t *p)
 namespace ns_cleanupLoadedObjecthkbModifier {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkbModifier;
 
-struct Object
+struct hkbModifier
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbModifier(Object* p)
+void cleanupLoadedObjecthkbModifier(hkbModifier* p)
 {
     p->vf0(0);
 }

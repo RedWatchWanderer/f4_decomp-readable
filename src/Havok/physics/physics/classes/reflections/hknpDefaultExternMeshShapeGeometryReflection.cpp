@@ -34,14 +34,14 @@ void finishLoadedObjecthknpDefaultExternMeshShapeGeometry(void* p)
 namespace ns_cleanupLoadedObjecthknpDefaultExternMeshShapeGeometry {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hknpDefaultExternMeshShapeGeometry;
 
-struct Object
+struct hknpDefaultExternMeshShapeGeometry
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthknpDefaultExternMeshShapeGeometry(Object* p)
+void cleanupLoadedObjecthknpDefaultExternMeshShapeGeometry(hknpDefaultExternMeshShapeGeometry* p)
 {
     p->vf0(0);
 }
@@ -255,15 +255,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void* hkBaseObject_vftable;
 
-struct Heap {
+struct hkMemoryAllocator {
     virtual void V0() = 0;
-    virtual void V1() = 0;
+    virtual void blockAlloc() = 0;
     virtual void blockFree(void* p, int numBytes) = 0;
 };
 
 struct Router {
     uint64_t f0[11];
-    Heap* m_heap;
+    hkMemoryAllocator* m_heap;
 };
 
 struct hkRefObj {

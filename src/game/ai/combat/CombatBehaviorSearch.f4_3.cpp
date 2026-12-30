@@ -25,31 +25,31 @@ namespace ns_CombatBehaviorSearchTakeCover_Enter {
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 
 // Movement state slot 16 returns the vertical aiming offset as a float.
-class EyeSource {
+class IMovementState {
 public:
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
+    virtual void DoGetNumericID();
+    virtual void DoGetPathingLocation();
+    virtual void DoGetLocation();
+    virtual void DoGetEulerAngles();
+    virtual void DoGetMovementSpeed();
+    virtual void DoGetAnimationSpeed();
+    virtual void DoGetCurrentSpeed();
+    virtual void DoGetRotationSpeed();
+    virtual void DoGetMovementRotation();
+    virtual void DoGetCurrentMaxSpeeds();
+    virtual void DoGetMovementRadius();
+    virtual void DoGetMovementWidth();
+    virtual void DoGetMovementLength();
+    virtual void DoGetMovementHeight();
+    virtual void DoGetMovementPitch();
     virtual float GetHeight() const;
 };
 // The movement interface follows both base objects. Its height query returns a float.
 struct ActorMovementView {
     TESObjectREFR reference;
     MagicTarget magic;
-    EyeSource movement;
+    IMovementState movement;
 };
 template <class T> class NiPointer {
 public:

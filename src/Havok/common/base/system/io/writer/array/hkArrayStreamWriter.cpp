@@ -20,7 +20,7 @@
 // @f4 0x1418e2ac0
 namespace ns_hkMemoryTrack_dtor {
 struct hkMemoryTrack;
-struct Object2;
+struct hkMemoryAllocator;
 
 struct hkMemoryTrack
 {
@@ -30,13 +30,13 @@ struct hkMemoryTrack
     int m_sectors_m_capacityAndFlags;
 };
 
-struct Object2
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4(void*, int);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void*, int);
 };
 
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
@@ -50,7 +50,7 @@ void hkMemoryTrack_dtor(hkMemoryTrack* apArg1)
     if (value2 >= 0)
     {
         void* sectors = apArg1->m_sectors_m_data;
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(sectors, (value2 & 0x3fffffff) * 8);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(sectors, (value2 & 0x3fffffff) * 8);
     }
     apArg1->m_sectors_m_capacityAndFlags = 0x80000000;
     (&apArg1->m_sectors_m_data)[0] = 0;
@@ -381,7 +381,7 @@ hkMemoryTrackStreamReader* hkMemoryTrackStreamReader_ctor(hkMemoryTrackStreamRea
 namespace ns_hkMemoryTrackStreamReader_dtor {
 struct hkMemoryTrackStreamReader;
 struct Object2;
-struct Object3;
+struct hkMemoryAllocator;
 
 class hkMemoryTrack;
 struct hkMemoryTrackStreamReader
@@ -396,14 +396,14 @@ struct hkMemoryTrackStreamReader
 struct Object2
 {
     uint8_t pad0[0x58];
-    Object3* m58; // +0x58
+    hkMemoryAllocator* m58; // +0x58
 };
 
-struct Object3
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2(void*, int);
+    virtual void blockAlloc();
+    virtual void blockFree(void*, int);
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
@@ -421,7 +421,7 @@ void* hkMemoryTrackStreamReader_dtor(hkMemoryTrackStreamReader* apArg1)
         {
             void* value = apArg1->m_track;
             hkMemoryTrack_dtor(apArg1->m_track);
-            TlsGetValue(hkMemoryRouter_s_memoryRouter)->m58->vf2(value, 0x20);
+            TlsGetValue(hkMemoryRouter_s_memoryRouter)->m58->blockFree(value, 0x20);
             apArg1->m0 = hkBaseObject_vftable;
             return hkBaseObject_vftable;
         }
@@ -785,15 +785,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkMemoryTrackStreamReader_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {

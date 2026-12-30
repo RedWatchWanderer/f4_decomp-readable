@@ -16,27 +16,27 @@ struct LocalAllocInfo
 };
 
 // Scaleform::MemoryHeap; AllocAutoHeap is vftable slot 14
-class LocalMemoryHeap
+class MemoryHeap
 {
 public:
     virtual void Slot00() = 0;
-    virtual void Slot01() = 0;
-    virtual void Slot02() = 0;
-    virtual void Slot03() = 0;
-    virtual void Slot04() = 0;
-    virtual void Slot05() = 0;
-    virtual void Slot06() = 0;
-    virtual void Slot07() = 0;
-    virtual void Slot08() = 0;
+    virtual void CreateArena() = 0;
+    virtual void DestroyArena() = 0;
+    virtual void ArenaIsEmpty() = 0;
+    virtual void CreateHeap() = 0;
+    virtual void SetLimitHandler() = 0;
+    virtual void SetLimit() = 0;
+    virtual void AddRef() = 0;
+    virtual void Release() = 0;
     virtual void Slot09() = 0;
     virtual void Slot0A() = 0;
-    virtual void Slot0B() = 0;
+    virtual void Realloc() = 0;
     virtual void Free(void* ptr) = 0;
     virtual void Slot0D() = 0;
     virtual void* AllocAutoHeap(const void* thisPtr, size_t size, const LocalAllocInfo* info) = 0;
 };
 
-extern LocalMemoryHeap* Scaleform_Memory_pGlobalHeap;   // Scaleform::Memory::pGlobalHeap
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;   // Scaleform::Memory::pGlobalHeap
 
 namespace Scaleform { namespace Render {
 

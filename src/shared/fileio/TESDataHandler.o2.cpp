@@ -159,7 +159,7 @@ struct TableEntry {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* FindEntry32(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
@@ -189,7 +189,7 @@ namespace ns_BSTScatterTableKernel_GetAt_BSResource_Stream_BSTSmartPointerIntrus
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* FindEntry(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
@@ -5346,16 +5346,16 @@ void init_bhkConvert_vHk2BSScaleSC_TESDataHandler()
 
 // @f4 0x142b56830
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESDataHandler {
-class LocalBSHandleRefObject {
+class NiRefObject {
 public:
-    virtual ~LocalBSHandleRefObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
 
     volatile long referenceCountAndFlags;
 };
 
 struct ObjectHandleSlot {
-    LocalBSHandleRefObject* object;
+    NiRefObject* object;
     uint64_t handleState;
 };
 
@@ -5369,7 +5369,7 @@ void ReleaseObjectHandleTable()
     int remaining = objectHandleSlotCount - 1;
     ObjectHandleSlot* slot = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + objectHandleSlotCount;
     do {
-        LocalBSHandleRefObject* object = (--slot)->object;
+        NiRefObject* object = (--slot)->object;
         if (object && (_InterlockedDecrement(&object->referenceCountAndFlags) & referenceCountMask) == 0) {
             object->DeleteThis();
         }

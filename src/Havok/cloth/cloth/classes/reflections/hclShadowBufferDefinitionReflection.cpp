@@ -35,14 +35,14 @@ void InitializeShadowBufferDefinition(ShadowBufferDefinitionStorage* p)
 namespace ns_cleanupLoadedObjecthclShadowBufferDefinition {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hclShadowBufferDefinition;
 
-struct Object
+struct hclShadowBufferDefinition
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthclShadowBufferDefinition(Object* p)
+void cleanupLoadedObjecthclShadowBufferDefinition(hclShadowBufferDefinition* p)
 {
     p->vf0(0);
 }
@@ -106,11 +106,11 @@ namespace ns_hclShadowBufferDefinition_dtor {
 extern const void* const hkBaseObject_vftable[];
 
 // The Havok container heap allocator; slot 4 frees a buffer.
-struct HeapAllocator {
+struct hkMemoryAllocator {
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void BufFree(void* buffer, int32_t bytes);
 };
 // The allocator instance (hkContainerHeapAllocator::s_alloc).
@@ -136,7 +136,7 @@ void hclShadowBufferDefinition::hclShadowBufferDefinition_dtor()
     m_triangleIndices_m_size = 0;
     if (m_triangleIndices_m_capacityAndFlags >= 0)
     {
-        reinterpret_cast<HeapAllocator*>(hkContainerHeapAllocator_s_alloc)->BufFree(m_triangleIndices_m_data, (m_triangleIndices_m_capacityAndFlags & 0x3fffffff) * static_cast<int32_t>(sizeof(uint16_t)));
+        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->BufFree(m_triangleIndices_m_data, (m_triangleIndices_m_capacityAndFlags & 0x3fffffff) * static_cast<int32_t>(sizeof(uint16_t)));
     }
     m_triangleIndices_m_data = NULL;
     m_triangleIndices_m_capacityAndFlags = static_cast<int32_t>(0x80000000);
@@ -181,7 +181,7 @@ struct ArrayAllocator {AllocatorVtable* vtable;void FreeArray(void* data,unsigne
 extern ArrayAllocator hkContainerHeapAllocator_s_alloc;
 struct ArrayStorage {void* data;int count;unsigned capacity;void release(unsigned elementSize){unsigned cap=capacity;count=0;if((cap&0x80000000u)==0)hkContainerHeapAllocator_s_alloc.FreeArray(data,(cap&0x3fffffffu)*elementSize);data=0;capacity=0x80000000u;}};
 extern unsigned hkMemoryRouter_s_memoryRouter;extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned);
-struct Callback{virtual void v0();virtual void v1();virtual void Notify(void*,unsigned);};struct ThreadData{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;Callback* callback;};extern void* hkBaseObject_vftable[];struct Member{void* field00;void* field08;void* field10;void* field18;void* field20;void* field28;void* field30;void hkStringPtr_dtor();};struct hclShadowBufferDefinition{void* vtable;unsigned short field08,size;unsigned field0c;Member member;ArrayStorage array;void* field58;hclShadowBufferDefinition* hclShadowBufferDefinition_scalar_deleting_dtor(unsigned);};hclShadowBufferDefinition* hclShadowBufferDefinition::hclShadowBufferDefinition_scalar_deleting_dtor(unsigned flags){array.release(2);member.hkStringPtr_dtor();vtable=hkBaseObject_vftable;if(flags&1){unsigned bytes=size==0xffff?0x60:size;ThreadData* thread=(ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);thread->callback->Notify(this,bytes);}return this;}
+struct hkMemoryAllocator{virtual void v0();virtual void blockAlloc();virtual void Notify(void*,unsigned);};struct ThreadData{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;hkMemoryAllocator* callback;};extern void* hkBaseObject_vftable[];struct Member{void* field00;void* field08;void* field10;void* field18;void* field20;void* field28;void* field30;void hkStringPtr_dtor();};struct hclShadowBufferDefinition{void* vtable;unsigned short field08,size;unsigned field0c;Member member;ArrayStorage array;void* field58;hclShadowBufferDefinition* hclShadowBufferDefinition_scalar_deleting_dtor(unsigned);};hclShadowBufferDefinition* hclShadowBufferDefinition::hclShadowBufferDefinition_scalar_deleting_dtor(unsigned flags){array.release(2);member.hkStringPtr_dtor();vtable=hkBaseObject_vftable;if(flags&1){unsigned bytes=size==0xffff?0x60:size;ThreadData* thread=(ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);thread->callback->Notify(this,bytes);}return this;}
 }   // namespace ns_hclShadowBufferDefinition_scalar_deleting_dtor
 
 // @f4 0x142b0daa0

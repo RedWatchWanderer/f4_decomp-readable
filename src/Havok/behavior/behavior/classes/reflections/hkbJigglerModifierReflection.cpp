@@ -22,14 +22,14 @@ void finishLoadedObjecthkbJigglerModifier(void* apThis)
 namespace ns_cleanupLoadedObjecthkbJigglerModifier {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkbJigglerModifier;
 
-struct Object
+struct hkbJigglerModifier
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbJigglerModifier(Object* p)
+void cleanupLoadedObjecthkbJigglerModifier(hkbJigglerModifier* p)
 {
     p->vf0(0);
 }

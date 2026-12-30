@@ -136,7 +136,7 @@ public:
     virtual void Push(const BSFixedString& message);
 };
 
-class Base48
+class IAnimationGraphManagerHolder
 {
 public:
     virtual void Unk00();
@@ -147,7 +147,7 @@ class FullObject
 {
 public:
     uint8_t pad0[0x48];
-    Base48 base; // +0x48
+    IAnimationGraphManagerHolder base; // +0x48
 };
 
 extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;

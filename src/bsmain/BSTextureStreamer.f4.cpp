@@ -173,21 +173,21 @@ struct MemoryContextScope
 
 class NiTexture : public NiRefObject {};
 
-class lambda_renderer
+class IRendererResourceManager
 {
 public:
     virtual void v00(); virtual void v08(); virtual void v10(); virtual void v18();
-    virtual void v20(); virtual void v28(); virtual void v30(); virtual void v38();
-    virtual void v40(); virtual void v48(); virtual void v50(); virtual void v58();
-    virtual void v60(); virtual void v68(); virtual void v70(); virtual void v78();
-    virtual void v80(); virtual void v88(); virtual void v90(); virtual void v98();
-    virtual void va0(); virtual void va8(); virtual void vb0(); virtual void vb8();
-    virtual void vc0(); virtual void vc8(); virtual void vd0(); virtual void vd8();
-    virtual void ve0(); virtual void ve8(); virtual void vf0();
+    virtual void CreateTriShapeRendererData(); virtual void CreateSubIndexTriShape(); virtual void IncRefTriShape(); virtual void DecRefTriShape();
+    virtual void v40(); virtual void v48(); virtual void IncRefDynamicTriShape(); virtual void DecRefDynamicTriShape();
+    virtual void ConvertBSTriShapeToBSDynamicTriShape(); virtual void ApplyMaterials(); virtual void SetTriShapeStreamDynamicFlags(); virtual void CreateParticleShape();
+    virtual void IncRefParticleShape(); virtual void DecRefParticleShape(); virtual void CreateLineShape(); virtual void v98();
+    virtual void va0(); virtual void va8(); virtual void IncRefLines(); virtual void DecRefLines();
+    virtual void IncRefDynamicLines(); virtual void DecRefDynamicLines(); virtual void LoadTexture(); virtual void CreateStreamingTexture();
+    virtual void ReadStreamingTextureData(); virtual void CreateStreamingTextureArraySlice(); virtual void ReadStreamingTextureDataToArraySlice();
     virtual void CreateTexture(NiTexture* apTexture);   // +0xf8
 };
 
-extern "C" lambda_renderer* IRendererResourceManager_pInstance;
+extern "C" IRendererResourceManager* IRendererResourceManager_pInstance;
 
 namespace BSResource
 {
@@ -266,9 +266,9 @@ namespace ns_BSResource_EntryDB_BSTextureDB_DBTraits_DemandUserCreate_lambda_b97
 // BSResource::EntryDB<BSTextureDB::DBTraits>::DemandUserCreate<<lambda_b977ca9ad0805a0c8373a66c37715ab1> >
 // (the lambda's operator() is BSTextureStreamer_lambda_b977ca9a_operator_call; the decorated name carries the lambda's hash, so FUN_ names stand in)
 
-struct NiTextureRef
+struct NiRefObject
 {
-    virtual ~NiTextureRef();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
     volatile long m_uiRefCount;
 };
@@ -319,7 +319,7 @@ namespace BSResource
     struct TextureEntry
     {
         uint8_t pad_00[0x20];
-        NiPointer<NiTextureRef> data;   // 0x20
+        NiPointer<NiRefObject> data;   // 0x20
     };
     struct TextureHandle
     {
@@ -332,8 +332,8 @@ struct TextureCreateLambda
     void* pCapture;
     // Q14: the lambda's operator() lives in the original unit, where the compiler sees that it only writes through
     // arData; the checker binds callees only by name, so it is declared here and noalias stands in for that knowledge.
-    __declspec(noalias) void BSTextureStreamer_lambda_b977ca9a_operator_call(NiPointer<NiTextureRef>& arData) const;
-    __forceinline void operator()(NiPointer<NiTextureRef>& arData) const { BSTextureStreamer_lambda_b977ca9a_operator_call(arData); }
+    __declspec(noalias) void BSTextureStreamer_lambda_b977ca9a_operator_call(NiPointer<NiRefObject>& arData) const;
+    __forceinline void operator()(NiPointer<NiRefObject>& arData) const { BSTextureStreamer_lambda_b977ca9a_operator_call(arData); }
 };
 
 struct TextureEntryDB
@@ -346,7 +346,7 @@ bool TextureEntryDB::BSResource_EntryDB_BSTextureDB_DBTraits_DemandUserCreate_la
     bool bResult = false;
     if (arHandle.pEntry && BSResource::EntryDBBaseUtil::DemandUserCreateAction((BSResource::EntryBase*)arHandle.pEntry) == BSResource::RA_CREATE)
     {
-        NiPointer<NiTextureRef> data;
+        NiPointer<NiRefObject> data;
         arCreate(data);
         arHandle.pEntry->data = data;
         BSResource::EntryDBBaseUtil::PostDemandEntryAction((BSResource::EntryBase*)arHandle.pEntry);
@@ -2559,13 +2559,13 @@ public:
     virtual void Unk01();
     virtual void Unk02();
     virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
+    virtual void CreateTriShapeRendererData();
+    virtual void CreateSubIndexTriShape();
+    virtual void IncRefTriShape();
+    virtual void DecRefTriShape();
     virtual void Unk08();
     virtual void Unk09();
-    virtual void Unk0A();
+    virtual void IncRefDynamicTriShape();
     // src: PC_PDB_2019 0x141b785d0 (DoPrefetchAt: private, two 64-bit arguments and a 32-bit one). PrefetchAt stands
     // for its public caller, which the game inlines everywhere (no kept copy; its name and test are inferred).
     virtual void DoPrefetchAt(unsigned __int64 auiSize, unsigned __int64 auiOffset, unsigned int auiPriority);
@@ -2720,51 +2720,51 @@ BSEventFlag* SetThreadEventFlag(BSEventFlag* apFlag);
 void Signal();
 }
 // The texture manager interface the streamer reports finished textures to.
-class TextureManagerInterface
+class IRendererResourceManager
 {
 public:
     virtual void Unk00();
     virtual void Unk01();
     virtual void Unk02();
     virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
+    virtual void CreateTriShapeRendererData();
+    virtual void CreateSubIndexTriShape();
+    virtual void IncRefTriShape();
+    virtual void DecRefTriShape();
     virtual void Unk08();
     virtual void Unk09();
-    virtual void Unk0A();
-    virtual void Unk0B();
-    virtual void Unk0C();
-    virtual void Unk0D();
-    virtual void Unk0E();
-    virtual void Unk0F();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Unk12();
+    virtual void IncRefDynamicTriShape();
+    virtual void DecRefDynamicTriShape();
+    virtual void ConvertBSTriShapeToBSDynamicTriShape();
+    virtual void ApplyMaterials();
+    virtual void SetTriShapeStreamDynamicFlags();
+    virtual void CreateParticleShape();
+    virtual void IncRefParticleShape();
+    virtual void DecRefParticleShape();
+    virtual void CreateLineShape();
     virtual void Unk13();
     virtual void Unk14();
     virtual void Unk15();
-    virtual void Unk16();
-    virtual void Unk17();
-    virtual void Unk18();
-    virtual void Unk19();
-    virtual void Unk1A();
-    virtual void Unk1B();
-    virtual void Unk1C();
-    virtual void Unk1D();
-    virtual void Unk1E();
+    virtual void IncRefLines();
+    virtual void DecRefLines();
+    virtual void IncRefDynamicLines();
+    virtual void DecRefDynamicLines();
+    virtual void LoadTexture();
+    virtual void CreateStreamingTexture();
+    virtual void ReadStreamingTextureData();
+    virtual void CreateStreamingTextureArraySlice();
+    virtual void ReadStreamingTextureDataToArraySlice();
     virtual void OnTextureLoaded(NiTexture* apTexture);
-    virtual void Unk20();
-    virtual void Unk21();
-    virtual void Unk22();
-    virtual void Unk23();
-    virtual void Unk24();
-    virtual void Unk25();
-    virtual void Unk26();
+    virtual void IncRefTexture();
+    virtual void DecRefTexture();
+    virtual void GetTextureWidthHeight();
+    virtual void GetTextureFormat();
+    virtual void UpdateTextureToDesiredMipLevel();
+    virtual void LoadUpgradeTextureData();
+    virtual void UpdateStreamingTextureToDesiredMipLevel();
     virtual void OnTextureModified(NiTexture* apTexture);
 };
-extern TextureManagerInterface* IRendererResourceManager_pInstance;
+extern IRendererResourceManager* IRendererResourceManager_pInstance;
 extern BSResource::IEntryDB* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 namespace BSTextureStreamer
 {

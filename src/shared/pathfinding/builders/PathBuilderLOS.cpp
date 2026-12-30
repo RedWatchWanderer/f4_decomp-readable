@@ -180,24 +180,24 @@ struct StoredHeapFragment {
     }
 };
 
-class PathTarget {
+class PathingRequestLOS {
 public:
     virtual void* Delete(uint32_t) throw();
     virtual int GetType() throw();
-    long count;
+    long uiRefCount;
 };
 
 struct PathTargetRef {
-    PathTarget* value;
+    PathingRequestLOS* value;
     PathTargetRef(const PathTargetRef& o) throw() : value(o.value)
     {
         if (value)
-            _InterlockedIncrement(&value->count);
+            _InterlockedIncrement(&value->uiRefCount);
     }
     ~PathTargetRef() throw()
     {
-        PathTarget* v = value;
-        if (v && _InterlockedDecrement(&v->count) == 0)
+        PathingRequestLOS* v = value;
+        if (v && _InterlockedDecrement(&v->uiRefCount) == 0)
             v->Delete(1);
     }
 };

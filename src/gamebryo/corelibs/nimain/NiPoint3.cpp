@@ -247,21 +247,21 @@ void NiStreamLoadBinary_float_NiStream(Object* object, uint64_t value)
 // @f4 0x141b8fd90
 namespace ns_NiStreamSaveBinary_float_NiPoint3 {
 // A byte stream.  src: reasoned name
-struct Stream {
+struct NiBinaryStream {
     virtual void Unknown00();
     virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
+    virtual void DoRead();
     virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x30
-    uint64_t position;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
 // The reader's stream sits at +0x3a0.  src: reasoned name
 struct Reader {
     char unknown000[0x3a0];
-    Stream* stream;
+    NiBinaryStream* stream;
 
     void NiStreamSaveBinary_float(void* buffer);
 };
@@ -269,8 +269,8 @@ struct Reader {
 // Reads 4 bytes and moves the stream on by what was read.
 void Reader::NiStreamSaveBinary_float(void* value)
 {
-    Stream* s = stream;
-    s->position += s->Read(value, 4);
+    NiBinaryStream* s = stream;
+    s->m_uiAbsoluteCurrentPos += s->Read(value, 4);
 }
 }   // namespace ns_NiStreamSaveBinary_float_NiPoint3
 

@@ -231,19 +231,19 @@ extern char IMovementQueryStaticAvoider_TypeString;
 extern float fMinStairSpeedSC_uValue_str;
 extern float real_40a00000;
 
-class Interface
+class IMovementQueryStaticAvoider
 {
 public:
     virtual void v00();
-    virtual void v01();
+    virtual void GetErrorTracker();
     virtual bool Query();               // +0x10
 };
 
-class Interface2
+class IMovementSetStaticAvoider
 {
 public:
     virtual void v00();
-    virtual void v01();
+    virtual void ResetErrorTracker();
     virtual void SetFlag(bool flag);    // +0x10
 };
 
@@ -305,7 +305,7 @@ void MovementHandlerAgentStairsHelper::UpdateSmallDelta(Data** arUpdateData)
     bool active = IsActive();
     if (owner)
     {
-        Interface2* a = (Interface2*)owner->GetInterface(&IMovementSetStaticAvoider_TypeString);
+        IMovementSetStaticAvoider* a = (IMovementSetStaticAvoider*)owner->GetInterface(&IMovementSetStaticAvoider_TypeString);
         if (a)
             a->SetFlag(!active);
     }
@@ -317,7 +317,7 @@ void MovementHandlerAgentStairsHelper::UpdateSmallDelta(Data** arUpdateData)
             (*arUpdateData)->f90 = limit;
         if (owner)
         {
-            Interface* b = (Interface*)owner->GetInterface(&IMovementQueryStaticAvoider_TypeString);
+            IMovementQueryStaticAvoider* b = (IMovementQueryStaticAvoider*)owner->GetInterface(&IMovementQueryStaticAvoider_TypeString);
             if (b && b->Query())
             {
                 if (limit > (*arUpdateData)->fb4)

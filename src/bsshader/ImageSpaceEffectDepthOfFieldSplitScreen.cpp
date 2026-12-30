@@ -12,7 +12,7 @@
 namespace ns_ImageSpaceEffectDepthOfFieldSplitScreen_dtor {
 struct Object;
 struct Object2;
-struct Object3;
+struct ImageSpaceEffectParam;
 struct Object4;
 struct Object5;
 struct Object6;
@@ -42,11 +42,11 @@ struct Object2
     Object7* m0;
     Object5* m8;
     Object6* m10;
-    Object3* m18;
+    ImageSpaceEffectParam* m18;
     Object4* m20;
 };
 
-struct Object3
+struct ImageSpaceEffectParam
 {
     virtual void vf0(int);
 };

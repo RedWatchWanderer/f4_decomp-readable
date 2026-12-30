@@ -120,12 +120,12 @@ void hkTrackerScanSnapshot_findBlock(int64_t self,int64_t ptr)
 
 // @f4 0x141aba170
 namespace ns_hkTrackerScanSnapshot_clear {
-struct Allocator
+struct hkMemoryAllocator
 {
     virtual void f0() {}
-    virtual void f1() {}
-    virtual void f2() {}
-    virtual void f3() {}
+    virtual void blockAlloc() {}
+    virtual void blockFree() {}
+    virtual void bufAlloc() {}
     virtual void Free(void* ptr, int size) {}
 };
 
@@ -144,7 +144,7 @@ struct hkArray
         size = 0;
         if (capacityAndFlags >= 0)
         {
-            ((Allocator*)&hkContainerHeapAllocator_s_alloc)->Free(data, (capacityAndFlags & 0x3fffffff) * 8);
+            ((hkMemoryAllocator*)&hkContainerHeapAllocator_s_alloc)->Free(data, (capacityAndFlags & 0x3fffffff) * 8);
         }
         data = 0;
         capacityAndFlags = (int32_t)0x80000000;
@@ -423,7 +423,7 @@ hkTrackerScanSnapshot* hkTrackerScanSnapshot_ctor(hkTrackerScanSnapshot* self, c
 
 // @f4 0x141aba750
 namespace ns_hkTrackerScanSnapshot_dtor {
-struct Ref { virtual void Delete(unsigned);virtual void slot1();virtual void slot2();virtual void Release();
+struct hkReferencedObject { virtual void Delete(unsigned);virtual void slot1();virtual void getClassType();virtual void Release();
  union {long refs;struct {unsigned short count,flags;};};unsigned unk0c;
  void Add(){if(flags){long old,next;do{old=refs;next=(old&0xffff0000)|((old+1)&0xffff);}while(_InterlockedCompareExchange(&refs,next,old)!=old);}}
  void Drop(){if(flags){long old,next;do{old=refs;next=(old&0xffff0000)|((old-1)&0xffff);}while(_InterlockedCompareExchange(&refs,next,old)!=old);if((unsigned short)next==0)Release();}}
@@ -433,7 +433,7 @@ struct Heap;struct HeapVtable{void* v0;void* v1;void* v2;void* v3;void (*Free)(H
 struct Map{void* data;unsigned size,cap;void hkMapBase_clearAndDeallocate_uint64(Heap*);void hkMapBase_dtor_uint64();void Clear(){hkMapBase_clearAndDeallocate_uint64(&hkContainerHeapAllocator_s_alloc);hkMapBase_dtor_uint64();}};
 struct Snapshot{unsigned long long unk00,unk08,unk10,unk18,unk20,unk28,unk30,unk38,unk40,unk48,unk50,unk58;void hkMemorySnapshot_dtor();};struct FreeList{unsigned long long unk00,unk08,unk10,unk18,unk20,unk28,unk30,unk38,unk40,unk48,unk50,unk58,unk60,unk68;void hkFreeList_freeAllMemory();};
 extern void* hkTrackerScanSnapshot_vftable;extern void* hkBaseObject_vftable;
-class hkTrackerScanSnapshot{public:void* vt;unsigned refs,unk0c;Array blocks;Map blockMap;Snapshot snapshot;Array references;FreeList freeList;Ref* calculator;Map traceMap;Array trace,type,statistics;~hkTrackerScanSnapshot();void hkTrackerScanSnapshot_clear();};
+class hkTrackerScanSnapshot{public:void* vt;unsigned refs,unk0c;Array blocks;Map blockMap;Snapshot snapshot;Array references;FreeList freeList;hkReferencedObject* calculator;Map traceMap;Array trace,type,statistics;~hkTrackerScanSnapshot();void hkTrackerScanSnapshot_clear();};
 // src: PC_PDB_2019 0x141aba750
 hkTrackerScanSnapshot::~hkTrackerScanSnapshot(){vt=&hkTrackerScanSnapshot_vftable;hkTrackerScanSnapshot_clear();statistics.Clear(1);type.Clear(1);trace.Clear(1);traceMap.Clear();if(calculator)calculator->Drop();calculator=0;freeList.hkFreeList_freeAllMemory();references.Clear(8);snapshot.hkMemorySnapshot_dtor();blockMap.Clear();blocks.Clear(8);vt=&hkBaseObject_vftable;}
 }   // namespace ns_hkTrackerScanSnapshot_dtor
@@ -926,15 +926,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkTrackerScanSnapshot_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {

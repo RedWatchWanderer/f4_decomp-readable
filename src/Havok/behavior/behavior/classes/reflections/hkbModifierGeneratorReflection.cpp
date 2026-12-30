@@ -19,14 +19,14 @@ void finishLoadedObjecthkbModifierGenerator(void* apThis)
 namespace ns_cleanupLoadedObjecthkbModifierGenerator {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkbModifierGenerator;
 
-struct Object
+struct hkbModifierGenerator
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbModifierGenerator(Object* p)
+void cleanupLoadedObjecthkbModifierGenerator(hkbModifierGenerator* p)
 {
     p->vf0(0);
 }

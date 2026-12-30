@@ -35,14 +35,14 @@ void finishLoadedObjecthclPlaneShape(Object* p)
 namespace ns_cleanupLoadedObjecthclPlaneShape {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hclPlaneShape;
 
-struct Object
+struct hclPlaneShape
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthclPlaneShape(Object* p)
+void cleanupLoadedObjecthclPlaneShape(hclPlaneShape* p)
 {
     p->vf0(0);
 }
@@ -130,17 +130,17 @@ struct hclPlaneShape : hkBaseObject
     std::aligned_storage<0x20, 8>::type objectData;
 };
 
-struct PhysicsAllocator
+struct hkMemoryAllocator
 {
     virtual void Unknown0();
-    virtual void Unknown1();
+    virtual void blockAlloc();
     virtual void Free(void* object, uint32_t size);
 };
 
 struct MemoryRouter
 {
     std::aligned_storage<0x58, 8>::type routerData;
-    PhysicsAllocator* heap;
+    hkMemoryAllocator* heap;
 };
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;

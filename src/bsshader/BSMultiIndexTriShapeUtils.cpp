@@ -310,37 +310,37 @@ struct DoSetShaderProperty
     void* extra;                    // 0x08
 };
 
-class Item
+class NiObject
 {
 public:
     virtual void v0();
-    virtual void v1();
+    virtual void DeleteThis();
     virtual const void* GetType();      // 0x10
 };
 
 extern char BSLightingShaderProperty_ms_RTTI[];
-void BSMultiIndexTriShape_CloneAdditionalShaderProperty(BSMultiIndexTriShape* geometry, Item* item);
+void BSMultiIndexTriShape_CloneAdditionalShaderProperty(BSMultiIndexTriShape* geometry, NiObject* item);
 
 struct ItemArray
 {
-    Item** data;      // 0x00
+    NiObject** data;      // 0x00
     uint32_t pad08;
     uint32_t pad0c;
     uint32_t size;              // 0x10
 
-    Item** begin() { return size == 0 ? 0 : data; }
-    Item** end() { return size == 0 ? 0 : data + size; }
+    NiObject** begin() { return size == 0 ? 0 : data; }
+    NiObject** end() { return size == 0 ? 0 : data + size; }
 
     int BSTArray_ForEach_NiProperty(DoSetShaderProperty* ctx);
 };
 
 int ItemArray::BSTArray_ForEach_NiProperty(DoSetShaderProperty* functor)
 {
-    Item** it = begin();
-    Item** last = end();
+    NiObject** it = begin();
+    NiObject** last = end();
     for (; it != last; ++it)
     {
-        Item* item = *it;
+        NiObject* item = *it;
         if (item && item->GetType() == BSLightingShaderProperty_ms_RTTI)
         {
             BSMultiIndexTriShape_CloneAdditionalShaderProperty(functor->geometry, *it);
@@ -485,71 +485,71 @@ namespace ns_BSVisit_TraverseScenegraphGeometries_DoClearMultiIndexData {
 extern "C" void BSMultiIndexTriShape_RemoveAdditionalTriList(void* p);
 
 struct NiNode;
-struct BSGeom {
+struct BSGeometry {
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void v3();
     virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
-    virtual void v13();
-    virtual void v14();
-    virtual void v15();
-    virtual void v16();
-    virtual void v17();
-    virtual void v18();
-    virtual void v19();
-    virtual void v20();
-    virtual void v21();
-    virtual void v22();
-    virtual void v23();
-    virtual void v24();
-    virtual void v25();
-    virtual void v26();
-    virtual void v27();
-    virtual void v28();
-    virtual void v29();
-    virtual void v30();
-    virtual void v31();
-    virtual void v32();
-    virtual void v33();
-    virtual void v34();
-    virtual void v35();
-    virtual void v36();
-    virtual void v37();
-    virtual void v38();
-    virtual void v39();
-    virtual void v40();
-    virtual void v41();
-    virtual void v42();
-    virtual void v43();
-    virtual void v44();
-    virtual void v45();
-    virtual void v46();
-    virtual void v47();
-    virtual void v48();
-    virtual void v49();
-    virtual void v50();
-    virtual void v51();
-    virtual void v52();
-    virtual void v53();
-    virtual void v54();
-    virtual void v55();
-    virtual void v56();
-    virtual void v57();
-    virtual void v58();
-    virtual void v59();
-    virtual void v60();
-    virtual void v61();
-    virtual void v62();
-    virtual void v63();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
+    virtual void UpdateControllers();
+    virtual void PerformOp();
+    virtual void AttachProperty();
+    virtual void SetMaterialNeedsUpdate();
+    virtual void SetDefaultMaterialNeedsUpdateFlag();
+    virtual void SetAppCulled();
+    virtual void GetObjectByName();
+    virtual void SetSelectiveUpdateFlags();
+    virtual void UpdateDownwardPass();
+    virtual void UpdateSelectedDownwardPass();
+    virtual void UpdateRigidDownwardPass();
+    virtual void UpdateWorldBound();
+    virtual void UpdateWorldData();
+    virtual void UpdateTransformAndBounds();
+    virtual void UpdateTransforms();
+    virtual void PreAttachUpdate();
+    virtual void PostAttachUpdate();
+    virtual void OnVisible();
+    virtual void UpdatePropertyControllers();
+    virtual void GetSegmentData();
+    virtual void SetSegmentData();
+    virtual void GetCustomIndexBuffer();
+    virtual void IsBSCombinedTriShape();
+    virtual void IsBSMergeInstancedTriShape();
     virtual void* GetMulti();
 };
 struct NiAVObject {
@@ -561,7 +561,7 @@ struct NiAVObject {
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
-    virtual BSGeom* IsGeometry();
+    virtual BSGeometry* IsGeometry();
 };
 struct NiNode : public NiAVObject {
     uint8_t pad08[0x120];
@@ -571,7 +571,7 @@ struct NiNode : public NiAVObject {
 };
 struct Functor {
 
-    uint32_t operator()(BSGeom* g) const {
+    uint32_t operator()(BSGeometry* g) const {
         void* m = g->GetMulti();
         if (m) {
             BSMultiIndexTriShape_RemoveAdditionalTriList(m);
@@ -585,7 +585,7 @@ struct Functor {
 uint32_t Traverse(NiAVObject* apAVObject, Functor& visitor) {
     uint32_t res = 0;
     if (apAVObject) {
-        BSGeom* geom = apAVObject->IsGeometry();
+        BSGeometry* geom = apAVObject->IsGeometry();
         if (geom) {
             res = visitor(geom);
         } else {
@@ -740,84 +740,84 @@ RefCell42a* NiPointer_BSMultiIndexTriShape_operator_assign(RefCell42a* self, Ref
 
 // @f4 0x142842370
 namespace ns_BSMultiIndexTriShapeUtils_DoClearMultiIndexData_operator_call {
-class Arg1;
+class BSGeometry;
 
-class Arg1
+class BSGeometry
 {
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
+	virtual void DeleteThis();
+	virtual void GetRTTI();
 	virtual void V3();
 	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11();
-	virtual void V12();
-	virtual void V13();
-	virtual void V14();
-	virtual void V15();
-	virtual void V16();
-	virtual void V17();
-	virtual void V18();
-	virtual void V19();
-	virtual void V20();
-	virtual void V21();
-	virtual void V22();
-	virtual void V23();
-	virtual void V24();
-	virtual void V25();
-	virtual void V26();
-	virtual void V27();
-	virtual void V28();
-	virtual void V29();
-	virtual void V30();
-	virtual void V31();
-	virtual void V32();
-	virtual void V33();
-	virtual void V34();
-	virtual void V35();
-	virtual void V36();
-	virtual void V37();
-	virtual void V38();
-	virtual void V39();
-	virtual void V40();
-	virtual void V41();
-	virtual void V42();
-	virtual void V43();
-	virtual void V44();
-	virtual void V45();
-	virtual void V46();
-	virtual void V47();
-	virtual void V48();
-	virtual void V49();
-	virtual void V50();
-	virtual void V51();
-	virtual void V52();
-	virtual void V53();
-	virtual void V54();
-	virtual void V55();
-	virtual void V56();
-	virtual void V57();
-	virtual void V58();
-	virtual void V59();
-	virtual void V60();
-	virtual void V61();
-	virtual void V62();
-	virtual void V63();
-	virtual unsigned __int64 V64();
+	virtual void IsSwitchNode();
+	virtual void IsFadeNode();
+	virtual void IsMultiBoundNode();
+	virtual void IsGeometry();
+	virtual void IsTriStrips();
+	virtual void IsTriShape();
+	virtual void IsDynamicTriShape();
+	virtual void IsSegmentedTriShape();
+	virtual void IsSubIndexTriShape();
+	virtual void IsNiGeometry();
+	virtual void IsNiTriBasedGeom();
+	virtual void IsNiTriShape();
+	virtual void IsParticlesGeom();
+	virtual void IsParticleSystem();
+	virtual void IsLinesGeom();
+	virtual void IsLight();
+	virtual void IsBhkNiCollisionObject();
+	virtual void IsBhkBlendCollisionObject();
+	virtual void IsBhkRigidBody();
+	virtual void IsBhkLimitedHingeConstraint();
+	virtual void IsbhkNPCollisionObject();
+	virtual void CreateClone();
+	virtual void LoadBinary();
+	virtual void LinkObject();
+	virtual void RegisterStreamables();
+	virtual void SaveBinary();
+	virtual void IsEqual();
+	virtual void ProcessClone();
+	virtual void PostLinkObject();
+	virtual void StreamCanSkip();
+	virtual void GetStreamableRTTI();
+	virtual void GetBlockAllocationSize();
+	virtual void GetGroup();
+	virtual void SetGroup();
+	virtual void IsNiControllerManager();
+	virtual void UpdateControllers();
+	virtual void PerformOp();
+	virtual void AttachProperty();
+	virtual void SetMaterialNeedsUpdate();
+	virtual void SetDefaultMaterialNeedsUpdateFlag();
+	virtual void SetAppCulled();
+	virtual void GetObjectByName();
+	virtual void SetSelectiveUpdateFlags();
+	virtual void UpdateDownwardPass();
+	virtual void UpdateSelectedDownwardPass();
+	virtual void UpdateRigidDownwardPass();
+	virtual void UpdateWorldBound();
+	virtual void UpdateWorldData();
+	virtual void UpdateTransformAndBounds();
+	virtual void UpdateTransforms();
+	virtual void PreAttachUpdate();
+	virtual void PostAttachUpdate();
+	virtual void OnVisible();
+	virtual void UpdatePropertyControllers();
+	virtual void GetSegmentData();
+	virtual void SetSegmentData();
+	virtual void GetCustomIndexBuffer();
+	virtual void IsBSCombinedTriShape();
+	virtual void IsBSMergeInstancedTriShape();
+	virtual unsigned __int64 IsMultiIndexTriShape();
 };
 
 void BSMultiIndexTriShape_RemoveAdditionalTriList(unsigned __int64);
 
-unsigned int BSMultiIndexTriShapeUtils_DoClearMultiIndexData_operator_call(void*, Arg1* apGeom)
+unsigned int BSMultiIndexTriShapeUtils_DoClearMultiIndexData_operator_call(void*, BSGeometry* apGeom)
 {
-	unsigned __int64 r0 = apGeom->V64();
+	unsigned __int64 r0 = apGeom->IsMultiIndexTriShape();
 	unsigned __int64 v0 = r0;
 	if (v0)
 	{

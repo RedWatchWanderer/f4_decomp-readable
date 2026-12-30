@@ -1283,16 +1283,16 @@ int BSPlatform_BSCreationClubManager_RefreshPS4Entitlements(BSCreationClubManage
 namespace ns_BSPlatform_BSCreationClubManager_RefreshPS4EntitlementsAsync {
 struct VirtualObject
 {
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020(bool flag);
+    virtual void _Copy();
+    virtual void _Move();
+    virtual void _Do_call();
+    virtual void _Target_type();
+    virtual void _Delete_this(bool flag);
 };
 
 struct Holder
 {
-    uint8_t unknown000[0x18];
+    uint8_t _Copy[0x18];
     VirtualObject* object;
 };
 
@@ -1301,13 +1301,13 @@ int64_t BSPlatform_BSCreationClubManager_RefreshPS4EntitlementsAsync(void* conte
     VirtualObject* object = aCallback->object;
     if (object != NULL)
     {
-        object->unknown020((void*)object != aCallback);
+        object->_Delete_this((void*)object != aCallback);
         aCallback->object = NULL;
     }
     object = aCallback->object;
     if (object != NULL)
     {
-        object->unknown020((void*)object != aCallback);
+        object->_Delete_this((void*)object != aCallback);
         aCallback->object = NULL;
     }
     return -1;
@@ -1361,16 +1361,16 @@ int BSPlatform_BSCreationClubManager_RefreshXboxOneEntitlements(BSCreationClubMa
 namespace ns_BSPlatform_BSCreationClubManager_RefreshXboxOneEntitlementsAsync {
 struct VirtualObject
 {
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020(bool flag);
+    virtual void _Copy();
+    virtual void _Move();
+    virtual void _Do_call();
+    virtual void _Target_type();
+    virtual void _Delete_this(bool flag);
 };
 
 struct Holder
 {
-    uint8_t unknown000[0x18];
+    uint8_t _Copy[0x18];
     VirtualObject* object;
 };
 
@@ -1379,13 +1379,13 @@ int64_t BSPlatform_BSCreationClubManager_RefreshXboxOneEntitlementsAsync(void* c
     VirtualObject* object = aCallback->object;
     if (object != NULL)
     {
-        object->unknown020((void*)object != aCallback);
+        object->_Delete_this((void*)object != aCallback);
         aCallback->object = NULL;
     }
     object = aCallback->object;
     if (object != NULL)
     {
-        object->unknown020((void*)object != aCallback);
+        object->_Delete_this((void*)object != aCallback);
         aCallback->object = NULL;
     }
     return -1;

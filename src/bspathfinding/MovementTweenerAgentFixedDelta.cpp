@@ -91,13 +91,13 @@ uint64_t * MovementTweenerAgentFixedDelta_ctor(uint64_t *self)
 namespace ns_MovementTweenerAgentFixedDelta_dtor {
 uint64_t IMovementInterface_dtor(uint64_t);
 uint64_t MovementTweenerAgent_dtor(uint64_t);
-class DispatchInterface_53 {
+class IMovementControllerRegisterInterface {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t UnregisterInterface(uint64_t) = 0;
 };
 class DispatchInterface_67 {
 public:
@@ -105,7 +105,7 @@ public:
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t UnregisterInterface(uint64_t) = 0;
 };
 
 extern unsigned char MovementTweenerAgentFixedDelta_vftable_MovementAgent[];
@@ -131,9 +131,9 @@ uint64_t MovementTweenerAgentFixedDelta_dtor(uint64_t self)
         const uint64_t callResult2 = IMovementInterface_dtor(self + 0x20);
         return MovementTweenerAgent_dtor(self);
     }
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_53*>(value5)->Invoke(reinterpret_cast<uintptr_t>(IMovementSetCorrectionData_TypeString));
+    const uint64_t callResult1 = reinterpret_cast<IMovementControllerRegisterInterface*>(value5)->UnregisterInterface(reinterpret_cast<uintptr_t>(IMovementSetCorrectionData_TypeString));
     const uint64_t value8 = *reinterpret_cast<const uint64_t*>(self + 0x98);
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_67*>(value8)->Invoke(reinterpret_cast<uintptr_t>(IMovementQueryTweenerState_TypeString));
+    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_67*>(value8)->UnregisterInterface(reinterpret_cast<uintptr_t>(IMovementQueryTweenerState_TypeString));
     *reinterpret_cast<uint64_t*>(self + 0x98) = 0;
     *reinterpret_cast<uint64_t*>(self + 0x28) = reinterpret_cast<uintptr_t>(IMovementQueryTweenerState_vftable);
     IMovementInterface_dtor(self + 0x28);
@@ -147,7 +147,7 @@ uint64_t MovementTweenerAgentFixedDelta_dtor(uint64_t self)
 namespace ns_MovementTweenerAgentFixedDelta_Activate {
 class MovementTweenerAgentFixedDelta;
 
-struct Source {
+struct IMovementState {
     virtual void Unused0();
     virtual uint32_t GetValue();
 };
@@ -157,7 +157,7 @@ struct Source {
 void MovementTweenerAgentFixedDelta_Activate(MovementTweenerAgentFixedDelta* object)
 {
     char* bytes = reinterpret_cast<char*>(object);
-    *reinterpret_cast<uint32_t*>(bytes + 0x34) = (*reinterpret_cast<Source**>(bytes + 0x10))->GetValue();
+    *reinterpret_cast<uint32_t*>(bytes + 0x34) = (*reinterpret_cast<IMovementState**>(bytes + 0x10))->GetValue();
 }
 }   // namespace ns_MovementTweenerAgentFixedDelta_Activate
 
@@ -228,13 +228,13 @@ extern "C" void* IMovementSetCorrectionData_TypeString;
 extern "C" void* IMovementQueryTweenerState_TypeString;
 
 struct VTable {
-    void* unk00;
+    void* pTraits;
     void (*func08)(void*, void*, void*);
 };
 
 class IMovementControllerRegisterInterface;
 struct MovementTweenerAgentFixedDelta {
-    uint8_t unk00[0x20];
+    uint8_t pTraits[0x20];
     uint8_t unk20[0x08];
     uint8_t unk28[0x70];
     void* pRegisterInterface;

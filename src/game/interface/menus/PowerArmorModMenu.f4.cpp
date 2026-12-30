@@ -146,11 +146,11 @@ public:
     void ForEachChild(CollectModsFunctor& arFunctor);   // ForEachChild
 };
 
-class PreviewModel {
+class NiObject {
 public:
-    virtual ~PreviewModel();
-    virtual void Unk01();
-    virtual void Unk02();
+    virtual ~NiObject();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void Unk03();
     virtual NiNode* GetRootNode();
 };
@@ -297,7 +297,7 @@ public:
     virtual void ShouldBackgroundClone();
     virtual void IsReadyForAttach();
     virtual void Unk8B();
-    virtual PreviewModel* GetPreviewModel();
+    virtual NiObject* GetPreviewModel();
 };
 
 class ExamineMenu {
@@ -328,7 +328,7 @@ void PowerArmorModMenu::HighlightWeaponPart()
         CollectModsFunctor functor = { &possibleObjectModsA };
         item->BGSMod_Template_Item_ForEachUniqueAttachmentInHierarchy_lambda_cf9576ac(functor);
     }
-    PreviewModel* model = pPreview->GetPreviewModel();
+    NiObject* model = pPreview->GetPreviewModel();
     if (model) {
         NiNode* root = model->GetRootNode();
         if (root) {

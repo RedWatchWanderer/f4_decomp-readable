@@ -427,7 +427,7 @@ extern "C" void Scaleform_Event_dtor(void* field, int flag);
 extern "C" void Scaleform_RefCountImplCore_dtor(void* object);
 
 // A listener with a notification virtual at vtable slot 12 (src: RTTI/vtable).
-class GlobalListener {
+class MemoryHeap {
 public:
     virtual void Slot0() = 0;
     virtual void Slot1() = 0;
@@ -444,7 +444,7 @@ public:
     virtual void Notify(void* object) = 0;
 };
 
-extern "C" GlobalListener* Scaleform_Memory_pGlobalHeap;
+extern "C" MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // The target object: a small state block whose flag word sits at offset 0x18.
 struct ExecuteCommand {
@@ -1885,7 +1885,7 @@ struct Object2;
 struct Object3;
 struct Object4;
 struct Object5;
-struct Object6;
+struct MemoryHeap;
 struct Object7;
 struct Object8;
 struct Object9;
@@ -1927,7 +1927,7 @@ struct Object5
     void* m0;
 };
 
-struct Object6
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -1969,7 +1969,7 @@ struct Object10
     void* m8;
 };
 
-extern Object6* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void* DICommandQueue::allocPage()
 {

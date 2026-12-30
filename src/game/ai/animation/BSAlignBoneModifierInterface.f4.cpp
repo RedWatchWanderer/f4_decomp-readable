@@ -115,22 +115,22 @@ struct UnkHolder
     uint16_t entryCount;
 };
 
-class UnkObject
+class NiObject
 {
 public:
-    virtual ~UnkObject();
-    virtual void Unk01();
-    virtual void Unk02();
+    virtual ~NiObject();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void Unk03();
     virtual UnkHolder* Unk04();
 };
 
-UnkObject* BSUtilities_GetObjectByName(void* root, void* key, bool flag, bool flag2);
+NiObject* BSUtilities_GetObjectByName(void* root, void* key, bool flag, bool flag2);
 UnkTable* NiObjectNET_GetExtraData(void* object, void* key);
 
 void GetWeaponGripConnectParent(void* apWeaponBone, void* arWeapGripNameC, const char* apTargetBoneNameC, void** arpGripObject, UnkEntryPtr* arpConnectParentC)
 {
-    UnkObject* object = BSUtilities_GetObjectByName(apWeaponBone, arWeapGripNameC, true, true);
+    NiObject* object = BSUtilities_GetObjectByName(apWeaponBone, arWeapGripNameC, true, true);
     UnkHolder* holder;
     *arpGripObject = object && (holder = object->Unk04()) != 0 && holder->entryCount != 0 ? holder->entries[0] : 0;
     if (*arpGripObject)

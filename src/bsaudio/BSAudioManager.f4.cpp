@@ -578,11 +578,11 @@ public:
     uint8_t ucPriority;
 };
 
-class SoundFactory {
+class BSAudio {
 public:
     virtual void V0();
-    virtual void V1();
-    virtual void V2();
+    virtual void Init();
+    virtual void Shutdown();
     virtual BSGameSound* Create(const BSResource::ID& arFile);
 };
 
@@ -609,7 +609,7 @@ public:
 
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" volatile long uiNextID;
-extern "C" SoundFactory* tPlatformInstanceS;
+extern "C" BSAudio* tPlatformInstanceS;
 extern "C" uint8_t StateMapRWLock[];
 extern "C" BSSpinLock MessageSpinLock;
 extern "C" NiPoint3 NiPoint3_ZERO;
@@ -678,11 +678,11 @@ public:
     uint32_t uiUsageFlags;
 };
 
-class SoundFactory {
+class BSAudio {
 public:
     virtual void V0();
-    virtual void V1();
-    virtual void V2();
+    virtual void Init();
+    virtual void Shutdown();
     virtual BSGameSound* Create(const BSResource::ID& arFile);
 };
 
@@ -709,7 +709,7 @@ public:
 
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" volatile long uiNextID;
-extern "C" SoundFactory* tPlatformInstanceS;
+extern "C" BSAudio* tPlatformInstanceS;
 extern "C" BSResource::ID NullID;
 extern "C" uint8_t StateMapRWLock[];
 extern "C" BSSpinLock MessageSpinLock;
@@ -1826,19 +1826,19 @@ struct BSSoundInfo {
     paused = pauseValue;
   }
 };
-struct AudioSystem {
+struct BSAudio {
   virtual void Slot0();
-  virtual void Slot1();
-  virtual void Slot2();
-  virtual void Slot3();
-  virtual void Slot4();
-  virtual void Slot5();
-  virtual void Slot6();
-  virtual void Slot7();
+  virtual void Init();
+  virtual void Shutdown();
+  virtual void GetGameSound();
+  virtual void ReleaseGameSound();
+  virtual void GetSystemName();
+  virtual void ApplyReverbType();
+  virtual void SetSpeedOfSound();
   virtual void Update();
-  void *listener;
+  void *pListener;
 };
-extern AudioSystem *tPlatformInstanceS;
+extern BSAudio *tPlatformInstanceS;
 struct SoundInfoPool {
   BSSoundInfo *head;
   void put(BSSoundInfo *p) {
@@ -2018,7 +2018,7 @@ void BSAudioManager::ProcessSoundUpdates() {
   }
   {
     MemoryContextScope nested;
-    if (tPlatformInstanceS->listener) {
+    if (tPlatformInstanceS->pListener) {
       BSAudioManager *manager = this;
       BSTScatterTableBase_ConditionalRemoveImpl_NiAVObject(MovingRefrMap.buckets, &manager);
     }
@@ -2047,15 +2047,15 @@ public:
     char outputState[0x30];
     unsigned uiStateFlags;
 };
-class SoundReleaser {
+class BSAudio {
 public:
-    virtual ~SoundReleaser();
+    virtual ~BSAudio();
     virtual void Init();
     virtual void Update();
     virtual void Shutdown();
     virtual void Release(BSGameSound *);
 };
-extern SoundReleaser *tPlatformInstanceS;
+extern BSAudio *tPlatformInstanceS;
 template <class T> class NiPointer {
 public:
     T *ptr;
@@ -3676,9 +3676,9 @@ class BSGameSound
 public:
     virtual ~BSGameSound();
     virtual void Func1();
-    virtual void Func2();
-    virtual void Func3();
-    virtual void Func4();
+    virtual void IsSeeking();
+    virtual void GetCurrentPlaybackPosition();
+    virtual void PriorityTest();
     virtual bool CanCache() throw();
 
     uint8_t aBaseData[0x48 - 8];

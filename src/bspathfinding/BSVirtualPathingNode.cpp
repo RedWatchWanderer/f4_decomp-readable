@@ -467,18 +467,18 @@ bool BSVirtualPathingNode_IsVirtualTeleportDoorNode(char* object)
 
 // @f4 0x1424fba40
 namespace ns_BSVirtualPathingNode_GetActionAtNode_BSTSmartPointer {
-struct Counted {
+struct MovementMessage {
     virtual void DeletingDestructor(uint32_t flags);
     volatile long refCount;
 };
 
 // Hands out the reference-counted object held at +0x30: assigns it to *out (a reference taken, the old one released)
 // and answers true; answers false when there is none.
-bool BSVirtualPathingNode_GetActionAtNode_BSTSmartPointer(char* object, Counted** aspRetAction)
+bool BSVirtualPathingNode_GetActionAtNode_BSTSmartPointer(char* object, MovementMessage** aspRetAction)
 {
-    Counted* held = *reinterpret_cast<Counted**>(object + 0x30);
+    MovementMessage* held = *reinterpret_cast<MovementMessage**>(object + 0x30);
     if (held) {
-        Counted* old = *aspRetAction;
+        MovementMessage* old = *aspRetAction;
         if (held != old) {
             _InterlockedIncrement(&held->refCount);
             *aspRetAction = held;

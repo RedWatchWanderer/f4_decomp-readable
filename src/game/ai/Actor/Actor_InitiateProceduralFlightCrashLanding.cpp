@@ -149,17 +149,17 @@ struct ScopedMemContext {
     }
 };
 
-struct EventBase {
+struct IMovementSetGoal {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void Dispatch(void* first, void* second);
+    virtual void SetGoal();
+    virtual void SetRequestRestrictions();
+    virtual void SetPath(void* first, void* second);
 };
-struct EventSource {
+struct MovementControllerAI {
     virtual void unk00();
-    virtual void unk08();
+    virtual void RegisterInterface();
     virtual void unk10();
-    virtual EventBase* GetEvent(const BSFixedString* name);
+    virtual IMovementSetGoal* GetEvent(const BSFixedString* name);
 };
 
 struct PlayerCharacterAccess {
@@ -343,10 +343,10 @@ bool Actor::InitiateProceduralFlightCrashLanding()
     pSol = sppath.pPtr; BSTArray_Add_BSPathingNode(&pSol->nodes, BSPathingLocation_ctor_2(&tmpLoc3, locStart), NiPoint3::ZERO);
     pSol = sppath.pPtr; BSTArray_Add_BSPathingNode(&pSol->nodes, BSPathingLocation_ctor_2(&tmpLoc4, locDest), NiPoint3::ZERO);
 
-    EventSource* evSrc = reinterpret_cast<EventSource*>(spMovementController.pPtr);
-    EventBase* ev = evSrc->GetEvent(&IMovementSetGoal_TypeString);
+    MovementControllerAI* evSrc = reinterpret_cast<MovementControllerAI*>(spMovementController.pPtr);
+    IMovementSetGoal* ev = evSrc->GetEvent(&IMovementSetGoal_TypeString);
     if (ev)
-        ev->Dispatch(&sppath, &sprequest);
+        ev->SetPath(&sppath, &sprequest);
 
     bhkWorld* world = pParentCell ? TESObjectCELL_GetbhkWorld(pParentCell) : 0;
     bhkCharacterController* character = 0;

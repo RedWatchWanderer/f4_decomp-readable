@@ -24,15 +24,15 @@ void finishLoadedObjecthknpPhysicsSystemData(void* object)
 
 // @f4 0x1419b5f60
 namespace ns_cleanupLoadedObjecthknpPhysicsSystemData {
-struct Object;
+struct hknpPhysicsSystemData;
 
-struct Object
+struct hknpPhysicsSystemData
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthknpPhysicsSystemData(Object* p)
+void cleanupLoadedObjecthknpPhysicsSystemData(hknpPhysicsSystemData* p)
 {
     p->vf0(0);
 }

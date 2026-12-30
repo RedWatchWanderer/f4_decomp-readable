@@ -224,7 +224,7 @@ struct GameVM {
 struct FindRefFunctor {
     TESObjectREFR* refer;
     uint8_t found;
-    uint32_t unk0c;
+    uint32_t uiStackID;
 };
 
 struct DeferredContainerContext {
@@ -381,7 +381,7 @@ void LoadGameCleanUp()
                             FindRefFunctor functor;
                             functor.refer = ref;
                             functor.found = 0;
-                            functor.unk0c = 0;
+                            functor.uiStackID = 0;
 
                             BGSInventoryList* invList = spcontainer->pInventoryList;
                             if (invList) {

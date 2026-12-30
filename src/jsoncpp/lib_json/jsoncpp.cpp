@@ -8444,7 +8444,7 @@ extern "C" void* Json_CharReader_vftable;
 struct OurCharReader {
     void* vtable;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t reader__nodes__c__Myproxy;
 };
 
 extern "C" OurCharReader* Json_OurCharReader_scalar_deleting_dtor(OurCharReader* self, uint32_t flags)

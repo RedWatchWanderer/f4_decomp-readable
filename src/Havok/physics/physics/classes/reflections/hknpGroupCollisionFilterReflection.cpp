@@ -24,14 +24,14 @@ void finishLoadedObjecthknpGroupCollisionFilter(void* p)
 namespace ns_cleanupLoadedObjecthknpGroupCollisionFilter {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hknpGroupCollisionFilter;
 
-struct Object
+struct hknpGroupCollisionFilter
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthknpGroupCollisionFilter(Object* p)
+void cleanupLoadedObjecthknpGroupCollisionFilter(hknpGroupCollisionFilter* p)
 {
     p->vf0(0);
 }

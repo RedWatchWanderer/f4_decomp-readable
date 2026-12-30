@@ -6515,12 +6515,12 @@ void ProcessLists::UpdateFollowersPackages()
 
 // @f4 0x140f0abf0
 namespace ns_ProcessLists_RemoveAllCrimesforAnActor {
-struct HandleRef {
-  virtual ~HandleRef();
+struct NiRefObject {
+  virtual ~NiRefObject();
   virtual void DeleteThis();
-  long count;
+  long m_uiRefCount;
   void release() {
-    if (!((_InterlockedDecrement(&count)) & 0x3ff))
+    if (!((_InterlockedDecrement(&m_uiRefCount)) & 0x3ff))
       DeleteThis();
   }
 };
@@ -6530,7 +6530,7 @@ struct FormHeader {
   unsigned char formType;
   char formTail[5];
 };
-struct WorldReference : FormHeader, HandleRef {};
+struct WorldReference : FormHeader, NiRefObject {};
 struct ReferencePtr {
   ~ReferencePtr() { release(); }
   WorldReference *ptr;
@@ -6543,7 +6543,7 @@ struct ReferencePtr {
     if (ptr != value) {
       WorldReference *old = ptr;
       if (value)
-        _InterlockedIncrement(&value->count);
+        _InterlockedIncrement(&value->m_uiRefCount);
       ptr = value;
       if (old)
         old->release();
@@ -6555,7 +6555,7 @@ struct ObjectHandle {
 };
 struct ReferenceEntry {
   unsigned state, next;
-  HandleRef *object;
+  NiRefObject *object;
 };
 extern ReferenceEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -6627,12 +6627,12 @@ void ProcessLists::RemoveAllCrimesforAnActor(Actor *apActor) {
           unsigned index = raw & 0x1fffff;
           unsigned generation = raw & 0x3e00000;
           ReferenceEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
-          HandleRef *object = entry.object;
+          NiRefObject *object = entry.object;
           WorldReference *reference = static_cast<WorldReference *>(object);
           criminal.assign(reference);
           if (!(entry.state & 0x4000000) ||
               (entry.state & 0x3e00000) != generation ||
-              (static_cast<unsigned>(criminal.ptr->count) >> 11) != index)
+              (static_cast<unsigned>(criminal.ptr->m_uiRefCount) >> 11) != index)
             criminal.assign(0);
         } else {
           criminal.assign(0);
@@ -6650,12 +6650,12 @@ void ProcessLists::RemoveAllCrimesforAnActor(Actor *apActor) {
             unsigned index = raw & 0x1fffff;
             unsigned generation = raw & 0x3e00000;
             ReferenceEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
-            HandleRef *object = entry.object;
+            NiRefObject *object = entry.object;
             WorldReference *reference = static_cast<WorldReference *>(object);
             victim.assign(reference);
             if (!(entry.state & 0x4000000) ||
                 (entry.state & 0x3e00000) != generation ||
-                (static_cast<unsigned>(victim.ptr->count) >> 11) != index)
+                (static_cast<unsigned>(victim.ptr->m_uiRefCount) >> 11) != index)
               victim.assign(0);
           } else {
             victim.assign(0);
@@ -8667,36 +8667,36 @@ public:
     virtual void CreateGroupData(); virtual void GetFormEditorIDLength(); virtual void GetFormEditorID(); virtual void SetFormEditorID(); virtual void IsParentForm();
     virtual void IsParentFormTree(); virtual void IsFormTypeChild(); virtual void LoopingActivate(); virtual void Activate(); virtual void SetFormID();
     virtual void GetObjectTypeName(); virtual void QAvailableInGame(); virtual void GetObjectTemplate(); virtual void GetPreviewTransform(); virtual void GetSoundTagComponent();
-    virtual void GetFilledSlots(); virtual void GetFilledSlotsImpl(); virtual void GetDesirability(); virtual void Unk4A(); virtual void Unk4B();
-    virtual void Unk4C(); virtual void Unk4D(); virtual void Unk4E(); virtual void Unk4F(); virtual void Unk50();
-    virtual void Unk51(); virtual void Unk52(); virtual void Unk53(); virtual void Unk54(); virtual void Unk55();
-    virtual void Unk56(); virtual void Unk57(); virtual void Unk58(); virtual void Unk59(); virtual void Unk5A();
-    virtual void Unk5B(); virtual void Unk5C(); virtual void Unk5D(); virtual void Unk5E(); virtual void Unk5F();
-    virtual void Unk60(); virtual void Unk61(); virtual void Unk62(); virtual void Unk63(); virtual void Unk64();
-    virtual void Unk65(); virtual void Unk66(); virtual void Unk67(); virtual void Unk68(); virtual void Unk69();
-    virtual void Unk6A(); virtual void Unk6B(); virtual void Unk6C(); virtual void Unk6D(); virtual void Unk6E();
-    virtual void Unk6F(); virtual void Unk70(); virtual void Unk71(); virtual void Unk72(); virtual void Unk73();
-    virtual void Unk74(); virtual void Unk75(); virtual void Unk76(); virtual void Unk77(); virtual void Unk78();
-    virtual void Unk79(); virtual void Unk7A(); virtual void Unk7B(); virtual void Unk7C(); virtual void Unk7D();
-    virtual void Unk7E(); virtual void Unk7F(); virtual void Unk80(); virtual void Unk81(); virtual void Unk82();
-    virtual void Unk83(); virtual void Unk84(); virtual void Unk85(); virtual void Unk86(); virtual void Unk87();
-    virtual void Unk88(); virtual void Unk89(); virtual void Unk8A(); virtual void Unk8B();
+    virtual void GetFilledSlots(); virtual void GetFilledSlotsImpl(); virtual void GetDesirability(); virtual void Predestroy(); virtual void PreModelLoaderQueueing();
+    virtual void Unk4C(); virtual void Unk4D(); virtual void IsTalking(); virtual void ForceEditorLocation(); virtual void Update3DPosition();
+    virtual void UpdateSoundCallBack(); virtual void SetDialoguewithPlayer(); virtual void AddDynamicIdleCRC(); virtual void GetPreviousDynamicIdleCRCS(); virtual void GetFullLODRef();
+    virtual void SetFullLODRef(); virtual void GetSequencer(); virtual void QCanUpdateSync(); virtual void GetAllowPromoteToPersistent(); virtual void DoesFloat();
+    virtual void CheckForCurrentAliasPackage(); virtual void GetCurrentScene(); virtual void SetCurrentScene(); virtual void UpdateInDialogue(); virtual void GetExclusiveBranch();
+    virtual void SetExclusiveBranch(); virtual void StopCurrentDialogue(); virtual void FadeCurrentDialogue(); virtual void PauseCurrentDialogue(); virtual void ResumeCurrentDialogue();
+    virtual void SetActorCause(); virtual void GetActorCause(); virtual void GetActorWidthOrRefDiameter(); virtual void GetActorHeightOrRefBound(); virtual void GetStartingAngle();
+    virtual void GetStartingLocation(); virtual void SetStartingPosition(); virtual void UpdateRefLight(); virtual void RemoveItem(); virtual void AddWornOutfitImpl();
+    virtual void AddWornItem(); virtual void Unk70(); virtual void Unk71(); virtual void SetEquipStateLocked(); virtual void SendContainerChangedEvent();
+    virtual void UnequipArmorFromSlot(); virtual void RemoveAllObjectsWorn(); virtual void PostRemoveWornObject(); virtual void Set3DUpdateFlag(); virtual void ClearAll3DUpdateFlags();
+    virtual void AdjustItemWeight(); virtual void AddObjecttoContainer(); virtual void GetLookingAtLocation(); virtual void GetMagicCaster(); virtual void GetMagicTarget();
+    virtual void IsChild(); virtual void GetTemplateActorBase(); virtual void SetTemplateActorBase(); virtual void GetFaceNodeSkinned(); virtual void GetFaceNode();
+    virtual void ClampToGround(); virtual void DetachHavok(); virtual void InitHavok(); virtual void Load3D(); virtual void Release3DRelatedData();
+    virtual void Set3D(); virtual void ShouldBackgroundClone(); virtual void IsReadyForAttach(); virtual void Unk8B();
     // src: reasoned name (the loaded 3D of the reference, or none)
     virtual NiAVObject* GetCurrent3D() const;  // 8C
-    virtual void Unk8D(); virtual void Unk8E(); virtual void Unk8F(); virtual void Unk90(); virtual void Unk91();
-    virtual void Unk92(); virtual void Unk93(); virtual void Unk94(); virtual void Unk95(); virtual void Unk96();
-    virtual void Unk97(); virtual void Unk98(); virtual void Unk99(); virtual void Unk9A(); virtual void Unk9B();
-    virtual void Unk9C(); virtual void Unk9D(); virtual void Unk9E(); virtual void Unk9F(); virtual void UnkA0();
-    virtual void UnkA1(); virtual void UnkA2(); virtual void UnkA3(); virtual void UnkA4(); virtual void UnkA5();
-    virtual void UnkA6(); virtual void UnkA7(); virtual void UnkA8(); virtual void UnkA9(); virtual void UnkAA();
-    virtual void UnkAB(); virtual void UnkAC(); virtual void UnkAD(); virtual void UnkAE(); virtual void UnkAF();
-    virtual void UnkB0(); virtual void UnkB1(); virtual void UnkB2(); virtual void UnkB3(); virtual void UnkB4();
-    virtual void UnkB5(); virtual void UnkB6(); virtual void UnkB7(); virtual void UnkB8(); virtual void UnkB9();
-    virtual void UnkBA(); virtual void UnkBB(); virtual void UnkBC(); virtual void UnkBD(); virtual void UnkBE();
-    virtual void UnkBF(); virtual void UnkC0(); virtual void UnkC1(); virtual void UnkC2(); virtual void UnkC3();
-    virtual void UnkC4(); virtual void UnkC5(); virtual void UnkC6(); virtual void UnkC7(); virtual void UnkC8();
-    virtual void UnkC9(); virtual void UnkCA(); virtual void UnkCB(); virtual void UnkCC(); virtual void UnkCD();
-    virtual void UnkCE(); virtual void UnkCF();
+    virtual void GetFullyLoaded3D(); virtual void Is3rdPersonVisible(); virtual void PopulateGraphProjectsToLoad(); virtual void GetTESModel(); virtual void GetVisualsRace();
+    virtual void GetPhysicsTransform(); virtual void GetBoundMin(); virtual void GetBoundMax(); virtual void GetBehaviorRootNameOverrides(); virtual void GetBehaviorRootNameReplacement();
+    virtual void GetBehaviorRootData(); virtual void OnHeadInitialized(); virtual void InitNonNPCAnimation(); virtual void CheckAndFixSkinAndBoneOrder(); virtual void ModifyAnimationUpdateData();
+    virtual void ShouldSaveAnimationOnUnloading(); virtual void ShouldSaveAnimationOnSaving(); virtual void ShouldPerformRevert(); virtual void UpdateAnimation(); virtual void CollectPickNodes();
+    virtual void UnkA1(); virtual void UnkA2(); virtual void GetCurrentBiped(); virtual void SetBiped(); virtual void AttachWeapon();
+    virtual void RemoveWeapon(); virtual void CreateInventoryList(); virtual void DestroyInventoryList(); virtual void SetRunsInLow(); virtual void SetObjectReference();
+    virtual void MoveHavok(); virtual void GetLinearVelocity(); virtual void ApplyMovementDelta(); virtual void SetActionComplete(); virtual void SetMovementComplete();
+    virtual void Disable(); virtual void ResetInventory(); virtual void UnkB2(); virtual void UnkB3(); virtual void UnkB4();
+    virtual void UnkB5(); virtual void UnkB6(); virtual void OnAddCellPerformQueueReference(); virtual void DoMoveToHigh(); virtual void TryMoveToMiddleLow();
+    virtual void TryChangeSkyCellActorsProcessLevel(); virtual void SetDisplayGeometry(); virtual void TryUpdateActorLastSeenTime(); virtual void SaveGameTest(); virtual void GetSaveParentCell();
+    virtual void SetParentCell(); virtual void IsDead(); virtual void ProcessInWater(); virtual void ApplyCurrent(); virtual void GetDecalGroup();
+    virtual void InitDefaultWornImpl(); virtual void HasKeywordHelper(); virtual void PlayPickUpSound(); virtual void GetHeading(); virtual void SetAvoidanceDisabled();
+    virtual void DrawWeaponMagicHands(); virtual void SetPosition(); virtual void KillDying(); virtual void Resurrect(); virtual void PutActorInChairBedQuick();
+    virtual void PutActorOnMountQuick(); virtual void Update();
     // src: reasoned name (moves the actor to where the foot IK left it, over the given time)
     virtual void UpdateTransformFromFootIK(float afTime);  // D0
 
@@ -14941,15 +14941,15 @@ struct CollectedActors : Allocator {
     return index == unsigned(-1) ? 0 : &this->data[index];
   }
 };
-struct ActorPredicate {
-  virtual ~ActorPredicate();
+struct GetActorsFilter {
+  virtual ~GetActorsFilter();
   virtual bool accepts(Actor*) const throw();
 };
 namespace {
 template<class Allocator>
 struct GetActorsbyPtrFunctorFilter {
   CollectedActors<Allocator>& output;
-  const ActorPredicate& predicate;
+  const GetActorsFilter& predicate;
 };
 }
 struct ProcessLists {

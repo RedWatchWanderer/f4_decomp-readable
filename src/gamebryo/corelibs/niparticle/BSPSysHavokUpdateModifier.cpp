@@ -341,12 +341,12 @@ BSPSysHavokUpdateModifier* BSPSysHavokUpdateModifier_ctor(BSPSysHavokUpdateModif
 namespace ns_BSPSysHavokUpdateModifier_dtor {
 uint64_t NiTNewInterface_NiPointer_NiAVObject_Deallocate(uint64_t);
 uint64_t NiPSysModifier_dtor(uint64_t);
-class DispatchInterface_40 {
+class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
-class DispatchInterface_24 {
+class ICollisionObjectHandler {
 public:
 
     virtual uint64_t Invoke(uint32_t) = 0;
@@ -375,14 +375,14 @@ uint64_t BSPSysHavokUpdateModifier_dtor(uint64_t self)
             return NiPSysModifier_dtor(self);
         }
         const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value3);
-        const uint64_t callResult1 = reinterpret_cast<DispatchInterface_40*>(value3)->Invoke();
+        const uint64_t callResult1 = reinterpret_cast<NiRefObject*>(value3)->DeleteThis();
         const uint64_t value7 = *reinterpret_cast<const uint64_t*>(self + 0x38);
         *reinterpret_cast<uint64_t*>(self + 0x30) = reinterpret_cast<uintptr_t>(NiTArray_vftable_NiAVObject_NiTNewInterface);
         const uint64_t callResult2 = NiTNewInterface_NiPointer_NiAVObject_Deallocate(value7);
         return NiPSysModifier_dtor(self);
     }
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2);
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_24*>(value2)->Invoke(1);
+    const uint64_t callResult1 = reinterpret_cast<ICollisionObjectHandler*>(value2)->Invoke(1);
     *reinterpret_cast<uint64_t*>(self + 0x48) = 0;
     const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0x50);
     if (value6 == 0) {
@@ -399,7 +399,7 @@ uint64_t BSPSysHavokUpdateModifier_dtor(uint64_t self)
         return NiPSysModifier_dtor(self);
     }
     const uint64_t value8 = *reinterpret_cast<const uint64_t*>(value6);
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_40*>(value6)->Invoke();
+    const uint64_t callResult2 = reinterpret_cast<NiRefObject*>(value6)->DeleteThis();
     const uint64_t value10 = *reinterpret_cast<const uint64_t*>(self + 0x38);
     *reinterpret_cast<uint64_t*>(self + 0x30) = reinterpret_cast<uintptr_t>(NiTArray_vftable_NiAVObject_NiTNewInterface);
     NiTNewInterface_NiPointer_NiAVObject_Deallocate(value10);
@@ -439,56 +439,56 @@ struct NiUpdateData {
 
 // src: RTTI (.?AVNiAVObject@@) seen through its vtable slot 48, Update(NiUpdateData&, flags) (reasoned); a separate
 // stand-in name because another function of this file declares NiAVObject with a different slot list.
-class ParticleMeshObject {
+class NiAVObject {
 public:
-    virtual ~ParticleMeshObject();
-    virtual void Unk01();
-    virtual void Unk02();
+    virtual ~NiAVObject();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void Unk03();
     virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void Unk13();
-    virtual void Unk14();
-    virtual void Unk15();
-    virtual void Unk16();
-    virtual void Unk17();
-    virtual void Unk18();
-    virtual void Unk19();
-    virtual void Unk20();
-    virtual void Unk21();
-    virtual void Unk22();
-    virtual void Unk23();
-    virtual void Unk24();
-    virtual void Unk25();
-    virtual void Unk26();
-    virtual void Unk27();
-    virtual void Unk28();
-    virtual void Unk29();
-    virtual void Unk30();
-    virtual void Unk31();
-    virtual void Unk32();
-    virtual void Unk33();
-    virtual void Unk34();
-    virtual void Unk35();
-    virtual void Unk36();
-    virtual void Unk37();
-    virtual void Unk38();
-    virtual void Unk39();
-    virtual void Unk40();
-    virtual void Unk41();
-    virtual void Unk42();
-    virtual void Unk43();
-    virtual void Unk44();
-    virtual void Unk45();
-    virtual void Unk46();
-    virtual void Unk47();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
+    virtual void UpdateControllers();
+    virtual void PerformOp();
+    virtual void AttachProperty();
+    virtual void SetMaterialNeedsUpdate();
+    virtual void SetDefaultMaterialNeedsUpdateFlag();
+    virtual void SetAppCulled();
+    virtual void GetObjectByName();
+    virtual void SetSelectiveUpdateFlags();
     virtual void Update(NiUpdateData& data, uint32_t flags);
 };
 
@@ -531,7 +531,7 @@ struct HavokParticleMeshNode {
     void* unk110;
     void* unk118;
     void* unk120;
-    ParticleMeshObject** children;  // 128
+    NiAVObject** children;  // 128
 };
 
 // src: reasoned layout. One particle of a particle system (32 bytes).
@@ -583,7 +583,7 @@ bool Update(BSPSysHavokUpdateModifier* modifier, float afTime, ParticleData* apD
 {
     for (uint16_t i = 0; i < apData->activeCount; ++i) {
         ParticleRecord* particle = &apData->particles[i];
-        ParticleMeshObject* mesh = apData->meshes->children[i];
+        NiAVObject* mesh = apData->meshes->children[i];
         NiUpdateData updateData;
         updateData.time = particle->age;
         updateData.culler = 0;
@@ -856,7 +856,7 @@ void BSPSysHavokUpdateModifier::BSPSysHavokUpdateModifier_PostLinkObject()
 // @f4 0x141c60cf0
 namespace ns_BSPSysHavokUpdateModifier_ProcessClone {
 uint64_t NiPSysMeshUpdateModifier_ProcessClone();
-class DispatchInterface_24 {
+class NiPSysModifier {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -890,7 +890,7 @@ public:
     virtual void ReservedSlot29() = 0;
     virtual void ReservedSlot30() = 0;
     virtual void ReservedSlot31() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t ProcessClone(uint64_t) = 0;
 };
 
 uint64_t BSPSysHavokUpdateModifier_ProcessClone(uint64_t self, uint64_t arCloning)
@@ -900,7 +900,7 @@ uint64_t BSPSysHavokUpdateModifier_ProcessClone(uint64_t self, uint64_t arClonin
     if (value2 == 0) {
         return callResult1;
     }
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_24*>(value2)->Invoke(arCloning);
+    const uint64_t callResult2 = reinterpret_cast<NiPSysModifier*>(value2)->ProcessClone(arCloning);
     return callResult2;
 }
 }   // namespace ns_BSPSysHavokUpdateModifier_ProcessClone

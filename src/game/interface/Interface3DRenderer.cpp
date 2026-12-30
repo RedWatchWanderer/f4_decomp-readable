@@ -451,23 +451,23 @@ void Interface3D_Renderer_MainScreen_SetBackgroundMode(FieldHolder_u32_5c* holde
 // @f4 0x140ae5ec0
 namespace ns_Interface3D_Renderer_MainScreen_SetScreenAttached3D {
 struct Renderer;
-struct Object3;
+struct NiRefObject;
 
 struct Renderer
 {
     uint8_t pad0[0x59];
     unsigned char m59; // +0x59
     uint8_t pad5a[0x26];
-    Object3* m80; // +0x80
+    NiRefObject* m80; // +0x80
     void MainScreen_SetScreenAttached3D(NiAVObject* apArg2);
 };
 
 
-struct Object3
+struct NiRefObject
 {
     virtual void unk0();
     virtual void unk8();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -480,13 +480,13 @@ void BSVisit_TraverseScenegraphNodes_lambda_e1396b87(void*, void*);
 
 void Renderer::MainScreen_SetScreenAttached3D(NiAVObject* apRoot3D)
 {
-    Object3* value2 = m80;
+    NiRefObject* value2 = m80;
     if (value2 != (void*)apRoot3D)
     {
         if (apRoot3D != 0)
             _InterlockedIncrement((long*)&apRoot3D->m_uiRefCount);
-        m80 = (Object3*)apRoot3D;
-        if (value2 != 0 && _InterlockedDecrement((long*)&value2->m8) == 0)
+        m80 = (NiRefObject*)apRoot3D;
+        if (value2 != 0 && _InterlockedDecrement((long*)&value2->m_uiRefCount) == 0)
             value2->unk8();
     }
     Flag tmp = Flag();
@@ -566,12 +566,12 @@ struct Object2
     float dimmer;
 };
 
-struct Object5
+struct NiRefObject
 {
     virtual void Destroy();
     virtual void DeleteThis();
 
-    long refs;
+    long m_uiRefCount;
 };
 
 struct Object6
@@ -587,7 +587,7 @@ struct LightParams
     int type;
     uint8_t pad4[0x14];
     Object6* otherLight;
-    Object5* pointLight;
+    NiRefObject* pointLight;
 };
 
 struct LightArray : BSTArrayHeapAllocator, BSTArrayBase
@@ -638,7 +638,7 @@ void Interface3D::Renderer::MainScreen_AddPointLight(
     _mm_store_ss(&light->dimmer, _mm_load_ss(&afDimmerVal));
 
     _InterlockedIncrement(&light->refs);
-    params.pointLight = reinterpret_cast<Object5*>(light);
+    params.pointLight = reinterpret_cast<NiRefObject*>(light);
     LightArray* lights = reinterpret_cast<LightArray*>((uint8_t*)this + 0x1c8);
     BSTArray_Interface3D_Renderer_LightParams_BSTArrayHeapAllocator_Add(lights, params);
     bool& NeedsLightSetup = *reinterpret_cast<bool*>((uint8_t*)this + 0x59);
@@ -646,7 +646,7 @@ void Interface3D::Renderer::MainScreen_AddPointLight(
 
     if (params.pointLight)
     {
-        long count = _InterlockedDecrement(&params.pointLight->refs);
+        long count = _InterlockedDecrement(&params.pointLight->m_uiRefCount);
         if (count == 0)
             params.pointLight->DeleteThis();
     }
@@ -664,7 +664,7 @@ namespace ns_Interface3D_Renderer_MainScreen_ClearLights {
 struct Renderer;
 struct Object2;
 struct Object3;
-struct Object4;
+struct NiRefObject;
 struct Object5;
 
 struct Renderer
@@ -689,10 +689,10 @@ struct Object2
 struct Object3
 {
     Object5* m0; // +0x0
-    Object4* m8; // +0x8
+    NiRefObject* m8; // +0x8
 };
 
-struct Object4
+struct NiRefObject
 {
     virtual void vf0();
     virtual void vf1();
@@ -730,7 +730,7 @@ void Renderer::MainScreen_ClearLights()
             {
                 if (0 != cur->m8)
                 {
-                    Object4* __restrict value5 = (&cur->m8)[0];
+                    NiRefObject* __restrict value5 = (&cur->m8)[0];
                     int count0 = _InterlockedDecrement((long*)&cur->m8->m8);
                     if (0 == count0)
                     {
@@ -1055,7 +1055,7 @@ namespace ns_Interface3D_Renderer_Offscreen_ClearLights {
 struct Renderer;
 struct Object2;
 struct Object3;
-struct Object4;
+struct NiRefObject;
 struct Object5;
 
 struct Renderer
@@ -1080,10 +1080,10 @@ struct Object2
 struct Object3
 {
     Object5* m0; // +0x0
-    Object4* m8; // +0x8
+    NiRefObject* m8; // +0x8
 };
 
-struct Object4
+struct NiRefObject
 {
     virtual void vf0();
     virtual void vf1();
@@ -1117,7 +1117,7 @@ void Renderer::Offscreen_ClearLights()
             {
                 if (cur->m8 != 0)
                 {
-                    Object4* value5 = cur->m8;
+                    NiRefObject* value5 = cur->m8;
                     long count0 = _InterlockedDecrement((long*)&cur->m8->m8);
                     if (!count0)
                     {
@@ -1756,11 +1756,11 @@ uint32_t Interface3D_Renderer_Debug_QEnablePostAA()
 
 // @f4 0x140ae7b70
 namespace ns_Interface3D_Renderer_dtor {
-struct Object2
+struct NiRefObject
 {
     virtual void vf0();
     virtual void* vf1();
-    int m8;
+    int m_uiRefCount;
 };
 
 struct Renderer
@@ -1773,15 +1773,15 @@ struct Renderer
     uint8_t pad20[0x8];
     int m28;
     uint8_t pad2c[0x4c];
-    Object2* spWorldAttachedElementRoot;
-    Object2* spScreenAttachedElementRoot;
-    Object2* spOffscreenElement;
+    NiRefObject* spWorldAttachedElementRoot;
+    NiRefObject* spScreenAttachedElementRoot;
+    NiRefObject* spOffscreenElement;
     unsigned char spDisplayGeometryA;
     uint8_t pad91[0x10f];
-    Object2* spAccum;
-    Object2* spCamera_PipboyAspect;
-    Object2* spCamera_NativeAspect;
-    Object2* spCamera_NativeAspect_LongRange;
+    NiRefObject* spAccum;
+    NiRefObject* spCamera_PipboyAspect;
+    NiRefObject* spCamera_NativeAspect;
+    NiRefObject* spCamera_NativeAspect_LongRange;
     uint8_t pad1c0[0x8];
     unsigned char m1c8;
     uint8_t pad1c9[0x17];
@@ -1797,8 +1797,8 @@ struct Renderer
     uint8_t pad221[0x7];
     unsigned char m228;
     uint8_t pad229[0xf];
-    Object2* m238;
-    Object2* m240;
+    NiRefObject* m238;
+    NiRefObject* m240;
     void Interface3D_Renderer_dtor();
 };
 
@@ -1810,11 +1810,11 @@ void* BSTAlignedHeapArrayAllocatorBase_Deallocate(void*);
 void* BSTAlignedHeapArrayAllocatorBase_dtor(void*);
 void* BSFixedString_dtor(void*);
 
-static inline void DecRef(Object2* p)
+static inline void DecRef(NiRefObject* p)
 {
     if (p != 0)
     {
-        long count = _InterlockedDecrement((long*)&p->m8);
+        long count = _InterlockedDecrement((long*)&p->m_uiRefCount);
         if (count == 0)
         {
             p->vf1();
@@ -1863,7 +1863,7 @@ void Renderer::Interface3D_Renderer_dtor()
 namespace ns_Interface3D_Renderer_Reset {
 struct Renderer;
 struct NiAVObject;
-struct Object3;
+struct NiRefObject;
 struct Object4;
 struct Object5;
 
@@ -1894,7 +1894,7 @@ struct Renderer
     int m70;
     uint8_t pad74[0x4];
     NiAVObject* m78;
-    Object3* m80;
+    NiRefObject* m80;
     Object4* m88;
     uint8_t pad90[0x18];
     void* ma8;
@@ -1927,11 +1927,11 @@ struct NiAVObject
     int m_uiRefCount;
 };
 
-struct Object3
+struct NiRefObject
 {
     virtual void vf0();
     virtual void vf1();
-    int m8;
+    int m_uiRefCount;
 };
 
 struct Object4
@@ -2033,9 +2033,9 @@ void Renderer::Reset()
     }
     if (thisPtr->m80 != 0)
     {
-        Object3* value17 = thisPtr->m80;
+        NiRefObject* value17 = thisPtr->m80;
         (&thisPtr->m80)[0] = 0;
-        long count17 = _InterlockedDecrement((long*)&value17->m8);
+        long count17 = _InterlockedDecrement((long*)&value17->m_uiRefCount);
         if (count17 == 0)
         {
             value17->vf1();
@@ -3117,7 +3117,7 @@ struct Renderer;
 struct Object2;
 struct Object3;
 struct Object4;
-struct Object5;
+struct NiRefObject;
 
 struct Renderer
 {
@@ -3143,14 +3143,14 @@ struct Object3
 
 struct Object4
 {
-    Object5* m0;
+    NiRefObject* m0;
 };
 
-struct Object5
+struct NiRefObject
 {
     virtual void vf0();
     virtual void vf1();
-    int m8;
+    int m_uiRefCount;
 };
 
 void BSTArrayHeapAllocator_Deallocate(Object3*);
@@ -3186,8 +3186,8 @@ void Renderer::DisableDisplays()
             {
                 if (cur2->m0 != 0)
                 {
-                    Object5* value10 = cur2->m0;
-                    long count0 = _InterlockedDecrement((long*)&cur2->m0->m8);
+                    NiRefObject* value10 = cur2->m0;
+                    long count0 = _InterlockedDecrement((long*)&cur2->m0->m_uiRefCount);
                     if (count0 == 0)
                     {
                         value10->vf1();
@@ -3522,14 +3522,14 @@ struct NiColorA
     float a;
 };
 
-class RenderTargetSource
+class BSImagespaceShaderHUDGlassCopy
 {
 public:
     virtual void Vfn00();
     virtual void SetTarget(void* apTarget, bool abFlag) throw();
 };
 
-class AlphaBlendShader : public BSShader, public RenderTargetSource
+class AlphaBlendShader : public BSShader, public BSImagespaceShaderHUDGlassCopy
 {
 public:
     char Pad120[0x120];
@@ -3549,7 +3549,7 @@ struct ShaderSet
     char Pad000[0x218];
     TargetSet* pTargetSet;
     char Pad220[0x458];
-    RenderTargetSource* pAlphaBlendShader;
+    BSImagespaceShaderHUDGlassCopy* pAlphaBlendShader;
 };
 
 struct ShaderManager
@@ -3584,7 +3584,7 @@ bool Interface3DRenderer_lambda_3f04edbc_operator_call(RenderGeometryFunctor* ap
             BSRenderPass* pCurrent = pPasses->pHead;
             if (pCurrent->uiPassEnum & 0x100000) {
                 ShaderSet* pShaders = ImageSpaceManager_pInstance->pShaders;
-                RenderTargetSource* pSource = pShaders->pAlphaBlendShader;
+                BSImagespaceShaderHUDGlassCopy* pSource = pShaders->pAlphaBlendShader;
                 TargetSet* pTargetSet = pShaders->pTargetSet;
                 AlphaBlendShader* pShader = static_cast<AlphaBlendShader*>(pSource);
                 pShader->SetupGeometryAlphaBlending(pgeom->pAlphaProperty, pShaderProperty);
@@ -5734,17 +5734,17 @@ void DestroyINISetting_fUIMaskRectEdgeSharpness_Interface()
 
 // @f4 0x142bcb6f0
 namespace ns_atexit_Interface3D_spOffscreenMenuDebugModeGeom {
-struct RefObject
+struct NiRefObject
 {
-    virtual ~RefObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
     volatile long refs;
 };
-extern RefObject* Interface3D_spOffscreenMenuDebugModeGeom;
+extern NiRefObject* Interface3D_spOffscreenMenuDebugModeGeom;
 
 void atexit_Interface3D_spOffscreenMenuDebugModeGeom()
 {
-    RefObject* object = Interface3D_spOffscreenMenuDebugModeGeom;
+    NiRefObject* object = Interface3D_spOffscreenMenuDebugModeGeom;
     if (object && _InterlockedDecrement(&object->refs) == 0)
         object->DeleteThis();
 }

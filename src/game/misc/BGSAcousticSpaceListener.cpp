@@ -572,7 +572,7 @@ void HandleBoundExit(TESObjectREFR& arRef)
 
 // @f4 0x140d12b70
 namespace ns_BGSAcousticSpaceListener_lambda_0d4d38ae_operator_call {
-struct HandleRefObject
+struct NiRefObject
 {
     virtual void v0();
     virtual void DeleteThis();
@@ -582,7 +582,7 @@ struct HandleRefObject
 struct LocalTESObjectREFR
 {
     char pad00[0x20];
-    HandleRefObject handleRefObject;   // 0x20
+    NiRefObject handleRefObject;   // 0x20
 };
 
 struct SmartPtr
@@ -624,7 +624,7 @@ int BGSAcousticSpaceListener_lambda_0d4d38ae_operator_call(void* self, Entry* en
         if (refr)
         {
             TESAudio_ExitAcousticSpaceBound(refr);
-            HandleRefObject* o = &refr->handleRefObject;
+            NiRefObject* o = &refr->handleRefObject;
             if (((_InterlockedExchangeAdd(&o->count, -1) - 1) & 0x3ff) == 0)
                 o->DeleteThis();
         }

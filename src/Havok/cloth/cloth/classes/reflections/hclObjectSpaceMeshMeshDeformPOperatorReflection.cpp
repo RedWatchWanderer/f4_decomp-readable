@@ -7,14 +7,14 @@
 namespace ns_cleanupLoadedObjecthclObjectSpaceMeshMeshDeformPOperator {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hclObjectSpaceMeshMeshDeformPOperator;
 
-struct Object
+struct hclObjectSpaceMeshMeshDeformPOperator
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthclObjectSpaceMeshMeshDeformPOperator(Object* p)
+void cleanupLoadedObjecthclObjectSpaceMeshMeshDeformPOperator(hclObjectSpaceMeshMeshDeformPOperator* p)
 {
     p->vf0(0);
 }
@@ -270,20 +270,20 @@ void hkArray_clearAndDeallocate_hclObjectSpaceDeformer_LocalBlockP(hkArray48* se
 
 // @f4 0x141dfe8b0
 namespace ns_hkArray_clearAndDeallocate_hclObjectSpaceDeformer_LocalBlockUnpackedP {
-struct HavokAllocator
+struct hkMemoryAllocator
 {
     virtual void Reserved0();
-    virtual void Reserved1();
-    virtual void Reserved2();
-    virtual void Reserved3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void FreeBlock(void* memory, uint32_t bytes);
 };
 
-extern HavokAllocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 inline void ReleaseBlock(void* memory, uint32_t bytes)
 {
-    HavokAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
+    hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
     allocator->FreeBlock(memory, bytes);
 }
 

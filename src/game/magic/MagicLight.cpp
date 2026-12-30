@@ -13,21 +13,21 @@
 
 // @f4 0x140c6a1d0
 namespace ns_MagicLight_ctor_TESObjectREFR {
-struct HeldObject {
-    virtual ~HeldObject() {}
+struct NiRefObject {
+    virtual ~NiRefObject() {}
     virtual void DeleteThis() {}
-    uint32_t refCount; // +8
+    uint32_t m_uiRefCount; // +8
 };
 
 struct TESObjectREFR {
     void** vtable;
 };
 
-static inline void ReleaseRef(HeldObject*& ref) {
-    HeldObject* old = ref;
+static inline void ReleaseRef(NiRefObject*& ref) {
+    NiRefObject* old = ref;
     if (old) {
         ref = 0;
-        uint32_t remaining = _InterlockedDecrement((long*)&old->refCount);
+        uint32_t remaining = _InterlockedDecrement((long*)&old->m_uiRefCount);
         if (remaining == 0) old->DeleteThis();
     }
 }
@@ -35,8 +35,8 @@ static inline void ReleaseRef(HeldObject*& ref) {
 struct MagicLight {
     void* field00;
     void* field08;
-    HeldObject* first;   // +0x10
-    HeldObject* second;  // +0x18
+    NiRefObject* first;   // +0x10
+    NiRefObject* second;  // +0x18
     float scale;         // +0x20
     uint32_t pad24;
     void* field28;
@@ -47,7 +47,7 @@ extern void MagicLight_Init(MagicLight* self, uint32_t id, void* target);
 
 MagicLight* MagicLight_ctor(MagicLight* self, uint32_t aiLightID, TESObjectREFR* apRef)
 {
-    HeldObject** slots = &self->first;
+    NiRefObject** slots = &self->first;
     self->field00 = 0;
     slots[0] = 0;
     slots[1] = 0;

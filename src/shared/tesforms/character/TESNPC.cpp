@@ -178,9 +178,9 @@ struct Unused;
 // Tests items.  src: reasoned name
 struct Checker {
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
+    virtual void Add();
+    virtual void Remove();
+    virtual void WriteSetting();
     virtual bool Check(Item* item) = 0;  // vtable +0x20
 };
 
@@ -483,7 +483,7 @@ BSFixedStringCS_dtor(&field298);BGSAttachParentArray_dtor(&field220);field218=BS
 // @f4 0x1405b0ea0
 namespace ns_TESNPC_Copy {
 // A form component that copies itself from another form's.
-class FormComponent30
+class Items
 {
 public:
     virtual void vfn00();
@@ -507,7 +507,7 @@ public:
     virtual void CopyFrom(const BaseFormComponent* other);
 };
 
-class FormComponent220
+class BGSAttachParentArray
 {
 public:
     virtual void vfn00();
@@ -515,7 +515,7 @@ public:
     virtual void vfn02();
     virtual void vfn03();
     virtual void vfn04();
-    virtual void CopyFrom(const FormComponent220* other, void* owner);
+    virtual void CopyFrom(const BGSAttachParentArray* other, void* owner);
 };
 
 struct HeapManager
@@ -645,7 +645,7 @@ public:
     uint8_t unk008[0x1a - 0x08];
     uint8_t typeCode;                    // 0x1a
     uint8_t unk01b[0x30 - 0x1b];
-    FormComponent30 component30;         // 0x30
+    Items component30;         // 0x30
     uint8_t unk038[0x68 - 0x38];
     uint64_t component68;                // 0x68
     uint32_t flags;                      // 0x70
@@ -663,31 +663,31 @@ public:
     uint8_t component1C0[0x38];          // 0x1c0
     uint8_t component1F8[0x10];          // 0x1f8
     uint8_t component208[0x18];          // 0x208
-    FormComponent220 component220;       // 0x220
+    BGSAttachParentArray component220;       // 0x220
     uint8_t unk228[0x238 - 0x228];
     void* unk238;                        // 0x238
-    void* unk240;                        // 0x240
+    void* pCl;                        // 0x240
     uint8_t unk248[0x250 - 0x248];
-    void* unk250;                        // 0x250
+    void* pGiftFilter;                        // 0x250
     uint8_t unk258[0x278 - 0x258];
-    uint32_t unk278;                     // 0x278
-    uint32_t unk27c;                     // 0x27c
-    uint32_t unk280;                     // 0x280
-    uint32_t unk284;                     // 0x284
-    uint32_t unk288;                     // 0x288
+    uint32_t MorphWeight_x;                     // 0x278
+    uint32_t MorphWeight_y;                     // 0x27c
+    uint32_t MorphWeight_z;                     // 0x280
+    uint32_t fHeight;                     // 0x284
+    uint32_t fHeightMax;                     // 0x288
     uint8_t unk28c[0x290 - 0x28c];
     void* entries;                       // 0x290, an OwnedEntryArray* while bit 8 of flags is set
     uint8_t name298[0x08];               // 0x298
-    void* unk2a0;                        // 0x2a0
-    void* unk2a8;                        // 0x2a8
-    void* unk2b0;                        // 0x2b0
-    void* unk2b8;                        // 0x2b8
-    void* unk2c0;                        // 0x2c0
-    void* unk2c8;                        // 0x2c8
+    void* pFarSkin;                        // 0x2a0
+    void* pPowerArmorFurn;                        // 0x2a8
+    void* pDefOutfit;                        // 0x2b0
+    void* pSleepOutfit;                        // 0x2b8
+    void* pDefaultPackList;                        // 0x2c0
+    void* pCrimeFaction;                        // 0x2c8
     uint8_t unk2d0[0x2d8 - 0x2d0];
     ExtraStatRecord* statRecord;         // 0x2d8
     uint8_t unk2e0[0x2e9 - 0x2e0];
-    bool unk2e9;                         // 0x2e9
+    bool ucSoundLevel;                         // 0x2e9
 
     bool OwnsEntries() const
     {
@@ -783,19 +783,19 @@ void TESNPC_Copy(ActorBaseForm* form, ActorBaseForm* source)
     BGSForcedLocRefType_CopyComponent_TESForm(form->component1F8, source->component1F8, form);
     form->unk238 = source->unk238;
     BSFixedStringCS_operator_assign(form->name298, source->name298);
-    form->unk240 = source->unk240;
-    form->unk2b0 = source->unk2b0;
-    form->unk2b8 = source->unk2b8;
-    form->unk2c0 = source->unk2c0;
+    form->pCl = source->pCl;
+    form->pDefOutfit = source->pDefOutfit;
+    form->pSleepOutfit = source->pSleepOutfit;
+    form->pDefaultPackList = source->pDefaultPackList;
     form->SetLinkedData(source->GetLinkedData());
-    form->unk2c8 = source->unk2c8;
+    form->pCrimeFaction = source->pCrimeFaction;
     TESNPC_CopyHeadData(form, source, true);
-    form->unk2a8 = source->unk2a8;
-    form->unk284 = source->unk284;
-    form->unk288 = source->unk288;
-    form->unk278 = source->unk278;
-    form->unk27c = source->unk27c;
-    form->unk280 = source->unk280;
+    form->pPowerArmorFurn = source->pPowerArmorFurn;
+    form->fHeight = source->fHeight;
+    form->fHeightMax = source->fHeightMax;
+    form->MorphWeight_x = source->MorphWeight_x;
+    form->MorphWeight_y = source->MorphWeight_y;
+    form->MorphWeight_z = source->MorphWeight_z;
 
     if (source->OwnedEntries() != NULL)
     {
@@ -805,9 +805,9 @@ void TESNPC_Copy(ActorBaseForm* form, ActorBaseForm* source)
     else
         TESNPC_SetSoundCreature(form, source->SharedEntries());
 
-    form->unk2e9 = source->unk2e9;
-    form->unk250 = source->unk250;
-    form->unk2a0 = source->unk2a0;
+    form->ucSoundLevel = source->ucSoundLevel;
+    form->pGiftFilter = source->pGiftFilter;
+    form->pFarSkin = source->pFarSkin;
 
     if (source->statRecord != NULL)
     {
@@ -2729,7 +2729,7 @@ void TESNPC_StoreUniqueActor(__int64 apActor)
 // @f4 0x1405b40b0
 namespace ns_TESNPC_GetShortName {
 uint64_t BGSLocalizedString_QString(uint64_t);
-class DispatchInterface_2e {
+class TESFullName {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -2739,7 +2739,7 @@ public:
     virtual void ReservedSlot5() = 0;
     virtual void ReservedSlot6() = 0;
     virtual void ReservedSlot7() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t GetFullName() = 0;
 };
 
 uint64_t TESNPC_GetShortName(uint64_t self)
@@ -2747,13 +2747,13 @@ uint64_t TESNPC_GetShortName(uint64_t self)
     const uint64_t callResult1 = BGSLocalizedString_QString((self + 0x298));
     if (callResult1 == 0) {
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x120);
-        return reinterpret_cast<DispatchInterface_2e*>(self + 0x120)->Invoke();
+        return reinterpret_cast<TESFullName*>(self + 0x120)->GetFullName();
     }
     const uint8_t value2 = *reinterpret_cast<const uint8_t*>(callResult1);
     if (value2 != 0) {
         return callResult1;
     }
-    return reinterpret_cast<DispatchInterface_2e*>(self + 0x120)->Invoke();
+    return reinterpret_cast<TESFullName*>(self + 0x120)->GetFullName();
 }
 }   // namespace ns_TESNPC_GetShortName
 
@@ -6425,85 +6425,85 @@ struct Globals
     Actor* first;         // 0xd8
 };
 
-class Base
+class TESActorBase
 {
 public:
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void v5();
     virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
-    virtual void v13();
-    virtual void v14();
-    virtual void v15();
-    virtual void v16();
-    virtual void v17();
-    virtual void v18();
-    virtual void v19();
-    virtual void v20();
-    virtual void v21();
-    virtual void v22();
-    virtual void v23();
-    virtual void v24();
-    virtual void v25();
-    virtual void v26();
-    virtual void v27();
-    virtual void v28();
-    virtual void v29();
-    virtual void v30();
-    virtual void v31();
-    virtual void v32();
-    virtual void v33();
-    virtual void v34();
-    virtual void v35();
-    virtual void v36();
-    virtual void v37();
-    virtual void v38();
-    virtual void v39();
-    virtual void v40();
-    virtual void v41();
-    virtual void v42();
-    virtual void v43();
-    virtual void v44();
-    virtual void v45();
-    virtual void v46();
-    virtual void v47();
-    virtual void v48();
-    virtual void v49();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange();
+    virtual void RemoveChange();
+    virtual void FindInFileFast();
+    virtual void CheckSaveGame();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void InitItemImpl();
+    virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType();
+    virtual void GetFormDetailedString();
+    virtual void GetKnown();
+    virtual void GetRandomAnim();
+    virtual void GetPlayable();
+    virtual void IsHeadingMarker();
+    virtual void IsHeadtrackMarker();
+    virtual void GetDangerous();
+    virtual void QHasCurrents();
+    virtual void GetObstacle();
+    virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap();
+    virtual void GetMustUpdate();
+    virtual void SetOnLocalMap();
+    virtual void GetIgnoredBySandbox();
+    virtual void SetDelete();
+    virtual void SetAltered();
+    virtual void SaveObjectBound();
+    virtual void LoadObjectBound();
+    virtual void SavePreviewTransform();
+    virtual void LoadPreviewTransform();
+    virtual void IsBoundObject();
+    virtual void IsObject();
+    virtual void IsMagicItem();
+    virtual void IsWater();
     virtual void v50();
     virtual void v51();
-    virtual void v52();
-    virtual void v53();
-    virtual void v54();
-    virtual void v55();
-    virtual void v56();
-    virtual void v57();
-    virtual void v58();
-    virtual void v59();
-    virtual void v60();
-    virtual void v61();
-    virtual void v62();
-    virtual void v63();
-    virtual void v64();
-    virtual void v65();
-    virtual void v66();
-    virtual void v67();
-    virtual void v68();
-    virtual void v69();
-    virtual void v70();
-    virtual void v71();
-    virtual void v72();
-    virtual void v73();
-    virtual void v74();
-    virtual void v75();
+    virtual void GetRefCount();
+    virtual void GetTextForParsedSubTag();
+    virtual void Copy();
+    virtual void BelongsInGroup();
+    virtual void CreateGroupData();
+    virtual void GetFormEditorIDLength();
+    virtual void GetFormEditorID();
+    virtual void SetFormEditorID();
+    virtual void IsParentForm();
+    virtual void IsParentFormTree();
+    virtual void IsFormTypeChild();
+    virtual void LoopingActivate();
+    virtual void Activate();
+    virtual void SetFormID();
+    virtual void GetObjectTypeName();
+    virtual void QAvailableInGame();
+    virtual void GetObjectTemplate();
+    virtual void GetPreviewTransform();
+    virtual void GetSoundTagComponent();
+    virtual void GetFilledSlots();
+    virtual void GetFilledSlotsImpl();
+    virtual void GetDesirability();
+    virtual void IsBoundAnimObject();
+    virtual void GetWaterType();
     virtual bool Check();           // 0x260
 };
 
@@ -6533,7 +6533,7 @@ public:
 
 float TESNPC::TESNPC_GetActorValue(Actor* arInfo)
 {
-    Base* base = (Base*)((char*)this - 0x130);
+    TESActorBase* base = (TESActorBase*)((char*)this - 0x130);
     if (base->Check() && (arInfo->flags & 1))
     {
         if (arInfo == BSTSingletonImplicit_ActorValue_QInstance()->first)
@@ -8808,11 +8808,11 @@ extern "C" float TESNPC_GetBodyMorphRegionValue_BGSCharacterMorph(const TESNPC* 
 
 // @f4 0x1405c00e0
 namespace ns_TESNPC_FreeDefaultNPC {
-struct Releaseable0e0 {
+struct TESNPC {
     virtual void unk00(int flags) = 0;
 };
 
-extern Releaseable0e0* TESNPC_pDefaultNPC;
+extern TESNPC* TESNPC_pDefaultNPC;
 
 void TESNPC_FreeDefaultNPC()
 {
@@ -9131,21 +9131,21 @@ void TESNPC_SetCombatStyle(TESNPC* self, TESCombatStyle* apCombatStyle) { self->
 
 // @f4 0x1405c07b0
 namespace ns_TESNPC_GetDefaultNPC {
-struct VObject {
+struct TESActorBase {
     virtual void Unk_00();
-    virtual void Unk_01();
-    virtual void Unk_02();
-    virtual void Unk_03();
-    virtual void Unk_04();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void Unk_05();
     virtual void Unk_06();
-    virtual void Unk_07();
-    virtual void Unk_08();
-    virtual void Unk_09();
-    virtual void Unk_0A();
-    virtual void Unk_0B();
-    virtual void Unk_0C();
-    virtual void Unk_0D(int);
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange(int);
 };
 
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -9180,7 +9180,7 @@ __int64 TESNPC_GetDefaultNPC(void)
         formOfTypeAtIndex = TESDataHandler_GetFormOfTypeAtIndex(BSTSingletonSDMBase_pinstanceS_TESDataHandler, 13, 0);
         ptr = TESNPC_pDefaultNPC;
         *(__int64*)(ptr + 0x240) = formOfTypeAtIndex;
-        ((VObject*)ptr)->Unk_0D(1024);
+        ((TESActorBase*)ptr)->AddChange(1024);
         result = TESNPC_pDefaultNPC;
     }
     return result;
@@ -9262,7 +9262,7 @@ void TESNPC::SetSoundCreature(ItemArray* apCreature)
 // @f4 0x1405c10b0
 namespace ns_TESNPC_lambda_aca36f50_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -9273,7 +9273,7 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int TESNPC_lambda_aca36f50_operator_call(void* self, Closable21e* apAlias)
+int TESNPC_lambda_aca36f50_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->close();
@@ -9937,79 +9937,79 @@ bool GetfColorRemappingIndex_TESNPC_Object::GetfColorRemappingIndex_TESNPC(GetfC
 namespace ns_GetComponentsNPC {
 struct Subsystem;
 
-struct QueryableObject {
+struct TESBoundObject {
     virtual void* unk00();
-    virtual void* unk08();
-    virtual void* unk10();
-    virtual void* unk18();
-    virtual void* unk20();
+    virtual void* GetFormComponentType();
+    virtual void* InitializeDataComponent();
+    virtual void* ClearDataComponent();
+    virtual void* InitComponent();
     virtual void* unk28();
     virtual void* unk30();
-    virtual void* unk38();
-    virtual void* unk40();
-    virtual void* unk48();
-    virtual void* unk50();
-    virtual void* unk58();
-    virtual void* unk60();
-    virtual void* unk68();
-    virtual void* unk70();
-    virtual void* unk78();
-    virtual void* unk80();
-    virtual void* unk88();
-    virtual void* unk90();
-    virtual void* unk98();
-    virtual void* unka0();
-    virtual void* unka8();
-    virtual void* unkb0();
-    virtual void* unkb8();
-    virtual void* unkc0();
-    virtual void* unkc8();
-    virtual void* unkd0();
-    virtual void* unkd8();
-    virtual void* unke0();
-    virtual void* unke8();
-    virtual void* unkf0();
-    virtual void* unkf8();
-    virtual void* unk100();
-    virtual void* unk108();
-    virtual void* unk110();
-    virtual void* unk118();
-    virtual void* unk120();
-    virtual void* unk128();
-    virtual void* unk130();
-    virtual void* unk138();
-    virtual void* unk140();
-    virtual void* unk148();
-    virtual void* unk150();
-    virtual void* unk158();
-    virtual void* unk160();
-    virtual void* unk168();
-    virtual void* unk170();
-    virtual void* unk178();
-    virtual void* unk180();
-    virtual void* unk188();
+    virtual void* InitializeData();
+    virtual void* ClearData();
+    virtual void* Load();
+    virtual void* LoadPartial();
+    virtual void* LoadEdit();
+    virtual void* CreateDuplicateForm();
+    virtual void* AddChange();
+    virtual void* RemoveChange();
+    virtual void* FindInFileFast();
+    virtual void* CheckSaveGame();
+    virtual void* SaveGame();
+    virtual void* LoadGame();
+    virtual void* InitLoadGame();
+    virtual void* FinishLoadGame();
+    virtual void* Revert();
+    virtual void* InitItemImpl();
+    virtual void* GetRevertFile();
+    virtual void* GetDescriptionOwnerFile();
+    virtual void* GetSavedFormType();
+    virtual void* GetFormDetailedString();
+    virtual void* GetKnown();
+    virtual void* GetRandomAnim();
+    virtual void* GetPlayable();
+    virtual void* IsHeadingMarker();
+    virtual void* IsHeadtrackMarker();
+    virtual void* GetDangerous();
+    virtual void* QHasCurrents();
+    virtual void* GetObstacle();
+    virtual void* QIsLODLandObject();
+    virtual void* GetOnLocalMap();
+    virtual void* GetMustUpdate();
+    virtual void* SetOnLocalMap();
+    virtual void* GetIgnoredBySandbox();
+    virtual void* SetDelete();
+    virtual void* SetAltered();
+    virtual void* SaveObjectBound();
+    virtual void* LoadObjectBound();
+    virtual void* SavePreviewTransform();
+    virtual void* LoadPreviewTransform();
+    virtual void* IsBoundObject();
+    virtual void* IsObject();
+    virtual void* IsMagicItem();
+    virtual void* IsWater();
     virtual void* unk190();
     virtual void* unk198();
-    virtual void* unk1a0();
-    virtual void* unk1a8();
-    virtual void* unk1b0();
-    virtual void* unk1b8();
-    virtual void* unk1c0();
-    virtual void* unk1c8();
-    virtual void* unk1d0();
-    virtual void* unk1d8();
-    virtual void* unk1e0();
-    virtual void* unk1e8();
-    virtual void* unk1f0();
-    virtual void* unk1f8();
-    virtual void* unk200();
-    virtual void* unk208();
-    virtual void* unk210();
-    virtual void* unk218();
-    virtual void* unk220();
+    virtual void* GetRefCount();
+    virtual void* GetTextForParsedSubTag();
+    virtual void* Copy();
+    virtual void* BelongsInGroup();
+    virtual void* CreateGroupData();
+    virtual void* GetFormEditorIDLength();
+    virtual void* GetFormEditorID();
+    virtual void* SetFormEditorID();
+    virtual void* IsParentForm();
+    virtual void* IsParentFormTree();
+    virtual void* IsFormTypeChild();
+    virtual void* LoopingActivate();
+    virtual void* Activate();
+    virtual void* SetFormID();
+    virtual void* GetObjectTypeName();
+    virtual void* QAvailableInGame();
+    virtual void* GetObjectTemplate();
 };
 
-void* GetComponentsNPC(QueryableObject* apForm, uint32_t auiType)
+void* GetComponentsNPC(TESBoundObject* apForm, uint32_t auiType)
 {
     void* result = 0;
     if (auiType == 0x544e4343) {
@@ -10017,7 +10017,7 @@ void* GetComponentsNPC(QueryableObject* apForm, uint32_t auiType)
             result = (char*)apForm + 0xd0;
     }
     else if (auiType == 0x544a424f) {
-        return apForm->unk220();
+        return apForm->GetObjectTemplate();
     }
     else if (auiType == 0x41505041) {
         result = (char*)apForm + 0x220;
@@ -10095,13 +10095,13 @@ int Reader::TESNPC_lambda_6cba09bc_operator_call(void* arInfo)
 
 // @f4 0x1405c1740
 namespace ns_PresetIndexSortFunction {
-class BGSLocalizedStringBase {
+class TESFullName {
 public:
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void Slot5();
     virtual void Slot6();
     virtual const char* GetString();   // 0x30? placeholder
@@ -10111,7 +10111,7 @@ public:
 class TESNPC {
 public:
     char pad000[0x120];
-    BGSLocalizedStringBase fullName;   // 0x120
+    TESFullName fullName;   // 0x120
 };
 
 // src: PC_PDB_2019 0x1405c1740
@@ -10268,13 +10268,13 @@ int32_t TESNPC_lambda_82f0185d_operator_call(void* self)
 
 // @f4 0x1405c1c30
 namespace ns_TESNPC_lambda_7de9b697_operator_call {
-struct Part
+struct TESNPC
 {
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void v5();
     virtual void v6();
     virtual void Reset(int arg);        // 0x38
@@ -10285,13 +10285,13 @@ struct Entry
     char pad00[0x1a];
     uint8_t type;                       // 0x1a
     char pad1b[0x4d];
-    Part part;                // 0x68
+    TESNPC part;                // 0x68
 };
 
 struct Owner
 {
     char pad00[0x68];
-    Part part;                // 0x68
+    TESNPC part;                // 0x68
 };
 
 struct EntryList
@@ -10299,8 +10299,8 @@ struct EntryList
     Entry** entries;          // 0x00
 };
 
-Entry* TESActorBaseData_GetTemplateForm(Part* part, int index) throw();
-bool TESActorBaseData_GetUsesTemplate(Part* part) throw();
+Entry* TESActorBaseData_GetTemplateForm(TESNPC* part, int index) throw();
+bool TESActorBaseData_GetUsesTemplate(TESNPC* part) throw();
 Entry* TESNPC_GetDefaultNPC() throw();
 unsigned int ShiftRightWordAt16ByF(const unsigned short* word) throw();
 
@@ -10500,7 +10500,7 @@ int SaveTransformFunctor::operator()(uint32_t auiID, const BGSCharacterMorph::Tr
 
 // @f4 0x1405c21b0
 namespace ns_TESNPC_lambda_eff6b177_operator_call {
-struct Object;
+struct NiObject;
 struct Object2;
 struct Object3;
 struct Object4;
@@ -10508,19 +10508,19 @@ struct Object5;
 struct Object6;
 struct Object7;
 
-struct Object
+struct NiObject
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void vf4();
     virtual void vf3();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual Object2* vf10();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual Object2* IsTriShape();
 };
 
 struct Object2
@@ -10534,7 +10534,7 @@ struct Object3
     Object4* volatile m0; // +0x0
     char pad8[8];
     Object5* m10; // +0x10
-    int TESNPC_lambda_eff6b177_operator_call(Object* apArg2);
+    int TESNPC_lambda_eff6b177_operator_call(NiObject* apArg2);
 };
 
 struct Object4
@@ -10577,7 +10577,7 @@ void* BSGraphics_Utility_GetCustomizationRemapExtraData(void*);
 uint8_t BSGraphics_Utility_ApplyExtraDataRemapBones(void*, void*);
 void* BSGraphics_Utility_BakeSkinningToSkinnedGeometry(void*, void*, void*);
 unsigned char BSGraphics_Utility_CreateCustomizationRemapData(void*, void*, void*) throw();
-int Object3::TESNPC_lambda_eff6b177_operator_call(Object* apArg2)
+int Object3::TESNPC_lambda_eff6b177_operator_call(NiObject* apArg2)
 {
     Object7* ptriShape;
 
@@ -10598,7 +10598,7 @@ int Object3::TESNPC_lambda_eff6b177_operator_call(Object* apArg2)
     void* result10;
     void* result11;
     void* result12;
-    result = apArg2->vf10();
+    result = apArg2->IsTriShape();
     ptriShape = (Object7*)result;
     Object4* __restrict value2;
     if (result && result->m140 != 0)
@@ -10659,7 +10659,7 @@ int Object3::TESNPC_lambda_eff6b177_operator_call(Object* apArg2)
 
 // @f4 0x1405c2330
 namespace ns_TESNPC_lambda_3566300a_operator_call {
-class DispatchInterface_1f {
+class NiObject {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -10671,7 +10671,7 @@ public:
     virtual void ReservedSlot7() = 0;
     virtual void ReservedSlot8() = 0;
     virtual void ReservedSlot9() = 0;
-    virtual uint64_t Invoke(uint64_t, uint64_t) = 0;
+    virtual uint64_t IsTriShape(uint64_t, uint64_t) = 0;
 };
 
 bool TESNPC_lambda_3566300a_operator_call(uint64_t self, uint64_t apCustChild)
@@ -10682,7 +10682,7 @@ bool TESNPC_lambda_3566300a_operator_call(uint64_t self, uint64_t apCustChild)
     const uint64_t value191 = *reinterpret_cast<const uint64_t*>(apCustChild + 0x10);
     if (!(value191 != value151)) {
         const uint64_t value251 = *reinterpret_cast<const uint64_t*>(apCustChild);
-        const uint64_t callResult311 = reinterpret_cast<DispatchInterface_1f*>(apCustChild)->Invoke(apCustChild, value121);
+        const uint64_t callResult311 = reinterpret_cast<NiObject*>(apCustChild)->IsTriShape(apCustChild, value121);
         if (!(callResult311 == 0)) {
             const uint64_t value391 = *reinterpret_cast<const uint64_t*>(self);
             const uint64_t value421 = *reinterpret_cast<const uint64_t*>(value391);
@@ -10830,11 +10830,11 @@ int TemplateLambda::operator()(ActorForm*& arItem) const
 
 // @f4 0x1405c2a80
 namespace ns_TESNPC_lambda_b806f3b0_operator_call {
-class Payload {
+class NiRefObject {
 public:
-    virtual ~Payload();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
-    uint32_t refCount;
+    uint32_t m_uiRefCount;
 };
 
 struct Target {
@@ -10846,7 +10846,7 @@ struct Source {
     uint8_t pad[0x18];
     Target* target;
     uint8_t pad2[0x30 - 0x20];
-    Payload* payload;
+    NiRefObject* payload;
 };
 
 struct Holder {
@@ -10855,11 +10855,11 @@ struct Holder {
 
 struct Context {
     Holder* holder;
-    Payload** slot;
+    NiRefObject** slot;
     void* table;
 };
 
-Payload** BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_6_Reserve(void* table);
+NiRefObject** BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_6_Reserve(void* table);
 
 bool TESNPC_lambda_b806f3b0_operator_call(Context* context, void* unused, Source* arObject)
 {
@@ -10868,21 +10868,21 @@ bool TESNPC_lambda_b806f3b0_operator_call(Context* context, void* unused, Source
         return true;
     Target* current = context->holder->current;
     if (current && target == current) {
-        Payload** slot = context->slot;
+        NiRefObject** slot = context->slot;
         if (!*slot)
             *slot = arObject->payload;
         return true;
     }
     if ((bool)((target->flags >> 6) & 1))
         return true;
-    Payload* payload = arObject->payload;
+    NiRefObject* payload = arObject->payload;
     if (payload)
-        _InterlockedIncrement((long*)&payload->refCount);
-    Payload** found = BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_6_Reserve(context->table);
+        _InterlockedIncrement((long*)&payload->m_uiRefCount);
+    NiRefObject** found = BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_6_Reserve(context->table);
     if (found)
         *found = payload;
     if (payload) {
-        if (_InterlockedDecrement((long*)&payload->refCount) == 0)
+        if (_InterlockedDecrement((long*)&payload->m_uiRefCount) == 0)
             payload->DeleteThis();
     }
     return true;
@@ -12359,11 +12359,11 @@ namespace ns_BSTObjectArena_Add_NiAVObject_6 {
 struct Object;
 struct Object2;
 struct Object3;
-struct Object4;
+struct NiRefObject;
 
 struct Object
 {
-    Object4* m0; // +0x0
+    NiRefObject* m0; // +0x0
 };
 
 struct Object2
@@ -12377,11 +12377,11 @@ struct Object3
     int m38; // +0x38
 };
 
-struct Object4
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1();
-    int m8; // +0x8
+    virtual void DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -12398,11 +12398,11 @@ int BSTObjectArena_Add_NiAVObject_6(Object3* aP0, Object* apArg1)
     if (apArg1->m0 != 0)
     {
         int value2 = aP0->m38 - 1;
-        Object4* value3 = apArg1->m0;
-        long count0 = _InterlockedDecrement((long*)&apArg1->m0->m8);
+        NiRefObject* value3 = apArg1->m0;
+        long count0 = _InterlockedDecrement((long*)&apArg1->m0->m_uiRefCount);
         if (count0 == 0)
         {
-            value3->vf1();
+            value3->DeleteThis();
             value5 = value2;
         }
     }
@@ -16923,7 +16923,7 @@ struct HashTable
 {
     uint32_t unk00;
     uint32_t mask;
-    uint64_t unk08;
+    uint64_t m_next;
     HashBucket* end;
     uint64_t unk18;
     HashBucket* buckets;

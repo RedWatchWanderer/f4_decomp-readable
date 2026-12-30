@@ -529,9 +529,9 @@ class hkContainerHeapAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 
@@ -629,20 +629,20 @@ struct hkaAnnotationTrack {
     uint32_t m_annotations_m_capacityAndFlags;
 };
 
-class Allocator_1419aed50 {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t size);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t size);
 };
 
 extern uint32_t hkContainerHeapAllocator_s_alloc;
 
-static inline Allocator_1419aed50* GlobalAllocator_1419aed50()
+static inline hkMemoryAllocator* GlobalAllocator_1419aed50()
 {
-    return reinterpret_cast<Allocator_1419aed50*>(reinterpret_cast<uint8_t*>(&hkContainerHeapAllocator_s_alloc));
+    return reinterpret_cast<hkMemoryAllocator*>(reinterpret_cast<uint8_t*>(&hkContainerHeapAllocator_s_alloc));
 }
 
 void hkStringPtr_dtor(void* arg);
@@ -656,7 +656,7 @@ void hkaAnnotationTrack_dtor(hkaAnnotationTrack* array)
     uint32_t capacity = array->m_annotations_m_capacityAndFlags;
     array->m_annotations_m_size = 0;
     if ((int)capacity >= 0)
-        GlobalAllocator_1419aed50()->unk20(array->m_annotations_m_data, (capacity & 0x3fffffff) * 16);
+        GlobalAllocator_1419aed50()->bufFree(array->m_annotations_m_data, (capacity & 0x3fffffff) * 16);
     array->m_annotations_m_data = 0;
     array->m_annotations_m_capacityAndFlags = 0x80000000;
 
@@ -814,7 +814,7 @@ void hkRefPtr<Obj_1419aef70>::operator=(Obj_1419aef70* e) {
 namespace ns_hkaAnnotationTrack_Annotation_scalar_deleting_dtor {
 struct Annotation;
 struct Object2;
-struct Object3;
+struct hkMemoryAllocator;
 
 struct Annotation
 {
@@ -825,14 +825,14 @@ struct Annotation
 struct Object2
 {
     uint8_t pad0[0x58];
-    Object3* m58; // +0x58
+    hkMemoryAllocator* m58; // +0x58
 };
 
-struct Object3
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2(void*, int);
+    virtual void blockAlloc();
+    virtual void blockFree(void*, int);
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
@@ -846,7 +846,7 @@ void* hkaAnnotationTrack_Annotation_scalar_deleting_dtor(Annotation* apArg1, int
     {
         if (apArg1 != 0)
         {
-            TlsGetValue(hkMemoryRouter_s_memoryRouter)->m58->vf2(apArg1, 0x10);
+            TlsGetValue(hkMemoryRouter_s_memoryRouter)->m58->blockFree(apArg1, 0x10);
         }
     }
     return apArg1;
@@ -859,15 +859,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkaAnimation_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -888,15 +888,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkaAnnotationTrack_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 void* target(void* self, uint32_t flags) {
@@ -1174,9 +1174,9 @@ class hkContainerHeapAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 
@@ -1561,22 +1561,22 @@ struct hkaReferencePoseAnimation
     void* m_skeleton; // +0x38
 };
 
-struct HkReferencedObject
+struct hkReferencedObject
 {
     virtual void vf0() throw();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    int m8; // +0x8
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    int m_memSizeAndRefCount; // +0x8
 };
 
 static inline void HkAddReference(void* p)
 {
-    HkReferencedObject* o = (HkReferencedObject*)p;
-    if (((o->m8 >> 16) & 0xffff) != 0)
+    hkReferencedObject* o = (hkReferencedObject*)p;
+    if (((o->m_memSizeAndRefCount >> 16) & 0xffff) != 0)
     {
         long* word;
-        word = (long*)&o->m8;
+        word = (long*)&o->m_memSizeAndRefCount;
         int oldVal, newVal;
         do
         {
@@ -1588,10 +1588,10 @@ static inline void HkAddReference(void* p)
 
 static inline void HkRemoveReference(void* p)
 {
-    HkReferencedObject* o = (HkReferencedObject*)p;
-    if (((o->m8 >> 16) & 0xffff) != 0)
+    hkReferencedObject* o = (hkReferencedObject*)p;
+    if (((o->m_memSizeAndRefCount >> 16) & 0xffff) != 0)
     {
-        long* word = (long*)&o->m8;
+        long* word = (long*)&o->m_memSizeAndRefCount;
         int32_t oldVal, newVal;
         do
         {
@@ -1600,7 +1600,7 @@ static inline void HkRemoveReference(void* p)
         } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
         if ((newVal & 0xffff) == 0)
         {
-            o->vf3();
+            o->deleteThisReferencedObject();
         }
     }
 }

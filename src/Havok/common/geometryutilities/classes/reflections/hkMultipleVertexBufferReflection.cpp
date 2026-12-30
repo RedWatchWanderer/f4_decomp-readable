@@ -55,7 +55,7 @@ void finishLoadedObjecthkMultipleVertexBuffer(void* apThis)
 
 // @f4 0x141df0c00
 namespace ns_cleanupLoadedObjecthkMultipleVertexBuffer {
-struct Object
+struct hkMultipleVertexBuffer
 {
     virtual void Call(uint32_t flags); // slot 0
 
@@ -63,7 +63,7 @@ struct Object
 };
 
 // Calls virtual function 0 with 0.
-void Object::cleanupLoadedObjecthkMultipleVertexBuffer()
+void hkMultipleVertexBuffer::cleanupLoadedObjecthkMultipleVertexBuffer()
 {
     Call(0);
 }
@@ -146,7 +146,7 @@ struct hkMemoryRouter;
 
 struct VertexBufferInfo
 {
-    void* m0; // +0x0
+    void* m_vertexBuffer_m_pntr; // +0x0
 };
 
 struct hkMemoryRouter
@@ -183,11 +183,11 @@ static inline void HkRemoveReference(void* p)
 // src: PC_PDB_2019 0x141df0d00 (hkMultipleVertexBuffer::VertexBufferInfo scalar deleting destructor)
 VertexBufferInfo* VertexBufferInfo_ScalarDeletingDestructor(VertexBufferInfo* self, int flags)
 {
-    if (self->m0 != 0)
+    if (self->m_vertexBuffer_m_pntr != 0)
     {
-        HkRemoveReference(self->m0);
+        HkRemoveReference(self->m_vertexBuffer_m_pntr);
     }
-    self->m0 = 0;
+    self->m_vertexBuffer_m_pntr = 0;
     if ((flags & 1) != 0)
     {
         TlsGetValue(hkMemoryRouter_s_memoryRouter)->m_heap->blockFree(self, 0x18);

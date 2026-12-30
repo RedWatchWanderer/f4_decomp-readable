@@ -46,12 +46,12 @@ struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
 };
-class DispatchInterface_75 {
+class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
-class DispatchInterface_28 {
+class ImageSpaceEffectParam {
 public:
 
     virtual uint64_t Invoke(uint32_t) = 0;
@@ -77,7 +77,7 @@ uint64_t ImageSpaceEffectVLSLight_dtor(ImageSpaceEffectVLSLight* typed1)
     const uint64_t value231 = *reinterpret_cast<const uint64_t*>(value191 + 0x38);
     if (!(value231 == 0)) {
         const uint64_t value321 = *reinterpret_cast<const uint64_t*>(value231);
-        reinterpret_cast<DispatchInterface_28*>(value231)->Invoke(1);
+        reinterpret_cast<ImageSpaceEffectParam*>(value231)->Invoke(1);
         const uint16_t value471 = typed1->pEffectParamList_m_usSize;
         if (!(static_cast<uint16_t>(7) < value471)) {
             typed1->pEffectParamList_m_usSize = static_cast<uint16_t>(8);
@@ -96,7 +96,7 @@ uint64_t ImageSpaceEffectVLSLight_dtor(ImageSpaceEffectVLSLight* typed1)
         const uint32_t atomicValue1081 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value961)->value));
         if (!(atomicValue1081 != 0)) {
             const uint64_t value1141 = *reinterpret_cast<const uint64_t*>(value961);
-            reinterpret_cast<DispatchInterface_75*>(value961)->Invoke();
+            reinterpret_cast<NiRefObject*>(value961)->DeleteThis();
         }
     }
     return ImageSpaceEffect_dtor(reinterpret_cast<uintptr_t>(typed1));
@@ -431,14 +431,14 @@ ImageSpaceEffectVLS* ImageSpaceEffectVLS_ctor(ImageSpaceEffectVLS* apThis)
 // @f4 0x1428d88c0
 namespace ns_ImageSpaceEffectVLS_dtor {
 // An object held in an image space effect's array, deleted through its virtual destructor.  src: reasoned
-class ImageSpaceEffectItem {
+class ImageSpaceEffectParam {
 public:
-    virtual ~ImageSpaceEffectItem();
+    virtual ~ImageSpaceEffectParam();
 };
 
 // NiTArray<ImageSpaceEffectItem*> (Gamebryo array: base, max size, size, used size, grow-by).  src: reasoned (layout)
 struct ImageSpaceEffectItemArray {
-    void SetAt(uint16_t index, ImageSpaceEffectItem* element)
+    void SetAt(uint16_t index, ImageSpaceEffectParam* element)
     {
         if (index >= m_usSize) {
             m_usSize = index + 1;
@@ -452,7 +452,7 @@ struct ImageSpaceEffectItemArray {
     }
 
     const void* const* vtable;
-    ImageSpaceEffectItem** m_pBase;
+    ImageSpaceEffectParam** m_pBase;
     uint16_t m_usMaxSize;
     uint16_t m_usSize;
     uint16_t m_usESize;
@@ -475,7 +475,7 @@ void ImageSpaceEffect_dtor(void* effect);
 void DestroyImageSpaceEffectVLS(ImageSpaceEffectVLS_Object* effect)
 {
     effect->vtable = ImageSpaceEffectVLS_vftable;
-    if (ImageSpaceEffectItem* item = effect->items.m_pBase[0]) {
+    if (ImageSpaceEffectParam* item = effect->items.m_pBase[0]) {
         delete item;
         effect->items.SetAt(0, nullptr);
     }

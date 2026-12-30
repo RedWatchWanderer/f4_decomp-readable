@@ -547,12 +547,12 @@ extern const NiPoint3 NiPoint3_ZERO;
 extern const char IMovementQueryTweener_TypeString[];
 
 // The interface IMovementQueryTweener_TypeString identifies (name unknown): slot 3 reports a translation and a heading change.
-class IMovementQueryHeadingDelta
+class IMovementQueryTweener
 {
 public:
-    virtual ~IMovementQueryHeadingDelta();
-    virtual void Unk_01();
-    virtual void Unk_02();
+    virtual ~IMovementQueryTweener();
+    virtual void GetTransform();
+    virtual void GetCCTransform();
     virtual void GetDelta(NiPoint3& arTranslation, float& arHeading) const = 0;
 };
 
@@ -607,7 +607,7 @@ void MovementStateFollowPath::DoGetRotationSpeed(NiPoint3& arOutRotationSpeed) c
     arOutRotationSpeed = NiPoint3_ZERO;
     if (pRegisterInterface)
     {
-        IMovementQueryHeadingDelta* pQuery = (IMovementQueryHeadingDelta*)pRegisterInterface->QueryInterface(IMovementQueryTweener_TypeString);
+        IMovementQueryTweener* pQuery = (IMovementQueryTweener*)pRegisterInterface->QueryInterface(IMovementQueryTweener_TypeString);
         if (pQuery)
         {
             NiPoint3 dummy = NiPoint3_ZERO;
@@ -664,9 +664,9 @@ static inline NiMatrix3 multiply(const NiMatrix3 &lhs, const NiMatrix3 &rhs) {
 
 
 // Slot nine is unresolved on IMovementState. The call passes a point by reference.
-class MovementRotationSource : public IMovementInterface {
+class IMovementState : public IMovementInterface {
 public:
-  virtual ~MovementRotationSource();
+  virtual ~IMovementState();
   virtual unsigned DoGetNumericID() const = 0;
   virtual void DoGetPathingLocation(BSPathingLocation &) const = 0;
   virtual void DoGetLocation(NiPoint3 &) const = 0;
@@ -678,9 +678,9 @@ public:
   virtual void DoGetMovementRotation(NiPoint3 &) const = 0;
 };
 
-class IMovementTransformInterface {
+class IMovementQueryTweener {
 public:
-  virtual ~IMovementTransformInterface();
+  virtual ~IMovementQueryTweener();
   virtual void unresolved_vfunc_1();
   virtual void GetTransform(NiTransform &) const = 0;
 };
@@ -692,7 +692,7 @@ public:
   virtual ~IMovementControllerRegisterInterface();
   virtual void unresolved_vfunc_1();
   virtual void unresolved_vfunc_2();
-  virtual IMovementTransformInterface *QueryInterface(const void *) = 0;
+  virtual IMovementQueryTweener *QueryInterface(const void *) = 0;
 };
 
 class MovementAgent {
@@ -702,7 +702,7 @@ public:
   IMovementState *pMovementState;
 };
 
-class MovementStateTransformOverride : public MovementRotationSource {};
+class MovementStateTransformOverride : public IMovementState {};
 
 class MovementStateFollowPath : public MovementAgent, public MovementStateTransformOverride {
 public:
@@ -718,9 +718,9 @@ extern void IMovementState_GetRotation(const IMovementState *self, NiMatrix3 &ar
 // src: PC_PDB_2019 0x14254ef50
 void MovementStateFollowPath::DoGetMovementRotation(NiPoint3 &arRetMovementRotation) const {
   NiPoint3 actorMovementRotEuler;
-  reinterpret_cast<const MovementRotationSource *>(pMovementState)->DoGetMovementRotation(actorMovementRotEuler);
+  reinterpret_cast<const IMovementState *>(pMovementState)->DoGetMovementRotation(actorMovementRotEuler);
   if (pRegisterInterface) {
-    IMovementTransformInterface *pTweener = pRegisterInterface->QueryInterface(&IMovementQueryTweener_TypeString);
+    IMovementQueryTweener *pTweener = pRegisterInterface->QueryInterface(&IMovementQueryTweener_TypeString);
     if (pTweener) {
       NiMatrix3 untweenedMovementRot;
       NiMatrix3 actorMovementRot;

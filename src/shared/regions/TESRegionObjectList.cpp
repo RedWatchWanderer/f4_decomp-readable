@@ -276,17 +276,17 @@ struct Form {
     uint32_t formId;
 };
 
-struct Item {
+struct TESRegionObject {
     virtual void unk00() = 0;
-    virtual void unk08() = 0;
-    virtual Form* unk10() = 0;
+    virtual void GetID() = 0;
+    virtual Form* GetObjectA() = 0;
 
     uint8_t unk08Bytes[0x38];
-    TESRegionObjectList* unk40;
+    TESRegionObjectList* pChildren;
 };
 
 struct Object {
-    Item* item;
+    TESRegionObject* item;
     Object* next;
 };
 
@@ -313,14 +313,14 @@ void*TESRegionObjectList::FindByFormID(uint32_t aiID)
         if (entry->item == 0)
             break;
 
-        if (entry->item->unk10() != 0)
+        if (entry->item->GetObjectA() != 0)
         {
-            Form* form = entry->item->unk10();
+            Form* form = entry->item->GetObjectA();
             if (form->formId == aiID)
                 return entry->item;
         }
 
-        TESRegionObjectList* context = entry->item->unk40;
+        TESRegionObjectList* context = entry->item->pChildren;
         void* result = context->FindByFormID(aiID);
         if (result != 0)
             return result;

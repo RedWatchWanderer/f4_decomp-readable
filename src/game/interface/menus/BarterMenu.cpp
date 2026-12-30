@@ -2349,7 +2349,7 @@ public:
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetOriginalReference() const throw();
 };
 
-struct HandleRefObject
+struct NiRefObject
 {
     virtual void v0();
     virtual void DeleteThis();
@@ -2359,7 +2359,7 @@ struct HandleRefObject
 struct LocalTESObjectREFR
 {
     char pad00[0x20];
-    HandleRefObject handleRefObject;   // 0x20
+    NiRefObject handleRefObject;   // 0x20
 };
 
 struct SmartPtr
@@ -2407,7 +2407,7 @@ int Capture::BarterMenu_lambda_7bb80f83_operator_call(Context* ctx)
     int result = *remaining != 0;
     if (refr)
     {
-        HandleRefObject* o = &refr->handleRefObject;
+        NiRefObject* o = &refr->handleRefObject;
         if ((_InterlockedDecrement(&o->count) & 0x3ff) == 0)
             o->DeleteThis();
     }
@@ -6370,23 +6370,23 @@ int32_t SortedInsert_ContainerMenuBase(SortedArray* arArray, const ArrayEntry& a
 
 // @f4 0x140b02070
 namespace ns_BSGFxObject_make_unique_ptr_char_28 {
-struct Object {
+struct BSGFxShaderFXTarget {
     virtual void* Destroy(unsigned int flags);
 };
 
-Object* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* source, void* argument);
+BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* source, void* argument);
 void* MemoryManager_Allocate(void* heap, unsigned __int64 size, unsigned int alignment, bool flag);
 void MemoryManager_UpdateInitState(void* heap, void* state);
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
 // Constructs a new object from a source and stores it in a smart-pointer slot, releasing the old one.
-void BSGFxObject_make_unique_ptr_char_28(Object** arPointer, char* arParam1, void* arParam2)
+void BSGFxObject_make_unique_ptr_char_28(BSGFxShaderFXTarget** arPointer, char* arParam1, void* arParam2)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
-    Object* created;
+    BSGFxShaderFXTarget* created;
     if (memory) {
         if (arParam1)
             arParam1 += 8;
@@ -6409,23 +6409,23 @@ void BSGFxObject_make_unique_ptr_char_28(Object** arPointer, char* arParam1, voi
 
 // @f4 0x140b02140
 namespace ns_BSGFxObject_make_unique_ptr_char_42 {
-struct Object {
+struct BSGFxShaderFXTarget {
     virtual void* Destroy(unsigned int flags);
 };
 
-Object* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* source, void* argument);
+BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* source, void* argument);
 void* MemoryManager_Allocate(void* heap, unsigned __int64 size, unsigned int alignment, bool flag);
 void MemoryManager_UpdateInitState(void* heap, void* state);
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
 // Constructs a new object from a source and stores it in a smart-pointer slot, releasing the old one.
-void BSGFxObject_make_unique_ptr_char_42(Object** arPointer, char* arParam1, void* arParam2)
+void BSGFxObject_make_unique_ptr_char_42(BSGFxShaderFXTarget** arPointer, char* arParam1, void* arParam2)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
-    Object* created;
+    BSGFxShaderFXTarget* created;
     if (memory) {
         if (arParam1)
             arParam1 += 8;
@@ -7375,7 +7375,7 @@ struct TableEntry {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_InventoryInterface_Handle_BarterMenu_2(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)

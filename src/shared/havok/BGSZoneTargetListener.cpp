@@ -51,27 +51,27 @@ namespace ns_ZoneEntry_dtor {
 extern "C" void* ZoneEntry_vftable;
 extern "C" void* bhkTTNode_vftable;
 
-struct Node {
+struct TargetEntry {
     void** vtable;
     uint64_t unk08;
-    Node* next;
+    TargetEntry* pNext;
 };
 
 struct ZoneEntry {
     void* vtable;
     uint64_t unk08[3];
-    Node* head;
+    TargetEntry* head;
 };
 
 extern "C" void ZoneEntry_dtor(ZoneEntry* self)
 {
     self->vtable = &ZoneEntry_vftable;
-    Node* node = self->head;
+    TargetEntry* node = self->head;
     if (node != nullptr) {
         do {
             void** vt = node->vtable;
-            Node* next = node->next;
-            typedef void (*Fn)(Node*, int);
+            TargetEntry* next = node->pNext;
+            typedef void (*Fn)(TargetEntry*, int);
             reinterpret_cast<Fn>(vt[0])(node, 1);
             node = next;
         } while (node != nullptr);
@@ -1106,7 +1106,7 @@ void* TrapTargetEntry_scalar_deleting_dtor(TrapTargetEntry* apArg1, unsigned cha
 // @f4 0x140630680
 namespace ns_ZoneEntry_scalar_deleting_dtor {
 struct ZoneEntry;
-struct Object2;
+struct TargetEntry;
 
 class TargetEntry;
 struct ZoneEntry
@@ -1116,11 +1116,11 @@ struct ZoneEntry
     TargetEntry* pTargets; // +0x20
 };
 
-struct Object2
+struct TargetEntry
 {
     virtual void* vf0(int);
     uint8_t pad8[0x8];
-    void* m10; // +0x10
+    void* pNext; // +0x10
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -1136,13 +1136,13 @@ void* ZoneEntry_scalar_deleting_dtor(ZoneEntry* apArg1, int apArg2)
     if (apArg1->pTargets != 0)
     {
         void* value = apArg1->pTargets;
-        Object2* cur = (Object2*)value;
+        TargetEntry* cur = (TargetEntry*)value;
         void* value3;
         do
         {
-            value3 = cur->m10;
+            value3 = cur->pNext;
             cur->vf0(1);
-            cur = (Object2*)value3;
+            cur = (TargetEntry*)value3;
         } while (cur != 0);
     }
     apArg1->m0 = bhkTTNode_vftable;

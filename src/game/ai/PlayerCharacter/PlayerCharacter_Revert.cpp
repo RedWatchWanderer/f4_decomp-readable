@@ -669,10 +669,10 @@ extern bool bShouldPlayConcussionIMod;
 extern TESImageSpaceModifier* pLowHealthIMod;
 void PlayerCharacter_ClearLastOneHandItems(PlayerCharacter*);
 
-class RevertOwnedItem
+class Entry
 {
 public:
-    virtual ~RevertOwnedItem();
+    virtual ~Entry();
 };
 
 struct PlayerLightEntry
@@ -685,12 +685,12 @@ static_assert(sizeof(PlayerLightEntry) == 0x10, "player light entry stride");
 
 struct RevertOwnedItemIterator
 {
-    explicit RevertOwnedItemIterator(RevertOwnedItem** list) : pointer(list) {}
+    explicit RevertOwnedItemIterator(Entry** list) : pointer(list) {}
 
-    RevertOwnedItem** pointer;
+    Entry** pointer;
 
     bool operator!=(const RevertOwnedItemIterator& other) const { return pointer != other.pointer; }
-    RevertOwnedItem* operator*() const { return *pointer; }
+    Entry* operator*() const { return *pointer; }
     RevertOwnedItemIterator& operator++() { ++pointer; return *this; }
 };
 
@@ -701,14 +701,14 @@ public:
     {
         if (!size)
             return RevertOwnedItemIterator(nullptr);
-        return RevertOwnedItemIterator(static_cast<RevertOwnedItem**>(data));
+        return RevertOwnedItemIterator(static_cast<Entry**>(data));
     }
 
     __forceinline RevertOwnedItemIterator End() const
     {
         if (!size)
             return RevertOwnedItemIterator(nullptr);
-        return RevertOwnedItemIterator(static_cast<RevertOwnedItem**>(data) + size);
+        return RevertOwnedItemIterator(static_cast<Entry**>(data) + size);
     }
 };
 

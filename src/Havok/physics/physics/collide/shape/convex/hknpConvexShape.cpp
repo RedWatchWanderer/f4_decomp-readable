@@ -689,7 +689,7 @@ struct FilterInput {
     const void* m_shape;
 };
 
-struct Dispatcher {
+struct hknpCollisionFilter {
     virtual void d0() {}
     virtual void d1() {}
     virtual void d2() {}
@@ -698,7 +698,7 @@ struct Dispatcher {
     virtual bool queryAabb(unsigned int type, bool aabbOnly,
         const FilterInput& queryInput, const FilterInput& targetInput) { return false; }
 };
-struct ShapeBase {
+struct hknpConvexShape {
     virtual void s0() {}
     virtual void s1() {}
     virtual void s2() {}
@@ -710,7 +710,7 @@ struct ShapeBase {
     virtual void s8() {}
 };
 
-struct hknpScaledConvexShapeBase : ShapeBase {
+struct hknpScaledConvexShapeBase : hknpConvexShape {
     virtual void hknpConvexShape_queryAabbImpl(hknpCollisionQueryContext* queryContext,
         const hknpAabbQuery& query, const hknpShapeQueryInfo& queryShapeInfo,
         const hknpQueryFilterData& targetShapeFilterData,
@@ -739,7 +739,7 @@ void hknpScaledConvexShapeBase::hknpConvexShape_queryAabbImpl(hknpCollisionQuery
         return;
     }
 
-    Dispatcher* dispatcher = *(Dispatcher**)&query;
+    hknpCollisionFilter* dispatcher = *(hknpCollisionFilter**)&query;
     if (!dispatcher) goto appendHit;
 
     shapeFilterInputA.m_materialId = *(const hkUint16*)((const char*)&query + 8);
@@ -1364,7 +1364,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -1374,7 +1374,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hknpShapeMassProperties_operator_new(unsigned long long nbytes)

@@ -21,14 +21,14 @@ void finishLoadedObjecthkbMoveBoneAttachmentModifier(void* apThis)
 namespace ns_cleanupLoadedObjecthkbMoveBoneAttachmentModifier {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkbMoveBoneAttachmentModifier;
 
-struct Object
+struct hkbMoveBoneAttachmentModifier
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbMoveBoneAttachmentModifier(Object* p)
+void cleanupLoadedObjecthkbMoveBoneAttachmentModifier(hkbMoveBoneAttachmentModifier* p)
 {
     p->vf0(0);
 }

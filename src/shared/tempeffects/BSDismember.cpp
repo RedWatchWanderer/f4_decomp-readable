@@ -1358,12 +1358,12 @@ struct DismemberState
     uint8_t CreationData_bModelSwapDismemberment;
 };
 
-struct RefBase
+struct NiRefObject
 {
     virtual void LocalUnk00() {}
-    virtual void unk08() {}
+    virtual void DeleteThis() {}
 
-    long handleRefs;
+    long m_uiRefCount;
 };
 
 struct TESObjectREFR
@@ -1384,10 +1384,10 @@ struct TESObjectREFR
     virtual void GetFaceNode() = 0; virtual void ClampToGround() = 0; virtual void DetachHavok() = 0; virtual void InitHavok() = 0; virtual void Load3D() = 0; virtual void Release3DRelatedData() = 0; virtual void Set3D() = 0; virtual void ShouldBackgroundClone() = 0; virtual void IsReadyForAttach() = 0;
     virtual BSFadeNode* getRoot(void* arg) = 0;
 
-    uint8_t unk08[0x12];
+    uint8_t DeleteThis[0x12];
     uint8_t cFormType;
     uint8_t unk1b[0x05];
-    RefBase refBase;
+    NiRefObject refBase;
 };
 
 struct BSFadeNode
@@ -1501,10 +1501,10 @@ void BGSDismembermentManager_ApplyDismemberment(Manager* self, DismemberState* a
         splimbReplacement.release();
     }
 
-    RefBase* base = &spactorhandle->refBase;
-    long remaining = _InterlockedDecrement(&base->handleRefs);
+    NiRefObject* base = &spactorhandle->refBase;
+    long remaining = _InterlockedDecrement(&base->m_uiRefCount);
     if ((remaining & 0x3ff) == 0)
-        base->unk08();
+        base->DeleteThis();
 }
 }   // namespace ns_BGSDismembermentManager_ApplyDismemberment
 
@@ -2690,7 +2690,7 @@ void VisitWithByteOption(void *apObject, void *arHitData, void *arShaderData, ui
 namespace ns_BSDismember_lambda_d67a0c70_operator_call {
 struct Object;
 struct Object2;
-struct Object3;
+struct NiObject;
 
 struct Object
 {
@@ -2702,14 +2702,14 @@ struct Object
 struct Object2
 {
     uint8_t pad0[0x138];
-    Object3* m138; // +0x138
+    NiObject* m138; // +0x138
 };
 
-struct Object3
+struct NiObject
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void* vf2();
+    virtual void DeleteThis();
+    virtual void* GetRTTI();
 };
 
 struct StackObj20
@@ -2735,7 +2735,7 @@ int BSDismember_lambda_d67a0c70_operator_call(Object* apArg1, Object2* apGeometr
     if (apGeometry->m138 != 0)
     {
         void* value3 = apGeometry->m138;
-        void* result3 = apGeometry->m138->vf2();
+        void* result3 = apGeometry->m138->GetRTTI();
         if (result3 == BSLightingShaderProperty_ms_RTTI)
         {
             tmp2.m0 = apArg1->m8;
@@ -3227,60 +3227,60 @@ struct TESObjectREFR
 };
 
 // src: reasoned; one entry of the visited list, its visit virtual is at vtable +0x168.
-struct Visited
+struct NiAVObject
 {
     virtual void unk000();
-    virtual void unk008();
-    virtual void unk010();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void unk018();
     virtual void unk020();
-    virtual void unk028();
-    virtual void unk030();
-    virtual void unk038();
-    virtual void unk040();
-    virtual void unk048();
-    virtual void unk050();
-    virtual void unk058();
-    virtual void unk060();
-    virtual void unk068();
-    virtual void unk070();
-    virtual void unk078();
-    virtual void unk080();
-    virtual void unk088();
-    virtual void unk090();
-    virtual void unk098();
-    virtual void unk0a0();
-    virtual void unk0a8();
-    virtual void unk0b0();
-    virtual void unk0b8();
-    virtual void unk0c0();
-    virtual void unk0c8();
-    virtual void unk0d0();
-    virtual void unk0d8();
-    virtual void unk0e0();
-    virtual void unk0e8();
-    virtual void unk0f0();
-    virtual void unk0f8();
-    virtual void unk100();
-    virtual void unk108();
-    virtual void unk110();
-    virtual void unk118();
-    virtual void unk120();
-    virtual void unk128();
-    virtual void unk130();
-    virtual void unk138();
-    virtual void unk140();
-    virtual void unk148();
-    virtual void unk150();
-    virtual void unk158();
-    virtual void unk160();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
+    virtual void UpdateControllers();
+    virtual void PerformOp();
+    virtual void AttachProperty();
+    virtual void SetMaterialNeedsUpdate();
+    virtual void SetDefaultMaterialNeedsUpdateFlag();
     virtual void Visit(void* argument);   // 0x168
 };
 
 // src: reasoned; 16 visited entries per block, the next block follows them.
 struct VisitedBlock
 {
-    Visited* entries[16];      // 0x00
+    NiAVObject* entries[16];      // 0x00
     VisitedBlock* next;        // 0x80
 };
 
@@ -3289,7 +3289,7 @@ struct VisitedList
 {
     VisitedBlock* firstBlock;  // 0x00
     char unk08[0x20];
-    Visited** cursor;          // 0x28
+    NiAVObject** cursor;          // 0x28
     uint32_t count;            // 0x30
 };
 
@@ -3327,10 +3327,10 @@ void FinalizeDismembermentForActor(uint32_t* ahActor, VisitOwner* owner)
 
     VisitedBlock* block = owner->visited.firstBlock;
     uint32_t remaining = owner->visited.count;
-    Visited** cursor = owner->visited.cursor;
-    Visited** blockEnd = block->entries + 16;
+    NiAVObject** cursor = owner->visited.cursor;
+    NiAVObject** blockEnd = block->entries + 16;
     while (remaining != 0) {
-        Visited* visited = *cursor;
+        NiAVObject* visited = *cursor;
         remaining--;
         visited->Visit(0);
         cursor++;
@@ -4212,7 +4212,7 @@ struct Frame {
     __int64 pad0[3]; // +0x0
     volatile int count; // +0x18
 };
-struct vc0 {
+struct NiRefObject {
     virtual void s0();
     virtual void s1();
 };
@@ -4340,7 +4340,7 @@ int BSDismember_lambda_0f436a40_operator_call(__int64 self, __int64 apColObj)
         t28 = (int)_InterlockedDecrement((long*)(t26));
         if (t28 == (int)0) {
             v1067 = (__int64)(*(__int64*)((char*)(v1066)));
-            ((vc0*)(v1066))->s1();
+            ((NiRefObject*)(v1066))->s1();
         }
     }
     v1081 = (__int64)(v_lh3);
@@ -4557,8 +4557,8 @@ struct Object4
 struct Object5
 {
     virtual void unk0();
-    virtual void* unk8();
-    int m8;
+    virtual void* DeleteThis();
+    int m_uiRefCount;
     uint8_t padc[0x4];
     unsigned char m10;
 };
@@ -4695,9 +4695,9 @@ int BSDismember_lambda_9eb2dc37_operator_call(Object* apArg1, Object4* apArg2)
             value6->m50 = (Object5*)apArg2;
             if (value7 != 0)
             {
-                if (_InterlockedDecrement((long*)&value7->m8) == 0)
+                if (_InterlockedDecrement((long*)&value7->m_uiRefCount) == 0)
                 {
-                    value7->unk8();
+                    value7->DeleteThis();
                 }
             }
         }
@@ -5147,68 +5147,68 @@ struct GeometryData;
 
 void BSGeometrySegmentData_DisableAllSegments(GeometryData* a_geometry);
 
-class Loaded3D
+class BSGeometry
 {
 public:
     virtual void Unk_00();
-    virtual void Unk_01();
-    virtual void Unk_02();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void Unk_03();
     virtual void Unk_04();
-    virtual void Unk_05();
-    virtual void Unk_06();
-    virtual void Unk_07();
-    virtual void Unk_08();
-    virtual void Unk_09();
-    virtual void Unk_0A();
-    virtual void Unk_0B();
-    virtual void Unk_0C();
-    virtual void Unk_0D();
-    virtual void Unk_0E();
-    virtual void Unk_0F();
-    virtual void Unk_10();
-    virtual void Unk_11();
-    virtual void Unk_12();
-    virtual void Unk_13();
-    virtual void Unk_14();
-    virtual void Unk_15();
-    virtual void Unk_16();
-    virtual void Unk_17();
-    virtual void Unk_18();
-    virtual void Unk_19();
-    virtual void Unk_1A();
-    virtual void Unk_1B();
-    virtual void Unk_1C();
-    virtual void Unk_1D();
-    virtual void Unk_1E();
-    virtual void Unk_1F();
-    virtual void Unk_20();
-    virtual void Unk_21();
-    virtual void Unk_22();
-    virtual void Unk_23();
-    virtual void Unk_24();
-    virtual void Unk_25();
-    virtual void Unk_26();
-    virtual void Unk_27();
-    virtual void Unk_28();
-    virtual void Unk_29();
-    virtual void Unk_2A();
-    virtual void Unk_2B();
-    virtual void Unk_2C();
-    virtual void Unk_2D();
-    virtual void Unk_2E();
-    virtual void Unk_2F();
-    virtual void Unk_30();
-    virtual void Unk_31();
-    virtual void Unk_32();
-    virtual void Unk_33();
-    virtual void Unk_34();
-    virtual void Unk_35();
-    virtual void Unk_36();
-    virtual void Unk_37();
-    virtual void Unk_38();
-    virtual void Unk_39();
-    virtual void Unk_3A();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
+    virtual void UpdateControllers();
+    virtual void PerformOp();
+    virtual void AttachProperty();
+    virtual void SetMaterialNeedsUpdate();
+    virtual void SetDefaultMaterialNeedsUpdateFlag();
+    virtual void SetAppCulled();
+    virtual void GetObjectByName();
+    virtual void SetSelectiveUpdateFlags();
+    virtual void UpdateDownwardPass();
+    virtual void UpdateSelectedDownwardPass();
+    virtual void UpdateRigidDownwardPass();
+    virtual void UpdateWorldBound();
+    virtual void UpdateWorldData();
+    virtual void UpdateTransformAndBounds();
+    virtual void UpdateTransforms();
+    virtual void PreAttachUpdate();
+    virtual void PostAttachUpdate();
+    virtual void OnVisible();
+    virtual void UpdatePropertyControllers();
     virtual GeometryData* GetGeometry();
 };
 
@@ -5225,7 +5225,7 @@ public:
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
-    virtual Loaded3D* Get3D();
+    virtual BSGeometry* Get3D();
 
     unsigned int BSDismember_lambda_ff083842_helper_func_cdecl();
 
@@ -5238,7 +5238,7 @@ unsigned int NiAVObject::BSDismember_lambda_ff083842_helper_func_cdecl()
     if (m_kName == FixedStrings_strLimbNodeName) {
         return BSVisit::SkipChildren;
     }
-    Loaded3D* loaded = Get3D();
+    BSGeometry* loaded = Get3D();
     if (loaded) {
         GeometryData* geometry = loaded->GetGeometry();
         if (geometry) {
@@ -6280,68 +6280,68 @@ VisitResult BSTArray_ForEach_lambda_5a24c1c7(const SceneEntries* collection, Sce
 
 // @f4 0x1402b87a0
 namespace ns_BSTObjectArena_ForEach_lambda_ba99fd58 {
-class Element
+class NiAVObject
 {
 public:
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void unknown018();
     virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078();
-    virtual void unknown080();
-    virtual void unknown088();
-    virtual void unknown090();
-    virtual void unknown098();
-    virtual void unknown0a0();
-    virtual void unknown0a8();
-    virtual void unknown0b0();
-    virtual void unknown0b8();
-    virtual void unknown0c0();
-    virtual void unknown0c8();
-    virtual void unknown0d0();
-    virtual void unknown0d8();
-    virtual void unknown0e0();
-    virtual void unknown0e8();
-    virtual void unknown0f0();
-    virtual void unknown0f8();
-    virtual void unknown100();
-    virtual void unknown108();
-    virtual void unknown110();
-    virtual void unknown118();
-    virtual void unknown120();
-    virtual void unknown128();
-    virtual void unknown130();
-    virtual void unknown138();
-    virtual void unknown140();
-    virtual void unknown148();
-    virtual void unknown150();
-    virtual void unknown158();
-    virtual void unknown160();
-    virtual void unknown168(uint32_t value);
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
+    virtual void UpdateControllers();
+    virtual void PerformOp();
+    virtual void AttachProperty();
+    virtual void SetMaterialNeedsUpdate();
+    virtual void SetDefaultMaterialNeedsUpdateFlag();
+    virtual void SetAppCulled(uint32_t value);
 };
 
 struct Node
 {
-    Element* elements[0x10];
+    NiAVObject* elements[0x10];
     Node* next;
 };
 
 struct Container
 {
     Node* node;
-    uint8_t unknown008[0x20];
-    Element** element;
+    uint8_t DeleteThis[0x20];
+    NiAVObject** element;
     uint32_t count;
 };
 
@@ -6349,14 +6349,14 @@ uint32_t BSTObjectArena_ForEach_lambda_ba99fd58(Container* container)
 {
     Node* node = container->node;
     uint32_t count = container->count;
-    Element** element = container->element;
-    Element** end = node->elements + 0x10;
+    NiAVObject** element = container->element;
+    NiAVObject** end = node->elements + 0x10;
 
     while (count != 0)
     {
-        Element* current = *element;
+        NiAVObject* current = *element;
         --count;
-        current->unknown168(0);
+        current->SetAppCulled(0);
         ++element;
         if (element >= end)
         {
@@ -6385,22 +6385,22 @@ struct Secondary
 
 struct Visual;
 
-struct Obj
+struct NiObject
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void unk18();
     virtual Secondary* GetSecondary();  // +0x20
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
     virtual Visual* GetVisual();        // +0x40
 };
 
 struct Entry
 {
-    Obj* object;  // +0x00
+    NiObject* object;  // +0x00
     bool           flag;    // +0x08
     uint8_t        pad[7];
 };
@@ -6414,7 +6414,7 @@ struct Node
 struct List
 {
     Node*  head;       // +0x00
-    uint8_t          unk08[0x20];
+    uint8_t          DeleteThis[0x20];
     Entry* current;    // +0x28
     uint32_t         remaining;  // +0x30
 };
@@ -6433,7 +6433,7 @@ extern "C" void* NiObjectNET_GetExtraData(Visual* object, const BSFixedString& n
 extern "C" void  BSDismembermentExtraData_ClearAndDetachAllObjectsForBodyPart(void* data, uint32_t limb);
 extern "C" uint32_t BSVisit_TraverseScenegraphGeometries_lambda_a2c6cc6d(void* target, bool* detachFlag);
 extern "C" void  TaskQueueInterface_QueueBiped3DDetach(TaskQueue* queue, Handle* handle,
-                               Obj* object, bool flag);
+                               NiObject* object, bool flag);
 
 // src: PC_PDB_2019 0x1402b8820
 int BSTObjectArena_ForEach_lambda_e8687ea8(List* list, uint32_t** aFunctor)
@@ -6445,7 +6445,7 @@ int BSTObjectArena_ForEach_lambda_e8687ea8(List* list, uint32_t** aFunctor)
 
     while (remaining != 0)
     {
-        Obj* object = entry->object;
+        NiObject* object = entry->object;
         bool detach = false;
         memset(&detach, 0, 1);
         --remaining;
@@ -8930,46 +8930,46 @@ int BSVisit_TraverseScenegraphGeometries_lambda_ecf340cc(NiAVObject* apAVObject,
 
 // @f4 0x1402bb080
 namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_0f436a40 {
-struct Node;
+struct NiAVObject;
 struct Context;
 
 struct NodeVtable {
     void* slots_00_1f[4];
-    Node* (*getOwner)(Node* self);
+    NiAVObject* (*getOwner)(NiAVObject* self);
     void* slots_28_c7[20];
-    void* (*queryChild)(Node* self);
+    void* (*queryChild)(NiAVObject* self);
 };
 
-struct Node {
+struct NiAVObject {
     NodeVtable* vtable;
     char pad_08[0xf8];
-    Node* child;
+    NiAVObject* m_spCollisionObject;
     char pad_108[0x20];
-    Node** items;
+    NiAVObject** items;
     char pad_130[2];
     unsigned short itemCount;
 };
 
-int BSDismember_lambda_0f436a40_operator_call(Context* context, Node* node);
+int BSDismember_lambda_0f436a40_operator_call(Context* context, NiAVObject* node);
 
 // Visits a node's child, then recurses through the items of its owner.
-int BSVisit_TraverseScenegraphNPCollision_lambda_0f436a40(Node* apAVObject, Context* visitor)
+int BSVisit_TraverseScenegraphNPCollision_lambda_0f436a40(NiAVObject* apAVObject, Context* visitor)
 {
     unsigned int index = 0;
     int result = 0;
     if (apAVObject) {
-        Node* child = apAVObject->child;
+        NiAVObject* child = apAVObject->m_spCollisionObject;
         if (child && child->vtable->queryChild(child)) {
             result = BSDismember_lambda_0f436a40_operator_call(visitor, child);
         }
         if (result == 2) {
             result = 0;
         } else {
-            Node* owner = apAVObject->vtable->getOwner(apAVObject);
+            NiAVObject* owner = apAVObject->vtable->getOwner(apAVObject);
             if (owner) {
                 unsigned int count = owner->itemCount;
                 for (; index < count && result != 1; ++index) {
-                    Node* item = owner->items[index];
+                    NiAVObject* item = owner->items[index];
                     result = BSVisit_TraverseScenegraphNPCollision_lambda_0f436a40(item, visitor);
                 }
             }
@@ -10077,23 +10077,23 @@ inline long AtomicDecrement(volatile long* value)
 }
 
 
-class RefCounted
+class NiRefObject
 {
 public:
     virtual void Unused();
     virtual void Destroy();         // vtable slot 1
-    long refCount;                  // 0x08
+    long m_uiRefCount;                  // 0x08
 };
 
 struct Element
 {
-    RefCounted* object;   // 0x00
+    NiRefObject* object;   // 0x00
     char pad[0xb8];
 
     ~Element() throw()
     {
-        RefCounted* obj = object;
-        if (obj && AtomicDecrement(&obj->refCount) == 0)
+        NiRefObject* obj = object;
+        if (obj && AtomicDecrement(&obj->m_uiRefCount) == 0)
             obj->Destroy();
     }
 };
@@ -10445,7 +10445,7 @@ void LocalBlockQueue::BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc_1
 
 // @f4 0x1402bc9b0
 namespace ns_BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaHeapAlloc_16_dtor {
-struct RefObj {
+struct NiRefObject {
     virtual void Destroy0();
     virtual void DeleteThis();
     volatile long refCount;
@@ -10458,7 +10458,7 @@ struct RefObj {
     }
 };
 struct QueueElem {
-    RefObj* ptr;
+    NiRefObject* ptr;
     ~QueueElem() {
         if (ptr != 0) {
             ptr->DecRef();
@@ -10709,24 +10709,24 @@ extern "C" void BSShaderMaterialExtraData_dtor(BSShaderMaterialExtraData* self)
 // @f4 0x1402bd0f0
 namespace ns_BSDismember_SeveredLimbData_dtor {
 // A reference-counted object that deletes itself through its second virtual function.
-struct RefObject {
+struct NiRefObject {
     virtual void Unknown00();
     virtual void DeleteThis();
 
-    long refCount;
+    long m_uiRefCount;
 };
 
 // A counted reference; dropping the last one deletes the object.
 struct RefPointer {
     ~RefPointer();
 
-    RefObject* object;
+    NiRefObject* object;
 };
 
 RefPointer::~RefPointer()
 {
-    RefObject* released = object;
-    if (released && _InterlockedDecrement(&released->refCount) == 0)
+    NiRefObject* released = object;
+    if (released && _InterlockedDecrement(&released->m_uiRefCount) == 0)
         released->DeleteThis();
 }
 }   // namespace ns_BSDismember_SeveredLimbData_dtor
@@ -10788,23 +10788,23 @@ OwnedRef** NiPointer_BSShaderTextureSet_operator_assign_BSDismember(OwnedRef** d
 
 // @f4 0x1402bd190
 namespace ns_NiPointer_BSSubIndexTriShape_operator_assign_BSDismember {
-struct RefCountedObject {
-    virtual ~RefCountedObject();
+struct NiRefObject {
+    virtual ~NiRefObject();
     virtual void DeleteThis();
 
     volatile long referenceCount;
 };
 
 struct ObjectPtr {
-    RefCountedObject* pointer;
+    NiRefObject* pointer;
 
     ObjectPtr& NiPointer_BSSubIndexTriShape_operator_assign_BSDismember(const ObjectPtr& source);
 };
 
 ObjectPtr& ObjectPtr::NiPointer_BSSubIndexTriShape_operator_assign_BSDismember(const ObjectPtr& arPtr)
 {
-    RefCountedObject* replacement = arPtr.pointer;
-    RefCountedObject* previous = pointer;
+    NiRefObject* replacement = arPtr.pointer;
+    NiRefObject* previous = pointer;
     if (previous != replacement) {
         if (replacement)
             _InterlockedIncrement(&replacement->referenceCount);
@@ -12221,17 +12221,17 @@ inline long AtomicDecrement(volatile long* value)
 }
 
 
-class RefCounted
+class NiRefObject
 {
 public:
     virtual void Unused();
     virtual void Destroy();         // vtable slot 1
-    long refCount;                  // 0x08
+    long m_uiRefCount;                  // 0x08
 };
 
 struct Element
 {
-    RefCounted* object;   // 0x00
+    NiRefObject* object;   // 0x00
     char pad[0xb8];
 };
 
@@ -12253,8 +12253,8 @@ void Array::BSTArray_Clear_BSDismember(bool abFreeMemory)
         uint32_t count = size;
         if (count) {
             for (uint64_t n = count; n; --n, ++it) {
-                RefCounted* obj = it->object;
-                if (obj && AtomicDecrement(&obj->refCount) == 0)
+                NiRefObject* obj = it->object;
+                if (obj && AtomicDecrement(&obj->m_uiRefCount) == 0)
                     obj->Destroy();
             }
         }
@@ -12308,7 +12308,7 @@ void ScrapArr::BSTArray_NiPointer_BSSubIndexTriShape_BSTArrayHeapAllocator_Clear
 
 // @f4 0x1402be3f0
 namespace ns_BSTObjectArena_Clear_NiAVObject {
-struct RefObj {
+struct NiRefObject {
     virtual void Destroy0();
     virtual void DeleteThis();
     volatile long refCount;
@@ -12321,7 +12321,7 @@ struct RefObj {
     }
 };
 struct QueueElem {
-    RefObj* ptr;
+    NiRefObject* ptr;
     uint64_t tailData[1];
     ~QueueElem() {
         if (ptr != 0) {
@@ -12484,7 +12484,7 @@ void BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc_16_Clear(Pool* sel
 
 // @f4 0x1402be670
 namespace ns_BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaHeapAlloc_16_Clear {
-struct RefObj {
+struct NiRefObject {
     virtual void Destroy0();
     virtual void DeleteThis();
     volatile long refCount;
@@ -12497,7 +12497,7 @@ struct RefObj {
     }
 };
 struct QueueElem {
-    RefObj* ptr;
+    NiRefObject* ptr;
     ~QueueElem() {
         if (ptr != 0) {
             ptr->DecRef();
@@ -12720,10 +12720,10 @@ struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
 };
-class DispatchInterface_25 {
+class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 
 uint64_t BSTObjectArena_ClearFront_NiAVObject_BSTObjectArenaHeapAlloc_16(uint64_t self, uint8_t abFreeMemory)
@@ -12734,7 +12734,7 @@ uint64_t BSTObjectArena_ClearFront_NiAVObject_BSTObjectArenaHeapAlloc_16(uint64_
         const uint32_t atomicValue281 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value201)->value));
         if (!(atomicValue281 != 0)) {
             const uint64_t value341 = *reinterpret_cast<const uint64_t*>(value201);
-            reinterpret_cast<DispatchInterface_25*>(value201)->Invoke();
+            reinterpret_cast<NiRefObject*>(value201)->DeleteThis();
         }
     }
     const uint64_t value401 = *reinterpret_cast<const uint64_t*>(self);
@@ -12922,17 +12922,17 @@ void BSTBTreePolicy_DeleteNode_BSDismember(void* apArg1, void* apNode, uint8_t a
 
 // @f4 0x1402beba0
 namespace ns_BSTArray_DestructItems_BSDismember {
-struct RefCountedObject
+struct NiRefObject
 {
     virtual void unk00();
-    virtual void unk08();
+    virtual void DeleteThis();
 
-    uint32_t refCount;
+    uint32_t m_uiRefCount;
 };
 
 struct Slot
 {
-    RefCountedObject* object;
+    NiRefObject* object;
     uint8_t refCount[0xb8];
 };
 
@@ -12946,9 +12946,9 @@ void BSTArray_DestructItems_BSDismember(SlotArray* array, uint32_t aiStartIndex,
     Slot* slot = &array->slots[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
     {
-        RefCountedObject* object = slot->object;
-        if (object && _InterlockedDecrement((long*)&object->refCount) == 0)
-            object->unk08();
+        NiRefObject* object = slot->object;
+        if (object && _InterlockedDecrement((long*)&object->m_uiRefCount) == 0)
+            object->DeleteThis();
         ++slot;
     }
 }
@@ -12956,20 +12956,20 @@ void BSTArray_DestructItems_BSDismember(SlotArray* array, uint32_t aiStartIndex,
 
 // @f4 0x1402bebf0
 namespace ns_BSTArray_DestructItems_BSSubIndexTriShape {
-struct RefCounted
+struct NiRefObject
 {
 	virtual void* Dtor(unsigned int auiFlags);
 	virtual void DeleteThis();
-	long iRefCount;
+	long m_uiRefCount;
 };
 
-void BSTArray_DestructItems_BSSubIndexTriShape(RefCounted*** apThis, unsigned int aiStartIndex, unsigned int aiCount)
+void BSTArray_DestructItems_BSSubIndexTriShape(NiRefObject*** apThis, unsigned int aiStartIndex, unsigned int aiCount)
 {
-	RefCounted** ppEntry = *apThis + aiStartIndex;
+	NiRefObject** ppEntry = *apThis + aiStartIndex;
 	for (unsigned int i = 0; i < aiCount; ++i)
 	{
-		RefCounted* pObject = ppEntry[i];
-		if (pObject && !_InterlockedDecrement(&pObject->iRefCount))
+		NiRefObject* pObject = ppEntry[i];
+		if (pObject && !_InterlockedDecrement(&pObject->m_uiRefCount))
 			pObject->DeleteThis();
 	}
 }
@@ -13120,7 +13120,7 @@ struct TableEntry {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSDismember_2(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
@@ -13161,7 +13161,7 @@ struct HashTable
 {
     uint32_t unk00;        // 0x00
     uint32_t mask;         // 0x04
-    uint64_t unk08;        // 0x08
+    uint64_t m_next;        // 0x08
     TableBucket* end;      // 0x10
     uint64_t unk18;        // 0x18
     TableBucket* buckets;  // 0x20

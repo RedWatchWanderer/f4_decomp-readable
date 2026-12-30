@@ -373,8 +373,8 @@ bool CombatAimController::IsTargetSeen() const {
 
 // @f4 0x140feffe0
 namespace ns_CombatAimController_GetTargetLastSeenLocation {
-struct HandleBase {
-  virtual ~HandleBase();
+struct NiRefObject {
+  virtual ~NiRefObject();
   virtual void destroy();
   volatile long count;
   void release() {
@@ -385,7 +385,7 @@ struct HandleBase {
 class TESObjectREFR {
 public:
   char formData[0x20];
-  HandleBase handle;
+  NiRefObject handle;
 };
 class DetectionState;
 enum DETECTION_PRIORITY { DETECTION_PRIORITY_LOW = 0, DETECTION_PRIORITY_HIGH = 3 };
@@ -515,8 +515,8 @@ bool CombatAimController::GetTargetLastSeenLocation(NiPoint3 &arLocation) const 
 
 // @f4 0x140ff1420
 namespace ns_CombatMeleeAimController_Update {
-struct HandleBase {
-  virtual ~HandleBase();
+struct NiRefObject {
+  virtual ~NiRefObject();
   virtual void destroy();
   volatile long count;
   void release() {
@@ -527,7 +527,7 @@ struct HandleBase {
 class TESObjectREFR {
 public:
   char formData[0x20];
-  HandleBase handle;
+  NiRefObject handle;
 };
 class Actor : public TESObjectREFR {
 public:

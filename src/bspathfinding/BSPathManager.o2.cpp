@@ -313,7 +313,7 @@ namespace ns_BSTScatterTableKernel_GetAt_BSPathManager_2 {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSPathingRequest_PathingTaskData_BSTSmartPointerIntrusiveRefCount(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
@@ -343,7 +343,7 @@ namespace ns_BSTScatterTableBase_GetAtImpl_PathingTaskData {
 struct HashTable {
     uint32_t field_00;
     uint32_t capacity;
-    uint64_t field_08;
+    uint64_t m_next;
     HashEntry* sentinel;
     uint64_t field_18;
     HashEntry* entries;
@@ -1258,7 +1258,7 @@ struct Object;
 struct Object2;
 struct Object3;
 struct Object4;
-struct Object5;
+struct NiRefObject;
 struct NiAVObject;
 
 struct Object
@@ -1282,14 +1282,14 @@ struct Object3
 
 struct Object4
 {
-    Object5* m0;
+    NiRefObject* m0;
 };
 
-struct Object5
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1();
-    int m8;
+    virtual void DeleteThis();
+    int m_uiRefCount;
 };
 
 struct NiAVObject
@@ -1317,13 +1317,13 @@ bool BSTCommonStaticMessageQueue_NiPointer_NiAVObject_256_TryPop(Object* apArg1,
     if (value3)
     {
         NiAVObject* oldValue = aMessage->m0;
-        Object5* newValue = next->m0;
+        NiRefObject* newValue = next->m0;
         int refCount = -1;
         if (oldValue != (NiAVObject*)newValue)
         {
             if (newValue != 0)
             {
-                _InterlockedIncrement((long*)&newValue->m8);
+                _InterlockedIncrement((long*)&newValue->m_uiRefCount);
             }
             aMessage->m0 = (NiAVObject *)(newValue);
             if (oldValue != 0)
@@ -1337,11 +1337,11 @@ bool BSTCommonStaticMessageQueue_NiPointer_NiAVObject_256_TryPop(Object* apArg1,
         }
         if (next->m0 != 0)
         {
-            Object5* value9 = next->m0;
-            long count0 = _InterlockedDecrement((long*)&next->m0->m8);
+            NiRefObject* value9 = next->m0;
+            long count0 = _InterlockedDecrement((long*)&next->m0->m_uiRefCount);
             if (count0 == 0)
             {
-                value9->vf1();
+                value9->DeleteThis();
             }
         }
         BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_512_0_Add((uint8_t*)apArg1->m2c80 + 0x1a00, next);

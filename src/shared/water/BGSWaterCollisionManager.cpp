@@ -181,7 +181,7 @@ void PlaySplashEffects(float afSplashingBodySize,
 
 // @f4 0x1407d6c80
 namespace ns_BGSWaterCollisionManager_SetAllEnabled {
-class NodeBase
+class BGSWaterUpdateI
 {
 public:
     virtual void unknown000();
@@ -192,7 +192,7 @@ public:
     virtual void unknown028();
 };
 
-class Node : public NodeBase
+class Node : public BGSWaterUpdateI
 {
 public:
     uint8_t unknown008[0x4];
@@ -705,11 +705,11 @@ struct Entry {
 
 struct Node {
     virtual void unk00() = 0;
-    virtual void unk08() = 0;
-    virtual void unk10() = 0;
-    virtual bool unk18() = 0;
-    virtual void unk20(float value) = 0;
-    virtual void unk28() = 0;
+    virtual void GetWaterHeight() = 0;
+    virtual void RefreshCameraInWater() = 0;
+    virtual bool IsEnabled() = 0;
+    virtual void Update(float value) = 0;
+    virtual void ResetAllWaterRefData() = 0;
 
     uint64_t data08;
     uint64_t data10;
@@ -793,15 +793,15 @@ void BGSWaterCollisionManager::BGSWaterUpdateI::UpdateAll(float afDeltaTime)
 
     Node* node = BGSWaterCollisionManager_BGSWaterUpdateI_pHead;
     while (node != 0) {
-        if (node->unk18())
-            node->unk28();
+        if (node->IsEnabled())
+            node->ResetAllWaterRefData();
         node = node->next;
     }
 
     node = BGSWaterCollisionManager_BGSWaterUpdateI_pHead;
     while (node != 0) {
-        if (node->unk18())
-            node->unk20(afDeltaTime);
+        if (node->IsEnabled())
+            node->Update(afDeltaTime);
         node = node->next;
     }
 }
@@ -809,7 +809,7 @@ void BGSWaterCollisionManager::BGSWaterUpdateI::UpdateAll(float afDeltaTime)
 
 // @f4 0x1407d7cb0
 namespace ns_BGSWaterCollisionManager_BGSWaterUpdateI_UpdateCameraInWater {
-class DispatchInterface_18 {
+class BGSWaterUpdateI {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -820,7 +820,7 @@ class DispatchInterface_25 {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t RefreshCameraInWater() = 0;
 };
 
 extern uint64_t BGSWaterCollisionManager_BGSWaterUpdateI_pHead;
@@ -834,10 +834,10 @@ void BGSWaterCollisionManager_BGSWaterUpdateI_UpdateCameraInWater()
         uint64_t loopValue1 = value61;
         for (;;) {
             const uint64_t value181 = *reinterpret_cast<const uint64_t*>(loopValue1);
-            const uint64_t callResult241 = reinterpret_cast<DispatchInterface_18*>(loopValue1)->Invoke();
+            const uint64_t callResult241 = reinterpret_cast<BGSWaterUpdateI*>(loopValue1)->Invoke();
             if (!(static_cast<uint8_t>(callResult241) == 0)) {
                 const uint64_t value311 = *reinterpret_cast<const uint64_t*>(loopValue1);
-                reinterpret_cast<DispatchInterface_25*>(loopValue1)->Invoke();
+                reinterpret_cast<DispatchInterface_25*>(loopValue1)->RefreshCameraInWater();
             }
             const uint64_t value401 = *reinterpret_cast<const uint64_t*>(loopValue1 + 0x28);
             loopValue1 = value401;
@@ -1259,11 +1259,11 @@ struct hknpBodyId {
 };
 
 // Reference-counted handle target; its vtable and count live in the subobject at +0x20.
-class RefCountBase {
+class NiRefObject {
 public:
     virtual void Release();
     virtual void DeleteThis();
-    uint32_t refCount;  // +8
+    uint32_t m_uiRefCount;  // +8
 };
 
 class TESObjectREFR {
@@ -1272,7 +1272,7 @@ public:
     uint64_t SourceFiles_pArray;            // +8
     uint64_t unk10;            // +0x10
     uint64_t unk18;            // +0x18
-    RefCountBase handleRef;    // +0x20
+    NiRefObject handleRef;    // +0x20
 };
 
 struct SmartPtr {
@@ -1340,8 +1340,8 @@ void BGSWaterCollisionManager::bhkWaterfall::Update(float afDeltaTime) {
                         BGSWaterCollisionManager_ApplyCurrent(afDeltaTime, held.object, ids[bodyIndex], *current);
                     }
 
-                    RefCountBase* ref = &held.object->handleRef;
-                    if ((_InterlockedDecrement(reinterpret_cast<long*>(&ref->refCount)) & 0x3ff) == 0) {
+                    NiRefObject* ref = &held.object->handleRef;
+                    if ((_InterlockedDecrement(reinterpret_cast<long*>(&ref->m_uiRefCount)) & 0x3ff) == 0) {
                         ref->DeleteThis();
                     }
                 }
@@ -2059,16 +2059,16 @@ void* hkSignal2_subscribe_bhkPlaceableWater(void* owner, hkUptr object, hkUptr2 
 namespace ns_hkSignal2_subscribe_bhkWaterfall {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
-struct HavokAllocator
+struct hkMemoryAllocator
 {
-    virtual ~HavokAllocator();
+    virtual ~hkMemoryAllocator();
     virtual void* Allocate(int32_t bytes);
 };
 
 struct MemoryRouter
 {
     std::aligned_storage<0x58, 8>::type routerState;
-    HavokAllocator* heap;
+    hkMemoryAllocator* heap;
 };
 
 struct Waterfall;
@@ -2361,16 +2361,16 @@ void RefInWater::BGSWaterCollisionManager_RefInWater_dtor()
 namespace ns_hkSignal2_MemberSlot_operator_new_AutoWater {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
-struct HavokAllocator
+struct hkMemoryAllocator
 {
-    virtual ~HavokAllocator();
+    virtual ~hkMemoryAllocator();
     virtual void* Allocate(int32_t size);
 };
 
 struct MemoryRouter
 {
     uint8_t routerState[0x58];
-    HavokAllocator* heap;
+    hkMemoryAllocator* heap;
 };
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;

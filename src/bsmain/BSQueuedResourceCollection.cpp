@@ -538,13 +538,13 @@ public:
     virtual void DoOnQueueMe();
     virtual void DoOnChildrenFinished();
     virtual void DoOnTaskFinished();
-    virtual void Unk0D();
-    virtual void Unk0E();
-    virtual void Unk0F();
-    virtual void Unk10();
-    virtual void Unk11();
+    virtual void DoOnCanceled();
+    virtual void DoOnCollectionFinished();
+    virtual void DoRequestHandles();
+    virtual void DoRegisterPostFlush();
+    virtual void DoClearHandles();
     virtual unsigned int UpdatePriority(IO_TASK_PRIORITY aeOld, IO_TASK_PRIORITY aeNew);   // 12
-    virtual void Unk13();
+    virtual void DoGetBusyHandleCount();
     virtual void ProcessCompletedTasks();   // 14
 
     volatile long uiRefCount;               // 08

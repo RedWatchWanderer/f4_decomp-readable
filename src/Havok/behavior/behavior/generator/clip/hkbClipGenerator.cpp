@@ -88,14 +88,14 @@ public:
 extern IAnimationClipLoaderSingleton* IAnimationClipLoaderSingleton_pInstance;
 
 // A sink the clip generator tells about its deactivation; nothing registers one in this build.
-class ClipGeneratorDeactivateListenerStandin
+class ISynchronizedAnimationSingleton
 {
 public:
-    virtual ~ClipGeneratorDeactivateListenerStandin() {}
+    virtual ~ISynchronizedAnimationSingleton() {}
     virtual void clipGeneratorDeactivated(hkbClipGenerator* generator, const hkbContext& context) = 0;   // slot 1
 };
 
-extern ClipGeneratorDeactivateListenerStandin* ISynchronizedAnimationSingleton_pInstance;
+extern ISynchronizedAnimationSingleton* ISynchronizedAnimationSingleton_pInstance;
 
 class hkbClipGenerator : public hkReferencedObject
 {
@@ -204,7 +204,7 @@ void hkbClipGenerator::deactivate(const hkbContext& context)
             m_originalTriggers = nullptr;
             m_binding = nullptr;
 
-            if (ClipGeneratorDeactivateListenerStandin* listener = ISynchronizedAnimationSingleton_pInstance)
+            if (ISynchronizedAnimationSingleton* listener = ISynchronizedAnimationSingleton_pInstance)
             {
                 listener->clipGeneratorDeactivated(this, context);
             }
@@ -616,22 +616,22 @@ struct hkbClipGenerator
     void setAnimationControl(hkaDefaultAnimationControl* apArg2);
 };
 
-struct HkReferencedObject
+struct hkReferencedObject
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3() throw();
-    int m8; // +0x8
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject() throw();
+    int m_memSizeAndRefCount; // +0x8
 };
 
 static inline void HkAddReference(void* p)
 {
-    HkReferencedObject* o = (HkReferencedObject*)p;
-    if ((((&o->m8)[0] >> 16) & 0xffff) != 0)
+    hkReferencedObject* o = (hkReferencedObject*)p;
+    if ((((&o->m_memSizeAndRefCount)[0] >> 16) & 0xffff) != 0)
     {
         int oldVal, newVal;
-        long* word = (long*)&o->m8;
+        long* word = (long*)&o->m_memSizeAndRefCount;
         do
         {
             oldVal = *word;
@@ -642,10 +642,10 @@ static inline void HkAddReference(void* p)
 
 static inline void HkRemoveReference(void* p)
 {
-    HkReferencedObject* o = (HkReferencedObject*)p;
-    if (((o->m8 >> 16) & 0xffff) != 0)
+    hkReferencedObject* o = (hkReferencedObject*)p;
+    if (((o->m_memSizeAndRefCount >> 16) & 0xffff) != 0)
     {
-        long* word = (long*)&o->m8;
+        long* word = (long*)&o->m_memSizeAndRefCount;
         int oldVal, newVal;
         do
         {
@@ -654,7 +654,7 @@ static inline void HkRemoveReference(void* p)
         } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
         if ((newVal & 0xffff) == 0)
         {
-            o->vf3();
+            o->deleteThisReferencedObject();
         }
     }
 }
@@ -2622,21 +2622,21 @@ extern "C" void hkStringPtr_ctor(void*);
 extern "C" void hkaAnimationBinding_setIdentity(void*);
 extern "C" void* hkaReferencePoseAnimation_ctor_hkaSkeleton(void*, void*, int, int);
 
-struct HkRefObj
+struct hkReferencedObject
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8;
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    unsigned int m_memSizeAndRefCount;
 };
 
 static inline void HkRemoveReference(void* p)
 {
-    HkRefObj* o = (HkRefObj*)p;
-    if (((o->m8 >> 16) & 0xffff) != 0)
+    hkReferencedObject* o = (hkReferencedObject*)p;
+    if (((o->m_memSizeAndRefCount >> 16) & 0xffff) != 0)
     {
-        long* word = (long*)&o->m8;
+        long* word = (long*)&o->m_memSizeAndRefCount;
         long oldVal, newVal;
         do
         {
@@ -2645,7 +2645,7 @@ static inline void HkRemoveReference(void* p)
         } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
         if ((newVal & 0xffff) == 0)
         {
-            o->vf3();
+            o->deleteThisReferencedObject();
         }
     }
 }
@@ -3023,9 +3023,9 @@ class hkContainerHeapAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 
@@ -3277,7 +3277,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -3287,7 +3287,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hkaAnimationBinding_operator_new(unsigned long long nbytes)
@@ -3307,7 +3307,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -3317,7 +3317,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hkaDefaultAnimationControlMapperData_operator_new(unsigned long long nbytes)
@@ -3337,7 +3337,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -3347,7 +3347,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hkaReferencePoseAnimation_operator_new(unsigned long long nbytes)
@@ -3367,7 +3367,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -3377,7 +3377,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hkbClipGenerator_operator_new(unsigned long long nbytes)
@@ -3397,7 +3397,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -3407,7 +3407,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hkbClipTriggerArray_operator_new_hkbClipGenerator(unsigned long long nbytes)
@@ -3427,10 +3427,10 @@ struct ThreadContext
     void* context;
 };
 
-struct Dispatcher
+struct hkMemoryAllocator
 {
     virtual void unk00();
-    virtual void unk08();
+    virtual void blockAlloc();
     virtual void dispatch(void* object, uint32_t size);
 };
 
@@ -3440,7 +3440,7 @@ void hkaAnimationSampleOnlyJob_AnimationData_operator_delete(void* p)
     {
         void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         ThreadContext* threadContext = (ThreadContext*)tls;
-        Dispatcher* dispatcher = (Dispatcher*)threadContext->context;
+        hkMemoryAllocator* dispatcher = (hkMemoryAllocator*)threadContext->context;
         dispatcher->dispatch(p, 0xf0);
     }
 }
@@ -3722,10 +3722,10 @@ struct ThreadData {
     void* allocator;
 };
 
-struct AllocatorInterface {
+struct hkMemoryAllocator {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10(void* pointer, uint32_t size);
+    virtual void blockAlloc();
+    virtual void blockFree(void* pointer, uint32_t size);
 };
 
 void* hkaAnimationSampleOnlyJob_AnimationData_scalar_deleting_dtor(void* pointer, uint8_t flags)
@@ -3733,8 +3733,8 @@ void* hkaAnimationSampleOnlyJob_AnimationData_scalar_deleting_dtor(void* pointer
     if ((flags & 1) != 0 && pointer != 0) {
         void* threadData = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         ThreadData* data = (ThreadData*)threadData;
-        AllocatorInterface* allocator = (AllocatorInterface*)data->allocator;
-        allocator->unk10(pointer, 0xf0);
+        hkMemoryAllocator* allocator = (hkMemoryAllocator*)data->allocator;
+        allocator->blockFree(pointer, 0xf0);
     }
     return pointer;
 }
@@ -3790,15 +3790,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkbClipGenerator_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -3823,19 +3823,19 @@ struct ThreadLocal
     void* allocator;
 };
 
-struct Allocator
+struct hkMemoryAllocator
 {
     virtual void unk00() = 0;
-    virtual void unk08() = 0;
-    virtual void unk10(void* memory, uint32_t size) = 0;
+    virtual void blockAlloc() = 0;
+    virtual void blockFree(void* memory, uint32_t size) = 0;
 };
 
-struct RefObject
+struct hkReferencedObject
 {
     virtual void unk00() = 0;
     virtual void unk08() = 0;
-    virtual void unk10() = 0;
-    virtual void unk18() = 0;
+    virtual void getClassType() = 0;
+    virtual void deleteThisReferencedObject() = 0;
 
     union
     {
@@ -3851,13 +3851,13 @@ struct RefObject
 struct Owner
 {
     uint8_t unk00[0x10];
-    RefObject* object;
+    hkReferencedObject* object;
 };
 
 uintptr_t hkbClipTrigger_scalar_deleting_dtor(uintptr_t ownerAddr, uint32_t flags)
 {
     Owner* owner = (Owner*)ownerAddr;
-    RefObject* object = owner->object;
+    hkReferencedObject* object = owner->object;
     if (object != 0 && object->counts.halves.high != 0)
     {
         uint32_t oldCount;
@@ -3869,7 +3869,7 @@ uintptr_t hkbClipTrigger_scalar_deleting_dtor(uintptr_t ownerAddr, uint32_t flag
         } while (_InterlockedCompareExchange((long*)&object->counts.combined, (long)newCount, (long)oldCount) != (long)oldCount);
 
         if ((uint16_t)newCount == 0)
-            object->unk18();
+            object->deleteThisReferencedObject();
     }
 
     owner->object = 0;
@@ -3877,8 +3877,8 @@ uintptr_t hkbClipTrigger_scalar_deleting_dtor(uintptr_t ownerAddr, uint32_t flag
     if ((flags & 1) != 0 && ownerAddr > 0)
     {
         ThreadLocal* tls = (ThreadLocal*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        Allocator* allocator = (Allocator*)tls->allocator;
-        allocator->unk10((void*)ownerAddr, 0x20);
+        hkMemoryAllocator* allocator = (hkMemoryAllocator*)tls->allocator;
+        allocator->blockFree((void*)ownerAddr, 0x20);
     }
 
     return ownerAddr;

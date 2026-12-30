@@ -381,7 +381,7 @@ extern "C" uint8_t NiRefObject_vftable[];
 extern "C" volatile long NiRefObject_ms_uiObjects;
 
 // A reference-counted object.  src: reasoned name
-struct RefObject
+struct NiRefObject
 {
     virtual void m_vfunc00();
     virtual void m_vfunc08();
@@ -395,7 +395,7 @@ struct NiObjectNET
     void* m_pVtable;        // 0x00
     uint64_t m_uField08;    // 0x08
     uint8_t m_auString10[8]; // 0x10
-    RefObject* m_pField18;  // 0x18
+    NiRefObject* m_pField18;  // 0x18
 };
 
 // src: reasoned name — destroys the net object.
@@ -404,7 +404,7 @@ void NiObjectNET_dtor(NiObjectNET* self)
     self->m_pVtable = NiObjectNET_vftable;
     NiObjectNET_RemoveAllExtraData(self);
 
-    RefObject* object = self->m_pField18;
+    NiRefObject* object = self->m_pField18;
     if (object)
     {
         if (_InterlockedDecrement(&object->m_uRefCount) == 0)
@@ -684,7 +684,7 @@ inline long AtomicDecrement(volatile long* value)
 }
 
 
-class RefObject_141b97b70
+class NiRefObject
 {
 public:
     virtual void Unknown00();
@@ -694,9 +694,9 @@ public:
 
 struct RefPtr_141b97b70
 {
-    RefPtr_141b97b70& operator=(RefObject_141b97b70* other)
+    RefPtr_141b97b70& operator=(NiRefObject* other)
     {
-        RefObject_141b97b70* old = object;
+        NiRefObject* old = object;
         if (old != other)
         {
             if (other)
@@ -708,10 +708,10 @@ struct RefPtr_141b97b70
         return *this;
     }
 
-    RefObject_141b97b70* object;
+    NiRefObject* object;
 };
 
-struct NiTimeController : public RefObject_141b97b70
+struct NiTimeController : public NiRefObject
 {
     char pad0C[0x40 - 0x10];
     RefPtr_141b97b70 owner;         // 0x40
@@ -1079,10 +1079,10 @@ BSStringT_141b98000& BSStringT_141b98000::Append(const char* apStr) {
 // @f4 0x141b98190
 namespace ns_NiObjectNET_scalar_deleting_dtor {
 // Reference: saved FNV nimaterialcolorcontroller.cpp retained-member deleting teardown; target adds pre-cleanup, fixed string lifetime and global object-count decrement.
-struct Ref {virtual void slot0();virtual void DeleteThis();long count;};inline void Release(Ref* p){if(p && !_InterlockedDecrement(&p->count))p->DeleteThis();}
+struct NiRefObject {virtual void slot0();virtual void DeleteThis();long count;};inline void Release(NiRefObject* p){if(p && !_InterlockedDecrement(&p->count))p->DeleteThis();}
 struct BSFixedString {void* data;~BSFixedString();};struct MemoryManager {void MemoryManager_UpdateInitState(int*);void Deallocate(void*,bool);};extern MemoryManager MemoryManager_Instance_cbuffer;extern int MemoryManager_Instance_uiinitFence;extern long NiRefObject_ms_uiObjects;extern const unsigned char NiObjectNET_vftable[],NiRefObject_vftable[];
 // src: original RTTI NiObjectNET and NiRefObject vtable transitions. Explicit ABI storage prefix.
-struct NiObjectNET {const void* vtable;long references;unsigned fieldc;BSFixedString name;Ref* controller;void NiObjectNET_RemoveAllExtraData();NiObjectNET* NiObjectNET_scalar_deleting_dtor(unsigned);};
+struct NiObjectNET {const void* vtable;long references;unsigned fieldc;BSFixedString name;NiRefObject* controller;void NiObjectNET_RemoveAllExtraData();NiObjectNET* NiObjectNET_scalar_deleting_dtor(unsigned);};
 NiObjectNET* NiObjectNET::NiObjectNET_scalar_deleting_dtor(unsigned flags){vtable=NiObjectNET_vftable;NiObjectNET_RemoveAllExtraData();Release(controller);name.~BSFixedString();vtable=NiRefObject_vftable;_InterlockedDecrement(&NiRefObject_ms_uiObjects);if(flags&1){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.Deallocate(this,false);}return this;}
 }   // namespace ns_NiObjectNET_scalar_deleting_dtor
 

@@ -1875,14 +1875,14 @@ namespace InterfaceStrings
     const BSFixedString& QConsole();
 }
 
-class CommandExecutor
+class VMBridge
 {
 public:
-    virtual ~CommandExecutor();
-    virtual void unknown008();
-    virtual bool unknown010();
-    virtual void unknown018();
-    virtual bool unknown020(const char* apCommand);
+    virtual ~VMBridge();
+    virtual void SetPrompt();
+    virtual bool GetOn();
+    virtual void Kill();
+    virtual bool ProcessCommand(const char* apCommand);
 };
 
 namespace
@@ -1975,7 +1975,7 @@ extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 // Q14: inline singleton accessor matching BSTSingletonSDM<UI>
 inline UI* UI::GetSingleton() { return BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer; }
-extern CommandExecutor* Console_pVMBridge;
+extern VMBridge* Console_pVMBridge;
 extern const char* sConsoleINIFile_uValue_str;
 extern const char* pIgnoreCommandArray[3];
 extern BSTArray<ConsoleMacro, BSTArrayHeapAllocator> ConsoleMacroArray;
@@ -2196,7 +2196,7 @@ namespace
                     }
                 }
             }
-            else if (Console_pVMBridge == 0 || !Console_pVMBridge->unknown010())
+            else if (Console_pVMBridge == 0 || !Console_pVMBridge->GetOn())
             {
                 char input[1024];
                 memset(input, 0, sizeof(input));
@@ -2228,11 +2228,11 @@ namespace
             strcpy_s(apOutput, auiOutputSize, apInput);
         }
 
-        CommandExecutor* pExec = Console_pVMBridge;
-        if (pExec && pExec->unknown010())
+        VMBridge* pExec = Console_pVMBridge;
+        if (pExec && pExec->GetOn())
         {
             strcpy_s(apOutput, auiOutputSize, apInput);
-            return pExec->unknown020(apOutput);
+            return pExec->ProcessCommand(apOutput);
         }
 
         char* pFound = strpbrk(apOutput, ";#");

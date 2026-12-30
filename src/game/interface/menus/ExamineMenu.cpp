@@ -1138,9 +1138,9 @@ void ExamineMenu::RenameCurrent(const char* apNewName)
 
 // @f4 0x140b1d9b0
 namespace ns_ExamineMenu_GetInitialInstanceData {
-class RefCounted {
+class TBO_InstanceData {
 public:
-    virtual ~RefCounted();
+    virtual ~TBO_InstanceData();
 
     volatile long refCount;
 };
@@ -1179,10 +1179,10 @@ extern KeyEntry InventoryUserUIInterface_INVALID_ENTRY;
 extern void* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
 void* BGSInventoryInterface_RequestInventoryItem(void* manager, KeyEntry* entry);
 void* BGSInventoryItem_GetExtraDataAt(void* table, uint16_t key);
-RefCounted* ExtraDataList_GetInstanceData(void* record);
+TBO_InstanceData* ExtraDataList_GetInstanceData(void* record);
 
 struct ExamineMenu {
-    void ExamineMenu_GetInitialInstanceData(BSTSmartPointer<RefCounted>* result);
+    void ExamineMenu_GetInitialInstanceData(BSTSmartPointer<TBO_InstanceData>* result);
     int32_t ExamineMenu_GetSelectedIndex();
 
     uint8_t unk00[0x3d0];
@@ -1194,10 +1194,10 @@ struct ExamineMenu {
 };
 
 // Looks up the record for the current entry.
-void ExamineMenu::ExamineMenu_GetInitialInstanceData(BSTSmartPointer<RefCounted>* aspInitialExtra) {
+void ExamineMenu::ExamineMenu_GetInitialInstanceData(BSTSmartPointer<TBO_InstanceData>* aspInitialExtra) {
     int32_t index = ExamineMenu_GetSelectedIndex();
     KeyEntry* entry = !InvInterface_bEntriesInvalid && index >= 0 && static_cast<uint32_t>(index) < InvInterface_StackedEntriesA_iSize ? &InvInterface_StackedEntriesA_pBuffer[static_cast<uint32_t>(index)] : &InventoryUserUIInterface_INVALID_ENTRY;
-    RefCounted* found;
+    TBO_InstanceData* found;
     void* table = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, entry);
     void* record;
     if (table && (record = BGSInventoryItem_GetExtraDataAt(table, *entry->GetData())) != 0) {
@@ -3378,76 +3378,76 @@ struct Item {
 };
 
 // A host object with the queried virtual slot.  src: PC_PDB_2019 0x140b24e70
-struct ModHost {
+struct ExamineMenu {
     virtual void Unk00() = 0;
-    virtual void Unk01() = 0;
-    virtual void Unk02() = 0;
-    virtual void Unk03() = 0;
-    virtual void Unk04() = 0;
-    virtual void Unk05() = 0;
-    virtual void Unk06() = 0;
-    virtual void Unk07() = 0;
-    virtual void Unk08() = 0;
-    virtual void Unk09() = 0;
-    virtual void Unk0a() = 0;
-    virtual void Unk0b() = 0;
-    virtual void Unk0c() = 0;
-    virtual void Unk0d() = 0;
-    virtual void Unk0e() = 0;
-    virtual void Unk0f() = 0;
-    virtual void Unk10() = 0;
-    virtual void Unk11() = 0;
-    virtual void Unk12() = 0;
-    virtual void Unk13() = 0;
-    virtual void Unk14() = 0;
-    virtual void Unk15() = 0;
-    virtual void Unk16() = 0;
-    virtual void Unk17() = 0;
-    virtual void Unk18() = 0;
-    virtual void Unk19() = 0;
-    virtual void Unk1a() = 0;
-    virtual void Unk1b() = 0;
-    virtual void Unk1c() = 0;
-    virtual void Unk1d() = 0;
-    virtual void Unk1e() = 0;
-    virtual void Unk1f() = 0;
-    virtual void Unk20() = 0;
-    virtual void Unk21() = 0;
-    virtual void Unk22() = 0;
-    virtual void Unk23() = 0;
-    virtual void Unk24() = 0;
-    virtual void Unk25() = 0;
-    virtual void Unk26() = 0;
-    virtual void Unk27() = 0;
-    virtual void Unk28() = 0;
-    virtual void Unk29() = 0;
-    virtual void Unk2a() = 0;
-    virtual void Unk2b() = 0;
-    virtual void Unk2c() = 0;
-    virtual void Unk2d() = 0;
-    virtual void Unk2e() = 0;
-    virtual void Unk2f() = 0;
-    virtual void Unk30() = 0;
-    virtual void Unk31() = 0;
-    virtual void Unk32() = 0;
-    virtual void Unk33() = 0;
-    virtual void Unk34() = 0;
-    virtual void Unk35() = 0;
-    virtual void Unk36() = 0;
-    virtual void Unk37() = 0;
-    virtual void Unk38() = 0;
-    virtual void Unk39() = 0;
-    virtual void Unk3a() = 0;
-    virtual void Unk3b() = 0;
-    virtual void Unk3c() = 0;
-    virtual void Unk3d() = 0;
-    virtual void Unk3e() = 0;
-    virtual void Unk3f() = 0;
-    virtual void Unk40() = 0;
+    virtual void Call() = 0;
+    virtual void MapCodeObjectFunctions() = 0;
+    virtual void ProcessMessage() = 0;
+    virtual void AdvanceMovie() = 0;
+    virtual void PreDisplay() = 0;
+    virtual void PostDisplay() = 0;
+    virtual void PassesRenderConditionText() = 0;
+    virtual void SetIsTopButtonBar() = 0;
+    virtual void OnMenuStackChanged() = 0;
+    virtual void OnMenuDisplayStateChanged() = 0;
+    virtual void OnAddedToMenuStack() = 0;
+    virtual void OnRemovedFromMenuStack() = 0;
+    virtual void CanAdvanceMovie() = 0;
+    virtual void CanHandleWhenDisabled() = 0;
+    virtual void OnButtonEventRelease() = 0;
+    virtual void CacheShaderFXQuadsForRenderer_Impl() = 0;
+    virtual void TransferCachedShaderFXQuadsForRenderer() = 0;
+    virtual void SetViewportRect() = 0;
+    virtual void AppendShaderFXInfos() = 0;
+    virtual void OnHideMenu() = 0;
+    virtual void UpdateMenu() = 0;
+    virtual void BuildCanceled() = 0;
+    virtual void BuildConfirmed() = 0;
+    virtual void GetWorkbenchHasInventory() = 0;
+    virtual void QCurrentModChoiceData() = 0;
+    virtual void ShowBuildFailureMessage() = 0;
+    virtual void TryCreate() = 0;
+    virtual void GetInventoryEntryEquipState() = 0;
+    virtual void ShowCurrent3D() = 0;
+    virtual void GetCurrentObj() = 0;
+    virtual void FindWeaponMods() = 0;
+    virtual void BuildPossibleModList() = 0;
+    virtual void SwitchMod() = 0;
+    virtual void NextItemPart() = 0;
+    virtual void PreviousItemPart() = 0;
+    virtual void AttachModToPreview() = 0;
+    virtual void GetInitialObjectInstanceExtra() = 0;
+    virtual void GetObjectInstanceExtra() = 0;
+    virtual void GetItemExtraDataList() = 0;
+    virtual void HighlightWeaponPart() = 0;
+    virtual void ResetHighlight() = 0;
+    virtual void CreateModdedInventoryItem() = 0;
+    virtual void RevertToInventoryItem() = 0;
+    virtual void GetCurrentName() = 0;
+    virtual void RenameCurrent() = 0;
+    virtual void UpdateItemCard() = 0;
+    virtual void UpdateItemList() = 0;
+    virtual void GetBuildConfirmButtonLabel() = 0;
+    virtual void GetBuildConfirmQuestion() = 0;
+    virtual void GetCanRepairSelectedItem() = 0;
+    virtual void GetCurrent3D() = 0;
+    virtual void GetCurrent3DLoaded() = 0;
+    virtual void GetIsValidInventoryItem() = 0;
+    virtual void GetMenuName() = 0;
+    virtual void OnSwitchBaseItem() = 0;
+    virtual void PopulateInventoryItemObj() = 0;
+    virtual void RegisterMenuComponents() = 0;
+    virtual void RepairSelectedItem() = 0;
+    virtual void SetFilter() = 0;
+    virtual void SetMouseRotation() = 0;
+    virtual void ToggleItemEquipped() = 0;
+    virtual void UpdateModSlotList() = 0;
+    virtual void UpdateModChoiceList() = 0;
+    virtual void GetRankSuffix() = 0;
     virtual bool IsFiltered() = 0;   // slot at +0x208
 };
 
-struct HostHolder { ModHost* host; };
+struct HostHolder { ExamineMenu* host; };
 
 struct ItemState {
     Mod* mod;                // 0x00
@@ -3571,80 +3571,80 @@ struct ModSlot
     uint8_t rank;
 };
 
-class UnkOwner
+class ExamineMenu
 {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0A();
-    virtual void Unk0B();
-    virtual void Unk0C();
-    virtual void Unk0D();
-    virtual void Unk0E();
-    virtual void Unk0F();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void Unk13();
-    virtual void Unk14();
-    virtual void Unk15();
-    virtual void Unk16();
-    virtual void Unk17();
-    virtual void Unk18();
-    virtual void Unk19();
-    virtual void Unk1A();
-    virtual void Unk1B();
-    virtual void Unk1C();
-    virtual void Unk1D();
-    virtual void Unk1E();
-    virtual void Unk1F();
-    virtual void Unk20();
-    virtual void Unk21();
-    virtual void Unk22();
-    virtual void Unk23();
-    virtual void Unk24();
-    virtual void Unk25();
-    virtual void Unk26();
-    virtual void Unk27();
-    virtual void Unk28();
-    virtual void Unk29();
-    virtual void Unk2A();
-    virtual void Unk2B();
-    virtual void Unk2C();
-    virtual void Unk2D();
-    virtual void Unk2E();
-    virtual void Unk2F();
-    virtual void Unk30();
-    virtual void Unk31();
-    virtual void Unk32();
-    virtual void Unk33();
-    virtual void Unk34();
-    virtual void Unk35();
-    virtual void Unk36();
-    virtual void Unk37();
-    virtual void Unk38();
-    virtual void Unk39();
-    virtual void Unk3A();
-    virtual void Unk3B();
-    virtual void Unk3C();
-    virtual void Unk3D();
-    virtual void Unk3E();
-    virtual void Unk3F();
-    virtual void Unk40();
-    virtual bool Unk41();
+    virtual void Call();
+    virtual void MapCodeObjectFunctions();
+    virtual void ProcessMessage();
+    virtual void AdvanceMovie();
+    virtual void PreDisplay();
+    virtual void PostDisplay();
+    virtual void PassesRenderConditionText();
+    virtual void SetIsTopButtonBar();
+    virtual void OnMenuStackChanged();
+    virtual void OnMenuDisplayStateChanged();
+    virtual void OnAddedToMenuStack();
+    virtual void OnRemovedFromMenuStack();
+    virtual void CanAdvanceMovie();
+    virtual void CanHandleWhenDisabled();
+    virtual void OnButtonEventRelease();
+    virtual void CacheShaderFXQuadsForRenderer_Impl();
+    virtual void TransferCachedShaderFXQuadsForRenderer();
+    virtual void SetViewportRect();
+    virtual void AppendShaderFXInfos();
+    virtual void OnHideMenu();
+    virtual void UpdateMenu();
+    virtual void BuildCanceled();
+    virtual void BuildConfirmed();
+    virtual void GetWorkbenchHasInventory();
+    virtual void QCurrentModChoiceData();
+    virtual void ShowBuildFailureMessage();
+    virtual void TryCreate();
+    virtual void GetInventoryEntryEquipState();
+    virtual void ShowCurrent3D();
+    virtual void GetCurrentObj();
+    virtual void FindWeaponMods();
+    virtual void BuildPossibleModList();
+    virtual void SwitchMod();
+    virtual void NextItemPart();
+    virtual void PreviousItemPart();
+    virtual void AttachModToPreview();
+    virtual void GetInitialObjectInstanceExtra();
+    virtual void GetObjectInstanceExtra();
+    virtual void GetItemExtraDataList();
+    virtual void HighlightWeaponPart();
+    virtual void ResetHighlight();
+    virtual void CreateModdedInventoryItem();
+    virtual void RevertToInventoryItem();
+    virtual void GetCurrentName();
+    virtual void RenameCurrent();
+    virtual void UpdateItemCard();
+    virtual void UpdateItemList();
+    virtual void GetBuildConfirmButtonLabel();
+    virtual void GetBuildConfirmQuestion();
+    virtual void GetCanRepairSelectedItem();
+    virtual void GetCurrent3D();
+    virtual void GetCurrent3DLoaded();
+    virtual void GetIsValidInventoryItem();
+    virtual void GetMenuName();
+    virtual void OnSwitchBaseItem();
+    virtual void PopulateInventoryItemObj();
+    virtual void RegisterMenuComponents();
+    virtual void RepairSelectedItem();
+    virtual void SetFilter();
+    virtual void SetMouseRotation();
+    virtual void ToggleItemEquipped();
+    virtual void UpdateModSlotList();
+    virtual void UpdateModChoiceList();
+    virtual void GetRankSuffix();
+    virtual bool QIgnoreRank();
 };
 
 struct UnkOwnerRef
 {
-    UnkOwner** owner;
+    ExamineMenu** owner;
 };
 
 
@@ -3662,7 +3662,7 @@ bool ExamineMenu_lambda_18a51ba4_operator_call(UnkOwnerRef* ref, ModSlot* arModC
     TESForm* object = arItem->object;
     return object->cFormType == 0x23 && (static_cast<uint8_t>(object->iFormFlags >> 7) & 1)
         && arModChoiceData->mod == static_cast<TESObjectMISC*>(object)->GetDefaultMod()
-        && ((*ref->owner)->Unk41() || arModChoiceData->rank == rank);
+        && ((*ref->owner)->QIgnoreRank() || arModChoiceData->rank == rank);
 }
 }   // namespace ns_ExamineMenu_lambda_18a51ba4_operator_call
 
@@ -4518,12 +4518,12 @@ void MemoryManager_UpdateInitState(void* manager, int* state);
 void MemoryManager_Deallocate(void* manager, void* pointer, bool flag);
 int BSsprintf_char_uint64(void* buffer, uint64_t size, const char* format, ...);
 
-struct Provider {
-    virtual void unk00() = 0;
-    virtual void unk08() = 0;
-    virtual void unk10() = 0;
+struct BridgeI {
+    virtual void GetPropertyCount() = 0;
+    virtual void GetPropertyIndex() = 0;
+    virtual void GetPropertyName() = 0;
     virtual const char* GetName(uint32_t flags) = 0;
-    virtual void unk20() = 0;
+    virtual void GetPropertyDisplayNameGS() = 0;
     virtual float GetValue(uint32_t flags) = 0;
 };
 
@@ -4533,12 +4533,12 @@ struct SelectionHolder {
 
 struct Menu {
     SelectionHolder* selectionHolder;
-    Provider** providerHolder;
+    BridgeI** providerHolder;
     void* propertyArray;
 };
 
 struct ComparedObject {
-    uint8_t unk00[0x10];
+    uint8_t GetPropertyCount[0x10];
     uint32_t flags;
 };
 
@@ -4566,9 +4566,9 @@ uint32_t BSTArray_Add_PropertyModInfo(void* array, const void* tuple);
 void ExamineMenu_PropertyModInfo_dtor(void* info);
 
 struct LocalPropertyInfo {
-    uint8_t unk00[0x10];
+    uint8_t GetPropertyCount[0x10];
     BSStringT formatted;
-    uint8_t unk20[0x4];
+    uint8_t GetPropertyDisplayNameGS[0x4];
     float value;
 };
 
@@ -14084,7 +14084,7 @@ void WorkbenchMenuBase_HandleEvent_ButtonEvent(void)
 
 // @f4 0x140b30ad0
 namespace ns_WorkbenchMenuBase_HandleEvent_ThumbstickEvent {
-struct Base {
+struct Inventory3DManager {
     virtual void a0();
     virtual void a1();
     virtual void a2();
@@ -14093,7 +14093,7 @@ struct Base {
 };
 struct WorkbenchMenuBase {
     char m_pad_0[0x100];
-    Base m_base;
+    Inventory3DManager m_base;
 };
 
 void WorkbenchMenuBase_HandleEvent_ThumbstickEvent(WorkbenchMenuBase* self) { self->m_base.target(); }

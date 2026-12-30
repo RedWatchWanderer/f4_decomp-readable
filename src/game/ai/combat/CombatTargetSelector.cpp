@@ -788,9 +788,9 @@ CombatTargetSelectorPreferred::CombatTargetSelectorPreferred(void* apCombatContr
 // @f4 0x1410a3e00
 namespace ns_CombatTargetSelectorPreferred_SaveGame {
 // src: modding community (BSHandleRefObject: reference count in the low 10 bits at +8, DeleteThis is vtable slot 1)
-class PreferredHandleRefObject {
+class NiRefObject {
 public:
-    virtual ~PreferredHandleRefObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
 
     volatile long handleRefCount;  // 08
@@ -799,7 +799,7 @@ public:
 // src: modding community (TESObjectREFR: its BSHandleRefObject base at +0x20)
 struct PreferrededReference {
     uint8_t unk00[0x20];
-    PreferredHandleRefObject handleRef;  // 20
+    NiRefObject handleRef;  // 20
 };
 
 // src: modding community (an NiPointer to a reference; released by hand below)
@@ -840,7 +840,7 @@ void CombatTargetSelectorPreferred_SaveGame(CombatTargetSelectorPreferred* objec
     BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, reference, 0);
     // the NiPointer's release
     if (reference) {
-        PreferredHandleRefObject* ref = &reference->handleRef;
+        NiRefObject* ref = &reference->handleRef;
         if ((_InterlockedDecrement(&ref->handleRefCount) & 0x3FF) == 0) {
             ref->DeleteThis();
         }

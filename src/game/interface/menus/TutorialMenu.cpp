@@ -587,7 +587,7 @@ public:
 	virtual void DeallocateAlignImpl() throw();
 	virtual void TryAllocateImpl() throw();
 	virtual void GetName() throw();
-	virtual void Unk08() throw();
+	virtual void Release() throw();
 	virtual void Deallocate() throw();
 	virtual void* Allocate(uint64_t a_size, uint32_t a_alignment) throw();  // 50
 };

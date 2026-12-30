@@ -3553,7 +3553,7 @@ void hknpWorld_expandBodyAabb(hknpWorld* world, hknpBodyId bodyId, const hkVecto
 // @f4 0x1414b7ad0
 namespace ns_hkInplaceArray_hknpBodyId_32_hkContainerHeapAllocator_dtor {
 // The heap every buffer's block comes from: an object with a virtual free entry.
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -3562,7 +3562,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-extern Allocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 // Frees the buffer's block and marks the buffer empty.
 void hkInplaceArray_hknpBodyId_32_hkContainerHeapAllocator_dtor(ValueBuffer* buffer)
@@ -3572,7 +3572,7 @@ void hkInplaceArray_hknpBodyId_32_hkContainerHeapAllocator_dtor(ValueBuffer* buf
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
-        Allocator* allocator = &hkContainerHeapAllocator_s_alloc;
+        hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
         allocator->Deallocate(buffer->data, bytes);
     }
     buffer->data = 0;
@@ -3722,7 +3722,7 @@ class hkSlotBase
 {
 public:
     virtual void Destroy(int mode);
-    virtual void Slot1();
+    virtual void matchMethod();
     virtual void Fire(hknpWorld* world, hknpBodyId bodyId);
 
     uintptr_t m_next;
@@ -3781,7 +3781,7 @@ class hkSlotBase
 {
 public:
     virtual ~hkSlotBase();
-    virtual void Dummy1();
+    virtual void matchMethod();
     virtual void fire(hknpWorld* p0, hknpBodyId p1, hkRefPtr<hknpShape const>& p2);
 
     uintptr_t m_next;   // 0x08 (low bits: flags)
@@ -3839,7 +3839,7 @@ class hkSlotBase
 {
 public:
     virtual ~hkSlotBase();
-    virtual void Dummy1();
+    virtual void matchMethod();
     virtual void fire(hknpWorld* p0, hknpBodyId p1, bool p2);
 
     union

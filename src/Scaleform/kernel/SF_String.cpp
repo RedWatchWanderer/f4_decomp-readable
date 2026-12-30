@@ -218,7 +218,7 @@ struct StringBuffer {
     size_t length;
 };
 
-struct Allocator {
+struct MemoryHeap {
     virtual void unk00() = 0;
     virtual void unk08() = 0;
     virtual void unk10() = 0;
@@ -251,7 +251,7 @@ StringData** Scaleform_String_ctor_StringBuffer(StringData** out, const StringBu
     }
     else
     {
-        data = (StringData*)(*reinterpret_cast<Allocator**>(&Scaleform_Memory_pGlobalHeap))->unk50(length + 0x10, 0);
+        data = (StringData*)(*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->unk50(length + 0x10, 0);
         data->chars[length] = 0;
         data->refCount = 1;
         data->length = length;
@@ -305,7 +305,7 @@ String::String(const char* pdata1, const char* pdata2, const char* pdata3)
 namespace ns_Scaleform_String_ctor_char_SF_String_2 {
 struct Object;
 
-struct Allocator
+struct MemoryHeap
 {
     virtual void unk00() = 0;
     virtual void unk08() = 0;
@@ -342,7 +342,7 @@ String** Scaleform_String_ctor_char_SF_String_2(String** out, const char* pdata)
     String* result;
     if (length != 0)
     {
-        result = static_cast<String*>((*reinterpret_cast<Allocator**>(&Scaleform_Memory_pGlobalHeap))->unk50(length + 0x10, 0));
+        result = static_cast<String*>((*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->unk50(length + 0x10, 0));
         result->data[length] = 0;
         result->refCount = 1;
         result->length = length;
@@ -363,7 +363,7 @@ String** Scaleform_String_ctor_char_SF_String_2(String** out, const char* pdata)
 namespace ns_Scaleform_String_ctor_char_uint64 {
 struct Object;
 
-struct Allocator
+struct MemoryHeap
 {
     virtual void unk00();
     virtual void unk08();
@@ -399,7 +399,7 @@ StringObject** Scaleform_String_ctor_uint64(StringObject** out, const void* pdat
     }
     else
     {
-        result = (StringObject*)(*reinterpret_cast<Allocator**>(&Scaleform_Memory_pGlobalHeap))->unk50(size + 0x10, 0);
+        result = (StringObject*)(*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->unk50(size + 0x10, 0);
         result->data[size] = 0;
         result->refCount = 1;
         result->length = size;
@@ -448,7 +448,7 @@ struct StringObject
     char data[1];
 };
 
-struct Allocator
+struct MemoryHeap
 {
     virtual void unk00();
     virtual void unk08();
@@ -477,7 +477,7 @@ StringObject** Scaleform_String_ctor_StringDataPtr(StringObject** out, const Str
         _InterlockedExchangeAdd(&Scaleform_String_NullData_RefCount, 1);
         object = reinterpret_cast<StringObject*>(&Scaleform_String_NullData);
     } else {
-        Allocator* allocator = (*reinterpret_cast<Allocator**>(&Scaleform_Memory_pGlobalHeap));
+        MemoryHeap* allocator = (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap));
         object = (StringObject*)allocator->unk50(length + 0x10, 0);
         object->data[length] = 0;
         object->refCount = 1;
@@ -4196,7 +4196,7 @@ void String::Remove(UPInt posAt, SPInt removeLength)
 namespace ns_Scaleform_StringBuffer_Reserve {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
-class Allocator
+class MemoryHeap
 {
 public:
     virtual void unknown000() = 0;
@@ -4220,11 +4220,11 @@ struct StringBuffer
     uint64_t capacity;
     uint64_t length;
     uint8_t unknown020[0x8];
-    Allocator* allocator;
+    MemoryHeap* allocator;
     void Reserve(uint64_t count);
 };
 
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void StringBuffer::Reserve(uint64_t _size)
 {

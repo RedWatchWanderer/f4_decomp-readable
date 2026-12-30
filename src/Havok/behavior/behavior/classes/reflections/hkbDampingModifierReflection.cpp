@@ -17,14 +17,14 @@ void finishLoadedObjecthkbDampingModifier(void* apThis)
 namespace ns_cleanupLoadedObjecthkbDampingModifier {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkbDampingModifier;
 
-struct Object
+struct hkbDampingModifier
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbDampingModifier(Object* p)
+void cleanupLoadedObjecthkbDampingModifier(hkbDampingModifier* p)
 {
     p->vf0(0);
 }

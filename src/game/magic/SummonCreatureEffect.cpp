@@ -203,7 +203,7 @@ Created* SummonCreatureEffect_Instantiate(Owner* apCaster, Source* apSpell, Sett
 
 // @f4 0x140c85720
 namespace ns_SummonCreatureEffect_Finish {
-struct vc0 {
+struct ReferenceEffect {
     virtual void s0();
     virtual void s1();
     virtual void s2();
@@ -377,7 +377,7 @@ void SummonCreatureEffect_Finish(__int64 self)
     }
     v1178 = (__int64)(*(__int64*)((char*)(v1004) + 184));
     if (v1178 != (__int64)0) {
-        ((vc0*)(v1178))->s42();
+        ((ReferenceEffect*)(v1178))->s42();
     }
     if (v1036 != (__int64)0) {
         v1194 = (__int64)(v1036 + (__int64)32);
@@ -596,7 +596,7 @@ struct Object3;
 struct Object4;
 struct Object5;
 struct Object6;
-struct Object7;
+struct NiRefObject;
 
 class MagicTarget;
 struct SummonCreatureEffect
@@ -690,11 +690,11 @@ struct Object6
     unsigned char m20; // +0x20
 };
 
-struct Object7
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8; // +0x8
+    virtual void* DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -725,7 +725,7 @@ void SummonCreatureEffect_FinishLoadGame(SummonCreatureEffect* apThis, BGSLoadFo
     void* result7;
     void* value14;
     void* result8;
-    Object7* sub;
+    NiRefObject* sub;
     long result9;
     void* result10;
     result = ActiveEffect_FinishLoadGame(apThis, apLoadGameBuffer);
@@ -788,11 +788,11 @@ void SummonCreatureEffect_FinishLoadGame(SummonCreatureEffect* apThis, BGSLoadFo
     }
     value18 = (Object6*)value17;
     L_ed: ;
-    sub = (Object7*)&value18->m20;
-    result9 = _InterlockedExchangeAdd((long*)&sub->m8, -1);
+    sub = (NiRefObject*)&value18->m20;
+    result9 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
     if (((result9 - 1) & 0x3ff) == 0)
     {
-        result10 = sub->vf1();
+        result10 = sub->DeleteThis();
     }
 }
 }   // namespace ns_SummonCreatureEffect_FinishLoadGame
@@ -1068,11 +1068,11 @@ void SummonPlacementEffect_dtor(SummonPlacementEffect* apThis)
 namespace ns_SummonPlacementEffect_Init {
 uint64_t BGSArtObjectCloneTask_Create(uint64_t, uint64_t);
 uint64_t SummonPlacementEffect_CheckArtReady(uint64_t);
-class DispatchInterface_15 {
+class ReferenceEffectController {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
-    virtual float Invoke() = 0;
+    virtual float GetElapsedTime() = 0;
 };
 class DispatchInterface_24 {
 public:
@@ -1084,7 +1084,7 @@ public:
     virtual void ReservedSlot5() = 0;
     virtual void ReservedSlot6() = 0;
     virtual void ReservedSlot7() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t GetEffectPersists() = 0;
 };
 
 uint8_t SummonPlacementEffect_Init(uint64_t self)
@@ -1092,11 +1092,11 @@ uint8_t SummonPlacementEffect_Init(uint64_t self)
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x30);
     if (!(value1 == 0)) {
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1);
-        const float callResult1 = reinterpret_cast<DispatchInterface_15*>(value1)->Invoke();
+        const float callResult1 = reinterpret_cast<ReferenceEffectController*>(value1)->GetElapsedTime();
         const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x30);
         *reinterpret_cast<float*>(self + 0x20) = callResult1;
         const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value4);
-        const uint64_t callResult2 = reinterpret_cast<DispatchInterface_24*>(value4)->Invoke();
+        const uint64_t callResult2 = reinterpret_cast<DispatchInterface_24*>(value4)->GetEffectPersists();
         *reinterpret_cast<uint8_t*>(self + 0x40) = static_cast<uint8_t>(static_cast<uint8_t>(callResult2) == 0);
         const uint64_t value9 = *reinterpret_cast<const uint64_t*>(self + 0x68);
         if (!(value9 == 0)) {
@@ -1121,7 +1121,7 @@ namespace ns_SummonPlacementEffect_Update {
 // addr: 0x140c86b40
 // src: Fallout 4 PC_PDB_2019 0x140c86b40 (SummonPlacementEffect::Update)
 
-struct LocalBSHandleRefObject {
+struct NiRefObject {
     virtual void V00();
     virtual void DeleteThis();
     volatile long m_uiRefCount;
@@ -1129,7 +1129,7 @@ struct LocalBSHandleRefObject {
 
 struct LocalTESObjectREFR {
     char pad00[0x20];
-    LocalBSHandleRefObject handleRef;
+    NiRefObject handleRef;
 };
 
 struct BSAnimationUpdateData {
@@ -1192,7 +1192,7 @@ bool SummonPlacementEffect_Update(SummonPlacementEffect* self, float afTimeDelta
             result = false;
         }
         if (sptarget) {
-            LocalBSHandleRefObject* ref = &sptarget->handleRef;
+            NiRefObject* ref = &sptarget->handleRef;
             if ((_InterlockedDecrement(&ref->m_uiRefCount) & 0x3ff) == 0) {
                 ref->DeleteThis();
             }

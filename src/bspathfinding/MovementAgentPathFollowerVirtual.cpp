@@ -242,7 +242,7 @@ class MovementAgentPathFollowerVirtual;
 extern const void* IMovementQueryPathFollowing_TypeString;  // an interface id
 extern const void* IMovementSetPathFollowing_TypeString;  // an interface id
 
-struct Registry {
+struct IMovementControllerRegisterInterface {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -254,7 +254,7 @@ struct Registry {
 // two interfaces from the registry kept at +0x58 and forgets the registry.
 void MovementAgentPathFollowerVirtual_UnregisterWithController(MovementAgentPathFollowerVirtual* object)
 {
-    Registry*& registry = *reinterpret_cast<Registry**>(reinterpret_cast<char*>(object) + 0x58);
+    IMovementControllerRegisterInterface*& registry = *reinterpret_cast<IMovementControllerRegisterInterface**>(reinterpret_cast<char*>(object) + 0x58);
     if (registry) {
         registry->Remove(&IMovementQueryPathFollowing_TypeString);
         registry->Remove(&IMovementSetPathFollowing_TypeString);
@@ -964,7 +964,7 @@ void MovementAgentPathFollowerVirtual_SaveGame(MovementAgentPathFollowerVirtual*
 
 // @f4 0x142543090
 namespace ns_MovementAgentPathFollowerVirtual_LoadGame {
-class DispatchInterface_20 {
+class BSPathingStreamRead {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -987,7 +987,7 @@ public:
     virtual void ReservedSlot10() = 0;
     virtual void ReservedSlot11() = 0;
     virtual void ReservedSlot12() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t DoReadPathingRequest(uint64_t) = 0;
 };
 class DispatchInterface_41 {
 public:
@@ -1005,7 +1005,7 @@ public:
     virtual void ReservedSlot11() = 0;
     virtual void ReservedSlot12() = 0;
     virtual void ReservedSlot13() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t DoReadPathingSolution(uint64_t) = 0;
 };
 uint64_t BSPathingSolution_IsValid(uint64_t);
 typedef uint64_t (*MemberCallback_5e)(uint64_t);
@@ -1013,11 +1013,11 @@ typedef uint64_t (*MemberCallback_5e)(uint64_t);
 uint64_t MovementAgentPathFollowerVirtual_LoadGame(uint64_t self, uint64_t arStream)
 {
     uint32_t outputValue1;
-    reinterpret_cast<DispatchInterface_20*>(arStream)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1));
+    reinterpret_cast<BSPathingStreamRead*>(arStream)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1));
     const uint32_t value351 = outputValue1;
     *reinterpret_cast<uint32_t*>(self + 0x40) = value351;
-    reinterpret_cast<DispatchInterface_34*>(arStream)->Invoke(self + 0x48);
-    const uint64_t callResult651 = reinterpret_cast<DispatchInterface_41*>(arStream)->Invoke(self + 0x50);
+    reinterpret_cast<DispatchInterface_34*>(arStream)->DoReadPathingRequest(self + 0x48);
+    const uint64_t callResult651 = reinterpret_cast<DispatchInterface_41*>(arStream)->DoReadPathingSolution(self + 0x50);
     const uint64_t value681 = *reinterpret_cast<const uint64_t*>(self + 0x50);
     if (value681 == 0) {
         return callResult651;

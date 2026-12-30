@@ -365,7 +365,7 @@ Collector::Collector(hknpPhysicsSystemData* system)
 namespace ns_hknpRagdollUtils_ConstraintTree_dtor {
 struct ConstraintTree;
 struct Object2;
-struct Object3;
+struct hkMemoryAllocator;
 struct Object4;
 
 struct ConstraintTree
@@ -379,23 +379,23 @@ struct ConstraintTree
 struct Object2
 {
     uint8_t pad0[0x58];
-    Object3* m58;
+    hkMemoryAllocator* m58;
 };
 
-struct Object3
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2(void*, int);
+    virtual void blockAlloc();
+    virtual void blockFree(void*, int);
 };
 
 struct Object4
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4(void*, unsigned int);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void*, unsigned int);
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
@@ -420,7 +420,7 @@ void hknpRagdollUtils_ConstraintTree_dtor(ConstraintTree* __restrict apArg1)
                 Object2* tls;
                 hknpRagdollUtils_ConstraintTreeNode_dtor(value);
                 tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-                (&tls->m58)[0]->vf2(value, 0x30);
+                (&tls->m58)[0]->blockFree(value, 0x30);
             }
             i++;
             offset++;
@@ -432,7 +432,7 @@ void hknpRagdollUtils_ConstraintTree_dtor(ConstraintTree* __restrict apArg1)
     {
         auto t3 = (Object4*)hkContainerHeapAllocator_s_alloc;
         auto t2 = apArg1->m_storage_m_data;
-        (t3)->vf4((t2), (0x3fffffff & count) * 8);
+        (t3)->bufFree((t2), (0x3fffffff & count) * 8);
     }
     (&apArg1->m_storage_m_data)[0] = 0;
     (&apArg1->m_storage_m_capacityAndFlags)[0] = 0x80000000;
@@ -556,22 +556,22 @@ void hkArrayUtil_construct_hkaBone(char* p, int n)
 namespace ns_hkAllocateChunk_hknpRagdollUtils_ConstraintTreeNode {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
-struct TlsObject
+struct hkMemoryAllocator
 {
     virtual void unk00();
-    virtual void unk08(int index);
+    virtual void blockAlloc(int index);
 };
 
 struct TlsBlock
 {
     uint8_t unk00[0x58];
-    TlsObject* object;
+    hkMemoryAllocator* object;
 };
 
 void hkAllocateChunk_hknpRagdollUtils_ConstraintTreeNode(int numberOfObjects)
 {
     TlsBlock* block = (TlsBlock*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    block->object->unk08(numberOfObjects * 8);
+    block->object->blockAlloc(numberOfObjects * 8);
 }
 }   // namespace ns_hkAllocateChunk_hknpRagdollUtils_ConstraintTreeNode
 
@@ -595,18 +595,18 @@ struct TlsContext
     void* unk58;
 };
 
-struct TlsObject
+struct hkMemoryAllocator
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10(void* arg, uint32_t size);
+    virtual void blockAlloc();
+    virtual void blockFree(void* arg, uint32_t size);
 };
 
 void hkDeallocateChunk_hknpRagdollUtils_ConstraintTreeNode(void* ptr, uint32_t numberOfObjects)
 {
     TlsContext* ctx = (TlsContext*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    TlsObject* obj = (TlsObject*)ctx->unk58;
-    obj->unk10(ptr, numberOfObjects * 8);
+    hkMemoryAllocator* obj = (hkMemoryAllocator*)ctx->unk58;
+    obj->blockFree(ptr, numberOfObjects * 8);
 }
 }   // namespace ns_hkDeallocateChunk_hknpRagdollUtils_ConstraintTreeNode
 
@@ -705,10 +705,10 @@ template struct hkArray<Elem>;
 namespace ns_hkQueue_hknpRagdollUtils_ConstraintTreeNode_dtor {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
-struct Object {
+struct hkMemoryAllocator {
     virtual void unk00() = 0;
-    virtual void unk08() = 0;
-    virtual void unk10(void* data, uint32_t size) = 0;
+    virtual void blockAlloc() = 0;
+    virtual void blockFree(void* data, uint32_t size) = 0;
 };
 
 struct ThreadData {
@@ -723,7 +723,7 @@ struct ThreadData {
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    Object* allocator;
+    hkMemoryAllocator* allocator;
 };
 
 struct ResourceArray {
@@ -739,14 +739,14 @@ void hkQueue_hknpRagdollUtils_ConstraintTreeNode_dtor(ResourceArray* self)
 
     void* data = self->data;
     ThreadData* tls = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    tls->allocator->unk10(data, count * 8);
+    tls->allocator->blockFree(data, count * 8);
 }
 }   // namespace ns_hkQueue_hknpRagdollUtils_ConstraintTreeNode_dtor
 
 // @f4 0x1419c4410
 namespace ns_hknpRagdollUtils_ConstraintTreeNode_dtor {
 struct ConstraintTreeNode;
-struct Object2;
+struct hkMemoryAllocator;
 
 struct ConstraintTreeNode
 {
@@ -760,13 +760,13 @@ struct ConstraintTreeNode
     int m_children_m_capacityAndFlags; // +0x2c
 };
 
-struct Object2
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4(void*, int);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void*, int);
 };
 
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
@@ -777,7 +777,7 @@ void hknpRagdollUtils_ConstraintTreeNode_dtor(ConstraintTreeNode* apArg1)
     apArg1->m_children_m_size = 0;
     if (value >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_children_m_data, (value & 0x3fffffff) * 8);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_children_m_data, (value & 0x3fffffff) * 8);
     }
     apArg1->m_children_m_data = 0;
     apArg1->m_children_m_capacityAndFlags = 0x80000000;
@@ -785,7 +785,7 @@ void hknpRagdollUtils_ConstraintTreeNode_dtor(ConstraintTreeNode* apArg1)
     apArg1->m_systemChildConstraintIdxs_m_size = 0;
     if (value2 >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_systemChildConstraintIdxs_m_data, (value2 & 0x3fffffff) * 4);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_systemChildConstraintIdxs_m_data, (value2 & 0x3fffffff) * 4);
     }
     (&apArg1->m_systemChildConstraintIdxs_m_capacityAndFlags)[0] = 0x80000000;
     apArg1->m_systemChildConstraintIdxs_m_data = 0;
@@ -822,11 +822,11 @@ struct ThreadData
     void* unk58;
 };
 
-struct Allocator
+struct hkMemoryAllocator
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10(void* object, uint32_t size);
+    virtual void blockAlloc();
+    virtual void blockFree(void* object, uint32_t size);
 };
 
 void hknpRagdollUtils_ConstraintTreeNode_operator_delete(void* p)
@@ -835,8 +835,8 @@ void hknpRagdollUtils_ConstraintTreeNode_operator_delete(void* p)
     {
         void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         ThreadData* threadData = (ThreadData*)tls;
-        Allocator* allocator = (Allocator*)threadData->unk58;
-        allocator->unk10(p, 0x30);
+        hkMemoryAllocator* allocator = (hkMemoryAllocator*)threadData->unk58;
+        allocator->blockFree(p, 0x30);
     }
 }
 }   // namespace ns_hknpRagdollUtils_ConstraintTreeNode_operator_delete
@@ -847,15 +847,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hknpRagdollUtils_ConstraintTreeNode_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 void* target(void* self, uint32_t flags) {
@@ -1454,7 +1454,7 @@ __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 void hkString_memCpy(void* dst, void* src, int byteCount);
 }
 
-struct HavokAllocator {
+struct hkMemoryAllocator {
     virtual void reserved() = 0;
     virtual void* allocate(int byteCount) = 0;
     virtual void deallocate(void* block, int byteCount) = 0;
@@ -1462,7 +1462,7 @@ struct HavokAllocator {
 
 struct HavokThreadContext {
     unsigned char reserved[0x58];
-    HavokAllocator* heap;
+    hkMemoryAllocator* heap;
 };
 
 struct ConstraintTreeNode;

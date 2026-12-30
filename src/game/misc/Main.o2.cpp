@@ -1411,17 +1411,17 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_Main() { BSFi
 
 // @f4 0x142bd98f0
 namespace ns_atexit_Main_sp3DMenuRoot {
-struct RefObject
+struct NiRefObject
 {
-    virtual ~RefObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
     volatile long refs;
 };
-extern RefObject* Main_sp3DMenuRoot;
+extern NiRefObject* Main_sp3DMenuRoot;
 
 void atexit_Main_sp3DMenuRoot()
 {
-    RefObject* object = Main_sp3DMenuRoot;
+    NiRefObject* object = Main_sp3DMenuRoot;
     if (object && _InterlockedDecrement(&object->refs) == 0)
         object->DeleteThis();
 }
@@ -1429,17 +1429,17 @@ void atexit_Main_sp3DMenuRoot()
 
 // @f4 0x142bd9910
 namespace ns_atexit_Main_spFog {
-struct RefObject
+struct NiRefObject
 {
-    virtual ~RefObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
     volatile long refs;
 };
-extern RefObject* Main_spFog;
+extern NiRefObject* Main_spFog;
 
 void atexit_Main_spFog()
 {
-    RefObject* object = Main_spFog;
+    NiRefObject* object = Main_spFog;
     if (object && _InterlockedDecrement(&object->refs) == 0)
         object->DeleteThis();
 }
@@ -1447,17 +1447,17 @@ void atexit_Main_spFog()
 
 // @f4 0x142bd9930
 namespace ns_atexit_Main_spMenuRoot {
-struct RefObject
+struct NiRefObject
 {
-    virtual ~RefObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
     volatile long refs;
 };
-extern RefObject* Main_spMenuRoot;
+extern NiRefObject* Main_spMenuRoot;
 
 void atexit_Main_spMenuRoot()
 {
-    RefObject* object = Main_spMenuRoot;
+    NiRefObject* object = Main_spMenuRoot;
     if (object && _InterlockedDecrement(&object->refs) == 0)
         object->DeleteThis();
 }
@@ -1465,17 +1465,17 @@ void atexit_Main_spMenuRoot()
 
 // @f4 0x142bd9950
 namespace ns_atexit_Main_spSkyRoot {
-struct RefObject
+struct NiRefObject
 {
-    virtual ~RefObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
     volatile long refs;
 };
-extern RefObject* Main_spSkyRoot;
+extern NiRefObject* Main_spSkyRoot;
 
 void atexit_Main_spSkyRoot()
 {
-    RefObject* object = Main_spSkyRoot;
+    NiRefObject* object = Main_spSkyRoot;
     if (object && _InterlockedDecrement(&object->refs) == 0)
         object->DeleteThis();
 }
@@ -1483,17 +1483,17 @@ void atexit_Main_spSkyRoot()
 
 // @f4 0x142bd9970
 namespace ns_atexit_Main_spWeatherRoot {
-struct RefObject
+struct NiRefObject
 {
-    virtual ~RefObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
     volatile long refs;
 };
-extern RefObject* Main_spWeatherRoot;
+extern NiRefObject* Main_spWeatherRoot;
 
 void atexit_Main_spWeatherRoot()
 {
-    RefObject* object = Main_spWeatherRoot;
+    NiRefObject* object = Main_spWeatherRoot;
     if (object && _InterlockedDecrement(&object->refs) == 0)
         object->DeleteThis();
 }
@@ -1501,17 +1501,17 @@ void atexit_Main_spWeatherRoot()
 
 // @f4 0x142bd9990
 namespace ns_atexit_Main_spWorldRoot {
-struct RefObject
+struct NiRefObject
 {
-    virtual ~RefObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
     volatile long refs;
 };
-extern RefObject* Main_spWorldRoot;
+extern NiRefObject* Main_spWorldRoot;
 
 void atexit_Main_spWorldRoot()
 {
-    RefObject* object = Main_spWorldRoot;
+    NiRefObject* object = Main_spWorldRoot;
     if (object && _InterlockedDecrement(&object->refs) == 0)
         object->DeleteThis();
 }
@@ -1529,7 +1529,7 @@ void atexit_BSAttachTechniques_AttachTechniqueM_Main() { BSTScatterTableBase_dto
 
 // @f4 0x142bd99c0
 namespace ns_atexit_ComplexWatchRefsA {
-struct WatchRefHandle
+struct NiRefObject
 {
     virtual void Destroy();
     virtual void DeleteThis();
@@ -1539,7 +1539,7 @@ struct WatchRefHandle
 struct WatchedReference
 {
     unsigned char precedingBases[0x20];
-    WatchRefHandle handleRef;
+    NiRefObject handleRef;
 };
 
 extern BSTArrayHeapAllocator ComplexWatchRefsA;
@@ -1563,7 +1563,7 @@ void DestroyComplexWatchRefsA()
                 WatchedReference* reference = *entry;
                 if (reference != nullptr)
                 {
-                    WatchRefHandle* handle = &reference->handleRef;
+                    NiRefObject* handle = &reference->handleRef;
                     if ((_InterlockedDecrement(&handle->refCount) & 0x3ff) == 0)
                         handle->DeleteThis();
                 }
@@ -2472,17 +2472,17 @@ void atexit_Main_RunCameraPath_spcameraOffsetRef()
 
 // @f4 0x142bdbfe0
 namespace ns_atexit_spcameraPath {
-struct RefObject
+struct NiRefObject
 {
-    virtual ~RefObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
     volatile long refs;
 };
-extern RefObject* spcameraPath;
+extern NiRefObject* spcameraPath;
 
 void atexit_spcameraPath()
 {
-    RefObject* object = spcameraPath;
+    NiRefObject* object = spcameraPath;
     if (object && _InterlockedDecrement(&object->refs) == 0)
         object->DeleteThis();
 }

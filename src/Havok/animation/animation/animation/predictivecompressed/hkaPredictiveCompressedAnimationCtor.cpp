@@ -329,9 +329,9 @@ class hkContainerHeapAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 
@@ -435,9 +435,9 @@ class hkContainerTempAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 
@@ -497,7 +497,7 @@ template hkArray<hkArray<short, hkContainerTempAllocator>, hkContainerTempAlloca
 // @f4 0x141fa66e0
 namespace ns_hkArray_dtor_StorageClass {
 // The heap every buffer's block comes from: an object with a virtual free entry.
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -506,7 +506,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-extern Allocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 // Frees the buffer's block and marks the buffer empty.
 void hkArray_dtor_hkaPredictiveCompressedAnimation(ValueBuffer* buffer)
@@ -516,7 +516,7 @@ void hkArray_dtor_hkaPredictiveCompressedAnimation(ValueBuffer* buffer)
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
-        Allocator* allocator = &hkContainerHeapAllocator_s_alloc;
+        hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
         allocator->Deallocate(buffer->data, bytes);
     }
     buffer->data = 0;
@@ -735,7 +735,7 @@ void hkaPredictiveCompressedAnimation_operator_delete(GameObject* p, uint64_t nb
 // @f4 0x141fa6ac0
 namespace ns_hkArray_short_hkContainerTempAllocator_scalar_deleting_dtor {
 struct Object;
-struct Object2;
+struct hkMemoryAllocator;
 struct Object3;
 struct Object4;
 
@@ -746,13 +746,13 @@ struct Object
     int mc; // +0xc
 };
 
-struct Object2
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4(void*, int);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void*, int);
 };
 
 struct Object3
@@ -764,8 +764,8 @@ struct Object3
 struct Object4
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2(Object*, int);
+    virtual void blockAlloc();
+    virtual void blockFree(Object*, int);
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
@@ -778,13 +778,13 @@ Object* hkArray_short_hkContainerTempAllocator_scalar_deleting_dtor(Object* apAr
     apArg1->m8 = 0;
     if (value >= 0)
     {
-        ((Object2*)hkContainerTempAllocator_s_alloc)->vf4(apArg1->m0, (value & 0x3fffffff) + (value & 0x3fffffff));
+        ((hkMemoryAllocator*)hkContainerTempAllocator_s_alloc)->bufFree(apArg1->m0, (value & 0x3fffffff) + (value & 0x3fffffff));
     }
     apArg1->m0 = 0;
     apArg1->mc = 0x80000000;
     if ((apArg2 & 1) != 0)
     {
-        TlsGetValue(hkMemoryRouter_s_memoryRouter)->m58->vf2(apArg1, 0x10);
+        TlsGetValue(hkMemoryRouter_s_memoryRouter)->m58->blockFree(apArg1, 0x10);
     }
     return apArg1;
 }
@@ -1320,9 +1320,9 @@ class hkContainerTempAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 

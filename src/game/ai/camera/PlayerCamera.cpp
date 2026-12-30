@@ -4242,17 +4242,17 @@ extern void* pPlayer_2;
 
 bool Actor_IsOnMount(void* device);
 
-struct Node;
+struct ThirdPersonState;
 
 struct PlayerCamera {
     uint8_t unk00[0xe0];
-    Node* slots[16];
+    ThirdPersonState* slots[16];
     void ProcessWeaponDrawnChange(bool enabled);
 };
 
-struct Node {
+struct ThirdPersonState {
     virtual void unk00();
-    virtual void unk08();
+    virtual void ShouldHandleEvent();
     virtual void unk10();
     virtual void unk18();
     virtual void unk20();
@@ -4260,23 +4260,23 @@ struct Node {
     virtual void unk30();
     virtual void unk38();
     virtual void unk40();
-    virtual void unk48();
-    virtual void unk50();
-    virtual void unk58();
-    virtual void unk60();
-    virtual void unk68();
-    virtual void unk70();
-    virtual void unk78();
-    virtual void unk80();
-    virtual void unk88(uint8_t enabled);
+    virtual void Begin();
+    virtual void End();
+    virtual void Update();
+    virtual void GetRotation();
+    virtual void GetTranslation();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void Revert();
+    virtual void ProcessWeaponDrawnChange(uint8_t enabled);
 };
 
 void PlayerCamera::ProcessWeaponDrawnChange(bool abDrawn)
 {
     uint32_t index = Actor_IsOnMount(pPlayer_2) ? 10 : 8;
-    Node* node = slots[index];
+    ThirdPersonState* node = slots[index];
     if (node) {
-        node->unk88(abDrawn);
+        node->ProcessWeaponDrawnChange(abDrawn);
     }
 }
 }   // namespace ns_PlayerCamera_ProcessWeaponDrawnChange
@@ -4327,7 +4327,7 @@ void PlayerCamera::PlayerCamera_Set1stPersonCameraPitchOverride(bool abEnable)
 namespace ns_PlayerCamera_SetZeroOutPitch {
 struct PlayerCamera;
 struct Object2;
-struct Object3;
+struct NiRefObject;
 
 struct PlayerCamera
 {
@@ -4347,11 +4347,11 @@ struct Object2
     unsigned char m20; // +0x20
 };
 
-struct Object3
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8; // +0x8
+    virtual void* DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -4377,11 +4377,11 @@ void PlayerCamera::SetZeroOutPitch(bool abEnable)
         }
         if (value4 != 0)
         {
-            Object3* sub = (Object3*)&value4->m20;
-            long result3 = _InterlockedExchangeAdd((long*)&sub->m8, -1);
+            NiRefObject* sub = (NiRefObject*)&value4->m20;
+            long result3 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
             if (((result3 - 1) & 0x3ff) == 0)
             {
-                sub->vf1();
+                sub->DeleteThis();
             }
         }
     }
@@ -5581,12 +5581,12 @@ struct InterlockedWord4At8 {
 class DispatchInterface_4e {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
-class DispatchInterface_2c {
+class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 
 extern unsigned char BleedoutCameraState_vftable[];
@@ -5601,7 +5601,7 @@ uint64_t BleedoutCameraState_dtor(uint64_t self)
         const uint32_t atomicValue351 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value231)->value));
         if (!(atomicValue351 != 0)) {
             const uint64_t value411 = *reinterpret_cast<const uint64_t*>(value231);
-            reinterpret_cast<DispatchInterface_2c*>(value231)->Invoke();
+            reinterpret_cast<NiRefObject*>(value231)->DeleteThis();
         }
     }
     const uint64_t value471 = *reinterpret_cast<const uint64_t*>(self + 0xe0);
@@ -5610,7 +5610,7 @@ uint64_t BleedoutCameraState_dtor(uint64_t self)
         const uint32_t atomicValue691 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value471)->value));
         if (!(atomicValue691 != 0)) {
             const uint64_t value751 = *reinterpret_cast<const uint64_t*>(value471);
-            reinterpret_cast<DispatchInterface_4e*>(value471)->Invoke();
+            reinterpret_cast<DispatchInterface_4e*>(value471)->DeleteThis();
         }
     }
     BSFixedString_dtor(self + 0xc8);
@@ -5917,7 +5917,7 @@ struct Object3
 {
     virtual void* vf0(int);
     uint8_t pad8[0x8];
-    int m10; // +0x10
+    int uiRefCount; // +0x10
 };
 
 
@@ -5940,7 +5940,7 @@ void* PlayerCameraTransitionState_scalar_deleting_dtor(PlayerCameraTransitionSta
     if (apArg1->spStartState != 0)
     {
         Object3* value3 = apArg1->spStartState;
-        if (_InterlockedDecrement((long*)&apArg1->spStartState->m10) == 0)
+        if (_InterlockedDecrement((long*)&apArg1->spStartState->uiRefCount) == 0)
         {
             value3->vf0(1);
         }
@@ -6125,35 +6125,35 @@ template void BSTArray<BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveR
 
 // @f4 0x14124fea0
 namespace ns_BSTArray_DestructItems_TESCameraState {
-struct RefCounted
+struct TESCameraState
 {
     virtual void unknown000(int value);
     uint8_t unknown008[8];
-    long references;
+    long uiRefCount;
 };
 
 struct ElementArray
 {
     uint32_t flags;
     uint8_t unknown004[4];
-    RefCounted* elements;
+    TESCameraState* elements;
 };
 
 void BSTArray_DestructItems_TESCameraState(ElementArray* object, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    RefCounted** elements;
+    TESCameraState** elements;
     if (object->flags & 0x80000000)
         elements = &object->elements;
     else
-        elements = (RefCounted**)object->elements;
-    RefCounted** current = elements + aiStartIndex;
+        elements = (TESCameraState**)object->elements;
+    TESCameraState** current = elements + aiStartIndex;
     if (aiCount != 0)
     {
         uint64_t remaining = aiCount;
         do
         {
-            RefCounted* element = *current;
-            if (element != NULL && InterlockedDecrement(&element->references) == 0)
+            TESCameraState* element = *current;
+            if (element != NULL && InterlockedDecrement(&element->uiRefCount) == 0)
                 element->unknown000(1);
             ++current;
         } while (--remaining != 0);
@@ -6171,22 +6171,22 @@ void MoveInlineArrayItemsOfSize8(uint8_t* array, uint32_t dest, uint32_t source,
 
 // @f4 0x1412500c0
 namespace ns_BSTArray_Remove_TESCameraState {
-struct Ref {
+struct TESCameraState {
     virtual void Destroy(uint32_t flags);
     uint64_t unk08;
-    long refCount;
+    long uiRefCount;
 };
 
 struct Arr {
     uint32_t capacityAndFlags;
     uint32_t unk04;
     union {
-        Ref** ptr;
-        Ref* inlineBuf[13];
+        TESCameraState** ptr;
+        TESCameraState* inlineBuf[13];
     } data;
     BSTArrayBase base;
 
-    Ref** GetData() {
+    TESCameraState** GetData() {
         return (capacityAndFlags >> 31) ? data.inlineBuf : data.ptr;
     }
 };
@@ -6196,12 +6196,12 @@ void BSTArray_Remove_TESCameraState(Arr* arr, uint32_t aiIndex, uint32_t aiHowMa
     uint32_t size = arr->base.size;
     if (aiHowMany == size) {
         if (arr->GetData()) {
-            Ref** it = arr->GetData();
+            TESCameraState** it = arr->GetData();
             if (size) {
                 size_t i = size;
                 do {
-                    Ref* p = *it;
-                    if (p && _InterlockedDecrement(&p->refCount) == 0) {
+                    TESCameraState* p = *it;
+                    if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
                         p->Destroy(1);
                     }
                     ++it;
@@ -6212,12 +6212,12 @@ void BSTArray_Remove_TESCameraState(Arr* arr, uint32_t aiIndex, uint32_t aiHowMa
         }
         return;
     }
-    Ref** it = arr->GetData() + aiIndex;
+    TESCameraState** it = arr->GetData() + aiIndex;
     if (aiHowMany) {
         size_t i = aiHowMany;
         do {
-            Ref* p = *it;
-            if (p && _InterlockedDecrement(&p->refCount) == 0) {
+            TESCameraState* p = *it;
+            if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
                 p->Destroy(1);
             }
             ++it;
@@ -6225,7 +6225,7 @@ void BSTArray_Remove_TESCameraState(Arr* arr, uint32_t aiIndex, uint32_t aiHowMa
         } while (i);
     }
     uint32_t moveCount = arr->base.size - aiIndex - aiHowMany;
-    arr->base.MoveItems(arr->GetData(), aiIndex, aiIndex + aiHowMany, moveCount, sizeof(Ref*));
+    arr->base.MoveItems(arr->GetData(), aiIndex, aiIndex + aiHowMany, moveCount, sizeof(TESCameraState*));
     arr->base.size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_Remove_TESCameraState

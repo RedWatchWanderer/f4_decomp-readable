@@ -157,9 +157,9 @@ struct Unused;
 // Tests items.  src: reasoned name
 struct Checker {
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
+    virtual void Add();
+    virtual void Remove();
+    virtual void WriteSetting();
     virtual bool Check(Item* item) = 0;  // vtable +0x20
 };
 
@@ -254,17 +254,17 @@ struct AllocationContextScope {
     void Leave() { etMemContextS = saved; }
 };
 
-struct NodeProvider {
+struct NiObject {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void unk18();
     virtual void* unk20();
 };
 
 struct ProviderList {
     uint8_t unk00[0x128];
-    NodeProvider** entries;
+    NiObject** entries;
     uint16_t unk130;
     uint16_t count;
 };
@@ -373,7 +373,7 @@ void Main::InitTES(NiNode* pScene)
     Main_pSky = (SkyState*)sky;
     SceneNode* node = (SceneNode*)list;
     if (node) {
-        NodeProvider* child = list->count > 0 ? list->entries[0] : 0;
+        NiObject* child = list->count > 0 ? list->entries[0] : 0;
         node = child ? (SceneNode*)child->unk20() : 0;
     }
 
@@ -1510,9 +1510,9 @@ struct SubobjectService : Service {
 struct EmbeddedService : Service {
     uint8_t member[8];
 };
-struct Manager {
+struct UI {
     virtual void Unknown();
-    virtual ~Manager();
+    virtual ~UI();
 };
 
 extern Service* BSTSingletonSDMBase_pinstanceS_MultiActivateManager;
@@ -1537,7 +1537,7 @@ extern Service* BSTSingletonSDMBase_pinstanceS_UI3DSceneManager;
 extern Service* BSTSingletonSDMBase_pinstanceS_BSIdleInputWatcher;
 extern Service* BSTSingletonSDMBase_pinstanceS_MenuControls;
 extern Service* BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
-extern Manager* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
+extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern Service* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern Service* BSTSingletonSDMBase_pinstanceS_HelpMessageManager;
 extern Service* BSTSingletonSDMBase_pinstanceS_BSScaleformManager;
@@ -1555,7 +1555,7 @@ void UI3DSceneManager_dtor(Service*);
 void MenuControls_dtor(Service*);
 void BSInputDeviceManager_dtor(Service*);
 void UIMessageQueue_dtor(Service*);
-void UI_PreShutdown_ForceCloseAllMenus(Manager*);
+void UI_PreShutdown_ForceCloseAllMenus(UI*);
 void InteractionUtils_KillSDM();
 void Workshop_KillSDM();
 void Console_KillSDM();
@@ -1674,7 +1674,7 @@ void ShutdownStaticServices() {
         BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager = 0;
     }
     if (BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer) {
-        BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->~Manager();
+        BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->~UI();
         BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = 0;
     }
     if (BSTSingletonSDMBase_pinstanceS_UIMessageQueue) {
@@ -2308,17 +2308,17 @@ extern "C" void Main_InitFileCache()
 
 // @f4 0x140d3eeb0
 namespace ns_Main_InstallNewDLC {
-class Main_InstallNewDLC_Manager
+class BSGameDataSystemUtility
 {
 public:
     virtual void Unk000();
-    virtual void Unk001();
+    virtual void DoMessage();
     virtual void SetEnabled(bool enabled); // 0x10
 };
 
 struct Main_InstallNewDLC_Other;
 extern Main_InstallNewDLC_Other* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
-Main_InstallNewDLC_Manager* BSGameDataSystemUtility_QInstance();
+BSGameDataSystemUtility* BSGameDataSystemUtility_QInstance();
 void TESDataHandler_AddDownloadedContentToFileList(Main_InstallNewDLC_Other* other);
 
 // Reasoned: enables the manager, then refreshes the other singleton.
@@ -2701,10 +2701,10 @@ struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
 };
-class DispatchInterface140d40910_2f {
+class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 
 uint64_t ShaderGarbageCollectorAdd(uint64_t apObject)
@@ -2724,7 +2724,7 @@ uint64_t ShaderGarbageCollectorAdd(uint64_t apObject)
             return callResult231;
         } else {
             const uint64_t value441 = *reinterpret_cast<const uint64_t*>(value281);
-            const uint64_t callResult471 = reinterpret_cast<DispatchInterface140d40910_2f*>(value281)->Invoke();
+            const uint64_t callResult471 = reinterpret_cast<NiRefObject*>(value281)->DeleteThis();
             return callResult471;
         }
     }
@@ -4516,7 +4516,7 @@ void ProcessLists::ForHighProcessArray(SwitchToLoadedSetControllerFunctor* aVisi
 
 // @f4 0x140d43af0
 namespace ns_BSTSingletonSDMBase_InitSDM_PlayerRegionState {
-struct HandleRef
+struct NiRefObject
 {
     virtual void Reserved();
     virtual void DeleteThis();
@@ -4526,7 +4526,7 @@ struct HandleRef
 struct Object
 {
     char pad00[0x20];
-    HandleRef handleRef;      // 0x20
+    NiRefObject handleRef;      // 0x20
 };
 
 struct Smart
@@ -4552,7 +4552,7 @@ void BSTSingletonSDMBase_InitSDM_PlayerRegionState(Smart* self)
     Object* obj = self->ptr;
     if (obj)
     {
-        HandleRef* ref = &obj->handleRef;
+        NiRefObject* ref = &obj->handleRef;
         if ((_InterlockedDecrement(&ref->refCount) & 0x3ff) == 0)
             ref->DeleteThis();
     }
@@ -8864,9 +8864,9 @@ void BSTCommonScrapHeapMessageQueue_BSPackedTask_dtor(BSPackedTaskQueue* reader)
 struct BSPackedTaskQueue
 {
     virtual void unk00();
-    virtual void unk01();
-    virtual void unk02();
-    virtual void unk03();
+    virtual void Push();
+    virtual void TryPush();
+    virtual void Pop();
     virtual bool ReadLine(char* buffer); // slot 4
 
     void BSPackedTaskQueue_dtor(); // skip to the end
@@ -9517,29 +9517,29 @@ namespace ns_NiPointer_BSParticleSystemManager_operator_assign {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+struct NiRefObject {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
+    long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* held;              // 0x00
+    NiRefObject* held;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSParticleSystemManager_operator_assign(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_BSParticleSystemManager_operator_assign(RefCell42a* self, NiRefObject* apObject)
 {
-    RefCounted42a* prev = self->held;
+    NiRefObject* prev = self->held;
 
     if (prev != apObject) {
         if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->count);
+            _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
         if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
+            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
                 prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
@@ -9554,29 +9554,29 @@ namespace ns_NiPointer_SceneGraph_operator_assign {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+struct NiRefObject {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
+    long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* held;              // 0x00
+    NiRefObject* held;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_SceneGraph_operator_assign(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_SceneGraph_operator_assign(RefCell42a* self, NiRefObject* apObject)
 {
-    RefCounted42a* prev = self->held;
+    NiRefObject* prev = self->held;
 
     if (prev != apObject) {
         if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->count);
+            _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
         if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
+            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
                 prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
@@ -9636,19 +9636,19 @@ void MessageMenuCallback_operator_call(char* arg0, uint8_t acButtonPressed)
 // @f4 0x140d48da0
 namespace ns_PlayerSleepWaitMovementControllerAdapter_SwitchToLoadedSetControllerFunctor_operator_call {
 struct Object;
-struct Object2;
+struct MovementControllerNPC;
 struct Object3;
-struct Object5;
+struct NiRefObject;
 
 struct Object
 {
-    Object2* m0;
+    MovementControllerNPC* m0;
 };
 
-struct Object2
+struct MovementControllerNPC
 {
     virtual void* unk0(int);
-    int m8;
+    int uiRefCount;
     uint8_t padc[0x11c];
     unsigned char m128;
 };
@@ -9656,15 +9656,15 @@ struct Object2
 struct Object3
 {
     virtual void unk0();
-    virtual void unk8();
+    virtual void RegisterInterface();
     virtual void* unk10();
 };
 
-struct Object5
+struct NiRefObject
 {
     virtual void unk0();
-    virtual void* unk8();
-    int m8;
+    virtual void* DeleteThis();
+    int m_uiRefCount;
 };
 
 struct Object4
@@ -9684,28 +9684,28 @@ bool PlayerSleepWaitMovementControllerAdapter_SwitchToLoadedSetControllerFunctor
     if (spactor != 0)
     {
         Object* result2 = Actor_QMovementControllerNPC(spactor);
-        Object2* value4 = result2->m0;
+        MovementControllerNPC* value4 = result2->m0;
         if (result2->m0 != 0)
         {
             void* value3 = result2->m0;
-            _InterlockedIncrement((long*)&result2->m0->m8);
-            value4 = (Object2*)value3;
+            _InterlockedIncrement((long*)&result2->m0->uiRefCount);
+            value4 = (MovementControllerNPC*)value3;
         }
         if (value4 != 0)
         {
             MovementControllerNPC_OnMoveToHigh(value4);
             Object3* sub = (Object3*)&value4->m128;
             sub->unk10();
-            if (_InterlockedDecrement((long*)&value4->m8) == 0)
+            if (_InterlockedDecrement((long*)&value4->uiRefCount) == 0)
             {
                 value4->unk0(-1 + 2);
             }
         }
-        Object5* sub2 = (Object5*)&spactor[1];
-        long result6 = _InterlockedDecrement((long*)&sub2->m8);
+        NiRefObject* sub2 = (NiRefObject*)&spactor[1];
+        long result6 = _InterlockedDecrement((long*)&sub2->m_uiRefCount);
         if ((result6 & 0x3ff) == 0)
         {
-            sub2->unk8();
+            sub2->DeleteThis();
         }
     }
     return true;
@@ -10218,8 +10218,8 @@ struct Object
 struct Object2
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void* vf2(void*);
+    virtual void Add();
+    virtual void* Remove(void*);
 };
 
 extern Object2* SettingT_RegSettingCollection_pCollection;
@@ -10235,7 +10235,7 @@ void* SettingT_RegSettingCollection_scalar_deleting_dtor(Object* apArg1, int apA
 {
     apArg1->m0 = SettingT_RegSettingCollection_vftable;
     SettingT_RegSettingCollection_InitCollection(apArg1, apArg2);
-    SettingT_RegSettingCollection_pCollection->vf2(apArg1);
+    SettingT_RegSettingCollection_pCollection->Remove(apArg1);
     Setting_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {

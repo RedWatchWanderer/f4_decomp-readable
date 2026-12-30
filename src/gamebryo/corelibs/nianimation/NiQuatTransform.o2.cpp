@@ -17,7 +17,7 @@ public:
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
+    virtual uint64_t DoRead(uint64_t, uint32_t) = 0;
 };
 
 uint64_t NiQuatTransform_LoadBinary(uint64_t self, uint64_t kStream)
@@ -25,7 +25,7 @@ uint64_t NiQuatTransform_LoadBinary(uint64_t self, uint64_t kStream)
     NiPoint3_LoadBinary();
     NiQuaternion_LoadBinary(self + 0xc, kStream);
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(kStream + 0x398);
-    const uint64_t callResult3 = reinterpret_cast<DispatchInterface141c1c000_38*>(value3)->Invoke(self + 0x1c, 4);
+    const uint64_t callResult3 = reinterpret_cast<DispatchInterface141c1c000_38*>(value3)->DoRead(self + 0x1c, 4);
     *reinterpret_cast<uint64_t*>(value3 + 0x8) = (*reinterpret_cast<const uint64_t*>(value3 + 0x8) + callResult3);
     return callResult3;
 }

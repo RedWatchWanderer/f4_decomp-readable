@@ -625,19 +625,19 @@ char* ScriptedRefEffect_ctor(char* self, char* apCaster, char* apSpell, char* ap
 
 // @f4 0x140c7f5d0
 namespace ns_FindExplosionFunctor_dtor {
-class Counted
+class NiRefObject
 {
 public:
     virtual void unknown000();
-    virtual void unknown008();
+    virtual void DeleteThis();
 
-    long refCount;
+    long m_uiRefCount;
 };
 
 struct CountedHolder
 {
     uint8_t unknown000[0x20];
-    Counted counted;
+    NiRefObject counted;
 };
 
 struct FindExplosionFunctor
@@ -647,10 +647,10 @@ struct FindExplosionFunctor
     CountedHolder* spFoundExplosion;
 };
 
-static inline void DecRefCount(Counted* counted)
+static inline void DecRefCount(NiRefObject* counted)
 {
-    if ((_InterlockedDecrement(&counted->refCount) & 0x3ff) == 0)
-        counted->unknown008();
+    if ((_InterlockedDecrement(&counted->m_uiRefCount) & 0x3ff) == 0)
+        counted->DeleteThis();
 }
 
 void FindExplosionFunctor_dtor(FindExplosionFunctor* object)
@@ -680,17 +680,17 @@ void ScriptedRefEffect_dtor(void** apThis)
 
 // @f4 0x140c7f660
 namespace ns_NiPointer_Explosion_operator_assign_ScriptEffect {
-struct Counted
+struct NiRefObject
 {
     virtual void unknown000();
-    virtual void unknown008();
-    long refCount;
+    virtual void DeleteThis();
+    long m_uiRefCount;
 };
 
 struct RefObject
 {
     uint8_t unknown000[0x20];
-    Counted counted;
+    NiRefObject counted;
 };
 
 struct RefPtr
@@ -705,14 +705,14 @@ RefPtr& NiPointer_Explosion_operator_assign_ScriptEffect(RefPtr* self, RefPtr* a
     if (previous != next)
     {
         if (next != NULL)
-            _InterlockedIncrement(&next->counted.refCount);
+            _InterlockedIncrement(&next->counted.m_uiRefCount);
         self->object = next;
         if (previous != NULL)
         {
-            Counted* oldCounted = &previous->counted;
-            long newCount = _InterlockedDecrement(&oldCounted->refCount);
+            NiRefObject* oldCounted = &previous->counted;
+            long newCount = _InterlockedDecrement(&oldCounted->m_uiRefCount);
             if ((newCount & 0x3ff) == 0)
-                oldCounted->unknown008();
+                oldCounted->DeleteThis();
         }
     }
     return *self;
@@ -728,7 +728,7 @@ struct FirstBase {
 };
 
 // Reference-counted base; the count keeps its own 10-bit field, so dropping to zero is a masked test.
-struct CountedBase {
+struct NiRefObject {
     virtual void unk00();
     virtual void release();
 
@@ -742,7 +742,7 @@ struct CountedBase {
     }
 };
 
-struct RefObject : FirstBase, CountedBase {
+struct RefObject : FirstBase, NiRefObject {
 };
 
 struct PtrHolder {

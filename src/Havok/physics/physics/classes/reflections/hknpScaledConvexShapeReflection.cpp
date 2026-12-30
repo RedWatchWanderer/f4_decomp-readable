@@ -23,14 +23,14 @@ void finishLoadedObjecthknpScaledConvexShape(void* p)
 namespace ns_cleanupLoadedObjecthknpScaledConvexShape {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hknpScaledConvexShape;
 
-struct Object
+struct hknpScaledConvexShape
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthknpScaledConvexShape(Object* p)
+void cleanupLoadedObjecthknpScaledConvexShape(hknpScaledConvexShape* p)
 {
     p->vf0(0);
 }
@@ -82,14 +82,14 @@ void finishLoadedObjecthknpScaledConvexShapeBase(void* apThis)
 namespace ns_cleanupLoadedObjecthknpScaledConvexShapeBase {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hknpScaledConvexShapeBase;
 
-struct Object
+struct hknpScaledConvexShapeBase
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthknpScaledConvexShapeBase(Object* p)
+void cleanupLoadedObjecthknpScaledConvexShapeBase(hknpScaledConvexShapeBase* p)
 {
     p->vf0(0);
 }

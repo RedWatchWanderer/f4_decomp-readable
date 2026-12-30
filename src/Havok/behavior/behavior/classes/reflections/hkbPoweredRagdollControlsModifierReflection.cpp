@@ -24,15 +24,15 @@ void finishLoadedObjecthkbPoweredRagdollControlsModifier(void* object)
 
 // @f4 0x141de5d10
 namespace ns_cleanupLoadedObjecthkbPoweredRagdollControlsModifier {
-struct Object;
+struct hkbPoweredRagdollControlsModifier;
 
-struct Object
+struct hkbPoweredRagdollControlsModifier
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthkbPoweredRagdollControlsModifier(Object* p)
+void cleanupLoadedObjecthkbPoweredRagdollControlsModifier(hkbPoweredRagdollControlsModifier* p)
 {
     p->vf0(0);
 }

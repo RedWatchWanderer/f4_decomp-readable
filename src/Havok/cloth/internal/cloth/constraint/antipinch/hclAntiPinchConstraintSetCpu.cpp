@@ -94,10 +94,10 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
 // Per-thread block allocator interface.
-class BlockAllocator
+class hkMemoryAllocator
 {
 public:
-    virtual ~BlockAllocator();
+    virtual ~hkMemoryAllocator();
     virtual void* Allocate(int size);
     virtual void Free(void* memory, int size);
 };
@@ -106,7 +106,7 @@ public:
 struct ThreadState
 {
     uint8_t unknown00[0x58];
-    BlockAllocator* heap;  // 0x58
+    hkMemoryAllocator* heap;  // 0x58
 };
 
 class hclAntiPinchConstraintSet;
@@ -1100,8 +1100,8 @@ void hkArray_dtor_hclAntiPinchConstraintInstanceData(hkArray48* self) {
 // @f4 0x141f79370
 namespace ns_hclAntiPinchConstraintInstanceData_dtor {
 // Reference: FNV hkxsparselyanimatedenumclass.cpp array destruction. Target contains three arrays; final base type from target vtable binding.
-struct Allocator {virtual void slot0();virtual void slot1();virtual void slot2();virtual void slot3();virtual void ReturnMemory(void*,int);};extern Allocator hkContainerHeapAllocator_s_alloc;
-template<class T>struct Array {T* data;int count,capacity;void Clear(Allocator& allocator){count=0;if((capacity&0x80000000)==0)allocator.ReturnMemory(data,(capacity&0x3fffffff)*sizeof(T));data=0;capacity=0x80000000;}};
+struct hkMemoryAllocator {virtual void slot0();virtual void blockAlloc();virtual void blockFree();virtual void bufAlloc();virtual void ReturnMemory(void*,int);};extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
+template<class T>struct Array {T* data;int count,capacity;void Clear(hkMemoryAllocator& allocator){count=0;if((capacity&0x80000000)==0)allocator.ReturnMemory(data,(capacity&0x3fffffff)*sizeof(T));data=0;capacity=0x80000000;}};
 struct hclAntiPinchConstraintInstanceData:hkBaseObject {unsigned __int64 field8;Array<int> first,second;Array<char> third;void hclAntiPinchConstraintInstanceData_dtor();};
 void hclAntiPinchConstraintInstanceData::hclAntiPinchConstraintInstanceData_dtor(){third.Clear(hkContainerHeapAllocator_s_alloc);second.Clear(hkContainerHeapAllocator_s_alloc);first.Clear(hkContainerHeapAllocator_s_alloc);hkBaseObject::~hkBaseObject();}
 }   // namespace ns_hclAntiPinchConstraintInstanceData_dtor

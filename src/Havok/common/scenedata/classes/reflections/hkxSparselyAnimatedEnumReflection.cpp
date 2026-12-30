@@ -56,15 +56,15 @@ void finishLoadedObjecthkxEnum(void* p)
 
 // @f4 0x141ab8a20
 namespace ns_cleanupLoadedObjecthkxEnum {
-struct Object;
+struct hkxEnum;
 
-struct Object
+struct hkxEnum
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthkxEnum(Object* p)
+void cleanupLoadedObjecthkxEnum(hkxEnum* p)
 {
     p->vf0(0);
 }
@@ -93,15 +93,15 @@ void finishLoadedObjecthkxSparselyAnimatedEnum(void* p)
 
 // @f4 0x141ab8a60
 namespace ns_cleanupLoadedObjecthkxSparselyAnimatedEnum {
-struct Object;
+struct hkxSparselyAnimatedEnum;
 
-struct Object
+struct hkxSparselyAnimatedEnum
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthkxSparselyAnimatedEnum(Object* p)
+void cleanupLoadedObjecthkxSparselyAnimatedEnum(hkxSparselyAnimatedEnum* p)
 {
     p->vf0(0);
 }
@@ -347,7 +347,7 @@ void hkxSparselyAnimatedEnum_operator_delete(GameObject* p, uint64_t nbytes)
 namespace ns_hkxEnum_Item_scalar_deleting_dtor {
 struct Item;
 struct Object2;
-struct Object3;
+struct hkMemoryAllocator;
 
 struct Item
 {
@@ -358,14 +358,14 @@ struct Item
 struct Object2
 {
     uint8_t pad0[0x58];
-    Object3* m58; // +0x58
+    hkMemoryAllocator* m58; // +0x58
 };
 
-struct Object3
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2(void*, int);
+    virtual void blockAlloc();
+    virtual void blockFree(void*, int);
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
@@ -379,7 +379,7 @@ void* hkxEnum_Item_scalar_deleting_dtor(Item* apArg1, int apArg2)
     {
         if (apArg1 != 0)
         {
-            TlsGetValue(hkMemoryRouter_s_memoryRouter)->m58->vf2(apArg1, 0x10);
+            TlsGetValue(hkMemoryRouter_s_memoryRouter)->m58->blockFree(apArg1, 0x10);
         }
     }
     return apArg1;
@@ -421,7 +421,7 @@ void* hkxEnum_scalar_deleting_dtor(hkReferencedObject* self, unsigned int flags)
 namespace ns_hkxSparselyAnimatedEnum_scalar_deleting_dtor {
 struct hkxSparselyAnimatedEnum;
 struct Object2;
-struct Object3;
+struct hkMemoryAllocator;
 
 struct hkxSparselyAnimatedEnum
 {
@@ -435,14 +435,14 @@ struct hkxSparselyAnimatedEnum
 struct Object2
 {
     uint8_t pad0[0x58];
-    Object3* m58;
+    hkMemoryAllocator* m58;
 };
 
-struct Object3
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2(hkxSparselyAnimatedEnum*, int);
+    virtual void blockAlloc();
+    virtual void blockFree(hkxSparselyAnimatedEnum*, int);
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
@@ -486,7 +486,7 @@ hkxSparselyAnimatedEnum* hkxSparselyAnimatedEnum_scalar_deleting_dtor(hkxSparsel
             value = apArg1->ma;
         }
         Object2* result = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        result->m58->vf2(apArg1, value);
+        result->m58->blockFree(apArg1, value);
     }
     return apArg1;
 }
@@ -593,9 +593,9 @@ class hkContainerHeapAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 

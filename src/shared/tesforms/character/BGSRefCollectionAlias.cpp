@@ -578,7 +578,7 @@ BSContainer::ForEachResult Unknown_Array::BSTArray_ForEach_lambda_d437f942(const
 namespace ns_TESQuest_ForEachRefInCollection_lambda_1a7bc838 {
 struct TESQuest;
 struct Type1_70;
-class Elem2_0;
+class BGSBaseAlias;
 struct Result1;
 
 struct TESQuest
@@ -592,17 +592,17 @@ struct TESQuest
 
 struct Type1_70
 {
-	Elem2_0* a0[1];
+	BGSBaseAlias* a0[1];
 };
 
-class Elem2_0
+class BGSBaseAlias
 {
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual Result1* V3();
+	virtual void Load();
+	virtual void InitItem();
+	virtual Result1* QType();
 };
 
 struct Result1
@@ -620,10 +620,10 @@ void TESQuest::ForEachRefInCollection(unsigned __int64 arFunc, unsigned int auiA
 	if ((unsigned int)uint != 0xffffffff)
 	{
 	unsigned int v0 = (unsigned int)uint;
-	Elem2_0* v1 = pAliasesA_pBuffer->a0[(unsigned __int64)(v0)];
+	BGSBaseAlias* v1 = pAliasesA_pBuffer->a0[(unsigned __int64)(v0)];
 	if (v1)
 	{
-	Result1* r1 = v1->V3();
+	Result1* r1 = v1->QType();
 	if (r1->u0 == BGSRefAlias_CollType)
 	{
 	BSTArray_ForEach_lambda_1a7bc838(hAliasedHandlesA_pBuffer + (((unsigned __int64)v0 * 3) * 8), arFunc);
@@ -637,7 +637,7 @@ void TESQuest::ForEachRefInCollection(unsigned __int64 arFunc, unsigned int auiA
 namespace ns_TESQuest_ForEachRefInCollection_lambda_d437f942 {
 struct TESQuest;
 struct Type1_70;
-class Elem2_0;
+class BGSBaseAlias;
 struct Result1;
 
 struct TESQuest
@@ -651,17 +651,17 @@ struct TESQuest
 
 struct Type1_70
 {
-	Elem2_0* a0[1];
+	BGSBaseAlias* a0[1];
 };
 
-class Elem2_0
+class BGSBaseAlias
 {
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual Result1* V3();
+	virtual void Load();
+	virtual void InitItem();
+	virtual Result1* QType();
 };
 
 struct Result1
@@ -679,10 +679,10 @@ void TESQuest::ForEachRefInCollection(unsigned __int64 arFunc, unsigned int auiA
 	if ((unsigned int)uint != 0xffffffff)
 	{
 	unsigned int v0 = (unsigned int)uint;
-	Elem2_0* v1 = pAliasesA_pBuffer->a0[(unsigned __int64)(v0)];
+	BGSBaseAlias* v1 = pAliasesA_pBuffer->a0[(unsigned __int64)(v0)];
 	if (v1)
 	{
-	Result1* r1 = v1->V3();
+	Result1* r1 = v1->QType();
 	if (r1->u0 == BGSRefAlias_CollType)
 	{
 	BSTArray_ForEach_lambda_d437f942(hAliasedHandlesA_pBuffer + (((unsigned __int64)v0 * 3) * 8), arFunc);
@@ -836,9 +836,9 @@ namespace ns_BGSRefCollectionAlias_IsRefCollectionAlias {
 extern "C" void* BGSRefAlias_CollType;
 
 struct VTable {
-    void* unk00;
-    void* unk08;
-    void* unk10;
+    void* pTraits;
+    void* VTMethods_Data_Data;
+    void* VTMethods_Data_Size;
     void* (*getType)(void*);
 };
 

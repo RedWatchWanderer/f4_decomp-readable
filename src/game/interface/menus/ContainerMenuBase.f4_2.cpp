@@ -192,7 +192,7 @@ public:
 class Unknown_Item;
 
 // Decides whether a stack is listed.
-class Unknown_Filter {
+class IValidFunc {
 public:
     virtual bool operator()(const Unknown_Item& arItem, uint16_t ausIndex) = 0;
 };
@@ -207,7 +207,7 @@ enum Unknown_Result {
 struct Unknown {
     Unknown_EntryArray& entries;
     uint16_t& usIndex;
-    Unknown_Filter& filter;
+    IValidFunc& filter;
     const Unknown_Item& item;
 
     // operator(): adds the stack to the entry whose extra data matches, or makes a new entry when the filter lets it.

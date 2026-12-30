@@ -289,14 +289,14 @@ void NavMesh_FinishLoadGame(void)
 
 // @f4 0x14074a3e0
 namespace ns_NavMesh_ForceSetFormID {
-struct Factory
+struct BSNavmeshInfoMap
 {
     virtual void  unk00();
-    virtual void  unk01();
+    virtual void  GetNavMeshInfoFixID();
     virtual void* Create(uint32_t id); // slot 2
 };
 
-extern Factory* BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
+extern BSNavmeshInfoMap* BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
 
 struct NavMesh;
 void TESForm_SetFormID(NavMesh* object, uint32_t id, void* extra);

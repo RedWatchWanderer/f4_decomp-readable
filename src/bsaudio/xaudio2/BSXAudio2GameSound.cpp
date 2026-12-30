@@ -280,9 +280,9 @@ struct MemoryContextScope {
     }
 };
 
-struct AudioData {
+struct BSAudioDataSrcBase {
     virtual void DeleteThis(uint32_t auiFlags);
-    long iRefCount;
+    long uiRefCount;
     uint32_t uiFlags;
 };
 
@@ -295,11 +295,11 @@ template <class T> struct SmartPtr {
         T* pOld = pObject;
         if (pNew != pOld) {
             if (pNew) {
-                _InterlockedIncrement(&pNew->iRefCount);
+                _InterlockedIncrement(&pNew->uiRefCount);
             }
             pObject = pNew;
             if (pOld) {
-                if (_InterlockedDecrement(&pOld->iRefCount) == 0) {
+                if (_InterlockedDecrement(&pOld->uiRefCount) == 0) {
                     pOld->DeleteThis(1);
                 }
             }
@@ -327,7 +327,7 @@ public:
     virtual void UpdateEmitterPosition();
 
     uint8_t pad08[0x60];
-    SmartPtr<AudioData> spAudioData;
+    SmartPtr<BSAudioDataSrcBase> spAudioData;
     uint8_t pad70[0x28];
     uint32_t uiStateFlags;
     uint8_t pad9c[0x2c];
@@ -3069,7 +3069,7 @@ uint64_t BSTSmartPointer_GetPtr_BSAudioDataSrcBase(const Object* object)
 
 // @f4 0x141b00280
 namespace ns_BSISoundOutputModel_GetReverbSendLevel {
-struct vc0 {
+struct BSISoundOutputModel {
     virtual void s0();
     virtual void s1();
     virtual void s2();
@@ -3087,14 +3087,14 @@ struct vc0 {
 void BSISoundOutputModel_GetReverbSendLevel(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->s10();
+    ((BSISoundOutputModel*)((__int64)(self)))->s10();
     return;
 }
 }   // namespace ns_BSISoundOutputModel_GetReverbSendLevel
 
 // @f4 0x141b00290
 namespace ns_BSISoundOutputModel_GetSpeakerBias {
-struct vc0 {
+struct BSISoundOutputModel {
     virtual void s0();
     virtual void s1();
     virtual void s2();
@@ -3105,14 +3105,14 @@ struct vc0 {
 void BSISoundOutputModel_GetSpeakerBias(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->s3();
+    ((BSISoundOutputModel*)((__int64)(self)))->s3();
     return;
 }
 }   // namespace ns_BSISoundOutputModel_GetSpeakerBias
 
 // @f4 0x141b002a0
 namespace ns_BSISoundOutputModel_GetSupportsMonitor {
-struct vc0 {
+struct BSISoundOutputModel {
     virtual void s0();
     virtual void s1();
     virtual void s2();
@@ -3131,14 +3131,14 @@ struct vc0 {
 void BSISoundOutputModel_GetSupportsMonitor(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->s11();
+    ((BSISoundOutputModel*)((__int64)(self)))->s11();
     return;
 }
 }   // namespace ns_BSISoundOutputModel_GetSupportsMonitor
 
 // @f4 0x141b002b0
 namespace ns_BSISoundOutputModel_GetUseDoppler {
-struct vc0 {
+struct BSISoundOutputModel {
     virtual void s0();
     virtual void s1();
     virtual void s2();
@@ -3151,7 +3151,7 @@ struct vc0 {
 void BSISoundOutputModel_GetUseDoppler(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->s5();
+    ((BSISoundOutputModel*)((__int64)(self)))->s5();
     return;
 }
 }   // namespace ns_BSISoundOutputModel_GetUseDoppler

@@ -647,13 +647,13 @@ struct hknpPairCollisionFilter
     hknpCollisionFilter* m_childFilter_m_pntr;
 };
 
-struct PairFilterCallback
+struct hknpCollisionFilter
 {
     virtual void unknown000() = 0;
     virtual void unknown008() = 0;
-    virtual void unknown010() = 0;
-    virtual void unknown018() = 0;
-    virtual void unknown020() = 0;
+    virtual void getClassType() = 0;
+    virtual void deleteThisReferencedObject() = 0;
+    virtual void filterBodyPairs() = 0;
     virtual void unknown028() = 0;
     virtual void unknown030() = 0;
     virtual bool unknown038() = 0;
@@ -661,7 +661,7 @@ struct PairFilterCallback
 
 bool hknpPairCollisionFilter_isCollisionEnabled_hknpQueryFilterData(const hknpPairCollisionFilter* object, hknpCollisionQueryType::Enum queryType, const hknpQueryFilterData& queryFilterData, const hknpBody& body)
 {
-    PairFilterCallback* callback = (PairFilterCallback*)object->m_childFilter_m_pntr;
+    hknpCollisionFilter* callback = (hknpCollisionFilter*)object->m_childFilter_m_pntr;
     if (callback != NULL)
     {
         if (!callback->unknown038())
@@ -835,15 +835,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hknpPairCollisionFilter_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {

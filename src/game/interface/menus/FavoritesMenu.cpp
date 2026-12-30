@@ -314,14 +314,14 @@ struct EventSource {
 extern EventSource* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
 extern void* pPlayer_2;
 
-struct RefObject {
+struct IOTask {
     virtual void Release(int flags) = 0;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    long refCount;
+    uint64_t iKey;
+    uint64_t pLeft;
+    uint64_t pRight;
+    uint64_t ppRoot;
+    uint64_t uiParentAndBlack;
+    long iRefCount;
 };
 
 struct Buffer {
@@ -366,7 +366,7 @@ struct FavoritesManager {
     uint64_t unkd8;
     uint64_t unke0;
     uint64_t unke8;
-    RefObject* handlers[12];
+    IOTask* handlers[12];
     uint64_t unk150;
     uint64_t unk158;
     uint64_t unk160;
@@ -421,11 +421,11 @@ void FavoritesManager_dtor(FavoritesManager* manager)
     BSTScatterTableBase_dtor_FavoritesMenu(&manager->unk188);
     BSTScatterTableBase_dtor_BGSConstructibleObject_BSTSetKeyValuePolicy(&manager->unk158);
 
-    RefObject** entry = manager->handlers + 12;
+    IOTask** entry = manager->handlers + 12;
     for (int index = 11; index >= 0; --index) {
-        RefObject* ref = *--entry;
+        IOTask* ref = *--entry;
         if (ref) {
-            long remaining = _InterlockedDecrement(&ref->refCount);
+            long remaining = _InterlockedDecrement(&ref->iRefCount);
             if (remaining == 0)
                 ref->Release(1);
         }
@@ -2205,16 +2205,16 @@ extern "C" uint32_t TESObjectREFR_GetInventoryItemStack(void* manager, void* res
 extern "C" void* TESObjectREFR_GetInventoryItem(void* manager, void* key);
 extern "C" uint8_t BGSInventoryItem_GetQuickkeyIndex(void* object, uint32_t value);
 
-struct RefCountedHandle
+struct TBO_InstanceData
 {
     virtual void unk00(uint32_t flags);
-    long refCount;
+    long uiRefCount;
 };
 
 struct LocalResult
 {
     void* first;
-    RefCountedHandle* second;
+    TBO_InstanceData* second;
 };
 
 int GetCurrentWeaponQuickkey()
@@ -2231,8 +2231,8 @@ int GetCurrentWeaponQuickkey()
             status = (int8_t)BGSInventoryItem_GetQuickkeyIndex(found, key);
     }
 
-    RefCountedHandle* handle = currentWeapon.second;
-    if (handle != 0 && _InterlockedDecrement(&handle->refCount) == 0)
+    TBO_InstanceData* handle = currentWeapon.second;
+    if (handle != 0 && _InterlockedDecrement(&handle->uiRefCount) == 0)
         handle->unk00(1);
 
     return status;
@@ -3947,8 +3947,8 @@ struct EntryTable {
     uint32_t count;
     uint32_t field_08;
     uint32_t field_0c;
-    uint64_t field_10;
-    uint64_t field_18;
+    uint64_t EntryPages_Root_pVoidPrev;
+    uint64_t EntryPages_Root_pVoidNext;
     Entry* entries;
 };
 
@@ -4890,7 +4890,7 @@ namespace ns_BSTScatterTableKernel_GetAt_FavoritesMenu_2 {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_FavoritesMenu_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)

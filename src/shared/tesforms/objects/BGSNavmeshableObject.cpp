@@ -35,8 +35,8 @@ Component* BGSNavmeshableObject_GetAsNavmeshableObject(Form* form)
 
 // @f4 0x1402f78b0
 namespace ns_BGSNavmeshableObject_SetEmbeddedNavmesh {
-struct RefCountedObject {
-    virtual ~RefCountedObject();
+struct NavMesh {
+    virtual ~NavMesh();
     uintptr_t reserved08;
     uintptr_t reserved10;
     uintptr_t reserved18;
@@ -46,14 +46,14 @@ struct RefCountedObject {
 };
 
 struct ObjectRef {
-    RefCountedObject* object;
+    NavMesh* object;
     void BGSNavmeshableObject_SetEmbeddedNavmesh(const ObjectRef& source);
 };
 
 void ObjectRef::BGSNavmeshableObject_SetEmbeddedNavmesh(const ObjectRef& arspNavmesh)
 {
-    RefCountedObject* incoming = arspNavmesh.object;
-    RefCountedObject* previous = object;
+    NavMesh* incoming = arspNavmesh.object;
+    NavMesh* previous = object;
     if (incoming != previous) {
         if (incoming)
             _InterlockedIncrement(&incoming->referenceCount);
@@ -97,36 +97,36 @@ bool BGSNavmeshableObject_HasEmbeddedNavmesh(void* const* block)
 
 // @f4 0x1402f7a90
 namespace ns_BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCount_operator_assign_BGSNavmeshableObject {
-struct RefCountedObject
+struct NavMesh
 {
     virtual void unk00(int flags) = 0;
 
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
-    long refCount;
+    long uiRefCount;
 };
 
 struct RefHandle
 {
-    RefCountedObject* object;
+    NavMesh* object;
 };
 
-RefHandle* BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCount_operator_assign_BGSNavmeshableObject(RefHandle* handle, RefCountedObject** aRhs)
+RefHandle* BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCount_operator_assign_BGSNavmeshableObject(RefHandle* handle, NavMesh** aRhs)
 {
-    RefCountedObject* incoming = *aRhs;
-    RefCountedObject* previous = handle->object;
+    NavMesh* incoming = *aRhs;
+    NavMesh* previous = handle->object;
 
     if (incoming != previous)
     {
         if (incoming != 0)
-            _InterlockedIncrement(&incoming->refCount);
+            _InterlockedIncrement(&incoming->uiRefCount);
 
         handle->object = incoming;
 
-        if (previous != 0 && _InterlockedDecrement(&previous->refCount) == 0)
+        if (previous != 0 && _InterlockedDecrement(&previous->uiRefCount) == 0)
             previous->unk00(1);
     }
 

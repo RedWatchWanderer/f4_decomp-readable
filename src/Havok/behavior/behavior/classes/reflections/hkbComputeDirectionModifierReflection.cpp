@@ -21,15 +21,15 @@ void finishLoadedObjecthkbComputeDirectionModifier(void* object)
 
 // @f4 0x141de10e0
 namespace ns_cleanupLoadedObjecthkbComputeDirectionModifier {
-struct Object;
+struct hkbComputeDirectionModifier;
 
-struct Object
+struct hkbComputeDirectionModifier
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthkbComputeDirectionModifier(Object* p)
+void cleanupLoadedObjecthkbComputeDirectionModifier(hkbComputeDirectionModifier* p)
 {
     p->vf0(0);
 }

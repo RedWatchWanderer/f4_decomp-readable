@@ -34,7 +34,7 @@ void finishLoadedObjectBSBehaviorGraphSwapGenerator(void *object, int mode)
 
 // @f4 0x141df09e0
 namespace ns_cleanupLoadedObjectBSBehaviorGraphSwapGenerator {
-struct Object
+struct BSBehaviorGraphSwapGenerator
 {
     virtual void Call(uint32_t flags); // slot 0
 
@@ -42,7 +42,7 @@ struct Object
 };
 
 // Calls virtual function 0 with 0.
-void Object::cleanupLoadedObjectBSBehaviorGraphSwapGenerator()
+void BSBehaviorGraphSwapGenerator::cleanupLoadedObjectBSBehaviorGraphSwapGenerator()
 {
     Call(0);
 }

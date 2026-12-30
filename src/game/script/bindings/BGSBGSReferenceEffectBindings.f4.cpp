@@ -256,9 +256,9 @@ struct ScriptTypeInfo_1413b4fe0
 ScriptTypeInfo_1413b4fe0 BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(void* a_objectType, bool a_isArray);
 
 // Reference-counted script object type information.
-struct ScriptObjectTypeInfo_1413b4fe0
+struct ObjectTypeInfo
 {
-	virtual ~ScriptObjectTypeInfo_1413b4fe0();
+	virtual ~ObjectTypeInfo();
 	volatile long m_refCount;
 };
 
@@ -266,12 +266,12 @@ struct ScriptObjectTypeInfo_1413b4fe0
 // delete the object when it reaches zero.
 struct ScriptObjectTypePtr_1413b4fe0
 {
-	ScriptObjectTypeInfo_1413b4fe0* m_object;
+	ObjectTypeInfo* m_object;
 
 	ScriptObjectTypePtr_1413b4fe0() : m_object(0) {}
 	~ScriptObjectTypePtr_1413b4fe0()
 	{
-		ScriptObjectTypeInfo_1413b4fe0* object = m_object;
+		ObjectTypeInfo* object = m_object;
 		if (object && _InterlockedDecrement(&object->m_refCount) == 0) {
 			delete object;
 		}
@@ -279,7 +279,7 @@ struct ScriptObjectTypePtr_1413b4fe0
 };
 
 // The script virtual machine: looks up the object type bound to a form type.
-struct ScriptVirtualMachine_1413b4fe0
+struct IVirtualMachine
 {
 	virtual void FUN_Unknown00();
 	virtual void FUN_Unknown08();
@@ -324,7 +324,7 @@ static ScriptTypeInfo_1413b4fe0 RawParameterType(int a_rawType, bool a_isArray)
 	return a_isArray ? ScriptTypeInfo_1413b4fe0(a_rawType + 10) : ScriptTypeInfo_1413b4fe0(a_rawType);
 }
 
-static ScriptTypeInfo_1413b4fe0 ObjectParameterType(ScriptVirtualMachine_1413b4fe0* a_vm, unsigned int a_formType)
+static ScriptTypeInfo_1413b4fe0 ObjectParameterType(IVirtualMachine* a_vm, unsigned int a_formType)
 {
 	ScriptObjectTypePtr_1413b4fe0 objectType;
 	return a_vm->GetScriptObjectType(a_formType, objectType) ? BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&objectType, false) : ScriptTypeInfo_1413b4fe0(1);
@@ -335,10 +335,10 @@ struct ScriptNativeFunction1_1413b4fe0 : ScriptNativeFunctionBase_1413b4fe0
 {
 	void* m_callback;
 
-	ScriptNativeFunction1_1413b4fe0* BSScript_NativeFunction1_BGSReferenceEffect_void_TESObjectREFR_ctor(const char* a_name, const char* a_objectName, void* a_callback, ScriptVirtualMachine_1413b4fe0** a_vm);
+	ScriptNativeFunction1_1413b4fe0* BSScript_NativeFunction1_BGSReferenceEffect_void_TESObjectREFR_ctor(const char* a_name, const char* a_objectName, void* a_callback, IVirtualMachine** a_vm);
 };
 
-ScriptNativeFunction1_1413b4fe0* ScriptNativeFunction1_1413b4fe0::BSScript_NativeFunction1_BGSReferenceEffect_void_TESObjectREFR_ctor(const char* asName, const char* asObjName, void* apStub, ScriptVirtualMachine_1413b4fe0** apVM)
+ScriptNativeFunction1_1413b4fe0* ScriptNativeFunction1_1413b4fe0::BSScript_NativeFunction1_BGSReferenceEffect_void_TESObjectREFR_ctor(const char* asName, const char* asObjName, void* apStub, IVirtualMachine** apVM)
 {
 	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(asName, asObjName, false, 1);
 	m_callback = apStub;

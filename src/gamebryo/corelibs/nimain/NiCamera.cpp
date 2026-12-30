@@ -203,27 +203,27 @@ void NiCamera_LoadBinary(int64_t self,int64_t kStream)
 // @f4 0x141babf50
 namespace ns_NiCamera_LinkObject {
 class NiCamera;
-struct Object;
+struct NiRefObject;
 
-struct Object
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1();
-    int m8; // +0x8
+    virtual void DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 
 void NiAVObject_LinkObject(void*, void*);
-Object* NiStream_GetObjectFromLinkID(void*);
+NiRefObject* NiStream_GetObjectFromLinkID(void*);
 int NiStream_GetNumberOfLinkIDs(void*);
 
 void NiCamera_LinkObject(NiCamera* apArg1, void* kStream)
 {
     NiAVObject_LinkObject(apArg1, kStream);
-    Object* result2 = NiStream_GetObjectFromLinkID(kStream);
+    NiRefObject* result2 = NiStream_GetObjectFromLinkID(kStream);
     if (result2 != 0)
     {
-        _InterlockedIncrement((long*)&result2->m8);
+        _InterlockedIncrement((long*)&result2->m_uiRefCount);
     }
     int result3 = NiStream_GetNumberOfLinkIDs(kStream);
     if (result3 != 0)
@@ -231,14 +231,14 @@ void NiCamera_LinkObject(NiCamera* apArg1, void* kStream)
         unsigned __int64 cur = (unsigned int)result3;
         do
         {
-            Object* result4 = NiStream_GetObjectFromLinkID(kStream);
+            NiRefObject* result4 = NiStream_GetObjectFromLinkID(kStream);
             if (result4 != 0)
             {
-                _InterlockedIncrement((long*)&result4->m8);
-                long count0 = _InterlockedDecrement((long*)&result4->m8);
+                _InterlockedIncrement((long*)&result4->m_uiRefCount);
+                long count0 = _InterlockedDecrement((long*)&result4->m_uiRefCount);
                 if (count0 == 0)
                 {
-                    result4->vf1();
+                    result4->DeleteThis();
                 }
             }
             cur = cur - 1;
@@ -250,13 +250,13 @@ void NiCamera_LinkObject(NiCamera* apArg1, void* kStream)
         unsigned __int64 cur2 = (unsigned int)result6;
         do
         {
-            Object* result7 = NiStream_GetObjectFromLinkID(kStream);
+            NiRefObject* result7 = NiStream_GetObjectFromLinkID(kStream);
             if (result7 != 0)
             {
-                _InterlockedIncrement((long*)&result7->m8);
-                if (_InterlockedDecrement((long*)&result7->m8) == 0)
+                _InterlockedIncrement((long*)&result7->m_uiRefCount);
+                if (_InterlockedDecrement((long*)&result7->m_uiRefCount) == 0)
                 {
-                    result7->vf1();
+                    result7->DeleteThis();
                 }
             }
             cur2 = cur2 - 1;
@@ -264,9 +264,9 @@ void NiCamera_LinkObject(NiCamera* apArg1, void* kStream)
     }
     if (result2 != 0)
     {
-        if (_InterlockedDecrement((long*)&result2->m8) == 0)
+        if (_InterlockedDecrement((long*)&result2->m_uiRefCount) == 0)
         {
-            result2->vf1();
+            result2->DeleteThis();
         }
     }
 }

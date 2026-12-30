@@ -15,16 +15,16 @@
 namespace ns_MovementAvoidBoxManager_RemoveAllPendingOperations {
 // src: PC_PDB_2019 0x142530c50
 
-class Ref {
+class BSPathingDoor {
 public:
     virtual void Delete(uint32_t flags);
     volatile long m_refCount;
 };
 
 struct RefPtr {
-    RefPtr& operator=(Ref* ptr) {
+    RefPtr& operator=(BSPathingDoor* ptr) {
         if (m_ptr) {
-            Ref* old = m_ptr;
+            BSPathingDoor* old = m_ptr;
             m_ptr = ptr;
             if (_InterlockedDecrement(&old->m_refCount) == 0) {
                 old->Delete(1);
@@ -32,7 +32,7 @@ struct RefPtr {
         }
         return *this;
     }
-    Ref* m_ptr;
+    BSPathingDoor* m_ptr;
 };
 
 struct Sub {

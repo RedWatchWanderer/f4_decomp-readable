@@ -2827,72 +2827,72 @@ int ApplyVisitor::Inventory3DManager_lambda_fd0cb865_helper_func_cdecl(ApplyTarg
 
 // @f4 0x14128ee20
 namespace ns_Inventory3DManager_lambda_97904d57_operator_call {
-struct Object
+struct NiNode
 {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void unknown018();
     virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078();
-    virtual void unknown080();
-    virtual void unknown088();
-    virtual void unknown090();
-    virtual void unknown098();
-    virtual void unknown0a0();
-    virtual void unknown0a8();
-    virtual void unknown0b0();
-    virtual void unknown0b8();
-    virtual void unknown0c0();
-    virtual void unknown0c8();
-    virtual void unknown0d0();
-    virtual void unknown0d8();
-    virtual void unknown0e0();
-    virtual void unknown0e8();
-    virtual void unknown0f0();
-    virtual void unknown0f8();
-    virtual void unknown100();
-    virtual void unknown108();
-    virtual void unknown110();
-    virtual void unknown118();
-    virtual void unknown120();
-    virtual void unknown128();
-    virtual void unknown130();
-    virtual void unknown138();
-    virtual void unknown140();
-    virtual void unknown148();
-    virtual void unknown150();
-    virtual void unknown158();
-    virtual void unknown160();
-    virtual void unknown168();
-    virtual void unknown170();
-    virtual void unknown178();
-    virtual void unknown180();
-    virtual void unknown188();
-    virtual void unknown190();
-    virtual void unknown198();
-    virtual void unknown1a0();
-    virtual void unknown1a8();
-    virtual void unknown1b0();
-    virtual void unknown1b8();
-    virtual void unknown1c0();
-    virtual void unknown1c8();
-    virtual void unknown1d0(void* value, bool flag);
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
+    virtual void UpdateControllers();
+    virtual void PerformOp();
+    virtual void AttachProperty();
+    virtual void SetMaterialNeedsUpdate();
+    virtual void SetDefaultMaterialNeedsUpdateFlag();
+    virtual void SetAppCulled();
+    virtual void GetObjectByName();
+    virtual void SetSelectiveUpdateFlags();
+    virtual void UpdateDownwardPass();
+    virtual void UpdateSelectedDownwardPass();
+    virtual void UpdateRigidDownwardPass();
+    virtual void UpdateWorldBound();
+    virtual void UpdateWorldData();
+    virtual void UpdateTransformAndBounds();
+    virtual void UpdateTransforms();
+    virtual void PreAttachUpdate();
+    virtual void PostAttachUpdate();
+    virtual void OnVisible();
+    virtual void AttachChild(void* value, bool flag);
 };
 
-int Inventory3DManager_lambda_97904d57_operator_call(void* context, void* const& arspObj, Object* apParent)
+int Inventory3DManager_lambda_97904d57_operator_call(void* context, void* const& arspObj, NiNode* apParent)
 {
-    apParent->unknown1d0(arspObj, true);
+    apParent->AttachChild(arspObj, true);
     return BSContainer::Continue;
 }
 }   // namespace ns_Inventory3DManager_lambda_97904d57_operator_call
@@ -3156,72 +3156,72 @@ int Inventory3DManager_lambda_e25afece_helper_func_cdecl(void* const& arspObj, N
 
 // @f4 0x14128f7f0
 namespace ns_Inventory3DManager_lambda_91954997_operator_call {
-struct Object
+struct NiNode
 {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void unknown018();
     virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078();
-    virtual void unknown080();
-    virtual void unknown088();
-    virtual void unknown090();
-    virtual void unknown098();
-    virtual void unknown0a0();
-    virtual void unknown0a8();
-    virtual void unknown0b0();
-    virtual void unknown0b8();
-    virtual void unknown0c0();
-    virtual void unknown0c8();
-    virtual void unknown0d0();
-    virtual void unknown0d8();
-    virtual void unknown0e0();
-    virtual void unknown0e8();
-    virtual void unknown0f0();
-    virtual void unknown0f8();
-    virtual void unknown100();
-    virtual void unknown108();
-    virtual void unknown110();
-    virtual void unknown118();
-    virtual void unknown120();
-    virtual void unknown128();
-    virtual void unknown130();
-    virtual void unknown138();
-    virtual void unknown140();
-    virtual void unknown148();
-    virtual void unknown150();
-    virtual void unknown158();
-    virtual void unknown160();
-    virtual void unknown168();
-    virtual void unknown170();
-    virtual void unknown178();
-    virtual void unknown180();
-    virtual void unknown188();
-    virtual void unknown190();
-    virtual void unknown198();
-    virtual void unknown1a0();
-    virtual void unknown1a8();
-    virtual void unknown1b0();
-    virtual void unknown1b8();
-    virtual void unknown1c0();
-    virtual void unknown1c8();
-    virtual void unknown1d0(void* value, bool flag);
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
+    virtual void UpdateControllers();
+    virtual void PerformOp();
+    virtual void AttachProperty();
+    virtual void SetMaterialNeedsUpdate();
+    virtual void SetDefaultMaterialNeedsUpdateFlag();
+    virtual void SetAppCulled();
+    virtual void GetObjectByName();
+    virtual void SetSelectiveUpdateFlags();
+    virtual void UpdateDownwardPass();
+    virtual void UpdateSelectedDownwardPass();
+    virtual void UpdateRigidDownwardPass();
+    virtual void UpdateWorldBound();
+    virtual void UpdateWorldData();
+    virtual void UpdateTransformAndBounds();
+    virtual void UpdateTransforms();
+    virtual void PreAttachUpdate();
+    virtual void PostAttachUpdate();
+    virtual void OnVisible();
+    virtual void AttachChild(void* value, bool flag);
 };
 
-int Inventory3DManager_lambda_91954997_operator_call(void* context, void* const& arspObj, Object* apParent)
+int Inventory3DManager_lambda_91954997_operator_call(void* context, void* const& arspObj, NiNode* apParent)
 {
-    apParent->unknown1d0(arspObj, true);
+    apParent->AttachChild(arspObj, true);
     return BSContainer::Continue;
 }
 }   // namespace ns_Inventory3DManager_lambda_91954997_operator_call
@@ -3419,7 +3419,7 @@ void TESModel_ctor(TESModel* model);                    // TESModel::TESModel
 void TESModel_dtor(TESModel* model);                    // TESModel::~TESModel
 void TESModel_SetModel(TESModel* model, const char* name);  // TESModel::SetModel
 
-class TESModelSource {
+class TESFullName {
 public:
     virtual void Unused00();
     virtual void Unused08();
@@ -3435,7 +3435,7 @@ public:
 class TESForm {
 public:
     uint8_t unknown00[0x20];
-    TESModelSource modelSource;  // 20
+    TESFullName modelSource;  // 20
     uint8_t unknown28[0x20];
     TESModel model;              // 48
 };
@@ -5067,8 +5067,8 @@ struct EntryTable {
     uint32_t count;
     uint32_t field_08;
     uint32_t field_0c;
-    uint64_t field_10;
-    uint64_t field_18;
+    uint64_t EntryPages_Root_pVoidPrev;
+    uint64_t EntryPages_Root_pVoidNext;
     Entry* entries;
 };
 
@@ -5245,7 +5245,7 @@ struct ResourceEntry {
 
 struct HandleEntry {
     ResourceEntry* pEntry;
-    uint64_t unk08;
+    uint64_t uiTimestamp;
     uint32_t uiNext;
     uint32_t pad14;
 };
@@ -5623,7 +5623,7 @@ struct ResourceEntry {
 
 struct HandleEntry {
     ResourceEntry* pEntry;
-    uint64_t unk08;
+    uint64_t uiTimestamp;
     uint32_t uiNext;
     uint32_t pad14;
 };
@@ -6890,7 +6890,7 @@ void nsInventory3DManager_NewInventoryMenuItemMaterialSwapMaterialLoadTask_dtor(
 // @f4 0x1412938f0
 namespace ns_nsInventory3DManager_NewInventoryMenuItemMaterialSwapTextureLoadTask_dtor {
 struct NewInventoryMenuItemMaterialSwapTextureLoadTask;
-struct NewInventoryMenuItemMaterialSwapMaterialLoadTask;
+struct IOTask;
 struct Object3;
 
 struct NewInventoryMenuItemMaterialSwapTextureLoadTask
@@ -6904,10 +6904,10 @@ struct NewInventoryMenuItemMaterialSwapTextureLoadTask
     uint8_t pada9[0xf];
     unsigned char mb8; // +0xb8
     uint8_t padb9[0x17];
-    NewInventoryMenuItemMaterialSwapMaterialLoadTask* spMaterialTask; // +0xd0
+    IOTask* spMaterialTask; // +0xd0
 };
 
-struct NewInventoryMenuItemMaterialSwapMaterialLoadTask
+struct IOTask
 {
     virtual void vf0(int);
     uint8_t pad8[0x28];
@@ -6934,7 +6934,7 @@ void nsInventory3DManager_NewInventoryMenuItemMaterialSwapTextureLoadTask_dtor(N
 {
     if (apArg1->spMaterialTask != 0)
     {
-        NewInventoryMenuItemMaterialSwapMaterialLoadTask* value = apArg1->spMaterialTask;
+        IOTask* value = apArg1->spMaterialTask;
         long count0 = _InterlockedDecrement((long*)&apArg1->spMaterialTask->iRefCount);
         if (count0 == 0)
         {
@@ -6975,16 +6975,16 @@ void nsInventory3DManager_NewInventoryMenuItemMaterialSwapTextureLoadTask_dtor(N
 
 // @f4 0x1412939b0
 namespace ns_NiPointer_operator_assign_NewInventoryMenuItemMaterialSwapMaterialLoadTask {
-struct RefCounted
+struct IOTask
 {
 	virtual void* Dtor(unsigned int auiFlags);
 	char pad08[0x28];
 	long iRefCount;
 };
 
-RefCounted** NiPointer_operator_assign_NewInventoryMenuItemMaterialSwapMaterialLoadTask(RefCounted** apThis, RefCounted* apObject)
+IOTask** NiPointer_operator_assign_NewInventoryMenuItemMaterialSwapMaterialLoadTask(IOTask** apThis, IOTask* apObject)
 {
-	RefCounted* pOld = *apThis;
+	IOTask* pOld = *apThis;
 	if (pOld != apObject)
 	{
 		if (apObject)
@@ -6999,16 +6999,16 @@ RefCounted** NiPointer_operator_assign_NewInventoryMenuItemMaterialSwapMaterialL
 
 // @f4 0x1412939f0
 namespace ns_NiPointer_operator_assign_NewInventoryMenuItemMaterialSwapTextureLoadTask {
-struct RefCounted
+struct IOTask
 {
 	virtual void* Dtor(unsigned int auiFlags);
 	char pad08[0x28];
 	long iRefCount;
 };
 
-RefCounted** NiPointer_operator_assign_NewInventoryMenuItemMaterialSwapTextureLoadTask(RefCounted** apThis, RefCounted* apObject)
+IOTask** NiPointer_operator_assign_NewInventoryMenuItemMaterialSwapTextureLoadTask(IOTask** apThis, IOTask* apObject)
 {
-	RefCounted* pOld = *apThis;
+	IOTask* pOld = *apThis;
 	if (pOld != apObject)
 	{
 		if (apObject)
@@ -7107,7 +7107,7 @@ struct PostFlushNotify {
     ~PostFlushNotify() throw() { BSResource_IEntryDB_PostFlushNotify_dtor(this); }
     void* vtable;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pNext;
     uint64_t unk18;
     uint64_t unk20;
 };
@@ -7119,7 +7119,7 @@ struct HandleArray {
         BSTArrayBase_dtor(&count);
     }
     uint64_t slot00;
-    uint64_t slot08;
+    uint64_t HandleA_pBuffer;
     uint64_t slot10;
     uint64_t slot18;
     uint32_t count;
@@ -7184,7 +7184,7 @@ struct PostFlushNotify {
     ~PostFlushNotify() throw() { BSResource_IEntryDB_PostFlushNotify_dtor(this); }
     void* vtable;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pNext;
     uint64_t unk18;
     uint64_t unk20;
 };
@@ -7196,7 +7196,7 @@ struct HandleArray {
         BSTArrayBase_dtor(&count);
     }
     uint64_t slot00;
-    uint64_t slot08;
+    uint64_t HandleA_pBuffer;
     uint64_t slot10;
     uint64_t slot18;
     uint32_t count;

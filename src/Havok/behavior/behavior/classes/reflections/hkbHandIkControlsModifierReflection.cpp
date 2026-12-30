@@ -27,15 +27,15 @@ void finishLoadedObjecthkbHandIkControlsModifier(void* object)
 
 // @f4 0x141de45b0
 namespace ns_cleanupLoadedObjecthkbHandIkControlsModifier {
-struct Object;
+struct hkbHandIkControlsModifier;
 
-struct Object
+struct hkbHandIkControlsModifier
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthkbHandIkControlsModifier(Object* p)
+void cleanupLoadedObjecthkbHandIkControlsModifier(hkbHandIkControlsModifier* p)
 {
     p->vf0(0);
 }

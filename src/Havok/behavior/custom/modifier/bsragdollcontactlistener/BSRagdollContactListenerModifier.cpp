@@ -99,12 +99,12 @@ BSRagdollContactListenerModifier* BSRagdollContactListenerModifier_ctor_hkFinish
 
 // @f4 0x141f71de0
 namespace ns_BSRagdollContactListenerModifier_dtor {
-class Shared
+class hkReferencedObject
 {
 public:
 	virtual void v0();
 	virtual void v1();
-	virtual void v2();
+	virtual void getClassType();
 	virtual void Destroy();
 
 	union
@@ -150,13 +150,13 @@ class BSRagdollContactListenerModifier : public hkBase_hkbNode_dtor
 public:
     virtual ~BSRagdollContactListenerModifier() throw();
 
-    Shared* shared60;     // 0x60
-    Shared* shared68;     // 0x68
+    hkReferencedObject* shared60;     // 0x60
+    hkReferencedObject* shared68;     // 0x68
 };
 
 BSRagdollContactListenerModifier::~BSRagdollContactListenerModifier() throw()
 {
-    Shared** p = &shared68;
+    hkReferencedObject** p = &shared68;
     if (*p)
         (*p)->Release();
     *p = 0;

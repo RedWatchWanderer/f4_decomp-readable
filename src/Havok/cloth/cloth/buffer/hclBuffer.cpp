@@ -129,22 +129,22 @@ namespace ns_hclBuffer_scalar_deleting_dtor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 struct hclBuffer;
-struct HavokAllocator
+struct hkMemoryAllocator
 {
-    virtual ~HavokAllocator();
+    virtual ~hkMemoryAllocator();
     virtual void* BlockAlloc(int32_t size);
     virtual void BlockFree(void* memory, int32_t size);
 };
 
 struct HavokMemoryRouter
 {
-    HavokAllocator* temporary;
-    HavokAllocator* heap;
-    HavokAllocator* debug;
-    HavokAllocator* solver;
+    hkMemoryAllocator* temporary;
+    hkMemoryAllocator* heap;
+    hkMemoryAllocator* debug;
+    hkMemoryAllocator* solver;
     void* userData;
     uint64_t stackAllocatorState[6];
-    HavokAllocator* objectAllocator;
+    hkMemoryAllocator* objectAllocator;
 };
 
 struct hclBuffer

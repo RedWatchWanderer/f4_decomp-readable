@@ -277,16 +277,16 @@ void Scaleform_RefCountImpl_Release(void* object);
 struct LoaderConfig
 {
     uint8_t unknown000[0x08];
-    void* unknown008;
-    void* unknown010;
+    void* pFileOpener_pObject;
+    void* pZLibSupport_pObject;
 };
 
 void Scaleform_GFx_Loader_LoaderConfig_dtor(LoaderConfig* object)
 {
-    void* first = object->unknown010;
+    void* first = object->pZLibSupport_pObject;
     if (first != NULL)
         Scaleform_RefCountImpl_Release(first);
-    void* second = object->unknown008;
+    void* second = object->pFileOpener_pObject;
     if (second != NULL)
         Scaleform_RefCountImpl_Release(second);
 }
@@ -321,26 +321,26 @@ void* Scaleform_Ptr_Scaleform_GFx_ResourceWeakLib_operator_assign_GFx_Loader(Obj
 
 // @f4 0x142040ed0
 namespace ns_Scaleform_RefCountBase_Scaleform_GFx_State_2_scalar_deleting_dtor {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImplCore_dtor(void*, int);
 
 void* Scaleform_RefCountBase_Scaleform_GFx_State_2_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -348,7 +348,7 @@ void* Scaleform_RefCountBase_Scaleform_GFx_State_2_scalar_deleting_dtor(void* ap
     Scaleform_RefCountImplCore_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -391,31 +391,31 @@ Loader* Scaleform_GFx_Loader_scalar_deleting_dtor(Loader* object, int flags)
 // @f4 0x142040f70
 namespace ns_Scaleform_GFx_ParseControl_scalar_deleting_dtor {
 struct ParseControl;
-struct Object2;
+struct MemoryHeap;
 
 struct ParseControl
 {
     void* m0; // +0x0
 };
 
-struct Object2
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object2* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_GFx_State_vftable[];
 void Scaleform_RefCountImplCore_dtor(ParseControl*, int);
 
@@ -425,7 +425,7 @@ void* Scaleform_GFx_ParseControl_scalar_deleting_dtor(ParseControl* apArg1, int 
     Scaleform_RefCountImplCore_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -434,14 +434,14 @@ void* Scaleform_GFx_ParseControl_scalar_deleting_dtor(ParseControl* apArg1, int 
 // @f4 0x142040fc0
 namespace ns_Scaleform_GFx_State_scalar_deleting_dtor {
 struct State;
-struct Object2;
+struct MemoryHeap;
 
 struct State
 {
     void* m0; // +0x0
 };
 
-struct Object2
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -458,7 +458,7 @@ struct Object2
     virtual void vf12(void*);
 };
 
-extern Object2* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_GFx_State_vftable[];
 void Scaleform_RefCountImplCore_dtor(State*, int);
 
@@ -676,16 +676,16 @@ void Scaleform_GFx_System_Destroy(void)
 // @f4 0x142041230
 namespace ns_Scaleform_GFx_URLBuilder_ExtractFilePath {
 // Scaleform::String: 8 bytes, union of DataDesc* or HeapTypeBits // src: PDB 1.10.155
-struct Scaleform_String_DataDesc;
+struct DataDesc;
 struct String {
   union {
-    Scaleform_String_DataDesc *pData;
+    DataDesc *pData;
     unsigned __int64 HeapTypeBits;
   } ___u0;
 };
 
 // DataDesc: Size (8 bytes), RefCount (4 bytes volatile int), Data[1] // src: PDB 1.10.155
-struct Scaleform_String_DataDesc {
+struct DataDesc {
   unsigned __int64 Size;
   long RefCount;
   char Data[1];
@@ -717,7 +717,7 @@ bool __fastcall Scaleform_GFx_URLBuilder_ExtractFilePath(String *ppath) {
     String temp;
     const String *sub = Scaleform_String_Substring(ppath, &temp, 0, index + 1);
     Scaleform_String_operator_assign_SF_String(ppath, sub);
-    Scaleform_String_DataDesc *desc = (Scaleform_String_DataDesc *)(temp.___u0.HeapTypeBits & ~(unsigned __int64)3);
+    DataDesc *desc = (DataDesc *)(temp.___u0.HeapTypeBits & ~(unsigned __int64)3);
     if (_InterlockedDecrement(&desc->RefCount) == 0) {
       void *heapPtr = (void *)Scaleform_Memory_pGlobalHeap;
       void **vtable = (void **)*(void **)heapPtr;
@@ -1216,19 +1216,19 @@ struct Value
     uint64_t m_data;
 };
 
-struct Self
+struct Log
 {
     virtual void V0();
-    virtual void V1(Value* v, void* a2, void* a3);
+    virtual void LogMessageVarg(Value* v, void* a2, void* a3);
 };
 
-void Scaleform_Log_LogError(Self* self, void* fmt, ...)
+void Scaleform_Log_LogError(Log* self, void* fmt, ...)
 {
     Value v;
     v.m_type = 0x31000;
     va_list ap;
     va_start(ap, fmt);
-    self->V1(&v, fmt, ap);
+    self->LogMessageVarg(&v, fmt, ap);
     va_end(ap);
 }
 }   // namespace ns_Scaleform_Log_LogError
@@ -1356,9 +1356,9 @@ namespace ns_Scaleform_GFx_StateBag_SetState {
 class Target
 {
 public:
-    virtual void Slot0();
+    virtual void GetStateBagImpl();
     virtual void Slot1();
-    virtual void Slot2(uint32_t arg1, void* arg2);
+    virtual void SetState(uint32_t arg1, void* arg2);
 };
 
 class StateBag
@@ -1373,7 +1373,7 @@ void StateBag::Scaleform_GFx_StateBag_SetState(uint32_t state, void* pstate)
 {
     Target* target = GetTarget();
     if (target)
-        target->Slot2(state, pstate);
+        target->SetState(state, pstate);
 }
 }   // namespace ns_Scaleform_GFx_StateBag_SetState
 

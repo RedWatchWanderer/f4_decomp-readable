@@ -583,24 +583,24 @@ struct PointerArray
     uint64_t count;
 };
 
-struct VirtualObject
+struct MemoryHeap
 {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void unknown048();
     virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060(void* memory);
+    virtual void Realloc();
+    virtual void Free(void* memory);
 };
 
-extern VirtualObject* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_Array_dtor_Filter(PointerArray* array)
 {
@@ -615,7 +615,7 @@ void Scaleform_Array_dtor_Filter(PointerArray* array)
         --remaining;
     }
     if (array->elements)
-        Scaleform_Memory_pGlobalHeap->unknown060(array->elements);
+        Scaleform_Memory_pGlobalHeap->Free(array->elements);
 }
 }   // namespace ns_Scaleform_Array_dtor_Filter
 
@@ -682,7 +682,7 @@ struct PointerArray
     uint64_t count;
 };
 
-struct VirtualObject
+struct MemoryHeap
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -699,7 +699,7 @@ struct VirtualObject
     virtual void unknown060(void* memory);
 };
 
-extern VirtualObject* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ArrayData_dtor_Filter(PointerArray* array)
 {
@@ -728,7 +728,7 @@ struct PointerArray
     uint64_t count;
 };
 
-struct VirtualObject
+struct MemoryHeap
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -745,7 +745,7 @@ struct VirtualObject
     virtual void unknown060(void* memory);
 };
 
-extern VirtualObject* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ArrayDataBase_dtor_Filter(PointerArray* array)
 {
@@ -767,31 +767,31 @@ void Scaleform_ArrayDataBase_dtor_Filter(PointerArray* array)
 // @f4 0x142327f30
 namespace ns_Scaleform_Render_DisplacementMapFilter_dtor {
 struct DisplacementMapFilter;
-class Image;
+class RefCountVImpl;
 
 struct DisplacementMapFilter
 {
 	char pad00[0x18];
-	Image* DisplacementMap;
+	RefCountVImpl* DisplacementMap;
 };
 
-class Image
+class RefCountVImpl
 {
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
+	virtual void AddRef();
+	virtual void Release();
 };
 
 void Scaleform_RefCountImplCore_dtor(DisplacementMapFilter*);
 
 void Scaleform_Render_DisplacementMapFilter_dtor(DisplacementMapFilter* apThis)
 {
-	Image* p182 = apThis->DisplacementMap;
+	RefCountVImpl* p182 = apThis->DisplacementMap;
 	if (p182)
 	{
-	p182->V2();
+	p182->Release();
 	}
 	Scaleform_RefCountImplCore_dtor(apThis);
 }
@@ -818,7 +818,7 @@ extern char Scaleform_Render_FilterSet_vftable;
 
 // The allocator functor used by the array.  src: RTTI (its virtual
 // deallocate is slot 12, at offset 0x60 in the vtable).
-class IArrayAllocator {
+class MemoryHeap {
 public:
     virtual void slot00() = 0;
     virtual void slot01() = 0;
@@ -836,7 +836,7 @@ public:
 };
 
 // The global functor instance.  src: the code that loads it as a virtual call.
-extern IArrayAllocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // One graph node: a vtable, the array of owned children and one owned child.
 // src: reasoned (layout from the destructor's field accesses).
@@ -929,17 +929,17 @@ class MemoryHeap
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
-	virtual void Unknown04();
-	virtual void Unknown05();
-	virtual void Unknown06();
-	virtual void Unknown07();
-	virtual void Unknown08();
+	virtual void CreateArena();
+	virtual void DestroyArena();
+	virtual void ArenaIsEmpty();
+	virtual void CreateHeap();
+	virtual void SetLimitHandler();
+	virtual void SetLimit();
+	virtual void AddRef();
+	virtual void Release();
 	virtual void Unknown09();
 	virtual void Unknown10();
-	virtual void Unknown11();
+	virtual void Realloc();
 	virtual void Deallocate(void* apMemory);
 };
 
@@ -957,11 +957,11 @@ void* Scaleform_RefCountBase_Scaleform_Render_FilterSet_2_scalar_deleting_dtor(v
 
 // @f4 0x142328120
 namespace ns_Scaleform_Render_BevelFilter_scalar_deleting_dtor {
-class Heap
+class MemoryHeap
 {
 public:
     virtual void Unknown00();
-    virtual void Unknown08();
+    virtual void Release();
     virtual void Unknown10();
     virtual void Unknown18();
     virtual void Unknown20();
@@ -975,7 +975,7 @@ public:
     virtual void Free(void* memory);   // 0x60
 };
 
-extern Heap* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // Stand-in for the destroyed type; its destructor is Scaleform_RefCountImplCore_dtor.
 class Object_Scaleform_RefCountImplCore_dtor
@@ -1000,7 +1000,7 @@ void* Object_Scaleform_RefCountImplCore_dtor::Scaleform_Render_BevelFilter_scala
 
 // @f4 0x142328160
 namespace ns_Scaleform_Render_CacheAsBitmapFilter_scalar_deleting_dtor {
-struct Scaleform_Render_CacheAsBitmapFilter_scalar_deleting_dtor_Heap {
+struct MemoryHeap {
     virtual void Unknown00();
     virtual void Unknown01();
     virtual void Unknown02();
@@ -1020,7 +1020,7 @@ struct Scaleform_Render_CacheAsBitmapFilter_scalar_deleting_dtor_Object;
 
 void Scaleform_RefCountImplCore_dtor(Scaleform_Render_CacheAsBitmapFilter_scalar_deleting_dtor_Object* object);
 
-extern Scaleform_Render_CacheAsBitmapFilter_scalar_deleting_dtor_Heap* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // Scalar deleting destructor: runs the destructor body and frees the object on request.
 Scaleform_Render_CacheAsBitmapFilter_scalar_deleting_dtor_Object* Scaleform_Render_CacheAsBitmapFilter_scalar_deleting_dtor(Scaleform_Render_CacheAsBitmapFilter_scalar_deleting_dtor_Object* object, uint32_t flags)
@@ -1087,7 +1087,7 @@ extern "C" DisplacementMapFilter* Scaleform_Render_DisplacementMapFilter_scalar_
 // @f4 0x142328240
 namespace ns_Scaleform_Render_FilterSet_scalar_deleting_dtor {
 // The global heap; slot 12 frees a block.
-class ScaleformMemoryHeap {
+class MemoryHeap {
 public:
     virtual void Unknown00();
     virtual void Unknown01();
@@ -1108,7 +1108,7 @@ struct GraphNode;
 
 void ReleaseGraphNodeChildren(GraphNode* node);
 
-extern ScaleformMemoryHeap* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // src: reasoned name (releases the node's children, then frees it from the global heap when flag bit 0 is set)
 void* GraphNode_Destroy(GraphNode* object, unsigned int flags)
@@ -1281,18 +1281,18 @@ struct BevelFilter;
 class ShaderManager {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void Unk09();
     virtual void Unk0a();
-    virtual void Unk0b();
-    virtual void Unk0c();
+    virtual void Realloc();
+    virtual void Free();
     virtual void Unk0d();
     virtual void Unk0e();
     virtual MemoryHeap* GetAllocator(BevelFilter* desc);
@@ -2065,16 +2065,16 @@ extern char Scaleform_RefCountImplCore_vftable;
 extern char Scaleform_Render_CacheAsBitmapFilter_vftable;
 extern void* Scaleform_Memory_pGlobalHeap;
 
-struct AllocatorBase {
+struct MemoryHeap {
     virtual void slot0() {}
-    virtual void slot1() {}
-    virtual void slot2() {}
-    virtual void slot3() {}
-    virtual void slot4() {}
-    virtual void slot5() {}
-    virtual void slot6() {}
-    virtual void slot7() {}
-    virtual void slot8() {}
+    virtual void CreateArena() {}
+    virtual void DestroyArena() {}
+    virtual void ArenaIsEmpty() {}
+    virtual void CreateHeap() {}
+    virtual void SetLimitHandler() {}
+    virtual void SetLimit() {}
+    virtual void AddRef() {}
+    virtual void Release() {}
     virtual void slot9() {}
     virtual void* Allocate(unsigned int size, unsigned int flags) { return 0; }
 };
@@ -2125,7 +2125,7 @@ void FilterSet::SetCacheAsBitmap(bool enable) {
         if (state != 0)
             return;
         if (!pCacheAsBitmapFilter) {
-            AllocatorBase* allocator = (AllocatorBase*)Scaleform_Memory_pGlobalHeap;
+            MemoryHeap* allocator = (MemoryHeap*)Scaleform_Memory_pGlobalHeap;
             void* memory = allocator->Allocate(0x18, 0);
             CacheAsBitmapFilter* object;
             if (memory) {

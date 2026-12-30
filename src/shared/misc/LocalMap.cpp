@@ -1635,12 +1635,12 @@ struct InterlockedWord4At8 {
 class DispatchInterface_4c {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
-class DispatchInterface_37 {
+class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 
 void ScopedCull_dtor(uint64_t self)
@@ -1655,7 +1655,7 @@ void ScopedCull_dtor(uint64_t self)
         const uint32_t atomicValue461 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value291)->value));
         if (!(atomicValue461 != 0)) {
             const uint64_t value521 = *reinterpret_cast<const uint64_t*>(value291);
-            reinterpret_cast<DispatchInterface_37*>(value291)->Invoke();
+            reinterpret_cast<NiRefObject*>(value291)->DeleteThis();
         }
     }
     const uint64_t value581 = *reinterpret_cast<const uint64_t*>(self + 0x8);
@@ -1663,7 +1663,7 @@ void ScopedCull_dtor(uint64_t self)
         const uint32_t atomicValue671 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value581)->value));
         if (!(atomicValue671 != 0)) {
             const uint64_t value731 = *reinterpret_cast<const uint64_t*>(value581);
-            reinterpret_cast<DispatchInterface_4c*>(value581)->Invoke();
+            reinterpret_cast<DispatchInterface_4c*>(value581)->DeleteThis();
         }
     }
 }
@@ -1671,29 +1671,29 @@ void ScopedCull_dtor(uint64_t self)
 
 // @f4 0x1401df7f0
 namespace ns_BSTSmartPointer_operator_assign_LocalMapCamera {
-struct RefObject
+struct DefaultState
 {
     virtual void unknown000(uint32_t decrement) = 0;
     uint8_t unknown008[0x8];
-    long refCount;
+    long uiRefCount;
 };
 
 struct RefPointerSlot
 {
-    RefObject* pointer;
+    DefaultState* pointer;
 };
 
-RefPointerSlot* BSTSmartPointer_operator_assign_LocalMapCamera(RefPointerSlot* self, RefObject* apRhs)
+RefPointerSlot* BSTSmartPointer_operator_assign_LocalMapCamera(RefPointerSlot* self, DefaultState* apRhs)
 {
-    RefObject* previous = self->pointer;
+    DefaultState* previous = self->pointer;
     if (apRhs != previous)
     {
         if (apRhs != NULL)
-            _InterlockedIncrement(&apRhs->refCount);
+            _InterlockedIncrement(&apRhs->uiRefCount);
         self->pointer = apRhs;
         if (previous != NULL)
         {
-            if (_InterlockedDecrement(&previous->refCount) == 0)
+            if (_InterlockedDecrement(&previous->uiRefCount) == 0)
                 previous->unknown000(1);
         }
     }
@@ -1703,29 +1703,29 @@ RefPointerSlot* BSTSmartPointer_operator_assign_LocalMapCamera(RefPointerSlot* s
 
 // @f4 0x1401df830
 namespace ns_BSTSmartPointer_operator_assign_LocalMap {
-struct RefObject
+struct TESCameraState
 {
     virtual void unknown000(uint32_t decrement) = 0;
     uint8_t unknown008[0x8];
-    long refCount;
+    long uiRefCount;
 };
 
 struct RefPointerSlot
 {
-    RefObject* pointer;
+    TESCameraState* pointer;
 };
 
-RefPointerSlot* BSTSmartPointer_operator_assign_LocalMap(RefPointerSlot* self, RefObject* apRhs)
+RefPointerSlot* BSTSmartPointer_operator_assign_LocalMap(RefPointerSlot* self, TESCameraState* apRhs)
 {
-    RefObject* previous = self->pointer;
+    TESCameraState* previous = self->pointer;
     if (apRhs != previous)
     {
         if (apRhs != NULL)
-            _InterlockedIncrement(&apRhs->refCount);
+            _InterlockedIncrement(&apRhs->uiRefCount);
         self->pointer = apRhs;
         if (previous != NULL)
         {
-            if (_InterlockedDecrement(&previous->refCount) == 0)
+            if (_InterlockedDecrement(&previous->uiRefCount) == 0)
                 previous->unknown000(1);
         }
     }
@@ -1738,29 +1738,29 @@ namespace ns_NiPointer_BSShaderAccumulator_operator_assign {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+struct NiRefObject {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
+    long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* held;              // 0x00
+    NiRefObject* held;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSShaderAccumulator_operator_assign(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_BSShaderAccumulator_operator_assign(RefCell42a* self, NiRefObject* apObject)
 {
-    RefCounted42a* prev = self->held;
+    NiRefObject* prev = self->held;
 
     if (prev != apObject) {
         if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->count);
+            _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
         if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
+            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
                 prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
@@ -1775,29 +1775,29 @@ namespace ns_NiPointer_NiCamera_operator_assign {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+struct NiRefObject {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
+    long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* held;              // 0x00
+    NiRefObject* held;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiCamera_operator_assign(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_NiCamera_operator_assign(RefCell42a* self, NiRefObject* apObject)
 {
-    RefCounted42a* prev = self->held;
+    NiRefObject* prev = self->held;
 
     if (prev != apObject) {
         if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->count);
+            _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
         if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
+            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
                 prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
@@ -3599,21 +3599,21 @@ void BSTArrayInternal_SwapItems_TESObjectCELL_8_Swap(void** a, void** b)
 
 // @f4 0x1401e1070
 namespace ns_TESCameraState_Update {
-struct CameraState
+struct TESCameraState
 {
-    virtual ~CameraState();
+    virtual ~TESCameraState();
 
     void* owningCamera;
-    long referenceCount;
+    long uiRefCount;
 };
 
-void TESCameraState_Update(CameraState*, CameraState** aspNextState)
+void TESCameraState_Update(TESCameraState*, TESCameraState** aspNextState)
 {
-    CameraState* state = *aspNextState;
+    TESCameraState* state = *aspNextState;
     if (state)
     {
         *aspNextState = 0;
-        if (_InterlockedDecrement(&state->referenceCount) == 0)
+        if (_InterlockedDecrement(&state->uiRefCount) == 0)
             delete state;
     }
 }

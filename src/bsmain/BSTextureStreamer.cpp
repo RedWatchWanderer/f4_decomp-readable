@@ -441,11 +441,11 @@ void BSTextureStreamer_InitSDM()
 
 // @f4 0x141caee20
 namespace ns_BSTextureStreamer_KillSDM {
-class SharedObjectForShutdown {
+class Manager {
 public:
     virtual void Destroy(bool releaseStorage);
 };
-extern SharedObjectForShutdown* BSTSingletonSDMBase_pinstanceS_BSTextureStreamer;
+extern Manager* BSTSingletonSDMBase_pinstanceS_BSTextureStreamer;
 
 // src: REASONED; Runs the virtual destructor and clears the static pointer.
 void BSTextureStreamer_KillSDM() {
@@ -1337,8 +1337,8 @@ public:
                              unsigned int auiPriority, volatile unsigned int* apuiTags,
                              unsigned int* apuiTagVals, BSEventFlag* apEventFlag);
 
-    int unk08;
-    unsigned int unk0c;
+    int uiTotalSize;
+    unsigned int uiFlags;
 };
 
 // The stream's private detail object.
@@ -1428,7 +1428,7 @@ bool BSTextureStreamer::ReadState::BeginMipIteration(BSTextureStreamer::Stream& 
     uiFetchingChunk = arStream.uiCurrentChunk;
 
     BSResourceStream* pStream = spStream;
-    if ((pStream->unk0c & 1) == 0)
+    if ((pStream->uiFlags & 1) == 0)
         pStream->DoBeginRead(pBuffers[0], uiToFetch, uiOffset, uiPriority, uiTags, uiTagVals, arStream.pEventFlag);
 
     arStream.pStreamDetail->FUN_03(0);
@@ -1446,17 +1446,17 @@ struct BSEventFlag;
 struct BSResourceStream
 {
     virtual void reserved00() = 0;
-    virtual void reserved08() = 0;
-    virtual void reserved10() = 0;
-    virtual void reserved18() = 0;
-    virtual void reserved20() = 0;
-    virtual void reserved28() = 0;
-    virtual void reserved30() = 0;
-    virtual void reserved38() = 0;
-    virtual void reserved40() = 0;
-    virtual void reserved48() = 0;
-    virtual void reserved50() = 0;
-    virtual void reserved58() = 0;
+    virtual void DoOpen() = 0;
+    virtual void DoClose() = 0;
+    virtual void DoGetKey() = 0;
+    virtual void DoGetInfo() = 0;
+    virtual void DoClone() = 0;
+    virtual void DoRead() = 0;
+    virtual void DoReadAt() = 0;
+    virtual void DoWrite() = 0;
+    virtual void DoSeek() = 0;
+    virtual void DoSetEndOfStream() = 0;
+    virtual void DoPrefetchAt() = 0;
     virtual void DoStartTaggedPrioritizedRead(void* buffer, unsigned __int64 toFetch, unsigned __int64 pos, unsigned int priority, volatile unsigned int* tags, unsigned int* tagVals, void* eventFlag) = 0;
 
     virtual void DoWaitTags(unsigned int* tags, unsigned int tagValue, void* eventFlag) = 0;
@@ -1615,17 +1615,17 @@ struct BSEventFlag;
 struct BSResourceStream
 {
     virtual void reserved00() = 0;
-    virtual void reserved08() = 0;
-    virtual void reserved10() = 0;
-    virtual void reserved18() = 0;
-    virtual void reserved20() = 0;
-    virtual void reserved28() = 0;
-    virtual void reserved30() = 0;
-    virtual void reserved38() = 0;
-    virtual void reserved40() = 0;
-    virtual void reserved48() = 0;
-    virtual void reserved50() = 0;
-    virtual void reserved58() = 0;
+    virtual void DoOpen() = 0;
+    virtual void DoClose() = 0;
+    virtual void DoGetKey() = 0;
+    virtual void DoGetInfo() = 0;
+    virtual void DoClone() = 0;
+    virtual void DoRead() = 0;
+    virtual void DoReadAt() = 0;
+    virtual void DoWrite() = 0;
+    virtual void DoSeek() = 0;
+    virtual void DoSetEndOfStream() = 0;
+    virtual void DoPrefetchAt() = 0;
     virtual void DoStartTaggedPrioritizedRead(void* buffer, unsigned __int64 toFetch, unsigned __int64 pos, unsigned int priority, volatile unsigned int* tags, unsigned int* tagVals, void* eventFlag) = 0;
 
     virtual void DoWaitTags(unsigned int* tags, unsigned int tagValue, void* eventFlag) = 0;
@@ -8642,27 +8642,27 @@ struct StreamedLoad {
 };
 } // namespace BSTextureStreamer
 
-class TextureLoader {
+class IRendererResourceManager {
 public:
   virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-  virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-  virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
-  virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-  virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
-  virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
-  virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+  virtual void CreateTriShapeRendererData(); virtual void CreateSubIndexTriShape(); virtual void IncRefTriShape(); virtual void DecRefTriShape();
+  virtual void v08(); virtual void v09(); virtual void IncRefDynamicTriShape(); virtual void DecRefDynamicTriShape();
+  virtual void ConvertBSTriShapeToBSDynamicTriShape(); virtual void ApplyMaterials(); virtual void SetTriShapeStreamDynamicFlags(); virtual void CreateParticleShape();
+  virtual void IncRefParticleShape(); virtual void DecRefParticleShape(); virtual void CreateLineShape(); virtual void v19();
+  virtual void v20(); virtual void v21(); virtual void IncRefLines(); virtual void DecRefLines();
+  virtual void IncRefDynamicLines(); virtual void DecRefDynamicLines(); virtual void LoadTexture(); virtual void CreateStreamingTexture();
   virtual void LoadStreamed(NiTexture *apTexture,
                             BSTextureStreamer::StreamedLoad *apLoad) throw();
-  virtual void v29();
+  virtual void CreateStreamingTextureArraySlice();
   virtual void LoadStreamedSlice(NiTexture *apTexture,
                                  BSTextureStreamer::StreamedLoad *apLoad,
                                  unsigned auiSlice) throw();
 };
-extern TextureLoader *IRendererResourceManager_pInstance;
-inline void LoadStreamedNoThrow(TextureLoader *apLoader, NiTexture *apTexture, BSTextureStreamer::StreamedLoad *apLoad) throw() {
+extern IRendererResourceManager *IRendererResourceManager_pInstance;
+inline void LoadStreamedNoThrow(IRendererResourceManager *apLoader, NiTexture *apTexture, BSTextureStreamer::StreamedLoad *apLoad) throw() {
   apLoader->LoadStreamed(apTexture, apLoad);
 }
-inline void LoadStreamedSliceNoThrow(TextureLoader *apLoader, NiTexture *apTexture, BSTextureStreamer::StreamedLoad *apLoad, unsigned auiSlice) throw() {
+inline void LoadStreamedSliceNoThrow(IRendererResourceManager *apLoader, NiTexture *apTexture, BSTextureStreamer::StreamedLoad *apLoad, unsigned auiSlice) throw() {
   apLoader->LoadStreamedSlice(apTexture, apLoad, auiSlice);
 }
 
@@ -10466,12 +10466,12 @@ uint64_t BSTextureStreamer_LocalHeap_InsertFreeBlock(uint64_t self, uint64_t apF
 // @f4 0x141cb7b80
 namespace ns_BSTSingletonSDM_KillSDM_BSTextureStreamer {
 // BSTextureStreamer::Manager: the singleton object (destroyed through its virtual destructor).
-class BSTextureStreamer_Manager {
+class Manager {
 public:
-    virtual ~BSTextureStreamer_Manager();
+    virtual ~Manager();
 };
 
-extern BSTextureStreamer_Manager* BSTSingletonSDMBase_pinstanceS_BSTextureStreamer_global;  // the singleton, constructed in a static buffer
+extern Manager* BSTSingletonSDMBase_pinstanceS_BSTextureStreamer_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDM<BSTextureStreamer::Manager,BSTSingletonSDMOpStaticBuffer>
 struct BSTextureStreamer_ManagerSDM {
@@ -10483,7 +10483,7 @@ struct BSTextureStreamer_ManagerSDM {
 void BSTextureStreamer_ManagerSDM::KillSDM()
 {
     if (BSTSingletonSDMBase_pinstanceS_BSTextureStreamer_global) {
-        BSTSingletonSDMBase_pinstanceS_BSTextureStreamer_global->~BSTextureStreamer_Manager();
+        BSTSingletonSDMBase_pinstanceS_BSTextureStreamer_global->~Manager();
         BSTSingletonSDMBase_pinstanceS_BSTextureStreamer_global = nullptr;
     }
 }
@@ -10492,12 +10492,12 @@ void BSTextureStreamer_ManagerSDM::KillSDM()
 // @f4 0x141cb7bb0
 namespace ns_BSTSingletonSDMBase_KillSDM_BSTextureStreamer {
 // BSTextureStreamer::Manager: the singleton object (destroyed through its virtual destructor).
-class BSTextureStreamer_Manager {
+class Manager {
 public:
-    virtual ~BSTextureStreamer_Manager();
+    virtual ~Manager();
 };
 
-extern BSTextureStreamer_Manager* BSTSingletonSDMBase_pinstanceS_BSTextureStreamer_global;  // the singleton, constructed in a static buffer
+extern Manager* BSTSingletonSDMBase_pinstanceS_BSTextureStreamer_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<BSTextureStreamer::Manager,BSTSingletonSDMOpStaticBuffer<BSTextureStreamer::Manager>>>
 struct BSTextureStreamer_ManagerSDMBase {
@@ -10509,7 +10509,7 @@ struct BSTextureStreamer_ManagerSDMBase {
 void BSTextureStreamer_ManagerSDMBase::KillSDM()
 {
     if (BSTSingletonSDMBase_pinstanceS_BSTextureStreamer_global) {
-        BSTSingletonSDMBase_pinstanceS_BSTextureStreamer_global->~BSTextureStreamer_Manager();
+        BSTSingletonSDMBase_pinstanceS_BSTextureStreamer_global->~Manager();
         BSTSingletonSDMBase_pinstanceS_BSTextureStreamer_global = nullptr;
     }
 }
@@ -11067,7 +11067,7 @@ struct TextureRequest
 struct TextureModifyBatch
 {
     virtual void v0();
-    virtual void v1();
+    virtual void AllocRequest();
     virtual void Finish();      // 0x10
     TextureRequest* pHead;                 // 0x8
     TextureRequest** ppTail;                // 0x10
@@ -11100,7 +11100,7 @@ void BSTextureStreamer_Manager_ReleaseBatch(Processor* self, TextureModifyBatch*
 
 // @f4 0x141cb9070
 namespace ns_BSTextureStreamer_Manager_ReleaseRequest {
-struct vc0 {
+struct NiRefObject {
     virtual void s0();
     virtual void s1();
 };
@@ -11132,7 +11132,7 @@ void BSTextureStreamer_Manager_ReleaseRequest(__int64 self, uint8_t** apReq)
         *(void**)(req + 0xc8) = (void*)(uintptr_t)zero;
         long n = _InterlockedDecrement((long*)((uint8_t*)obj + 8));
         if (n == 0) {
-            ((vc0*)obj)->s1();
+            ((NiRefObject*)obj)->s1();
         }
     }
 
@@ -12083,12 +12083,12 @@ void BSTextureStreamer_zlibStreamDetail_SetAvailableIn(zlibStreamDetail* object,
 
 // @f4 0x141cba0e0
 namespace ns_BSTextureStreamer_Stream_SetAvailableOut {
-struct Target
+struct StreamDetailI
 {
     virtual void unk00();
-    virtual void unk01();
-    virtual void unk02();
-    virtual void unk03();
+    virtual void SetAllocators();
+    virtual void SetTotalOut();
+    virtual void SetAvailableIn();
     virtual void Call(); // slot 4
 };
 
@@ -12096,7 +12096,7 @@ struct Stream
 {
     void BSTextureStreamer_Stream_SetAvailableOut();
 
-    Target* target; // 0x00
+    StreamDetailI* target; // 0x00
 };
 
 // Forwards to the target.
@@ -12156,14 +12156,14 @@ void SetQwordBitAt90Mask1(uint64_t* fields, bool enabled) {
 
 // @f4 0x141cba130
 namespace ns_BSTextureStreamer_Stream_SetInputBuffer {
-struct Target
+struct StreamDetailI
 {
     virtual void unk00();
-    virtual void unk01();
-    virtual void unk02();
-    virtual void unk03();
-    virtual void unk04();
-    virtual void unk05();
+    virtual void SetAllocators();
+    virtual void SetTotalOut();
+    virtual void SetAvailableIn();
+    virtual void SetAvailableOut();
+    virtual void InputAvailable();
     virtual void Call(); // slot 6
 };
 
@@ -12171,7 +12171,7 @@ struct Stream
 {
     void BSTextureStreamer_Stream_SetInputBuffer();
 
-    Target* target; // 0x00
+    StreamDetailI* target; // 0x00
 };
 
 // Forwards to the target.
@@ -12245,19 +12245,19 @@ void BSTIntrusiveRBTree_RightLeft_SetOtherSide_TextureRequest(TextureRequest* ap
 
 // @f4 0x141cba1b0
 namespace ns_BSTextureStreamer_Stream_SetOutputBuffer {
-struct Target
+struct StreamDetailI
 {
     virtual void unk00();
-    virtual void unk01();
-    virtual void unk02();
-    virtual void unk03();
-    virtual void unk04();
-    virtual void unk05();
-    virtual void unk06();
-    virtual void unk07();
-    virtual void unk08();
-    virtual void unk09();
-    virtual void unk0A();
+    virtual void SetAllocators();
+    virtual void SetTotalOut();
+    virtual void SetAvailableIn();
+    virtual void SetAvailableOut();
+    virtual void InputAvailable();
+    virtual void SetInputBuffer();
+    virtual void InitStream();
+    virtual void Uninitialize();
+    virtual void Reset();
+    virtual void GetTotalOut();
     virtual void Call(); // slot 11
 };
 
@@ -12265,7 +12265,7 @@ struct Stream
 {
     void BSTextureStreamer_Stream_SetOutputBuffer();
 
-    Target* target; // 0x00
+    StreamDetailI* target; // 0x00
 };
 
 // Forwards to the target.
@@ -12429,10 +12429,10 @@ void BSTIntrusiveRBTree_RightLeft_SetThisSide_TextureRequest(TextureRequest* apP
 
 // @f4 0x141cba2b0
 namespace ns_BSTextureStreamer_Stream_SetTotalOut {
-struct Target
+struct StreamDetailI
 {
     virtual void unk00();
-    virtual void unk01();
+    virtual void SetAllocators();
     virtual void Call(); // slot 2
 };
 
@@ -12440,7 +12440,7 @@ struct Stream
 {
     void BSTextureStreamer_Stream_SetTotalOut();
 
-    Target* target; // 0x00
+    StreamDetailI* target; // 0x00
 };
 
 // Forwards to the target.

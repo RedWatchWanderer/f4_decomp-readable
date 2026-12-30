@@ -127,10 +127,10 @@ void Movement_TypeData_Read(int64_t self,int64_t *arStream)
 }
 
 // @f4 0x14255ad60
-struct IdleThresholds_Write_Struct {
-    float unk00;
-    float unk04;
-    float unk08;
+struct IdleThresholds {
+    float fDirectionThreshold;
+    float fSpeedThreshold;
+    float fRotationSpeedThreshold;
 };
 
 struct IdleThresholds_Write_VTable {
@@ -142,14 +142,14 @@ struct IdleThresholds_Write_Target {
     IdleThresholds_Write_VTable* vtable;
 };
 
-extern "C" void IdleThresholds_Write(IdleThresholds_Write_Struct* self, IdleThresholds_Write_Target* arStream)
+extern "C" void IdleThresholds_Write(IdleThresholds* self, IdleThresholds_Write_Target* arStream)
 {
     IdleThresholds_Write_VTable* vtable = arStream->vtable;
-    vtable->unk08(arStream, self->unk00);
+    vtable->unk08(arStream, self->fDirectionThreshold);
     vtable = arStream->vtable;
-    vtable->unk08(arStream, self->unk04);
+    vtable->unk08(arStream, self->fSpeedThreshold);
     vtable = arStream->vtable;
-    vtable->unk08(arStream, self->unk08);
+    vtable->unk08(arStream, self->fRotationSpeedThreshold);
 }
 
 // @f4 0x14255adb0

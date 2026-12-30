@@ -13,14 +13,14 @@ void cleanupLoadedObjecthclBonePlanesConstraintSetBonePlane()
 namespace ns_cleanupLoadedObjecthclBonePlanesConstraintSet {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hclBonePlanesConstraintSet;
 
-struct Object
+struct hclBonePlanesConstraintSet
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthclBonePlanesConstraintSet(Object* p)
+void cleanupLoadedObjecthclBonePlanesConstraintSet(hclBonePlanesConstraintSet* p)
 {
     p->vf0(0);
 }

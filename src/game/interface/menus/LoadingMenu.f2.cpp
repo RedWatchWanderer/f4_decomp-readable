@@ -301,18 +301,18 @@ struct SceneBound {
   float radius;
 };
 // Keep the live count next to the vfptr in an 8-aligned base.
-struct LoadingSceneRef {
-  virtual ~LoadingSceneRef();
+struct NiRefObject {
+  virtual ~NiRefObject();
   virtual void DeleteThis();
-  long references;
+  long m_uiRefCount;
   char objectData[0x24];
 };
-struct LoadingSceneNode : LoadingSceneRef {
+struct LoadingSceneNode : NiRefObject {
   SceneTransform local, world;
   SceneBound bound;
-  void retain() { _InterlockedIncrement(&references); }
+  void retain() { _InterlockedIncrement(&m_uiRefCount); }
   void release() {
-    if (!_InterlockedDecrement(&references))
+    if (!_InterlockedDecrement(&m_uiRefCount))
       DeleteThis();
   }
 };
@@ -368,7 +368,7 @@ inline float ClampZoom(float value, float low, float high) {
 }
 
 void LoadingMenu_AdjustZoom(LoadingModelView *view, float aDelta) throw() {
-  static_assert(offsetof(LoadingSceneNode, references) == 8, "references");
+  static_assert(offsetof(LoadingSceneNode, m_uiRefCount) == 8, "references");
   static_assert(offsetof(LoadingSceneNode, local) == 0x30, "local");
   static_assert(offsetof(LoadingSceneNode, bound) == 0xb0, "bound");
   float next =

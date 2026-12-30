@@ -43,12 +43,12 @@ public:
     T* pObject;
 };
 
-class IHeightQuery {
+class BSPathingSpace {
 public:
-    virtual void Unk00();
-    virtual void Unk01();
+    virtual void GetType();
+    virtual void IsEqual();
     virtual bool GetHeight(const NiPoint3& arLocation, float afRadius, float* apHeight) const;
-    virtual ~IHeightQuery();
+    virtual ~BSPathingSpace();
     volatile long uiRefCount;   // 08
 };
 
@@ -60,7 +60,7 @@ public:
     virtual void Read();
     virtual void FixupNumericID();
     virtual void IsEqual();
-    virtual void GetHeightQuery(BSTSmartPointer<IHeightQuery>& arspQuery) const;
+    virtual void GetHeightQuery(BSTSmartPointer<BSPathingSpace>& arspQuery) const;
     volatile long uiRefCount;   // 08
 };
 
@@ -90,7 +90,7 @@ bool PathBuilderFlight::ValidateFlightPathLocation(const PathingRequestFly& arRe
     float fnewHeight = real_ff7fffff;
     {
         BSTSmartPointer<BSPathingCell> spCell(arRequest.Start.GetCell());
-        BSTSmartPointer<IHeightQuery> spQuery;
+        BSTSmartPointer<BSPathingSpace> spQuery;
         spCell->GetHeightQuery(spQuery);
         spQuery->GetHeight(arLocation, afRadius, &fnewHeight);
     }

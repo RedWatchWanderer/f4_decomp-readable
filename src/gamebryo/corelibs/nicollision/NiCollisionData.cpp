@@ -17,7 +17,7 @@
 // @f4 0x141bdffb0
 namespace ns_NiCollisionData_CopyMembers {
 uint64_t NiCollisionObject_CopyMembers();
-class DispatchInterface_2d {
+class NiBoundingVolume {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -26,7 +26,7 @@ public:
     virtual void ReservedSlot4() = 0;
     virtual void ReservedSlot5() = 0;
     virtual void ReservedSlot6() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t Clone() = 0;
 };
 uint64_t NiCollisionData_SetModelSpaceABV(uint64_t, uint64_t);
 
@@ -41,7 +41,7 @@ uint64_t NiCollisionData_CopyMembers(NiCollisionData* self, NiCollisionData* pkD
     if (value6 == 0) {
         return static_cast<uint64_t>(value4);
     }
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_2d*>(value6)->Invoke();
+    const uint64_t callResult2 = reinterpret_cast<NiBoundingVolume*>(value6)->Clone();
     const uint64_t callResult3 = NiCollisionData_SetModelSpaceABV(reinterpret_cast<uint64_t>(pkDest), callResult2);
     return callResult3;
 }
@@ -341,8 +341,8 @@ namespace ns_NiCollisionData_dtor {
 extern const unsigned char NiCollisionData_vftable[];
 extern MemoryManager MemoryManager_Instance_cbuffer;extern int MemoryManager_Instance_uiinitFence;void MemoryManager_UpdateInitState(MemoryManager*,int*);
 inline void FreeBuffer(void* data){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.Deallocate(data,false);}
-struct Child{virtual void slot0();virtual void slot1();virtual void Delete(unsigned);};struct Owner{virtual void Delete(unsigned);};
-struct NiCollisionData{const void* vptr;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;Child* first;Child* second;Owner* third;void* field50;void* field58;void* buffer60;void* buffer68;void NiCollisionObject_dtor();void NiCollisionData_dtor();};
+struct NiBoundingVolume{virtual void LoadBinary();virtual void SaveBinary();virtual void Delete(unsigned);};struct NiOBBRoot{virtual void Delete(unsigned);};
+struct NiCollisionData{const void* vptr;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;NiBoundingVolume* first;NiBoundingVolume* second;NiOBBRoot* third;void* field50;void* field58;void* buffer60;void* buffer68;void NiCollisionObject_dtor();void NiCollisionData_dtor();};
 void NiCollisionData::NiCollisionData_dtor(){void* buffer=buffer60;vptr=NiCollisionData_vftable;FreeBuffer(buffer);FreeBuffer(buffer68);if(first)first->Delete(1);if(second)second->Delete(1);if(third)third->Delete(1);third=0;NiCollisionObject_dtor();}
 }   // namespace ns_NiCollisionData_dtor
 
@@ -738,8 +738,8 @@ struct Point{float x,y,z;Point(){}Point(float a,float b,float c):x(a),y(b),z(c){
 struct Matrix{float m00,m01,m02,m03,m10,m11,m12,m13,m20,m21,m22,m23;Point operator*(const Point& p)const{return Point(p.x*m00+p.y*m10+p.z*m20,p.x*m01+p.y*m11+p.z*m21,p.x*m02+p.y*m12+p.z*m22);}};
 struct NiCollisionData;
 struct Object{void* vtable;void* field08;void* field10;void* field18;void* field20;Object* parent;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;Matrix world;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;NiCollisionData* collision;};
-struct Target{virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void Update(void*,const Matrix&);};
-struct NiCollisionData{void* vtable;void* field08;Object* scene;Point localVelocity;Point worldVelocity;void* field30;void* collision;Target* target;void* field48;void* field50;void* field58;void* field60;void* field68;bool flag70,flag71;Object* NiCollisionData_FindAncestorWithCollisionData(Object*);void NiCollisionData_UpdateWorldData(Object*);};
+struct NiBoundingVolume{virtual void LoadBinary();virtual void SaveBinary();virtual void v2();virtual void Type();virtual void WhichObjectIntersect();virtual void Update(void*,const Matrix&);};
+struct NiCollisionData{void* vtable;void* field08;Object* scene;Point localVelocity;Point worldVelocity;void* field30;void* collision;NiBoundingVolume* target;void* field48;void* field50;void* field58;void* field60;void* field68;bool flag70,flag71;Object* NiCollisionData_FindAncestorWithCollisionData(Object*);void NiCollisionData_UpdateWorldData(Object*);};
 void NiCollisionData::NiCollisionData_UpdateWorldData(Object*){
  if(collision)target->Update(collision,scene->world);
  if(NiCollisionData_ms_bComputeWorldVelocity){Object* parent=scene->parent;if(parent){NiCollisionData* data=0;
@@ -842,7 +842,7 @@ void NiOBBRoot_Transform(NiOBBRoot* shape, void* transform);
 class Collector {
 public:
     virtual void v00();
-    virtual void v01();
+    virtual void TestCollision();
     virtual void Collide(NiOBBRoot* other, void* c, void* d, void* e, NiAVObject* f, uint32_t g, uint32_t h, void* i);
 };
 
@@ -1145,20 +1145,20 @@ void TransferStreamWord(PositionTrackingStream* os, void* value)
 // @f4 0x141be0fd0
 namespace ns_NiStreamLoadEnum_NiCollisionData_CollisionMode {
 // A byte stream.  src: reasoned name
-struct Stream {
+struct NiBinaryStream {
     virtual void Unknown00();
     virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
     virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x28
-    uint64_t position;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
 // The reader's stream sits at +0x398.  src: reasoned name
 struct Reader {
     char unknown000[0x398];
-    Stream* stream;
+    NiBinaryStream* stream;
 
     void NiStreamLoadEnum_NiCollisionData_CollisionMode(void* buffer);
 };
@@ -1166,28 +1166,28 @@ struct Reader {
 // Reads 4 bytes and moves the stream on by what was read.
 void Reader::NiStreamLoadEnum_NiCollisionData_CollisionMode(void* value)
 {
-    Stream* s = stream;
-    s->position += s->Read(value, 4);
+    NiBinaryStream* s = stream;
+    s->m_uiAbsoluteCurrentPos += s->Read(value, 4);
 }
 }   // namespace ns_NiStreamLoadEnum_NiCollisionData_CollisionMode
 
 // @f4 0x141be1000
 namespace ns_NiStreamLoadEnum_NiCollisionData_PropagationMode {
 // A byte stream.  src: reasoned name
-struct Stream {
+struct NiBinaryStream {
     virtual void Unknown00();
     virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
     virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x28
-    uint64_t position;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
 // The reader's stream sits at +0x398.  src: reasoned name
 struct Reader {
     char unknown000[0x398];
-    Stream* stream;
+    NiBinaryStream* stream;
 
     void NiStreamLoadEnum_NiCollisionData_PropagationMode(void* buffer);
 };
@@ -1195,29 +1195,29 @@ struct Reader {
 // Reads 4 bytes and moves the stream on by what was read.
 void Reader::NiStreamLoadEnum_NiCollisionData_PropagationMode(void* value)
 {
-    Stream* s = stream;
-    s->position += s->Read(value, 4);
+    NiBinaryStream* s = stream;
+    s->m_uiAbsoluteCurrentPos += s->Read(value, 4);
 }
 }   // namespace ns_NiStreamLoadEnum_NiCollisionData_PropagationMode
 
 // @f4 0x141be1030
 namespace ns_NiStreamSaveEnum_NiCollisionData_CollisionMode {
 // A byte stream.  src: reasoned name
-struct Stream {
+struct NiBinaryStream {
     virtual void Unknown00();
     virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
+    virtual void DoRead();
     virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x30
-    uint64_t position;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
 // The reader's stream sits at +0x3a0.  src: reasoned name
 struct Reader {
     char unknown000[0x3a0];
-    Stream* stream;
+    NiBinaryStream* stream;
 
     void NiStreamSaveEnum_NiCollisionData_CollisionMode(void* buffer);
 };
@@ -1225,29 +1225,29 @@ struct Reader {
 // Reads 4 bytes and moves the stream on by what was read.
 void Reader::NiStreamSaveEnum_NiCollisionData_CollisionMode(void* value)
 {
-    Stream* s = stream;
-    s->position += s->Read(value, 4);
+    NiBinaryStream* s = stream;
+    s->m_uiAbsoluteCurrentPos += s->Read(value, 4);
 }
 }   // namespace ns_NiStreamSaveEnum_NiCollisionData_CollisionMode
 
 // @f4 0x141be1060
 namespace ns_NiStreamSaveEnum_NiCollisionData_PropagationMode {
 // A byte stream.  src: reasoned name
-struct Stream {
+struct NiBinaryStream {
     virtual void Unknown00();
     virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
+    virtual void DoRead();
     virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x30
-    uint64_t position;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
 // The reader's stream sits at +0x3a0.  src: reasoned name
 struct Reader {
     char unknown000[0x3a0];
-    Stream* stream;
+    NiBinaryStream* stream;
 
     void NiStreamSaveEnum_NiCollisionData_PropagationMode(void* buffer);
 };
@@ -1255,8 +1255,8 @@ struct Reader {
 // Reads 4 bytes and moves the stream on by what was read.
 void Reader::NiStreamSaveEnum_NiCollisionData_PropagationMode(void* value)
 {
-    Stream* s = stream;
-    s->position += s->Read(value, 4);
+    NiBinaryStream* s = stream;
+    s->m_uiAbsoluteCurrentPos += s->Read(value, 4);
 }
 }   // namespace ns_NiStreamSaveEnum_NiCollisionData_PropagationMode
 

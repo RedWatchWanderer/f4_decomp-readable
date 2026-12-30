@@ -25,15 +25,15 @@ void finishLoadedObjecthkbRadialSelectorGenerator(void* object)
 
 // @f4 0x141def450
 namespace ns_cleanupLoadedObjecthkbRadialSelectorGenerator {
-struct Object;
+struct hkbRadialSelectorGenerator;
 
-struct Object
+struct hkbRadialSelectorGenerator
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthkbRadialSelectorGenerator(Object* p)
+void cleanupLoadedObjecthkbRadialSelectorGenerator(hkbRadialSelectorGenerator* p)
 {
     p->vf0(0);
 }

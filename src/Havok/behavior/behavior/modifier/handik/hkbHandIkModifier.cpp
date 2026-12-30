@@ -963,9 +963,9 @@ class hkContainerHeapAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 
@@ -1069,7 +1069,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -1079,7 +1079,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hkbHandIkModifier_operator_new(unsigned long long nbytes)
@@ -1150,7 +1150,7 @@ uint8_t* hkbHandIkModifier_Hand_operator_assign(uint8_t* self, uint8_t* a1)
 namespace ns_hkbHandIkModifier_InternalHandData_scalar_deleting_dtor {
 struct InternalHandData;
 struct Object2;
-struct Object3;
+struct hkMemoryAllocator;
 
 struct InternalHandData
 {
@@ -1163,14 +1163,14 @@ struct InternalHandData
 struct Object2
 {
     uint8_t pad0[0x58];
-    Object3* m58; // +0x58
+    hkMemoryAllocator* m58; // +0x58
 };
 
-struct Object3
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2(InternalHandData*, int);
+    virtual void blockAlloc();
+    virtual void blockFree(InternalHandData*, int);
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
@@ -1207,7 +1207,7 @@ InternalHandData* hkbHandIkModifier_InternalHandData_scalar_deleting_dtor(Intern
     if ((apArg2 & 1) != 0)
     {
         Object2* result = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        result->m58->vf2(apArg1, 0x80);
+        result->m58->blockFree(apArg1, 0x80);
     }
     return apArg1;
 }
@@ -1219,15 +1219,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkbHandIkModifier_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -1403,9 +1403,9 @@ class hkContainerHeapAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 

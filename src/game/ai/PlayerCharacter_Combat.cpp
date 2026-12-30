@@ -918,36 +918,36 @@ extern "C" void PlayerCharacter_UpdateCover(PlayerCharacter* player, float afDel
 
 // @f4 0x140efcc20
 namespace ns_PlayerCharacter_EnterIronSights {
-class RefCounted
+class TBO_InstanceData
 {
 public:
     virtual void* Destroy(uint32_t flags);
 
-    long refCount;
+    long uiRefCount;
 };
 
-class KeywordList
+class BGSKeywordForm
 {
 public:
     virtual void Slot00();
-    virtual bool HasKeyword(void* keyword, RefCounted* instance);
+    virtual bool HasKeyword(void* keyword, TBO_InstanceData* instance);
 };
 
 struct ActorData
 {
     uint8_t unk000[0x158];
-    KeywordList keywords;
+    BGSKeywordForm keywords;
 };
 
 struct LookupResult
 {
     ActorData* actor;
-    RefCounted* instance;
+    TBO_InstanceData* instance;
 
     void Release()
     {
-        RefCounted* current = instance;
-        if (current && _InterlockedDecrement(&current->refCount) == 0)
+        TBO_InstanceData* current = instance;
+        if (current && _InterlockedDecrement(&current->uiRefCount) == 0)
             current->Destroy(1);
     }
 };
@@ -1719,8 +1719,8 @@ struct PlayerCharacter;
 struct Object2;
 struct Object3;
 struct Object4;
-struct Object5;
-struct Object6;
+struct NiRefObject;
+struct TBO_InstanceData;
 
 struct PlayerCharacter
 {
@@ -1744,22 +1744,22 @@ struct Object3
 
 struct Object4
 {
-    Object6* m0; // +0x0
+    TBO_InstanceData* m0; // +0x0
     uint8_t pad8[0x10];
-    Object5* m18; // +0x18
+    NiRefObject* m18; // +0x18
 };
 
-struct Object5
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1();
-    int m8; // +0x8
+    virtual void DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
-struct Object6
+struct TBO_InstanceData
 {
     virtual void vf0(int);
-    int m8; // +0x8
+    int uiRefCount; // +0x8
 };
 
 
@@ -1782,17 +1782,17 @@ void PlayerCharacter::ClearLastOneHandItems()
             {
                 if (cur->m18 != 0)
                 {
-                    Object5* value6 = cur->m18;
-                    long count0 = _InterlockedDecrement((long*)&cur->m18->m8);
+                    NiRefObject* value6 = cur->m18;
+                    long count0 = _InterlockedDecrement((long*)&cur->m18->m_uiRefCount);
                     if (count0 == 0)
                     {
-                        value6->vf1();
+                        value6->DeleteThis();
                     }
                 }
                 if (cur->m0 != 0)
                 {
-                    Object6* value8 = cur->m0;
-                    if (_InterlockedDecrement((long*)&cur->m0->m8) == 0)
+                    TBO_InstanceData* value8 = cur->m0;
+                    if (_InterlockedDecrement((long*)&cur->m0->uiRefCount) == 0)
                     {
                         value8->vf0(1);
                     }
@@ -2980,7 +2980,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_0d2081ef_lambda_968d5fc9(BGSEquipSl
 
 // @f4 0x140f007a0
 namespace ns_CombatManager_ForEachCombatGroupMember_PlayerEvaluateCombatFunctor {
-struct vc0 {
+struct NiRefObject {
     virtual void s0();
     virtual void s1();
 };
@@ -3035,7 +3035,7 @@ void CombatManager_ForEachCombatGroupMember_PlayerEvaluateCombatFunctor(__int64 
                                 __int64 ref = spmember + 0x20;
                                 long n = _InterlockedDecrement((long*)(ref + 8));
                                 if ((n & 0x3ff) == 0) {
-                                    ((vc0*)ref)->s1();
+                                    ((NiRefObject*)ref)->s1();
                                 }
                             }
                             j++;
@@ -3070,8 +3070,8 @@ void ProcessLists::ForHighProcessArray(void* destination)
 
 // @f4 0x140f00b10
 namespace ns_PlayerMagnetismUtil_ActorTargetFinder_dtor {
-struct Ref {
-    virtual ~Ref();
+struct NiRefObject {
+    virtual ~NiRefObject();
     virtual void Destroy();
     volatile long refCount;
 };
@@ -3080,7 +3080,7 @@ struct Actor {
     uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
-    Ref r;
+    NiRefObject r;
 };
 struct ActorTargetFinder {
     Actor* spActorTarget;
@@ -3088,7 +3088,7 @@ struct ActorTargetFinder {
 };
 static inline void DecRef(Actor* s) {
     if (s) {
-        Ref* r = &s->r;
+        NiRefObject* r = &s->r;
         if (((_InterlockedExchangeAdd(&r->refCount, -1) - 1) & 0x3ff) == 0) {
             r->Destroy();
         }

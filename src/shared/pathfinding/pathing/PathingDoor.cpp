@@ -110,7 +110,7 @@ uint32_t PathingDoor_GetNumericID(Word10Holder* target)
 // @f4 0x140777ab0
 namespace ns_PathingDoor_Write {
 // src: reasoned (a save stream with a 32-bit writer in slot 11)
-class Stream
+class BSPathingStreamWrite
 {
 public:
     virtual void Unk00();
@@ -134,14 +134,14 @@ public:
     virtual void Unk00();
     virtual void GetType();
     virtual void GetNumericID();
-    virtual void Save(Stream* stream); // slot 3
+    virtual void Save(BSPathingStreamWrite* stream); // slot 3
 
     uint64_t unk08;
     uint32_t doorId; // 0x10
 };
 
 // Virtual slot 3: writes the door id.
-void PathingDoor::Save(Stream* arStream)
+void PathingDoor::Save(BSPathingStreamWrite* arStream)
 {
     arStream->WriteUInt32(doorId);
 }
@@ -629,7 +629,7 @@ bool PathingDoor_GetOtherSideHeading(PathingDoor* self, float& arfOutHeading)
 namespace ns_PathingDoor_GetApproachDistance {
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
-struct HandleRefObject
+struct NiRefObject
 {
     virtual void v0();
     virtual void DeleteThis();
@@ -706,7 +706,7 @@ public:
     virtual const char* GetName();    // 0x1d0
 
     char pad08[0x20 - 0x8];
-    HandleRefObject handleRefObject;   // 0x20
+    NiRefObject handleRefObject;   // 0x20
     char pad30[0xe0 - 0x30];
     BaseForm* baseForm;     // 0xe0
 };
@@ -788,7 +788,7 @@ float PathingDoor::GetApproachDistance() const
         BaseForm* base = refr->baseForm;
         if (base && (base->flags & 2))
             result = fDistanceFadeActorAutoLoadDoor_uValue_str;
-        HandleRefObject* o = &refr->handleRefObject;
+        NiRefObject* o = &refr->handleRefObject;
         if (((_InterlockedExchangeAdd(&o->count, -1) - 1) & 0x3ff) == 0)
             o->DeleteThis();
     }
@@ -798,9 +798,9 @@ float PathingDoor::GetApproachDistance() const
 
 // @f4 0x140778540
 namespace ns_PathingDoor_GetAdditionalPathingCost {
-struct VObject {
+struct NiRefObject {
     virtual void Unk_00();
-    virtual void Unk_01();
+    virtual void DeleteThis();
 };
 typedef int (*Callback)(__int64, __int64, int);
 
@@ -868,7 +868,7 @@ float PathingDoor_GetAdditionalPathingCost(__int64 obj)
         ptr6 = ptr4 + 32;
         if (((unsigned int)(int)_InterlockedDecrement((long*)(ptr6 + 8)) & 1023) == 0) {
             *(__int64*)ptr6;
-            ((VObject*)ptr6)->Unk_01();
+            ((NiRefObject*)ptr6)->DeleteThis();
         }
     }
     return result;

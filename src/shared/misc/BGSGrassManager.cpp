@@ -1541,7 +1541,7 @@ struct HashTable
     uint32_t limit;      // 0x08
     uint32_t unk0C;      // 0x0C
     void* end;           // 0x10
-    int unk18;
+    int m_version;
     HashEntry* buckets;   // 0x20
 };
 
@@ -2600,27 +2600,27 @@ void NiCloningProcess_dtor(void* param) {
 
 // @f4 0x1401956f0
 namespace ns_BSTSmartPointer_operator_assign_BSMultiStreamInstanceTriShape {
-struct RefCountedObject {
+struct NiRefObject {
     virtual void unk00();
-    virtual void unk08();
+    virtual void DeleteThis();
 
-    long refCount;
+    long m_uiRefCount;
 };
 
 struct RefCountedHandle {
-    RefCountedObject* object;
+    NiRefObject* object;
 };
 
-RefCountedHandle* BSTSmartPointer_operator_assign_BSMultiStreamInstanceTriShape(RefCountedHandle* handle, RefCountedObject* apRhs)
+RefCountedHandle* BSTSmartPointer_operator_assign_BSMultiStreamInstanceTriShape(RefCountedHandle* handle, NiRefObject* apRhs)
 {
-    RefCountedObject* oldObject = handle->object;
+    NiRefObject* oldObject = handle->object;
     if (apRhs != oldObject) {
         if (apRhs != 0) {
-            _InterlockedIncrement(&apRhs->refCount);
+            _InterlockedIncrement(&apRhs->m_uiRefCount);
         }
         handle->object = apRhs;
-        if (oldObject != 0 && _InterlockedDecrement(&oldObject->refCount) == 0) {
-            oldObject->unk08();
+        if (oldObject != 0 && _InterlockedDecrement(&oldObject->m_uiRefCount) == 0) {
+            oldObject->DeleteThis();
         }
     }
     return handle;
@@ -2632,29 +2632,29 @@ namespace ns_NiPointer_BSInstanceTriShape_operator_assign {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+struct NiRefObject {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
+    long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* held;              // 0x00
+    NiRefObject* held;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSInstanceTriShape_operator_assign(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_BSInstanceTriShape_operator_assign(RefCell42a* self, NiRefObject* apObject)
 {
-    RefCounted42a* prev = self->held;
+    NiRefObject* prev = self->held;
 
     if (prev != apObject) {
         if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->count);
+            _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
         if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
+            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
                 prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
@@ -2669,29 +2669,29 @@ namespace ns_NiPointer_NiProperty_operator_assign {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+struct NiRefObject {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
+    long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* held;              // 0x00
+    NiRefObject* held;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiProperty_operator_assign(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_NiProperty_operator_assign(RefCell42a* self, NiRefObject* apObject)
 {
-    RefCounted42a* prev = self->held;
+    NiRefObject* prev = self->held;
 
     if (prev != apObject) {
         if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->count);
+            _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
         if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
+            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
                 prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
@@ -3207,7 +3207,7 @@ struct PostFlushNotify {
     ~PostFlushNotify() throw() { BSResource_IEntryDB_PostFlushNotify_dtor(this); }
     void* vtable;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pNext;
     uint64_t unk18;
     uint64_t unk20;
 };
@@ -3219,7 +3219,7 @@ struct HandleArray {
         BSTArrayBase_dtor(&count);
     }
     uint64_t slot00;
-    uint64_t slot08;
+    uint64_t HandleA_pBuffer;
     uint64_t slot10;
     uint64_t slot18;
     uint64_t slot20;
@@ -4243,37 +4243,37 @@ struct QueryContext
     unsigned int userFlags;
 };
 
-struct EntryObject
+struct Stream
 {
     virtual void unk00(int flags) = 0;
-    virtual void unk08() = 0;
-    virtual void unk10() = 0;
-    virtual void unk18() = 0;
-    virtual void unk20() = 0;
-    virtual void unk28() = 0;
-    virtual void unk30() = 0;
-    virtual void unk38() = 0;
-    virtual void unk40() = 0;
-    virtual void unk48() = 0;
-    virtual void unk50() = 0;
-    virtual void unk58() = 0;
-    virtual void unk60() = 0;
-    virtual void unk68() = 0;
-    virtual void unk70() = 0;
-    virtual bool unk78(const BSFixedString* str) = 0;
+    virtual void DoOpen() = 0;
+    virtual void DoClose() = 0;
+    virtual void DoGetKey() = 0;
+    virtual void DoGetInfo() = 0;
+    virtual void DoClone() = 0;
+    virtual void DoRead() = 0;
+    virtual void DoReadAt() = 0;
+    virtual void DoWrite() = 0;
+    virtual void DoSeek() = 0;
+    virtual void DoSetEndOfStream() = 0;
+    virtual void DoPrefetchAt() = 0;
+    virtual void DoStartTaggedPrioritizedRead() = 0;
+    virtual void DoWaitTags() = 0;
+    virtual void DoPrefetchAll() = 0;
+    virtual bool DoGetName(const BSFixedString* str) = 0;
 
-    uint32_t unk08Data;
-    long refCountAndFlags;
+    uint32_t uiTotalSize;
+    long uiFlags;
 
     void DecRef()
     {
-        long current = refCountAndFlags;
+        long current = uiFlags;
         long expected;
         long released;
         do {
             expected = current;
             released = expected - 0x1000;
-            current = _InterlockedCompareExchange(&refCountAndFlags, released, expected);
+            current = _InterlockedCompareExchange(&uiFlags, released, expected);
         } while (current != expected);
         if ((released & 0xFFFFF000) == 0) {
             unk00(1);
@@ -4282,11 +4282,11 @@ struct EntryObject
 };
 
 uint32_t BSResource_EntryDBBaseUtil_DemandEntryAction(void* context, const char* name, QueryContext* query,
-                       EntryObject** entry, int* state, bool flag);
+                       Stream** entry, int* state, bool flag);
 void BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(void* arg4, QueryContext* query);
 void BSFixedString_ctor(BSFixedString* str);
 const char* BSFixedString_QString(BSFixedString* str);
-void BSModelDB_DBTraits_Create(EntryObject** entry, const char* name, void* arg5,
+void BSModelDB_DBTraits_Create(Stream** entry, const char* name, void* arg5,
                    NiPtr& first, unsigned int& second);
 void BSResource_EntryDBBaseUtil_PostDemandEntryAction(QueryContext* query);
 void BSFixedString_dtor(BSFixedString* str);
@@ -4294,7 +4294,7 @@ void BSFixedString_dtor(BSFixedString* str);
 uint32_t BSResource_EntryDBBase_DemandEntry_BSModelDB(void* context, const char* apNameText, QueryContext* apEntry,
                        void* arResult, void* arUserArgs, bool abSearchIfNoStream)
 {
-    EntryObject* pcurr = 0;
+    Stream* pcurr = 0;
     int eaction = 0;
 
     uint32_t result = BSResource_EntryDBBaseUtil_DemandEntryAction(context, apNameText, apEntry, &pcurr, &eaction, abSearchIfNoStream);
@@ -4308,7 +4308,7 @@ uint32_t BSResource_EntryDBBase_DemandEntry_BSModelDB(void* context, const char*
 
         if (apNameText == 0 || *apNameText == 0)
         {
-            if (pcurr->unk78(&streamName))
+            if (pcurr->DoGetName(&streamName))
                 pName = BSFixedString_QString(&streamName);
         }
 
@@ -4491,7 +4491,7 @@ namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_GrassType_
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_GrassType_BGSGrassManager_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
@@ -5329,7 +5329,7 @@ struct Iter {
 };
 
 struct Alloc {
-    uint64_t unk00;
+    uint64_t m_addr;
     Alloc() { BSTObjectArenaScrapAllocBase_ctor(this); }
 };
 
@@ -6107,7 +6107,7 @@ struct Object;
 struct Object
 {
     virtual void vf0();
-    virtual void vf1(void*);
+    virtual void Add(void*);
 };
 
 extern Object* SettingT_INIPrefSettingCollection_pCollection;
@@ -6125,7 +6125,7 @@ void init_fGrassStartFadeDistance()
     int value = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INIPrefSettingCollection_InitCollection(fGrassDefaultStartFadeDistance_uValue_str);
-    SettingT_INIPrefSettingCollection_pCollection->vf1(fGrassStartFadeDistance);
+    SettingT_INIPrefSettingCollection_pCollection->Add(fGrassStartFadeDistance);
     etMemContextS = value;
     atexit_atonexit(atexit_fGrassStartFadeDistance);
 }
@@ -6234,7 +6234,7 @@ extern "C" char SettingT_INIPrefSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_INIPrefSettingCollection_pCollection;

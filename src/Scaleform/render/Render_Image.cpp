@@ -358,7 +358,7 @@ void* Scaleform_Render_TextureManagerLocks_ctor(TextureManagerLocks* object, voi
 
 // @f4 0x142137e00
 namespace ns_Scaleform_Render_Image_dtor {
-struct VObject {
+struct MemoryHeap {
     virtual void Unk_00();
     virtual void Unk_01();
     virtual void Unk_02();
@@ -390,7 +390,7 @@ void Scaleform_Render_Image_dtor(__int64 obj)
     }
     __int64 value = *(__int64*)(obj + 0x20);
     if (value != 0) {
-        ((VObject*)Scaleform_Memory_pGlobalHeap)->Unk_0C(value);
+        ((MemoryHeap*)Scaleform_Memory_pGlobalHeap)->Unk_0C(value);
     }
     Scaleform_RefCountImplCore_dtor(obj);
 }
@@ -462,7 +462,7 @@ void Scaleform_Render_ImageUpdateQueue_dtor(ImageUpdateQueue* array)
 
 // @f4 0x142137f20
 namespace ns_Scaleform_Render_RawImage_dtor {
-struct Manager
+struct MemoryHeap
 {
     virtual void unk00() = 0;
     virtual void unk08() = 0;
@@ -484,7 +484,7 @@ struct RefCounter
     long refCount;
 };
 
-struct RefCountVImpl
+struct Texture
 {
     virtual void unk00() = 0;
     virtual void unk08() = 0;
@@ -501,7 +501,7 @@ struct RawImage
 {
     const void* const* vtable;
     uint64_t unk08;
-    RefCountVImpl* binding;
+    Texture* binding;
     uint64_t unk18;
     void* unk20;
     uint64_t unk28;
@@ -513,10 +513,10 @@ struct RawImage
 
 extern const void* const Scaleform_Render_RawImage_vftable[];
 extern const void* const Scaleform_Render_Image_vftable[];
-extern Manager* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_Render_RawImage_freeData(RawImage* object);
-void Scaleform_RefCountImpl_Release(RefCountVImpl* object);
+void Scaleform_RefCountImpl_Release(Texture* object);
 RawImage* Scaleform_RefCountImplCore_dtor(RawImage* object);
 
 // src: PC_PDB_2019 0x142137f20
@@ -540,9 +540,9 @@ RawImage* Scaleform_Render_RawImage_dtor(RawImage* object)
             Scaleform_Memory_pGlobalHeap->deallocate(counter);
     }
 
-    RefCountVImpl* previous = 0;
+    Texture* previous = 0;
     object->vtable = Scaleform_Render_Image_vftable;
-    previous = (RefCountVImpl*)_InterlockedExchangePointer(reinterpret_cast<void**>(&object->binding), previous);
+    previous = (Texture*)_InterlockedExchangePointer(reinterpret_cast<void**>(&object->binding), previous);
 
     if (previous != 0) {
         previous->unk40();
@@ -559,7 +559,7 @@ RawImage* Scaleform_Render_RawImage_dtor(RawImage* object)
 
 // @f4 0x142138050
 namespace ns_Scaleform_Render_TextureImage_dtor {
-struct VObject {
+struct MemoryHeap {
     virtual void Unk_00();
     virtual void Unk_01();
     virtual void Unk_02();
@@ -591,7 +591,7 @@ void Scaleform_Render_TextureImage_dtor(__int64 obj)
     }
     __int64 value = *(__int64*)(obj + 0x20);
     if (value != 0) {
-        ((VObject*)Scaleform_Memory_pGlobalHeap)->Unk_0C(value);
+        ((MemoryHeap*)Scaleform_Memory_pGlobalHeap)->Unk_0C(value);
     }
     Scaleform_RefCountImplCore_dtor(obj);
 }
@@ -625,28 +625,28 @@ void Scaleform_Render_TextureManagerLocks_dtor(TextureManagerLocks* object)
 
 // @f4 0x142138230
 namespace ns_Scaleform_RefCountBaseStatImpl_Scaleform_RefCountImpl_72_operator_new {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
+    virtual void Realloc();
+    virtual void Free();
     virtual void vf13();
     virtual void vf14(void*, void*, void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_RefCountBaseStatImpl_Scaleform_RefCountImpl_72_operator_new(void* sz, void* adr)
 {
@@ -708,7 +708,7 @@ struct RefObject {
     long refCount;
 };
 
-struct Dispatcher {
+struct MemoryHeap {
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
@@ -733,7 +733,7 @@ RefObject** Scaleform_Ptr_Scaleform_Render_Palette_operator_assign_Render_Image(
 
     RefObject* old = *slot;
     if (old != 0 && _InterlockedDecrement(&old->refCount) == 0)
-        (*reinterpret_cast<Dispatcher**>(&Scaleform_Memory_pGlobalHeap))->unk60(old);
+        (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->unk60(old);
 
     *slot = psrc;
     return slot;
@@ -1406,26 +1406,26 @@ bool Palette::operator!=(const Palette& other) const
 
 // @f4 0x142138860
 namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_ImageUpdate {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImplCore_dtor(void*, int);
 
 void* Scaleform_RefCountBase_scalar_deleting_dtor_ImageUpdate(void* apArg1, int apArg2)
@@ -1433,7 +1433,7 @@ void* Scaleform_RefCountBase_scalar_deleting_dtor_ImageUpdate(void* apArg1, int 
     Scaleform_RefCountImplCore_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -1441,26 +1441,26 @@ void* Scaleform_RefCountBase_scalar_deleting_dtor_ImageUpdate(void* apArg1, int 
 
 // @f4 0x1421388a0
 namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_TextureManager {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImplCore_dtor(void*, int);
 
 void* Scaleform_RefCountBase_scalar_deleting_dtor_TextureManager(void* apArg1, int apArg2)
@@ -1468,7 +1468,7 @@ void* Scaleform_RefCountBase_scalar_deleting_dtor_TextureManager(void* apArg1, i
     Scaleform_RefCountImplCore_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -1476,26 +1476,26 @@ void* Scaleform_RefCountBase_scalar_deleting_dtor_TextureManager(void* apArg1, i
 
 // @f4 0x1421388e0
 namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_TextureManagerLocks {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImplCore_dtor(void*, int);
 
 void* Scaleform_RefCountBase_scalar_deleting_dtor_TextureManagerLocks(void* apArg1, int apArg2)
@@ -1503,7 +1503,7 @@ void* Scaleform_RefCountBase_scalar_deleting_dtor_TextureManagerLocks(void* apAr
     Scaleform_RefCountImplCore_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -1511,26 +1511,26 @@ void* Scaleform_RefCountBase_scalar_deleting_dtor_TextureManagerLocks(void* apAr
 
 // @f4 0x142138920
 namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_ThreadCommand {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImplCore_dtor(void*, int);
 
 void* Scaleform_RefCountBase_scalar_deleting_dtor_ThreadCommand(void* apArg1, int apArg2)
@@ -1538,7 +1538,7 @@ void* Scaleform_RefCountBase_scalar_deleting_dtor_ThreadCommand(void* apArg1, in
     Scaleform_RefCountImplCore_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -1546,9 +1546,9 @@ void* Scaleform_RefCountBase_scalar_deleting_dtor_ThreadCommand(void* apArg1, in
 
 // @f4 0x142138960
 namespace ns_Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountImpl_72 {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -1565,7 +1565,7 @@ struct Object
     virtual void vf12(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImplCore_dtor(void*, int);
 
 void* Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountImpl_72(void* apArg1, int apArg2)
@@ -1605,23 +1605,23 @@ void* Scaleform_Render_ImageSwizzler_scalar_deleting_dtor(ImageSwizzler* apArg1,
 // @f4 0x1421389d0
 namespace ns_Scaleform_Render_ImageUpdate_scalar_deleting_dtor {
 struct ImageUpdate;
-struct Image;
-struct Object3;
+struct RefCountVImpl;
+struct MemoryHeap;
 
 struct ImageUpdate
 {
     uint8_t pad0[0x10];
-    Image* m10; // +0x10
+    RefCountVImpl* m10; // +0x10
 };
 
-struct Image
+struct RefCountVImpl
 {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2(int);
 };
 
-struct Object3
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -1638,7 +1638,7 @@ struct Object3
     virtual void vf12(void*);
 };
 
-extern Object3* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImplCore_dtor(void*);
 
 void* Scaleform_Render_ImageUpdate_scalar_deleting_dtor(ImageUpdate* apArg1, int apArg2)
@@ -1681,9 +1681,9 @@ void* Scaleform_Render_ImageUpdateSync_scalar_deleting_dtor(ImageUpdateSync* apA
 
 // @f4 0x142138a50
 namespace ns_Scaleform_Render_RawImage_scalar_deleting_dtor {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -1700,7 +1700,7 @@ struct Object
     virtual void vf12(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_Render_RawImage_dtor(void*, int);
 
 void* Scaleform_Render_RawImage_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1716,26 +1716,26 @@ void* Scaleform_Render_RawImage_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x142138a90
 namespace ns_Scaleform_Render_TextureManager_ServiceCommand_scalar_deleting_dtor {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImplCore_dtor(void*, int);
 
 void* Scaleform_Render_TextureManager_ServiceCommand_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1743,7 +1743,7 @@ void* Scaleform_Render_TextureManager_ServiceCommand_scalar_deleting_dtor(void* 
     Scaleform_RefCountImplCore_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -1751,9 +1751,9 @@ void* Scaleform_Render_TextureManager_ServiceCommand_scalar_deleting_dtor(void* 
 
 // @f4 0x142138ad0
 namespace ns_Scaleform_Render_SubImage_scalar_deleting_dtor {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -1770,7 +1770,7 @@ struct Object
     virtual void vf12(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_Render_SubImage_dtor(void*, int);
 
 void* Scaleform_Render_SubImage_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1786,26 +1786,26 @@ void* Scaleform_Render_SubImage_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x142138ba0
 namespace ns_Scaleform_Render_TextureManager_scalar_deleting_dtor {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
     virtual void vf12(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_Render_TextureManager_dtor(void*, int);
 
 void* Scaleform_Render_TextureManager_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1861,26 +1861,26 @@ TextureManagerLocks* Scaleform_Render_TextureManagerLocks_scalar_deleting_dtor(T
 
 // @f4 0x142138c40
 namespace ns_Scaleform_Render_ThreadCommand_scalar_deleting_dtor {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImplCore_dtor(void*, int);
 
 void* Scaleform_Render_ThreadCommand_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1888,7 +1888,7 @@ void* Scaleform_Render_ThreadCommand_scalar_deleting_dtor(void* apArg1, int apAr
     Scaleform_RefCountImplCore_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -2168,7 +2168,7 @@ void ImageSwizzler::CacheScanline(ImageSwizzlerContext& ctx, unsigned int y)
 
 // @f4 0x142138ea0
 namespace ns_Scaleform_ArrayBase_Clear_TextureFormat {
-struct Manager
+struct MemoryHeap
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -2192,7 +2192,7 @@ struct Object
     uint64_t unknown010;
 };
 
-extern Manager* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ArrayBase_Clear_TextureFormat(Object* object)
 {
@@ -2213,7 +2213,7 @@ void Scaleform_ArrayBase_Clear_TextureFormat(Object* object)
 
 // @f4 0x142138f00
 namespace ns_Scaleform_ArrayBase_Clear_uint64_4 {
-struct Manager
+struct MemoryHeap
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -2232,7 +2232,7 @@ struct Manager
     virtual void* unknown070(void* data, uint32_t size, uint32_t* policy);
 };
 
-extern Manager* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct Object
 {
@@ -2273,7 +2273,7 @@ struct Owner
     RefCountedBlock* block;
 };
 
-struct LocalObject
+struct MemoryHeap
 {
     virtual void unk00();
     virtual void unk08();
@@ -2290,7 +2290,7 @@ struct LocalObject
     virtual void unk60(void* block);
 };
 
-extern LocalObject* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_Ptr_Scaleform_Render_Palette_Clear(Owner* owner)
 {
@@ -2304,7 +2304,7 @@ void Scaleform_Ptr_Scaleform_Render_Palette_Clear(Owner* owner)
 // @f4 0x142138fc0
 namespace ns_Scaleform_Render_ImageData_Clear {
 struct ImageData;
-struct Object2;
+struct MemoryHeap;
 struct Palette;
 struct Object4;
 
@@ -2321,7 +2321,7 @@ struct ImageData
     void Clear();
 };
 
-struct Object2
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -2352,7 +2352,7 @@ struct Object4
 };
 
 
-extern Object2* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void ImageData::Clear()
 {
@@ -2771,20 +2771,20 @@ struct SubImage
 struct Image
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void AddRef();
+    virtual void Release();
+    virtual void GetImageType();
+    virtual void GetFormat();
+    virtual void GetSize();
+    virtual void GetRect();
+    virtual void GetMipmapCount();
+    virtual void Decode();
 };
 
 
 void Scaleform_Render_SubImage_Decode(SubImage* apArg1)
 {
-    apArg1->m28->vf8();
+    apArg1->m28->Decode();
 }
 }   // namespace ns_Scaleform_Render_SubImage_Decode
 
@@ -2975,9 +2975,9 @@ void Scaleform_Render_TextureManager_ServiceCommand_Execute(ServiceCommand* apAr
 
 // @f4 0x142139fc0
 namespace ns_Scaleform_AllocatorBaseLH_72_Free {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -2994,7 +2994,7 @@ struct Object
     virtual void vf12(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_AllocatorBaseLH_72_Free(void* p)
 {
@@ -3723,8 +3723,8 @@ struct SubImage
 {
     unsigned char GetMatrixInverse(Object4* mat) const;
     uint8_t pad0[0x20];
-    Object3* m20; // +0x20
-    Image* m28; // +0x28
+    Object3* pInverseMatrix; // +0x20
+    Image* pImage_pObject; // +0x28
 };
 
 struct Image
@@ -3777,15 +3777,15 @@ void* Scaleform_Render_Matrix2x4_float_Append(void*, void*);
 // src: PC_PDB_2019 0x14213a680
 unsigned char SubImage::GetMatrixInverse(Object4* mat) const
 {
-    unsigned char result = this->m28->vf16(mat);
+    unsigned char result = this->pImage_pObject->vf16(mat);
     if (result == 0)
     {
-        if (this->m20 == 0)
+        if (this->pInverseMatrix == 0)
         {
             return result;
         }
-        Object3* value2 = this->m20;
-        mat->m0 = this->m20->m0;
+        Object3* value2 = this->pInverseMatrix;
+        mat->m0 = this->pInverseMatrix->m0;
         mat->m4 = value2->m4;
         mat->m8 = value2->m8;
         mat->mc = value2->mc;
@@ -3794,9 +3794,9 @@ unsigned char SubImage::GetMatrixInverse(Object4* mat) const
         mat->m18 = value2->m18;
         mat->m1c = value2->m1c;
     }
-    if (this->m20 != 0 && result != 0)
+    if (this->pInverseMatrix != 0 && result != 0)
     {
-        Scaleform_Render_Matrix2x4_float_Append(mat, this->m20);
+        Scaleform_Render_Matrix2x4_float_Append(mat, this->pInverseMatrix);
     }
     return 1;
 }
@@ -4208,19 +4208,19 @@ struct SubImage
 struct Image
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
+    virtual void AddRef();
+    virtual void Release();
+    virtual void GetImageType();
+    virtual void GetFormat();
+    virtual void GetSize();
+    virtual void GetRect();
+    virtual void GetMipmapCount();
 };
 
 
 void Scaleform_Render_SubImage_GetMipmapCount(SubImage* apArg1)
 {
-    apArg1->pImage->vf7();
+    apArg1->pImage->GetMipmapCount();
 }
 }   // namespace ns_Scaleform_Render_SubImage_GetMipmapCount
 
@@ -4803,15 +4803,15 @@ Object3* Scaleform_Render_RawImage_GetSize(Object* apArg1, Object3* apArg2)
 // @f4 0x14213aeb0
 namespace ns_Scaleform_Render_SubImage_GetSize {
 struct Object;
-struct Object2;
+struct Image;
 
 struct Object
 {
     uint8_t pad0[0x28];
-    Object2* m28; // +0x28
+    Image* m28; // +0x28
 };
 
-struct Object2
+struct Image
 {
     virtual void vf0();
     virtual void vf1();
@@ -5518,18 +5518,18 @@ namespace ns_Scaleform_Render_Texture_Initialize {
 
 struct Texture;
 
-struct Interface
+struct TextureCache
 {
     virtual void unknown000() = 0;
-    virtual void unknown008() = 0;
-    virtual void unknown010() = 0;
-    virtual void unknown018(Texture* object) = 0;
+    virtual void BeginFrame() = 0;
+    virtual void EndFrame() = 0;
+    virtual void TextureCreation(Texture* object) = 0;
 };
 
 struct Unknown010
 {
     uint8_t unknown000[0x40];
-    Interface* unknown040;
+    TextureCache* unknown040;
 };
 
 struct Unknown020
@@ -5549,10 +5549,10 @@ struct Texture
 bool Scaleform_Render_Texture_Initialize(Texture* object)
 {
     Unknown010* owner = object->unknown020 != NULL ? object->unknown020->unknown010 : NULL;
-    Interface* iface = owner->unknown040;
+    TextureCache* iface = owner->unknown040;
     if (object->unknown038 == 2 && iface != NULL)
     {
-        iface->unknown018(object);
+        iface->TextureCreation(object);
     }
     return true;
 }
@@ -5823,7 +5823,7 @@ struct TextureManager
     virtual void unk0d() = 0;
     virtual void unk0e() = 0;
     virtual void unk0f() = 0;
-    virtual void unk10() = 0;
+    virtual void GetTextureFormatSupport() = 0;
     virtual void unk11() = 0;
     virtual void unk12() = 0;
     virtual void unk13() = 0;
@@ -7224,8 +7224,8 @@ struct Object2;
 struct ImageSwizzler
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
+    virtual void Initialize();
+    virtual void CacheScanline();
     virtual void vf3(void*, void*, int);
 };
 
@@ -8122,16 +8122,16 @@ bool ImageData::allocPlanes(ImageFormat format, unsigned mipLevelCount, bool sep
 
 // @f4 0x14213d810
 namespace ns_Scaleform_Render_RawImage_freeData {
-class Allocator
+class MemoryHeap
 {
 public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09(); virtual void v0a(); virtual void v0b();
+    virtual void v00(); virtual void CreateArena(); virtual void DestroyArena(); virtual void ArenaIsEmpty();
+    virtual void CreateHeap(); virtual void SetLimitHandler(); virtual void SetLimit(); virtual void AddRef();
+    virtual void Release(); virtual void v09(); virtual void v0a(); virtual void Realloc();
     virtual void Free(void* block);     // 0x60
 };
 
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 namespace Scaleform { namespace Render {
 
@@ -8187,24 +8187,24 @@ void RawImage::freeData()
 namespace ns_Scaleform_Render_ImageData_freePlanes {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
-struct Allocator
+struct MemoryHeap
 {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void unknown048();
     virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060(void* planes);
+    virtual void Realloc();
+    virtual void Free(void* planes);
 };
 
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct ImageData
 {
@@ -8222,7 +8222,7 @@ void ImageData::freePlanes()
     {
         void* planes = this->planes;
         flags = value & 0xfd;
-        Scaleform_Memory_pGlobalHeap->unknown060(planes);
+        Scaleform_Memory_pGlobalHeap->Free(planes);
         this->planes = &unknown000[0x20];
     }
     else
@@ -8555,44 +8555,44 @@ struct Texture
 struct MappedTextureBase
 {
     virtual void vf0(int);
-    virtual void vf1();
-    virtual void vf2(int, unsigned char);
+    virtual void Map();
+    virtual void Unmap(int, unsigned char);
 };
 
 struct TextureManager
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
+    virtual void CreateTexture();
+    virtual void GetTextureFormatSupport();
+    virtual void GetTextureUseCaps();
+    virtual void IsNonPow2Supported();
+    virtual void CreateDepthStencilSurface();
+    virtual void CreateDSBuffer();
+    virtual void CanCreateTextureCurrentThread();
+    virtual void ProcessQueues();
+    virtual void BeginFrame();
+    virtual void EndFrame();
+    virtual void BeginScene();
+    virtual void EndScene();
+    virtual void GetDrawableImageFormat();
+    virtual void IsDrawableImageFormat();
+    virtual void GetImageSwizzler();
+    virtual void processTextureKillList();
+    virtual void processInitTextures();
+    virtual void getTextureFormat();
+    virtual void isScanlineCompatible();
     virtual void vf20();
     virtual void vf21();
-    virtual void vf22();
-    virtual void* vf23();
+    virtual void unmapTexture();
+    virtual void* getDefaultMappedTexture();
 };
 
 
 void Scaleform_Render_TextureManager_unmapTexture(TextureManager* apArg1, Texture* ptexture, bool applyUpdate)
 {
     MappedTextureBase* value = ptexture->pMap;
-    ptexture->pMap->vf2(applyUpdate, applyUpdate);
-    if (value != apArg1->vf23())
+    ptexture->pMap->Unmap(applyUpdate, applyUpdate);
+    if (value != apArg1->getDefaultMappedTexture())
     {
         value->vf0(1);
     }

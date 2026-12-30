@@ -18,14 +18,14 @@ void finishLoadedObjecthkSkinnedRefMeshShape(void* apThis)
 namespace ns_cleanupLoadedObjecthkSkinnedRefMeshShape {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkSkinnedRefMeshShape;
 
-struct Object
+struct hkSkinnedRefMeshShape
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkSkinnedRefMeshShape(Object* p)
+void cleanupLoadedObjecthkSkinnedRefMeshShape(hkSkinnedRefMeshShape* p)
 {
     p->vf0(0);
 }

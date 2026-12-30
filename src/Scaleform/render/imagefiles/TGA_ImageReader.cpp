@@ -60,7 +60,7 @@ struct TGAFileImageSource
     RefCountedBlock* block;
 };
 
-struct Allocator
+struct MemoryHeap
 {
     virtual void unk00();
     virtual void unk08();
@@ -77,7 +77,7 @@ struct Allocator
     virtual void unk60(void* block);
 };
 
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_Render_FileImageSource_dtor(TGAFileImageSource* owner);
 
@@ -893,7 +893,7 @@ bool TGAFileImageSource::ReadHeader(MemoryHeap *pheap)
 
 // @f4 0x142420410
 namespace ns_Scaleform_Render_TGA_FileReader_ReadImageSource {
-struct vc0 {
+struct MemoryHeap {
     virtual void s0();
     virtual void s1();
     virtual void s2();
@@ -950,7 +950,7 @@ __int64 Scaleform_Render_TGA_FileReader_ReadImageSource(__int64 self, __int64 fi
             v1022 = (unsigned int)((unsigned int)0);
             v1023 = (__int64)(*(__int64*)((char*)(v1021)));
             v1024 = (unsigned int)(v1022 + (unsigned int)72);
-            v1029 = (__int64)((vc0*)(v1021))->s10((int)((int)(v1024)), (int)((int)(v1022)));
+            v1029 = (__int64)((MemoryHeap*)(v1021))->s10((int)((int)(v1024)), (int)((int)(v1022)));
             v1038 = (__int64)(v1029);
             if (v1029 != (__int64)0) {
                 v1039 = (unsigned int)(*(int*)((char*)(v1004) + 32));

@@ -677,27 +677,27 @@ namespace ns_PipboyInventoryData_GetItemIconID {
 
 struct Keyword;
 
-struct InstanceData
+struct TBO_InstanceData
 {
-    virtual ~InstanceData();
-    long refCount;
+    virtual ~TBO_InstanceData();
+    long uiRefCount;
 };
 
 struct InstancePtr
 {
-    InstanceData* ptr;
+    TBO_InstanceData* ptr;
     ~InstancePtr()
     {
-        InstanceData* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0)
+        TBO_InstanceData* p = ptr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0)
             delete p;
     }
 };
 
-struct KeywordForm
+struct MagicItem
 {
     virtual void V00();
-    virtual bool HasKeyword(const Keyword* keyword, const InstanceData* data);
+    virtual bool HasKeyword(const Keyword* keyword, const TBO_InstanceData* data);
 };
 
 struct TESForm
@@ -776,28 +776,28 @@ struct TESForm
     virtual void GetFilledSlots();
     virtual void GetFilledSlotsImpl();
     virtual void GetDesirability();
-    virtual void V4a();
-    virtual void V4b();
-    virtual void V4c();
-    virtual void V4d();
+    virtual void IsBoundAnimObject();
+    virtual void GetWaterType();
+    virtual void IsAutoCalc();
+    virtual void SetAutoCalc();
     virtual void V4e();
-    virtual void V4f();
-    virtual void V50();
-    virtual void V51();
+    virtual void UnClone3D();
+    virtual void IsMarker();
+    virtual void IsOcclusionMarker();
     virtual void V52();
-    virtual void V53();
-    virtual void V54();
-    virtual void V55();
-    virtual void V56();
-    virtual InstanceData* GetBaseInstanceData();
+    virtual void IncRef();
+    virtual void DecRef();
+    virtual void LoadGraphics();
+    virtual void CreateInstanceData();
+    virtual TBO_InstanceData* GetBaseInstanceData();
     char pad08[0x12];
     unsigned char cFormType;
 };
 
-struct ArmorForm : TESForm { char pad[0x210 - sizeof(TESForm)]; KeywordForm keywords; bool HasKeyword(const Keyword* keyword) { return keywords.HasKeyword(keyword, 0); } };
-struct WeaponForm : TESForm { char pad[0x158 - sizeof(TESForm)]; KeywordForm keywords; bool HasKeyword(const Keyword* keyword, const InstanceData* data) { return keywords.HasKeyword(keyword, data); } };
-struct AlchemyForm : TESForm { char pad[0x80 - sizeof(TESForm)]; KeywordForm keywords; bool HasKeyword(const Keyword* keyword) { return keywords.HasKeyword(keyword, 0); } };
-struct MiscForm : TESForm { char pad[0x130 - sizeof(TESForm)]; KeywordForm keywords; bool HasKeyword(const Keyword* keyword) { return keywords.HasKeyword(keyword, 0); } };
+struct ArmorForm : TESForm { char pad[0x210 - sizeof(TESForm)]; MagicItem keywords; bool HasKeyword(const Keyword* keyword) { return keywords.HasKeyword(keyword, 0); } };
+struct WeaponForm : TESForm { char pad[0x158 - sizeof(TESForm)]; MagicItem keywords; bool HasKeyword(const Keyword* keyword, const TBO_InstanceData* data) { return keywords.HasKeyword(keyword, data); } };
+struct AlchemyForm : TESForm { char pad[0x80 - sizeof(TESForm)]; MagicItem keywords; bool HasKeyword(const Keyword* keyword) { return keywords.HasKeyword(keyword, 0); } };
+struct MiscForm : TESForm { char pad[0x130 - sizeof(TESForm)]; MagicItem keywords; bool HasKeyword(const Keyword* keyword) { return keywords.HasKeyword(keyword, 0); } };
 
 struct ObjectInstance
 {
@@ -827,8 +827,8 @@ struct DefaultObjects
 };
 
 DefaultObjects* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
-InstanceData* ExtraDataList_GetInstanceData(void*);
-ObjectInstance BGSObjectInstance_ctor_TESForm(TESForm*, InstanceData*);
+TBO_InstanceData* ExtraDataList_GetInstanceData(void*);
+ObjectInstance BGSObjectInstance_ctor_TESForm(TESForm*, TBO_InstanceData*);
 
 extern Keyword* HardcoreSleepEffectKeyword_DO_pForm;
 extern Keyword* HardcoreHungerEffectKeyword_DO_pForm;
@@ -883,7 +883,7 @@ int PipboyInventoryData_GetItemIconID(TESForm* apForm, Stack* apStack)
             WeaponForm* weapon = apForm->cFormType == 0x2b ? static_cast<WeaponForm*>(apForm) : 0;
             ObjectInstance itemInstance = BGSObjectInstance_ctor_TESForm(weapon, apStack ? ExtraDataList_GetInstanceData(apStack->spExtra) : 0);
             ObjectInstance weapInstance = BGSObjectInstance_ctor_TESForm(itemInstance.object, itemInstance.data.ptr);
-            InstanceData* data = weapInstance.data.ptr;
+            TBO_InstanceData* data = weapInstance.data.ptr;
             if (!data)
                 data = weapInstance.object ? weapInstance.object->GetBaseInstanceData() : 0;
             if (weapon->HasKeyword(KeywordMissileLauncher_DO_pForm, data))
@@ -3104,24 +3104,24 @@ void PipboyInventoryData::ClearAllItemsOnSection(ENUM_FORM_ID aiItemtypeID)
 // @f4 0x140c11fb0
 namespace ns_PipboyInventoryData_lambda_fd9100b3_operator_call {
 // A reference-counted object released through a virtual call.
-struct RefCounted {
+struct TBO_InstanceData {
     virtual void DeleteThis(uint32_t flags);
 
-    long refCount;
+    long uiRefCount;
 };
 
 // A 16-byte local built from the actor; it holds a counted reference.
 struct ActorRef {
     ~ActorRef()
     {
-        RefCounted* object = ref;
-        if (object && _InterlockedDecrement(&object->refCount) == 0) {
+        TBO_InstanceData* object = ref;
+        if (object && _InterlockedDecrement(&object->uiRefCount) == 0) {
             object->DeleteThis(1);
         }
     }
 
     uint64_t unk00;
-    RefCounted* ref;
+    TBO_InstanceData* ref;
 };
 
 struct Manager {

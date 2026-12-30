@@ -23,14 +23,14 @@ void finishLoadedObjecthkbPinBonesGenerator(void* p)
 namespace ns_cleanupLoadedObjecthkbPinBonesGenerator {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkbPinBonesGenerator;
 
-struct Object
+struct hkbPinBonesGenerator
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbPinBonesGenerator(Object* p)
+void cleanupLoadedObjecthkbPinBonesGenerator(hkbPinBonesGenerator* p)
 {
     p->vf0(0);
 }

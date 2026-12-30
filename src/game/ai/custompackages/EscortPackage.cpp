@@ -674,10 +674,10 @@ namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEnt
 // atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_EscortPackage: exit-time teardown of the global handle table. Walks the 0x200000 entries from
 // last to first and drops each entry's reference.
 
-class HandleRefCounted
+class NiRefObject
 {
 public:
-    virtual ~HandleRefCounted();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
 
     volatile long refCountAndFlags;
@@ -687,14 +687,14 @@ struct HandleEntry
 {
     ~HandleEntry()
     {
-        HandleRefCounted* counted = object;
+        NiRefObject* counted = object;
         if (counted && (_InterlockedDecrement(&counted->refCountAndFlags) & 0x3ff) == 0) {
             counted->DeleteThis();
         }
     }
 
-    HandleRefCounted* object;
-    unsigned __int64 unk08;
+    NiRefObject* object;
+    unsigned __int64 uiTimestamp;
 };
 
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];

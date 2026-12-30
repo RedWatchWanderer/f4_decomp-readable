@@ -332,24 +332,24 @@ namespace ns_BSTArray_ForEach_lambda_49bfad98 {
 // BSGeometrySegmentData::FindClosestValidCutOffset
 extern "C" float BSGeometrySegmentData_FindClosestValidCutOffset(const BSGeometrySegmentData* self, unsigned int auiBone, const BSFixedString* arName, float afOffset);
 
-class LocalBSSubIndexTriShape
+class BSSubIndexTriShape
 {
 public:
-    virtual void Vf00(); virtual void Vf01(); virtual void Vf02(); virtual void Vf03();
-    virtual void Vf04(); virtual void Vf05(); virtual void Vf06(); virtual void Vf07();
-    virtual void Vf08(); virtual void Vf09(); virtual void Vf10(); virtual void Vf11();
-    virtual void Vf12(); virtual void Vf13(); virtual void Vf14(); virtual void Vf15();
-    virtual void Vf16(); virtual void Vf17(); virtual void Vf18(); virtual void Vf19();
-    virtual void Vf20(); virtual void Vf21(); virtual void Vf22(); virtual void Vf23();
-    virtual void Vf24(); virtual void Vf25(); virtual void Vf26(); virtual void Vf27();
-    virtual void Vf28(); virtual void Vf29(); virtual void Vf30(); virtual void Vf31();
-    virtual void Vf32(); virtual void Vf33(); virtual void Vf34(); virtual void Vf35();
-    virtual void Vf36(); virtual void Vf37(); virtual void Vf38(); virtual void Vf39();
-    virtual void Vf40(); virtual void Vf41(); virtual void Vf42(); virtual void Vf43();
-    virtual void Vf44(); virtual void Vf45(); virtual void Vf46(); virtual void Vf47();
-    virtual void Vf48(); virtual void Vf49(); virtual void Vf50(); virtual void Vf51();
-    virtual void Vf52(); virtual void Vf53(); virtual void Vf54(); virtual void Vf55();
-    virtual void Vf56(); virtual void Vf57(); virtual void Vf58();
+    virtual void Vf00(); virtual void DeleteThis(); virtual void GetRTTI(); virtual void Vf03();
+    virtual void Vf04(); virtual void IsSwitchNode(); virtual void IsFadeNode(); virtual void IsMultiBoundNode();
+    virtual void IsGeometry(); virtual void IsTriStrips(); virtual void IsTriShape(); virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape(); virtual void IsSubIndexTriShape(); virtual void IsNiGeometry(); virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape(); virtual void IsParticlesGeom(); virtual void IsParticleSystem(); virtual void IsLinesGeom();
+    virtual void IsLight(); virtual void IsBhkNiCollisionObject(); virtual void IsBhkBlendCollisionObject(); virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint(); virtual void IsbhkNPCollisionObject(); virtual void CreateClone(); virtual void LoadBinary();
+    virtual void LinkObject(); virtual void RegisterStreamables(); virtual void SaveBinary(); virtual void IsEqual();
+    virtual void ProcessClone(); virtual void PostLinkObject(); virtual void StreamCanSkip(); virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize(); virtual void GetGroup(); virtual void SetGroup(); virtual void IsNiControllerManager();
+    virtual void UpdateControllers(); virtual void PerformOp(); virtual void AttachProperty(); virtual void SetMaterialNeedsUpdate();
+    virtual void SetDefaultMaterialNeedsUpdateFlag(); virtual void SetAppCulled(); virtual void GetObjectByName(); virtual void SetSelectiveUpdateFlags();
+    virtual void UpdateDownwardPass(); virtual void UpdateSelectedDownwardPass(); virtual void UpdateRigidDownwardPass(); virtual void UpdateWorldBound();
+    virtual void UpdateWorldData(); virtual void UpdateTransformAndBounds(); virtual void UpdateTransforms(); virtual void PreAttachUpdate();
+    virtual void PostAttachUpdate(); virtual void OnVisible(); virtual void UpdatePropertyControllers();
     virtual BSGeometrySegmentData* GetSegmentData();   // 0x1d8
 };
 
@@ -371,7 +371,7 @@ struct Functor
 
 struct Array
 {
-    LocalBSSubIndexTriShape** data;
+    BSSubIndexTriShape** data;
     uint64_t capacity;
     unsigned int size;
 };
@@ -379,8 +379,8 @@ struct Array
 
 int BSTArray_ForEach_lambda_49bfad98(Array* self, const Functor* functor)
 {
-    LocalBSSubIndexTriShape** it = self->size == 0 ? 0 : self->data;
-    LocalBSSubIndexTriShape** end = self->size == 0 ? 0 : self->data + self->size;
+    BSSubIndexTriShape** it = self->size == 0 ? 0 : self->data;
+    BSSubIndexTriShape** end = self->size == 0 ? 0 : self->data + self->size;
     for (; it != end; ++it) {
         BSGeometrySegmentData* seg = (*it)->GetSegmentData();
         NiNode* o = *functor->ppNameOwner;

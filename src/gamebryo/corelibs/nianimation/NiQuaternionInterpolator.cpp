@@ -68,10 +68,10 @@ struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
 };
-class DispatchInterface_4d {
+class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 
 uint64_t NiQuaternionInterpolator_LoadBinary(uint64_t self, uint64_t kStream)
@@ -95,7 +95,7 @@ uint64_t NiQuaternionInterpolator_LoadBinary(uint64_t self, uint64_t kStream)
                 return callResult361;
             } else {
                 const uint64_t value741 = *reinterpret_cast<const uint64_t*>(value411);
-                const uint64_t callResult771 = reinterpret_cast<DispatchInterface_4d*>(value411)->Invoke();
+                const uint64_t callResult771 = reinterpret_cast<NiRefObject*>(value411)->DeleteThis();
                 return callResult771;
             }
         }
@@ -418,10 +418,10 @@ struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
 };
-class DispatchInterface_2a {
+class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 
 uint32_t NiQuaternionInterpolator_SetPoseValue(uint64_t self, uint64_t kPoseValue)
@@ -432,7 +432,7 @@ uint32_t NiQuaternionInterpolator_SetPoseValue(uint64_t self, uint64_t kPoseValu
         const uint32_t atomicValue331 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value131)->value));
         if (!(atomicValue331 != 0)) {
             const uint64_t value391 = *reinterpret_cast<const uint64_t*>(value131);
-            reinterpret_cast<DispatchInterface_2a*>(value131)->Invoke();
+            reinterpret_cast<NiRefObject*>(value131)->DeleteThis();
         }
     }
     const uint32_t value451 = *reinterpret_cast<const uint32_t*>(kPoseValue);
@@ -623,9 +623,9 @@ class NiKeyBasedInterpolator;
 void NiKeyBasedInterpolator_dtor(NiKeyBasedInterpolator* object);  // NiKeyBasedInterpolator's destructor
 
 // src: modding community (NiRefObject: reference count at +8, DeleteThis is vtable slot 1)
-class NiQuaternionInterpolatorMemberRef {
+class NiRefObject {
 public:
-    virtual ~NiQuaternionInterpolatorMemberRef();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
 
     volatile long refCount;  // 08
@@ -638,14 +638,14 @@ struct NiQuaternionInterpolatorDtorView {
     void* unk10;
     void* unk18;
     void* unk20;
-    NiQuaternionInterpolatorMemberRef* member;  // 28
+    NiRefObject* member;  // 28
 };
 
 // src: RTTI (slot 0 of NiQuaternionInterpolator's vtable: its scalar deleting destructor, written out). Releases the reference at
 // +0x28 (an NiPointer), runs NiKeyBasedInterpolator's destructor, and returns the memory to the engine heap when bit 0 of flags is set.
 void* ScalarDeletingDestructor(NiQuaternionInterpolatorDtorView* object, unsigned int flags)
 {
-    NiQuaternionInterpolatorMemberRef* member = object->member;
+    NiRefObject* member = object->member;
     if (member && _InterlockedDecrement(&member->refCount) == 0) {
         member->DeleteThis();
     }

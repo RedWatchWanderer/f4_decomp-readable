@@ -1144,16 +1144,16 @@ struct ConstructorState
   ExpDescription exp;
   ExpDescription *topExp;
   uint64_t unk78;
-  uint32_t unk80;
+  uint32_t m_pendingArrayStores;
   uint8_t pad84[0x4c];
   InlineBuffer16 buf;
   uint8_t padf0[0x10];
   uint32_t pc;
   uint32_t pad104;
-  uint64_t unk108;
+  uint64_t m_structProto;
 
   ConstructorState(ExpDescription *top, uint32_t codePc)
-    : topExp(top), unk78(0), unk80(0), pc(codePc), unk108(0) {}
+    : topExp(top), unk78(0), m_pendingArrayStores(0), pc(codePc), m_structProto(0) {}
 };
 
 struct StructProto
@@ -1191,7 +1191,7 @@ void hkbInternal_hks_CodeGenerator_onConstructorStart(CodeGenerator *self)
     if (state != 0) {
       new (state) ConstructorState(hkbInternal_hks_CodeGenerator_getTopExp(self), pc);
     }
-    self->currentCtor->unk108 = (uint64_t)self->structType;
+    self->currentCtor->m_structProto = (uint64_t)self->structType;
     ExpDescription *top = hkbInternal_hks_CodeGenerator_getTopExp(self);
     if (top != 0) {
       new (top) ExpDescription(0xc, pc, 0xc, (uint64_t)self->structType);

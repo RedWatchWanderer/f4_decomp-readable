@@ -195,10 +195,10 @@ struct Item;
 class Checker {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual bool Unk04(Item* a_item);  // 20
+    virtual void Add();
+    virtual void Remove();
+    virtual void WriteSetting();
+    virtual bool ReadSetting(Item* a_item);  // 20
 };
 
 struct Callback {
@@ -211,7 +211,7 @@ struct Callback {
 uint32_t Callback::TESQuest_lambda_8070c6ed_operator_call(void* a_key, Item* apSetting)
 {
     if (apSetting) {
-        *result &= checker->Unk04(apSetting);
+        *result &= checker->ReadSetting(apSetting);
     }
     return BSContainer::Continue;
 }
@@ -860,7 +860,7 @@ void TESQuest_InitSDM()
 // @f4 0x1405d4b30
 namespace ns_TESQuest_KillSDM {
 // Reference: saved FNV singleton material teardown. Target singleton independently bound; concrete type unknown.
-struct Child {virtual ~Child();};extern Child* TESQuest_pPlayerDefaultAlias;
+struct BGSRefAlias {virtual ~BGSRefAlias();};extern BGSRefAlias* TESQuest_pPlayerDefaultAlias;
 void TESQuest_KillSDM(){delete TESQuest_pPlayerDefaultAlias;TESQuest_pPlayerDefaultAlias=0;}
 }   // namespace ns_TESQuest_KillSDM
 
@@ -2179,7 +2179,7 @@ void TESQuest_SetEnabled(Widget* widget, bool enabled)
 
 // @f4 0x1405d6600
 namespace ns_TESQuest_SetWantDormant {
-class DispatchInterface_7d {
+class TESForm {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -2194,7 +2194,7 @@ public:
     virtual void ReservedSlot10() = 0;
     virtual void ReservedSlot11() = 0;
     virtual void ReservedSlot12() = 0;
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual uint64_t AddChange(uint32_t) = 0;
 };
 uint64_t TESQuest_LoadAllChildData(uint64_t);
 uint64_t BGSStoryTeller_AddQuestToTopicArrays(uint64_t, uint64_t);
@@ -2220,7 +2220,7 @@ void TESQuest_SetWantDormant(uint64_t self, uint64_t abVal)
             *reinterpret_cast<uint16_t*>(self + 0xf4) = (*reinterpret_cast<const uint16_t*>(self + 0xf4) & static_cast<uint16_t>(0xbfff));
         }
         const uint64_t value1091 = *reinterpret_cast<const uint64_t*>(self);
-        reinterpret_cast<DispatchInterface_7d*>(self)->Invoke(2);
+        reinterpret_cast<TESForm*>(self)->AddChange(2);
     }
 }
 }   // namespace ns_TESQuest_SetWantDormant
@@ -2353,9 +2353,9 @@ public:
     virtual void ReservedSlot10() = 0;
     virtual void ReservedSlot11() = 0;
     virtual void ReservedSlot12() = 0;
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual uint64_t AddChange(uint32_t) = 0;
 };
-class DispatchInterface_33 {
+class TESForm {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -2370,7 +2370,7 @@ public:
     virtual void ReservedSlot10() = 0;
     virtual void ReservedSlot11() = 0;
     virtual void ReservedSlot12() = 0;
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual uint64_t AddChange(uint32_t) = 0;
 };
 uint64_t QuestStatus_QEventSource();
 uint64_t BSTEventSource_QuestStatus_Event_Notify(uint64_t, uint64_t);
@@ -2390,7 +2390,7 @@ uint64_t TESQuest_SetCompleted(uint64_t self, bool abCompleted)
         if (!((static_cast<uint8_t>(static_cast<uint32_t>(value61)) & 2) != 0)) {
             *reinterpret_cast<uint16_t*>(self + 0xf4) = static_cast<uint16_t>(((static_cast<uint64_t>(static_cast<uint32_t>(value61)) & 0xffffffffffff0000ULL) | (static_cast<uint16_t>(static_cast<uint32_t>(value61)) | 2)));
             const uint64_t value481 = *reinterpret_cast<const uint64_t*>(self);
-            reinterpret_cast<DispatchInterface_33*>(self)->Invoke(2);
+            reinterpret_cast<TESForm*>(self)->AddChange(2);
             localState1.value1 = 0;
             localState1.value2 = self;
             const uint64_t callResult671 = QuestStatus_QEventSource();
@@ -2410,7 +2410,7 @@ uint64_t TESQuest_SetCompleted(uint64_t self, bool abCompleted)
         if (!((static_cast<uint8_t>(static_cast<uint32_t>(value61)) & 2) == 0)) {
             *reinterpret_cast<uint16_t*>(self + 0xf4) = static_cast<uint16_t>(((static_cast<uint64_t>(static_cast<uint32_t>(value61)) & 0xffffffffffff0000ULL) | (static_cast<uint16_t>(static_cast<uint32_t>(value61)) & static_cast<uint16_t>(0xfffd))));
             const uint64_t value1811 = *reinterpret_cast<const uint64_t*>(self);
-            reinterpret_cast<DispatchInterface_b8*>(self)->Invoke(2);
+            reinterpret_cast<DispatchInterface_b8*>(self)->AddChange(2);
         }
     }
     localState1.value1 = 1;
@@ -2547,14 +2547,14 @@ extern void* BGSRefAlias_CollType;
 class Unknown_Entry {
 public:
     virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual Unknown_Type* Unk18();
+    virtual void Load();
+    virtual void InitItem();
+    virtual Unknown_Type* QType();
 
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t AliasName_pData;
+    uint64_t pOwningQuest;
     uint64_t unk18;
-    uint16_t unk20;
+    uint16_t eFillType;
     uint64_t unk28;
     uint64_t unk30;
     uint64_t unk38;
@@ -2613,8 +2613,8 @@ void TESQuest::TESQuest_CheckForRepeatConditions()
     uint32_t added = 0;
     for (uint32_t i = 0; i < count && !conflict; ++i) {
         Unknown_Entry* entry = pAliasesA_pBuffer[i];
-        if (entry && (entry->Unk18()->unk00 == BGSRefAlias_Type || entry->Unk18()->unk00 == BGSRefAlias_CollType)) {
-            if (entry->unk20 == 0 && entry->target) {
+        if (entry && (entry->QType()->unk00 == BGSRefAlias_Type || entry->QType()->unk00 == BGSRefAlias_CollType)) {
+            if (entry->eFillType == 0 && entry->target) {
                 for (uint32_t j = 0; j < added && !conflict; ++j) {
                     conflict = !TESCondition_Compare(entry->target, knownconditionsA.Data()[j]);
                 }
@@ -4812,12 +4812,12 @@ struct TypeInfo
     void* tag;
 };
 
-struct Item
+struct BGSBaseAlias
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual TypeInfo* unk18();
+    virtual void Load();
+    virtual void InitItem();
+    virtual TypeInfo* QType();
 };
 
 struct Object
@@ -4849,7 +4849,7 @@ struct TESQuest
     uint64_t FileOffsetA_pBuffer;
     uint64_t unk60;
     uint64_t unk68;
-    Item** pAliasesA_pBuffer;
+    BGSBaseAlias** pAliasesA_pBuffer;
     uint64_t unk78;
     uint64_t unk80;
     uint64_t unk88;
@@ -4937,9 +4937,9 @@ void TESQuest::StoreRefHandleInAlias(void* auiAliasID, uint32_t* ahRef)
     if (index == -1)
         return;
 
-    Item* item = pAliasesA_pBuffer[index];
+    BGSBaseAlias* item = pAliasesA_pBuffer[index];
     if (item != 0) {
-        TypeInfo* type = item->unk18();
+        TypeInfo* type = item->QType();
         if (type->tag == BGSRefAlias_CollType) {
             uint32_t local = *ahRef;
             TESQuest_AddUniqueAliasedRefAt(this, index, &local);
@@ -4964,7 +4964,7 @@ void TESQuest::StoreRefHandleInAlias(void* auiAliasID, uint32_t* ahRef)
 namespace ns_TESQuest_ForceRefIntoAlias {
 class TESObjectREFR;
 struct TESQuest;
-struct Object2;
+struct BGSBaseAlias;
 struct Object3;
 struct Object4;
 struct Object5;
@@ -4980,12 +4980,12 @@ struct TESQuest
     void ForceRefIntoAlias(void* auiAliasID, TESObjectREFR* apRef);
 };
 
-struct Object2
+struct BGSBaseAlias
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual Object3* vf3();
+    virtual void Load();
+    virtual void InitItem();
+    virtual Object3* QType();
 };
 
 struct Object3
@@ -5010,11 +5010,11 @@ extern void* BGSRefAlias_CollType;
 void* BGSDynamicPersistenceManager_RefPromoteAutoLock_ctor(void*);
 void* BGSDynamicPersistenceManager_RefPromoteAutoLock_dtor(void*);
 void* TESObjectREFR_GetHandle(void*, void*);
-void* TESQuest_AddAliasToRef(void*, Object2*, void*);
+void* TESQuest_AddAliasToRef(void*, BGSBaseAlias*, void*);
 int TESQuest_GetAliasIndex_uint(void*, void*);
 void* TESQuest_AddAliasedRefAt(void*, int, void*);
 void* TESQuest_ClearAliasAtIndex(void*, int);
-void* BGSBaseAlias_UpdateLinkedAliases(Object2*);
+void* BGSBaseAlias_UpdateLinkedAliases(BGSBaseAlias*);
 void* BSReadWriteLock_LockForRead(void*);
 void* BSReadWriteLock_LockForWrite(void*);
 void* BSReadWriteLock_UnlockRead(void*);
@@ -5027,8 +5027,8 @@ void TESQuest::ForceRefIntoAlias(void* auiAliasID, TESObjectREFR* apRef)
     int tmp3;
     Object5* value9;
     unsigned int result;
-    Object2* value18;
-    Object2* sub;
+    BGSBaseAlias* value18;
+    BGSBaseAlias* sub;
     Object3* result2;
     void* result3;
     void* result4;
@@ -5044,11 +5044,11 @@ void TESQuest::ForceRefIntoAlias(void* auiAliasID, TESObjectREFR* apRef)
     result = TESQuest_GetAliasIndex_uint(this, auiAliasID);
     if (result != -1)
     {
-        value18 = (Object2*)(((void**)pAliasesA_pBuffer)[(unsigned int)result]);
+        value18 = (BGSBaseAlias*)(((void**)pAliasesA_pBuffer)[(unsigned int)result]);
         if ((((void**)pAliasesA_pBuffer)[(unsigned int)result]) != 0 && apRef != 0)
         {
             sub = value18;
-            result2 = sub->vf3();
+            result2 = sub->QType();
             if (result2->m0 != BGSRefAlias_CollType)
             {
                 result3 = BGSDynamicPersistenceManager_RefPromoteAutoLock_ctor(&promotelocker);
@@ -6095,12 +6095,12 @@ struct ObjectHandle
     uint32_t value;
 };
 
-struct ReferenceCountedHandle
+struct NiRefObject
 {
     virtual void Destroy();
     virtual void DeleteThis();
 
-    long references;
+    long m_uiRefCount;
 };
 
 struct ObjectReference
@@ -6111,7 +6111,7 @@ struct ObjectReference
     uint32_t formID;
     uint16_t fileIndex;
     uint8_t formType;
-    ReferenceCountedHandle handle;
+    NiRefObject handle;
 };
 
 struct ReferenceTracker;
@@ -6143,9 +6143,9 @@ void TESQuest_DestroyAliasTestCharacter()
         ObjectReference* reference = TESQuest_pLocationsTestCharacter;
         if (reference)
         {
-            ReferenceCountedHandle* counted = &reference->handle;
+            NiRefObject* counted = &reference->handle;
             TESQuest_pLocationsTestCharacter = 0;
-            if (!(_InterlockedDecrement(&counted->references) & 0x3ff))
+            if (!(_InterlockedDecrement(&counted->m_uiRefCount) & 0x3ff))
                 return counted->DeleteThis();
         }
     }
@@ -6490,9 +6490,9 @@ void TESQuest_GetJournalTextForStageItem(DD850Owner* owner, DD850Text* arOutStri
 
 // @f4 0x1405dd970
 namespace ns_TESQuest_GetAllMatchingInfosFunctor_operator_call {
-struct HandleRefCount
+struct NiRefObject
 {
-    virtual ~HandleRefCount();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
     volatile long count;
 };
@@ -6500,7 +6500,7 @@ struct HandleRefCount
 struct ObjectReference
 {
     uint8_t formState[0x20];
-    HandleRefCount handle;
+    NiRefObject handle;
     uint16_t formFlags;
     uint16_t type;
     uint8_t referenceState[0x14];
@@ -6515,7 +6515,7 @@ struct ReferencePointer
     {
         if (object)
         {
-            HandleRefCount& handle = object->handle;
+            NiRefObject& handle = object->handle;
             if (!(_InterlockedDecrement(&handle.count) & 0x3ff))
                 handle.DeleteThis();
         }
@@ -8882,13 +8882,13 @@ void BSTArrayBase_dtor(uint32_t* size);               // the array base's destru
 void BSTSmallIndexScatterTableUtil_InitializeToUnoccupied(void* buffer, uint32_t size);  // resets a buffer
 
 // An item of the pending list: slot 5 (vtable offset 0x28) shuts it down.
-class E0600Item {
+class BGSBaseAlias {
 public:
-    virtual ~E0600Item();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
+    virtual ~BGSBaseAlias();
+    virtual void Load();
+    virtual void InitItem();
+    virtual void QType();
+    virtual void QExternalQuest();
     virtual void Shutdown();  // 5
 };
 
@@ -8961,7 +8961,7 @@ inline bool E0600Bit(uint32_t flags, int bit)
 void TESQuest::ClearAliasArray()
 {
     while (pAliasesA.base.size) {
-        E0600Item* item = static_cast<E0600Item**>(pAliasesA.allocator.data)[0];
+        BGSBaseAlias* item = static_cast<BGSBaseAlias**>(pAliasesA.allocator.data)[0];
         pAliasesA.RemoveFirst();
         if (item) {
             if (!E0600Bit(iFormFlags, 3)) {
@@ -9512,28 +9512,28 @@ void BSTArrayBase_dtor(uint32_t* size) throw();    // the array base's destructo
 void BSTArrayHeapAllocator_dtor(void* allocator) throw();   // the heap allocator's destructor
 
 // An item of the list: its owner link at +0x40.
-class E2D30Item {
+class TESTopic {
 public:
-    virtual ~E2D30Item();
+    virtual ~TESTopic();
 
     char unk08[0x38];    // 08
-    void* owner;         // 40
+    void* pOwnerQuest;         // 40
 };
 
 // The holder of the list: its link at +0x28 and its state at +0x38.
-class E2D30Holder {
+class BGSDialogueBranch {
 public:
-    virtual ~E2D30Holder();
+    virtual ~BGSDialogueBranch();
 
     char unk08[0x20];    // 08
-    void* owner;         // 28
+    void* pQuest;         // 28
     char unk30[0x08];    // 30
-    int32_t state;       // 38
+    int32_t eType;       // 38
 };
 
 // A list of items.
 struct E2D30List {
-    E2D30Item** data;     // 00
+    TESTopic** data;     // 00
     uint32_t capacity;    // 08
     char unk0C[0x04];     // 0C
     uint32_t size;        // 10
@@ -9557,16 +9557,16 @@ void TESDataHandler_ReleaseForm(void* manager, void* item);  // unregisters an i
 // src: reasoned name (deletes a holder's items; the real name is not known yet).
 // Unregisters and deletes every item of the list and empties it; for a holder in a state below 2, also unregisters
 // and deletes the holder and destroys and frees the list. Returns 1.
-uint32_t TESQuest_ClearArraysFunctor_operator_call(void* unused, E2D30Holder* apBranch, E2D30List* apArray)
+uint32_t TESQuest_ClearArraysFunctor_operator_call(void* unused, BGSDialogueBranch* apBranch, E2D30List* apArray)
 {
     if (apArray) {
-        E2D30Item** it = apArray->size == 0 ? 0 : apArray->data;
-        E2D30Item** end = apArray->size == 0 ? 0 : apArray->data + apArray->size;
+        TESTopic** it = apArray->size == 0 ? 0 : apArray->data;
+        TESTopic** end = apArray->size == 0 ? 0 : apArray->data + apArray->size;
         for (; it != end; ++it) {
-            E2D30Item* item = *it;
+            TESTopic* item = *it;
             if (item) {
                 TESDataHandler_ReleaseForm(BSTSingletonSDMBase_pinstanceS_TESDataHandler, item);
-                item->owner = NULL;
+                item->pOwnerQuest = NULL;
                 delete item;
             }
         }
@@ -9575,9 +9575,9 @@ uint32_t TESQuest_ClearArraysFunctor_operator_call(void* unused, E2D30Holder* ap
             apArray->size = 0;
         }
     }
-    if (apBranch && apBranch->state < 2) {
+    if (apBranch && apBranch->eType < 2) {
         TESDataHandler_ReleaseForm(BSTSingletonSDMBase_pinstanceS_TESDataHandler, apBranch);
-        apBranch->owner = NULL;
+        apBranch->pQuest = NULL;
         delete apBranch;
         if (apArray) {
             apArray->~E2D30List();
@@ -9767,34 +9767,34 @@ void ClearConditionsCache()
 
 // @f4 0x1405e30e0
 namespace ns_TESQuest_lambda_cb75554c_operator_call {
-class Arg1;
+class BGSBaseAlias;
 
-class Arg1
+class BGSBaseAlias
 {
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual unsigned __int64 V7();
+	virtual void Load();
+	virtual void InitItem();
+	virtual void QType();
+	virtual void QExternalQuest();
+	virtual void ClearExternalQuest();
+	virtual void UpdateFromExternalAlias();
+	virtual unsigned __int64 GetLinkedAlias();
 	char pad08[0x14];
-	unsigned int u1c;
+	unsigned int uiFlags;
 };
 
-void BGSBaseAlias_DetachFromAlias(Arg1*, unsigned __int64);
-void BGSBaseAlias_UpdateLinkedAliases(Arg1*);
+void BGSBaseAlias_DetachFromAlias(BGSBaseAlias*, unsigned __int64);
+void BGSBaseAlias_UpdateLinkedAliases(BGSBaseAlias*);
 
-unsigned int TESQuest_lambda_cb75554c_operator_call(void*, Arg1* apAlias)
+unsigned int TESQuest_lambda_cb75554c_operator_call(void*, BGSBaseAlias* apAlias)
 {
 	if (apAlias)
 	{
-	if (((unsigned char)(apAlias->u1c >> 0x14) & 1))
+	if (((unsigned char)(apAlias->uiFlags >> 0x14) & 1))
 	{
-	unsigned __int64 r0 = apAlias->V7();
+	unsigned __int64 r0 = apAlias->GetLinkedAlias();
 	unsigned __int64 v0 = r0;
 	if (v0)
 	{
@@ -10359,7 +10359,7 @@ BSContainer::ForEachResult TESQuest_lambda_5b4d7653_operator_call(const SaveIDLo
 
 // @f4 0x1405e4150
 namespace ns_TESQuest_lambda_8ecbb0c9_operator_call {
-class DispatchInterface_1e {
+class BGSBaseAlias {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -10368,7 +10368,7 @@ public:
     virtual void ReservedSlot4() = 0;
     virtual void ReservedSlot5() = 0;
     virtual void ReservedSlot6() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t GetLinkedAlias() = 0;
 };
 uint64_t BGSBaseAlias_LinkToAlias(uint64_t, uint64_t);
 
@@ -10381,7 +10381,7 @@ uint32_t TESQuest_lambda_8ecbb0c9_operator_call(uint64_t self, uint64_t apAlias)
     if ((static_cast<uint8_t>((value1 >> 0x14)) & 1) == 0) {
         return BSContainer::Continue;
     }
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_1e*>(apAlias)->Invoke();
+    const uint64_t callResult1 = reinterpret_cast<BGSBaseAlias*>(apAlias)->GetLinkedAlias();
     if (callResult1 == 0) {
         return BSContainer::Continue;
     }
@@ -10392,7 +10392,7 @@ uint32_t TESQuest_lambda_8ecbb0c9_operator_call(uint64_t self, uint64_t apAlias)
 
 // @f4 0x1405e41a0
 namespace ns_TESQuest_lambda_8ecbb0c9_helper_func_cdecl {
-class DispatchInterface_1b {
+class BGSBaseAlias {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -10401,7 +10401,7 @@ public:
     virtual void ReservedSlot4() = 0;
     virtual void ReservedSlot5() = 0;
     virtual void ReservedSlot6() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t GetLinkedAlias() = 0;
 };
 uint64_t BGSBaseAlias_LinkToAlias(uint64_t, uint64_t);
 
@@ -10414,7 +10414,7 @@ uint32_t TESQuest_lambda_8ecbb0c9_helper_func_cdecl(uint64_t apAlias)
     if ((static_cast<uint8_t>((value1 >> 0x14)) & 1) == 0) {
         return BSContainer::Continue;
     }
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_1b*>(apAlias)->Invoke();
+    const uint64_t callResult1 = reinterpret_cast<BGSBaseAlias*>(apAlias)->GetLinkedAlias();
     if (callResult1 == 0) {
         return BSContainer::Continue;
     }
@@ -10783,34 +10783,34 @@ extern "C" int TESQuest_lambda_d90fba81_operator_call(void* self, Cls* apScene, 
 
 // @f4 0x1405e4780
 namespace ns_TESQuest_lambda_b4b4c465_operator_call {
-class Arg1;
+class BGSBaseAlias;
 
-class Arg1
+class BGSBaseAlias
 {
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual unsigned __int64 V7();
+	virtual void Load();
+	virtual void InitItem();
+	virtual void QType();
+	virtual void QExternalQuest();
+	virtual void ClearExternalQuest();
+	virtual void UpdateFromExternalAlias();
+	virtual unsigned __int64 GetLinkedAlias();
 	char pad08[0x14];
-	unsigned int u1c;
+	unsigned int uiFlags;
 };
 
-void BGSBaseAlias_LinkToAlias(Arg1*, unsigned __int64);
-void BGSBaseAlias_UpdateLinkedAliases(Arg1*);
+void BGSBaseAlias_LinkToAlias(BGSBaseAlias*, unsigned __int64);
+void BGSBaseAlias_UpdateLinkedAliases(BGSBaseAlias*);
 
-unsigned int TESQuest_lambda_b4b4c465_operator_call(void*, Arg1* apAlias)
+unsigned int TESQuest_lambda_b4b4c465_operator_call(void*, BGSBaseAlias* apAlias)
 {
 	if (apAlias)
 	{
-	if (((unsigned char)(apAlias->u1c >> 0x14) & 1))
+	if (((unsigned char)(apAlias->uiFlags >> 0x14) & 1))
 	{
-	unsigned __int64 r0 = apAlias->V7();
+	unsigned __int64 r0 = apAlias->GetLinkedAlias();
 	unsigned __int64 v0 = r0;
 	if (v0)
 	{
@@ -10968,7 +10968,7 @@ struct TESForm
   virtual ~TESForm();
 
   uint8_t pad[0x38];
-  uint64_t unk40;
+  uint64_t pOwnerQuest;
 };
 
 extern uint64_t BSTSingletonSDMBase_pinstanceS_TESDataHandler;
@@ -10978,7 +10978,7 @@ uint64_t TESQuest_lambda_fc6c46d6_helper_func_cdecl(TESForm *apTopic)
 {
   if (apTopic) {
     TESDataHandler_ReleaseForm(BSTSingletonSDMBase_pinstanceS_TESDataHandler, (uint64_t)(apTopic));
-    apTopic->unk40 = 0;
+    apTopic->pOwnerQuest = 0;
     delete apTopic;
   }
   return BSContainer::Continue;
@@ -12294,48 +12294,48 @@ void BSTBTreePolicy_ClearNode_TESQuest(TreeOwner* owner, TreeNode** appNode, voi
 
 // @f4 0x1405e6080
 namespace ns_BSTArray_ConditionalRemove_BGSScene {
-struct Form {
+struct BGSScene {
     virtual void DeleteThis(uint32_t flags);
     uint8_t pad08[0xa0];
-    void* pFieldA8;
-    void* pFieldB0;
+    void* pParentQuest;
+    void* pTemplateScene;
 };
 
 struct GlobalObj {
     uint8_t pad00[0xd70];
-    Form* pFieldD70;
+    BGSScene* pFieldD70;
 };
 
 extern "C" {
 extern void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern GlobalObj* pPlayer_2;
-void TESDataHandler_ReleaseForm(void* handler, Form* form);
+void TESDataHandler_ReleaseForm(void* handler, BGSScene* form);
 }
 
 struct Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-    Form** Data() const { return static_cast<Form**>(data); }
+    BGSScene** Data() const { return static_cast<BGSScene**>(data); }
 
-    Form** RemoveFastAt(uint32_t idx) {
+    BGSScene** RemoveFastAt(uint32_t idx) {
         uint32_t count = 1;
         uint32_t remain = size - idx - 1;
         if (remain < count) {
             count = remain;
         }
-        MoveItems(data, idx, size - count, count, sizeof(Form*));
+        MoveItems(data, idx, size - count, count, sizeof(BGSScene*));
         if (--size == 0) {
             return 0;
         }
         return Data() + idx;
     }
 
-    Form** RemoveOrderedAt(uint32_t idx) {
+    BGSScene** RemoveOrderedAt(uint32_t idx) {
         if (size == 1) {
             if (data) {
                 size = 0;
                 return 0;
             }
         } else {
-            MoveItems(data, idx, idx + 1, size - idx - 1, sizeof(Form*));
+            MoveItems(data, idx, idx + 1, size - idx - 1, sizeof(BGSScene*));
             --size;
         }
         if (size == 0) {
@@ -12348,7 +12348,7 @@ struct Array : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 struct EndIter {
-    Form** ptr;
+    BGSScene** ptr;
     EndIter(const Array* arr)
         : ptr(!arr->size ? 0 : (arr->Data() + arr->size)) {}
     ~EndIter() {}
@@ -12358,7 +12358,7 @@ struct EndIter {
 // src: PC_PDB_2019 0x1405e6080
 void Array::ForEachRemovable(void* aFunctor, bool abRemoveFast) {
     (void)aFunctor;
-    Form** it;
+    BGSScene** it;
     if (size == 0) {
         it = 0;
     } else {
@@ -12366,10 +12366,10 @@ void Array::ForEachRemovable(void* aFunctor, bool abRemoveFast) {
     }
     int result = 1;
     while (it != EndIter(this).ptr && result == 1) {
-        Form* p = *it;
-        if (p && p->pFieldB0) {
+        BGSScene* p = *it;
+        if (p && p->pTemplateScene) {
             TESDataHandler_ReleaseForm(BSTSingletonSDMBase_pinstanceS_TESDataHandler, p);
-            p->pFieldA8 = 0;
+            p->pParentQuest = 0;
             GlobalObj* g = pPlayer_2;
             if (g && g->pFieldD70 == p) {
                 g->pFieldD70 = 0;
@@ -14374,16 +14374,16 @@ BSContainer::ForEachResult BSTArray<BGSBaseAlias*, BSTArrayHeapAllocator>::ForEa
 
 // @f4 0x1405e7f40
 namespace ns_BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_ForEach_lambda_b4f449ec {
-class Element
+class BGSBaseAlias
 {
 public:
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
+    virtual void Load();
+    virtual void InitItem();
+    virtual void QType();
+    virtual void QExternalQuest();
+    virtual void ClearExternalQuest();
+    virtual void UpdateFromExternalAlias();
 };
 
 class ElementArray
@@ -14391,20 +14391,20 @@ class ElementArray
 public:
     uint32_t BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_ForEach_lambda_b4f449ec();
 
-    Element** elements;
-    uint8_t unknown008[0x8];
+    BGSBaseAlias** elements;
+    uint8_t Load[0x8];
     uint32_t count;
 };
 
 uint32_t ElementArray::BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_ForEach_lambda_b4f449ec()
 {
-    Element** begin = count == 0 ? 0 : elements;
-    Element** end = count == 0 ? 0 : elements + count;
-    for (Element** element = begin; element != end; ++element)
+    BGSBaseAlias** begin = count == 0 ? 0 : elements;
+    BGSBaseAlias** end = count == 0 ? 0 : elements + count;
+    for (BGSBaseAlias** element = begin; element != end; ++element)
     {
-        Element* item = *element;
+        BGSBaseAlias* item = *element;
         if (item)
-            item->unknown030();
+            item->UpdateFromExternalAlias();
     }
     return BSContainer::Continue;
 }
@@ -14582,7 +14582,7 @@ struct Object2;
 struct Object3;
 struct Object4;
 struct Object5;
-struct Object6;
+struct NiRefObject;
 
 struct Object
 {
@@ -14614,11 +14614,11 @@ struct Object5
     unsigned char m20;
 };
 
-struct Object6
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8;
+    virtual void* DeleteThis();
+    int m_uiRefCount;
 };
 
 void* BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(void*, void*);
@@ -14677,11 +14677,11 @@ int BSTArray_ForEach_lambda_efb4f767(Object* apArg1, Object4* functor)
             {
                 Object5* value9 = (Object5*)tmp;
                 TESQuest_lambda_eee2d8e3_operator_call(functor->m0, tmp->m14);
-                Object6* sub = (Object6*)&value9->m20;
-                long result3 = _InterlockedExchangeAdd((long*)&sub->m8, -1);
+                NiRefObject* sub = (NiRefObject*)&value9->m20;
+                long result3 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
                 if (((result3 - 1) & 0x3ff) == 0)
                 {
-                    sub->vf1();
+                    sub->DeleteThis();
                 }
                 value14 = value9;
             }
@@ -19260,21 +19260,21 @@ struct Tab
     char bytes[0x30];
 };
 
-class Object
+class TESTopic
 {
 public:
-    virtual ~Object();
+    virtual ~TESTopic();
     char pad[0x38];
-    void* field40;
+    void* pOwnerQuest;
 };
 
 extern void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
-void TESDataHandler_ReleaseForm(void* manager, Object* object);
+void TESDataHandler_ReleaseForm(void* manager, TESTopic* object);
 
 struct Array : public BSTArrayHeapAllocator, public BSTArrayBase
 {
-    Object** begin() { return size == 0 ? 0 : (Object**)data; }
-    Object** end() { return size == 0 ? 0 : (Object**)data + size; }
+    TESTopic** begin() { return size == 0 ? 0 : (TESTopic**)data; }
+    TESTopic** end() { return size == 0 ? 0 : (TESTopic**)data + size; }
 };
 
 class TESQuest
@@ -19303,15 +19303,15 @@ void TESQuest::TESQuest_ForEachTopicArray_TESQuest_ClearArraysFunctor(void* func
     {
         if (array)
         {
-            Object** it = array->begin();
-            Object** last = array->end();
+            TESTopic** it = array->begin();
+            TESTopic** last = array->end();
             for (; it != last; ++it)
             {
-                Object* object = *it;
+                TESTopic* object = *it;
                 if (object)
                 {
                     TESDataHandler_ReleaseForm(BSTSingletonSDMBase_pinstanceS_TESDataHandler, object);
-                    object->field40 = 0;
+                    object->pOwnerQuest = 0;
                     delete object;
                 }
             }
@@ -20497,7 +20497,7 @@ struct HashTable
 	void BSTScatterTableBase_Rehash_BGSDialogueBranch();
 	void BSTScatterTableBase_SetAtImpl_BGSDialogueBranch_BSTArray_TESTopic_BSTScatterTableKernel(const uint64_t& a_key, const void* a_value, const void* a_extra);
 
-	uint64_t unk00;                     // 00
+	uint64_t m_flags;                     // 00
 	uint32_t capacity;                  // 08
 	uint32_t freeCount;                 // 0C
 	uint32_t freeOffset;                // 10

@@ -298,7 +298,7 @@ struct Object2;
 
 struct Annotation
 {
-    int m0; // +0x0
+    int m_time; // +0x0
     uint8_t pad4[0x4];
     unsigned char m8; // +0x8
 };
@@ -314,7 +314,7 @@ void hkStringPtr_ctor_2(void*, void*);
 
 void* hkaAnnotationTrack_Annotation_ctor_hkaAnimation(Object2* apArg1, Annotation* apArg2)
 {
-    apArg1->m0 = apArg2->m0;
+    apArg1->m0 = apArg2->m_time;
     hkStringPtr_ctor_2(&apArg1->m8, &apArg2->m8);
     return apArg1;
 }

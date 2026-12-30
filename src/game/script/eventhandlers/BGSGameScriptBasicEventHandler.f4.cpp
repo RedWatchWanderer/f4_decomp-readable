@@ -54,12 +54,12 @@ struct MemoryContextTracker {
 
 struct HandlePolicy {
     virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void v4() = 0;
-    virtual void v5() = 0;
-    virtual void v6() = 0;
+    virtual void HandleIsType() = 0;
+    virtual void GetHandleType() = 0;
+    virtual void IsHandleLoaded() = 0;
+    virtual void IsHandleObjectAvailable() = 0;
+    virtual void ShouldAttemptToCleanHandle() = 0;
+    virtual void EmptyHandle() = 0;
     virtual uint64_t GetHandleForObject(uint32_t formType, const void* obj) = 0;
 };
 
@@ -114,12 +114,12 @@ struct MemoryContextTracker {
 
 struct HandlePolicy {
     virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void v4() = 0;
-    virtual void v5() = 0;
-    virtual void v6() = 0;
+    virtual void HandleIsType() = 0;
+    virtual void GetHandleType() = 0;
+    virtual void IsHandleLoaded() = 0;
+    virtual void IsHandleObjectAvailable() = 0;
+    virtual void ShouldAttemptToCleanHandle() = 0;
+    virtual void EmptyHandle() = 0;
     virtual uint64_t GetHandleForObject(uint32_t formType, const void* obj) = 0;
 };
 
@@ -155,7 +155,7 @@ uint32_t BasicEventHandler::ProcessEvent(const BGSOnPlayerCompanionDismiss& arEv
 // @f4 0x141458e40
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_BGSOnPlayerEnterVertibirdEvent {
 
-struct RefTarget {
+struct NiRefObject {
     virtual void v0() = 0;
     virtual void DeleteThis() = 0;
     volatile long refCount;
@@ -185,12 +185,12 @@ struct MemoryContextTracker {
 
 struct HandlePolicy {
     virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void v4() = 0;
-    virtual void v5() = 0;
-    virtual void v6() = 0;
+    virtual void HandleIsType() = 0;
+    virtual void GetHandleType() = 0;
+    virtual void IsHandleLoaded() = 0;
+    virtual void IsHandleObjectAvailable() = 0;
+    virtual void ShouldAttemptToCleanHandle() = 0;
+    virtual void EmptyHandle() = 0;
     virtual uint64_t GetHandleForObject(uint32_t formType, const void* obj) = 0;
 };
 
@@ -201,7 +201,7 @@ struct SingleObjectRefrHandleArgument {
     ~SingleObjectRefrHandleArgument() {
         uint8_t* p = pArg;
         if (p) {
-            RefTarget* rc = reinterpret_cast<RefTarget*>(p + 0x20);
+            NiRefObject* rc = reinterpret_cast<NiRefObject*>(p + 0x20);
             if ((_InterlockedDecrement(&rc->refCount) & 0x3ff) == 0) {
                 rc->DeleteThis();
             }
@@ -241,7 +241,7 @@ uint32_t BasicEventHandler::ProcessEvent(const void* arEvt, void* source) {
 // @f4 0x1414592b0
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_BGSOnPlayerHealTeammateEvent {
 
-struct RefTarget {
+struct NiRefObject {
     virtual void v0() = 0;
     virtual void DeleteThis() = 0;
     volatile long refCount;
@@ -271,12 +271,12 @@ struct MemoryContextTracker {
 
 struct HandlePolicy {
     virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void v4() = 0;
-    virtual void v5() = 0;
-    virtual void v6() = 0;
+    virtual void HandleIsType() = 0;
+    virtual void GetHandleType() = 0;
+    virtual void IsHandleLoaded() = 0;
+    virtual void IsHandleObjectAvailable() = 0;
+    virtual void ShouldAttemptToCleanHandle() = 0;
+    virtual void EmptyHandle() = 0;
     virtual uint64_t GetHandleForObject(uint32_t formType, const void* obj) = 0;
 };
 
@@ -287,7 +287,7 @@ struct SingleArg {
     ~SingleArg() {
         uint8_t* p = refr;
         if (p) {
-            RefTarget* rc = reinterpret_cast<RefTarget*>(p + 0x20);
+            NiRefObject* rc = reinterpret_cast<NiRefObject*>(p + 0x20);
             if ((_InterlockedDecrement(&rc->refCount) & 0x3ff) == 0) {
                 rc->DeleteThis();
             }
@@ -347,12 +347,12 @@ struct MemoryContextTracker {
 
 struct HandlePolicy {
     virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void v4() = 0;
-    virtual void v5() = 0;
-    virtual void v6() = 0;
+    virtual void HandleIsType() = 0;
+    virtual void GetHandleType() = 0;
+    virtual void IsHandleLoaded() = 0;
+    virtual void IsHandleObjectAvailable() = 0;
+    virtual void ShouldAttemptToCleanHandle() = 0;
+    virtual void EmptyHandle() = 0;
     virtual uint64_t GetHandleForObject(uint32_t formType, const void* obj) = 0;
 };
 
@@ -389,7 +389,7 @@ uint32_t BasicEventHandler::ProcessEvent(const BGSOnPlayerSwimmingEvent& ev, voi
 // @f4 0x141459860
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_BGSOnPlayerUseWorkBenchEvent {
 
-struct RefTarget {
+struct NiRefObject {
     virtual void v0() = 0;
     virtual void DeleteThis() = 0;
     volatile long refCount;
@@ -419,12 +419,12 @@ struct MemoryContextTracker {
 
 struct HandlePolicy {
     virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void v4() = 0;
-    virtual void v5() = 0;
-    virtual void v6() = 0;
+    virtual void HandleIsType() = 0;
+    virtual void GetHandleType() = 0;
+    virtual void IsHandleLoaded() = 0;
+    virtual void IsHandleObjectAvailable() = 0;
+    virtual void ShouldAttemptToCleanHandle() = 0;
+    virtual void EmptyHandle() = 0;
     virtual uint64_t GetHandleForObject(uint32_t formType, const void* obj) = 0;
 };
 
@@ -435,7 +435,7 @@ struct SingleObjectRefrHandleArgument {
     ~SingleObjectRefrHandleArgument() {
         uint8_t* p = pArg;
         if (p) {
-            RefTarget* rc = reinterpret_cast<RefTarget*>(p + 0x20);
+            NiRefObject* rc = reinterpret_cast<NiRefObject*>(p + 0x20);
             if ((_InterlockedDecrement(&rc->refCount) & 0x3ff) == 0) {
                 rc->DeleteThis();
             }
@@ -475,7 +475,7 @@ uint32_t BasicEventHandler::ProcessEvent(const void* arEvt, void* source) {
 // @f4 0x1414599d0
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_BGSOnSpeechChallengeAvailable {
 
-struct RefTarget {
+struct NiRefObject {
     virtual void v0() = 0;
     virtual void DeleteThis() = 0;
     volatile long refCount;
@@ -505,12 +505,12 @@ struct MemoryContextTracker {
 
 struct HandlePolicy {
     virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void v4() = 0;
-    virtual void v5() = 0;
-    virtual void v6() = 0;
+    virtual void HandleIsType() = 0;
+    virtual void GetHandleType() = 0;
+    virtual void IsHandleLoaded() = 0;
+    virtual void IsHandleObjectAvailable() = 0;
+    virtual void ShouldAttemptToCleanHandle() = 0;
+    virtual void EmptyHandle() = 0;
     virtual uint64_t GetHandleForObject(uint32_t formType, const void* obj) = 0;
 };
 
@@ -521,7 +521,7 @@ struct SingleObjectRefrHandleArgument {
     ~SingleObjectRefrHandleArgument() {
         uint8_t* p = pArg;
         if (p) {
-            RefTarget* rc = reinterpret_cast<RefTarget*>(p + 0x20);
+            NiRefObject* rc = reinterpret_cast<NiRefObject*>(p + 0x20);
             if ((_InterlockedDecrement(&rc->refCount) & 0x3ff) == 0) {
                 rc->DeleteThis();
             }
@@ -622,10 +622,10 @@ namespace GameScript
 
 typedef std::function<bool (BSScrapArray<BSScript::Variable>&)> ScriptArgumentFunction;
 
-class RefCountedResult
+class IStackCallbackFunctor
 {
 public:
-    virtual ~RefCountedResult() throw();
+    virtual ~IStackCallbackFunctor() throw();
 
     volatile long refCount;   // 0x08
 };
@@ -635,12 +635,12 @@ struct ResultPtr
     ResultPtr() throw() : ptr(0) {}
     ~ResultPtr() throw()
     {
-        RefCountedResult* p = ptr;
+        IStackCallbackFunctor* p = ptr;
         if (p && _InterlockedDecrement(&p->refCount) == 0)
             delete p;
     }
 
-    RefCountedResult* ptr;
+    IStackCallbackFunctor* ptr;
 };
 
 
@@ -666,12 +666,12 @@ class HandlePolicy
 {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
+    virtual void HandleIsType();
+    virtual void GetHandleType();
+    virtual void IsHandleLoaded();
+    virtual void IsHandleObjectAvailable();
+    virtual void ShouldAttemptToCleanHandle();
+    virtual void EmptyHandle();
     virtual void* GetObject(uint8_t type, TESObjectREFR* form) throw();
 };
 
@@ -715,7 +715,7 @@ int BasicEventHandler::GameScript_BasicEventHandler_ProcessEvent_RadioManager(co
 // @f4 0x141459e50
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESActivateEvent {
 
-struct RefTarget {
+struct NiRefObject {
     virtual void v0() = 0;
     virtual void DeleteThis() = 0;
     volatile long refCount;
@@ -744,12 +744,12 @@ struct MemoryContextTracker {
 
 struct HandlePolicy {
     virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void v4() = 0;
-    virtual void v5() = 0;
-    virtual void v6() = 0;
+    virtual void HandleIsType() = 0;
+    virtual void GetHandleType() = 0;
+    virtual void IsHandleLoaded() = 0;
+    virtual void IsHandleObjectAvailable() = 0;
+    virtual void ShouldAttemptToCleanHandle() = 0;
+    virtual void EmptyHandle() = 0;
     virtual uint64_t GetHandleForObject(uint32_t formType, const void* obj) = 0;
 };
 
@@ -760,7 +760,7 @@ struct SingleObjectRefrHandleArgument {
     ~SingleObjectRefrHandleArgument() {
         uint8_t* p = pArg;
         if (p) {
-            RefTarget* rc = reinterpret_cast<RefTarget*>(p + 0x20);
+            NiRefObject* rc = reinterpret_cast<NiRefObject*>(p + 0x20);
             if ((_InterlockedDecrement(&rc->refCount) & 0x3ff) == 0) {
                 rc->DeleteThis();
             }
@@ -896,15 +896,15 @@ public:
 };
 typedef ScrapFunction<bool(Arguments &)> ArgumentBuilder;
 typedef ScrapFunction<bool(const ScriptObjectPtr &)> EventFilter;
-struct StackCallback {
-  virtual ~StackCallback();
+struct IStackCallbackFunctor {
+  virtual ~IStackCallbackFunctor();
   volatile long references;
 };
 struct CallbackPtr {
-  StackCallback *ptr;
+  IStackCallbackFunctor *ptr;
   CallbackPtr() : ptr(0) {}
   ~CallbackPtr() throw() {
-    StackCallback *callback = ptr;
+    IStackCallbackFunctor *callback = ptr;
     if (callback && !_InterlockedDecrement(&callback->references))
       delete callback;
   }
@@ -992,12 +992,12 @@ struct MemoryContextTracker {
 
 struct HandlePolicy {
     virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void v4() = 0;
-    virtual void v5() = 0;
-    virtual void v6() = 0;
+    virtual void HandleIsType() = 0;
+    virtual void GetHandleType() = 0;
+    virtual void IsHandleLoaded() = 0;
+    virtual void IsHandleObjectAvailable() = 0;
+    virtual void ShouldAttemptToCleanHandle() = 0;
+    virtual void EmptyHandle() = 0;
     virtual uint64_t GetHandleForObject(uint32_t formType, const void* obj) = 0;
 };
 
@@ -1061,12 +1061,12 @@ struct MemoryContextTracker {
 
 struct HandlePolicy {
     virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void v4() = 0;
-    virtual void v5() = 0;
-    virtual void v6() = 0;
+    virtual void HandleIsType() = 0;
+    virtual void GetHandleType() = 0;
+    virtual void IsHandleLoaded() = 0;
+    virtual void IsHandleObjectAvailable() = 0;
+    virtual void ShouldAttemptToCleanHandle() = 0;
+    virtual void EmptyHandle() = 0;
     virtual uint64_t GetHandleForObject(uint32_t formType, const void* obj) = 0;
 };
 
@@ -1121,12 +1121,12 @@ struct MemoryContextTracker {
 
 struct HandlePolicy {
     virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void v4() = 0;
-    virtual void v5() = 0;
-    virtual void v6() = 0;
+    virtual void HandleIsType() = 0;
+    virtual void GetHandleType() = 0;
+    virtual void IsHandleLoaded() = 0;
+    virtual void IsHandleObjectAvailable() = 0;
+    virtual void ShouldAttemptToCleanHandle() = 0;
+    virtual void EmptyHandle() = 0;
     virtual uint64_t GetHandleForObject(uint32_t formType, const void* obj) = 0;
 };
 
@@ -1162,7 +1162,7 @@ uint32_t BasicEventHandler::ProcessEvent(const TESCommandModeExitEvent& arEvt, v
 // @f4 0x14145b020
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESDeferredKillEvent {
 
-struct RefTarget {
+struct NiRefObject {
     virtual void v0() = 0;
     virtual void DeleteThis() = 0;
     volatile long refCount;
@@ -1191,12 +1191,12 @@ struct MemoryContextTracker {
 
 struct HandlePolicy {
     virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void v4() = 0;
-    virtual void v5() = 0;
-    virtual void v6() = 0;
+    virtual void HandleIsType() = 0;
+    virtual void GetHandleType() = 0;
+    virtual void IsHandleLoaded() = 0;
+    virtual void IsHandleObjectAvailable() = 0;
+    virtual void ShouldAttemptToCleanHandle() = 0;
+    virtual void EmptyHandle() = 0;
     virtual uint64_t GetHandleForObject(uint32_t formType, const void* obj) = 0;
 };
 
@@ -1207,7 +1207,7 @@ struct SingleArg {
     ~SingleArg() {
         uint8_t* p = refr;
         if (p) {
-            RefTarget* rc = reinterpret_cast<RefTarget*>(p + 0x20);
+            NiRefObject* rc = reinterpret_cast<NiRefObject*>(p + 0x20);
             if ((_InterlockedDecrement(&rc->refCount) & 0x3ff) == 0) {
                 rc->DeleteThis();
             }
@@ -1271,12 +1271,12 @@ struct MemoryContextTracker {
 
 struct HandlePolicy {
     virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void v4() = 0;
-    virtual void v5() = 0;
-    virtual void v6() = 0;
+    virtual void HandleIsType() = 0;
+    virtual void GetHandleType() = 0;
+    virtual void IsHandleLoaded() = 0;
+    virtual void IsHandleObjectAvailable() = 0;
+    virtual void ShouldAttemptToCleanHandle() = 0;
+    virtual void EmptyHandle() = 0;
     virtual uint64_t GetHandleForObject(uint32_t formType, const void* obj) = 0;
 };
 
@@ -1331,12 +1331,12 @@ struct MemoryContextTracker {
 
 struct HandlePolicy {
     virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void v4() = 0;
-    virtual void v5() = 0;
-    virtual void v6() = 0;
+    virtual void HandleIsType() = 0;
+    virtual void GetHandleType() = 0;
+    virtual void IsHandleLoaded() = 0;
+    virtual void IsHandleObjectAvailable() = 0;
+    virtual void ShouldAttemptToCleanHandle() = 0;
+    virtual void EmptyHandle() = 0;
     virtual uint64_t GetHandleForObject(uint32_t formType, const void* obj) = 0;
 };
 
@@ -1391,12 +1391,12 @@ struct MemoryContextTracker {
 
 struct HandlePolicy {
     virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void v4() = 0;
-    virtual void v5() = 0;
-    virtual void v6() = 0;
+    virtual void HandleIsType() = 0;
+    virtual void GetHandleType() = 0;
+    virtual void IsHandleLoaded() = 0;
+    virtual void IsHandleObjectAvailable() = 0;
+    virtual void ShouldAttemptToCleanHandle() = 0;
+    virtual void EmptyHandle() = 0;
     virtual uint64_t GetHandleForObject(uint32_t formType, const void* obj) = 0;
 };
 
@@ -1451,12 +1451,12 @@ struct MemoryContextTracker {
 
 struct HandlePolicy {
     virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void v4() = 0;
-    virtual void v5() = 0;
-    virtual void v6() = 0;
+    virtual void HandleIsType() = 0;
+    virtual void GetHandleType() = 0;
+    virtual void IsHandleLoaded() = 0;
+    virtual void IsHandleObjectAvailable() = 0;
+    virtual void ShouldAttemptToCleanHandle() = 0;
+    virtual void EmptyHandle() = 0;
     virtual uint64_t GetHandleForObject(uint32_t formType, const void* obj) = 0;
 };
 
@@ -1492,7 +1492,7 @@ uint32_t BasicEventHandler::ProcessEvent(const TESEscortWaitStopEvent& arEvt, vo
 // @f4 0x14145b7d0
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESExitFurnitureEvent {
 
-struct RefTarget {
+struct NiRefObject {
     virtual void v0() = 0;
     virtual void DeleteThis() = 0;
     volatile long refCount;
@@ -1521,12 +1521,12 @@ struct MemoryContextTracker {
 
 struct HandlePolicy {
     virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void v4() = 0;
-    virtual void v5() = 0;
-    virtual void v6() = 0;
+    virtual void HandleIsType() = 0;
+    virtual void GetHandleType() = 0;
+    virtual void IsHandleLoaded() = 0;
+    virtual void IsHandleObjectAvailable() = 0;
+    virtual void ShouldAttemptToCleanHandle() = 0;
+    virtual void EmptyHandle() = 0;
     virtual uint64_t GetHandleForObject(uint32_t formType, const void* obj) = 0;
 };
 
@@ -1537,7 +1537,7 @@ struct SingleObjectRefrHandleArgument {
     ~SingleObjectRefrHandleArgument() {
         uint8_t* p = refr;
         if (p) {
-            RefTarget* rc = reinterpret_cast<RefTarget*>(p + 0x20);
+            NiRefObject* rc = reinterpret_cast<NiRefObject*>(p + 0x20);
             if ((_InterlockedDecrement(&rc->refCount) & 0x3ff) == 0) {
                 rc->DeleteThis();
             }
@@ -1582,7 +1582,7 @@ uint32_t BasicEventHandler::ProcessEvent(const TESExitFurnitureEvent& arEvt, voi
 // @f4 0x14145b940
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESFurnitureEvent {
 
-struct RefTarget {
+struct NiRefObject {
     virtual void v0() = 0;
     virtual void DeleteThis() = 0;
     volatile long refCount;
@@ -1612,12 +1612,12 @@ struct MemoryContextTracker {
 
 struct HandlePolicy {
     virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void v4() = 0;
-    virtual void v5() = 0;
-    virtual void v6() = 0;
+    virtual void HandleIsType() = 0;
+    virtual void GetHandleType() = 0;
+    virtual void IsHandleLoaded() = 0;
+    virtual void IsHandleObjectAvailable() = 0;
+    virtual void ShouldAttemptToCleanHandle() = 0;
+    virtual void EmptyHandle() = 0;
     virtual uint64_t GetHandleForObject(uint32_t formType, const void* obj) = 0;
 };
 
@@ -1628,7 +1628,7 @@ struct SingleObjectRefrHandleArgument {
     ~SingleObjectRefrHandleArgument() {
         uint8_t* p = refr;
         if (p) {
-            RefTarget* rc = reinterpret_cast<RefTarget*>(p + 0x20);
+            NiRefObject* rc = reinterpret_cast<NiRefObject*>(p + 0x20);
             if ((_InterlockedDecrement(&rc->refCount) & 0x3ff) == 0) {
                 rc->DeleteThis();
             }
@@ -1700,12 +1700,12 @@ struct MemoryContextTracker {
 
 struct HandlePolicy {
     virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void v4() = 0;
-    virtual void v5() = 0;
-    virtual void v6() = 0;
+    virtual void HandleIsType() = 0;
+    virtual void GetHandleType() = 0;
+    virtual void IsHandleLoaded() = 0;
+    virtual void IsHandleObjectAvailable() = 0;
+    virtual void ShouldAttemptToCleanHandle() = 0;
+    virtual void EmptyHandle() = 0;
     virtual uint64_t GetHandleForObject(uint32_t formType, const void* obj) = 0;
 };
 
@@ -1962,12 +1962,12 @@ struct MemoryContextTracker {
 
 struct HandlePolicy {
     virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void v4() = 0;
-    virtual void v5() = 0;
-    virtual void v6() = 0;
+    virtual void HandleIsType() = 0;
+    virtual void GetHandleType() = 0;
+    virtual void IsHandleLoaded() = 0;
+    virtual void IsHandleObjectAvailable() = 0;
+    virtual void ShouldAttemptToCleanHandle() = 0;
+    virtual void EmptyHandle() = 0;
     virtual uint64_t GetHandleForObject(uint32_t formType, const void* obj) = 0;
 };
 
@@ -2020,12 +2020,12 @@ struct MemoryContextTracker {
 
 struct HandlePolicy {
     virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void v4() = 0;
-    virtual void v5() = 0;
-    virtual void v6() = 0;
+    virtual void HandleIsType() = 0;
+    virtual void GetHandleType() = 0;
+    virtual void IsHandleLoaded() = 0;
+    virtual void IsHandleObjectAvailable() = 0;
+    virtual void ShouldAttemptToCleanHandle() = 0;
+    virtual void EmptyHandle() = 0;
     virtual uint64_t GetHandleForObject(uint32_t formType, const void* obj) = 0;
 };
 
@@ -2082,12 +2082,12 @@ struct MemoryContextTracker {
 
 struct HandlePolicy {
     virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void v4() = 0;
-    virtual void v5() = 0;
-    virtual void v6() = 0;
+    virtual void HandleIsType() = 0;
+    virtual void GetHandleType() = 0;
+    virtual void IsHandleLoaded() = 0;
+    virtual void IsHandleObjectAvailable() = 0;
+    virtual void ShouldAttemptToCleanHandle() = 0;
+    virtual void EmptyHandle() = 0;
     virtual uint64_t GetHandleForObject(uint32_t formType, const void* obj) = 0;
 };
 
@@ -2142,12 +2142,12 @@ struct MemoryContextTracker {
 
 struct HandlePolicy {
     virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void v4() = 0;
-    virtual void v5() = 0;
-    virtual void v6() = 0;
+    virtual void HandleIsType() = 0;
+    virtual void GetHandleType() = 0;
+    virtual void IsHandleLoaded() = 0;
+    virtual void IsHandleObjectAvailable() = 0;
+    virtual void ShouldAttemptToCleanHandle() = 0;
+    virtual void EmptyHandle() = 0;
     virtual uint64_t GetHandleForObject(uint32_t formType, const void* obj) = 0;
 };
 
@@ -2183,7 +2183,7 @@ uint32_t BasicEventHandler::ProcessEvent(const TESOnPCDialogueTargetEvent& arEvt
 // @f4 0x14145c880
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESOpenCloseEvent {
 
-struct RefTarget {
+struct NiRefObject {
     virtual void v0() = 0;
     virtual void DeleteThis() = 0;
     volatile long refCount;
@@ -2212,12 +2212,12 @@ struct MemoryContextTracker {
 
 struct HandlePolicy {
     virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void v4() = 0;
-    virtual void v5() = 0;
-    virtual void v6() = 0;
+    virtual void HandleIsType() = 0;
+    virtual void GetHandleType() = 0;
+    virtual void IsHandleLoaded() = 0;
+    virtual void IsHandleObjectAvailable() = 0;
+    virtual void ShouldAttemptToCleanHandle() = 0;
+    virtual void EmptyHandle() = 0;
     virtual uint64_t GetHandleForObject(uint32_t formType, const void* obj) = 0;
 };
 
@@ -2228,7 +2228,7 @@ struct SingleObjectRefrHandleArgument {
     ~SingleObjectRefrHandleArgument() {
         uint8_t* p = refr;
         if (p) {
-            RefTarget* rc = reinterpret_cast<RefTarget*>(p + 0x20);
+            NiRefObject* rc = reinterpret_cast<NiRefObject*>(p + 0x20);
             if ((_InterlockedDecrement(&rc->refCount) & 0x3ff) == 0) {
                 rc->DeleteThis();
             }
@@ -2294,12 +2294,12 @@ struct MemoryContextTracker {
 
 struct HandlePolicy {
     virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void v4() = 0;
-    virtual void v5() = 0;
-    virtual void v6() = 0;
+    virtual void HandleIsType() = 0;
+    virtual void GetHandleType() = 0;
+    virtual void IsHandleLoaded() = 0;
+    virtual void IsHandleObjectAvailable() = 0;
+    virtual void ShouldAttemptToCleanHandle() = 0;
+    virtual void EmptyHandle() = 0;
     virtual uint64_t GetHandleForObject(uint32_t formType, const void* obj) = 0;
 };
 
@@ -2354,49 +2354,49 @@ struct MemoryContextTracker {
 
 struct HandlePolicy {
     virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void v4() = 0;
-    virtual void v5() = 0;
-    virtual void v6() = 0;
+    virtual void HandleIsType() = 0;
+    virtual void GetHandleType() = 0;
+    virtual void IsHandleLoaded() = 0;
+    virtual void IsHandleObjectAvailable() = 0;
+    virtual void ShouldAttemptToCleanHandle() = 0;
+    virtual void EmptyHandle() = 0;
     virtual uint64_t GetHandleForObject(uint32_t formType, const void* obj) = 0;
 };
 
-struct IVM {
+struct IVirtualMachine {
     virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void v4() = 0;
-    virtual void v5() = 0;
-    virtual void v6() = 0;
-    virtual void v7() = 0;
+    virtual void SetLoader() = 0;
+    virtual void SetLinkedCallback() = 0;
+    virtual void Update() = 0;
+    virtual void UpdateTasklets() = 0;
+    virtual void SetOverstressed() = 0;
+    virtual void IsCompletelyFrozen() = 0;
+    virtual void RegisterObjectType() = 0;
     virtual void v8() = 0;
     virtual void v9() = 0;
     virtual void v10() = 0;
     virtual void v11() = 0;
-    virtual void v12() = 0;
-    virtual void v13() = 0;
-    virtual void v14() = 0;
-    virtual void v15() = 0;
-    virtual void v16() = 0;
-    virtual void v17() = 0;
-    virtual void v18() = 0;
-    virtual void v19() = 0;
-    virtual void v20() = 0;
-    virtual void v21() = 0;
+    virtual void GetTypeIDForScriptObject() = 0;
+    virtual void GetScriptObjectsWithATypeID() = 0;
+    virtual void GetParentNativeType() = 0;
+    virtual void TypeIsValid() = 0;
+    virtual void ReloadType() = 0;
+    virtual void TasksToJobs() = 0;
+    virtual void CalculateFullReloadList() = 0;
+    virtual void GetScriptStructType() = 0;
+    virtual void GetScriptStructTypeNoLoad() = 0;
+    virtual void GetChildStructTypes() = 0;
     virtual void v22() = 0;
     virtual void v23() = 0;
-    virtual void v24() = 0;
+    virtual void CreateStruct() = 0;
     virtual void v25() = 0;
     virtual void v26() = 0;
-    virtual void v27() = 0;
+    virtual void BindNativeMethod() = 0;
     virtual void v28() = 0;
     virtual void v29() = 0;
-    virtual void v30() = 0;
-    virtual void v31() = 0;
-    virtual void v32() = 0;
+    virtual void ForEachBoundObject() = 0;
+    virtual void FindBoundObject() = 0;
+    virtual void MoveBoundObjects() = 0;
     virtual void OnReset(uint64_t handle) = 0;
 };
 
@@ -2418,7 +2418,7 @@ struct BasicEventHandler {
     uint8_t pad_pol[0x8];
     HandlePolicy* handlePolicy;
     uint8_t pad_ivm[0x8];
-    IVM* ivm;
+    IVirtualMachine* ivm;
 
     uint32_t ProcessEvent(const TESResetEvent& ev, void* source);
 };
@@ -2481,18 +2481,18 @@ struct Unknown_EmptyFunction : Unknown_Function {
     Unknown_EmptyFunction() { unk18 = nullptr; }
 };
 
-class Unknown_Counted {
+class NiRefObject {
 public:
     virtual void Unk00();
-    virtual void Unk08();
+    virtual void DeleteThis();
 
-    uint32_t unk08;
+    uint32_t m_uiRefCount;
 
     void Release()
     {
-        uint32_t count = _InterlockedExchangeAdd(reinterpret_cast<long*>(&unk08), -1) - 1;
+        uint32_t count = _InterlockedExchangeAdd(reinterpret_cast<long*>(&m_uiRefCount), -1) - 1;
         if (!(count & 0x3ff)) {
-            Unk08();
+            DeleteThis();
         }
     }
 };
@@ -2506,7 +2506,7 @@ public:
     uint64_t unk18;
 };
 
-class Unknown_Object : public Unknown_ObjectBase, public Unknown_Counted {
+class Unknown_Object : public Unknown_ObjectBase, public NiRefObject {
 };
 
 struct Unknown_ObjectPtr {
@@ -2521,9 +2521,9 @@ struct Unknown_ObjectPtr {
     uint64_t unk08;
 };
 
-class Unknown_Result {
+class IStackCallbackFunctor {
 public:
-    virtual ~Unknown_Result();
+    virtual ~IStackCallbackFunctor();
 
     uint32_t unk08;
 };
@@ -2532,13 +2532,13 @@ struct Unknown_ResultPtr {
     Unknown_ResultPtr() : unk00(nullptr) {}
     ~Unknown_ResultPtr()
     {
-        Unknown_Result* result = unk00;
+        IStackCallbackFunctor* result = unk00;
         if (result && !_InterlockedDecrement(reinterpret_cast<long*>(&result->unk08))) {
             delete result;
         }
     }
 
-    Unknown_Result* unk00;
+    IStackCallbackFunctor* unk00;
 };
 
 struct TESSellEvent {
@@ -2621,12 +2621,12 @@ struct MemoryContextTracker {
 
 struct HandlePolicy {
     virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void v4() = 0;
-    virtual void v5() = 0;
-    virtual void v6() = 0;
+    virtual void HandleIsType() = 0;
+    virtual void GetHandleType() = 0;
+    virtual void IsHandleLoaded() = 0;
+    virtual void IsHandleObjectAvailable() = 0;
+    virtual void ShouldAttemptToCleanHandle() = 0;
+    virtual void EmptyHandle() = 0;
     virtual uint64_t GetHandleForObject(uint32_t formType, const void* obj) = 0;
 };
 
@@ -2662,7 +2662,7 @@ uint32_t BasicEventHandler::ProcessEvent(const TESSwitchRaceCompleteEvent& arEvt
 // @f4 0x14145d660
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESTriggerEnterEvent {
 
-struct RefTarget {
+struct NiRefObject {
     virtual void v0() = 0;
     virtual void DeleteThis() = 0;
     volatile long refCount;
@@ -2691,12 +2691,12 @@ struct MemoryContextTracker {
 
 struct HandlePolicy {
     virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void v4() = 0;
-    virtual void v5() = 0;
-    virtual void v6() = 0;
+    virtual void HandleIsType() = 0;
+    virtual void GetHandleType() = 0;
+    virtual void IsHandleLoaded() = 0;
+    virtual void IsHandleObjectAvailable() = 0;
+    virtual void ShouldAttemptToCleanHandle() = 0;
+    virtual void EmptyHandle() = 0;
     virtual uint64_t GetHandleForObject(uint32_t formType, const void* obj) = 0;
 };
 
@@ -2707,7 +2707,7 @@ struct SingleObjectRefrHandleArgument {
     ~SingleObjectRefrHandleArgument() {
         uint8_t* p = refr;
         if (p) {
-            RefTarget* rc = reinterpret_cast<RefTarget*>(p + 0x20);
+            NiRefObject* rc = reinterpret_cast<NiRefObject*>(p + 0x20);
             if ((_InterlockedDecrement(&rc->refCount) & 0x3ff) == 0) {
                 rc->DeleteThis();
             }
@@ -2751,7 +2751,7 @@ uint32_t BasicEventHandler::ProcessEvent(const TESTriggerEnterEvent& arEvt, void
 // @f4 0x14145d7c0
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESTriggerLeaveEvent {
 
-struct RefTarget {
+struct NiRefObject {
     virtual void v0() = 0;
     virtual void DeleteThis() = 0;
     volatile long refCount;
@@ -2780,12 +2780,12 @@ struct MemoryContextTracker {
 
 struct HandlePolicy {
     virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void v4() = 0;
-    virtual void v5() = 0;
-    virtual void v6() = 0;
+    virtual void HandleIsType() = 0;
+    virtual void GetHandleType() = 0;
+    virtual void IsHandleLoaded() = 0;
+    virtual void IsHandleObjectAvailable() = 0;
+    virtual void ShouldAttemptToCleanHandle() = 0;
+    virtual void EmptyHandle() = 0;
     virtual uint64_t GetHandleForObject(uint32_t formType, const void* obj) = 0;
 };
 
@@ -2796,7 +2796,7 @@ struct SingleObjectRefrHandleArgument {
     ~SingleObjectRefrHandleArgument() {
         uint8_t* p = refr;
         if (p) {
-            RefTarget* rc = reinterpret_cast<RefTarget*>(p + 0x20);
+            NiRefObject* rc = reinterpret_cast<NiRefObject*>(p + 0x20);
             if ((_InterlockedDecrement(&rc->refCount) & 0x3ff) == 0) {
                 rc->DeleteThis();
             }
@@ -2852,15 +2852,15 @@ public:
   char formData[0x1a];
   unsigned char formType;
 };
-struct RefCountBase {
-  virtual ~RefCountBase();
+struct NiRefObject {
+  virtual ~NiRefObject();
   virtual void DeleteThis();
-  long refs;
+  long m_uiRefCount;
 };
 class TESObjectREFR : public TESForm {
 public:
   char formLinks[5];
-  RefCountBase handleRef;
+  NiRefObject handleRef;
 };
 template <class T> class NiPointer {
 public:
@@ -2923,8 +2923,8 @@ public:
                                  IVirtualMachine &);
   ~SingleObjectRefrHandleArgument() {
     if (object) {
-      RefCountBase *base = &object->handleRef;
-      long count = _InterlockedExchangeAdd(&base->refs, -1) - 1;
+      NiRefObject *base = &object->handleRef;
+      long count = _InterlockedExchangeAdd(&base->m_uiRefCount, -1) - 1;
       if ((count & 0x3ff) == 0)
         base->DeleteThis();
     }
@@ -3047,15 +3047,15 @@ public:
   char formData[0x1a];
   unsigned char formType;
 };
-struct RefCountBase {
-  virtual ~RefCountBase();
+struct NiRefObject {
+  virtual ~NiRefObject();
   virtual void DeleteThis();
-  long refs;
+  long m_uiRefCount;
 };
 class TESObjectREFR : public TESForm {
 public:
   char formLinks[5];
-  RefCountBase handleRef;
+  NiRefObject handleRef;
 };
 template <class T> class NiPointer {
 public:
@@ -3118,8 +3118,8 @@ public:
                                  IVirtualMachine &);
   ~SingleObjectRefrHandleArgument() {
     if (object) {
-      RefCountBase *base = &object->handleRef;
-      long count = _InterlockedExchangeAdd(&base->refs, -1) - 1;
+      NiRefObject *base = &object->handleRef;
+      long count = _InterlockedExchangeAdd(&base->m_uiRefCount, -1) - 1;
       if ((count & 0x3ff) == 0)
         base->DeleteThis();
     }
@@ -3237,15 +3237,15 @@ public:
   char formData[0x1a];
   unsigned char formType;
 };
-struct RefCountBase {
-  virtual ~RefCountBase();
+struct NiRefObject {
+  virtual ~NiRefObject();
   virtual void DeleteThis();
-  long refs;
+  long m_uiRefCount;
 };
 class TESObjectREFR : public TESForm {
 public:
   char formLinks[5];
-  RefCountBase handleRef;
+  NiRefObject handleRef;
 };
 template <class T> class NiPointer {
 public:
@@ -3308,8 +3308,8 @@ public:
                                  IVirtualMachine &);
   ~SingleObjectRefrHandleArgument() {
     if (object) {
-      RefCountBase *base = &object->handleRef;
-      long count = _InterlockedExchangeAdd(&base->refs, -1) - 1;
+      NiRefObject *base = &object->handleRef;
+      long count = _InterlockedExchangeAdd(&base->m_uiRefCount, -1) - 1;
       if ((count & 0x3ff) == 0)
         base->DeleteThis();
     }
@@ -3427,15 +3427,15 @@ public:
   char formData[0x1a];
   unsigned char formType;
 };
-struct RefCountBase {
-  virtual ~RefCountBase();
+struct NiRefObject {
+  virtual ~NiRefObject();
   virtual void DeleteThis();
-  long refs;
+  long m_uiRefCount;
 };
 class TESObjectREFR : public TESForm {
 public:
   char formLinks[5];
-  RefCountBase handleRef;
+  NiRefObject handleRef;
 };
 template <class T> class NiPointer {
 public:
@@ -3498,8 +3498,8 @@ public:
                                  IVirtualMachine &);
   ~SingleObjectRefrHandleArgument() {
     if (object) {
-      RefCountBase *base = &object->handleRef;
-      long count = _InterlockedExchangeAdd(&base->refs, -1) - 1;
+      NiRefObject *base = &object->handleRef;
+      long count = _InterlockedExchangeAdd(&base->m_uiRefCount, -1) - 1;
       if ((count & 0x3ff) == 0)
         base->DeleteThis();
     }
@@ -3617,15 +3617,15 @@ public:
   char formData[0x1a];
   unsigned char formType;
 };
-struct RefCountBase {
-  virtual ~RefCountBase();
+struct NiRefObject {
+  virtual ~NiRefObject();
   virtual void DeleteThis();
-  long refs;
+  long m_uiRefCount;
 };
 class TESObjectREFR : public TESForm {
 public:
   char formLinks[5];
-  RefCountBase handleRef;
+  NiRefObject handleRef;
 };
 template <class T> class NiPointer {
 public:
@@ -3688,8 +3688,8 @@ public:
                                  IVirtualMachine &);
   ~SingleObjectRefrHandleArgument() {
     if (object) {
-      RefCountBase *base = &object->handleRef;
-      long count = _InterlockedExchangeAdd(&base->refs, -1) - 1;
+      NiRefObject *base = &object->handleRef;
+      long count = _InterlockedExchangeAdd(&base->m_uiRefCount, -1) - 1;
       if ((count & 0x3ff) == 0)
         base->DeleteThis();
     }
@@ -3814,12 +3814,12 @@ struct MemoryContextTracker {
 
 struct HandlePolicy {
     virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void v4() = 0;
-    virtual void v5() = 0;
-    virtual void v6() = 0;
+    virtual void HandleIsType() = 0;
+    virtual void GetHandleType() = 0;
+    virtual void IsHandleLoaded() = 0;
+    virtual void IsHandleObjectAvailable() = 0;
+    virtual void ShouldAttemptToCleanHandle() = 0;
+    virtual void EmptyHandle() = 0;
     virtual uint64_t GetHandleForObject(uint32_t formType, const void* obj) = 0;
 };
 
@@ -3857,7 +3857,7 @@ uint32_t BasicEventHandler::ProcessEvent(const PowerOffEvent& ev, void* source) 
 // @f4 0x14145e5b0
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_PowerOnEvent {
 
-struct RefTarget {
+struct NiRefObject {
     virtual void v0() = 0;
     virtual void DeleteThis() = 0;
     volatile long refCount;
@@ -3885,12 +3885,12 @@ struct MemoryContextTracker {
 
 struct HandlePolicy {
     virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void v4() = 0;
-    virtual void v5() = 0;
-    virtual void v6() = 0;
+    virtual void HandleIsType() = 0;
+    virtual void GetHandleType() = 0;
+    virtual void IsHandleLoaded() = 0;
+    virtual void IsHandleObjectAvailable() = 0;
+    virtual void ShouldAttemptToCleanHandle() = 0;
+    virtual void EmptyHandle() = 0;
     virtual uint64_t GetHandleForObject(uint32_t formType, const void* obj) = 0;
 };
 
@@ -3901,7 +3901,7 @@ struct SingleObjectRefrHandleArgument {
     ~SingleObjectRefrHandleArgument() {
         uint8_t* p = pArg;
         if (p) {
-            RefTarget* rc = reinterpret_cast<RefTarget*>(p + 0x20);
+            NiRefObject* rc = reinterpret_cast<NiRefObject*>(p + 0x20);
             if ((_InterlockedDecrement(&rc->refCount) & 0x3ff) == 0) {
                 rc->DeleteThis();
             }
@@ -4662,12 +4662,12 @@ extern "C" {
 
 struct HandlePolicy {
     virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void v4() = 0;
-    virtual void v5() = 0;
-    virtual void v6() = 0;
+    virtual void HandleIsType() = 0;
+    virtual void GetHandleType() = 0;
+    virtual void IsHandleLoaded() = 0;
+    virtual void IsHandleObjectAvailable() = 0;
+    virtual void ShouldAttemptToCleanHandle() = 0;
+    virtual void EmptyHandle() = 0;
     virtual uint64_t GetHandleForObject(uint32_t formType, const void* obj) = 0;
 };
 
@@ -4993,31 +4993,31 @@ struct Variable {
     uint64_t value;
 };
 
-struct Policy {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6();
+struct IObjectHandlePolicy {
+    virtual void v0(); virtual void HandleIsType(); virtual void GetHandleType(); virtual void IsHandleLoaded();
+    virtual void IsHandleObjectAvailable(); virtual void ShouldAttemptToCleanHandle(); virtual void EmptyHandle();
     virtual void* GetHandle(uint32_t kind, void* obj);
 };
 
-struct LocalVM {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+struct IVirtualMachine {
+    virtual void v0(); virtual void SetLoader(); virtual void SetLinkedCallback(); virtual void Update();
+    virtual void UpdateTasklets(); virtual void SetOverstressed(); virtual void IsCompletelyFrozen(); virtual void RegisterObjectType();
     virtual void v8();
     virtual bool ResolveType(uint32_t kind, ObjectTypeInfo** out);
-    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
-    virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
-    virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21();
+    virtual void v10(); virtual void v11(); virtual void GetTypeIDForScriptObject(); virtual void GetScriptObjectsWithATypeID();
+    virtual void GetParentNativeType(); virtual void TypeIsValid(); virtual void ReloadType(); virtual void TasksToJobs();
+    virtual void CalculateFullReloadList(); virtual void GetScriptStructType(); virtual void GetScriptStructTypeNoLoad(); virtual void GetChildStructTypes();
     virtual void v22();
     virtual bool CreateObject(void* namePtr, void** outObj);
-    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
-    virtual void v28(); virtual void v29(); virtual void v30();
+    virtual void CreateStruct(); virtual void v25(); virtual void v26(); virtual void BindNativeMethod();
+    virtual void v28(); virtual void v29(); virtual void ForEachBoundObject();
     virtual bool FindBoundObject(void* handle, const char* name, uint32_t a, void** outObj, bool b);
-    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
-    virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
-    virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
-    virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47();
-    virtual void v48(); virtual void v49(); virtual void v50();
-    virtual Policy* GetPolicy();
+    virtual void MoveBoundObjects(); virtual void ResetAllBoundObjects(); virtual void CastObject(); virtual void SetPropertyValue();
+    virtual void GetPropertyValue(); virtual void v37(); virtual void v38(); virtual void HandleImplementsEvent();
+    virtual void AddEventRelay(); virtual void RemoveEventRelay(); virtual void RemoveAllEventRelays(); virtual void SendEvent();
+    virtual void DispatchStaticCall(); virtual void v45(); virtual void v46(); virtual void DispatchUnboundMethodCall();
+    virtual void IsWaitingOnLatent(); virtual void ReturnFromLatent(); virtual void GetErrorLogger();
+    virtual IObjectHandlePolicy* GetPolicy();
 };
 
 extern "C" {
@@ -5026,7 +5026,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 VarType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(VarType* out, TypePtr* ptr, bool arr);
 uint8_t* BSScript_TypeInfo_GetObjectTypeInfo(VarType* vt);
 const char* BSFixedString_QString(void* p);
-void BSScript_Internal_BindCObject_TESForm_BGSGameScriptBasicEventHandler(void** objPtr, void* obj, Policy* pol, LocalVM* vm);
+void BSScript_Internal_BindCObject_TESForm_BGSGameScriptBasicEventHandler(void** objPtr, void* obj, IObjectHandlePolicy* pol, IVirtualMachine* vm);
 VarType* BSScript_TypeInfo_ctor_ObjectTypeInfo(VarType* out, uint8_t* info, bool arr);
 void BSScript_Variable_Cleanup(Variable* v);
 void BSScript_Variable_FromObject_BSScriptVariable(Variable* dst, void** objPtr);
@@ -5071,7 +5071,7 @@ static inline void ResetVar(Variable* v, const VarType& t) {
 
 // Binds a script object of VM type 0x0 and stores it in the output variable.
 // src: reasoned name
-Variable* BindScriptObject(Variable* out, void* obj, LocalVM* arVM) {
+Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
     InitType(&out->type);
     out->value = 0;
     if (obj) {
@@ -5132,31 +5132,31 @@ struct Variable {
     uint64_t value;
 };
 
-struct Policy {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6();
+struct IObjectHandlePolicy {
+    virtual void v0(); virtual void HandleIsType(); virtual void GetHandleType(); virtual void IsHandleLoaded();
+    virtual void IsHandleObjectAvailable(); virtual void ShouldAttemptToCleanHandle(); virtual void EmptyHandle();
     virtual void* GetHandle(uint32_t kind, void* obj);
 };
 
-struct LocalVM {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+struct IVirtualMachine {
+    virtual void v0(); virtual void SetLoader(); virtual void SetLinkedCallback(); virtual void Update();
+    virtual void UpdateTasklets(); virtual void SetOverstressed(); virtual void IsCompletelyFrozen(); virtual void RegisterObjectType();
     virtual void v8();
     virtual bool ResolveType(uint32_t kind, ObjectTypeInfo** out);
-    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
-    virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
-    virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21();
+    virtual void v10(); virtual void v11(); virtual void GetTypeIDForScriptObject(); virtual void GetScriptObjectsWithATypeID();
+    virtual void GetParentNativeType(); virtual void TypeIsValid(); virtual void ReloadType(); virtual void TasksToJobs();
+    virtual void CalculateFullReloadList(); virtual void GetScriptStructType(); virtual void GetScriptStructTypeNoLoad(); virtual void GetChildStructTypes();
     virtual void v22();
     virtual bool CreateObject(void* namePtr, void** outObj);
-    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
-    virtual void v28(); virtual void v29(); virtual void v30();
+    virtual void CreateStruct(); virtual void v25(); virtual void v26(); virtual void BindNativeMethod();
+    virtual void v28(); virtual void v29(); virtual void ForEachBoundObject();
     virtual bool FindBoundObject(void* handle, const char* name, uint32_t a, void** outObj, bool b);
-    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
-    virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
-    virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
-    virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47();
-    virtual void v48(); virtual void v49(); virtual void v50();
-    virtual Policy* GetPolicy();
+    virtual void MoveBoundObjects(); virtual void ResetAllBoundObjects(); virtual void CastObject(); virtual void SetPropertyValue();
+    virtual void GetPropertyValue(); virtual void v37(); virtual void v38(); virtual void HandleImplementsEvent();
+    virtual void AddEventRelay(); virtual void RemoveEventRelay(); virtual void RemoveAllEventRelays(); virtual void SendEvent();
+    virtual void DispatchStaticCall(); virtual void v45(); virtual void v46(); virtual void DispatchUnboundMethodCall();
+    virtual void IsWaitingOnLatent(); virtual void ReturnFromLatent(); virtual void GetErrorLogger();
+    virtual IObjectHandlePolicy* GetPolicy();
 };
 
 extern "C" {
@@ -5165,7 +5165,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 VarType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(VarType* out, TypePtr* ptr, bool arr);
 uint8_t* BSScript_TypeInfo_GetObjectTypeInfo(VarType* vt);
 const char* BSFixedString_QString(void* p);
-void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptBasicEventHandler(void** objPtr, void* obj, Policy* pol, LocalVM* vm);
+void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptBasicEventHandler(void** objPtr, void* obj, IObjectHandlePolicy* pol, IVirtualMachine* vm);
 VarType* BSScript_TypeInfo_ctor_ObjectTypeInfo(VarType* out, uint8_t* info, bool arr);
 void BSScript_Variable_Cleanup(Variable* v);
 void BSScript_Variable_FromObject_BSScriptVariable(Variable* dst, void** objPtr);
@@ -5210,7 +5210,7 @@ static inline void ResetVar(Variable* v, const VarType& t) {
 
 // Binds a script object of VM type 0x40 and stores it in the output variable.
 // src: reasoned name
-Variable* BindScriptObject(Variable* out, void* obj, LocalVM* arVM) {
+Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
     InitType(&out->type);
     out->value = 0;
     if (obj) {
@@ -5271,31 +5271,31 @@ struct Variable {
     uint64_t value;
 };
 
-struct Policy {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6();
+struct IObjectHandlePolicy {
+    virtual void v0(); virtual void HandleIsType(); virtual void GetHandleType(); virtual void IsHandleLoaded();
+    virtual void IsHandleObjectAvailable(); virtual void ShouldAttemptToCleanHandle(); virtual void EmptyHandle();
     virtual void* GetHandle(uint32_t kind, void* obj);
 };
 
-struct LocalVM {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+struct IVirtualMachine {
+    virtual void v0(); virtual void SetLoader(); virtual void SetLinkedCallback(); virtual void Update();
+    virtual void UpdateTasklets(); virtual void SetOverstressed(); virtual void IsCompletelyFrozen(); virtual void RegisterObjectType();
     virtual void v8();
     virtual bool ResolveType(uint32_t kind, ObjectTypeInfo** out);
-    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
-    virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
-    virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21();
+    virtual void v10(); virtual void v11(); virtual void GetTypeIDForScriptObject(); virtual void GetScriptObjectsWithATypeID();
+    virtual void GetParentNativeType(); virtual void TypeIsValid(); virtual void ReloadType(); virtual void TasksToJobs();
+    virtual void CalculateFullReloadList(); virtual void GetScriptStructType(); virtual void GetScriptStructTypeNoLoad(); virtual void GetChildStructTypes();
     virtual void v22();
     virtual bool CreateObject(void* namePtr, void** outObj);
-    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
-    virtual void v28(); virtual void v29(); virtual void v30();
+    virtual void CreateStruct(); virtual void v25(); virtual void v26(); virtual void BindNativeMethod();
+    virtual void v28(); virtual void v29(); virtual void ForEachBoundObject();
     virtual bool FindBoundObject(void* handle, const char* name, uint32_t a, void** outObj, bool b);
-    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
-    virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
-    virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
-    virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47();
-    virtual void v48(); virtual void v49(); virtual void v50();
-    virtual Policy* GetPolicy();
+    virtual void MoveBoundObjects(); virtual void ResetAllBoundObjects(); virtual void CastObject(); virtual void SetPropertyValue();
+    virtual void GetPropertyValue(); virtual void v37(); virtual void v38(); virtual void HandleImplementsEvent();
+    virtual void AddEventRelay(); virtual void RemoveEventRelay(); virtual void RemoveAllEventRelays(); virtual void SendEvent();
+    virtual void DispatchStaticCall(); virtual void v45(); virtual void v46(); virtual void DispatchUnboundMethodCall();
+    virtual void IsWaitingOnLatent(); virtual void ReturnFromLatent(); virtual void GetErrorLogger();
+    virtual IObjectHandlePolicy* GetPolicy();
 };
 
 extern "C" {
@@ -5304,7 +5304,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 VarType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(VarType* out, TypePtr* ptr, bool arr);
 uint8_t* BSScript_TypeInfo_GetObjectTypeInfo(VarType* vt);
 const char* BSFixedString_QString(void* p);
-void BSScript_Internal_BindCObject_ActorValueInfo_BGSGameScriptBasicEventHandler(void** objPtr, void* obj, Policy* pol, LocalVM* vm);
+void BSScript_Internal_BindCObject_ActorValueInfo_BGSGameScriptBasicEventHandler(void** objPtr, void* obj, IObjectHandlePolicy* pol, IVirtualMachine* vm);
 VarType* BSScript_TypeInfo_ctor_ObjectTypeInfo(VarType* out, uint8_t* info, bool arr);
 void BSScript_Variable_Cleanup(Variable* v);
 void BSScript_Variable_FromObject_BSScriptVariable(Variable* dst, void** objPtr);
@@ -5349,7 +5349,7 @@ static inline void ResetVar(Variable* v, const VarType& t) {
 
 // Binds a script object of VM type 0x62 and stores it in the output variable.
 // src: reasoned name
-Variable* BindScriptObject(Variable* out, void* obj, LocalVM* arVM) {
+Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
     InitType(&out->type);
     out->value = 0;
     if (obj) {
@@ -5410,31 +5410,31 @@ struct Variable {
     uint64_t value;
 };
 
-struct Policy {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6();
+struct IObjectHandlePolicy {
+    virtual void v0(); virtual void HandleIsType(); virtual void GetHandleType(); virtual void IsHandleLoaded();
+    virtual void IsHandleObjectAvailable(); virtual void ShouldAttemptToCleanHandle(); virtual void EmptyHandle();
     virtual void* GetHandle(uint32_t kind, void* obj);
 };
 
-struct LocalVM {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+struct IVirtualMachine {
+    virtual void v0(); virtual void SetLoader(); virtual void SetLinkedCallback(); virtual void Update();
+    virtual void UpdateTasklets(); virtual void SetOverstressed(); virtual void IsCompletelyFrozen(); virtual void RegisterObjectType();
     virtual void v8();
     virtual bool ResolveType(uint32_t kind, ObjectTypeInfo** out);
-    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
-    virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
-    virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21();
+    virtual void v10(); virtual void v11(); virtual void GetTypeIDForScriptObject(); virtual void GetScriptObjectsWithATypeID();
+    virtual void GetParentNativeType(); virtual void TypeIsValid(); virtual void ReloadType(); virtual void TasksToJobs();
+    virtual void CalculateFullReloadList(); virtual void GetScriptStructType(); virtual void GetScriptStructTypeNoLoad(); virtual void GetChildStructTypes();
     virtual void v22();
     virtual bool CreateObject(void* namePtr, void** outObj);
-    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
-    virtual void v28(); virtual void v29(); virtual void v30();
+    virtual void CreateStruct(); virtual void v25(); virtual void v26(); virtual void BindNativeMethod();
+    virtual void v28(); virtual void v29(); virtual void ForEachBoundObject();
     virtual bool FindBoundObject(void* handle, const char* name, uint32_t a, void** outObj, bool b);
-    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
-    virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
-    virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
-    virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47();
-    virtual void v48(); virtual void v49(); virtual void v50();
-    virtual Policy* GetPolicy();
+    virtual void MoveBoundObjects(); virtual void ResetAllBoundObjects(); virtual void CastObject(); virtual void SetPropertyValue();
+    virtual void GetPropertyValue(); virtual void v37(); virtual void v38(); virtual void HandleImplementsEvent();
+    virtual void AddEventRelay(); virtual void RemoveEventRelay(); virtual void RemoveAllEventRelays(); virtual void SendEvent();
+    virtual void DispatchStaticCall(); virtual void v45(); virtual void v46(); virtual void DispatchUnboundMethodCall();
+    virtual void IsWaitingOnLatent(); virtual void ReturnFromLatent(); virtual void GetErrorLogger();
+    virtual IObjectHandlePolicy* GetPolicy();
 };
 
 extern "C" {
@@ -5443,7 +5443,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 VarType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(VarType* out, TypePtr* ptr, bool arr);
 uint8_t* BSScript_TypeInfo_GetObjectTypeInfo(VarType* vt);
 const char* BSFixedString_QString(void* p);
-void BSScript_Internal_BindCObject_BGSKeyword_BGSGameScriptBasicEventHandler(void** objPtr, void* obj, Policy* pol, LocalVM* vm);
+void BSScript_Internal_BindCObject_BGSKeyword_BGSGameScriptBasicEventHandler(void** objPtr, void* obj, IObjectHandlePolicy* pol, IVirtualMachine* vm);
 VarType* BSScript_TypeInfo_ctor_ObjectTypeInfo(VarType* out, uint8_t* info, bool arr);
 void BSScript_Variable_Cleanup(Variable* v);
 void BSScript_Variable_FromObject_BSScriptVariable(Variable* dst, void** objPtr);
@@ -5488,7 +5488,7 @@ static inline void ResetVar(Variable* v, const VarType& t) {
 
 // Binds a script object of VM type 0x4 and stores it in the output variable.
 // src: reasoned name
-Variable* BindScriptObject(Variable* out, void* obj, LocalVM* arVM) {
+Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
     InitType(&out->type);
     out->value = 0;
     if (obj) {

@@ -2574,13 +2574,13 @@ struct BaseForm {
     uint64_t unk08[3];
 };
 
-struct BSHandleRefObj {
-    virtual ~BSHandleRefObj();
+struct NiRefObject {
+    virtual ~NiRefObject();
     virtual void DeleteThis();
     volatile long refCount;
 };
 
-struct TESObjectREFR : public BaseForm, public BSHandleRefObj {};
+struct TESObjectREFR : public BaseForm, public NiRefObject {};
 
 struct NiPtr {
     TESObjectREFR* ptr;
@@ -2594,7 +2594,7 @@ struct NiPtr {
             }
             ptr = p;
             if (old) {
-                BSHandleRefObj* refObj = old;
+                NiRefObject* refObj = old;
                 if (((_InterlockedExchangeAdd(&refObj->refCount, -1) - 1) & 0x3FF) == 0) {
                     refObj->DeleteThis();
                 }
@@ -3691,7 +3691,7 @@ struct ThreadPoolState
     void* unk58;
 };
 
-struct PoolInterface
+struct hkMemoryAllocator
 {
     virtual void unk00();
     virtual void unk08();
@@ -3703,7 +3703,7 @@ void hknpAllHitsCollector_operator_delete(void* p)
     if (p == 0)
         return;
     ThreadPoolState* state = (ThreadPoolState*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    PoolInterface* pool = (PoolInterface*)state->unk58;
+    hkMemoryAllocator* pool = (hkMemoryAllocator*)state->unk58;
     pool->unk10(p, 0x3f0);
 }
 }   // namespace ns_hknpAllHitsCollector_operator_delete
@@ -3711,7 +3711,7 @@ void hknpAllHitsCollector_operator_delete(void* p)
 // @f4 0x140065630
 namespace ns_hknpBSCustomCollisionFilter_operator_delete {
 // The heap a thread frees its objects to.
-class Heap {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
     virtual void unk08();
@@ -3721,7 +3721,7 @@ public:
 // The per-thread set of heaps; only the general heap is used here.
 struct MemoryRouter {
     uint8_t unk00[0x58];
-    Heap* heap;
+    hkMemoryAllocator* heap;
 };
 
 // The start of every object that records its own allocation size.
@@ -3748,7 +3748,7 @@ void hknpBSCustomCollisionFilter_operator_delete(void* p, uint64_t nbytes)
 // @f4 0x140065680
 namespace ns_hknpCollisionFilter_operator_delete {
 // The heap a thread frees its objects to.
-class Heap {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
     virtual void unk08();
@@ -3758,7 +3758,7 @@ public:
 // The per-thread set of heaps; only the general heap is used here.
 struct MemoryRouter {
     uint8_t unk00[0x58];
-    Heap* heap;
+    hkMemoryAllocator* heap;
 };
 
 // The start of every object that records its own allocation size.
@@ -3796,7 +3796,7 @@ struct ThreadData
     void* unk58;
 };
 
-struct Allocator
+struct hkMemoryAllocator
 {
     virtual void unk00();
     virtual void unk08();
@@ -3809,7 +3809,7 @@ void hknpFlippedGetClosestPointsQueryCollector_operator_delete(void* p)
     {
         void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         ThreadData* threadData = (ThreadData*)tls;
-        Allocator* allocator = (Allocator*)threadData->unk58;
+        hkMemoryAllocator* allocator = (hkMemoryAllocator*)threadData->unk58;
         allocator->unk10(p, 0x30);
     }
 }
@@ -3966,7 +3966,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void* hkBaseObject_vftable;
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
     virtual void v1();
     virtual void Free(void* p, uint32_t size);
@@ -3974,7 +3974,7 @@ struct Allocator {
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 // src: PC_PDB_2019 0x1400662f0
@@ -3996,7 +3996,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void* hkBaseObject_vftable;
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
     virtual void v1();
     virtual void Free(void* p, uint32_t size);
@@ -4004,7 +4004,7 @@ struct Allocator {
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -4030,7 +4030,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern void* hkBaseObject_vftable[];
 
-struct MemoryAllocator
+struct hkMemoryAllocator
 {
     virtual void Unk00();
     virtual void Unk01();
@@ -4040,7 +4040,7 @@ struct MemoryAllocator
 struct MemoryRouter
 {
     uint8_t unk00[0x58];
-    MemoryAllocator* heap;
+    hkMemoryAllocator* heap;
 };
 
 struct hknpFlippedGetClosestPointsQueryCollector

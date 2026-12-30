@@ -1299,9 +1299,9 @@ struct LocalVM {
 
 struct BaseA { uint64_t a; };
 struct BaseB { uint64_t b; };
-struct Target : BaseA, BaseB {};
+struct Vector3D : BaseA, BaseB {};
 
-typedef void (Target::*MethodPtr)(bool&, void*, double, bool);
+typedef void (Vector3D::*MethodPtr)(bool&, void*, double, bool);
 extern MethodPtr Scaleform_GFx_AS3_ThunkFunc3_Method_Vector3D_17;
 
 struct UnboxBase {
@@ -1349,7 +1349,7 @@ struct ThunkInfo {
 
 // src: PC_PDB_2019 0x1423be490
 void ThunkInfo::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
-    Target* obj = (Target*)_this.value.vptr.p1;
+    Vector3D* obj = (Vector3D*)_this.value.vptr.p1;
     UnboxArgV3 args(vm, result, argc, argv, 0, Scaleform_GFx_NumberUtil_NaN(), false);
     if (!vm.handleException) {
         (obj->*Scaleform_GFx_AS3_ThunkFunc3_Method_Vector3D_17)(args.r, args.a1, args.a2, args.a3);
@@ -2003,9 +2003,9 @@ struct LocalVM {
 
 struct BaseA { uint64_t a; };
 struct BaseB { uint64_t b; };
-struct Target : BaseA, BaseB {};
+struct Point : BaseA, BaseB {};
 
-typedef void (Target::*MethodPtr)(SPtr&, double, double);
+typedef void (Point::*MethodPtr)(SPtr&, double, double);
 extern MethodPtr Scaleform_GFx_AS3_ThunkFunc2_Method_Point_2;
 
 struct UnboxBase {
@@ -2049,7 +2049,7 @@ struct ThunkInfo {
 
 // src: PC_PDB_2019 0x1423bed30
 void ThunkInfo::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
-    Target* obj = (Target*)_this.value.vptr.p1;
+    Point* obj = (Point*)_this.value.vptr.p1;
     UnboxArgV2 args(vm, result, argc, argv, Scaleform_GFx_NumberUtil_NaN(), Scaleform_GFx_NumberUtil_NaN());
     if (!vm.handleException) {
         (obj->*Scaleform_GFx_AS3_ThunkFunc2_Method_Point_2)(args.r, args.a1, args.a2);

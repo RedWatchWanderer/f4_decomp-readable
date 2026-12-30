@@ -182,12 +182,12 @@ public:
     virtual void PreAttachUpdate();
     virtual void PostAttachUpdate();
     virtual void OnVisible();
-    virtual void Unk_3A();
-    virtual void Unk_3B();
-    virtual void Unk_3C();
-    virtual void Unk_3D();
-    virtual void Unk_3E();
-    virtual void Unk_3F();
+    virtual void UpdatePropertyControllers();
+    virtual void GetSegmentData();
+    virtual void SetSegmentData();
+    virtual void GetCustomIndexBuffer();
+    virtual void IsBSCombinedTriShape();
+    virtual void IsBSMergeInstancedTriShape();
     virtual BSMultiIndexTriShape* UnknownVirtual200();
 
     char m_pad10[0x60];

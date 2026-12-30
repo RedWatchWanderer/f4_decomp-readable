@@ -18,7 +18,7 @@ public:
     uint32_t Type;
     uint32_t unk0c;
     void* mValue;
-    uint8_t unk18[0x8];
+    uint8_t HasLooped[0x8];
 };
 
 
@@ -56,22 +56,22 @@ struct Movie
 {
     virtual void unk00();
     virtual void ProcessEvent();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual void unk50();
-    virtual void unk58();
-    virtual void unk60();
-    virtual void unk68();
-    virtual void unk70();
-    virtual void unk78();
-    virtual void unk80();
-    virtual void unk88();
+    virtual void GetCurrentFrame();
+    virtual void HasLooped();
+    virtual void GotoFrame();
+    virtual void GotoLabeledFrame();
+    virtual void SetPlayState();
+    virtual void GetPlayState();
+    virtual void IsValid();
+    virtual void SetVisible();
+    virtual void GetVisible();
+    virtual void GetASTimerMs();
+    virtual void SetViewport();
+    virtual void GetViewport();
+    virtual void SetViewScaleMode();
+    virtual void GetViewScaleMode();
+    virtual void SetViewAlignment();
+    virtual void GetViewAlignment();
     virtual void getDisplayInfo(DisplayInfo* info);
 };
 
@@ -84,9 +84,9 @@ struct HUDCrosshair
 {
     void* unk00;
     Value value;
-    uint8_t unk28[0x28];
+    uint8_t GotoLabeledFrame[0x28];
     void* eventSinkVtable;
-    uint8_t unk58[0x38];
+    uint8_t GetASTimerMs[0x38];
     PointerArray ShaderFXObjectsA;
     uint8_t unka8[0x50];
     FXCrosshairBase CrosshairBase_mc;

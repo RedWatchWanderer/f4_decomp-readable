@@ -2404,10 +2404,10 @@ namespace ns_CombatGroup_ForEachTargetT_lambda_6c9e92a3 {
 // A reference-counted object whose second virtual slot runs when the count
 // lands on a multiple of 0x400.  Layout: vtable at +0, count at +8.
 // src: reasoned from the interlocked decrement and the virtual call
-struct CountedLock {
+struct NiRefObject {
     virtual void firstSlot() {}
     virtual void onCountReached() {}
-    long count;                 // +8
+    long m_uiRefCount;                 // +8
 };
 
 // The object returned by the lookup carries the lock at offset 0x20.
@@ -2416,7 +2416,7 @@ struct FoundObject {
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    CountedLock lock;           // +0x20
+    NiRefObject lock;           // +0x20
 };
 
 // One 0xd0-byte record in the owner's array.
@@ -2487,8 +2487,8 @@ uint32_t CombatGroup::ForEachTargetT(void* arFunctor, void* apIgnoreTarget)
             if (found != apIgnoreTarget)
                 result = CombatBehaviorMelee_lambda_6c9e92a3_operator_call(arFunctor, found);
 
-            CountedLock* lock = &found->lock;
-            if ((_InterlockedDecrement(&lock->count) & 0x3ff) == 0)
+            NiRefObject* lock = &found->lock;
+            if ((_InterlockedDecrement(&lock->m_uiRefCount) & 0x3ff) == 0)
                 lock->onCountReached();
         }
     }
@@ -3068,7 +3068,7 @@ namespace ns_CombatStaticBlackboard_ctor_CombatBehaviorContextMelee {
 class LayoutField {
 public:
     virtual void Unk00();
-    virtual void Unk01();
+    virtual void GetObjectSize();
     virtual void Unk02();
     virtual void Construct(void* part);  // 03 (reasoned name)
 

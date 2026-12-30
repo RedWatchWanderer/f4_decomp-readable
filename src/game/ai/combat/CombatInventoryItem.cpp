@@ -1437,10 +1437,10 @@ struct CombatInventoryItemMelee
     uint8_t m10;
 };
 
-struct Object2
+struct TBO_InstanceData
 {
     virtual void vf0(int);
-    long m8;
+    long uiRefCount;
 };
 
 struct Object3
@@ -1451,26 +1451,26 @@ struct Object3
     uint8_t m2cf;
 };
 
-struct Object4
+struct BGSKeywordForm
 {
     virtual void vf0();
-    virtual unsigned char vf1(void*, void*);
+    virtual unsigned char GetFormComponentType(void*, void*);
 };
 
 struct StackObj20
 {
     Object3* m0;
-    Object2* m8;
+    TBO_InstanceData* m8;
 };
 
 int CombatInventoryItemMelee_GetEquipType(CombatInventoryItemMelee* apArg1, unsigned int auiSlotIndex)
 {
     StackObj20 tmp;
     BGSObjectInstance_ctor(&tmp, &apArg1->m10);
-    Object2* p = tmp.m8;
+    TBO_InstanceData* p = tmp.m8;
     if (p != 0)
     {
-        if (_InterlockedDecrement(&p->m8) == 0)
+        if (_InterlockedDecrement(&p->uiRefCount) == 0)
         {
             p->vf0(1);
         }
@@ -1483,8 +1483,8 @@ int CombatInventoryItemMelee_GetEquipType(CombatInventoryItemMelee* apArg1, unsi
     {
         if (tmp.m0->m2cf == 0)
         {
-            Object4* sub = (Object4*)&tmp.m0->m158;
-            if (sub->vf1(KeywordCanUnarmedBlock_DO_pForm, tmp.m8) == 0)
+            BGSKeywordForm* sub = (BGSKeywordForm*)&tmp.m0->m158;
+            if (sub->GetFormComponentType(KeywordCanUnarmedBlock_DO_pForm, tmp.m8) == 0)
             {
                 return 0;
             }
@@ -2347,20 +2347,20 @@ namespace ns_CombatInventoryItemShield_CalculateScore {
 // data, whose value is the score.
 
 // Gamebryo's reference-counted base (private stand-in until include/ has it).
-class NiRefObject_14104f240
+class NiRefObject
 {
 public:
-    virtual ~NiRefObject_14104f240() throw();
+    virtual ~NiRefObject() throw();
     virtual void DeleteThis() throw();
 
     void DecRefCount() throw()
     {
-        long uiNewRefCount = _InterlockedDecrement(&refCount);
+        long uiNewRefCount = _InterlockedDecrement(&m_uiRefCount);
         if ((uiNewRefCount & 0x3FF) == 0)
             DeleteThis();
     }
 
-    long refCount;
+    long m_uiRefCount;
 };
 
 // Gamebryo's reference-counting pointer (private stand-in until include/ has it).
@@ -2378,7 +2378,7 @@ class Actor_14104f240
 {
 public:
     uint8_t unk000[0x20];
-    NiRefObject_14104f240 kRef;                      // 0x20
+    NiRefObject kRef;                      // 0x20
 };
 
 // BSPointerHandleManagerInterface<Actor_14104f240, HandleManager>::GetSmartPointer
@@ -2520,10 +2520,10 @@ namespace ns_CombatInventoryItemShield_CheckBusy {
 // addr: 0x14104f4b0
 // src: Fallout 4 PC_PDB_2019 0x14104f4b0 (CombatInventoryItemShield::CheckBusy)
 
-class NiRefObject_14104f4b0
+class NiRefObject
 {
 public:
-	virtual ~NiRefObject_14104f4b0();
+	virtual ~NiRefObject();
 	virtual void DeleteThis() throw();
 
 	void DecRefCount()
@@ -2545,7 +2545,7 @@ public:
 	unsigned char pad08[0x18];
 };
 
-class Actor_14104f4b0 : public TESForm_14104f4b0, public NiRefObject_14104f4b0
+class Actor_14104f4b0 : public TESForm_14104f4b0, public NiRefObject
 {
 public:
 };
@@ -2959,7 +2959,7 @@ struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
 };
-class DispatchInterface14104f9c0_7d {
+class TBO_InstanceData {
 public:
 
     virtual uint64_t Invoke(uint32_t) = 0;
@@ -2992,7 +2992,7 @@ uint64_t CombatInventoryItemTorch_ctor_TESForm(uint64_t self, uint64_t apItem, f
         const uint32_t atomicValue1131 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value82)->value));
         if (!(atomicValue1131 != 0)) {
             const uint64_t value1191 = *reinterpret_cast<const uint64_t*>(value82);
-            reinterpret_cast<DispatchInterface14104f9c0_7d*>(value82)->Invoke(static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x1));
+            reinterpret_cast<TBO_InstanceData*>(value82)->Invoke(static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x1));
         }
     }
     *reinterpret_cast<float*>(self + 0x38) = afMaxRange;
@@ -3140,10 +3140,10 @@ namespace ns_CombatInventoryItemTorch_CheckBusy {
 // addr: 0x14104f4b0
 // src: Fallout 4 PC_PDB_2019 0x14104f4b0 (CombatInventoryItemShield::CheckBusy)
 
-class NiRefObject_14104f4b0
+class NiRefObject
 {
 public:
-	virtual ~NiRefObject_14104f4b0();
+	virtual ~NiRefObject();
 	virtual void DeleteThis() throw();
 
 	void DecRefCount()
@@ -3165,7 +3165,7 @@ public:
 	unsigned char pad08[0x18];
 };
 
-class Actor_14104f4b0 : public TESForm_14104f4b0, public NiRefObject_14104f4b0
+class Actor_14104f4b0 : public TESForm_14104f4b0, public NiRefObject
 {
 public:
 };
@@ -3551,10 +3551,10 @@ namespace ns_CombatInventoryItemMagic_CalculateScore_MagicItem_CombatInventoryIt
 class LocalTESForm;
 class MagicItem;
 
-class LocalNiRefObject
+class NiRefObject
 {
 public:
-    virtual ~LocalNiRefObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis() throw();
 
     void DecRefCount()
@@ -3576,7 +3576,7 @@ public:
     unsigned char pad08[0x18];
 };
 
-class LocalActor : public TESFormBase, public LocalNiRefObject
+class LocalActor : public TESFormBase, public NiRefObject
 {
 public:
 };
@@ -3877,16 +3877,16 @@ float CombatInventoryItemMagic_CalculateScoreMult(CombatController* apCombatCont
 // @f4 0x1410504f0
 namespace ns_CombatInventoryItemMagic_GetMagic {
 struct CombatInventoryItemMagic { char pad00[0x10]; };
-struct RefCountedRef;
-struct LookupResult { void* value; RefCountedRef* keeper; };
-struct RefCountedRef { virtual void DeleteThis(uint32_t flags); int32_t refCount; };
+struct TBO_InstanceData;
+struct LookupResult { void* value; TBO_InstanceData* keeper; };
+struct TBO_InstanceData { virtual void DeleteThis(uint32_t flags); int32_t refCount; };
 extern "C" void BGSObjectInstance_ctor(LookupResult* result, void* source);
 void* CombatInventoryItemMagic_GetMagic(const CombatInventoryItemMagic* self)
 {
     LookupResult result;
     BGSObjectInstance_ctor(&result, (char*)self + 0x10);
 
-    RefCountedRef* keeper = result.keeper;
+    TBO_InstanceData* keeper = result.keeper;
     void* value = result.value;
     if (keeper != NULL && _InterlockedDecrement((long*)&keeper->refCount) == 0)
         keeper->DeleteThis(1);
@@ -3932,7 +3932,7 @@ struct MagicCaster
     MagicItem* pCurrentSpell;
 };
 
-struct RefCountedObject
+struct NiRefObject
 {
     virtual void destroying() {}
     virtual void DeleteThis() {}
@@ -4067,7 +4067,7 @@ struct Actor
     virtual void a123() {}
     virtual MagicCaster* GetMagicCaster(unsigned source) { return 0; }
     char pad8[0x20 - 8];
-    RefCountedObject handleRefObject;
+    NiRefObject handleRefObject;
 };
 
 struct CombatController
@@ -4135,7 +4135,7 @@ bool CombatInventoryItemMagic::CombatInventoryItemMagic_CheckBusy(CombatControll
 
     if (held != nullptr)
     {
-        RefCountedObject* ref = &held->handleRefObject;
+        NiRefObject* ref = &held->handleRefObject;
         if ((_InterlockedDecrement(&ref->m_uiRefCount) & 0x3ff) == 0)
             ref->DeleteThis();
     }
@@ -4306,7 +4306,7 @@ uint64_t BGSLoadGameBuffer_LoadDataEndian(uint64_t, uint64_t, uint32_t, uint32_t
 uint64_t CombatInventoryItemSlot_LoadGame(uint64_t, uint64_t);
 uint64_t CombatFlagsT_int_LoadGame(uint64_t, uint64_t);
 uint64_t CombatRange_LoadGame(uint64_t, uint64_t);
-class DispatchInterface_bd {
+class CombatInventoryItemMagic {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -4330,7 +4330,7 @@ public:
     virtual void ReservedSlot19() = 0;
     virtual void ReservedSlot20() = 0;
     virtual void ReservedSlot21() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t GetMagic() = 0;
 };
 
 void CombatInventoryItemMagic_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
@@ -4347,7 +4347,7 @@ void CombatInventoryItemMagic_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x48, 4, 4);
     outputValue1 = 0;
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, reinterpret_cast<uintptr_t>(&outputValue1), 4, 4);
-    const uint64_t callResult11 = reinterpret_cast<DispatchInterface_bd*>(self)->Invoke();
+    const uint64_t callResult11 = reinterpret_cast<CombatInventoryItemMagic*>(self)->GetMagic();
     if (!(callResult11 == 0)) {
         const uint32_t value14 = outputValue1;
         const uint32_t value15 = *reinterpret_cast<const uint32_t*>(callResult11 + 0xa8);
@@ -4394,7 +4394,7 @@ uint32_t CombatInventoryItemMagic_GetEquipType(uint64_t self, uint64_t auiSlotIn
 // @f4 0x1410508b0
 namespace ns_CombatInventoryItemStaff_GetMagic {
 uint64_t BGSObjectInstance_ctor(uint64_t, uint64_t);
-class DispatchInterface_31 {
+class TBO_InstanceData {
 public:
 
     virtual uint64_t Invoke(uint32_t) = 0;
@@ -4415,7 +4415,7 @@ uint64_t CombatInventoryItemStaff_GetMagic(uint64_t self)
         const uint32_t atomicValue351 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value22 + 0x8)->fetch_sub(1) - 1);
         if (!(atomicValue351 != 0)) {
             const uint64_t value411 = *reinterpret_cast<const uint64_t*>(value22);
-            reinterpret_cast<DispatchInterface_31*>(value22)->Invoke(1);
+            reinterpret_cast<TBO_InstanceData*>(value22)->Invoke(1);
         }
     }
     if (!(value12 == 0)) {

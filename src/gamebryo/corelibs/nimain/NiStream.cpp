@@ -979,42 +979,42 @@ unsigned int NiStream::GetIDFromGroup(NiObjectGroup* pkGroup) const
 
 // @f4 0x141bba340
 namespace ns_NiStream_SetTexture {
-class Type;
+class ITextureDB;
 
-class Type
+class ITextureDB
 {
 
 public:
 	virtual void V0();
-	virtual void V1();
+	virtual void SetTexture();
 };
 
-extern Type* ITextureDB_pHandler;
+extern ITextureDB* ITextureDB_pHandler;
 
 void NiStream_SetTexture()
 {
-	ITextureDB_pHandler->V1();
+	ITextureDB_pHandler->SetTexture();
 }
 }   // namespace ns_NiStream_SetTexture
 
 // @f4 0x141bba360
 namespace ns_NiStream_GetTexture {
-class Type;
+class ITextureDB;
 
-class Type
+class ITextureDB
 {
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
+	virtual void SetTexture();
+	virtual void GetTexture();
 };
 
-extern Type* ITextureDB_pHandler;
+extern ITextureDB* ITextureDB_pHandler;
 
 void NiStream_GetTexture()
 {
-	ITextureDB_pHandler->V2();
+	ITextureDB_pHandler->GetTexture();
 }
 }   // namespace ns_NiStream_GetTexture
 
@@ -1689,40 +1689,40 @@ bool NiStream::LoadStream()
 namespace ns_NiStream_SaveStream {
 struct NiStream;
 
-struct Record {
+struct NiObject {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void unk18();
     virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual void unk50();
-    virtual void unk58();
-    virtual void unk60();
-    virtual void unk68();
-    virtual void unk70();
-    virtual void unk78();
-    virtual void unk80();
-    virtual void unk88();
-    virtual void unk90();
-    virtual void unk98();
-    virtual void unka0();
-    virtual void unka8();
-    virtual void unkb0();
-    virtual void unkb8();
-    virtual void unkc0();
-    virtual void unkc8();
-    virtual void unkd0();
-    virtual void unkd8();
-    virtual void unke0();
-    virtual void unke8();
-    virtual void unkf0(NiStream* stream);
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary(NiStream* stream);
 
-    long refCount;
+    long m_uiRefCount;
 };
 
 struct NiBinaryStream {
@@ -1765,7 +1765,7 @@ struct NiStream {
     virtual void SaveObjectSizeTable(uint64_t value);
 
     uint8_t unk08Data[0x318];
-    Record** m_kObjects_m_pBase;
+    NiObject** m_kObjects_m_pBase;
     uint32_t m_kObjects_m_uiMaxSize;
     uint32_t m_kObjects_m_uiSize;
     uint32_t m_kObjects_m_uiESize;
@@ -1803,9 +1803,9 @@ bool NiStream_SaveStream(NiStream* stream)
     uint32_t i = 0;
     while (i < stream->m_kObjects_m_uiSize)
     {
-        Record* object = stream->m_kObjects_m_pBase[i];
+        NiObject* object = stream->m_kObjects_m_pBase[i];
         uint64_t before = stream->m_pkOstr->GetPosition();
-        object->unkf0(stream);
+        object->SaveBinary(stream);
         uint64_t after = stream->m_pkOstr->GetPosition();
         uint32_t delta = (uint32_t)(after - before);
 
@@ -1839,13 +1839,13 @@ bool NiStream_SaveStream(NiStream* stream)
     uint32_t j = 0;
     while (j < stream->m_kObjects_m_uiSize)
     {
-        Record* object = stream->m_kObjects_m_pBase[j];
+        NiObject* object = stream->m_kObjects_m_pBase[j];
         if (object)
         {
             stream->m_kObjects_m_pBase[j] = 0;
-            long count0 = _InterlockedDecrement(&object->refCount);
+            long count0 = _InterlockedDecrement(&object->m_uiRefCount);
             if (count0 == 0)
-                object->unk08();
+                object->DeleteThis();
         }
         ++j;
     }
@@ -5325,15 +5325,15 @@ void NiTLargeArray_unsigned_int_NiTMallocInterface_unsigned_int_RemoveAll(Contai
 
 // @f4 0x141bbea20
 namespace ns_NiTLargeArray_RemoveAll {
-struct RefObject_141bbea20 {
+struct NiRefObject {
     virtual void unk00();
     virtual void release();
-    long refCount;
+    long m_uiRefCount;
 };
 
 struct ArrayContainer_141bbea20 {
     uint64_t unk00;
-    RefObject_141bbea20** items;
+    NiRefObject** items;
     uint32_t unk10;
     uint32_t count;
     uint32_t unk18;
@@ -5342,10 +5342,10 @@ struct ArrayContainer_141bbea20 {
 void NiTLargeArray_RemoveAll(ArrayContainer_141bbea20* container)
 {
     for (uint32_t i = 0; i < container->count; ++i) {
-        RefObject_141bbea20* object = container->items[i];
+        NiRefObject* object = container->items[i];
         if (object != 0) {
             container->items[i] = 0;
-            long count0 = _InterlockedDecrement(&object->refCount);
+            long count0 = _InterlockedDecrement(&object->m_uiRefCount);
             if (count0 == 0)
                 object->release();
         }
@@ -5762,7 +5762,7 @@ public:
     virtual uint32_t Hash(void* key);
     virtual bool Equals(void* key, void* other);
     virtual void Initialize(Node* node, void* key, int value);
-    virtual void Unk_04();
+    virtual void ClearValue();
     virtual Node* AllocateNode();
 
     uint64_t unk08;
@@ -5806,8 +5806,8 @@ public:
     virtual uint32_t Hash(void* key);
     virtual bool Equals(void* key, void* other);
     virtual void Initialize(Node* node, void* key, uint16_t value);
-    virtual void Unk_04();
-    virtual void Unk_05();
+    virtual void ClearValue();
+    virtual void NewItem();
 
     uint64_t unk08;
     Node** buckets;
@@ -5855,8 +5855,8 @@ public:
     virtual uint32_t Hash(void* key);
     virtual bool Equals(void* key, void* other);
     virtual void Initialize(LocalNode* node, void* key, void* value);
-    virtual void Unk_04();
-    virtual void Unk_05();
+    virtual void ClearValue();
+    virtual void NewItem();
 
     uint64_t unk08;
     LocalNode** buckets;

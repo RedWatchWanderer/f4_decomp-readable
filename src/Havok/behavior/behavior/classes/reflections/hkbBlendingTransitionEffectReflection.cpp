@@ -25,15 +25,15 @@ void finishLoadedObjecthkbBlendingTransitionEffect(void* object)
 
 // @f4 0x141de0580
 namespace ns_cleanupLoadedObjecthkbBlendingTransitionEffect {
-struct Object;
+struct hkbBlendingTransitionEffect;
 
-struct Object
+struct hkbBlendingTransitionEffect
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthkbBlendingTransitionEffect(Object* p)
+void cleanupLoadedObjecthkbBlendingTransitionEffect(hkbBlendingTransitionEffect* p)
 {
     p->vf0(0);
 }

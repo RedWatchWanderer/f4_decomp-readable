@@ -2347,7 +2347,7 @@ void BSPathingStartArray::BSTArray_DestructItems_WorkbenchMenuBase(uint32_t aiSt
 
 // @f4 0x140b144c0
 namespace ns_ExamineMenu_HandleEvent_MouseMoveEvent {
-struct Base {
+struct Inventory3DManager {
     virtual void a0();
     virtual void a1();
     virtual void a2();
@@ -2358,7 +2358,7 @@ struct Base {
 };
 struct ExamineMenu {
     char m_pad_0[0x100];
-    Base m_base;
+    Inventory3DManager m_base;
 };
 
 void ExamineMenu_HandleEvent(ExamineMenu* self) { self->m_base.target(); }
@@ -2366,7 +2366,7 @@ void ExamineMenu_HandleEvent(ExamineMenu* self) { self->m_base.target(); }
 
 // @f4 0x140b144d0
 namespace ns_WorkbenchMenuBase_HandleEvent_MouseMoveEvent {
-struct Base {
+struct Inventory3DManager {
     virtual void a0();
     virtual void a1();
     virtual void a2();
@@ -2377,7 +2377,7 @@ struct Base {
 };
 struct WorkbenchMenuBase {
     char m_pad_0[0x100];
-    Base m_base;
+    Inventory3DManager m_base;
 };
 
 void WorkbenchMenuBase_HandleEvent_MouseMoveEvent(WorkbenchMenuBase* self) { self->m_base.target(); }

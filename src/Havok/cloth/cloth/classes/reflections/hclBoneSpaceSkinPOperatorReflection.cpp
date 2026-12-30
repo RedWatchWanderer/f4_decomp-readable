@@ -6,14 +6,14 @@
 namespace ns_cleanupLoadedObjecthclBoneSpaceSkinPOperator {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hclBoneSpaceSkinPOperator;
 
-struct Object
+struct hclBoneSpaceSkinPOperator
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthclBoneSpaceSkinPOperator(Object* p)
+void cleanupLoadedObjecthclBoneSpaceSkinPOperator(hclBoneSpaceSkinPOperator* p)
 {
     p->vf0(0);
 }
@@ -75,7 +75,7 @@ struct ThreadHeap
 
 struct ThreadContext
 {
-    uint64_t unk00;
+    uint64_t m_data;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;

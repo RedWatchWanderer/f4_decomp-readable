@@ -714,7 +714,7 @@ enum ErrorSeverity {
     kSeverityFatal
 };
 
-class VirtualMachine {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -780,7 +780,7 @@ public:
 };
 
 // Papyrus Actor.HasMagicEffect: reports a script error when the effect is missing.
-bool GameScript_mem_Actor_HasMagicEffect(VirtualMachine* apVM, uint32_t auiStackID, Actor* apSelf, EffectSetting* arg1) {
+bool GameScript_mem_Actor_HasMagicEffect(IVirtualMachine* apVM, uint32_t auiStackID, Actor* apSelf, EffectSetting* arg1) {
     bool result = false;
     if (arg1)
         result = reinterpret_cast<MagicTarget*>(reinterpret_cast<uint8_t*>(apSelf) + 0x110)->HasEffect(arg1);
@@ -863,10 +863,10 @@ bool GameScript_mem_Actor_ChangeAnimFlavor(Object* apVM, uint32_t auiStackID, Ta
 namespace ns_GameScript_mem_Actor_ChangeHeadPart {
 struct BGSHeadPart;
 struct TESNPC;
-struct Object;
+struct IVirtualMachine;
 struct Object2;
 
-struct Object
+struct IVirtualMachine
 {
     virtual void vf0();
     virtual void vf1();
@@ -948,7 +948,7 @@ void* BSFixedString_dtor(void*);
 void* BSScript_ICachedErrorMessage_ctor(void*);
 void* BSScript_ICachedErrorMessage_dtor(void*);
 
-void GameScript_mem_Actor_ChangeHeadPart(Object* apVM, int auiStackID, Actor* apSelf, BGSHeadPart* arg1, bool arg2, bool arg3)
+void GameScript_mem_Actor_ChangeHeadPart(IVirtualMachine* apVM, int auiStackID, Actor* apSelf, BGSHeadPart* arg1, bool arg2, bool arg3)
 {
     StackObj30 errorMsg;
     unsigned char errorText[16];
@@ -1367,15 +1367,15 @@ void GameScript_mem_Actor_GetCombatState(void* apVM, void* auiStackID, void* apS
 namespace ns_GameScript_mem_Actor_GetCombatTarget {
 struct VirtualMachine;
 
-struct RefCountedBase {
+struct NiRefObject {
     virtual void Destroy();
     virtual void Release();
-    long refCount;
+    long m_uiRefCount;
 };
 
 struct ObjectRef {
     uint8_t unk_0000[0x20];
-    RefCountedBase refBase;
+    NiRefObject refBase;
 };
 
 struct Actor {
@@ -1392,8 +1392,8 @@ ObjectRef* GameScript_mem_Actor_GetCombatTarget(VirtualMachine* apVM, uint32_t a
     ObjectRef* sptarget = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&handle, &sptarget);
     if (sptarget != 0) {
-        RefCountedBase* base = &sptarget->refBase;
-        if ((_InterlockedExchangeAdd(&base->refCount, -1) - 1 & 0x3ff) == 0) {
+        NiRefObject* base = &sptarget->refBase;
+        if ((_InterlockedExchangeAdd(&base->m_uiRefCount, -1) - 1 & 0x3ff) == 0) {
             base->Release();
         }
     }
@@ -1428,15 +1428,15 @@ int64_t GameScript_mem_Actor_GetCurrentPackage(uint64_t apVM,uint64_t auiStackID
 namespace ns_GameScript_mem_Actor_GetDialogueTarget {
 // The reference header every resolved form carries at +0x20; the low ten bits of
 // the count decide when the object is released.  src: reasoned name
-struct FormHandleHeader
+struct NiRefObject
 {
     virtual void Unknown00();
     virtual void DeleteThis();
-    long handleAndCount;   // +0x08
+    long m_uiRefCount;   // +0x08
 
     void Release()
     {
-        if ((_InterlockedDecrement(&handleAndCount) & 0x3FF) == 0)
+        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0)
             DeleteThis();
     }
 };
@@ -1448,7 +1448,7 @@ typedef struct
     char pad00[0x1a];
     unsigned char formType;   // 0x1A
     char pad1b[5];
-    FormHandleHeader header;  // 0x20
+    NiRefObject header;  // 0x20
 } FormRef;
 
 // The object that carries the form handle.
@@ -1528,14 +1528,14 @@ namespace ns_GameScript_mem_Actor_GetEquippedItemType {
 struct VirtualMachine;
 struct Item;
 
-struct RefCountBlock {
+struct TBO_InstanceData {
     virtual void DeleteThis(uint32_t flags);
-    long refCount;
+    long uiRefCount;
 };
 
 struct ItemHandle {
     Item* object;
-    RefCountBlock* block;
+    TBO_InstanceData* block;
 };
 
 extern char str_has_no_AI_and_so_their_equipped_item_typ;
@@ -1553,8 +1553,8 @@ int32_t GameScript_mem_Actor_GetEquippedItemType(VirtualMachine* apVM, uint32_t 
         if (item != 0) {
             ItemHandle handle;
             Item* object = AIProcess_GetEquippedItem(apSelf->pCurrentProcess, &handle, item)->object;
-            RefCountBlock* block = handle.block;
-            if (block != 0 && _InterlockedDecrement(&block->refCount) == 0) {
+            TBO_InstanceData* block = handle.block;
+            if (block != 0 && _InterlockedDecrement(&block->uiRefCount) == 0) {
                 block->DeleteThis(1);
             }
             if (object != 0) {
@@ -1753,14 +1753,14 @@ void *GameScript_mem_Actor_GetKiller(void *apVM, void *auiStackID, void *obj) {
 namespace ns_GameScript_mem_Actor_GetForcedLandingMarker {
 // The header at +0x20 of a form reference: its second virtual slot deletes
 // the object.  src: reasoned name
-struct FormHandleHeader {
+struct NiRefObject {
     virtual void Unknown00();
     virtual void DeleteThis();
-    long handleAndCount;  // +0x08
+    long m_uiRefCount;  // +0x08
 
     inline void Release()
     {
-        if ((_InterlockedDecrement(&handleAndCount) & 0x3FF) == 0)
+        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0)
             DeleteThis();
     }
 };
@@ -1768,7 +1768,7 @@ struct FormHandleHeader {
 // A resolved form reference.  src: reasoned name
 struct FormRef {
     char pad00[0x20];         // +0x00
-    FormHandleHeader header;  // +0x20
+    NiRefObject header;  // +0x20
 };
 
 // An object that owns a form handle.  src: reasoned name
@@ -2329,65 +2329,65 @@ class IVirtualMachine
 {
 public:
     virtual void Slot00() = 0;
-    virtual void Slot01() = 0;
-    virtual void Slot02() = 0;
-    virtual void Slot03() = 0;
-    virtual void Slot04() = 0;
-    virtual void Slot05() = 0;
-    virtual void Slot06() = 0;
-    virtual void Slot07() = 0;
+    virtual void SetLoader() = 0;
+    virtual void SetLinkedCallback() = 0;
+    virtual void Update() = 0;
+    virtual void UpdateTasklets() = 0;
+    virtual void SetOverstressed() = 0;
+    virtual void IsCompletelyFrozen() = 0;
+    virtual void RegisterObjectType() = 0;
     virtual void Slot08() = 0;
     virtual void Slot09() = 0;
     virtual void Slot0a() = 0;
     virtual void Slot0b() = 0;
-    virtual void Slot0c() = 0;
-    virtual void Slot0d() = 0;
-    virtual void Slot0e() = 0;
-    virtual void Slot0f() = 0;
-    virtual void Slot10() = 0;
-    virtual void Slot11() = 0;
-    virtual void Slot12() = 0;
-    virtual void Slot13() = 0;
-    virtual void Slot14() = 0;
-    virtual void Slot15() = 0;
+    virtual void GetTypeIDForScriptObject() = 0;
+    virtual void GetScriptObjectsWithATypeID() = 0;
+    virtual void GetParentNativeType() = 0;
+    virtual void TypeIsValid() = 0;
+    virtual void ReloadType() = 0;
+    virtual void TasksToJobs() = 0;
+    virtual void CalculateFullReloadList() = 0;
+    virtual void GetScriptStructType() = 0;
+    virtual void GetScriptStructTypeNoLoad() = 0;
+    virtual void GetChildStructTypes() = 0;
     virtual void Slot16() = 0;
     virtual void Slot17() = 0;
-    virtual void Slot18() = 0;
+    virtual void CreateStruct() = 0;
     virtual void Slot19() = 0;
     virtual void Slot1a() = 0;
-    virtual void Slot1b() = 0;
+    virtual void BindNativeMethod() = 0;
     virtual void Slot1c() = 0;
     virtual void Slot1d() = 0;
-    virtual void Slot1e() = 0;
-    virtual void Slot1f() = 0;
-    virtual void Slot20() = 0;
-    virtual void Slot21() = 0;
-    virtual void Slot22() = 0;
-    virtual void Slot23() = 0;
-    virtual void Slot24() = 0;
+    virtual void ForEachBoundObject() = 0;
+    virtual void FindBoundObject() = 0;
+    virtual void MoveBoundObjects() = 0;
+    virtual void ResetAllBoundObjects() = 0;
+    virtual void CastObject() = 0;
+    virtual void SetPropertyValue() = 0;
+    virtual void GetPropertyValue() = 0;
     virtual void Slot25() = 0;
     virtual void Slot26() = 0;
-    virtual void Slot27() = 0;
-    virtual void Slot28() = 0;
-    virtual void Slot29() = 0;
-    virtual void Slot2a() = 0;
-    virtual void Slot2b() = 0;
-    virtual void Slot2c() = 0;
+    virtual void HandleImplementsEvent() = 0;
+    virtual void AddEventRelay() = 0;
+    virtual void RemoveEventRelay() = 0;
+    virtual void RemoveAllEventRelays() = 0;
+    virtual void SendEvent() = 0;
+    virtual void DispatchStaticCall() = 0;
     virtual void Slot2d() = 0;
     virtual void Slot2e() = 0;
-    virtual void Slot2f() = 0;
-    virtual void Slot30() = 0;
-    virtual void Slot31() = 0;
-    virtual void Slot32() = 0;
+    virtual void DispatchUnboundMethodCall() = 0;
+    virtual void IsWaitingOnLatent() = 0;
+    virtual void ReturnFromLatent() = 0;
+    virtual void GetErrorLogger() = 0;
     virtual void Slot33() = 0;
     virtual void Slot34() = 0;
     virtual void Slot35() = 0;
     virtual void Slot36() = 0;
-    virtual void Slot37() = 0;
-    virtual void Slot38() = 0;
-    virtual void Slot39() = 0;
-    virtual void Slot3a() = 0;
-    virtual void Slot3b() = 0;
+    virtual void GetSavePatcherInterface() = 0;
+    virtual void RegisterForLogEvent() = 0;
+    virtual void UnregisterForLogEvent() = 0;
+    virtual void RegisterForStatsEvent() = 0;
+    virtual void UnregisterForStatsEvent() = 0;
     virtual void PostError(ICachedErrorMessage* message, unsigned int stackID, int severity) = 0;
     virtual ~IVirtualMachine() {}
 };
@@ -2527,67 +2527,67 @@ bool GameScript_mem_Actor_IsPlayersLastRiddenHorse(char* apVM, char* auiStackID,
 // @f4 0x141389760
 namespace ns_GameScript_mem_Actor_GetRelationshipRank {
 // Stand-in for the script VM. Virtual slots 0-59 are not used by this function.
-struct VirtualMachine {
+struct IVirtualMachine {
     virtual void Slot00() {}
-    virtual void Slot01() {}
-    virtual void Slot02() {}
-    virtual void Slot03() {}
-    virtual void Slot04() {}
-    virtual void Slot05() {}
-    virtual void Slot06() {}
-    virtual void Slot07() {}
+    virtual void SetLoader() {}
+    virtual void SetLinkedCallback() {}
+    virtual void Update() {}
+    virtual void UpdateTasklets() {}
+    virtual void SetOverstressed() {}
+    virtual void IsCompletelyFrozen() {}
+    virtual void RegisterObjectType() {}
     virtual void Slot08() {}
     virtual void Slot09() {}
     virtual void Slot10() {}
     virtual void Slot11() {}
-    virtual void Slot12() {}
-    virtual void Slot13() {}
-    virtual void Slot14() {}
-    virtual void Slot15() {}
-    virtual void Slot16() {}
-    virtual void Slot17() {}
-    virtual void Slot18() {}
-    virtual void Slot19() {}
-    virtual void Slot20() {}
-    virtual void Slot21() {}
+    virtual void GetTypeIDForScriptObject() {}
+    virtual void GetScriptObjectsWithATypeID() {}
+    virtual void GetParentNativeType() {}
+    virtual void TypeIsValid() {}
+    virtual void ReloadType() {}
+    virtual void TasksToJobs() {}
+    virtual void CalculateFullReloadList() {}
+    virtual void GetScriptStructType() {}
+    virtual void GetScriptStructTypeNoLoad() {}
+    virtual void GetChildStructTypes() {}
     virtual void Slot22() {}
     virtual void Slot23() {}
-    virtual void Slot24() {}
+    virtual void CreateStruct() {}
     virtual void Slot25() {}
     virtual void Slot26() {}
-    virtual void Slot27() {}
+    virtual void BindNativeMethod() {}
     virtual void Slot28() {}
     virtual void Slot29() {}
-    virtual void Slot30() {}
-    virtual void Slot31() {}
-    virtual void Slot32() {}
-    virtual void Slot33() {}
-    virtual void Slot34() {}
-    virtual void Slot35() {}
-    virtual void Slot36() {}
+    virtual void ForEachBoundObject() {}
+    virtual void FindBoundObject() {}
+    virtual void MoveBoundObjects() {}
+    virtual void ResetAllBoundObjects() {}
+    virtual void CastObject() {}
+    virtual void SetPropertyValue() {}
+    virtual void GetPropertyValue() {}
     virtual void Slot37() {}
     virtual void Slot38() {}
-    virtual void Slot39() {}
-    virtual void Slot40() {}
-    virtual void Slot41() {}
-    virtual void Slot42() {}
-    virtual void Slot43() {}
-    virtual void Slot44() {}
+    virtual void HandleImplementsEvent() {}
+    virtual void AddEventRelay() {}
+    virtual void RemoveEventRelay() {}
+    virtual void RemoveAllEventRelays() {}
+    virtual void SendEvent() {}
+    virtual void DispatchStaticCall() {}
     virtual void Slot45() {}
     virtual void Slot46() {}
-    virtual void Slot47() {}
-    virtual void Slot48() {}
-    virtual void Slot49() {}
-    virtual void Slot50() {}
+    virtual void DispatchUnboundMethodCall() {}
+    virtual void IsWaitingOnLatent() {}
+    virtual void ReturnFromLatent() {}
+    virtual void GetErrorLogger() {}
     virtual void Slot51() {}
     virtual void Slot52() {}
     virtual void Slot53() {}
     virtual void Slot54() {}
-    virtual void Slot55() {}
-    virtual void Slot56() {}
-    virtual void Slot57() {}
-    virtual void Slot58() {}
-    virtual void Slot59() {}
+    virtual void GetSavePatcherInterface() {}
+    virtual void RegisterForLogEvent() {}
+    virtual void UnregisterForLogEvent() {}
+    virtual void RegisterForStatsEvent() {}
+    virtual void UnregisterForStatsEvent() {}
     virtual void LogError(void* errorMessage, unsigned int stackId, int severity) {}
 };
 
@@ -2613,7 +2613,7 @@ extern char str_Cannot_determine_relationship_rank_with;
 extern int BGSRelationship_iNumericValueForRelationShip[];
 
 // Papyrus native: returns the relationship rank between the actor and akOther.
-int GameScript_mem_Actor_GetRelationshipRank(VirtualMachine* apVM, unsigned int auiStackID, Actor* apSelf, Actor* arg1)
+int GameScript_mem_Actor_GetRelationshipRank(IVirtualMachine* apVM, unsigned int auiStackID, Actor* apSelf, Actor* arg1)
 {
     int rank = 4;
     if (arg1 != 0) {
@@ -3062,11 +3062,11 @@ struct BSAnimationGraphManager {
 };
 
 // src: reasoned names; interface whose fifth slot resolves an event target.
-struct EventTargetResolver {
+struct IAnimationGraphManagerHolder {
     virtual void Unknown0();
-    virtual void Unknown1();
-    virtual void Unknown2();
-    virtual void Unknown3();
+    virtual void NotifyAnimationGraphImpl();
+    virtual void EventSuccessfullyProcessed();
+    virtual void ModifyInitialAnimationStateImpl();
     virtual bool Resolve(BSAnimationGraphManager** target);
 };
 
@@ -3081,7 +3081,7 @@ struct EventContext {
     void* stackRegistry;
     void* eventRegistry;
     void* errorLogger;
-    EventTargetResolver targetResolver;
+    IAnimationGraphManagerHolder targetResolver;
 };
 
 extern bool BSAnimationGraphManager_SendEventToSubManagers(BSAnimationGraphManager* target, const void* eventName);
@@ -3169,65 +3169,65 @@ namespace ns_GameScript_mem_Actor_SetAllowFlying {
 // Stand-in for the script VM. Virtual slots 0-59 are not used by this function.
 struct VirtualMachine {
     virtual void Slot00() {}
-    virtual void Slot01() {}
-    virtual void Slot02() {}
-    virtual void Slot03() {}
-    virtual void Slot04() {}
-    virtual void Slot05() {}
-    virtual void Slot06() {}
-    virtual void Slot07() {}
+    virtual void SetLoader() {}
+    virtual void SetLinkedCallback() {}
+    virtual void Update() {}
+    virtual void UpdateTasklets() {}
+    virtual void SetOverstressed() {}
+    virtual void IsCompletelyFrozen() {}
+    virtual void RegisterObjectType() {}
     virtual void Slot08() {}
     virtual void Slot09() {}
     virtual void Slot10() {}
     virtual void Slot11() {}
-    virtual void Slot12() {}
-    virtual void Slot13() {}
-    virtual void Slot14() {}
-    virtual void Slot15() {}
-    virtual void Slot16() {}
-    virtual void Slot17() {}
-    virtual void Slot18() {}
-    virtual void Slot19() {}
-    virtual void Slot20() {}
-    virtual void Slot21() {}
+    virtual void GetTypeIDForScriptObject() {}
+    virtual void GetScriptObjectsWithATypeID() {}
+    virtual void GetParentNativeType() {}
+    virtual void TypeIsValid() {}
+    virtual void ReloadType() {}
+    virtual void TasksToJobs() {}
+    virtual void CalculateFullReloadList() {}
+    virtual void GetScriptStructType() {}
+    virtual void GetScriptStructTypeNoLoad() {}
+    virtual void GetChildStructTypes() {}
     virtual void Slot22() {}
     virtual void Slot23() {}
-    virtual void Slot24() {}
+    virtual void CreateStruct() {}
     virtual void Slot25() {}
     virtual void Slot26() {}
-    virtual void Slot27() {}
+    virtual void BindNativeMethod() {}
     virtual void Slot28() {}
     virtual void Slot29() {}
-    virtual void Slot30() {}
-    virtual void Slot31() {}
-    virtual void Slot32() {}
-    virtual void Slot33() {}
-    virtual void Slot34() {}
-    virtual void Slot35() {}
-    virtual void Slot36() {}
+    virtual void ForEachBoundObject() {}
+    virtual void FindBoundObject() {}
+    virtual void MoveBoundObjects() {}
+    virtual void ResetAllBoundObjects() {}
+    virtual void CastObject() {}
+    virtual void SetPropertyValue() {}
+    virtual void GetPropertyValue() {}
     virtual void Slot37() {}
     virtual void Slot38() {}
-    virtual void Slot39() {}
-    virtual void Slot40() {}
-    virtual void Slot41() {}
-    virtual void Slot42() {}
-    virtual void Slot43() {}
-    virtual void Slot44() {}
+    virtual void HandleImplementsEvent() {}
+    virtual void AddEventRelay() {}
+    virtual void RemoveEventRelay() {}
+    virtual void RemoveAllEventRelays() {}
+    virtual void SendEvent() {}
+    virtual void DispatchStaticCall() {}
     virtual void Slot45() {}
     virtual void Slot46() {}
-    virtual void Slot47() {}
-    virtual void Slot48() {}
-    virtual void Slot49() {}
-    virtual void Slot50() {}
+    virtual void DispatchUnboundMethodCall() {}
+    virtual void IsWaitingOnLatent() {}
+    virtual void ReturnFromLatent() {}
+    virtual void GetErrorLogger() {}
     virtual void Slot51() {}
     virtual void Slot52() {}
     virtual void Slot53() {}
     virtual void Slot54() {}
-    virtual void Slot55() {}
-    virtual void Slot56() {}
-    virtual void Slot57() {}
-    virtual void Slot58() {}
-    virtual void Slot59() {}
+    virtual void GetSavePatcherInterface() {}
+    virtual void RegisterForLogEvent() {}
+    virtual void UnregisterForLogEvent() {}
+    virtual void RegisterForStatsEvent() {}
+    virtual void UnregisterForStatsEvent() {}
     virtual void LogError(void* errorMessage, unsigned int stackId, int severity) {}
 };
 
@@ -3275,67 +3275,67 @@ void GameScript_mem_Actor_SetAllowFlying(VirtualMachine* apVM, unsigned int auiS
 // @f4 0x14138a8f0
 namespace ns_GameScript_mem_Actor_SetCriticalStage {
 // Stand-in for the script VM. Virtual slots 0-59 are not used by this function.
-struct VirtualMachine {
+struct IVirtualMachine {
     virtual void Slot00() {}
-    virtual void Slot01() {}
-    virtual void Slot02() {}
-    virtual void Slot03() {}
-    virtual void Slot04() {}
-    virtual void Slot05() {}
-    virtual void Slot06() {}
-    virtual void Slot07() {}
+    virtual void SetLoader() {}
+    virtual void SetLinkedCallback() {}
+    virtual void Update() {}
+    virtual void UpdateTasklets() {}
+    virtual void SetOverstressed() {}
+    virtual void IsCompletelyFrozen() {}
+    virtual void RegisterObjectType() {}
     virtual void Slot08() {}
     virtual void Slot09() {}
     virtual void Slot10() {}
     virtual void Slot11() {}
-    virtual void Slot12() {}
-    virtual void Slot13() {}
-    virtual void Slot14() {}
-    virtual void Slot15() {}
-    virtual void Slot16() {}
-    virtual void Slot17() {}
-    virtual void Slot18() {}
-    virtual void Slot19() {}
-    virtual void Slot20() {}
-    virtual void Slot21() {}
+    virtual void GetTypeIDForScriptObject() {}
+    virtual void GetScriptObjectsWithATypeID() {}
+    virtual void GetParentNativeType() {}
+    virtual void TypeIsValid() {}
+    virtual void ReloadType() {}
+    virtual void TasksToJobs() {}
+    virtual void CalculateFullReloadList() {}
+    virtual void GetScriptStructType() {}
+    virtual void GetScriptStructTypeNoLoad() {}
+    virtual void GetChildStructTypes() {}
     virtual void Slot22() {}
     virtual void Slot23() {}
-    virtual void Slot24() {}
+    virtual void CreateStruct() {}
     virtual void Slot25() {}
     virtual void Slot26() {}
-    virtual void Slot27() {}
+    virtual void BindNativeMethod() {}
     virtual void Slot28() {}
     virtual void Slot29() {}
-    virtual void Slot30() {}
-    virtual void Slot31() {}
-    virtual void Slot32() {}
-    virtual void Slot33() {}
-    virtual void Slot34() {}
-    virtual void Slot35() {}
-    virtual void Slot36() {}
+    virtual void ForEachBoundObject() {}
+    virtual void FindBoundObject() {}
+    virtual void MoveBoundObjects() {}
+    virtual void ResetAllBoundObjects() {}
+    virtual void CastObject() {}
+    virtual void SetPropertyValue() {}
+    virtual void GetPropertyValue() {}
     virtual void Slot37() {}
     virtual void Slot38() {}
-    virtual void Slot39() {}
-    virtual void Slot40() {}
-    virtual void Slot41() {}
-    virtual void Slot42() {}
-    virtual void Slot43() {}
-    virtual void Slot44() {}
+    virtual void HandleImplementsEvent() {}
+    virtual void AddEventRelay() {}
+    virtual void RemoveEventRelay() {}
+    virtual void RemoveAllEventRelays() {}
+    virtual void SendEvent() {}
+    virtual void DispatchStaticCall() {}
     virtual void Slot45() {}
     virtual void Slot46() {}
-    virtual void Slot47() {}
-    virtual void Slot48() {}
-    virtual void Slot49() {}
-    virtual void Slot50() {}
+    virtual void DispatchUnboundMethodCall() {}
+    virtual void IsWaitingOnLatent() {}
+    virtual void ReturnFromLatent() {}
+    virtual void GetErrorLogger() {}
     virtual void Slot51() {}
     virtual void Slot52() {}
     virtual void Slot53() {}
     virtual void Slot54() {}
-    virtual void Slot55() {}
-    virtual void Slot56() {}
-    virtual void Slot57() {}
-    virtual void Slot58() {}
-    virtual void Slot59() {}
+    virtual void GetSavePatcherInterface() {}
+    virtual void RegisterForLogEvent() {}
+    virtual void UnregisterForLogEvent() {}
+    virtual void RegisterForStatsEvent() {}
+    virtual void UnregisterForStatsEvent() {}
     virtual void LogError(void* errorMessage, unsigned int stackId, int severity) {}
 };
 
@@ -3362,7 +3362,7 @@ void BSFixedString_ctor(BSFixedString* name);
 void BSFixedString_dtor(BSFixedString* name);
 
 // Papyrus native: sets the actor's critical stage, or reports a stage outside the valid range.
-void GameScript_mem_Actor_SetCriticalStage(VirtualMachine* apVM, unsigned int auiStackID, Actor* apSelf, uint32_t arg1)
+void GameScript_mem_Actor_SetCriticalStage(IVirtualMachine* apVM, unsigned int auiStackID, Actor* apSelf, uint32_t arg1)
 {
     if (arg1 < 7) {
         Actor_SetCriticalStage(apSelf, arg1);
@@ -3426,67 +3426,67 @@ void GameScript_mem_Actor_SetEssential(void* apVM, void* auiStackID, char* apSel
 // @f4 0x14138ac30
 namespace ns_GameScript_mem_Actor_SetFactionRank {
 // Stand-in for the script VM. Virtual slots 0-59 are not used by this function.
-struct VirtualMachine {
+struct IVirtualMachine {
     virtual void Slot00() {}
-    virtual void Slot01() {}
-    virtual void Slot02() {}
-    virtual void Slot03() {}
-    virtual void Slot04() {}
-    virtual void Slot05() {}
-    virtual void Slot06() {}
-    virtual void Slot07() {}
+    virtual void SetLoader() {}
+    virtual void SetLinkedCallback() {}
+    virtual void Update() {}
+    virtual void UpdateTasklets() {}
+    virtual void SetOverstressed() {}
+    virtual void IsCompletelyFrozen() {}
+    virtual void RegisterObjectType() {}
     virtual void Slot08() {}
     virtual void Slot09() {}
     virtual void Slot10() {}
     virtual void Slot11() {}
-    virtual void Slot12() {}
-    virtual void Slot13() {}
-    virtual void Slot14() {}
-    virtual void Slot15() {}
-    virtual void Slot16() {}
-    virtual void Slot17() {}
-    virtual void Slot18() {}
-    virtual void Slot19() {}
-    virtual void Slot20() {}
-    virtual void Slot21() {}
+    virtual void GetTypeIDForScriptObject() {}
+    virtual void GetScriptObjectsWithATypeID() {}
+    virtual void GetParentNativeType() {}
+    virtual void TypeIsValid() {}
+    virtual void ReloadType() {}
+    virtual void TasksToJobs() {}
+    virtual void CalculateFullReloadList() {}
+    virtual void GetScriptStructType() {}
+    virtual void GetScriptStructTypeNoLoad() {}
+    virtual void GetChildStructTypes() {}
     virtual void Slot22() {}
     virtual void Slot23() {}
-    virtual void Slot24() {}
+    virtual void CreateStruct() {}
     virtual void Slot25() {}
     virtual void Slot26() {}
-    virtual void Slot27() {}
+    virtual void BindNativeMethod() {}
     virtual void Slot28() {}
     virtual void Slot29() {}
-    virtual void Slot30() {}
-    virtual void Slot31() {}
-    virtual void Slot32() {}
-    virtual void Slot33() {}
-    virtual void Slot34() {}
-    virtual void Slot35() {}
-    virtual void Slot36() {}
+    virtual void ForEachBoundObject() {}
+    virtual void FindBoundObject() {}
+    virtual void MoveBoundObjects() {}
+    virtual void ResetAllBoundObjects() {}
+    virtual void CastObject() {}
+    virtual void SetPropertyValue() {}
+    virtual void GetPropertyValue() {}
     virtual void Slot37() {}
     virtual void Slot38() {}
-    virtual void Slot39() {}
-    virtual void Slot40() {}
-    virtual void Slot41() {}
-    virtual void Slot42() {}
-    virtual void Slot43() {}
-    virtual void Slot44() {}
+    virtual void HandleImplementsEvent() {}
+    virtual void AddEventRelay() {}
+    virtual void RemoveEventRelay() {}
+    virtual void RemoveAllEventRelays() {}
+    virtual void SendEvent() {}
+    virtual void DispatchStaticCall() {}
     virtual void Slot45() {}
     virtual void Slot46() {}
-    virtual void Slot47() {}
-    virtual void Slot48() {}
-    virtual void Slot49() {}
-    virtual void Slot50() {}
+    virtual void DispatchUnboundMethodCall() {}
+    virtual void IsWaitingOnLatent() {}
+    virtual void ReturnFromLatent() {}
+    virtual void GetErrorLogger() {}
     virtual void Slot51() {}
     virtual void Slot52() {}
     virtual void Slot53() {}
     virtual void Slot54() {}
-    virtual void Slot55() {}
-    virtual void Slot56() {}
-    virtual void Slot57() {}
-    virtual void Slot58() {}
-    virtual void Slot59() {}
+    virtual void GetSavePatcherInterface() {}
+    virtual void RegisterForLogEvent() {}
+    virtual void UnregisterForLogEvent() {}
+    virtual void RegisterForStatsEvent() {}
+    virtual void UnregisterForStatsEvent() {}
     virtual void LogError(void* errorMessage, unsigned int stackId, int severity) {}
 };
 
@@ -3511,7 +3511,7 @@ void BSFixedString_ctor(BSFixedString* name);
 void BSFixedString_dtor(BSFixedString* name);
 
 // Papyrus native: sets an actor's rank in a faction, or reports a None faction to the script VM.
-void GameScript_mem_Actor_SetFactionRank(VirtualMachine* apVM, uint32_t auiStackID, Actor* apSelf, Faction* arg1, bool arg2)
+void GameScript_mem_Actor_SetFactionRank(IVirtualMachine* apVM, uint32_t auiStackID, Actor* apSelf, Faction* arg1, bool arg2)
 {
     if (arg1 != 0) {
         Actor_SetFactionRank(apSelf, arg1, arg2);
@@ -3615,24 +3615,24 @@ void mem_Actor_SetForcedLandingMarker(void* apVM, unsigned int auiStackID, Actor
 namespace ns_GameScript_mem_Actor_SetLookAt {
 struct Object;
 struct Object2;
-struct Object3;
+struct IVirtualMachine;
 
 struct Object
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void vf5();
     virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void* vf13(unsigned int);
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void* AddChange(unsigned int);
     uint8_t pad8[0xf8];
     void* m100;
     uint8_t pad108[0x1f8];
@@ -3645,68 +3645,68 @@ struct Object2
     unsigned char md0;
 };
 
-struct Object3
+struct IVirtualMachine
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
+    virtual void SetLoader();
+    virtual void SetLinkedCallback();
+    virtual void Update();
+    virtual void UpdateTasklets();
+    virtual void SetOverstressed();
+    virtual void IsCompletelyFrozen();
+    virtual void RegisterObjectType();
     virtual void vf8();
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
-    virtual void vf21();
+    virtual void GetTypeIDForScriptObject();
+    virtual void GetScriptObjectsWithATypeID();
+    virtual void GetParentNativeType();
+    virtual void TypeIsValid();
+    virtual void ReloadType();
+    virtual void TasksToJobs();
+    virtual void CalculateFullReloadList();
+    virtual void GetScriptStructType();
+    virtual void GetScriptStructTypeNoLoad();
+    virtual void GetChildStructTypes();
     virtual void vf22();
     virtual void vf23();
-    virtual void vf24();
+    virtual void CreateStruct();
     virtual void vf25();
     virtual void vf26();
-    virtual void vf27();
+    virtual void BindNativeMethod();
     virtual void vf28();
     virtual void vf29();
-    virtual void vf30();
-    virtual void vf31();
-    virtual void vf32();
-    virtual void vf33();
-    virtual void vf34();
-    virtual void vf35();
-    virtual void vf36();
+    virtual void ForEachBoundObject();
+    virtual void FindBoundObject();
+    virtual void MoveBoundObjects();
+    virtual void ResetAllBoundObjects();
+    virtual void CastObject();
+    virtual void SetPropertyValue();
+    virtual void GetPropertyValue();
     virtual void vf37();
     virtual void vf38();
-    virtual void vf39();
-    virtual void vf40();
-    virtual void vf41();
-    virtual void vf42();
-    virtual void vf43();
-    virtual void vf44();
+    virtual void HandleImplementsEvent();
+    virtual void AddEventRelay();
+    virtual void RemoveEventRelay();
+    virtual void RemoveAllEventRelays();
+    virtual void SendEvent();
+    virtual void DispatchStaticCall();
     virtual void vf45();
     virtual void vf46();
-    virtual void vf47();
-    virtual void vf48();
-    virtual void vf49();
-    virtual void vf50();
+    virtual void DispatchUnboundMethodCall();
+    virtual void IsWaitingOnLatent();
+    virtual void ReturnFromLatent();
+    virtual void GetErrorLogger();
     virtual void vf51();
     virtual void vf52();
     virtual void vf53();
     virtual void vf54();
-    virtual void vf55();
-    virtual void vf56();
-    virtual void vf57();
-    virtual void vf58();
-    virtual void vf59();
+    virtual void GetSavePatcherInterface();
+    virtual void RegisterForLogEvent();
+    virtual void UnregisterForLogEvent();
+    virtual void RegisterForStatsEvent();
+    virtual void UnregisterForStatsEvent();
     virtual void* vf60(void*, int, int);
 };
 
@@ -3737,7 +3737,7 @@ void BSFixedString_dtor(void*);
 void BSScript_ICachedErrorMessage_ctor(void*);
 void BSScript_ICachedErrorMessage_dtor(void*);
 
-void GameScript_mem_Actor_SetLookAt(Object3* apVM, int auiStackID, Object* apSelf, Object2* apArg4, unsigned char arg2)
+void GameScript_mem_Actor_SetLookAt(IVirtualMachine* apVM, int auiStackID, Object* apSelf, Object2* apArg4, unsigned char arg2)
 {
     StackObj78 tmp;
     StackObj30 tmp2;
@@ -3753,14 +3753,14 @@ void GameScript_mem_Actor_SetLookAt(Object3* apVM, int auiStackID, Object* apSel
                 void* result2 = TESObjectREFR_GetHandle(apArg4, &tmp);
                 AIProcess_SetPathLookAtTarget(value2, result2);
                 TESObjectREFR_SetTargeted(apArg4, 1);
-                apSelf->vf13(0x80000000);
+                apSelf->AddChange(0x80000000);
                 return;
             }
             AIProcess_SetScriptHeadTrackTarget(apSelf->m300, apSelf, apArg4, apArg4);
             void* value8 = apSelf->m100;
             void* result7 = TESObjectREFR_GetHandle(apArg4, &tmp);
             ExtraDataList_SetHeadTrackTargetExtra(value8, result7);
-            apSelf->vf13(0x80000000);
+            apSelf->AddChange(0x80000000);
             return;
         }
         GameScript_LogFormError_TESForm(apSelf, (const char*)str_has_no_AI_process_and_cannot_have_its_lo, apVM, auiStackID, 2);
@@ -4009,9 +4009,9 @@ namespace ns_GameScript_mem_Actor_SetSubGraphFloatVariable {
 // variable block is found.
 struct VirtualMachine;
 
-struct RefCountBlock {
+struct BSAnimationGraphManager {
     virtual void DeleteThis(uint32_t flags);
-    long refCount;
+    long uiRefCount;
 };
 
 struct SubGraphFloatRequest {
@@ -4022,10 +4022,10 @@ struct SubGraphFloatRequest {
 
 struct AnimationGraph {
     virtual void Slot00() {}
-    virtual void Slot01() {}
-    virtual void Slot02() {}
-    virtual void Slot03() {}
-    virtual bool FindVariableBlock(RefCountBlock** result) { return false; }
+    virtual void NotifyAnimationGraphImpl() {}
+    virtual void EventSuccessfullyProcessed() {}
+    virtual void ModifyInitialAnimationStateImpl() {}
+    virtual bool FindVariableBlock(BSAnimationGraphManager** result) { return false; }
 };
 
 struct Actor {
@@ -4036,13 +4036,13 @@ struct Actor {
 extern char str_Actor_did_not_have_a_valid_Animation_Gra;
 
 void GameScript_LogFormError_TESForm(Actor* self, const char* message, VirtualMachine* vm, unsigned int stackId, int severity);
-void BSAnimationGraphManager_ForEachSubGraphManager_GameScript(RefCountBlock* block, SubGraphFloatRequest* request);
+void BSAnimationGraphManager_ForEachSubGraphManager_GameScript(BSAnimationGraphManager* block, SubGraphFloatRequest* request);
 void BSFixedString_ctor_2(BSFixedString* destination, const BSFixedString* source);
 void BSFixedString_dtor(BSFixedString* name);
 
 void GameScript_mem_Actor_SetSubGraphFloatVariable(VirtualMachine* apVM, unsigned int auiStackID, Actor* self, const BSFixedString& arg1, float arg2)
 {
-    RefCountBlock* block = 0;
+    BSAnimationGraphManager* block = 0;
     if (self->graph.FindVariableBlock(&block)) {
         SubGraphFloatRequest setVariableFunctor;
         BSFixedString_ctor_2(&setVariableFunctor.name, &arg1);
@@ -4053,8 +4053,8 @@ void GameScript_mem_Actor_SetSubGraphFloatVariable(VirtualMachine* apVM, unsigne
     } else {
         GameScript_LogFormError_TESForm(self, &str_Actor_did_not_have_a_valid_Animation_Gra, apVM, auiStackID, 2);
     }
-    RefCountBlock* found = block;
-    if (found != 0 && _InterlockedDecrement(&found->refCount) == 0) {
+    BSAnimationGraphManager* found = block;
+    if (found != 0 && _InterlockedDecrement(&found->uiRefCount) == 0) {
         found->DeleteThis(1);
     }
 }
@@ -4403,67 +4403,67 @@ void GameScript_mem_Actor_UnequipAll(void* apVM, void* auiStackID, void* apSelf)
 // @f4 0x14138c2c0
 namespace ns_GameScript_mem_Actor_UnequipItemSlot {
 // Stand-in for the script VM. Virtual slots 0-59 are not used by this function.
-struct VirtualMachine {
+struct IVirtualMachine {
     virtual void Slot00() {}
-    virtual void Slot01() {}
-    virtual void Slot02() {}
-    virtual void Slot03() {}
-    virtual void Slot04() {}
-    virtual void Slot05() {}
-    virtual void Slot06() {}
-    virtual void Slot07() {}
+    virtual void SetLoader() {}
+    virtual void SetLinkedCallback() {}
+    virtual void Update() {}
+    virtual void UpdateTasklets() {}
+    virtual void SetOverstressed() {}
+    virtual void IsCompletelyFrozen() {}
+    virtual void RegisterObjectType() {}
     virtual void Slot08() {}
     virtual void Slot09() {}
     virtual void Slot10() {}
     virtual void Slot11() {}
-    virtual void Slot12() {}
-    virtual void Slot13() {}
-    virtual void Slot14() {}
-    virtual void Slot15() {}
-    virtual void Slot16() {}
-    virtual void Slot17() {}
-    virtual void Slot18() {}
-    virtual void Slot19() {}
-    virtual void Slot20() {}
-    virtual void Slot21() {}
+    virtual void GetTypeIDForScriptObject() {}
+    virtual void GetScriptObjectsWithATypeID() {}
+    virtual void GetParentNativeType() {}
+    virtual void TypeIsValid() {}
+    virtual void ReloadType() {}
+    virtual void TasksToJobs() {}
+    virtual void CalculateFullReloadList() {}
+    virtual void GetScriptStructType() {}
+    virtual void GetScriptStructTypeNoLoad() {}
+    virtual void GetChildStructTypes() {}
     virtual void Slot22() {}
     virtual void Slot23() {}
-    virtual void Slot24() {}
+    virtual void CreateStruct() {}
     virtual void Slot25() {}
     virtual void Slot26() {}
-    virtual void Slot27() {}
+    virtual void BindNativeMethod() {}
     virtual void Slot28() {}
     virtual void Slot29() {}
-    virtual void Slot30() {}
-    virtual void Slot31() {}
-    virtual void Slot32() {}
-    virtual void Slot33() {}
-    virtual void Slot34() {}
-    virtual void Slot35() {}
-    virtual void Slot36() {}
+    virtual void ForEachBoundObject() {}
+    virtual void FindBoundObject() {}
+    virtual void MoveBoundObjects() {}
+    virtual void ResetAllBoundObjects() {}
+    virtual void CastObject() {}
+    virtual void SetPropertyValue() {}
+    virtual void GetPropertyValue() {}
     virtual void Slot37() {}
     virtual void Slot38() {}
-    virtual void Slot39() {}
-    virtual void Slot40() {}
-    virtual void Slot41() {}
-    virtual void Slot42() {}
-    virtual void Slot43() {}
-    virtual void Slot44() {}
+    virtual void HandleImplementsEvent() {}
+    virtual void AddEventRelay() {}
+    virtual void RemoveEventRelay() {}
+    virtual void RemoveAllEventRelays() {}
+    virtual void SendEvent() {}
+    virtual void DispatchStaticCall() {}
     virtual void Slot45() {}
     virtual void Slot46() {}
-    virtual void Slot47() {}
-    virtual void Slot48() {}
-    virtual void Slot49() {}
-    virtual void Slot50() {}
+    virtual void DispatchUnboundMethodCall() {}
+    virtual void IsWaitingOnLatent() {}
+    virtual void ReturnFromLatent() {}
+    virtual void GetErrorLogger() {}
     virtual void Slot51() {}
     virtual void Slot52() {}
     virtual void Slot53() {}
     virtual void Slot54() {}
-    virtual void Slot55() {}
-    virtual void Slot56() {}
-    virtual void Slot57() {}
-    virtual void Slot58() {}
-    virtual void Slot59() {}
+    virtual void GetSavePatcherInterface() {}
+    virtual void RegisterForLogEvent() {}
+    virtual void UnregisterForLogEvent() {}
+    virtual void RegisterForStatsEvent() {}
+    virtual void UnregisterForStatsEvent() {}
     virtual void LogError(void* errorMessage, unsigned int stackId, int severity) {}
 };
 
@@ -4606,7 +4606,7 @@ void BSFixedString_ctor(BSFixedString* name);
 void BSFixedString_dtor(BSFixedString* name);
 
 // Papyrus native: unequips the item in a slot by calling the actor's virtual, or reports a slot outside the valid range.
-void GameScript_mem_Actor_UnequipItemSlot(VirtualMachine* apVM, unsigned int auiStackID, Actor* apSelf, int arg1)
+void GameScript_mem_Actor_UnequipItemSlot(IVirtualMachine* apVM, unsigned int auiStackID, Actor* apSelf, int arg1)
 {
     if ((unsigned int)arg1 < 44) {
         apSelf->UnequipSlotVirtual((unsigned int)arg1, nullptr);
@@ -4689,7 +4689,7 @@ struct CachedStringMessage {
     void* message;
 };
 
-class VirtualMachine {
+class IVirtualMachine {
 public:
     void PostError(CachedStringMessage* error, uint32_t stackID, uint32_t severity) {
         PostErrorImpl(error, stackID, severity);
@@ -4697,65 +4697,65 @@ public:
 
 private:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
+    virtual void SetLoader();
+    virtual void SetLinkedCallback();
+    virtual void Update();
+    virtual void UpdateTasklets();
+    virtual void SetOverstressed();
+    virtual void IsCompletelyFrozen();
+    virtual void RegisterObjectType();
     virtual void Unk08();
     virtual void Unk09();
     virtual void Unk10();
     virtual void Unk11();
-    virtual void Unk12();
-    virtual void Unk13();
-    virtual void Unk14();
-    virtual void Unk15();
-    virtual void Unk16();
-    virtual void Unk17();
-    virtual void Unk18();
-    virtual void Unk19();
-    virtual void Unk20();
-    virtual void Unk21();
+    virtual void GetTypeIDForScriptObject();
+    virtual void GetScriptObjectsWithATypeID();
+    virtual void GetParentNativeType();
+    virtual void TypeIsValid();
+    virtual void ReloadType();
+    virtual void TasksToJobs();
+    virtual void CalculateFullReloadList();
+    virtual void GetScriptStructType();
+    virtual void GetScriptStructTypeNoLoad();
+    virtual void GetChildStructTypes();
     virtual void Unk22();
     virtual void Unk23();
-    virtual void Unk24();
+    virtual void CreateStruct();
     virtual void Unk25();
     virtual void Unk26();
-    virtual void Unk27();
+    virtual void BindNativeMethod();
     virtual void Unk28();
     virtual void Unk29();
-    virtual void Unk30();
-    virtual void Unk31();
-    virtual void Unk32();
-    virtual void Unk33();
-    virtual void Unk34();
-    virtual void Unk35();
-    virtual void Unk36();
+    virtual void ForEachBoundObject();
+    virtual void FindBoundObject();
+    virtual void MoveBoundObjects();
+    virtual void ResetAllBoundObjects();
+    virtual void CastObject();
+    virtual void SetPropertyValue();
+    virtual void GetPropertyValue();
     virtual void Unk37();
     virtual void Unk38();
-    virtual void Unk39();
-    virtual void Unk40();
-    virtual void Unk41();
-    virtual void Unk42();
-    virtual void Unk43();
-    virtual void Unk44();
+    virtual void HandleImplementsEvent();
+    virtual void AddEventRelay();
+    virtual void RemoveEventRelay();
+    virtual void RemoveAllEventRelays();
+    virtual void SendEvent();
+    virtual void DispatchStaticCall();
     virtual void Unk45();
     virtual void Unk46();
-    virtual void Unk47();
-    virtual void Unk48();
-    virtual void Unk49();
-    virtual void Unk50();
+    virtual void DispatchUnboundMethodCall();
+    virtual void IsWaitingOnLatent();
+    virtual void ReturnFromLatent();
+    virtual void GetErrorLogger();
     virtual void Unk51();
     virtual void Unk52();
     virtual void Unk53();
     virtual void Unk54();
-    virtual void Unk55();
-    virtual void Unk56();
-    virtual void Unk57();
-    virtual void Unk58();
-    virtual void Unk59();
+    virtual void GetSavePatcherInterface();
+    virtual void RegisterForLogEvent();
+    virtual void UnregisterForLogEvent();
+    virtual void RegisterForStatsEvent();
+    virtual void UnregisterForStatsEvent();
     virtual void PostErrorImpl(CachedStringMessage* error, uint32_t stackID, uint32_t severity);  // slot 60
 };
 
@@ -4766,11 +4766,11 @@ void BSFixedString_dtor(void** text);
 uint32_t TESObjectREFR_CalculateWouldDoFavor(TESObjectREFR* target, Actor* actor);
 
 namespace PapyrusActor {
-uint32_t WouldRefuseCommand(VirtualMachine* vm, uint32_t stackID, Actor* actor, TESObjectREFR* target);
+uint32_t WouldRefuseCommand(IVirtualMachine* vm, uint32_t stackID, Actor* actor, TESObjectREFR* target);
 }
 
 // Actor.WouldRefuseCommand: whether the actor would refuse a command on the target.
-uint32_t PapyrusActor::WouldRefuseCommand(VirtualMachine* apVM, uint32_t auiStackID, Actor* apSelf,
+uint32_t PapyrusActor::WouldRefuseCommand(IVirtualMachine* apVM, uint32_t auiStackID, Actor* apSelf,
                                       TESObjectREFR* arg1)  // src: STRING "WouldRefuseCommand"
 {
     uint32_t result = 0;
@@ -4806,26 +4806,26 @@ struct DefaultObjectManager {
     void* field_01a0;
 };
 
-struct ActionData {
+struct TESActionData {
     void* vtable;
     unsigned char field_08[0x20];
     BSFixedString field_28;
     BSFixedString field_30;
-    unsigned int field_38;
+    unsigned int iResult;
     unsigned char field_3c[0x04];
     __m128i field_40;
-    unsigned int field_50;
+    unsigned int uiSequenceIndex;
     unsigned char field_54[0x04];
-    unsigned int field_58;
+    unsigned int uiFlags;
 };
 
 extern char TESActionData_vftable;
 extern char BGSActionData_vftable;
 
 DefaultObjectManager* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
-void ActionInput_ctor(ActionData* action, int actionType, Actor* actor, void* defaultObject, void* unused, Data value);
-void ActionInput_dtor(ActionData* action);
-void TESActionData_DoIt(ActionData* action);
+void ActionInput_ctor(TESActionData* action, int actionType, Actor* actor, void* defaultObject, void* unused, Data value);
+void ActionInput_dtor(TESActionData* action);
+void TESActionData_DoIt(TESActionData* action);
 void BSFixedString_ctor(BSFixedString* name);
 void BSFixedString_dtor(BSFixedString* name);
 
@@ -4835,15 +4835,15 @@ void GameScript_mem_Actor_StartSneaking(VirtualMachine* apVM, unsigned int auiSt
     DefaultObjectManager* manager = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
     Data zero;
     zero.fData = 0.0f;
-    ActionData actionData;
+    TESActionData actionData;
     ActionInput_ctor(&actionData, 2, apSelf, manager->field_01a0, nullptr, zero);
     BSFixedString_ctor(&actionData.field_28);
     BSFixedString_ctor(&actionData.field_30);
     actionData.field_40 = _mm_setzero_si128();
     actionData.vtable = &TESActionData_vftable;
-    actionData.field_38 = 0;
-    actionData.field_50 = 0;
-    actionData.field_58 = 0;
+    actionData.iResult = 0;
+    actionData.uiSequenceIndex = 0;
+    actionData.uiFlags = 0;
     TESActionData_DoIt(&actionData);
     actionData.vtable = &BGSActionData_vftable;
     BSFixedString_dtor(&actionData.field_30);
@@ -5175,33 +5175,33 @@ struct NativeFunction
     NativeCallback callback;
 };
 
-struct VirtualMachine
+struct IVirtualMachine
 {
     virtual void Method00();
-    virtual void Method01();
-    virtual void Method02();
-    virtual void Method03();
-    virtual void Method04();
-    virtual void Method05();
-    virtual void Method06();
-    virtual void Method07();
+    virtual void SetLoader();
+    virtual void SetLinkedCallback();
+    virtual void Update();
+    virtual void UpdateTasklets();
+    virtual void SetOverstressed();
+    virtual void IsCompletelyFrozen();
+    virtual void RegisterObjectType();
     virtual void Method08();
     virtual void Method09();
     virtual void Method10();
     virtual void Method11();
-    virtual void Method12();
-    virtual void Method13();
-    virtual void Method14();
-    virtual void Method15();
-    virtual void Method16();
-    virtual void Method17();
-    virtual void Method18();
-    virtual void Method19();
-    virtual void Method20();
-    virtual void Method21();
+    virtual void GetTypeIDForScriptObject();
+    virtual void GetScriptObjectsWithATypeID();
+    virtual void GetParentNativeType();
+    virtual void TypeIsValid();
+    virtual void ReloadType();
+    virtual void TasksToJobs();
+    virtual void CalculateFullReloadList();
+    virtual void GetScriptStructType();
+    virtual void GetScriptStructTypeNoLoad();
+    virtual void GetChildStructTypes();
     virtual void Method22();
     virtual void Method23();
-    virtual void Method24();
+    virtual void CreateStruct();
     virtual void Method25();
     virtual void Method26();
     virtual void BindNativeMethod(NativeFunction* function);
@@ -5213,103 +5213,103 @@ NativeFunction* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_
                               uint32_t parameterCount);
 
 void GameScript_mem_Actor_AddPerk();
-NativeFunction* BSScript_NativeFunction2_Actor_void_BGSPerk_bool_ctor(NativeFunction*, const char*, const char*, NativeCallback, VirtualMachine*&);
+NativeFunction* BSScript_NativeFunction2_Actor_void_BGSPerk_bool_ctor(NativeFunction*, const char*, const char*, NativeCallback, IVirtualMachine*&);
 void GameScript_mem_Actor_AddSpell();
-NativeFunction* BSScript_NativeFunction2_Actor_bool_SpellItem_bool_ctor(NativeFunction*, const char*, const char*, NativeCallback, VirtualMachine*&);
+NativeFunction* BSScript_NativeFunction2_Actor_bool_SpellItem_bool_ctor(NativeFunction*, const char*, const char*, NativeCallback, IVirtualMachine*&);
 void GameScript_BindActorToScript_mem_Actor_AllowBleedoutDialogue_Actor_AllowBleedoutDialogue();
 extern const void* const BSScript_NativeFunction1_Actor_void_bool_vftable[];
 void GameScript_mem_Actor_AllowPCDialogue();
 void GameScript_mem_Actor_AttachAshPile();
-NativeFunction* BSScript_NativeFunction1_Actor_void_TESForm_ctor(NativeFunction*, const char*, const char*, NativeCallback, VirtualMachine*&);
+NativeFunction* BSScript_NativeFunction1_Actor_void_TESForm_ctor(NativeFunction*, const char*, const char*, NativeCallback, IVirtualMachine*&);
 void GameScript_mem_Actor_AttemptAnimationSetSwitch();
 extern const void* const BSScript_NativeFunction0_Actor_void_vftable[];
 void GameScript_BindActorToScript_mem_Actor_CanFlyHere_Actor_CanFlyHere();
 extern const void* const BSScript_NativeFunction0_Actor_bool_vftable[];
 void GameScript_mem_Actor_ChangeAnimArchetype();
-NativeFunction* BSScript_NativeFunction1_Actor_bool_BGSKeyword_ctor(NativeFunction*, const char*, const char*, NativeCallback, VirtualMachine*&);
+NativeFunction* BSScript_NativeFunction1_Actor_bool_BGSKeyword_ctor(NativeFunction*, const char*, const char*, NativeCallback, IVirtualMachine*&);
 void GameScript_mem_Actor_ChangeAnimFlavor();
 void GameScript_mem_Actor_ChangeHeadPart();
-NativeFunction* BSScript_NativeFunction3_Actor_void_BGSHeadPart_bool_bool_ctor(NativeFunction*, const char*, const char*, NativeCallback, VirtualMachine*&);
+NativeFunction* BSScript_NativeFunction3_Actor_void_BGSHeadPart_bool_bool_ctor(NativeFunction*, const char*, const char*, NativeCallback, IVirtualMachine*&);
 void GameScript_mem_Actor_ClearArrested();
 void GameScript_mem_Actor_ClearExpressionOverride();
 void GameScript_mem_Actor_ClearExtraArrows();
 void GameScript_mem_Actor_ClearLookAt();
 void GameScript_mem_Actor_Dismember();
-NativeFunction* BSScript_NativeFunction4_Actor_void_BSFixedString_bool_bool_bool_ctor(NativeFunction*, const char*, const char*, NativeCallback, VirtualMachine*&);
+NativeFunction* BSScript_NativeFunction4_Actor_void_BSFixedString_bool_bool_bool_ctor(NativeFunction*, const char*, const char*, NativeCallback, IVirtualMachine*&);
 void GameScript_BindActorToScript_mem_Actor_Dismount_Actor_Dismount();
 void GameScript_BindActorToScript_mem_Actor_DispelAllSpells_Actor_DispelAllSpells();
 void GameScript_mem_Actor_DispelSpell();
-NativeFunction* BSScript_NativeFunction1_Actor_bool_SpellItem_ctor(NativeFunction*, const char*, const char*, NativeCallback, VirtualMachine*&);
+NativeFunction* BSScript_NativeFunction1_Actor_bool_SpellItem_ctor(NativeFunction*, const char*, const char*, NativeCallback, IVirtualMachine*&);
 void GameScript_BindActorToScript_mem_Actor_DoCombatSpellApply_Actor_DoCombatSpellApply();
-NativeFunction* BSScript_NativeFunction2_Actor_void_SpellItem_TESObjectREFR_ctor(NativeFunction*, const char*, const char*, NativeCallback, VirtualMachine*&);
+NativeFunction* BSScript_NativeFunction2_Actor_void_SpellItem_TESObjectREFR_ctor(NativeFunction*, const char*, const char*, NativeCallback, IVirtualMachine*&);
 void GameScript_BindActorToScript_mem_Actor_EnableAI_Actor_EnableAI();
 extern const void* const BSScript_NativeFunction2_Actor_void_bool_bool_vftable[];
 void GameScript_mem_Actor_EndDeferredKill_address();
 void GameScript_mem_Actor_EquipItem();
-NativeFunction* BSScript_NativeFunction3_Actor_void_TESForm_bool_bool_ctor(NativeFunction*, const char*, const char*, NativeCallback, VirtualMachine*&);
+NativeFunction* BSScript_NativeFunction3_Actor_void_TESForm_bool_bool_ctor(NativeFunction*, const char*, const char*, NativeCallback, IVirtualMachine*&);
 void GameScript_mem_Actor_EquipSpell();
-NativeFunction* BSScript_NativeFunction2_Actor_void_SpellItem_unsigned_int_ctor(NativeFunction*, const char*, const char*, NativeCallback, VirtualMachine*&);
+NativeFunction* BSScript_NativeFunction2_Actor_void_SpellItem_unsigned_int_ctor(NativeFunction*, const char*, const char*, NativeCallback, IVirtualMachine*&);
 void GameScript_mem_Actor_EvaluatePackage();
 void GameScript_mem_Actor_GetAllCombatTargets();
-void BSScript_ArrayWrapper_Actor_QTypeInfo(ScriptType *, VirtualMachine *);
+void BSScript_ArrayWrapper_Actor_QTypeInfo(ScriptType *, IVirtualMachine *);
 extern const void* const BSScript_NativeFunction0_Actor_BSScript_ArrayWrapper_Actor_vftable[];
 void GameScript_BindActorToScript_mem_Actor_GetBribeAmount_Actor_GetBribeAmount();
 extern const void* const BSScript_NativeFunction0_Actor_unsigned_int_vftable[];
 void GameScript_BindActorToScript_mem_Actor_GetCrimeFaction_Actor_GetCrimeFaction();
-NativeFunction* BSScript_NativeFunction0_Actor_TESFaction_ctor(NativeFunction*, const char*, const char*, NativeCallback, VirtualMachine*&);
+NativeFunction* BSScript_NativeFunction0_Actor_TESFaction_ctor(NativeFunction*, const char*, const char*, NativeCallback, IVirtualMachine*&);
 void GameScript_mem_Actor_GetCombatState();
 void GameScript_mem_Actor_GetCombatTarget();
-NativeFunction* BSScript_NativeFunction0_Actor_Actor_ctor(NativeFunction*, const char*, const char*, NativeCallback, VirtualMachine*&);
+NativeFunction* BSScript_NativeFunction0_Actor_Actor_ctor(NativeFunction*, const char*, const char*, NativeCallback, IVirtualMachine*&);
 void GameScript_mem_Actor_GetCurrentPackage();
-NativeFunction* BSScript_NativeFunction0_Actor_TESPackage_ctor(NativeFunction*, const char*, const char*, NativeCallback, VirtualMachine*&);
+NativeFunction* BSScript_NativeFunction0_Actor_TESPackage_ctor(NativeFunction*, const char*, const char*, NativeCallback, IVirtualMachine*&);
 void GameScript_mem_Actor_GetDialogueTarget();
 void GameScript_mem_Actor_GetEquippedSpell();
-NativeFunction* BSScript_NativeFunction1_Actor_SpellItem_unsigned_int_ctor(NativeFunction*, const char*, const char*, NativeCallback, VirtualMachine*&);
+NativeFunction* BSScript_NativeFunction1_Actor_SpellItem_unsigned_int_ctor(NativeFunction*, const char*, const char*, NativeCallback, IVirtualMachine*&);
 void GameScript_mem_Actor_GetEquippedWeapon();
-NativeFunction* BSScript_NativeFunction1_Actor_TESObjectWEAP_unsigned_int_ctor(NativeFunction*, const char*, const char*, NativeCallback, VirtualMachine*&);
+NativeFunction* BSScript_NativeFunction1_Actor_TESObjectWEAP_unsigned_int_ctor(NativeFunction*, const char*, const char*, NativeCallback, IVirtualMachine*&);
 void GameScript_BindActorToScript_mem_Actor_GetEquippedShield_Actor_GetEquippedShield();
-NativeFunction* BSScript_NativeFunction0_Actor_TESObjectARMO_ctor(NativeFunction*, const char*, const char*, NativeCallback, VirtualMachine*&);
+NativeFunction* BSScript_NativeFunction0_Actor_TESObjectARMO_ctor(NativeFunction*, const char*, const char*, NativeCallback, IVirtualMachine*&);
 void GameScript_mem_Actor_GetEquippedItemType();
 extern const void* const BSScript_NativeFunction1_Actor_int_unsigned_int_vftable[];
 void GameScript_mem_Actor_GetFactionRank();
-NativeFunction* BSScript_NativeFunction1_Actor_int_TESFaction_ctor(NativeFunction*, const char*, const char*, NativeCallback, VirtualMachine*&);
+NativeFunction* BSScript_NativeFunction1_Actor_int_TESFaction_ctor(NativeFunction*, const char*, const char*, NativeCallback, IVirtualMachine*&);
 void GameScript_mem_Actor_GetFactionReaction();
-NativeFunction* BSScript_NativeFunction1_Actor_unsigned_int_Actor_ctor(NativeFunction*, const char*, const char*, NativeCallback, VirtualMachine*&);
+NativeFunction* BSScript_NativeFunction1_Actor_unsigned_int_Actor_ctor(NativeFunction*, const char*, const char*, NativeCallback, IVirtualMachine*&);
 void GameScript_BindActorToScript_mem_Actor_GetFlyingState_Actor_GetFlyingState();
 void GameScript_BindActorToScript_mem_Actor_GetGoldAmount_Actor_GetGoldAmount();
 extern const void* const BSScript_NativeFunction0_Actor_int_vftable[];
 void GameScript_mem_Actor_GetHighestRelationshipRank();
 void GameScript_mem_Actor_GetKiller();
 void GameScript_mem_Actor_GetForcedLandingMarker();
-NativeFunction* BSScript_NativeFunction0_Actor_TESObjectREFR_ctor(NativeFunction*, const char*, const char*, NativeCallback, VirtualMachine*&);
+NativeFunction* BSScript_NativeFunction0_Actor_TESObjectREFR_ctor(NativeFunction*, const char*, const char*, NativeCallback, IVirtualMachine*&);
 void GameScript_BindActorToScript_mem_Actor_GetLevel_Actor_GetLevel();
 void GameScript_mem_Actor_GetLeveledActorBase();
-NativeFunction* BSScript_NativeFunction0_Actor_TESNPC_ctor(NativeFunction*, const char*, const char*, NativeCallback, VirtualMachine*&);
+NativeFunction* BSScript_NativeFunction0_Actor_TESNPC_ctor(NativeFunction*, const char*, const char*, NativeCallback, IVirtualMachine*&);
 void GameScript_BindActorToScript_mem_Actor_GetLightLevel_Actor_GetLightLevel();
 extern const void* const BSScript_NativeFunction0_Actor_float_vftable[];
 void GameScript_mem_Actor_GetLowestRelationshipRank();
 void GameScript_BindActorToScript_mem_Actor_GetNoBleedoutRecovery_Actor_GetNoBleedoutRecovery();
 void GameScript_mem_Actor_GetPlayerControls();
 void GameScript_BindActorToScript_mem_Actor_GetRace_Actor_GetRace();
-NativeFunction* BSScript_NativeFunction0_Actor_TESRace_ctor(NativeFunction*, const char*, const char*, NativeCallback, VirtualMachine*&);
+NativeFunction* BSScript_NativeFunction0_Actor_TESRace_ctor(NativeFunction*, const char*, const char*, NativeCallback, IVirtualMachine*&);
 void GameScript_mem_Actor_GetRelationshipRank();
-NativeFunction* BSScript_NativeFunction1_Actor_int_Actor_ctor(NativeFunction*, const char*, const char*, NativeCallback, VirtualMachine*&);
+NativeFunction* BSScript_NativeFunction1_Actor_int_Actor_ctor(NativeFunction*, const char*, const char*, NativeCallback, IVirtualMachine*&);
 void GameScript_mem_Actor_GetSitState();
 void GameScript_mem_Actor_GetSleepState();
 void GameScript_mem_Actor_HasAssociation();
-NativeFunction* BSScript_NativeFunction2_Actor_bool_BGSAssociationType_Actor_ctor(NativeFunction*, const char*, const char*, NativeCallback, VirtualMachine*&);
+NativeFunction* BSScript_NativeFunction2_Actor_bool_BGSAssociationType_Actor_ctor(NativeFunction*, const char*, const char*, NativeCallback, IVirtualMachine*&);
 void GameScript_mem_Actor_HasDetectionLOS();
-NativeFunction* BSScript_NativeFunction1_Actor_bool_TESObjectREFR_ctor(NativeFunction*, const char*, const char*, NativeCallback, VirtualMachine*&);
+NativeFunction* BSScript_NativeFunction1_Actor_bool_TESObjectREFR_ctor(NativeFunction*, const char*, const char*, NativeCallback, IVirtualMachine*&);
 void GameScript_mem_Actor_HasFamilyRelationship();
-NativeFunction* BSScript_NativeFunction1_Actor_bool_Actor_ctor(NativeFunction*, const char*, const char*, NativeCallback, VirtualMachine*&);
+NativeFunction* BSScript_NativeFunction1_Actor_bool_Actor_ctor(NativeFunction*, const char*, const char*, NativeCallback, IVirtualMachine*&);
 void GameScript_mem_Actor_HasMagicEffect();
-NativeFunction* BSScript_NativeFunction1_Actor_bool_EffectSetting_ctor(NativeFunction*, const char*, const char*, NativeCallback, VirtualMachine*&);
+NativeFunction* BSScript_NativeFunction1_Actor_bool_EffectSetting_ctor(NativeFunction*, const char*, const char*, NativeCallback, IVirtualMachine*&);
 void GameScript_mem_Actor_HasMagicEffectWithKeyword();
 void GameScript_mem_Actor_HasParentRelationship();
 void GameScript_mem_Actor_HasPerk();
-NativeFunction* BSScript_NativeFunction1_Actor_bool_BGSPerk_ctor(NativeFunction*, const char*, const char*, NativeCallback, VirtualMachine*&);
+NativeFunction* BSScript_NativeFunction1_Actor_bool_BGSPerk_ctor(NativeFunction*, const char*, const char*, NativeCallback, IVirtualMachine*&);
 void GameScript_mem_Actor_HasSpell();
-NativeFunction* BSScript_NativeFunction1_Actor_bool_TESForm_ctor(NativeFunction*, const char*, const char*, NativeCallback, VirtualMachine*&);
+NativeFunction* BSScript_NativeFunction1_Actor_bool_TESForm_ctor(NativeFunction*, const char*, const char*, NativeCallback, IVirtualMachine*&);
 void GameScript_BindActorToScript_mem_Actor_IsAIEnabled_Actor_IsAIEnabled();
 void GameScript_mem_Actor_IsAlarmed();
 void GameScript_BindActorToScript_mem_Actor_IsAlerted_Actor_IsAlerted();
@@ -5325,18 +5325,18 @@ void GameScript_BindActorToScript_mem_Actor_IsCommandedActor_Actor_IsCommandedAc
 void GameScript_mem_Actor_IsDead();
 void GameScript_mem_Actor_IsDetectedBy();
 void GameScript_mem_Actor_IsDismembered();
-NativeFunction* BSScript_NativeFunction1_Actor_bool_BSFixedString_ctor(NativeFunction*, const char*, const char*, NativeCallback, VirtualMachine*&);
+NativeFunction* BSScript_NativeFunction1_Actor_bool_BSFixedString_ctor(NativeFunction*, const char*, const char*, NativeCallback, IVirtualMachine*&);
 void GameScript_BindActorToScript_mem_Actor_IsDoingFavor_Actor_IsDoingFavor();
 void GameScript_mem_Actor_IsEquipped();
 void GameScript_BindActorToScript_mem_Actor_IsEssential_Actor_IsEssential();
 void GameScript_BindActorToScript_mem_Actor_IsFlying_Actor_IsFlying();
 void GameScript_BindActorToScript_mem_Actor_IsGhost_Actor_IsGhost();
-NativeFunction* BSScript_NativeFunction0_Actor_bool_ctor(NativeFunction*, const char*, const char*, NativeCallback, VirtualMachine*&);
+NativeFunction* BSScript_NativeFunction0_Actor_bool_ctor(NativeFunction*, const char*, const char*, NativeCallback, IVirtualMachine*&);
 void GameScript_BindActorToScript_mem_Actor_IsGuard_Actor_IsGuard();
 void GameScript_BindActorToScript_mem_Actor_IsHostileToActor_Actor_IsHostileToActor();
 void GameScript_BindActorToScript_mem_Actor_IsInCombat_Actor_IsInCombat();
 void GameScript_BindActorToScript_mem_Actor_IsInFaction_Actor_IsInFaction();
-NativeFunction* BSScript_NativeFunction1_Actor_bool_TESFaction_ctor(NativeFunction*, const char*, const char*, NativeCallback, VirtualMachine*&);
+NativeFunction* BSScript_NativeFunction1_Actor_bool_TESFaction_ctor(NativeFunction*, const char*, const char*, NativeCallback, IVirtualMachine*&);
 void GameScript_BindActorToScript_mem_Actor_IsInIronSights_Actor_IsInIronSights();
 void GameScript_BindActorToScript_mem_Actor_IsInKillMove_Actor_IsInKillMove();
 void GameScript_BindActorToScript_mem_Actor_IsInScene_Actor_IsInScene();
@@ -5354,33 +5354,33 @@ void GameScript_BindActorToScript_mem_Actor_IsTrespassing_Actor_IsTrespassing();
 void GameScript_BindActorToScript_mem_Actor_IsUnconscious_Actor_IsUnconscious();
 void GameScript_BindActorToScript_mem_Actor_IsWeaponDrawn_Actor_IsWeaponDrawn();
 void GameScript_mem_Actor_KillSilent();
-NativeFunction* BSScript_NativeFunction1_Actor_void_Actor_ctor(NativeFunction*, const char*, const char*, NativeCallback, VirtualMachine*&);
+NativeFunction* BSScript_NativeFunction1_Actor_void_Actor_ctor(NativeFunction*, const char*, const char*, NativeCallback, IVirtualMachine*&);
 void GameScript_mem_Actor_Kill();
 void GameScript_mem_Actor_MarkItemAsFavorite();
-NativeFunction* BSScript_NativeFunction2_Actor_void_TESForm_int_ctor(NativeFunction*, const char*, const char*, NativeCallback, VirtualMachine*&);
+NativeFunction* BSScript_NativeFunction2_Actor_void_TESForm_int_ctor(NativeFunction*, const char*, const char*, NativeCallback, IVirtualMachine*&);
 void GameScript_mem_Actor_ModFactionRank();
-NativeFunction* BSScript_NativeFunction2_Actor_void_TESFaction_int_ctor(NativeFunction*, const char*, const char*, NativeCallback, VirtualMachine*&);
+NativeFunction* BSScript_NativeFunction2_Actor_void_TESFaction_int_ctor(NativeFunction*, const char*, const char*, NativeCallback, IVirtualMachine*&);
 void GameScript_latentMem_Actor_MoveToPackageLocation();
 extern const void* const BSScript_NativeLatentFunction0_Actor_void_vftable[];
 void GameScript_mem_Actor_OpenInventory();
-NativeFunction* BSScript_NativeFunction1_Actor_void_bool_ctor(NativeFunction*, const char*, const char*, NativeCallback, VirtualMachine*&);
+NativeFunction* BSScript_NativeFunction1_Actor_void_bool_ctor(NativeFunction*, const char*, const char*, NativeCallback, IVirtualMachine*&);
 void GameScript_latentMem_Actor_PathToReference();
-NativeFunction* BSScript_NativeFunction2_Actor_bool_TESObjectREFR_float_ctor(NativeFunction*, const char*, const char*, NativeCallback, VirtualMachine*&);
+NativeFunction* BSScript_NativeFunction2_Actor_bool_TESObjectREFR_float_ctor(NativeFunction*, const char*, const char*, NativeCallback, IVirtualMachine*&);
 extern const void* const BSScript_NativeLatentFunction2_Actor_bool_TESObjectREFR_float_vftable[];
 void GameScript_mem_Actor_PlayIdle();
-NativeFunction* BSScript_NativeFunction1_Actor_bool_TESIdleForm_ctor(NativeFunction*, const char*, const char*, NativeCallback, VirtualMachine*&);
+NativeFunction* BSScript_NativeFunction1_Actor_bool_TESIdleForm_ctor(NativeFunction*, const char*, const char*, NativeCallback, IVirtualMachine*&);
 void GameScript_mem_Actor_PlayIdleAction();
-NativeFunction* BSScript_NativeFunction2_Actor_bool_BGSAction_TESObjectREFR_ctor(NativeFunction*, const char*, const char*, NativeCallback, VirtualMachine*&);
+NativeFunction* BSScript_NativeFunction2_Actor_bool_BGSAction_TESObjectREFR_ctor(NativeFunction*, const char*, const char*, NativeCallback, IVirtualMachine*&);
 void GameScript_mem_Actor_PlayIdleWithTarget();
-NativeFunction* BSScript_NativeFunction2_Actor_bool_TESIdleForm_TESObjectREFR_ctor(NativeFunction*, const char*, const char*, NativeCallback, VirtualMachine*&);
+NativeFunction* BSScript_NativeFunction2_Actor_bool_TESIdleForm_TESObjectREFR_ctor(NativeFunction*, const char*, const char*, NativeCallback, IVirtualMachine*&);
 void GameScript_mem_Actor_PlaySubGraphAnimation();
-NativeFunction* BSScript_NativeFunction1_Actor_void_BSFixedString_ctor(NativeFunction*, const char*, const char*, NativeCallback, VirtualMachine*&);
+NativeFunction* BSScript_NativeFunction1_Actor_void_BSFixedString_ctor(NativeFunction*, const char*, const char*, NativeCallback, IVirtualMachine*&);
 void GameScript_BindActorToScript_mem_Actor_RemoveFromFaction_Actor_RemoveFromFaction();
-NativeFunction* BSScript_NativeFunction1_Actor_void_TESFaction_ctor(NativeFunction*, const char*, const char*, NativeCallback, VirtualMachine*&);
+NativeFunction* BSScript_NativeFunction1_Actor_void_TESFaction_ctor(NativeFunction*, const char*, const char*, NativeCallback, IVirtualMachine*&);
 void GameScript_mem_Actor_RemoveFromAllFactions();
-NativeFunction* BSScript_NativeFunction0_Actor_void_ctor(NativeFunction*, const char*, const char*, NativeCallback, VirtualMachine*&);
+NativeFunction* BSScript_NativeFunction0_Actor_void_ctor(NativeFunction*, const char*, const char*, NativeCallback, IVirtualMachine*&);
 void GameScript_mem_Actor_RemovePerk();
-NativeFunction* BSScript_NativeFunction1_Actor_void_BGSPerk_ctor(NativeFunction*, const char*, const char*, NativeCallback, VirtualMachine*&);
+NativeFunction* BSScript_NativeFunction1_Actor_void_BGSPerk_ctor(NativeFunction*, const char*, const char*, NativeCallback, IVirtualMachine*&);
 void GameScript_mem_Actor_RemoveSpell();
 void GameScript_BindActorToScript_mem_Actor_ResetHealthAndLimbs_Actor_ResetHealthAndLimbs();
 void GameScript_latentMem_Actor_Resurrect();
@@ -5388,63 +5388,63 @@ void GameScript_mem_Actor_SendAssaultAlarm();
 void GameScript_mem_Actor_SendTrespassAlarm();
 void GameScript_BindActorToScript_mem_Actor_SetAlert_Actor_SetAlert();
 void GameScript_mem_Actor_SetAllowFlying();
-NativeFunction* BSScript_NativeFunction3_Actor_void_bool_bool_bool_ctor(NativeFunction*, const char*, const char*, NativeCallback, VirtualMachine*&);
+NativeFunction* BSScript_NativeFunction3_Actor_void_bool_bool_bool_ctor(NativeFunction*, const char*, const char*, NativeCallback, IVirtualMachine*&);
 void GameScript_mem_Actor_SetAlpha();
-NativeFunction* BSScript_NativeFunction2_Actor_void_float_bool_ctor(NativeFunction*, const char*, const char*, NativeCallback, VirtualMachine*&);
+NativeFunction* BSScript_NativeFunction2_Actor_void_float_bool_ctor(NativeFunction*, const char*, const char*, NativeCallback, IVirtualMachine*&);
 void GameScript_BindActorToScript_mem_Actor_SetAttackActorOnSight_Actor_SetAttackActorOnSight();
 void GameScript_mem_Actor_SetAvoidPlayer();
 void GameScript_BindActorToScript_mem_Actor_SetBribed_Actor_SetBribed();
 void GameScript_mem_Actor_SetCommandState();
 void GameScript_BindActorToScript_mem_Actor_SetCanDoCommand_Actor_SetCanDoCommand();
 void GameScript_BindActorToScript_mem_Actor_SetCombatStyle_Actor_SetCombatStyle();
-NativeFunction* BSScript_NativeFunction1_Actor_void_TESCombatStyle_ctor(NativeFunction*, const char*, const char*, NativeCallback, VirtualMachine*&);
+NativeFunction* BSScript_NativeFunction1_Actor_void_TESCombatStyle_ctor(NativeFunction*, const char*, const char*, NativeCallback, IVirtualMachine*&);
 void GameScript_BindActorToScript_mem_Actor_SetCrimeFaction_Actor_SetCrimeFaction();
 void GameScript_mem_Actor_SetCriticalStage();
-NativeFunction* BSScript_NativeFunction1_Actor_void_unsigned_int_ctor(NativeFunction*, const char*, const char*, NativeCallback, VirtualMachine*&);
+NativeFunction* BSScript_NativeFunction1_Actor_void_unsigned_int_ctor(NativeFunction*, const char*, const char*, NativeCallback, IVirtualMachine*&);
 void GameScript_BindActorToScript_mem_Actor_SetDoingFavor_Actor_SetDoingFavor();
-NativeFunction* BSScript_NativeFunction2_Actor_void_bool_bool_ctor(NativeFunction*, const char*, const char*, NativeCallback, VirtualMachine*&);
+NativeFunction* BSScript_NativeFunction2_Actor_void_bool_bool_ctor(NativeFunction*, const char*, const char*, NativeCallback, IVirtualMachine*&);
 void GameScript_mem_Actor_ChangeAnimFaceArchetype();
-NativeFunction* BSScript_NativeFunction1_Actor_void_BGSKeyword_ctor(NativeFunction*, const char*, const char*, NativeCallback, VirtualMachine*&);
+NativeFunction* BSScript_NativeFunction1_Actor_void_BGSKeyword_ctor(NativeFunction*, const char*, const char*, NativeCallback, IVirtualMachine*&);
 void GameScript_mem_Actor_SetEssential();
 void GameScript_mem_Actor_SetEyeTexture();
-NativeFunction* BSScript_NativeFunction1_Actor_void_BGSTextureSet_ctor(NativeFunction*, const char*, const char*, NativeCallback, VirtualMachine*&);
+NativeFunction* BSScript_NativeFunction1_Actor_void_BGSTextureSet_ctor(NativeFunction*, const char*, const char*, NativeCallback, IVirtualMachine*&);
 void GameScript_mem_Actor_SetFactionRank();
 void GameScript_BindActorToScript_mem_Actor_SetGhost_Actor_SetGhost();
 void GameScript_BindActorToScript_mem_Actor_SetHasChargenSkeleton_Actor_SetHasChargenSkeleton();
 void GameScript_mem_Actor_SetHeadTracking();
 void GameScript_mem_Actor_SetForcedLandingMarker();
-NativeFunction* BSScript_NativeFunction1_Actor_void_TESObjectREFR_ctor(NativeFunction*, const char*, const char*, NativeCallback, VirtualMachine*&);
+NativeFunction* BSScript_NativeFunction1_Actor_void_TESObjectREFR_ctor(NativeFunction*, const char*, const char*, NativeCallback, IVirtualMachine*&);
 void GameScript_BindActorToScript_mem_Actor_SetIntimidated_Actor_SetIntimidated();
 void GameScript_mem_Actor_SetLookAt();
-NativeFunction* BSScript_NativeFunction2_Actor_void_TESObjectREFR_bool_ctor(NativeFunction*, const char*, const char*, NativeCallback, VirtualMachine*&);
+NativeFunction* BSScript_NativeFunction2_Actor_void_TESObjectREFR_bool_ctor(NativeFunction*, const char*, const char*, NativeCallback, IVirtualMachine*&);
 void GameScript_BindActorToScript_mem_Actor_SetNoBleedoutRecovery_Actor_SetNoBleedoutRecovery();
 void GameScript_BindActorToScript_mem_Actor_SetNotShowOnStealthMeter_Actor_SetNotShowOnStealthMeter();
 void GameScript_mem_Actor_SetOutfit();
-NativeFunction* BSScript_NativeFunction2_Actor_void_BGSOutfit_bool_ctor(NativeFunction*, const char*, const char*, NativeCallback, VirtualMachine*&);
+NativeFunction* BSScript_NativeFunction2_Actor_void_BGSOutfit_bool_ctor(NativeFunction*, const char*, const char*, NativeCallback, IVirtualMachine*&);
 void GameScript_mem_Actor_SetOverrideVoiceType();
-NativeFunction* BSScript_NativeFunction1_Actor_void_BGSVoiceType_ctor(NativeFunction*, const char*, const char*, NativeCallback, VirtualMachine*&);
+NativeFunction* BSScript_NativeFunction1_Actor_void_BGSVoiceType_ctor(NativeFunction*, const char*, const char*, NativeCallback, IVirtualMachine*&);
 void GameScript_mem_Actor_SetPlayerControls();
 void GameScript_mem_Actor_SetPlayerResistingArrest();
 void GameScript_BindActorToScript_mem_Actor_SetPlayerTeammate_Actor_SetPlayerTeammate();
 void GameScript_mem_Actor_SetProtected();
 void GameScript_mem_Actor_SetRace();
-NativeFunction* BSScript_NativeFunction1_Actor_void_TESRace_ctor(NativeFunction*, const char*, const char*, NativeCallback, VirtualMachine*&);
+NativeFunction* BSScript_NativeFunction1_Actor_void_TESRace_ctor(NativeFunction*, const char*, const char*, NativeCallback, IVirtualMachine*&);
 void GameScript_mem_Actor_SetRelationshipRank();
-NativeFunction* BSScript_NativeFunction2_Actor_void_Actor_int_ctor(NativeFunction*, const char*, const char*, NativeCallback, VirtualMachine*&);
+NativeFunction* BSScript_NativeFunction2_Actor_void_Actor_int_ctor(NativeFunction*, const char*, const char*, NativeCallback, IVirtualMachine*&);
 void GameScript_mem_Actor_SetRestrained();
-NativeFunction* BSScript_NativeFunction1_Actor_bool_bool_ctor(NativeFunction*, const char*, const char*, NativeCallback, VirtualMachine*&);
+NativeFunction* BSScript_NativeFunction1_Actor_bool_bool_ctor(NativeFunction*, const char*, const char*, NativeCallback, IVirtualMachine*&);
 void GameScript_mem_Actor_SetSubGraphFloatVariable();
-NativeFunction* BSScript_NativeFunction2_Actor_void_BSFixedString_float_ctor(NativeFunction*, const char*, const char*, NativeCallback, VirtualMachine*&);
+NativeFunction* BSScript_NativeFunction2_Actor_void_BSFixedString_float_ctor(NativeFunction*, const char*, const char*, NativeCallback, IVirtualMachine*&);
 void GameScript_mem_Actor_SetUnconscious();
 void GameScript_mem_Actor_SetVehicle();
 void GameScript_mem_Actor_ShowBarterMenu();
 void GameScript_mem_Actor_SnapIntoInteraction();
 void GameScript_mem_Actor_StartCannibal();
 void GameScript_mem_Actor_StartCombat();
-NativeFunction* BSScript_NativeFunction2_Actor_void_Actor_bool_ctor(NativeFunction*, const char*, const char*, NativeCallback, VirtualMachine*&);
+NativeFunction* BSScript_NativeFunction2_Actor_void_Actor_bool_ctor(NativeFunction*, const char*, const char*, NativeCallback, IVirtualMachine*&);
 void GameScript_mem_Actor_StartDeferredKill();
 void GameScript_mem_Actor_StartFrenzyAttack();
-NativeFunction* BSScript_NativeFunction2_Actor_void_float_float_ctor(NativeFunction*, const char*, const char*, NativeCallback, VirtualMachine*&);
+NativeFunction* BSScript_NativeFunction2_Actor_void_float_float_ctor(NativeFunction*, const char*, const char*, NativeCallback, IVirtualMachine*&);
 void GameScript_mem_Actor_StartVampireFeed();
 void GameScript_mem_Actor_StopCombat();
 void GameScript_mem_Actor_StopCombatAlarm();
@@ -5459,7 +5459,7 @@ void GameScript_BindActorToScript_mem_Actor_WillIntimidateSucceed_Actor_WillInti
 void GameScript_mem_Actor_WornHasKeyword();
 void GameScript_mem_Actor_WouldBeStealing();
 void GameScript_mem_Actor_WouldRefuseCommand();
-NativeFunction* BSScript_NativeFunction1_Actor_unsigned_int_TESObjectREFR_ctor(NativeFunction*, const char*, const char*, NativeCallback, VirtualMachine*&);
+NativeFunction* BSScript_NativeFunction1_Actor_unsigned_int_TESObjectREFR_ctor(NativeFunction*, const char*, const char*, NativeCallback, IVirtualMachine*&);
 void GameScript_mem_Actor_StartSneaking();
 void GameScript_mem_Actor_DrawWeapon();
 void GameScript_mem_Actor_DogPlaceInMouth();
@@ -5511,11 +5511,11 @@ inline NativeFunction* ConstructFunction2(NativeFunction* function, const char* 
 
 typedef NativeFunction* (*ObjectFunctionConstructor)(NativeFunction* function, const char* name,
                                                      const char* scriptClass, NativeCallback callback,
-                                                     VirtualMachine*& machine);
+                                                     IVirtualMachine*& machine);
 
 
 inline NativeFunction* ConstructTypedResult(NativeFunction* function, const char* name, const char* scriptClass,
-    NativeCallback callback, const void* dispatch, void (*resolve)(ScriptType*, VirtualMachine*), VirtualMachine*& machine)
+    NativeCallback callback, const void* dispatch, void (*resolve)(ScriptType*, IVirtualMachine*), IVirtualMachine*& machine)
 {
     BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(function, name, scriptClass, false, 0);
     function->dispatch = dispatch;
@@ -5530,7 +5530,7 @@ inline NativeFunction* ConstructTypedResult(NativeFunction* function, const char
 }
 
 inline NativeFunction* ConstructLatentObjectFunction(NativeFunction *function, ObjectFunctionConstructor construct, const char* name,
-    const char* scriptClass, NativeCallback callback, VirtualMachine*& machine, const void *dispatch, ScriptType::Kind result)
+    const char* scriptClass, NativeCallback callback, IVirtualMachine*& machine, const void *dispatch, ScriptType::Kind result)
 {
     construct(function, name, scriptClass, callback, machine);
         function->dispatch = dispatch;
@@ -5541,7 +5541,7 @@ inline NativeFunction* ConstructLatentObjectFunction(NativeFunction *function, O
 
 void* operator_new(size_t);
 MemoryManager *MemoryManager_Instance();
-void GameScript_BindActorToScript(VirtualMachine*& apVM)
+void GameScript_BindActorToScript(IVirtualMachine*& apVM)
 {
     AllocationContext context;
     context.Enter(0x17);
@@ -6406,10 +6406,10 @@ void GameScript_BindActorToScript_mem_Actor_GetCrimeFaction_Actor_GetCrimeFactio
 
 // @f4 0x141390f60
 namespace ns_GameScript_BindActorToScript_mem_Actor_GetEquippedShield_Actor_GetEquippedShield {
-struct CountedObject
+struct TBO_InstanceData
 {
     virtual void unknown000(int flags);
-    long refCount;
+    long uiRefCount;
 };
 
 struct LookupResult
@@ -6420,7 +6420,7 @@ struct LookupResult
 struct LookupOutput
 {
     void* unknown000;
-    CountedObject* object;
+    TBO_InstanceData* object;
 };
 
 struct LookupSource;
@@ -6431,11 +6431,11 @@ void* GameScript_BindActorToScript_mem_Actor_GetEquippedShield_Actor_GetEquipped
 {
     LookupOutput output;
     LookupResult* result = Actor_GetCurrentShield(apSelf, &output);
-    CountedObject* object = output.object;
+    TBO_InstanceData* object = output.object;
     void* value = result->value;
     if (object != NULL)
     {
-        if (_InterlockedDecrement(&object->refCount) == 0)
+        if (_InterlockedDecrement(&object->uiRefCount) == 0)
             object->unknown000(1);
     }
     return value;
@@ -7671,18 +7671,18 @@ struct AllocationContext {
 };
 
 // A singleton destroyed at shutdown.  src: reasoned name
-struct Singleton {
-    virtual ~Singleton();
+struct PathingCallbackMgr {
+    virtual ~PathingCallbackMgr();
 };
 
-extern Singleton* BSTSingletonSDMBase_pinstanceS_PathingCallbackMgr;
+extern PathingCallbackMgr* BSTSingletonSDMBase_pinstanceS_PathingCallbackMgr;
 
 // Destroys the singleton (without freeing it) in allocation context 0x17 and clears the pointer.
 void GameScript_CleanupActorBindings()
 {
     AllocationContext context(0x17);
     if (BSTSingletonSDMBase_pinstanceS_PathingCallbackMgr) {
-        BSTSingletonSDMBase_pinstanceS_PathingCallbackMgr->~Singleton();
+        BSTSingletonSDMBase_pinstanceS_PathingCallbackMgr->~PathingCallbackMgr();
         BSTSingletonSDMBase_pinstanceS_PathingCallbackMgr = 0;
     }
     context.Restore();
@@ -8043,12 +8043,12 @@ void BSScript_Variable_FromObject_BSScriptVariable(Variable* variable, const Obj
 struct IObjectHandlePolicy
 {
     virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual void Unk20();
-    virtual void Unk28();
-    virtual void Unk30();
+    virtual void HandleIsType();
+    virtual void GetHandleType();
+    virtual void IsHandleLoaded();
+    virtual void IsHandleObjectAvailable();
+    virtual void ShouldAttemptToCleanHandle();
+    virtual void EmptyHandle();
     virtual uint64_t GetHandleForObject(uint32_t formType, const void* object);
 };
 
@@ -8056,56 +8056,56 @@ struct IObjectHandlePolicy
 struct IVirtualMachine
 {
     virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual void Unk20();
-    virtual void Unk28();
-    virtual void Unk30();
-    virtual void Unk38();
+    virtual void SetLoader();
+    virtual void SetLinkedCallback();
+    virtual void Update();
+    virtual void UpdateTasklets();
+    virtual void SetOverstressed();
+    virtual void IsCompletelyFrozen();
+    virtual void RegisterObjectType();
     virtual void Unk40();
     virtual bool GetScriptObjectType(uint32_t formType, ObjectTypeInfoPointer& typeInfo);
     virtual void Unk50();
     virtual void Unk58();
-    virtual void Unk60();
-    virtual void Unk68();
-    virtual void Unk70();
-    virtual void Unk78();
-    virtual void Unk80();
-    virtual void Unk88();
-    virtual void Unk90();
-    virtual void Unk98();
-    virtual void UnkA0();
-    virtual void UnkA8();
+    virtual void GetTypeIDForScriptObject();
+    virtual void GetScriptObjectsWithATypeID();
+    virtual void GetParentNativeType();
+    virtual void TypeIsValid();
+    virtual void ReloadType();
+    virtual void TasksToJobs();
+    virtual void CalculateFullReloadList();
+    virtual void GetScriptStructType();
+    virtual void GetScriptStructTypeNoLoad();
+    virtual void GetChildStructTypes();
     virtual void UnkB0();
     virtual bool CreateObject(const BSFixedString& className, ObjectPointer& object);
-    virtual void UnkC0();
+    virtual void CreateStruct();
     virtual void UnkC8();
     virtual void UnkD0();
-    virtual void UnkD8();
+    virtual void BindNativeMethod();
     virtual void UnkE0();
     virtual void UnkE8();
-    virtual void UnkF0();
+    virtual void ForEachBoundObject();
     virtual bool FindBoundObject(uint64_t handle, const char* className, bool allowConstructed, ObjectPointer& object, bool exactMatch);
-    virtual void Unk100();
-    virtual void Unk108();
-    virtual void Unk110();
-    virtual void Unk118();
-    virtual void Unk120();
+    virtual void MoveBoundObjects();
+    virtual void ResetAllBoundObjects();
+    virtual void CastObject();
+    virtual void SetPropertyValue();
+    virtual void GetPropertyValue();
     virtual void Unk128();
     virtual void Unk130();
-    virtual void Unk138();
-    virtual void Unk140();
-    virtual void Unk148();
-    virtual void Unk150();
-    virtual void Unk158();
-    virtual void Unk160();
+    virtual void HandleImplementsEvent();
+    virtual void AddEventRelay();
+    virtual void RemoveEventRelay();
+    virtual void RemoveAllEventRelays();
+    virtual void SendEvent();
+    virtual void DispatchStaticCall();
     virtual void Unk168();
     virtual void Unk170();
-    virtual void Unk178();
-    virtual void Unk180();
-    virtual void Unk188();
-    virtual void Unk190();
+    virtual void DispatchUnboundMethodCall();
+    virtual void IsWaitingOnLatent();
+    virtual void ReturnFromLatent();
+    virtual void GetErrorLogger();
     virtual IObjectHandlePolicy* GetObjectHandlePolicy();
 };
 
@@ -8312,7 +8312,7 @@ BSContainer::ForEachResult ContainerObjectLambda::BGSActorBindings_lambda_16c8da
 namespace ns_BSScript_Internal_BindCObject_SpellItem {
 extern "C" void __fastcall BSScript_ObjectBindPolicy_BindObject(void* target, void* src, void* val);
 
-struct Ref {
+struct ObjectTypeInfo {
     virtual void Destroy(uint32_t flags);
     volatile long refCount;
     uint32_t pad0c;
@@ -8321,36 +8321,36 @@ struct Ref {
 
 struct Holder {
     void* f00;
-    Ref* ref;
+    ObjectTypeInfo* ref;
 };
 
-struct Ctx {
+struct IObjectHandlePolicy {
     virtual void v0();
-    virtual bool v1(uint32_t id, void* val);
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void* v6();
-    virtual void* v7(uint32_t tag, void* key);
+    virtual bool HandleIsType(uint32_t id, void* val);
+    virtual void GetHandleType();
+    virtual void IsHandleLoaded();
+    virtual void IsHandleObjectAvailable();
+    virtual void ShouldAttemptToCleanHandle();
+    virtual void* EmptyHandle();
+    virtual void* GetHandleForObject(uint32_t tag, void* key);
 };
 
-struct Target {
+struct IVirtualMachine {
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
+    virtual void SetLoader();
+    virtual void SetLinkedCallback();
+    virtual void Update();
+    virtual void UpdateTasklets();
+    virtual void SetOverstressed();
+    virtual void IsCompletelyFrozen();
+    virtual void RegisterObjectType();
     virtual void v8();
     virtual void v9();
     virtual void v10();
     virtual void v11();
     virtual bool Resolve(const char* name, uint32_t* outId);
     void* GetTarget() {
-        typedef void* (__fastcall *Fn)(Target*);
+        typedef void* (__fastcall *Fn)(IVirtualMachine*);
         return (*(Fn**)this)[0x1a8 / 8](this);
     }
 };
@@ -8360,19 +8360,19 @@ struct Self {
 
     // Resolves target slot by name and applies context value if compatible.
     // src: reasoned name
-    void __fastcall ApplyValue(void* key, Ctx* ctx, Target* tgt);
+    void __fastcall ApplyValue(void* key, IObjectHandlePolicy* ctx, IVirtualMachine* tgt);
 };
 
-void __fastcall Self::ApplyValue(void* akCObj, Ctx* akHandlePolicy, Target* arVM) {
-    Ref* sp = 0;
+void __fastcall Self::ApplyValue(void* akCObj, IObjectHandlePolicy* akHandlePolicy, IVirtualMachine* arVM) {
+    ObjectTypeInfo* sp = 0;
     uint32_t id = 0;
     if (holder->ref) {
         sp = holder->ref;
         _InterlockedIncrement(&sp->refCount);
     }
     if (arVM->Resolve(sp->data, &id)) {
-        void* val = akHandlePolicy->v7(0x19, akCObj);
-        if (akHandlePolicy->v1(id, val) || val == akHandlePolicy->v6()) {
+        void* val = akHandlePolicy->GetHandleForObject(0x19, akCObj);
+        if (akHandlePolicy->HandleIsType(id, val) || val == akHandlePolicy->EmptyHandle()) {
             BSScript_ObjectBindPolicy_BindObject(arVM->GetTarget(), this, val);
         }
     }
@@ -8406,13 +8406,13 @@ struct Wrapper
 struct IObjectHandlePolicy
 {
     virtual void slot_00();
-    virtual bool slot_08(uint32_t value, void* item);
-    virtual void slot_10();
-    virtual void slot_18();
-    virtual void slot_20();
-    virtual void slot_28();
-    virtual void* slot_30();
-    virtual void* slot_38(uint32_t size, void* owner);
+    virtual bool HandleIsType(uint32_t value, void* item);
+    virtual void GetHandleType();
+    virtual void IsHandleLoaded();
+    virtual void IsHandleObjectAvailable();
+    virtual void ShouldAttemptToCleanHandle();
+    virtual void* EmptyHandle();
+    virtual void* GetHandleForObject(uint32_t size, void* owner);
 };
 
 struct Registry;
@@ -8421,56 +8421,56 @@ extern void BSScript_ObjectBindPolicy_BindObject(Registry* registry, void* owner
 struct IVirtualMachine
 {
     virtual void slot_00();
-    virtual void slot_08();
-    virtual void slot_10();
-    virtual void slot_18();
-    virtual void slot_20();
-    virtual void slot_28();
-    virtual void slot_30();
-    virtual void slot_38();
+    virtual void SetLoader();
+    virtual void SetLinkedCallback();
+    virtual void Update();
+    virtual void UpdateTasklets();
+    virtual void SetOverstressed();
+    virtual void IsCompletelyFrozen();
+    virtual void RegisterObjectType();
     virtual void slot_40();
     virtual void slot_48();
     virtual void slot_50();
     virtual void slot_58();
-    virtual bool slot_60(void* key, uint32_t* result);
-    virtual void slot_68();
-    virtual void slot_70();
-    virtual void slot_78();
-    virtual void slot_80();
-    virtual void slot_88();
-    virtual void slot_90();
-    virtual void slot_98();
-    virtual void slot_a0();
-    virtual void slot_a8();
+    virtual bool GetTypeIDForScriptObject(void* key, uint32_t* result);
+    virtual void GetScriptObjectsWithATypeID();
+    virtual void GetParentNativeType();
+    virtual void TypeIsValid();
+    virtual void ReloadType();
+    virtual void TasksToJobs();
+    virtual void CalculateFullReloadList();
+    virtual void GetScriptStructType();
+    virtual void GetScriptStructTypeNoLoad();
+    virtual void GetChildStructTypes();
     virtual void slot_b0();
     virtual void slot_b8();
-    virtual void slot_c0();
+    virtual void CreateStruct();
     virtual void slot_c8();
     virtual void slot_d0();
-    virtual void slot_d8();
+    virtual void BindNativeMethod();
     virtual void slot_e0();
     virtual void slot_e8();
-    virtual void slot_f0();
-    virtual void slot_f8();
-    virtual void slot_100();
-    virtual void slot_108();
-    virtual void slot_110();
-    virtual void slot_118();
-    virtual void slot_120();
+    virtual void ForEachBoundObject();
+    virtual void FindBoundObject();
+    virtual void MoveBoundObjects();
+    virtual void ResetAllBoundObjects();
+    virtual void CastObject();
+    virtual void SetPropertyValue();
+    virtual void GetPropertyValue();
     virtual void slot_128();
     virtual void slot_130();
-    virtual void slot_138();
-    virtual void slot_140();
-    virtual void slot_148();
-    virtual void slot_150();
-    virtual void slot_158();
-    virtual void slot_160();
+    virtual void HandleImplementsEvent();
+    virtual void AddEventRelay();
+    virtual void RemoveEventRelay();
+    virtual void RemoveAllEventRelays();
+    virtual void SendEvent();
+    virtual void DispatchStaticCall();
     virtual void slot_168();
     virtual void slot_170();
-    virtual void slot_178();
-    virtual void slot_180();
-    virtual void slot_188();
-    virtual void slot_190();
+    virtual void DispatchUnboundMethodCall();
+    virtual void IsWaitingOnLatent();
+    virtual void ReturnFromLatent();
+    virtual void GetErrorLogger();
     virtual void slot_198();
     virtual void slot_1a0();
     virtual Registry* slot_1a8();
@@ -8485,9 +8485,9 @@ void BSScript_Internal_BindCObject_TESObjectREFR_BGSActorBindings(Wrapper* wrapp
         shared = wrapper->node->pType;
         _InterlockedIncrement(reinterpret_cast<long*>(&shared->uiRefCount));
     }
-    if (arVM->slot_60(&shared->field_10, &value)) {
-        void* item = akHandlePolicy->slot_38(0x40, akCObj);
-        if (akHandlePolicy->slot_08(value, item) || item == akHandlePolicy->slot_30()) {
+    if (arVM->GetTypeIDForScriptObject(&shared->field_10, &value)) {
+        void* item = akHandlePolicy->GetHandleForObject(0x40, akCObj);
+        if (akHandlePolicy->HandleIsType(value, item) || item == akHandlePolicy->EmptyHandle()) {
             BSScript_ObjectBindPolicy_BindObject(arVM->slot_1a8(), wrapper, item);
         }
     }
@@ -8503,7 +8503,7 @@ void BSScript_Internal_BindCObject_TESObjectREFR_BGSActorBindings(Wrapper* wrapp
 namespace ns_BSScript_Internal_BindCObject_TESFaction_BGSActorBindings {
 extern "C" void __fastcall BSScript_ObjectBindPolicy_BindObject(void* target, void* src, void* val);
 
-struct Ref {
+struct ObjectTypeInfo {
     virtual void Destroy(uint32_t flags);
     volatile long refCount;
     uint32_t pad0c;
@@ -8512,36 +8512,36 @@ struct Ref {
 
 struct Holder {
     void* f00;
-    Ref* ref;
+    ObjectTypeInfo* ref;
 };
 
-struct Ctx {
+struct IObjectHandlePolicy {
     virtual void v0();
-    virtual bool v1(uint32_t id, void* val);
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void* v6();
-    virtual void* v7(uint32_t tag, void* key);
+    virtual bool HandleIsType(uint32_t id, void* val);
+    virtual void GetHandleType();
+    virtual void IsHandleLoaded();
+    virtual void IsHandleObjectAvailable();
+    virtual void ShouldAttemptToCleanHandle();
+    virtual void* EmptyHandle();
+    virtual void* GetHandleForObject(uint32_t tag, void* key);
 };
 
-struct Target {
+struct IVirtualMachine {
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
+    virtual void SetLoader();
+    virtual void SetLinkedCallback();
+    virtual void Update();
+    virtual void UpdateTasklets();
+    virtual void SetOverstressed();
+    virtual void IsCompletelyFrozen();
+    virtual void RegisterObjectType();
     virtual void v8();
     virtual void v9();
     virtual void v10();
     virtual void v11();
     virtual bool Resolve(const char* name, uint32_t* outId);
     void* GetTarget() {
-        typedef void* (__fastcall *Fn)(Target*);
+        typedef void* (__fastcall *Fn)(IVirtualMachine*);
         return (*(Fn**)this)[0x1a8 / 8](this);
     }
 };
@@ -8551,19 +8551,19 @@ struct Self {
 
     // Resolves target slot by name and applies context value if compatible.
     // src: reasoned name
-    void __fastcall ApplyValue(void* key, Ctx* ctx, Target* tgt);
+    void __fastcall ApplyValue(void* key, IObjectHandlePolicy* ctx, IVirtualMachine* tgt);
 };
 
-void __fastcall Self::ApplyValue(void* akCObj, Ctx* akHandlePolicy, Target* arVM) {
-    Ref* sp = 0;
+void __fastcall Self::ApplyValue(void* akCObj, IObjectHandlePolicy* akHandlePolicy, IVirtualMachine* arVM) {
+    ObjectTypeInfo* sp = 0;
     uint32_t id = 0;
     if (holder->ref) {
         sp = holder->ref;
         _InterlockedIncrement(&sp->refCount);
     }
     if (arVM->Resolve(sp->data, &id)) {
-        void* val = akHandlePolicy->v7(0xe, akCObj);
-        if (akHandlePolicy->v1(id, val) || val == akHandlePolicy->v6()) {
+        void* val = akHandlePolicy->GetHandleForObject(0xe, akCObj);
+        if (akHandlePolicy->HandleIsType(id, val) || val == akHandlePolicy->EmptyHandle()) {
             BSScript_ObjectBindPolicy_BindObject(arVM->GetTarget(), this, val);
         }
     }
@@ -8700,7 +8700,7 @@ void BSScript_Internal_BindCObject_Actor_BGSActorBindings(Holder* holder, void* 
 namespace ns_BSScript_Internal_BindCObject_TESPackage_BGSActorBindings {
 extern "C" void __fastcall BSScript_ObjectBindPolicy_BindObject(void* target, void* src, void* val);
 
-struct Ref {
+struct ObjectTypeInfo {
     virtual void Destroy(uint32_t flags);
     volatile long refCount;
     uint32_t pad0c;
@@ -8709,36 +8709,36 @@ struct Ref {
 
 struct Holder {
     void* f00;
-    Ref* ref;
+    ObjectTypeInfo* ref;
 };
 
-struct Ctx {
+struct IObjectHandlePolicy {
     virtual void v0();
-    virtual bool v1(uint32_t id, void* val);
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void* v6();
-    virtual void* v7(uint32_t tag, void* key);
+    virtual bool HandleIsType(uint32_t id, void* val);
+    virtual void GetHandleType();
+    virtual void IsHandleLoaded();
+    virtual void IsHandleObjectAvailable();
+    virtual void ShouldAttemptToCleanHandle();
+    virtual void* EmptyHandle();
+    virtual void* GetHandleForObject(uint32_t tag, void* key);
 };
 
-struct Target {
+struct IVirtualMachine {
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
+    virtual void SetLoader();
+    virtual void SetLinkedCallback();
+    virtual void Update();
+    virtual void UpdateTasklets();
+    virtual void SetOverstressed();
+    virtual void IsCompletelyFrozen();
+    virtual void RegisterObjectType();
     virtual void v8();
     virtual void v9();
     virtual void v10();
     virtual void v11();
     virtual bool Resolve(const char* name, uint32_t* outId);
     void* GetTarget() {
-        typedef void* (__fastcall *Fn)(Target*);
+        typedef void* (__fastcall *Fn)(IVirtualMachine*);
         return (*(Fn**)this)[0x1a8 / 8](this);
     }
 };
@@ -8748,19 +8748,19 @@ struct Self {
 
     // Resolves target slot by name and applies context value if compatible.
     // src: reasoned name
-    void __fastcall ApplyValue(void* key, Ctx* ctx, Target* tgt);
+    void __fastcall ApplyValue(void* key, IObjectHandlePolicy* ctx, IVirtualMachine* tgt);
 };
 
-void __fastcall Self::ApplyValue(void* akCObj, Ctx* akHandlePolicy, Target* arVM) {
-    Ref* sp = 0;
+void __fastcall Self::ApplyValue(void* akCObj, IObjectHandlePolicy* akHandlePolicy, IVirtualMachine* arVM) {
+    ObjectTypeInfo* sp = 0;
     uint32_t id = 0;
     if (holder->ref) {
         sp = holder->ref;
         _InterlockedIncrement(&sp->refCount);
     }
     if (arVM->Resolve(sp->data, &id)) {
-        void* val = akHandlePolicy->v7(0x52, akCObj);
-        if (akHandlePolicy->v1(id, val) || val == akHandlePolicy->v6()) {
+        void* val = akHandlePolicy->GetHandleForObject(0x52, akCObj);
+        if (akHandlePolicy->HandleIsType(id, val) || val == akHandlePolicy->EmptyHandle()) {
             BSScript_ObjectBindPolicy_BindObject(arVM->GetTarget(), this, val);
         }
     }
@@ -8774,17 +8774,17 @@ void __fastcall Self::ApplyValue(void* akCObj, Ctx* akHandlePolicy, Target* arVM
 namespace ns_BSScript_Internal_BindCObject_TESObjectWEAP {
 // src: reasoned from the code. Reference-counted payload: the vtable pointer sits at +0,
 // the atomic reference count at +0x08 and the value the source validates at +0x10.
-struct Payload {
-    virtual ~Payload();
+struct ObjectTypeInfo {
+    virtual ~ObjectTypeInfo();
     volatile long references;   // +0x08
     int pad0c;
-    void* value;                // +0x10
+    void* sName;                // +0x10
 };
 
 // src: reasoned from the code. The owner's link keeps the payload pointer at +0x08.
 struct PayloadLink {
     void* unk00;
-    Payload* payload;           // +0x08
+    ObjectTypeInfo* payload;           // +0x08
 };
 
 // src: reasoned from the code. Resolver: slot 1 accepts an id plus a payload handle,
@@ -8867,13 +8867,13 @@ void BSScript_Internal_BindCObject_TESObjectWEAP(PayloadLink** self, void* akCOb
                    IVirtualMachine* arVM)
 {
     int id = 0;
-    Payload* held = 0;
+    ObjectTypeInfo* held = 0;
     if ((*self)->payload) {
         held = (*self)->payload;
         _InterlockedIncrement(&held->references);
     }
 
-    if (arVM->vm12(&held->value, &id)) {
+    if (arVM->vm12(&held->sName, &id)) {
         void* handle = akHandlePolicy->vm07(0x2b, akCObj);
         if (akHandlePolicy->vm01(id, handle) || handle == akHandlePolicy->vm06()) {
             BSScript_ObjectBindPolicy_BindObject(arVM->vm53(), self, handle);
@@ -8890,7 +8890,7 @@ void BSScript_Internal_BindCObject_TESObjectWEAP(PayloadLink** self, void* akCOb
 namespace ns_BSScript_Internal_BindCObject_TESObjectARMO {
 extern "C" void __fastcall BSScript_ObjectBindPolicy_BindObject(void* target, void* src, void* val);
 
-struct Ref {
+struct ObjectTypeInfo {
     virtual void Destroy(uint32_t flags);
     volatile long refCount;
     uint32_t pad0c;
@@ -8899,36 +8899,36 @@ struct Ref {
 
 struct Holder {
     void* f00;
-    Ref* ref;
+    ObjectTypeInfo* ref;
 };
 
-struct Ctx {
+struct IObjectHandlePolicy {
     virtual void v0();
-    virtual bool v1(uint32_t id, void* val);
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void* v6();
-    virtual void* v7(uint32_t tag, void* key);
+    virtual bool HandleIsType(uint32_t id, void* val);
+    virtual void GetHandleType();
+    virtual void IsHandleLoaded();
+    virtual void IsHandleObjectAvailable();
+    virtual void ShouldAttemptToCleanHandle();
+    virtual void* EmptyHandle();
+    virtual void* GetHandleForObject(uint32_t tag, void* key);
 };
 
-struct Target {
+struct IVirtualMachine {
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
+    virtual void SetLoader();
+    virtual void SetLinkedCallback();
+    virtual void Update();
+    virtual void UpdateTasklets();
+    virtual void SetOverstressed();
+    virtual void IsCompletelyFrozen();
+    virtual void RegisterObjectType();
     virtual void v8();
     virtual void v9();
     virtual void v10();
     virtual void v11();
     virtual bool Resolve(const char* name, uint32_t* outId);
     void* GetTarget() {
-        typedef void* (__fastcall *Fn)(Target*);
+        typedef void* (__fastcall *Fn)(IVirtualMachine*);
         return (*(Fn**)this)[0x1a8 / 8](this);
     }
 };
@@ -8938,19 +8938,19 @@ struct Self {
 
     // Resolves target slot by name and applies context value if compatible.
     // src: reasoned name
-    void __fastcall ApplyValue(void* key, Ctx* ctx, Target* tgt);
+    void __fastcall ApplyValue(void* key, IObjectHandlePolicy* ctx, IVirtualMachine* tgt);
 };
 
-void __fastcall Self::ApplyValue(void* akCObj, Ctx* akHandlePolicy, Target* arVM) {
-    Ref* sp = 0;
+void __fastcall Self::ApplyValue(void* akCObj, IObjectHandlePolicy* akHandlePolicy, IVirtualMachine* arVM) {
+    ObjectTypeInfo* sp = 0;
     uint32_t id = 0;
     if (holder->ref) {
         sp = holder->ref;
         _InterlockedIncrement(&sp->refCount);
     }
     if (arVM->Resolve(sp->data, &id)) {
-        void* val = akHandlePolicy->v7(0x1d, akCObj);
-        if (akHandlePolicy->v1(id, val) || val == akHandlePolicy->v6()) {
+        void* val = akHandlePolicy->GetHandleForObject(0x1d, akCObj);
+        if (akHandlePolicy->HandleIsType(id, val) || val == akHandlePolicy->EmptyHandle()) {
             BSScript_ObjectBindPolicy_BindObject(arVM->GetTarget(), this, val);
         }
     }
@@ -8964,7 +8964,7 @@ void __fastcall Self::ApplyValue(void* akCObj, Ctx* akHandlePolicy, Target* arVM
 namespace ns_BSScript_Internal_BindCObject_TESNPC_BGSActorBindings {
 extern "C" void __fastcall BSScript_ObjectBindPolicy_BindObject(void* target, void* src, void* val);
 
-struct Ref {
+struct ObjectTypeInfo {
     virtual void Destroy(uint32_t flags);
     volatile long refCount;
     uint32_t pad0c;
@@ -8973,36 +8973,36 @@ struct Ref {
 
 struct Holder {
     void* f00;
-    Ref* ref;
+    ObjectTypeInfo* ref;
 };
 
-struct Ctx {
+struct IObjectHandlePolicy {
     virtual void v0();
-    virtual bool v1(uint32_t id, void* val);
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void* v6();
-    virtual void* v7(uint32_t tag, void* key);
+    virtual bool HandleIsType(uint32_t id, void* val);
+    virtual void GetHandleType();
+    virtual void IsHandleLoaded();
+    virtual void IsHandleObjectAvailable();
+    virtual void ShouldAttemptToCleanHandle();
+    virtual void* EmptyHandle();
+    virtual void* GetHandleForObject(uint32_t tag, void* key);
 };
 
-struct Target {
+struct IVirtualMachine {
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
+    virtual void SetLoader();
+    virtual void SetLinkedCallback();
+    virtual void Update();
+    virtual void UpdateTasklets();
+    virtual void SetOverstressed();
+    virtual void IsCompletelyFrozen();
+    virtual void RegisterObjectType();
     virtual void v8();
     virtual void v9();
     virtual void v10();
     virtual void v11();
     virtual bool Resolve(const char* name, uint32_t* outId);
     void* GetTarget() {
-        typedef void* (__fastcall *Fn)(Target*);
+        typedef void* (__fastcall *Fn)(IVirtualMachine*);
         return (*(Fn**)this)[0x1a8 / 8](this);
     }
 };
@@ -9012,19 +9012,19 @@ struct Self {
 
     // Resolves target slot by name and applies context value if compatible.
     // src: reasoned name
-    void __fastcall ApplyValue(void* key, Ctx* ctx, Target* tgt);
+    void __fastcall ApplyValue(void* key, IObjectHandlePolicy* ctx, IVirtualMachine* tgt);
 };
 
-void __fastcall Self::ApplyValue(void* akCObj, Ctx* akHandlePolicy, Target* arVM) {
-    Ref* sp = 0;
+void __fastcall Self::ApplyValue(void* akCObj, IObjectHandlePolicy* akHandlePolicy, IVirtualMachine* arVM) {
+    ObjectTypeInfo* sp = 0;
     uint32_t id = 0;
     if (holder->ref) {
         sp = holder->ref;
         _InterlockedIncrement(&sp->refCount);
     }
     if (arVM->Resolve(sp->data, &id)) {
-        void* val = akHandlePolicy->v7(0x2d, akCObj);
-        if (akHandlePolicy->v1(id, val) || val == akHandlePolicy->v6()) {
+        void* val = akHandlePolicy->GetHandleForObject(0x2d, akCObj);
+        if (akHandlePolicy->HandleIsType(id, val) || val == akHandlePolicy->EmptyHandle()) {
             BSScript_ObjectBindPolicy_BindObject(arVM->GetTarget(), this, val);
         }
     }
@@ -9038,7 +9038,7 @@ void __fastcall Self::ApplyValue(void* akCObj, Ctx* akHandlePolicy, Target* arVM
 namespace ns_BSScript_Internal_BindCObject_TESRace_BGSActorBindings {
 extern "C" void __fastcall BSScript_ObjectBindPolicy_BindObject(void* target, void* src, void* val);
 
-struct Ref {
+struct ObjectTypeInfo {
     virtual void Destroy(uint32_t flags);
     volatile long refCount;
     uint32_t pad0c;
@@ -9047,36 +9047,36 @@ struct Ref {
 
 struct Holder {
     void* f00;
-    Ref* ref;
+    ObjectTypeInfo* ref;
 };
 
-struct Ctx {
+struct IObjectHandlePolicy {
     virtual void v0();
-    virtual bool v1(uint32_t id, void* val);
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void* v6();
-    virtual void* v7(uint32_t tag, void* key);
+    virtual bool HandleIsType(uint32_t id, void* val);
+    virtual void GetHandleType();
+    virtual void IsHandleLoaded();
+    virtual void IsHandleObjectAvailable();
+    virtual void ShouldAttemptToCleanHandle();
+    virtual void* EmptyHandle();
+    virtual void* GetHandleForObject(uint32_t tag, void* key);
 };
 
-struct Target {
+struct IVirtualMachine {
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
+    virtual void SetLoader();
+    virtual void SetLinkedCallback();
+    virtual void Update();
+    virtual void UpdateTasklets();
+    virtual void SetOverstressed();
+    virtual void IsCompletelyFrozen();
+    virtual void RegisterObjectType();
     virtual void v8();
     virtual void v9();
     virtual void v10();
     virtual void v11();
     virtual bool Resolve(const char* name, uint32_t* outId);
     void* GetTarget() {
-        typedef void* (__fastcall *Fn)(Target*);
+        typedef void* (__fastcall *Fn)(IVirtualMachine*);
         return (*(Fn**)this)[0x1a8 / 8](this);
     }
 };
@@ -9086,19 +9086,19 @@ struct Self {
 
     // Resolves target slot by name and applies context value if compatible.
     // src: reasoned name
-    void __fastcall ApplyValue(void* key, Ctx* ctx, Target* tgt);
+    void __fastcall ApplyValue(void* key, IObjectHandlePolicy* ctx, IVirtualMachine* tgt);
 };
 
-void __fastcall Self::ApplyValue(void* akCObj, Ctx* akHandlePolicy, Target* arVM) {
-    Ref* sp = 0;
+void __fastcall Self::ApplyValue(void* akCObj, IObjectHandlePolicy* akHandlePolicy, IVirtualMachine* arVM) {
+    ObjectTypeInfo* sp = 0;
     uint32_t id = 0;
     if (holder->ref) {
         sp = holder->ref;
         _InterlockedIncrement(&sp->refCount);
     }
     if (arVM->Resolve(sp->data, &id)) {
-        void* val = akHandlePolicy->v7(0x11, akCObj);
-        if (akHandlePolicy->v1(id, val) || val == akHandlePolicy->v6()) {
+        void* val = akHandlePolicy->GetHandleForObject(0x11, akCObj);
+        if (akHandlePolicy->HandleIsType(id, val) || val == akHandlePolicy->EmptyHandle()) {
             BSScript_ObjectBindPolicy_BindObject(arVM->GetTarget(), this, val);
         }
     }
@@ -9665,7 +9665,7 @@ int BGSInventoryItem_ForEachStack_lambda_7c024ea4(BGSInventoryItem* object, Sear
 
 // @f4 0x141393ee0
 namespace ns_CombatGroup_ForEachTargetT_lambda_55c84e4c {
-struct ReferenceCount
+struct NiRefObject
 {
     virtual void Destroy();
     virtual void DeleteThis();
@@ -9682,7 +9682,7 @@ struct ReferenceCount
 struct Actor
 {
     unsigned char formState[0x20];
-    ReferenceCount references;
+    NiRefObject references;
 };
 
 struct LinkedEntry
@@ -9878,65 +9878,65 @@ struct MessageReference {
 class IVirtualMachine {
 public:
     virtual void slot00() = 0;
-    virtual void slot01() = 0;
-    virtual void slot02() = 0;
-    virtual void slot03() = 0;
-    virtual void slot04() = 0;
-    virtual void slot05() = 0;
-    virtual void slot06() = 0;
-    virtual void slot07() = 0;
+    virtual void SetLoader() = 0;
+    virtual void SetLinkedCallback() = 0;
+    virtual void Update() = 0;
+    virtual void UpdateTasklets() = 0;
+    virtual void SetOverstressed() = 0;
+    virtual void IsCompletelyFrozen() = 0;
+    virtual void RegisterObjectType() = 0;
     virtual void slot08() = 0;
     virtual void slot09() = 0;
     virtual void slot10() = 0;
     virtual void slot11() = 0;
-    virtual void slot12() = 0;
-    virtual void slot13() = 0;
-    virtual void slot14() = 0;
-    virtual void slot15() = 0;
-    virtual void slot16() = 0;
-    virtual void slot17() = 0;
-    virtual void slot18() = 0;
-    virtual void slot19() = 0;
-    virtual void slot20() = 0;
-    virtual void slot21() = 0;
+    virtual void GetTypeIDForScriptObject() = 0;
+    virtual void GetScriptObjectsWithATypeID() = 0;
+    virtual void GetParentNativeType() = 0;
+    virtual void TypeIsValid() = 0;
+    virtual void ReloadType() = 0;
+    virtual void TasksToJobs() = 0;
+    virtual void CalculateFullReloadList() = 0;
+    virtual void GetScriptStructType() = 0;
+    virtual void GetScriptStructTypeNoLoad() = 0;
+    virtual void GetChildStructTypes() = 0;
     virtual void slot22() = 0;
     virtual void slot23() = 0;
-    virtual void slot24() = 0;
+    virtual void CreateStruct() = 0;
     virtual void slot25() = 0;
     virtual void slot26() = 0;
-    virtual void slot27() = 0;
+    virtual void BindNativeMethod() = 0;
     virtual void slot28() = 0;
     virtual void slot29() = 0;
-    virtual void slot30() = 0;
-    virtual void slot31() = 0;
-    virtual void slot32() = 0;
-    virtual void slot33() = 0;
-    virtual void slot34() = 0;
-    virtual void slot35() = 0;
-    virtual void slot36() = 0;
+    virtual void ForEachBoundObject() = 0;
+    virtual void FindBoundObject() = 0;
+    virtual void MoveBoundObjects() = 0;
+    virtual void ResetAllBoundObjects() = 0;
+    virtual void CastObject() = 0;
+    virtual void SetPropertyValue() = 0;
+    virtual void GetPropertyValue() = 0;
     virtual void slot37() = 0;
     virtual void slot38() = 0;
-    virtual void slot39() = 0;
-    virtual void slot40() = 0;
-    virtual void slot41() = 0;
-    virtual void slot42() = 0;
-    virtual void slot43() = 0;
-    virtual void slot44() = 0;
+    virtual void HandleImplementsEvent() = 0;
+    virtual void AddEventRelay() = 0;
+    virtual void RemoveEventRelay() = 0;
+    virtual void RemoveAllEventRelays() = 0;
+    virtual void SendEvent() = 0;
+    virtual void DispatchStaticCall() = 0;
     virtual void slot45() = 0;
     virtual void slot46() = 0;
-    virtual void slot47() = 0;
-    virtual void slot48() = 0;
-    virtual void slot49() = 0;
-    virtual void slot50() = 0;
+    virtual void DispatchUnboundMethodCall() = 0;
+    virtual void IsWaitingOnLatent() = 0;
+    virtual void ReturnFromLatent() = 0;
+    virtual void GetErrorLogger() = 0;
     virtual void slot51() = 0;
     virtual void slot52() = 0;
     virtual void slot53() = 0;
     virtual void slot54() = 0;
-    virtual void slot55() = 0;
-    virtual void slot56() = 0;
-    virtual void slot57() = 0;
-    virtual void slot58() = 0;
-    virtual void slot59() = 0;
+    virtual void GetSavePatcherInterface() = 0;
+    virtual void RegisterForLogEvent() = 0;
+    virtual void UnregisterForLogEvent() = 0;
+    virtual void RegisterForStatsEvent() = 0;
+    virtual void UnregisterForStatsEvent() = 0;
     virtual void ReportError(BSScript::ICachedErrorMessage* message, uint32_t line, uint32_t column) = 0;
 
     void BSScript_IVirtualMachine_PostErrorToLogger_char_51(char const* text, uint32_t line, uint32_t column);
@@ -9984,65 +9984,65 @@ struct MessageStorage {
 // The reporting host dispatches through virtual slot 60 (byte offset 0x1e0).
 struct IVirtualMachine {
     virtual void slot0() = 0;
-    virtual void slot1() = 0;
-    virtual void slot2() = 0;
-    virtual void slot3() = 0;
-    virtual void slot4() = 0;
-    virtual void slot5() = 0;
-    virtual void slot6() = 0;
-    virtual void slot7() = 0;
+    virtual void SetLoader() = 0;
+    virtual void SetLinkedCallback() = 0;
+    virtual void Update() = 0;
+    virtual void UpdateTasklets() = 0;
+    virtual void SetOverstressed() = 0;
+    virtual void IsCompletelyFrozen() = 0;
+    virtual void RegisterObjectType() = 0;
     virtual void slot8() = 0;
     virtual void slot9() = 0;
     virtual void slot10() = 0;
     virtual void slot11() = 0;
-    virtual void slot12() = 0;
-    virtual void slot13() = 0;
-    virtual void slot14() = 0;
-    virtual void slot15() = 0;
-    virtual void slot16() = 0;
-    virtual void slot17() = 0;
-    virtual void slot18() = 0;
-    virtual void slot19() = 0;
-    virtual void slot20() = 0;
-    virtual void slot21() = 0;
+    virtual void GetTypeIDForScriptObject() = 0;
+    virtual void GetScriptObjectsWithATypeID() = 0;
+    virtual void GetParentNativeType() = 0;
+    virtual void TypeIsValid() = 0;
+    virtual void ReloadType() = 0;
+    virtual void TasksToJobs() = 0;
+    virtual void CalculateFullReloadList() = 0;
+    virtual void GetScriptStructType() = 0;
+    virtual void GetScriptStructTypeNoLoad() = 0;
+    virtual void GetChildStructTypes() = 0;
     virtual void slot22() = 0;
     virtual void slot23() = 0;
-    virtual void slot24() = 0;
+    virtual void CreateStruct() = 0;
     virtual void slot25() = 0;
     virtual void slot26() = 0;
-    virtual void slot27() = 0;
+    virtual void BindNativeMethod() = 0;
     virtual void slot28() = 0;
     virtual void slot29() = 0;
-    virtual void slot30() = 0;
-    virtual void slot31() = 0;
-    virtual void slot32() = 0;
-    virtual void slot33() = 0;
-    virtual void slot34() = 0;
-    virtual void slot35() = 0;
-    virtual void slot36() = 0;
+    virtual void ForEachBoundObject() = 0;
+    virtual void FindBoundObject() = 0;
+    virtual void MoveBoundObjects() = 0;
+    virtual void ResetAllBoundObjects() = 0;
+    virtual void CastObject() = 0;
+    virtual void SetPropertyValue() = 0;
+    virtual void GetPropertyValue() = 0;
     virtual void slot37() = 0;
     virtual void slot38() = 0;
-    virtual void slot39() = 0;
-    virtual void slot40() = 0;
-    virtual void slot41() = 0;
-    virtual void slot42() = 0;
-    virtual void slot43() = 0;
-    virtual void slot44() = 0;
+    virtual void HandleImplementsEvent() = 0;
+    virtual void AddEventRelay() = 0;
+    virtual void RemoveEventRelay() = 0;
+    virtual void RemoveAllEventRelays() = 0;
+    virtual void SendEvent() = 0;
+    virtual void DispatchStaticCall() = 0;
     virtual void slot45() = 0;
     virtual void slot46() = 0;
-    virtual void slot47() = 0;
-    virtual void slot48() = 0;
-    virtual void slot49() = 0;
-    virtual void slot50() = 0;
+    virtual void DispatchUnboundMethodCall() = 0;
+    virtual void IsWaitingOnLatent() = 0;
+    virtual void ReturnFromLatent() = 0;
+    virtual void GetErrorLogger() = 0;
     virtual void slot51() = 0;
     virtual void slot52() = 0;
     virtual void slot53() = 0;
     virtual void slot54() = 0;
-    virtual void slot55() = 0;
-    virtual void slot56() = 0;
-    virtual void slot57() = 0;
-    virtual void slot58() = 0;
-    virtual void slot59() = 0;
+    virtual void GetSavePatcherInterface() = 0;
+    virtual void RegisterForLogEvent() = 0;
+    virtual void UnregisterForLogEvent() = 0;
+    virtual void RegisterForStatsEvent() = 0;
+    virtual void UnregisterForStatsEvent() = 0;
     virtual void report(MessageStorage* msg, int code, int flags) = 0;
     void PostErrorToLogger(const char* message, int code, int flags);
 };
@@ -13252,15 +13252,15 @@ extern char MemoryManager_Instance_cbuffer[];
 
 // A reference-counted object whose first virtual slot is invoked when the
 // count reaches zero.  src: RTTI
-struct RefCountedLock {
+struct IVirtualMachine {
     virtual void releaseRef(int reason) = 0;
-    long refCount;
+    long uiRefCount;
 };
 
 // GameScript's deferred "move to pack location" functor.  src: RTTI
 struct MoveToPackLocFunctor {
     void* gap[3];
-    RefCountedLock* lock;
+    IVirtualMachine* lock;
 
     // Virtual slot 0 of the functor's vtable.  src: RTTI
     MoveToPackLocFunctor* operator()(uint32_t move);
@@ -13268,9 +13268,9 @@ struct MoveToPackLocFunctor {
 
 MoveToPackLocFunctor* MoveToPackLocFunctor::operator()(uint32_t move)
 {
-    RefCountedLock* lock = this->lock;
+    IVirtualMachine* lock = this->lock;
     if (lock) {
-        if (_InterlockedDecrement(&lock->refCount) == 0) {
+        if (_InterlockedDecrement(&lock->uiRefCount) == 0) {
             lock->releaseRef(1);
         }
     }
@@ -14205,7 +14205,7 @@ bool CallNativeFunction(void* arSelf, NativeFunction apStub, void* p1, void* apV
 // @f4 0x14139d100
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_BGSPerk {
 // An eight byte type descriptor: the type code and a reserved word.
-union TypeDesc {
+union TypeInfo {
     uint64_t raw;
 
     struct {
@@ -14213,7 +14213,7 @@ union TypeDesc {
         uint32_t reserved;
     } value;
 
-    explicit TypeDesc(uint32_t code) {
+    explicit TypeInfo(uint32_t code) {
         raw = 0;
         value.type = code;
     }
@@ -14221,7 +14221,7 @@ union TypeDesc {
 
 // A script variable: type descriptor and an eight byte value.
 struct Variable {
-    TypeDesc type;
+    TypeInfo type;
     uint64_t data;
 
     Variable() : type(0) { data = 0; }
@@ -17632,25 +17632,25 @@ const void* BSScript_TypeTraits_TESForm_ExtractFromVariable_BGSActorBindings(Var
 namespace ns_BSScript_TypeTraits_TESIdleForm_ExtractFromVariable {
 // The global event source registry dispatches event source notifications through
 // a virtual interface; only the slots used here are named.
-class EventSourceManager
+class IObjectHandlePolicy
 {
 public:
     virtual void Slot00();
     virtual bool AddEventSource(uint32_t type, void* source);
-    virtual void Slot02();
+    virtual void GetHandleType();
     virtual bool RemoveEventSource(void* source);
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot10();
-    virtual void Slot11();
+    virtual void IsHandleObjectAvailable();
+    virtual void ShouldAttemptToCleanHandle();
+    virtual void EmptyHandle();
+    virtual void GetHandleForObject();
+    virtual void HasParent();
+    virtual void GetParentHandle();
+    virtual void GetHandleScriptsMovedFrom();
+    virtual void GetSaveRemappedHandle();
     virtual void* ProcessEventSource(uint32_t type, void* source);
 };
 
-extern EventSourceManager* BSScript_Object_pHandlePolicy;
+extern IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 
 extern int BSScript_TypeInfo_GetRawType(void* form);
 extern void** BSScript_Variable_AsObjectReference(void* ref);

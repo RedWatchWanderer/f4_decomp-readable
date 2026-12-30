@@ -370,7 +370,7 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* manager, int* state);
 void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
 
-struct RefStream_141cc60c0
+struct Stream
 {
     virtual void Destroy(uint32_t flags) throw();
     virtual void Pad1() throw();
@@ -383,7 +383,7 @@ struct StreamPtr_141cc60c0
 {
     ~StreamPtr_141cc60c0() throw()
     {
-        RefStream_141cc60c0* s = stream;
+        Stream* s = stream;
         if (s)
         {
             long old = s->refs;
@@ -398,7 +398,7 @@ struct StreamPtr_141cc60c0
                 s->Destroy(1);
         }
     }
-    RefStream_141cc60c0* stream;
+    Stream* stream;
 };
 struct BSIOStreamTraits;
 
@@ -423,7 +423,7 @@ public:
 
 BSOStream::~BSOStream() throw()
 {
-    RefStream_141cc60c0* s = stream.stream;
+    Stream* s = stream.stream;
     if (s)
     {
         long old, desired;
@@ -603,7 +603,7 @@ RefHandle* BSIOStreamTraits_ctor(RefHandle* dst, const RefHandle* src)
 
 // @f4 0x141cc6320
 namespace ns_BSTIOStream_TOStream_BSIOStreamTraits_dtor {
-struct RefStream_141cc6320
+struct Stream
 {
     virtual void Destroy(uint32_t flags) throw();
     char pad08[4];
@@ -614,7 +614,7 @@ struct StreamPtr_141cc6320
 {
     ~StreamPtr_141cc6320() throw()
     {
-        RefStream_141cc6320* s = stream;
+        Stream* s = stream;
         if (s)
         {
             long old = s->refs;
@@ -629,7 +629,7 @@ struct StreamPtr_141cc6320
                 s->Destroy(1);
         }
     }
-    RefStream_141cc6320* stream;
+    Stream* stream;
 };
 struct BSIOStreamTraits;
 
@@ -706,7 +706,7 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* manager, int* state);
 void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
 
-struct RefStream_141cc63f0
+struct Stream
 {
     virtual void Destroy(uint32_t flags) throw();
     char pad08[4];
@@ -717,7 +717,7 @@ struct StreamPtr_141cc63f0
 {
     ~StreamPtr_141cc63f0() throw()
     {
-        RefStream_141cc63f0* s = stream;
+        Stream* s = stream;
         if (s)
         {
             long old = s->refs;
@@ -732,7 +732,7 @@ struct StreamPtr_141cc63f0
                 s->Destroy(1);
         }
     }
-    RefStream_141cc63f0* stream;
+    Stream* stream;
 };
 struct BSIOStreamTraits;
 
@@ -776,7 +776,7 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* manager, int* state);
 void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
 
-struct RefStream_141cc6490
+struct Stream
 {
     virtual void Destroy(uint32_t flags) throw();
     char pad08[4];
@@ -787,7 +787,7 @@ struct StreamPtr_141cc6490
 {
     ~StreamPtr_141cc6490() throw()
     {
-        RefStream_141cc6490* s = stream;
+        Stream* s = stream;
         if (s)
         {
             long old = s->refs;
@@ -802,7 +802,7 @@ struct StreamPtr_141cc6490
                 s->Destroy(1);
         }
     }
-    RefStream_141cc6490* stream;
+    Stream* stream;
 };
 struct BSIOStreamTraits;
 

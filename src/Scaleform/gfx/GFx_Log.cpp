@@ -200,7 +200,7 @@ UnkObject *Scaleform_GFx_LogBase_Scaleform_GFx_LogState_scalar_deleting_dtor(Unk
 // @f4 0x142129cc0
 namespace ns_Scaleform_GFx_LogState_scalar_deleting_dtor {
 struct LogState;
-struct Object2;
+struct MemoryHeap;
 
 struct LogState
 {
@@ -210,24 +210,24 @@ struct LogState
     void* m20; // +0x20
 };
 
-struct Object2
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object2* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_GFx_State_vftable[];
 extern unsigned char Scaleform_GFx_LogBase_Scaleform_GFx_LogState_vftable[];
 extern unsigned char Scaleform_GFx_LogState_vftable_State[];
@@ -248,7 +248,7 @@ void* Scaleform_GFx_LogState_scalar_deleting_dtor(LogState* apArg1, int apArg2)
     Scaleform_RefCountImplCore_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -339,10 +339,10 @@ LAB:
 
 // @f4 0x14212a020
 namespace ns_Scaleform_GFx_StateBag_GetLogState {
-struct Object;
+struct StateBag;
 struct Object2;
 
-struct Object
+struct StateBag
 {
     virtual void vf0();
     virtual void vf1();
@@ -356,7 +356,7 @@ struct Object2
 };
 
 
-void* Scaleform_GFx_StateBag_GetLogState(Object* apArg1, Object2* apArg2)
+void* Scaleform_GFx_StateBag_GetLogState(StateBag* apArg1, Object2* apArg2)
 {
     apArg2->m0 = apArg1->vf3(2);
     return apArg2;
@@ -415,7 +415,7 @@ namespace ns_Scaleform_GFx_LogState_LogMessageVarg {
 struct Log
 {
     virtual void unk00();
-    virtual void unk08(uint32_t* value, void* arg3, void* arg4);
+    virtual void LogMessageVarg(uint32_t* value, void* arg3, void* arg4);
 };
 
 struct LogState
@@ -441,7 +441,7 @@ void Scaleform_GFx_LogState_LogMessageVarg(LogState* source, const uint32_t& mes
     }
 
     uint32_t localValue = messageType;
-    target->unk08(&localValue, fmt, argList);
+    target->LogMessageVarg(&localValue, fmt, argList);
 }
 }   // namespace ns_Scaleform_GFx_LogState_LogMessageVarg
 

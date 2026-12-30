@@ -143,10 +143,10 @@ struct Item;
 class Checker {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual bool Unk04(Item* a_item);  // 20
+    virtual void Add();
+    virtual void Remove();
+    virtual void WriteSetting();
+    virtual bool ReadSetting(Item* a_item);  // 20
 };
 
 struct Callback {
@@ -159,7 +159,7 @@ struct Callback {
 uint32_t Callback::HUDMenu_lambda_8070c6ed_operator_call(void* a_key, Item* apSetting)
 {
     if (apSetting) {
-        *result &= checker->Unk04(apSetting);
+        *result &= checker->ReadSetting(apSetting);
     }
     return BSContainer::Continue;
 }
@@ -456,7 +456,7 @@ namespace ns_HUDMenu_dtor {
 
 struct HUDMenu;
 struct Object2;
-struct Object3;
+struct PowerArmorGeometry;
 struct Object4;
 
 struct HUDMenu
@@ -481,7 +481,7 @@ struct Object2
     unsigned char m10; // +0x10
 };
 
-struct Object3
+struct PowerArmorGeometry
 {
     virtual void* vf0(int);
 };
@@ -494,7 +494,7 @@ struct Object4
 };
 
 extern Object2* BSTSingletonSDMBase_pinstanceS_RequestHUDModesEvent;
-extern Object3* BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry;
+extern PowerArmorGeometry* BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry;
 extern unsigned char BSTEventSink_UserEventEnabledEvent_vftable[];
 extern unsigned char BSTEventSink_RequestHUDModesEvent_vftable[];
 extern unsigned char HUDMenu_vftable_SWFToCodeFunctionHandler[];
@@ -784,14 +784,14 @@ bool HUDMenu::HUDMenu_CheckHudMode(Listener* const& arMode) const
 
 // @f4 0x141279770
 namespace ns_HUDMenu_OnHUDModeChanged {
-struct Node
+struct HUDComponentBase
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28(void* context);
+    virtual void AppendShaderFXInfos();
+    virtual void ProcessHUDMessage();
+    virtual void Reinitialize();
+    virtual void UpdateDisplayObject();
+    virtual void UpdateHUDMode(void* context);
 };
 
 struct SmallArray
@@ -800,12 +800,12 @@ struct SmallArray
     uint32_t unk04;
     union
     {
-        Node** heapEntries;
-        Node* inlineStorage[32];
+        HUDComponentBase** heapEntries;
+        HUDComponentBase* inlineStorage[32];
     };
     uint32_t count;
 
-    Node** begin()
+    HUDComponentBase** begin()
     {
         if (!count)
             return 0;
@@ -814,11 +814,11 @@ struct SmallArray
         return heapEntries;
     }
 
-    Node** end()
+    HUDComponentBase** end()
     {
         if (!count)
             return 0;
-        Node** entries;
+        HUDComponentBase** entries;
         if (capacityAndStorage & 0x80000000)
             entries = inlineStorage;
         else
@@ -889,10 +889,10 @@ void HUDMenu::OnHUDModeChanged()
     Buffer* buffer = &HUDModesA;
     HUDModes_OnHUDModesChanged(BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry + 0x140, buffer);
 
-    Node** it = HUDObjectsA.begin();
-    Node** end = HUDObjectsA.end();
+    HUDComponentBase** it = HUDObjectsA.begin();
+    HUDComponentBase** end = HUDObjectsA.end();
     for (; it != end; ++it)
-        (*it)->unk28(buffer);
+        (*it)->UpdateHUDMode(buffer);
 
     {
         uint8_t* sink = BSTSingletonSDMBase_pinstanceS_HUDModeEvent;
@@ -1234,17 +1234,17 @@ void ExitPowerArmor_NotifyOfExitPowerArmor()
 
 // @f4 0x14127a000
 namespace ns_PowerArmorGeometry_dtor {
-struct VObject {
+struct NiRefObject {
     virtual void Unk_00();
-    virtual void Unk_01();
+    virtual void DeleteThis();
 };
 struct VObject2 {
     virtual void Unk_00();
-    virtual void Unk_01();
+    virtual void DeleteThis();
 };
 struct VObject3 {
     virtual void Unk_00();
-    virtual void Unk_01();
+    virtual void DeleteThis();
 };
 
 extern unsigned char atexit_anonymous_namespace_QHUDRainRenderer_HUDRainRendererStr_address[];
@@ -1410,7 +1410,7 @@ void PowerArmorGeometry_dtor(__int64 obj)
         interlockedDecrement = _InterlockedDecrement((long*)ptr5);
         if (interlockedDecrement == 0) {
             *(__int64*)ptr;
-            ((VObject*)ptr)->Unk_01();
+            ((NiRefObject*)ptr)->DeleteThis();
         }
     }
     ptr2 = obj + 320;
@@ -1446,7 +1446,7 @@ void PowerArmorGeometry_dtor(__int64 obj)
         interlockedDecrement2 = _InterlockedDecrement((long*)ptr6);
         if (interlockedDecrement2 == 0) {
             *(__int64*)ptr3;
-            ((VObject2*)ptr3)->Unk_01();
+            ((VObject2*)ptr3)->DeleteThis();
         }
     }
     ptr4 = *(__int64 *)&((fields::PowerArmorGeometry *)obj)->spPADashDials_m_pObject;
@@ -1455,7 +1455,7 @@ void PowerArmorGeometry_dtor(__int64 obj)
         interlockedDecrement3 = _InterlockedDecrement((long*)ptr7);
         if (interlockedDecrement3 == 0) {
             *(__int64*)ptr4;
-            ((VObject3*)ptr4)->Unk_01();
+            ((VObject3*)ptr4)->DeleteThis();
         }
     }
     *(__int64*)(obj + 0xc0) = (__int64)BSTValueEventSink_CurrentRadiationSourceCount_vftable;
@@ -1533,159 +1533,159 @@ void PowerArmorGeometry_dtor(__int64 obj)
 
 // @f4 0x14127aa80
 namespace ns_PowerArmorGeometry_GetPowerArmorShouldBeVisible {
-class Type;
+class Actor;
 struct PowerArmorGeometry;
 
-class Type
+class Actor
 {
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
+	virtual void GetFormComponentType();
+	virtual void InitializeDataComponent();
+	virtual void ClearDataComponent();
+	virtual void InitComponent();
 	virtual void V5();
 	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11();
-	virtual void V12();
-	virtual void V13();
-	virtual void V14();
-	virtual void V15();
-	virtual void V16();
-	virtual void V17();
-	virtual void V18();
-	virtual void V19();
-	virtual void V20();
-	virtual void V21();
-	virtual void V22();
-	virtual void V23();
-	virtual void V24();
-	virtual void V25();
-	virtual void V26();
-	virtual void V27();
-	virtual void V28();
-	virtual void V29();
-	virtual void V30();
-	virtual void V31();
-	virtual void V32();
-	virtual void V33();
-	virtual void V34();
-	virtual void V35();
-	virtual void V36();
-	virtual void V37();
-	virtual void V38();
-	virtual void V39();
-	virtual void V40();
-	virtual void V41();
-	virtual void V42();
-	virtual void V43();
-	virtual void V44();
-	virtual void V45();
-	virtual void V46();
-	virtual void V47();
-	virtual void V48();
-	virtual void V49();
+	virtual void InitializeData();
+	virtual void ClearData();
+	virtual void Load();
+	virtual void LoadPartial();
+	virtual void LoadEdit();
+	virtual void CreateDuplicateForm();
+	virtual void AddChange();
+	virtual void RemoveChange();
+	virtual void FindInFileFast();
+	virtual void CheckSaveGame();
+	virtual void SaveGame();
+	virtual void LoadGame();
+	virtual void InitLoadGame();
+	virtual void FinishLoadGame();
+	virtual void Revert();
+	virtual void InitItemImpl();
+	virtual void GetRevertFile();
+	virtual void GetDescriptionOwnerFile();
+	virtual void GetSavedFormType();
+	virtual void GetFormDetailedString();
+	virtual void GetKnown();
+	virtual void GetRandomAnim();
+	virtual void GetPlayable();
+	virtual void IsHeadingMarker();
+	virtual void IsHeadtrackMarker();
+	virtual void GetDangerous();
+	virtual void QHasCurrents();
+	virtual void GetObstacle();
+	virtual void QIsLODLandObject();
+	virtual void GetOnLocalMap();
+	virtual void GetMustUpdate();
+	virtual void SetOnLocalMap();
+	virtual void GetIgnoredBySandbox();
+	virtual void SetDelete();
+	virtual void SetAltered();
+	virtual void SaveObjectBound();
+	virtual void LoadObjectBound();
+	virtual void SavePreviewTransform();
+	virtual void LoadPreviewTransform();
+	virtual void IsBoundObject();
+	virtual void IsObject();
+	virtual void IsMagicItem();
+	virtual void IsWater();
 	virtual void V50();
 	virtual void V51();
-	virtual void V52();
-	virtual void V53();
-	virtual void V54();
-	virtual void V55();
-	virtual void V56();
-	virtual void V57();
-	virtual void V58();
-	virtual void V59();
-	virtual void V60();
-	virtual void V61();
-	virtual void V62();
-	virtual void V63();
-	virtual void V64();
-	virtual void V65();
-	virtual void V66();
-	virtual void V67();
-	virtual void V68();
-	virtual void V69();
-	virtual void V70();
-	virtual void V71();
-	virtual void V72();
-	virtual void V73();
-	virtual void V74();
-	virtual void V75();
+	virtual void GetRefCount();
+	virtual void GetTextForParsedSubTag();
+	virtual void Copy();
+	virtual void BelongsInGroup();
+	virtual void CreateGroupData();
+	virtual void GetFormEditorIDLength();
+	virtual void GetFormEditorID();
+	virtual void SetFormEditorID();
+	virtual void IsParentForm();
+	virtual void IsParentFormTree();
+	virtual void IsFormTypeChild();
+	virtual void LoopingActivate();
+	virtual void Activate();
+	virtual void SetFormID();
+	virtual void GetObjectTypeName();
+	virtual void QAvailableInGame();
+	virtual void GetObjectTemplate();
+	virtual void GetPreviewTransform();
+	virtual void GetSoundTagComponent();
+	virtual void GetFilledSlots();
+	virtual void GetFilledSlotsImpl();
+	virtual void GetDesirability();
+	virtual void Predestroy();
+	virtual void PreModelLoaderQueueing();
 	virtual void V76();
 	virtual void V77();
-	virtual void V78();
-	virtual void V79();
-	virtual void V80();
-	virtual void V81();
-	virtual void V82();
-	virtual void V83();
-	virtual void V84();
-	virtual void V85();
-	virtual void V86();
-	virtual void V87();
-	virtual void V88();
-	virtual void V89();
-	virtual void V90();
-	virtual void V91();
-	virtual void V92();
-	virtual void V93();
-	virtual void V94();
-	virtual void V95();
-	virtual void V96();
-	virtual void V97();
-	virtual void V98();
-	virtual void V99();
-	virtual void V100();
-	virtual void V101();
-	virtual void V102();
-	virtual void V103();
-	virtual void V104();
-	virtual void V105();
-	virtual void V106();
-	virtual void V107();
-	virtual void V108();
-	virtual void V109();
-	virtual void V110();
-	virtual void V111();
+	virtual void IsTalking();
+	virtual void ForceEditorLocation();
+	virtual void Update3DPosition();
+	virtual void UpdateSoundCallBack();
+	virtual void SetDialoguewithPlayer();
+	virtual void AddDynamicIdleCRC();
+	virtual void GetPreviousDynamicIdleCRCS();
+	virtual void GetFullLODRef();
+	virtual void SetFullLODRef();
+	virtual void GetSequencer();
+	virtual void QCanUpdateSync();
+	virtual void GetAllowPromoteToPersistent();
+	virtual void DoesFloat();
+	virtual void CheckForCurrentAliasPackage();
+	virtual void GetCurrentScene();
+	virtual void SetCurrentScene();
+	virtual void UpdateInDialogue();
+	virtual void GetExclusiveBranch();
+	virtual void SetExclusiveBranch();
+	virtual void StopCurrentDialogue();
+	virtual void FadeCurrentDialogue();
+	virtual void PauseCurrentDialogue();
+	virtual void ResumeCurrentDialogue();
+	virtual void SetActorCause();
+	virtual void GetActorCause();
+	virtual void GetActorWidthOrRefDiameter();
+	virtual void GetActorHeightOrRefBound();
+	virtual void GetStartingAngle();
+	virtual void GetStartingLocation();
+	virtual void SetStartingPosition();
+	virtual void UpdateRefLight();
+	virtual void RemoveItem();
+	virtual void AddWornOutfitImpl();
+	virtual void AddWornItem();
 	virtual void V112();
 	virtual void V113();
-	virtual void V114();
-	virtual void V115();
-	virtual void V116();
-	virtual void V117();
-	virtual void V118();
-	virtual void V119();
-	virtual void V120();
-	virtual void V121();
-	virtual void V122();
-	virtual void V123();
-	virtual void V124();
-	virtual void V125();
-	virtual void V126();
-	virtual void V127();
-	virtual void V128();
-	virtual void V129();
-	virtual void V130();
-	virtual void V131();
-	virtual void V132();
-	virtual void V133();
-	virtual void V134();
-	virtual void V135();
-	virtual void V136();
-	virtual void V137();
-	virtual void V138();
+	virtual void SetEquipStateLocked();
+	virtual void SendContainerChangedEvent();
+	virtual void UnequipArmorFromSlot();
+	virtual void RemoveAllObjectsWorn();
+	virtual void PostRemoveWornObject();
+	virtual void Set3DUpdateFlag();
+	virtual void ClearAll3DUpdateFlags();
+	virtual void AdjustItemWeight();
+	virtual void AddObjecttoContainer();
+	virtual void GetLookingAtLocation();
+	virtual void GetMagicCaster();
+	virtual void GetMagicTarget();
+	virtual void IsChild();
+	virtual void GetTemplateActorBase();
+	virtual void SetTemplateActorBase();
+	virtual void GetFaceNodeSkinned();
+	virtual void GetFaceNode();
+	virtual void ClampToGround();
+	virtual void DetachHavok();
+	virtual void InitHavok();
+	virtual void Load3D();
+	virtual void Release3DRelatedData();
+	virtual void Set3D();
+	virtual void ShouldBackgroundClone();
+	virtual void IsReadyForAttach();
 	virtual void V139();
 	virtual void V140();
-	virtual void V141();
-	virtual void V142();
-	virtual void V143();
-	virtual void V144();
-	virtual unsigned __int64 V145();
+	virtual void GetFullyLoaded3D();
+	virtual void Is3rdPersonVisible();
+	virtual void PopulateGraphProjectsToLoad();
+	virtual void GetTESModel();
+	virtual unsigned __int64 GetVisualsRace();
 };
 
 struct PowerArmorGeometry
@@ -1695,12 +1695,12 @@ struct PowerArmorGeometry
     unsigned char GetPowerArmorShouldBeVisible();
 };
 
-extern Type* pPlayer_2;
+extern Actor* pPlayer_2;
 unsigned __int64 PowerArmor_GetPowerArmorRace();
 
 unsigned char PowerArmorGeometry::GetPowerArmorShouldBeVisible()
 {
-	unsigned __int64 r0 = pPlayer_2->V145();
+	unsigned __int64 r0 = pPlayer_2->GetVisualsRace();
 	unsigned __int64 v0 = r0;
 	unsigned __int64 powerArmorRace = PowerArmor_GetPowerArmorRace();
 	unsigned __int64 v1 = powerArmorRace;
@@ -1808,7 +1808,7 @@ class PowerArmorGeometry;
 class NiNode;
 struct Type;
 struct Local10;
-class Type4_0;
+class BSAnimationGraphManager;
 struct Local8;
 class Type6_0;
 
@@ -1881,28 +1881,28 @@ public:
 	virtual void SetAppCulled(unsigned char);
 };
 
-class Member48_Type
+class IAnimationGraphManagerHolder
 {
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual unsigned char V4(void*);
+	virtual void NotifyAnimationGraphImpl();
+	virtual void EventSuccessfullyProcessed();
+	virtual void ModifyInitialAnimationStateImpl();
+	virtual unsigned char GetAnimationGraphManagerImpl(void*);
 };
 
 struct Type
 {
 	char pad00[0x48];
-	Member48_Type k48;
+	IAnimationGraphManagerHolder k48;
 };
 
 struct Local10
 {
-	Type4_0* p0;
+	BSAnimationGraphManager* p0;
 };
 
-class Type4_0
+class BSAnimationGraphManager
 {
 
 public:
@@ -1925,7 +1925,7 @@ public:
 
 extern Type* pPlayer_2;
 void ImageSpaceModifierInstanceForm_Stop_TESImageSpaceModifier(unsigned __int64);
-void BSAnimationGraphManager_RemoveDependentManager(Type4_0*, void*);
+void BSAnimationGraphManager_RemoveDependentManager(BSAnimationGraphManager*, void*);
 
 void PowerArmorGeometry::HidePipboyPAGeometry()
 {
@@ -1939,7 +1939,7 @@ void PowerArmorGeometry::HidePipboyPAGeometry()
 	ImageSpaceModifierInstanceForm_Stop_TESImageSpaceModifier(pPAPipboyEffect);
 	spplayerManager.p0 = 0;
 	spgeometryManager.p0 = 0;
-	unsigned char r2 = pPlayer_2->k48.V4(&spplayerManager);
+	unsigned char r2 = pPlayer_2->k48.GetAnimationGraphManagerImpl(&spplayerManager);
 	if ((unsigned char)r2)
 	{
 	unsigned char r3 = GetAnimationGraphManagerImpl(&spgeometryManager);
@@ -1956,7 +1956,7 @@ void PowerArmorGeometry::HidePipboyPAGeometry()
 	v1->V0(1);
 	}
 	}
-	Type4_0* v2 = spplayerManager.p0;
+	BSAnimationGraphManager* v2 = spplayerManager.p0;
 	if (v2)
 	{
 	if (!_InterlockedDecrement(&v2->u8))
@@ -2159,54 +2159,54 @@ BSEventNotifyControl PowerArmorGeometry::ProcessEvent(const ExitPowerArmor::Even
 
 // @f4 0x14127b480
 namespace ns_PowerArmorGeometry_HidePowerArmorGeometry {
-class Widget
+class NiAVObject
 {
 public:
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void v3();
     virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
-    virtual void v13();
-    virtual void v14();
-    virtual void v15();
-    virtual void v16();
-    virtual void v17();
-    virtual void v18();
-    virtual void v19();
-    virtual void v20();
-    virtual void v21();
-    virtual void v22();
-    virtual void v23();
-    virtual void v24();
-    virtual void v25();
-    virtual void v26();
-    virtual void v27();
-    virtual void v28();
-    virtual void v29();
-    virtual void v30();
-    virtual void v31();
-    virtual void v32();
-    virtual void v33();
-    virtual void v34();
-    virtual void v35();
-    virtual void v36();
-    virtual void v37();
-    virtual void v38();
-    virtual void v39();
-    virtual void v40();
-    virtual void v41();
-    virtual void v42();
-    virtual void v43();
-    virtual void v44();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
+    virtual void UpdateControllers();
+    virtual void PerformOp();
+    virtual void AttachProperty();
+    virtual void SetMaterialNeedsUpdate();
+    virtual void SetDefaultMaterialNeedsUpdateFlag();
     virtual void SetVisible(bool visible);
 };
 
@@ -2227,10 +2227,10 @@ struct PowerArmorGeometry
     char pad00[0xe8];
     NiNode* spPADashDials;                    // 0xe8
     char pad_f0[0x110 - 0xf0];
-    Widget* widget110;        // 0x110
-    Widget* widget118;        // 0x118
+    NiAVObject* widget110;        // 0x110
+    NiAVObject* widget118;        // 0x118
     char pad120[0x168 - 0x120];
-    Widget* widget168;        // 0x168
+    NiAVObject* widget168;        // 0x168
     char pad170[3];
     uint8_t bQueueInit;                    // 0x173
     uint8_t bPrevIsFirstPerson;                    // 0x174
@@ -3640,14 +3640,14 @@ namespace ns_PowerArmorHUDUtils_UpdateModStatusIndicator {
 
 namespace PowerArmorHUDUtils { void UpdateModStatusIndicator(); }
 
-struct LampSub {
+struct Actor {
     virtual void vt00();
     virtual float GetVariable(const BSFixedString& arName);
 };
 
 struct LampHolder {
     char pad00[0x58];
-    LampSub sub;
+    Actor sub;
 };
 
 struct IAnimationGraphManagerHolder {
@@ -4228,12 +4228,12 @@ struct BSGFxShaderFXTarget {
     char field_08[1];
 };
 
-class HitIndicator {
+class HUDComponentBase {
 public:
     virtual void* Destroy(uint32_t flags);
 };
 
-HitIndicator* HUDActionPointMeter_ctor(void* memory, void* parentField, void* arg);
+HUDComponentBase* HUDActionPointMeter_ctor(void* memory, void* parentField, void* arg);
 
 struct IndicatorArray {
     BSTSmallArrayHeapAllocator<256> allocator;
@@ -4261,22 +4261,22 @@ void HUDMenu::AddHUDObject(void* apMemberName)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x4e0, 0, false);
-    HitIndicator* indicator = memory ? HUDActionPointMeter_ctor(memory, parentField, apMemberName) : 0;
+    HUDComponentBase* indicator = memory ? HUDActionPointMeter_ctor(memory, parentField, apMemberName) : 0;
 
     IndicatorArray& list = HUDObjectsA;
     uint32_t index = list.base.AddUninitialized(BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<256> >(&list.allocator), list.allocator.capacity & 0x7fffffff, 8);
-    HitIndicator** slot = &static_cast<HitIndicator**>(list.allocator.Data())[index];
+    HUDComponentBase** slot = &static_cast<HUDComponentBase**>(list.allocator.Data())[index];
     if (slot) {
         *slot = indicator;
     } else if (indicator) {
         indicator->Destroy(1);
     }
-    HitIndicator* last = static_cast<HitIndicator**>(list.allocator.Data())[list.base.size - 1];
+    HUDComponentBase* last = static_cast<HUDComponentBase**>(list.allocator.Data())[list.base.size - 1];
 
     ActiveArray& active = ShaderFXObjectsA;
     uint32_t activeIndex = active.base.AddUninitialized(BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(&active.allocator), active.allocator.capacity, 8);
     if (activeIndex != 0xFFFFFFFF) {
-        HitIndicator** activeSlot = &static_cast<HitIndicator**>(active.allocator.data)[activeIndex];
+        HUDComponentBase** activeSlot = &static_cast<HUDComponentBase**>(active.allocator.data)[activeIndex];
         if (activeSlot) {
             *activeSlot = last;
         }
@@ -8570,27 +8570,27 @@ namespace ns_BSTArray_dtor_HUDComponentBase {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(void* allocator);
 void BSTArrayBase_dtor(void* base);
 
-class Object {
+class HUDComponentBase {
 public:
-    virtual ~Object();
+    virtual ~HUDComponentBase();
 };
 
 struct PtrArray {
     uint32_t capacity;
     uint32_t pad04;
-    Object** data;
+    HUDComponentBase** data;
     uint8_t inlineRest[0xf8];
     uint32_t size;
 
     uint32_t IsInline() const { return capacity >> 31; }
-    Object** Data() { return IsInline() ? (Object**)&data : data; }
+    HUDComponentBase** Data() { return IsInline() ? (HUDComponentBase**)&data : data; }
 };
 
 void BSTArray_dtor_HUDComponentBase(PtrArray* self)
 {
     if (self->Data()) {
         uint32_t count = self->size;
-        Object** item = self->Data();
+        HUDComponentBase** item = self->Data();
         if (count) {
             size_t n = count;
             do {

@@ -239,16 +239,16 @@ int CombatPathBuilder_lambda_1d2006d3_operator_call(unsigned char** owner, unsig
 
 // @f4 0x1411e2b00
 namespace ns_CombatRayCastPath_BuildPath_BSPathingLocation {
-struct RefObject {
+struct BSPathingRequest {
     virtual void Destroy(int) = 0;
-    long refCount; // +0x8
+    long uiRefCount; // +0x8
 };
 
-static inline void Release(RefObject* p)
+static inline void Release(BSPathingRequest* p)
 {
     if (p != 0)
     {
-        long n = _InterlockedDecrement(&p->refCount);
+        long n = _InterlockedDecrement(&p->uiRefCount);
         if (n == 0)
         {
             p->Destroy(1);
@@ -338,10 +338,10 @@ bool CombatRayCastPath::BuildPath(const BSPathingLocation& arStart, const BSPath
             atexit((void(__cdecl*)(void))&atexit_BSPathManager_QInstance_instance);
         }
         eResult = BSPathManager_GetRayCastPath(&BSPathManager_QInstance_instance, &spRequest, &StartLocation, &EndLocation, &nodeArray);
-        RefObject* oldRequest = (RefObject*)spRequest;
+        BSPathingRequest* oldRequest = (BSPathingRequest*)spRequest;
         if (oldRequest != 0)
         {
-            if (_InterlockedDecrement(&oldRequest->refCount) == 0)
+            if (_InterlockedDecrement(&oldRequest->uiRefCount) == 0)
             {
                 oldRequest->Destroy(1);
             }
@@ -382,10 +382,10 @@ bool CombatRayCastPath::BuildPath(const BSPathingLocation& arStart, const BSPath
             _InterlockedIncrement((long*)((uint8_t*)req + 8));
         }
         rayCastRequest.spRequest = req;
-        RefObject* oldPtr = (RefObject*)old;
+        BSPathingRequest* oldPtr = (BSPathingRequest*)old;
         if (oldPtr != 0)
         {
-            if (_InterlockedDecrement(&oldPtr->refCount) == 0)
+            if (_InterlockedDecrement(&oldPtr->uiRefCount) == 0)
             {
                 oldPtr->Destroy(1);
             }
@@ -400,10 +400,10 @@ bool CombatRayCastPath::BuildPath(const BSPathingLocation& arStart, const BSPath
         BSTArrayHeapAllocator_dtor(&rayCastRequest.PathNodeArray);
         BSPathingLocation_dtor(&rayCastRequest.EndLocation);
         BSPathingLocation_dtor(&rayCastRequest.StartLocation);
-        RefObject* lastPtr = (RefObject*)rayCastRequest.spRequest;
+        BSPathingRequest* lastPtr = (BSPathingRequest*)rayCastRequest.spRequest;
         if (lastPtr != 0)
         {
-            if (_InterlockedDecrement(&lastPtr->refCount) == 0)
+            if (_InterlockedDecrement(&lastPtr->uiRefCount) == 0)
             {
                 lastPtr->Destroy(1);
             }
@@ -927,14 +927,14 @@ public:
 
 struct NavmeshQuery {
     virtual void f0();
-    virtual void f1();
+    virtual void GetPotentialNavMeshInfoForLocation();
     virtual void f2();
     virtual void f3();
     virtual void f4();
     virtual void f5();
     virtual void f6();
-    virtual void f7();
-    virtual void f8();
+    virtual void GetSelectedDebugRef();
+    virtual void GetPathingDoorFromCollision();
     virtual float GetWaterHeight(BSPathingLocation& loc);
 };
 
@@ -1400,14 +1400,14 @@ class PathingSub
 {
 public:
     virtual void v0();
-    virtual void v1();
+    virtual void GetPotentialNavMeshInfoForLocation();
     virtual void v2();
     virtual void v3();
     virtual void v4();
     virtual void v5();
     virtual void v6();
-    virtual void v7();
-    virtual void v8();
+    virtual void GetSelectedDebugRef();
+    virtual void GetPathingDoorFromCollision();
     virtual float GetValue();   // 0x48
 };
 
@@ -1853,17 +1853,17 @@ public:
 };
 
 // Answers water heights for pathing.
-class Unknown_WaterInterface {
+class Pathing {
 public:
     virtual void Unk_00();
-    virtual void Unk_01();
+    virtual void GetPotentialNavMeshInfoForLocation();
     virtual void Unk_02();
     virtual void Unk_03();
     virtual void Unk_04();
     virtual void Unk_05();
     virtual void Unk_06();
-    virtual void Unk_07();
-    virtual void Unk_08();
+    virtual void GetSelectedDebugRef();
+    virtual void GetPathingDoorFromCollision();
     virtual float GetWaterHeight(const BSPathingLocation& arLocation);
 };
 
@@ -1876,7 +1876,7 @@ public:
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
-    Unknown_WaterInterface WaterInterface;
+    Pathing WaterInterface;
 };
 
 extern "C" Unknown_Manager* BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -2316,7 +2316,7 @@ extern float fCombatPathingGoalRayCastPathDistance_uValue_str;
 
 struct ScrapAllocator
 {
-    void* unk00;
+    void* BufferA;
     void* block;
     uint32_t capacity;
     uint32_t unk14;
@@ -2368,7 +2368,7 @@ void CombatPathBuilderStandard_ValidateStartAndGoal(CombatPathBuilder* builder)
     if (builder->status != 1)
     {
         EdgeArray edgeArray;
-        edgeArray.allocator.unk00 = 0;
+        edgeArray.allocator.BufferA = 0;
         edgeArray.allocator.block = 0;
         edgeArray.allocator.capacity = 0;
         BSTArrayBase_ctor(&edgeArray.base);
@@ -4074,20 +4074,20 @@ Unknown* Unknown::BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_ctor_C
 
 // @f4 0x1411e8210
 namespace ns_BSTSmartPointer_operator_assign_BSPathingRequest_CombatPathingRequest {
-struct RefCounted
+struct BSPathingRequest
 {
 	virtual void* Dtor(unsigned int auiFlags);
-	long iRefCount;
+	long uiRefCount;
 };
 
-RefCounted** BSTSmartPointer_operator_assign_BSPathingRequest_CombatPathingRequest(RefCounted** apThis, RefCounted* const* aRhs)
+BSPathingRequest** BSTSmartPointer_operator_assign_BSPathingRequest_CombatPathingRequest(BSPathingRequest** apThis, BSPathingRequest* const* aRhs)
 {
-	RefCounted* pNew = *aRhs;
-	RefCounted* pOld = *apThis;
+	BSPathingRequest* pNew = *aRhs;
+	BSPathingRequest* pOld = *apThis;
 	if (pNew)
-		_InterlockedIncrement(&pNew->iRefCount);
+		_InterlockedIncrement(&pNew->uiRefCount);
 	*apThis = pNew;
-	if (pOld && !_InterlockedDecrement(&pOld->iRefCount))
+	if (pOld && !_InterlockedDecrement(&pOld->uiRefCount))
 		pOld->Dtor(1);
 	return apThis;
 }
@@ -4145,7 +4145,7 @@ uint32_t BSTArray_Add_BSVirtualPathingNode_BSTSmallArrayHeapAllocator_112_BSNavm
 namespace ns_BSTArray_Add_BSVirtualPathingNode_BSPathingDoor {
 struct Object;
 struct Object2;
-struct Object3;
+struct BSPathingDoor;
 struct Object4;
 
 struct Object
@@ -4157,13 +4157,13 @@ struct Object
 
 struct Object2
 {
-    Object3* m0;
+    BSPathingDoor* m0;
 };
 
-struct Object3
+struct BSPathingDoor
 {
     virtual void* vf0(int);
-    int m8;
+    int uiRefCount;
 };
 
 struct Object4
@@ -4204,7 +4204,7 @@ int BSTArray_Add_BSVirtualPathingNode_BSPathingDoor(Object* apArg1, void* aP0, O
         tmp2 = aP2->m0;
         if (tmp2 != 0)
         {
-            _InterlockedIncrement((long*)&aP2->m0->m8);
+            _InterlockedIncrement((long*)&aP2->m0->uiRefCount);
         }
         float value4 = aP1->m4;
         tmp3.m0 = aP1->m0;
@@ -4213,10 +4213,10 @@ int BSTArray_Add_BSVirtualPathingNode_BSPathingDoor(Object* apArg1, void* aP0, O
         tmp3.m8 = value5;
         BSTArray_ConstructItems_BSPathingDoor(apArg1, result, 1, aP0, &tmp3, &tmp2);
     }
-    Object3* value7 = aP2->m0;
+    BSPathingDoor* value7 = aP2->m0;
     if (value7 != 0)
     {
-        if (_InterlockedDecrement((long*)&value7->m8) == 0)
+        if (_InterlockedDecrement((long*)&value7->uiRefCount) == 0)
         {
             value7->vf0(1);
         }
@@ -6608,9 +6608,9 @@ void BSNavmeshEdgeLocationArray::BSTArray_BSNavmeshEdgeLocation_BSTArrayHeapAllo
 // @f4 0x1411eaac0
 namespace ns_BSTArray_dtor_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAllocator {
 // A refcounted object: vtable at +0, refcount at +8.
-struct RefObject {
+struct BSNavmesh {
     virtual void Release(int flags);
-    long refCount;
+    long uiRefCount;
 };
 
 // The owning structure: an 8-byte lock, then the heap allocator block, then the element count.
@@ -6625,15 +6625,15 @@ extern void* BSTArrayBase_dtor(void* sizeField);
 
 void* BSTArray_dtor_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAllocator(BSTRefArray* self)
 {
-    RefObject** data = static_cast<RefObject**>(self->allocator.data);
+    BSNavmesh** data = static_cast<BSNavmesh**>(self->allocator.data);
     if (data) {
         unsigned int count = self->base.size;
         if (count != 0) {
-            RefObject** it = data;
+            BSNavmesh** it = data;
             size_t n = count;
             do {
-                RefObject* object = *it;
-                if (object && _InterlockedDecrement(&object->refCount) == 0) {
+                BSNavmesh* object = *it;
+                if (object && _InterlockedDecrement(&object->uiRefCount) == 0) {
                     object->Release(1);
                 }
                 ++it;
@@ -6814,21 +6814,21 @@ void BSRayCastPathRequest::BSRayCastPathRequest_dtor()
 
 // @f4 0x1411ead00
 namespace ns_BSTSmartPointer_operator_assign_CombatNavmeshSearch {
-struct RefCounted
+struct CombatNavmeshSearch
 {
 	virtual void* Dtor(unsigned int auiFlags);
-	long iRefCount;
+	long uiRefCount;
 };
 
-RefCounted** BSTSmartPointer_operator_assign_CombatNavmeshSearch(RefCounted** apThis, RefCounted* apRhs)
+CombatNavmeshSearch** BSTSmartPointer_operator_assign_CombatNavmeshSearch(CombatNavmeshSearch** apThis, CombatNavmeshSearch* apRhs)
 {
-	RefCounted* pOld = *apThis;
+	CombatNavmeshSearch* pOld = *apThis;
 	if (apRhs != pOld)
 	{
 		if (apRhs)
-			_InterlockedIncrement(&apRhs->iRefCount);
+			_InterlockedIncrement(&apRhs->uiRefCount);
 		*apThis = apRhs;
-		if (pOld && !_InterlockedDecrement(&pOld->iRefCount))
+		if (pOld && !_InterlockedDecrement(&pOld->uiRefCount))
 			pOld->Dtor(1);
 	}
 	return apThis;
@@ -6838,14 +6838,14 @@ RefCounted** BSTSmartPointer_operator_assign_CombatNavmeshSearch(RefCounted** ap
 // @f4 0x1411ead40
 namespace ns_BSTSmartPointer_operator_assign_CombatPathBuilder {
 // A reference-counted object; slot 0 is its deleting destructor.
-struct RefCounted {
+struct CombatPathingRequest {
     virtual void DeleteThis(uint32_t flags);
-    long refCount;  // 08
+    long uiRefCount;  // 08
 };
 
 // NiPointer / BSTSmartPointer.
 struct SmartPointer {
-    RefCounted* object;
+    CombatPathingRequest* object;
 
     SmartPointer* BSTSmartPointer_operator_assign_CombatPathBuilder(const SmartPointer& other);
 };
@@ -6853,16 +6853,16 @@ struct SmartPointer {
 // operator=: take a reference to the other pointer's object and release the old one.
 SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_CombatPathBuilder(const SmartPointer& aRhs)
 {
-    RefCounted* newObject = aRhs.object;
-    RefCounted* oldObject = object;
+    CombatPathingRequest* newObject = aRhs.object;
+    CombatPathingRequest* oldObject = object;
     if (newObject != oldObject)
     {
         if (newObject != NULL)
         {
-            _InterlockedIncrement(&newObject->refCount);
+            _InterlockedIncrement(&newObject->uiRefCount);
         }
         object = newObject;
-        if (oldObject != NULL && _InterlockedDecrement(&oldObject->refCount) == 0)
+        if (oldObject != NULL && _InterlockedDecrement(&oldObject->uiRefCount) == 0)
         {
             oldObject->DeleteThis(1);
         }
@@ -7355,9 +7355,9 @@ void BSNavmeshEdgeLocationArray::Clear(bool abFreeMemory)
 namespace ns_BSTArray_Clear_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAllocator {
 
 // A reference-counted object deleted through its virtual destructor.
-class ScrapArrayRefObject {
+class BSNavmesh {
 public: // members
-    virtual ~ScrapArrayRefObject();
+    virtual ~BSNavmesh();
 
     volatile long refCount;
 };
@@ -7373,12 +7373,12 @@ void BSScrapArrayAllocator_Deallocate(RefObjectScrapArray* array);  // frees the
 // src: reasoned name (releases every item, optionally frees the block, and empties the array)
 void BSTArray_Clear_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAllocator(RefObjectScrapArray* array, bool abFreeMemory)
 {
-    ScrapArrayRefObject** entry = static_cast<ScrapArrayRefObject**>(array->allocator.data);
+    BSNavmesh** entry = static_cast<BSNavmesh**>(array->allocator.data);
     if (entry) {
         if (array->base.size) {
             uint64_t remaining = array->base.size;
             do {
-                ScrapArrayRefObject* object = *entry;
+                BSNavmesh* object = *entry;
                 if (object && _InterlockedDecrement(&object->refCount) == 0)
                     delete object;
                 ++entry;
@@ -7947,9 +7947,9 @@ void BSTBTreePolicy_DeleteNode_BSNavmeshInfo(void* apArg1, void* apNode, uint8_t
 namespace ns_BSTArray_DestructItems_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAllocator {
 // src: modding community (NiRefObject: virtual destructor, reference count at +8); a local stand-in name, because this
 // unit already declares NiRefObject without the count
-class RefCountedObjectView {
+class BSNavmesh {
 public:
-    virtual ~RefCountedObjectView();
+    virtual ~BSNavmesh();
 
     volatile long refCount;  // 08
 };
@@ -7959,13 +7959,13 @@ class NiPointer {
 public:
     ~NiPointer()
     {
-        RefCountedObjectView* held = object;
+        BSNavmesh* held = object;
         if (held && _InterlockedDecrement(&held->refCount) == 0) {
             delete held;
         }
     }
 
-    RefCountedObjectView* object;
+    BSNavmesh* object;
 };
 
 // src: reasoned name. An array of NiPointers whose block sits at +8.

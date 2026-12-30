@@ -1259,18 +1259,18 @@ namespace ns_Scaleform_HashSetBase_dtor_FontMap {
 class MemoryManager {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void unk48();
     virtual void unk50();
-    virtual void unk58();
-    virtual void unk60(void* block);
+    virtual void Realloc();
+    virtual void Free(void* block);
 };
 
 extern HandleManager* Scaleform_Memory_pGlobalHeap;
@@ -1300,14 +1300,14 @@ void Scaleform_HashSetBase_dtor_FontMap(Table** self)
             if (slot.key != -2) {
                 RefObject* second = (RefObject*)(slot.ptr2 & ~(uintptr_t)3);
                 if (_InterlockedDecrement(&second->refCount) == 0)
-                    ((MemoryManager*)Scaleform_Memory_pGlobalHeap)->unk60(second);
+                    ((MemoryManager*)Scaleform_Memory_pGlobalHeap)->Free(second);
                 RefObject* first = (RefObject*)(slot.ptr1 & ~(uintptr_t)3);
                 if (_InterlockedDecrement(&first->refCount) == 0)
-                    ((MemoryManager*)Scaleform_Memory_pGlobalHeap)->unk60(first);
+                    ((MemoryManager*)Scaleform_Memory_pGlobalHeap)->Free(first);
                 slot.key = -2;
             }
         }
-        ((MemoryManager*)Scaleform_Memory_pGlobalHeap)->unk60(*self);
+        ((MemoryManager*)Scaleform_Memory_pGlobalHeap)->Free(*self);
         *self = 0;
     }
 }
@@ -1315,7 +1315,7 @@ void Scaleform_HashSetBase_dtor_FontMap(Table** self)
 
 // @f4 0x1422e4ae0
 namespace ns_Scaleform_StringLH_HashNode_dtor_FontMap {
-struct Allocator
+struct MemoryHeap
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -1332,7 +1332,7 @@ struct Allocator
     virtual void unknown060(void* refCounted);
 };
 
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct FontMapNode
 {
@@ -1356,7 +1356,7 @@ void Scaleform_StringLH_HashNode_dtor_FontMap(FontMapNode* object)
 // @f4 0x1422e4b30
 namespace ns_Scaleform_GFx_FontMap_dtor {
 struct FontMap;
-struct Object2;
+struct MemoryHeap;
 
 struct FontMap
 {
@@ -1365,24 +1365,24 @@ struct FontMap
     void* m18; // +0x18
 };
 
-struct Object2
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object2* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_GFx_State_vftable[];
 extern unsigned char Scaleform_GFx_FontMap_vftable[];
 void Scaleform_RefCountImplCore_dtor(FontMap*);
@@ -1395,7 +1395,7 @@ void Scaleform_GFx_FontMap_dtor(FontMap* apArg1)
     if (value != 0)
     {
         Scaleform_HashSetBase_dtor_FontMap(value);
-        Scaleform_Memory_pGlobalHeap->vf12(value);
+        Scaleform_Memory_pGlobalHeap->Free(value);
     }
     apArg1->m0 = Scaleform_GFx_State_vftable;
     Scaleform_RefCountImplCore_dtor(apArg1);
@@ -1699,9 +1699,9 @@ FontMap* Scaleform_GFx_FontMap_scalar_deleting_dtor(FontMap* state, int flags)
 
 // @f4 0x1422e4d60
 namespace ns_Scaleform_GFx_FontMapImpl_scalar_deleting_dtor {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -1718,7 +1718,7 @@ struct Object
     virtual void vf12(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_HashSetBase_dtor_FontMap(void*, int);
 
 void* Scaleform_GFx_FontMapImpl_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1765,7 +1765,7 @@ void Scaleform_HashSetBase_CheckExpand_FontMap(Container* object, void* pmemAddr
 
 // @f4 0x1422e4df0
 namespace ns_Scaleform_HashSetBase_Clear_FontMap {
-class Manager {
+class MemoryHeap {
 public:
     virtual void unk00();
     virtual void unk08();
@@ -1818,14 +1818,14 @@ void Scaleform_HashSetBase_Clear_FontMap(Table** self)
             if (slot.key != -2) {
                 Object* first = Untag(slot.first);
                 if (_InterlockedDecrement(&first->refCount) == 0)
-                    (*reinterpret_cast<Manager**>(&Scaleform_Memory_pGlobalHeap))->unk60(first);
+                    (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->unk60(first);
                 Object* second = Untag(slot.second);
                 if (_InterlockedDecrement(&second->refCount) == 0)
-                    (*reinterpret_cast<Manager**>(&Scaleform_Memory_pGlobalHeap))->unk60(second);
+                    (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->unk60(second);
                 slot.key = -2;
             }
         }
-        (*reinterpret_cast<Manager**>(&Scaleform_Memory_pGlobalHeap))->unk60(*self);
+        (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->unk60(*self);
         *self = 0;
     }
 }
@@ -1833,44 +1833,44 @@ void Scaleform_HashSetBase_Clear_FontMap(Table** self)
 
 // @f4 0x1422e4ea0
 namespace ns_Scaleform_HashsetCachedNodeEntry_Clear_FontMap {
-struct Allocator
+struct MemoryHeap
 {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void unknown048();
     virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060(void* refCounted);
+    virtual void Realloc();
+    virtual void Free(void* refCounted);
 };
 
 struct Entry
 {
     uint64_t unknown000;
-    uint8_t unknown008[0x8];
+    uint8_t CreateArena[0x8];
     void* unknown010;
     void* unknown018;
 };
 
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_HashsetCachedNodeEntry_Clear_FontMap(Entry* object)
 {
     void* node = object->unknown018;
     uintptr_t nodeBits = (uintptr_t)node & ~(uintptr_t)3;
     if (_InterlockedDecrement((long*)(nodeBits + 8)) == 0)
-        Scaleform_Memory_pGlobalHeap->unknown060((void*)nodeBits);
+        Scaleform_Memory_pGlobalHeap->Free((void*)nodeBits);
 
     void* otherNode = object->unknown010;
     uintptr_t otherBits = (uintptr_t)otherNode & ~(uintptr_t)3;
     if (_InterlockedDecrement((long*)(otherBits + 8)) == 0)
-        Scaleform_Memory_pGlobalHeap->unknown060((void*)otherBits);
+        Scaleform_Memory_pGlobalHeap->Free((void*)otherBits);
 
     object->unknown000 = (uint64_t)-2;
 }
@@ -1878,7 +1878,7 @@ void Scaleform_HashsetCachedNodeEntry_Clear_FontMap(Entry* object)
 
 // @f4 0x1422e4f20
 namespace ns_Scaleform_HashsetCachedNodeEntry_Free_FontMap {
-struct Allocator
+struct MemoryHeap
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -1903,7 +1903,7 @@ struct Entry
     void* unknown018;
 };
 
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_HashsetCachedNodeEntry_Free_FontMap(Entry* object)
 {

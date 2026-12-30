@@ -147,15 +147,15 @@ void VM::PushResult(Value* value)
 // @f4 0x14219aee0
 namespace ns_Scaleform_DelegatedFile_Read {
 struct Object;
-struct Object2;
+struct File;
 
 struct Object
 {
     uint8_t pad0[0x10];
-    Object2* m10; // +0x10
+    File* m10; // +0x10
 };
 
-struct Object2
+struct File
 {
     virtual void vf0();
     virtual void vf1();
@@ -7172,7 +7172,7 @@ namespace ns_Scaleform_GFx_AS3_Classes_ClassClass_SetupPrototype {
 struct ClassClass;
 struct Traits;
 struct Object3;
-struct Object4;
+struct Object;
 struct Object5;
 
 struct ClassClass
@@ -7181,7 +7181,7 @@ struct ClassClass
     uint8_t pad8[0x20];
     Traits* pTraits; // +0x28
     uint8_t pad30[0x18];
-    Object4* pPrototype; // +0x48
+    Object* pPrototype; // +0x48
     void SetupPrototype();
 };
 
@@ -7196,7 +7196,7 @@ struct Object3
     void* m0; // +0x0
 };
 
-struct Object4
+struct Object
 {
     uint8_t pad0[0x20];
     int m20; // +0x20
@@ -7230,7 +7230,7 @@ void ClassClass::SetupPrototype()
             if ((((unsigned __int64)pPrototype) & 1) != 0)
             {
                 void* value3 = result->m0;
-                pPrototype = (Object4*)((uint8_t*)pPrototype - 1);
+                pPrototype = (Object*)((uint8_t*)pPrototype - 1);
                 value8 = value3;
             }
             else
@@ -7248,7 +7248,7 @@ void ClassClass::SetupPrototype()
             }
             value9 = value8;
         }
-        pPrototype = (Object4*)value9;
+        pPrototype = (Object*)value9;
         value10 = value9;
     }
     Object5* value11 = m0;
@@ -9074,15 +9074,15 @@ void Scaleform_GFx_AS3_Instances_fl_XML_ToString(XML* apArg1, void* buf)
 // @f4 0x1421a24c0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_XMLAttr_ToString {
 struct XMLAttr;
-struct Object2;
+struct ASStringNode;
 
 struct XMLAttr
 {
     uint8_t pad0[0x58];
-    Object2* Data; // +0x58
+    ASStringNode* Data; // +0x58
 };
 
-struct Object2
+struct ASStringNode
 {
     void* m0; // +0x0
     uint8_t pad8[0x18];
@@ -9153,7 +9153,7 @@ void Scaleform_GFx_AS3_Instances_fl_XMLComment_ToString(XMLComment* object, Stri
 
 // @f4 0x1421a2500
 namespace ns_Scaleform_GFx_AS3_Instances_fl_XMLElement_ToString {
-struct Child {
+struct XML {
     virtual void unk00() = 0;
     virtual void unk08() = 0;
     virtual void unk10() = 0;
@@ -9211,7 +9211,7 @@ struct XMLElement {
     virtual void unkc0() = 0;
     virtual void unkc8(void* arg, uint32_t value, uint32_t extra, uint64_t index) = 0;
     uint8_t unk08Pad[0x80];
-    Child** children;
+    XML** children;
     uint64_t childCount;
 };
 
@@ -9222,7 +9222,7 @@ void Scaleform_GFx_AS3_Instances_fl_XMLElement_ToString(XMLElement* object, void
     if (Scaleform_GFx_AS3_Instances_fl_XMLElement_HasSimpleContent(object, buf, ident)) {
         uint64_t count = object->childCount;
         for (uint64_t index = 0; index < count; ++index) {
-            Child* child = object->children[index];
+            XML* child = object->children[index];
             if (child->unkd0() == 2)
                 child->unkc0(buf, ident);
         }
@@ -9268,8 +9268,8 @@ struct HashTable
 struct ASStringNode
 {
     const char* text;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pManager;
+    uint64_t pNextAlloc;
     uint32_t refCount;
 };
 
@@ -9278,30 +9278,30 @@ struct ASString
     ASStringNode* node;
 };
 
-struct StringManagerHolder
+struct StringManager
 {
     uint64_t unk00[65];
     void* manager;
 };
 
-struct GlobalData
+struct VM
 {
     uint64_t unk00[2];
-    StringManagerHolder* stringManager;
+    StringManager* stringManager;
     uint64_t unk18[3];
     void* heap;
 };
 
-struct VMHolder
+struct Traits
 {
     uint64_t unk00[16];
-    GlobalData* global;
+    VM* global;
 };
 
 struct Array
 {
     uint64_t unk00[5];
-    VMHolder* vm;
+    Traits* vm;
     uint64_t unk30[2];
     uint64_t length;
     uint64_t sparseMin;
@@ -9388,7 +9388,7 @@ ASString* Array::ToStringInternal(ASString* result,
     }
 
     const char* text = buff.data ? buff.data : &str_empty;
-    StringManagerHolder* holder = vm->global->stringManager;
+    StringManager* holder = vm->global->stringManager;
     void* mgr = holder->manager;
     ASStringNode* node = Scaleform_GFx_ASStringManager_CreateStringNode_char_uint64_2(mgr, text, buff.length);
     ++node->refCount;
@@ -9571,14 +9571,14 @@ void Scaleform_GFx_AS3_Instances_fl_XMLAttr_ToXMLString(XMLAttr* apArg1, void* b
 namespace ns_Scaleform_GFx_AS3_Instances_fl_XMLComment_ToXMLString {
 struct XMLComment;
 struct Object2;
-struct Object3;
+struct ASStringNode;
 
 struct XMLComment
 {
     uint8_t pad0[0x28];
     void* pTraits; // +0x28
     uint8_t pad30[0x10];
-    Object3* Text; // +0x40
+    ASStringNode* Text; // +0x40
 };
 
 struct Object2
@@ -9588,7 +9588,7 @@ struct Object2
     int m54; // +0x54
 };
 
-struct Object3
+struct ASStringNode
 {
     void* m0; // +0x0
     uint8_t pad8[0x18];
@@ -9625,11 +9625,11 @@ struct XMLProcInstr
 {
     void ToXMLString(void* buf, int ident);
     uint8_t pad0[0x28];
-    void* m28; // +0x28
+    void* pTraits_pObject; // +0x28
     uint8_t pad30[0x10];
-    ASStringNode* m40; // +0x40
+    ASStringNode* Text_pNode; // +0x40
     uint8_t pad48[0x8];
-    Object4* m50; // +0x50
+    Object4* Data_pNode; // +0x50
 };
 
 struct Object2
@@ -9661,15 +9661,15 @@ void* Scaleform_GFx_AS3_Instances_fl_XML_AppendIdent(void*, int);
 // src: PC_PDB_2019 0x1421a3970
 void XMLProcInstr::ToXMLString(void* buf, int ident)
 {
-    Object2* result = (Object2*)(Scaleform_GFx_AS3_Traits_GetConstructor_AS3_All(this->m28, buf, ident));
+    Object2* result = (Object2*)(Scaleform_GFx_AS3_Traits_GetConstructor_AS3_All(this->pTraits_pObject, buf, ident));
     if ((result->m54 >= 0 && result->m53 != 0) && ident > 0)
     {
         Scaleform_GFx_AS3_Instances_fl_XML_AppendIdent(buf, ident);
     }
     Scaleform_StringBuffer_AppendString_char(buf, "<\077", 2);
-    Scaleform_StringBuffer_AppendString_char(buf, this->m40->m0, this->m40->m20);
+    Scaleform_StringBuffer_AppendString_char(buf, this->Text_pNode->m0, this->Text_pNode->m20);
     Scaleform_StringBuffer_AppendChar(buf, 0x20);
-    Scaleform_StringBuffer_AppendString_char(buf, this->m50->m0, this->m50->m20);
+    Scaleform_StringBuffer_AppendString_char(buf, this->Data_pNode->m0, this->Data_pNode->m20);
     Scaleform_StringBuffer_AppendString_char(buf, "\077>", 2);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_XMLProcInstr_ToXMLString
@@ -10871,7 +10871,7 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_GlobalObjectCPP_describeType {
 struct GlobalObjectCPP;
 struct Object2;
 struct Object3;
-struct Object4;
+struct XMLSupport;
 
 struct GlobalObjectCPP
 {
@@ -10889,27 +10889,27 @@ struct Object2
 struct Object3
 {
     uint8_t pad0[0x38];
-    Object4* m38; // +0x38
+    XMLSupport* m38; // +0x38
 };
 
-struct Object4
+struct XMLSupport
 {
-    virtual void vf0();
+    virtual void ForEachChild_GC();
     virtual void vf1();
-    virtual void vf2();
+    virtual void Finalize_GC();
     virtual void vf3();
     virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9(void*, void*, void*);
+    virtual void EqualsXMLList();
+    virtual void EqualsQName();
+    virtual void Add();
+    virtual void ToXMLString();
+    virtual void DescribeType(void*, void*, void*);
 };
 
 
 void GlobalObjectCPP::describeType(void* result, void* value)
 {
-    m28->m80->m38->vf9(m28->m80, result, value);
+    m28->m80->m38->DescribeType(m28->m80, result, value);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_GlobalObjectCPP_describeType
 
@@ -11593,7 +11593,7 @@ struct GlobalObjectCPP;
 struct Object2;
 struct Object3;
 struct Object4;
-struct Object5;
+struct MovieImpl;
 struct Object6;
 
 struct GlobalObjectCPP
@@ -11618,23 +11618,23 @@ struct Object3
 struct Object4
 {
     uint8_t pad0[0x10];
-    Object5* m10; // +0x10
+    MovieImpl* m10; // +0x10
 };
 
-struct Object5
+struct MovieImpl
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual int vf11(void*);
+    virtual void GetMovieDef();
+    virtual void GetCurrentFrame();
+    virtual void HasLooped();
+    virtual void GotoFrame();
+    virtual void GotoLabeledFrame();
+    virtual void SetPlayState();
+    virtual void GetPlayState();
+    virtual void IsValid();
+    virtual void SetVisible();
+    virtual void GetVisible();
+    virtual int GetASTimerMs(void*);
 };
 
 struct Object6
@@ -11645,7 +11645,7 @@ struct Object6
 
 void GlobalObjectCPP::getTimer(Object6* result)
 {
-    result->m0 = m28->m80->m2d0->m10->vf11(result);
+    result->m0 = m28->m80->m2d0->m10->GetASTimerMs(result);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_GlobalObjectCPP_getTimer
 
@@ -12091,29 +12091,29 @@ struct Object2;
 
 struct FunctionBase
 {
-    virtual void vf0();
+    virtual void ForEachChild_GC();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
-    virtual void vf21();
-    virtual int vf22(void*);
+    virtual void Finalize_GC();
+    virtual void SetProperty();
+    virtual void GetProperty();
+    virtual void GetDynamicProperty();
+    virtual void HasProperty();
+    virtual void GetDescendants();
+    virtual void DeleteProperty();
+    virtual void Call();
+    virtual void ExecutePropertyUnsafe();
+    virtual void AS3Constructor();
+    virtual void Construct();
+    virtual void InitInstance();
+    virtual void AddDynamicSlotValuePair();
+    virtual void GetNextPropertyName();
+    virtual void GetNextDynPropIndex();
+    virtual void GetNextPropertyValue();
+    virtual void FindDynamicSlot();
+    virtual void InitializeOnDemand();
+    virtual void ExecuteUnsafe();
+    virtual void Execute();
+    virtual int GetMaxParamNum(void*);
     void lengthGet(Object2* apArg2);
 };
 
@@ -12125,7 +12125,7 @@ struct Object2
 
 void FunctionBase::lengthGet(Object2* result)
 {
-    result->m0 = vf22(result);
+    result->m0 = GetMaxParamNum(result);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_FunctionBase_lengthGet
 
@@ -15279,18 +15279,18 @@ struct VTab
 
 struct XMLSupport
 {
-    virtual void* v0() = 0;
+    virtual void* ForEachChild_GC() = 0;
     virtual void* v1() = 0;
-    virtual void* v2() = 0;
+    virtual void* Finalize_GC() = 0;
     virtual void* v3() = 0;
     virtual void* v4() = 0;
-    virtual void* v5() = 0;
-    virtual void* v6() = 0;
-    virtual void* v7() = 0;
-    virtual void* v8() = 0;
-    virtual void* v9() = 0;
-    virtual void* v10() = 0;
-    virtual void* v11() = 0;
+    virtual void* EqualsXMLList() = 0;
+    virtual void* EqualsQName() = 0;
+    virtual void* Add() = 0;
+    virtual void* ToXMLString() = 0;
+    virtual void* DescribeType() = 0;
+    virtual void* GetClassTraitsXML() = 0;
+    virtual void* GetITraitsXML() = 0;
     virtual void* getClassTraits() = 0;
 };
 
@@ -15393,7 +15393,7 @@ void XML::prototypeGet(SPtr& result)
 // @f4 0x1421a71c0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_XMLList_prototypeGet {
 struct XMLList;
-struct Object2;
+struct ASStringNode;
 struct Object3;
 struct Object4;
 struct Object5;
@@ -15405,12 +15405,12 @@ struct XMLList
     void* pTraits;
     uint8_t pad30[0x10];
     void* TargetObject;
-    Object2* TargetProperty;
+    ASStringNode* TargetProperty;
     void* TargetNamespace;
     void prototypeGet(Object5* apArg2);
 };
 
-struct Object2
+struct ASStringNode
 {
     uint8_t pad0[0x18];
     int refCount;
@@ -15462,7 +15462,7 @@ void XMLList::prototypeGet(Object5* apArg2)
 
     if (targetNamespace != 0 && TargetObject != 0 && TargetProperty != 0)
     {
-        Object2* targetProperty = TargetProperty;
+        ASStringNode* targetProperty = TargetProperty;
         ++targetProperty->refCount;
         void* targetObject = TargetObject;
         result = Scaleform_GFx_AS3_Traits_Alloc(traits);

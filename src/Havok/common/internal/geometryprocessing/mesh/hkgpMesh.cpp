@@ -238,7 +238,7 @@ __m128 quadAcos(__m128 xx) {
 namespace ns_hkgpMesh_dtor {
 struct hkgpMesh;
 struct Object2;
-struct Object3;
+struct hkMemoryAllocator;
 struct Object4;
 struct Object5;
 
@@ -270,13 +270,13 @@ struct Object2
     int mc; // +0xc
 };
 
-struct Object3
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void* vf4(void*, int);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void* bufFree(void*, int);
 };
 
 struct Object4
@@ -288,8 +288,8 @@ struct Object4
 struct Object5
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void* vf2(void*, int);
+    virtual void blockAlloc();
+    virtual void* blockFree(void*, int);
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
@@ -316,19 +316,19 @@ void* hkgpMesh_dtor(hkgpMesh* apArg1)
         apArg1->m_trianglesTree->m8 = 0;
         if (value3 >= 0)
         {
-            ((Object3*)hkContainerHeapAllocator_s_alloc)->vf4(value2->m0, (value3 & 0x3fffffff) * 0x40);
+            ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(value2->m0, (value3 & 0x3fffffff) * 0x40);
         }
         value2->m0 = 0;
         value2->mc = 0x80000000;
         Object4* result3 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        result3->m58->vf2(value2, 0x28);
+        result3->m58->blockFree(value2, 0x28);
         value7 = value2;
     }
     int value8 = apArg1->m_planeRoots_m_capacityAndFlags;
     apArg1->m_planeRoots_m_size = 0;
     if (value8 >= 0)
     {
-        ((Object3*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_planeRoots_m_data, (value8 & 0x3fffffff) * 8);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_planeRoots_m_data, (value8 & 0x3fffffff) * 8);
     }
     apArg1->m_planeRoots_m_data = 0;
     apArg1->m_planeRoots_m_capacityAndFlags = 0x80000000;
@@ -336,7 +336,7 @@ void* hkgpMesh_dtor(hkgpMesh* apArg1)
     apArg1->m_planes_m_size = 0;
     if (value10 >= 0)
     {
-        ((Object3*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_planes_m_data, (value10 & 0x3fffffff) * 0x10);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_planes_m_data, (value10 & 0x3fffffff) * 0x10);
     }
     apArg1->m_planes_m_data = 0;
     apArg1->m_planes_m_capacityAndFlags = 0x80000000;
@@ -344,7 +344,7 @@ void* hkgpMesh_dtor(hkgpMesh* apArg1)
     apArg1->m_randSamples_m_size = 0;
     if (value12 >= 0)
     {
-        ((Object3*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_randSamples_m_data, (value12 & 0x3fffffff) * 0x10);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_randSamples_m_data, (value12 & 0x3fffffff) * 0x10);
     }
     apArg1->m_randSamples_m_data = 0;
     (&apArg1->m_randSamples_m_capacityAndFlags)[0] = 0x80000000;
@@ -362,7 +362,7 @@ void* hkgpMesh_dtor(hkgpMesh* apArg1)
 namespace ns_hkgpMesh_reset {
 struct hkgpMesh;
 struct Object2;
-struct Object3;
+struct hkMemoryAllocator;
 
 struct hkgpMesh
 {
@@ -386,13 +386,13 @@ struct Object2
     void* m20; // +0x20
 };
 
-struct Object3
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4(void*, int);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void*, int);
 };
 
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
@@ -410,7 +410,7 @@ void hkgpMesh_reset(hkgpMesh* apArg1)
     apArg1->m_trianglesTree->m8 = 0;
     if (value5 >= 0)
     {
-        ((Object3*)hkContainerHeapAllocator_s_alloc)->vf4(value4->m0, (value5 & 0x3fffffff) * 0x40);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(value4->m0, (value5 & 0x3fffffff) * 0x40);
     }
     value4->m0 = 0;
     (&value4->mc)[0] = 0x80000000;
@@ -4704,13 +4704,13 @@ void hkArrayUtil::destruct<EdgeArray>(EdgeArray* t, int n, hkTrait::TraitBool<0>
 
 // @f4 0x141959ce0
 namespace ns_hkArrayUtil_destruct_hkgpTriangulatorBase {
-class Object {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t size);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t size);
 };
 
 struct Item {
@@ -4728,9 +4728,9 @@ struct ItemList {
 
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 
-static inline Object* GlobalAllocator()
+static inline hkMemoryAllocator* GlobalAllocator()
 {
-    return reinterpret_cast<Object*>(hkContainerHeapAllocator_s_alloc);
+    return reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc);
 }
 
 void hkArrayUtil_destruct_hkgpTriangulatorBase(ItemList* t, uint32_t n)
@@ -4740,7 +4740,7 @@ void hkArrayUtil_destruct_hkgpTriangulatorBase(ItemList* t, uint32_t n)
         uint32_t capacity = list.capacity;
         list.size = 0;
         if ((int)capacity >= 0)
-            GlobalAllocator()->unk20(list.data, (capacity & 0x3fffffff) * 32);
+            GlobalAllocator()->bufFree(list.data, (capacity & 0x3fffffff) * 32);
         list.data = 0;
         list.capacity = 0x80000000;
     }
@@ -4749,26 +4749,26 @@ void hkArrayUtil_destruct_hkgpTriangulatorBase(ItemList* t, uint32_t n)
 
 // @f4 0x141959d60
 namespace ns_hkArrayUtil_destruct_hkgpMesh {
-class Object {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t size);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t size);
 };
 
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 
 void hkArrayUtil_destruct_hkgpMesh(ItemList* t, uint32_t n)
 {
-    Object* allocator = reinterpret_cast<Object*>(hkContainerHeapAllocator_s_alloc);
+    hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc);
     for (int index = (int)n - 1; index >= 0; --index) {
         ItemList& list = t[index];
         uint32_t capacity = list.capacity;
         list.size = 0;
         if ((int)capacity >= 0)
-            allocator->unk20(list.data, (capacity & 0x3fffffff) * 40);
+            allocator->bufFree(list.data, (capacity & 0x3fffffff) * 40);
         list.data = 0;
         list.capacity = 0x80000000;
     }
@@ -8080,11 +8080,11 @@ namespace ns_hkcdTreeQueriesStacks_Dynamic_dtor_DynamicStoragePtr {
 // src: placeholder name for hkLocalArray destructor hkcdTreeQueriesStacks_Dynamic_dtor_hkcdDynamicTree (hkLifoAllocator inline blockFree; shape from local disassembly)
 extern "C" __declspec(dllimport) void *__stdcall TlsGetValue(unsigned long index);
 extern unsigned int hkMemoryRouter_s_memoryRouter;
-struct hkMemoryAllocatorStub {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+struct hkMemoryAllocator {
+    virtual void v0(); virtual void blockAlloc(); virtual void blockFree(); virtual void bufAlloc();
     virtual void bufFree(void *p, int numBytes);
 };
-struct hkContainerHeapAllocatorStub : hkMemoryAllocatorStub { };
+struct hkContainerHeapAllocatorStub : hkMemoryAllocator { };
 extern hkContainerHeapAllocatorStub hkContainerHeapAllocator_s_alloc;
 class hkLifoAllocator {
 public:
@@ -8114,7 +8114,7 @@ hkLocalArrayStub::~hkLocalArrayStub()
     ((hkLifoAllocator *)TlsGetValue(hkMemoryRouter_s_memoryRouter))->blockFree(m_localMemory, numBytes);
     m_size = 0;
     if (m_capacityAndFlags >= 0)
-        static_cast<hkMemoryAllocatorStub &>(hkContainerHeapAllocator_s_alloc).bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * (1 << 4));
+        static_cast<hkMemoryAllocator &>(hkContainerHeapAllocator_s_alloc).bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * (1 << 4));
     m_data = 0;
     m_capacityAndFlags = 0x80000000;
 }
@@ -8123,12 +8123,12 @@ hkLocalArrayStub::~hkLocalArrayStub()
 // @f4 0x141960ce0
 namespace ns_hkGeometryProcessing_HashTable_dtor_hkgpTriangulatorBase {
 // The engine's memory manager: releases a block of the given size.
-class MemoryAllocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void Free(void* block, uint32_t size);
 };
 
@@ -8140,9 +8140,9 @@ struct ListArray {
 
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 
-static inline MemoryAllocator* Allocator()
+static inline hkMemoryAllocator* Allocator()
 {
-    return reinterpret_cast<MemoryAllocator*>(hkContainerHeapAllocator_s_alloc);
+    return reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc);
 }
 
 void hkGeometryProcessing_HashTable_dtor_hkgpTriangulatorBase(ListArray* array)
@@ -8215,12 +8215,12 @@ hkArray::~hkArray() {
 // @f4 0x141960e60
 namespace ns_hkGeometryProcessing_HashTable_dtor_hkgpMeshInternals {
 // The engine's memory manager: releases a block of the given size.
-class MemoryAllocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void Free(void* block, uint32_t size);
 };
 
@@ -8232,9 +8232,9 @@ struct ListArray {
 
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 
-static inline MemoryAllocator* Allocator()
+static inline hkMemoryAllocator* Allocator()
 {
-    return reinterpret_cast<MemoryAllocator*>(hkContainerHeapAllocator_s_alloc);
+    return reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc);
 }
 
 void hkGeometryProcessing_HashTable_dtor_hkgpMeshInternals(ListArray* array)
@@ -8311,7 +8311,7 @@ class hkContainerHeapAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
+	virtual void blockAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 
@@ -8405,7 +8405,7 @@ class hkContainerHeapAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
+	virtual void blockAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 
@@ -8452,7 +8452,7 @@ class hkContainerHeapAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
+	virtual void blockAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 
@@ -8960,12 +8960,12 @@ template struct hkArray<Elem>;
 // @f4 0x1419617c0
 namespace ns_hkArray_dtor_hkgpMeshBase_Edge_hkContainerHeapAllocator_hkgpMesh_2 {
 // The engine's memory manager: releases a block of the given size.
-class MemoryAllocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void Free(void* block, uint32_t size);
 };
 
@@ -8977,9 +8977,9 @@ struct ListArray {
 
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 
-static inline MemoryAllocator* Allocator()
+static inline hkMemoryAllocator* Allocator()
 {
-    return reinterpret_cast<MemoryAllocator*>(hkContainerHeapAllocator_s_alloc);
+    return reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc);
 }
 
 void hkArray_dtor_hkgpMeshBase(ListArray* array)
@@ -9006,12 +9006,12 @@ void hkArray_dtor_hkgpMeshBase(ListArray* array)
 // @f4 0x141961880
 namespace ns_hkArray_dtor_hkgpMesh_3 {
 // The engine's memory manager: releases a block of the given size.
-class MemoryAllocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void Free(void* block, uint32_t size);
 };
 
@@ -9023,9 +9023,9 @@ struct ListArray {
 
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 
-static inline MemoryAllocator* Allocator()
+static inline hkMemoryAllocator* Allocator()
 {
-    return reinterpret_cast<MemoryAllocator*>(hkContainerHeapAllocator_s_alloc);
+    return reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc);
 }
 
 void hkArray_dtor_hkgpTriangulatorBase(ListArray* array)
@@ -9139,12 +9139,12 @@ hkArray<hkArray<hkgpMesh::SingleEdge, hkContainerHeapAllocator>, hkContainerHeap
 // @f4 0x141961a00
 namespace ns_hkArray_dtor_hkgpMeshInternals {
 // The engine's memory manager: releases a block of the given size.
-class MemoryAllocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void Free(void* block, uint32_t size);
 };
 
@@ -9156,9 +9156,9 @@ struct ListArray {
 
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 
-static inline MemoryAllocator* Allocator()
+static inline hkMemoryAllocator* Allocator()
 {
-    return reinterpret_cast<MemoryAllocator*>(hkContainerHeapAllocator_s_alloc);
+    return reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc);
 }
 
 void hkArray_dtor_hkgpMeshInternals(ListArray* array)
@@ -9185,7 +9185,7 @@ void hkArray_dtor_hkgpMeshInternals(ListArray* array)
 // @f4 0x141961bf0
 namespace ns_hkInplaceArray_int_8_hkContainerHeapAllocator_dtor {
 // The heap every buffer's block comes from: an object with a virtual free entry.
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -9194,7 +9194,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-extern Allocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 // Frees the buffer's block and marks the buffer empty.
 void hkInplaceArray_int_8_hkContainerHeapAllocator_dtor(ValueBuffer* buffer)
@@ -9204,7 +9204,7 @@ void hkInplaceArray_int_8_hkContainerHeapAllocator_dtor(ValueBuffer* buffer)
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
-        Allocator* allocator = &hkContainerHeapAllocator_s_alloc;
+        hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
         allocator->Deallocate(buffer->data, bytes);
     }
     buffer->data = 0;
@@ -9341,11 +9341,11 @@ namespace ns_hkLocalArray_dtor_DynamicStoragePtr {
 // src: placeholder name for hkLocalArray destructor hkLocalArray_dtor_hkcdDynamicTree (hkLifoAllocator inline blockFree; shape from local disassembly)
 extern "C" __declspec(dllimport) void *__stdcall TlsGetValue(unsigned long index);
 extern unsigned int hkMemoryRouter_s_memoryRouter;
-struct hkMemoryAllocatorStub {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+struct hkMemoryAllocator {
+    virtual void v0(); virtual void blockAlloc(); virtual void blockFree(); virtual void bufAlloc();
     virtual void bufFree(void *p, int numBytes);
 };
-struct hkContainerHeapAllocatorStub : hkMemoryAllocatorStub { };
+struct hkContainerHeapAllocatorStub : hkMemoryAllocator { };
 extern hkContainerHeapAllocatorStub hkContainerHeapAllocator_s_alloc;
 class hkLifoAllocator {
 public:
@@ -9375,7 +9375,7 @@ hkLocalArrayStub::~hkLocalArrayStub()
     ((hkLifoAllocator *)TlsGetValue(hkMemoryRouter_s_memoryRouter))->blockFree(m_localMemory, numBytes);
     m_size = 0;
     if (m_capacityAndFlags >= 0)
-        static_cast<hkMemoryAllocatorStub &>(hkContainerHeapAllocator_s_alloc).bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * (1 << 4));
+        static_cast<hkMemoryAllocator &>(hkContainerHeapAllocator_s_alloc).bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * (1 << 4));
     m_data = 0;
     m_capacityAndFlags = 0x80000000;
 }
@@ -9505,7 +9505,7 @@ void hkgpAbstractMesh_dtor_hkgpMeshBase(MeshObject* self)
 // @f4 0x141962250
 namespace ns_hkgpTriangulatorBase_EdgeDataPolicy_EdgeDataValue_dtor {
 struct Object;
-struct Object2;
+struct hkMemoryAllocator;
 
 struct Object
 {
@@ -9515,13 +9515,13 @@ struct Object
     int m14; // +0x14
 };
 
-struct Object2
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4(void*, int);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void*, int);
 };
 
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
@@ -9532,7 +9532,7 @@ void hkgpTriangulatorBase_EdgeDataPolicy_EdgeDataValue_dtor(Object* apArg1)
     apArg1->m10 = 0;
     if (value >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m8, (value & 0x3fffffff) * 8);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m8, (value & 0x3fffffff) * 8);
         apArg1->m8 = 0;
         apArg1->m14 = 0x80000000;
         return;
@@ -9776,7 +9776,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -9786,7 +9786,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hkgpMesh_operator_new(unsigned long long nbytes)
@@ -10400,15 +10400,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkgpJobQueue_IJob_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 void* target(void* self, uint32_t flags) {
@@ -10426,11 +10426,11 @@ namespace ns_hkgpTriangulatorBase_DefaultEdgeData_scalar_deleting_dtor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
-struct HeapAlloc {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
@@ -10438,7 +10438,7 @@ extern "C" void* hkContainerHeapAllocator_s_alloc[];
 
 struct TlsAlloc {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
@@ -10452,7 +10452,7 @@ hkArr* target(hkArr* self, uint32_t flags) {
     uint32_t cap = self->capAndFlags;
     self->size = 0;
     if ((cap & 0x80000000u) == 0) {
-        reinterpret_cast<HeapAlloc*>(hkContainerHeapAllocator_s_alloc)->Free(self->data, static_cast<uint32_t>((cap & 0x3fffffffu) * static_cast<size_t>(8)));
+        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->Free(self->data, static_cast<uint32_t>((cap & 0x3fffffffu) * static_cast<size_t>(8)));
     }
     self->data = nullptr;
     self->capAndFlags = 0x80000000u;
@@ -10548,11 +10548,11 @@ namespace ns_hkcdDynamicTree_Tree_scalar_deleting_dtor_DynamicStoragePtr {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
-struct HeapAlloc {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
@@ -10560,7 +10560,7 @@ extern "C" void* hkContainerHeapAllocator_s_alloc[];
 
 struct TlsAlloc {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
@@ -10574,7 +10574,7 @@ hkArr* target(hkArr* self, uint32_t flags) {
     uint32_t cap = self->capAndFlags;
     self->size = 0;
     if ((cap & 0x80000000u) == 0) {
-        reinterpret_cast<HeapAlloc*>(hkContainerHeapAllocator_s_alloc)->Free(self->data, static_cast<uint32_t>((cap & 0x3fffffffu) * static_cast<size_t>(64)));
+        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->Free(self->data, static_cast<uint32_t>((cap & 0x3fffffffu) * static_cast<size_t>(64)));
     }
     self->data = nullptr;
     self->capAndFlags = 0x80000000u;
@@ -10653,11 +10653,11 @@ namespace ns_hkArray_scalar_deleting_dtor_hkgpTriangulatorBase {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
-struct HeapAlloc {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
@@ -10665,7 +10665,7 @@ extern "C" void* hkContainerHeapAllocator_s_alloc[];
 
 struct TlsAlloc {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
@@ -10679,7 +10679,7 @@ hkArr* target(hkArr* self, uint32_t flags) {
     uint32_t cap = self->capAndFlags;
     self->size = 0;
     if ((cap & 0x80000000u) == 0) {
-        reinterpret_cast<HeapAlloc*>(hkContainerHeapAllocator_s_alloc)->Free(self->data, static_cast<uint32_t>((cap & 0x3fffffffu) * static_cast<size_t>(32)));
+        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->Free(self->data, static_cast<uint32_t>((cap & 0x3fffffffu) * static_cast<size_t>(32)));
     }
     self->data = nullptr;
     self->capAndFlags = 0x80000000u;
@@ -10742,11 +10742,11 @@ namespace ns_hkArray_scalar_deleting_dtor_hkgpMeshInternals {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
-struct HeapAlloc {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
@@ -10754,7 +10754,7 @@ extern "C" void* hkContainerHeapAllocator_s_alloc[];
 
 struct TlsAlloc {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
@@ -10768,7 +10768,7 @@ hkArr* target(hkArr* self, uint32_t flags) {
     uint32_t cap = self->capAndFlags;
     self->size = 0;
     if ((cap & 0x80000000u) == 0) {
-        reinterpret_cast<HeapAlloc*>(hkContainerHeapAllocator_s_alloc)->Free(self->data, static_cast<uint32_t>((cap & 0x3fffffffu) * static_cast<size_t>(16)));
+        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->Free(self->data, static_cast<uint32_t>((cap & 0x3fffffffu) * static_cast<size_t>(16)));
     }
     self->data = nullptr;
     self->capAndFlags = 0x80000000u;
@@ -10807,7 +10807,7 @@ int64_t hkPointerMap_scalar_deleting_dtor_hkgpMeshBase(int64_t argument1,uint32_
 namespace ns_hkgpAbstractMesh_scalar_deleting_dtor_hkgpTriangulatorType {
 struct Object;
 struct Object2;
-struct Object3;
+struct hkMemoryAllocator;
 
 struct Object
 {
@@ -10823,14 +10823,14 @@ struct Object
 struct Object2
 {
     uint8_t pad0[0x58];
-    Object3* m58; // +0x58
+    hkMemoryAllocator* m58; // +0x58
 };
 
-struct Object3
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2(void*, int);
+    virtual void blockAlloc();
+    virtual void blockFree(void*, int);
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
@@ -10858,7 +10858,7 @@ void* hkgpAbstractMesh_scalar_deleting_dtor_hkgpTriangulatorType(Object* apArg1,
             value5 = apArg1->ma;
         }
         Object2* result5 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        result5->m58->vf2(apArg1, value5);
+        result5->m58->blockFree(apArg1, value5);
     }
     return apArg1;
 }
@@ -10867,7 +10867,7 @@ void* hkgpAbstractMesh_scalar_deleting_dtor_hkgpTriangulatorType(Object* apArg1,
 // @f4 0x141963980
 namespace ns_hkgpTriangulatorType_scalar_deleting_dtor {
 struct Object;
-struct Object2;
+struct hkMemoryAllocator;
 struct Object3;
 struct Object4;
 
@@ -10890,13 +10890,13 @@ struct Object
     unsigned char m460; // +0x460
 };
 
-struct Object2
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void* vf4(void*, int);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void* bufFree(void*, int);
 };
 
 struct Object3
@@ -10908,8 +10908,8 @@ struct Object3
 struct Object4
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void* vf2(Object*, int);
+    virtual void blockAlloc();
+    virtual void* blockFree(Object*, int);
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
@@ -10934,7 +10934,7 @@ Object* hkgpTriangulatorType_scalar_deleting_dtor(Object* apArg1, int apArg2)
     apArg1->m58 = 0;
     if (value3 >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m50, (value3 & 0x3fffffff) * 0x10);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m50, (value3 & 0x3fffffff) * 0x10);
     }
     apArg1->m50 = 0;
     apArg1->m5c = 0x80000000;
@@ -10954,7 +10954,7 @@ Object* hkgpTriangulatorType_scalar_deleting_dtor(Object* apArg1, int apArg2)
             value9 = apArg1->ma;
         }
         Object3* result8 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        result8->m58->vf2(apArg1, value9);
+        result8->m58->blockFree(apArg1, value9);
         value12 = value9;
     }
     return apArg1;
@@ -10967,15 +10967,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkgpMeshInternals_ConcaveEdgeJob_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 void* target(void* self, uint32_t flags) {
@@ -11173,15 +11173,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkgpMesh_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -11202,15 +11202,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void* hkBaseObject_vftable;
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -12267,23 +12267,23 @@ TrianglePair& Array::hkArrayBase_hkgpMesh_TrianglePair_expandOne(Allocator& allo
 
 // @f4 0x141964aa0
 namespace ns_hkArrayBase_hkgpMeshInternals_VertexPointer_expandOne {
-struct Element { void* object; void* context; };
+struct VertexPointer { void* object; void* context; };
 struct Allocator;
 struct Array;
 void hkArrayUtil_reserveMore(Allocator& allocator, Array* array, int elementSize);
 struct Array
 {
-    Element* data;
+    VertexPointer* data;
     int count;
     int capacity;
-    Element& hkArrayBase_hkgpMeshInternals_VertexPointer_expandOne(Allocator& allocator);
+    VertexPointer& hkArrayBase_hkgpMeshInternals_VertexPointer_expandOne(Allocator& allocator);
 };
 
 // src: New Vegas Havok array expansion reference.
-Element& Array::hkArrayBase_hkgpMeshInternals_VertexPointer_expandOne(Allocator& alloc)
+VertexPointer& Array::hkArrayBase_hkgpMeshInternals_VertexPointer_expandOne(Allocator& alloc)
 {
     if (count == (capacity & 0x3fffffff))
-        hkArrayUtil_reserveMore(alloc, this, sizeof(Element));
+        hkArrayUtil_reserveMore(alloc, this, sizeof(VertexPointer));
     return data[count++];
 }
 }   // namespace ns_hkArrayBase_hkgpMeshInternals_VertexPointer_expandOne
@@ -13236,13 +13236,13 @@ struct __declspec(align(16)) Temp {
 
 extern Temp g_vectorfConstants_29_m128_f32_0;
 
-struct Sink {
+struct IConvexShape {
     virtual void a0();
     virtual void a1();
     virtual void Put(const Temp *t, void *p);
 };
 
-void IConvexOverlapImpl_ShapeInterface_unpackCache(void *, void *, Sink *shapeA, Sink *shapeB,
+void IConvexOverlapImpl_ShapeInterface_unpackCache(void *, void *, IConvexShape *shapeA, IConvexShape *shapeB,
                    int *dimA, hkcdVertex* verticesOfAinA, int *dimB, hkcdVertex* verticesOfBinB)
 {
     Temp d = g_vectorfConstants_29_m128_f32_0;
@@ -14528,13 +14528,13 @@ MeshVertexBlock *AllocateMeshVertexBlock(MeshVertexPool *pool) {
 
 // @f4 0x1419661e0
 namespace ns_hkGeometryProcessing_PoolAllocator_allocateNewPool_hkgpMeshBase_Vertex {
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Slot0();
     virtual void *Allocate(int size);
 };
 
-extern Allocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 struct Slot {
     Slot *next;
@@ -14556,7 +14556,7 @@ struct PageList {
 };
 
 Page *PageList::hkGeometryProcessing_PoolAllocator_allocateNewPool_hkgpMeshBase_Vertex() {
-    Allocator &allocator = hkContainerHeapAllocator_s_alloc;
+    hkMemoryAllocator &allocator = hkContainerHeapAllocator_s_alloc;
     Slot *free = 0;
     Page *page = (Page *)allocator.Allocate(sizeof(Page));
     if (page) {
@@ -14760,17 +14760,17 @@ namespace ns_hkGeometryProcessing_HashTable_clear_hkgpTriangulatorBase {
 // first (freeing the 32-byte-element storage they own to the global allocator), then empties the
 // outer array.
 
-class HavokAllocator
+class hkMemoryAllocator
 {
 public:
     virtual void Unk_00();
-    virtual void Unk_01();
-    virtual void Unk_02();
-    virtual void Unk_03();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void BlockFree(void* a_block, unsigned int a_bytes);
 };
 
-extern HavokAllocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 struct Element32
 {
@@ -14783,7 +14783,7 @@ struct InnerArray
     {
         size = 0;
         if (capacityAndFlags >= 0) {
-            HavokAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
+            hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
             allocator->BlockFree(data, (capacityAndFlags & 0x3fffffff) * sizeof(Element32));
         }
         data = 0;
@@ -15033,9 +15033,9 @@ void hkGeometryProcessing::PoolAllocator<EdgeData, 32, hkContainerHeapAllocator>
 
 // @f4 0x141966da0
 namespace ns_hkGeometryProcessing_PoolAllocator_clear_hkgpMesh {
-struct Alloc {
+struct hkMemoryAllocator {
     virtual void V0();
-    virtual void V1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
@@ -15064,16 +15064,16 @@ void target(List* self) {
         if (n->next) {
             n->next->prev = n->prev;
         }
-        ((Alloc*)&hkContainerHeapAllocator_s_alloc)->Free(n, 0xC20);
+        ((hkMemoryAllocator*)&hkContainerHeapAllocator_s_alloc)->Free(n, 0xC20);
     }
 }
 }   // namespace ns_hkGeometryProcessing_PoolAllocator_clear_hkgpMesh
 
 // @f4 0x141966e10
 namespace ns_hkGeometryProcessing_PoolAllocator_clear_hkgpMeshBase_Triangle {
-struct Alloc {
+struct hkMemoryAllocator {
     virtual void V0();
-    virtual void V1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
@@ -15102,7 +15102,7 @@ void target(List* self) {
         if (n->next) {
             n->next->prev = n->prev;
         }
-        ((Alloc*)&hkContainerHeapAllocator_s_alloc)->Free(n, 0x1020);
+        ((hkMemoryAllocator*)&hkContainerHeapAllocator_s_alloc)->Free(n, 0x1020);
     }
 }
 }   // namespace ns_hkGeometryProcessing_PoolAllocator_clear_hkgpMeshBase_Triangle
@@ -15116,14 +15116,14 @@ struct __declspec(align(16)) MeshPoolBlock
     MeshPoolBlock* next;
 };
 
-struct MeshAllocator
+struct hkMemoryAllocator
 {
     virtual void Destroy();
     virtual void* Allocate(int32_t bytes);
     virtual void Free(void* block, int32_t bytes);
 };
 
-extern MeshAllocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 struct MeshBlockList
 {
@@ -15134,7 +15134,7 @@ struct MeshBlockList
 
 void MeshBlockList::hkGeometryProcessing_PoolAllocator_clear()
 {
-    MeshAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
+    hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
     while (head)
     {
         MeshPoolBlock* block = head;
@@ -15153,9 +15153,9 @@ void MeshBlockList::hkGeometryProcessing_PoolAllocator_clear()
 
 // @f4 0x141966ef0
 namespace ns_hkGeometryProcessing_PoolAllocator_clear_hkgpMeshBase_Vertex {
-struct Alloc {
+struct hkMemoryAllocator {
     virtual void V0();
-    virtual void V1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
@@ -15184,7 +15184,7 @@ void target(List* self) {
         if (n->next) {
             n->next->prev = n->prev;
         }
-        ((Alloc*)&hkContainerHeapAllocator_s_alloc)->Free(n, 0xE20);
+        ((hkMemoryAllocator*)&hkContainerHeapAllocator_s_alloc)->Free(n, 0xE20);
     }
 }
 }   // namespace ns_hkGeometryProcessing_PoolAllocator_clear_hkgpMeshBase_Vertex
@@ -15239,12 +15239,12 @@ void hkArrayBase_hkArray_hkgpMeshBase_Edge_hkContainerHeapAllocator_clear(ArrayB
 
 // @f4 0x1419670f0
 namespace ns_hkArrayBase_clear_hkgpTriangulatorBase {
-class MemoryAllocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void Free(void* block, uint32_t size);
 };
 
@@ -15256,9 +15256,9 @@ struct ListArray {
 
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 
-static inline MemoryAllocator* Allocator()
+static inline hkMemoryAllocator* Allocator()
 {
-    return reinterpret_cast<MemoryAllocator*>(hkContainerHeapAllocator_s_alloc);
+    return reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc);
 }
 
 void hkArrayBase_clear_hkgpTriangulatorBase(ListArray* array)
@@ -15406,12 +15406,12 @@ void hkArray_unsigned_int64_2_hkContainerHeapAllocator_clearAndDeallocate(Physic
 
 // @f4 0x141967330
 namespace ns_hkArray_clearAndDeallocate_ConcaveEdgeJob {
-struct AllocatorStub
+struct hkMemoryAllocator
 {
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void Free(void *block, unsigned int bytes);
 };
 
@@ -15433,7 +15433,7 @@ void BufferStub::hkArray_clearAndDeallocate_ConcaveEdgeJob()
     this->size = 0;
 
     if ((int)cap >= 0) {
-        AllocatorStub *allocator = (AllocatorStub *)&hkContainerHeapAllocator_s_alloc;
+        hkMemoryAllocator *allocator = (hkMemoryAllocator *)&hkContainerHeapAllocator_s_alloc;
         allocator->Free(this->data, (cap & 0x3fffffff) * 8);
         this->data = 0;
         this->capacity = 0x80000000;
@@ -15447,12 +15447,12 @@ void BufferStub::hkArray_clearAndDeallocate_ConcaveEdgeJob()
 
 // @f4 0x141967390
 namespace ns_hkArray_clearAndDeallocate_hkgpMeshBase_Triangle {
-struct AllocatorStub
+struct hkMemoryAllocator
 {
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void Free(void *block, unsigned int bytes);
 };
 
@@ -15474,7 +15474,7 @@ void BufferStub::hkArray_clearAndDeallocate_hkgpMeshBase_Triangle()
     this->size = 0;
 
     if ((int)cap >= 0) {
-        AllocatorStub *allocator = (AllocatorStub *)&hkContainerHeapAllocator_s_alloc;
+        hkMemoryAllocator *allocator = (hkMemoryAllocator *)&hkContainerHeapAllocator_s_alloc;
         allocator->Free(this->data, (cap & 0x3fffffff) * 8);
         this->data = 0;
         this->capacity = 0x80000000;
@@ -15488,12 +15488,12 @@ void BufferStub::hkArray_clearAndDeallocate_hkgpMeshBase_Triangle()
 
 // @f4 0x1419673f0
 namespace ns_hkArray_hkgpMeshBase_Vertex_hkContainerHeapAllocator_clearAndDeallocate {
-struct AllocatorStub
+struct hkMemoryAllocator
 {
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void Free(void *block, unsigned int bytes);
 };
 
@@ -15515,7 +15515,7 @@ void BufferStub::hkArray_hkgpMeshBase_Vertex_hkContainerHeapAllocator_clearAndDe
     this->size = 0;
 
     if ((int)cap >= 0) {
-        AllocatorStub *allocator = (AllocatorStub *)&hkContainerHeapAllocator_s_alloc;
+        hkMemoryAllocator *allocator = (hkMemoryAllocator *)&hkContainerHeapAllocator_s_alloc;
         allocator->Free(this->data, (cap & 0x3fffffff) * 8);
         this->data = 0;
         this->capacity = 0x80000000;
@@ -15529,12 +15529,12 @@ void BufferStub::hkArray_hkgpMeshBase_Vertex_hkContainerHeapAllocator_clearAndDe
 
 // @f4 0x141967450
 namespace ns_hkArray_clearAndDeallocate_hkgpMeshBase_Edge_hkContainerHeapAllocator_hkgpMesh {
-struct AllocatorStub
+struct hkMemoryAllocator
 {
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void Free(void *block, unsigned int bytes);
 };
 
@@ -15556,7 +15556,7 @@ void BufferStub::hkArray_clearAndDeallocate_hkgpMeshBase_Edge_hkContainerHeapAll
     this->size = 0;
 
     if ((int)cap >= 0) {
-        AllocatorStub *allocator = (AllocatorStub *)&hkContainerHeapAllocator_s_alloc;
+        hkMemoryAllocator *allocator = (hkMemoryAllocator *)&hkContainerHeapAllocator_s_alloc;
         allocator->Free(this->data, (cap & 0x3fffffff) * 8);
         this->data = 0;
         this->capacity = 0x80000000;
@@ -15644,11 +15644,11 @@ void hkArray_clearAndDeallocate_hkcdTreeQueries(PhysicsArrayStorage* array) {
 // @f4 0x141967570
 namespace ns_hkArray_clearAndDeallocate_hkgpTriangulatorType {
 // The Havok container heap allocator; slot 4 frees a buffer.
-struct HeapAllocator {
+struct hkMemoryAllocator {
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void BufFree(void* buffer, int32_t bytes);
 };
 // The allocator instance (hkContainerHeapAllocator::s_alloc).
@@ -15674,7 +15674,7 @@ void HavokArray::hkArray_clearAndDeallocate_hkgpTriangulatorType()
     size = 0;
     if (capacity >= 0)
     {
-        reinterpret_cast<HeapAllocator*>(hkContainerHeapAllocator_s_alloc)->BufFree(data, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(LocalItem)));
+        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->BufFree(data, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(LocalItem)));
     }
     data = NULL;
     capacity = static_cast<int32_t>(0x80000000);
@@ -15811,11 +15811,11 @@ void Arr::Clear() {
 // @f4 0x1419677b0
 namespace ns_hkArray_clearAndDeallocate_TrianglePair {
 // The Havok container heap allocator; slot 4 frees a buffer.
-struct HeapAllocator {
+struct hkMemoryAllocator {
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void BufFree(void* buffer, int32_t bytes);
 };
 // The allocator instance (hkContainerHeapAllocator::s_alloc).
@@ -15841,7 +15841,7 @@ void HavokArray::hkArray_clearAndDeallocate_TrianglePair()
     size = 0;
     if (capacity >= 0)
     {
-        reinterpret_cast<HeapAllocator*>(hkContainerHeapAllocator_s_alloc)->BufFree(data, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(TrianglePair)));
+        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->BufFree(data, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(TrianglePair)));
     }
     data = NULL;
     capacity = static_cast<int32_t>(0x80000000);
@@ -15873,12 +15873,12 @@ void hkArray_clearAndDeallocate_hkgpMesh_2(PhysicsArrayStorage* array) {
 // @f4 0x141967870
 namespace ns_hkArray_clearAndDeallocate_hkgpMeshBase_Edge_hkContainerHeapAllocator_hkgpMesh_2 {
 // The engine's memory manager: releases a block of the given size.
-class MemoryAllocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void Free(void* block, uint32_t size);
 };
 
@@ -15890,9 +15890,9 @@ struct ListArray {
 
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 
-static inline MemoryAllocator* Allocator()
+static inline hkMemoryAllocator* Allocator()
 {
-    return reinterpret_cast<MemoryAllocator*>(hkContainerHeapAllocator_s_alloc);
+    return reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc);
 }
 
 void hkArray_clearAndDeallocate_hkgpMeshBase_Edge_hkContainerHeapAllocator_hkgpMesh_2(ListArray* array)
@@ -15919,12 +15919,12 @@ void hkArray_clearAndDeallocate_hkgpMeshBase_Edge_hkContainerHeapAllocator_hkgpM
 // @f4 0x141967930
 namespace ns_hkArray_clearAndDeallocate_hkgpMesh_3 {
 // The engine's memory manager: releases a block of the given size.
-class MemoryAllocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void Free(void* block, uint32_t size);
 };
 
@@ -15936,9 +15936,9 @@ struct ListArray {
 
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 
-static inline MemoryAllocator* Allocator()
+static inline hkMemoryAllocator* Allocator()
 {
-    return reinterpret_cast<MemoryAllocator*>(hkContainerHeapAllocator_s_alloc);
+    return reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc);
 }
 
 void hkArray_clearAndDeallocate_hkgpMesh_3(ListArray* array)
@@ -15964,12 +15964,12 @@ void hkArray_clearAndDeallocate_hkgpMesh_3(ListArray* array)
 
 // @f4 0x1419679f0
 namespace ns_hkArray_clearAndDeallocate_SingleEdge {
-class ScrapAllocator {
+class hkMemoryAllocator {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void Deallocate(void* memory, uint32_t size);
 };
 
@@ -15981,7 +15981,7 @@ struct ScrapArray {
         size = 0;
         int32_t current = capacity;
         if (current >= 0) {
-            reinterpret_cast<ScrapAllocator*>(&hkContainerHeapAllocator_s_alloc)->Deallocate(data, (current & 0x3fffffff) * static_cast<uint32_t>(sizeof(T)));
+            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->Deallocate(data, (current & 0x3fffffff) * static_cast<uint32_t>(sizeof(T)));
         }
         data = 0;
         capacity = 0x80000000;
@@ -16015,12 +16015,12 @@ void PathGroups::hkArray_clearAndDeallocate_SingleEdge() {
 // @f4 0x141967ab0
 namespace ns_hkArray_clearAndDeallocate_hkgpMesh_4 {
 // The engine's memory manager: releases a block of the given size.
-class MemoryAllocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void Free(void* block, uint32_t size);
 };
 
@@ -16032,9 +16032,9 @@ struct ListArray {
 
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 
-static inline MemoryAllocator* Allocator()
+static inline hkMemoryAllocator* Allocator()
 {
-    return reinterpret_cast<MemoryAllocator*>(hkContainerHeapAllocator_s_alloc);
+    return reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc);
 }
 
 void hkArray_clearAndDeallocate_hkgpMesh_4(ListArray* array)
@@ -17448,9 +17448,9 @@ void hkgpMesh::ExternShape::getSupportingVertex(const hkVector4f& direction, hkV
 // @f4 0x14196ed50
 namespace ns_IConvexOverlapImpl_ShapeInterface_getSupportingVertices {
 
-struct IConvexOverlapShape {
+struct IConvexShape {
     virtual void VFunc0() const;
-    virtual void VFunc1() const;
+    virtual void getMaxIndex() const;
     virtual void getSupportingVertex(const hkVector4f& direction, hkcdVertex* vertexOut) const;
 };
 
@@ -17488,8 +17488,8 @@ void IConvexOverlapImpl::ShapeInterface::getSupportingVertices(
     hkVector4f directionB;
     directionB.setNeg<4>(directionA);
     directionB._setRotatedInverseDir(aTb.getRotation(), directionB);
-    static_cast<const IConvexOverlapShape*>(shapeA)->getSupportingVertex(directionA, vertexAinAOut);
-    static_cast<const IConvexOverlapShape*>(shapeB)->getSupportingVertex(directionB, vertexBinBOut);
+    static_cast<const IConvexShape*>(shapeA)->getSupportingVertex(directionA, vertexAinAOut);
+    static_cast<const IConvexShape*>(shapeB)->getSupportingVertex(directionB, vertexBinBOut);
     TransformVertexPos(vertexBinAOut, aTb, *vertexBinBOut);
 }
 }   // namespace ns_IConvexOverlapImpl_ShapeInterface_getSupportingVertices
@@ -19224,13 +19224,13 @@ struct Node {
     Node* next;           // 0x1010
 };
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void d0();
     virtual void d1();
     virtual void Free(void* block, size_t size);
 };
 
-extern Allocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 struct List {
     Node* head;           // 0x00
@@ -19250,7 +19250,7 @@ void List::hkgpAbstractMeshDefinitions_List_reset_hkgpMeshBase_Triangle_BaseVert
             head = node->next;
         if (node->next)
             node->next->prev = node->prev;
-        Allocator& allocator = hkContainerHeapAllocator_s_alloc;
+        hkMemoryAllocator& allocator = hkContainerHeapAllocator_s_alloc;
         allocator.Free(node, 0x1020);
     }
     tail = 0;

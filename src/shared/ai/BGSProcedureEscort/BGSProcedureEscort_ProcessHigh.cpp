@@ -422,33 +422,33 @@ struct EscortUpdate
     void* pPackage;
 };
 
-class EscortExecState
+class BGSProcedureEscortExecState
 {
 public:
     virtual void E00();
     virtual void OnGoalReached(const EscortUpdate& arUpdate);
-    IAIWorldLocation* pGoal;   // 0x8
+    IAIWorldLocation* pDestination;   // 0x8
     BSTArray<ActorHandle, BSTArrayHeapAllocator> escorted;   // 0x10
     BSTSmartPointer<PathingRequest, BSTSmartPointerIntrusiveRefCount> spRequest;   // 0x28
-    BGSDeferredPathHelper deferredPath;   // 0x30
+    BGSDeferredPathHelper DeferredPathHelper;   // 0x30
     uint8_t unk31;
     uint16_t unk32;
     uint32_t unk34;
-    uint64_t unk38;
+    uint64_t DeferredPathHelper_spRequest;
     uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    float fUpdateTimer;   // 0x68
-    float fWaitIdleTime;   // 0x6c
-    float fDistToGoal;   // 0x70
-    float fEscortedDistToGoal;   // 0x74
+    uint64_t spMeToGoalRequest;
+    uint64_t spEscortedToGoalRequest;
+    uint64_t spMeToGoalMessageQueue;
+    uint64_t spEscortedToGoalMessageQueue;
+    float fStartStopDelay;   // 0x68
+    float WaitEventTime;   // 0x6c
+    float fDistEscorterToGoal;   // 0x70
+    float fDistEscortedToGoal;   // 0x74
     bool bInitialized;   // 0x78
-    bool bPreferredPath;   // 0x79
-    bool bWaiting;   // 0x7a
-    bool bArrived;   // 0x7b
-    bool bDone;   // 0x7c
+    bool bPreferPreferredPath;   // 0x79
+    bool bWaitingForEscortedActors;   // 0x7a
+    bool bEscorterArrived;   // 0x7b
+    bool bSucceeded;   // 0x7c
 };
 
 class BGSProcessContext
@@ -456,7 +456,7 @@ class BGSProcessContext
 public:
     void SetNodeFailed();
     BGSProcessParams& rParams;
-    EscortExecState& rExecState;
+    BGSProcedureEscortExecState& rExecState;
     bool bNodeDone;
     bool bNodeSucceeded;
     bool bSuccessCompletesPackage;
@@ -688,7 +688,7 @@ static inline NiPointer<TESObjectREFR> ResolveEscortActor(const RefrHandle& acto
 void BGSProcedureEscort::ProcessHigh(BGSProcessContext& arContext) const
 {
     Actor* pActor = arContext.rParams.pActor;
-    EscortExecState& state = arContext.rExecState;
+    BGSProcedureEscortExecState& state = arContext.rExecState;
     int lifeState = pActor->actorState.GetLifeState();
     if (pActor->IsInSittingSleepingState(false))
         pActor->InterruptSitSleep();
@@ -704,9 +704,9 @@ void BGSProcedureEscort::ProcessHigh(BGSProcessContext& arContext) const
     }
     bool bforceWalkForEscortedActor = playerIndex != 0xFFFFFFFF;
 
-    if (0.0f < state.fUpdateTimer && !(state.spRequest && 0.0f < state.spRequest->fPathLength && Actor_IsPathingComplete(pActor)))
+    if (0.0f < state.fStartStopDelay && !(state.spRequest && 0.0f < state.spRequest->fPathLength && Actor_IsPathingComplete(pActor)))
     {
-        state.fUpdateTimer -= appTimer_fDelta;
+        state.fStartStopDelay -= appTimer_fDelta;
     }
     else if (!Actor_IsWaitingOnPath(pActor))
     {
@@ -716,11 +716,11 @@ void BGSProcedureEscort::ProcessHigh(BGSProcessContext& arContext) const
         TESPackage* pPackage = AIProcess_GetPackageThatIsRunning_2(pProcess);
         if (!state.bInitialized)
             Reset(arContext);
-        if (state.pGoal && state.pGoal->IsReady() && state.bInitialized && state.escorted.size != 0)
+        if (state.pDestination && state.pDestination->IsReady() && state.bInitialized && state.escorted.size != 0)
         {
             bool bmovementBlocked = false;
             {
-            state.deferredPath.CheckAndSetDeferredPath(*pActor);
+            state.DeferredPathHelper.CheckAndSetDeferredPath(*pActor);
             BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> spcurrentRequest;
             Actor_GetCurrentPathingRequest(pActor, spcurrentRequest);
             bool bcurrentIsOurs = spcurrentRequest == state.spRequest;
@@ -728,15 +728,15 @@ void BGSProcedureEscort::ProcessHigh(BGSProcessContext& arContext) const
             pProcess->ClearActionHeadTrackTarget(pActor, false);
             pActor->ClearLookAtTarget();
             Pathing* pPathing = BSTSingletonSDMBase_pinstanceS_Pathing;
-            BSPathingLocation goalLoc = pPathing->MakePathingLocation(state.pGoal->GetPosition(), state.pGoal->GetCell(), state.pGoal->GetWorldSpace());
+            BSPathingLocation goalLoc = pPathing->MakePathingLocation(state.pDestination->GetPosition(), state.pDestination->GetCell(), state.pDestination->GetWorldSpace());
             const BGSProcedureBase::ParameterArray* params = &parameters;
 
             ProcedureParam* pParam = params->GetParam(3, arContext.rParams.key);
             float fwaitDistance = pParam ? pParam->value : 0.0f;
             pParam = params->GetParam(4, arContext.rParams.key);
-            float ffollowMin = pParam ? pParam->value : state.pGoal->GetRadius();
+            float ffollowMin = pParam ? pParam->value : state.pDestination->GetRadius();
             pParam = params->GetParam(5, arContext.rParams.key);
-            float ffollowMax = pParam ? pParam->value : state.pGoal->GetRadius() + real_42c80000;
+            float ffollowMax = pParam ? pParam->value : state.pDestination->GetRadius() + real_42c80000;
 
             float fminDist = real_7f7fffff;
             bool bpathDistancesComputed = false;
@@ -770,28 +770,28 @@ void BGSProcedureEscort::ProcessHigh(BGSProcessContext& arContext) const
                     }
                     float fdistEscortedToGoal = FLT_MAX;
                     bool bslowDown;
-                    float fgoalRadius = state.pGoal->GetRadius();
+                    float fgoalRadius = state.pDestination->GetRadius();
                     bool bresultAvailable = false;
-                    bool bwait = ShouldWaitForEscortTarget(arContext, pActor, spescortedActor, goalLoc, fgoalRadius, fwaitDistance, &bslowDown, &bresultAvailable, &state.fDistToGoal, &fdistEscortedToGoal);
+                    bool bwait = ShouldWaitForEscortTarget(arContext, pActor, spescortedActor, goalLoc, fgoalRadius, fwaitDistance, &bslowDown, &bresultAvailable, &state.fDistEscorterToGoal, &fdistEscortedToGoal);
                     if (bresultAvailable)
                     {
                         bpathDistancesComputed = true;
                         if (fminDist >= fdistEscortedToGoal)
                             fminDist = fdistEscortedToGoal;
-                        if (state.bWaiting != bwait)
+                        if (state.bWaitingForEscortedActors != bwait)
                         {
                             NiPointer<TESObjectREFR> spthis = ResolveEscortActor(pActor->GetHandle());
 
                             if (bwait)
                             {
-                                state.fWaitIdleTime = AITimer_fTimer;
+                                state.WaitEventTime = AITimer_fTimer;
                                 TESObjectREFR_Events::SendEscortWaitStart(spthis);
                             }
                             else
                             {
                                 TESObjectREFR_Events::SendEscortWaitStop(spthis);
                             }
-                            state.bWaiting = bwait;
+                            state.bWaitingForEscortedActors = bwait;
                         }
                     }
                 }
@@ -799,11 +799,11 @@ void BGSProcedureEscort::ProcessHigh(BGSProcessContext& arContext) const
             }
             if (bpathDistancesComputed)
             {
-                state.fEscortedDistToGoal = fminDist;
-                state.fUpdateTimer = fAIEscortStartStopDelayTime_uValue_str;
+                state.fDistEscortedToGoal = fminDist;
+                state.fStartStopDelay = fAIEscortStartStopDelayTime_uValue_str;
             }
 
-            if (!state.bArrived)
+            if (!state.bEscorterArrived)
             {
                 int type = spcurrentRequest ? spcurrentRequest->GetClassType() : PathingRequestStopMoving_GetClassType();
                 bool bstopping = type == PathingRequestStopMoving_GetClassType() || type == PathingRequestRotate_GetClassType();
@@ -811,9 +811,9 @@ void BGSProcedureEscort::ProcessHigh(BGSProcessContext& arContext) const
                 {
                     if (Actor_IsPathingComplete(pActor) && !bstopping)
                     {
-                        if (state.pGoal->IsReached(pActor))
+                        if (state.pDestination->IsReached(pActor))
                         {
-                            state.bArrived = true;
+                            state.bEscorterArrived = true;
                         }
                         else
                         {
@@ -833,11 +833,11 @@ void BGSProcedureEscort::ProcessHigh(BGSProcessContext& arContext) const
             if (bmovementBlocked)
             {
             }
-            else if (state.bArrived && !state.bWaiting)
+            else if (state.bEscorterArrived && !state.bWaitingForEscortedActors)
             {
                 EscortUpdate cleanUpContext = { arContext.rParams.pActor, arContext.rParams.pPackage };
                 state.OnGoalReached(cleanUpContext);
-                state.bDone = true;
+                state.bSucceeded = true;
                 pProcess->SetCurrentActionComplete(true);
                 BGSProcessContext_SetNodeSucceeded(&arContext);
             }
@@ -845,7 +845,7 @@ void BGSProcedureEscort::ProcessHigh(BGSProcessContext& arContext) const
             {
                 if (pActor->GetRequiresIdleStop())
                     pActor->pCurrentProcess->StopCurrentIdle(*pActor, false, true);
-                if (state.bWaiting && state.spRequest)
+                if (state.bWaitingForEscortedActors && state.spRequest)
                 {
                     if (Actor_IsPathing(pActor))
                     {
@@ -859,13 +859,13 @@ void BGSProcedureEscort::ProcessHigh(BGSProcessContext& arContext) const
                         ActorHandleManager::GetSmartPointer(*static_cast<ActorHandle*>(state.escorted.data), spescorted);
                         if (spescorted)
                         {
-                            if (!(state.fWaitIdleTime - AITimer_fTimer > 0.0f))
+                            if (!(state.WaitEventTime - AITimer_fTimer > 0.0f))
                             {
                                 pParam = params->GetParam(15, arContext.rParams.key);
                                 float fmin = pParam ? pParam->value : 0.0f;
                                 pParam = params->GetParam(16, arContext.rParams.key);
                                 float fmax = pParam ? pParam->value : 0.0f;
-                                state.fWaitIdleTime = BSRandom::Float(fmin, fmax) + AITimer_fTimer;
+                                state.WaitEventTime = BSRandom::Float(fmin, fmax) + AITimer_fTimer;
                                 BGSAction* pAction = (ActionEscortWaitDO_SC_pForm && ActionEscortWaitDO_SC_pForm->formType == 6) ? reinterpret_cast<BGSAction*>(ActionEscortWaitDO_SC_pForm) : 0;
                                 if (pAction)
                                 {
@@ -878,20 +878,20 @@ void BGSProcedureEscort::ProcessHigh(BGSProcessContext& arContext) const
                             }
                         }
                     }
-                    state.fUpdateTimer = fAIEscortStartStopDelayTime_uValue_str;
+                    state.fStartStopDelay = fAIEscortStartStopDelayTime_uValue_str;
                     BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> sprequest;
                     Actor_GetCurrentPathingRequest(pActor, sprequest);
                     state.spRequest = static_cast<PathingRequest*>(sprequest.get());
                     return;
                 }
                 pProcess->SetUpdateEditorDeadActorModel(bforceWalkForEscortedActor);
-                if (!state.bArrived && !(bcurrentIsOurs && Actor_IsPathing(pActor)))
+                if (!state.bEscorterArrived && !(bcurrentIsOurs && Actor_IsPathing(pActor)))
                 {
                     if (pActor->IsInSittingSleepingState(false))
                     {
                         pActor->InterruptSitSleep();
                     }
-                    else if (!state.bWaiting)
+                    else if (!state.bWaitingForEscortedActors)
                     {
                         pParam = params->GetParam(6, arContext.rParams.key);
                         bool bride = pParam ? pParam->bValue : false;
@@ -901,30 +901,30 @@ void BGSProcedureEscort::ProcessHigh(BGSProcessContext& arContext) const
                             BSTSmartPointer<PathingRequest, BSTSmartPointerIntrusiveRefCount> sprequest(new PathingRequest);
                             {
                                 BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> bsspRequest(sprequest);
-                                pActor->BuildRequest(bsspRequest, state.pGoal->GetPosition(), state.pGoal->GetCell(), state.pGoal->GetWorldSpace(), state.pGoal->GetRadius(), 0, false);
+                                pActor->BuildRequest(bsspRequest, state.pDestination->GetPosition(), state.pDestination->GetCell(), state.pDestination->GetWorldSpace(), state.pDestination->GetRadius(), 0, false);
                             }
                             if (bforceWalkForEscortedActor)
                                 sprequest->uiFlags |= 0x80;
                             else
                                 sprequest->uiFlags &= ~0x80;
-                            if (state.bPreferredPath)
+                            if (state.bPreferPreferredPath)
                                 sprequest->usFlags |= 8;
                             else
                                 sprequest->usFlags &= ~8;
-                            if (state.pGoal->HasSpeed())
+                            if (state.pDestination->HasSpeed())
                             {
-                                float fspeed = state.pGoal->GetSpeedValue();
-                                float fminSpeed = state.pGoal->GetMinSpeed();
+                                float fspeed = state.pDestination->GetSpeedValue();
+                                float fminSpeed = state.pDestination->GetMinSpeed();
                                 sprequest->ucSpeedFlags &= ~8;
                                 sprequest->ucSpeedFlags |= 4;
                                 sprequest->fGoalSpeed = fspeed;
                                 if (fminSpeed != real_00800000)
                                     sprequest->fMinSpeed = fminSpeed;
                             }
-                            bool ballowRun = state.pGoal->AllowRun();
+                            bool ballowRun = state.pDestination->AllowRun();
                             sprequest->ucSpeedFlags &= ~3;
                             sprequest->ucSpeedFlags |= ballowRun ? 1 : 2;
-                            state.fUpdateTimer = fAIEscortStartStopDelayTime_uValue_str;
+                            state.fStartStopDelay = fAIEscortStartStopDelayTime_uValue_str;
                             pParam = params->GetParam(9, arContext.rParams.key);
                             unsigned char ucParamFlag = pParam ? (reinterpret_cast<const uint8_t*>(pParam)[8] >> 1) : 0;
                             if (pParam && (ucParamFlag & 1))
@@ -949,7 +949,7 @@ void BGSProcedureEscort::ProcessHigh(BGSProcessContext& arContext) const
                                 sprequest->bStartMoving = true;
                             }
                             BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> spdeferred(sprequest);
-                            if (state.deferredPath.BuildDeferredPath(*pActor, spdeferred, real_3f800000, false))
+                            if (state.DeferredPathHelper.BuildDeferredPath(*pActor, spdeferred, real_3f800000, false))
                                 state.spRequest = sprequest;
                         }
                     }
@@ -970,7 +970,7 @@ void BGSProcedureEscort::ProcessHigh(BGSProcessContext& arContext) const
     }
     else
     {
-        state.deferredPath.CheckAndSetDeferredPath(*pActor);
+        state.DeferredPathHelper.CheckAndSetDeferredPath(*pActor);
     }
 
     AIProcess* pProcess = arContext.rParams.pActor->pCurrentProcess;
@@ -980,11 +980,11 @@ void BGSProcedureEscort::ProcessHigh(BGSProcessContext& arContext) const
     const BGSProcedureBase::ParameterArray* params = &parameters;
     ProcedureParam* pParam = params->GetParam(8, arContext.rParams.key);
     float fslowDist = pParam ? pParam->value : real_437a0000;
-    bool bforceWalkEscorted = bforceWalkForEscortedActor && state.fDistToGoal - state.fEscortedDistToGoal > fslowDist;
+    bool bforceWalkEscorted = bforceWalkForEscortedActor && state.fDistEscorterToGoal - state.fDistEscortedToGoal > fslowDist;
     pParam = params->GetParam(14, arContext.rParams.key);
     float frunDist = pParam ? pParam->value : 0.0f;
-    bool bforceRun = bforceWalkForEscortedActor && frunDist > 0.0f && state.fEscortedDistToGoal - state.fDistToGoal > frunDist;
-    float fspeed = state.pGoal ? state.pGoal->GetRadius() : 0.0f;
+    bool bforceRun = bforceWalkForEscortedActor && frunDist > 0.0f && state.fDistEscortedToGoal - state.fDistEscorterToGoal > frunDist;
+    float fspeed = state.pDestination ? state.pDestination->GetRadius() : 0.0f;
     int moveMode = pProcess->CalculateMoveMode(pActor, 0.0f, fspeed, fspeed * real_40000000, false, false);
     if (bforceWalkEscorted)
         moveMode = (moveMode & ~0x40) | 0x80;

@@ -29,15 +29,15 @@ void finishLoadedObjecthkReferencedObject(void* p)
 
 // @f4 0x1417b9d60
 namespace ns_cleanupLoadedObjecthkReferencedObject {
-struct Object;
+struct hkReferencedObject;
 
-struct Object
+struct hkReferencedObject
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthkReferencedObject(Object* p)
+void cleanupLoadedObjecthkReferencedObject(hkReferencedObject* p)
 {
     p->vf0(0);
 }

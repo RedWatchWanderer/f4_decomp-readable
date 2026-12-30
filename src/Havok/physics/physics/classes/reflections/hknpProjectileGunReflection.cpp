@@ -22,14 +22,14 @@ void finishLoadedObjecthknpProjectileGun(void* p)
 namespace ns_cleanupLoadedObjecthknpProjectileGun {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hknpProjectileGun;
 
-struct Object
+struct hknpProjectileGun
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthknpProjectileGun(Object* p)
+void cleanupLoadedObjecthknpProjectileGun(hknpProjectileGun* p)
 {
     p->vf0(0);
 }

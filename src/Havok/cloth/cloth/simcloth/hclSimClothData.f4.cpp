@@ -108,9 +108,9 @@ namespace ns_hclSimClothData_dtor {
 // hclSimClothData::~hclSimClothData (src: RTTI vtable name stored first). Releases the
 // referenced objects held in five pointer arrays, then the member arrays are freed.
 
-class MemoryAllocator {
+class hkMemoryAllocator {
 public:
-    virtual ~MemoryAllocator();
+    virtual ~hkMemoryAllocator();
     virtual void* BlockAlloc(int n);
     virtual void BlockFree(void* p, int n);
     virtual void* BufAlloc(int& n);
@@ -127,7 +127,7 @@ struct HkArray {
     {
         size = 0;
         if (capacityAndFlags >= 0)
-            ((MemoryAllocator*)hkContainerHeapAllocator_s_alloc)->BufFree(data, (capacityAndFlags & 0x3fffffff) * (int)sizeof(T));
+            ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->BufFree(data, (capacityAndFlags & 0x3fffffff) * (int)sizeof(T));
         data = 0;
         capacityAndFlags = 0x80000000;
     }

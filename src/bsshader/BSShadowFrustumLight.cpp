@@ -10,7 +10,7 @@
 // @f4 0x1428d9510
 namespace ns_BSShadowFrustumLight_dtor {
 uint64_t BSShadowLight_dtor(uint64_t);
-class DispatchInterface_52 {
+class BSCullingProcess {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -38,10 +38,10 @@ public:
     virtual void ReservedSlot23() = 0;
     virtual uint64_t Invoke(uint32_t) = 0;
 };
-class DispatchInterface_34 {
+class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 
 extern unsigned char BSShadowFrustumLight_vftable[];
@@ -56,14 +56,14 @@ uint64_t BSShadowFrustumLight_dtor(uint64_t self)
         const uint32_t atomicValue431 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value261 + 0x8)->fetch_sub(1) - 1);
         if (!(atomicValue431 != 0)) {
             const uint64_t value491 = *reinterpret_cast<const uint64_t*>(value261);
-            reinterpret_cast<DispatchInterface_34*>(value261)->Invoke();
+            reinterpret_cast<NiRefObject*>(value261)->DeleteThis();
         }
     }
     const uint64_t value551 = *reinterpret_cast<const uint64_t*>(self + 0x198);
     const uint64_t value621 = *reinterpret_cast<const uint64_t*>(value551 + 0xe0);
     if (!(value621 == 0)) {
         const uint64_t value741 = *reinterpret_cast<const uint64_t*>(value621);
-        reinterpret_cast<DispatchInterface_52*>(value621)->Invoke(1);
+        reinterpret_cast<BSCullingProcess*>(value621)->Invoke(1);
     }
     const uint64_t value881 = *reinterpret_cast<const uint64_t*>(self + 0x198);
     *reinterpret_cast<uint64_t*>(value881 + 0xe0) = 0;

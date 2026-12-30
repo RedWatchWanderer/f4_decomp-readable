@@ -2363,10 +2363,10 @@ void* NiMalloc(size_t size)
 
 // @f4 0x141b3d720
 namespace ns_NiAlignedMalloc {
-class DispatchInterface_4d {
+class NiAllocator {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke(uint64_t, uint64_t, uint32_t, uint8_t, uint64_t, uint32_t, uint64_t) = 0;
+    virtual uint64_t Allocate(uint64_t, uint64_t, uint32_t, uint8_t, uint64_t, uint32_t, uint64_t) = 0;
 };
 
 extern uint64_t NiMemManager_ms_pkMemManager;
@@ -2379,7 +2379,7 @@ uint64_t NiAlignedMalloc(uint64_t arg1, uint64_t arg2)
     const uint64_t value2 = NiMemManager_ms_pkMemManager;
     outputValue2 = (arg1 == 0) ? static_cast<uint64_t>(1) : arg1;
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value2);
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_4d*>(value4)->Invoke(reinterpret_cast<uintptr_t>(&outputValue2), reinterpret_cast<uintptr_t>(&outputValue1), static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x7), static_cast<uint8_t>(0), static_cast<uint64_t>(0), 0xffffffffu, static_cast<uint64_t>(0));
+    const uint64_t callResult1 = reinterpret_cast<NiAllocator*>(value4)->Allocate(reinterpret_cast<uintptr_t>(&outputValue2), reinterpret_cast<uintptr_t>(&outputValue1), static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x7), static_cast<uint8_t>(0), static_cast<uint64_t>(0), 0xffffffffu, static_cast<uint64_t>(0));
     return callResult1;
 }
 }   // namespace ns_NiAlignedMalloc
@@ -2502,23 +2502,23 @@ void NiFree(void* pvMem)
 // @f4 0x141b3d950
 namespace ns_NiAlignedFree {
 // src: reasoned; the global allocator interface (slots 2 and 5 free memory with a tag)
-class Allocator {
+class NiAllocator {
 public:
     virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02(void* memory, unsigned int tag, long long size);
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05(void* memory, unsigned int tag, long long size);
+    virtual void Allocate();
+    virtual void Deallocate(void* memory, unsigned int tag, long long size);
+    virtual void Reallocate();
+    virtual void AllocateExternal();
+    virtual void DeallocateExternal(void* memory, unsigned int tag, long long size);
 };
 
-extern Allocator** NiMemManager_ms_pkMemManager;
+extern NiAllocator** NiMemManager_ms_pkMemManager;
 
 // src: reasoned; frees the memory through slot 2 of the global allocator (tag 10, unknown size). Name unknown.
 void _NiAlignedFree(void* pvMem)
 {
     if (pvMem) {
-        (*NiMemManager_ms_pkMemManager)->Slot02(pvMem, 10, -1);
+        (*NiMemManager_ms_pkMemManager)->Deallocate(pvMem, 10, -1);
     }
 }
 }   // namespace ns_NiAlignedFree
@@ -2558,13 +2558,13 @@ void* NiExternalMalloc(uint64_t stSizeInBytes)
 
 // @f4 0x141b3d9e0
 namespace ns_NiExternalAlignedMalloc {
-class DispatchInterface_4d {
+class NiAllocator {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
-    virtual uint64_t Invoke(uint64_t, uint64_t, uint32_t, uint8_t, uint64_t, uint32_t, uint64_t) = 0;
+    virtual uint64_t AllocateExternal(uint64_t, uint64_t, uint32_t, uint8_t, uint64_t, uint32_t, uint64_t) = 0;
 };
 
 extern uint64_t NiMemManager_ms_pkMemManager;
@@ -2577,7 +2577,7 @@ uint64_t NiExternalAlignedMalloc(uint64_t arg1, uint64_t arg2)
     const uint64_t value2 = NiMemManager_ms_pkMemManager;
     outputValue2 = (arg1 == 0) ? static_cast<uint64_t>(1) : arg1;
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value2);
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_4d*>(value4)->Invoke(reinterpret_cast<uintptr_t>(&outputValue2), reinterpret_cast<uintptr_t>(&outputValue1), static_cast<uint32_t>(static_cast<uint64_t>(0) + 0xd), static_cast<uint8_t>(0), static_cast<uint64_t>(0), 0xffffffffu, static_cast<uint64_t>(0));
+    const uint64_t callResult1 = reinterpret_cast<NiAllocator*>(value4)->AllocateExternal(reinterpret_cast<uintptr_t>(&outputValue2), reinterpret_cast<uintptr_t>(&outputValue1), static_cast<uint32_t>(static_cast<uint64_t>(0) + 0xd), static_cast<uint8_t>(0), static_cast<uint64_t>(0), 0xffffffffu, static_cast<uint64_t>(0));
     return callResult1;
 }
 }   // namespace ns_NiExternalAlignedMalloc
@@ -2765,23 +2765,23 @@ void* _NiExternalAlignedRealloc(void* pvMem, size_t stSizeInBytes, size_t stAlig
 // @f4 0x141b3dbe0
 namespace ns_NiExternalFree {
 // src: reasoned; the global allocator interface (slots 2 and 5 free memory with a tag)
-class Allocator {
+class NiAllocator {
 public:
     virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02(void* memory, unsigned int tag, long long size);
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05(void* memory, unsigned int tag, long long size);
+    virtual void Allocate();
+    virtual void Deallocate(void* memory, unsigned int tag, long long size);
+    virtual void Reallocate();
+    virtual void AllocateExternal();
+    virtual void DeallocateExternal(void* memory, unsigned int tag, long long size);
 };
 
-extern Allocator** NiMemManager_ms_pkMemManager;
+extern NiAllocator** NiMemManager_ms_pkMemManager;
 
 // src: reasoned; frees the memory through slot 5 of the global allocator (tag 15, unknown size). Name unknown.
 void _NiExternalAlignedFree(void* pvMem)
 {
     if (pvMem) {
-        (*NiMemManager_ms_pkMemManager)->Slot05(pvMem, 15, -1);
+        (*NiMemManager_ms_pkMemManager)->DeallocateExternal(pvMem, 15, -1);
     }
 }
 }   // namespace ns_NiExternalFree
@@ -2789,23 +2789,23 @@ void _NiExternalAlignedFree(void* pvMem)
 // @f4 0x141b3dc10
 namespace ns_NiExternalAlignedFree {
 // src: reasoned; the global allocator interface (slots 2 and 5 free memory with a tag)
-class Allocator {
+class NiAllocator {
 public:
     virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02(void* memory, unsigned int tag, long long size);
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05(void* memory, unsigned int tag, long long size);
+    virtual void Allocate();
+    virtual void Deallocate(void* memory, unsigned int tag, long long size);
+    virtual void Reallocate();
+    virtual void AllocateExternal();
+    virtual void DeallocateExternal(void* memory, unsigned int tag, long long size);
 };
 
-extern Allocator** NiMemManager_ms_pkMemManager;
+extern NiAllocator** NiMemManager_ms_pkMemManager;
 
 // src: reasoned; frees the memory through slot 5 of the global allocator (tag 16, unknown size). Name unknown.
 void _NiExternalAlignedFree(void* pvMem)
 {
     if (pvMem) {
-        (*NiMemManager_ms_pkMemManager)->Slot05(pvMem, 16, -1);
+        (*NiMemManager_ms_pkMemManager)->DeallocateExternal(pvMem, 16, -1);
     }
 }
 }   // namespace ns_NiExternalAlignedFree

@@ -1007,12 +1007,12 @@ public:
     T* object;
 };
 
-class DisplacementSource
+class BSWaterShaderMaterial
 {
 public:
-    virtual ~DisplacementSource();
+    virtual ~BSWaterShaderMaterial();
 
-    long refCount;  // 08
+    long uiRefCount;  // 08
 };
 
 template <class T>
@@ -1027,9 +1027,9 @@ public:
         if (rhs != old)
         {
             if (rhs)
-                _InterlockedIncrement(&rhs->refCount);
+                _InterlockedIncrement(&rhs->uiRefCount);
             object = rhs;
-            if (old && _InterlockedDecrement(&old->refCount) == 0)
+            if (old && _InterlockedDecrement(&old->uiRefCount) == 0)
                 delete old;
         }
         return *this;
@@ -1096,10 +1096,10 @@ NiRefObject* TESWaterSystem_CreateDisplacementGeometry(void* manager, NiPoint3* 
 class TESWaterDisplacement : public NiRefObject
 {
 public:
-    TESWaterDisplacement(float magnitude, void* owner, DisplacementSource* source);
+    TESWaterDisplacement(float magnitude, void* owner, BSWaterShaderMaterial* source);
     virtual ~TESWaterDisplacement();
 
-    SourcePointer<DisplacementSource> source;  // 10
+    SourcePointer<BSWaterShaderMaterial> source;  // 10
     void* owner;                               // 18
     float magnitude;                           // 20
     uint32_t uiStencilBit;                            // 24
@@ -1107,7 +1107,7 @@ public:
     NiPointer<NiRefObject> object;             // 30
 };
 
-TESWaterDisplacement::TESWaterDisplacement(float magnitude, void* owner, DisplacementSource* source)
+TESWaterDisplacement::TESWaterDisplacement(float magnitude, void* owner, BSWaterShaderMaterial* source)
     : owner(owner), magnitude(magnitude), active(false)
 {
     this->source = source;

@@ -237,8 +237,8 @@ struct CameraObject
     uint64_t unk008;
     unsigned int m_uiRefCount;
     unsigned int unk014;
-    uint64_t unk018;
-    unsigned int unknown020;
+    uint64_t rCamera;
+    unsigned int uiID;
     unsigned int unk024;
     uint64_t pad028[47];
     TESObjectREFR* unknown1a0;
@@ -375,7 +375,7 @@ bool TESConditionItem::IsTrue(ConditionCheckParams& aParamData) const
     {
         NiPointer<CameraObject> spCamera = BSTSingletonSDMBase_pinstanceS_PlayerCamera->unknown028;
         pSubjectRef = nullptr;
-        if (spCamera && spCamera->unknown020 == 0xc && spCamera->unknown1a0)
+        if (spCamera && spCamera->uiID == 0xc && spCamera->unknown1a0)
             pSubjectRef = spCamera->unknown1a0;
         break;
     }

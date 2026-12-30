@@ -16,7 +16,7 @@ bool QwordAt0Equals(const uint64_t* fields, uint64_t expected) {
 
 // @f4 0x14239bc80
 namespace ns_Scaleform_ArrayBase_Clear_BundleEntry {
-struct Manager
+struct MemoryHeap
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -40,7 +40,7 @@ struct Object
     uint64_t unknown010;
 };
 
-extern Manager* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ArrayBase_Clear_BundleEntry(Object* object)
 {
@@ -779,7 +779,7 @@ void Container::Remove(Item* item)
 
 // @f4 0x14239c290
 namespace ns_Scaleform_ArrayBase_RemoveMultipleAt_BundleEntry {
-struct vc0 {
+struct MemoryHeap {
     virtual void s0();
     virtual void s1();
     virtual void s2();
@@ -832,7 +832,7 @@ void Scaleform_ArrayBase_RemoveMultipleAt_BundleEntry(__int64 self, __int64 inde
                 if (v1009 != (__int64)0) {
                     v1010 = (__int64)((__int64)(*(__int64*)Scaleform_Memory_pGlobalHeap));
                     v1011 = (__int64)(*(__int64*)((char*)(v1010)));
-                    v1001 = (__int64)((vc0*)(v1010))->s12((__int64)(v1009), (__int64)(v1005), (__int64)(v1006));
+                    v1001 = (__int64)((MemoryHeap*)(v1010))->s12((__int64)(v1009), (__int64)(v1005), (__int64)(v1006));
                     *(__int64*)((char*)(v1007)) = (__int64)(v1008);
                 }
                 *(__int64*)((char*)(v1007) + 16) = (__int64)(v1008);
@@ -1112,15 +1112,15 @@ class SortKeyInterface
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64);
+	virtual void AddRef();
+	virtual void Release();
+	virtual void GetRangeTransition();
+	virtual void UpdateBundleEntry(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64);
 };
 
 void SortKey::UpdateBundleEntry(unsigned __int64 e, unsigned __int64 tr, unsigned __int64 r, unsigned __int64 ibundles)
 {
-	pImpl->V4(Data, e, tr, r, ibundles);
+	pImpl->UpdateBundleEntry(Data, e, tr, r, ibundles);
 }
 }   // namespace ns_Scaleform_Render_SortKey_UpdateBundleEntry
 

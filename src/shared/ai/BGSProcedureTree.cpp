@@ -1516,21 +1516,21 @@ void BGSProcedureTreeBranch_InitItem(int64_t self,uint64_t apForm)
 
 // @f4 0x1407063e0
 namespace ns_BGSProcedureTreeBranch_SetParameterListToPointerMode {
-struct Entry
+struct IProcedureTreeItem
 {
     virtual void unknown000() = 0;
-    virtual void unknown008() = 0;
-    virtual void unknown010() = 0;
-    virtual void unknown018() = 0;
-    virtual void unknown020() = 0;
-    virtual void unknown028(void* value, uint8_t flag) = 0;
+    virtual void Copy() = 0;
+    virtual void InitItem() = 0;
+    virtual void Load() = 0;
+    virtual void Process() = 0;
+    virtual void SetParameterListToPointerMode(void* value, uint8_t flag) = 0;
 };
 
 struct BGSProcedureTreeBranch
 {
     uint8_t unknown000[0x10];
-    Entry** ChildrenA_pBuffer;
-    uint8_t unknown018[0x8];
+    IProcedureTreeItem** ChildrenA_pBuffer;
+    uint8_t Load[0x8];
     uint32_t ChildrenA_iSize;
 };
 
@@ -1543,8 +1543,8 @@ void BGSProcedureTreeBranch_SetParameterListToPointerMode(BGSProcedureTreeBranch
     uint64_t remaining = count;
     do
     {
-        Entry* entry = object->ChildrenA_pBuffer[index];
-        entry->unknown028(aPackageDataList, bmode);
+        IProcedureTreeItem* entry = object->ChildrenA_pBuffer[index];
+        entry->SetParameterListToPointerMode(aPackageDataList, bmode);
         ++index;
     } while (--remaining != 0);
 }
@@ -1552,28 +1552,28 @@ void BGSProcedureTreeBranch_SetParameterListToPointerMode(BGSProcedureTreeBranch
 
 // @f4 0x140706450
 namespace ns_BGSProcedureTreeBranch_GetCanSucceed {
-class Element
+class IProcedureTreeItem
 {
 public:
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual bool unknown058();
+    virtual void Copy();
+    virtual void InitItem();
+    virtual void Load();
+    virtual void Process();
+    virtual void SetParameterListToPointerMode();
+    virtual void QType();
+    virtual void CreateExecState();
+    virtual void GetSuccessCompletesPackage();
+    virtual void GetCombatProcedure();
+    virtual void Validate();
+    virtual bool GetCanSucceed();
 };
 
 struct BGSProcedureTreeBranch
 {
     uint8_t unknown000[0x10];
-    Element** ChildrenA_pBuffer;
-    uint8_t unknown018[0x8];
+    IProcedureTreeItem** ChildrenA_pBuffer;
+    uint8_t Load[0x8];
     uint32_t ChildrenA_iSize;
 };
 
@@ -1582,7 +1582,7 @@ void BGSProcedureTreeBranch_GetCanSucceed(const BGSProcedureTreeBranch* containe
     uint32_t count = container->ChildrenA_iSize;
     bool done = false;
     for (uint32_t index = 0; index < count && !done; ++index)
-        done = container->ChildrenA_pBuffer[index]->unknown058();
+        done = container->ChildrenA_pBuffer[index]->GetCanSucceed();
 }
 }   // namespace ns_BGSProcedureTreeBranch_GetCanSucceed
 
@@ -1759,7 +1759,7 @@ class Registry
 {
 public:
     virtual void Unk00();
-    virtual void Unk01();
+    virtual void Create();
     virtual void Remove(IProcedureTreeExecState* listener);     // 0x10
 };
 
@@ -1810,14 +1810,14 @@ void BGSProcedureTreeOneChildExecState::BGSProcedureTreeOneChildExecState_SetChi
 // @f4 0x1407066a0
 namespace ns_BGSProcedureTreeOneChildExecState_SaveGame {
 uint64_t BGSSaveGameBuffer_SaveString(uint64_t, uint64_t, uint32_t);
-class DispatchInterface_24 {
+class IProcedureTreeExecState {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t QType() = 0;
 };
 uint64_t BSFixedString_QString(uint64_t);
 class DispatchInterface_59 {
@@ -1828,7 +1828,7 @@ public:
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
     virtual void ReservedSlot5() = 0;
-    virtual uint64_t Invoke(uint64_t, uint64_t) = 0;
+    virtual uint64_t SaveGame(uint64_t, uint64_t) = 0;
 };
 
 extern unsigned char str_empty[];
@@ -1838,12 +1838,12 @@ uint64_t BGSProcedureTreeOneChildExecState_SaveGame(uint64_t self, uint64_t apSa
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     if (!(value1 == 0)) {
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1);
-        const uint64_t callResult1 = reinterpret_cast<DispatchInterface_24*>(value1)->Invoke();
+        const uint64_t callResult1 = reinterpret_cast<IProcedureTreeExecState*>(value1)->QType();
         const uint64_t callResult2 = BSFixedString_QString(callResult1);
         BGSSaveGameBuffer_SaveString(apSaveGameBuffer, callResult2, 0);
         const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0x8);
         const uint64_t value7 = *reinterpret_cast<const uint64_t*>(value6);
-        return reinterpret_cast<DispatchInterface_59*>(value6)->Invoke(apSaveGameBuffer, apCustomData);
+        return reinterpret_cast<DispatchInterface_59*>(value6)->SaveGame(apSaveGameBuffer, apCustomData);
     }
     return BGSSaveGameBuffer_SaveString(apSaveGameBuffer, reinterpret_cast<uintptr_t>(str_empty), 0);
 }
@@ -2330,14 +2330,14 @@ class IProcedureTreeExecState
 {
 public:
     virtual void Reserved00();
-    virtual void Reserved08();
-    virtual void Reserved10();
-    virtual void Reserved18();
-    virtual void Reserved20();
-    virtual void Reserved28();
-    virtual void Reserved30();
-    virtual void Reserved38();
-    virtual void Reserved40();
+    virtual void CleanUp();
+    virtual void RecycleChildren();
+    virtual void GetDialogueTopicSelection();
+    virtual void GetHoldPositionLocation();
+    virtual void QType();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
     virtual uint32_t GetChildIndex() const;
 };
 
@@ -2374,15 +2374,15 @@ class BGSProcedureTreeNode
 {
 public:
     virtual void Reserved00();
-    virtual void Reserved08();
-    virtual void Reserved10();
-    virtual void Reserved18();
+    virtual void Copy();
+    virtual void InitItem();
+    virtual void Load();
     virtual void Process(BGSProcessContext& context) const;
-    virtual void Reserved28();
-    virtual void Reserved30();
+    virtual void SetParameterListToPointerMode();
+    virtual void QType();
     virtual IProcedureTreeExecState* CreateExecState() const;
     virtual bool GetSuccessCompletesPackage() const;
-    virtual void Reserved48();
+    virtual void GetCombatProcedure();
     virtual bool CanRun(BGSProcessContext& context) const;
 
     TESCondition conditions;
@@ -3091,20 +3091,20 @@ bool BGSProcedureTreeSimultaneous::ValidateExecState(const IProcedureTreeExecSta
 
 // @f4 0x140707540
 namespace ns_BGSProcedureTreeSimultaneous_GetCanSucceed {
-class Child
+class IProcedureTreeItem
 {
 public:
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
+    virtual void Copy();
+    virtual void InitItem();
+    virtual void Load();
     virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Unknown07();
-    virtual void Unknown08();
-    virtual void Unknown09();
-    virtual void Unknown10();
+    virtual void SetParameterListToPointerMode();
+    virtual void QType();
+    virtual void CreateExecState();
+    virtual void GetSuccessCompletesPackage();
+    virtual void GetCombatProcedure();
+    virtual void Validate();
     virtual bool Process();     // slot 11
 };
 
@@ -3125,7 +3125,7 @@ public:
     virtual bool GetCanSucceed();   // slot 11
 
     uint8_t pad08[8];
-    Child** children;     // 0x10
+    IProcedureTreeItem** children;     // 0x10
     uint32_t pad18[2];
     uint32_t count;                 // 0x20
 };
@@ -3162,14 +3162,14 @@ struct ChildInfo {
     void SaveGame(BGSSaveFormBuffer* buffer, CustomActorPackageData* arg);
 };
 
-struct Object {
+struct IProcedureTreeExecState {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void* unk28();
-    virtual void unk30(BGSSaveFormBuffer* buffer, void* arg);
+    virtual void CleanUp();
+    virtual void RecycleChildren();
+    virtual void GetDialogueTopicSelection();
+    virtual void GetHoldPositionLocation();
+    virtual void* QType();
+    virtual void SaveGame(BGSSaveFormBuffer* buffer, void* arg);
 };
 
 void BGSSaveGameBuffer_ExpandBuffer(BGSSaveFormBuffer* buffer, uint32_t capacity);
@@ -3187,14 +3187,14 @@ void ChildInfo::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer, CustomActorPackage
     *(uint32_t*)(apSaveGameBuffer->Buffer + apSaveGameBuffer->iBufferPosition) = value;
     apSaveGameBuffer->iBufferPosition = newSize;
 
-    Object* object = (Object*)this->object;
+    IProcedureTreeExecState* object = (IProcedureTreeExecState*)this->object;
     if (object)
     {
-        void* something = object->unk28();
+        void* something = object->QType();
         void* result = BSFixedString_QString(something);
         BGSSaveGameBuffer_SaveString(apSaveGameBuffer, result, 0);
-        object = (Object*)this->object;
-        object->unk30(apSaveGameBuffer, apCustomData);
+        object = (IProcedureTreeExecState*)this->object;
+        object->SaveGame(apSaveGameBuffer, apCustomData);
     }
     else
     {
@@ -3893,32 +3893,32 @@ struct BGSPackageFlagOverrides
     uint8_t flags;
 };
 
-struct RefObj
+struct NiRefObject
 {
     virtual void unk00();
-    virtual void unk08();
-    long refCount;
+    virtual void DeleteThis();
+    long m_uiRefCount;
 };
 
-struct Package
+struct IProcedureTreeItem
 {
     virtual void unk000();
-    virtual void unk008();
-    virtual void unk010();
-    virtual void unk018();
-    virtual void unk020();
-    virtual void unk028();
-    virtual void unk030();
-    virtual void unk038();
-    virtual void unk040();
-    virtual bool unk048();
-    virtual void unk050();
-    virtual void unk058();
-    virtual bool unk060();
-    virtual void unk068();
-    virtual BGSPackageFlagOverrides* unk070();
-    virtual void unk078();
-    virtual bool unk080();
+    virtual void Copy();
+    virtual void InitItem();
+    virtual void Load();
+    virtual void Process();
+    virtual void SetParameterListToPointerMode();
+    virtual void QType();
+    virtual void CreateExecState();
+    virtual void GetSuccessCompletesPackage();
+    virtual bool GetCombatProcedure();
+    virtual void Validate();
+    virtual void GetCanSucceed();
+    virtual bool GetAllowPreferredSpeed();
+    virtual void ReceiveVisitor();
+    virtual BGSPackageFlagOverrides* GetFlagOverrides();
+    virtual void SetFlagOverrides();
+    virtual bool CanHaveFlagOverrides();
 };
 
 struct ActorPackage
@@ -4145,7 +4145,7 @@ struct Actor
     uint64_t SourceFiles_pArray;
     uint64_t unk10;
     uint64_t unk18;
-    RefObj refObj;
+    NiRefObject refObj;
     uint8_t unk30[0x104];
     uint32_t unk134;
     uint8_t unknown138[0x1c8];
@@ -4186,20 +4186,20 @@ void TaskQueueInterface_QueueAddFollower(TaskQueueInterface* queue, uint32_t* fi
 bool Actor_IsFollowing_2(Actor* actor, Actor* other);
 void AIProcess_SetFollowTarget(AIProcess* ai, uint32_t* value);
 
-void ApplyFlagOverrides(Holder* holder, Package* package)
+void ApplyFlagOverrides(Holder* holder, IProcedureTreeItem* package)
 {
     Inner* inner = holder->inner;
     ActorPackage* actorPackage = inner->package;
     Actor* actor = inner->actor;
     AIProcess* aiProcess = actor->aiProcess;
 
-    ActorPackage_ApplyFlagOverrides(actorPackage, package->unk070());
+    ActorPackage_ApplyFlagOverrides(actorPackage, package->GetFlagOverrides());
 
     if (aiProcess)
     {
         if (TESPackage_QInterruptOverrideType(actorPackage->pPackage) == 4)
         {
-            if (package->unk080() && !package->unk048())
+            if (package->CanHaveFlagOverrides() && !package->GetCombatProcedure())
                 actorPackage->flags |= 0x100000;
         }
 
@@ -4207,7 +4207,7 @@ void ApplyFlagOverrides(Holder* holder, Package* package)
 
         if (!Actor_IsInActiveCombat(actor))
         {
-            if (((uint8_t)(actorPackage->flags >> 13) & 1) && package->unk060())
+            if (((uint8_t)(actorPackage->flags >> 13) & 1) && package->GetAllowPreferredSpeed())
                 AIProcess_SetActorsAnimation(aiProcess, actor, 0x41, true);
             if (((uint8_t)(actorPackage->flags >> 21) & 1) && (actor->unk134 & 0xe) == 6)
                 actor->DrawWeaponMagicHands(0);
@@ -4228,7 +4228,7 @@ void ApplyFlagOverrides(Holder* holder, Package* package)
             uint32_t value = hPlayer_2.unk00;
             AIProcess_SetFollowTarget(aiProcess, &value);
         }
-        else if (package->unk070() && (package->unk070()->flags & 0x10))
+        else if (package->GetFlagOverrides() && (package->GetFlagOverrides()->flags & 0x10))
         {
             if (Actor_IsFollowing_2(actor, followed))
             {
@@ -4239,9 +4239,9 @@ void ApplyFlagOverrides(Holder* holder, Package* package)
 
         if (followed)
         {
-            RefObj* ref = &followed->refObj;
-            if ((_InterlockedDecrement(&ref->refCount) & 0x3ff) == 0)
-                ref->unk08();
+            NiRefObject* ref = &followed->refObj;
+            if ((_InterlockedDecrement(&ref->m_uiRefCount) & 0x3ff) == 0)
+                ref->DeleteThis();
         }
     }
 }

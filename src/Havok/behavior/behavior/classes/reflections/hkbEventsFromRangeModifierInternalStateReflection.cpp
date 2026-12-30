@@ -28,14 +28,14 @@ void finishLoadedObjecthkbEventsFromRangeModifierInternalState(void* p)
 namespace ns_cleanupLoadedObjecthkbEventsFromRangeModifierInternalState {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkbEventsFromRangeModifierInternalState;
 
-struct Object
+struct hkbEventsFromRangeModifierInternalState
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbEventsFromRangeModifierInternalState(Object* p)
+void cleanupLoadedObjecthkbEventsFromRangeModifierInternalState(hkbEventsFromRangeModifierInternalState* p)
 {
     p->vf0(0);
 }
@@ -71,13 +71,13 @@ hkbEventsFromRangeModifierInternalState* hkbEventsFromRangeModifierInternalState
 namespace ns_hkbEventsFromRangeModifierInternalState_dtor {
 class Object;
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 extern Object hkContainerHeapAllocator_s_alloc;
@@ -99,8 +99,8 @@ void hkbEventsFromRangeModifierInternalState_dtor(hkbEventsFromRangeModifierInte
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count) & 0x3fffffffu;
-        Allocator* allocator = reinterpret_cast<Allocator*>(&hkContainerHeapAllocator_s_alloc);
-        allocator->unk20(buffer->m_wasActiveInPreviousFrame_m_data, bytes);
+        hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc);
+        allocator->bufFree(buffer->m_wasActiveInPreviousFrame_m_data, bytes);
     }
     buffer->m_wasActiveInPreviousFrame_m_data = 0;
     buffer->m_wasActiveInPreviousFrame_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);

@@ -1136,7 +1136,7 @@ void FlagHolder::setFlags() {
 
 // @f4 0x1400d9800
 namespace ns_IAnimationGraphManagerHolder_GetAnimationGraphManager {
-struct vc0 {
+struct IAnimationGraphManagerHolder {
     virtual void s0();
     virtual void s1();
     virtual void s2();
@@ -1148,7 +1148,7 @@ struct vc0 {
 void IAnimationGraphManagerHolder_GetAnimationGraphManager(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->s4();
+    ((IAnimationGraphManagerHolder*)((__int64)(self)))->s4();
     return;
 }
 }   // namespace ns_IAnimationGraphManagerHolder_GetAnimationGraphManager
@@ -6295,7 +6295,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct LoggerStub
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void AddSetting(void *setting);
 };
 extern "C" LoggerStub *SettingT_GameSettingCollection_pCollection;

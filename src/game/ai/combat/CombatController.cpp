@@ -2100,7 +2100,7 @@ struct CombatController;
 struct Object2;
 struct CombatAimController;
 struct Object4;
-struct Object5;
+struct NiRefObject;
 
 class Actor;
 struct CombatController
@@ -2138,11 +2138,11 @@ struct Object4
     unsigned char m20; // +0x20
 };
 
-struct Object5
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8; // +0x8
+    virtual void* DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 struct StackObj20
@@ -2178,7 +2178,7 @@ int CombatController::CheckAim(void* arLocation, void* arTargetLocation)
     void* result2;
     unsigned char result3;
     unsigned char result4;
-    Object5* sub2;
+    NiRefObject* sub2;
     long result5;
     void* result6;
     tmp = hAttacker_iBits;
@@ -2216,11 +2216,11 @@ int CombatController::CheckAim(void* arLocation, void* arTargetLocation)
     }
     if (value5 != 0)
     {
-        sub2 = (Object5*)&value5->m20;
-        result5 = _InterlockedExchangeAdd((long*)&sub2->m8, -1);
+        sub2 = (NiRefObject*)&value5->m20;
+        result5 = _InterlockedExchangeAdd((long*)&sub2->m_uiRefCount, -1);
         if (((result5 - 1) & 0x3ff) == 0)
         {
-            result6 = sub2->vf1();
+            result6 = sub2->DeleteThis();
         }
     }
     return value10;
@@ -2231,24 +2231,24 @@ int CombatController::CheckAim(void* arLocation, void* arTargetLocation)
 namespace ns_CombatController_CheckAim_ActorStance_2 {
 // The optional object consulted first; its report method is vtable slot 6.
 // src: reasoned name
-class CoveredTarget {
+class CombatAimController {
 public:
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
+    virtual void DeleteThis();
+    virtual void GetObjectType();
+    virtual void SaveGame();
+    virtual void LoadGame();
     virtual void Slot5();
     virtual void Report(void* a, void* b, void* c);
 
     uint8_t m_pad08[0x2c];
-    uint32_t m_flags;  // +0x34
+    uint32_t Flags;  // +0x34
 };
 
 // The owning request.  src: reasoned name
 struct CoveredOwner {
     uint8_t m_pad00[0xb0];
-    CoveredTarget* m_target;  // +0xb0
+    CombatAimController* m_target;  // +0xb0
 };
 
 // Fallback used when the target is missing or not flagged.
@@ -2259,9 +2259,9 @@ extern "C" void CombatController_CheckLOS_2(void* owner);
 // otherwise forwards to the fallback.  src: reasoned name
 void ReportCovered(CoveredOwner* self, void* arStance, void* arLocation, void* arTargetLocation)
 {
-    CoveredTarget* target = self->m_target;
+    CombatAimController* target = self->m_target;
     if (target != NULL) {
-        bool flagged = ((target->m_flags >> 11) & 1) != 0;
+        bool flagged = ((target->Flags >> 11) & 1) != 0;
         if (flagged) {
             target->Report(arStance, arLocation, arTargetLocation);
             return;
@@ -2426,11 +2426,11 @@ struct Entry {
     virtual void Slot0B();
     virtual void Update();
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t pCombatController;
+    uint64_t pOwner;
     float elapsed;
     float mark;
-    uint32_t unk28;
+    uint32_t ePriority;
     uint8_t active;
 };
 
@@ -3770,11 +3770,11 @@ struct CombatBehaviorTree
     const CombatBehaviorTreeNode* root;
 };
 
-struct ActorReference
+struct NiRefObject
 {
     virtual void Reserved();
     virtual void Release();
-    long refs;
+    long m_uiRefCount;
 };
 
 struct AttackerScratch
@@ -3864,8 +3864,8 @@ void CombatController::StartBehaviorController()
 
     if (spattacker != 0)
     {
-        ActorReference* ref = (ActorReference*)((uint8_t*)spattacker + 0x20);
-        long previous = _InterlockedExchangeAdd(&ref->refs, -1);
+        NiRefObject* ref = (NiRefObject*)((uint8_t*)spattacker + 0x20);
+        long previous = _InterlockedExchangeAdd(&ref->m_uiRefCount, -1);
         if (((previous - 1) & 0x3ff) == 0)
             return ref->Release();
     }
@@ -3876,27 +3876,27 @@ void CombatController::StartBehaviorController()
 namespace ns_CombatController_UpdateAimControllers {
 extern float AITimer_fTimer;
 
-class TimedEffect {
+class CombatAimController {
 public:
     virtual void v00();
-    virtual void v01();
-    virtual void v02();
-    virtual void v03();
-    virtual void v04();
+    virtual void DeleteThis();
+    virtual void GetObjectType();
+    virtual void SaveGame();
+    virtual void LoadGame();
     virtual void v05();
     virtual void v06();
     virtual void v07();
     virtual void v08();
     virtual void v09();
     virtual void v0a();
-    virtual void v0b();
-    virtual void v0c();
+    virtual void CheckExactAim();
+    virtual void GetTargetLocation();
     virtual void Expire();
 
     uint8_t unk08[0x2c];
-    uint32_t flags;
-    float startTime;
-    float duration;
+    uint32_t Flags;
+    float UpdateTimer_fStartTime;
+    float UpdateTimer_fTargetTime;
 };
 
 __forceinline bool IsBitClear(uint32_t value, uint32_t bit) {
@@ -3908,7 +3908,7 @@ struct CombatController {
     void CombatController_UpdateAimControllers();
 
     uint8_t unk00[0x98];
-    TimedEffect** AimControllerArray_pBuffer;
+    CombatAimController** AimControllerArray_pBuffer;
     uint64_t unka0;
     uint32_t AimControllerArray_iSize;
 };
@@ -3916,8 +3916,8 @@ struct CombatController {
 // Expires every effect whose time is up, then compacts the list.
 void CombatController::CombatController_UpdateAimControllers() {
     for (uint32_t i = 0; i < AimControllerArray_iSize; ++i) {
-        TimedEffect* effect = AimControllerArray_pBuffer[i];
-        if (AITimer_fTimer - effect->startTime >= effect->duration && IsBitClear(effect->flags, 1)) {
+        CombatAimController* effect = AimControllerArray_pBuffer[i];
+        if (AITimer_fTimer - effect->UpdateTimer_fStartTime >= effect->UpdateTimer_fTargetTime && IsBitClear(effect->Flags, 1)) {
             effect->Expire();
         }
     }
@@ -5793,7 +5793,7 @@ class Object
 {
 public:
     virtual void Unknown00();
-    virtual void Unknown08();
+    virtual void DeleteThis();
     virtual uint32_t GetType();         // 0x10
 
     char pad08[0x18 - 0x8];
@@ -9326,13 +9326,13 @@ inline long AtomicDecrement(volatile long* value)
 
 
 // Intrusively reference-counted object (count at +8, DeleteThis in slot 1).
-class RefCounted
+class NiRefObject
 {
 public:
     virtual void Unk00();
     virtual void DeleteThis();      // 0x08
 
-    uint32_t refCount;              // 0x08
+    uint32_t m_uiRefCount;              // 0x08
 };
 
 template <class T>
@@ -9342,14 +9342,14 @@ public:
     ~SmartPointer()
     {
         T* object = pointer;
-        if (object && AtomicDecrement((long*)&object->refCount) == 0)
+        if (object && AtomicDecrement((long*)&object->m_uiRefCount) == 0)
             object->DeleteThis();
     }
 
     T* pointer;
 };
 
-typedef SmartPointer<RefCounted> Pointer;
+typedef SmartPointer<NiRefObject> Pointer;
 
 class PointerArray : public BSTArrayHeapAllocator
 {
@@ -9669,25 +9669,25 @@ void BSTScatterTableHeapAllocator_Deallocate_CombatController_2(void*, void* apB
 // @f4 0x1408a8dc0
 namespace ns_BSTArray_NiPointer_CombatArea_BSTArrayHeapAllocator_DestructItems {
 // src: reasoned name. A reference-counted object (NiRefObject-style: count at +8, vtable slot 1 frees it).
-class CountedSlotObject {
+class NiRefObject {
 public:
-    virtual ~CountedSlotObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
 
-    long refCount;  // 08
+    long m_uiRefCount;  // 08
 };
 
 // src: reasoned name. A slot holding a counted reference; destroying it releases the reference.
 struct CountedSlot {
     ~CountedSlot()
     {
-        CountedSlotObject* held = object;
-        if (held && _InterlockedDecrement(&held->refCount) == 0) {
+        NiRefObject* held = object;
+        if (held && _InterlockedDecrement(&held->m_uiRefCount) == 0) {
             held->DeleteThis();
         }
     }
 
-    CountedSlotObject* object;  // 00
+    NiRefObject* object;  // 00
 };
 
 // src: reasoned name. An array of counted references whose block is at +0.
@@ -9713,25 +9713,25 @@ void BSTArray_NiPointer_CombatArea_BSTArrayHeapAllocator_DestructItems(CountedSl
 // @f4 0x1408a8e10
 namespace ns_BSTArray_NiPointer_CombatObject_BSTArrayHeapAllocator_DestructItems {
 // src: reasoned name. A reference-counted object (NiRefObject-style: count at +8, vtable slot 1 frees it).
-class CountedSlotObject {
+class NiRefObject {
 public:
-    virtual ~CountedSlotObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
 
-    long refCount;  // 08
+    long m_uiRefCount;  // 08
 };
 
 // src: reasoned name. A slot holding a counted reference; destroying it releases the reference.
 struct CountedSlot {
     ~CountedSlot()
     {
-        CountedSlotObject* held = object;
-        if (held && _InterlockedDecrement(&held->refCount) == 0) {
+        NiRefObject* held = object;
+        if (held && _InterlockedDecrement(&held->m_uiRefCount) == 0) {
             held->DeleteThis();
         }
     }
 
-    CountedSlotObject* object;  // 00
+    NiRefObject* object;  // 00
 };
 
 // src: reasoned name. An array of counted references whose block is at +0.

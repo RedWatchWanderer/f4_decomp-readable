@@ -13,15 +13,15 @@
 
 // @f4 0x141b2bd10
 namespace ns_BSInputDeviceManager_ctor {
-struct Dev {
-    virtual void v0(); virtual void v1(); virtual void v2();
+struct BSInputDevice {
+    virtual void Initialize(); virtual void Poll(); virtual void Shutdown();
     virtual bool Check();
 };
 #pragma pack(push,1)
 struct BSInputDeviceManager {
     char pad0[8];
     uint64_t f8, f10;
-    Dev* dev;
+    BSInputDevice* dev;
     uint64_t f20, f28;
     char pad30[3];
     uint8_t b33;
@@ -182,17 +182,17 @@ extern "C" bool BSInputDeviceManager_GetKeyCodeFromID(void* self, int32_t index,
 // @f4 0x141b2bf40
 namespace ns_BSInputDeviceManager_QUsingGamepad {
 // Answers a yes/no question.  src: reasoned name
-struct Part {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
+struct BSInputDevice {
+    virtual void Initialize();
+    virtual void Poll();
+    virtual void Shutdown();
     virtual bool Check() = 0;  // vtable +0x18
 };
 
 // An object with an optional part at +0x18.  src: reasoned name
 struct BSInputDeviceManager {
     char unknown000[0x18];
-    Part* part;
+    BSInputDevice* part;
 
     bool BSInputDeviceManager_QUsingGamepad() const;
 };
@@ -207,17 +207,17 @@ bool BSInputDeviceManager::BSInputDeviceManager_QUsingGamepad() const
 // @f4 0x141b2bf70
 namespace ns_BSInputDeviceManager_IsGamepadConnected {
 // Answers a yes/no question.  src: reasoned name
-struct Part {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
+struct BSInputDevice {
+    virtual void Initialize();
+    virtual void Poll();
+    virtual void Shutdown();
     virtual bool Check() = 0;  // vtable +0x18
 };
 
 // An object with an optional part at +0x18.  src: reasoned name
 struct BSInputDeviceManager {
     char unknown000[0x18];
-    Part* part;
+    BSInputDevice* part;
 
     bool BSInputDeviceManager_IsGamepadConnected() const;
 };
@@ -232,17 +232,17 @@ bool BSInputDeviceManager::BSInputDeviceManager_IsGamepadConnected() const
 // @f4 0x141b2bfa0
 namespace ns_BSInputDeviceManager_IsDebugGamepadConnected {
 // Answers a yes/no question.  src: reasoned name
-struct Part {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
+struct BSInputDevice {
+    virtual void Initialize();
+    virtual void Poll();
+    virtual void Shutdown();
     virtual bool Check() = 0;  // vtable +0x18
 };
 
 // An object with an optional part at +0x20.  src: reasoned name
 struct BSInputDeviceManager {
     char unknown000[0x20];
-    Part* part;
+    BSInputDevice* part;
 
     bool BSInputDeviceManager_IsDebugGamepadConnected() const;
 };
@@ -401,25 +401,25 @@ struct ConfigTriple {
     uint32_t third;
 };
 
-struct Interface {
-    virtual void unk00() = 0;
-    virtual void unk08() = 0;
-    virtual void unk10() = 0;
-    virtual bool unk18() = 0;
+struct BSGamepadDevice {
+    virtual void Initialize() = 0;
+    virtual void Poll() = 0;
+    virtual void Shutdown() = 0;
+    virtual bool IsConnected() = 0;
     virtual void unk20() = 0;
-    virtual void unk28() = 0;
-    virtual void unk30() = 0;
-    virtual void unk38() = 0;
-    virtual void unk40() = 0;
-    virtual void unk48(ConfigTriple* value) = 0;
-    virtual void unk50() = 0;
+    virtual void ClearInputState() = 0;
+    virtual void SetVibration() = 0;
+    virtual void SetDirectionRepeatRates() = 0;
+    virtual void RestoreDirectionRepeatRates() = 0;
+    virtual void SetDeviceLight(ConfigTriple* value) = 0;
+    virtual void ResetDeviceLight() = 0;
 };
 
 struct BSInputDeviceManager {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    Interface* iface;
+    BSGamepadDevice* iface;
     uint64_t unk20;
     uint64_t unk28;
     uint8_t flags[3];
@@ -431,7 +431,7 @@ void BSInputDeviceManager::SetInputDeviceLightState(int aeLightState, bool abBeg
     if (iface == 0)
         return;
 
-    if (!iface->unk18())
+    if (!iface->IsConnected())
         return;
 
     flags[aeLightState] = abBeginState;
@@ -457,23 +457,23 @@ void BSInputDeviceManager::SetInputDeviceLightState(int aeLightState, bool abBeg
                 aiColorA.third = iGamepadLight_PipboyLightB_uValue_str;
                 break;
             }
-            iface->unk48(&aiColorA);
+            iface->SetDeviceLight(&aiColorA);
             return;
         }
         ++count;
     }
 
-    return iface->unk50();
+    return iface->ResetDeviceLight();
 }
 }   // namespace ns_BSInputDeviceManager_SetInputDeviceLightState
 
 // @f4 0x141b2c180
 namespace ns_BSInputDeviceManager_CreateInputDevices {
 uint64_t BSInputDeviceFactory_CreateInputDevice(uint32_t);
-class DispatchInterface_76 {
+class BSInputDevice {
 public:
 
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t Initialize() = 0;
 };
 
 void BSInputDeviceManager_CreateInputDevices(uint64_t self)
@@ -501,7 +501,7 @@ void BSInputDeviceManager_CreateInputDevices(uint64_t self)
             const uint64_t value1101 = *reinterpret_cast<const uint64_t*>(self + (loopValue2 * 8) + 0x8);
             const uint64_t value1151 = *reinterpret_cast<const uint64_t*>(value1101);
             loopValue1 = value1151;
-            const uint64_t callResult1181 = reinterpret_cast<DispatchInterface_76*>(value1101)->Invoke();
+            const uint64_t callResult1181 = reinterpret_cast<BSInputDevice*>(value1101)->Initialize();
             loopValue1 = callResult1181;
         }
         loopValue2 = (loopValue2 + 1);

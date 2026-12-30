@@ -88,7 +88,7 @@ struct Object2;
 struct Object3;
 struct Object4;
 struct Object5;
-struct Object6;
+struct NiRefObject;
 
 struct Object
 {
@@ -101,77 +101,77 @@ struct Object
 struct Object2
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void vf5();
     virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
-    virtual void vf21();
-    virtual void vf22();
-    virtual void vf23();
-    virtual void vf24();
-    virtual void vf25();
-    virtual void vf26();
-    virtual void vf27();
-    virtual void vf28();
-    virtual void vf29();
-    virtual void vf30();
-    virtual void vf31();
-    virtual void vf32();
-    virtual void vf33();
-    virtual void vf34();
-    virtual void vf35();
-    virtual void vf36();
-    virtual void vf37();
-    virtual void vf38();
-    virtual void vf39();
-    virtual void vf40();
-    virtual void vf41();
-    virtual void vf42();
-    virtual void vf43();
-    virtual void vf44();
-    virtual void vf45();
-    virtual void vf46();
-    virtual void vf47();
-    virtual void vf48();
-    virtual void vf49();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange();
+    virtual void RemoveChange();
+    virtual void FindInFileFast();
+    virtual void CheckSaveGame();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void InitItemImpl();
+    virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType();
+    virtual void GetFormDetailedString();
+    virtual void GetKnown();
+    virtual void GetRandomAnim();
+    virtual void GetPlayable();
+    virtual void IsHeadingMarker();
+    virtual void IsHeadtrackMarker();
+    virtual void GetDangerous();
+    virtual void QHasCurrents();
+    virtual void GetObstacle();
+    virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap();
+    virtual void GetMustUpdate();
+    virtual void SetOnLocalMap();
+    virtual void GetIgnoredBySandbox();
+    virtual void SetDelete();
+    virtual void SetAltered();
+    virtual void SaveObjectBound();
+    virtual void LoadObjectBound();
+    virtual void SavePreviewTransform();
+    virtual void LoadPreviewTransform();
+    virtual void IsBoundObject();
+    virtual void IsObject();
+    virtual void IsMagicItem();
+    virtual void IsWater();
     virtual void vf50();
     virtual void vf51();
-    virtual void vf52();
-    virtual void vf53();
-    virtual void vf54();
-    virtual void vf55();
-    virtual void vf56();
-    virtual void vf57();
-    virtual void vf58();
-    virtual void vf59();
-    virtual void vf60();
-    virtual void vf61();
-    virtual void vf62();
-    virtual void vf63();
-    virtual void vf64();
-    virtual void* vf65(int, unsigned char);
+    virtual void GetRefCount();
+    virtual void GetTextForParsedSubTag();
+    virtual void Copy();
+    virtual void BelongsInGroup();
+    virtual void CreateGroupData();
+    virtual void GetFormEditorIDLength();
+    virtual void GetFormEditorID();
+    virtual void SetFormEditorID();
+    virtual void IsParentForm();
+    virtual void IsParentFormTree();
+    virtual void IsFormTypeChild();
+    virtual void LoopingActivate();
+    virtual void Activate();
+    virtual void* SetFormID(int, unsigned char);
     uint8_t pad8[0x8];
-    unsigned int m10; // +0x10
-    int m14; // +0x14
+    unsigned int iFormFlags; // +0x10
+    int iFormID; // +0x14
     unsigned char m18; // +0x18
     uint8_t pad19[0x1];
-    unsigned char m1a; // +0x1a
+    unsigned char cFormType; // +0x1a
     uint8_t pad1b[0xd5];
     void* mf0; // +0xf0
 };
@@ -193,11 +193,11 @@ struct Object5
     unsigned char m20; // +0x20
 };
 
-struct Object6
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8; // +0x8
+    virtual void* DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -234,29 +234,29 @@ void DeferredDeleter_Add_BSPointerHandle(void* ahRef)
             TESObjectREFR_CleanUpNewSpecialRef(value2);
             if (value2->mf0 != 0)
             {
-                if ((((uint8_t)(value2->m10 >> 14) & 1)) == 0)
+                if ((((uint8_t)(value2->iFormFlags >> 14) & 1)) == 0)
                 {
-                    BSPreCulledObjects_UpdateIDto3DMap(value2->m14, 0);
+                    BSPreCulledObjects_UpdateIDto3DMap(value2->iFormID, 0);
                 }
             }
-            void* value9 = (value2->m1a == 0x41 ? value2 : 0);
-            if ((value2->m1a == 0x41 ? value2 : 0) != 0)
+            void* value9 = (value2->cFormType == 0x41 ? value2 : 0);
+            if ((value2->cFormType == 0x41 ? value2 : 0) != 0)
             {
-                void* value6 = (value2->m1a == 0x41 ? value2 : 0);
-                unsigned char result5 = Actor_IsUnique((value2->m1a == 0x41 ? value2 : 0));
+                void* value6 = (value2->cFormType == 0x41 ? value2 : 0);
+                unsigned char result5 = Actor_IsUnique((value2->cFormType == 0x41 ? value2 : 0));
                 if (result5 != 0)
                 {
                     TESNPC_ClearUniqueActor(value6);
                 }
                 value9 = value6;
             }
-            if ((((uint8_t)(value2->m10 >> 14) & 1)) == 0 && (value2->m18 & 1) != 0)
+            if ((((uint8_t)(value2->iFormFlags >> 14) & 1)) == 0 && (value2->m18 & 1) != 0)
             {
-                TESObjectREFR_Events_SendFormDeleteEvent(value2->m14);
+                TESObjectREFR_Events_SendFormDeleteEvent(value2->iFormID);
             }
             BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_Destroy_TESDataHandler(ahRef);
             TESForm_RemoveFromDataStructures(value2);
-            value2->vf65(0, 1);
+            value2->SetFormID(0, 1);
             Object4* value14 = BSTSingletonSDMBase_pinstanceS_DDQueueCollection;
             Object3* result11 = (Object3*)(TESObjectREFR_GetHandle(value2, &tmp2));
             if (result11->m0 != 0)
@@ -266,11 +266,11 @@ void DeferredDeleter_Add_BSPointerHandle(void* ahRef)
             value17 = value14;
             value18 = (Object5*)value2;
         }
-        Object6* sub = (Object6*)&value18->m20;
-        long result13 = _InterlockedExchangeAdd((long*)&sub->m8, -1);
+        NiRefObject* sub = (NiRefObject*)&value18->m20;
+        long result13 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
         if (((result13 - 1) & 0x3ff) == 0)
         {
-            sub->vf1();
+            sub->DeleteThis();
         }
         value22 = value17;
         value23 = value18;
@@ -467,12 +467,12 @@ public:
 
 
 
-class IDDQueue
+class IGCQueue
 {
 public:
-    virtual ~IDDQueue();
+    virtual ~IGCQueue();
     virtual bool Process();   // slot 1
-    virtual void v10(); virtual void v18(); virtual void v20(); virtual void v28();
+    virtual void GetName(); virtual void HasItems(); virtual void ItemCount(); virtual void QueueSize();
     virtual void Flush();     // slot 6
 };
 
@@ -491,7 +491,7 @@ struct LocalDDQueueCollection
 {
     void DDQueueCollection_SendQueueUpdates(); // `anonymous namespace'::DDQueueCollection::SendQueueUpdates
     char pad00[0x10];
-    LocalBSTArray<IDDQueue*> QueuesA; // +0x10
+    LocalBSTArray<IGCQueue*> QueuesA; // +0x10
 };
 extern LocalDDQueueCollection* BSTSingletonSDMBase_pinstanceS_DDQueueCollection; // DDQueueCollection::pinstanceS
 
@@ -509,12 +509,12 @@ void Update()
     do
     {
         bool bMore = false;
-        for (IDDQueue* pQueue : pCollection->QueuesA)
+        for (IGCQueue* pQueue : pCollection->QueuesA)
             bMore = pQueue->Process() || bMore;
         if (!bMore)
             break;
     } while (BSPrecisionTimer::GetTimer() - iStart <= iBudget);
-    for (IDDQueue* pQueue : pCollection->QueuesA)
+    for (IGCQueue* pQueue : pCollection->QueuesA)
         pQueue->Flush();
 }
 
@@ -568,22 +568,22 @@ namespace ns_DeferredDeleter_HasItemsToDelete {
 // True when any object registered with the global manager (BSTSingletonSDMBase_pinstanceS_DDQueueCollection, array at +0x10) answers true from its
 // virtual slot 3. Real name unknown.
 
-class Registered
+class IGCQueue
 {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
+    virtual void PumpQueue();
+    virtual void GetName();
     virtual bool IsActive();
 };
 
 struct Manager
 {
-    Registered** begin() { Registered** p = 0; if (size) p = items; return p; }
-    Registered** end() { Registered** p = 0; if (size) p = items + size; return p; }
+    IGCQueue** begin() { IGCQueue** p = 0; if (size) p = items; return p; }
+    IGCQueue** end() { IGCQueue** p = 0; if (size) p = items + size; return p; }
 
     char unk00[0x10];
-    Registered** items;   // 10
+    IGCQueue** items;   // 10
     uint32_t capacity;             // 18
     uint32_t pad1c;                // 1c
     uint32_t size;                 // 20
@@ -595,7 +595,7 @@ bool DeferredDeleter_HasItemsToDelete()
 {
     Manager* manager = BSTSingletonSDMBase_pinstanceS_DDQueueCollection;
     bool active = false;
-    for (Registered** it = manager->begin(), **last = manager->end(); it != last; ++it) {
+    for (IGCQueue** it = manager->begin(), **last = manager->end(); it != last; ++it) {
         active = (*it)->IsActive();
         if (active)
             break;
@@ -980,11 +980,11 @@ void DDQueueCollection::Add(TESBoundObject* apObject)
 
 // @f4 0x140d24c50
 namespace ns_DDQueueCollection_PumpAllQueues {
-class Element
+class IGCQueue
 {
 public:
     virtual bool unknown000();
-    virtual bool unknown008();
+    virtual bool PumpQueue();
 };
 
 class DDQueueCollection
@@ -993,7 +993,7 @@ public:
     bool DDQueueCollection_PumpAllQueues();
 
     uint8_t unknown000[0x10];
-    Element** items;
+    IGCQueue** items;
     uint8_t unknown018[0x8];
     uint32_t count;
     uint8_t unknown024[0x4];
@@ -1002,12 +1002,12 @@ public:
 bool DDQueueCollection::DDQueueCollection_PumpAllQueues()
 {
     bool result = false;
-    Element** begin = count == 0 ? 0 : items;
-    Element** end = count == 0 ? 0 : items + count;
-    for (Element** element = begin; element != end; ++element)
+    IGCQueue** begin = count == 0 ? 0 : items;
+    IGCQueue** end = count == 0 ? 0 : items + count;
+    for (IGCQueue** element = begin; element != end; ++element)
     {
-        Element* item = *element;
-        if (item->unknown008() || result)
+        IGCQueue* item = *element;
+        if (item->PumpQueue() || result)
             result = true;
     }
     return result;
@@ -1016,15 +1016,15 @@ bool DDQueueCollection::DDQueueCollection_PumpAllQueues()
 
 // @f4 0x140d24cc0
 namespace ns_DDQueueCollection_DeleteAll {
-class DeferredQueue
+class IGCQueue
 {
 public:
     virtual void Slot0();
     virtual bool Process();     // 0x08
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
+    virtual void GetName();
+    virtual void HasItems();
+    virtual void ItemCount();
+    virtual void QueueSize();
     virtual void Delete();      // 0x30
 };
 
@@ -1036,7 +1036,7 @@ public:
     void DeleteAll();
 
     char pad00[0x10];
-    DeferredQueue** data;       // 0x10
+    IGCQueue** data;       // 0x10
     uint32_t capacity;          // 0x18
     uint32_t pad1c;
     uint32_t size;              // 0x20
@@ -1049,16 +1049,16 @@ void DDQueueCollection::DeleteAll()
     do
     {
         pending = false;
-        DeferredQueue** it = size == 0 ? 0 : data;
-        DeferredQueue** last = size == 0 ? 0 : data + size;
+        IGCQueue** it = size == 0 ? 0 : data;
+        IGCQueue** last = size == 0 ? 0 : data + size;
         for (; it != last; ++it)
         {
             pending = (*it)->Process() || pending;
         }
     } while (pending);
 
-    DeferredQueue** it = size == 0 ? 0 : data;
-    DeferredQueue** last = size == 0 ? 0 : data + size;
+    IGCQueue** it = size == 0 ? 0 : data;
+    IGCQueue** last = size == 0 ? 0 : data + size;
     for (; it != last; ++it)
         (*it)->Delete();
 }
@@ -1147,24 +1147,24 @@ bool DDQueueCollection::HasItemsToDelete() const
 
 // @f4 0x140d24e20
 namespace ns_DDQueueCollection_PostCleanupAllQueues {
-class Element
+class IGCQueue
 {
 public:
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
+    virtual void PumpQueue();
+    virtual void GetName();
+    virtual void HasItems();
+    virtual void ItemCount();
+    virtual void QueueSize();
+    virtual void PostCleanup();
 };
 
 class DDQueueCollection
 {
 public:
     uint8_t unknown000[0x10];
-    Element** elements;
-    uint8_t unknown018[0x8];
+    IGCQueue** elements;
+    uint8_t HasItems[0x8];
     uint32_t count;
 public:
     void PostCleanupAllQueues();
@@ -1172,10 +1172,10 @@ public:
 
 void DDQueueCollection::PostCleanupAllQueues()
 {
-    Element** current = count == 0 ? 0 : elements;
-    Element** end = count == 0 ? 0 : elements + count;
+    IGCQueue** current = count == 0 ? 0 : elements;
+    IGCQueue** end = count == 0 ? 0 : elements + count;
     for (; current != end; ++current)
-        (*current)->unknown030();
+        (*current)->PostCleanup();
 }
 }   // namespace ns_DDQueueCollection_PostCleanupAllQueues
 
@@ -1407,7 +1407,7 @@ extern "C" void QueueWithOverflow_NiPointer_BSTempEffect_2048_Push(void* pSlot, 
 extern "C" void CleanupQueue_CleanupNow_TempEffectQueuePolicy(void* pTarget, void* pValue);
 
 // The object whose virtual check gates the dispatch.  src: reasoned name
-class CheckedObject
+class IDDQueueCollection
 {
 public:
     virtual bool Check();  // 0x00
@@ -1423,7 +1423,7 @@ struct DispatchTarget
 // Checks the object; when it passes, hands the value to the target's slot with the
 // per-thread flag raised, otherwise hands it over through the fallback routine.
 // src: reasoned name
-void DispatchValue(CheckedObject* pChecked, void* aObject, DispatchTarget* aQueue)
+void DispatchValue(IDDQueueCollection* pChecked, void* aObject, DispatchTarget* aQueue)
 {
     if (pChecked->Check())
     {
@@ -4805,7 +4805,7 @@ void DestroyPagedQueue(PagedQueue* q) {
 
 // @f4 0x140d29330
 namespace ns_BSTObjectArena_dtor_BSAnimationGraphManager {
-struct RefObj {
+struct BSAnimationGraphManager {
     virtual void DeleteObj(int freeMem);
     volatile long refCount;
     void DecRef() {
@@ -4815,7 +4815,7 @@ struct RefObj {
     }
 };
 struct QueueElem {
-    RefObj* ptr;
+    BSAnimationGraphManager* ptr;
     ~QueueElem() {
         if (ptr != 0) {
             ptr->DecRef();
@@ -5050,7 +5050,7 @@ BSTObjectArena<BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount>, BST
 
 // @f4 0x140d295a0
 namespace ns_BSTObjectArena_dtor_BSCloneReserver {
-struct RefObj {
+struct NiRefObject {
     virtual void Destroy0();
     virtual void DeleteThis();
     volatile long refCount;
@@ -5063,7 +5063,7 @@ struct RefObj {
     }
 };
 struct QueueElem {
-    RefObj* ptr;
+    NiRefObject* ptr;
     ~QueueElem() {
         if (ptr != 0) {
             ptr->DecRef();
@@ -5136,7 +5136,7 @@ void DestroyPagedQueue(PagedQueue* q) {
 
 // @f4 0x140d296b0
 namespace ns_BSTObjectArena_NiPointer_BSTempEffect_BSTObjectArenaHeapAlloc_256_dtor {
-struct RefObj {
+struct NiRefObject {
     virtual void Destroy0();
     virtual void DeleteThis();
     volatile long refCount;
@@ -5149,7 +5149,7 @@ struct RefObj {
     }
 };
 struct QueueElem {
-    RefObj* ptr;
+    NiRefObject* ptr;
     ~QueueElem() {
         if (ptr != 0) {
             ptr->DecRef();
@@ -5222,7 +5222,7 @@ void DestroyPagedQueue(PagedQueue* q) {
 
 // @f4 0x140d297c0
 namespace ns_BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaHeapAlloc_256_dtor {
-struct RefObj {
+struct NiRefObject {
     virtual void Destroy0();
     virtual void DeleteThis();
     volatile long refCount;
@@ -5235,7 +5235,7 @@ struct RefObj {
     }
 };
 struct QueueElem {
-    RefObj* ptr;
+    NiRefObject* ptr;
     ~QueueElem() {
         if (ptr != 0) {
             ptr->DecRef();
@@ -5308,7 +5308,7 @@ void DestroyPagedQueue(PagedQueue* q) {
 
 // @f4 0x140d298d0
 namespace ns_BSTObjectArena_NiPointer_QueuedFile_BSTObjectArenaHeapAlloc_256_dtor {
-struct RefObj {
+struct IOTask {
     virtual void DeleteObj(int freeMem);
     uint64_t headerFields[5];
     volatile long refCount;
@@ -5321,7 +5321,7 @@ struct RefObj {
     }
 };
 struct QueueElem {
-    RefObj* ptr;
+    IOTask* ptr;
     ~QueueElem() {
         if (ptr != 0) {
             ptr->DecRef();
@@ -5394,7 +5394,7 @@ void DestroyPagedQueue(PagedQueue* q) {
 
 // @f4 0x140d29c10
 namespace ns_CleanupQueue_dtor_Actor3DQueuePolicy {
-struct Ref {
+struct NiRefObject {
     virtual void s0();
     virtual void s1();
 };
@@ -5412,11 +5412,11 @@ __int64 CleanupQueue_dtor_Actor3DQueuePolicy(__int64 self)
 {
     __int64 zero;
     union {
-        Ref* item;
+        NiRefObject* item;
         unsigned char pad_1[4];
     };
     long refs;
-    Ref** p;
+    NiRefObject** p;
     int i;
     unsigned char popped;
     __int64 coll;
@@ -5426,7 +5426,7 @@ __int64 CleanupQueue_dtor_Actor3DQueuePolicy(__int64 self)
     *(__int64*)self = (__int64)CleanupQueue_vftable_Actor3DQueuePolicy;
 
     do {
-        item = (Ref*)zero;
+        item = (NiRefObject*)zero;
         popped = QueueWithOverflow_NiPointer_NiAVObject_64_Pop(self + 0x80, (__int64)&item);
         if (item != 0) {
             refs = _InterlockedDecrement((long*)((char*)item + 8));
@@ -5441,10 +5441,10 @@ __int64 CleanupQueue_dtor_Actor3DQueuePolicy(__int64 self)
 
     BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaHeapAlloc_256_dtor(self + 0xe88);
 
-    p = (Ref**)(self + 0x280);
+    p = (NiRefObject**)(self + 0x280);
     i = 63;
     do {
-        Ref* obj = *--p;
+        NiRefObject* obj = *--p;
         if (obj != 0) {
             refs = _InterlockedDecrement((long*)((char*)obj + 8));
             if (refs == 0)
@@ -5542,7 +5542,7 @@ void CleanupQueue_dtor_BipedAnimQueuePolicy(BipedAnimQueueBlock* a_queue)
 
 // @f4 0x140d29f50
 namespace ns_CleanupQueue_dtor_CloneReserverQueuePolicy {
-struct Ref {
+struct NiRefObject {
     virtual void s0();
     virtual void s1();
 };
@@ -5560,11 +5560,11 @@ __int64 CleanupQueue_dtor_CloneReserverQueuePolicy(__int64 self)
 {
     __int64 zero;
     union {
-        Ref* item;
+        NiRefObject* item;
         unsigned char pad_1[4];
     };
     long refs;
-    Ref** p;
+    NiRefObject** p;
     int i;
     unsigned char popped;
     __int64 coll;
@@ -5574,7 +5574,7 @@ __int64 CleanupQueue_dtor_CloneReserverQueuePolicy(__int64 self)
     *(__int64*)self = (__int64)CleanupQueue_vftable_CloneReserverQueuePolicy;
 
     do {
-        item = (Ref*)zero;
+        item = (NiRefObject*)zero;
         popped = QueueWithOverflow_NiPointer_BSCloneReserver_64_Pop(self + 0x80, (__int64)&item);
         if (item != 0) {
             refs = _InterlockedDecrement((long*)((char*)item + 8));
@@ -5589,10 +5589,10 @@ __int64 CleanupQueue_dtor_CloneReserverQueuePolicy(__int64 self)
 
     BSTObjectArena_dtor_BSCloneReserver(self + 0xe88);
 
-    p = (Ref**)(self + 0x280);
+    p = (NiRefObject**)(self + 0x280);
     i = 63;
     do {
-        Ref* obj = *--p;
+        NiRefObject* obj = *--p;
         if (obj != 0) {
             refs = _InterlockedDecrement((long*)((char*)obj + 8));
             if (refs == 0)
@@ -5609,7 +5609,7 @@ __int64 CleanupQueue_dtor_CloneReserverQueuePolicy(__int64 self)
 
 // @f4 0x140d2a230
 namespace ns_CleanupQueue_dtor_QueuedFileQueuePolicy {
-struct RefCounted {
+struct IOTask {
     virtual void DeleteThis(int);
 };
 
@@ -5626,11 +5626,11 @@ __int64 CleanupQueue_dtor_QueuedFileQueuePolicy(__int64 self)
 {
     __int64 zero;
     union {
-    RefCounted* item;
+    IOTask* item;
     unsigned char pad_1[4]; };
     long refs;
 
-    RefCounted** p;
+    IOTask** p;
     int i;
 
 
@@ -5640,7 +5640,7 @@ __int64 CleanupQueue_dtor_QueuedFileQueuePolicy(__int64 self)
     unsigned char popped;
 
     do {
-        item = (RefCounted*)zero;
+        item = (IOTask*)zero;
         popped = QueueWithOverflow_NiPointer_QueuedFile_64_Pop(self + 0x80, (__int64)&item);
         if (item != 0) {
             refs = _InterlockedDecrement((long*)((char*)item + 0x30));
@@ -5656,10 +5656,10 @@ __int64 CleanupQueue_dtor_QueuedFileQueuePolicy(__int64 self)
 
     BSTObjectArena_NiPointer_QueuedFile_BSTObjectArenaHeapAlloc_256_dtor(self + 0xe88);
 
-    p = (RefCounted**)(self + 0x280);
+    p = (IOTask**)(self + 0x280);
     i = 63;
     do {
-        RefCounted* obj = *--p;
+        IOTask* obj = *--p;
         if (obj != 0) {
             refs = _InterlockedDecrement((long*)((char*)obj + 0x30));
             if (refs == 0)
@@ -5677,16 +5677,16 @@ __int64 CleanupQueue_dtor_QueuedFileQueuePolicy(__int64 self)
 
 // @f4 0x140d2a620
 namespace ns_BSTLocklessQueue_ObjMultiProdCons_dtor_BSTSmartPointer {
-class RefCountedObject
+class BSAnimationGraphManager
 {
 public:
     virtual void unknown000(int value) = 0;
-    long refCount;
+    long uiRefCount;
 };
 
 struct HandleEntry
 {
-    RefCountedObject* object;
+    BSAnimationGraphManager* object;
 };
 
 void BSTLocklessQueue_ObjMultiProdCons_dtor_BSTSmartPointer(HandleEntry* entries)
@@ -5694,8 +5694,8 @@ void BSTLocklessQueue_ObjMultiProdCons_dtor_BSTSmartPointer(HandleEntry* entries
     HandleEntry* entry = entries + 0x40;
     for (int count = 0x3f; count >= 0; --count)
     {
-        RefCountedObject* object = (--entry)->object;
-        if (object != NULL && _InterlockedDecrement(&object->refCount) == 0)
+        BSAnimationGraphManager* object = (--entry)->object;
+        if (object != NULL && _InterlockedDecrement(&object->uiRefCount) == 0)
             object->unknown000(1);
     }
 }
@@ -5860,7 +5860,7 @@ public:
 
 // A reference-counted object with its count at +0x30 that deletes itself through its first virtual (the deleting
 // destructor, flag 1 = free the memory) when the count reaches zero; DecRefCount returns the new count.
-class RefObjectCountAt30
+class IOTask
 {
 public:
 	virtual void* DeletingDestructor(unsigned int a_flags);
@@ -5874,25 +5874,25 @@ public:
 		return count;
 	}
 
-	void*         unk08;       // 08
-	void*         unk10;       // 10
-	void*         unk18;       // 18
-	void*         unk20;       // 20
-	void*         unk28;       // 28
+	void*         iKey;       // 08
+	void*         pLeft;       // 10
+	void*         pRight;       // 18
+	void*         ppRoot;       // 20
+	void*         uiParentAndBlack;       // 28
 	volatile long m_refCount;  // 30
 };
 
 // Sixty-four pointers to such objects; BSTLocklessQueue_ObjMultiProdCons_NiPointer_QueuedFile_64_0_dtor releases them last to first.
 struct CountAt30PointerArray64
 {
-	NiPointer<RefObjectCountAt30> m_items[64];  // 000
+	NiPointer<IOTask> m_items[64];  // 000
 
 	void BSTLocklessQueue_ObjMultiProdCons_NiPointer_QueuedFile_64_0_dtor();
 };
 
 void CountAt30PointerArray64::BSTLocklessQueue_ObjMultiProdCons_NiPointer_QueuedFile_64_0_dtor()
 {
-	NiPointer<RefObjectCountAt30>* item = m_items + 64;
+	NiPointer<IOTask>* item = m_items + 64;
 	for (int i = 63; i >= 0; --i) {
 		--item;
 		item->Release();
@@ -5902,16 +5902,16 @@ void CountAt30PointerArray64::BSTLocklessQueue_ObjMultiProdCons_NiPointer_Queued
 
 // @f4 0x140d2a810
 namespace ns_BSTLocklessQueue_ObjQueueBase_dtor_BSAnimationGraphManager {
-class RefCountedObject
+class BSAnimationGraphManager
 {
 public:
     virtual void unknown000(int value) = 0;
-    long refCount;
+    long uiRefCount;
 };
 
 struct HandleEntry
 {
-    RefCountedObject* object;
+    BSAnimationGraphManager* object;
 };
 
 void BSTLocklessQueue_ObjQueueBase_dtor_BSAnimationGraphManager(HandleEntry* entries)
@@ -5919,8 +5919,8 @@ void BSTLocklessQueue_ObjQueueBase_dtor_BSAnimationGraphManager(HandleEntry* ent
     HandleEntry* entry = entries + 0x40;
     for (int count = 0x3f; count >= 0; --count)
     {
-        RefCountedObject* object = (--entry)->object;
-        if (object != NULL && _InterlockedDecrement(&object->refCount) == 0)
+        BSAnimationGraphManager* object = (--entry)->object;
+        if (object != NULL && _InterlockedDecrement(&object->uiRefCount) == 0)
             object->unknown000(1);
     }
 }
@@ -6111,7 +6111,7 @@ public:
 
 // A reference-counted object with its count at +0x30 that deletes itself through its first virtual (the deleting
 // destructor, flag 1 = free the memory) when the count reaches zero; DecRefCount returns the new count.
-class RefObjectCountAt30
+class IOTask
 {
 public:
 	virtual void* DeletingDestructor(unsigned int a_flags);
@@ -6125,25 +6125,25 @@ public:
 		return count;
 	}
 
-	void*         unk08;       // 08
-	void*         unk10;       // 10
-	void*         unk18;       // 18
-	void*         unk20;       // 20
-	void*         unk28;       // 28
+	void*         iKey;       // 08
+	void*         pLeft;       // 10
+	void*         pRight;       // 18
+	void*         ppRoot;       // 20
+	void*         uiParentAndBlack;       // 28
 	volatile long m_refCount;  // 30
 };
 
 // Sixty-four pointers to such objects; BSTLocklessQueue_ObjQueueBase_dtor_QueuedFile releases them last to first.
 struct CountAt30PointerArray64B
 {
-	NiPointer<RefObjectCountAt30> m_items[64];  // 000
+	NiPointer<IOTask> m_items[64];  // 000
 
 	void BSTLocklessQueue_ObjQueueBase_dtor_QueuedFile();
 };
 
 void CountAt30PointerArray64B::BSTLocklessQueue_ObjQueueBase_dtor_QueuedFile()
 {
-	NiPointer<RefObjectCountAt30>* item = m_items + 64;
+	NiPointer<IOTask>* item = m_items + 64;
 	for (int i = 63; i >= 0; --i) {
 		--item;
 		item->Release();
@@ -6153,11 +6153,11 @@ void CountAt30PointerArray64B::BSTLocklessQueue_ObjQueueBase_dtor_QueuedFile()
 
 // @f4 0x140d2aa90
 namespace ns_ProcessQueuePolicyBase_TempEffectQueuePolicy_dtor {
-struct RefCounted
+struct NiRefObject
 {
     virtual void unk00();
-    virtual void unk08();
-    long refCount;
+    virtual void DeleteThis();
+    long m_uiRefCount;
 };
 
 struct SubObject
@@ -6169,7 +6169,7 @@ struct EffectQueue
 {
     void* vtable;
     uint8_t unk08Data[0x78];
-    RefCounted* entries[2048];
+    NiRefObject* entries[2048];
     uint8_t unk4080[0x10408];
     SubObject subObject;
 };
@@ -6183,15 +6183,15 @@ void ProcessQueuePolicyBase_TempEffectQueuePolicy_dtor(EffectQueue* queue)
     queue->vtable = &ProcessQueuePolicyBase_TempEffectQueuePolicy_vftable;
     BSTObjectArena_NiPointer_BSTempEffect_BSTObjectArenaHeapAlloc_256_dtor(&queue->subObject);
 
-    RefCounted** slot = queue->entries + 2048;
+    NiRefObject** slot = queue->entries + 2048;
     for (int i = 2047; i >= 0; --i)
     {
-        RefCounted* ref = *--slot;
+        NiRefObject* ref = *--slot;
         if (ref != 0)
         {
-            long count0 = _InterlockedDecrement(&ref->refCount);
+            long count0 = _InterlockedDecrement(&ref->m_uiRefCount);
             if (count0 == 0)
-                ref->unk08();
+                ref->DeleteThis();
         }
     }
 }
@@ -6698,7 +6698,7 @@ namespace ns_QueueWithOverflow_NiPointer_BSTempEffect_16_dtor {
 // A reference-counted object: virtual table at +0x00, atomic count at +0x08,
 // second virtual slot releases the object.  src: reasoned name (layout shared
 // with the engine's other counted objects and the virtual-call ABI).
-struct RefCounted {
+struct NiRefObject {
     virtual void Retain();
     virtual void Release();
     volatile long refCount;
@@ -6709,7 +6709,7 @@ void BSTObjectArena_NiPointer_BSTempEffect_BSTObjectArenaHeapAlloc_256_dtor(void
 // Owner of sixteen reference-counted slots at +0x00; its nested container at
 // +0x688 is cleared before the slots are released.  src: reasoned name.
 struct Owner {
-    RefCounted* slots[16];
+    NiRefObject* slots[16];
 
     void releaseAll();
 };
@@ -6717,10 +6717,10 @@ struct Owner {
 void Owner::releaseAll()
 {
     BSTObjectArena_NiPointer_BSTempEffect_BSTObjectArenaHeapAlloc_256_dtor(reinterpret_cast<uint8_t*>(this) + 0x688);
-    RefCounted** end = slots + 16;
+    NiRefObject** end = slots + 16;
     for (int i = 15; i >= 0; --i)
     {
-        RefCounted* obj = *--end;
+        NiRefObject* obj = *--end;
         if (obj)
         {
             long remaining = _InterlockedDecrement(&obj->refCount);
@@ -6741,15 +6741,15 @@ inline long AtomicDecrement(volatile long* value)
 }
 
 
-class RefObject {
+class IOTask {
 public:
-    virtual ~RefObject();
+    virtual ~IOTask();
     char pad[0x30 - 8];
-    long refCount;      // 0x30
+    long iRefCount;      // 0x30
 };
 
 struct Holder {
-    RefObject* items[64];     // 0x000
+    IOTask* items[64];     // 0x000
     char pad[0xe08 - 0x200];
     char tail[8];                       // 0xe08
 };
@@ -6759,11 +6759,11 @@ void BSTObjectArena_NiPointer_QueuedFile_BSTObjectArenaHeapAlloc_256_dtor(void* 
 void QueueWithOverflow_NiPointer_QueuedFile_64_dtor(Holder* self)
 {
     BSTObjectArena_NiPointer_QueuedFile_BSTObjectArenaHeapAlloc_256_dtor(self->tail);
-    RefObject** p = self->items + 64;
+    IOTask** p = self->items + 64;
     for (int i = 63; i >= 0; --i) {
         --p;
-        RefObject* obj = *p;
-        if (obj && AtomicDecrement(&obj->refCount) == 0)
+        IOTask* obj = *p;
+        if (obj && AtomicDecrement(&obj->iRefCount) == 0)
             delete obj;
     }
 }
@@ -6771,11 +6771,11 @@ void QueueWithOverflow_NiPointer_QueuedFile_64_dtor(Holder* self)
 
 // @f4 0x140d2ade0
 namespace ns_TempEffectProcessPolicy_TempEffectQueuePolicy_dtor {
-struct RefCounted
+struct NiRefObject
 {
     virtual void unk00();
-    virtual void unk08();
-    long refCount;
+    virtual void DeleteThis();
+    long m_uiRefCount;
 };
 
 struct SubObject
@@ -6787,7 +6787,7 @@ struct EffectQueue
 {
     void* vtable;
     uint8_t unk08Data[0x78];
-    RefCounted* entries[2048];
+    NiRefObject* entries[2048];
     uint8_t unk4080[0x10408];
     SubObject subObject;
 };
@@ -6801,15 +6801,15 @@ void TempEffectProcessPolicy_TempEffectQueuePolicy_dtor(EffectQueue* queue)
     queue->vtable = &ProcessQueuePolicyBase_TempEffectQueuePolicy_vftable;
     BSTObjectArena_NiPointer_BSTempEffect_BSTObjectArenaHeapAlloc_256_dtor(&queue->subObject);
 
-    RefCounted** slot = queue->entries + 2048;
+    NiRefObject** slot = queue->entries + 2048;
     for (int i = 2047; i >= 0; --i)
     {
-        RefCounted* ref = *--slot;
+        NiRefObject* ref = *--slot;
         if (ref != 0)
         {
-            long count0 = _InterlockedDecrement(&ref->refCount);
+            long count0 = _InterlockedDecrement(&ref->m_uiRefCount);
             if (count0 == 0)
-                ref->unk08();
+                ref->DeleteThis();
         }
     }
 }
@@ -6892,17 +6892,17 @@ OwnedRef** NiPointer_BSCloneReserver_operator_assign_DeferredDeleter(OwnedRef** 
 
 // @f4 0x140d2afd0
 namespace ns_NiPointer_QueuedFile_operator_assign_DeferredDeleter {
-struct RefCounted
+struct IOTask
 {
 	virtual void* Dtor(unsigned int auiFlags);
 	char pad08[0x28];
 	long iRefCount;
 };
 
-RefCounted** NiPointer_QueuedFile_operator_assign_DeferredDeleter(RefCounted** apThis, RefCounted* const* arPtr)
+IOTask** NiPointer_QueuedFile_operator_assign_DeferredDeleter(IOTask** apThis, IOTask* const* arPtr)
 {
-	RefCounted* pNew = *arPtr;
-	RefCounted* pOld = *apThis;
+	IOTask* pNew = *arPtr;
+	IOTask* pOld = *apThis;
 	if (pOld != pNew)
 	{
 		if (pNew)
@@ -9050,7 +9050,7 @@ inline long AtomicDecrement(volatile long* value)
 
 struct RingQueue;
 
-class Shared
+class NiRefObject
 {
 public:
     virtual void v0();
@@ -9060,12 +9060,12 @@ public:
 
 struct Slot
 {
-    Shared* object;
+    NiRefObject* object;
 };
 
 struct Owner
 {
-    bool BSTLocklessQueue_ObjQueueBase_AllocAndProduce_BSCloneReserver(Shared** source);
+    bool BSTLocklessQueue_ObjQueueBase_AllocAndProduce_BSCloneReserver(NiRefObject** source);
 
     char pad000[0x200];
     char queue200[0x600];           // 0x200
@@ -9075,13 +9075,13 @@ struct Owner
 Slot* BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSCloneReserver_128_0_Next(void* queue) throw();
 void BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSCloneReserver_128_0_Add(void* queue, Slot* slot) throw();
 
-bool Owner::BSTLocklessQueue_ObjQueueBase_AllocAndProduce_BSCloneReserver(Shared** apObj)
+bool Owner::BSTLocklessQueue_ObjQueueBase_AllocAndProduce_BSCloneReserver(NiRefObject** apObj)
 {
     Slot* slot = BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSCloneReserver_128_0_Next(queue800);
     if (!slot)
         return false;
-    Shared* old = slot->object;
-    Shared* incoming = *apObj;
+    NiRefObject* old = slot->object;
+    NiRefObject* incoming = *apObj;
     if (old != incoming) {
         if (incoming)
             _InterlockedIncrement(&incoming->refCount);
@@ -9102,10 +9102,10 @@ namespace ns_BSTLocklessQueue_ObjQueueBase_AllocAndProduce_BSTempEffect_4096 {
 // src: public symbol PC_PDB_2019 0x140d2c8f0
 // BSTLocklessQueue::ObjQueueBase<PtrMultiProdCons<NiPointer<BSTempEffect>,4096,0>,NiPointer<BSTempEffect>,2048,0>::AllocAndProduce
 
-class LocalBSTempEffect
+class NiRefObject
 {
 public:
-    virtual ~LocalBSTempEffect();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
 
     void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
@@ -9141,7 +9141,7 @@ public:
     T* m_pObject;
 };
 
-typedef LocalNiPointer<LocalBSTempEffect> TempEffectPtr;
+typedef LocalNiPointer<NiRefObject> TempEffectPtr;
 
 class LocalPtrMultiProdCons
 {
@@ -9175,7 +9175,7 @@ bool LocalObjQueueBase::BSTLocklessQueue_ObjQueueBase_AllocAndProduce_BSTempEffe
 
 // @f4 0x140d2c980
 namespace ns_BSTLocklessQueue_ObjQueueBase_AllocAndProduce_BSTempEffect_16 {
-struct RefObj {
+struct NiRefObject {
     virtual void Dtor();
     virtual void DeleteThis();
     volatile long refCount;
@@ -9189,7 +9189,7 @@ void* RingQueuePop(RingQueue* q);
 void BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSTempEffect_32_0_Add(List* list, void* item);
 
 struct Slot {
-    RefObj* ref;
+    NiRefObject* ref;
 };
 
 struct Owner {
@@ -9198,13 +9198,13 @@ struct Owner {
     RingQueue queue;
 };
 
-bool BSTLocklessQueue_ObjQueueBase_AllocAndProduce_BSTempEffect_16(Owner* self, RefObj** apObj)
+bool BSTLocklessQueue_ObjQueueBase_AllocAndProduce_BSTempEffect_16(Owner* self, NiRefObject** apObj)
 {
     Slot* slot = (Slot*)RingQueuePop(&self->queue);
     if (!slot)
         return false;
-    RefObj* old = slot->ref;
-    RefObj* nw = *apObj;
+    NiRefObject* old = slot->ref;
+    NiRefObject* nw = *apObj;
     if (old != nw) {
         if (nw)
             _InterlockedIncrement(&nw->refCount);
@@ -9259,7 +9259,7 @@ struct Object;
 struct Object2;
 struct Object3;
 struct QueuedFile;
-struct Object5;
+struct IOTask;
 
 struct Object
 {
@@ -9271,7 +9271,7 @@ struct Object
 
 struct Object2
 {
-    Object5* m0; // +0x0
+    IOTask* m0; // +0x0
 };
 
 struct Object3
@@ -9285,11 +9285,11 @@ struct QueuedFile
     int iRefCount; // +0x30
 };
 
-struct Object5
+struct IOTask
 {
     virtual void* vf0(int);
     uint8_t pad8[0x28];
-    int m30; // +0x30
+    int iRefCount; // +0x30
 };
 
 
@@ -9306,19 +9306,19 @@ bool BSTLocklessQueue_ObjQueueBase_AllocAndProduce_QueuedFile(Object* apArg1, Ob
     if ((void*)result->m0 != apObj->m0)
     {
         void* value4 = apObj->m0;
-        Object5* value5 = result->m0;
+        IOTask* value5 = result->m0;
         if (apObj->m0 != 0)
         {
             void* value2 = apObj->m0;
             void* value3 = result->m0;
             _InterlockedIncrement((long*)&apObj->m0->iRefCount);
             value4 = value2;
-            value5 = (Object5*)value3;
+            value5 = (IOTask*)value3;
         }
-        result->m0 = (Object5*)value4;
+        result->m0 = (IOTask*)value4;
         if (value5 != 0)
         {
-            long result2 = _InterlockedDecrement((long*)&value5->m30);
+            long result2 = _InterlockedDecrement((long*)&value5->iRefCount);
             if ((result2) == 0)
             {
                 value5->vf0(1);
@@ -9334,12 +9334,12 @@ bool BSTLocklessQueue_ObjQueueBase_AllocAndProduce_QueuedFile(Object* apArg1, Ob
 namespace ns_CleanupQueue_CleanNextItem_AnimationQueuePolicy {
 extern "C" long _InterlockedDecrement(volatile long*);
 
-struct GraphManager
+struct BSAnimationGraphManager
 {
     volatile long refCount;        // 0x08 (compiler vptr at 0x00)
     virtual void Destroy(int) = 0; // slot 0
 };
-struct Ptr { GraphManager* p; };
+struct Ptr { BSAnimationGraphManager* p; };
 struct Queue { bool QueueWithOverflow_Pop_BSAnimationGraphManager(Ptr& out); };
 struct CleanupQueue
 {
@@ -9425,7 +9425,7 @@ extern "C" bool CleanupQueue_CleanNextItem_MovieResourceQueuePolicy(Cls* self)
 // @f4 0x140d2ceb0
 namespace ns_CleanupQueue_CleanNextItem_QueuedFileQueuePolicy {
 struct Object;
-struct Object2;
+struct IOTask;
 
 struct Object
 {
@@ -9433,22 +9433,22 @@ struct Object
     unsigned char m80; // +0x80
 };
 
-struct Object2
+struct IOTask
 {
     virtual void* unk0(int);
     uint8_t pad8[0x28];
-    int m30; // +0x30
+    int iRefCount; // +0x30
 };
 
 struct Holder
 {
-    Object2* ptr;
+    IOTask* ptr;
 
     void Release()
     {
         if (ptr != 0)
         {
-            long count0 = _InterlockedDecrement((long*)&ptr->m30);
+            long count0 = _InterlockedDecrement((long*)&ptr->iRefCount);
             if (count0 == 0)
                 ptr->unk0(1);
         }
@@ -10131,7 +10131,7 @@ void ClearPagedQueue(PagedQueue* q, bool abFreeMemory) {
 
 // @f4 0x140d2dbc0
 namespace ns_BSTObjectArena_Clear_BSAnimationGraphManager {
-struct RefObj {
+struct BSAnimationGraphManager {
     virtual void DeleteObj(int freeMem);
     volatile long refCount;
     void DecRef() {
@@ -10141,7 +10141,7 @@ struct RefObj {
     }
 };
 struct QueueElem {
-    RefObj* ptr;
+    BSAnimationGraphManager* ptr;
     ~QueueElem() {
         if (ptr != 0) {
             ptr->DecRef();
@@ -10366,7 +10366,7 @@ void BSTObjectArena<BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount>
 
 // @f4 0x140d2dea0
 namespace ns_BSTObjectArena_Clear_BSCloneReserver {
-struct RefObj {
+struct NiRefObject {
     virtual void Destroy0();
     virtual void DeleteThis();
     volatile long refCount;
@@ -10379,7 +10379,7 @@ struct RefObj {
     }
 };
 struct QueueElem {
-    RefObj* ptr;
+    NiRefObject* ptr;
     ~QueueElem() {
         if (ptr != 0) {
             ptr->DecRef();
@@ -10454,7 +10454,7 @@ void ClearPagedQueue(PagedQueue* q, bool abFreeMemory) {
 
 // @f4 0x140d2dff0
 namespace ns_BSTObjectArena_NiPointer_BSTempEffect_BSTObjectArenaHeapAlloc_256_Clear {
-struct RefObj {
+struct NiRefObject {
     virtual void Destroy0();
     virtual void DeleteThis();
     volatile long refCount;
@@ -10467,7 +10467,7 @@ struct RefObj {
     }
 };
 struct QueueElem {
-    RefObj* ptr;
+    NiRefObject* ptr;
     ~QueueElem() {
         if (ptr != 0) {
             ptr->DecRef();
@@ -10542,7 +10542,7 @@ void ClearPagedQueue(PagedQueue* q, bool abFreeMemory) {
 
 // @f4 0x140d2e140
 namespace ns_BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaHeapAlloc_256_Clear {
-struct RefObj {
+struct NiRefObject {
     virtual void Destroy0();
     virtual void DeleteThis();
     volatile long refCount;
@@ -10555,7 +10555,7 @@ struct RefObj {
     }
 };
 struct QueueElem {
-    RefObj* ptr;
+    NiRefObject* ptr;
     ~QueueElem() {
         if (ptr != 0) {
             ptr->DecRef();
@@ -10630,7 +10630,7 @@ void ClearPagedQueue(PagedQueue* q, bool abFreeMemory) {
 
 // @f4 0x140d2e290
 namespace ns_BSTObjectArena_NiPointer_QueuedFile_BSTObjectArenaHeapAlloc_256_Clear {
-struct RefObj {
+struct IOTask {
     virtual void DeleteObj(int freeMem);
     uint64_t headerFields[5];
     volatile long refCount;
@@ -10643,7 +10643,7 @@ struct RefObj {
     }
 };
 struct QueueElem {
-    RefObj* ptr;
+    IOTask* ptr;
     ~QueueElem() {
         if (ptr != 0) {
             ptr->DecRef();
@@ -11375,7 +11375,7 @@ public:
 
 // A reference-counted object with its count at +0x30 that deletes itself through its first virtual (the deleting
 // destructor, flag 1 = free the memory) when the count reaches zero; DecRefCount returns the new count.
-class RefObjectCountAt30
+class IOTask
 {
 public:
 	virtual void* DeletingDestructor(unsigned int a_flags);
@@ -11389,18 +11389,18 @@ public:
 		return count;
 	}
 
-	void*         unk08;       // 08
-	void*         unk10;       // 10
-	void*         unk18;       // 18
-	void*         unk20;       // 20
-	void*         unk28;       // 28
+	void*         iKey;       // 08
+	void*         pLeft;       // 10
+	void*         pRight;       // 18
+	void*         ppRoot;       // 20
+	void*         uiParentAndBlack;       // 28
 	volatile long m_refCount;  // 30
 };
 
 // One page of the queue: 256 pointers, then the link to the next page.
 struct PointerQueuePageEB30
 {
-	NiPointer<RefObjectCountAt30> m_items[256];  // 000
+	NiPointer<IOTask> m_items[256];  // 000
 	PointerQueuePageEB30*  m_next;        // 800
 };
 
@@ -11416,7 +11416,7 @@ struct PointerQueueEB30
 	void*                   unk10;        // 10
 	void*                   unk18;        // 18
 	void*                   unk20;        // 20
-	NiPointer<RefObjectCountAt30>* m_front;      // 28
+	NiPointer<IOTask>* m_front;      // 28
 	int                     m_count;      // 30
 
 	void BSTObjectArena_ClearFront_QueuedFile(bool a_arg);
@@ -14078,12 +14078,12 @@ void CleanupQueueAnonymous_namespace_TempEffectQueuePolicyDoNothingCleanupPolicy
 // @f4 0x140d30570
 namespace ns_BSTSingletonSDM_DDQueueCollection_BSTSingletonSDMOpStaticBuffer_KillSDM {
 // `anonymous_namespace'::DDQueueCollection: the singleton object (destroyed through its virtual destructor).
-class Anonymous_namespace_DDQueueCollection {
+class DDQueueCollection {
 public:
-    virtual ~Anonymous_namespace_DDQueueCollection();
+    virtual ~DDQueueCollection();
 };
 
-extern Anonymous_namespace_DDQueueCollection* BSTSingletonSDMBase_pinstanceS_DDQueueCollection;  // the singleton, constructed in a static buffer
+extern DDQueueCollection* BSTSingletonSDMBase_pinstanceS_DDQueueCollection;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDM<`anonymous_namespace'::DDQueueCollection,BSTSingletonSDMOpStaticBuffer>
 struct Anonymous_namespace_DDQueueCollectionSDM {
@@ -14095,7 +14095,7 @@ struct Anonymous_namespace_DDQueueCollectionSDM {
 void Anonymous_namespace_DDQueueCollectionSDM::KillSDM()
 {
     if (BSTSingletonSDMBase_pinstanceS_DDQueueCollection) {
-        BSTSingletonSDMBase_pinstanceS_DDQueueCollection->~Anonymous_namespace_DDQueueCollection();
+        BSTSingletonSDMBase_pinstanceS_DDQueueCollection->~DDQueueCollection();
         BSTSingletonSDMBase_pinstanceS_DDQueueCollection = nullptr;
     }
 }
@@ -14364,12 +14364,12 @@ void CleanupQueueAnonymous_namespace_TempEffectQueuePolicyDoNothingCleanupPolicy
 // @f4 0x140d30780
 namespace ns_BSTSingletonSDMBase_KillSDM_DDQueueCollection {
 // `anonymous_namespace'::DDQueueCollection: the singleton object (destroyed through its virtual destructor).
-class Anonymous_namespace_DDQueueCollection {
+class DDQueueCollection {
 public:
-    virtual ~Anonymous_namespace_DDQueueCollection();
+    virtual ~DDQueueCollection();
 };
 
-extern Anonymous_namespace_DDQueueCollection* BSTSingletonSDMBase_pinstanceS_DDQueueCollection;  // the singleton, constructed in a static buffer
+extern DDQueueCollection* BSTSingletonSDMBase_pinstanceS_DDQueueCollection;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<`anonymous_namespace'::DDQueueCollection,BSTSingletonSDMOpStaticBuffer<`anonymous_namespace'::DDQueueCollection>>>
 struct Anonymous_namespace_DDQueueCollectionSDMBase {
@@ -14381,7 +14381,7 @@ struct Anonymous_namespace_DDQueueCollectionSDMBase {
 void Anonymous_namespace_DDQueueCollectionSDMBase::KillSDM()
 {
     if (BSTSingletonSDMBase_pinstanceS_DDQueueCollection) {
-        BSTSingletonSDMBase_pinstanceS_DDQueueCollection->~Anonymous_namespace_DDQueueCollection();
+        BSTSingletonSDMBase_pinstanceS_DDQueueCollection->~DDQueueCollection();
         BSTSingletonSDMBase_pinstanceS_DDQueueCollection = nullptr;
     }
 }

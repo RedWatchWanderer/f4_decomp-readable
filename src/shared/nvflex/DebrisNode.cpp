@@ -225,11 +225,11 @@ int DebrisNode_lambda_16cc9d12_operator_call(void* self, Holder* geom)
 
 // @f4 0x140265e60
 namespace ns_DebrisNode_lambda_16cc9d12_helper_func_cdecl {
-class DispatchInterface_18 {
+class NiObject {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t GetRTTI() = 0;
 };
 
 extern unsigned char BSLightingShaderProperty_ms_RTTI[];
@@ -240,7 +240,7 @@ uint32_t DebrisNode_lambda_16cc9d12_helper_func_cdecl(uint64_t geom)
     if (value1 == 0) {
         return BSVisit::Continue;
     }
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_18*>(value1)->Invoke();
+    const uint64_t callResult1 = reinterpret_cast<NiObject*>(value1)->GetRTTI();
     if (callResult1 != reinterpret_cast<uintptr_t>(BSLightingShaderProperty_ms_RTTI)) {
         return BSVisit::Continue;
     }
@@ -459,7 +459,7 @@ namespace ns_NiPointer_NVFlex_DebrisInstanceManager_Release {
 class DebrisInstanceManager {
 public:
     virtual void Unk00();
-    virtual void Unk01();  // 08
+    virtual void DeleteThis();  // 08
 
         volatile long refCount;  // 08
 };
@@ -473,7 +473,7 @@ struct Object {
 void Object::NiPointer_NVFlex_DebrisInstanceManager_Release(DebrisInstanceManager* apObject)
 {
     if (apObject && _InterlockedDecrement(&apObject->refCount) == 0) {
-        apObject->Unk01();
+        apObject->DeleteThis();
     }
 }
 }   // namespace ns_NiPointer_NVFlex_DebrisInstanceManager_Release

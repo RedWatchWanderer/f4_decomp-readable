@@ -37,7 +37,7 @@ ImageSpaceEffectSunbeams* ImageSpaceEffectSunbeams_ctor(ImageSpaceEffectSunbeams
 namespace ns_ImageSpaceEffectSunbeams_dtor {
 struct ImageSpaceEffectSunbeams;
 struct Type1_30;
-class Type2_8;
+class ImageSpaceEffectParam;
 
 struct ImageSpaceEffectSunbeams
 {
@@ -52,10 +52,10 @@ struct ImageSpaceEffectSunbeams
 struct Type1_30
 {
 	char pad00[0x8];
-	Type2_8* p8;
+	ImageSpaceEffectParam* p8;
 };
 
-class Type2_8
+class ImageSpaceEffectParam
 {
 
 public:
@@ -68,7 +68,7 @@ void ImageSpaceEffect_dtor(ImageSpaceEffectSunbeams*);
 void ImageSpaceEffectSunbeams_dtor(ImageSpaceEffectSunbeams* apThis)
 {
 	apThis->pVtable = ImageSpaceEffectSunbeams_vftable;
-	Type2_8* v0 = apThis->pEffectParamList_m_pBase->p8;
+	ImageSpaceEffectParam* v0 = apThis->pEffectParamList_m_pBase->p8;
 	if (v0)
 	{
 	v0->V0(1);

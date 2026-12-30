@@ -1041,13 +1041,13 @@ extern "C" void* BGSProcedureTyped_QExpectedParamType_kProcedurePursueParamTypes
 
 // @f4 0x1406f2f90
 namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedurePursueParamTypes {
-struct VirtualObject {
+struct IPackageDataTypeCheck {
   virtual void Unknown00();
-  virtual void Unknown08();
+  virtual void GetTypeName();
 };
 
 struct Entry {
-  VirtualObject *object;
+  IPackageDataTypeCheck *object;
   uint64_t first;
   uint64_t second;
 };
@@ -1055,7 +1055,7 @@ struct Entry {
 extern Entry kProcedurePursueParamTypes_0_pTypeCheck[];
 
 void BGSProcedureTyped_QExpectedParamTypeName_kProcedurePursueParamTypes(void *, uint32_t iparamIndex) {
-  kProcedurePursueParamTypes_0_pTypeCheck[iparamIndex].object->Unknown08();
+  kProcedurePursueParamTypes_0_pTypeCheck[iparamIndex].object->GetTypeName();
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedurePursueParamTypes
 

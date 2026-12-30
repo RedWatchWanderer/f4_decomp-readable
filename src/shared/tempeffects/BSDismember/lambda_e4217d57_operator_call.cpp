@@ -96,13 +96,13 @@ struct DismemberCSData {
     uint64_t unkC0;
     uint64_t unkC8;
     uint64_t unkD0;
-    uint64_t unkD8;
+    uint64_t OriginalVertexDesc;
     void * vertexDesc;   // 0xE0
     uint64_t unkE8;
     void * vertexBuffer;   // 0xF0
     unsigned vertexCount;   // 0xF8
     uint32_t unkFC;
-    uint64_t unk100;
+    uint64_t pOutputStructuredBuffer;
     void * originalIndexBuffer;   // 0x108
     unsigned originalIndexCount;   // 0x110
     uint32_t unk114;

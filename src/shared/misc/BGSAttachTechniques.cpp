@@ -1961,25 +1961,25 @@ uint32_t BGSAttachTechniquesUtil_AttachTechniqueKeywordFinder_operator_call(uint
 // @f4 0x140174040
 namespace ns_BGSAttachTechniquesUtil_AttachTechniquesFunctor_operator_call {
 // The object asked; only the slot called here is named.
-class Target
+class BSAttachTechnique
 {
 public:
 	virtual void Slot00();  // 00
-	virtual bool Slot01();  // 08
+	virtual bool Attach();  // 08
 };
 
 // Stand-in for BGSAttachTechniquesUtil::AttachTechniquesFunctor (the pack names this function as its virtual slot 1).
 class LocalAttachTechniquesFunctor
 {
 public:
-	bool BGSAttachTechniquesUtil_AttachTechniquesFunctor_operator_call(void* a_first, Target* a_target);
+	bool BGSAttachTechniquesUtil_AttachTechniquesFunctor_operator_call(void* a_first, BSAttachTechnique* a_target);
 };
 
 // Asks the target's slot 1, false when there is none.
-bool LocalAttachTechniquesFunctor::BGSAttachTechniquesUtil_AttachTechniquesFunctor_operator_call(void* arData, Target* apTechnique)
+bool LocalAttachTechniquesFunctor::BGSAttachTechniquesUtil_AttachTechniquesFunctor_operator_call(void* arData, BSAttachTechnique* apTechnique)
 {
 	if (apTechnique)
-		return apTechnique->Slot01();
+		return apTechnique->Attach();
 	return false;
 }
 }   // namespace ns_BGSAttachTechniquesUtil_AttachTechniquesFunctor_operator_call
@@ -1987,7 +1987,7 @@ bool LocalAttachTechniquesFunctor::BGSAttachTechniquesUtil_AttachTechniquesFunct
 // @f4 0x140174060
 namespace ns_BGSAttachTechniquesUtil_DetachTechniquesFunctor_operator_call {
 // The object asked; only the slot called here is named.
-class Target
+class BSAttachTechnique
 {
 public:
 	virtual void Slot00();  // 00
@@ -1999,11 +1999,11 @@ public:
 class LocalDetachTechniquesFunctor
 {
 public:
-	bool BGSAttachTechniquesUtil_DetachTechniquesFunctor_operator_call(void* a_first, Target* a_target);
+	bool BGSAttachTechniquesUtil_DetachTechniquesFunctor_operator_call(void* a_first, BSAttachTechnique* a_target);
 };
 
 // Asks the target's slot 2, false when there is none.
-bool LocalDetachTechniquesFunctor::BGSAttachTechniquesUtil_DetachTechniquesFunctor_operator_call(void* arData, Target* apTechnique)
+bool LocalDetachTechniquesFunctor::BGSAttachTechniquesUtil_DetachTechniquesFunctor_operator_call(void* arData, BSAttachTechnique* apTechnique)
 {
 	if (apTechnique)
 		return apTechnique->Slot02();
@@ -3575,11 +3575,11 @@ static inline void* HeapAllocate(size_t size) {
 }
 
 struct OwnerInfo;
-struct OwnerObj {
-    virtual void V0(); virtual void V1(); virtual void V2(); virtual void V3();
+struct NiObject {
+    virtual void V0(); virtual void DeleteThis(); virtual void GetRTTI(); virtual void V3();
     virtual OwnerInfo* GetInfo();
 };
-struct RefAttachTechniqueInput { void* f0; void* f8; OwnerObj* owner; };
+struct RefAttachTechniqueInput { void* f0; void* f8; NiObject* owner; };
 
 bool BGSMultiTechniqueAttach_IsValidMultiAttach(void* src);
 void BSTArrayHeapAllocator_ctor(void* p);
@@ -3804,7 +3804,7 @@ public:
 
 class NiNode;
 
-class AttachTarget
+class NiNode
 {
 public:
     virtual void w00();
@@ -3881,7 +3881,7 @@ public:
 struct AttachTechniqueInput
 {
     void* vptr;
-    AttachTarget* pRoot;        // 0x08
+    NiNode* pRoot;        // 0x08
     void* pArg;                 // 0x10
     char pad18[0x40 - 0x18];
 };
@@ -3915,7 +3915,7 @@ bool BGSNamedNodeAttach::DetachPolicy::Process(RefAttachTechniqueInput& arData)
     if (arData.TechniqueSuffix.QLength() != 0)
     {
         NiAVObject* node = BSUtilities::GetObjectByName((NiAVObject*)arData.pRoot, arData.TechniqueSuffix, true, true);
-        AttachTarget* target = node ? (AttachTarget*)node->GetAsNiNode() : arData.pRoot;
+        NiNode* target = node ? (NiNode*)node->GetAsNiNode() : arData.pRoot;
         if (target)
         {
             target->Attach(arData.pArg);

@@ -55,15 +55,15 @@ void finishLoadedObjecthknpLodShape(hknpLodShape* p, int finishing)
 
 // @f4 0x141e06470
 namespace ns_cleanupLoadedObjecthknpLodShape {
-struct Object;
+struct hknpLodShape;
 
-struct Object
+struct hknpLodShape
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthknpLodShape(Object* p)
+void cleanupLoadedObjecthknpLodShape(hknpLodShape* p)
 {
     p->vf0(0);
 }

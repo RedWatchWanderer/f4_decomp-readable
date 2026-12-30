@@ -51,14 +51,14 @@ void finishLoadedObjecthclObjectSpaceMeshMeshDeformPNOperator(void* p)
 namespace ns_cleanupLoadedObjecthclObjectSpaceMeshMeshDeformPNOperator {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hclObjectSpaceMeshMeshDeformPNOperator;
 
-struct Object
+struct hclObjectSpaceMeshMeshDeformPNOperator
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthclObjectSpaceMeshMeshDeformPNOperator(Object* p)
+void cleanupLoadedObjecthclObjectSpaceMeshMeshDeformPNOperator(hclObjectSpaceMeshMeshDeformPNOperator* p)
 {
     p->vf0(0);
 }
@@ -733,12 +733,12 @@ struct BSTArrayStorage {
 };
 
 // Global heap manager that owns the engine's allocation blocks. Only the fifth table entry is used here.
-class BSHeapManager {
+class hkMemoryAllocator {
 public:
-    virtual ~BSHeapManager();
+    virtual ~hkMemoryAllocator();
     virtual void* Allocate(uint32_t size);
     virtual void Free(void* block, uint32_t size);
-    virtual void Reserved3();
+    virtual void bufAlloc();
     virtual void Release(void* block, uint32_t sizeKey);
 };
 
@@ -750,7 +750,7 @@ void hkArray_clearAndDeallocate_hclObjectSpaceDeformer_LocalBlockPN(BSTArrayStor
     array->count = 0;
     if (!(array->capacityAndFlags & 0x80000000)) {
         uint32_t capacity = array->capacityAndFlags;
-        reinterpret_cast<BSHeapManager*>(&hkContainerHeapAllocator_s_alloc)->Release(array->data, (capacity & 0x3fffffff) * 256u);
+        reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->Release(array->data, (capacity & 0x3fffffff) * 256u);
     }
     array->data = nullptr;
     array->capacityAndFlags = 0x80000000;
@@ -780,7 +780,7 @@ void hkArray_clearAndDeallocate_hclObjectSpaceDeformer_LocalBlockUnpackedPN(hkAr
 
 // @f4 0x141dfda10
 namespace ns_hkArray_clearAndDeallocate_hclObjectSpaceDeformer_OneBlendEntryBlock {
-struct EntryAllocator
+struct hkMemoryAllocator
 {
     virtual void ReserveSlot();
     virtual void CommitSlot();
@@ -789,7 +789,7 @@ struct EntryAllocator
     virtual void FreeBlock(void* block, uint32_t bytes);
 };
 
-extern EntryAllocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 struct EntryBuffer
 {
@@ -802,7 +802,7 @@ struct EntryBuffer
 
 inline void FreeEntries(void* entries, uint32_t bytes)
 {
-    EntryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
+    hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
     allocator->FreeBlock(entries, bytes);
 }
 

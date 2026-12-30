@@ -306,10 +306,10 @@ extern float fAVDCharismaXPMedium_uValue_str;
 extern float fAVDCharismaXPHard_uValue_str;
 extern void* pPlayer_2;
 
-class Counted
+class TBO_InstanceData
 {
 public:
-    virtual ~Counted();
+    virtual ~TBO_InstanceData();
     volatile long refCount;     // 0x08
 };
 
@@ -319,13 +319,13 @@ public:
     Handle_BGSObjectInstance_ctor_TESForm(void* source, void* flags) throw();
     ~Handle_BGSObjectInstance_ctor_TESForm() throw()
     {
-        Counted* p = object;
+        TBO_InstanceData* p = object;
         if (p && _InterlockedDecrement(&p->refCount) == 0)
             delete p;
     }
 
     void* unused;
-    Counted* object;  // 0x08
+    TBO_InstanceData* object;  // 0x08
 };
 
 void BGSEntryPoint_HandleEntryPoint(uint32_t id, void* context, Handle_BGSObjectInstance_ctor_TESForm* handle, float* value) throw();
@@ -2077,7 +2077,7 @@ struct Object;
 struct Object
 {
     virtual void vf0();
-    virtual void vf1(void*);
+    virtual void Add(void*);
 };
 
 extern Object* SettingT_GameSettingCollection_pCollection;
@@ -2095,7 +2095,7 @@ void init_fFlyingActorDefaultTurningSpeed()
     int value = etMemContextS;
     etMemContextS = 0x63;
     SettingT_GameSettingCollection_InitCollection(DEG_90_AiFormulas);
-    SettingT_GameSettingCollection_pCollection->vf1(fFlyingActorDefaultTurningSpeed);
+    SettingT_GameSettingCollection_pCollection->Add(fFlyingActorDefaultTurningSpeed);
     etMemContextS = value;
     atexit_atonexit(atexit_fFlyingActorDefaultTurningSpeed);
 }

@@ -92,16 +92,16 @@ class Type2_58
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
+	virtual void bufFree();
+	virtual void bufRealloc();
+	virtual void blockAllocBatch();
+	virtual void blockFreeBatch();
+	virtual void getMemoryStatistics();
+	virtual void getAllocatedSize();
+	virtual void resetPeakMemoryStatistics();
 };
 
 class Type3_68
@@ -109,16 +109,16 @@ class Type3_68
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
+	virtual void bufFree();
+	virtual void bufRealloc();
+	virtual void blockAllocBatch();
+	virtual void blockFreeBatch();
+	virtual void getMemoryStatistics();
+	virtual void getAllocatedSize();
+	virtual void resetPeakMemoryStatistics();
 };
 
 class Type4_50
@@ -126,24 +126,24 @@ class Type4_50
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
+	virtual void bufFree();
+	virtual void bufRealloc();
+	virtual void blockAllocBatch();
+	virtual void blockFreeBatch();
+	virtual void getMemoryStatistics();
+	virtual void getAllocatedSize();
+	virtual void resetPeakMemoryStatistics();
 };
 
 void hkMemoryRouter::resetPeakMemoryStatistics()
 {
 	m_debug->resetPeakMemoryStatistics();
-	m_heap->V10();
-	m_solver->V10();
-	m_temp->V10();
+	m_heap->resetPeakMemoryStatistics();
+	m_solver->resetPeakMemoryStatistics();
+	m_temp->resetPeakMemoryStatistics();
 }
 }   // namespace ns_hkMemoryRouter_resetPeakMemoryStatistics
 

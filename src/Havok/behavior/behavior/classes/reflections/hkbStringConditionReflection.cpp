@@ -58,15 +58,15 @@ void finishLoadedObjecthkbStringCondition(hkbStringCondition* p, hkFinishLoadedO
 
 // @f4 0x141de76f0
 namespace ns_cleanupLoadedObjecthkbStringCondition {
-struct Object;
+struct hkbStringCondition;
 
-struct Object
+struct hkbStringCondition
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthkbStringCondition(Object* p)
+void cleanupLoadedObjecthkbStringCondition(hkbStringCondition* p)
 {
     p->vf0(0);
 }

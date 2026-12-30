@@ -52,14 +52,14 @@ uint32_t BSFurnitureMarkerUtils_GetFurnitureAnimationFilterTypeFromString(const 
 // @f4 0x141cc6750
 namespace ns_BSFurnitureMarker_LoadBinary {
 uint64_t NiPoint3_LoadBinary();
-class DispatchInterface141cc6750_31 {
+class NiBinaryStream {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
+    virtual uint64_t DoRead(uint64_t, uint32_t) = 0;
 };
 class DispatchInterface141cc6750_58 {
 public:
@@ -68,7 +68,7 @@ public:
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
+    virtual uint64_t DoRead(uint64_t, uint32_t) = 0;
 };
 
 uint64_t BSFurnitureMarker_LoadBinary(uint64_t self, NiStream* aStream)
@@ -76,11 +76,11 @@ uint64_t BSFurnitureMarker_LoadBinary(uint64_t self, NiStream* aStream)
     uint32_t outputValue1;
     NiPoint3_LoadBinary();
     const uint64_t value2 = reinterpret_cast<uint64_t>(aStream->m_pkIstr);
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface141cc6750_31*>(value2)->Invoke(self + 0x18, 4);
+    const uint64_t callResult2 = reinterpret_cast<NiBinaryStream*>(value2)->DoRead(self + 0x18, 4);
     *reinterpret_cast<uint64_t*>(value2 + 0x8) = (*reinterpret_cast<const uint64_t*>(value2 + 0x8) + callResult2);
     const uint64_t value6 = reinterpret_cast<uint64_t>(aStream->m_pkIstr);
     outputValue1 = 0;
-    const uint64_t callResult3 = reinterpret_cast<DispatchInterface141cc6750_58*>(value6)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1), 4);
+    const uint64_t callResult3 = reinterpret_cast<DispatchInterface141cc6750_58*>(value6)->DoRead(reinterpret_cast<uintptr_t>(&outputValue1), 4);
     *reinterpret_cast<uint64_t*>(value6 + 0x8) = (*reinterpret_cast<const uint64_t*>(value6 + 0x8) + callResult3);
     return callResult3;
 }
@@ -89,7 +89,7 @@ uint64_t BSFurnitureMarker_LoadBinary(uint64_t self, NiStream* aStream)
 // @f4 0x141cc67d0
 namespace ns_BSFurnitureMarker_SaveBinary {
 uint64_t NiPoint3_SaveBinary();
-class DispatchInterface141cc67d0_31 {
+class NiBinaryStream {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -97,7 +97,7 @@ public:
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
     virtual void ReservedSlot5() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
+    virtual uint64_t DoWrite(uint64_t, uint32_t) = 0;
 };
 class DispatchInterface141cc67d0_58 {
 public:
@@ -107,7 +107,7 @@ public:
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
     virtual void ReservedSlot5() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
+    virtual uint64_t DoWrite(uint64_t, uint32_t) = 0;
 };
 
 uint64_t BSFurnitureMarker_SaveBinary(uint64_t self, NiStream* aStream)
@@ -115,11 +115,11 @@ uint64_t BSFurnitureMarker_SaveBinary(uint64_t self, NiStream* aStream)
     uint32_t outputValue1;
     NiPoint3_SaveBinary();
     const uint64_t value2 = reinterpret_cast<uint64_t>(aStream->m_pkOstr);
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface141cc67d0_31*>(value2)->Invoke(self + 0x18, 4);
+    const uint64_t callResult2 = reinterpret_cast<NiBinaryStream*>(value2)->DoWrite(self + 0x18, 4);
     outputValue1 = 0;
     *reinterpret_cast<uint64_t*>(value2 + 0x8) = (*reinterpret_cast<const uint64_t*>(value2 + 0x8) + callResult2);
     const uint64_t value7 = reinterpret_cast<uint64_t>(aStream->m_pkOstr);
-    const uint64_t callResult3 = reinterpret_cast<DispatchInterface141cc67d0_58*>(value7)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1), 4);
+    const uint64_t callResult3 = reinterpret_cast<DispatchInterface141cc67d0_58*>(value7)->DoWrite(reinterpret_cast<uintptr_t>(&outputValue1), 4);
     *reinterpret_cast<uint64_t*>(value7 + 0x8) = (*reinterpret_cast<const uint64_t*>(value7 + 0x8) + callResult3);
     return callResult3;
 }

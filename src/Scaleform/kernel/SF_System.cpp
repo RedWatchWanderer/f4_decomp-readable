@@ -6,13 +6,13 @@
 
 // @f4 0x142040910
 namespace ns_Scaleform_System_Destroy {
-struct Manager {
+struct SysAllocBase {
     virtual void unk00();
-    virtual void unk08();
-    virtual bool unk10();
+    virtual void initHeapEngine();
+    virtual bool shutdownHeapEngine();
 };
 
-extern Manager* System_pSysAlloc;
+extern SysAllocBase* System_pSysAlloc;
 extern bool Scaleform_System_HasMemoryLeaks;
 
 void Scaleform_Thread_FinishAllThreads();
@@ -22,8 +22,8 @@ void Scaleform_System_Destroy()
 {
     if (System_pSysAlloc != 0) {
         Scaleform_Thread_FinishAllThreads();
-        Manager* manager = System_pSysAlloc;
-        bool result = manager->unk10();
+        SysAllocBase* manager = System_pSysAlloc;
+        bool result = manager->shutdownHeapEngine();
         System_pSysAlloc = 0;
         Scaleform_System_HasMemoryLeaks = !result;
         Scaleform_Timer_shutdownTimerSystem();
@@ -38,7 +38,7 @@ struct SysAllocBase;
 struct SysAllocBase
 {
     virtual void vf0();
-    virtual void vf1(void*);
+    virtual void initHeapEngine(void*);
 };
 
 extern void* System_pSysAlloc;
@@ -49,7 +49,7 @@ void Scaleform_System_Init_MemoryHeap(void* rootHeapDesc, SysAllocBase* psysAllo
     if (System_pSysAlloc == 0)
     {
         Scaleform_Timer_initializeTimerSystem(rootHeapDesc, psysAlloc);
-        psysAlloc->vf1(rootHeapDesc);
+        psysAlloc->initHeapEngine(rootHeapDesc);
         System_pSysAlloc = psysAlloc;
     }
 }

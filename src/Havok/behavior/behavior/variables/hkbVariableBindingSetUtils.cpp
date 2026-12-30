@@ -169,25 +169,25 @@ struct hkbVariableBindingSet {
   };
 };
 
-struct hkTypeInfoRegistryLike {
+struct hkTypeInfoRegistry {
   virtual void slot0();
   virtual void slot1();
-  virtual void slot2();
-  virtual void slot3();
-  virtual void slot4();
+  virtual void getClassType();
+  virtual void deleteThisReferencedObject();
+  virtual void registerTypeInfo();
   virtual void finishLoadedObjectWithName(void *object, const char *name);
 };
-struct hkVtableClassRegistryLike {
+struct hkVtableClassRegistry {
   virtual void slot0();
   virtual void slot1();
-  virtual void slot2();
-  virtual void slot3();
-  virtual void slot4();
-  virtual void slot5();
+  virtual void getClassType();
+  virtual void deleteThisReferencedObject();
+  virtual void registerVtable();
+  virtual void getClassFromVtable();
   virtual const hkClass *getClassFromVirtualInstance(const void *object) const;
 };
-extern hkTypeInfoRegistryLike *hkSingleton_hkTypeInfoRegistry_s_instance;
-extern hkVtableClassRegistryLike *hkSingleton_hkVtableClassRegistry_s_instance;
+extern hkTypeInfoRegistry *hkSingleton_hkTypeInfoRegistry_s_instance;
+extern hkVtableClassRegistry *hkSingleton_hkVtableClassRegistry_s_instance;
 
 extern int hkClass_getObjectSize(const hkClass *self) throw();
 extern const char *hkClass_getName(const hkClass *self) throw();
@@ -295,7 +295,7 @@ void hkbVariableBindingSetUtils::copyVariablesToMembersInternal(hkbSyncVariableS
       hkReferencedObject *newObject = reinterpret_cast<hkReferencedObject *>(hkMemHeapBlockAlloc<char>(size));
       hkString_memSet(newObject, 0, size);
       newObject->setMemorySizeFlagsAndReferenceCount(size, 1);
-      hkTypeInfoRegistryLike *typeReg = hkSingleton_hkTypeInfoRegistry_s_instance;
+      hkTypeInfoRegistry *typeReg = hkSingleton_hkTypeInfoRegistry_s_instance;
       typeReg->finishLoadedObjectWithName(newObject, hkClass_getName(memberClass));
 
       variableValues->setObject(variableIndex, newObject);
@@ -304,7 +304,7 @@ void hkbVariableBindingSetUtils::copyVariablesToMembersInternal(hkbSyncVariableS
 
     hkReferencedObject *object =
         variableValues->m_variantVariableValues[variableValues->m_wordVariableValues[variableIndex].m_value];
-    hkVtableClassRegistryLike *reg = hkSingleton_hkVtableClassRegistry_s_instance;
+    hkVtableClassRegistry *reg = hkSingleton_hkVtableClassRegistry_s_instance;
     if (hkString_strCmp(hkClass_getName(reg->getClassFromVirtualInstance(object)), hkClass_getName(b.m_memberClass)) == 0) {
 
       hkReferencedObject **member = static_cast<hkReferencedObject **>(memberDataPtr);

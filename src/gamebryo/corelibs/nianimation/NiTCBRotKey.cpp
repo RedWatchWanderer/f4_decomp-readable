@@ -182,7 +182,7 @@ void NiTCBRotKey_SaveToStream(NiStream& loader, Record* pkKeys, uint32_t uiNumKe
 // @f4 0x141c543b0
 namespace ns_NiTCBRotKey_SaveBinary {
 uint64_t NiRotKey_SaveBinary();
-class DispatchInterface_31 {
+class NiBinaryStream {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -190,7 +190,7 @@ public:
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
     virtual void ReservedSlot5() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
+    virtual uint64_t DoWrite(uint64_t, uint32_t) = 0;
 };
 class DispatchInterface_4f {
 public:
@@ -200,7 +200,7 @@ public:
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
     virtual void ReservedSlot5() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
+    virtual uint64_t DoWrite(uint64_t, uint32_t) = 0;
 };
 class DispatchInterface_6d {
 public:
@@ -210,20 +210,20 @@ public:
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
     virtual void ReservedSlot5() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
+    virtual uint64_t DoWrite(uint64_t, uint32_t) = 0;
 };
 
 uint64_t NiTCBRotKey_SaveBinary(NiStream* stream, uint64_t pkKey)
 {
     NiRotKey_SaveBinary();
     const uint64_t value2 = reinterpret_cast<uint64_t>(stream->m_pkOstr);
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_31*>(value2)->Invoke(pkKey + 0x14, 4);
+    const uint64_t callResult2 = reinterpret_cast<NiBinaryStream*>(value2)->DoWrite(pkKey + 0x14, 4);
     *reinterpret_cast<uint64_t*>(value2 + 0x8) = (*reinterpret_cast<const uint64_t*>(value2 + 0x8) + callResult2);
     const uint64_t value6 = reinterpret_cast<uint64_t>(stream->m_pkOstr);
-    const uint64_t callResult3 = reinterpret_cast<DispatchInterface_4f*>(value6)->Invoke(pkKey + 0x18, 4);
+    const uint64_t callResult3 = reinterpret_cast<DispatchInterface_4f*>(value6)->DoWrite(pkKey + 0x18, 4);
     *reinterpret_cast<uint64_t*>(value6 + 0x8) = (*reinterpret_cast<const uint64_t*>(value6 + 0x8) + callResult3);
     const uint64_t value10 = reinterpret_cast<uint64_t>(stream->m_pkOstr);
-    const uint64_t callResult4 = reinterpret_cast<DispatchInterface_6d*>(value10)->Invoke(pkKey + 0x1c, 4);
+    const uint64_t callResult4 = reinterpret_cast<DispatchInterface_6d*>(value10)->DoWrite(pkKey + 0x1c, 4);
     *reinterpret_cast<uint64_t*>(value10 + 0x8) = (*reinterpret_cast<const uint64_t*>(value10 + 0x8) + callResult4);
     return callResult4;
 }

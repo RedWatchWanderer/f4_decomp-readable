@@ -91,14 +91,14 @@ void finishLoadedObjecthknpRefMaterial(void* apThis)
 namespace ns_cleanupLoadedObjecthknpRefMaterial {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hknpRefMaterial;
 
-struct Object
+struct hknpRefMaterial
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthknpRefMaterial(Object* p)
+void cleanupLoadedObjecthknpRefMaterial(hknpRefMaterial* p)
 {
     p->vf0(0);
 }
@@ -198,7 +198,7 @@ void hknpMaterialDescriptor_operator_delete(void* p)
 namespace ns_hknpMaterialDescriptor_scalar_deleting_dtor {
 struct hknpMaterialDescriptor;
 struct Object2;
-struct Object3;
+struct hkMemoryAllocator;
 
 class hknpRefMaterial;
 struct hknpMaterialDescriptor
@@ -210,14 +210,14 @@ struct hknpMaterialDescriptor
 struct Object2
 {
     uint8_t pad0[0x58];
-    Object3* m58; // +0x58
+    hkMemoryAllocator* m58; // +0x58
 };
 
-struct Object3
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2(hknpMaterialDescriptor*, int);
+    virtual void blockAlloc();
+    virtual void blockFree(hknpMaterialDescriptor*, int);
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
@@ -254,7 +254,7 @@ hknpMaterialDescriptor* hknpMaterialDescriptor_scalar_deleting_dtor(hknpMaterial
     if ((apArg2 & 1) != 0)
     {
         Object2* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        result2->m58->vf2(apArg1, 0x18);
+        result2->m58->blockFree(apArg1, 0x18);
     }
     return apArg1;
 }

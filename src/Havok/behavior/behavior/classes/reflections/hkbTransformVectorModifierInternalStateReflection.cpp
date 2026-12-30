@@ -26,14 +26,14 @@ void finishLoadedObjecthkbTransformVectorModifierInternalState(void* p)
 namespace ns_cleanupLoadedObjecthkbTransformVectorModifierInternalState {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkbTransformVectorModifierInternalState;
 
-struct Object
+struct hkbTransformVectorModifierInternalState
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbTransformVectorModifierInternalState(Object* p)
+void cleanupLoadedObjecthkbTransformVectorModifierInternalState(hkbTransformVectorModifierInternalState* p)
 {
     p->vf0(0);
 }

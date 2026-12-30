@@ -20,16 +20,16 @@ struct LibPNGInput
 struct File
 {
     virtual void vf0();
-    virtual void* vf1();
-    virtual unsigned char vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual int vf10(void*, int);
+    virtual void* GetFilePath();
+    virtual unsigned char IsValid();
+    virtual void IsWritable();
+    virtual void Tell();
+    virtual void LTell();
+    virtual void GetLength();
+    virtual void LGetLength();
+    virtual void GetErrorCode();
+    virtual void Write();
+    virtual int Read(void*, int);
 };
 
 extern unsigned char Scaleform_Render_PNG_LibPNGInput_vftable[];
@@ -52,13 +52,13 @@ void* Scaleform_Render_PNG_LibPNGInput_ctor(LibPNGInput* apArg1, File* pin)
     apArg1->IsInitialized = 0;
     if (pin != 0)
     {
-        unsigned char result2 = pin->vf2();
+        unsigned char result2 = pin->IsValid();
         if (result2 != 0)
         {
             memset_2(&apArg1->m8, 0, 0x190);
-            void* result4 = pin->vf1();
+            void* result4 = pin->GetFilePath();
             strcpy_s_2(&apArg1->m94, 0x100, result4);
-            int result6 = pin->vf10(pbSig, 8);
+            int result6 = pin->Read(pbSig, 8);
             if (result6 == 8)
             {
                 int result7 = png_sig_cmp(pbSig, 0, result6);

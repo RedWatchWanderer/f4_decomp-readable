@@ -746,7 +746,7 @@ public:
 
 }
 
-struct RenderTarget
+struct RenderBuffer
 {
     virtual void Method00();
     virtual void Method08();
@@ -755,7 +755,7 @@ struct RenderTarget
 
 struct TargetPointer
 {
-    RenderTarget* object;
+    RenderBuffer* object;
 
     ~TargetPointer()
     {

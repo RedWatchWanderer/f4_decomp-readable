@@ -117,9 +117,9 @@ struct SubObj {
 struct ActorValueOwnerSub {
     virtual void Slot00();
     virtual float GetValue(void* av);
-    virtual void Slot10();
-    virtual void Slot18();
-    virtual void Slot20();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void Slot28();
     virtual void ModValue(int mod, void* av, float val);
 };

@@ -131,7 +131,7 @@ ImageSpaceEffectHUDGlass* ImageSpaceEffectHUDGlass_ctor(ImageSpaceEffectHUDGlass
 // @f4 0x1428d6810
 namespace ns_ImageSpaceEffectHUDGlass_dtor {
 struct ImageSpaceEffectHUDGlass;
-struct Object2;
+struct ImageSpaceEffectParam;
 
 struct ImageSpaceEffectHUDGlass
 {
@@ -143,7 +143,7 @@ struct ImageSpaceEffectHUDGlass
     unsigned short pEffectParamList_m_usESize; // +0x3c
 };
 
-struct Object2
+struct ImageSpaceEffectParam
 {
     virtual void vf0(int);
 };
@@ -159,7 +159,7 @@ void ImageSpaceEffectHUDGlass_dtor(ImageSpaceEffectHUDGlass* apArg1)
     {
         if ((*(void**)((uint8_t*)apArg1->pEffectParamList_m_pBase + (((unsigned __int64)(unsigned int)cur) * 8))) != 0)
         {
-            Object2* sub = (Object2*)(*(void**)((uint8_t*)apArg1->pEffectParamList_m_pBase + (((unsigned __int64)(unsigned int)cur) * 8)));
+            ImageSpaceEffectParam* sub = (ImageSpaceEffectParam*)(*(void**)((uint8_t*)apArg1->pEffectParamList_m_pBase + (((unsigned __int64)(unsigned int)cur) * 8)));
             sub->vf0(1);
             if ((unsigned int)cur >= (unsigned int)apArg1->pEffectParamList_m_usSize)
             {

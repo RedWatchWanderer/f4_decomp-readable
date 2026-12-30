@@ -18,14 +18,14 @@ void finishLoadedObjecthkbDockingGenerator(void* apThis)
 namespace ns_cleanupLoadedObjecthkbDockingGenerator {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkbDockingGenerator;
 
-struct Object
+struct hkbDockingGenerator
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbDockingGenerator(Object* p)
+void cleanupLoadedObjecthkbDockingGenerator(hkbDockingGenerator* p)
 {
     p->vf0(0);
 }

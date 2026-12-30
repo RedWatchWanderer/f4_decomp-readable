@@ -303,7 +303,7 @@ public:
     virtual void v4();
     virtual void VAPrintX();
     virtual void PrintLine();
-    virtual void Dispatch(void* a, void* b, uint64_t c, uint64_t* args, uint64_t extra);
+    virtual void VAPrintLine(void* a, void* b, uint64_t c, uint64_t* args, uint64_t extra);
     void DebugText_PrintLine(void* a, void* b, uint64_t c, ...);
 };
 
@@ -311,7 +311,7 @@ void DebugText::DebugText_PrintLine(void* aeLocation, void* aeJustify, uint64_t 
 {
     va_list ap;
     va_start(ap, apFormatString);
-    Dispatch(aeLocation, aeJustify, apFormatString, (uint64_t*)ap, 0);
+    VAPrintLine(aeLocation, aeJustify, apFormatString, (uint64_t*)ap, 0);
 }
 }   // namespace ns_DebugText_PrintLine
 
@@ -346,21 +346,21 @@ uint32_t DebugText_VAPrintLine(DebugText* text, int aeLocation, uint32_t aeJusti
 
 // @f4 0x14211aea0
 namespace ns_DebugText_PrintXC {
-class Object {
+class DebugText {
 public:
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
+    virtual void Reset();
+    virtual void SkipLine();
     virtual void unknown018();
     virtual void unknown020();
-    virtual void unknown028(void* context, int flag, int level, const char* format, va_list args, void* source);
+    virtual void VAPrintX(void* context, int flag, int level, const char* format, va_list args, void* source);
 };
 
-void DebugText_PrintXC(Object* object, void* aiX, void* aColor, const char* apFormatString, ...)
+void DebugText_PrintXC(DebugText* object, void* aiX, void* aColor, const char* apFormatString, ...)
 {
     va_list args;
     va_start(args, apFormatString);
-    object->unknown028(aiX, 0, 1, apFormatString, args, aColor);
+    object->VAPrintX(aiX, 0, 1, apFormatString, args, aColor);
     va_end(args);
 }
 }   // namespace ns_DebugText_PrintXC

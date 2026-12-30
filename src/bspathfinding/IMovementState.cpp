@@ -392,15 +392,15 @@ class IMovementInterface
 {
 public:
     virtual void v00();
-    virtual void v01();
-    virtual void v02();
-    virtual void v03();
-    virtual void v04();
-    virtual void v05();
-    virtual void v06();
-    virtual void v07();
-    virtual void v08();
-    virtual void v09();
+    virtual void DoGetNumericID();
+    virtual void DoGetPathingLocation();
+    virtual void DoGetLocation();
+    virtual void DoGetEulerAngles();
+    virtual void DoGetMovementSpeed();
+    virtual void DoGetAnimationSpeed();
+    virtual void DoGetCurrentSpeed();
+    virtual void DoGetRotationSpeed();
+    virtual void DoGetMovementRotation();
     virtual bool GetMaxSpeeds(MovementSpeeds& speeds) const;   // 0x50
 };
 
@@ -896,15 +896,15 @@ class IMovementInterface
 {
 public:
     virtual void v00();
-    virtual void v01();
-    virtual void v02();
-    virtual void v03();
-    virtual void v04();
+    virtual void DoGetNumericID();
+    virtual void DoGetPathingLocation();
+    virtual void DoGetLocation();
+    virtual void DoGetEulerAngles();
     virtual float GetAngleValue() const;   // 0x28
-    virtual void v06();
-    virtual void v07();
-    virtual void v08();
-    virtual void v09();
+    virtual void DoGetAnimationSpeed();
+    virtual void DoGetCurrentSpeed();
+    virtual void DoGetRotationSpeed();
+    virtual void DoGetMovementRotation();
     virtual bool GetMaxSpeeds(Movement::MaxSpeeds& speeds) const;   // 0x50
 };
 
@@ -1276,9 +1276,9 @@ bool NullMovementState_DoIsHovering(const NullMovementState*)
 
 // @f4 0x1424cc1b0
 namespace ns_MovementStateTransformOverride_DoGetNumericID {
-struct MovementStateTarget;
+struct IMovementState;
 
-struct MovementStateTarget {
+struct IMovementState {
     virtual void Unused0();
     virtual void Forward();
 };
@@ -1317,7 +1317,7 @@ struct MovementStateTransformOverride {
     virtual void Unused30();
     virtual void Unused31();
     virtual void Unused32();
-    virtual MovementStateTarget* GetTarget();
+    virtual IMovementState* GetTarget();
 };
 
 // src: RTTI (slot 1 of the vtables of MovementStateTweener, MovementStateFollowPath and MovementStateTransformOverride);
@@ -1331,7 +1331,7 @@ void MovementStateTransformOverride_DoGetNumericID(MovementStateTransformOverrid
 
 // @f4 0x1424cc1e0
 namespace ns_MovementStateTransformOverride_DoGetCurrentMaxSpeeds {
-struct MovementStateTarget {
+struct IMovementState {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -1379,7 +1379,7 @@ struct MovementStateTransformOverride {
     virtual void Unused30();
     virtual void Unused31();
     virtual void Unused32();
-    virtual MovementStateTarget* GetTarget();
+    virtual IMovementState* GetTarget();
 };
 
 // src: RTTI (slot 10 of the vtables of MovementStateTweener, MovementStateFollowPath and MovementStateTransformOverride);
@@ -1393,9 +1393,9 @@ void MovementStateTransformOverride_DoGetCurrentMaxSpeeds(MovementStateTransform
 
 // @f4 0x1424cc210
 namespace ns_MovementStateTransformOverride_DoGetMovementRadius {
-struct MovementStateTarget;
+struct IMovementState;
 
-struct MovementStateTarget {
+struct IMovementState {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -1444,7 +1444,7 @@ struct MovementStateTransformOverride {
     virtual void Unused30();
     virtual void Unused31();
     virtual void Unused32();
-    virtual MovementStateTarget* GetTarget();
+    virtual IMovementState* GetTarget();
 };
 
 // src: RTTI (slot 11 of the vtables of MovementStateTweener, MovementStateFollowPath and MovementStateTransformOverride);
@@ -1458,9 +1458,9 @@ void MovementStateTransformOverride_DoGetMovementRadius(MovementStateTransformOv
 
 // @f4 0x1424cc240
 namespace ns_MovementStateTransformOverride_DoGetMovementWidth {
-struct MovementStateTarget;
+struct IMovementState;
 
-struct MovementStateTarget {
+struct IMovementState {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -1510,7 +1510,7 @@ struct MovementStateTransformOverride {
     virtual void Unused30();
     virtual void Unused31();
     virtual void Unused32();
-    virtual MovementStateTarget* GetTarget();
+    virtual IMovementState* GetTarget();
 };
 
 // src: RTTI (slot 12 of the vtables of MovementStateTweener, MovementStateFollowPath and MovementStateTransformOverride);
@@ -1524,9 +1524,9 @@ void MovementStateTransformOverride_DoGetMovementWidth(MovementStateTransformOve
 
 // @f4 0x1424cc270
 namespace ns_MovementStateTransformOverride_DoGetMovementLength {
-struct MovementStateTarget;
+struct IMovementState;
 
-struct MovementStateTarget {
+struct IMovementState {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -1577,7 +1577,7 @@ struct MovementStateTransformOverride {
     virtual void Unused30();
     virtual void Unused31();
     virtual void Unused32();
-    virtual MovementStateTarget* GetTarget();
+    virtual IMovementState* GetTarget();
 };
 
 // src: RTTI (slot 13 of the vtables of MovementStateTweener, MovementStateFollowPath and MovementStateTransformOverride);
@@ -1591,9 +1591,9 @@ void MovementStateTransformOverride_DoGetMovementLength(MovementStateTransformOv
 
 // @f4 0x1424cc2a0
 namespace ns_MovementStateTransformOverride_DoGetMovementHeight {
-struct MovementStateTarget;
+struct IMovementState;
 
-struct MovementStateTarget {
+struct IMovementState {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -1645,7 +1645,7 @@ struct MovementStateTransformOverride {
     virtual void Unused30();
     virtual void Unused31();
     virtual void Unused32();
-    virtual MovementStateTarget* GetTarget();
+    virtual IMovementState* GetTarget();
 };
 
 // src: RTTI (slot 14 of the vtables of MovementStateTweener, MovementStateFollowPath and MovementStateTransformOverride);
@@ -1659,9 +1659,9 @@ void MovementStateTransformOverride_DoGetMovementHeight(MovementStateTransformOv
 
 // @f4 0x1424cc2d0
 namespace ns_MovementStateTransformOverride_DoGetMovementPitch {
-struct MovementStateTarget;
+struct IMovementState;
 
-struct MovementStateTarget {
+struct IMovementState {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -1714,7 +1714,7 @@ struct MovementStateTransformOverride {
     virtual void Unused30();
     virtual void Unused31();
     virtual void Unused32();
-    virtual MovementStateTarget* GetTarget();
+    virtual IMovementState* GetTarget();
 };
 
 // src: RTTI (slot 15 of the vtables of MovementStateTweener, MovementStateFollowPath and MovementStateTransformOverride);
@@ -1728,7 +1728,7 @@ void MovementStateTransformOverride_DoGetMovementPitch(MovementStateTransformOve
 
 // @f4 0x1424cc300
 namespace ns_MovementStateTransformOverride_DoGetLookingHeight {
-struct MovementStateTarget {
+struct IMovementState {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -1782,7 +1782,7 @@ struct MovementStateTransformOverride {
     virtual void Unused30();
     virtual void Unused31();
     virtual void Unused32();
-    virtual MovementStateTarget* GetTarget();
+    virtual IMovementState* GetTarget();
 };
 
 // src: RTTI (slot 16 of the vtables of MovementStateTweener, MovementStateFollowPath and MovementStateTransformOverride);
@@ -1796,7 +1796,7 @@ void MovementStateTransformOverride_DoGetLookingHeight(MovementStateTransformOve
 
 // @f4 0x1424cc330
 namespace ns_MovementStateTransformOverride_DoGetPathingRadius {
-struct Result {
+struct IMovementState {
 	virtual void R0();
 	virtual void R1();
 	virtual void R2();
@@ -1851,21 +1851,21 @@ struct MovementStateTransformOverride {
 	virtual void DoGetLookingLocation();
 	virtual void DoGetSprinting();
 	virtual void DoIsHovering();
-	virtual Result* GetBaseMovementState();
+	virtual IMovementState* GetBaseMovementState();
 
 	void* MovementStateTransformOverride_DoGetPathingRadius();
 };
 
 void* MovementStateTransformOverride::MovementStateTransformOverride_DoGetPathingRadius()
 {
-	Result* r = GetBaseMovementState();
+	IMovementState* r = GetBaseMovementState();
 	return r->Forward();
 }
 }   // namespace ns_MovementStateTransformOverride_DoGetPathingRadius
 
 // @f4 0x1424cc360
 namespace ns_MovementStateTransformOverride_DoMakeDefaultMovementParameters {
-struct MovementStateTarget {
+struct IMovementState {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -1921,7 +1921,7 @@ struct MovementStateTransformOverride {
     virtual void Unused30();
     virtual void Unused31();
     virtual void Unused32();
-    virtual MovementStateTarget* GetTarget();
+    virtual IMovementState* GetTarget();
 };
 
 // src: RTTI (slot 18 of the vtables of MovementStateTweener, MovementStateFollowPath and MovementStateTransformOverride);
@@ -1935,7 +1935,7 @@ void MovementStateTransformOverride_DoMakeDefaultMovementParameters(MovementStat
 
 // @f4 0x1424cc390
 namespace ns_MovementStateTransformOverride_DoGetDefaultMovementParameters {
-struct MovementStateTarget {
+struct IMovementState {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -1992,7 +1992,7 @@ struct MovementStateTransformOverride {
     virtual void Unused30();
     virtual void Unused31();
     virtual void Unused32();
-    virtual MovementStateTarget* GetTarget();
+    virtual IMovementState* GetTarget();
 };
 
 // src: RTTI (slot 19 of the vtables of MovementStateTweener, MovementStateFollowPath and MovementStateTransformOverride);
@@ -2006,7 +2006,7 @@ void MovementStateTransformOverride_DoGetDefaultMovementParameters(MovementState
 
 // @f4 0x1424cc3c0
 namespace ns_MovementStateTransformOverride_DoGetFlightAngleGain {
-struct MovementStateTarget {
+struct IMovementState {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -2064,7 +2064,7 @@ struct MovementStateTransformOverride {
     virtual void Unused30();
     virtual void Unused31();
     virtual void Unused32();
-    virtual MovementStateTarget* GetTarget();
+    virtual IMovementState* GetTarget();
 };
 
 // src: RTTI (slot 20 of the vtables of MovementStateTweener, MovementStateFollowPath and MovementStateTransformOverride);
@@ -2078,7 +2078,7 @@ void MovementStateTransformOverride_DoGetFlightAngleGain(MovementStateTransformO
 
 // @f4 0x1424cc3f0
 namespace ns_MovementStateTransformOverride_DoGetCharacterState {
-struct MovementStateTarget {
+struct IMovementState {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -2137,7 +2137,7 @@ struct MovementStateTransformOverride {
     virtual void Unused30();
     virtual void Unused31();
     virtual void Unused32();
-    virtual MovementStateTarget* GetTarget();
+    virtual IMovementState* GetTarget();
 };
 
 // src: RTTI (slot 21 of the vtables of MovementStateTweener, MovementStateFollowPath and MovementStateTransformOverride);
@@ -2151,7 +2151,7 @@ void MovementStateTransformOverride_DoGetCharacterState(MovementStateTransformOv
 
 // @f4 0x1424cc420
 namespace ns_MovementStateTransformOverride_DoGetUseVelocityObstacles {
-struct MovementStateTarget {
+struct IMovementState {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -2211,7 +2211,7 @@ struct MovementStateTransformOverride {
     virtual void Unused30();
     virtual void Unused31();
     virtual void Unused32();
-    virtual MovementStateTarget* GetTarget();
+    virtual IMovementState* GetTarget();
 };
 
 // src: RTTI (slot 22 of the vtables of MovementStateTweener, MovementStateFollowPath and MovementStateTransformOverride);
@@ -2263,7 +2263,7 @@ void MovementStateTransformOverride_DoGetPathingLocation(SpatialObject* object, 
 
 // @f4 0x1424cc4b0
 namespace ns_MovementStateTransformOverride_DoGetCollisionFilter {
-struct MovementStateTarget {
+struct IMovementState {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -2324,7 +2324,7 @@ struct MovementStateTransformOverride {
     virtual void Unused30();
     virtual void Unused31();
     virtual void Unused32();
-    virtual MovementStateTarget* GetTarget();
+    virtual IMovementState* GetTarget();
 };
 
 // src: RTTI (slot 23 of the vtables of MovementStateTweener, MovementStateFollowPath and MovementStateTransformOverride);
@@ -2338,7 +2338,7 @@ void MovementStateTransformOverride_DoGetCollisionFilter(MovementStateTransformO
 
 // @f4 0x1424cc4e0
 namespace ns_MovementStateTransformOverride_DoCanRotate {
-struct MovementStateTarget {
+struct IMovementState {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -2400,7 +2400,7 @@ struct MovementStateTransformOverride {
     virtual void Unused30();
     virtual void Unused31();
     virtual void Unused32();
-    virtual MovementStateTarget* GetTarget();
+    virtual IMovementState* GetTarget();
 };
 
 // src: RTTI (slot 24 of the vtables of MovementStateTweener, MovementStateFollowPath and MovementStateTransformOverride);
@@ -2414,7 +2414,7 @@ void MovementStateTransformOverride_DoCanRotate(MovementStateTransformOverride* 
 
 // @f4 0x1424cc510
 namespace ns_MovementStateTransformOverride_DoUpdatePathingRequest {
-struct MovementStateTarget {
+struct IMovementState {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -2477,7 +2477,7 @@ struct MovementStateTransformOverride {
     virtual void Unused30();
     virtual void Unused31();
     virtual void Unused32();
-    virtual MovementStateTarget* GetTarget();
+    virtual IMovementState* GetTarget();
 };
 
 // src: RTTI (slot 25 of the vtables of MovementStateTweener, MovementStateFollowPath and MovementStateTransformOverride);
@@ -2491,7 +2491,7 @@ void MovementStateTransformOverride_DoUpdatePathingRequest(MovementStateTransfor
 
 // @f4 0x1424cc540
 namespace ns_MovementStateTransformOverride_DoGetFaceTargetSource {
-struct MovementStateTarget {
+struct IMovementState {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -2555,7 +2555,7 @@ struct MovementStateTransformOverride {
     virtual void Unused30();
     virtual void Unused31();
     virtual void Unused32();
-    virtual MovementStateTarget* GetTarget();
+    virtual IMovementState* GetTarget();
 };
 
 // src: RTTI (slot 26 of the vtables of MovementStateTweener, MovementStateFollowPath and MovementStateTransformOverride);
@@ -2569,7 +2569,7 @@ void MovementStateTransformOverride_DoGetFaceTargetSource(MovementStateTransform
 
 // @f4 0x1424cc580
 namespace ns_MovementStateTransformOverride_DoGetFaceTargetAllowRoll {
-struct MovementStateTarget {
+struct IMovementState {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -2634,7 +2634,7 @@ struct MovementStateTransformOverride {
     virtual void Unused30();
     virtual void Unused31();
     virtual void Unused32();
-    virtual MovementStateTarget* GetTarget();
+    virtual IMovementState* GetTarget();
 };
 
 // src: RTTI (slot 27 of the vtables of MovementStateTweener, MovementStateFollowPath and MovementStateTransformOverride);
@@ -2648,7 +2648,7 @@ void MovementStateTransformOverride_DoGetFaceTargetAllowRoll(MovementStateTransf
 
 // @f4 0x1424cc5b0
 namespace ns_MovementStateTransformOverride_DoShouldDecelerateToStop {
-struct MovementStateTarget {
+struct IMovementState {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -2714,7 +2714,7 @@ struct MovementStateTransformOverride {
     virtual void Unused30();
     virtual void Unused31();
     virtual void Unused32();
-    virtual MovementStateTarget* GetTarget();
+    virtual IMovementState* GetTarget();
 };
 
 // src: RTTI (slot 28 of the vtables of MovementStateTweener, MovementStateFollowPath and MovementStateTransformOverride);
@@ -2728,7 +2728,7 @@ void MovementStateTransformOverride_DoShouldDecelerateToStop(MovementStateTransf
 
 // @f4 0x1424cc5f0
 namespace ns_MovementStateTransformOverride_DoGetMaxAngles {
-struct MovementStateTarget {
+struct IMovementState {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -2795,7 +2795,7 @@ struct MovementStateTransformOverride {
     virtual void Unused30();
     virtual void Unused31();
     virtual void Unused32();
-    virtual MovementStateTarget* GetTarget();
+    virtual IMovementState* GetTarget();
 };
 
 // src: RTTI (slot 29 of the vtables of MovementStateTweener, MovementStateFollowPath and MovementStateTransformOverride);
@@ -2809,7 +2809,7 @@ void MovementStateTransformOverride_DoGetMaxAngles(MovementStateTransformOverrid
 
 // @f4 0x1424cc620
 namespace ns_MovementStateTransformOverride_DoGetLookingLocation {
-struct MovementStateTarget {
+struct IMovementState {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -2877,7 +2877,7 @@ struct MovementStateTransformOverride {
     virtual void Unused30();
     virtual void Unused31();
     virtual void Unused32();
-    virtual MovementStateTarget* GetTarget();
+    virtual IMovementState* GetTarget();
 };
 
 // src: RTTI (slot 30 of the vtables of MovementStateTweener, MovementStateFollowPath and MovementStateTransformOverride);
@@ -2891,7 +2891,7 @@ void MovementStateTransformOverride_DoGetLookingLocation(MovementStateTransformO
 
 // @f4 0x1424cc650
 namespace ns_MovementStateTransformOverride_DoGetSprinting {
-struct MovementStateTarget {
+struct IMovementState {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -2960,7 +2960,7 @@ struct MovementStateTransformOverride {
     virtual void Unused30();
     virtual void Unused31();
     virtual void Unused32();
-    virtual MovementStateTarget* GetTarget();
+    virtual IMovementState* GetTarget();
 };
 
 // src: RTTI (slot 31 of the vtables of MovementStateTweener, MovementStateFollowPath and MovementStateTransformOverride);
@@ -2974,7 +2974,7 @@ void MovementStateTransformOverride_DoGetSprinting(MovementStateTransformOverrid
 
 // @f4 0x1424cc680
 namespace ns_MovementStateTransformOverride_DoIsHovering {
-struct MovementStateTarget {
+struct IMovementState {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -3044,7 +3044,7 @@ struct MovementStateTransformOverride {
     virtual void Unused30();
     virtual void Unused31();
     virtual void Unused32();
-    virtual MovementStateTarget* GetTarget();
+    virtual IMovementState* GetTarget();
 };
 
 // src: RTTI (slot 32 of the vtables of MovementStateTweener, MovementStateFollowPath and MovementStateTransformOverride);

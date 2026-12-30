@@ -78,24 +78,24 @@ struct RefCnt {
     long refc;          // +0x08
 };
 
-class Glob {
+class MemoryHeap {
 public:
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
-    virtual void Slot8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void Slot9();
     virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
+    virtual void Realloc();
+    virtual void Free();
 };
 
-extern Glob* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 class FILEFile {
 public:
@@ -118,7 +118,7 @@ void FILEFile::Scaleform_FILEFile_dtor()
     }
     uint64_t p = f10 & ~(uint64_t)3;
     if (_InterlockedDecrement(&((RefCnt*)p)->refc) == 0) {
-        Scaleform_Memory_pGlobalHeap->Slot12();
+        Scaleform_Memory_pGlobalHeap->Free();
     }
     Scaleform_RefCountImplCore_dtor(this);
 }
@@ -133,20 +133,20 @@ struct RefCount {
 };
 
 // The engine allocator reached through its global instance.  src: reasoned name
-class Allocator {
+class MemoryHeap {
 public:
     virtual void Slot00();
-    virtual void Slot08();
-    virtual void Slot10();
-    virtual void Slot18();
-    virtual void Slot20();
-    virtual void Slot28();
-    virtual void Slot30();
-    virtual void Slot38();
-    virtual void Slot40();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void Slot48();
     virtual void Slot50();
-    virtual void Slot58();
+    virtual void Realloc();
     virtual void Free(void* pointer);  // vtable slot 0x60
 
     uint8_t m_pad08[8];
@@ -164,7 +164,7 @@ struct RefObject {
 // src: reasoned name
 extern "C" uint8_t Scaleform_FILEFile_vftable[];
 // The engine allocator singleton.  src: reasoned name
-extern "C" Allocator* Scaleform_Memory_pGlobalHeap;
+extern "C" MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // Releases the object's optional resource.  src: reasoned name
 extern "C" void Scaleform_FILEFile_Close(RefObject* self);
@@ -343,14 +343,14 @@ public:
 class MemoryHeap {
 public:
     virtual void Method0();
-    virtual void Method1();
-    virtual void Method2();
-    virtual void Method3();
-    virtual void Method4();
-    virtual void Method5();
-    virtual void Method6();
-    virtual void Method7();
-    virtual void Method8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void Method9();
     virtual void* Alloc(unsigned long long size, unsigned int alignment);
 };
@@ -498,7 +498,7 @@ unsigned char Scaleform_FILEFile_IsWritable(FILEFile* apThis)
 
 // @f4 0x14241c6c0
 namespace ns_Scaleform_FILEFile_LGetLength {
-class DispatchInterface_7 {
+class FILEFile {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -511,14 +511,14 @@ public:
 
 int64_t Scaleform_FILEFile_LGetLength(uint64_t self)
 {
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_7*>(self)->Invoke();
+    const uint64_t callResult1 = reinterpret_cast<FILEFile*>(self)->Invoke();
     return static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(callResult1)));
 }
 }   // namespace ns_Scaleform_FILEFile_LGetLength
 
 // @f4 0x14241c6e0
 namespace ns_Scaleform_FILEFile_LSeek {
-class DispatchInterface_7 {
+class FILEFile {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -539,7 +539,7 @@ public:
 
 int64_t Scaleform_FILEFile_LSeek(uint64_t self)
 {
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_7*>(self)->Invoke();
+    const uint64_t callResult1 = reinterpret_cast<FILEFile*>(self)->Invoke();
     return static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(callResult1)));
 }
 }   // namespace ns_Scaleform_FILEFile_LSeek

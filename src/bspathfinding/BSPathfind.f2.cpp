@@ -339,16 +339,16 @@ bool BSPathing::CheckCastSphere(BSPathingLocation &aSphereCenter, float afRadius
 namespace ns_BSPathing_GetNavMeshZForLocation {
 extern __declspec(thread) uint32_t etMemContextS;
 
-struct HeightSource {
-    virtual ~HeightSource();
+struct BSNavmesh {
+    virtual ~BSNavmesh();
 
-    long refCount;
+    long uiRefCount;
 
     bool BSNavmesh_ComputeTriangleZForLocation(uint16_t index, const NiPoint3& point, float* height);
 };
 
 struct HeightSourcePointer {
-    HeightSource* object;
+    BSNavmesh* object;
 };
 
 bool BSPathingLocation_ResolveNavMeshInfo(const NiPoint3& point);
@@ -370,8 +370,8 @@ bool BSPathing::BSPathing_GetNavMeshZForLocation(const NiPoint3& position, float
         uint16_t index = 0;
         if (BSPathingLocation_GetNavMeshAndTriangle_BSTSmartPointer(position, spmesh, index) && spmesh.object->BSNavmesh_ComputeTriangleZForLocation(index, location, arfRetHeight))
             found = fabsf(*arfRetHeight - location.z) < 180.0f;
-        HeightSource* current = spmesh.object;
-        if (current && _InterlockedDecrement(&current->refCount) == 0)
+        BSNavmesh* current = spmesh.object;
+        if (current && _InterlockedDecrement(&current->uiRefCount) == 0)
             delete current;
     }
     if (!found)

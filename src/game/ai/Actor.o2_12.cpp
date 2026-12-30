@@ -54,10 +54,10 @@ public:
   operator bool() const throw() { return _ptr != 0; }
 };
 
-class IMovementPathInterface {
+class IMovementQueryPathingState {
 public:
   virtual void v0();
-  virtual void v1();
+  virtual void GetCurrentRequest();
   virtual void GetPathSolution(BSTSmartPointer<BSPathingSolution> &arspSolution);
   void GetPathSolutionNoThrow(BSTSmartPointer<BSPathingSolution> &arspSolution) throw() {
     GetPathSolution(arspSolution);
@@ -68,8 +68,8 @@ public:
   virtual void v0();
   virtual void RegisterInterface();
   virtual void v2();
-  virtual IMovementPathInterface *QueryInterface(const void *apID);
-  IMovementPathInterface *QueryInterfaceNoThrow(const void *apID) throw() { return QueryInterface(apID); }
+  virtual IMovementQueryPathingState *QueryInterface(const void *apID);
+  IMovementQueryPathingState *QueryInterfaceNoThrow(const void *apID) throw() { return QueryInterface(apID); }
 };
 extern char IMovementQueryPathingState_TypeString[];
 
@@ -92,7 +92,7 @@ public:
 bool Actor::ShouldEscortPlayerToRef(TESObjectREFR &arMarker) {
   bool bresult = false;
   if (IsEscortingPlayer()) {
-    IMovementPathInterface *pPath = spMovementController->QueryInterfaceNoThrow(IMovementQueryPathingState_TypeString);
+    IMovementQueryPathingState *pPath = spMovementController->QueryInterfaceNoThrow(IMovementQueryPathingState_TypeString);
     if (pPath) {
       BSTSmartPointer<BSPathingSolution> sppath;
       pPath->GetPathSolutionNoThrow(sppath);

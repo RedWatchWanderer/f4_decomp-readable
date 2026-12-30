@@ -93,7 +93,7 @@ void hkCommandRouter::unregisterProcess(hkProcess* handler)
 // @f4 0x141a91c60
 namespace ns_hkReplayStreamReader_dtor {
 struct hkReplayStreamReader;
-struct Object2;
+struct hkMemoryAllocator;
 
 struct hkReplayStreamReader
 {
@@ -106,13 +106,13 @@ struct hkReplayStreamReader
     int m2c; // +0x2c
 };
 
-struct Object2
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4(void*, int);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void*, int);
 };
 
 extern unsigned char hkBaseObject_vftable[];
@@ -146,7 +146,7 @@ void* hkReplayStreamReader_dtor(hkReplayStreamReader* apArg1)
     apArg1->m28 = 0;
     if (value >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m20, value & 0x3fffffff);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m20, value & 0x3fffffff);
     }
     apArg1->m20 = 0;
     apArg1->m2c = 0x80000000;
@@ -165,7 +165,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -175,7 +175,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hkReplayStreamReader_operator_new(unsigned long long nbytes)
@@ -206,15 +206,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkReplayStreamReader_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -299,27 +299,27 @@ void* hkPointerMultiMap_unsigned_char_hkProcess_hasKey(Object* apArg1, Object2* 
 // @f4 0x141a91ef0
 namespace ns_hkReplayStreamReader_isOk {
 struct Object;
-struct Object2;
+struct hkStreamReader;
 
 struct Object
 {
     uint8_t pad0[0x10];
-    Object2* m10; // +0x10
+    hkStreamReader* m10; // +0x10
 };
 
-struct Object2
+struct hkStreamReader
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4(void*);
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void isOk(void*);
 };
 
 
 void* hkReplayStreamReader_isOk(Object* apArg1, void* apArg2)
 {
-    apArg1->m10->vf4(apArg2);
+    apArg1->m10->isOk(apArg2);
     return apArg2;
 }
 }   // namespace ns_hkReplayStreamReader_isOk

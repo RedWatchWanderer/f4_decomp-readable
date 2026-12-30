@@ -1406,7 +1406,7 @@ class hknpStreamContactSolver;
 // addr: 0x1416b8720
 // src: reasoned; frees contact jacobian injector buffer and clears pointer array
 
-struct InjectorAllocator {
+struct hkMemoryAllocator {
     virtual void dtor();
     virtual void* blockAlloc(int numBytes);
     virtual void blockFree(void* p, int numBytes);
@@ -1414,12 +1414,12 @@ struct InjectorAllocator {
     virtual void bufFree(void* p, int numBytes);
 };
 
-extern InjectorAllocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 void hknpStreamContactSolver_destroyInjectors(hknpStreamContactSolver* solver, void** injectors, int numInjectors)
 {
     (void)solver;
-    InjectorAllocator* alloc = &hkContainerHeapAllocator_s_alloc;
+    hkMemoryAllocator* alloc = &hkContainerHeapAllocator_s_alloc;
     alloc->bufFree(injectors[0], numInjectors * 288);
     for (int i = 0; i < numInjectors; ++i) {
         injectors[i] = 0;

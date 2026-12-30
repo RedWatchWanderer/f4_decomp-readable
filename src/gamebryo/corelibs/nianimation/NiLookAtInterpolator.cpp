@@ -846,38 +846,38 @@ void NiBinaryStreamLoad_NiTFlags_unsigned_short_NiLookAtInterpolator(NiBinaryStr
 
 // @f4 0x141c3f490
 namespace ns_NiBinaryStreamSave_NiTFlags_unsigned_short_NiLookAtInterpolator {
-class Stream
+class NiBinaryStream
 {
 public:
-    virtual void v00(); virtual void v01(); virtual void v02();
-    virtual void v03(); virtual void v04(); virtual void v05();
+    virtual void v00(); virtual void v01(); virtual void Seek();
+    virtual void GetPosition(); virtual void GetBufferInfo(); virtual void DoRead();
     virtual uint64_t Write(const void* buffer, uint64_t size);    // 0x30
     void NiBinaryStreamSave_NiTFlags_unsigned_short_NiLookAtInterpolator(const void* buffer, uint32_t count);
-    uint64_t unknown08;     // 0x08
+    uint64_t m_uiAbsoluteCurrentPos;     // 0x08
 };
-void Stream::NiBinaryStreamSave_NiTFlags_unsigned_short_NiLookAtInterpolator(const void* pValue, uint32_t uiNumEls)
+void NiBinaryStream::NiBinaryStreamSave_NiTFlags_unsigned_short_NiLookAtInterpolator(const void* pValue, uint32_t uiNumEls)
 {
-    unknown08 += Write(pValue, uiNumEls * 2);
+    m_uiAbsoluteCurrentPos += Write(pValue, uiNumEls * 2);
 }
 }   // namespace ns_NiBinaryStreamSave_NiTFlags_unsigned_short_NiLookAtInterpolator
 
 // @f4 0x141c3f4b0
 namespace ns_NiStreamLoadBinary_NiTFlags_unsigned_short_NiLookAtInterpolator {
 // A byte stream.  src: reasoned name
-struct Stream {
+struct NiBinaryStream {
     virtual void Unknown00();
     virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
     virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x28
-    uint64_t position;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
 // The reader's stream sits at +0x398.  src: reasoned name
 struct Reader {
     char unknown000[0x398];
-    Stream* stream;
+    NiBinaryStream* stream;
 
     void NiStreamLoadBinary_NiTFlags_unsigned_short_NiLookAtInterpolator(void* buffer);
 };
@@ -885,29 +885,29 @@ struct Reader {
 // Reads 2 bytes and moves the stream on by what was read.
 void Reader::NiStreamLoadBinary_NiTFlags_unsigned_short_NiLookAtInterpolator(void* value)
 {
-    Stream* s = stream;
-    s->position += s->Read(value, 2);
+    NiBinaryStream* s = stream;
+    s->m_uiAbsoluteCurrentPos += s->Read(value, 2);
 }
 }   // namespace ns_NiStreamLoadBinary_NiTFlags_unsigned_short_NiLookAtInterpolator
 
 // @f4 0x141c3f4e0
 namespace ns_NiStreamSaveBinary_NiTFlags_unsigned_short_NiLookAtInterpolator {
 // A byte stream.  src: reasoned name
-struct Stream {
+struct NiBinaryStream {
     virtual void Unknown00();
     virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
+    virtual void DoRead();
     virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x30
-    uint64_t position;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
 // The reader's stream sits at +0x3a0.  src: reasoned name
 struct Reader {
     char unknown000[0x3a0];
-    Stream* stream;
+    NiBinaryStream* stream;
 
     void NiStreamSaveBinary_NiTFlags_unsigned_short_NiLookAtInterpolator(void* buffer);
 };
@@ -915,8 +915,8 @@ struct Reader {
 // Reads 2 bytes and moves the stream on by what was read.
 void Reader::NiStreamSaveBinary_NiTFlags_unsigned_short_NiLookAtInterpolator(void* value)
 {
-    Stream* s = stream;
-    s->position += s->Read(value, 2);
+    NiBinaryStream* s = stream;
+    s->m_uiAbsoluteCurrentPos += s->Read(value, 2);
 }
 }   // namespace ns_NiStreamSaveBinary_NiTFlags_unsigned_short_NiLookAtInterpolator
 

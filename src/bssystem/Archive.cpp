@@ -347,12 +347,12 @@ static inline MemoryManager *manager() {
     MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
   return reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer);
 }
-struct ArchiveRef {
-  virtual ~ArchiveRef();
+struct NiRefObject {
+  virtual ~NiRefObject();
   virtual void DeleteThis();
-  long references;
+  long m_uiRefCount;
   void DecRefCount() {
-    unsigned newRefCount = _InterlockedDecrement(&references);
+    unsigned newRefCount = _InterlockedDecrement(&m_uiRefCount);
     if (!newRefCount)
       DeleteThis();
   }
@@ -360,7 +360,7 @@ struct ArchiveRef {
 class Archive {
 public:
   char streamState[0x1b0];
-  ArchiveRef ref;
+  NiRefObject ref;
 };
 struct ArchivePtr {
   Archive *ptr;
@@ -368,7 +368,7 @@ struct ArchivePtr {
     if (ptr != other) {
       Archive *old = ptr;
       if (other)
-        _InterlockedIncrement(&other->ref.references);
+        _InterlockedIncrement(&other->ref.m_uiRefCount);
       ptr = other;
       if (old)
         old->ref.DecRefCount();
@@ -469,10 +469,10 @@ public:
 class ArchiveFile;
 class Archive;
 
-class NiRefObjectBase
+class NiRefObject
 {
 public:
-    virtual ~NiRefObjectBase();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
 
     volatile long uiRefCount;
@@ -494,7 +494,7 @@ class Archive
 {
 public:
     uint64_t pad00[0x36];
-    NiRefObjectBase refObject;
+    NiRefObject refObject;
 };
 
 extern "C" Archive* ArchiveManager_spMasterArchives[2][9];
@@ -531,7 +531,7 @@ inline long AtomicDecrement(volatile long* value)
 }
 
 
-class RefCounted
+class NiRefObject
 {
 public:
     virtual void v0();
@@ -543,7 +543,7 @@ public:
 struct Slot
 {
     char pad00[0x1b0];
-    RefCounted counter;   // 0x1b0
+    NiRefObject counter;   // 0x1b0
 };
 
 extern Slot* ArchiveManager_spMasterArchives[];     // two tables of 9 slots; the second is the fallback
@@ -563,7 +563,7 @@ void* ArchiveManager_GetFileEntryForFile(int aeArchiveTypeIndex)
     {
         _InterlockedIncrement(&slot->counter.refCount);
         result = Archive_GetFileEntryForFile(slot);
-        RefCounted* counter = &slot->counter;
+        NiRefObject* counter = &slot->counter;
         if (AtomicDecrement(&counter->refCount) == 0)
             counter->Destroy();
     }
@@ -579,10 +579,10 @@ extern "C" __declspec(dllimport) int strcpy_s(char* dst, size_t n, const char* s
 
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
-class ArchiveRefCount
+class NiRefObject
 {
 public:
-    virtual ~ArchiveRefCount();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
     void DecRefCount()
     {
@@ -609,7 +609,7 @@ public:
     uint64_t unk100, unk108, unk110, unk118, unk120, unk128, unk130, unk138;
     uint64_t unk140, unk148, unk150, unk158, unk160, unk168, unk170, unk178;
     uint64_t unk180, unk188, unk190, unk198, unk1a0, unk1a8;
-    ArchiveRefCount refCount;
+    NiRefObject refCount;
     uint64_t unk1c0, unk1c8, unk1d0, unk1d8, unk1e0, unk1e8, unk1f0, unk1f8;
     uint64_t unk200, unk208;
     BSCriticalSection criticalSection;
@@ -1877,7 +1877,7 @@ struct Archive{void* field000;void* field008;void* field010;void* field018;void*
 namespace ns_ArchiveFile_dtor {
 struct ArchiveFile;
 struct Archive;
-struct Object3;
+struct NiRefObject;
 
 struct ArchiveFile
 {
@@ -1896,11 +1896,11 @@ struct Archive
     unsigned char m1b0; // +0x1b0
 };
 
-struct Object3
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1();
-    int m8; // +0x8
+    virtual void DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -1928,11 +1928,11 @@ void ArchiveFile_dtor(ArchiveFile* apArg1)
     apArg1->m_bGood = 0;
     if (value4 != 0)
     {
-        Object3* sub = (Object3*)&value4->m1b0;
-        long count0 = _InterlockedDecrement((long*)&sub->m8);
+        NiRefObject* sub = (NiRefObject*)&value4->m1b0;
+        long count0 = _InterlockedDecrement((long*)&sub->m_uiRefCount);
         if (count0 == 0)
         {
-            sub->vf1();
+            sub->DeleteThis();
         }
     }
     BSFile_dtor(apArg1);
@@ -2337,15 +2337,15 @@ public:
     virtual void v00();
     virtual void v01();
     virtual void v02();
-    virtual void v03();
-    virtual void v04();
-    virtual void v05();
-    virtual void v06();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
+    virtual void DoRead();
+    virtual void DoWrite();
     virtual void v07(int64_t position, uint32_t origin);
-    virtual void v08();
-    virtual void v09();
-    virtual void v10();
-    virtual void v11();
+    virtual void GetFileSize();
+    virtual void Open();
+    virtual void OpenByFilePointer();
+    virtual void GetSize();
     virtual void v12();
     virtual size_t v13(void* buffer, size_t size);
 
@@ -3186,13 +3186,13 @@ namespace ns_BSTArray_NiPointer_Archive_BSTArrayHeapAllocator_dtor {
 
 // The reference-counted head of every referred object: its own vtable pointer, the destroy routine at
 // vtable slot 1, and the reference count at 8.
-class BSReferredObject
+class NiRefObject
 {
 public:
-	virtual ~BSReferredObject();
+	virtual ~NiRefObject();
 	virtual void Destroy();
 
-	unsigned int uiReferenceCount;
+	unsigned int m_uiRefCount;
 };
 
 class Archive
@@ -3202,7 +3202,7 @@ public:
 
 	void* pPad[53];
 
-	BSReferredObject referred;
+	NiRefObject referred;
 };
 
 
@@ -3227,8 +3227,8 @@ BSTArray<T, Allocator>::~BSTArray()
 				Archive* pObj = *iter;
 				if (pObj) {
 					// Releasing the last reference asks the object to destroy itself.
-					BSReferredObject* pRef = &pObj->referred;
-					long lCount = _InterlockedDecrement((long*)&pRef->uiReferenceCount);
+					NiRefObject* pRef = &pObj->referred;
+					long lCount = _InterlockedDecrement((long*)&pRef->m_uiRefCount);
 					if (lCount == 0) {
 						pRef->Destroy();
 					}
@@ -3249,7 +3249,7 @@ template class BSTArray<NiPointer<Archive>, BSTArrayHeapAllocator>;
 // @f4 0x141b5fc20
 namespace ns_NiPointer_Archive_operator_assign {
 // The reference-counted interface embedded at 0x1b0.
-struct RefCounted
+struct NiRefObject
 {
     virtual void unk00();
     virtual void DeleteThis(); // slot 1
@@ -3260,7 +3260,7 @@ struct RefCounted
 struct Object
 {
     uint8_t              unk000[0x1b0];
-    RefCounted ref; // 0x1b0
+    NiRefObject ref; // 0x1b0
 };
 
 // A counted pointer to an object.
@@ -3284,7 +3284,7 @@ Pointer* Pointer::BSAnimationGraphManager_ResetChannelArray_BSScrapArrayAllocato
         ptr = p;
         if (old)
         {
-            RefCounted* r = &old->ref;
+            NiRefObject* r = &old->ref;
             if (_InterlockedDecrement(&r->refCount) == 0)
             {
                 r->DeleteThis();
@@ -3297,7 +3297,7 @@ Pointer* Pointer::BSAnimationGraphManager_ResetChannelArray_BSScrapArrayAllocato
 
 // @f4 0x141b5fc70
 namespace ns_NiPointer_Archive_operator_assign_2 {
-struct RefBlock
+struct NiRefObject
 {
     virtual void Unused();
     virtual void Destroy();
@@ -3310,7 +3310,7 @@ struct RefBlock
 struct Object
 {
     uint8_t pad[0x1b0];
-    RefBlock block;   // 0x1b0
+    NiRefObject block;   // 0x1b0
 };
 
 struct Handle
@@ -3396,7 +3396,7 @@ void* BSTArray_NiPointer_Archive_BSTArrayHeapAllocator_scalar_deleting_dtor(void
 namespace ns_NiPointer_Archive_scalar_deleting_dtor {
 struct Object;
 struct Archive;
-struct Object3;
+struct NiRefObject;
 
 struct Object
 {
@@ -3409,11 +3409,11 @@ struct Archive
     unsigned char m1b0; // +0x1b0
 };
 
-struct Object3
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1(int);
-    int m8; // +0x8
+    virtual void DeleteThis(int);
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -3426,10 +3426,10 @@ void* NiPointer_Archive_scalar_deleting_dtor(Object* apArg1, int apArg2)
 {
     if (apArg1->m0 != 0)
     {
-        Object3* sub = (Object3*)&apArg1->m0->m1b0;
-        if (_InterlockedDecrement((long*)&sub->m8) == 0)
+        NiRefObject* sub = (NiRefObject*)&apArg1->m0->m1b0;
+        if (_InterlockedDecrement((long*)&sub->m_uiRefCount) == 0)
         {
-            sub->vf1(apArg2);
+            sub->DeleteThis(apArg2);
         }
     }
     if ((apArg2 & 1) != 0)
@@ -3942,7 +3942,7 @@ uint32_t BSArchive::BSArchive_QRetainStringsDuringStartup() const
 // @f4 0x141b60760
 namespace ns_NiPointer_Archive_Release {
 // src: reasoned; an embedded reference-counted part (vtable, then the count)
-class Part {
+class NiRefObject {
 public:
     virtual void Slot00();
     virtual void Release();
@@ -3951,14 +3951,14 @@ public:
 
 struct Archive {
     char unk000[0x1b0];
-    Part part;  // 1b0
+    NiRefObject part;  // 1b0
 };
 
 // src: reasoned; drops a reference from the object part and releases it at zero. Name unknown.
 void NiPointer_Archive_Release(void* unused, Archive* apObject)
 {
     if (apObject) {
-        Part* part = &apObject->part;
+        NiRefObject* part = &apObject->part;
         if (_InterlockedDecrement(&part->refCount) == 0) {
             part->Release();
         }

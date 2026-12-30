@@ -417,10 +417,10 @@ struct hkbBehaviorGraph;
 struct Object2;
 struct Object3;
 struct hkbContext;
-struct Object5;
+struct hkbGenerator;
 struct Object6;
-struct Object7;
-struct Object8;
+struct hkMemoryAllocator;
+struct hkbGeneratorSyncInfo;
 
 struct hkbBehaviorGraph
 {
@@ -438,7 +438,7 @@ struct Object2
 struct Object3
 {
     uint8_t pad0[0x8];
-    Object5* m8;
+    hkbGenerator* m8;
     void* m10;
     uint8_t pad18[0x24];
     int8_t m3c;
@@ -452,59 +452,59 @@ struct hkbContext
     void* m_behavior;
 };
 
-struct Object5
+struct hkbGenerator
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual unsigned char vf13(void*, void*);
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
-    virtual void vf21();
-    virtual void vf22();
-    virtual void vf23();
-    virtual void vf24();
-    virtual void* vf25(void*);
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void collectBindables();
+    virtual void copyVariablesToMembers();
+    virtual void copyVariableToEnable();
+    virtual void activate();
+    virtual void update();
+    virtual void handleEvent();
+    virtual void deactivate();
+    virtual void getMaxNumChildren();
+    virtual void getChildren();
+    virtual unsigned char isValid(void*, void*);
+    virtual void precompute();
+    virtual void cloneNode();
+    virtual void createInternalState();
+    virtual void getInternalState();
+    virtual void getInternalStateUser();
+    virtual void setInternalState();
+    virtual void setInternalStateUser();
+    virtual void getActiveEvents();
+    virtual void getActiveVariablesSpecial();
+    virtual void generate();
+    virtual void canRecycleOutput();
+    virtual void* updateSync(void*);
     uint8_t pad8[0x70];
-    Object8* m78;
+    hkbGeneratorSyncInfo* m_syncInfo;
 };
 
 struct Object6
 {
     uint8_t pad0[0x58];
-    Object7* m58;
+    hkMemoryAllocator* m58;
 };
 
-struct Object7
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void* vf1(int);
+    virtual void* blockAlloc(int);
 };
 
-struct Object8
+struct hkbGeneratorSyncInfo
 {
     uint8_t pad0[0x80];
     void* m80;
-    int m88;
-    unsigned char m8c;
+    int m_playbackSpeed;
+    unsigned char m_numSyncPoints;
     uint8_t pad8d[0x13];
-    unsigned int ma0;
-    int ma4;
+    unsigned int m_activeInterval_m_fraction;
+    int m_nativePlaybackSpeed;
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
@@ -526,18 +526,18 @@ void hkbBehaviorGraph::updateSyncOnActiveNodesImplementation(hkbContext* context
             Object3* node = (Object3*)((void**)m_activeNodes->m0)[index];
             if (((uint8_t)(((uint32_t)node->m3c) >> 1) & 1) != 0)
             {
-                Object5* clone = node->m8;
-                if (clone->vf13(context->m_character, &errorString) != 0)
+                hkbGenerator* clone = node->m8;
+                if (clone->isValid(context->m_character, &errorString) != 0)
                 {
                     context->m_behavior = node->m10;
-                    clone->vf25(context);
+                    clone->updateSync(context);
                 }
                 else
                 {
-                    if (clone->m78 == 0)
+                    if (clone->m_syncInfo == 0)
                     {
                         Object6* tls = (Object6*)imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
-                        void* allocated = tls->m58->vf1(0xa8);
+                        void* allocated = tls->m58->blockAlloc(0xa8);
                         void* syncInfo = allocated;
                         if (allocated != 0)
                         {
@@ -547,14 +547,14 @@ void hkbBehaviorGraph::updateSyncOnActiveNodesImplementation(hkbContext* context
                         {
                             syncInfo = 0;
                         }
-                        clone->m78 = (Object8*)syncInfo;
+                        clone->m_syncInfo = (hkbGeneratorSyncInfo*)syncInfo;
                     }
-                    Object8* syncInfo2 = clone->m78;
-                    syncInfo2->m8c = 0;
+                    hkbGeneratorSyncInfo* syncInfo2 = clone->m_syncInfo;
+                    syncInfo2->m_numSyncPoints = 0;
                     syncInfo2->m80 = 0;
-                    syncInfo2->m88 = 0x3f800000;
-                    syncInfo2->ma4 = 0x3f800000;
-                    syncInfo2->ma0 = 0xbf800000;
+                    syncInfo2->m_playbackSpeed = 0x3f800000;
+                    syncInfo2->m_nativePlaybackSpeed = 0x3f800000;
+                    syncInfo2->m_activeInterval_m_fraction = 0xbf800000;
                 }
             }
             index++;

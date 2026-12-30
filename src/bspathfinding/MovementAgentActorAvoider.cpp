@@ -122,7 +122,7 @@ void MovementAgentActorAvoider::Reset()
 namespace ns_MovementAgentActorAvoider_Activate {
 class MovementAgentActorAvoider;
 
-struct Source {
+struct IMovementState {
     virtual void Unused0();
     virtual uint32_t GetValue();
 };
@@ -132,7 +132,7 @@ struct Source {
 void MovementAgentActorAvoider_Activate(MovementAgentActorAvoider* object)
 {
     char* bytes = reinterpret_cast<char*>(object);
-    *reinterpret_cast<uint32_t*>(bytes + 0x30) = (*reinterpret_cast<Source**>(bytes + 0x10))->GetValue();
+    *reinterpret_cast<uint32_t*>(bytes + 0x30) = (*reinterpret_cast<IMovementState**>(bytes + 0x10))->GetValue();
 }
 }   // namespace ns_MovementAgentActorAvoider_Activate
 
@@ -376,36 +376,36 @@ extern char IMovementQueryPathFollowing_TypeString[];
 extern char IMovementPlannerSetArbitration_TypeString[];
 
 
-class IMovementPathManager {
+class IMovementQueryPathFollowing {
 public:
   virtual void v0();
-  virtual void v1();
-  virtual void v2();
-  virtual void v3();
-  virtual void v4();
-  virtual void v5();
-  virtual void v6();
-  virtual void v7();
-  virtual void v8();
-  virtual void v9();
-  virtual void v10();
-  virtual void v11();
-  virtual void v12();
-  virtual void v13();
+  virtual void QLastGoalReached();
+  virtual void QLastPathInterrupted();
+  virtual void QCurrentPathParameter();
+  virtual void IsPathing();
+  virtual void IsMoving();
+  virtual void GetCurrentRequest();
+  virtual void GetCurrentPath();
+  virtual void GetCurrentGoalAndRadius();
+  virtual void GetDistanceToCurrentGoal();
+  virtual void HasCurrentGoalAngle();
+  virtual void CalculateAnticipatedLocation();
+  virtual void CalculateAnticipatedLocationAndDirection();
+  virtual void CalculateMaximumSpeedToFollowPath();
   virtual void v14();
   virtual void v15();
-  virtual void v16();
-  virtual void v17();
+  virtual void FindClosestPointOnPath();
+  virtual void GetDistanceToParameter();
   virtual void GetDistanceToStoppingPoint(float &arDistance) const;
 };
-class IMovementQuerySpeed {
+class IMovementPlannerSetArbitration {
 public:
   virtual void v0();
-  virtual void v1();
-  virtual void v2();
-  virtual void v3();
-  virtual void v4();
-  virtual void v5();
+  virtual void SetTranslationArbitration();
+  virtual void SetAngleArbitration();
+  virtual void SetMovementParametersArbitration();
+  virtual void DoNotArbitrateNextFrame();
+  virtual void GetArbitrateNextFrame();
   virtual float GetSpeed() const;
 };
 class IMovementControllerRegisterInterface {
@@ -486,8 +486,8 @@ void MovementAgentActorAvoider::PathManagerUpdate(const MovementPathManagerUpdat
     if (spRequest && (BSPathingRequest_QActorAvoidanceParameters(spRequest).Flags & 3) == 1)
       return;
     UpdateAvoidActors(arUpdateData.fTimeDelta);
-    IMovementPathManager *pPathManager =
-        pRegisterInterface ? static_cast<IMovementPathManager *>(pRegisterInterface->QueryInterface(IMovementQueryPathFollowing_TypeString)) : 0;
+    IMovementQueryPathFollowing *pPathManager =
+        pRegisterInterface ? static_cast<IMovementQueryPathFollowing *>(pRegisterInterface->QueryInterface(IMovementQueryPathFollowing_TypeString)) : 0;
     float fdistanceToStopingPoint = 0.0f;
     if (pPathManager)
       pPathManager->GetDistanceToStoppingPoint(fdistanceToStopingPoint);
@@ -498,8 +498,8 @@ void MovementAgentActorAvoider::PathManagerUpdate(const MovementPathManagerUpdat
           if (rinfo.bTriggerRepath) {
             arReturnData.eResult = MovementPathManagerAgentReturnData::SHOULD_REPATH;
           } else if (pMovementState->IsMoving() && pRegisterInterface) {
-            IMovementQuerySpeed *pSpeed =
-                static_cast<IMovementQuerySpeed *>(pRegisterInterface->QueryInterface(IMovementPlannerSetArbitration_TypeString));
+            IMovementPlannerSetArbitration *pSpeed =
+                static_cast<IMovementPlannerSetArbitration *>(pRegisterInterface->QueryInterface(IMovementPlannerSetArbitration_TypeString));
             if (pSpeed) {
               float fMinSpeed = fMaxTimeBlockedByActorsSC_uValue_str;
               if (pSpeed->GetSpeed() > fMinSpeed)
@@ -874,7 +874,7 @@ uint32_t Find_AvoidActorInfo(int64_t arArray,uint32_t *arValue,uint32_t aiStartI
 
 // @f4 0x142545c90
 namespace ns_BSPathingStreamRead_Read_BSTArray_AvoidActorInfo_BSTArrayHeapAllocator {
-class DispatchInterface_1d {
+class BSPathingStreamRead {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -888,7 +888,7 @@ uint64_t AvoidActorInfo_Read(uint64_t, uint64_t);
 uint8_t BSPathingStreamRead_Read_BSTArray_AvoidActorInfo_BSTArrayHeapAllocator(uint64_t self, uint64_t arRetVal)
 {
     uint32_t outputValue1;
-    reinterpret_cast<DispatchInterface_1d*>(self)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1));
+    reinterpret_cast<BSPathingStreamRead*>(self)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1));
     const uint32_t value321 = outputValue1;
     BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_SetSize(arRetVal, value321);
     const uint32_t value461 = outputValue1;
@@ -1827,7 +1827,7 @@ bool BSPathingStream_Trait_AvoidActorInfo_Read(char* arStream, char* arVal)
 
 // @f4 0x142546a20
 namespace ns_BSPathingStream_Trait_BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_Read {
-class DispatchInterface_1d {
+class BSPathingStreamRead {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -1841,7 +1841,7 @@ uint64_t AvoidActorInfo_Read(uint64_t, uint64_t);
 uint8_t BSPathingStream_Trait_BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_Read(uint64_t arStream, uint64_t arRetVal)
 {
     uint32_t isize;
-    reinterpret_cast<DispatchInterface_1d*>(arStream)->Invoke(reinterpret_cast<uintptr_t>(&isize));
+    reinterpret_cast<BSPathingStreamRead*>(arStream)->Invoke(reinterpret_cast<uintptr_t>(&isize));
     const uint32_t value321 = isize;
     BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_SetSize(arRetVal, value321);
     const uint32_t value461 = isize;

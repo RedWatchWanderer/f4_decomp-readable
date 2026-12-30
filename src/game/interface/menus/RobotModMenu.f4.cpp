@@ -1931,71 +1931,71 @@ public:
     virtual void GetFilledSlots();
     virtual void GetFilledSlotsImpl();
     virtual void GetDesirability();
-    virtual void Unk250();
-    virtual void Unk258();
+    virtual void Predestroy();
+    virtual void PreModelLoaderQueueing();
     virtual void Unk260();
     virtual void Unk268();
-    virtual void Unk270();
-    virtual void Unk278();
-    virtual void Unk280();
-    virtual void Unk288();
-    virtual void Unk290();
-    virtual void Unk298();
-    virtual void Unk2a0();
-    virtual void Unk2a8();
-    virtual void Unk2b0();
-    virtual void Unk2b8();
-    virtual void Unk2c0();
-    virtual void Unk2c8();
-    virtual void Unk2d0();
-    virtual void Unk2d8();
-    virtual void Unk2e0();
-    virtual void Unk2e8();
-    virtual void Unk2f0();
-    virtual void Unk2f8();
-    virtual void Unk300();
-    virtual void Unk308();
-    virtual void Unk310();
-    virtual void Unk318();
-    virtual void Unk320();
-    virtual void Unk328();
-    virtual void Unk330();
-    virtual void Unk338();
-    virtual void Unk340();
-    virtual void Unk348();
-    virtual void Unk350();
-    virtual void Unk358();
-    virtual void Unk360();
-    virtual void Unk368();
-    virtual void Unk370();
-    virtual void Unk378();
+    virtual void IsTalking();
+    virtual void ForceEditorLocation();
+    virtual void Update3DPosition();
+    virtual void UpdateSoundCallBack();
+    virtual void SetDialoguewithPlayer();
+    virtual void AddDynamicIdleCRC();
+    virtual void GetPreviousDynamicIdleCRCS();
+    virtual void GetFullLODRef();
+    virtual void SetFullLODRef();
+    virtual void GetSequencer();
+    virtual void QCanUpdateSync();
+    virtual void GetAllowPromoteToPersistent();
+    virtual void DoesFloat();
+    virtual void CheckForCurrentAliasPackage();
+    virtual void GetCurrentScene();
+    virtual void SetCurrentScene();
+    virtual void UpdateInDialogue();
+    virtual void GetExclusiveBranch();
+    virtual void SetExclusiveBranch();
+    virtual void StopCurrentDialogue();
+    virtual void FadeCurrentDialogue();
+    virtual void PauseCurrentDialogue();
+    virtual void ResumeCurrentDialogue();
+    virtual void SetActorCause();
+    virtual void GetActorCause();
+    virtual void GetActorWidthOrRefDiameter();
+    virtual void GetActorHeightOrRefBound();
+    virtual void GetStartingAngle();
+    virtual void GetStartingLocation();
+    virtual void SetStartingPosition();
+    virtual void UpdateRefLight();
+    virtual void RemoveItem();
+    virtual void AddWornOutfitImpl();
+    virtual void AddWornItem();
     virtual void Unk380();
     virtual void Unk388();
-    virtual void Unk390();
-    virtual void Unk398();
-    virtual void Unk3a0();
-    virtual void Unk3a8();
-    virtual void Unk3b0();
-    virtual void Unk3b8();
-    virtual void Unk3c0();
-    virtual void Unk3c8();
-    virtual void Unk3d0();
-    virtual void Unk3d8();
-    virtual void Unk3e0();
-    virtual void Unk3e8();
-    virtual void Unk3f0();
-    virtual void Unk3f8();
-    virtual void Unk400();
-    virtual void Unk408();
-    virtual void Unk410();
-    virtual void Unk418();
-    virtual void Unk420();
-    virtual void Unk428();
-    virtual void Unk430();
-    virtual void Unk438();
-    virtual void Unk440();
-    virtual void Unk448();
-    virtual void Unk450();
+    virtual void SetEquipStateLocked();
+    virtual void SendContainerChangedEvent();
+    virtual void UnequipArmorFromSlot();
+    virtual void RemoveAllObjectsWorn();
+    virtual void PostRemoveWornObject();
+    virtual void Set3DUpdateFlag();
+    virtual void ClearAll3DUpdateFlags();
+    virtual void AdjustItemWeight();
+    virtual void AddObjecttoContainer();
+    virtual void GetLookingAtLocation();
+    virtual void GetMagicCaster();
+    virtual void GetMagicTarget();
+    virtual void IsChild();
+    virtual void GetTemplateActorBase();
+    virtual void SetTemplateActorBase();
+    virtual void GetFaceNodeSkinned();
+    virtual void GetFaceNode();
+    virtual void ClampToGround();
+    virtual void DetachHavok();
+    virtual void InitHavok();
+    virtual void Load3D();
+    virtual void Release3DRelatedData();
+    virtual void Set3D();
+    virtual void ShouldBackgroundClone();
+    virtual void IsReadyForAttach();
     virtual void Unk458();
     virtual NiAVObject* Get3D() const;
 
@@ -2549,8 +2549,8 @@ class ActorValueOwner
 {
 public:
     virtual ~ActorValueOwner();
-    virtual void Virtual01(); virtual void Virtual02(); virtual void Virtual03(); virtual void Virtual04();
-    virtual void Virtual05(); virtual void Virtual06(); virtual void Virtual07(); virtual void Virtual08();
+    virtual void GetActorValue(); virtual void GetPermanentActorValue(); virtual void GetBaseActorValue(); virtual void SetBaseActorValue();
+    virtual void ModBaseActorValue(); virtual void ModActorValue(); virtual void GetModifier(); virtual void RestoreActorValue();
     virtual void SetActorValue(const ActorValueInfo& akInfo, float afValue);   // src: PC_PDB_2019 0x14042e840
 };
 
@@ -2689,17 +2689,17 @@ class RobotModMenu
 {
 public:
     virtual ~RobotModMenu();
-    virtual void Virtual01(); virtual void Virtual02(); virtual void Virtual03(); virtual void Virtual04();
-    virtual void Virtual05(); virtual void Virtual06(); virtual void Virtual07(); virtual void Virtual08();
-    virtual void Virtual09(); virtual void Virtual0a(); virtual void Virtual0b(); virtual void Virtual0c();
-    virtual void Virtual0d(); virtual void Virtual0e(); virtual void Virtual0f(); virtual void Virtual10();
-    virtual void Virtual11(); virtual void Virtual12(); virtual void Virtual13(); virtual void Virtual14();
-    virtual void Virtual15(); virtual void Virtual16(); virtual void Virtual17(); virtual void Virtual18();
-    virtual void Virtual19(); virtual void Virtual1a(); virtual void Virtual1b(); virtual void Virtual1c();
-    virtual void Virtual1d(); virtual void Virtual1e(); virtual void Virtual1f(); virtual void Virtual20();
-    virtual void Virtual21(); virtual void Virtual22(); virtual void Virtual23(); virtual void Virtual24();
-    virtual void Virtual25(); virtual void Virtual26(); virtual void Virtual27(); virtual void Virtual28();
-    virtual void Virtual29(); virtual void Virtual2a(); virtual void Virtual2b();
+    virtual void Call(); virtual void MapCodeObjectFunctions(); virtual void ProcessMessage(); virtual void AdvanceMovie();
+    virtual void PreDisplay(); virtual void PostDisplay(); virtual void PassesRenderConditionText(); virtual void SetIsTopButtonBar();
+    virtual void OnMenuStackChanged(); virtual void Virtual0a(); virtual void Virtual0b(); virtual void Virtual0c();
+    virtual void Virtual0d(); virtual void Virtual0e(); virtual void Virtual0f(); virtual void CacheShaderFXQuadsForRenderer_Impl();
+    virtual void TransferCachedShaderFXQuadsForRenderer(); virtual void SetViewportRect(); virtual void AppendShaderFXInfos(); virtual void OnHideMenu();
+    virtual void UpdateMenu(); virtual void BuildCanceled(); virtual void BuildConfirmed(); virtual void GetWorkbenchHasInventory();
+    virtual void QCurrentModChoiceData(); virtual void Virtual1a(); virtual void Virtual1b(); virtual void Virtual1c();
+    virtual void Virtual1d(); virtual void Virtual1e(); virtual void Virtual1f(); virtual void BuildPossibleModList();
+    virtual void SwitchMod(); virtual void NextItemPart(); virtual void PreviousItemPart(); virtual void AttachModToPreview();
+    virtual void GetInitialObjectInstanceExtra(); virtual void GetObjectInstanceExtra(); virtual void GetItemExtraDataList(); virtual void HighlightWeaponPart();
+    virtual void ResetHighlight(); virtual void Virtual2a(); virtual void Virtual2b();
 
 protected:
     virtual const char* GetCurrentName();   // src: PC_PDB_2019 0x140bac980
@@ -4604,26 +4604,26 @@ public:
     virtual void QCurrentModChoiceData();
     virtual void ShowBuildFailureMessage();
     virtual void TryCreate();
-    virtual void ve0();
-    virtual void ve8();
-    virtual void vf0();
-    virtual void vf8();
-    virtual void v100();
-    virtual void v108();
-    virtual void v110();
-    virtual void v118();
-    virtual void v120();
-    virtual void v128();
-    virtual void v130();
-    virtual void v138();
-    virtual void v140();
-    virtual void v148();
-    virtual void v150();
-    virtual void v158();
-    virtual void v160();
-    virtual void v168();
-    virtual void v170();
-    virtual void v178();
+    virtual void GetInventoryEntryEquipState();
+    virtual void ShowCurrent3D();
+    virtual void GetCurrentObj();
+    virtual void FindWeaponMods();
+    virtual void BuildPossibleModList();
+    virtual void SwitchMod();
+    virtual void NextItemPart();
+    virtual void PreviousItemPart();
+    virtual void AttachModToPreview();
+    virtual void GetInitialObjectInstanceExtra();
+    virtual void GetObjectInstanceExtra();
+    virtual void GetItemExtraDataList();
+    virtual void HighlightWeaponPart();
+    virtual void ResetHighlight();
+    virtual void CreateModdedInventoryItem();
+    virtual void RevertToInventoryItem();
+    virtual void GetCurrentName();
+    virtual void RenameCurrent();
+    virtual void UpdateItemCard();
+    virtual void UpdateItemList();
     virtual const char* GetBuildName();
 
     bool GenerateBestRecipe(
@@ -5212,16 +5212,16 @@ struct Movie
     void UIUtils_CreateManagedString(GFxValue* out, const char* text);
 };
 
-struct NameComponent
+struct TESFullName
 {
     virtual void        Unk00();
-    virtual void        Unk01();
-    virtual void        Unk02();
-    virtual void        Unk03();
-    virtual void        Unk04();
+    virtual void        GetFormComponentType();
+    virtual void        InitializeDataComponent();
+    virtual void        ClearDataComponent();
+    virtual void        InitComponent();
     virtual void        Unk05();
     virtual void        Unk06();
-    virtual void        Unk07();
+    virtual void        GetFullNameLength();
     virtual const char* GetName();
 };
 
@@ -5232,7 +5232,7 @@ struct Perk
     uint32_t      flags;         // 10
     uint32_t      unk14;
     uint64_t      unk18;
-    NameComponent fullName;      // 20
+    TESFullName fullName;      // 20
     uint8_t       padA8[0x98];
     uint16_t      kindId;        // C0
 };
@@ -5308,7 +5308,7 @@ struct PerkVisitor
 int PerkVisitor::RobotModMenu_lambda_3e9a314c_operator_call(Perk* arMod, uint8_t aIdx, uint8_t acRank)
 {
     if (BGSKeyword_GetTypedKeywordByIndex(2, arMod->kindId) == owner->kind && !(bool)((arMod->flags >> 7) & 1)) {
-        NameComponent* fullName = &arMod->fullName;
+        TESFullName* fullName = &arMod->fullName;
         const char* name = fullName->GetName();
         if (name && *name && *filter == aIdx) {
             bool last = true;

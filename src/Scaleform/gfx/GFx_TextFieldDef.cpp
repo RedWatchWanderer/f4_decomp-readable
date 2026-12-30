@@ -528,7 +528,7 @@ template class Scaleform::ArrayBase<
 
 // @f4 0x1422f7520
 namespace ns_Scaleform_ArrayData_dtor_TextKeyMap {
-class Allocator
+class MemoryHeap
 {
 public:
     virtual void Unk00();
@@ -546,7 +546,7 @@ public:
     virtual void Free(void* pMemory);
 };
 
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 class ArrayDataBase
 {
@@ -878,7 +878,7 @@ TextFieldDef::~TextFieldDef()
 // @f4 0x1422f7670
 namespace ns_Scaleform_GFx_TextKeyMap_dtor {
 struct TextKeyMap;
-struct Object2;
+struct MemoryHeap;
 
 struct TextKeyMap
 {
@@ -887,24 +887,24 @@ struct TextKeyMap
     void* m18; // +0x18
 };
 
-struct Object2
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object2* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_GFx_State_vftable[];
 void Scaleform_RefCountImplCore_dtor(TextKeyMap*);
 
@@ -912,7 +912,7 @@ void Scaleform_GFx_TextKeyMap_dtor(TextKeyMap* apArg1)
 {
     if (apArg1->m18 != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1->m18);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1->m18);
     }
     apArg1->m0 = Scaleform_GFx_State_vftable;
     Scaleform_RefCountImplCore_dtor(apArg1);
@@ -922,7 +922,7 @@ void Scaleform_GFx_TextKeyMap_dtor(TextKeyMap* apArg1)
 // @f4 0x1422f76c0
 namespace ns_Scaleform_GFx_Clipboard_scalar_deleting_dtor {
 struct Clipboard;
-struct Object2;
+struct MemoryHeap;
 
 struct Clipboard
 {
@@ -933,24 +933,24 @@ struct Clipboard
     void* pStyledText; // +0x38
 };
 
-struct Object2
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object2* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_GFx_State_vftable[];
 extern unsigned char Scaleform_GFx_Clipboard_vftable[];
 void Scaleform_RefCountImplCore_dtor(void*);
@@ -970,7 +970,7 @@ void* Scaleform_GFx_Clipboard_scalar_deleting_dtor(Clipboard* apArg1, int apArg2
     Scaleform_RefCountImplCore_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -978,26 +978,26 @@ void* Scaleform_GFx_Clipboard_scalar_deleting_dtor(Clipboard* apArg1, int apArg2
 
 // @f4 0x1422f7730
 namespace ns_Scaleform_GFx_TextFieldDef_scalar_deleting_dtor {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_GFx_TextFieldDef_dtor(void*, int);
 
 void* Scaleform_GFx_TextFieldDef_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1005,7 +1005,7 @@ void* Scaleform_GFx_TextFieldDef_scalar_deleting_dtor(void* apArg1, int apArg2)
     Scaleform_GFx_TextFieldDef_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -1014,7 +1014,7 @@ void* Scaleform_GFx_TextFieldDef_scalar_deleting_dtor(void* apArg1, int apArg2)
 // @f4 0x1422f7770
 namespace ns_Scaleform_GFx_TextKeyMap_scalar_deleting_dtor {
 struct TextKeyMap;
-struct Object2;
+struct MemoryHeap;
 
 struct TextKeyMap
 {
@@ -1023,7 +1023,7 @@ struct TextKeyMap
     void* m18; // +0x18
 };
 
-struct Object2
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -1040,7 +1040,7 @@ struct Object2
     virtual void vf12(void*);
 };
 
-extern Object2* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_GFx_State_vftable[];
 void Scaleform_RefCountImplCore_dtor(TextKeyMap*);
 
@@ -1516,9 +1516,9 @@ namespace ns_Scaleform_GFx_TextFieldDef_InitEmptyTextDef {
 struct Color
 {
     uint8_t unk00;
-    uint8_t unk01;
-    uint8_t unk02;
-    uint8_t unk03;
+    uint8_t Channels_Green;
+    uint8_t Channels_Red;
+    uint8_t Channels_Alpha;
 };
 
 struct TextFieldDef
@@ -1535,11 +1535,11 @@ void TextFieldDef::InitEmptyTextDef()
 {
     uint16_t flag = 0x800;
     Color value;
-    value.unk01 = 0;
-    value.unk02 = 0;
+    value.Channels_Green = 0;
+    value.Channels_Red = 0;
     value.unk00 = 0;
     Flags |= flag;
-    value.unk03 = 0xff;
+    value.Channels_Alpha = 0xff;
     (&ColorV)[0] = value;
     TextHeight = 240.0f;
     Flags |= 0x528;

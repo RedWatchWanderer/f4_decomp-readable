@@ -578,25 +578,25 @@ void BSFadeNode_AddMovingSoundCallback(BSFlagObject* obj) {
 
 // @f4 0x1427d2190
 namespace ns_BSFadeNode_KillSDM {
-struct Object;
+struct NiRefObject;
 struct Object2;
 
-struct Object
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1();
-    int m8; // +0x8
+    virtual void DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 struct Object2
 {
     virtual void vf0();
-    virtual void vf1();
-    int m8; // +0x8
+    virtual void DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 
-extern Object* BSFadeNode_spFadeAlpha;
+extern NiRefObject* BSFadeNode_spFadeAlpha;
 extern Object2* BSFadeNode_spNullFadeNode;
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -609,12 +609,12 @@ void BSFadeNode_KillSDM()
 {
     if (BSFadeNode_spFadeAlpha != 0)
     {
-        Object* value = BSFadeNode_spFadeAlpha;
+        NiRefObject* value = BSFadeNode_spFadeAlpha;
         BSFadeNode_spFadeAlpha = 0;
-        long count0 = _InterlockedDecrement((long*)&value->m8);
+        long count0 = _InterlockedDecrement((long*)&value->m_uiRefCount);
         if (count0 == 0)
         {
-            value->vf1();
+            value->DeleteThis();
         }
     }
     void* value7 = BSFadeNode_pFadeNodeAnimName;
@@ -634,9 +634,9 @@ void BSFadeNode_KillSDM()
     {
         Object2* value8 = BSFadeNode_spNullFadeNode;
         BSFadeNode_spNullFadeNode = 0;
-        if (_InterlockedDecrement((long*)&value8->m8) == 0)
+        if (_InterlockedDecrement((long*)&value8->m_uiRefCount) == 0)
         {
-            value8->vf1();
+            value8->DeleteThis();
         }
     }
 }
@@ -1808,17 +1808,17 @@ int NiUpdateData::QRenderObjects() {
 
 // @f4 0x1427d3750
 namespace ns_BSTArray_BSFadeNode_FlattenedGeometryData_BSTArrayHeapAllocator_SetSize {
-struct RefCountedObject
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void* vf1();
-    long refCount;
+    virtual void* DeleteThis();
+    long m_uiRefCount;
 };
 
 struct FlattenedGeometryData
 {
     uint8_t pad0[0x10];
-    RefCountedObject* spGeometry;
+    NiRefObject* spGeometry;
     uint64_t m18;
 };
 
@@ -1846,13 +1846,13 @@ bool BSTArray_FlattenedGeometryData::BSTArray_BSFadeNode_FlattenedGeometryData_B
                 uint64_t count = size;
                 do
                 {
-                    RefCountedObject* obj = entry->spGeometry;
+                    NiRefObject* obj = entry->spGeometry;
                     if (obj != nullptr)
                     {
-                        long newCount = _InterlockedDecrement(&obj->refCount);
+                        long newCount = _InterlockedDecrement(&obj->m_uiRefCount);
                         if (newCount == 0)
                         {
-                            obj->vf1();
+                            obj->DeleteThis();
                         }
                     }
                     entry++;
@@ -2039,17 +2039,17 @@ void DestroyINISetting_iFadeNodeMinNearDistance_LOD()
 
 // @f4 0x142c085d0
 namespace ns_atexit_BSFadeNode_spFadeAlpha {
-struct RefObject
+struct NiRefObject
 {
-    virtual ~RefObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
     volatile long refs;
 };
-extern RefObject* BSFadeNode_spFadeAlpha;
+extern NiRefObject* BSFadeNode_spFadeAlpha;
 
 void atexit_BSFadeNode_spFadeAlpha()
 {
-    RefObject* object = BSFadeNode_spFadeAlpha;
+    NiRefObject* object = BSFadeNode_spFadeAlpha;
     if (object && _InterlockedDecrement(&object->refs) == 0)
         object->DeleteThis();
 }
@@ -2057,17 +2057,17 @@ void atexit_BSFadeNode_spFadeAlpha()
 
 // @f4 0x142c085f0
 namespace ns_atexit_BSFadeNode_spNullFadeNode {
-struct RefObject
+struct NiRefObject
 {
-    virtual ~RefObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
     volatile long refs;
 };
-extern RefObject* BSFadeNode_spNullFadeNode;
+extern NiRefObject* BSFadeNode_spNullFadeNode;
 
 void atexit_BSFadeNode_spNullFadeNode()
 {
-    RefObject* object = BSFadeNode_spNullFadeNode;
+    NiRefObject* object = BSFadeNode_spNullFadeNode;
     if (object && _InterlockedDecrement(&object->refs) == 0)
         object->DeleteThis();
 }

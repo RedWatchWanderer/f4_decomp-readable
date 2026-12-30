@@ -25,7 +25,7 @@ void finishLoadedObjectBSIStateManagerModifierBSIStateManagerStateListener(uint6
 
 // @f4 0x141df1460
 namespace ns_cleanupLoadedObjectBSIStateManagerModifierBSIStateManagerStateListener {
-struct Object
+struct BSIStateManagerStateListener
 {
     virtual void Call(uint32_t flags); // slot 0
 
@@ -33,7 +33,7 @@ struct Object
 };
 
 // Calls virtual function 0 with 0.
-void Object::cleanupLoadedObjectBSIStateManagerModifierBSIStateManagerStateListener()
+void BSIStateManagerStateListener::cleanupLoadedObjectBSIStateManagerModifierBSIStateManagerStateListener()
 {
     Call(0);
 }
@@ -62,7 +62,7 @@ void finishLoadedObjectBSIStateManagerModifier(void* apThis)
 
 // @f4 0x141df14a0
 namespace ns_cleanupLoadedObjectBSIStateManagerModifier {
-struct Object
+struct BSIStateManagerModifier
 {
     virtual void Call(uint32_t flags); // slot 0
 
@@ -70,7 +70,7 @@ struct Object
 };
 
 // Calls virtual function 0 with 0.
-void Object::cleanupLoadedObjectBSIStateManagerModifier()
+void BSIStateManagerModifier::cleanupLoadedObjectBSIStateManagerModifier()
 {
     Call(0);
 }

@@ -1059,10 +1059,10 @@ void BGSProcedureFollowExecState_dtor(BGSProcedureFollowExecState* apThis)
 namespace ns_BGSProcedureFollowExecState_CleanUp {
 struct BGSProcedureCleanUpContext;
 struct Object2_6db2b0;
-struct Object3_6db2b0;
+struct MovementControllerNPC;
 struct Actor;
 struct Object6_6db2b0;
-struct Object7_6db2b0;
+struct NiRefObject;
 
 struct BGSProcedureCleanUpContext
 {
@@ -1071,13 +1071,13 @@ struct BGSProcedureCleanUpContext
 
 struct Object2_6db2b0
 {
-    Object3_6db2b0* m0;
+    MovementControllerNPC* m0;
 };
 
-struct Object3_6db2b0
+struct MovementControllerNPC
 {
     virtual void* vf0(int);
-    int m8;
+    int uiRefCount;
 };
 
 
@@ -1095,11 +1095,11 @@ struct Object6_6db2b0
     unsigned char m20;
 };
 
-struct Object7_6db2b0
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8;
+    virtual void* DeleteThis();
+    int m_uiRefCount;
 };
 
 struct StackObj48_6db2b0
@@ -1122,16 +1122,16 @@ void BGSProcedureFollowExecState_CleanUp(BGSProcedureFollowExecState* apArg1, BG
     tmp.m0 = 0;
     Actor_GetMount(value, &tmp);
     Object2_6db2b0* result2 = Actor_QMovementControllerNPC(value);
-    Object3_6db2b0* value6 = result2->m0;
+    MovementControllerNPC* value6 = result2->m0;
     if (result2->m0 != 0)
     {
         void* value4 = result2->m0;
-        _InterlockedIncrement((long*)&result2->m0->m8);
+        _InterlockedIncrement((long*)&result2->m0->uiRefCount);
         if (value4 != 0)
         {
             MovementControllerNPC_SetSprinting(value4, 0);
         }
-        value6 = (Object3_6db2b0*)value4;
+        value6 = (MovementControllerNPC*)value4;
     }
     if (tmp.m0 != 0)
     {
@@ -1139,12 +1139,12 @@ void BGSProcedureFollowExecState_CleanUp(BGSProcedureFollowExecState* apArg1, BG
         void* value11 = result4->m0;
         if (result4->m0 != 0)
         {
-            Object3_6db2b0* value8 = result4->m0;
-            _InterlockedIncrement((long*)&result4->m0->m8);
+            MovementControllerNPC* value8 = result4->m0;
+            _InterlockedIncrement((long*)&result4->m0->uiRefCount);
             if (value8 != 0)
             {
                 MovementControllerNPC_SetSprinting(value8, 0);
-                if (_InterlockedDecrement((long*)&value8->m8) == 0)
+                if (_InterlockedDecrement((long*)&value8->uiRefCount) == 0)
                 {
                     value8->vf0(-1 + 2);
                 }
@@ -1164,7 +1164,7 @@ void BGSProcedureFollowExecState_CleanUp(BGSProcedureFollowExecState* apArg1, BG
     }
     if (value6 != 0)
     {
-        if (_InterlockedDecrement((long*)&value6->m8) == 0)
+        if (_InterlockedDecrement((long*)&value6->uiRefCount) == 0)
         {
             value6->vf0(1);
         }
@@ -1172,11 +1172,11 @@ void BGSProcedureFollowExecState_CleanUp(BGSProcedureFollowExecState* apArg1, BG
     int value19 = -1;
     if (tmp.m0 != 0)
     {
-        Object7_6db2b0* sub = (Object7_6db2b0*)&tmp.m0->m20;
-        value19 = _InterlockedExchangeAdd((long*)&sub->m8, -1) - 1;
+        NiRefObject* sub = (NiRefObject*)&tmp.m0->m20;
+        value19 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1) - 1;
         if ((value19 & 0x3ff) == 0)
         {
-            sub->vf1();
+            sub->DeleteThis();
         }
     }
 }
@@ -1217,7 +1217,7 @@ public:
 class FollowExecHandler {
 public:
     virtual void Unk00();
-    virtual void Unk01();
+    virtual void Create();
     virtual void Release(IAIWorldLocation* object);  // 2
 };
 
@@ -1393,17 +1393,17 @@ struct ProcedureState {
     void (*save)(ProcedureState *, BGSSaveFormBuffer *, void *);
   } *methods;
 };
-struct HandleRef {
-  virtual ~HandleRef();
+struct NiRefObject {
+  virtual ~NiRefObject();
   virtual void DeleteThis();
-  long referenceCount;
+  long m_uiRefCount;
   void release() {
-    if (!(_InterlockedDecrement(&referenceCount) & 0x3ff))
+    if (!(_InterlockedDecrement(&m_uiRefCount) & 0x3ff))
       DeleteThis();
   }
 };
 struct ObjectReference : TESForm {
-  HandleRef handle;
+  NiRefObject handle;
 };
 struct ResolvedReference {
   ObjectReference *value;
@@ -2185,16 +2185,16 @@ struct DF700Name {
 };
 
 // An object made by a factory (deleted through its virtual destructor).
-class DF700Object {
+class IProcedure {
 public:
-    virtual ~DF700Object();
+    virtual ~IProcedure();
 };
 
 // A factory filed in the registry: slot 1 makes an object.
 class DF700Factory {
 public:
     virtual void Unk00();
-    virtual DF700Object* Create();  // 1
+    virtual IProcedure* Create();  // 1
 };
 
 // One registry entry (24 bytes): its key, factory and chain link.
@@ -2243,9 +2243,9 @@ __forceinline DF700Entry* DF700Find(DF700Registry* registry, const DF700Name& ke
 }
 
 // Makes an object through the factory registered under a name, or returns NULL.
-__forceinline DF700Object* DF700Make(DF700Registry* registry, const DF700Name& name)
+__forceinline IProcedure* DF700Make(DF700Registry* registry, const DF700Name& name)
 {
-    DF700Object* object = NULL;
+    IProcedure* object = NULL;
     DF700Entry* entry = DF700Find(registry, name);
     if (entry && entry->factory) {
         object = entry->factory->Create();
@@ -3658,14 +3658,14 @@ extern "C" void* BGSProcedureTyped_QExpectedParamType_kProcedureFollowToParamTyp
 namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureFollowParamTypes {
 // BGSProcedureTyped_QExpectedParamTypeName_kProcedureFollowParamTypes: calls virtual function 1 of the object in entry a_index of the table kProcedureFollowParamTypes_0_pTypeCheck.
 // src: reasoned (name unknown)
-class Inner {
+class IPackageDataTypeCheck {
 public:
     virtual void Unk00();
-    virtual void Unk01();  // 08
+    virtual void GetTypeName();  // 08
 };
 
 struct Entry {
-    Inner* object;  // 00
+    IPackageDataTypeCheck* object;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
 };
@@ -3680,7 +3680,7 @@ struct Object {
 
 void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedureFollowParamTypes(uint32_t iparamIndex)
 {
-    kProcedureFollowParamTypes_0_pTypeCheck[iparamIndex].object->Unk01();
+    kProcedureFollowParamTypes_0_pTypeCheck[iparamIndex].object->GetTypeName();
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureFollowParamTypes
 
@@ -3688,14 +3688,14 @@ void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedureFollowParamTypes
 namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureFollowToParamTypes {
 // BGSProcedureTyped_QExpectedParamTypeName_kProcedureFollowToParamTypes: calls virtual function 1 of the object in entry a_index of the table kProcedureFollowToParamTypes_0_pTypeCheck.
 // src: reasoned (name unknown)
-class Inner {
+class IPackageDataTypeCheck {
 public:
     virtual void Unk00();
-    virtual void Unk01();  // 08
+    virtual void GetTypeName();  // 08
 };
 
 struct Entry {
-    Inner* object;  // 00
+    IPackageDataTypeCheck* object;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
 };
@@ -3710,7 +3710,7 @@ struct Object {
 
 void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedureFollowToParamTypes(uint32_t iparamIndex)
 {
-    kProcedureFollowToParamTypes_0_pTypeCheck[iparamIndex].object->Unk01();
+    kProcedureFollowToParamTypes_0_pTypeCheck[iparamIndex].object->GetTypeName();
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureFollowToParamTypes
 
@@ -3848,7 +3848,7 @@ void* BGSProcedureTyped_BGSProcedureBase_kProcedureFollowToParamTypes_QTypeS()
 
 // @f4 0x1406e0bb0
 namespace ns_BSPathingStream_Trait_Read_BSPathingSolution {
-struct vc0 {
+struct BSPathingStreamRead {
     virtual void s0();
     virtual void s1();
     virtual void s2();
@@ -3870,7 +3870,7 @@ struct vc0 {
 void BSPathingStream_Trait_Read_BSPathingSolution(__int64 arStream)
 {
     (*(__int64*)((char*)((__int64)(arStream))));
-    ((vc0*)((__int64)(arStream)))->s14();
+    ((BSPathingStreamRead*)((__int64)(arStream)))->s14();
     return;
 }
 }   // namespace ns_BSPathingStream_Trait_Read_BSPathingSolution
@@ -3897,7 +3897,7 @@ void MovementParameters_SetParameters(Transform* transform, float rotX, float ro
 
 // @f4 0x1406e0c00
 namespace ns_BSPathingStream_Trait_Write_BSPathingSolution {
-struct vc0 {
+struct BSPathingStreamWrite {
     virtual void s0();
     virtual void s1();
     virtual void s2();
@@ -3918,7 +3918,7 @@ struct vc0 {
 void BSPathingStream_Trait_Write_BSPathingSolution(__int64 arStream)
 {
     (*(__int64*)((char*)((__int64)(arStream))));
-    ((vc0*)((__int64)(arStream)))->s13();
+    ((BSPathingStreamWrite*)((__int64)(arStream)))->s13();
     return;
 }
 }   // namespace ns_BSPathingStream_Trait_Write_BSPathingSolution

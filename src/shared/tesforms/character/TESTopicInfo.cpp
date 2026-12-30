@@ -7233,8 +7233,8 @@ public:
     uint32_t count;
     uint32_t unk08;
     uint32_t unk0c;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t EntryPages_Root_pVoidPrev;
+    uint64_t EntryPages_Root_pVoidNext;
     Entry* entries;
 };
 
@@ -11436,7 +11436,7 @@ namespace ns_BSTScatterTableBase_GetAtImpl_TESTopicInfo_BGSLocalizedString {
 struct HashTable {
     uint32_t field_00;
     uint32_t capacity;
-    uint64_t field_08;
+    uint64_t m_next;
     HashEntry* sentinel;
     uint64_t field_18;
     HashEntry* entries;
@@ -11477,7 +11477,7 @@ namespace ns_BSTScatterTableBase_GetAtImpl_TESTopicInfo_BSFixedString {
 struct HashTable {
     uint32_t field_00;
     uint32_t capacity;
-    uint64_t field_08;
+    uint64_t m_next;
     HashEntry* sentinel;
     uint64_t field_18;
     HashEntry* entries;

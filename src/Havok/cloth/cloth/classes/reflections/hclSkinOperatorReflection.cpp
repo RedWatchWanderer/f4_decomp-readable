@@ -14,14 +14,14 @@ void cleanupLoadedObjecthclSkinOperatorBoneInfluence()
 namespace ns_cleanupLoadedObjecthclSkinOperator {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hclSkinOperator;
 
-struct Object
+struct hclSkinOperator
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthclSkinOperator(Object* p)
+void cleanupLoadedObjecthclSkinOperator(hclSkinOperator* p)
 {
     p->vf0(0);
 }

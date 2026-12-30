@@ -857,23 +857,23 @@ bool BSResource_Archive2_ReaderStream_DoGetName(uint64_t self, uint64_t arResult
 // @f4 0x141b70c80
 namespace ns_BSResource_Archive2_ReaderStream_DoGetKey {
 // A resource stream: slot 3 gives its key.  src: modding community (CommonLibF4 BSResource::StreamBase)
-class Stream {
+class StreamBase {
 public:
-    virtual ~Stream();
+    virtual ~StreamBase();
     virtual uint32_t DoOpen();
     virtual void DoClose();
     virtual uint64_t DoGetKey() const;
 
-    uint32_t totalSize;
-    uint32_t flags;
+    uint32_t uiTotalSize;
+    uint32_t uiFlags;
 };
 
 // A stream over a file inside an archive: the archive's stream at 0x10, the file's start offset at 0x20.  src: modding community (CommonLibF4 BSResource::Archive2::ReaderStream)
-class ReaderStream : public Stream {
+class ReaderStream : public StreamBase {
 public:
     uint64_t DoGetKey() const;
 
-    Stream* source;
+    StreamBase* source;
     uint64_t unk18;
     uint64_t startOffset;
 };
@@ -1291,11 +1291,11 @@ void BSResource_SDirectory2_InitSDM()
 
 // @f4 0x141b716d0
 namespace ns_BSResource_SDirectory2_KillSDM {
-class SharedObjectForShutdown {
+class ThreadCursor {
 public:
     virtual void Destroy(bool releaseStorage);
 };
-extern SharedObjectForShutdown* BSTSingletonSDMBase_pinstanceS_SDirectory2;
+extern ThreadCursor* BSTSingletonSDMBase_pinstanceS_SDirectory2;
 
 // src: REASONED; Runs the virtual destructor and clears the static pointer.
 void BSResource_SDirectory2_KillSDM() {
@@ -1804,9 +1804,9 @@ struct TreeLevel
 
 struct TreeRoot
 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pChange;
+    uint64_t RefCount;
+    uint64_t pNative;
     uint32_t unk18;
     uint32_t depth;
 };
@@ -2032,7 +2032,7 @@ void BSResource_Archive2_scrapFree(ScrapAllocator*, void* apPtr)
 
 // @f4 0x141b72650
 namespace ns_BSResourceArchive2_lambda_09e90382_operator_call {
-struct Inner {
+struct Stream {
     virtual void unk00() = 0;
     virtual void unk08() = 0;
     virtual void unk10() = 0;
@@ -2048,7 +2048,7 @@ struct Inner {
 struct Object {
     uint64_t unk00;
     uint64_t unk08;
-    Inner* inner;
+    Stream* inner;
     uint64_t unk18;
     uint64_t data;
     uint64_t unk28;
@@ -2065,7 +2065,7 @@ int BSResourceArchive2_lambda_09e90382_operator_call(Context* context)
     uint64_t nread = 0;
     int8_t success = 0;
     uint64_t value = object->index + object->data;
-    Inner* inner = object->inner;
+    Stream* inner = object->inner;
     int result;
     if (inner->state & 1)
         result = 8;
@@ -2078,7 +2078,7 @@ int BSResourceArchive2_lambda_09e90382_operator_call(Context* context)
 
 // @f4 0x141b726e0
 namespace ns_BSResourceArchive2_lambda_3026cdb7_operator_call {
-struct Sub
+struct Stream
 {
     virtual void unk00() = 0;
     virtual void unk08() = 0;
@@ -2097,7 +2097,7 @@ struct Object
     uint64_t unk00;
     uint32_t field08;
     uint32_t unk0c;
-    Sub* sub;
+    Stream* sub;
     uint64_t unk18;
     uint64_t base;
     uint64_t unk28;
@@ -2115,7 +2115,7 @@ uint32_t BSResourceArchive2_lambda_3026cdb7_operator_call(Context* context)
 {
     uint64_t resultCount = 0;
     uint32_t result;
-    Sub* sub = context->object->sub;
+    Stream* sub = context->object->sub;
     uint64_t offset = (uint64_t)context->object->position + context->object->base;
     uint32_t* value = &context->object->field38;
 
@@ -4736,7 +4736,7 @@ ChunkQueue::~ChunkQueue() {
 // @f4 0x141b75460
 namespace ns_BSResource_Archive2_AsyncReaderStream_dtor {
 
-struct RefStream
+struct AsyncStream
 {
     virtual void Destroy(uint32_t flags) throw();
     char pad08[4];
@@ -4748,7 +4748,7 @@ struct StreamPtr
 {
     ~StreamPtr() throw()
     {
-        RefStream* s = stream;
+        AsyncStream* s = stream;
         if (s)
         {
             long old = s->refs;
@@ -4764,7 +4764,7 @@ struct StreamPtr
         }
     }
 
-    RefStream* stream;
+    AsyncStream* stream;
 };
 
 namespace BSResource
@@ -5243,16 +5243,16 @@ void BSResource_SDirectory2_ThreadCursor_dtor(ThreadCursor* self)
 
 // @f4 0x141b759c0
 namespace ns_BSTSmartPointer_operator_assign_BSResourceArchive2 {
-struct RefCounted {
+struct AsyncStream {
     virtual void Release(int flag);
     uint8_t unk08[4];
     volatile long refCount;
 };
 
-extern "C" RefCounted** BSTSmartPointer_operator_assign_BSResourceArchive2(RefCounted** self, RefCounted** aRhs)
+extern "C" AsyncStream** BSTSmartPointer_operator_assign_BSResourceArchive2(AsyncStream** self, AsyncStream** aRhs)
 {
-    RefCounted* r9 = *aRhs;
-    RefCounted* r8 = *self;
+    AsyncStream* r9 = *aRhs;
+    AsyncStream* r8 = *self;
     if (r9 != r8) {
         if (r9 != nullptr) {
             long eax = r9->refCount;
@@ -6792,13 +6792,13 @@ void BSTObjectArena_ClearFront_Archive2(uint64_t self, uint8_t abFreeMemory)
 
 // @f4 0x141b778f0
 namespace ns_BSResource_Location_CreateAsyncStream {
-class DispatchInterface_29 {
+class Location {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
-    virtual uint64_t Invoke(uint64_t, uint64_t, uint64_t, uint8_t, uint64_t) = 0;
+    virtual uint64_t DoCreateAsyncStream(uint64_t, uint64_t, uint64_t, uint8_t, uint64_t) = 0;
 };
 
 uint64_t BSResource_Location_CreateAsyncStream(uint64_t self, uint64_t apPath, uint64_t arpResult, uint64_t abWritable, uint64_t apTraverser)
@@ -6807,7 +6807,7 @@ uint64_t BSResource_Location_CreateAsyncStream(uint64_t self, uint64_t apPath, u
     pdummy = 0;
     if (!(apPath == 0)) {
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
-        const uint64_t callResult1 = reinterpret_cast<DispatchInterface_29*>(self)->Invoke(apPath, arpResult, reinterpret_cast<uintptr_t>(&pdummy), static_cast<uint8_t>(abWritable), apTraverser);
+        const uint64_t callResult1 = reinterpret_cast<Location*>(self)->DoCreateAsyncStream(apPath, arpResult, reinterpret_cast<uintptr_t>(&pdummy), static_cast<uint8_t>(abWritable), apTraverser);
         return callResult1;
     }
     return static_cast<uint64_t>(2);
@@ -7884,30 +7884,30 @@ void BSResource_Archive2_AsyncReaderStream_DoClone(AsyncReaderStream* self, Targ
 // @f4 0x141b784e0
 namespace ns_BSResource_Archive2_AsyncReaderStream_DoClose {
 // An asynchronous resource stream: flags at 0xc (updated atomically), slot 1 opens, slot 2 closes.  src: modding community (CommonLibF4 BSResource::AsyncStream)
-class AsyncStream {
+class StreamBase {
 public:
-    virtual ~AsyncStream();
+    virtual ~StreamBase();
     virtual uint32_t DoOpen();
     virtual void DoClose();
 
-    uint32_t totalSize;
+    uint32_t uiTotalSize;
     volatile long flags;
 };
 
 // An asynchronous stream over a file inside an archive: the archive's stream at 0x18.  src: modding community (CommonLibF4 BSResource::Archive2::AsyncReaderStream)
-class AsyncReaderStream : public AsyncStream {
+class AsyncReaderStream : public StreamBase {
 public:
     uint32_t DoOpen();
     void DoClose();
 
     uint64_t unk10;
-    AsyncStream* source;
+    StreamBase* source;
 };
 
 // Closes the archive's stream: clears its state bits 1-3, then closes it.  src: modding community (CommonLibF4 + Address Library)
 void AsyncReaderStream::DoClose()
 {
-    AsyncStream* stream = source;
+    StreamBase* stream = source;
     long old;
     do {
         old = stream->flags;
@@ -8008,30 +8008,30 @@ extern "C" bool BSResource_Stream_DoGetName(void* self, void* arResult)
 // @f4 0x141b785a0
 namespace ns_BSResource_Archive2_AsyncReaderStream_DoOpen {
 // An asynchronous resource stream: flags at 0xc (updated atomically), slot 1 opens, slot 2 closes.  src: modding community (CommonLibF4 BSResource::AsyncStream)
-class AsyncStream {
+class StreamBase {
 public:
-    virtual ~AsyncStream();
+    virtual ~StreamBase();
     virtual uint32_t DoOpen();
     virtual void DoClose();
 
-    uint32_t totalSize;
+    uint32_t uiTotalSize;
     volatile long flags;
 };
 
 // An asynchronous stream over a file inside an archive: the archive's stream at 0x18.  src: modding community (CommonLibF4 BSResource::Archive2::AsyncReaderStream)
-class AsyncReaderStream : public AsyncStream {
+class AsyncReaderStream : public StreamBase {
 public:
     uint32_t DoOpen();
     void DoClose();
 
     uint64_t unk10;
-    AsyncStream* source;
+    StreamBase* source;
 };
 
 // Opens the archive's stream: sets its state bit 3, then opens it.  src: modding community (CommonLibF4 + Address Library)
 uint32_t AsyncReaderStream::DoOpen()
 {
-    AsyncStream* stream = source;
+    StreamBase* stream = source;
     long old;
     do {
         old = stream->flags;
@@ -8847,12 +8847,12 @@ void BSTSingletonSDM_KillSDM_Archive2()
 // @f4 0x141b791f0
 namespace ns_BSTSingletonSDM_KillSDM_SDirectory2 {
 // BSResource::SDirectory2::ThreadCursor: the singleton object (destroyed through its virtual destructor).
-class BSResource_SDirectory2_ThreadCursor {
+class ThreadCursor {
 public:
-    virtual ~BSResource_SDirectory2_ThreadCursor();
+    virtual ~ThreadCursor();
 };
 
-extern BSResource_SDirectory2_ThreadCursor* BSTSingletonSDMBase_pinstanceS_SDirectory2;  // the singleton, constructed in a static buffer
+extern ThreadCursor* BSTSingletonSDMBase_pinstanceS_SDirectory2;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDM<BSResource::SDirectory2::ThreadCursor,BSTSingletonSDMOpStaticBuffer>
 struct BSResource_SDirectory2_ThreadCursorSDM {
@@ -8864,7 +8864,7 @@ struct BSResource_SDirectory2_ThreadCursorSDM {
 void BSResource_SDirectory2_ThreadCursorSDM::KillSDM()
 {
     if (BSTSingletonSDMBase_pinstanceS_SDirectory2) {
-        BSTSingletonSDMBase_pinstanceS_SDirectory2->~BSResource_SDirectory2_ThreadCursor();
+        BSTSingletonSDMBase_pinstanceS_SDirectory2->~ThreadCursor();
         BSTSingletonSDMBase_pinstanceS_SDirectory2 = nullptr;
     }
 }
@@ -8888,12 +8888,12 @@ void BSTSingletonSDMBase_KillSDM_Archive2()
 // @f4 0x141b79250
 namespace ns_BSTSingletonSDMBase_KillSDM_SDirectory2 {
 // BSResource::SDirectory2::ThreadCursor: the singleton object (destroyed through its virtual destructor).
-class BSResource_SDirectory2_ThreadCursor {
+class ThreadCursor {
 public:
-    virtual ~BSResource_SDirectory2_ThreadCursor();
+    virtual ~ThreadCursor();
 };
 
-extern BSResource_SDirectory2_ThreadCursor* BSTSingletonSDMBase_pinstanceS_SDirectory2;  // the singleton, constructed in a static buffer
+extern ThreadCursor* BSTSingletonSDMBase_pinstanceS_SDirectory2;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<BSResource::SDirectory2::ThreadCursor,BSTSingletonSDMOpStaticBuffer<BSResource::SDirectory2::ThreadCursor>>>
 struct BSResource_SDirectory2_ThreadCursorSDMBase {
@@ -8905,7 +8905,7 @@ struct BSResource_SDirectory2_ThreadCursorSDMBase {
 void BSResource_SDirectory2_ThreadCursorSDMBase::KillSDM()
 {
     if (BSTSingletonSDMBase_pinstanceS_SDirectory2) {
-        BSTSingletonSDMBase_pinstanceS_SDirectory2->~BSResource_SDirectory2_ThreadCursor();
+        BSTSingletonSDMBase_pinstanceS_SDirectory2->~ThreadCursor();
         BSTSingletonSDMBase_pinstanceS_SDirectory2 = nullptr;
     }
 }

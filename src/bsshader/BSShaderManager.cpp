@@ -513,12 +513,12 @@ struct InterlockedWord4At8 {
 class DispatchInterface_37 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
-class DispatchInterface_22 {
+class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 
 void BSShaderManager_State_dtor(uint64_t self)
@@ -528,7 +528,7 @@ void BSShaderManager_State_dtor(uint64_t self)
         const uint32_t atomicValue251 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value131)->value));
         if (!(atomicValue251 != 0)) {
             const uint64_t value311 = *reinterpret_cast<const uint64_t*>(value131);
-            reinterpret_cast<DispatchInterface_22*>(value131)->Invoke();
+            reinterpret_cast<NiRefObject*>(value131)->DeleteThis();
         }
     }
     const uint64_t value371 = *reinterpret_cast<const uint64_t*>(self + 0x68);
@@ -536,7 +536,7 @@ void BSShaderManager_State_dtor(uint64_t self)
         const uint32_t atomicValue461 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value371)->value));
         if (!(atomicValue461 != 0)) {
             const uint64_t value521 = *reinterpret_cast<const uint64_t*>(value371);
-            reinterpret_cast<DispatchInterface_37*>(value371)->Invoke();
+            reinterpret_cast<DispatchInterface_37*>(value371)->DeleteThis();
         }
     }
 }
@@ -1172,8 +1172,8 @@ namespace ns_BSShaderManager_RecursiveSetForcedDarkness {
 struct FloatTarget
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void* unk10();
+    virtual void DeleteThis();
+    virtual void* GetRTTI();
     uint8_t field08[0xc4];
     float value;
 };
@@ -1187,14 +1187,14 @@ struct Holder
 struct Parent
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void unk18();
     virtual void* unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual Holder* unk40();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual Holder* IsGeometry();
     uint8_t field08[0x120];
     Parent** children;
     uint8_t unk130[2];
@@ -1206,13 +1206,13 @@ extern uint8_t BSGrassShaderProperty_ms_RTTI;
 
 void BSShaderManager_RecursiveSetForcedDarkness(Parent* apObj, float afForcedDarkness)
 {
-    Holder* holder = apObj->unk40();
+    Holder* holder = apObj->IsGeometry();
     if (holder)
     {
         FloatTarget* target = holder->target;
         if (target)
         {
-            if (target->unk10() == &BSLightingShaderProperty_ms_RTTI || target->unk10() == &BSGrassShaderProperty_ms_RTTI)
+            if (target->GetRTTI() == &BSLightingShaderProperty_ms_RTTI || target->GetRTTI() == &BSGrassShaderProperty_ms_RTTI)
                 target->value = afForcedDarkness;
         }
     }
@@ -2379,29 +2379,29 @@ namespace ns_NiPointer_BSInstanceGroup_operator_assign {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+struct NiRefObject {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
+    long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* held;              // 0x00
+    NiRefObject* held;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSInstanceGroup_operator_assign(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_BSInstanceGroup_operator_assign(RefCell42a* self, NiRefObject* apObject)
 {
-    RefCounted42a* prev = self->held;
+    NiRefObject* prev = self->held;
 
     if (prev != apObject) {
         if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->count);
+            _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
         if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
+            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
                 prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
@@ -2416,29 +2416,29 @@ namespace ns_NiPointer_BSShader_operator_assign {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+struct NiRefObject {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
+    long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* held;              // 0x00
+    NiRefObject* held;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSShader_operator_assign(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_BSShader_operator_assign(RefCell42a* self, NiRefObject* apObject)
 {
-    RefCounted42a* prev = self->held;
+    NiRefObject* prev = self->held;
 
     if (prev != apObject) {
         if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->count);
+            _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
         if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
+            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
                 prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
@@ -2458,35 +2458,35 @@ void BSTArrayHeapAllocator_ctor(void* allocator);
 void BSTArrayBase_ctor(void* base);
 extern void* BSLightingShaderProperty_ms_RTTI;
 
-struct TextureSet {
+struct BSTextureSet {
     virtual void v00();
     virtual void DeleteThis();
-    virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05(); virtual void v06();
-    virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16();
-    virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21();
-    virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26();
-    virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
-    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36();
-    virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40();
+    virtual void GetRTTI(); virtual void v03(); virtual void v04(); virtual void IsSwitchNode(); virtual void IsFadeNode();
+    virtual void IsMultiBoundNode(); virtual void IsGeometry(); virtual void IsTriStrips(); virtual void IsTriShape(); virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape(); virtual void IsSubIndexTriShape(); virtual void IsNiGeometry(); virtual void IsNiTriBasedGeom(); virtual void IsNiTriShape();
+    virtual void IsParticlesGeom(); virtual void IsParticleSystem(); virtual void IsLinesGeom(); virtual void IsLight(); virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject(); virtual void IsBhkRigidBody(); virtual void IsBhkLimitedHingeConstraint(); virtual void IsbhkNPCollisionObject(); virtual void CreateClone();
+    virtual void LoadBinary(); virtual void LinkObject(); virtual void RegisterStreamables(); virtual void SaveBinary(); virtual void IsEqual();
+    virtual void ProcessClone(); virtual void PostLinkObject(); virtual void StreamCanSkip(); virtual void GetStreamableRTTI(); virtual void GetBlockAllocationSize();
+    virtual void GetGroup(); virtual void SetGroup(); virtual void IsNiControllerManager(); virtual void GetTextureFilenameFS();
     virtual const void* GetTexturePath(uint32_t index);
-    long refCount;
+    long m_uiRefCount;
 };
 
-struct Material {
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
+struct BSLightingShaderMaterial {
+    virtual void v00(); virtual void Create(); virtual void CopyMembers(); virtual void ComputeCRC32(); virtual void GetDefault();
     virtual uint32_t GetType();
     char pad08[0x70];
-    TextureSet* textureSet; // +0x78
+    BSTextureSet* spTextureSet; // +0x78
 };
 
 struct ShaderProperty {
-    virtual void v00(); virtual void v01();
+    virtual void v00(); virtual void DeleteThis();
     virtual void* GetRTTI();
     char pad08[0x28];
     uint64_t flags;     // +0x30
     char pad38[0x20];
-    Material* material; // +0x58
+    BSLightingShaderMaterial* material; // +0x58
 };
 
 struct AlphaProperty {
@@ -2503,8 +2503,8 @@ struct Shape {
 };
 
 struct Object {
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
-    virtual void v05(); virtual void v06(); virtual void v07();
+    virtual void v00(); virtual void DeleteThis(); virtual void GetRTTI(); virtual void v03(); virtual void v04();
+    virtual void IsSwitchNode(); virtual void IsFadeNode(); virtual void IsMultiBoundNode();
     virtual Shape* AsShape();
     char pad08[0x100];
     uint8_t flags; // +0x108
@@ -2600,10 +2600,10 @@ int DoAddToInstanceMap_operator_call(Batcher* self, Object* object)
             if (!((shader->flags & 0x2000000000000000ULL) > 0)) {
                 AlphaProperty* alpha = shape->alpha;
                 if (!alpha || !(alpha->flags & 1) || (shader->flags & 0x4000000) > 0) {
-                    Material* material = shader->material;
-                    TextureSet* textureSet = material->textureSet;
+                    BSLightingShaderMaterial* material = shader->material;
+                    BSTextureSet* textureSet = material->spTextureSet;
                     if (textureSet)
-                        _InterlockedIncrement(&textureSet->refCount);
+                        _InterlockedIncrement(&textureSet->m_uiRefCount);
 
                     MaterialKey db;
                     db.type = material->GetType();
@@ -2669,7 +2669,7 @@ int DoAddToInstanceMap_operator_call(Batcher* self, Object* object)
                     }
 
                     if (textureSet) {
-                        if (_InterlockedDecrement(&textureSet->refCount) == 0)
+                        if (_InterlockedDecrement(&textureSet->m_uiRefCount) == 0)
                             textureSet->DeleteThis();
                     }
                 }
@@ -2693,7 +2693,7 @@ class Target
 {
 public:
     virtual void Slot0();        // 0x00
-    virtual void Slot1();        // 0x08
+    virtual void DeleteThis();        // 0x08
     virtual void* GetType();     // 0x10
 
     uint8_t m_auUnk008[0x28];    // 0x18
@@ -3244,7 +3244,7 @@ namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTArray_B
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTArray_BSShaderManager_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
@@ -3885,18 +3885,18 @@ void atexit_BSShaderManager_IMap() { BSTScatterTableBase_dtor_uint64_BSGeometry(
 // @f4 0x142c08a80
 namespace ns_atexit_BSShaderManager_InstanceGroups {
 struct Object;
-struct Object2;
+struct NiRefObject;
 
 struct Object
 {
-    Object2* m0; // +0x0
+    NiRefObject* m0; // +0x0
 };
 
-struct Object2
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1();
-    int m8; // +0x8
+    virtual void DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -3922,11 +3922,11 @@ void atexit_BSShaderManager_InstanceGroups()
             {
                 if (cur->m0 != 0)
                 {
-                    Object2* value5 = cur->m0;
-                    long count0 = _InterlockedDecrement((long*)&cur->m0->m8);
+                    NiRefObject* value5 = cur->m0;
+                    long count0 = _InterlockedDecrement((long*)&cur->m0->m_uiRefCount);
                     if (count0 == 0)
                     {
-                        value5->vf1();
+                        value5->DeleteThis();
                     }
                 }
                 cur = (Object*)((uint8_t*)cur + 0x8);
@@ -4020,17 +4020,17 @@ void atexit_BSShaderManager_pspShader()
 
 // @f4 0x142c08bc0
 namespace ns_atexit_BSShaderManager_spMainCamera {
-struct RefObject
+struct NiRefObject
 {
-    virtual ~RefObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
     volatile long refs;
 };
-extern RefObject* BSShaderManager_spMainCamera;
+extern NiRefObject* BSShaderManager_spMainCamera;
 
 void atexit_BSShaderManager_spMainCamera()
 {
-    RefObject* object = BSShaderManager_spMainCamera;
+    NiRefObject* object = BSShaderManager_spMainCamera;
     if (object && _InterlockedDecrement(&object->refs) == 0)
         object->DeleteThis();
 }

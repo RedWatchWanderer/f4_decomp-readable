@@ -266,24 +266,24 @@ class IMovementInterface
 {
 public:
     virtual ~IMovementInterface();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
+    virtual void QLastGoalReached();
+    virtual void QLastPathInterrupted();
+    virtual void QCurrentPathParameter();
+    virtual void IsPathing();
+    virtual void IsMoving();
+    virtual void GetCurrentRequest();
+    virtual void GetCurrentPath();
+    virtual void GetCurrentGoalAndRadius();
+    virtual void GetDistanceToCurrentGoal();
+    virtual void HasCurrentGoalAngle();
+    virtual void CalculateAnticipatedLocation();
+    virtual void CalculateAnticipatedLocationAndDirection();
+    virtual void CalculateMaximumSpeedToFollowPath();
     virtual void unknown070();
     virtual void unknown078();
-    virtual void unknown080();
-    virtual void unknown088();
-    virtual void unknown090(float* pfDistanceRemaining);   // slot 18 (+0x90)
+    virtual void FindClosestPointOnPath();
+    virtual void GetDistanceToParameter();
+    virtual void GetDistanceToStoppingPoint(float* pfDistanceRemaining);   // slot 18 (+0x90)
 };
 
 class MovementControllerNPC
@@ -462,7 +462,7 @@ public:
     virtual void unknown628();
     float GetDistanceSqFromReference(const TESObjectREFR* pOtherRef, bool abUsePathingLocation, bool abUse3D, bool abIgnoreWater) const;
 
-    uint8_t unknown030[0xb8 - 0x30];
+    uint8_t GetCurrentRequest[0xb8 - 0x30];
     TESObjectCELL* pParentCell;   // 0xb8
     OBJ_REFR data;                // 0xc0
     LOADED_REF_DATA* pLoadedData;   // 0xf0
@@ -563,7 +563,7 @@ class BGSProcessParams
 {
 public:
     Actor* pActor;   // 0x0
-    uint8_t unknown008[0x20];
+    uint8_t QLastGoalReached[0x20];
     float fSeconds;   // 0x28
 };
 
@@ -726,7 +726,7 @@ void BGSProcedureFleeExecState::ProcessHigh(BGSProcessContext& arContext, bool a
     const BSTSmartPointer<MovementControllerNPC, BSTSmartPointerIntrusiveRefCount>& rspMovementController = rActor.QMovementControllerNPC();
     IMovementInterface* pMovementInterface = rspMovementController->GetInterface(IMovementQueryPathFollowing_TypeString);
     if (bCurrentRequest && pMovementInterface)
-        pMovementInterface->unknown090(&fdistanceRemaining);
+        pMovementInterface->GetDistanceToStoppingPoint(&fdistanceRemaining);
 
     fMaxDistRemaining = NiMax(fMaxDistRemaining, fdistanceRemaining);
 

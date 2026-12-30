@@ -304,7 +304,7 @@ struct Object3;
 struct Object4;
 struct Object5;
 struct Object6;
-struct Object7;
+struct NiRefObject;
 
 struct BGSSceneActionPackage
 {
@@ -349,11 +349,11 @@ struct Object6
     unsigned char m20; // +0x20
 };
 
-struct Object7
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8; // +0x8
+    virtual void* DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -412,11 +412,11 @@ void BGSSceneActionPackage_CleanUpActionActor(BGSSceneActionPackage* apThis, BGS
             value13 = value11;
             value14 = (Object6*)value12;
         }
-        Object7* sub2 = (Object7*)&value14->m20;
-        long result5 = _InterlockedExchangeAdd((long*)&sub2->m8, -1);
+        NiRefObject* sub2 = (NiRefObject*)&value14->m20;
+        long result5 = _InterlockedExchangeAdd((long*)&sub2->m_uiRefCount, -1);
         if (((result5 - 1) & 0x3ff) == 0)
         {
-            sub2->vf1();
+            sub2->DeleteThis();
         }
         value18 = value13;
         value19 = value14;

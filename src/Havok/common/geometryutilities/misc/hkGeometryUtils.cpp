@@ -429,13 +429,13 @@ namespace ns_hkGeometryUtils_getGeometryInsideAabb {
 class Allocator;
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 
-class LocalAllocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 void hkGeometryUtils_getGeometryInsideAabb_hkArray(void* obj, void* arg2, void* arg3, void* arg4, ValueBuffer* buffer, uint32_t value);
@@ -454,8 +454,8 @@ void* hkGeometryUtils_getGeometryInsideAabb(void* obj, void* geometryIn, void* g
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
-        LocalAllocator* allocator = reinterpret_cast<LocalAllocator*>(reinterpret_cast<Allocator*>(hkContainerHeapAllocator_s_alloc));
-        allocator->unk20(vertexRemap.data, bytes);
+        hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(reinterpret_cast<Allocator*>(hkContainerHeapAllocator_s_alloc));
+        allocator->bufFree(vertexRemap.data, bytes);
     }
     return obj;
 }
@@ -1402,9 +1402,9 @@ class hkContainerHeapAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 
@@ -1932,9 +1932,9 @@ class hkContainerHeapAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 
@@ -2042,17 +2042,17 @@ namespace hkGeometryUtils
     };
 }
 
-class hkTempAllocator
+class hkMemoryAllocator
 {
 public:
-    virtual ~hkTempAllocator();
+    virtual ~hkMemoryAllocator();
     virtual void* blockAlloc(int numBytes);
     virtual void blockFree(void* p, int numBytes);
     virtual void* bufAlloc(int& reqNumBytesInOut);
     virtual void bufFree(void* p, int numBytes);
 };
 
-extern hkTempAllocator hkContainerTempAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;
 
 class hkArray
 {
@@ -2075,7 +2075,7 @@ void hkArray_hkGeometryUtils_Node_hkContainerTempAllocator_dtor(hkArray* array)
 
     if (array->m_capacityAndFlags >= 0)
     {
-        hkTempAllocator& allocator = hkContainerTempAllocator_s_alloc;
+        hkMemoryAllocator& allocator = hkContainerTempAllocator_s_alloc;
         allocator.bufFree(array->m_data, (array->m_capacityAndFlags & 0x3fffffff) * (int)sizeof(hkGeometryUtils::Node));
     }
 
@@ -2468,15 +2468,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkGeometryUtils_Node_Edge_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 void* target(void* self, uint32_t flags) {
@@ -2495,15 +2495,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkGeometryUtils_Node_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 void* target(void* self, uint32_t flags) {

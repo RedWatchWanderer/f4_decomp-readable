@@ -3719,7 +3719,7 @@ struct ResourceSlot
 {
     void* handle;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pLib_pObject;
     uint8_t unk18[0x50];
 };
 
@@ -3740,7 +3740,7 @@ void bnet_impl_FixedVector_ClearStaticBuffer_Count(ResourceTable* table)
             bnet_impl_detail_ToValue_ctor_helper_address(slot->handle);
             slot->handle = 0;
             slot->unk08 = 0;
-            slot->unk10 = 0;
+            slot->pLib_pObject = 0;
         }
     }
 }
@@ -5324,9 +5324,9 @@ struct ChunkedEntry {
 };
 
 struct EntryTable {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pContext;
+    uint64_t pHeap;
+    uint64_t EntryPages_Root_pVoidPrev;
     uint64_t count;
     ChunkedEntry entries[1];
 };

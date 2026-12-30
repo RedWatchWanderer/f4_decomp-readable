@@ -30,7 +30,7 @@
 namespace ns_CombatCoverEdge_GetCoverHeight_CombatCoverUtilities {
 struct CombatCoverEdge;
 struct Object2;
-struct Object3;
+struct BSNavmesh;
 struct Object4;
 
 struct CombatCoverEdge
@@ -50,10 +50,10 @@ struct Object2
     unsigned char flags;
 };
 
-struct Object3
+struct BSNavmesh
 {
     virtual void* vf0(int);
-    int m8;
+    int uiRefCount;
 };
 
 struct Object4
@@ -119,10 +119,10 @@ unsigned char CombatCoverEdge::GetCoverHeight(float afOffset)
             }
         }
     }
-    Object3* smartPtr = (Object3*)spnavmesh.m0;
+    BSNavmesh* smartPtr = (BSNavmesh*)spnavmesh.m0;
     if (smartPtr != 0)
     {
-        if ((_InterlockedDecrement((long*)&smartPtr->m8)) == 0)
+        if ((_InterlockedDecrement((long*)&smartPtr->uiRefCount)) == 0)
         {
             smartPtr->vf0(1);
         }

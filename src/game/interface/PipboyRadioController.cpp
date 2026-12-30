@@ -332,16 +332,16 @@ void init_bhkConvert_vHk2BSScaleSC_PipboyRadioController()
 
 // @f4 0x142bd3f80
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyRadioController {
-struct ReferenceObject
+struct NiRefObject
 {
-    virtual ~ReferenceObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
     volatile long references;
 };
 
 struct ReferenceSlot
 {
-    ReferenceObject* object;
+    NiRefObject* object;
     uint64_t handleState;
 };
 
@@ -355,7 +355,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pip
     ReferenceSlot* slot = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + slotCount;
     do
     {
-        ReferenceObject* object = (--slot)->object;
+        NiRefObject* object = (--slot)->object;
         if (object && ((_InterlockedExchangeAdd(&object->references, -1) - 1) & referenceCountMask) == 0)
             object->DeleteThis();
     } while (--index >= 0);

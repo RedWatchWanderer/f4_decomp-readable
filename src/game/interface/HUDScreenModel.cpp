@@ -128,8 +128,8 @@ struct NiNode
 struct Object4
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8;
+    virtual void* DeleteThis();
+    int m_uiRefCount;
     uint8_t padc[0x54];
     float m60;
     float m64;
@@ -175,7 +175,7 @@ void HUDScreenModel::InitModel()
     Object4* result = hModel_pEntry->m20->vf4();
     if (result != 0)
     {
-        _InterlockedIncrement((long*)&result->m8);
+        _InterlockedIncrement((long*)&result->m_uiRefCount);
     }
     float value0 = fUIFlatModel_TranslateX_uValue_str;
     float value1 = fUIFlatModel_TranslateY_uValue_str;
@@ -197,10 +197,10 @@ void HUDScreenModel::InitModel()
     Interface3D_Renderer_MainScreen_SetBackgroundMode(renderer, Interface3D::BG_LIVE);
     renderer->m48 = fHUDOpacity_uValue_str;
     Interface3D_Renderer_Offscreen_SetRenderTargetSize(renderer, Interface3D::OM_FULL_FRAME);
-    long count0 = _InterlockedDecrement((long*)&result->m8);
+    long count0 = _InterlockedDecrement((long*)&result->m_uiRefCount);
     if (count0 == 0)
     {
-        result->vf1();
+        result->DeleteThis();
     }
 }
 }   // namespace ns_HUDScreenModel_InitModel

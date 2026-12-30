@@ -27,15 +27,15 @@ void finishLoadedObjecthknpCharacterRigidBodyCinfo(void* p)
 
 // @f4 0x1419c8220
 namespace ns_cleanupLoadedObjecthknpCharacterRigidBodyCinfo {
-struct Object;
+struct hknpCharacterRigidBodyCinfo;
 
-struct Object
+struct hknpCharacterRigidBodyCinfo
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthknpCharacterRigidBodyCinfo(Object* p)
+void cleanupLoadedObjecthknpCharacterRigidBodyCinfo(hknpCharacterRigidBodyCinfo* p)
 {
     p->vf0(0);
 }

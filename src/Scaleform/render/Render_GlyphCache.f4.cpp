@@ -6,7 +6,7 @@
 
 // @f4 0x142430f20
 namespace ns_Scaleform_HashSetBase_add_Ptr_Render_VectorGlyphShape_Render_GlyphCache {
-struct RefBase {
+struct MeshProvider_RCImpl {
     virtual void v0();
     virtual void AddRef();
     virtual void Release();
@@ -14,7 +14,7 @@ struct RefBase {
 
 struct VectorGlyphShape {
     uint8_t unk00[0x10];
-    RefBase refBase;
+    MeshProvider_RCImpl refBase;
     __forceinline void AddRef() { refBase.AddRef(); }
     __forceinline void Release() { refBase.Release(); }
 };
@@ -120,7 +120,7 @@ void HashSetBase::add(void* pmemAddr, VectorGlyphShape* const& key, uintptr_t ha
 
 // @f4 0x142431120
 namespace ns_Scaleform_HashSetBase_add_Ptr_Render_VectorGlyphShape_Render_GlyphCache_2 {
-struct RefBase {
+struct MeshProvider_RCImpl {
     virtual void v0();
     virtual void AddRef();
     virtual void Release();
@@ -128,7 +128,7 @@ struct RefBase {
 
 struct VectorGlyphShape {
     uint8_t unk00[0x10];
-    RefBase refBase;
+    MeshProvider_RCImpl refBase;
     __forceinline void AddRef() { refBase.AddRef(); }
     __forceinline void Release() { refBase.Release(); }
 };

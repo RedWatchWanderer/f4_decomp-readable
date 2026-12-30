@@ -1097,7 +1097,7 @@ struct TableEntry {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSXAudio2AudioEffect_2(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
@@ -1138,7 +1138,7 @@ struct HashTable
 {
     uint32_t unk00;        // 0x00
     uint32_t mask;         // 0x04
-    uint64_t unk08;        // 0x08
+    uint64_t m_next;        // 0x08
     TableBucket* end;      // 0x10
     uint64_t unk18;        // 0x18
     TableBucket* buckets;  // 0x20
@@ -1647,7 +1647,7 @@ BSOverdrive_XAPO* BSCXAPOCache<BSOverdrive_XAPO, 16>::QFreeObject()
 
 // @f4 0x141b053b0
 namespace ns_BSCXAPOCache_BSStateVariableFilter_XAPO_16_QFreeObject {
-struct BSCXAPOWrapperVtbl
+struct BSStateVariableFilter_XAPO
 {
     virtual void s0();
     virtual int s1();
@@ -1669,7 +1669,7 @@ struct BSCXAPOWrapperVtbl
     virtual void s17();
 };
 
-struct BSCXAPOWrapper : BSCXAPOWrapperVtbl
+struct BSCXAPOWrapper : BSStateVariableFilter_XAPO
 {
     uint8_t pad0[0x24];
     int m_state;

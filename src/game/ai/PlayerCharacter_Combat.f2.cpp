@@ -24,13 +24,13 @@ namespace ns_PlayerCharacter_UpdateGunBlocked {
 
 class PlayerCharacter;
 
-class HandleRefObject {
+class NiRefObject {
 public:
     virtual void slot0();
     virtual void DeleteThis();
-    unsigned refCount;
+    unsigned m_uiRefCount;
     void DecRefCount() {
-        if ((_InterlockedDecrement(reinterpret_cast<long *>(&refCount)) & 0x3ff) == 0)
+        if ((_InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount)) & 0x3ff) == 0)
             DeleteThis();
     }
 };
@@ -38,8 +38,8 @@ public:
 class TESObjectREFR {
 public:
     char pad[0x20];
-    HandleRefObject refObj;
-    char pad2[0xd0 - 0x20 - sizeof(HandleRefObject)];
+    NiRefObject refObj;
+    char pad2[0xd0 - 0x20 - sizeof(NiRefObject)];
     NiPoint3 location;
 };
 
@@ -93,7 +93,7 @@ struct PlayerCoverData {
     bool gunBlocked;
 };
 
-class GraphHolder {
+class IAnimationGraphManagerHolder {
 public:
     virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
     virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7();
@@ -344,7 +344,7 @@ public:
     virtual void PayFine();
     virtual float GetCurrentEyeLevel();
     char pad0[0x48 - 8];
-    GraphHolder holder;
+    IAnimationGraphManagerHolder holder;
     char pad0b[0xd0 - 0x48 - sizeof(void*)];
     NiPoint3A location;
     char pad1[0x134 - 0xe0];
@@ -795,15 +795,15 @@ void PlayerCharacter::UpdateImageSpaceIronsights(float afPickDistance)
 namespace ns_ShouldDisplayHUDMarker {
 // src: PC_PDB_2019 0x140effb60
 
-struct HandleRefCount
+struct NiRefObject
 {
-    virtual ~HandleRefCount();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
-    long count;
+    long m_uiRefCount;
 
     void Release()
     {
-        if (((_InterlockedExchangeAdd(&count, -1) - 1) & 0x3ff) == 0)
+        if (((_InterlockedExchangeAdd(&m_uiRefCount, -1) - 1) & 0x3ff) == 0)
             DeleteThis();
     }
 };
@@ -823,7 +823,7 @@ struct Actor
         return Field<Query*>(0)[0x600 / sizeof(Query)](this, notEssential);
     }
     uint32_t GetLifeState() { return (Field<uint32_t>(0x130) >> 17) & 15; }
-    HandleRefCount& HandleCount() { return Field<HandleRefCount>(0x20); }
+    NiRefObject& HandleCount() { return Field<NiRefObject>(0x20); }
 };
 
 struct ActorHandle

@@ -155,7 +155,7 @@ BSLightingShaderMaterialBase::BSLightingShaderMaterialBase()
 namespace ns_BSLightingShaderMaterialBase_dtor {
 struct BSLightingShaderMaterialBase;
 struct NiTexture;
-struct Object3;
+struct NiRefObject;
 struct Object4;
 struct Object5;
 struct BSTextureSet;
@@ -166,7 +166,7 @@ struct BSLightingShaderMaterialBase
     void* m0; // +0x0
     uint8_t pad8[0x40];
     NiTexture* spDiffuseTexture; // +0x48
-    Object3* spNormalTexture; // +0x50
+    NiRefObject* spNormalTexture; // +0x50
     Object4* spRimSoftLightingTexture; // +0x58
     Object5* spSmoothnessSpecMaskTexture; // +0x60
     Object7* spLookupTexture; // +0x68
@@ -181,25 +181,25 @@ struct NiTexture
     int m_uiRefCount; // +0x8
 };
 
-struct Object3
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8; // +0x8
+    virtual void* DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 struct Object4
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8; // +0x8
+    virtual void* DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 struct Object5
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8; // +0x8
+    virtual void* DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 struct BSTextureSet
@@ -212,8 +212,8 @@ struct BSTextureSet
 struct Object7
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8; // +0x8
+    virtual void* DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -235,29 +235,29 @@ void BSLightingShaderMaterialBase_dtor(BSLightingShaderMaterialBase* apArg1)
     }
     if (apArg1->spNormalTexture != 0)
     {
-        Object3* value3 = apArg1->spNormalTexture;
+        NiRefObject* value3 = apArg1->spNormalTexture;
         apArg1->spNormalTexture = 0;
-        if (_InterlockedDecrement((long*)&value3->m8) == 0)
+        if (_InterlockedDecrement((long*)&value3->m_uiRefCount) == 0)
         {
-            value3->vf1();
+            value3->DeleteThis();
         }
     }
     if (apArg1->spRimSoftLightingTexture != 0)
     {
         Object4* value5 = apArg1->spRimSoftLightingTexture;
         apArg1->spRimSoftLightingTexture = 0;
-        if (_InterlockedDecrement((long*)&value5->m8) == 0)
+        if (_InterlockedDecrement((long*)&value5->m_uiRefCount) == 0)
         {
-            value5->vf1();
+            value5->DeleteThis();
         }
     }
     if (apArg1->spSmoothnessSpecMaskTexture != 0)
     {
         Object5* value7 = apArg1->spSmoothnessSpecMaskTexture;
         apArg1->spSmoothnessSpecMaskTexture = 0;
-        if (_InterlockedDecrement((long*)&value7->m8) == 0)
+        if (_InterlockedDecrement((long*)&value7->m_uiRefCount) == 0)
         {
-            value7->vf1();
+            value7->DeleteThis();
         }
     }
     if (apArg1->spTextureSet != 0)
@@ -271,33 +271,33 @@ void BSLightingShaderMaterialBase_dtor(BSLightingShaderMaterialBase* apArg1)
     if (apArg1->spLookupTexture != 0)
     {
         Object7* value11 = apArg1->spLookupTexture;
-        if (_InterlockedDecrement((long*)&apArg1->spLookupTexture->m8) == 0)
+        if (_InterlockedDecrement((long*)&apArg1->spLookupTexture->m_uiRefCount) == 0)
         {
-            value11->vf1();
+            value11->DeleteThis();
         }
     }
     if (apArg1->spSmoothnessSpecMaskTexture != 0)
     {
         Object5* value13 = apArg1->spSmoothnessSpecMaskTexture;
-        if (_InterlockedDecrement((long*)&apArg1->spSmoothnessSpecMaskTexture->m8) == 0)
+        if (_InterlockedDecrement((long*)&apArg1->spSmoothnessSpecMaskTexture->m_uiRefCount) == 0)
         {
-            value13->vf1();
+            value13->DeleteThis();
         }
     }
     if (apArg1->spRimSoftLightingTexture != 0)
     {
         Object4* value15 = apArg1->spRimSoftLightingTexture;
-        if (_InterlockedDecrement((long*)&apArg1->spRimSoftLightingTexture->m8) == 0)
+        if (_InterlockedDecrement((long*)&apArg1->spRimSoftLightingTexture->m_uiRefCount) == 0)
         {
-            value15->vf1();
+            value15->DeleteThis();
         }
     }
     if (apArg1->spNormalTexture != 0)
     {
-        Object3* value17 = apArg1->spNormalTexture;
-        if (_InterlockedDecrement((long*)&apArg1->spNormalTexture->m8) == 0)
+        NiRefObject* value17 = apArg1->spNormalTexture;
+        if (_InterlockedDecrement((long*)&apArg1->spNormalTexture->m_uiRefCount) == 0)
         {
-            value17->vf1();
+            value17->DeleteThis();
         }
     }
     if (apArg1->spDiffuseTexture != 0)
@@ -501,9 +501,9 @@ void* BSLightingShaderMaterialBase_GetDefault()
 // @f4 0x1428266e0
 namespace ns_BSLightingShaderMaterialBase_ClearTextures {
 // One reference-counted object: vtable at +0x00 (slot 1 is DeleteThis), refcount at +0x08.
-class RefObject {
+class NiRefObject {
 public:
-    virtual ~RefObject() {}
+    virtual ~NiRefObject() {}
     virtual void DeleteThis() {}
 
     void IncRefCount() {
@@ -540,10 +540,10 @@ public:
 class BSLightingShaderMaterial {
 public:
     char m_unk00[0x48];
-    BSTSmartPointer<RefObject> m_diffuseTexture;      // +0x48
-    BSTSmartPointer<RefObject> m_normalTexture;       // +0x50
-    BSTSmartPointer<RefObject> m_specularTexture;     // +0x58
-    BSTSmartPointer<RefObject> m_environmentTexture;  // +0x60
+    BSTSmartPointer<NiRefObject> m_diffuseTexture;      // +0x48
+    BSTSmartPointer<NiRefObject> m_normalTexture;       // +0x50
+    BSTSmartPointer<NiRefObject> m_specularTexture;     // +0x58
+    BSTSmartPointer<NiRefObject> m_environmentTexture;  // +0x60
 };
 
 // src: RTTI (BSLightingShaderMaterial, virtual function slot 10)
@@ -3160,49 +3160,49 @@ struct CountedCopyBase
 
 // The texture set a material holds at +0x78 (a counted object): the virtual at slot 0x29 (+0x148) returns the name
 // of a texture slot. The other virtuals are declared by placeholder names.
-class MaterialTextureSet : public NiRefObject
+class BSTextureSet : public NiRefObject
 {
 public:
-	virtual void Unk02();
+	virtual void GetRTTI();
 	virtual void Unk03();
 	virtual void Unk04();
-	virtual void Unk05();
-	virtual void Unk06();
-	virtual void Unk07();
-	virtual void Unk08();
-	virtual void Unk09();
-	virtual void Unk0A();
-	virtual void Unk0B();
-	virtual void Unk0C();
-	virtual void Unk0D();
-	virtual void Unk0E();
-	virtual void Unk0F();
-	virtual void Unk10();
-	virtual void Unk11();
-	virtual void Unk12();
-	virtual void Unk13();
-	virtual void Unk14();
-	virtual void Unk15();
-	virtual void Unk16();
-	virtual void Unk17();
-	virtual void Unk18();
-	virtual void Unk19();
-	virtual void Unk1A();
-	virtual void Unk1B();
-	virtual void Unk1C();
-	virtual void Unk1D();
-	virtual void Unk1E();
-	virtual void Unk1F();
-	virtual void Unk20();
-	virtual void Unk21();
-	virtual void Unk22();
-	virtual void Unk23();
-	virtual void Unk24();
-	virtual void Unk25();
-	virtual void Unk26();
-	virtual void Unk27();
-	virtual void Unk28();
-	virtual const char* Unk29(int a_slot);
+	virtual void IsSwitchNode();
+	virtual void IsFadeNode();
+	virtual void IsMultiBoundNode();
+	virtual void IsGeometry();
+	virtual void IsTriStrips();
+	virtual void IsTriShape();
+	virtual void IsDynamicTriShape();
+	virtual void IsSegmentedTriShape();
+	virtual void IsSubIndexTriShape();
+	virtual void IsNiGeometry();
+	virtual void IsNiTriBasedGeom();
+	virtual void IsNiTriShape();
+	virtual void IsParticlesGeom();
+	virtual void IsParticleSystem();
+	virtual void IsLinesGeom();
+	virtual void IsLight();
+	virtual void IsBhkNiCollisionObject();
+	virtual void IsBhkBlendCollisionObject();
+	virtual void IsBhkRigidBody();
+	virtual void IsBhkLimitedHingeConstraint();
+	virtual void IsbhkNPCollisionObject();
+	virtual void CreateClone();
+	virtual void LoadBinary();
+	virtual void LinkObject();
+	virtual void RegisterStreamables();
+	virtual void SaveBinary();
+	virtual void IsEqual();
+	virtual void ProcessClone();
+	virtual void PostLinkObject();
+	virtual void StreamCanSkip();
+	virtual void GetStreamableRTTI();
+	virtual void GetBlockAllocationSize();
+	virtual void GetGroup();
+	virtual void SetGroup();
+	virtual void IsNiControllerManager();
+	virtual void GetTextureFilenameFS();
+	virtual const char* GetTextureFilename(int a_slot);
 };
 
 // Folds a string into a running hash value.
@@ -3222,7 +3222,7 @@ unsigned int BSLightingShaderMaterialGlowmap::BSLightingShaderMaterialGlowmap_Co
 {
 	unsigned int CRC = BSLightingShaderMaterialBase_ComputeCRC32();
 	if (m_object78.m_object) {
-		BSCRC32_GenerateCRC_char_ForceCaseMode(&CRC, static_cast<MaterialTextureSet*>(m_object78.m_object)->Unk29(2), 2, CRC);
+		BSCRC32_GenerateCRC_char_ForceCaseMode(&CRC, static_cast<BSTextureSet*>(m_object78.m_object)->GetTextureFilename(2), 2, CRC);
 	}
 	return CRC;
 }
@@ -4005,49 +4005,49 @@ struct CountedCopyBase
 
 // The texture set a material holds at +0x78 (a counted object): the virtual at slot 0x29 (+0x148) returns the name
 // of a texture slot. The other virtuals are declared by placeholder names.
-class MaterialTextureSet : public NiRefObject
+class BSTextureSet : public NiRefObject
 {
 public:
-	virtual void Unk02();
+	virtual void GetRTTI();
 	virtual void Unk03();
 	virtual void Unk04();
-	virtual void Unk05();
-	virtual void Unk06();
-	virtual void Unk07();
-	virtual void Unk08();
-	virtual void Unk09();
-	virtual void Unk0A();
-	virtual void Unk0B();
-	virtual void Unk0C();
-	virtual void Unk0D();
-	virtual void Unk0E();
-	virtual void Unk0F();
-	virtual void Unk10();
-	virtual void Unk11();
-	virtual void Unk12();
-	virtual void Unk13();
-	virtual void Unk14();
-	virtual void Unk15();
-	virtual void Unk16();
-	virtual void Unk17();
-	virtual void Unk18();
-	virtual void Unk19();
-	virtual void Unk1A();
-	virtual void Unk1B();
-	virtual void Unk1C();
-	virtual void Unk1D();
-	virtual void Unk1E();
-	virtual void Unk1F();
-	virtual void Unk20();
-	virtual void Unk21();
-	virtual void Unk22();
-	virtual void Unk23();
-	virtual void Unk24();
-	virtual void Unk25();
-	virtual void Unk26();
-	virtual void Unk27();
-	virtual void Unk28();
-	virtual const char* Unk29(int a_slot);
+	virtual void IsSwitchNode();
+	virtual void IsFadeNode();
+	virtual void IsMultiBoundNode();
+	virtual void IsGeometry();
+	virtual void IsTriStrips();
+	virtual void IsTriShape();
+	virtual void IsDynamicTriShape();
+	virtual void IsSegmentedTriShape();
+	virtual void IsSubIndexTriShape();
+	virtual void IsNiGeometry();
+	virtual void IsNiTriBasedGeom();
+	virtual void IsNiTriShape();
+	virtual void IsParticlesGeom();
+	virtual void IsParticleSystem();
+	virtual void IsLinesGeom();
+	virtual void IsLight();
+	virtual void IsBhkNiCollisionObject();
+	virtual void IsBhkBlendCollisionObject();
+	virtual void IsBhkRigidBody();
+	virtual void IsBhkLimitedHingeConstraint();
+	virtual void IsbhkNPCollisionObject();
+	virtual void CreateClone();
+	virtual void LoadBinary();
+	virtual void LinkObject();
+	virtual void RegisterStreamables();
+	virtual void SaveBinary();
+	virtual void IsEqual();
+	virtual void ProcessClone();
+	virtual void PostLinkObject();
+	virtual void StreamCanSkip();
+	virtual void GetStreamableRTTI();
+	virtual void GetBlockAllocationSize();
+	virtual void GetGroup();
+	virtual void SetGroup();
+	virtual void IsNiControllerManager();
+	virtual void GetTextureFilenameFS();
+	virtual const char* GetTextureFilename(int a_slot);
 };
 
 // Folds a string into a running hash value.
@@ -4067,7 +4067,7 @@ unsigned int BSLightingShaderMaterialParallax::BSLightingShaderMaterialParallax_
 {
 	unsigned int CRC = BSLightingShaderMaterialBase_ComputeCRC32();
 	if (m_object78.m_object) {
-		BSCRC32_GenerateCRC_char_ForceCaseMode(&CRC, static_cast<MaterialTextureSet*>(m_object78.m_object)->Unk29(3), 2, CRC);
+		BSCRC32_GenerateCRC_char_ForceCaseMode(&CRC, static_cast<BSTextureSet*>(m_object78.m_object)->GetTextureFilename(3), 2, CRC);
 	}
 	return CRC;
 }
@@ -4921,49 +4921,49 @@ struct CountedCopyBase
 
 // The texture set a material holds at +0x78 (a counted object): the virtual at slot 0x29 (+0x148) returns the name
 // of a texture slot. The other virtuals are declared by placeholder names.
-class MaterialTextureSet : public NiRefObject
+class BSTextureSet : public NiRefObject
 {
 public:
-	virtual void Unk02();
+	virtual void GetRTTI();
 	virtual void Unk03();
 	virtual void Unk04();
-	virtual void Unk05();
-	virtual void Unk06();
-	virtual void Unk07();
-	virtual void Unk08();
-	virtual void Unk09();
-	virtual void Unk0A();
-	virtual void Unk0B();
-	virtual void Unk0C();
-	virtual void Unk0D();
-	virtual void Unk0E();
-	virtual void Unk0F();
-	virtual void Unk10();
-	virtual void Unk11();
-	virtual void Unk12();
-	virtual void Unk13();
-	virtual void Unk14();
-	virtual void Unk15();
-	virtual void Unk16();
-	virtual void Unk17();
-	virtual void Unk18();
-	virtual void Unk19();
-	virtual void Unk1A();
-	virtual void Unk1B();
-	virtual void Unk1C();
-	virtual void Unk1D();
-	virtual void Unk1E();
-	virtual void Unk1F();
-	virtual void Unk20();
-	virtual void Unk21();
-	virtual void Unk22();
-	virtual void Unk23();
-	virtual void Unk24();
-	virtual void Unk25();
-	virtual void Unk26();
-	virtual void Unk27();
-	virtual void Unk28();
-	virtual const char* Unk29(int a_slot);
+	virtual void IsSwitchNode();
+	virtual void IsFadeNode();
+	virtual void IsMultiBoundNode();
+	virtual void IsGeometry();
+	virtual void IsTriStrips();
+	virtual void IsTriShape();
+	virtual void IsDynamicTriShape();
+	virtual void IsSegmentedTriShape();
+	virtual void IsSubIndexTriShape();
+	virtual void IsNiGeometry();
+	virtual void IsNiTriBasedGeom();
+	virtual void IsNiTriShape();
+	virtual void IsParticlesGeom();
+	virtual void IsParticleSystem();
+	virtual void IsLinesGeom();
+	virtual void IsLight();
+	virtual void IsBhkNiCollisionObject();
+	virtual void IsBhkBlendCollisionObject();
+	virtual void IsBhkRigidBody();
+	virtual void IsBhkLimitedHingeConstraint();
+	virtual void IsbhkNPCollisionObject();
+	virtual void CreateClone();
+	virtual void LoadBinary();
+	virtual void LinkObject();
+	virtual void RegisterStreamables();
+	virtual void SaveBinary();
+	virtual void IsEqual();
+	virtual void ProcessClone();
+	virtual void PostLinkObject();
+	virtual void StreamCanSkip();
+	virtual void GetStreamableRTTI();
+	virtual void GetBlockAllocationSize();
+	virtual void GetGroup();
+	virtual void SetGroup();
+	virtual void IsNiControllerManager();
+	virtual void GetTextureFilenameFS();
+	virtual const char* GetTextureFilename(int a_slot);
 };
 
 // Folds a string into a running hash value.
@@ -5006,7 +5006,7 @@ unsigned int BSLightingShaderMaterialParallaxOcc::BSLightingShaderMaterialParall
 {
 	unsigned int CRC = BSLightingShaderMaterialBase_ComputeCRC32();
 	if (m_object78.m_object) {
-		BSCRC32_GenerateCRC_char_ForceCaseMode(&CRC, static_cast<MaterialTextureSet*>(m_object78.m_object)->Unk29(3), 2, CRC);
+		BSCRC32_GenerateCRC_char_ForceCaseMode(&CRC, static_cast<BSTextureSet*>(m_object78.m_object)->GetTextureFilename(3), 2, CRC);
 	}
 	return CombinePairHash(MaterialFloatPair(fParallaxOccMaxPasses, fParallaxOccScale), CRC);
 }
@@ -6917,49 +6917,49 @@ struct CountedCopyBase
 
 // The texture set a material holds at +0x78 (a counted object): the virtual at slot 0x29 (+0x148) returns the name
 // of a texture slot. The other virtuals are declared by placeholder names.
-class MaterialTextureSet : public NiRefObject
+class BSTextureSet : public NiRefObject
 {
 public:
-	virtual void Unk02();
+	virtual void GetRTTI();
 	virtual void Unk03();
 	virtual void Unk04();
-	virtual void Unk05();
-	virtual void Unk06();
-	virtual void Unk07();
-	virtual void Unk08();
-	virtual void Unk09();
-	virtual void Unk0A();
-	virtual void Unk0B();
-	virtual void Unk0C();
-	virtual void Unk0D();
-	virtual void Unk0E();
-	virtual void Unk0F();
-	virtual void Unk10();
-	virtual void Unk11();
-	virtual void Unk12();
-	virtual void Unk13();
-	virtual void Unk14();
-	virtual void Unk15();
-	virtual void Unk16();
-	virtual void Unk17();
-	virtual void Unk18();
-	virtual void Unk19();
-	virtual void Unk1A();
-	virtual void Unk1B();
-	virtual void Unk1C();
-	virtual void Unk1D();
-	virtual void Unk1E();
-	virtual void Unk1F();
-	virtual void Unk20();
-	virtual void Unk21();
-	virtual void Unk22();
-	virtual void Unk23();
-	virtual void Unk24();
-	virtual void Unk25();
-	virtual void Unk26();
-	virtual void Unk27();
-	virtual void Unk28();
-	virtual const char* Unk29(int a_slot);
+	virtual void IsSwitchNode();
+	virtual void IsFadeNode();
+	virtual void IsMultiBoundNode();
+	virtual void IsGeometry();
+	virtual void IsTriStrips();
+	virtual void IsTriShape();
+	virtual void IsDynamicTriShape();
+	virtual void IsSegmentedTriShape();
+	virtual void IsSubIndexTriShape();
+	virtual void IsNiGeometry();
+	virtual void IsNiTriBasedGeom();
+	virtual void IsNiTriShape();
+	virtual void IsParticlesGeom();
+	virtual void IsParticleSystem();
+	virtual void IsLinesGeom();
+	virtual void IsLight();
+	virtual void IsBhkNiCollisionObject();
+	virtual void IsBhkBlendCollisionObject();
+	virtual void IsBhkRigidBody();
+	virtual void IsBhkLimitedHingeConstraint();
+	virtual void IsbhkNPCollisionObject();
+	virtual void CreateClone();
+	virtual void LoadBinary();
+	virtual void LinkObject();
+	virtual void RegisterStreamables();
+	virtual void SaveBinary();
+	virtual void IsEqual();
+	virtual void ProcessClone();
+	virtual void PostLinkObject();
+	virtual void StreamCanSkip();
+	virtual void GetStreamableRTTI();
+	virtual void GetBlockAllocationSize();
+	virtual void GetGroup();
+	virtual void SetGroup();
+	virtual void IsNiControllerManager();
+	virtual void GetTextureFilenameFS();
+	virtual const char* GetTextureFilename(int a_slot);
 };
 
 // Folds a string into a running hash value.
@@ -6979,7 +6979,7 @@ unsigned int BSLightingShaderMaterialFace::BSLightingShaderMaterialFace_ComputeC
 {
 	unsigned int CRC = BSLightingShaderMaterialBase_ComputeCRC32();
 	if (m_object78.m_object) {
-		BSCRC32_GenerateCRC_char_ForceCaseMode(&CRC, static_cast<MaterialTextureSet*>(m_object78.m_object)->Unk29(5), 2, CRC);
+		BSCRC32_GenerateCRC_char_ForceCaseMode(&CRC, static_cast<BSTextureSet*>(m_object78.m_object)->GetTextureFilename(5), 2, CRC);
 	}
 	return CRC;
 }
@@ -8011,7 +8011,7 @@ void BSLightingShaderMaterialLandscape::CopyMembers(const BSShaderMaterial *apSo
 namespace ns_BSLightingShaderMaterialLandscape_ClearTextures {
 struct BSLightingShaderMaterialLandscape;
 struct Object2;
-struct Object3;
+struct NiRefObject;
 struct Object4;
 struct Object5;
 struct NiTexture;
@@ -8028,32 +8028,32 @@ struct BSLightingShaderMaterialLandscape
 
 struct Object2
 {
-    Object3* m0; // +0x0
+    NiRefObject* m0; // +0x0
     uint8_t pad8[0x10];
     Object4* m18; // +0x18
     uint8_t pad20[0x10];
     Object5* m30; // +0x30
 };
 
-struct Object3
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1();
-    int m8; // +0x8
+    virtual void DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 struct Object4
 {
     virtual void vf0();
-    virtual void vf1();
-    int m8; // +0x8
+    virtual void DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 struct Object5
 {
     virtual void vf0();
-    virtual void vf1();
-    int m8; // +0x8
+    virtual void DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 struct NiTexture
@@ -8066,8 +8066,8 @@ struct NiTexture
 struct Object7
 {
     virtual void vf0();
-    virtual void vf1();
-    int m8; // +0x8
+    virtual void DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -8082,30 +8082,30 @@ void BSLightingShaderMaterialLandscape_ClearTextures(BSLightingShaderMaterialLan
     {
         if ((((Object2*)((uint8_t*)cur - 0x18))->m0) != 0)
         {
-            Object3* value3 = ((Object2*)((uint8_t*)cur - 0x18))->m0;
+            NiRefObject* value3 = ((Object2*)((uint8_t*)cur - 0x18))->m0;
             ((Object2*)((uint8_t*)cur - 0x18))->m0 = 0;
-            long count0 = _InterlockedDecrement((long*)&value3->m8);
+            long count0 = _InterlockedDecrement((long*)&value3->m_uiRefCount);
             if (count0 == 0)
             {
-                value3->vf1();
+                value3->DeleteThis();
             }
         }
         if ((((Object2*)((uint8_t*)cur - 0x18))->m18) != 0)
         {
             Object4* value4 = ((Object2*)((uint8_t*)cur - 0x18))->m18;
             ((Object2*)((uint8_t*)cur - 0x18))->m18 = 0;
-            if (_InterlockedDecrement((long*)&value4->m8) == 0)
+            if (_InterlockedDecrement((long*)&value4->m_uiRefCount) == 0)
             {
-                value4->vf1();
+                value4->DeleteThis();
             }
         }
         if ((((Object2*)((uint8_t*)cur - 0x18))->m30) != 0)
         {
             Object5* value5 = ((Object2*)((uint8_t*)cur - 0x18))->m30;
             ((Object2*)((uint8_t*)cur - 0x18))->m30 = 0;
-            if (_InterlockedDecrement((long*)&value5->m8) == 0)
+            if (_InterlockedDecrement((long*)&value5->m_uiRefCount) == 0)
             {
-                value5->vf1();
+                value5->DeleteThis();
             }
         }
         cur = (Object2*)((uint8_t*)cur + 0x8);
@@ -8124,9 +8124,9 @@ void BSLightingShaderMaterialLandscape_ClearTextures(BSLightingShaderMaterialLan
     {
         Object7* value7 = apArg1->spLandscapeNoiseTexture;
         apArg1->spLandscapeNoiseTexture = 0;
-        if (_InterlockedDecrement((long*)&value7->m8) == 0)
+        if (_InterlockedDecrement((long*)&value7->m_uiRefCount) == 0)
         {
-            value7->vf1();
+            value7->DeleteThis();
         }
     }
 }
@@ -9589,14 +9589,14 @@ void BSLightingShaderMaterialMultiLayerParallax::SaveBinary(NiStream* kStream) {
 // @f4 0x14282b140
 namespace ns_BSLightingShaderMaterialMultiLayerParallax_LoadBinary {
 uint64_t BSLightingShaderMaterialBase_LoadBinary();
-class DispatchInterface_34 {
+class NiBinaryStream {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
+    virtual uint64_t DoRead(uint64_t, uint32_t) = 0;
 };
 class DispatchInterface_55 {
 public:
@@ -9605,7 +9605,7 @@ public:
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
+    virtual uint64_t DoRead(uint64_t, uint32_t) = 0;
 };
 class DispatchInterface_76 {
 public:
@@ -9614,7 +9614,7 @@ public:
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
+    virtual uint64_t DoRead(uint64_t, uint32_t) = 0;
 };
 class DispatchInterface_97 {
 public:
@@ -9623,7 +9623,7 @@ public:
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
+    virtual uint64_t DoRead(uint64_t, uint32_t) = 0;
 };
 class DispatchInterface_be {
 public:
@@ -9632,29 +9632,29 @@ public:
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
+    virtual uint64_t DoRead(uint64_t, uint32_t) = 0;
 };
 
 uint64_t BSLightingShaderMaterialMultiLayerParallax_LoadBinary(uint64_t self, NiStream* kStream)
 {
     BSLightingShaderMaterialBase_LoadBinary();
     const uint64_t value2 = reinterpret_cast<uint64_t>(kStream->m_pkIstr);
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_34*>(value2)->Invoke(self + 0xd8, 4);
+    const uint64_t callResult2 = reinterpret_cast<NiBinaryStream*>(value2)->DoRead(self + 0xd8, 4);
     *reinterpret_cast<uint64_t*>(value2 + 0x8) = (*reinterpret_cast<const uint64_t*>(value2 + 0x8) + callResult2);
     const uint64_t value6 = reinterpret_cast<uint64_t>(kStream->m_pkIstr);
-    const uint64_t callResult3 = reinterpret_cast<DispatchInterface_55*>(value6)->Invoke(self + 0xdc, 4);
+    const uint64_t callResult3 = reinterpret_cast<DispatchInterface_55*>(value6)->DoRead(self + 0xdc, 4);
     *reinterpret_cast<uint64_t*>(value6 + 0x8) = (*reinterpret_cast<const uint64_t*>(value6 + 0x8) + callResult3);
     const uint64_t value10 = reinterpret_cast<uint64_t>(kStream->m_pkIstr);
-    const uint64_t callResult4 = reinterpret_cast<DispatchInterface_76*>(value10)->Invoke(self + 0xe0, 4);
+    const uint64_t callResult4 = reinterpret_cast<DispatchInterface_76*>(value10)->DoRead(self + 0xe0, 4);
     *reinterpret_cast<uint64_t*>(value10 + 0x8) = (*reinterpret_cast<const uint64_t*>(value10 + 0x8) + callResult4);
     const uint64_t value14 = reinterpret_cast<uint64_t>(kStream->m_pkIstr);
-    const uint64_t callResult5 = reinterpret_cast<DispatchInterface_97*>(value14)->Invoke(self + 0xe4, 4);
+    const uint64_t callResult5 = reinterpret_cast<DispatchInterface_97*>(value14)->DoRead(self + 0xe4, 4);
     *reinterpret_cast<uint64_t*>(value14 + 0x8) = (*reinterpret_cast<const uint64_t*>(value14 + 0x8) + callResult5);
     const uint32_t value18 = kStream->m_BSStreamHeader.uiVersion;
     if (!(value18 <= 0x4a)) {
         const uint64_t value19 = reinterpret_cast<uint64_t>(kStream->m_pkIstr);
         const uint64_t value20 = *reinterpret_cast<const uint64_t*>(value19);
-        const uint64_t callResult6 = reinterpret_cast<DispatchInterface_be*>(value19)->Invoke(self + 0xe8, 4);
+        const uint64_t callResult6 = reinterpret_cast<DispatchInterface_be*>(value19)->DoRead(self + 0xe8, 4);
         *reinterpret_cast<uint64_t*>(value19 + 0x8) = (*reinterpret_cast<const uint64_t*>(value19 + 0x8) + callResult6);
         return callResult6;
     }
@@ -10853,10 +10853,10 @@ struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
 };
-class DispatchInterface_bb {
+class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 
 extern uint64_t BSGraphics_gState_pDefaultTextureNormalMap_m_pObject;
@@ -10887,7 +10887,7 @@ void BSLightingShaderMaterialBase_LoadBaseTextures(uint64_t self, uint64_t apTex
                 const uint32_t atomicValue1781 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value1351)->value));
                 if (!(atomicValue1781 != 0)) {
                     const uint64_t value1841 = *reinterpret_cast<const uint64_t*>(value1351);
-                    reinterpret_cast<DispatchInterface_bb*>(value1351)->Invoke();
+                    reinterpret_cast<NiRefObject*>(value1351)->DeleteThis();
                 }
             }
         }
@@ -10906,10 +10906,10 @@ struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
 };
-class DispatchInterface_e9 {
+class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 
 extern uint64_t BSGraphics_gState_pDefaultTextureNormalMap_m_pObject;
@@ -10940,7 +10940,7 @@ void BSLightingShaderMaterialBase_LoadBaseTextures_BSResource(uint64_t self, uin
                 const uint32_t atomicValue2241 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value1811)->value));
                 if (!(atomicValue2241 != 0)) {
                     const uint64_t value2301 = *reinterpret_cast<const uint64_t*>(value1811);
-                    reinterpret_cast<DispatchInterface_e9*>(value1811)->Invoke();
+                    reinterpret_cast<NiRefObject*>(value1811)->DeleteThis();
                 }
             }
         }

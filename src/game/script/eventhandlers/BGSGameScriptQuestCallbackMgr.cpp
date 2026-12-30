@@ -156,9 +156,9 @@ class BSStorage : public BSIntrusiveRefCounted
 {
 public:
     virtual ~BSStorage();
-    virtual void Fn01();
-    virtual void Fn02();
-    virtual void Fn03();
+    virtual void GetSize();
+    virtual void GetPosition();
+    virtual void Seek();
     virtual BSStorageDefs::ErrorCode Read(unsigned __int64 auiNumBytes, char* apBytes) const; // slot 4
     template <class T> BSStorageDefs::ErrorCode Load(T& arValue) const
     {
@@ -1353,14 +1353,14 @@ struct Manager;
 
 extern Manager* BSTSingletonSDMBase_pinstanceS_GameVM;
 
-struct Source {
+struct IObjectHandlePolicy {
     virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual void Unk20();
-    virtual void Unk28();
-    virtual void Unk30();
+    virtual void HandleIsType();
+    virtual void GetHandleType();
+    virtual void IsHandleLoaded();
+    virtual void IsHandleObjectAvailable();
+    virtual void ShouldAttemptToCleanHandle();
+    virtual void EmptyHandle();
     virtual Result* Create(uint32_t type, Entry* entry);
 };
 
@@ -1382,7 +1382,7 @@ struct EntryArray {
 void GameVM_UnregisterForAllEvents_uint64(Manager* manager, Result* result);
 
 // Creates a type-0xA0 object from every entry and hands it to the manager.
-uint32_t BSTArray_ForEach_UnregisterAliasForEventsFunctor(EntryArray* array, Source** functor)
+uint32_t BSTArray_ForEach_UnregisterAliasForEventsFunctor(EntryArray* array, IObjectHandlePolicy** functor)
 {
     Entry** it = array->At(0);
     Entry** end = array->At(array->size);
@@ -1428,31 +1428,31 @@ extern "C" {
     bool __fastcall GameScript_QuestMgrInternal_WaitingOnProcessEventScripts_Save(void* val, void* stream);
 }
 
-struct WriteBuf {
-    uint64_t f0;
-    uint64_t f8;
-    uint8_t* cur;
+struct StreamBuffer {
+    uint64_t Capacity;
+    uint64_t Buffer;
+    uint8_t* pHead;
 };
 
-struct Stream {
+struct BSStorage {
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
+    virtual void GetSize();
+    virtual void GetPosition();
+    virtual void Seek();
+    virtual void Read();
     virtual int WriteRaw(uint32_t size, const void* data);
     uint64_t f08;
-    WriteBuf* buf;
-    bool buffered;
+    StreamBuffer* upStreamBuffer;
+    bool UseStreamBuffer;
 
     bool WriteU32(uint32_t v) {
-        if (buffered && buf) {
+        if (UseStreamBuffer && upStreamBuffer) {
             if (BSStorage_PrepareStreamBuffer(this, 4) != 0) {
                 return false;
             }
-            WriteBuf* b = buf;
-            *reinterpret_cast<uint32_t*>(b->cur) = v;
-            b->cur += 4;
+            StreamBuffer* b = upStreamBuffer;
+            *reinterpret_cast<uint32_t*>(b->pHead) = v;
+            b->pHead += 4;
             return true;
         }
         return WriteRaw(4, &v) == 0;
@@ -1463,7 +1463,7 @@ struct Ctx {
     bool ok;
     bool useAlt;
     uint8_t pad[6];
-    Stream* stream;
+    BSStorage* stream;
 };
 
 struct Entry {
@@ -1526,31 +1526,31 @@ extern "C" {
     bool __fastcall GameScript_WaitingOnQuestStageItemScripts_Save(void* val, void* stream);
 }
 
-struct WriteBuf {
-    uint64_t f0;
-    uint64_t f8;
-    uint8_t* cur;
+struct StreamBuffer {
+    uint64_t Capacity;
+    uint64_t Buffer;
+    uint8_t* pHead;
 };
 
-struct Stream {
+struct BSStorage {
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
+    virtual void GetSize();
+    virtual void GetPosition();
+    virtual void Seek();
+    virtual void Read();
     virtual int WriteRaw(uint32_t size, const void* data);
     uint64_t f08;
-    WriteBuf* buf;
-    bool buffered;
+    StreamBuffer* upStreamBuffer;
+    bool UseStreamBuffer;
 
     bool WriteU32(uint32_t v) {
-        if (buffered && buf) {
+        if (UseStreamBuffer && upStreamBuffer) {
             if (BSStorage_PrepareStreamBuffer(this, 4) != 0) {
                 return false;
             }
-            WriteBuf* b = buf;
-            *reinterpret_cast<uint32_t*>(b->cur) = v;
-            b->cur += 4;
+            StreamBuffer* b = upStreamBuffer;
+            *reinterpret_cast<uint32_t*>(b->pHead) = v;
+            b->pHead += 4;
             return true;
         }
         return WriteRaw(4, &v) == 0;
@@ -1561,7 +1561,7 @@ struct Ctx {
     bool ok;
     bool useAlt;
     uint8_t pad[6];
-    Stream* stream;
+    BSStorage* stream;
 };
 
 struct Entry {
@@ -1624,31 +1624,31 @@ extern "C" {
     bool __fastcall GameScript_QuestMgrInternal_WaitingOnQuestStageScripts_Save(void* val, void* stream);
 }
 
-struct WriteBuf {
-    uint64_t f0;
-    uint64_t f8;
-    uint8_t* cur;
+struct StreamBuffer {
+    uint64_t Capacity;
+    uint64_t Buffer;
+    uint8_t* pHead;
 };
 
-struct Stream {
+struct BSStorage {
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
+    virtual void GetSize();
+    virtual void GetPosition();
+    virtual void Seek();
+    virtual void Read();
     virtual int WriteRaw(uint32_t size, const void* data);
     uint64_t f08;
-    WriteBuf* buf;
-    bool buffered;
+    StreamBuffer* upStreamBuffer;
+    bool UseStreamBuffer;
 
     bool WriteU32(uint32_t v) {
-        if (buffered && buf) {
+        if (UseStreamBuffer && upStreamBuffer) {
             if (BSStorage_PrepareStreamBuffer(this, 4) != 0) {
                 return false;
             }
-            WriteBuf* b = buf;
-            *reinterpret_cast<uint32_t*>(b->cur) = v;
-            b->cur += 4;
+            StreamBuffer* b = upStreamBuffer;
+            *reinterpret_cast<uint32_t*>(b->pHead) = v;
+            b->pHead += 4;
             return true;
         }
         return WriteRaw(4, &v) == 0;
@@ -1659,7 +1659,7 @@ struct Ctx {
     bool ok;
     bool useAlt;
     uint8_t pad[6];
-    Stream* stream;
+    BSStorage* stream;
 };
 
 struct Entry {
@@ -1722,29 +1722,29 @@ extern "C" {
     bool __fastcall GameScript_QuestMgrInternal_WaitingOnQuestStartScripts_Save(void* val, void* stream);
 }
 
-struct WriteBuf {
+struct StreamBuffer {
     uint64_t f0;
     uint64_t f8;
     uint8_t* cur;
 };
 
-struct Stream {
+struct BSStorage {
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
+    virtual void GetSize();
+    virtual void GetPosition();
+    virtual void Seek();
+    virtual void Read();
     virtual int WriteRaw(uint32_t size, const void* data);
     uint64_t f08;
-    WriteBuf* buf;
-    bool buffered;
+    StreamBuffer* upStreamBuffer;
+    bool UseStreamBuffer;
 
     bool WriteU32(uint32_t v) {
-        if (buffered && buf) {
+        if (UseStreamBuffer && upStreamBuffer) {
             if (BSStorage_PrepareStreamBuffer(this, 4) != 0) {
                 return false;
             }
-            WriteBuf* b = buf;
+            StreamBuffer* b = upStreamBuffer;
             *reinterpret_cast<uint32_t*>(b->cur) = v;
             b->cur += 4;
             return true;
@@ -1757,7 +1757,7 @@ struct Ctx {
     bool ok;
     bool useAlt;
     uint8_t pad[6];
-    Stream* stream;
+    BSStorage* stream;
 };
 
 struct Entry {
@@ -2170,8 +2170,8 @@ struct EntryTable {
     uint32_t count;
     uint32_t field_08;
     uint32_t field_0c;
-    void* field_10;
-    void* field_18;
+    void* EntryPages_Root_pVoidPrev;
+    void* EntryPages_Root_pVoidNext;
     Entry* entries;
 };
 
@@ -2988,16 +2988,16 @@ Tracker::Tracker()
 
 // @f4 0x14134f6d0
 namespace ns_BSTArray_GameScript_ScriptWithStage_BSTArrayHeapAllocator_dtor {
-class Shared {
+class IVirtualMachine {
 public:
     virtual void Destroy(uint32_t flags);
-    int32_t refCount;
+    int32_t uiRefCount;
 };
 
 struct Slot {
     uint64_t unk00;
     uint64_t unk08;
-    Shared* object;
+    IVirtualMachine* object;
 };
 
 void BSTArrayBase_dtor(BSTArrayBase* base);
@@ -3016,9 +3016,9 @@ void SlotArray_BSTArray_GameScript_ScriptWithStage_BSTArrayHeapAllocator_dtor::B
             size_t n = count;
             Slot* slot = (Slot*)data;
             do {
-                Shared* object = slot->object;
+                IVirtualMachine* object = slot->object;
                 if (object) {
-                    if (_InterlockedDecrement((long*)&object->refCount) == 0)
+                    if (_InterlockedDecrement((long*)&object->uiRefCount) == 0)
                         object->Destroy(1);
                 }
                 ++slot;
@@ -3035,14 +3035,14 @@ void SlotArray_BSTArray_GameScript_ScriptWithStage_BSTArrayHeapAllocator_dtor::B
 
 // @f4 0x14134f750
 namespace ns_BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_dtor {
-struct RefCountedObject {
+struct IVirtualMachine {
     virtual void DeleteThis(uint32_t flags);
-    uint32_t refCount;
+    uint32_t uiRefCount;
 };
 
 struct RefCountedEntry {
     void* key;
-    RefCountedObject* value;
+    IVirtualMachine* value;
 };
 
 struct RefCountedArray {
@@ -3061,8 +3061,8 @@ void BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_dtor(RefCountedAr
             size_t remaining = count;
             RefCountedEntry* entry = static_cast<RefCountedEntry*>(array->allocator.data);
             do {
-                RefCountedObject* object = entry->value;
-                if (object && _InterlockedDecrement(reinterpret_cast<long*>(&object->refCount)) == 0) {
+                IVirtualMachine* object = entry->value;
+                if (object && _InterlockedDecrement(reinterpret_cast<long*>(&object->uiRefCount)) == 0) {
                     object->DeleteThis(1);
                 }
                 ++entry;
@@ -4983,10 +4983,10 @@ namespace ns_BSTArray_GameScript_ScriptWithStage_BSTArrayHeapAllocator_Clear {
 // src: reasoned name (BSTArray<T>::Clear(bool freeMemory) shape): releases the smart pointer (+0x10) of every 24-byte
 // entry, optionally frees the block, and empties the array.
 
-class SharedObject
+class IVirtualMachine
 {
 public:
-    virtual ~SharedObject();
+    virtual ~IVirtualMachine();
 
     volatile long refCount;   // 08
 };
@@ -5008,7 +5008,7 @@ struct Entry
 {
     void* unk00;                                     // 00
     void* unk08;                                     // 08
-    SmartPtr<SharedObject> object; // 10
+    SmartPtr<IVirtualMachine> object; // 10
 };
 
 class EntryArray : public BSTArrayHeapAllocator, public BSTArrayBase
@@ -5037,7 +5037,7 @@ void EntryArray::Clear(bool abFreeMemory)
 namespace ns_BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_Clear {
 // A reference-counted object whose first virtual slot releases it when the count
 // reaches zero.  src: reasoned name from the lock-decrement / virtual-release pattern
-struct RefCountedObject {
+struct IVirtualMachine {
     virtual void release(int freeStorage) = 0;
     volatile long refCount;             // +0x08
 };
@@ -5046,7 +5046,7 @@ struct RefCountedObject {
 // src: reasoned name from the array stride and pointer offset
 struct RefCountedElement {
     void* reserved;                     // +0x00
-    RefCountedObject* object;           // +0x08
+    IVirtualMachine* object;           // +0x08
 };
 
 // A BSTArray-like container: allocator block at 0x00 and element count at 0x10.
@@ -5066,7 +5066,7 @@ void BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_Clear(RefCountedA
         size_t n = available;
         RefCountedElement* elem = (RefCountedElement*)data;
         do {
-            RefCountedObject* object = elem->object;
+            IVirtualMachine* object = elem->object;
             if (object && _InterlockedDecrement(&object->refCount) == 0)
                 object->release(1);
             ++elem;
@@ -5231,7 +5231,7 @@ struct TableEntry {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptQuestCallbackMgr_5(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
@@ -5311,7 +5311,7 @@ struct TableEntry {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptQuestCallbackMgr_7(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
@@ -5348,7 +5348,7 @@ struct TableEntry {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptQuestCallbackMgr_8(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
@@ -6636,14 +6636,14 @@ void BSTSmartPointerIntrusiveRefCount_Release_WaitingOnQuestStartScripts(char* a
 
 // @f4 0x141352db0
 namespace ns_BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_Remove {
-struct Ref {
+struct IVirtualMachine {
     virtual void Destroy(uint32_t flags);
-    long refCount;
+    long uiRefCount;
 };
 
 struct Item {
     uint64_t unk00;
-    Ref* ptr;
+    IVirtualMachine* ptr;
 };
 
 struct Arr {
@@ -6660,11 +6660,11 @@ void BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_Remove(Arr* arr, 
         Item* it = arr->data;
         if (it) {
             if (size) {
-                Ref** pIt = &it->ptr;
+                IVirtualMachine** pIt = &it->ptr;
                 size_t i = size;
                 do {
-                    Ref* p = *pIt;
-                    if (p && _InterlockedDecrement(&p->refCount) == 0) {
+                    IVirtualMachine* p = *pIt;
+                    if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
                         p->Destroy(1);
                     }
                     pIt += 2;
@@ -6679,8 +6679,8 @@ void BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_Remove(Arr* arr, 
     if (aiHowMany) {
         size_t i = aiHowMany;
         do {
-            Ref* p = it->ptr;
-            if (p && _InterlockedDecrement(&p->refCount) == 0) {
+            IVirtualMachine* p = it->ptr;
+            if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
                 p->Destroy(1);
             }
             ++it;

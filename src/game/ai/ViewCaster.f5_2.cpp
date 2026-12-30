@@ -46,9 +46,9 @@ struct Node {
 };
 struct Reference;
 // Q14: unnamed slots keep the named virtuals at their table positions
-class ReferenceBase {
+class Actor {
   public:
-    virtual ~ReferenceBase();
+    virtual ~Actor();
     virtual void unknown_vfunc_001();
     virtual void unknown_vfunc_002();
     virtual void unknown_vfunc_003();
@@ -242,9 +242,9 @@ class ReferenceBase {
     virtual void unknown_vfunc_191();
     virtual bool IsDead(bool abNotEssential) const;
 };
-class KeywordForm {
+class TESObjectREFR {
   public:
-    virtual ~KeywordForm();
+    virtual ~TESObjectREFR();
     virtual bool HasKeyword(const void* apKeyword, const TBO_InstanceData* apInstance) const;
 };
 // Q14: unnamed slots keep the named virtual at its table position
@@ -302,7 +302,7 @@ struct Race {
     uint32_t unk1a8;
     unsigned unk1ac;
 };
-struct Reference : ReferenceBase {
+struct Reference : Actor {
     uint64_t sourceFiles;
     uint32_t formFlags, formID;
     uint16_t inGameFormFlags;
@@ -310,7 +310,7 @@ struct Reference : ReferenceBase {
     uint32_t unk1c;
     BSHandleRefObject handleRef;
     uint64_t unk30, unk38, unk40, unk48;
-    KeywordForm keywords;
+    TESObjectREFR keywords;
     uint64_t unk58, unk60, unk68, unk70, unk78, unk80, unk88, unk90, unk98, unka0, unka8, unkb0;
     void* parentCell;
     NiPoint3 angle;

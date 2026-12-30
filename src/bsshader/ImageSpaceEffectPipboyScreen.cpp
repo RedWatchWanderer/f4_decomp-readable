@@ -35,10 +35,10 @@ ImageSpaceEffectPipboyScreen* ImageSpaceEffectPipboyScreen_ctor(ImageSpaceEffect
 namespace ns_ImageSpaceEffectPipboyScreen_dtor {
 struct ImageSpaceEffectPipboyScreen;
 struct Object2;
-struct Object3;
+struct ImageSpaceEffectParam;
 struct Object4;
 struct NiTexture;
-struct Object6;
+struct NiRefObject;
 
 struct ImageSpaceEffectPipboyScreen
 {
@@ -51,16 +51,16 @@ struct ImageSpaceEffectPipboyScreen
     uint8_t pad3e[0xa];
     Object4* pTextures_m_pBase; // +0x48
     uint8_t pad50[0x60];
-    Object6* spScanlineTexture; // +0xb0
+    NiRefObject* spScanlineTexture; // +0xb0
     NiTexture* spVScanTexture; // +0xb8
 };
 
 struct Object2
 {
-    Object3* m0; // +0x0
+    ImageSpaceEffectParam* m0; // +0x0
 };
 
-struct Object3
+struct ImageSpaceEffectParam
 {
     virtual void* vf0(int);
 };
@@ -79,11 +79,11 @@ struct NiTexture
     int m_uiRefCount; // +0x8
 };
 
-struct Object6
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8; // +0x8
+    virtual void* DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -149,10 +149,10 @@ void ImageSpaceEffectPipboyScreen_dtor(ImageSpaceEffectPipboyScreen* apArg1)
     }
     if (apArg1->spScanlineTexture != 0)
     {
-        Object6* value15 = apArg1->spScanlineTexture;
-        if (_InterlockedDecrement((long*)&apArg1->spScanlineTexture->m8) == 0)
+        NiRefObject* value15 = apArg1->spScanlineTexture;
+        if (_InterlockedDecrement((long*)&apArg1->spScanlineTexture->m_uiRefCount) == 0)
         {
-            value15->vf1();
+            value15->DeleteThis();
         }
     }
     ImageSpaceEffect_dtor(apArg1);

@@ -492,13 +492,13 @@ struct LockGuard {
 
 struct IVMObjectBindInterface {
     virtual void vf0();
-    virtual void vf8();
-    virtual void vf10();
-    virtual void vf18();
-    virtual void vf20();
-    virtual void vf28();
-    virtual void vf30();
-    virtual void vf38();
+    virtual void GetBoundHandle();
+    virtual void TypeCanBeBound();
+    virtual void BindObject();
+    virtual void HandleLoadedBinding();
+    virtual void RemoveAllBoundObjects();
+    virtual void RemoveAllDiskLoadedBoundObjects();
+    virtual void HandleCObjectDeletion();
 };
 
 struct Entry {
@@ -524,7 +524,7 @@ extern void BSCRC32_GenerateCRC_uint64(uint32_t* out, void* key, uint32_t seed);
 extern void BSScript_ObjectBindPolicy_ClearBoundInfo(ObjectBindPolicy* self, void* key);
 
 void ObjectBindPolicy::HandleObjectDeletion(void* auiCObjHandle) {
-    p10->vf38();
+    p10->HandleCObjectDeletion();
     LockGuard guard(&lock);
     uint32_t h;
     BSCRC32_GenerateCRC_uint64(&h, auiCObjHandle, 0);
@@ -3006,89 +3006,89 @@ struct NamedObject
     BSFixedString name;  // 10
 };
 
-class TypeNameSource
+class IObjectHandlePolicy
 {
 public:
     virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
+    virtual void HandleIsType();
+    virtual void GetHandleType();
+    virtual void IsHandleLoaded();
+    virtual void IsHandleObjectAvailable();
+    virtual void ShouldAttemptToCleanHandle();
+    virtual void EmptyHandle();
+    virtual void GetHandleForObject();
+    virtual void HasParent();
+    virtual void GetParentHandle();
+    virtual void GetHandleScriptsMovedFrom();
+    virtual void GetSaveRemappedHandle();
+    virtual void GetObjectForHandle();
+    virtual void PersistHandle();
+    virtual void ReleaseHandle();
     virtual void GetTypeName(void* type, BSFixedString& name);  // slot 15
 };
 
-class TypeNameProvider
+class IVirtualMachine
 {
 public:
     virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
+    virtual void SetLoader();
+    virtual void SetLinkedCallback();
+    virtual void Update();
+    virtual void UpdateTasklets();
+    virtual void SetOverstressed();
+    virtual void IsCompletelyFrozen();
+    virtual void RegisterObjectType();
     virtual void Slot08();
     virtual void Slot09();
     virtual void Slot10();
     virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
-    virtual void Slot16();
-    virtual void Slot17();
-    virtual void Slot18();
-    virtual void Slot19();
-    virtual void Slot20();
-    virtual void Slot21();
+    virtual void GetTypeIDForScriptObject();
+    virtual void GetScriptObjectsWithATypeID();
+    virtual void GetParentNativeType();
+    virtual void TypeIsValid();
+    virtual void ReloadType();
+    virtual void TasksToJobs();
+    virtual void CalculateFullReloadList();
+    virtual void GetScriptStructType();
+    virtual void GetScriptStructTypeNoLoad();
+    virtual void GetChildStructTypes();
     virtual void Slot22();
     virtual void Slot23();
-    virtual void Slot24();
+    virtual void CreateStruct();
     virtual void Slot25();
     virtual void Slot26();
-    virtual void Slot27();
+    virtual void BindNativeMethod();
     virtual void Slot28();
     virtual void Slot29();
-    virtual void Slot30();
-    virtual void Slot31();
-    virtual void Slot32();
-    virtual void Slot33();
-    virtual void Slot34();
-    virtual void Slot35();
-    virtual void Slot36();
+    virtual void ForEachBoundObject();
+    virtual void FindBoundObject();
+    virtual void MoveBoundObjects();
+    virtual void ResetAllBoundObjects();
+    virtual void CastObject();
+    virtual void SetPropertyValue();
+    virtual void GetPropertyValue();
     virtual void Slot37();
     virtual void Slot38();
-    virtual void Slot39();
-    virtual void Slot40();
-    virtual void Slot41();
-    virtual void Slot42();
-    virtual void Slot43();
-    virtual void Slot44();
+    virtual void HandleImplementsEvent();
+    virtual void AddEventRelay();
+    virtual void RemoveEventRelay();
+    virtual void RemoveAllEventRelays();
+    virtual void SendEvent();
+    virtual void DispatchStaticCall();
     virtual void Slot45();
     virtual void Slot46();
-    virtual void Slot47();
-    virtual void Slot48();
-    virtual void Slot49();
-    virtual void Slot50();
-    virtual TypeNameSource* GetTypeNameSource();  // slot 51
+    virtual void DispatchUnboundMethodCall();
+    virtual void IsWaitingOnLatent();
+    virtual void ReturnFromLatent();
+    virtual void GetErrorLogger();
+    virtual IObjectHandlePolicy* GetTypeNameSource();  // slot 51
 };
 
 struct BindTarget
 {
     void* type;                    // 00
     NamedObject* script;           // 08
-    TypeNameProvider* provider;    // 10
+    IVirtualMachine* provider;    // 10
 };
 
 struct StructBindError
@@ -3146,89 +3146,89 @@ struct NamedObject {
     BSFixedString name;
 };
 
-struct VForm;
+struct IObjectHandlePolicy;
 
 // The object whose virtual function 51 hands back the form the object is attached to.
-struct VAttachedTo {
+struct IVirtualMachine {
     virtual void v00();
-    virtual void v01();
-    virtual void v02();
-    virtual void v03();
-    virtual void v04();
-    virtual void v05();
-    virtual void v06();
-    virtual void v07();
+    virtual void SetLoader();
+    virtual void SetLinkedCallback();
+    virtual void Update();
+    virtual void UpdateTasklets();
+    virtual void SetOverstressed();
+    virtual void IsCompletelyFrozen();
+    virtual void RegisterObjectType();
     virtual void v08();
     virtual void v09();
     virtual void v10();
     virtual void v11();
-    virtual void v12();
-    virtual void v13();
-    virtual void v14();
-    virtual void v15();
-    virtual void v16();
-    virtual void v17();
-    virtual void v18();
-    virtual void v19();
-    virtual void v20();
-    virtual void v21();
+    virtual void GetTypeIDForScriptObject();
+    virtual void GetScriptObjectsWithATypeID();
+    virtual void GetParentNativeType();
+    virtual void TypeIsValid();
+    virtual void ReloadType();
+    virtual void TasksToJobs();
+    virtual void CalculateFullReloadList();
+    virtual void GetScriptStructType();
+    virtual void GetScriptStructTypeNoLoad();
+    virtual void GetChildStructTypes();
     virtual void v22();
     virtual void v23();
-    virtual void v24();
+    virtual void CreateStruct();
     virtual void v25();
     virtual void v26();
-    virtual void v27();
+    virtual void BindNativeMethod();
     virtual void v28();
     virtual void v29();
-    virtual void v30();
-    virtual void v31();
-    virtual void v32();
-    virtual void v33();
-    virtual void v34();
-    virtual void v35();
-    virtual void v36();
+    virtual void ForEachBoundObject();
+    virtual void FindBoundObject();
+    virtual void MoveBoundObjects();
+    virtual void ResetAllBoundObjects();
+    virtual void CastObject();
+    virtual void SetPropertyValue();
+    virtual void GetPropertyValue();
     virtual void v37();
     virtual void v38();
-    virtual void v39();
-    virtual void v40();
-    virtual void v41();
-    virtual void v42();
-    virtual void v43();
-    virtual void v44();
+    virtual void HandleImplementsEvent();
+    virtual void AddEventRelay();
+    virtual void RemoveEventRelay();
+    virtual void RemoveAllEventRelays();
+    virtual void SendEvent();
+    virtual void DispatchStaticCall();
     virtual void v45();
     virtual void v46();
-    virtual void v47();
-    virtual void v48();
-    virtual void v49();
-    virtual void v50();
-    virtual VForm* v51();
+    virtual void DispatchUnboundMethodCall();
+    virtual void IsWaitingOnLatent();
+    virtual void ReturnFromLatent();
+    virtual void GetErrorLogger();
+    virtual IObjectHandlePolicy* v51();
 };
 
 // The form the script object is attached to.
-struct VForm {
+struct IObjectHandlePolicy {
     virtual void f00();
-    virtual void f01();
-    virtual void f02();
-    virtual void f03();
-    virtual void f04();
-    virtual void f05();
-    virtual void f06();
-    virtual void f07();
-    virtual void f08();
-    virtual void f09();
-    virtual void f10();
-    virtual void f11();
-    virtual void f12();
-    virtual void f13();
-    virtual void f14();
-    virtual void f15(void* target, BSFixedString* name);
+    virtual void HandleIsType();
+    virtual void GetHandleType();
+    virtual void IsHandleLoaded();
+    virtual void IsHandleObjectAvailable();
+    virtual void ShouldAttemptToCleanHandle();
+    virtual void EmptyHandle();
+    virtual void GetHandleForObject();
+    virtual void HasParent();
+    virtual void GetParentHandle();
+    virtual void GetHandleScriptsMovedFrom();
+    virtual void GetSaveRemappedHandle();
+    virtual void GetObjectForHandle();
+    virtual void PersistHandle();
+    virtual void ReleaseHandle();
+    virtual void ConvertHandleToString(void* target, BSFixedString* name);
 };
 
 // The script object the lambda walks.
 struct ScriptObject {
     void* attachedTo;        // +0x00  what the form is attached to
     NamedObject* name;       // +0x08  its name
-    VAttachedTo* owner;      // +0x10  the object that knows the attached form
+    IVirtualMachine* owner;      // +0x10  the object that knows the attached form
 };
 
 // The lambda's captured state.
@@ -3245,8 +3245,8 @@ void BGSGameScriptObjectBindPolicy_lambda_9ca7a24b_operator_call(BindState* stat
     BSFixedString sobjAttachedToString;
     char smsg[0x200];
 
-    VForm* form = (*state->script)->owner->v51();
-    form->f15((*state->script)->attachedTo, &sobjAttachedToString);
+    IObjectHandlePolicy* form = (*state->script)->owner->v51();
+    form->ConvertHandleToString((*state->script)->attachedTo, &sobjAttachedToString);
 
     FormatTextBuffer(smsg, sizeof(smsg), &str_warning_s_s_on_script_s_attached_to_s_ha,
                      *state->messageArg,
@@ -3301,20 +3301,20 @@ class IObjectHandlePolicy
 {
 public:
     virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
+    virtual void HandleIsType();
+    virtual void GetHandleType();
+    virtual void IsHandleLoaded();
+    virtual void IsHandleObjectAvailable();
+    virtual void ShouldAttemptToCleanHandle();
+    virtual void EmptyHandle();
+    virtual void GetHandleForObject();
+    virtual void HasParent();
+    virtual void GetParentHandle();
+    virtual void GetHandleScriptsMovedFrom();
+    virtual void GetSaveRemappedHandle();
+    virtual void GetObjectForHandle();
+    virtual void PersistHandle();
+    virtual void ReleaseHandle();
     virtual void ConvertHandleToString(uint64_t aHandle, BSFixedString& arString) const;   // slot 15 (name guessed)
 };
 

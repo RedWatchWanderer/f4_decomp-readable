@@ -38,10 +38,10 @@ public:
     virtual void ReservedSlot13() = 0;
     virtual void ReservedSlot14() = 0;
     virtual void ReservedSlot15() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t IncRefParticleShape(uint64_t) = 0;
 };
 uint64_t BSGeometry_SetRendererData(uint64_t, uint64_t);
-class DispatchInterface141bb6a10_63 {
+class IRendererResourceManager {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -60,7 +60,7 @@ public:
     virtual void ReservedSlot14() = 0;
     virtual void ReservedSlot15() = 0;
     virtual void ReservedSlot16() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t DecRefParticleShape(uint64_t) = 0;
 };
 
 extern uint64_t IRendererResourceManager_pInstance;
@@ -84,20 +84,20 @@ void NiParticles_CopyMembers(NiParticles* self, NiParticles* pDest)
         }
         const uint64_t value12 = IRendererResourceManager_pInstance;
         const uint64_t value13 = *reinterpret_cast<const uint64_t*>(value12);
-        const uint64_t callResult2 = reinterpret_cast<DispatchInterface141bb6a10_7f*>(value12)->Invoke(value11);
+        const uint64_t callResult2 = reinterpret_cast<DispatchInterface141bb6a10_7f*>(value12)->IncRefParticleShape(value11);
         const uint64_t value15 = reinterpret_cast<uint64_t>(self->pRendererData);
         const uint64_t callResult3 = BSGeometry_SetRendererData(reinterpret_cast<uint64_t>(pDest), value15);
         return;
     }
     const uint64_t value11 = IRendererResourceManager_pInstance;
     const uint64_t value12 = *reinterpret_cast<const uint64_t*>(value11);
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface141bb6a10_63*>(value11)->Invoke(value3);
+    const uint64_t callResult2 = reinterpret_cast<IRendererResourceManager*>(value11)->DecRefParticleShape(value3);
     const uint64_t value14 = reinterpret_cast<uint64_t>(self->pRendererData);
     if (value14 == 0) {
         return;
     }
     const uint64_t value15 = IRendererResourceManager_pInstance;
-    const uint64_t callResult3 = reinterpret_cast<DispatchInterface141bb6a10_7f*>(value15)->Invoke(value14);
+    const uint64_t callResult3 = reinterpret_cast<DispatchInterface141bb6a10_7f*>(value15)->IncRefParticleShape(value14);
     const uint64_t value18 = reinterpret_cast<uint64_t>(self->pRendererData);
     BSGeometry_SetRendererData(reinterpret_cast<uint64_t>(pDest), value18);
     return;
@@ -671,25 +671,25 @@ NiObject* NiParticles::CreateObject()
 
 // @f4 0x141bb6ff0
 namespace ns_NiParticles_dtor {
-class NiParticles_dtor_Manager {
+class IRendererResourceManager {
 public:
     virtual void Unknown00();
     virtual void Unknown01();
     virtual void Unknown02();
     virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Unknown07();
+    virtual void CreateTriShapeRendererData();
+    virtual void CreateSubIndexTriShape();
+    virtual void IncRefTriShape();
+    virtual void DecRefTriShape();
     virtual void Unknown08();
     virtual void Unknown09();
-    virtual void Unknown10();
-    virtual void Unknown11();
-    virtual void Unknown12();
-    virtual void Unknown13();
-    virtual void Unknown14();
-    virtual void Unknown15();
-    virtual void Unknown16();
+    virtual void IncRefDynamicTriShape();
+    virtual void DecRefDynamicTriShape();
+    virtual void ConvertBSTriShapeToBSDynamicTriShape();
+    virtual void ApplyMaterials();
+    virtual void SetTriShapeStreamDynamicFlags();
+    virtual void CreateParticleShape();
+    virtual void IncRefParticleShape();
     virtual void Release(void* block);
 };
 
@@ -712,7 +712,7 @@ void BSGeometry_SetRendererData(NiParticles* object, int flag);
 void BSGeometry_dtor(NiParticles* object);
 
 extern void* NiParticles_vftable[];
-extern NiParticles_dtor_Manager* IRendererResourceManager_pInstance;
+extern IRendererResourceManager* IRendererResourceManager_pInstance;
 
 // Destructor: releases the particle block and the shared reference, then runs the base destructor.
 void NiParticles_dtor(NiParticles* object)

@@ -16,14 +16,14 @@ void cleanupLoadedObjecthkpHingeLimitsDataAtoms() {
 namespace ns_cleanupLoadedObjecthkpHingeLimitsData {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkpHingeLimitsData;
 
-struct Object
+struct hkpHingeLimitsData
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkpHingeLimitsData(Object* p)
+void cleanupLoadedObjecthkpHingeLimitsData(hkpHingeLimitsData* p)
 {
     p->vf0(0);
 }

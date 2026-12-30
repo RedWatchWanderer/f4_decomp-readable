@@ -685,16 +685,16 @@ void* ScalarDeletingDestructor(NiPick::Results* object, unsigned int flags)
 namespace ns_NiPick_Results_ClearArray {
 void NiBSScrapAdapter_DeallocateFromScrap(void*);
 
-struct RefObj
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     volatile long refCount;
 };
 
 struct Record
 {
-    RefObj* first;
+    NiRefObject* first;
 };
 
 struct NiPick
@@ -715,37 +715,37 @@ void NiPick::Results::ClearArray(bool release)
     {
         Record* record = (*(Record***)(this + 8))[i];
 
-        RefObj* first = record->first;
+        NiRefObject* first = record->first;
         if (first)
         {
             record->first = 0;
             long count0 = _InterlockedDecrement(&first->refCount);
             if (count0 == 0)
-                first->vf1();
+                first->DeleteThis();
         }
 
-        RefObj* second = *(RefObj**)((uint8_t*)record + 0x30);
+        NiRefObject* second = *(NiRefObject**)((uint8_t*)record + 0x30);
         if (second)
         {
-            *(RefObj**)((uint8_t*)record + 0x30) = 0;
+            *(NiRefObject**)((uint8_t*)record + 0x30) = 0;
             if (_InterlockedDecrement(&second->refCount) == 0)
-                second->vf1();
+                second->DeleteThis();
         }
 
         record = (*(Record***)(this + 8))[i];
 
-        second = *(RefObj**)((uint8_t*)record + 0x30);
+        second = *(NiRefObject**)((uint8_t*)record + 0x30);
         if (second)
         {
             if (_InterlockedDecrement(&second->refCount) == 0)
-                second->vf1();
+                second->DeleteThis();
         }
 
         first = record->first;
         if (first)
         {
             if (_InterlockedDecrement(&first->refCount) == 0)
-                first->vf1();
+                first->DeleteThis();
         }
 
         NiBSScrapAdapter_DeallocateFromScrap((*(Record***)(this + 8))[i]);

@@ -439,48 +439,48 @@ inline long AtomicDecrement(volatile long* value)
 }
 
 
-class RefObject
+class NiRefObject
 {
 public:
-    virtual ~RefObject() throw();
+    virtual ~NiRefObject() throw();
     virtual void DeleteThis() throw();
-    long refCount;                  // 0x08
+    long m_uiRefCount;                  // 0x08
 };
 
 struct Source;
-RefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(Source* source) throw();
+NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(Source* source) throw();
 void AITimer_LoadGame(void* target, Source* source) throw();
 
 struct CombatBehaviorHover
 {
     void CombatBehaviorHover_LoadGame(Source* source);
 
-    RefObject* spPath;     // 0x00
-    RefObject* spAimController;    // 0x08
+    NiRefObject* spPath;     // 0x00
+    NiRefObject* spAimController;    // 0x08
     char partA[8];                  // 0x10
     char partB[8];                  // 0x18
 };
 
 void CombatBehaviorHover::CombatBehaviorHover_LoadGame(Source* apLoadGameBuffer)
 {
-    RefObject* a = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
-    RefObject* old = spPath;
+    NiRefObject* a = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
+    NiRefObject* old = spPath;
     if (old != a)
     {
         if (a)
-            _InterlockedIncrement(&a->refCount);
+            _InterlockedIncrement(&a->m_uiRefCount);
         spPath = a;
-        if (old && AtomicDecrement(&old->refCount) == 0)
+        if (old && AtomicDecrement(&old->m_uiRefCount) == 0)
             old->DeleteThis();
     }
-    RefObject* b = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
+    NiRefObject* b = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
     old = spAimController;
     if (old != b)
     {
         if (b)
-            _InterlockedIncrement(&b->refCount);
+            _InterlockedIncrement(&b->m_uiRefCount);
         spAimController = b;
-        if (old && AtomicDecrement(&old->refCount) == 0)
+        if (old && AtomicDecrement(&old->m_uiRefCount) == 0)
             old->DeleteThis();
     }
     AITimer_LoadGame(partA, apLoadGameBuffer);
@@ -585,7 +585,7 @@ void CombatBehaviorGroundAttack_SaveGame(void* apArg1, void* apSaveGameBuffer)
 // @f4 0x141150c60
 namespace ns_CombatBehaviorGroundAttack_LoadGame {
 // An object shared through a reference count; the count sits at +8 and the second virtual function destroys it.
-class SharedObject {
+class NiRefObject {
 public:
     virtual void Unk00() throw();
     virtual void Destroy() throw();
@@ -607,9 +607,9 @@ private:
 
 // Holds one reference to a SharedObject.
 struct SharedHandle {
-    void Assign(SharedObject* other) throw()
+    void Assign(NiRefObject* other) throw()
     {
-        SharedObject* previous = object;
+        NiRefObject* previous = object;
         if (previous != other) {
             if (other) {
                 other->AddReference();
@@ -621,13 +621,13 @@ struct SharedHandle {
         }
     }
 
-    SharedObject* object;
+    NiRefObject* object;
 };
 
 struct Source;
 
 
-SharedObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(Source* source) throw();
+NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(Source* source) throw();
 void AITimer_LoadGame(Tail* tail, Source* source) throw();
 
 struct CombatBehaviorGroundAttack {
@@ -1457,20 +1457,20 @@ inline long AtomicDecrement(volatile long* value)
 
 
 // Intrusively reference-counted object (count at +8, DeleteThis in slot 1).
-class RefCounted
+class NiRefObject
 {
 public:
     virtual void Unk00();
     virtual void DeleteThis();      // 0x08
 
-    void IncRef() { _InterlockedIncrement((long*)&refCount); }
+    void IncRef() { _InterlockedIncrement((long*)&m_uiRefCount); }
     void DecRef()
     {
-        if (AtomicDecrement((long*)&refCount) == 0)
+        if (AtomicDecrement((long*)&m_uiRefCount) == 0)
             DeleteThis();
     }
 
-    uint32_t refCount;              // 0x08
+    uint32_t m_uiRefCount;              // 0x08
 };
 
 template <class T>
@@ -1496,7 +1496,7 @@ public:
 
 struct SaveStream;
 
-RefCounted* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(SaveStream* stream);       // reads a saved object reference
+NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(SaveStream* stream);       // reads a saved object reference
 void AITimer_LoadGame(void* value, SaveStream* stream);
 void BGSLoadGameBuffer_LoadDataEndian(SaveStream* stream, void* buffer, uint32_t size, uint32_t elementSize);
 
@@ -1504,9 +1504,9 @@ struct CombatBehaviorFlyingAttack
 {
     void CombatBehaviorFlyingAttack_LoadGame(SaveStream* stream);
 
-    SmartPointer<RefCounted> first;     // 0x00
-    SmartPointer<RefCounted> second;    // 0x08
-    SmartPointer<RefCounted> third;     // 0x10
+    SmartPointer<NiRefObject> first;     // 0x00
+    SmartPointer<NiRefObject> second;    // 0x08
+    SmartPointer<NiRefObject> third;     // 0x10
     float position[3];                                      // 0x18
     char value24[0x4];                                      // 0x24
 };
@@ -1751,9 +1751,9 @@ namespace ns_DiveBombPathController_SaveGame {
 class DiveBombSaveBuffer;
 
 // src: modding community (BSHandleRefObject: reference count in the low 10 bits at +8, DeleteThis is vtable slot 1)
-class DiveBombHandleRefObject {
+class NiRefObject {
 public:
-    virtual ~DiveBombHandleRefObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
 
     volatile long handleRefCount;  // 08
@@ -1762,7 +1762,7 @@ public:
 // src: modding community (TESObjectREFR: its BSHandleRefObject base at +0x20)
 struct DiveBombReference {
     uint8_t unk00[0x20];
-    DiveBombHandleRefObject handleRef;  // 20
+    NiRefObject handleRef;  // 20
 };
 
 // src: modding community (an NiPointer to a reference, filled by the handle lookup)
@@ -1774,7 +1774,7 @@ struct DiveBombReferencePointer {
 inline void ReleaseDiveBombReference(DiveBombReference* reference) throw()
 {
     if (reference) {
-        DiveBombHandleRefObject* ref = &reference->handleRef;
+        NiRefObject* ref = &reference->handleRef;
         if ((_InterlockedDecrement(&ref->handleRefCount) & 0x3FF) == 0) {
             ref->DeleteThis();
         }
@@ -4371,25 +4371,25 @@ template CombatBehaviorTreeNode* CombatBehaviorTreeNodeObject<CombatBehaviorTake
 namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorDiveBomb {
 // CombatBehaviorStack_Deallocate_CombatBehaviorDiveBomb: pops the top 8-byte entry off a byte stack, releasing the reference it holds.
 
-struct StackRefObject
+struct NiRefObject
 {
     virtual void Unk_00();
     virtual void DeleteThis();
 
-    long refCount;
+    long m_uiRefCount;
 };
 
 struct StackEntry
 {
     ~StackEntry()
     {
-        StackRefObject* held = ref;
-        if (held && _InterlockedDecrement(&held->refCount) == 0) {
+        NiRefObject* held = ref;
+        if (held && _InterlockedDecrement(&held->m_uiRefCount) == 0) {
             held->DeleteThis();
         }
     }
 
-    StackRefObject* ref;
+    NiRefObject* ref;
 };
 
 struct CombatBehaviorStack
@@ -4413,17 +4413,17 @@ void CombatBehaviorStack::CombatBehaviorStack_Deallocate_CombatBehaviorDiveBomb(
 namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorGroundAttack {
 // A reference-counted object.  The first virtual slot is unused here; the
 // engine's DeleteThis is the second slot, which is what the listing calls.
-class RefObject {
+class NiRefObject {
 public:
     virtual void AddRef();
     virtual void DeleteThis();
-    uint32_t refCount;
+    uint32_t m_uiRefCount;
 };
 
 // One 24-byte record held at the end of the byte-sized stack.
 struct Entry {
-    RefObject* first;
-    RefObject* second;
+    NiRefObject* first;
+    NiRefObject* second;
     void* payload;
 };
 
@@ -4437,10 +4437,10 @@ struct CombatBehaviorStack {
 
 extern uint32_t CombatBehaviorTrackedFlightAction_uiActiveCount;
 
-static inline void ReleaseObject(RefObject* object)
+static inline void ReleaseObject(NiRefObject* object)
 {
     if (object) {
-        long count = _InterlockedDecrement((long*)&object->refCount);
+        long count = _InterlockedDecrement((long*)&object->m_uiRefCount);
         if (count == 0)
             object->DeleteThis();
     }
@@ -4460,7 +4460,7 @@ void CombatBehaviorStack::Deallocate()
 namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorHover {
 struct CombatBehaviorStack;
 struct Object2;
-struct Object3;
+struct NiRefObject;
 struct Object4;
 
 struct CombatBehaviorStack
@@ -4474,10 +4474,10 @@ struct CombatBehaviorStack
 struct Object2
 {
     Object4* m0; // +0x0
-    Object3* m8; // +0x8
+    NiRefObject* m8; // +0x8
 };
 
-struct Object3
+struct NiRefObject
 {
     virtual void vf0();
     virtual void vf1();
@@ -4499,7 +4499,7 @@ void CombatBehaviorStack::Deallocate()
     Object2* sub = (Object2*)((uint8_t*)pBuffer + ((unsigned __int64)(unsigned int)(uiSize - 0x20)));
     if (sub->m8 != 0)
     {
-        Object3* value2 = sub->m8;
+        NiRefObject* value2 = sub->m8;
         long count0 = _InterlockedDecrement((long*)&sub->m8->m8);
         if (count0 == 0)
         {
@@ -4523,17 +4523,17 @@ void CombatBehaviorStack::Deallocate()
 namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorLand {
 // A reference-counted object.  The first virtual slot is unused here; the
 // engine's DeleteThis is the second slot, which is what the listing calls.
-class RefObject {
+class NiRefObject {
 public:
     virtual void AddRef();
     virtual void DeleteThis();
-    uint32_t refCount;
+    uint32_t m_uiRefCount;
 };
 
 // One 24-byte record held at the end of the byte-sized stack.
 struct Entry {
-    RefObject* first;
-    RefObject* second;
+    NiRefObject* first;
+    NiRefObject* second;
     void* payload;
 };
 
@@ -4547,10 +4547,10 @@ struct CombatBehaviorStack {
 
 extern uint32_t CombatBehaviorTrackedFlightAction_CombatBehaviorLand_uiActiveCount;
 
-static inline void ReleaseObject(RefObject* object)
+static inline void ReleaseObject(NiRefObject* object)
 {
     if (object) {
-        long count = _InterlockedDecrement((long*)&object->refCount);
+        long count = _InterlockedDecrement((long*)&object->m_uiRefCount);
         if (count == 0)
             object->DeleteThis();
     }
@@ -4570,17 +4570,17 @@ void CombatBehaviorStack::Deallocate()
 namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorLandNearby {
 // A reference-counted object.  The first virtual slot is unused here; the
 // engine's DeleteThis is the second slot, which is what the listing calls.
-class RefObject {
+class NiRefObject {
 public:
     virtual void AddRef();
     virtual void DeleteThis();
-    uint32_t refCount;
+    uint32_t m_uiRefCount;
 };
 
 // One 24-byte record held at the end of the byte-sized stack.
 struct Entry {
-    RefObject* first;
-    RefObject* second;
+    NiRefObject* first;
+    NiRefObject* second;
     void* payload;
 };
 
@@ -4594,10 +4594,10 @@ struct CombatBehaviorStack {
 
 extern uint32_t CombatBehaviorTrackedFlightAction_CombatBehaviorLand_uiActiveCount;
 
-static inline void ReleaseObject(RefObject* object)
+static inline void ReleaseObject(NiRefObject* object)
 {
     if (object) {
-        long count = _InterlockedDecrement((long*)&object->refCount);
+        long count = _InterlockedDecrement((long*)&object->m_uiRefCount);
         if (count == 0)
             object->DeleteThis();
     }
@@ -4824,25 +4824,25 @@ void ScatterTable::BSTScatterTableBase_ForEachImpl_FindPerchFunctor(const FindPe
 
 // @f4 0x141156b80
 namespace ns_CombatObjectT_Load_CombatTargetSelectorFixed {
-struct RefCounted
+struct NiRefObject
 {
 	virtual void* Dtor(unsigned int auiFlags);
 	virtual void DeleteThis();
-	long iRefCount;
+	long m_uiRefCount;
 };
 
-RefCounted* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(void* apThis);
+NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(void* apThis);
 
-void CombatObjectT_Load_CombatTargetSelectorFixed(void* apLoadGameBuffer, RefCounted** arspCombatObject)
+void CombatObjectT_Load_CombatTargetSelectorFixed(void* apLoadGameBuffer, NiRefObject** arspCombatObject)
 {
-	RefCounted* pNew = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
-	RefCounted* pOld = *arspCombatObject;
+	NiRefObject* pNew = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
+	NiRefObject* pOld = *arspCombatObject;
 	if (pOld != pNew)
 	{
 		if (pNew)
-			_InterlockedIncrement(&pNew->iRefCount);
+			_InterlockedIncrement(&pNew->m_uiRefCount);
 		*arspCombatObject = pNew;
-		if (pOld && !_InterlockedDecrement(&pOld->iRefCount))
+		if (pOld && !_InterlockedDecrement(&pOld->m_uiRefCount))
 			pOld->DeleteThis();
 	}
 }
@@ -9562,13 +9562,13 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorFlyingAttack_Exit(void*, voi
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGroundAttack_Exit {
 extern int32_t CombatBehaviorTrackedFlightAction_uiActiveCount;
 
-struct RefObject {
+struct NiRefObject {
     virtual void Dummy0();
     virtual void DeleteThis();
-    long refCount;
+    long m_uiRefCount;
 
     void DecRef() {
-        long count = _InterlockedDecrement(&refCount);
+        long count = _InterlockedDecrement(&m_uiRefCount);
         if (count == 0) {
             DeleteThis();
         }
@@ -9576,8 +9576,8 @@ struct RefObject {
 };
 
 struct StackEntry {
-    RefObject* first;
-    RefObject* second;
+    NiRefObject* first;
+    NiRefObject* second;
     uint64_t extra;
 };
 
@@ -9603,15 +9603,15 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorGroundAttack_Exit(void* self
 
 // @f4 0x14115a020
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorHover_Exit {
-struct Counted {
+struct NiRefObject {
     virtual void Unk00();
     virtual void Destroy();
-    uint32_t refCount;
+    uint32_t m_uiRefCount;
 };
 
 struct Element {
-    Counted* first;   // 00
-    Counted* second;  // 08
+    NiRefObject* first;   // 00
+    NiRefObject* second;  // 08
     void* unk10;
     void* unk18;
 };
@@ -9664,15 +9664,15 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorHover_Exit(void* unused, Com
 {
     CombatBehaviorHover_Exit(stack->Stack_pBuffer + stack->uiStackPosition);
     Element* e = (Element*)(stack->Stack_pBuffer + (stack->Stack_uiSize - 0x20));
-    Counted* second = e->second;
+    NiRefObject* second = e->second;
     if (second) {
-        uint32_t remaining = _InterlockedDecrement((long*)&second->refCount);
+        uint32_t remaining = _InterlockedDecrement((long*)&second->m_uiRefCount);
         if (remaining == 0)
             second->Destroy();
     }
-    Counted* first = e->first;
+    NiRefObject* first = e->first;
     if (first) {
-        uint32_t remaining = _InterlockedDecrement((long*)&first->refCount);
+        uint32_t remaining = _InterlockedDecrement((long*)&first->m_uiRefCount);
         if (remaining == 0)
             first->Destroy();
     }
@@ -9685,13 +9685,13 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorHover_Exit(void* unused, Com
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorLand_Exit {
 extern int32_t CombatBehaviorTrackedFlightAction_CombatBehaviorLand_uiActiveCount;
 
-struct RefObject {
+struct NiRefObject {
     virtual void Dummy0();
     virtual void DeleteThis();
-    long refCount;
+    long m_uiRefCount;
 
     void DecRef() {
-        long count = _InterlockedDecrement(&refCount);
+        long count = _InterlockedDecrement(&m_uiRefCount);
         if (count == 0) {
             DeleteThis();
         }
@@ -9699,8 +9699,8 @@ struct RefObject {
 };
 
 struct StackEntry {
-    RefObject* first;
-    RefObject* second;
+    NiRefObject* first;
+    NiRefObject* second;
     uint64_t extra;
 };
 
@@ -9728,13 +9728,13 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorLand_Exit(void* self, Combat
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorLandNearby_Exit {
 extern int32_t CombatBehaviorTrackedFlightAction_CombatBehaviorLand_uiActiveCount;
 
-struct RefObject {
+struct NiRefObject {
     virtual void Dummy0();
     virtual void DeleteThis();
-    long refCount;
+    long m_uiRefCount;
 
     void DecRef() {
-        long count = _InterlockedDecrement(&refCount);
+        long count = _InterlockedDecrement(&m_uiRefCount);
         if (count == 0) {
             DeleteThis();
         }
@@ -9742,8 +9742,8 @@ struct RefObject {
 };
 
 struct StackEntry {
-    RefObject* first;
-    RefObject* second;
+    NiRefObject* first;
+    NiRefObject* second;
     uint64_t extra;
 };
 

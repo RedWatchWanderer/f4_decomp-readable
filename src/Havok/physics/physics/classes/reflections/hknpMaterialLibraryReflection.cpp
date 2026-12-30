@@ -37,14 +37,14 @@ void finishLoadedObjecthknpMaterialLibrary(Object* p)
 namespace ns_cleanupLoadedObjecthknpMaterialLibrary {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hknpMaterialLibrary;
 
-struct Object
+struct hknpMaterialLibrary
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthknpMaterialLibrary(Object* p)
+void cleanupLoadedObjecthknpMaterialLibrary(hknpMaterialLibrary* p)
 {
     p->vf0(0);
 }

@@ -26,15 +26,15 @@ void finishLoadedObjecthknpVehicleDefaultSuspension(void* p)
 
 // @f4 0x141e08e20
 namespace ns_cleanupLoadedObjecthknpVehicleDefaultSuspension {
-struct Object;
+struct hknpVehicleDefaultSuspension;
 
-struct Object
+struct hknpVehicleDefaultSuspension
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthknpVehicleDefaultSuspension(Object* p)
+void cleanupLoadedObjecthknpVehicleDefaultSuspension(hknpVehicleDefaultSuspension* p)
 {
     p->vf0(0);
 }
@@ -214,13 +214,13 @@ template struct hkArray<Elem>;
 namespace ns_hknpVehicleDefaultSuspension_dtor {
 class Allocator;
 
-class LocalAllocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 extern Allocator hkContainerHeapAllocator_s_alloc;
@@ -246,8 +246,8 @@ static void FreeBlock(BufferBlock* block, uint32_t itemSize)
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * itemSize;
-        LocalAllocator* allocator = reinterpret_cast<LocalAllocator*>(&hkContainerHeapAllocator_s_alloc);
-        allocator->unk20(block->data, bytes);
+        hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc);
+        allocator->bufFree(block->data, bytes);
     }
     block->data = 0;
     block->count = static_cast<int32_t>(0x80000000u);
@@ -265,13 +265,13 @@ void hknpVehicleDefaultSuspension_dtor(hknpVehicleDefaultSuspension* object)
 namespace ns_hknpVehicleSuspension_dtor {
 class Allocator;
 
-class LocalAllocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 extern Allocator hkContainerHeapAllocator_s_alloc;
@@ -296,8 +296,8 @@ void hknpVehicleSuspension_dtor(hknpVehicleSuspension* object)
     {
         uint32_t entryCount = static_cast<uint32_t>(object->m_wheelParams_m_capacityAndFlags) & 0x3fffffffu;
         uint32_t bytes = entryCount * 48;
-        LocalAllocator* allocator = reinterpret_cast<LocalAllocator*>(&hkContainerHeapAllocator_s_alloc);
-        allocator->unk20(object->m_wheelParams_m_data, bytes);
+        hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc);
+        allocator->bufFree(object->m_wheelParams_m_data, bytes);
     }
     object->m_wheelParams_m_data = 0;
     object->m_wheelParams_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);

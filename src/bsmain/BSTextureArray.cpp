@@ -639,11 +639,11 @@ struct VolatileSlot
 
 struct LoadDesc
 {
-    uint32_t m0; // +0x0
-    uint32_t m4; // +0x4
-    uint32_t m8; // +0x8
-    uint32_t mc; // +0xc
-    uint32_t m10; // +0x10
+    uint32_t ID_uiFile; // +0x0
+    uint32_t ID_uiExt; // +0x4
+    uint32_t ID_uiDir; // +0x8
+    uint32_t uiIndex; // +0xc
+    uint32_t uiPriority; // +0x10
     uint32_t m14; // +0x14
 };
 extern "C" unsigned char BSTextureArray_StaticTexture_LoadSliceFromDesc(__int64, __int64, __int64);
@@ -2316,7 +2316,7 @@ namespace ns_BSTextureArray_MasterTexture_AddDataFromTexture_BSGraphics {
 struct TextureDevice;
 struct TextureSource;
 struct Texture;
-struct TextureArray;
+struct MasterTexture;
 
 struct TextureLock
 {
@@ -2328,7 +2328,7 @@ struct TextureCopyContext
 {
     TextureSource* source;
     Texture* destination;
-    TextureArray* array;
+    MasterTexture* array;
 };
 
 struct Texture
@@ -2344,7 +2344,7 @@ void BSReadWriteLock_LockForWrite(TextureLock* lock);
 void BSReadWriteLock_UnlockWrite(TextureLock* lock);
 Texture* BSGraphics_Renderer_CreateTextureArrayEmpty_Texture(TextureDevice* device, TextureSource* source, uint32_t layers);
 bool BSGraphics_Renderer_CanTextureDegrade(TextureDevice* device, Texture* texture);
-int32_t BSTextureArray_MasterTexture_AddDataFromTexture_lambda_8b65be40(TextureArray* array, const void* key, const TextureCopyContext& copy);
+int32_t BSTextureArray_MasterTexture_AddDataFromTexture_lambda_8b65be40(MasterTexture* array, const void* key, const TextureCopyContext& copy);
 
 struct TextureArrayTail
 {
@@ -2371,7 +2371,7 @@ struct TextureLockGuard
     }
 };
 
-struct TextureArray
+struct MasterTexture
 {
     const void* vtable;
     uint32_t referenceCount;
@@ -2391,7 +2391,7 @@ struct TextureArray
     int32_t BSTextureArray_MasterTexture_AddDataFromTexture_BSGraphics(const void* key, TextureSource* source);
 };
 
-int32_t TextureArray::BSTextureArray_MasterTexture_AddDataFromTexture_BSGraphics(const void* arID, TextureSource* apRendererTexture)
+int32_t MasterTexture::BSTextureArray_MasterTexture_AddDataFromTexture_BSGraphics(const void* arID, TextureSource* apRendererTexture)
 {
     TextureLockGuard guard;
     guard.Enter(&ArrayState().lock);
@@ -5417,20 +5417,20 @@ void MasterTexture::DeallocateEntry(PhysicalEntry* apEntry) {
 
 // @f4 0x141cebad0
 namespace ns_BSTArray_DestructItems_BSTextureArray {
-struct RefCounted
+struct NiRefObject
 {
 	virtual void* Dtor(unsigned int auiFlags);
 	virtual void DeleteThis();
-	long iRefCount;
+	long m_uiRefCount;
 };
 
-void BSTArray_DestructItems_BSTextureArray(RefCounted*** apThis, unsigned int aiStartIndex, unsigned int aiCount)
+void BSTArray_DestructItems_BSTextureArray(NiRefObject*** apThis, unsigned int aiStartIndex, unsigned int aiCount)
 {
-	RefCounted** ppEntry = *apThis + aiStartIndex;
+	NiRefObject** ppEntry = *apThis + aiStartIndex;
 	for (unsigned int i = 0; i < aiCount; ++i)
 	{
-		RefCounted* pObject = ppEntry[i];
-		if (pObject && !_InterlockedDecrement(&pObject->iRefCount))
+		NiRefObject* pObject = ppEntry[i];
+		if (pObject && !_InterlockedDecrement(&pObject->m_uiRefCount))
 			pObject->DeleteThis();
 	}
 }

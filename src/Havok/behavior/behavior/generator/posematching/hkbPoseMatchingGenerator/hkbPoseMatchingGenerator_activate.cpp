@@ -61,14 +61,14 @@ public:
     virtual const hkaSkeleton* getSkeleton() const;
 };
 
-class hkbBoneIndexRemapper {
+class BSIRagdollDriverSingleton {
 public:
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
+    virtual void TransformWorldSpacePoseToCharacterWorldSpaceImpl();
+    virtual void TransformCharacterWorldSpacePoseToWorldSpaceImpl();
     virtual hkInt16 remap(const hkbContext& context, hkInt16 boneIndex);
 };
-extern hkbBoneIndexRemapper* BSIRagdollDriverSingleton_pInstanceS;
+extern BSIRagdollDriverSingleton* BSIRagdollDriverSingleton_pInstanceS;
 
 class hkbCharacterData {
 public:

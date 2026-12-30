@@ -55,7 +55,7 @@ extern void BSCRC32_GenerateCRC(unsigned int &aiCRC, void const *__restrict apDa
 extern void *NiAVObject_operator_new(unsigned __int64 blocksize);
 
 
-class TextureSet : public NiRefObject {
+class BSTextureSet : public NiRefObject {
 public:
   virtual void t2();
   virtual void t3();
@@ -99,16 +99,16 @@ public:
   virtual const char *GetTexturePath(unsigned index);
 };
 
-class MaterialBase {
+class BSLightingShaderMaterial {
 public:
   virtual void v0();
-  virtual void v1();
-  virtual void v2();
-  virtual void v3();
-  virtual void v4();
+  virtual void Create();
+  virtual void CopyMembers();
+  virtual void ComputeCRC32();
+  virtual void GetDefault();
   virtual int GetType();
   char pad8[0x70];
-  TextureSet *textureSet;
+  BSTextureSet *spTextureSet;
 };
 
 __declspec(align(16)) class NiAVObject : public NiRefObject {
@@ -182,7 +182,7 @@ public:
 
 struct ShaderProperty : NiAVObject {
   char pad38[0x20];
-  MaterialBase *material;
+  BSLightingShaderMaterial *material;
 };
 
 struct EffectState {
@@ -237,9 +237,9 @@ NiPointer<DebrisInstanceNode> DebrisInstanceNode::Interpose(BSGeometry *geom) {
     return NiPointer<DebrisInstanceNode>();
   if (geom->effect && (geom->effect->flags & 1))
     return NiPointer<DebrisInstanceNode>();
-  MaterialBase *material = prop->material;
-  TextureSet *textures = material->textureSet;
-  NiPointer<TextureSet> keep(textures);
+  BSLightingShaderMaterial *material = prop->material;
+  BSTextureSet *textures = material->spTextureSet;
+  NiPointer<BSTextureSet> keep(textures);
   UIPropCRC db;
   db.type = material->GetType();
   if (textures) {

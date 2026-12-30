@@ -906,7 +906,7 @@ struct PageMH
     PageMH* pPrev;
     PageMH* pNext;
     uint8_t pad10[0x8];
-    unsigned char* m18;
+    unsigned char* Start;
 };
 
 struct RootMH
@@ -942,7 +942,7 @@ void AllocEngineMH::freePage(PageMH* page, bool globalLocked)
 {
     if (globalLocked)
     {
-        Scaleform_HeapMH_AllocBitSet2MH_ReleasePage(&Allocator, page->m18);
+        Scaleform_HeapMH_AllocBitSet2MH_ReleasePage(&Allocator, page->Start);
         page->pPrev->pNext = page->pNext;
         page->pNext->pPrev = page->pPrev;
         Scaleform_HeapMH_RootMH_FreePage(Scaleform_HeapMH_GlobalRootMH, page);
@@ -950,7 +950,7 @@ void AllocEngineMH::freePage(PageMH* page, bool globalLocked)
     else
     {
         LockGuard guard(&Scaleform_HeapMH_GlobalRootMH->m8);
-        Scaleform_HeapMH_AllocBitSet2MH_ReleasePage(&Allocator, page->m18);
+        Scaleform_HeapMH_AllocBitSet2MH_ReleasePage(&Allocator, page->Start);
         page->pPrev->pNext = page->pNext;
         page->pNext->pPrev = page->pPrev;
         Scaleform_HeapMH_RootMH_FreePage(Scaleform_HeapMH_GlobalRootMH, page);

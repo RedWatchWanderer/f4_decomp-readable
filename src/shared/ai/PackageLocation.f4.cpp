@@ -58,15 +58,15 @@ public:
     Handle worldMarkerHandle;
 };
 
-class PackageDataHolder {
+class IAITarget {
 public:
-    virtual ~PackageDataHolder();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
+    virtual ~IAITarget();
+    virtual void AllocateLocation();
+    virtual void GetAsPackageLocation();
+    virtual void IsRefAtLocation();
     virtual Handle GetRefHandle(AITargetContext* targContext) = 0;
 };
-class BGSPackageDataLocation : public PackageDataHolder, public IPackageData {};
+class BGSPackageDataLocation : public IAITarget, public IPackageData {};
 
 struct AITargetContext {
     TESObjectREFR* ref;

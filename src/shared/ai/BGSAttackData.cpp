@@ -453,7 +453,7 @@ extern "C" void BGSAttackDataMap_dtor(BGSAttackDataMap* self)
 namespace ns_BGSAttackDataMap_Clear {
 struct BGSAttackDataMap;
 struct Object2;
-struct Object3;
+struct NiRefObject;
 
 struct BGSAttackDataMap
 {
@@ -469,15 +469,15 @@ struct BGSAttackDataMap
 struct Object2
 {
     uint8_t pad0[0x8];
-    Object3* m8;
+    NiRefObject* m8;
     void* m10;
 };
 
-struct Object3
+struct NiRefObject
 {
     virtual void vf0();
     virtual void vf1() throw();
-    unsigned int m8;
+    unsigned int m_uiRefCount;
 };
 
 void BSTScatterTableKernel_NoOpFunctor_BGSAttackData(void*, void*);
@@ -487,7 +487,7 @@ void BGSAttackDataMap::BGSAttackDataMap_Clear()
 {
     int cur2;
     Object2* __restrict cur;
-    Object3* __restrict value6;
+    NiRefObject* __restrict value6;
     if ((&this->AttackDataMap_pTable)[0])
     {
         if (this->AttackDataMap_uiSize == 0)
@@ -507,7 +507,7 @@ void BGSAttackDataMap::BGSAttackDataMap_Clear()
                 if (value6)
                 {
                     int count0;
-                    count0 = _InterlockedDecrement((long*)&value6->m8);
+                    count0 = _InterlockedDecrement((long*)&value6->m_uiRefCount);
                     if (0 == count0)
                     {
                         value6->vf1();
@@ -2320,10 +2320,10 @@ void* BSTHashMapBase_RemoveAt_BGSAttackData(void* apArg1, void* apArg2)
 // @f4 0x1406a6720
 namespace ns_BSTScatterTableBase_RemoveAtImpl_BGSAttackData {
 // Reference-counted object: vtable, then the count; slot 1 deletes it.
-struct RefCountedObject {
-    virtual ~RefCountedObject();
+struct NiRefObject {
+    virtual ~NiRefObject();
     virtual void DeleteThis();
-    long refCount;
+    long m_uiRefCount;
 };
 
 struct StringKey {
@@ -2333,7 +2333,7 @@ struct StringKey {
 // One slot of the scatter table: key, value, chain link (null = slot free).
 struct ScatterEntry {
     StringKey key;
-    RefCountedObject* value;
+    NiRefObject* value;
     ScatterEntry* next;
 };
 
@@ -2383,9 +2383,9 @@ ScatterIterator* BSTScatterTableBase_RemoveAtImpl_BGSAttackData(ScatterTable* ta
                     ++entry;
                 }
             }
-            RefCountedObject* value = next->value;
+            NiRefObject* value = next->value;
             next->next = 0;
-            if (value && _InterlockedDecrement(&value->refCount) == 0) {
+            if (value && _InterlockedDecrement(&value->m_uiRefCount) == 0) {
                 value->DeleteThis();
             }
             BSFixedString_dtor(&next->key);
@@ -2757,17 +2757,17 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSAttackData()
 
 // @f4 0x142bb8400
 namespace ns_atexit_BGSAttackData_spNull {
-struct RefObject
+struct NiRefObject
 {
-    virtual ~RefObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
     volatile long refs;
 };
-extern RefObject* BGSAttackData_spNull;
+extern NiRefObject* BGSAttackData_spNull;
 
 void atexit_BGSAttackData_spNull()
 {
-    RefObject* object = BGSAttackData_spNull;
+    NiRefObject* object = BGSAttackData_spNull;
     if (object && _InterlockedDecrement(&object->refs) == 0)
         object->DeleteThis();
 }

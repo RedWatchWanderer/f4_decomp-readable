@@ -28,17 +28,17 @@
 
 // @f4 0x1418b1cc0
 namespace ns_hkbBehaviorLinkingUtils_linkCharacterAndBehaviors_hkbBehaviorGraph {
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void Free(void* block, uint32_t size);
 };
 
-extern Allocator hkContainerHeapAllocator_s_alloc;
-inline Allocator& GetAllocator() { return hkContainerHeapAllocator_s_alloc; }
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
+inline hkMemoryAllocator& GetAllocator() { return hkContainerHeapAllocator_s_alloc; }
 
 struct ScrapArray {
     void* data;
@@ -149,11 +149,11 @@ void hkbBehaviorLinkingUtils_unlinkCharacterAndBehaviors(hkbCharacter& character
 // @f4 0x1418b2450
 namespace ns_hkbBehaviorLinkingUtils_linkBehaviorVariables {
 // A reference-counted object: the low 16 bits of the counter word count references.
-struct Referenced
+struct hkReferencedObject
 {
     virtual void unk00();
     virtual void unk01();
-    virtual void unk02();
+    virtual void getClassType();
     virtual void Destroy(); // slot 3
 
     void RemoveReference()
@@ -187,7 +187,7 @@ struct Referenced
 
 struct Source;
 
-Referenced* hkbSymbolLinker_link(Source* source, void* items, uint32_t count);
+hkReferencedObject* hkbSymbolLinker_link(Source* source, void* items, uint32_t count);
 
 class hkStringPtr;
 struct hkbBehaviorGraphStringData
@@ -205,7 +205,7 @@ struct hkbBehaviorGraphData
 
 struct hkbBehaviorGraph
 {
-    void hkbBehaviorGraph_setVariableIdMap(Referenced* object);
+    void hkbBehaviorGraph_setVariableIdMap(hkReferencedObject* object);
     void hkbBehaviorLinkingUtils_linkBehaviorVariables(Source* source);
 
     uint8_t          unk00[0xC8];
@@ -218,7 +218,7 @@ void hkbBehaviorGraph::hkbBehaviorLinkingUtils_linkBehaviorVariables(Source* var
     const hkbBehaviorGraphStringData& layout = *m_data->layout;
     uint32_t count = layout.m_variableNames_m_size;
     void* items = layout.m_variableNames_m_data;
-    Referenced* object = hkbSymbolLinker_link(variableLinker, items, count);
+    hkReferencedObject* object = hkbSymbolLinker_link(variableLinker, items, count);
     hkbBehaviorGraph_setVariableIdMap(object);
     if (object)
     {
@@ -274,9 +274,9 @@ extern "C" void hkbBehaviorLinkingUtils_linkBehaviorEvents(hkbBehaviorGraph& beh
 namespace ns_hkbBehaviorLinkingUtils_linkSequenceVariables {
 // src: PC_PDB_2019 0x1418b2570
 union PackedReferenceCount{long bits;struct{unsigned short references,size;}words;struct{unsigned references:16;unsigned size:16;}fields;};
-class HavokReference{public:virtual void slot0();virtual void slot1();virtual void slot2();virtual void DeleteThis();PackedReferenceCount count;void Add(){if(count.words.size){long before,after;do{before=count.bits;PackedReferenceCount next;next.bits=before;++next.fields.references;after=next.bits;}while(_InterlockedCompareExchange(&count.bits,after,before)!=before);}}void Drop(){if(count.words.size){long before,after;do{before=count.bits;PackedReferenceCount next;next.bits=before;--next.fields.references;after=next.bits;}while(_InterlockedCompareExchange(&count.bits,after,before)!=before);if((unsigned short)after==0)DeleteThis();}}};
+class hkReferencedObject{public:virtual void slot0();virtual void slot1();virtual void getClassType();virtual void DeleteThis();PackedReferenceCount count;void Add(){if(count.words.size){long before,after;do{before=count.bits;PackedReferenceCount next;next.bits=before;++next.fields.references;after=next.bits;}while(_InterlockedCompareExchange(&count.bits,after,before)!=before);}}void Drop(){if(count.words.size){long before,after;do{before=count.bits;PackedReferenceCount next;next.bits=before;--next.fields.references;after=next.bits;}while(_InterlockedCompareExchange(&count.bits,after,before)!=before);if((unsigned short)after==0)DeleteThis();}}};
 struct MapStorage{void*data;int count,capacity;};void*hkMapBase_findKey_uint64(MapStorage*,uint64_t);void hkMapBase_remove_uint64_Dummy(MapStorage*,void*);
-class hkbSymbolIdMap:public HavokReference{public:virtual void getExternal();virtual int GetGlobalId(int);int*ids;void*field18;MapStorage map;};
+class hkbSymbolIdMap:public hkReferencedObject{public:virtual void getExternal();virtual int GetGlobalId(int);int*ids;void*field18;MapStorage map;};
 class hkbSymbolLinker{public:void*names;int size,capacity;hkbSymbolIdMap*hkbSymbolLinker_link(const char**,int);};
 class hkbSequenceStringData{public:void*f0;void*f8;void*f10;void*f18;const char**names;int size;};
 template<class T>class hkRefPtr{public:T*p;void Assign(const hkRefPtr&other){if(other.p)other.p->Add();if(p)p->Drop();p=other.p;}};
@@ -552,7 +552,7 @@ struct OverlapEntry
     uintptr_t contact;
 };
 
-struct PhysicsAllocator
+struct hkMemoryAllocator
 {
     virtual void* Allocate(int32_t bytes);
     virtual void* AllocateBuffer(int32_t& bytes);
@@ -560,7 +560,7 @@ struct PhysicsAllocator
     virtual void Reserve(int32_t bytes);
     virtual void FreeBuffer(void* address, int32_t bytes);
 };
-extern PhysicsAllocator hkContainerTempAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;
 
 struct OverlapArray
 {
@@ -576,7 +576,7 @@ struct OverlapArray
         count = 0;
         if (capacity >= 0)
         {
-            PhysicsAllocator* allocator = &hkContainerTempAllocator_s_alloc;
+            hkMemoryAllocator* allocator = &hkContainerTempAllocator_s_alloc;
             allocator->FreeBuffer(entries, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(OverlapEntry)));
         }
     }
@@ -895,31 +895,31 @@ void hkbBehaviorLinkingUtils_precomputeNodeTemplates(hkbContext& context, hkbBeh
 
 // @f4 0x1418b52f0
 namespace ns_hkbBehaviorLinkingUtils_compileExpressionConditions {
-class HkB_hkbBehaviorLinkingUtils_compileExpressionConditions
+class hkVtableClassRegistry
 {
 public:
     virtual void v0();
     virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void registerVtable();
+    virtual void getClassFromVtable();
     virtual void* Get(void* arg);
 };
 
-class HkA_hkbBehaviorLinkingUtils_compileExpressionConditions
+class hkBuiltinTypeRegistry
 {
 public:
     virtual void v0();
     virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual HkB_hkbBehaviorLinkingUtils_compileExpressionConditions* Get();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void getTypeInfoRegistry();
+    virtual void getClassNameRegistry();
+    virtual hkVtableClassRegistry* Get();
 };
 
-extern HkA_hkbBehaviorLinkingUtils_compileExpressionConditions* hkSingleton_hkBuiltinTypeRegistry_s_instance;
+extern hkBuiltinTypeRegistry* hkSingleton_hkBuiltinTypeRegistry_s_instance;
 extern char hkbExpressionConditionClass;
 
 char* hkClass_isSuperClass(void* table, void* out, void* key);
@@ -947,7 +947,7 @@ void hkbBehaviorLinkingUtils_compileExpressionConditions(void* context, List_hkb
         if (e->m_condition)
         {
             char tmp[8];
-            HkB_hkbBehaviorLinkingUtils_compileExpressionConditions* a = hkSingleton_hkBuiltinTypeRegistry_s_instance->Get();
+            hkVtableClassRegistry* a = hkSingleton_hkBuiltinTypeRegistry_s_instance->Get();
             void* b = a->Get(e->m_condition);
             if (*hkClass_isSuperClass(&hkbExpressionConditionClass, tmp, b))
                 hkbExpressionCondition_compile(e->m_condition, context);
@@ -1379,12 +1379,12 @@ BundleBindingInfo* hkbBehaviorLinkingUtils_BundleBindingInfo_ctor(BundleBindingI
 
 // @f4 0x1418b5c50
 namespace ns_hkArray_hkbBehaviorGraph_hkContainerHeapAllocator_dtor {
-struct AllocatorStub
+struct hkMemoryAllocator
 {
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void Free(void *block, unsigned int bytes);
 };
 
@@ -1406,7 +1406,7 @@ void BufferStub::hkArray_hkbBehaviorGraph_hkContainerHeapAllocator_dtor()
     this->size = 0;
 
     if ((int)cap >= 0) {
-        AllocatorStub *allocator = (AllocatorStub *)&hkContainerHeapAllocator_s_alloc;
+        hkMemoryAllocator *allocator = (hkMemoryAllocator *)&hkContainerHeapAllocator_s_alloc;
         allocator->Free(this->data, (cap & 0x3fffffff) * 8);
         this->data = 0;
         this->capacity = 0x80000000;
@@ -1420,12 +1420,12 @@ void BufferStub::hkArray_hkbBehaviorGraph_hkContainerHeapAllocator_dtor()
 
 // @f4 0x1418b5cb0
 namespace ns_hkArray_hkbNode_hkContainerTempAllocator_dtor {
-struct AllocatorStub
+struct hkMemoryAllocator
 {
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void Free(void *block, unsigned int bytes);
 };
 
@@ -1447,7 +1447,7 @@ void BufferStub::hkArray_hkbNode_hkContainerTempAllocator_dtor()
     this->size = 0;
 
     if ((int)cap >= 0) {
-        AllocatorStub *allocator = (AllocatorStub *)&hkContainerTempAllocator_s_alloc;
+        hkMemoryAllocator *allocator = (hkMemoryAllocator *)&hkContainerTempAllocator_s_alloc;
         allocator->Free(this->data, (cap & 0x3fffffff) * 8);
         this->data = 0;
         this->capacity = 0x80000000;
@@ -1526,11 +1526,11 @@ void EntryArray::hkArray_dtor_hkbBehaviorLinkingUtils()
 // @f4 0x1418b5da0
 namespace ns_hkArray_hkbUtils_NodeBehaviorPair_hkContainerHeapAllocator_dtor {
 // The Havok container heap allocator; slot 4 frees a buffer.
-struct HeapAllocator {
+struct hkMemoryAllocator {
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void BufFree(void* buffer, int32_t bytes);
 };
 // The allocator instance (hkContainerHeapAllocator::s_alloc).
@@ -1556,7 +1556,7 @@ void HavokArray::hkArray_hkbUtils_NodeBehaviorPair_hkContainerHeapAllocator_dtor
     size = 0;
     if (capacity >= 0)
     {
-        reinterpret_cast<HeapAllocator*>(hkContainerHeapAllocator_s_alloc)->BufFree(data, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(NodeBehaviorPair)));
+        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->BufFree(data, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(NodeBehaviorPair)));
     }
     data = NULL;
     capacity = static_cast<int32_t>(0x80000000);
@@ -1677,7 +1677,7 @@ struct DispatchObject {
 };
 
 struct ThreadContext {
-    uint64_t field_0;
+    uint64_t m_data;
     uint64_t field_8;
     uint64_t field_10;
     uint64_t field_18;
@@ -1751,10 +1751,10 @@ struct ThreadData {
 };
 
 // The manager's third virtual slot releases a block.  src: reasoned name
-class ThreadMemoryManager {
+class hkMemoryAllocator {
 public:
     virtual void unknown00();
-    virtual void unknown08();
+    virtual void blockAlloc();
     virtual void Free(void* block, uint32_t size);  // 0x10
 };
 
@@ -1772,7 +1772,7 @@ void* DeletableObject_Delete(DeletableObject* self, uint32_t flags)
     if ((flags & 1) != 0 && self != NULL)
     {
         ThreadData* thread = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        ((ThreadMemoryManager*)thread->manager)->Free(self, 0x20);
+        ((hkMemoryAllocator*)thread->manager)->Free(self, 0x20);
     }
 
     return self;
@@ -1785,15 +1785,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkbBehaviorGraphStringData_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {

@@ -71,7 +71,7 @@ bool ShaderReferenceEffect_lambda_4b841932_operator_call(void* context, Entry** 
 // @f4 0x140c80250
 namespace ns_ShaderReferenceEffect_dtor {
 struct ShaderReferenceEffect;
-struct Object2;
+struct NiRefObject;
 struct Object3;
 struct Object4;
 struct Object5;
@@ -98,35 +98,35 @@ struct ShaderReferenceEffect
     Object4* spTextureBlockOutTexture_m_pObject; // +0xd8
     Object3* spTexturePaletteTexture_m_pObject; // +0xe0
     uint8_t pade8[0x18];
-    Object2* spLastRootNode_m_pObject; // +0x100
+    NiRefObject* spLastRootNode_m_pObject; // +0x100
 };
 
-struct Object2
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8; // +0x8
+    virtual void* DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 struct Object3
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8; // +0x8
+    virtual void* DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 struct Object4
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8; // +0x8
+    virtual void* DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 struct Object5
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8; // +0x8
+    virtual void* DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -146,35 +146,35 @@ void ShaderReferenceEffect_dtor(ShaderReferenceEffect* apThis)
     ReferenceEffect_Detach(apThis);
     if (apThis->spLastRootNode_m_pObject != 0)
     {
-        Object2* value2 = apThis->spLastRootNode_m_pObject;
-        long count0 = _InterlockedDecrement((long*)&apThis->spLastRootNode_m_pObject->m8);
+        NiRefObject* value2 = apThis->spLastRootNode_m_pObject;
+        long count0 = _InterlockedDecrement((long*)&apThis->spLastRootNode_m_pObject->m_uiRefCount);
         if (count0 == 0)
         {
-            value2->vf1();
+            value2->DeleteThis();
         }
     }
     if (apThis->spTexturePaletteTexture_m_pObject != 0)
     {
         Object3* value4 = apThis->spTexturePaletteTexture_m_pObject;
-        if (_InterlockedDecrement((long*)&apThis->spTexturePaletteTexture_m_pObject->m8) == 0)
+        if (_InterlockedDecrement((long*)&apThis->spTexturePaletteTexture_m_pObject->m_uiRefCount) == 0)
         {
-            value4->vf1();
+            value4->DeleteThis();
         }
     }
     if (apThis->spTextureBlockOutTexture_m_pObject != 0)
     {
         Object4* value6 = apThis->spTextureBlockOutTexture_m_pObject;
-        if (_InterlockedDecrement((long*)&apThis->spTextureBlockOutTexture_m_pObject->m8) == 0)
+        if (_InterlockedDecrement((long*)&apThis->spTextureBlockOutTexture_m_pObject->m_uiRefCount) == 0)
         {
-            value6->vf1();
+            value6->DeleteThis();
         }
     }
     if (apThis->spTextureShaderTexture_m_pObject != 0)
     {
         Object5* value8 = apThis->spTextureShaderTexture_m_pObject;
-        if (_InterlockedDecrement((long*)&apThis->spTextureShaderTexture_m_pObject->m8) == 0)
+        if (_InterlockedDecrement((long*)&apThis->spTextureShaderTexture_m_pObject->m_uiRefCount) == 0)
         {
-            value8->vf1();
+            value8->DeleteThis();
         }
     }
     BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_dtor(&apThis->mb0);
@@ -399,7 +399,7 @@ namespace ns_ShaderReferenceEffect_Suspend {
 struct ShaderReferenceEffect;
 struct Object2;
 struct Object3;
-struct Object4;
+struct NiRefObject;
 
 class TESEffectShader;
 class BSEffectShaderData;
@@ -496,11 +496,11 @@ struct Object3
     unsigned char m20; // +0x20
 };
 
-struct Object4
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8; // +0x8
+    virtual void* DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -545,11 +545,11 @@ void ShaderReferenceEffect_Suspend(ShaderReferenceEffect* apThis)
             }
             if (value9 != 0)
             {
-                Object4* sub = (Object4*)&value9->m20;
-                long result5 = _InterlockedExchangeAdd((long*)&sub->m8, -1);
+                NiRefObject* sub = (NiRefObject*)&value9->m20;
+                long result5 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
                 if (((result5 - 1) & 0x3ff) == 0)
                 {
-                    sub->vf1();
+                    sub->DeleteThis();
                 }
             }
         }
@@ -1586,7 +1586,7 @@ namespace ns_ShaderReferenceEffect_StartParticleShaders {
 struct NiNode;
 struct NiTexture;
 
-struct RootNode;
+struct NiObject;
 
 struct TargetPointer {
     TESObjectREFR* ptr;
@@ -1616,8 +1616,8 @@ struct BSMagicShaderParticles {
 
 void TESObjectCELL_AttachReference3D(TESObjectCELL* cell, TESObjectREFR* reference, bool first, bool second);
 
-struct RootNode {
-    virtual void unk00(); virtual void unk08(); virtual void unk10(); virtual void unk18();
+struct NiObject {
+    virtual void unk00(); virtual void DeleteThis(); virtual void GetRTTI(); virtual void unk18();
     virtual NiNode* unk20();
 };
 
@@ -1636,46 +1636,46 @@ struct GlobalState {
     uint8_t unk108;
 };
 
-struct GlobalObj {
-    virtual void unk00(); virtual void unk08(); virtual void unk10(); virtual void unk18();
-    virtual void unk20(); virtual void unk28(); virtual void unk30(); virtual void unk38();
-    virtual void unk40(); virtual void unk48(); virtual void unk50(); virtual void unk58();
-    virtual void unk60(); virtual void unk68(); virtual void unk70(); virtual void unk78();
-    virtual void unk80(); virtual void unk88(); virtual void unk90(); virtual void unk98();
-    virtual void unkA0(); virtual void unkA8(); virtual void unkB0(); virtual void unkB8();
-    virtual void unkC0(); virtual void unkC8(); virtual void unkD0(); virtual void unkD8();
-    virtual void unkE0(); virtual void unkE8(); virtual void unkF0(); virtual void unkF8();
-    virtual void unk100(); virtual void unk108(); virtual void unk110(); virtual void unk118();
-    virtual void unk120(); virtual void unk128(); virtual void unk130(); virtual void unk138();
-    virtual void unk140(); virtual void unk148(); virtual void unk150(); virtual void unk158();
-    virtual void unk160(); virtual void unk168(); virtual void unk170(); virtual void unk178();
-    virtual void unk180(); virtual void unk188(); virtual void unk190(); virtual void unk198();
-    virtual void unk1A0(); virtual void unk1A8(); virtual void unk1B0(); virtual void unk1B8();
-    virtual void unk1C0(); virtual void unk1C8(); virtual void unk1D0(); virtual void unk1D8();
-    virtual void unk1E0(); virtual void unk1E8(); virtual void unk1F0(); virtual void unk1F8();
-    virtual void unk200(); virtual void unk208(); virtual void unk210(); virtual void unk218();
-    virtual void unk220(); virtual void unk228(); virtual void unk230(); virtual void unk238();
-    virtual void unk240(); virtual void unk248(); virtual void unk250(); virtual void unk258();
-    virtual void unk260(); virtual void unk268(); virtual void unk270(); virtual void unk278();
-    virtual void unk280(); virtual void unk288(); virtual void unk290(); virtual void unk298();
-    virtual void unk2A0(); virtual void unk2A8(); virtual void unk2B0(); virtual void unk2B8();
-    virtual void unk2C0(); virtual void unk2C8(); virtual void unk2D0(); virtual void unk2D8();
-    virtual void unk2E0(); virtual void unk2E8(); virtual void unk2F0(); virtual void unk2F8();
-    virtual void unk300(); virtual void unk308(); virtual void unk310(); virtual void unk318();
-    virtual void unk320(); virtual void unk328(); virtual void unk330(); virtual void unk338();
-    virtual void unk340(); virtual void unk348(); virtual void unk350(); virtual void unk358();
-    virtual void unk360(); virtual void unk368(); virtual void unk370(); virtual void unk378();
-    virtual void unk380(); virtual void unk388(); virtual void unk390(); virtual void unk398();
-    virtual void unk3A0(); virtual void unk3A8(); virtual void unk3B0(); virtual void unk3B8();
-    virtual void unk3C0(); virtual void unk3C8(); virtual void unk3D0(); virtual void unk3D8();
-    virtual void unk3E0(); virtual void unk3E8(); virtual void unk3F0(); virtual void unk3F8();
-    virtual void unk400(); virtual void unk408(); virtual void unk410(); virtual void unk418();
-    virtual void unk420(); virtual void unk428(); virtual void unk430(); virtual void unk438();
-    virtual void unk440(); virtual void unk448(); virtual void unk450();
+struct PlayerCharacter {
+    virtual void unk00(); virtual void GetFormComponentType(); virtual void InitializeDataComponent(); virtual void ClearDataComponent();
+    virtual void InitComponent(); virtual void unk28(); virtual void unk30(); virtual void InitializeData();
+    virtual void ClearData(); virtual void Load(); virtual void LoadPartial(); virtual void LoadEdit();
+    virtual void CreateDuplicateForm(); virtual void AddChange(); virtual void RemoveChange(); virtual void FindInFileFast();
+    virtual void CheckSaveGame(); virtual void SaveGame(); virtual void LoadGame(); virtual void InitLoadGame();
+    virtual void FinishLoadGame(); virtual void Revert(); virtual void InitItemImpl(); virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile(); virtual void GetSavedFormType(); virtual void GetFormDetailedString(); virtual void GetKnown();
+    virtual void GetRandomAnim(); virtual void GetPlayable(); virtual void IsHeadingMarker(); virtual void IsHeadtrackMarker();
+    virtual void GetDangerous(); virtual void QHasCurrents(); virtual void GetObstacle(); virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap(); virtual void GetMustUpdate(); virtual void SetOnLocalMap(); virtual void GetIgnoredBySandbox();
+    virtual void SetDelete(); virtual void SetAltered(); virtual void SaveObjectBound(); virtual void LoadObjectBound();
+    virtual void SavePreviewTransform(); virtual void LoadPreviewTransform(); virtual void IsBoundObject(); virtual void IsObject();
+    virtual void IsMagicItem(); virtual void IsWater(); virtual void unk190(); virtual void unk198();
+    virtual void GetRefCount(); virtual void GetTextForParsedSubTag(); virtual void Copy(); virtual void BelongsInGroup();
+    virtual void CreateGroupData(); virtual void GetFormEditorIDLength(); virtual void GetFormEditorID(); virtual void SetFormEditorID();
+    virtual void IsParentForm(); virtual void IsParentFormTree(); virtual void IsFormTypeChild(); virtual void LoopingActivate();
+    virtual void Activate(); virtual void SetFormID(); virtual void GetObjectTypeName(); virtual void QAvailableInGame();
+    virtual void GetObjectTemplate(); virtual void GetPreviewTransform(); virtual void GetSoundTagComponent(); virtual void GetFilledSlots();
+    virtual void GetFilledSlotsImpl(); virtual void GetDesirability(); virtual void Predestroy(); virtual void PreModelLoaderQueueing();
+    virtual void unk260(); virtual void unk268(); virtual void IsTalking(); virtual void ForceEditorLocation();
+    virtual void Update3DPosition(); virtual void UpdateSoundCallBack(); virtual void SetDialoguewithPlayer(); virtual void AddDynamicIdleCRC();
+    virtual void GetPreviousDynamicIdleCRCS(); virtual void GetFullLODRef(); virtual void SetFullLODRef(); virtual void GetSequencer();
+    virtual void QCanUpdateSync(); virtual void GetAllowPromoteToPersistent(); virtual void DoesFloat(); virtual void CheckForCurrentAliasPackage();
+    virtual void GetCurrentScene(); virtual void SetCurrentScene(); virtual void UpdateInDialogue(); virtual void GetExclusiveBranch();
+    virtual void SetExclusiveBranch(); virtual void StopCurrentDialogue(); virtual void FadeCurrentDialogue(); virtual void PauseCurrentDialogue();
+    virtual void ResumeCurrentDialogue(); virtual void SetActorCause(); virtual void GetActorCause(); virtual void GetActorWidthOrRefDiameter();
+    virtual void GetActorHeightOrRefBound(); virtual void GetStartingAngle(); virtual void GetStartingLocation(); virtual void SetStartingPosition();
+    virtual void UpdateRefLight(); virtual void RemoveItem(); virtual void AddWornOutfitImpl(); virtual void AddWornItem();
+    virtual void unk380(); virtual void unk388(); virtual void SetEquipStateLocked(); virtual void SendContainerChangedEvent();
+    virtual void UnequipArmorFromSlot(); virtual void RemoveAllObjectsWorn(); virtual void PostRemoveWornObject(); virtual void Set3DUpdateFlag();
+    virtual void ClearAll3DUpdateFlags(); virtual void AdjustItemWeight(); virtual void AddObjecttoContainer(); virtual void GetLookingAtLocation();
+    virtual void GetMagicCaster(); virtual void GetMagicTarget(); virtual void IsChild(); virtual void GetTemplateActorBase();
+    virtual void SetTemplateActorBase(); virtual void GetFaceNodeSkinned(); virtual void GetFaceNode(); virtual void ClampToGround();
+    virtual void DetachHavok(); virtual void InitHavok(); virtual void Load3D(); virtual void Release3DRelatedData();
+    virtual void Set3D(); virtual void ShouldBackgroundClone(); virtual void IsReadyForAttach();
     virtual GlobalState* unk458(int mode);
 };
 
-extern GlobalObj* pPlayer_2;
+extern PlayerCharacter* pPlayer_2;
 
 
 struct TESEffectShader {
@@ -1683,8 +1683,8 @@ struct TESEffectShader {
     uint32_t Data_uiFlags;
     uint8_t unkEC[8];
     uint8_t Data_ucBoneDepth;
-    BSEffectShaderData* CreateEffectShaderData(RootNode* obj, NiTexture* a, NiTexture* b, NiTexture* c);
-    unsigned int TESEffectShader_StartEffectShader(RootNode* obj, BSEffectShaderData* data, bool flag);
+    BSEffectShaderData* CreateEffectShaderData(NiObject* obj, NiTexture* a, NiTexture* b, NiTexture* c);
+    unsigned int TESEffectShader_StartEffectShader(NiObject* obj, BSEffectShaderData* data, bool flag);
 };
 
 struct ShaderReferenceEffect {
@@ -1705,7 +1705,7 @@ struct ShaderReferenceEffect {
     virtual void Pop(); virtual void HandleDeferredDeleteImpl(); virtual void Init(); virtual void Suspend();
     virtual void Resume(); virtual void Update3D(); virtual void ClearTarget(); virtual void UpdateParentCell();
     virtual void UpdatePosition();
-    virtual RootNode* GetAttachRoot();
+    virtual NiObject* GetAttachRoot();
 
     uint8_t pad08[0x28];
     ReferenceEffectController* targetObj;
@@ -1736,7 +1736,7 @@ void ShaderReferenceEffect::StartParticleShaders()
     TargetPointer sptarget;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(targetHandle, sptarget);
 
-    RootNode* root = GetAttachRoot();
+    NiObject* root = GetAttachRoot();
     target = sptarget.ptr;
 
     if (Particles.bHasData && root)

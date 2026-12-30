@@ -91,16 +91,16 @@ void *__fastcall hclObjectSpaceMeshMeshDeformOperator_ctor(hclObjectSpaceMeshMes
 
 // @f4 0x141f88430
 namespace ns_hclObjectSpaceMeshMeshDeformOperator_dtor {
-struct PhysicsAllocator
+struct hkMemoryAllocator
 {
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void Free(void* block, uint32_t size) throw();
 };
 
-extern PhysicsAllocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 struct OperatorName;
 struct hclObjectSpaceDeformer
@@ -124,7 +124,7 @@ struct hkArray
         size = 0;
         if (capacity >= 0)
         {
-            PhysicsAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
+            hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
             allocator->Free(data, (capacity & 0x3fffffff) * sizeof(T));
         }
         data = 0;

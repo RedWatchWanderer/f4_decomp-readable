@@ -113,7 +113,7 @@ struct Stream
 };
 
 
-struct Manager
+struct MemoryHeap
 {
     virtual void unk00();
     virtual void unk08();
@@ -139,7 +139,7 @@ void Scaleform_GFx_Stream_dtor(Stream* holder)
 
     if (_InterlockedDecrement(&counted->refCount) == 0)
     {
-        Manager* manager = (Manager*)Scaleform_Memory_pGlobalHeap;
+        MemoryHeap* manager = (MemoryHeap*)Scaleform_Memory_pGlobalHeap;
         manager->unk68();
     }
 
@@ -177,7 +177,7 @@ void* Scaleform_GFx_LogBase_Scaleform_GFx_Stream_scalar_deleting_dtor(Object* ap
 namespace ns_Scaleform_GFx_Stream_scalar_deleting_dtor {
 struct Stream;
 struct Object2;
-struct Object3;
+struct MemoryHeap;
 
 struct Stream
 {
@@ -194,7 +194,7 @@ struct Object2
     int m8; // +0x8
 };
 
-struct Object3
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -212,7 +212,7 @@ struct Object3
 };
 
 
-extern Object3* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_GFx_LogBase_Scaleform_GFx_Stream_vftable[];
 extern unsigned char Scaleform_GFx_Stream_vftable[];
 void* operator_delete_BGSAIWorldLocation(Stream*);
@@ -3076,7 +3076,7 @@ public:
 
     uint8_t unknown000[0x20];
     class File* source;
-    uint8_t unknown028[1];
+    uint8_t LTell[1];
     uint8_t flag029;
     uint8_t unknown02a[0x22];
     uint32_t field04c;
@@ -3089,20 +3089,20 @@ class File
 {
 public:
     virtual uint32_t unknown000();
-    virtual uint32_t unknown008();
-    virtual uint32_t unknown010();
-    virtual uint32_t unknown018();
-    virtual uint32_t unknown020();
-    virtual uint32_t unknown028();
-    virtual uint32_t unknown030();
-    virtual uint32_t unknown038();
-    virtual uint32_t unknown040();
-    virtual uint32_t unknown048();
-    virtual uint32_t unknown050();
-    virtual uint32_t unknown058();
-    virtual uint32_t unknown060();
-    virtual uint32_t unknown068();
-    virtual int32_t unknown070(uint32_t position, uint8_t mode);
+    virtual uint32_t GetFilePath();
+    virtual uint32_t IsValid();
+    virtual uint32_t IsWritable();
+    virtual uint32_t Tell();
+    virtual uint32_t LTell();
+    virtual uint32_t GetLength();
+    virtual uint32_t LGetLength();
+    virtual uint32_t GetErrorCode();
+    virtual uint32_t Write();
+    virtual uint32_t Read();
+    virtual uint32_t SkipBytes();
+    virtual uint32_t BytesAvailable();
+    virtual uint32_t Flush();
+    virtual int32_t Seek(uint32_t position, uint8_t mode);
 };
 
 void Stream::SetPosition(int pos)
@@ -3113,7 +3113,7 @@ void Stream::SetPosition(int pos)
     {
         if (flag058 == 0 && field04c + available == (uint32_t)pos)
             return;
-        int32_t result = source->unknown070(pos, 0);
+        int32_t result = source->Seek(pos, 0);
         if (result >= 0)
         {
             flag058 = 0;
@@ -3168,27 +3168,27 @@ class File
 {
 public:
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual int unknown070(uint32_t position, uint32_t flag);
+    virtual void GetFilePath();
+    virtual void IsValid();
+    virtual void IsWritable();
+    virtual void Tell();
+    virtual void LTell();
+    virtual void GetLength();
+    virtual void LGetLength();
+    virtual void GetErrorCode();
+    virtual void Write();
+    virtual void Read();
+    virtual void SkipBytes();
+    virtual void BytesAvailable();
+    virtual void Flush();
+    virtual int Seek(uint32_t position, uint32_t flag);
 };
 
 struct Stream
 {
     uint8_t unknown000[0x20];
     File* unknown020;
-    uint8_t unknown028[0x24];
+    uint8_t LTell[0x24];
     uint32_t unknown04c;
     uint32_t unknown050;
     uint32_t unknown054;
@@ -3198,7 +3198,7 @@ struct Stream
 void Stream::SyncFileStream()
 {
     File* file = unknown020;
-    int result = file->unknown070(unknown054 - unknown050 + unknown04c, 0);
+    int result = file->Seek(unknown054 - unknown050 + unknown04c, 0);
     if (result != -1)
     {
         unknown04c = 0;

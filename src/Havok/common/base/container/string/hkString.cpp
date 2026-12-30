@@ -622,7 +622,7 @@ void hkString_strNdup_hkMemoryAllocator(void* self, uint32_t index, void* value)
 
 struct ThreadContext
 {
-    uint64_t unk00;
+    uint64_t m_data;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;

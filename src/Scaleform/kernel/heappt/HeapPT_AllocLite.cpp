@@ -1048,8 +1048,8 @@ extern "C"
 
 struct DualTNode
 {
-    void* unk00;
-    void* unk08;
+    void* pVoidPrev;
+    void* pVoidNext;
 };
 
 struct PullResult
@@ -1064,7 +1064,7 @@ PullResult Scaleform_RadixTreeMulti_PullBestGrEq_HeapPT(void* self, unsigned __i
     result.m_node = (DualTNode*)found;
     if (found != 0)
     {
-        DualTNode* node = (DualTNode*)found->unk08;
+        DualTNode* node = (DualTNode*)found->pVoidNext;
         Scaleform_RadixTreeMulti_Remove_HeapPT(self, node);
         result.m_node = node;
     }

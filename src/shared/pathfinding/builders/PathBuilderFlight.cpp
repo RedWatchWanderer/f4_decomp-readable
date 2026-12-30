@@ -188,8 +188,8 @@ struct ShapeQuery {
     const Dispatch* dispatch;
 };
 
-struct ObjectRefCount {
-    virtual ~ObjectRefCount();
+struct NiRefObject {
+    virtual ~NiRefObject();
     virtual void DeleteThis();
 
     volatile long handleState;
@@ -205,7 +205,7 @@ struct ObjectRefCount {
 struct TESObjectREFR {
     std::aligned_storage<0x1a, 2>::type formState;
     uint8_t cFormType;
-    ObjectRefCount reference;
+    NiRefObject reference;
 };
 
 struct ObjectPtr {

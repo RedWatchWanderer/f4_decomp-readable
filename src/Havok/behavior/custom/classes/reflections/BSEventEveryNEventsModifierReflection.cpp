@@ -17,14 +17,14 @@ void finishLoadedObjectBSEventEveryNEventsModifier(void* apThis)
 namespace ns_cleanupLoadedObjectBSEventEveryNEventsModifier {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct BSEventEveryNEventsModifier;
 
-struct Object
+struct BSEventEveryNEventsModifier
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjectBSEventEveryNEventsModifier(Object* p)
+void cleanupLoadedObjectBSEventEveryNEventsModifier(BSEventEveryNEventsModifier* p)
 {
     p->vf0(0);
 }

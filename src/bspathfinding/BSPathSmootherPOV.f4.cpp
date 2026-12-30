@@ -256,15 +256,15 @@ public:
 
 
 // The source of the static avoid nodes of navmeshes.
-class Unknown_AvoidNodeSource {
+class IStaticAvoidNodeManager {
 public:
     virtual void Unk000();
-    virtual void Unk008();
-    virtual void Unk010();
+    virtual void AddAvoidNode();
+    virtual void RemoveAvoidNode();
     virtual void GetStaticAvoidNodes(const BSNavmeshInfo* apInfo, Unknown_Array<Unknown_AvoidNode>& arNodes);
 };
 
-extern Unknown_AvoidNodeSource* BSTSingletonExplicit_IStaticAvoidNodeManager_QinstancePtr_pInstanceS;
+extern IStaticAvoidNodeManager* BSTSingletonExplicit_IStaticAvoidNodeManager_QinstancePtr_pInstanceS;
 
 
 

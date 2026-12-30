@@ -148,17 +148,17 @@ extern "C" {
     extern uint32_t AttractMapLock_uiLockCount;
 }
 
-struct RefObject
+struct NiRefObject
 {
     virtual void unk00() = 0;
-    virtual void unk08() = 0;
-    long refCount;
+    virtual void DeleteThis() = 0;
+    long m_uiRefCount;
 };
 
 struct TargetEntry
 {
     uint64_t unk00;
-    RefObject* ref;
+    NiRefObject* ref;
     uint64_t handle;
 };
 
@@ -180,14 +180,14 @@ public:
     BSSpinLock lock;
 };
 
-extern "C" void BSTScatterTableKernel_NoOpFunctor_AttractionObjectLOSUtils(TargetEntry* entry, RefObject** ref);
+extern "C" void BSTScatterTableKernel_NoOpFunctor_AttractionObjectLOSUtils(TargetEntry* entry, NiRefObject** ref);
 
-static inline void ReleaseRef(RefObject* ref)
+static inline void ReleaseRef(NiRefObject* ref)
 {
     if (ref) {
-        uint32_t newRefCount = (uint32_t)_InterlockedDecrement(&ref->refCount);
+        uint32_t newRefCount = (uint32_t)_InterlockedDecrement(&ref->m_uiRefCount);
         if (newRefCount == 0)
-            ref->unk08();
+            ref->DeleteThis();
     }
 }
 
@@ -195,7 +195,7 @@ void AttractionObjectLOSManager::Clear()
 {
     this->lock.Lock();
 
-    RefObject** items = static_cast<RefObject**>(this->items.data);
+    NiRefObject** items = static_cast<NiRefObject**>(this->items.data);
     if (items)
     {
         uint32_t count = this->itemCount;
@@ -246,7 +246,7 @@ void AttractionObjectLOSManager::Clear()
             if (entry->handle)
             {
                 BSTScatterTableKernel_NoOpFunctor_AttractionObjectLOSUtils(entry, &entry->ref);
-                RefObject* ref = entry->ref;
+                NiRefObject* ref = entry->ref;
                 entry->handle = 0;
                 ReleaseRef(ref);
             }
@@ -381,17 +381,17 @@ bool AttractionObjectLOS_lambda_21799a7c_helper_func_cdecl(ManagedObject* const&
 
 // @f4 0x140835d60
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_AttractionObjectLOSUtils {
-struct CacheEntry {
-    virtual ~CacheEntry();
+struct NiRefObject {
+    virtual ~NiRefObject();
     virtual void DeleteThis();
     volatile long refCount;
 };
 
 struct NiPtr {
-    CacheEntry* ptr;
+    NiRefObject* ptr;
 
     __forceinline ~NiPtr() {
-        CacheEntry* p = ptr;
+        NiRefObject* p = ptr;
         if (p) {
             long c = _InterlockedExchangeAdd(&p->refCount, -1) - 1;
             if (c == 0) {
@@ -542,10 +542,10 @@ inline MemoryManager& GetMemoryManager()
 }
 
 // A reference-counted object (count at +8) that deletes itself through its second virtual.
-class CacheEntry
+class NiRefObject
 {
 public:
-	virtual ~CacheEntry();
+	virtual ~NiRefObject();
 	virtual void DeleteThis();
 
 	long DecRefCount()
@@ -562,7 +562,7 @@ public:
 // A counted pointer that releases its object when destroyed.
 struct RefPointer
 {
-	CacheEntry* m_object;
+	NiRefObject* m_object;
 
 	~RefPointer()
 	{
@@ -606,7 +606,7 @@ void HashMap::BSTScatterTableBase_KillTable_AttractionObjectLOSUtils(void (*aFun
 			if (entry->m_next)
 			{
 				aFunctor(entry, &entry->m_value);
-				CacheEntry* object = entry->m_value.m_object;
+				NiRefObject* object = entry->m_value.m_object;
 				entry->m_next = 0;
 				if (object)
 					object->DecRefCount();
@@ -805,7 +805,7 @@ extern int MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(void* manager, int* state) throw();
 
-class RefCounted
+class NiRefObject
 {
 public:
     virtual void Unk00();
@@ -817,10 +817,10 @@ public:
 struct Entry
 {
     void* unk00;
-    RefCounted* ref;   // 0x08
+    NiRefObject* ref;   // 0x08
     void* handle;                // 0x10
 
-    void BSTScatterTableKernel_NoOpFunctor_AttractionObjectLOSUtils(RefCounted** ref) throw();
+    void BSTScatterTableKernel_NoOpFunctor_AttractionObjectLOSUtils(NiRefObject** ref) throw();
 };
 
 struct Table
@@ -846,7 +846,7 @@ void Table::BSTScatterTableBase_dtor_AttractionObjectLOSUtils() throw()
             if (entry->handle)
             {
                 entry->BSTScatterTableKernel_NoOpFunctor_AttractionObjectLOSUtils(&entry->ref);
-                RefCounted* ref = entry->ref;
+                NiRefObject* ref = entry->ref;
                 entry->handle = 0;
                 if (ref && AtomicDecrement(&ref->refCount) == 0)
                     ref->DeleteThis();
@@ -1182,7 +1182,7 @@ namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_NiPointer_
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_NiPointer_AttractionObjectLOS_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)

@@ -205,14 +205,14 @@ namespace ns_BGSMod_Filter_Tester_PopProperty {
 // addr: 0x14004f340
 // src: reasoned
 
-struct Handler {
+struct BridgeI {
     virtual void Slot0() = 0;
     virtual uint32_t GetPropertyIndex(const char* pName) = 0;
 };
 
 struct Context {
     uint8_t m_pad000[8];
-    Handler* m_pBridge;
+    BridgeI* m_pBridge;
 };
 
 struct SizedBuffer {

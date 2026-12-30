@@ -458,9 +458,9 @@ void* EffectSettingCollection_Reset(void) {
 
 // @f4 0x140072b80
 namespace ns_EffectSettingCollection_InitItems {
-class RegisteredObject {
+class EffectSetting {
 public:
-    virtual ~RegisteredObject();
+    virtual ~EffectSetting();
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
@@ -485,7 +485,7 @@ public:
     virtual void Process() = 0;
 };
 struct RegisteredObjectNode {
-    RegisteredObject* object;
+    EffectSetting* object;
     RegisteredObjectNode* next;
 };
 extern RegisteredObjectNode EffectSettingCollection_Instance;

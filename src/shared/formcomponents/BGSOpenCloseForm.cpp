@@ -205,15 +205,15 @@ struct LOADED_REF_DATA
 };
 
 
-struct HandleRef
+struct NiRefObject
 {
     virtual void Unk00();
     virtual void DeleteThis() throw();
-    long     refCount;           // +0x08 of this part
+    long     m_uiRefCount;           // +0x08 of this part
 
     void DecRef() throw()
     {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
+        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
             DeleteThis();
     }
 };
@@ -221,7 +221,7 @@ struct HandleRef
 struct RefObject
 {
     uint64_t  unk00[4];
-    HandleRef handleRef;         // +0x20
+    NiRefObject handleRef;         // +0x20
 };
 
 class BGSOpenCloseForm
@@ -958,7 +958,7 @@ extern "C" uint32_t BGSOpenCloseForm_GetOpenState(TESObjectREFR* self)
 
 // @f4 0x140143ab0
 namespace ns_BGSOpenCloseForm_SnapHavokTo3D {
-struct Target
+struct NiRefObject
 {
     virtual void v0();
     virtual void DeleteThis();
@@ -1116,7 +1116,7 @@ public:
     virtual void ShouldBackgroundClone();
     virtual void IsReadyForAttach();
     virtual void v08b();
-    virtual Target* GetTarget();     // 0x460
+    virtual NiRefObject* GetTarget();     // 0x460
     void BGSOpenCloseForm_SnapHavokTo3D();
 };
 
@@ -1124,7 +1124,7 @@ void ProcessForwardableRequest(void*, void*);
 
 void TESObjectREFR::BGSOpenCloseForm_SnapHavokTo3D()
 {
-    Target* t = GetTarget();
+    NiRefObject* t = GetTarget();
     if (t)
     {
         _InterlockedIncrement(&t->count);
@@ -1383,17 +1383,17 @@ struct AllocationContextScope {
 };
 
 struct ControllerVtable {
-    virtual void unk00(); virtual void unk08(); virtual void unk10(); virtual void unk18();
-    virtual void unk20(); virtual void unk28(); virtual void unk30(); virtual void unk38();
-    virtual void unk40(); virtual void unk48(); virtual void unk50(); virtual void unk58();
-    virtual void unk60(); virtual void unk68(); virtual void unk70(); virtual void unk78();
-    virtual void unk80(); virtual void unk88(); virtual void unk90(); virtual void unk98();
-    virtual void unka0(); virtual void unka8(); virtual void unkb0(); virtual void unkb8();
-    virtual void unkc0(); virtual void unkc8(); virtual void unkd0(); virtual void unkd8();
-    virtual void unke0(); virtual void unke8(); virtual void unkf0(); virtual void unkf8();
-    virtual void unk100(); virtual void unk108(); virtual void unk110(); virtual void unk118();
-    virtual void unk120(); virtual void unk128(); virtual void unk130(); virtual void unk138();
-    virtual void unk140(float a, bool b);
+    virtual void unk00(); virtual void DeleteThis(); virtual void GetRTTI(); virtual void unk18();
+    virtual void unk20(); virtual void IsSwitchNode(); virtual void IsFadeNode(); virtual void IsMultiBoundNode();
+    virtual void IsGeometry(); virtual void IsTriStrips(); virtual void IsTriShape(); virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape(); virtual void IsSubIndexTriShape(); virtual void IsNiGeometry(); virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape(); virtual void IsParticlesGeom(); virtual void IsParticleSystem(); virtual void IsLinesGeom();
+    virtual void IsLight(); virtual void IsBhkNiCollisionObject(); virtual void IsBhkBlendCollisionObject(); virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint(); virtual void IsbhkNPCollisionObject(); virtual void CreateClone(); virtual void LoadBinary();
+    virtual void LinkObject(); virtual void RegisterStreamables(); virtual void SaveBinary(); virtual void IsEqual();
+    virtual void ProcessClone(); virtual void PostLinkObject(); virtual void StreamCanSkip(); virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize(); virtual void GetGroup(); virtual void SetGroup(); virtual void IsNiControllerManager();
+    virtual void Deactivate(float a, bool b);
 };
 
 struct NiControllerSequence : ControllerVtable {
@@ -1405,46 +1405,46 @@ struct NiControllerSequence : ControllerVtable {
     float m_fOffset;
 };
 
-struct ReferenceVtable {
-    virtual void unk00(); virtual void unk08(); virtual void unk10(); virtual void unk18();
-    virtual void unk20(); virtual void unk28(); virtual void unk30(); virtual void unk38();
-    virtual void unk40(); virtual void unk48(); virtual void unk50(); virtual void unk58();
-    virtual void unk60(); virtual void unk68(); virtual void unk70(); virtual void unk78();
-    virtual void unk80(); virtual void unk88(); virtual void unk90(); virtual void unk98();
-    virtual void unka0(); virtual void unka8(); virtual void unkb0(); virtual void unkb8();
-    virtual void unkc0(); virtual void unkc8(); virtual void unkd0(); virtual void unkd8();
-    virtual void unke0(); virtual void unke8(); virtual void unkf0(); virtual void unkf8();
-    virtual void unk100(); virtual void unk108(); virtual void unk110(); virtual void unk118();
-    virtual void unk120(); virtual void unk128(); virtual void unk130(); virtual void unk138();
-    virtual void unk140(); virtual void unk148(); virtual void unk150(); virtual void unk158();
-    virtual void unk160(); virtual void unk168(); virtual void unk170(); virtual void unk178();
-    virtual void unk180(); virtual void unk188(); virtual void unk190(); virtual void unk198();
-    virtual void unk1a0(); virtual void unk1a8(); virtual void unk1b0(); virtual void unk1b8();
-    virtual void unk1c0(); virtual void unk1c8(); virtual void unk1d0(); virtual void unk1d8();
-    virtual void unk1e0(); virtual void unk1e8(); virtual void unk1f0(); virtual void unk1f8();
-    virtual void unk200(); virtual void unk208(); virtual void unk210(); virtual void unk218();
-    virtual void unk220(); virtual void unk228(); virtual void unk230(); virtual void unk238();
-    virtual void unk240(); virtual void unk248(); virtual void unk250(); virtual void unk258();
-    virtual void unk260(); virtual void unk268(); virtual void unk270(); virtual void unk278();
-    virtual void unk280(); virtual void unk288(); virtual void unk290(); virtual void unk298();
-    virtual void unk2a0(); virtual void unk2a8(); virtual void unk2b0(); virtual void unk2b8();
-    virtual void unk2c0(); virtual void unk2c8(); virtual void unk2d0(); virtual void unk2d8();
-    virtual void unk2e0(); virtual void unk2e8(); virtual void unk2f0(); virtual void unk2f8();
-    virtual void unk300(); virtual void unk308(); virtual void unk310(); virtual void unk318();
-    virtual void unk320(); virtual void unk328(); virtual void unk330(); virtual void unk338();
-    virtual void unk340(); virtual void unk348(); virtual void unk350(); virtual void unk358();
-    virtual void unk360(); virtual void unk368(); virtual void unk370(); virtual void unk378();
-    virtual void unk380(); virtual void unk388(); virtual void unk390(); virtual void unk398();
-    virtual void unk3a0(); virtual void unk3a8(); virtual void unk3b0(); virtual void unk3b8();
-    virtual void unk3c0(); virtual void unk3c8(); virtual void unk3d0(); virtual void unk3d8();
-    virtual void unk3e0(); virtual void unk3e8(); virtual void unk3f0(); virtual void unk3f8();
-    virtual void unk400(); virtual void unk408(); virtual void unk410(); virtual void unk418();
-    virtual void unk420(); virtual void unk428(); virtual void unk430(); virtual void unk438();
-    virtual void unk440(); virtual void unk448(); virtual void unk450(); virtual void unk458();
+struct TESObjectREFR {
+    virtual void unk00(); virtual void GetFormComponentType(); virtual void InitializeDataComponent(); virtual void ClearDataComponent();
+    virtual void InitComponent(); virtual void unk28(); virtual void unk30(); virtual void InitializeData();
+    virtual void ClearData(); virtual void Load(); virtual void LoadPartial(); virtual void LoadEdit();
+    virtual void CreateDuplicateForm(); virtual void AddChange(); virtual void RemoveChange(); virtual void FindInFileFast();
+    virtual void CheckSaveGame(); virtual void SaveGame(); virtual void LoadGame(); virtual void InitLoadGame();
+    virtual void FinishLoadGame(); virtual void Revert(); virtual void InitItemImpl(); virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile(); virtual void GetSavedFormType(); virtual void GetFormDetailedString(); virtual void GetKnown();
+    virtual void GetRandomAnim(); virtual void GetPlayable(); virtual void IsHeadingMarker(); virtual void IsHeadtrackMarker();
+    virtual void GetDangerous(); virtual void QHasCurrents(); virtual void GetObstacle(); virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap(); virtual void GetMustUpdate(); virtual void SetOnLocalMap(); virtual void GetIgnoredBySandbox();
+    virtual void SetDelete(); virtual void SetAltered(); virtual void SaveObjectBound(); virtual void LoadObjectBound();
+    virtual void SavePreviewTransform(); virtual void LoadPreviewTransform(); virtual void IsBoundObject(); virtual void IsObject();
+    virtual void IsMagicItem(); virtual void IsWater(); virtual void unk190(); virtual void unk198();
+    virtual void GetRefCount(); virtual void GetTextForParsedSubTag(); virtual void Copy(); virtual void BelongsInGroup();
+    virtual void CreateGroupData(); virtual void GetFormEditorIDLength(); virtual void GetFormEditorID(); virtual void SetFormEditorID();
+    virtual void IsParentForm(); virtual void IsParentFormTree(); virtual void IsFormTypeChild(); virtual void LoopingActivate();
+    virtual void Activate(); virtual void SetFormID(); virtual void GetObjectTypeName(); virtual void QAvailableInGame();
+    virtual void GetObjectTemplate(); virtual void GetPreviewTransform(); virtual void GetSoundTagComponent(); virtual void GetFilledSlots();
+    virtual void GetFilledSlotsImpl(); virtual void GetDesirability(); virtual void Predestroy(); virtual void PreModelLoaderQueueing();
+    virtual void unk260(); virtual void unk268(); virtual void IsTalking(); virtual void ForceEditorLocation();
+    virtual void Update3DPosition(); virtual void UpdateSoundCallBack(); virtual void SetDialoguewithPlayer(); virtual void AddDynamicIdleCRC();
+    virtual void GetPreviousDynamicIdleCRCS(); virtual void GetFullLODRef(); virtual void SetFullLODRef(); virtual void GetSequencer();
+    virtual void QCanUpdateSync(); virtual void GetAllowPromoteToPersistent(); virtual void DoesFloat(); virtual void CheckForCurrentAliasPackage();
+    virtual void GetCurrentScene(); virtual void SetCurrentScene(); virtual void UpdateInDialogue(); virtual void GetExclusiveBranch();
+    virtual void SetExclusiveBranch(); virtual void StopCurrentDialogue(); virtual void FadeCurrentDialogue(); virtual void PauseCurrentDialogue();
+    virtual void ResumeCurrentDialogue(); virtual void SetActorCause(); virtual void GetActorCause(); virtual void GetActorWidthOrRefDiameter();
+    virtual void GetActorHeightOrRefBound(); virtual void GetStartingAngle(); virtual void GetStartingLocation(); virtual void SetStartingPosition();
+    virtual void UpdateRefLight(); virtual void RemoveItem(); virtual void AddWornOutfitImpl(); virtual void AddWornItem();
+    virtual void unk380(); virtual void unk388(); virtual void SetEquipStateLocked(); virtual void SendContainerChangedEvent();
+    virtual void UnequipArmorFromSlot(); virtual void RemoveAllObjectsWorn(); virtual void PostRemoveWornObject(); virtual void Set3DUpdateFlag();
+    virtual void ClearAll3DUpdateFlags(); virtual void AdjustItemWeight(); virtual void AddObjecttoContainer(); virtual void GetLookingAtLocation();
+    virtual void GetMagicCaster(); virtual void GetMagicTarget(); virtual void IsChild(); virtual void GetTemplateActorBase();
+    virtual void SetTemplateActorBase(); virtual void GetFaceNodeSkinned(); virtual void GetFaceNode(); virtual void ClampToGround();
+    virtual void DetachHavok(); virtual void InitHavok(); virtual void Load3D(); virtual void Release3DRelatedData();
+    virtual void Set3D(); virtual void ShouldBackgroundClone(); virtual void IsReadyForAttach(); virtual void unk458();
     virtual void* unk460();
 };
 
-struct Reference : ReferenceVtable {
+struct Reference : TESObjectREFR {
     uint8_t unk08[0xe8];
     FlagHolder* unkF0;
     bool HasFlag0() const { return unkF0 ? (bool)(unkF0->flag & 1) : false; }
@@ -1470,7 +1470,7 @@ void PlayOpenCloseAnimHelper(Reference* arRef, Flags* arManager,
     if (abSnap)
     {
         ExtraDataList_SetRagDollData(arRef->extraData, 0);
-        arSequenceToPlay->unk140(0.0f, false);
+        arSequenceToPlay->Deactivate(0.0f, false);
         NiControllerSequence_Activate(arSequenceToStop, 0, false, real_3f800000, 0.0f, 0, false);
         arSequenceToStop->m_fOffset = -3.4028234663852886e+38f;
 
@@ -1483,7 +1483,7 @@ void PlayOpenCloseAnimHelper(Reference* arRef, Flags* arManager,
         void* node = arRef->unk460();
         NiAVObject_Update(node, &UpdateData);
 
-        arSequenceToStop->unk140(0.0f, false);
+        arSequenceToStop->Deactivate(0.0f, false);
         TESObjectREFR_SetLastFinishedSequence(arRef, BSFixedString_QString(&arSequenceToPlay->m_kName));
 
         node = arRef->unk460();
@@ -1494,7 +1494,7 @@ void PlayOpenCloseAnimHelper(Reference* arRef, Flags* arManager,
     }
     else
     {
-        arSequenceToStop->unk140(0.0f, false);
+        arSequenceToStop->Deactivate(0.0f, false);
         NiControllerSequence_Activate(arSequenceToPlay, 0, false, real_3f800000, 0.0f, 0, false);
         arSequenceToPlay->m_fOffset = -3.4028234663852886e+38f;
     }
@@ -1510,7 +1510,7 @@ void PlayOpenCloseAnimHelper(Reference* arRef, Flags* arManager,
 // @f4 0x140144150
 namespace ns_AttemptOpenCloseAnimation {
 // Embedded interface at +0x48 that answers membership queries.
-class MembershipQuery
+class IAnimationGraphManagerHolder
 {
 public:
     virtual void Unknown00();
@@ -1519,7 +1519,7 @@ public:
 
 struct QueryOwner {
     uint8_t unknown00[0x48];
-    MembershipQuery query;
+    IAnimationGraphManagerHolder query;
 };
 
 extern uint8_t FixedStrings_strOpenString[]; // excluded entry (flag set)
@@ -2301,7 +2301,7 @@ namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESObjectREFR_boo
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESObjectREFR_bool_BGSOpenCloseForm_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)

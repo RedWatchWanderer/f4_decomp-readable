@@ -280,13 +280,13 @@ void BSTGlobalEvent_EventSourceVATSForcedEnemyHealthPercentEventSingleton::KillS
 // @f4 0x140a5d2e0
 namespace ns_BSTSingletonSDM_HUDDataModel_BSTSingletonSDMOpStaticBuffer_KillSDM {
 // src: reasoned name. A cached object released through its virtual at slot 1 (+8) with false.
-class CachedObject {
+class HUDDataModel {
 public:
-    virtual void Unk00();
+    virtual void PerformInputProcessing();
     virtual void Release(bool freeMemory);  // slot 1
 };
 
-extern CachedObject* BSTSingletonSDMBase_pinstanceS_HUDDataModel;  // the cached object
+extern HUDDataModel* BSTSingletonSDMBase_pinstanceS_HUDDataModel;  // the cached object
 
 // src: reasoned name. Releases the cached object, if any, and forgets it.
 void BSTSingletonSDM_HUDDataModel_BSTSingletonSDMOpStaticBuffer_KillSDM()
@@ -794,17 +794,17 @@ void BSTGlobalEvent_EventSourceVATSForcedEnemyHealthPercentEventSDMBase::KillSDM
 
 // @f4 0x140a5d6a0
 namespace ns_BSTSingletonSDMBase_KillSDM_HUDDataModel {
-struct Object
+struct HUDDataModel
 {
-    virtual void unknown000();
+    virtual void PerformInputProcessing();
     virtual void unknown008(bool value);
 };
 
-extern Object* BSTSingletonSDMBase_pinstanceS_HUDDataModel;
+extern HUDDataModel* BSTSingletonSDMBase_pinstanceS_HUDDataModel;
 
 void BSTSingletonSDMBase_KillSDM_HUDDataModel()
 {
-    Object* object = BSTSingletonSDMBase_pinstanceS_HUDDataModel;
+    HUDDataModel* object = BSTSingletonSDMBase_pinstanceS_HUDDataModel;
     if (object != NULL)
     {
         object->unknown008(false);

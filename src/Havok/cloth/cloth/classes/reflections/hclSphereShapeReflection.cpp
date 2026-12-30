@@ -33,14 +33,14 @@ void finishLoadedObjecthclSphereShape(Object* p)
 namespace ns_cleanupLoadedObjecthclSphereShape {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hclSphereShape;
 
-struct Object
+struct hclSphereShape
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthclSphereShape(Object* p)
+void cleanupLoadedObjecthclSphereShape(hclSphereShape* p)
 {
     p->vf0(0);
 }

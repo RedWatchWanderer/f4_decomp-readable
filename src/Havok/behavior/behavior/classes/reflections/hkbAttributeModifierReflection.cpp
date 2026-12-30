@@ -23,15 +23,15 @@ void finishLoadedObjecthkbAttributeModifier(void* object)
 
 // @f4 0x141ddfd20
 namespace ns_cleanupLoadedObjecthkbAttributeModifier {
-struct Object;
+struct hkbAttributeModifier;
 
-struct Object
+struct hkbAttributeModifier
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthkbAttributeModifier(Object* p)
+void cleanupLoadedObjecthkbAttributeModifier(hkbAttributeModifier* p)
 {
     p->vf0(0);
 }

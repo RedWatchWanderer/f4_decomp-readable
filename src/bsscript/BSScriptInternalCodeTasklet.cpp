@@ -7246,8 +7246,8 @@ void** BSScript_Internal_CachedErrorMessageImpl_lambda_fffb0ebd_ctor(void** apTh
 namespace ns_BSScript_Internal_ScopedVariableLock_ctor {
 class Ref {
 public:
-    virtual void Unk00();
-    virtual void Unk01();
+    virtual void _Copy();
+    virtual void _Move();
     virtual void AddRef();  // slot 2
 };
 struct Owner {
@@ -8978,9 +8978,9 @@ namespace std
 }
 struct Virtual3
 {
-	virtual void F0();
-	virtual void F1();
-	virtual void F2();
+	virtual void _Copy();
+	virtual void _Move();
+	virtual void _Do_call();
 };
 
 void std_Func_class_operator_call_BSScript_Variable_BSScriptInternalCodeTasklet(char* apThis)
@@ -8988,7 +8988,7 @@ void std_Func_class_operator_call_BSScript_Variable_BSScriptInternalCodeTasklet(
 	Virtual3* pImpl = *reinterpret_cast<Virtual3**>(apThis + 0x18);
 	if (!pImpl)
 		std::_Xbad_function_call();
-	pImpl->F2();
+	pImpl->_Do_call();
 }
 }   // namespace ns_std_Func_class_operator_call_BSScript_Variable_BSScriptInternalCodeTasklet
 
@@ -9000,9 +9000,9 @@ namespace std
 }
 struct Virtual3
 {
-	virtual void F0();
-	virtual void F1();
-	virtual void F2();
+	virtual void _Copy();
+	virtual void _Move();
+	virtual void _Do_call();
 };
 
 void std_Func_class_operator_call_BSScript_Variable_BSScriptInternalCodeTasklet_2(char* apThis)
@@ -9010,7 +9010,7 @@ void std_Func_class_operator_call_BSScript_Variable_BSScriptInternalCodeTasklet_
 	Virtual3* pImpl = *reinterpret_cast<Virtual3**>(apThis + 0x18);
 	if (!pImpl)
 		std::_Xbad_function_call();
-	pImpl->F2();
+	pImpl->_Do_call();
 }
 }   // namespace ns_std_Func_class_operator_call_BSScript_Variable_BSScriptInternalCodeTasklet_2
 
@@ -9019,9 +9019,9 @@ namespace ns_std_Func_class_operator_call_bool_Variable {
 namespace std { __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_function_call(); }
 
 struct FuncImpl {
-    virtual void dummy0();
-    virtual void dummy1();
-    virtual void Invoke();
+    virtual void _Copy();
+    virtual void _Move();
+    virtual void _Do_call();
 };
 
 struct Holder {
@@ -9032,7 +9032,7 @@ struct Holder {
 void std_Func_class_operator_call_bool_Variable(Holder* self) {
     if (!self->impl)
         std::_Xbad_function_call();
-    self->impl->Invoke();
+    self->impl->_Do_call();
 }
 }   // namespace ns_std_Func_class_operator_call_bool_Variable
 
@@ -12799,23 +12799,23 @@ public:
 }  // namespace BSScript
 
 // The binding table consulted through its virtual slot 6.  src: reasoned name
-struct BindingHost {
+struct IObjectHandlePolicy {
     virtual uint64_t slot0() = 0;
-    virtual uint64_t slot1() = 0;
-    virtual uint64_t slot2() = 0;
-    virtual uint64_t slot3() = 0;
-    virtual uint64_t slot4() = 0;
-    virtual uint64_t slot5() = 0;
-    virtual uint64_t slot6() = 0;
+    virtual uint64_t HandleIsType() = 0;
+    virtual uint64_t GetHandleType() = 0;
+    virtual uint64_t IsHandleLoaded() = 0;
+    virtual uint64_t IsHandleObjectAvailable() = 0;
+    virtual uint64_t ShouldAttemptToCleanHandle() = 0;
+    virtual uint64_t EmptyHandle() = 0;
 };
 
-extern "C" BindingHost* BSScript_Object_pHandlePolicy;
+extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 
 // src: PC_PDB_2019 0x142784840
 bool BSScript::Object::GetBoundToSameCObject(const Object& akOther) const
 {
     const uint64_t handle = GetHandle();
-    const uint64_t bound = BSScript_Object_pHandlePolicy->slot6();
+    const uint64_t bound = BSScript_Object_pHandlePolicy->EmptyHandle();
     if (handle != bound && handle == akOther.GetHandle())
         return true;
     return false;

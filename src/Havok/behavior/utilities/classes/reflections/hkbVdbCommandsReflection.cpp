@@ -291,15 +291,15 @@ void finishLoadedObjecthkbAiControlCancelPathCommand(void* p)
 
 // @f4 0x141dea630
 namespace ns_cleanupLoadedObjecthkbAiControlCancelPathCommand {
-struct Object;
+struct hkbAiControlCancelPathCommand;
 
-struct Object
+struct hkbAiControlCancelPathCommand
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthkbAiControlCancelPathCommand(Object* p)
+void cleanupLoadedObjecthkbAiControlCancelPathCommand(hkbAiControlCancelPathCommand* p)
 {
     p->vf0(0);
 }
@@ -330,15 +330,15 @@ void finishLoadedObjecthkbAiControlPathToCommand(void* p)
 
 // @f4 0x141dea670
 namespace ns_cleanupLoadedObjecthkbAiControlPathToCommand {
-struct Object;
+struct hkbAiControlPathToCommand;
 
-struct Object
+struct hkbAiControlPathToCommand
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthkbAiControlPathToCommand(Object* p)
+void cleanupLoadedObjecthkbAiControlPathToCommand(hkbAiControlPathToCommand* p)
 {
     p->vf0(0);
 }
@@ -356,15 +356,15 @@ void* getVtablehkbAiControlPathToCommand()
 
 // @f4 0x141dea6c0
 namespace ns_cleanupLoadedObjecthkbAuxiliaryNodeInfo {
-struct Object;
+struct hkbAuxiliaryNodeInfo;
 
-struct Object
+struct hkbAuxiliaryNodeInfo
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthkbAuxiliaryNodeInfo(Object* p)
+void cleanupLoadedObjecthkbAuxiliaryNodeInfo(hkbAuxiliaryNodeInfo* p)
 {
     p->vf0(0);
 }
@@ -423,14 +423,14 @@ void finishLoadedObjecthkbBehaviorEventsInfo(void* p)
 namespace ns_cleanupLoadedObjecthkbBehaviorEventsInfo {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkbBehaviorEventsInfo;
 
-struct Object
+struct hkbBehaviorEventsInfo
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbBehaviorEventsInfo(Object* p)
+void cleanupLoadedObjecthkbBehaviorEventsInfo(hkbBehaviorEventsInfo* p)
 {
     p->vf0(0);
 }
@@ -461,15 +461,15 @@ void finishLoadedObjecthkbBehaviorGraphInternalStateInfo(void* p)
 
 // @f4 0x141dea760
 namespace ns_cleanupLoadedObjecthkbBehaviorGraphInternalStateInfo {
-struct Object;
+struct hkbBehaviorGraphInternalStateInfo;
 
-struct Object
+struct hkbBehaviorGraphInternalStateInfo
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthkbBehaviorGraphInternalStateInfo(Object* p)
+void cleanupLoadedObjecthkbBehaviorGraphInternalStateInfo(hkbBehaviorGraphInternalStateInfo* p)
 {
     p->vf0(0);
 }
@@ -546,14 +546,14 @@ void finishLoadedObjecthkbBehaviorInfo(void* p)
 namespace ns_cleanupLoadedObjecthkbBehaviorInfo {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkbBehaviorInfo;
 
-struct Object
+struct hkbBehaviorInfo
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbBehaviorInfo(Object* p)
+void cleanupLoadedObjecthkbBehaviorInfo(hkbBehaviorInfo* p)
 {
     p->vf0(0);
 }
@@ -584,15 +584,15 @@ void finishLoadedObjecthkbCameraVariablesChangedCommand(void* p)
 
 // @f4 0x141dea850
 namespace ns_cleanupLoadedObjecthkbCameraVariablesChangedCommand {
-struct Object;
+struct hkbCameraVariablesChangedCommand;
 
-struct Object
+struct hkbCameraVariablesChangedCommand
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthkbCameraVariablesChangedCommand(Object* p)
+void cleanupLoadedObjecthkbCameraVariablesChangedCommand(hkbCameraVariablesChangedCommand* p)
 {
     p->vf0(0);
 }
@@ -648,14 +648,14 @@ void finishLoadedObjecthkbCharacterAddedInfo(Object* p, int finishing)
 namespace ns_cleanupLoadedObjecthkbCharacterAddedInfo {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkbCharacterAddedInfo;
 
-struct Object
+struct hkbCharacterAddedInfo
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbCharacterAddedInfo(Object* p)
+void cleanupLoadedObjecthkbCharacterAddedInfo(hkbCharacterAddedInfo* p)
 {
     p->vf0(0);
 }
@@ -716,14 +716,14 @@ void finishLoadedObjecthkbCharacterControlCommand(void* p)
 namespace ns_cleanupLoadedObjecthkbCharacterControlCommand {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkbCharacterControlCommand;
 
-struct Object
+struct hkbCharacterControlCommand
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbCharacterControlCommand(Object* p)
+void cleanupLoadedObjecthkbCharacterControlCommand(hkbCharacterControlCommand* p)
 {
     p->vf0(0);
 }
@@ -754,15 +754,15 @@ void finishLoadedObjecthkbCharacterInfo(void* p)
 
 // @f4 0x141dea9c0
 namespace ns_cleanupLoadedObjecthkbCharacterInfo {
-struct Object;
+struct hkbCharacterInfo;
 
-struct Object
+struct hkbCharacterInfo
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthkbCharacterInfo(Object* p)
+void cleanupLoadedObjecthkbCharacterInfo(hkbCharacterInfo* p)
 {
     p->vf0(0);
 }
@@ -793,15 +793,15 @@ void finishLoadedObjecthkbCharacterSelectedInfo(void* p)
 
 // @f4 0x141deaa00
 namespace ns_cleanupLoadedObjecthkbCharacterSelectedInfo {
-struct Object;
+struct hkbCharacterSelectedInfo;
 
-struct Object
+struct hkbCharacterSelectedInfo
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthkbCharacterSelectedInfo(Object* p)
+void cleanupLoadedObjecthkbCharacterSelectedInfo(hkbCharacterSelectedInfo* p)
 {
     p->vf0(0);
 }
@@ -832,15 +832,15 @@ void finishLoadedObjecthkbCharacterSkinInfo(void* p)
 
 // @f4 0x141deaa40
 namespace ns_cleanupLoadedObjecthkbCharacterSkinInfo {
-struct Object;
+struct hkbCharacterSkinInfo;
 
-struct Object
+struct hkbCharacterSkinInfo
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthkbCharacterSkinInfo(Object* p)
+void cleanupLoadedObjecthkbCharacterSkinInfo(hkbCharacterSkinInfo* p)
 {
     p->vf0(0);
 }
@@ -871,15 +871,15 @@ void finishLoadedObjecthkbCharacterSteppedInfo(void* p)
 
 // @f4 0x141deaa80
 namespace ns_cleanupLoadedObjecthkbCharacterSteppedInfo {
-struct Object;
+struct hkbCharacterSteppedInfo;
 
-struct Object
+struct hkbCharacterSteppedInfo
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthkbCharacterSteppedInfo(Object* p)
+void cleanupLoadedObjecthkbCharacterSteppedInfo(hkbCharacterSteppedInfo* p)
 {
     p->vf0(0);
 }
@@ -897,15 +897,15 @@ void* getVtablehkbCharacterSteppedInfo()
 
 // @f4 0x141deaad0
 namespace ns_cleanupLoadedObjecthkbEventRaisedInfo {
-struct Object;
+struct hkbEventRaisedInfo;
 
-struct Object
+struct hkbEventRaisedInfo
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthkbEventRaisedInfo(Object* p)
+void cleanupLoadedObjecthkbEventRaisedInfo(hkbEventRaisedInfo* p)
 {
     p->vf0(0);
 }
@@ -964,14 +964,14 @@ void finishLoadedObjecthkbLinkedSymbolInfo(void* p)
 namespace ns_cleanupLoadedObjecthkbLinkedSymbolInfo {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkbLinkedSymbolInfo;
 
-struct Object
+struct hkbLinkedSymbolInfo
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbLinkedSymbolInfo(Object* p)
+void cleanupLoadedObjecthkbLinkedSymbolInfo(hkbLinkedSymbolInfo* p)
 {
     p->vf0(0);
 }
@@ -1002,15 +1002,15 @@ void finishLoadedObjecthkbRaiseEventCommand(void* p)
 
 // @f4 0x141deab70
 namespace ns_cleanupLoadedObjecthkbRaiseEventCommand {
-struct Object;
+struct hkbRaiseEventCommand;
 
-struct Object
+struct hkbRaiseEventCommand
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthkbRaiseEventCommand(Object* p)
+void cleanupLoadedObjecthkbRaiseEventCommand(hkbRaiseEventCommand* p)
 {
     p->vf0(0);
 }
@@ -1041,15 +1041,15 @@ void finishLoadedObjecthkbRebuildScriptsCommand(void* p)
 
 // @f4 0x141deabb0
 namespace ns_cleanupLoadedObjecthkbRebuildScriptsCommand {
-struct Object;
+struct hkbRebuildScriptsCommand;
 
-struct Object
+struct hkbRebuildScriptsCommand
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthkbRebuildScriptsCommand(Object* p)
+void cleanupLoadedObjecthkbRebuildScriptsCommand(hkbRebuildScriptsCommand* p)
 {
     p->vf0(0);
 }
@@ -1102,15 +1102,15 @@ void finishLoadedObjecthkbSetBehaviorCommand(void* p, int finishing) {
 
 // @f4 0x141deabf0
 namespace ns_cleanupLoadedObjecthkbSetBehaviorCommand {
-struct Object;
+struct hkbSetBehaviorCommand;
 
-struct Object
+struct hkbSetBehaviorCommand
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthkbSetBehaviorCommand(Object* p)
+void cleanupLoadedObjecthkbSetBehaviorCommand(hkbSetBehaviorCommand* p)
 {
     p->vf0(0);
 }
@@ -1141,15 +1141,15 @@ void finishLoadedObjecthkbSetLocalTimeOfClipGeneratorCommand(void* p)
 
 // @f4 0x141deac30
 namespace ns_cleanupLoadedObjecthkbSetLocalTimeOfClipGeneratorCommand {
-struct Object;
+struct hkbSetLocalTimeOfClipGeneratorCommand;
 
-struct Object
+struct hkbSetLocalTimeOfClipGeneratorCommand
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthkbSetLocalTimeOfClipGeneratorCommand(Object* p)
+void cleanupLoadedObjecthkbSetLocalTimeOfClipGeneratorCommand(hkbSetLocalTimeOfClipGeneratorCommand* p)
 {
     p->vf0(0);
 }
@@ -1198,14 +1198,14 @@ void finishLoadedObjecthkbSetNodePropertyCommand(void* p, int finishing)
 namespace ns_cleanupLoadedObjecthkbSetNodePropertyCommand {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkbSetNodePropertyCommand;
 
-struct Object
+struct hkbSetNodePropertyCommand
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbSetNodePropertyCommand(Object* p)
+void cleanupLoadedObjecthkbSetNodePropertyCommand(hkbSetNodePropertyCommand* p)
 {
     p->vf0(0);
 }
@@ -1256,14 +1256,14 @@ void finishLoadedObjecthkbSetSelectedCharacterCommand(void* p)
 namespace ns_cleanupLoadedObjecthkbSetSelectedCharacterCommand {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkbSetSelectedCharacterCommand;
 
-struct Object
+struct hkbSetSelectedCharacterCommand
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbSetSelectedCharacterCommand(Object* p)
+void cleanupLoadedObjecthkbSetSelectedCharacterCommand(hkbSetSelectedCharacterCommand* p)
 {
     p->vf0(0);
 }
@@ -1315,15 +1315,15 @@ extern "C" void finishLoadedObjecthkbSetWordVariableCommand(void* p, int finishi
 
 // @f4 0x141dead60
 namespace ns_cleanupLoadedObjecthkbSetWordVariableCommand {
-struct Object;
+struct hkbSetWordVariableCommand;
 
-struct Object
+struct hkbSetWordVariableCommand
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthkbSetWordVariableCommand(Object* p)
+void cleanupLoadedObjecthkbSetWordVariableCommand(hkbSetWordVariableCommand* p)
 {
     p->vf0(0);
 }
@@ -1386,14 +1386,14 @@ void finishLoadedObjecthkbSimulationControlCommand(void* p)
 namespace ns_cleanupLoadedObjecthkbSimulationControlCommand {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkbSimulationControlCommand;
 
-struct Object
+struct hkbSimulationControlCommand
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbSimulationControlCommand(Object* p)
+void cleanupLoadedObjecthkbSimulationControlCommand(hkbSimulationControlCommand* p)
 {
     p->vf0(0);
 }
@@ -1424,15 +1424,15 @@ void finishLoadedObjecthkbSimulationStateInfo(void* p)
 
 // @f4 0x141deae00
 namespace ns_cleanupLoadedObjecthkbSimulationStateInfo {
-struct Object;
+struct hkbSimulationStateInfo;
 
-struct Object
+struct hkbSimulationStateInfo
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthkbSimulationStateInfo(Object* p)
+void cleanupLoadedObjecthkbSimulationStateInfo(hkbSimulationStateInfo* p)
 {
     p->vf0(0);
 }
@@ -1849,18 +1849,18 @@ void hkStringPtr_dtor(void*);
 
 extern Object hkContainerHeapAllocator_s_alloc;
 
-class MemoryAllocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t size);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t size);
 };
 
-static inline MemoryAllocator* Allocator()
+static inline hkMemoryAllocator* Allocator()
 {
-    return reinterpret_cast<MemoryAllocator*>(reinterpret_cast<uint8_t*>(&hkContainerHeapAllocator_s_alloc));
+    return reinterpret_cast<hkMemoryAllocator*>(reinterpret_cast<uint8_t*>(&hkContainerHeapAllocator_s_alloc));
 }
 
 struct hkbAuxiliaryNodeInfo
@@ -1885,7 +1885,7 @@ void hkbAuxiliaryNodeInfo_dtor(hkbAuxiliaryNodeInfo* object)
     uint32_t capacity = object->m_selfTransitionNames_m_capacityAndFlags;
     object->m_selfTransitionNames_m_size = 0;
     if ((int)capacity >= 0)
-        Allocator()->unk20(object->m_selfTransitionNames_m_data, (capacity & 0x3fffffff) * 8);
+        Allocator()->bufFree(object->m_selfTransitionNames_m_data, (capacity & 0x3fffffff) * 8);
     object->m_selfTransitionNames_m_data = 0;
     object->m_selfTransitionNames_m_capacityAndFlags = 0x80000000;
     hkStringPtr_dtor(&object->m_referenceBehaviorName);
@@ -2001,13 +2001,13 @@ void hkbCharacterSkinInfo_dtor(hkbCharacterSkinInfo* self)
 namespace ns_hkbCharacterSteppedInfo_dtor {
 class Object;
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 extern Object hkContainerHeapAllocator_s_alloc;
@@ -2021,7 +2021,7 @@ struct DynArray {
 
 struct hkbCharacterSteppedInfo {
     const void* const* vtable;
-    uint8_t unk08[0x48];
+    uint8_t blockAlloc[0x48];
     DynArray m_poseModelSpace;
     DynArray m_rigidAttachmentTransforms;
 };
@@ -2032,8 +2032,8 @@ static void FreeArray(DynArray* array)
     if (array->count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(array->count & 0x3fffffff) * 48;
-        Allocator* allocator = reinterpret_cast<Allocator*>(&hkContainerHeapAllocator_s_alloc);
-        allocator->unk20(array->data, bytes);
+        hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc);
+        allocator->bufFree(array->data, bytes);
     }
     array->data = 0;
     array->count = static_cast<int32_t>(0x80000000u);
@@ -2647,15 +2647,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void* hkBaseObject_vftable;
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -2676,15 +2676,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void* hkBaseObject_vftable;
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -2705,15 +2705,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkbAuxiliaryNodeInfo_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -2734,15 +2734,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkbBehaviorGraphInternalStateInfo_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -2763,15 +2763,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkbBehaviorInfo_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -2792,15 +2792,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkbCameraVariablesChangedCommand_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -2821,15 +2821,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkbCharacterAddedInfo_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -2850,15 +2850,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void* hkBaseObject_vftable;
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -2879,15 +2879,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void* hkBaseObject_vftable;
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -2908,15 +2908,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void* hkBaseObject_vftable;
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -2937,15 +2937,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkbCharacterSkinInfo_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -2966,15 +2966,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkbCharacterSteppedInfo_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -2995,15 +2995,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkbLinkedSymbolInfo_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -3024,15 +3024,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void* hkBaseObject_vftable;
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -3053,15 +3053,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void* hkBaseObject_vftable;
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -3082,15 +3082,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkbSetBehaviorCommand_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -3111,15 +3111,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void* hkBaseObject_vftable;
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -3178,15 +3178,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void* hkBaseObject_vftable;
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -3208,17 +3208,17 @@ void hkStringPtr_dtor(void* self);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern char hkBaseObject_vftable;
 
-struct Allocator
+struct hkMemoryAllocator
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10(void* object, uint32_t size);
+    virtual void blockAlloc();
+    virtual void blockFree(void* object, uint32_t size);
 };
 
 struct TlsData
 {
     char pad00[0x58];
-    Allocator* allocator;
+    hkMemoryAllocator* allocator;
 };
 
 struct hkbSetWordVariableCommand
@@ -3240,8 +3240,8 @@ hkbSetWordVariableCommand* hkbSetWordVariableCommand_scalar_deleting_dtor(hkbSet
             size = self->size0a;
 
         TlsData* tls = (TlsData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        Allocator* allocator = tls->allocator;
-        allocator->unk10(self, size);
+        hkMemoryAllocator* allocator = tls->allocator;
+        allocator->blockFree(self, size);
     }
 
     return self;
@@ -3254,15 +3254,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void* hkBaseObject_vftable;
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -3283,15 +3283,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void* hkBaseObject_vftable;
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {

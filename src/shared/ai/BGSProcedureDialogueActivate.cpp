@@ -538,7 +538,7 @@ uint64_t * BGSProcedureDialogueActivateExecState_ctor(uint64_t *self)
 namespace ns_BGSProcedureDialogueActivateExecState_dtor {
 uint64_t BGSProcedureDialogueActivateExecState_RecycleChildren();
 uint64_t BGSTopicSubtypeUnion_dtor(uint64_t);
-class DispatchInterface_38 {
+class BSPathingRequest {
 public:
 
     virtual uint64_t Invoke(uint32_t) = 0;
@@ -562,7 +562,7 @@ uint64_t BGSProcedureDialogueActivateExecState_dtor(uint64_t self)
         *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(IProcedureTreeExecState_vftable);
         return reinterpret_cast<uintptr_t>(IProcedureTreeExecState_vftable);
     }
-    reinterpret_cast<DispatchInterface_38*>(value4)->Invoke(1);
+    reinterpret_cast<BSPathingRequest*>(value4)->Invoke(1);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(IProcedureTreeExecState_vftable);
     return reinterpret_cast<uintptr_t>(IProcedureTreeExecState_vftable);
 }
@@ -1727,14 +1727,14 @@ extern "C" void* BGSProcedureTyped_QExpectedParamType_kProcedureDialogueActivate
 namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureDialogueActivateParamTypes {
 // BGSProcedureTyped_QExpectedParamTypeName_kProcedureDialogueActivateParamTypes: calls virtual function 1 of the object in entry a_index of the table kProcedureDialogueActivateParamTypes_0_pTypeCheck.
 // src: reasoned (name unknown)
-class Inner {
+class IPackageDataTypeCheck {
 public:
     virtual void Unk00();
-    virtual void Unk01();  // 08
+    virtual void GetTypeName();  // 08
 };
 
 struct Entry {
-    Inner* object;  // 00
+    IPackageDataTypeCheck* object;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
 };
@@ -1749,7 +1749,7 @@ struct Object {
 
 void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedureDialogueActivateParamTypes(uint32_t iparamIndex)
 {
-    kProcedureDialogueActivateParamTypes_0_pTypeCheck[iparamIndex].object->Unk01();
+    kProcedureDialogueActivateParamTypes_0_pTypeCheck[iparamIndex].object->GetTypeName();
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureDialogueActivateParamTypes
 

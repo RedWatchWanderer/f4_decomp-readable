@@ -17,14 +17,14 @@ void finishLoadedObjectBSDistTriggerModifier(void* apThis)
 namespace ns_cleanupLoadedObjectBSDistTriggerModifier {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct BSDistTriggerModifier;
 
-struct Object
+struct BSDistTriggerModifier
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjectBSDistTriggerModifier(Object* p)
+void cleanupLoadedObjectBSDistTriggerModifier(BSDistTriggerModifier* p)
 {
     p->vf0(0);
 }

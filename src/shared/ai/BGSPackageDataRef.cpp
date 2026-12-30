@@ -258,8 +258,8 @@ struct Handle {
     uint32_t value;
 };
 
-struct HandleRefCount {
-    virtual ~HandleRefCount();
+struct NiRefObject {
+    virtual ~NiRefObject();
     virtual void DeleteThis();
 
     volatile long count;
@@ -273,7 +273,7 @@ struct HandleRefCount {
 
 struct TESObjectREFR {
     uint64_t formState[4];
-    HandleRefCount handleRefCount;
+    NiRefObject handleRefCount;
 };
 
 struct ReferencePointer {

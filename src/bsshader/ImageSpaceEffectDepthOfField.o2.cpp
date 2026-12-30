@@ -9,7 +9,7 @@
 namespace ns_ImageSpaceEffectDepthOfField_dtor {
 struct ImageSpaceEffectDepthOfField;
 struct Object2;
-struct Object3;
+struct ImageSpaceEffectParam;
 struct Object4;
 struct Object5;
 struct Object6;
@@ -35,11 +35,11 @@ struct Object2
 {
     Object5* m0;
     Object4* m8;
-    Object3* m10;
+    ImageSpaceEffectParam* m10;
     Object6* m18;
 };
 
-struct Object3
+struct ImageSpaceEffectParam
 {
     virtual void vf0(int);
 };

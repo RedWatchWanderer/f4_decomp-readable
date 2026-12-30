@@ -236,7 +236,7 @@ namespace ns_SpectatorThreatInfo_SetupThreatFromActorToCombatTarget {
 struct Actor;
 struct SpectatorThreatInfo;
 struct Object3;
-struct Object4;
+struct NiRefObject;
 struct Object5;
 struct Object6;
 
@@ -264,11 +264,11 @@ struct Object3
     unsigned char m20;
 };
 
-struct Object4
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8;
+    virtual void* DeleteThis();
+    int m_uiRefCount;
 };
 
 struct Object5
@@ -280,8 +280,8 @@ struct Object5
 struct Object6
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8;
+    virtual void* DeleteThis();
+    int m_uiRefCount;
 };
 
 extern int BSUntypedPointerHandle_21_5_hNull;
@@ -332,11 +332,11 @@ void SpectatorThreatInfo::SetupThreatFromActorToCombatTarget(Actor* aSource)
     Object5* value16 = (Object5*)value10;
     if (value9 != 0)
     {
-        Object4* sub = (Object4*)&value9->m20;
-        long result7 = _InterlockedExchangeAdd((long*)&sub->m8, -1);
+        NiRefObject* sub = (NiRefObject*)&value9->m20;
+        long result7 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
         if (((result7 - 1) & 0x3ff) == 0)
         {
-            sub->vf1();
+            sub->DeleteThis();
         }
         value16 = (Object5*)spsource;
     }
@@ -344,10 +344,10 @@ void SpectatorThreatInfo::SetupThreatFromActorToCombatTarget(Actor* aSource)
     if (value16 != 0)
     {
         Object6* sub2 = (Object6*)&value16->m20;
-        long result9 = _InterlockedExchangeAdd((long*)&sub2->m8, -1) - 1;
+        long result9 = _InterlockedExchangeAdd((long*)&sub2->m_uiRefCount, -1) - 1;
         if ((result9 & 0x3ff) == 0)
         {
-            sub2->vf1();
+            sub2->DeleteThis();
         }
         value20 = result9;
     }
@@ -2231,69 +2231,69 @@ public:
 
 class Handle;
 
-class Attachable
+class NiNode
 {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void Unk03();
     virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0a();
-    virtual void Unk0b();
-    virtual void Unk0c();
-    virtual void Unk0d();
-    virtual void Unk0e();
-    virtual void Unk0f();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void Unk13();
-    virtual void Unk14();
-    virtual void Unk15();
-    virtual void Unk16();
-    virtual void Unk17();
-    virtual void Unk18();
-    virtual void Unk19();
-    virtual void Unk1a();
-    virtual void Unk1b();
-    virtual void Unk1c();
-    virtual void Unk1d();
-    virtual void Unk1e();
-    virtual void Unk1f();
-    virtual void Unk20();
-    virtual void Unk21();
-    virtual void Unk22();
-    virtual void Unk23();
-    virtual void Unk24();
-    virtual void Unk25();
-    virtual void Unk26();
-    virtual void Unk27();
-    virtual void Unk28();
-    virtual void Unk29();
-    virtual void Unk2a();
-    virtual void Unk2b();
-    virtual void Unk2c();
-    virtual void Unk2d();
-    virtual void Unk2e();
-    virtual void Unk2f();
-    virtual void Unk30();
-    virtual void Unk31();
-    virtual void Unk32();
-    virtual void Unk33();
-    virtual void Unk34();
-    virtual void Unk35();
-    virtual void Unk36();
-    virtual void Unk37();
-    virtual void Unk38();
-    virtual void Unk39();
-    virtual void Unk3a();
-    virtual void Unk3b();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
+    virtual void UpdateControllers();
+    virtual void PerformOp();
+    virtual void AttachProperty();
+    virtual void SetMaterialNeedsUpdate();
+    virtual void SetDefaultMaterialNeedsUpdateFlag();
+    virtual void SetAppCulled();
+    virtual void GetObjectByName();
+    virtual void SetSelectiveUpdateFlags();
+    virtual void UpdateDownwardPass();
+    virtual void UpdateSelectedDownwardPass();
+    virtual void UpdateRigidDownwardPass();
+    virtual void UpdateWorldBound();
+    virtual void UpdateWorldData();
+    virtual void UpdateTransformAndBounds();
+    virtual void UpdateTransforms();
+    virtual void PreAttachUpdate();
+    virtual void PostAttachUpdate();
+    virtual void OnVisible();
+    virtual void AttachChild();
+    virtual void InsertChildAt();
     virtual void Unk3c();
     virtual void Detach(Handle* handle);      // 0x1e8
 };
@@ -2308,7 +2308,7 @@ public:
 
     volatile long refCount;         // 0x08
     char pad0c[0x28 - 0xc];
-    Attachable* target;   // 0x28
+    NiNode* target;   // 0x28
 };
 
 struct HandlePtr

@@ -904,17 +904,17 @@ Variable PackFormValue(const void* nativeObject, IVirtualMachine* arVM)
 namespace ns_BSScript_Internal_BindCObject_TESClass {
 // src: reasoned from the code. Reference-counted payload: the vtable pointer sits at +0,
 // the atomic reference count at +0x08 and the value the source validates at +0x10.
-struct Payload {
-    virtual ~Payload();
+struct ObjectTypeInfo {
+    virtual ~ObjectTypeInfo();
     volatile long references;   // +0x08
     int pad0c;
-    void* value;                // +0x10
+    void* sName;                // +0x10
 };
 
 // src: reasoned from the code. The owner's link keeps the payload pointer at +0x08.
 struct PayloadLink {
     void* unk00;
-    Payload* payload;           // +0x08
+    ObjectTypeInfo* payload;           // +0x08
 };
 
 // src: reasoned from the code. Resolver: slot 1 accepts an id plus a payload handle,
@@ -997,13 +997,13 @@ void BSScript_Internal_BindCObject_TESClass(PayloadLink** self, void* akCObj, IO
                    IVirtualMachine* arVM)
 {
     int id = 0;
-    Payload* held = 0;
+    ObjectTypeInfo* held = 0;
     if ((*self)->payload) {
         held = (*self)->payload;
         _InterlockedIncrement(&held->references);
     }
 
-    if (arVM->vm12(&held->value, &id)) {
+    if (arVM->vm12(&held->sName, &id)) {
         void* handle = akHandlePolicy->vm07(0xd, akCObj);
         if (akHandlePolicy->vm01(id, handle) || handle == akHandlePolicy->vm06()) {
             BSScript_ObjectBindPolicy_BindObject(arVM->vm53(), self, handle);
@@ -1020,17 +1020,17 @@ void BSScript_Internal_BindCObject_TESClass(PayloadLink** self, void* akCObj, IO
 namespace ns_BSScript_Internal_BindCObject_BGSListForm {
 // src: reasoned from the code. Reference-counted payload: the vtable pointer sits at +0,
 // the atomic reference count at +0x08 and the value the source validates at +0x10.
-struct Payload {
-    virtual ~Payload();
+struct ObjectTypeInfo {
+    virtual ~ObjectTypeInfo();
     volatile long references;   // +0x08
     int pad0c;
-    void* value;                // +0x10
+    void* sName;                // +0x10
 };
 
 // src: reasoned from the code. The owner's link keeps the payload pointer at +0x08.
 struct PayloadLink {
     void* unk00;
-    Payload* payload;           // +0x08
+    ObjectTypeInfo* payload;           // +0x08
 };
 
 // src: reasoned from the code. Resolver: slot 1 accepts an id plus a payload handle,
@@ -1113,13 +1113,13 @@ void BSScript_Internal_BindCObject_BGSListForm(PayloadLink** self, void* akCObj,
                    IVirtualMachine* arVM)
 {
     int id = 0;
-    Payload* held = 0;
+    ObjectTypeInfo* held = 0;
     if ((*self)->payload) {
         held = (*self)->payload;
         _InterlockedIncrement(&held->references);
     }
 
-    if (arVM->vm12(&held->value, &id)) {
+    if (arVM->vm12(&held->sName, &id)) {
         void* handle = akHandlePolicy->vm07(0x5e, akCObj);
         if (akHandlePolicy->vm01(id, handle) || handle == akHandlePolicy->vm06()) {
             BSScript_ObjectBindPolicy_BindObject(arVM->vm53(), self, handle);
@@ -1136,17 +1136,17 @@ void BSScript_Internal_BindCObject_BGSListForm(PayloadLink** self, void* akCObj,
 namespace ns_BSScript_Internal_BindCObject_TESRace_BGSTESNPCBindings {
 // src: reasoned from the code. Reference-counted payload: the vtable pointer sits at +0,
 // the atomic reference count at +0x08 and the value the source validates at +0x10.
-struct Payload {
-    virtual ~Payload();
+struct ObjectTypeInfo {
+    virtual ~ObjectTypeInfo();
     volatile long references;   // +0x08
     int pad0c;
-    void* value;                // +0x10
+    void* sName;                // +0x10
 };
 
 // src: reasoned from the code. The owner's link keeps the payload pointer at +0x08.
 struct PayloadLink {
     void* unk00;
-    Payload* payload;           // +0x08
+    ObjectTypeInfo* payload;           // +0x08
 };
 
 // src: reasoned from the code. Resolver: slot 1 accepts an id plus a payload handle,
@@ -1229,13 +1229,13 @@ void BSScript_Internal_BindCObject_TESRace_BGSTESNPCBindings(PayloadLink** self,
                    IVirtualMachine* arVM)
 {
     int id = 0;
-    Payload* held = 0;
+    ObjectTypeInfo* held = 0;
     if ((*self)->payload) {
         held = (*self)->payload;
         _InterlockedIncrement(&held->references);
     }
 
-    if (arVM->vm12(&held->value, &id)) {
+    if (arVM->vm12(&held->sName, &id)) {
         void* handle = akHandlePolicy->vm07(0x11, akCObj);
         if (akHandlePolicy->vm01(id, handle) || handle == akHandlePolicy->vm06()) {
             BSScript_ObjectBindPolicy_BindObject(arVM->vm53(), self, handle);
@@ -2970,22 +2970,22 @@ struct LocalE {
 class LocalV9 {
 public:
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
+    virtual void SetLoader();
+    virtual void SetLinkedCallback();
+    virtual void Update();
+    virtual void UpdateTasklets();
+    virtual void SetOverstressed();
+    virtual void IsCompletelyFrozen();
+    virtual void RegisterObjectType();
     virtual void Slot8();
     virtual bool Slot9(int, void*);
 };
 
 // Release target: vptr + refc@8, slot0(int).
-class Rel {
+class ObjectTypeInfo {
 public:
     virtual void Slot0(int);
-    long refc;
+    long uiRefCount;
 };
 
 extern LocalE* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(LocalE*, void*, int);
@@ -3014,8 +3014,8 @@ IVirtualMachine* IVirtualMachine::BSScript_TypeTraits_TESClass_QTypeInfo_BGSTESN
     uint64_t rel = slot;
     f00 = *src;
     if (rel) {
-        if (_InterlockedDecrement(&((Rel*)rel)->refc) == 0) {
-            ((Rel*)rel)->Slot0(1);
+        if (_InterlockedDecrement(&((ObjectTypeInfo*)rel)->uiRefCount) == 0) {
+            ((ObjectTypeInfo*)rel)->Slot0(1);
         }
     }
     return this;
@@ -3062,22 +3062,22 @@ struct LocalE {
 class LocalV9 {
 public:
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
+    virtual void SetLoader();
+    virtual void SetLinkedCallback();
+    virtual void Update();
+    virtual void UpdateTasklets();
+    virtual void SetOverstressed();
+    virtual void IsCompletelyFrozen();
+    virtual void RegisterObjectType();
     virtual void Slot8();
     virtual bool Slot9(int, void*);
 };
 
 // Release target: vptr + refc@8, slot0(int).
-class Rel {
+class ObjectTypeInfo {
 public:
     virtual void Slot0(int);
-    long refc;
+    long uiRefCount;
 };
 
 extern LocalE* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(LocalE*, void*, int);
@@ -3106,8 +3106,8 @@ IVirtualMachine* IVirtualMachine::BSScript_TypeTraits_TESClass_QTypeInfo_BGSTESN
     uint64_t rel = slot;
     f00 = *src;
     if (rel) {
-        if (_InterlockedDecrement(&((Rel*)rel)->refc) == 0) {
-            ((Rel*)rel)->Slot0(1);
+        if (_InterlockedDecrement(&((ObjectTypeInfo*)rel)->uiRefCount) == 0) {
+            ((ObjectTypeInfo*)rel)->Slot0(1);
         }
     }
     return this;
@@ -3132,12 +3132,12 @@ extern "C" {
     void* __fastcall BSScript_Object_GetHandle(void* sub);
 }
 
-struct Mgr {
+struct IObjectHandlePolicy {
     virtual void v0();
     virtual bool __fastcall Check(uint32_t id, void* val);
 };
 
-extern "C" Mgr* BSScript_Object_pHandlePolicy;
+extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name

@@ -78,9 +78,9 @@ static inline void Free(void* block)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, 0);
 }
 
-struct OwnedMember
+struct NiBinaryStream
 {
-    virtual ~OwnedMember();
+    virtual ~NiBinaryStream();
 };
 
 // A block holding one separately allocated buffer.
@@ -95,7 +95,7 @@ struct Message
     uint8_t unk08[0x18];
     BufferHolder* holder;  // 0x20
     uint64_t unk28;
-    OwnedMember* member;   // 0x30
+    NiBinaryStream* member;   // 0x30
 
 };
 

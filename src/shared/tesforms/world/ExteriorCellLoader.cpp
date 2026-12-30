@@ -2592,24 +2592,24 @@ void CellLoaderTaskMap::BSTScatterTableBase_KillTable_lambda_390961f0(CancelFunc
 
 // @f4 0x140394290
 namespace ns_BSTScatterTableKernel_SetAt_NiPointer_CellLoaderTask_NoOpPreviousValueFunctor {
-struct RefTarget {
-    virtual ~RefTarget() = 0;
+struct IOTask {
+    virtual ~IOTask() = 0;
     uint8_t pad08[0x28];
     volatile long refCount;
 };
 struct SmartVal {
-    RefTarget* ptr;
+    IOTask* ptr;
     __forceinline SmartVal(const SmartVal& o) {
         ptr = o.ptr;
-        RefTarget* p = o.ptr;
+        IOTask* p = o.ptr;
         if (p) {
             _InterlockedIncrement(&p->refCount);
         }
         ptr = p;
     }
     __forceinline SmartVal& operator=(const SmartVal& o) {
-        RefTarget* op = ptr;
-        RefTarget* np = o.ptr;
+        IOTask* op = ptr;
+        IOTask* np = o.ptr;
         if (op != np) {
             if (np) {
                 _InterlockedIncrement(&np->refCount);
@@ -2873,18 +2873,18 @@ Table* BSTScatterTableBase_ctor_CellLoaderTask(Table* table, uint32_t auiSize)
 namespace ns_BSTObjectArena_NiPointer_CellLoaderTask_BSTObjectArenaScrapAlloc_64_dtor {
 extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void* q, void* page);
 extern "C" void BSTObjectArenaScrapAllocBase_dtor(void* q);
-struct RefObj {
+struct IOTask {
     virtual void ReleaseThis(uint32_t flags) = 0;
     uint8_t pad08[0x28];
-    long refCount;
+    long iRefCount;
     uint32_t DecRef() {
-        uint32_t r = (uint32_t)_InterlockedDecrement(&refCount);
+        uint32_t r = (uint32_t)_InterlockedDecrement(&iRefCount);
         if (r == 0) ReleaseThis(1);
         return r;
     }
 };
 struct SmartPtr {
-    RefObj* ptr;
+    IOTask* ptr;
     ~SmartPtr() { if (ptr) ptr->DecRef(); }
 };
 struct Page { SmartPtr items[64]; Page* next; };
@@ -2926,7 +2926,7 @@ struct CellLoaderTask
 
 struct MapEntry
 {
-    uint64_t unk00;
+    uint64_t Name_HeapTypeBits;
     CellLoaderTask* value;
     MapEntry* next;
 };
@@ -3005,7 +3005,7 @@ public:
 
 // A reference-counted object with its count at +0x30 that deletes itself through its first virtual (the deleting
 // destructor, flag 1 = free the memory) when the count reaches zero; DecRefCount returns the new count.
-class RefObjectCountAt30
+class IOTask
 {
 public:
 	virtual void* DeletingDestructor(unsigned int a_flags);
@@ -3019,11 +3019,11 @@ public:
 		return count;
 	}
 
-	void*         unk08;       // 08
-	void*         unk10;       // 10
-	void*         unk18;       // 18
-	void*         unk20;       // 20
-	void*         unk28;       // 28
+	void*         iKey;       // 08
+	void*         pLeft;       // 10
+	void*         pRight;       // 18
+	void*         ppRoot;       // 20
+	void*         uiParentAndBlack;       // 28
 	volatile long m_refCount;  // 30
 };
 
@@ -3031,7 +3031,7 @@ public:
 struct PointerRecordeaee0
 {
 	unsigned int                  m_key;     // 00
-	NiPointer<RefObjectCountAt30> m_object;  // 08
+	NiPointer<IOTask> m_object;  // 08
 	void*                         m_value;   // 10
 
 	PointerRecordeaee0& BSTScatterTableEntry_operator_assign_CellLoaderTask(const PointerRecordeaee0& a_other);
@@ -3040,8 +3040,8 @@ struct PointerRecordeaee0
 PointerRecordeaee0& PointerRecordeaee0::BSTScatterTableEntry_operator_assign_CellLoaderTask(const PointerRecordeaee0& aRhs)
 {
 	m_key = aRhs.m_key;
-	RefObjectCountAt30* old = m_object.m_object;
-	RefObjectCountAt30* object = aRhs.m_object.m_object;
+	IOTask* old = m_object.m_object;
+	IOTask* object = aRhs.m_object.m_object;
 	if (old != object) {
 		if (object) {
 			_InterlockedIncrement(&object->m_refCount);
@@ -3058,17 +3058,17 @@ PointerRecordeaee0& PointerRecordeaee0::BSTScatterTableEntry_operator_assign_Cel
 
 // @f4 0x140394c80
 namespace ns_NiPointer_CellLoaderTask_operator_assign_ExteriorCellLoader {
-struct RefCounted
+struct IOTask
 {
 	virtual void* Dtor(unsigned int auiFlags);
 	char pad08[0x28];
 	long iRefCount;
 };
 
-RefCounted** NiPointer_CellLoaderTask_operator_assign_ExteriorCellLoader(RefCounted** apThis, RefCounted* const* arPtr)
+IOTask** NiPointer_CellLoaderTask_operator_assign_ExteriorCellLoader(IOTask** apThis, IOTask* const* arPtr)
 {
-	RefCounted* pNew = *arPtr;
-	RefCounted* pOld = *apThis;
+	IOTask* pNew = *arPtr;
+	IOTask* pOld = *apThis;
 	if (pOld != pNew)
 	{
 		if (pNew)
@@ -3083,16 +3083,16 @@ RefCounted** NiPointer_CellLoaderTask_operator_assign_ExteriorCellLoader(RefCoun
 
 // @f4 0x140394cc0
 namespace ns_NiPointer_CellLoaderTask_operator_assign_ExteriorCellLoader_2 {
-struct RefCounted
+struct IOTask
 {
 	virtual void* Dtor(unsigned int auiFlags);
 	char pad08[0x28];
 	long iRefCount;
 };
 
-RefCounted** NiPointer_CellLoaderTask_operator_assign_ExteriorCellLoader_2(RefCounted** apThis, RefCounted* apObject)
+IOTask** NiPointer_CellLoaderTask_operator_assign_ExteriorCellLoader_2(IOTask** apThis, IOTask* apObject)
 {
-	RefCounted* pOld = *apThis;
+	IOTask* pOld = *apThis;
 	if (pOld != apObject)
 	{
 		if (apObject)
@@ -3429,7 +3429,7 @@ CursorPair CursorRange::BSTObjectArena_Begin_CellLoaderTask() {
 namespace ns_BSTObjectArena_Clear_CellLoaderTask {
 extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void* q, void* page);
 
-struct RefObj {
+struct IOTask {
     virtual void Destroy(uint32_t flags) = 0;
     uint64_t pad08[5];
     volatile long refCount;
@@ -3444,10 +3444,10 @@ struct RefObj {
 };
 
 struct Item {
-    RefObj* ptr;
+    IOTask* ptr;
 
     ~Item() {
-        RefObj* p = ptr;
+        IOTask* p = ptr;
         if (p) {
             p->DecRef();
         }
@@ -3526,7 +3526,7 @@ struct InterlockedWord4At30 {
     uint8_t precedingFields[48];
     volatile long value;
 };
-class DispatchInterface_2a {
+class IOTask {
 public:
 
     virtual uint64_t Invoke(uint32_t) = 0;
@@ -3540,7 +3540,7 @@ uint64_t BSTObjectArena_ClearFront_CellLoaderTask(uint64_t self, uint8_t abFreeM
         const uint32_t atomicValue281 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At30*>(value201)->value));
         if (!(atomicValue281 != 0)) {
             const uint64_t value341 = *reinterpret_cast<const uint64_t*>(value201);
-            reinterpret_cast<DispatchInterface_2a*>(value201)->Invoke(1);
+            reinterpret_cast<IOTask*>(value201)->Invoke(1);
         }
     }
     const uint64_t value441 = *reinterpret_cast<const uint64_t*>(self + 0x8);
@@ -3622,7 +3622,7 @@ struct TableEntry {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiPointer_CellLoaderTask_ExteriorCellLoader_2(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)

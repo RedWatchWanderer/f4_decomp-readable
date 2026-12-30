@@ -3038,7 +3038,7 @@ public:
     virtual uint32_t Read(uint32_t bytes, void* out) const; // +0x20
 };
 
-struct RefCountedObj {
+struct IVirtualMachine {
     virtual void DeleteThis(uint32_t freeMemory);
     long refCount; // +0x08
 };
@@ -3047,7 +3047,7 @@ struct ScriptWithStage {
     uint8_t flag;         // +0x00
     uint32_t stage;       // +0x04
     uint32_t extra;       // +0x08
-    RefCountedObj* ptr;   // +0x10
+    IVirtualMachine* ptr;   // +0x10
 };
 
 extern "C" bool GameScript_ScriptWithStage_Load(ScriptWithStage* self, const BSStorage& storage);
@@ -3066,7 +3066,7 @@ struct ScriptArray : public BSTArrayHeapAllocator, public BSTArrayBase {
                 dst->flag = item.flag;
                 dst->stage = item.stage;
                 dst->extra = item.extra;
-                RefCountedObj* p = item.ptr;
+                IVirtualMachine* p = item.ptr;
                 dst->ptr = p;
                 if (!p) {
                     return false;
@@ -4041,19 +4041,19 @@ extern "C" {
     extern uint8_t BSScript_ZeroFunctionArguments;
 }
 
-struct HandlePolicy {
+struct IObjectHandlePolicy {
     virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void v4() = 0;
-    virtual void v5() = 0;
-    virtual void v6() = 0;
+    virtual void HandleIsType() = 0;
+    virtual void GetHandleType() = 0;
+    virtual void IsHandleLoaded() = 0;
+    virtual void IsHandleObjectAvailable() = 0;
+    virtual void ShouldAttemptToCleanHandle() = 0;
+    virtual void EmptyHandle() = 0;
     virtual uint64_t GetHandleForObject(uint32_t formType, const void* obj) = 0;
 };
 
 struct Visitor {
-    HandlePolicy* handlePolicy;
+    IObjectHandlePolicy* handlePolicy;
     void* vm;
 
     // Dispatches a Papyrus event for the visited form object.

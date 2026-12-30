@@ -177,7 +177,7 @@ struct TaskQueue {
 class TaskManager {
 public:
     virtual ~TaskManager();
-    virtual void Slot01();
+    virtual void CancelLoads();
 
     TaskOwner* GetOwner() { return reinterpret_cast<TaskOwner*>(reinterpret_cast<uint8_t*>(this) + 0x100); }
 };
@@ -190,7 +190,7 @@ bool BSResource_UnregisterDBExtension(uint32_t key, void*& value);
 // Shuts the task manager down: drains all 32 queues, unregisters it and destroys the singleton.
 void BSPrecomputedVisibility_BSVisDB_KillSDM()
 {
-    BSTSingletonSDMBase_pinstanceS_BSVisDB->Slot01();
+    BSTSingletonSDMBase_pinstanceS_BSVisDB->CancelLoads();
     DrainFunctor functor = { BSTSingletonSDMBase_pinstanceS_BSVisDB->GetOwner() };
     TaskQueue* queue = functor.owner->GetQueue();
     for (int i = 0; i < 32; ++i) {
@@ -1975,17 +1975,17 @@ void RotateTreeRightWithParentTagAt28(uintptr_t* root, uintptr_t* node) {
 // @f4 0x1427b7a70
 namespace ns_BSResource_StreamRequestGetStreamKey_BSPrecomputedVisibility {
 // Hands out a value.  src: reasoned name
-struct Stream {
+struct StreamBase {
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
+    virtual void DoOpen();
+    virtual void DoClose();
     virtual void* Get() = 0;  // vtable +0x18
 };
 
 // An object with an optional part at +0x10.  src: reasoned name
 struct Owner {
     char unknown000[0x10];
-    Stream* part;
+    StreamBase* part;
 
     void* BSResource_StreamRequestGetStreamKey_BSPrecomputedVisibility();
 };
@@ -3466,26 +3466,26 @@ void BSResource_EntryDBBase_Demand_BSPrecomputedVisibility_BSVisDB_ID(unsigned _
 // @f4 0x1427b92d0
 namespace ns_BSResource_EntryDBBase_DemandEntry_BSPrecomputedVisibility {
 // Reference-counted object (count word at +0xc, release through slot 0).
-struct RefCountedObject {
-    virtual ~RefCountedObject();
-    virtual void slot_1();
-    virtual void slot_2();
-    virtual void slot_3();
-    virtual void slot_4();
-    virtual void slot_5();
-    virtual void slot_6();
-    virtual void slot_7();
-    virtual void slot_8();
-    virtual void slot_9();
-    virtual void slot_10();
-    virtual void slot_11();
-    virtual void slot_12();
-    virtual void slot_13();
-    virtual void slot_14();
+struct Stream {
+    virtual ~Stream();
+    virtual void DoOpen();
+    virtual void DoClose();
+    virtual void DoGetKey();
+    virtual void DoGetInfo();
+    virtual void DoClone();
+    virtual void DoRead();
+    virtual void DoReadAt();
+    virtual void DoWrite();
+    virtual void DoSeek();
+    virtual void DoSetEndOfStream();
+    virtual void DoPrefetchAt();
+    virtual void DoStartTaggedPrioritizedRead();
+    virtual void DoWaitTags();
+    virtual void DoPrefetchAll();
     virtual bool Matches(BSFixedString* name);
 
-    uint32_t field_08;
-    uint32_t refCount;
+    uint32_t uiTotalSize;
+    uint32_t uiFlags;
 };
 
 struct Context {
@@ -3499,17 +3499,17 @@ struct Context {
     uint64_t field_38;
 };
 
-int BSResource_EntryDBBaseUtil_DemandEntryAction(void* first, const char* name, Context* second, RefCountedObject** found, int* state, uint8_t flag);
+int BSResource_EntryDBBaseUtil_DemandEntryAction(void* first, const char* name, Context* second, Stream** found, int* state, uint8_t flag);
 int BSResource_RHandleType_operator_assign_BSPrecomputedVisibility(void* owner, Context* second);
 void BSFixedString_ctor(BSFixedString* text);
 void BSFixedString_dtor(BSFixedString* text);
 const char* BSFixedString_QString(BSFixedString* text);
-void BSPrecomputedVisibility_BSVisDB_DBTraits_Create(RefCountedObject** slot, const char* name, void* extra, void* target);
+void BSPrecomputedVisibility_BSVisDB_DBTraits_Create(Stream** slot, const char* name, void* extra, void* target);
 void BSResource_EntryDBBaseUtil_PostDemandEntryAction(Context* object);
 
 int BSResource_EntryDBBase_DemandEntry_BSPrecomputedVisibility(void* first, const char* apNameText, Context* apEntry, void* arResult, void* arUserArgs, uint8_t abSearchIfNoStream)
 {
-    RefCountedObject* pcurr = nullptr;
+    Stream* pcurr = nullptr;
     int eaction = 0;
     int result = BSResource_EntryDBBaseUtil_DemandEntryAction(first, apNameText, apEntry, &pcurr, &eaction, abSearchIfNoStream);
     BSResource_RHandleType_operator_assign_BSPrecomputedVisibility(arResult, apEntry);
@@ -3525,15 +3525,15 @@ int BSResource_EntryDBBase_DemandEntry_BSPrecomputedVisibility(void* first, cons
         BSResource_EntryDBBaseUtil_PostDemandEntryAction(apEntry);
         BSFixedString_dtor(&streamName);
     }
-    RefCountedObject* owned = pcurr;
+    Stream* owned = pcurr;
     if (owned) {
-        uint32_t current = owned->refCount;
+        uint32_t current = owned->uiFlags;
         uint32_t seen;
         uint32_t desired;
         do {
             seen = current;
             desired = seen - 0x1000;
-            current = static_cast<uint32_t>(_InterlockedCompareExchange(&owned->refCount, desired, seen));
+            current = static_cast<uint32_t>(_InterlockedCompareExchange(&owned->uiFlags, desired, seen));
         } while (current != seen);
         if ((desired & 0xfffff000) == 0) {
             delete owned;
@@ -4405,7 +4405,7 @@ struct Iter {
 };
 
 struct Alloc {
-    uint64_t unk00;
+    uint64_t m_addr;
     Alloc() { BSTObjectArenaScrapAllocBase_ctor(this); }
 };
 
@@ -4599,18 +4599,18 @@ void BSResource_EntryDBBase_Request_BSPrecomputedVisibility_BSVisDB_ID(unsigned 
 // @f4 0x1427bab30
 namespace ns_BSResource_Streamer_Request_BSPrecomputedVisibility {
 // Provider with a virtual query in slot 3.
-struct Stream {
+struct StreamBase {
     virtual void slot_0();
-    virtual void slot_1();
-    virtual void slot_2();
+    virtual void DoOpen();
+    virtual void DoClose();
     virtual uint64_t Query();
 };
 
 // Holder of an optional provider at +0x10.
 struct Binding {
-    uint64_t field_00;
-    uint64_t field_08;
-    Stream* provider;
+    uint64_t m_memberPath_m_stringAndFlag;
+    uint64_t m_memberClass;
+    StreamBase* provider;
 };
 
 struct NameSource {
@@ -5135,7 +5135,7 @@ struct HashKey
 
 struct HashTable
 {
-    void* unk00;            // 00
+    void* m_flags;            // 00
     HashKey** entries;      // 08
     unsigned int capacity;  // 10
 };

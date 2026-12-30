@@ -121,9 +121,9 @@ struct Unused;
 // Tests items.  src: reasoned name
 struct Checker {
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
+    virtual void Add();
+    virtual void Remove();
+    virtual void WriteSetting();
     virtual bool Check(Item* item) = 0;  // vtable +0x20
 };
 
@@ -501,10 +501,10 @@ struct BSShaderAccumulator;
 struct OcclusionMapData
 {
     uint8_t pad0[0x40];
-    NiCamera* m40; // +0x40
-    BSShaderAccumulator* m48; // +0x48
+    NiCamera* spCamera_m_pObject; // +0x40
+    BSShaderAccumulator* spAccumulator_m_pObject; // +0x48
     uint8_t pad50[0x8];
-    void* m58; // +0x58
+    void* pCullingProcess; // +0x58
 };
 
 struct Object2
@@ -546,8 +546,8 @@ Object4* BSShaderAccumulator_ctor(void*, int);
 
 void* Precipitation_OcclusionMapData_ctor(OcclusionMapData* apThis)
 {
-    apThis->m40 = 0;
-    apThis->m48 = 0;
+    apThis->spCamera_m_pObject = 0;
+    apThis->spAccumulator_m_pObject = 0;
     if (MemoryManager_Instance_uiinitFence != 2)
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -563,7 +563,7 @@ void* Precipitation_OcclusionMapData_ctor(OcclusionMapData* apThis)
     {
         value4 = 0;
     }
-    apThis->m58 = value4;
+    apThis->pCullingProcess = value4;
     if (MemoryManager_Instance_uiinitFence != 2)
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -579,16 +579,16 @@ void* Precipitation_OcclusionMapData_ctor(OcclusionMapData* apThis)
     {
         value8 = 0;
     }
-    if (apThis->m40 != (void*)value8)
+    if (apThis->spCamera_m_pObject != (void*)value8)
     {
-        NiCamera* value10 = apThis->m40;
+        NiCamera* value10 = apThis->spCamera_m_pObject;
         if (value8 != 0)
         {
-            void* value9 = apThis->m40;
+            void* value9 = apThis->spCamera_m_pObject;
             _InterlockedIncrement((long*)&value8->m8);
             value10 = (NiCamera*)value9;
         }
-        apThis->m40 = (NiCamera*)value8;
+        apThis->spCamera_m_pObject = (NiCamera*)value8;
         if (value10 != 0)
         {
             long count0 = _InterlockedDecrement((long*)&value10->m_uiRefCount);
@@ -609,16 +609,16 @@ void* Precipitation_OcclusionMapData_ctor(OcclusionMapData* apThis)
         Object4* result10 = (Object4*)(BSShaderAccumulator_ctor(result9, BRCM_NORMAL));
         value15 = result10;
     }
-    if ((void*)apThis->m48 != value15)
+    if ((void*)apThis->spAccumulator_m_pObject != value15)
     {
-        BSShaderAccumulator* value17 = apThis->m48;
+        BSShaderAccumulator* value17 = apThis->spAccumulator_m_pObject;
         if (value15 != 0)
         {
-            void* value16 = apThis->m48;
+            void* value16 = apThis->spAccumulator_m_pObject;
             _InterlockedIncrement((long*)&value15->m8);
             value17 = (BSShaderAccumulator*)value16;
         }
-        apThis->m48 = (BSShaderAccumulator*)value15;
+        apThis->spAccumulator_m_pObject = (BSShaderAccumulator*)value15;
         if (value17 != 0)
         {
             if (_InterlockedDecrement((long*)&value17->m_uiRefCount) == 0)
@@ -627,17 +627,17 @@ void* Precipitation_OcclusionMapData_ctor(OcclusionMapData* apThis)
             }
         }
     }
-    apThis->m48->eRenderMode = BSShaderManager::BSSM_RENDER_OCCLUSION_MAP;
+    apThis->spAccumulator_m_pObject->eRenderMode = BSShaderManager::BSSM_RENDER_OCCLUSION_MAP;
     return apThis;
 }
 }   // namespace ns_Precipitation_OcclusionMapData_ctor
 
 // @f4 0x140649400
 namespace ns_Precipitation_OcclusionMapData_dtor {
-struct RefTarget {
+struct NiRefObject {
     virtual void unk00() = 0;
-    virtual void unk08() = 0;
-    long refCount;
+    virtual void DeleteThis() = 0;
+    long m_uiRefCount;
 };
 
 struct BSCullingProcess {
@@ -677,8 +677,8 @@ struct OcclusionMapData {
     uint64_t unk28;
     uint64_t unk30;
     uint64_t unk38;
-    RefTarget* spCamera;
-    RefTarget* spAccumulator;
+    NiRefObject* spCamera;
+    NiRefObject* spAccumulator;
     uint64_t unk50;
     BSCullingProcess* pCullingProcess;
 };
@@ -689,26 +689,26 @@ void Precipitation_OcclusionMapData_dtor(OcclusionMapData* object)
     if (slot58)
         slot58->unkc0(1);
 
-    RefTarget* first = object->spCamera;
+    NiRefObject* first = object->spCamera;
     if (first) {
         object->spCamera = 0;
-        long count = _InterlockedDecrement(&first->refCount);
+        long count = _InterlockedDecrement(&first->m_uiRefCount);
         if (count == 0)
-            first->unk08();
+            first->DeleteThis();
     }
 
-    RefTarget* second = object->spAccumulator;
+    NiRefObject* second = object->spAccumulator;
     if (second) {
-        long count = _InterlockedDecrement(&second->refCount);
+        long count = _InterlockedDecrement(&second->m_uiRefCount);
         if (count == 0)
-            second->unk08();
+            second->DeleteThis();
     }
 
-    RefTarget* third = object->spCamera;
+    NiRefObject* third = object->spCamera;
     if (third) {
-        long count = _InterlockedDecrement(&third->refCount);
+        long count = _InterlockedDecrement(&third->m_uiRefCount);
         if (count == 0)
-            third->unk08();
+            third->DeleteThis();
     }
 }
 }   // namespace ns_Precipitation_OcclusionMapData_dtor
@@ -1491,34 +1491,34 @@ CompositeObject::~CompositeObject() throw()
 
 // @f4 0x14064aeb0
 namespace ns_NiPointer_BSGeometry_operator_assign_Precipitation {
-class RefCounted
+class NiRefObject
 {
 public:
     virtual void Unk00();
     virtual void DeleteThis();      // 0x08
 
-    void IncRef() { _InterlockedIncrement((long*)&refCount); }
+    void IncRef() { _InterlockedIncrement((long*)&m_uiRefCount); }
     void DecRef()
     {
-        if (_InterlockedDecrement((long*)&refCount) == 0)
+        if (_InterlockedDecrement((long*)&m_uiRefCount) == 0)
             DeleteThis();
     }
 
-    uint32_t refCount;              // 0x08
+    uint32_t m_uiRefCount;              // 0x08
 };
 
 class SmartPointer
 {
 public:
-    SmartPointer& NiPointer_BSGeometry_operator_assign_Precipitation(RefCounted* const& object);
+    SmartPointer& NiPointer_BSGeometry_operator_assign_Precipitation(NiRefObject* const& object);
 
-    RefCounted* pointer;
+    NiRefObject* pointer;
 };
 
-SmartPointer& SmartPointer::NiPointer_BSGeometry_operator_assign_Precipitation(RefCounted* const& arPtr)
+SmartPointer& SmartPointer::NiPointer_BSGeometry_operator_assign_Precipitation(NiRefObject* const& arPtr)
 {
-    RefCounted* old = pointer;
-    RefCounted* incoming = arPtr;
+    NiRefObject* old = pointer;
+    NiRefObject* incoming = arPtr;
     if (old != incoming)
     {
         if (incoming)

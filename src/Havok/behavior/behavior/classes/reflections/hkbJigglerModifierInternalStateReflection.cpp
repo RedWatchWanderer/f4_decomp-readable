@@ -30,14 +30,14 @@ void finishLoadedObjecthkbJigglerModifierInternalState(void* p)
 namespace ns_cleanupLoadedObjecthkbJigglerModifierInternalState {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkbJigglerModifierInternalState;
 
-struct Object
+struct hkbJigglerModifierInternalState
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbJigglerModifierInternalState(Object* p)
+void cleanupLoadedObjecthkbJigglerModifierInternalState(hkbJigglerModifierInternalState* p)
 {
     p->vf0(0);
 }
@@ -72,7 +72,7 @@ hkbJigglerModifierInternalState* hkbJigglerModifierInternalState_ctor(hkbJiggler
 // @f4 0x141de4aa0
 namespace ns_hkbJigglerModifierInternalState_dtor {
 struct hkbJigglerModifierInternalState;
-struct Object2;
+struct hkMemoryAllocator;
 
 struct hkbJigglerModifierInternalState
 {
@@ -86,13 +86,13 @@ struct hkbJigglerModifierInternalState
     int m_currentPositions_m_capacityAndFlags; // +0x2c
 };
 
-struct Object2
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4(void*, int);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void*, int);
 };
 
 extern unsigned char hkBaseObject_vftable[];
@@ -104,7 +104,7 @@ void* hkbJigglerModifierInternalState_dtor(hkbJigglerModifierInternalState* apAr
     apArg1->m_currentPositions_m_size = 0;
     if (value >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_currentPositions_m_data, (value & 0x3fffffff) * 0x10);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_currentPositions_m_data, (value & 0x3fffffff) * 0x10);
     }
     apArg1->m_currentPositions_m_data = 0;
     apArg1->m_currentPositions_m_capacityAndFlags = 0x80000000;
@@ -112,7 +112,7 @@ void* hkbJigglerModifierInternalState_dtor(hkbJigglerModifierInternalState* apAr
     apArg1->m_currentVelocitiesWS_m_size = 0;
     if (value2 >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_currentVelocitiesWS_m_data, (value2 & 0x3fffffff) * 0x10);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_currentVelocitiesWS_m_data, (value2 & 0x3fffffff) * 0x10);
     }
     apArg1->m_currentVelocitiesWS_m_data = 0;
     (&apArg1->m_currentVelocitiesWS_m_capacityAndFlags)[0] = 0x80000000;
@@ -144,15 +144,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkbJigglerModifierInternalState_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {

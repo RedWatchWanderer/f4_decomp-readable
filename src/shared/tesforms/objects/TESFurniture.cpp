@@ -738,7 +738,7 @@ struct GlobalData
 struct SubObject
 {
     virtual void unknown000();
-    virtual bool unknown008(GlobalData* value, int flags);
+    virtual bool GetFormComponentType(GlobalData* value, int flags);
 };
 
 struct TESObjectREFR
@@ -754,7 +754,7 @@ bool TESFurniture_IsThirdOnly(TESObjectREFR* arRefrC)
     GlobalData* value = KeywordFurnitureThirdPersonOnlyDO_SC_pForm;
     if (value == NULL || value->unknown01a != 4)
         value = NULL;
-    return arRefrC->unknown050.unknown008(value, 0);
+    return arRefrC->unknown050.GetFormComponentType(value, 0);
 }
 }   // namespace ns_TESFurniture_IsThirdOnly
 
@@ -769,7 +769,7 @@ struct GlobalData
 struct SubObject
 {
     virtual void unknown000();
-    virtual bool unknown008(GlobalData* value, int flags);
+    virtual bool GetFormComponentType(GlobalData* value, int flags);
 };
 
 struct TESObjectREFR
@@ -785,7 +785,7 @@ bool TESFurniture_ShouldPlayerPathTo(TESObjectREFR* arRefrC)
     GlobalData* value = KeywordPlayerShouldPathToFurnitureDO_SC_pForm;
     if (value == NULL || value->unknown01a != 4)
         value = NULL;
-    return arRefrC->unknown050.unknown008(value, 0);
+    return arRefrC->unknown050.GetFormComponentType(value, 0);
 }
 }   // namespace ns_TESFurniture_ShouldPlayerPathTo
 
@@ -800,7 +800,7 @@ struct GlobalData
 struct SubObject
 {
     virtual void unknown000();
-    virtual bool unknown008(GlobalData* value, int flags);
+    virtual bool GetFormComponentType(GlobalData* value, int flags);
 };
 
 struct TESObjectREFR
@@ -816,7 +816,7 @@ bool TESFurniture_CanUseForCombat(TESObjectREFR* arRefrC)
     GlobalData* value = KeywordCanUseThisFurnitureForCombatDO_SC_pForm;
     if (value == NULL || value->unknown01a != 4)
         value = NULL;
-    return arRefrC->unknown050.unknown008(value, 0);
+    return arRefrC->unknown050.GetFormComponentType(value, 0);
 }
 }   // namespace ns_TESFurniture_CanUseForCombat
 
@@ -1221,10 +1221,10 @@ namespace ns_TESFurniture_ShouldIgnoreNavmeshObstacleCutting {
 struct ConditionTarget;
 
 // Condition interface; slot 1 evaluates it against a target.
-class ConditionCheck
+class BGSKeywordForm
 {
 public:
-    virtual ~ConditionCheck();
+    virtual ~BGSKeywordForm();
     virtual bool Evaluate(ConditionTarget* target, ConditionTarget* other);
 };
 
@@ -1232,7 +1232,7 @@ public:
 struct TESFurniture
 {
     uint8_t headerData[0xd8];
-    ConditionCheck condition;   // 0xd8
+    BGSKeywordForm condition;   // 0xd8
     uint8_t pade0[0x17c - 0xe0];
     uint32_t iFurnFlags;             // 0x17c
 
@@ -1252,7 +1252,7 @@ bool TESFurniture::ShouldIgnoreNavmeshObstacleCutting()
 // @f4 0x140316970
 namespace ns_TESFurniture_GetObstacle {
 // src: reasoned (an embedded condition list with a check in slot 1)
-class Conditions
+class BGSKeywordForm
 {
 public:
     virtual void Unk00();
@@ -1272,7 +1272,7 @@ public:
     uint8_t              unk000[0x10];
     uint32_t             flags10;    // 0x10
     uint8_t              unk014[0xC4];
-    Conditions conditions; // 0xD8
+    BGSKeywordForm conditions; // 0xD8
     uint8_t              unk0E0[0x9C];
     uint32_t             flags17C;   // 0x17C
 };
@@ -1523,73 +1523,73 @@ class RecordedForm
 {
 public:
     virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void Slot05();
     virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
-    virtual void Slot16();
-    virtual void Slot17();
-    virtual void Slot18();
-    virtual void Slot19();
-    virtual void Slot20();
-    virtual void Slot21();
-    virtual void Slot22();
-    virtual void Slot23();
-    virtual void Slot24();
-    virtual void Slot25();
-    virtual void Slot26();
-    virtual void Slot27();
-    virtual void Slot28();
-    virtual void Slot29();
-    virtual void Slot30();
-    virtual void Slot31();
-    virtual void Slot32();
-    virtual void Slot33();
-    virtual void Slot34();
-    virtual void Slot35();
-    virtual void Slot36();
-    virtual void Slot37();
-    virtual void Slot38();
-    virtual void Slot39();
-    virtual void Slot40();
-    virtual void Slot41();
-    virtual void Slot42();
-    virtual void Slot43();
-    virtual void Slot44();
-    virtual void Slot45();
-    virtual void Slot46();
-    virtual void Slot47();
-    virtual void Slot48();
-    virtual void Slot49();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange();
+    virtual void RemoveChange();
+    virtual void FindInFileFast();
+    virtual void CheckSaveGame();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void InitItemImpl();
+    virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType();
+    virtual void GetFormDetailedString();
+    virtual void GetKnown();
+    virtual void GetRandomAnim();
+    virtual void GetPlayable();
+    virtual void IsHeadingMarker();
+    virtual void IsHeadtrackMarker();
+    virtual void GetDangerous();
+    virtual void QHasCurrents();
+    virtual void GetObstacle();
+    virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap();
+    virtual void GetMustUpdate();
+    virtual void SetOnLocalMap();
+    virtual void GetIgnoredBySandbox();
+    virtual void SetDelete();
+    virtual void SetAltered();
+    virtual void SaveObjectBound();
+    virtual void LoadObjectBound();
+    virtual void SavePreviewTransform();
+    virtual void LoadPreviewTransform();
+    virtual void IsBoundObject();
+    virtual void IsObject();
+    virtual void IsMagicItem();
+    virtual void IsWater();
     virtual void Slot50();
     virtual void Slot51();
-    virtual void Slot52();
-    virtual void Slot53();
-    virtual void Slot54();
-    virtual void Slot55();
-    virtual void Slot56();
-    virtual void Slot57();
-    virtual void Slot58();
-    virtual void Slot59();
-    virtual void Slot60();
-    virtual void Slot61();
-    virtual void Slot62();
-    virtual void Slot63();
-    virtual void Slot64();
-    virtual void Slot65();
-    virtual void Slot66();
-    virtual void Slot67();
+    virtual void GetRefCount();
+    virtual void GetTextForParsedSubTag();
+    virtual void Copy();
+    virtual void BelongsInGroup();
+    virtual void CreateGroupData();
+    virtual void GetFormEditorIDLength();
+    virtual void GetFormEditorID();
+    virtual void SetFormEditorID();
+    virtual void IsParentForm();
+    virtual void IsParentFormTree();
+    virtual void IsFormTypeChild();
+    virtual void LoopingActivate();
+    virtual void Activate();
+    virtual void SetFormID();
+    virtual void GetObjectTypeName();
+    virtual void QAvailableInGame();
     virtual void* GetObjectTemplateData();
 
     void* GetComponentsFURN(uint32_t type);
@@ -3359,17 +3359,17 @@ ConcreteFormFactory<TESFurniture, 42>::~ConcreteFormFactory()
 
 // @f4 0x140318f60
 namespace ns_BSPointerHandleSmartPointer_operator_assign_TESFurniture {
-struct Counted
+struct NiRefObject
 {
     virtual void unknown000();
-    virtual void unknown008();
-    long refCount;
+    virtual void DeleteThis();
+    long m_uiRefCount;
 };
 
 struct RefObject
 {
     uint8_t unknown000[0x20];
-    Counted counted;
+    NiRefObject counted;
 };
 
 struct RefPtr
@@ -3384,14 +3384,14 @@ RefPtr& BSPointerHandleSmartPointer_operator_assign_TESFurniture(RefPtr* self, R
     if (previous != next)
     {
         if (next != NULL)
-            _InterlockedIncrement(&next->counted.refCount);
+            _InterlockedIncrement(&next->counted.m_uiRefCount);
         self->object = next;
         if (previous != NULL)
         {
-            Counted* oldCounted = &previous->counted;
-            long newCount = _InterlockedDecrement(&oldCounted->refCount);
+            NiRefObject* oldCounted = &previous->counted;
+            long newCount = _InterlockedDecrement(&oldCounted->m_uiRefCount);
             if ((newCount & 0x3ff) == 0)
-                oldCounted->unknown008();
+                oldCounted->DeleteThis();
         }
     }
     return *self;
@@ -3400,17 +3400,17 @@ RefPtr& BSPointerHandleSmartPointer_operator_assign_TESFurniture(RefPtr* self, R
 
 // @f4 0x140318fb0
 namespace ns_NiPointer_Actor_operator_assign_TESFurniture {
-struct Counted
+struct NiRefObject
 {
     virtual void unknown000();
-    virtual void unknown008();
-    long refCount;
+    virtual void DeleteThis();
+    long m_uiRefCount;
 };
 
 struct RefObject
 {
     uint8_t unknown000[0x20];
-    Counted counted;
+    NiRefObject counted;
 };
 
 struct RefPtr
@@ -3425,14 +3425,14 @@ RefPtr& NiPointer_Actor_operator_assign_TESFurniture(RefPtr* self, RefPtr* arPtr
     if (previous != next)
     {
         if (next != NULL)
-            _InterlockedIncrement(&next->counted.refCount);
+            _InterlockedIncrement(&next->counted.m_uiRefCount);
         self->object = next;
         if (previous != NULL)
         {
-            Counted* oldCounted = &previous->counted;
-            long newCount = _InterlockedDecrement(&oldCounted->refCount);
+            NiRefObject* oldCounted = &previous->counted;
+            long newCount = _InterlockedDecrement(&oldCounted->m_uiRefCount);
             if ((newCount & 0x3ff) == 0)
-                oldCounted->unknown008();
+                oldCounted->DeleteThis();
         }
     }
     return *self;
@@ -3902,27 +3902,27 @@ void* TESFurnitureTESContainerEntryAllocator::BSTScatterTableHeapAllocator_Alloc
 
 // @f4 0x1403196c0
 namespace ns_BGSMod_Property_Bridge_TESFurniture_InstanceData_ApplyMods_BGSObjectInstanceExtra {
-struct Object
+struct TBO_InstanceData
 {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078();
-    virtual void unknown080();
-    virtual void unknown088();
-    virtual void unknown090(void* value);
+    virtual void GetKeywordData();
+    virtual void DeleteKeywordData();
+    virtual void CreateKeywordData();
+    virtual void GetBlockBashData();
+    virtual void DeleteBlockBashData();
+    virtual void CreateBlockBashData();
+    virtual void GetEnchantmentArray();
+    virtual void DeleteEnchantmentArray();
+    virtual void CreateEnchantmentArray();
+    virtual void GetMaterialSwapArray();
+    virtual void DeleteMaterialSwapArray();
+    virtual void CreateMaterialSwapArray();
+    virtual void GetWeight();
+    virtual void GetValue();
+    virtual void GetHealth();
+    virtual void GetColorRemappingIndex();
+    virtual void PostAttach3D();
+    virtual void PostApplyMods(void* value);
 };
 
 struct ArgList
@@ -3933,14 +3933,14 @@ struct ArgList
 
 extern "C" void BGSObjectInstanceExtra_ForEachObjectModPropertyModAndRank_lambda_dbb91358(void* context, ArgList* args, void* value, bool flag);
 
-void BGSMod_Property_Bridge_TESFurniture_InstanceData_ApplyMods_BGSObjectInstanceExtra(void* owner, Object* apData, void* arExtra, void* apObj)
+void BGSMod_Property_Bridge_TESFurniture_InstanceData_ApplyMods_BGSObjectInstanceExtra(void* owner, TBO_InstanceData* apData, void* arExtra, void* apObj)
 {
     ArgList args;
     args.unknown000 = &apData;
     args.unknown008 = &apObj;
     BGSObjectInstanceExtra_ForEachObjectModPropertyModAndRank_lambda_dbb91358(arExtra, &args, apObj, true);
     if (apData != 0)
-        apData->unknown090(apObj);
+        apData->PostApplyMods(apObj);
 }
 }   // namespace ns_BGSMod_Property_Bridge_TESFurniture_InstanceData_ApplyMods_BGSObjectInstanceExtra
 
@@ -3953,35 +3953,35 @@ struct Mod
     uint32_t unk0c;
 };
 
-class Target
+class TBO_InstanceData
 {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual void unk50();
-    virtual void unk58();
-    virtual void unk60();
-    virtual void unk68();
-    virtual void unk70();
-    virtual void unk78();
-    virtual void unk80();
-    virtual void unk88();
-    virtual void unk90(void* context);
+    virtual void GetKeywordData();
+    virtual void DeleteKeywordData();
+    virtual void CreateKeywordData();
+    virtual void GetBlockBashData();
+    virtual void DeleteBlockBashData();
+    virtual void CreateBlockBashData();
+    virtual void GetEnchantmentArray();
+    virtual void DeleteEnchantmentArray();
+    virtual void CreateEnchantmentArray();
+    virtual void GetMaterialSwapArray();
+    virtual void DeleteMaterialSwapArray();
+    virtual void CreateMaterialSwapArray();
+    virtual void GetWeight();
+    virtual void GetValue();
+    virtual void GetHealth();
+    virtual void GetColorRemappingIndex();
+    virtual void PostAttach3D();
+    virtual void PostApplyMods(void* context);
 };
 
-typedef void (*Callback)(Target* target, Mod* entry, void* context, bool flag);
+typedef void (*Callback)(TBO_InstanceData* target, Mod* entry, void* context, bool flag);
 
 extern Callback BGSMod_Property_Bridge_TESFurniture_InstanceData_PropertyA[];
 
-void BGSMod_Property_Bridge_TESFurniture_InstanceData_ApplyMods_Mod(void* unused, Target* apData, Mod* aModA, void* apObj, uint32_t auiCount)
+void BGSMod_Property_Bridge_TESFurniture_InstanceData_ApplyMods_Mod(void* unused, TBO_InstanceData* apData, Mod* aModA, void* apObj, uint32_t auiCount)
 {
     Mod* entry = aModA;
     for (uint32_t i = 0; i < auiCount; ++i)
@@ -3998,7 +3998,7 @@ void BGSMod_Property_Bridge_TESFurniture_InstanceData_ApplyMods_Mod(void* unused
     }
 
     if (apData != 0)
-        apData->unk90(apObj);
+        apData->PostApplyMods(apObj);
 }
 }   // namespace ns_BGSMod_Property_Bridge_TESFurniture_InstanceData_ApplyMods_Mod
 
@@ -4233,7 +4233,7 @@ namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESFurniture_TESC
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESFurniture_TESContainer_TESFurniture_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)

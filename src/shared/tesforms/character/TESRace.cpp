@@ -137,10 +137,10 @@ struct Item;
 class Checker {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual bool Unk04(Item* a_item);  // 20
+    virtual void Add();
+    virtual void Remove();
+    virtual void WriteSetting();
+    virtual bool ReadSetting(Item* a_item);  // 20
 };
 
 struct Callback {
@@ -153,7 +153,7 @@ struct Callback {
 uint32_t Callback::TESRace_lambda_8070c6ed_operator_call(void* a_key, Item* apSetting)
 {
     if (apSetting) {
-        *result &= checker->Unk04(apSetting);
+        *result &= checker->ReadSetting(apSetting);
     }
     return BSContainer::Continue;
 }
@@ -576,13 +576,13 @@ unsigned int TESRace::GetModelLength(SEX aeSex) const
 
 // @f4 0x1405fe450
 namespace ns_TESRace_GetModel {
-struct Entry
+struct TESModel
 {
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void v5();
     virtual void v6();
 #ifdef __clang__
@@ -597,7 +597,7 @@ int BSFixedString_QLength(void* text);
 
 struct TESRace
 {
-    Entry entries[8];
+    TESModel entries[8];
 
 #ifdef __clang__
     const char* TESRace_GetModel(int index, bool alt)
@@ -618,7 +618,7 @@ int TESRace::TESRace_GetModel(int aeSex, bool abChargen)
         i += 6;
     else
         i += 4;
-    Entry* entry = &entries[i];
+    TESModel* entry = &entries[i];
     if (!BSFixedString_QLength((char*)entry + 8))
         entry = &entries[4];
     if (entry)
@@ -2056,7 +2056,7 @@ class BSFaceGenTexture
 {
 public:
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     virtual const NiRTTI* GetRTTI();   // vtable slot 2
 
     uint8_t m_unused08[0x28];      // 0x08
@@ -2080,8 +2080,8 @@ public:
     virtual void vf0();
     virtual void DeleteThis();
     virtual void GetRTTI();
-    virtual void vf3();
-    virtual void vf4();
+    virtual void ComputeCRC32();
+    virtual void GetDefault();
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
@@ -5350,7 +5350,7 @@ void TESRace::QueueModelsImpl(void* arQueued, TaskPriority aePriority,
 // @f4 0x140607ec0
 namespace ns_TESRace_lambda_3c743d7c_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -5361,7 +5361,7 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int TESRace_lambda_3c743d7c_operator_call(void* self, Closable21e* apAlias)
+int TESRace_lambda_3c743d7c_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->close();
@@ -7190,7 +7190,7 @@ uint32_t BSTArray_ForEach_lambda_d338042d(CharacterTintGroupArray* groups, Chara
 
 // @f4 0x14060a170
 namespace ns_BSTArray_ForEach_lambda_dd857c46 {
-struct BGSCharacterTintEntry
+struct Entry
 {
     virtual void unk00() = 0;
     virtual void unk08() = 0;
@@ -7214,15 +7214,15 @@ struct EntryArray
 
     struct Iterator
     {
-        BGSCharacterTintEntry** current;
-        Iterator(BGSCharacterTintEntry** at) : current(at) {}
+        Entry** current;
+        Iterator(Entry** at) : current(at) {}
         bool operator!=(const Iterator& other) const { return current != other.current; }
         void operator++() { ++current; }
-        BGSCharacterTintEntry* operator*() const { return *current; }
+        Entry* operator*() const { return *current; }
     };
 
-    Iterator begin() { return Iterator(itemCount.size == 0 ? 0 : static_cast<BGSCharacterTintEntry**>(items.data)); }
-    Iterator end() { return Iterator(itemCount.size == 0 ? 0 : static_cast<BGSCharacterTintEntry**>(items.data) + itemCount.size); }
+    Iterator begin() { return Iterator(itemCount.size == 0 ? 0 : static_cast<Entry**>(items.data)); }
+    Iterator end() { return Iterator(itemCount.size == 0 ? 0 : static_cast<Entry**>(items.data) + itemCount.size); }
 };
 
 // src: PC_PDB_2019 0x14060a170
@@ -9488,9 +9488,9 @@ struct Object3;
 
 struct LoadedSubGraphData
 {
-    void* m0;
-    void* m8;
-    int m10;
+    void* ActorKeywordA_pScrapHeap;
+    void* ActorKeywordA_pBuffer;
+    int ActorKeywordA_uiAllocSize;
     uint8_t pad14[0x4];
     unsigned char m18;
     uint8_t pad19[0x7];
@@ -9502,12 +9502,12 @@ struct LoadedSubGraphData
     uint8_t pad49[0x7];
     unsigned char m50;
     uint8_t pad51[0x7];
-    void* m58;
-    void* m60;
-    void* m68;
-    void* m70;
-    void* m78;
-    int m80;
+    void* AnimationPathsA_ppTail;
+    void* AnimationPathsA_pCurr;
+    void* AnimationPathsA_pAvail;
+    void* AnimationPathsA_pCurrAddPos;
+    void* AnimationPathsA_pCurrHeadPos;
+    int AnimationPathsA_Size;
     void* LoadedSubGraphData_ctor();
 };
 
@@ -9544,9 +9544,9 @@ void* LoadedSubGraphData::LoadedSubGraphData_ctor()
     StackObj20 tmp;
     uint32_t value = uiMaxExpectedKeywordSC;
     void* zero = 0;
-    this->m0 = zero;
-    this->m8 = zero;
-    this->m10 = 0;
+    this->ActorKeywordA_pScrapHeap = zero;
+    this->ActorKeywordA_pBuffer = zero;
+    this->ActorKeywordA_uiAllocSize = 0;
     BSTArrayBase_ctor((uint8_t*)this + 0x18);
     tmp.m0 = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     tmp.m8 = this;
@@ -9569,13 +9569,13 @@ void* LoadedSubGraphData::LoadedSubGraphData_ctor()
     BSTObjectArenaScrapAllocBase_ctor(t2 + 0x48);
     Object3* __restrict sub2 = (Object3*)(0x50 + (uint8_t*)this);
     void* rcxValue = this;
-    this->m60 = zero;
-    this->m68 = zero;
-    this->m70 = zero;
+    this->AnimationPathsA_pCurr = zero;
+    this->AnimationPathsA_pAvail = zero;
+    this->AnimationPathsA_pCurrAddPos = zero;
     sub2->m0 = zero;
-    this->m58 = sub2;
-    this->m78 = zero;
-    this->m80 = 0;
+    this->AnimationPathsA_ppTail = sub2;
+    this->AnimationPathsA_pCurrHeadPos = zero;
+    this->AnimationPathsA_Size = 0;
     LoadedSubGraphData_Clear(rcxValue);
     return this;
 }
@@ -12495,7 +12495,7 @@ struct TableEntry {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSCharacterMorph_Slider_TESRace_2(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)

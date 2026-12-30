@@ -175,7 +175,7 @@ void Movie_dtor(Movie* apThis)
 
 // @f4 0x1424837d0
 namespace ns_Movie_Play {
-struct ProcessingSessionService
+struct MoviePlayer
 {
     virtual void Slot0();
     virtual void BeginFirst();
@@ -184,7 +184,7 @@ struct ProcessingSessionService
     virtual void EndSecond();
 };
 
-extern ProcessingSessionService* pMoviePlayer;
+extern MoviePlayer* pMoviePlayer;
 extern bool Movie_LoadBink(void* processor, void* options);
 extern bool Movie_Update(void* processor, bool first, bool second);
 extern void Movie_Stop(void* processor);
@@ -1082,12 +1082,12 @@ namespace ns_MoviePlayer_StopCurrentMovie {
 
 extern "C" __declspec(dllimport) int BinkPause(void* bink, int pause);
 
-class BinkMovie
+class Movie
 {
 public:
-    virtual ~BinkMovie();
+    virtual ~Movie();
 
-    void* bink;   // 08
+    void* pBink;   // 08
 };
 
 class BinkMovieQueue
@@ -1096,8 +1096,8 @@ public:
     void Clear();
 
     char unk00[0x18];
-    BinkMovie* current;   // 18
-    BinkMovie* next;      // 20
+    Movie* current;   // 18
+    Movie* next;      // 20
 };
 
 void BinkMovieQueue::Clear()
@@ -1110,7 +1110,7 @@ void BinkMovieQueue::Clear()
         if (next) {
             current = next;
             next = 0;
-            BinkPause(current->bink, 0);
+            BinkPause(current->pBink, 0);
         }
     }
 }

@@ -214,7 +214,7 @@ bool RegisterStreamables(BSMasterParticleSystem* master, NiStream& kStream)
 
 // @f4 0x141cf9f20
 namespace ns_BSMasterParticleSystem_SaveBinary {
-struct Writer{virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5();virtual size_t Write(const void*,unsigned);size_t written;};struct NiStream{virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5();virtual void v6();virtual void RegisterFixedString();virtual void RegisterSaveObject();virtual void ChangeObject();virtual void GetLinkIDFromObject();virtual void SaveLink(void*);void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* field100;void* field108;void* field110;void* field118;void* field120;void* field128;void* field130;void* field138;void* field140;void* field148;void* field150;void* field158;void* field160;void* field168;void* field170;void* field178;void* field180;void* field188;void* field190;void* field198;void* field1a0;void* field1a8;void* field1b0;void* field1b8;void* field1c0;void* field1c8;void* field1d0;void* field1d8;void* field1e0;void* field1e8;void* field1f0;void* field1f8;void* field200;void* field208;void* field210;void* field218;void* field220;void* field228;void* field230;void* field238;void* field240;void* field248;void* field250;void* field258;void* field260;void* field268;void* field270;void* field278;void* field280;void* field288;void* field290;void* field298;void* field2a0;void* field2a8;void* field2b0;void* field2b8;void* field2c0;void* field2c8;void* field2d0;void* field2d8;void* field2e0;void* field2e8;void* field2f0;void* field2f8;void* field300;void* field308;void* field310;void* field318;void* field320;void* field328;void* field330;void* field338;void* field340;void* field348;void* field350;void* field358;void* field360;void* field368;void* field370;void* field378;void* field380;void* field388;void* field390;void* field398;Writer* writer;};struct BSMasterParticleSystem{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* field100;void* field108;void* field110;void* field118;void* field120;void* field128;void* field130;void* field138;void* field140;void* field148;void* field150;void** objects;void* field160;unsigned count,field16c;void* field170;unsigned short field178,value;void NiNode_SaveBinary(NiStream*);void BSMasterParticleSystem_SaveBinary(NiStream*);};void BSMasterParticleSystem::BSMasterParticleSystem_SaveBinary(NiStream* kStream){NiNode_SaveBinary(kStream);Writer* writer=kStream->writer;writer->written+=writer->Write(&value,2);unsigned uichildCount=count;writer=kStream->writer;writer->written+=writer->Write(&uichildCount,4);for(unsigned i=0;i<uichildCount;++i)kStream->SaveLink(objects[i]);}
+struct NiBinaryStream{virtual void v0();virtual void v1();virtual void Seek();virtual void GetPosition();virtual void GetBufferInfo();virtual void DoRead();virtual size_t Write(const void*,unsigned);size_t written;};struct NiStream{virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5();virtual void v6();virtual void RegisterFixedString();virtual void RegisterSaveObject();virtual void ChangeObject();virtual void GetLinkIDFromObject();virtual void SaveLink(void*);void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* field100;void* field108;void* field110;void* field118;void* field120;void* field128;void* field130;void* field138;void* field140;void* field148;void* field150;void* field158;void* field160;void* field168;void* field170;void* field178;void* field180;void* field188;void* field190;void* field198;void* field1a0;void* field1a8;void* field1b0;void* field1b8;void* field1c0;void* field1c8;void* field1d0;void* field1d8;void* field1e0;void* field1e8;void* field1f0;void* field1f8;void* field200;void* field208;void* field210;void* field218;void* field220;void* field228;void* field230;void* field238;void* field240;void* field248;void* field250;void* field258;void* field260;void* field268;void* field270;void* field278;void* field280;void* field288;void* field290;void* field298;void* field2a0;void* field2a8;void* field2b0;void* field2b8;void* field2c0;void* field2c8;void* field2d0;void* field2d8;void* field2e0;void* field2e8;void* field2f0;void* field2f8;void* field300;void* field308;void* field310;void* field318;void* field320;void* field328;void* field330;void* field338;void* field340;void* field348;void* field350;void* field358;void* field360;void* field368;void* field370;void* field378;void* field380;void* field388;void* field390;void* field398;NiBinaryStream* writer;};struct BSMasterParticleSystem{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* field100;void* field108;void* field110;void* field118;void* field120;void* field128;void* field130;void* field138;void* field140;void* field148;void* field150;void** objects;void* field160;unsigned count,field16c;void* field170;unsigned short field178,value;void NiNode_SaveBinary(NiStream*);void BSMasterParticleSystem_SaveBinary(NiStream*);};void BSMasterParticleSystem::BSMasterParticleSystem_SaveBinary(NiStream* kStream){NiNode_SaveBinary(kStream);NiBinaryStream* writer=kStream->writer;writer->written+=writer->Write(&value,2);unsigned uichildCount=count;writer=kStream->writer;writer->written+=writer->Write(&uichildCount,4);for(unsigned i=0;i<uichildCount;++i)kStream->SaveLink(objects[i]);}
 }   // namespace ns_BSMasterParticleSystem_SaveBinary
 
 // @f4 0x141cf9fd0
@@ -441,7 +441,7 @@ namespace ns_BSMasterParticleSystem_ClearAllEmitterObj {
 struct BSMasterParticleSystem;
 struct Object2;
 struct Object3;
-struct Object4;
+struct NiRefObject;
 
 struct BSMasterParticleSystem
 {
@@ -461,14 +461,14 @@ struct Object2
 
 struct Object3
 {
-    Object4* m0; // +0x0
+    NiRefObject* m0; // +0x0
 };
 
-struct Object4
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1();
-    int m8; // +0x8
+    virtual void DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -492,11 +492,11 @@ void BSMasterParticleSystem::ClearAllEmitterObj()
             {
                 if (cur->m0 != 0)
                 {
-                    Object4* value6 = cur->m0;
-                    long count0 = _InterlockedDecrement((long*)&cur->m0->m8);
+                    NiRefObject* value6 = cur->m0;
+                    long count0 = _InterlockedDecrement((long*)&cur->m0->m_uiRefCount);
                     if (count0 == 0)
                     {
-                        value6->vf1();
+                        value6->DeleteThis();
                     }
                 }
                 cur = (Object3*)((uint8_t*)cur + 0x8);
@@ -677,7 +677,7 @@ void* BSFixedString_QString(void* object);
 struct Node
 {
     virtual void Unk00();
-    virtual void Unk01();
+    virtual void DeleteThis();
     virtual void* GetType();
     uint64_t unk08;
     uint64_t unk10;
@@ -966,58 +966,58 @@ extern "C" void BSMasterParticleSystem_ClearUnreferencedEmitters(BSMasterParticl
 
 // @f4 0x141cfaa20
 namespace ns_BSMasterParticleSystem_ChildHasActiveParticles {
-class Interface
+class NiParticlesData
 {
 public:
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void unknown018();
     virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078();
-    virtual void unknown080();
-    virtual void unknown088();
-    virtual void unknown090();
-    virtual void unknown098();
-    virtual void unknown0a0();
-    virtual void unknown0a8();
-    virtual void unknown0b0();
-    virtual void unknown0b8();
-    virtual void unknown0c0();
-    virtual void unknown0c8();
-    virtual void unknown0d0();
-    virtual void unknown0d8();
-    virtual void unknown0e0();
-    virtual void unknown0e8();
-    virtual void unknown0f0();
-    virtual void unknown0f8();
-    virtual void unknown100();
-    virtual void unknown108();
-    virtual void unknown110();
-    virtual void unknown118();
-    virtual void unknown120();
-    virtual void unknown128();
-    virtual void unknown130();
-    virtual void unknown138();
-    virtual void unknown140();
-    virtual uint16_t unknown148();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
+    virtual void SetActiveVertexCount();
+    virtual uint16_t GetActiveVertexCount();
 };
 
 class Element
 {
 public:
     uint8_t unknown000[0x160];
-    Interface* unknown160;
+    NiParticlesData* unknown160;
 };
 
 class BSMasterParticleSystem
@@ -1040,7 +1040,7 @@ bool BSMasterParticleSystem::BSMasterParticleSystem_ChildHasActiveParticles()
         Element* item = *element;
         if (item != 0)
         {
-            if (item->unknown160->unknown148())
+            if (item->unknown160->GetActiveVertexCount())
                 return true;
         }
     }
@@ -1362,22 +1362,22 @@ enum BSVisitControl {
 class NiAVObject {
 public:
     virtual void* Virtual00() = 0;
-    virtual void* Virtual01() = 0;
-    virtual void* Virtual02() = 0;
+    virtual void* DeleteThis() = 0;
+    virtual void* GetRTTI() = 0;
     virtual void* Virtual03() = 0;
     virtual void* Virtual04() = 0;
-    virtual void* Virtual05() = 0;
-    virtual void* Virtual06() = 0;
-    virtual void* Virtual07() = 0;
-    virtual void* Virtual08() = 0;
-    virtual void* Virtual09() = 0;
-    virtual void* Virtual10() = 0;
-    virtual void* Virtual11() = 0;
-    virtual void* Virtual12() = 0;
-    virtual void* Virtual13() = 0;
-    virtual void* Virtual14() = 0;
-    virtual void* Virtual15() = 0;
-    virtual void* Virtual16() = 0;
+    virtual void* IsSwitchNode() = 0;
+    virtual void* IsFadeNode() = 0;
+    virtual void* IsMultiBoundNode() = 0;
+    virtual void* IsGeometry() = 0;
+    virtual void* IsTriStrips() = 0;
+    virtual void* IsTriShape() = 0;
+    virtual void* IsDynamicTriShape() = 0;
+    virtual void* IsSegmentedTriShape() = 0;
+    virtual void* IsSubIndexTriShape() = 0;
+    virtual void* IsNiGeometry() = 0;
+    virtual void* IsNiTriBasedGeom() = 0;
+    virtual void* IsNiTriShape() = 0;
     virtual void* GetAsNiParticles() = 0;
 };
 

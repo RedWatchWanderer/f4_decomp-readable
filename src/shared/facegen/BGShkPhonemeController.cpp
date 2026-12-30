@@ -597,10 +597,10 @@ void BSTScatterTableBase_dtor_BShkNonTransformController(Container* self)
 // @f4 0x140667200
 namespace ns_BGShkPhonemeController_dtor {
 uint64_t BSFixedString_dtor(uint64_t);
-class DispatchInterface_33 {
+class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 
 extern unsigned char BShkNonTransformController_vftable[];
@@ -617,7 +617,7 @@ void BGShkPhonemeController_dtor(uint64_t self)
     if (atomicValue4 != 0) {
         return;
     }
-    reinterpret_cast<DispatchInterface_33*>(value2)->Invoke();
+    reinterpret_cast<NiRefObject*>(value2)->DeleteThis();
     return;
 }
 }   // namespace ns_BGShkPhonemeController_dtor

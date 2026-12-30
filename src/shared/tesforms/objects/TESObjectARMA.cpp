@@ -292,51 +292,51 @@ void TESObjectARMA::InitializeData()
 // @f4 0x14032e160
 namespace ns_TESObjectARMA_ClearData {
 typedef uint64_t (*MemberCallback_11)(uint64_t);
-class DispatchInterface_1e {
+class BGSModelMaterialSwap {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t ClearDataComponent() = 0;
 };
 class DispatchInterface_2b {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t ClearDataComponent() = 0;
 };
 class DispatchInterface_38 {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t ClearDataComponent() = 0;
 };
 class DispatchInterface_45 {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t ClearDataComponent() = 0;
 };
 class DispatchInterface_57 {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t ClearDataComponent() = 0;
 };
 
 uint64_t TESObjectARMA_ClearData(uint64_t self)
 {
     const uint64_t value61 = *reinterpret_cast<const uint64_t*>(self + 0x50);
     (*reinterpret_cast<const MemberCallback_11*>(value61 + 0x18))((self + 0x50));
-    reinterpret_cast<DispatchInterface_1e*>(self + 0x90)->Invoke();
-    reinterpret_cast<DispatchInterface_2b*>(self + 0xd0)->Invoke();
-    reinterpret_cast<DispatchInterface_38*>(self + 0x110)->Invoke();
-    reinterpret_cast<DispatchInterface_45*>(self + 0x150)->Invoke();
-    return reinterpret_cast<DispatchInterface_57*>(self + 0x190)->Invoke();
+    reinterpret_cast<BGSModelMaterialSwap*>(self + 0x90)->ClearDataComponent();
+    reinterpret_cast<DispatchInterface_2b*>(self + 0xd0)->ClearDataComponent();
+    reinterpret_cast<DispatchInterface_38*>(self + 0x110)->ClearDataComponent();
+    reinterpret_cast<DispatchInterface_45*>(self + 0x150)->ClearDataComponent();
+    return reinterpret_cast<DispatchInterface_57*>(self + 0x190)->ClearDataComponent();
 }
 }   // namespace ns_TESObjectARMA_ClearData
 

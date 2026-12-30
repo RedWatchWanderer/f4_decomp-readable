@@ -18,22 +18,22 @@
 // @f4 0x1417f2020
 namespace ns_SeenObjects_dtor {
 struct SeenObjects;
-struct Allocator;
-struct Entry;
+struct hkMemoryAllocator;
+struct hkDataRefCounted;
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void deallocate(void* ptr, unsigned int bytes);
 };
 
-struct Entry {
+struct hkDataRefCounted {
     virtual void release(int);
     uint16_t m8;
     uint8_t pada[0x2];
-    int mc;
+    int m_count;
 };
 
 struct SeenObjects {
@@ -61,7 +61,7 @@ void SeenObjects_dtor(SeenObjects* apArg1)
     int value2 = apArg1->m_classes_m_capacityAndFlags;
     apArg1->m_classes_m_size = 0;
     if (value2 >= 0)
-        ((Allocator*)hkContainerHeapAllocator_s_alloc)->deallocate(apArg1->m_classes_m_data, (value2 & 0x3fffffff) * 8);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->deallocate(apArg1->m_classes_m_data, (value2 & 0x3fffffff) * 8);
     apArg1->m_classes_m_data = 0;
     (&apArg1->m_classes_m_capacityAndFlags)[0] = 0x80000000;
 
@@ -69,11 +69,11 @@ void SeenObjects_dtor(SeenObjects* apArg1)
     void** entries = (void**)apArg1->m_cachedObjects_m_data;
     for (int64_t index = (int64_t)(count - 1); index >= 0; --index)
     {
-        Entry* entry = (Entry*)entries[index];
+        hkDataRefCounted* entry = (hkDataRefCounted*)entries[index];
         if (entry)
         {
             entry->m8 += 0xffff;
-            if (--entry->mc == 0)
+            if (--entry->m_count == 0)
                 entry->release(1);
         }
     }
@@ -81,14 +81,14 @@ void SeenObjects_dtor(SeenObjects* apArg1)
     int value12 = apArg1->m_cachedObjects_m_capacityAndFlags;
     apArg1->m_cachedObjects_m_size = 0;
     if (value12 >= 0)
-        ((Allocator*)hkContainerHeapAllocator_s_alloc)->deallocate(apArg1->m_cachedObjects_m_data, (value12 & 0x3fffffff) * 8);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->deallocate(apArg1->m_cachedObjects_m_data, (value12 & 0x3fffffff) * 8);
     apArg1->m_cachedObjects_m_data = 0;
     (&apArg1->m_cachedObjects_m_capacityAndFlags)[0] = 0x80000000;
 
     int value14 = apArg1->m_objects_m_capacityAndFlags;
     apArg1->m_objects_m_size = 0;
     if (value14 >= 0)
-        ((Allocator*)hkContainerHeapAllocator_s_alloc)->deallocate(apArg1->m_objects_m_data, (value14 & 0x3fffffff) * 16);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->deallocate(apArg1->m_objects_m_data, (value14 & 0x3fffffff) * 16);
     apArg1->m_objects_m_data = 0;
     apArg1->m_objects_m_capacityAndFlags = 0x80000000;
 

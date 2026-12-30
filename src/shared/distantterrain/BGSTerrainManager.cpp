@@ -499,60 +499,60 @@ uint64_t BGSTerrainManager_Show()
 
 // @f4 0x1407c26d0
 namespace ns_BGSTerrainManager_Hide {
-class LocalType;
+class NiAVObject;
 class Type;
 struct Result3;
 
-class LocalType
+class NiAVObject
 {
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
+	virtual void DeleteThis();
+	virtual void GetRTTI();
 	virtual void V3();
 	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11();
-	virtual void V12();
-	virtual void V13();
-	virtual void V14();
-	virtual void V15();
-	virtual void V16();
-	virtual void V17();
-	virtual void V18();
-	virtual void V19();
-	virtual void V20();
-	virtual void V21();
-	virtual void V22();
-	virtual void V23();
-	virtual void V24();
-	virtual void V25();
-	virtual void V26();
-	virtual void V27();
-	virtual void V28();
-	virtual void V29();
-	virtual void V30();
-	virtual void V31();
-	virtual void V32();
-	virtual void V33();
-	virtual void V34();
-	virtual void V35();
-	virtual void V36();
-	virtual void V37();
-	virtual void V38();
-	virtual void V39();
-	virtual void V40();
-	virtual void V41();
-	virtual void V42();
-	virtual void V43();
-	virtual void V44();
-	virtual void V45(unsigned char);
+	virtual void IsSwitchNode();
+	virtual void IsFadeNode();
+	virtual void IsMultiBoundNode();
+	virtual void IsGeometry();
+	virtual void IsTriStrips();
+	virtual void IsTriShape();
+	virtual void IsDynamicTriShape();
+	virtual void IsSegmentedTriShape();
+	virtual void IsSubIndexTriShape();
+	virtual void IsNiGeometry();
+	virtual void IsNiTriBasedGeom();
+	virtual void IsNiTriShape();
+	virtual void IsParticlesGeom();
+	virtual void IsParticleSystem();
+	virtual void IsLinesGeom();
+	virtual void IsLight();
+	virtual void IsBhkNiCollisionObject();
+	virtual void IsBhkBlendCollisionObject();
+	virtual void IsBhkRigidBody();
+	virtual void IsBhkLimitedHingeConstraint();
+	virtual void IsbhkNPCollisionObject();
+	virtual void CreateClone();
+	virtual void LoadBinary();
+	virtual void LinkObject();
+	virtual void RegisterStreamables();
+	virtual void SaveBinary();
+	virtual void IsEqual();
+	virtual void ProcessClone();
+	virtual void PostLinkObject();
+	virtual void StreamCanSkip();
+	virtual void GetStreamableRTTI();
+	virtual void GetBlockAllocationSize();
+	virtual void GetGroup();
+	virtual void SetGroup();
+	virtual void IsNiControllerManager();
+	virtual void UpdateControllers();
+	virtual void PerformOp();
+	virtual void AttachProperty();
+	virtual void SetMaterialNeedsUpdate();
+	virtual void SetDefaultMaterialNeedsUpdateFlag();
+	virtual void SetAppCulled(unsigned char);
 };
 
 class Type
@@ -560,51 +560,51 @@ class Type
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
+	virtual void DeleteThis();
+	virtual void GetRTTI();
 	virtual void V3();
 	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11();
-	virtual void V12();
-	virtual void V13();
-	virtual void V14();
-	virtual void V15();
-	virtual void V16();
-	virtual void V17();
-	virtual void V18();
-	virtual void V19();
-	virtual void V20();
-	virtual void V21();
-	virtual void V22();
-	virtual void V23();
-	virtual void V24();
-	virtual void V25();
-	virtual void V26();
-	virtual void V27();
-	virtual void V28();
-	virtual void V29();
-	virtual void V30();
-	virtual void V31();
-	virtual void V32();
-	virtual void V33();
-	virtual void V34();
-	virtual void V35();
-	virtual void V36();
-	virtual void V37();
-	virtual void V38();
-	virtual void V39();
-	virtual void V40();
-	virtual void V41();
-	virtual void V42();
-	virtual void V43();
-	virtual void V44();
-	virtual void V45(unsigned char);
+	virtual void IsSwitchNode();
+	virtual void IsFadeNode();
+	virtual void IsMultiBoundNode();
+	virtual void IsGeometry();
+	virtual void IsTriStrips();
+	virtual void IsTriShape();
+	virtual void IsDynamicTriShape();
+	virtual void IsSegmentedTriShape();
+	virtual void IsSubIndexTriShape();
+	virtual void IsNiGeometry();
+	virtual void IsNiTriBasedGeom();
+	virtual void IsNiTriShape();
+	virtual void IsParticlesGeom();
+	virtual void IsParticleSystem();
+	virtual void IsLinesGeom();
+	virtual void IsLight();
+	virtual void IsBhkNiCollisionObject();
+	virtual void IsBhkBlendCollisionObject();
+	virtual void IsBhkRigidBody();
+	virtual void IsBhkLimitedHingeConstraint();
+	virtual void IsbhkNPCollisionObject();
+	virtual void CreateClone();
+	virtual void LoadBinary();
+	virtual void LinkObject();
+	virtual void RegisterStreamables();
+	virtual void SaveBinary();
+	virtual void IsEqual();
+	virtual void ProcessClone();
+	virtual void PostLinkObject();
+	virtual void StreamCanSkip();
+	virtual void GetStreamableRTTI();
+	virtual void GetBlockAllocationSize();
+	virtual void GetGroup();
+	virtual void SetGroup();
+	virtual void IsNiControllerManager();
+	virtual void UpdateControllers();
+	virtual void PerformOp();
+	virtual void AttachProperty();
+	virtual void SetMaterialNeedsUpdate();
+	virtual void SetDefaultMaterialNeedsUpdateFlag();
+	virtual void SetAppCulled(unsigned char);
 };
 
 struct Result3
@@ -613,7 +613,7 @@ struct Result3
 	unsigned char u70;
 };
 
-extern LocalType* BGSTerrainManager_spLODObjectRoot;
+extern NiAVObject* BGSTerrainManager_spLODObjectRoot;
 extern Type* BGSTerrainManager_spLODLandRoot;
 extern unsigned char BGSTerrainManager_bDegradeLODTextures;
 void BGSTerrainChunk_AttachWater(unsigned int);
@@ -621,15 +621,15 @@ Result3* BSDistantObjectInstanceRenderer_QInstance();
 
 void BGSTerrainManager_Hide()
 {
-	LocalType* v0 = BGSTerrainManager_spLODObjectRoot;
+	NiAVObject* v0 = BGSTerrainManager_spLODObjectRoot;
 	if (v0)
 	{
-	v0->V45(1);
+	v0->SetAppCulled(1);
 	}
 	Type* v1 = BGSTerrainManager_spLODLandRoot;
 	if (v1)
 	{
-	v1->V45(1);
+	v1->SetAppCulled(1);
 	}
 	BGSTerrainChunk_AttachWater(0);
 	Result3* instance = BSDistantObjectInstanceRenderer_QInstance();
@@ -1362,54 +1362,54 @@ struct BGSTerrainManager {
     void SetupActiveCullState();
 };
 
-struct Dispatcher {
+struct NiAVObject {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void unk18();
     virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual void unk50();
-    virtual void unk58();
-    virtual void unk60();
-    virtual void unk68();
-    virtual void unk70();
-    virtual void unk78();
-    virtual void unk80();
-    virtual void unk88();
-    virtual void unk90();
-    virtual void unk98();
-    virtual void unka0();
-    virtual void unka8();
-    virtual void unkb0();
-    virtual void unkb8();
-    virtual void unkc0();
-    virtual void unkc8();
-    virtual void unkd0();
-    virtual void unkd8();
-    virtual void unke0();
-    virtual void unke8();
-    virtual void unkf0();
-    virtual void unkf8();
-    virtual void unk100();
-    virtual void unk108();
-    virtual void unk110();
-    virtual void unk118();
-    virtual void unk120();
-    virtual void unk128();
-    virtual void unk130();
-    virtual void unk138();
-    virtual void unk140();
-    virtual void unk148();
-    virtual void unk150();
-    virtual void unk158();
-    virtual void unk160();
-    virtual void unk168(uint8_t enabled);
-    virtual void unk170();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
+    virtual void UpdateControllers();
+    virtual void PerformOp();
+    virtual void AttachProperty();
+    virtual void SetMaterialNeedsUpdate();
+    virtual void SetDefaultMaterialNeedsUpdateFlag();
+    virtual void SetAppCulled(uint8_t enabled);
+    virtual void GetObjectByName();
 };
 
 struct State {
@@ -1417,17 +1417,17 @@ struct State {
     uint8_t flag70;
 };
 
-extern Dispatcher* BGSTerrainManager_spLODRoot;
-extern Dispatcher* BGSTerrainManager_spLODLandRoot;
-extern Dispatcher* BGSTerrainManager_spLODObjectRoot;
+extern NiAVObject* BGSTerrainManager_spLODRoot;
+extern NiAVObject* BGSTerrainManager_spLODLandRoot;
+extern NiAVObject* BGSTerrainManager_spLODObjectRoot;
 
 State* BSDistantObjectInstanceRenderer_QInstance();
 
 void BGSTerrainManager::SetupActiveCullState()
 {
-    BGSTerrainManager_spLODRoot->unk168(ActiveCullState_bCullRoot);
-    BGSTerrainManager_spLODLandRoot->unk168(ActiveCullState_bCullRoot || ActiveCullState_bCullLand);
-    BGSTerrainManager_spLODObjectRoot->unk168(ActiveCullState_bCullRoot || ActiveCullState_bCullObjects);
+    BGSTerrainManager_spLODRoot->SetAppCulled(ActiveCullState_bCullRoot);
+    BGSTerrainManager_spLODLandRoot->SetAppCulled(ActiveCullState_bCullRoot || ActiveCullState_bCullLand);
+    BGSTerrainManager_spLODObjectRoot->SetAppCulled(ActiveCullState_bCullRoot || ActiveCullState_bCullObjects);
     bool flag = ActiveCullState_bCullInstanced == 0;
     BSDistantObjectInstanceRenderer_QInstance()->flag70 = flag;
 }
@@ -1577,19 +1577,19 @@ class DispatchInterface_42 {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t FlushReleases() = 0;
 };
 class DispatchInterface_4f {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t FlushReleases() = 0;
 };
 class DispatchInterface_5c {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t FlushReleases() = 0;
 };
 uint64_t BGSTerrainManager_SetupActiveCullState(uint64_t);
 
@@ -1601,11 +1601,11 @@ uint64_t BGSTerrainManager_RunUpdate(uint64_t self, BGSTerrainNode* apNode, uint
 {
     BGSTerrainNode_Update(reinterpret_cast<uint64_t>(apNode), aViewPos, apCurrentCell, (static_cast<uint8_t>(abUpdateVisibility) != 0) ? 0xa7 : 0x87);
     const uint64_t value2 = BSTSingletonSDMBase_pinstanceS_BGSBtrDB;
-    reinterpret_cast<DispatchInterface_42*>(value2)->Invoke();
+    reinterpret_cast<DispatchInterface_42*>(value2)->FlushReleases();
     const uint64_t value5 = BSTSingletonSDMBase_pinstanceS_BGSBttDB;
-    reinterpret_cast<DispatchInterface_4f*>(value5)->Invoke();
+    reinterpret_cast<DispatchInterface_4f*>(value5)->FlushReleases();
     const uint64_t value8 = BSTSingletonSDMBase_pinstanceS_BGSBtoDB;
-    reinterpret_cast<DispatchInterface_5c*>(value8)->Invoke();
+    reinterpret_cast<DispatchInterface_5c*>(value8)->FlushReleases();
     const uint64_t callResult5 = BGSTerrainManager_SetupActiveCullState(self);
     apNode->uiNodeState = (apNode->uiNodeState & 0xffffefffu);
     return callResult5;
@@ -2929,17 +2929,17 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSTerrainManager()
 
 // @f4 0x142bbec50
 namespace ns_atexit_BGSTerrainManager_spLODLandRoot {
-struct RefObject
+struct NiRefObject
 {
-    virtual ~RefObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
     volatile long refs;
 };
-extern RefObject* BGSTerrainManager_spLODLandRoot;
+extern NiRefObject* BGSTerrainManager_spLODLandRoot;
 
 void atexit_BGSTerrainManager_spLODLandRoot()
 {
-    RefObject* object = BGSTerrainManager_spLODLandRoot;
+    NiRefObject* object = BGSTerrainManager_spLODLandRoot;
     if (object && _InterlockedDecrement(&object->refs) == 0)
         object->DeleteThis();
 }
@@ -2977,17 +2977,17 @@ void atexit_BGSTerrainManager_spLODLandRootPerLevel()
 
 // @f4 0x142bbecc0
 namespace ns_atexit_BGSTerrainManager_spLODObjectRoot {
-struct RefObject
+struct NiRefObject
 {
-    virtual ~RefObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
     volatile long refs;
 };
-extern RefObject* BGSTerrainManager_spLODObjectRoot;
+extern NiRefObject* BGSTerrainManager_spLODObjectRoot;
 
 void atexit_BGSTerrainManager_spLODObjectRoot()
 {
-    RefObject* object = BGSTerrainManager_spLODObjectRoot;
+    NiRefObject* object = BGSTerrainManager_spLODObjectRoot;
     if (object && _InterlockedDecrement(&object->refs) == 0)
         object->DeleteThis();
 }
@@ -3025,17 +3025,17 @@ void atexit_BGSTerrainManager_spLODObjectRootPerLevel()
 
 // @f4 0x142bbed30
 namespace ns_atexit_BGSTerrainManager_spLODRoot {
-struct RefObject
+struct NiRefObject
 {
-    virtual ~RefObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
     volatile long refs;
 };
-extern RefObject* BGSTerrainManager_spLODRoot;
+extern NiRefObject* BGSTerrainManager_spLODRoot;
 
 void atexit_BGSTerrainManager_spLODRoot()
 {
-    RefObject* object = BGSTerrainManager_spLODRoot;
+    NiRefObject* object = BGSTerrainManager_spLODRoot;
     if (object && _InterlockedDecrement(&object->refs) == 0)
         object->DeleteThis();
 }
@@ -3043,17 +3043,17 @@ void atexit_BGSTerrainManager_spLODRoot()
 
 // @f4 0x142bbed50
 namespace ns_atexit_BGSTerrainManager_spTreeNode {
-struct RefObject
+struct NiRefObject
 {
-    virtual ~RefObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
     volatile long refs;
 };
-extern RefObject* BGSTerrainManager_spTreeNode;
+extern NiRefObject* BGSTerrainManager_spTreeNode;
 
 void atexit_BGSTerrainManager_spTreeNode()
 {
-    RefObject* object = BGSTerrainManager_spTreeNode;
+    NiRefObject* object = BGSTerrainManager_spTreeNode;
     if (object && _InterlockedDecrement(&object->refs) == 0)
         object->DeleteThis();
 }
@@ -3061,17 +3061,17 @@ void atexit_BGSTerrainManager_spTreeNode()
 
 // @f4 0x142bbed70
 namespace ns_atexit_BGSTerrainManager_spWaterNode {
-struct RefObject
+struct NiRefObject
 {
-    virtual ~RefObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
     volatile long refs;
 };
-extern RefObject* BGSTerrainManager_spWaterNode;
+extern NiRefObject* BGSTerrainManager_spWaterNode;
 
 void atexit_BGSTerrainManager_spWaterNode()
 {
-    RefObject* object = BGSTerrainManager_spWaterNode;
+    NiRefObject* object = BGSTerrainManager_spWaterNode;
     if (object && _InterlockedDecrement(&object->refs) == 0)
         object->DeleteThis();
 }

@@ -897,21 +897,21 @@ struct hkbBehaviorGraph
     void setGlobalTransitionData(void* apArg2);
 };
 
-struct HkReferencedObject
+struct hkReferencedObject
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    int m8; // +0x8
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    int m_memSizeAndRefCount; // +0x8
 };
 
 static inline void HkAddReference(void* p)
 {
-    HkReferencedObject* o = (HkReferencedObject*)p;
-    if (((o->m8 >> 16) & 0xffff) != 0)
+    hkReferencedObject* o = (hkReferencedObject*)p;
+    if (((o->m_memSizeAndRefCount >> 16) & 0xffff) != 0)
     {
-        long* word = (long*)&o->m8;
+        long* word = (long*)&o->m_memSizeAndRefCount;
         long oldVal, newVal;
         do
         {
@@ -923,10 +923,10 @@ static inline void HkAddReference(void* p)
 
 static inline void HkRemoveReference(void* p)
 {
-    HkReferencedObject* o = (HkReferencedObject*)p;
-    if (((o->m8 >> 16) & 0xffff) != 0)
+    hkReferencedObject* o = (hkReferencedObject*)p;
+    if (((o->m_memSizeAndRefCount >> 16) & 0xffff) != 0)
     {
-        long* word = (long*)&o->m8;
+        long* word = (long*)&o->m_memSizeAndRefCount;
         long oldVal, newVal;
         do
         {
@@ -935,7 +935,7 @@ static inline void HkRemoveReference(void* p)
         } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
         if ((newVal & 0xffff) == 0)
         {
-            o->vf3();
+            o->deleteThisReferencedObject();
         }
     }
 }
@@ -976,13 +976,13 @@ void* hkbBehaviorGraph::getGlobalTransitionData()
 namespace ns_hkbBehaviorGraph_computeUniqueNodeIds {
 class Object;
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 extern Object hkContainerHeapAllocator_s_alloc;
@@ -1013,8 +1013,8 @@ void hkbBehaviorGraph::computeUniqueNodeIds(void* nextIdInOut)
         return;
 
     uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-    Allocator* allocator = reinterpret_cast<Allocator*>(&hkContainerHeapAllocator_s_alloc);
-    allocator->unk20(rootwardTransitionDatas.data, bytes);
+    hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc);
+    allocator->bufFree(rootwardTransitionDatas.data, bytes);
 }
 }   // namespace ns_hkbBehaviorGraph_computeUniqueNodeIds
 

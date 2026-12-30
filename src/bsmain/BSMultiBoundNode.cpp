@@ -33,7 +33,7 @@
 // @f4 0x141cd84e0
 namespace ns_BSMultiBoundNode_CopyMembers {
 uint64_t BSNiNode_CopyMembers();
-class DispatchInterface141cd84e0_2a {
+class BSMultiBound {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -61,23 +61,23 @@ public:
     virtual void ReservedSlot23() = 0;
     virtual void ReservedSlot24() = 0;
     virtual void ReservedSlot25() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t CreateClone(uint64_t) = 0;
 };
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
 };
-class DispatchInterface141cd84e0_5a {
+class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 
 uint32_t BSMultiBoundNode_CopyMembers(BSMultiBoundNode* self, uint64_t pDest, uint64_t arCloneData)
 {
     BSNiNode_CopyMembers();
     const uint64_t value291 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<char*>(self) + 0x140);
-    const uint64_t callResult421 = reinterpret_cast<DispatchInterface141cd84e0_2a*>(value291)->Invoke(arCloneData);
+    const uint64_t callResult421 = reinterpret_cast<BSMultiBound*>(value291)->CreateClone(arCloneData);
     const uint64_t value481 = *reinterpret_cast<const uint64_t*>(pDest + 0x140);
     if (!(value481 == callResult421)) {
         if (!(callResult421 == 0)) {
@@ -88,7 +88,7 @@ uint32_t BSMultiBoundNode_CopyMembers(BSMultiBoundNode* self, uint64_t pDest, ui
             const uint32_t atomicValue811 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value481)->value));
             if (!(atomicValue811 != 0)) {
                 const uint64_t value871 = *reinterpret_cast<const uint64_t*>(value481);
-                reinterpret_cast<DispatchInterface141cd84e0_5a*>(value481)->Invoke();
+                reinterpret_cast<NiRefObject*>(value481)->DeleteThis();
             }
         }
     }
@@ -133,10 +133,10 @@ struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
 };
-class DispatchInterface141cd85c0_47 {
+class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 
 uint64_t BSMultiBoundNode_LinkObject(uint64_t self, uint64_t arStream)
@@ -159,7 +159,7 @@ uint64_t BSMultiBoundNode_LinkObject(uint64_t self, uint64_t arStream)
                 return callResult241;
             } else {
                 const uint64_t value681 = *reinterpret_cast<const uint64_t*>(value291);
-                const uint64_t callResult711 = reinterpret_cast<DispatchInterface141cd85c0_47*>(value291)->Invoke();
+                const uint64_t callResult711 = reinterpret_cast<NiRefObject*>(value291)->DeleteThis();
                 return callResult711;
             }
         }

@@ -28,15 +28,15 @@ void finishLoadedObjecthknpDestructionShapeProperties(void* object)
 
 // @f4 0x141e05eb0
 namespace ns_cleanupLoadedObjecthknpDestructionShapeProperties {
-struct Object;
+struct hknpDestructionShapeProperties;
 
-struct Object
+struct hknpDestructionShapeProperties
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthknpDestructionShapeProperties(Object* p)
+void cleanupLoadedObjecthknpDestructionShapeProperties(hknpDestructionShapeProperties* p)
 {
     p->vf0(0);
 }

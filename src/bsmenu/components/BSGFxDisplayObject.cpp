@@ -325,7 +325,7 @@ struct BSGFxDisplayObject
 
 struct ValueHolder
 {
-    void* unk00;
+    void* map_;
     uint32_t flags;
     uint32_t unk0c;
     void* unk10;
@@ -348,7 +348,7 @@ BSGFxDisplayObject* BSGFxDisplayObject_ctor_DisplayObjectInit(BSGFxDisplayObject
 
     uint32_t flags = holder.flags;
     if ((uint8_t)((flags >> 6) & 1))
-        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(holder.unk00, &holder, holder.unk10);
+        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(holder.map_, &holder, holder.unk10);
 
     object->vtable = BSGFxDisplayObject_vftable;
     object->pParentDisplayObject = arParentObject;

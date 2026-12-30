@@ -48,7 +48,7 @@
 
 // @f4 0x1412c8d80
 namespace ns_GameScript_Internal_LatentAnimationCallback_Load {
-class RefCountedBase
+class IVirtualMachine
 {
 public:
 	virtual void DeletingDestructor(uint32_t a_flags);  // 00
@@ -98,7 +98,7 @@ struct GlobalData
 {
 	uint8_t                         unk00;
 	uint8_t                         unk01[0xAF];
-	BSTSmartPointer<RefCountedBase> unkB0;  // B0
+	BSTSmartPointer<IVirtualMachine> unkB0;  // B0
 };
 
 extern GlobalData* BSTSingletonSDMBase_pinstanceS_GameVM;
@@ -111,7 +111,7 @@ public:
 	uint32_t                        uiRefCount;  // 00
 	uint32_t                        unk04;  // 04
 	uint32_t                        unk08;  // 08
-	BSTSmartPointer<RefCountedBase> unk10;  // 10
+	BSTSmartPointer<IVirtualMachine> unk10;  // 10
 };
 
 bool LatentAnimationCallback::GameScript_Internal_LatentAnimationCallback_Load(IStorage* a_storage)
@@ -1244,13 +1244,13 @@ struct Wrapper
 struct IObjectHandlePolicy
 {
     virtual void slot_00();
-    virtual bool slot_08(uint32_t value, void* item);
-    virtual void slot_10();
-    virtual void slot_18();
-    virtual void slot_20();
-    virtual void slot_28();
-    virtual void* slot_30();
-    virtual void* slot_38(uint32_t size, void* owner);
+    virtual bool HandleIsType(uint32_t value, void* item);
+    virtual void GetHandleType();
+    virtual void IsHandleLoaded();
+    virtual void IsHandleObjectAvailable();
+    virtual void ShouldAttemptToCleanHandle();
+    virtual void* EmptyHandle();
+    virtual void* GetHandleForObject(uint32_t size, void* owner);
 };
 
 struct Registry;
@@ -1324,8 +1324,8 @@ void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptAnimCallbackMgr(Wr
         _InterlockedIncrement(reinterpret_cast<long*>(&shared->uiRefCount));
     }
     if (arVM->slot_60(&shared->field_10, &value)) {
-        void* item = akHandlePolicy->slot_38(0x40, akCObj);
-        if (akHandlePolicy->slot_08(value, item) || item == akHandlePolicy->slot_30()) {
+        void* item = akHandlePolicy->GetHandleForObject(0x40, akCObj);
+        if (akHandlePolicy->HandleIsType(value, item) || item == akHandlePolicy->EmptyHandle()) {
             BSScript_ObjectBindPolicy_BindObject(arVM->slot_1a8(), wrapper, item);
         }
     }
@@ -2232,11 +2232,11 @@ struct ReturnedFunction {
 };
 
 struct Object3 {
-    virtual void vf0();
-    virtual void* vf1(ReturnedFunction*);
-    virtual void vf2();
-    virtual void* vf3();
-    virtual void vf4(void*);
+    virtual void _Copy();
+    virtual void* _Move(ReturnedFunction*);
+    virtual void _Do_call();
+    virtual void* _Target_type();
+    virtual void _Delete_this(void*);
 };
 
 static inline Object3* ConstructImpl(Object3* impl, AnimationEventArguments* tmp)
@@ -2277,9 +2277,9 @@ ReturnedFunction BSCore_CreateThreadScrapFunction_AnimationEventArguments(Animat
     }
 
     if (impl == (Object3*)&storage) {
-        void* moved = impl->vf1(&result);
+        void* moved = impl->_Move(&result);
         result.p18 = (__int64)moved;
-        impl->vf4(0);
+        impl->_Delete_this(0);
         return result;
     }
 
@@ -3204,46 +3204,46 @@ extern "C" {
     int __fastcall BSStorage_PrepareStreamBuffer(void* stream, size_t size);
 }
 
-struct WriteBuf {
-    uint64_t f0;
-    uint64_t f8;
-    uint8_t* cur;
+struct StreamBuffer {
+    uint64_t Capacity;
+    uint64_t Buffer;
+    uint8_t* pHead;
 };
 
-struct Stream {
+struct BSStorage {
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
+    virtual void GetSize();
+    virtual void GetPosition();
+    virtual void Seek();
+    virtual void Read();
     virtual int WriteRaw(size_t size, const void* data);
     uint64_t f08;
-    WriteBuf* buf;
-    bool buffered;
+    StreamBuffer* upStreamBuffer;
+    bool UseStreamBuffer;
 
     bool WriteU64(uint64_t v) {
-        if (buffered && buf) {
+        if (UseStreamBuffer && upStreamBuffer) {
             if (BSStorage_PrepareStreamBuffer(this, 8) != 0) {
                 return false;
             }
-            WriteBuf* b = buf;
-            *reinterpret_cast<uint64_t*>(b->cur) = v;
-            b->cur += 8;
+            StreamBuffer* b = upStreamBuffer;
+            *reinterpret_cast<uint64_t*>(b->pHead) = v;
+            b->pHead += 8;
             return true;
         }
         return WriteRaw(8, &v) == 0;
     }
 };
 
-struct Mapper {
+struct IVMSaveLoadInterface {
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void MarkSaveInvalid();
+    virtual void GetSaveGameVersion();
+    virtual void CleanupSave();
+    virtual void CleanupLoad();
+    virtual void DropAllRunningData();
     virtual uint64_t Map(uint64_t id);
 };
 
@@ -3255,8 +3255,8 @@ struct ValObj {
 struct Ctx {
     bool ok;
     uint8_t pad[7];
-    Stream* stream;
-    Mapper* mapper;
+    BSStorage* stream;
+    IVMSaveLoadInterface* mapper;
 };
 
 struct Entry {
@@ -3274,7 +3274,7 @@ struct Table {
     void ForEachSave(Ctx* ctx);
 };
 
-static __forceinline bool WriteMapped(Stream* s, Mapper* m, ValObj* v) {
+static __forceinline bool WriteMapped(BSStorage* s, IVMSaveLoadInterface* m, ValObj* v) {
     uint64_t mapped = m->Map(v->id);
     return s->WriteU64(mapped);
 }
@@ -3569,7 +3569,7 @@ struct HashTable
 {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     HashEntry* sentinel;
 
     bool BSTScatterTableKernel_GetAt_BGSGameScriptAnimCallbackMgr(HashEntry* entries, uint32_t hash, const uint64_t* key, CallbackList** result);
@@ -3646,7 +3646,7 @@ struct HashTable
 	uint32_t capacity;           // 04
 	uint32_t freeCount;          // 08
 	uint32_t growThreshold;      // 0C
-	uint64_t unk10;              // 10
+	uint64_t m_meta;              // 10
 	uint64_t unk18;              // 18
 	HashEntry* entries; // 20
 };
@@ -5081,16 +5081,16 @@ void BSTArray_dtor_LatentAnimationCallback(void* apArg1)
 
 // @f4 0x1412cfdc0
 namespace ns_BSTObjectArena_dtor_GameScript {
-class RefCountedItem
+class AnimationCallbacks
 {
 public:
     virtual void Destroy(uint32_t flags);
 
-    long refCount;  // 08
+    long uiRefCount;  // 08
 
     void DecRef()
     {
-        if (_InterlockedDecrement(&refCount) == 0) {
+        if (_InterlockedDecrement(&uiRefCount) == 0) {
             Destroy(1);
         }
     }
@@ -5137,7 +5137,7 @@ public:
 void ItemQueue::BSTObjectArena_dtor_GameScript()
 {
     while (count != 0) {
-        RefCountedItem* item = static_cast<RefCountedItem*>(*front);
+        AnimationCallbacks* item = static_cast<AnimationCallbacks*>(*front);
         if (item) {
             item->DecRef();
         }
@@ -5546,7 +5546,7 @@ struct SharedRefTarget {
     long refCount;
 };
 
-struct SharedRefPayload {
+struct AnimationCallbacks {
     virtual void unk00(int flags) = 0;
 };
 
@@ -5579,7 +5579,7 @@ SharedRefBlock* BSTScatterTableEntry_operator_assign_AnimationCallbacks(SharedRe
 
         if (previous != 0 && _InterlockedDecrement(&previous->refCount) == 0)
         {
-            SharedRefPayload* payload = (SharedRefPayload*)previous;
+            AnimationCallbacks* payload = (AnimationCallbacks*)previous;
             payload->unk00(1);
         }
     }
@@ -5630,14 +5630,14 @@ extern "C" Obj* BSTScatterTableEntry_operator_assign_CallbackList(Obj* self, Obj
 // @f4 0x1412d05b0
 namespace ns_BSTSmartPointer_operator_assign_GameScript_Internal_AnimationCallbacks_BGSGameScriptAnimCallbackMgr {
 // A reference-counted object; slot 0 is its deleting destructor.
-struct RefCounted {
+struct AnimationCallbacks {
     virtual void DeleteThis(uint32_t flags);
-    long refCount;  // 08
+    long uiRefCount;  // 08
 };
 
 // NiPointer / BSTSmartPointer.
 struct SmartPointer {
-    RefCounted* object;
+    AnimationCallbacks* object;
 
     SmartPointer* BSTSmartPointer_operator_assign_GameScript_Internal_AnimationCallbacks_BGSGameScriptAnimCallbackMgr(const SmartPointer& other);
 };
@@ -5645,16 +5645,16 @@ struct SmartPointer {
 // operator=: take a reference to the other pointer's object and release the old one.
 SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_GameScript_Internal_AnimationCallbacks_BGSGameScriptAnimCallbackMgr(const SmartPointer& aRhs)
 {
-    RefCounted* newObject = aRhs.object;
-    RefCounted* oldObject = object;
+    AnimationCallbacks* newObject = aRhs.object;
+    AnimationCallbacks* oldObject = object;
     if (newObject != oldObject)
     {
         if (newObject != NULL)
         {
-            _InterlockedIncrement(&newObject->refCount);
+            _InterlockedIncrement(&newObject->uiRefCount);
         }
         object = newObject;
-        if (oldObject != NULL && _InterlockedDecrement(&oldObject->refCount) == 0)
+        if (oldObject != NULL && _InterlockedDecrement(&oldObject->uiRefCount) == 0)
         {
             oldObject->DeleteThis(1);
         }
@@ -6867,8 +6867,8 @@ void ElementArray::ClearElements(bool abFreeMemory) {
 
 // @f4 0x1412d1d50
 namespace ns_BSTArray_Clear_LatentAnimationCallback {
-struct RefObj { virtual void Delete(unsigned int); long refs; };
-struct Node { long refs; char pad[0xc]; RefObj* obj; };
+struct IVirtualMachine { virtual void Delete(unsigned int); long refs; };
+struct Node { long refs; char pad[0xc]; IVirtualMachine* obj; };
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern PoolState MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager*, PoolState*);
@@ -6886,7 +6886,7 @@ void NodeArray::BSTArray_Clear_LatentAnimationCallback(bool abFreeMemory) {
             do {
                 Node* node = *items;
                 if (node && _InterlockedDecrement(&node->refs) == 0) {
-                    RefObj* o = node->obj;
+                    IVirtualMachine* o = node->obj;
                     if (o && _InterlockedDecrement(&o->refs) == 0) o->Delete(1);
                     if (MemoryManager_Instance_uiinitFence.state != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                     MemoryManager_Instance_cbuffer.Deallocate(node, false);
@@ -6904,22 +6904,22 @@ void NodeArray::BSTArray_Clear_LatentAnimationCallback(bool abFreeMemory) {
 namespace ns_BSTObjectArena_Clear_GameScript {
 extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void* q, void* page);
 
-struct RefObj {
-    virtual ~RefObj();
-    long refCount;
+struct AnimationCallbacks {
+    virtual ~AnimationCallbacks();
+    long uiRefCount;
 
     void DecRef() {
-        if (_InterlockedDecrement(&refCount) == 0) {
+        if (_InterlockedDecrement(&uiRefCount) == 0) {
             delete this;
         }
     }
 };
 
 struct Item {
-    RefObj* ptr;
+    AnimationCallbacks* ptr;
 
     ~Item() {
-        RefObj* p = ptr;
+        AnimationCallbacks* p = ptr;
         if (p) {
             p->DecRef();
         }
@@ -6994,10 +6994,10 @@ void ChunkQueue::Clear(bool abFreeMemory) {
 // @f4 0x1412d1fc0
 namespace ns_BSTObjectArena_ClearFront_GameScript {
 // src: reasoned name. A counted object (count at +8), deleted through its virtual destructor at zero.
-class StackedCounted0 {
+class AnimationCallbacks {
 public:
-    virtual ~StackedCounted0();
-    long refCount;  // 08
+    virtual ~AnimationCallbacks();
+    long uiRefCount;  // 08
 };
 
 // src: reasoned name. A stack of counted pointers kept in 0x100-byte blocks: the block at +8, the top at +0x30 and
@@ -7006,7 +7006,7 @@ struct CountedPointerStack0 {
     void* unk00;                  // 00
     char* block;                  // 08
     char unk10[0x20];
-    StackedCounted0** top;  // 30
+    AnimationCallbacks** top;  // 30
     uint32_t count;               // 38
 };
 
@@ -7016,8 +7016,8 @@ void BSTObjectArena_RemoveHeadPage_GameScript(CountedPointerStack0* stack, bool 
 // the next block at the end of this one) and counts one entry less.
 void BSTObjectArena_ClearFront_GameScript(CountedPointerStack0* stack, bool abFreeMemory)
 {
-    StackedCounted0* object = *stack->top;
-    if (object && _InterlockedDecrement(&object->refCount) == 0) {
+    AnimationCallbacks* object = *stack->top;
+    if (object && _InterlockedDecrement(&object->uiRefCount) == 0) {
         delete object;
     }
     ++stack->top;
@@ -7265,7 +7265,7 @@ struct TableEntry {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptAnimCallbackMgr_2(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
@@ -7295,7 +7295,7 @@ namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSScript_Object_B
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSScript_Object_BGSGameScriptAnimCallbackMgr_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
@@ -7325,7 +7325,7 @@ namespace ns_BSTScatterTableKernel_GetAt_BGSGameScriptAnimCallbackMgr_2 {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BGSGameScriptAnimCallbackMgr_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
@@ -7383,7 +7383,7 @@ namespace ns_BSTScatterTableBase_GetAtImpl_AnimationEventCallback {
 struct HashTable {
     uint32_t field_00;
     uint32_t capacity;
-    uint64_t field_08;
+    uint64_t m_next;
     HashEntry* sentinel;
     uint64_t field_18;
     HashEntry* entries;
@@ -9363,11 +9363,11 @@ AnimationEventFuncImpl* std_Func_impl_Move_AnimationEventArguments(const Animati
 namespace ns_std_Func_class_Resetm_bool {
 struct Node
 {
-    virtual void unknown000() = 0;
+    virtual void _Copy() = 0;
     virtual Node* unknownVirtual008(Node* object) = 0;
-    virtual void unknown010() = 0;
-    virtual void unknown018() = 0;
-    virtual void unknown020(bool flag) = 0;
+    virtual void _Do_call() = 0;
+    virtual void _Target_type() = 0;
+    virtual void _Delete_this(bool flag) = 0;
     uint8_t unknown008[0x10];
     Node* pointer;
 };
@@ -9386,7 +9386,7 @@ void std_Func_class_Resetm_bool(Node* object, Node* _Right)
         ptr = _Right->pointer;
         if (ptr != NULL)
         {
-            ptr->unknown020(ptr != _Right);
+            ptr->_Delete_this(ptr != _Right);
             _Right->pointer = NULL;
         }
         return;

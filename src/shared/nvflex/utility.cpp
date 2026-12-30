@@ -1102,16 +1102,16 @@ hkArray<uint8_t, hkContainerHeapAllocator>::~hkArray()
 
 // @f4 0x14027e4b0
 namespace ns_hkArray_int_hkContainerHeapAllocator_dtor {
-struct HavokAllocator
+struct hkMemoryAllocator
 {
-    virtual ~HavokAllocator();
+    virtual ~hkMemoryAllocator();
     virtual void* AllocateBlock(int32_t bytes);
     virtual void FreeBlock(void* block, int32_t bytes);
     virtual void* AllocateBuffer(int32_t& bytes);
     virtual void FreeBuffer(void* buffer, int32_t bytes);
 };
 
-extern HavokAllocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 struct HavokIndexArray
 {
@@ -1127,7 +1127,7 @@ void hkArray_int_hkContainerHeapAllocator_dtor(HavokIndexArray* array)
     if (capacityAndFlags >= 0)
     {
         const int32_t capacity = capacityAndFlags & 0x3fffffff;
-        HavokAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
+        hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
         allocator->FreeBuffer(array->entries, capacity * sizeof(*array->entries));
     }
     array->entries = 0;
@@ -1232,11 +1232,11 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
 // Stand-ins (Q5 flagged until include/ has the classes).
-class DispatchTarget {
+class hkMemoryAllocator {
 public:
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2(void*, uint32_t);
+    virtual void blockAlloc();
+    virtual void blockFree(void*, uint32_t);
 };
 
 class Cls {
@@ -1256,8 +1256,8 @@ void Cls::hkGeometry_operator_delete(uint64_t nbytes)
         idx = w;
     }
     void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    DispatchTarget* tgt = *(DispatchTarget**)((char*)tls + 0x58);
-    tgt->Slot2(this, (uint32_t)idx);
+    hkMemoryAllocator* tgt = *(hkMemoryAllocator**)((char*)tls + 0x58);
+    tgt->blockFree(this, (uint32_t)idx);
 }
 }   // namespace ns_hkGeometry_operator_delete
 
@@ -2471,7 +2471,7 @@ extern "C" void hkArray_unsigned_char_hkContainerHeapAllocator_clearAndDeallocat
 // @f4 0x1402802d0
 namespace ns_hkArray_int_hkContainerHeapAllocator_clearAndDeallocate {
 // The heap every buffer's block comes from: an object with a virtual free entry.
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -2480,7 +2480,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-extern Allocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 // Frees the buffer's block and marks the buffer empty.
 void hkArray_int_hkContainerHeapAllocator_clearAndDeallocate(ValueBuffer* buffer)
@@ -2490,7 +2490,7 @@ void hkArray_int_hkContainerHeapAllocator_clearAndDeallocate(ValueBuffer* buffer
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
-        Allocator* allocator = &hkContainerHeapAllocator_s_alloc;
+        hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
         allocator->Deallocate(buffer->data, bytes);
     }
     buffer->data = 0;

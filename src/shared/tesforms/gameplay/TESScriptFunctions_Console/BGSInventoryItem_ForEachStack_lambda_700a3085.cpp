@@ -14,12 +14,12 @@ public:
   RefHandle GetOriginalReferenceHandle() const throw();
 };
 class TESBoundObject;
-struct VM {
-  virtual ~VM();
-  long refCount;
+struct IVirtualMachine {
+  virtual ~IVirtualMachine();
+  long uiRefCount;
 };
 struct VMPtr {
-  VM *ptr;
+  IVirtualMachine *ptr;
 };
 namespace BSContainer {
 enum ForEachResult { Stop, Continue };
@@ -118,12 +118,12 @@ struct AliasPrinter : PrinterBase {
       : callback(std::allocator_arg, BSTThreadScrapSTLAllocator<void>(), header) {
     vm.ptr = source.ptr;
     if (source.ptr)
-      _InterlockedIncrement(&source.ptr->refCount);
+      _InterlockedIncrement(&source.ptr->uiRefCount);
     filter = name;
   }
   ~AliasPrinter() throw() {
-    VM *owner = vm.ptr;
-    if (owner && !_InterlockedDecrement(&owner->refCount))
+    IVirtualMachine *owner = vm.ptr;
+    if (owner && !_InterlockedDecrement(&owner->uiRefCount))
       delete owner;
   }
 };

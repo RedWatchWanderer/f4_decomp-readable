@@ -22,14 +22,14 @@ void finishLoadedObjecthkaDirectionalReferenceFrame(void* apThis)
 namespace ns_cleanupLoadedObjecthkaDirectionalReferenceFrame {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkaDirectionalReferenceFrame;
 
-struct Object
+struct hkaDirectionalReferenceFrame
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkaDirectionalReferenceFrame(Object* p)
+void cleanupLoadedObjecthkaDirectionalReferenceFrame(hkaDirectionalReferenceFrame* p)
 {
     p->vf0(0);
 }

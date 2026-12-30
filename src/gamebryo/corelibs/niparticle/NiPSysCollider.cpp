@@ -32,7 +32,7 @@
 // @f4 0x141c80c40
 namespace ns_NiPSysCollider_CopyMembers {
 uint64_t NiObject_CopyMembers();
-class DispatchInterface_40 {
+class NiObject {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -66,7 +66,7 @@ struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
 };
-class DispatchInterface_6a {
+class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
     virtual uint64_t Invoke() = 0;
@@ -84,7 +84,7 @@ void NiPSysCollider_CopyMembers(uint64_t self, uint64_t pkDest, uint64_t kClonin
     const uint64_t value491 = *reinterpret_cast<const uint64_t*>(self + 0x38);
     if (!(value491 == 0)) {
         const uint64_t value581 = *reinterpret_cast<const uint64_t*>(value491);
-        const uint64_t callResult641 = reinterpret_cast<DispatchInterface_40*>(value491)->Invoke(kCloning);
+        const uint64_t callResult641 = reinterpret_cast<NiObject*>(value491)->Invoke(kCloning);
         const uint64_t value701 = *reinterpret_cast<const uint64_t*>(pkDest + 0x38);
         if (!(value701 == callResult641)) {
             if (!(callResult641 == 0)) {
@@ -95,7 +95,7 @@ void NiPSysCollider_CopyMembers(uint64_t self, uint64_t pkDest, uint64_t kClonin
                 const uint32_t atomicValue971 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value701)->value));
                 if (!(atomicValue971 != 0)) {
                     const uint64_t value1031 = *reinterpret_cast<const uint64_t*>(value701);
-                    reinterpret_cast<DispatchInterface_6a*>(value701)->Invoke();
+                    reinterpret_cast<NiRefObject*>(value701)->Invoke();
                 }
             }
         }
@@ -169,7 +169,7 @@ struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
 };
-class DispatchInterface_59 {
+class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
     virtual uint64_t Invoke() = 0;
@@ -199,7 +199,7 @@ uint64_t NiPSysCollider_LinkObject(uint64_t self, uint64_t kStream)
                 return callResult481;
             } else {
                 const uint64_t value861 = *reinterpret_cast<const uint64_t*>(value531);
-                const uint64_t callResult891 = reinterpret_cast<DispatchInterface_59*>(value531)->Invoke();
+                const uint64_t callResult891 = reinterpret_cast<NiRefObject*>(value531)->Invoke();
                 return callResult891;
             }
         }
@@ -383,7 +383,7 @@ namespace ns_NiPSysCollider_Update {
 
 struct Body { char pad[0x20]; void* shapeKey; };
 
-struct Listener {
+struct NiPSysSpawnModifier {
     virtual void d0();
     virtual void d1();
     virtual void d2();
@@ -483,7 +483,7 @@ struct NiPSysCollider {
     bool notifyListener;
     bool notifyHandler;
     char pad1[2];
-    Listener* listener;
+    NiPSysSpawnModifier* listener;
     float pos[3];
     float radius;
     Body* body;
@@ -732,20 +732,20 @@ NiPSysCollider::NiPSysCollider() throw()
 // @f4 0x141c813c0
 namespace ns_NiPSysCollider_scalar_deleting_dtor {
 struct NiPSysCollider;
-struct Object2;
+struct NiRefObject;
 
 struct NiPSysCollider
 {
     void* m0; // +0x0
     uint8_t pad8[0x30];
-    Object2* m_spNext; // +0x38
+    NiRefObject* m_spNext; // +0x38
 };
 
-struct Object2
+struct NiRefObject
 {
     virtual void vf0();
     virtual void* vf1(int);
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -760,8 +760,8 @@ void* NiPSysCollider_scalar_deleting_dtor(NiPSysCollider* apArg1, int apArg2)
 {
     if (apArg1->m_spNext != 0)
     {
-        Object2* value = apArg1->m_spNext;
-        if (_InterlockedDecrement((long*)&apArg1->m_spNext->m8) == 0)
+        NiRefObject* value = apArg1->m_spNext;
+        if (_InterlockedDecrement((long*)&apArg1->m_spNext->m_uiRefCount) == 0)
         {
             value->vf1(apArg2);
         }

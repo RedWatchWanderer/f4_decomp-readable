@@ -1139,17 +1139,17 @@ struct BGSProcedureTravelExecState {
     void (*save)(BGSProcedureTravelExecState *, BGSSaveFormBuffer *, void *);
   } *methods;
 };
-struct HandleRef {
-  virtual ~HandleRef();
+struct NiRefObject {
+  virtual ~NiRefObject();
   virtual void DeleteThis();
-  long referenceCount;
+  long m_uiRefCount;
   void release() {
-    if (!(_InterlockedDecrement(&referenceCount) & 0x3ff))
+    if (!(_InterlockedDecrement(&m_uiRefCount) & 0x3ff))
       DeleteThis();
   }
 };
 struct ObjectReference : TESForm {
-  HandleRef handle;
+  NiRefObject handle;
 };
 struct ResolvedReference {
   ObjectReference *value;
@@ -1618,32 +1618,32 @@ class Type2_18
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11();
-	virtual void V12();
-	virtual void V13();
-	virtual void V14();
-	virtual void V15();
-	virtual void V16();
-	virtual void V17();
-	virtual void V18();
-	virtual void V19();
-	virtual void V20();
-	virtual void V21();
-	virtual void V22();
-	virtual void V23();
-	virtual void V24();
-	virtual void V25();
-	virtual void V26(unsigned __int64);
+	virtual void Clone();
+	virtual void RecycleChildren();
+	virtual void IsInSameSpaceAs();
+	virtual void GetRefDistanceSqFrom();
+	virtual void IsRefAt();
+	virtual void GetOrientation();
+	virtual void GetLocationCoord();
+	virtual void GetParentCell();
+	virtual void GetWorldSpace();
+	virtual void GetOuterBoundRadius();
+	virtual void GetRadius();
+	virtual void IsMobile();
+	virtual void GetPathingShouldOrientAtEnd();
+	virtual void GetPreferSoftPathing();
+	virtual void GetPathingOrientAtEndTolerance();
+	virtual void GetWorldLocation();
+	virtual void IsSpherical();
+	virtual void GetAsRef();
+	virtual void IsValid();
+	virtual void IsAirborne();
+	virtual void GetHeight();
+	virtual void SetRadius();
+	virtual void QType();
+	virtual void SaveGame();
+	virtual void LoadGame();
+	virtual void InitLoadGame(unsigned __int64);
 };
 
 void BGSProcedureUseWeaponExecState_InitLoadGame(BGSProcedureUseWeaponExecState* apThis, unsigned __int64 apLoadGameBuffer)
@@ -1656,7 +1656,7 @@ void BGSProcedureUseWeaponExecState_InitLoadGame(BGSProcedureUseWeaponExecState*
 	Type2_18* p182 = apThis->pTargetLocation;
 	if (p182)
 	{
-	p182->V26(apLoadGameBuffer);
+	p182->InitLoadGame(apLoadGameBuffer);
 	}
 }
 }   // namespace ns_BGSProcedureUseWeaponExecState_InitLoadGame
@@ -1732,7 +1732,7 @@ struct Object2;
 struct Object3;
 struct Object4;
 struct Object5;
-struct Object6;
+struct TBO_InstanceData;
 struct Object7;
 struct Object8;
 struct Object9;
@@ -1774,10 +1774,10 @@ struct Object5
     void* m0;
 };
 
-struct Object6
+struct TBO_InstanceData
 {
     virtual void* vf0(int);
-    int m8;
+    int uiRefCount;
 };
 
 struct Object7
@@ -1827,7 +1827,7 @@ struct StackObj30
 struct StackObj20
 {
     uint8_t pad0[0x8];
-    Object6* m8;
+    TBO_InstanceData* m8;
 };
 
 void BGSObjectInstance_operator_assign(void*, void*);
@@ -1844,20 +1844,20 @@ bool BGSProcedureUseWeapon_lambda_c90f35d1_operator_call(Object* apArg1, Object2
     apArg1->m0->m0 = arEquippedWeapon->m18;
     Object4* result = (Object4*)(Actor_GetEquippedItem(apArg1->m10, &tmp, apArg1->m0->m0));
     apArg1->m8->m0 = result->m0;
-    Object6* value = tmp.m8;
+    TBO_InstanceData* value = tmp.m8;
     if (value != 0)
     {
-        if (_InterlockedDecrement((long*)&value->m8) == 0)
+        if (_InterlockedDecrement((long*)&value->uiRefCount) == 0)
         {
             value->vf0(1);
         }
     }
     void* result3 = Actor_GetCurrentWeapon(apArg1->m10, &tmp2, apArg1->m0->m0);
     BGSObjectInstance_operator_assign((&apArg1->m18)[0], result3);
-    Object6* value4 = (Object6 *)(tmp2.m8);
+    TBO_InstanceData* value4 = (TBO_InstanceData *)(tmp2.m8);
     if (0 != value4)
     {
-        if (_InterlockedDecrement((long*)&value4->m8) == 0)
+        if (_InterlockedDecrement((long*)&value4->uiRefCount) == 0)
         {
             value4->vf0(1);
         }
@@ -2142,7 +2142,7 @@ uint32_t BGSProcedureUseWeapon_lambda_447064fa_operator_call(Functor* self, Form
 namespace ns_BSTArray_Add_NiPointer_BGSAttackData {
 struct Object;
 struct Object2;
-struct Object3;
+struct NiRefObject;
 struct Object4;
 
 struct Object
@@ -2156,14 +2156,14 @@ struct Object
 
 struct Object2
 {
-    Object3* m0;
+    NiRefObject* m0;
 };
 
-struct Object3
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8;
+    virtual void* DeleteThis();
+    int m_uiRefCount;
 };
 
 struct Object4
@@ -2189,10 +2189,10 @@ int BSTArray_Add_NiPointer_BGSAttackData(Object* aP0, Object2* aP1, float apArg1
     int result = BSTArrayBase_AddUninitialized(&aP0->m18, &tmp, aP0->m10, 0x10);
     if (result != -1)
     {
-        Object3* value4 = aP1->m0;
+        NiRefObject* value4 = aP1->m0;
         if (value4 != 0)
         {
-            _InterlockedIncrement((long*)&value4->m8);
+            _InterlockedIncrement((long*)&value4->m_uiRefCount);
         }
         Object4* sub = (Object4*)((uint8_t*)aP0->m8 + ((uint64_t)(uint32_t)result << 4));
         if (sub != 0)
@@ -2200,26 +2200,26 @@ int BSTArray_Add_NiPointer_BGSAttackData(Object* aP0, Object2* aP1, float apArg1
             sub->m0 = value4;
             if (value4 != 0)
             {
-                _InterlockedIncrement((long*)&value4->m8);
+                _InterlockedIncrement((long*)&value4->m_uiRefCount);
             }
             sub->m8 = apArg1;
             sub->m0 = value4;
         }
         if (value4 != 0)
         {
-            long count0 = _InterlockedDecrement((long*)&value4->m8);
+            long count0 = _InterlockedDecrement((long*)&value4->m_uiRefCount);
             if (count0 == 0)
             {
-                value4->vf1();
+                value4->DeleteThis();
             }
         }
     }
     if (aP1->m0 != 0)
     {
-        Object3* value7 = aP1->m0;
-        if (_InterlockedDecrement((long*)&value7->m8) == 0)
+        NiRefObject* value7 = aP1->m0;
+        if (_InterlockedDecrement((long*)&value7->m_uiRefCount) == 0)
         {
-            value7->vf1();
+            value7->DeleteThis();
         }
     }
     return result;
@@ -2828,14 +2828,14 @@ inline long AtomicDecrement(volatile long* value)
 }
 
 
-struct RefObject {
+struct NiRefObject {
     virtual void v0();
     virtual void Destroy();
-    long refCount;
+    long m_uiRefCount;
 };
 
 struct Elem {
-    RefObject* ptr;
+    NiRefObject* ptr;
     uint64_t extra;
 };
 
@@ -2856,9 +2856,9 @@ void ScrapArray::BSTArray_dtor_BGSAttackData()
         if (n != 0) {
             uint64_t i = n;
             do {
-                RefObject* p = e->ptr;
+                NiRefObject* p = e->ptr;
                 if (p) {
-                    if (AtomicDecrement(&p->refCount) == 0)
+                    if (AtomicDecrement(&p->m_uiRefCount) == 0)
                         p->Destroy();
                 }
                 ++e;
@@ -3614,14 +3614,14 @@ void* BGSProcedureTyped_QExpectedParamType_kProcedureUseWeaponParamTypes(void* s
 namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureUseWeaponParamTypes {
 // BGSProcedureTyped_QExpectedParamTypeName_kProcedureUseWeaponParamTypes: calls virtual function 1 of the object in entry a_index of the table kProcedureUseWeaponParamTypes_0_pTypeCheck.
 // src: reasoned (name unknown)
-class Inner {
+class IPackageDataTypeCheck {
 public:
     virtual void Unk00();
-    virtual void Unk01();  // 08
+    virtual void GetTypeName();  // 08
 };
 
 struct Entry {
-    Inner* object;  // 00
+    IPackageDataTypeCheck* object;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
 };
@@ -3636,7 +3636,7 @@ struct Object {
 
 void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedureUseWeaponParamTypes(uint32_t iparamIndex)
 {
-    kProcedureUseWeaponParamTypes_0_pTypeCheck[iparamIndex].object->Unk01();
+    kProcedureUseWeaponParamTypes_0_pTypeCheck[iparamIndex].object->GetTypeName();
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureUseWeaponParamTypes
 

@@ -154,15 +154,15 @@ public:
 
 
 // src: reasoned (game-side callback the behavior modifier asks for the sampled speed)
-class BSSpeedSamplerCallback
+class BSISpeedSamplerDB
 {
 public:
-	virtual ~BSSpeedSamplerCallback();
+	virtual ~BSISpeedSamplerDB();
 	virtual float GetSpeed(const hkbContext& arContext, int aiState, float afDirection, float afGoalSpeed);
 };
 
 // the registered speed sampler callback
-extern BSSpeedSamplerCallback* BSISpeedSamplerDB_pInstanceS;
+extern BSISpeedSamplerDB* BSISpeedSamplerDB_pInstanceS;
 
 // src: Havok (hkbNode, layout reduced to its size)
 class hkbModifier
@@ -288,10 +288,10 @@ struct AllocatedBlock
     uint16_t allocationSize;
 };
 
-class MemoryAllocator
+class hkMemoryAllocator
 {
 public:
-    virtual ~MemoryAllocator();
+    virtual ~hkMemoryAllocator();
     virtual void* BlockAlloc(int32_t bytes);
     virtual void BlockFree(void* block, int32_t bytes);
 };
@@ -305,16 +305,16 @@ struct StackAllocator
     void* limit;
     void* firstNonLifoEnd;
     void* cachedEmptySlab;
-    MemoryAllocator* slabAllocator;
-    MemoryAllocator* largeAllocator;
-    MemoryAllocator* internalAllocator;
+    hkMemoryAllocator* slabAllocator;
+    hkMemoryAllocator* largeAllocator;
+    hkMemoryAllocator* internalAllocator;
 };
 
 struct MemoryRouter
 {
     StackAllocator stack;
-    MemoryAllocator* temporary;
-    MemoryAllocator* heap;
+    hkMemoryAllocator* temporary;
+    hkMemoryAllocator* heap;
 };
 
 void BSSpeedSamplerModifier_operator_delete(AllocatedBlock* p, size_t nbytes)
@@ -351,13 +351,13 @@ void* DeleteBSSpeedSamplerModifier(void* object, uint32_t flags) {
 
 // @f4 0x141f75e30
 namespace ns_BSISpeedSamplerDB_QuerySpeed {
-class ValueProvider {
+class BSISpeedSamplerDB {
 public:
-    virtual ~ValueProvider();
+    virtual ~BSISpeedSamplerDB();
     virtual float GetValue(void* object, uint32_t id, float value, float defaultValue);
 };
 
-extern ValueProvider* BSISpeedSamplerDB_pInstanceS;
+extern BSISpeedSamplerDB* BSISpeedSamplerDB_pInstanceS;
 
 // Asks the installed provider for the value, or returns the default when none is installed.
 float BSISpeedSamplerDB_QuerySpeed(void* arContext, int aiState, float afDir, float afGoalSpeed)

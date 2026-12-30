@@ -1086,12 +1086,12 @@ struct Actor
     char list[0x10];                // 0x220
 };
 
-class PerkEffect
+class BGSEntryPointFunctionData
 {
 public:
     virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
+    virtual void GetType();
+    virtual void InitItem();
     virtual void Apply(Actor* context, void* entry);    // 0x18
 };
 
@@ -1107,7 +1107,7 @@ class BGSEntryPointPerkEntry
 public:
     virtual void CheckConditionFilters();
     virtual void GetFunction();
-    virtual PerkEffect* GetEffect();                       // 0x10
+    virtual BGSEntryPointFunctionData* GetEffect();                       // 0x10
     virtual void Unk18();
     virtual void GetType();
     virtual void ClearData();
@@ -1132,7 +1132,7 @@ void BGSEntryPointPerkEntry::ApplyPerkEntry(Actor* apActor)
     item.value = *Actor_GetActorHandle(apActor, &tmp);
     item.entry = this;
     BSTEventSource_PerkValueEvents_PerkEntryUpdatedEvent_Notify(apActor->list, &item);
-    PerkEffect* effect = GetEffect();
+    BGSEntryPointFunctionData* effect = GetEffect();
     if (effect)
         effect->Apply(apActor, this);
 }
@@ -1524,8 +1524,8 @@ void BGSPerk::InitializeData()
 namespace ns_BGSPerk_ClearData {
 class NiObject {
 public:
-    virtual void v00();
-    virtual void v01();
+    virtual void CheckConditionFilters();
+    virtual void GetFunction();
     virtual void GetRTTI();
     virtual void DeleteThis(uint32_t flags);
 };
@@ -1594,7 +1594,7 @@ void BGSPerk::BGSPerk_ClearData()
 namespace ns_BGSPerk_InitItemImpl {
 struct BGSPerk;
 struct Object2;
-struct Object3;
+struct BGSPerkEntry;
 
 struct BGSPerk
 {
@@ -1614,18 +1614,18 @@ struct BGSPerk
 
 struct Object2
 {
-    Object3* m0; // +0x0
+    BGSPerkEntry* m0; // +0x0
 };
 
-struct Object3
+struct BGSPerkEntry
 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
+    virtual void CheckConditionFilters();
+    virtual void GetFunction();
+    virtual void GetFunctionData();
     virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void* vf6(BGSPerk*);
+    virtual void GetType();
+    virtual void ClearData();
+    virtual void* InitItem(BGSPerk*);
 };
 
 extern unsigned char TESForm_RTTI_Type_Descriptor[];
@@ -1670,7 +1670,7 @@ void BGSPerk_InitItemImpl(BGSPerk* apThis)
             {
                 if (cur->m0 != 0)
                 {
-                    cur->m0->vf6(apThis);
+                    cur->m0->InitItem(apThis);
                 }
                 cur = (Object2*)((uint8_t*)cur + 0x8);
             } while (((void*)(cur)) != value4);
@@ -1724,23 +1724,23 @@ struct AutoScrapBuffer
     char* data;
 };
 
-class AVFormPart
+class TESForm
 {
 public:
-    virtual void V00(); virtual void V01(); virtual void V02(); virtual void V03(); virtual void V04();
-    virtual void V05(); virtual void V06(); virtual void V07(); virtual void V08(); virtual void V09();
-    virtual void V10(); virtual void V11(); virtual void V12(); virtual void V13(); virtual void V14();
-    virtual void V15(); virtual void V16(); virtual void V17(); virtual void V18(); virtual void V19();
-    virtual void V20(); virtual void V21(); virtual void V22(); virtual void V23(); virtual void V24();
-    virtual void V25(); virtual void V26(); virtual void V27(); virtual void V28(); virtual void V29();
-    virtual void V30(); virtual void V31(); virtual void V32(); virtual void V33(); virtual void V34();
-    virtual void V35(); virtual void V36(); virtual void V37(); virtual void V38(); virtual void V39();
-    virtual void V40(); virtual void V41(); virtual void V42(); virtual void LoadBounds(TESFile* file); virtual void V44();
-    virtual void LoadPattern(TESFile* file); virtual void V46(); virtual void V47(); virtual void V48(); virtual void V49();
-    virtual void V50(); virtual void V51(); virtual void V52(); virtual void V53(); virtual void V54();
-    virtual void V55(); virtual void V56(); virtual void V57(); virtual const char* GetFormEditorID(); virtual bool SetFormEditorID(const char* id);
-    virtual void V60(); virtual void V61(); virtual void V62(); virtual void V63(); virtual void V64();
-    virtual void V65(); virtual void V66(); virtual void V67(); virtual void* GetObjectTemplate();
+    virtual void V00(); virtual void GetFormComponentType(); virtual void InitializeDataComponent(); virtual void ClearDataComponent(); virtual void InitComponent();
+    virtual void V05(); virtual void V06(); virtual void InitializeData(); virtual void ClearData(); virtual void Load();
+    virtual void LoadPartial(); virtual void LoadEdit(); virtual void CreateDuplicateForm(); virtual void AddChange(); virtual void RemoveChange();
+    virtual void FindInFileFast(); virtual void CheckSaveGame(); virtual void SaveGame(); virtual void LoadGame(); virtual void InitLoadGame();
+    virtual void FinishLoadGame(); virtual void Revert(); virtual void InitItemImpl(); virtual void GetRevertFile(); virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType(); virtual void GetFormDetailedString(); virtual void GetKnown(); virtual void GetRandomAnim(); virtual void GetPlayable();
+    virtual void IsHeadingMarker(); virtual void IsHeadtrackMarker(); virtual void GetDangerous(); virtual void QHasCurrents(); virtual void GetObstacle();
+    virtual void QIsLODLandObject(); virtual void GetOnLocalMap(); virtual void GetMustUpdate(); virtual void SetOnLocalMap(); virtual void GetIgnoredBySandbox();
+    virtual void SetDelete(); virtual void SetAltered(); virtual void SaveObjectBound(); virtual void LoadBounds(TESFile* file); virtual void SavePreviewTransform();
+    virtual void LoadPattern(TESFile* file); virtual void IsBoundObject(); virtual void IsObject(); virtual void IsMagicItem(); virtual void IsWater();
+    virtual void V50(); virtual void V51(); virtual void GetRefCount(); virtual void GetTextForParsedSubTag(); virtual void Copy();
+    virtual void BelongsInGroup(); virtual void CreateGroupData(); virtual void GetFormEditorIDLength(); virtual const char* GetFormEditorID(); virtual bool SetFormEditorID(const char* id);
+    virtual void IsParentForm(); virtual void IsParentFormTree(); virtual void IsFormTypeChild(); virtual void LoopingActivate(); virtual void Activate();
+    virtual void SetFormID(); virtual void GetObjectTypeName(); virtual void QAvailableInGame(); virtual void* GetObjectTemplate();
 
     uint64_t unk08[3];
 };
@@ -1787,7 +1787,7 @@ public:
     uint8_t cPriority;            // +0x09
 };
 
-class BGSPerk : public AVFormPart, public TESFullName, public TESDescription, public TESTexture
+class BGSPerk : public TESForm, public TESFullName, public TESDescription, public TESTexture
 {
 public:
     bool BGSPerk_Load(TESFile* file);
@@ -2369,38 +2369,38 @@ void BGSPerk::ApplyPerk(Actor* apActor, unsigned char acOldRank, unsigned char a
 // @f4 0x140571190
 namespace ns_BGSPerk_RemovePerk {
 class Actor;
-struct Child
+struct BGSPerkEntry
 {
-    virtual ~Child();
-    virtual void Unk01();
-    virtual void Unk02();
+    virtual ~BGSPerkEntry();
+    virtual void GetFunction();
+    virtual void GetFunctionData();
     virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0A();
-    virtual void Unk0B();
-    virtual void Unk0C(void* arg);
+    virtual void GetType();
+    virtual void ClearData();
+    virtual void InitItem();
+    virtual void Load();
+    virtual void SetConditionParams();
+    virtual void SetParent();
+    virtual void GetID();
+    virtual void ApplyPerkEntry();
+    virtual void RemovePerkEntry(void* arg);
 };
 
 struct ChildArray : BSTArrayHeapAllocator, BSTArrayBase
 {
-    Child** begin()
+    BGSPerkEntry** begin()
     {
-        Child** first = 0;
+        BGSPerkEntry** first = 0;
         if (size)
-            first = static_cast<Child**>(data);
+            first = static_cast<BGSPerkEntry**>(data);
         return first;
     }
 
-    Child** end()
+    BGSPerkEntry** end()
     {
-        Child** last = 0;
+        BGSPerkEntry** last = 0;
         if (size)
-            last = static_cast<Child**>(data) + size;
+            last = static_cast<BGSPerkEntry**>(data) + size;
         return last;
     }
 };
@@ -2428,9 +2428,9 @@ struct BGSPerk
 // Passes the argument to every child in the array (slot 12), skipping empty entries.
 void BGSPerk::BGSPerk_RemovePerk(Actor* apActor)
 {
-    for (Child* child : children) {
+    for (BGSPerkEntry* child : children) {
         if (child)
-            child->Unk0C(apActor);
+            child->RemovePerkEntry(apActor);
     }
 }
 }   // namespace ns_BGSPerk_RemovePerk
@@ -2888,7 +2888,7 @@ bool BGSPerk_lambda_c4dbb8ce_helper_func_cdecl(ManagedObject* const& aHandle)
 namespace ns_ClearArray_BGSPerkEntry_BSTArrayHeapAllocator {
 struct Object;
 struct Object2;
-struct Object3;
+struct BGSPerkEntry;
 
 struct Object
 {
@@ -2899,14 +2899,14 @@ struct Object
 
 struct Object2
 {
-    Object3* m0; // +0x0
+    BGSPerkEntry* m0; // +0x0
 };
 
-struct Object3
+struct BGSPerkEntry
 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
+    virtual void CheckConditionFilters();
+    virtual void GetFunction();
+    virtual void GetFunctionData();
     virtual void vf3(int);
 };
 
@@ -3443,35 +3443,35 @@ uint32_t ItemList::BSTArray_BGSPerkEntry_BSTArrayHeapAllocator_ForEach_InitItems
 
 // @f4 0x140572350
 namespace ns_BSTArray_BGSPerkEntry_BSTArrayHeapAllocator_ForEach_RemovePerkVisitor {
-struct Target {
-    virtual ~Target();
-    virtual void Unk01();
-    virtual void Unk02();
+struct BGSPerkEntry {
+    virtual ~BGSPerkEntry();
+    virtual void GetFunction();
+    virtual void GetFunctionData();
     virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0A();
-    virtual void Unk0B();
-    virtual void Unk0C(void* value);
+    virtual void GetType();
+    virtual void ClearData();
+    virtual void InitItem();
+    virtual void Load();
+    virtual void SetConditionParams();
+    virtual void SetParent();
+    virtual void GetID();
+    virtual void ApplyPerkEntry();
+    virtual void RemovePerkEntry(void* value);
 };
 
 struct TargetArray : BSTArrayHeapAllocator, BSTArrayBase {
-    Target** begin()
+    BGSPerkEntry** begin()
     {
-        Target** first = 0;
+        BGSPerkEntry** first = 0;
         if (size)
-            first = static_cast<Target**>(data);
+            first = static_cast<BGSPerkEntry**>(data);
         return first;
     }
-    Target** end()
+    BGSPerkEntry** end()
     {
-        Target** last = 0;
+        BGSPerkEntry** last = 0;
         if (size)
-            last = static_cast<Target**>(data) + size;
+            last = static_cast<BGSPerkEntry**>(data) + size;
         return last;
     }
 };
@@ -3479,9 +3479,9 @@ struct TargetArray : BSTArrayHeapAllocator, BSTArrayBase {
 // Passes the value to every target in the array.
 int BSTArray_BGSPerkEntry_BSTArrayHeapAllocator_ForEach_RemovePerkVisitor(TargetArray& targets, void* const& functor)
 {
-    for (Target* target : targets) {
+    for (BGSPerkEntry* target : targets) {
         if (target)
-            target->Unk0C(functor);
+            target->RemovePerkEntry(functor);
     }
     return BSContainer::Continue;
 }
@@ -4094,17 +4094,17 @@ void BSScrapArrayAllocator_Deallocate(void* self);
 void BSTArrayBase_dtor(uint32_t* self);
 }
 
-struct Element {
+struct ExtraInstanceData {
     virtual void Destroy(uint32_t flag) = 0;
-    uint64_t f08;
+    uint64_t pNext;
     uint64_t f10;
-    uint64_t f18;
-    uint64_t f20;
+    uint64_t pBase;
+    uint64_t spData;
 };
 
 struct Container {
     uint64_t f00;
-    Element* elements;
+    ExtraInstanceData* elements;
     uint64_t f10;
     uint32_t count;
 };
@@ -4112,7 +4112,7 @@ struct Container {
 // BSScrapArray_ExtraInstanceData_dtor: destroy the elements, then release the array block.
 void BSScrapArray_ExtraInstanceData_dtor(Container* self)
 {
-    Element* p = self->elements;
+    ExtraInstanceData* p = self->elements;
     if (p) {
         uint32_t c = self->count;
         if (c) {
@@ -4181,7 +4181,7 @@ void BGSPerkEntryPtrArray::BSTArray_BGSPerkEntry_BSTArrayHeapAllocator_dtor()
 
 // @f4 0x140572b70
 namespace ns_BSTArray_ExtraInstanceData_BSScrapArrayAllocator_dtor {
-struct Entry
+struct ExtraInstanceData
 {
     virtual void unknown000(int value);
     uint8_t unknown008[0x20];
@@ -4190,7 +4190,7 @@ struct Entry
 struct Object
 {
     uint8_t unknown000[0x8];
-    Entry* entries;
+    ExtraInstanceData* entries;
     uint8_t unknown010[0x8];
     uint32_t count;
 };
@@ -4200,7 +4200,7 @@ void BSTArrayBase_dtor(uint32_t* count);
 
 void BSTArray_ExtraInstanceData_BSScrapArrayAllocator_dtor(Object* object)
 {
-    Entry* entry = object->entries;
+    ExtraInstanceData* entry = object->entries;
     if (entry != NULL)
     {
         uint32_t count = object->count;
@@ -4400,15 +4400,15 @@ uint64_t ApplyPerkVisitor_operator_call(uint64_t *argument1,int64_t *argument2)
 
 // @f4 0x140572f30
 namespace ns_InitItemsPerkVisitor_operator_call {
-struct Object
+struct BGSPerkEntry
 {
-    virtual void unknown000() = 0;
-    virtual void unknown008() = 0;
-    virtual void unknown010() = 0;
+    virtual void CheckConditionFilters() = 0;
+    virtual void GetFunction() = 0;
+    virtual void GetFunctionData() = 0;
     virtual void unknown018() = 0;
-    virtual void unknown020() = 0;
-    virtual void unknown028() = 0;
-    virtual void unknown030(uint64_t value) = 0;
+    virtual void GetType() = 0;
+    virtual void ClearData() = 0;
+    virtual void InitItem(uint64_t value) = 0;
 };
 
 struct Source
@@ -4416,11 +4416,11 @@ struct Source
     uint64_t unknown000;
 };
 
-uint32_t InitItemsPerkVisitor_operator_call(Source* source, Object* apPerkEntry)
+uint32_t InitItemsPerkVisitor_operator_call(Source* source, BGSPerkEntry* apPerkEntry)
 {
     if (apPerkEntry != NULL)
     {
-        apPerkEntry->unknown030(source->unknown000);
+        apPerkEntry->InitItem(source->unknown000);
     }
     return BSContainer::Continue;
 }
@@ -4428,21 +4428,21 @@ uint32_t InitItemsPerkVisitor_operator_call(Source* source, Object* apPerkEntry)
 
 // @f4 0x140572f60
 namespace ns_RemovePerkVisitor_operator_call {
-struct Object
+struct BGSPerkEntry
 {
-    virtual void unknown000() = 0;
-    virtual void unknown008() = 0;
-    virtual void unknown010() = 0;
+    virtual void CheckConditionFilters() = 0;
+    virtual void GetFunction() = 0;
+    virtual void GetFunctionData() = 0;
     virtual void unknown018() = 0;
-    virtual void unknown020() = 0;
-    virtual void unknown028() = 0;
-    virtual void unknown030() = 0;
-    virtual void unknown038() = 0;
-    virtual void unknown040() = 0;
-    virtual void unknown048() = 0;
-    virtual void unknown050() = 0;
-    virtual void unknown058() = 0;
-    virtual void unknown060(void* value) = 0;
+    virtual void GetType() = 0;
+    virtual void ClearData() = 0;
+    virtual void InitItem() = 0;
+    virtual void Load() = 0;
+    virtual void SetConditionParams() = 0;
+    virtual void SetParent() = 0;
+    virtual void GetID() = 0;
+    virtual void ApplyPerkEntry() = 0;
+    virtual void RemovePerkEntry(void* value) = 0;
 };
 
 struct Owner
@@ -4450,11 +4450,11 @@ struct Owner
     void* unknown000;
 };
 
-int RemovePerkVisitor_operator_call(Owner* owner, Object* apPerkEntry)
+int RemovePerkVisitor_operator_call(Owner* owner, BGSPerkEntry* apPerkEntry)
 {
     if (apPerkEntry != NULL)
     {
-        apPerkEntry->unknown060(owner->unknown000);
+        apPerkEntry->RemovePerkEntry(owner->unknown000);
     }
     return BSContainer::Continue;
 }
@@ -4906,16 +4906,16 @@ void BGSPerkEntryPtrArray::Clear(bool abFreeMemory)
 
 // @f4 0x140573560
 namespace ns_BSTArray_ExtraInstanceData_BSScrapArrayAllocator_Clear {
-struct Element
+struct ExtraInstanceData
 {
-    virtual ~Element();
+    virtual ~ExtraInstanceData();
     char pad08[0x20];
 };
 
 struct Container
 {
     char pad00[8];
-    Element* data;          // 0x08
+    ExtraInstanceData* data;          // 0x08
     char pad10[8];
     uint32_t size;                    // 0x18
 
@@ -4926,15 +4926,15 @@ void BSScrapArrayAllocator_Deallocate(Container* self);
 
 void Container::BSTArray_ExtraInstanceData_BSScrapArrayAllocator_Clear(bool abFreeMemory)
 {
-    Element* p = data;
+    ExtraInstanceData* p = data;
     if (p)
     {
         uint32_t n = size;
         if (n)
         {
             uint64_t k = n;
-            Element* e = p;
-            do { e->~Element(); ++e; --k; } while (k);
+            ExtraInstanceData* e = p;
+            do { e->~ExtraInstanceData(); ++e; --k; } while (k);
         }
         if (abFreeMemory)
             BSScrapArrayAllocator_Deallocate(this);
@@ -5048,25 +5048,25 @@ void BSTArray_BGSPerkEntry_BSTArrayHeapAllocator_DestructItems()
 
 // @f4 0x1405736b0
 namespace ns_BSTArray_ExtraInstanceData_BSScrapArrayAllocator_DestructItems {
-struct Element
+struct ExtraInstanceData
 {
     virtual void unk00(int flags) = 0;
 
-    uint64_t unk08;
+    uint64_t pNext;
     uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t pBase;
+    uint64_t spData;
 };
 
 struct Owner
 {
     void* field00;
-    Element* elements;
+    ExtraInstanceData* elements;
 };
 
 void BSTArray_ExtraInstanceData_BSScrapArrayAllocator_DestructItems(Owner* owner, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Element* element = (Element*)((char*)owner->elements + (uint64_t)aiStartIndex * 40);
+    ExtraInstanceData* element = (ExtraInstanceData*)((char*)owner->elements + (uint64_t)aiStartIndex * 40);
     for (uint32_t i = 0; i < aiCount; ++i)
     {
         element->unk00(0);

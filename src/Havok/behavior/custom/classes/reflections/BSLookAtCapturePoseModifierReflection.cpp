@@ -17,14 +17,14 @@ void finishLoadedObjectBSLookAtCapturePoseModifier(void* apThis)
 namespace ns_cleanupLoadedObjectBSLookAtCapturePoseModifier {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct BSLookAtCapturePoseModifier;
 
-struct Object
+struct BSLookAtCapturePoseModifier
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjectBSLookAtCapturePoseModifier(Object* p)
+void cleanupLoadedObjectBSLookAtCapturePoseModifier(BSLookAtCapturePoseModifier* p)
 {
     p->vf0(0);
 }

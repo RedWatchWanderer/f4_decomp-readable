@@ -420,7 +420,7 @@ namespace ns_Workshop_ShouldHideHappinessBar {
 struct Callback
 {
     virtual void unknown000();
-    virtual float unknown008(void* value);
+    virtual float GetFormComponentType(void* value);
 };
 
 struct TESObjectREFR
@@ -436,7 +436,7 @@ bool Workshop_ShouldHideHappinessBar(TESObjectREFR& arWorkshop)
     void* value = Workshop_WorkshopHideHappinessBarAVObject_pForm;
     if (value != NULL)
     {
-        if (arWorkshop.unknown058.unknown008(value) != 0.0f)
+        if (arWorkshop.unknown058.GetFormComponentType(value) != 0.0f)
         {
             return true;
         }
@@ -1482,12 +1482,12 @@ extern void* PowerUtils_PowerConnectionKeyword_pForm;
 
 struct Stage0Probe {
     virtual void Slot0();
-    virtual float Slot1(void* a);
+    virtual float GetFormComponentType(void* a);
 };
 
 struct Stage1Probe {
     virtual void Slot0();
-    virtual bool Slot1(void* a, void* b);
+    virtual bool GetFormComponentType(void* a, void* b);
 };
 
 struct Stage0Owner {
@@ -1509,8 +1509,8 @@ public:
 bool TESObjectREFR::PowerUtils_ItemIsPowerConnection()
 {
     Stage0Owner* owner = BSTSingletonImplicit_ActorValue_QInstance();
-    float v = probe_58.Slot1(owner->field_400);
-    if (v != 0.0f || probe_50.Slot1(PowerUtils_PowerConnectionKeyword_pForm, nullptr)) {
+    float v = probe_58.GetFormComponentType(owner->field_400);
+    if (v != 0.0f || probe_50.GetFormComponentType(PowerUtils_PowerConnectionKeyword_pForm, nullptr)) {
         return true;
     }
     return false;
@@ -1971,7 +1971,7 @@ namespace ns_Workshop_ItemStacksWhenSnapped {
 struct Callback
 {
     virtual void unknown000();
-    virtual float unknown008(void* value);
+    virtual float GetFormComponentType(void* value);
 };
 
 struct TESObjectREFR
@@ -1987,7 +1987,7 @@ bool Workshop_ItemStacksWhenSnapped(TESObjectREFR& arRef)
     void* value = WorkshopStacksWhenSnappedAV_pForm;
     if (value != NULL)
     {
-        if (arRef.unknown058.unknown008(value) != 0.0f)
+        if (arRef.unknown058.GetFormComponentType(value) != 0.0f)
         {
             return true;
         }
@@ -2324,21 +2324,21 @@ void Handler::Step(bool increase, float delta)
 
 // @f4 0x1402103f0
 namespace ns_Workshop_lambda_fda6ddcd_operator_call {
-class Target
+class TESObjectREFR
 {
 public:
-    virtual void v00(); virtual void v01(); virtual void v02();
+    virtual void v00(); virtual void GetFormComponentType(); virtual void InitializeDataComponent();
     virtual float GetValue();
-    virtual void v04(); virtual void v05();
+    virtual void InitComponent(); virtual void v05();
     virtual void Subtract(int mode, void* arg, float amount);
-    virtual void v07();
+    virtual void InitializeData();
     virtual void Add(void* arg, float amount);
 };
 
 struct Owner
 {
     char pad00[0x58];
-    Target target;        // 0x58
+    TESObjectREFR target;        // 0x58
 };
 
 struct Context

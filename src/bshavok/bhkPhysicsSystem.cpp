@@ -1977,17 +1977,17 @@ void hkRefPtr_hknpPhysicsSystem_operator_assign(AtomicPair** slot, AtomicPair* n
 
 // @f4 0x141d88190
 namespace ns_hkRefPtr_hknpPhysicsSystemData_operator_assign_bhkPhysicsSystem {
-struct RefCountedObject {
+struct hkReferencedObject {
     virtual void Unk_00();
     virtual void Unk_01();
-    virtual void Unk_02();
+    virtual void getClassType();
     virtual void DeleteThis();
 
     uint16_t refCount;
     uint16_t flags;
 };
 
-static inline void IncRef(RefCountedObject* obj)
+static inline void IncRef(hkReferencedObject* obj)
 {
     long* word = (long*)&obj->refCount;
     long oldValue;
@@ -1998,7 +1998,7 @@ static inline void IncRef(RefCountedObject* obj)
     } while (_InterlockedCompareExchange(word, newValue, oldValue) != oldValue);
 }
 
-static inline uint16_t DecRef(RefCountedObject* obj)
+static inline uint16_t DecRef(hkReferencedObject* obj)
 {
     long* word = (long*)&obj->refCount;
     long oldValue;
@@ -2011,16 +2011,16 @@ static inline uint16_t DecRef(RefCountedObject* obj)
 }
 
 struct RefPtr {
-    RefCountedObject* object;
+    hkReferencedObject* object;
 };
 
 void hkRefPtr_hknpPhysicsSystemData_operator_assign_bhkPhysicsSystem(RefPtr* self, RefPtr* rp)
 {
-    RefCountedObject* incoming = rp->object;
+    hkReferencedObject* incoming = rp->object;
     if (incoming && incoming->flags) {
         IncRef(incoming);
     }
-    RefCountedObject* old = self->object;
+    hkReferencedObject* old = self->object;
     if (old && old->flags) {
         if (DecRef(old) == 0) {
             old->DeleteThis();

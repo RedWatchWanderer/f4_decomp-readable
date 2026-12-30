@@ -24,15 +24,15 @@ void finishLoadedObjecthkbSequence(void* object)
 
 // @f4 0x1418e1e60
 namespace ns_cleanupLoadedObjecthkbSequence {
-struct Object;
+struct hkbSequence;
 
-struct Object
+struct hkbSequence
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthkbSequence(Object* p)
+void cleanupLoadedObjecthkbSequence(hkbSequence* p)
 {
     p->vf0(0);
 }

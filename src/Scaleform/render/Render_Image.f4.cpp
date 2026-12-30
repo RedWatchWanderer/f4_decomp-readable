@@ -904,7 +904,7 @@ namespace Scaleform
 
 // @f4 0x142138b10
 namespace ns_Scaleform_Render_TextureImage_scalar_deleting_dtor {
-class Heap
+class MemoryHeap
 {
 public:
     virtual void Unknown00();
@@ -922,7 +922,7 @@ public:
     virtual void Free(void* memory);   // 0x60
 };
 
-extern Heap* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 namespace Scaleform {
 

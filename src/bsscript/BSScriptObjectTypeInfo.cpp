@@ -4731,7 +4731,7 @@ namespace ns_BSTScatterTableKernel_GetAt_BSScriptObjectTypeInfo_3 {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSScriptObjectTypeInfo_3(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
@@ -4761,7 +4761,7 @@ namespace ns_BSTScatterTableKernel_GetAt_BSScriptObjectTypeInfo_4 {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSScriptObjectTypeInfo_4(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
@@ -4907,7 +4907,7 @@ void BSTScatterTableBase_GetAtImpl_TypeInfo_ConstIterator(void* self, Obj** aWhe
 
 // @f4 0x1426fba10
 namespace ns_BSScript_ObjectTypeInfo_GetItemName_BSTSmartPointer {
-class Source {
+class IFunction {
 public:
     virtual void Unk00();
     virtual void* Get();  // slot 1
@@ -4915,7 +4915,7 @@ public:
 void BSFixedString_QString(void* object);
 
 // Passes what the source returns (slot 1) to BSFixedString_QString.
-void BSScript_ObjectTypeInfo_GetItemName_BSTSmartPointer(void* context, Source** arItem)
+void BSScript_ObjectTypeInfo_GetItemName_BSTSmartPointer(void* context, IFunction** arItem)
 {
     BSFixedString_QString((*arItem)->Get());
 }

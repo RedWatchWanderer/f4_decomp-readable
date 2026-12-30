@@ -10,14 +10,14 @@
 namespace ns_cleanupLoadedObjecthclGatherAllVerticesOperator {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hclGatherAllVerticesOperator;
 
-struct Object
+struct hclGatherAllVerticesOperator
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthclGatherAllVerticesOperator(Object* p)
+void cleanupLoadedObjecthclGatherAllVerticesOperator(hclGatherAllVerticesOperator* p)
 {
     p->vf0(0);
 }

@@ -29,10 +29,10 @@ extern "C" void MovementLargeDelta_CurrentState_SaveGame(CurrentState* self, voi
 // @f4 0x1424f32a0
 namespace ns_MovementLargeDelta_CurrentState_LoadGame {
 struct VTable {
-    void* unk00;
-    void* unk08;
-    void* unk10;
-    void* unk18;
+    void* pTraits;
+    void* VTMethods_Data_Data;
+    void* VTMethods_Data_Size;
+    void* VTMethods_Data_Policy_Capacity;
     void (*func20)(void* self, uint32_t* out);
 };
 
@@ -86,10 +86,10 @@ extern "C" void MovementLargeDelta_DesiredState_SaveGame(DesiredState* self, voi
 // @f4 0x1424f3340
 namespace ns_MovementLargeDelta_DesiredState_LoadGame {
 struct VTable {
-    void* unk00;
-    void* unk08;
-    void* unk10;
-    void* unk18;
+    void* pTraits;
+    void* VTMethods_Data_Data;
+    void* VTMethods_Data_Size;
+    void* VTMethods_Data_Policy_Capacity;
     void (*func20)(void* self, uint32_t* out);
 };
 

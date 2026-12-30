@@ -337,7 +337,7 @@ extern uint32_t hkMemoryRouter_s_memoryRouter;
 
 void* hknpStaticCompoundShapeKeyMask_ctor(void* allocated, void* arg);
 
-struct Object
+struct hkMemoryAllocator
 {
     virtual void* unk00();
     virtual void* unk08(uint32_t size);
@@ -356,7 +356,7 @@ struct TlsData
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    Object* allocator;
+    hkMemoryAllocator* allocator;
 };
 
 void* hknpStaticCompoundShape_createShapeKeyMask(void* arg)
@@ -5548,7 +5548,7 @@ struct ArrayEntry {
 
 // The engine's global memory allocator.  src: reasoned name
 // (the object at hkContainerHeapAllocator_s_alloc; its vtable entry +0x20 releases a block)
-struct MemoryAllocator {
+struct hkMemoryAllocator {
     virtual void v0();                              // 0x00
     virtual void v1();                              // 0x08
     virtual void v2();                              // 0x10
@@ -5556,13 +5556,13 @@ struct MemoryAllocator {
     virtual void bufFree(void* block, int bytes);   // 0x20
 };
 
-extern "C" MemoryAllocator hkContainerHeapAllocator_s_alloc;
+extern "C" hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 // Releases every element's block and marks the element as not owning memory.
 // src: reasoned name (array block release helper)
 void hkArrayUtil_destruct_DynamicStoragePtr(ArrayEntry* t, int n)
 {
-    MemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
+    hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
 
     for (int i = n - 1; i >= 0; --i)
     {
@@ -49449,7 +49449,7 @@ struct hkLifoAllocator
     char* firstNonLifoEnd;      // 0x28
 };
 
-class hkContainerAllocator
+class hkMemoryAllocator
 {
 public:
     virtual void* blockAlloc(int bytes);
@@ -49476,7 +49476,7 @@ struct hkLocalArray
 };
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern hkContainerAllocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t index);
 
 void hkLifoAllocator_slowBlockFree(hkLifoAllocator* allocator, void* block, int size);
@@ -49497,7 +49497,7 @@ void hkLocalArray::hkcdTreeQueriesStacks_Dynamic_dtor_DynamicStorage6()
     int flags = capacityAndFlags;
     size = 0;
     if (flags >= 0) {
-        hkContainerAllocator& container = hkContainerHeapAllocator_s_alloc;
+        hkMemoryAllocator& container = hkContainerHeapAllocator_s_alloc;
         container.bufFree(data, (flags & 0x3fffffff) * (int)sizeof(Element));
     }
     data = 0;
@@ -49651,7 +49651,7 @@ void hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage6_dtor(hkArrayBase* array)
 
 // @f4 0x14156fed0
 namespace ns_hkArray_hknpShapeKeyMask_hkContainerHeapAllocator_dtor {
-struct AllocatorStub
+struct hkMemoryAllocator
 {
     virtual void v0();
     virtual void v1();
@@ -49678,7 +49678,7 @@ void BufferStub::hkArray_hknpShapeKeyMask_hkContainerHeapAllocator_dtor()
     this->size = 0;
 
     if ((int)cap >= 0) {
-        AllocatorStub *allocator = (AllocatorStub *)&hkContainerHeapAllocator_s_alloc;
+        hkMemoryAllocator *allocator = (hkMemoryAllocator *)&hkContainerHeapAllocator_s_alloc;
         allocator->Free(this->data, (cap & 0x3fffffff) * 8);
         this->data = 0;
         this->capacity = 0x80000000;
@@ -49788,7 +49788,7 @@ void hkArray_dtor_hkcdStaticTree_DynamicStorage6(PhysicsArrayStorage* array) {
 // @f4 0x141570050
 namespace ns_hkArray_dtor_DynamicStoragePtr_SAHBin {
 // The engine's memory manager: releases a block of the given size.
-class MemoryAllocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
     virtual void unk08();
@@ -49811,9 +49811,9 @@ struct EntryArray {
 
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 
-static inline MemoryAllocator* Allocator()
+static inline hkMemoryAllocator* Allocator()
 {
-    return reinterpret_cast<MemoryAllocator*>(hkContainerHeapAllocator_s_alloc);
+    return reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc);
 }
 
 void hkArray_dtor_DynamicStoragePtr_SAHBin(EntryArray* array)
@@ -49840,14 +49840,14 @@ void hkArray_dtor_DynamicStoragePtr_SAHBin(EntryArray* array)
 // @f4 0x141570110
 namespace ns_hkArray_dtor_DynamicStoragePtr_SAHTask {
 // The global heap object. Its first qword is the vtable; slot 4 frees a block.
-struct GlobalHeap {
+struct hkMemoryAllocator {
     virtual void Slot0();
     virtual void Slot1();
     virtual void Slot2();
     virtual void Slot3();
     virtual void Free(void* block, uint32_t byteCount);
 };
-extern GlobalHeap hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 // A growable array: data pointer, element count, and capacity. The high bit of the capacity
 // marks storage the array does not own.
@@ -49866,7 +49866,7 @@ struct ArrayEntry {
 // Empties the array, freeing every owned inner block from the last entry down.
 void hkArray_dtor_DynamicStoragePtr_SAHTask(ArrayStorage* self)
 {
-    GlobalHeap* heap = &hkContainerHeapAllocator_s_alloc;
+    hkMemoryAllocator* heap = &hkContainerHeapAllocator_s_alloc;
     ArrayEntry* entries = (ArrayEntry*)self->data;
     for (int i = (int)self->size - 1; i >= 0; --i) {
         ArrayStorage* items = &entries[i].items;
@@ -49912,7 +49912,7 @@ void hkArray_dtor_Slot(hkArray48* self) {
 
 // @f4 0x141570230
 namespace ns_hkArray_unsigned_int64_hkContainerHeapAllocator_dtor {
-struct AllocatorStub
+struct hkMemoryAllocator
 {
     virtual void v0();
     virtual void v1();
@@ -49939,7 +49939,7 @@ void BufferStub::hkArray_unsigned_int64_hkContainerHeapAllocator_dtor()
     this->size = 0;
 
     if ((int)cap >= 0) {
-        AllocatorStub *allocator = (AllocatorStub *)&hkContainerHeapAllocator_s_alloc;
+        hkMemoryAllocator *allocator = (hkMemoryAllocator *)&hkContainerHeapAllocator_s_alloc;
         allocator->Free(this->data, (cap & 0x3fffffff) * 8);
         this->data = 0;
         this->capacity = 0x80000000;
@@ -49975,7 +49975,7 @@ void hkInplaceArray_dtor_hkcdStaticTree(PhysicsArrayStorage* array) {
 
 // @f4 0x141570370
 namespace ns_hkInplaceArray_unsigned_int64_64_hkContainerHeapAllocator_dtor {
-struct AllocatorStub
+struct hkMemoryAllocator
 {
     virtual void v0();
     virtual void v1();
@@ -50002,7 +50002,7 @@ void BufferStub::hkInplaceArray_unsigned_int64_64_hkContainerHeapAllocator_dtor(
     this->size = 0;
 
     if ((int)cap >= 0) {
-        AllocatorStub *allocator = (AllocatorStub *)&hkContainerHeapAllocator_s_alloc;
+        hkMemoryAllocator *allocator = (hkMemoryAllocator *)&hkContainerHeapAllocator_s_alloc;
         allocator->Free(this->data, (cap & 0x3fffffff) * 8);
         this->data = 0;
         this->capacity = 0x80000000;
@@ -50026,7 +50026,7 @@ struct hkLifoAllocator
     char* firstNonLifoEnd;      // 0x28
 };
 
-class hkContainerAllocator
+class hkMemoryAllocator
 {
 public:
     virtual void* blockAlloc(int bytes);
@@ -50053,7 +50053,7 @@ struct hkLocalArray
 };
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern hkContainerAllocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t index);
 
 void hkLifoAllocator_slowBlockFree(hkLifoAllocator* allocator, void* block, int size);
@@ -50073,7 +50073,7 @@ void hkLocalArray::hkLocalArray_dtor_DynamicStorage6()
     int flags = capacityAndFlags;
     size = 0;
     if (flags >= 0) {
-        hkContainerAllocator& container = hkContainerHeapAllocator_s_alloc;
+        hkMemoryAllocator& container = hkContainerHeapAllocator_s_alloc;
         container.bufFree(data, (flags & 0x3fffffff) * (int)sizeof(Element));
     }
     data = 0;
@@ -50161,7 +50161,7 @@ void hkcdDynamicTree_DynamicStoragePtr_dtor(DynamicStoragePtr* array) {
 
 // @f4 0x1415705b0
 namespace ns_hkcdDynamicTree_Tree_SAHBin_dtor_DynamicStoragePtr {
-struct AllocatorStub
+struct hkMemoryAllocator
 {
     virtual void v0();
     virtual void v1();
@@ -50188,7 +50188,7 @@ void BufferStub::hkcdDynamicTree_Tree_SAHBin_dtor_DynamicStoragePtr()
     this->size = 0;
 
     if ((int)cap >= 0) {
-        AllocatorStub *allocator = (AllocatorStub *)&hkContainerHeapAllocator_s_alloc;
+        hkMemoryAllocator *allocator = (hkMemoryAllocator *)&hkContainerHeapAllocator_s_alloc;
         allocator->Free(this->data, (cap & 0x3fffffff) * 8);
         this->data = 0;
         this->capacity = 0x80000000;
@@ -50202,7 +50202,7 @@ void BufferStub::hkcdDynamicTree_Tree_SAHBin_dtor_DynamicStoragePtr()
 
 // @f4 0x141570610
 namespace ns_hkcdDynamicTree_Tree_SAHTask_dtor_DynamicStoragePtr {
-struct AllocatorStub
+struct hkMemoryAllocator
 {
     virtual void v0();
     virtual void v1();
@@ -50229,7 +50229,7 @@ void BufferStub::hkcdDynamicTree_Tree_SAHTask_dtor_DynamicStoragePtr()
     this->size = 0;
 
     if ((int)cap >= 0) {
-        AllocatorStub *allocator = (AllocatorStub *)&hkContainerHeapAllocator_s_alloc;
+        hkMemoryAllocator *allocator = (hkMemoryAllocator *)&hkContainerHeapAllocator_s_alloc;
         allocator->Free(this->data, (cap & 0x3fffffff) * 8);
         this->data = 0;
         this->capacity = 0x80000000;
@@ -50243,7 +50243,7 @@ void BufferStub::hkcdDynamicTree_Tree_SAHTask_dtor_DynamicStoragePtr()
 
 // @f4 0x141570780
 namespace ns_hknpStaticCompoundShapeData_dtor {
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -50252,7 +50252,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-extern Allocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 extern const void* const hkBaseObject_vftable[];
 
 struct hknpStaticCompoundShapeData {
@@ -50271,7 +50271,7 @@ void hknpStaticCompoundShapeData_dtor(hknpStaticCompoundShapeData* object)
     {
         uint32_t entries = static_cast<uint32_t>(count & 0x3fffffff);
         uint32_t bytes = entries * 3 * 2;
-        Allocator* allocator = &hkContainerHeapAllocator_s_alloc;
+        hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
         allocator->Deallocate(object->m_aabbTree_m_nodes_m_data, bytes);
     }
     object->vtable = hkBaseObject_vftable;
@@ -51099,7 +51099,7 @@ void hknpStaticCompoundShapeKeyMask_operator_delete(void* p)
 // @f4 0x141570ac0
 namespace ns_hkArray_unsigned_int64_hkContainerHeapAllocator_operator_assign {
 // Reference: saved FNV hkserverprocesshandler.cpp PtrArray::copyFromArray; target uses global allocator and eight-byte elements.
-struct Allocator {virtual void slot0();virtual void slot1();virtual void slot2();virtual void* AllocBytes(int*);virtual void Free(void*,int);template<class T>void FreeArray(T* data,int count){Free(data,count*(int)sizeof(T));}template<class T>T* AllocateArray(int& count){int bytes=count*(int)sizeof(T);T* result=(T*)AllocBytes(&bytes);count=bytes/(int)sizeof(T);return result;}};extern Allocator hkContainerHeapAllocator_s_alloc;
+struct hkMemoryAllocator {virtual void slot0();virtual void slot1();virtual void slot2();virtual void* AllocBytes(int*);virtual void Free(void*,int);template<class T>void FreeArray(T* data,int count){Free(data,count*(int)sizeof(T));}template<class T>T* AllocateArray(int& count){int bytes=count*(int)sizeof(T);T* result=(T*)AllocBytes(&bytes);count=bytes/(int)sizeof(T);return result;}};extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 struct Array {unsigned __int64* data;int count,capacity;Array& hkArray_unsigned_int64_hkContainerHeapAllocator_operator_assign(const Array&);};
 Array& Array::hkArray_unsigned_int64_hkContainerHeapAllocator_operator_assign(const Array& a){if((capacity&0x3fffffff)<a.count){if(capacity>=0)hkContainerHeapAllocator_s_alloc.FreeArray(data,capacity&0x3fffffff);int n=a.count;data=hkContainerHeapAllocator_s_alloc.AllocateArray<unsigned __int64>(n);capacity=n;}int n=a.count;count=n;unsigned __int64* d=data;const unsigned __int64* source=a.data;for(int i=0;i<n;++i)d[i]=source[i];return *this;}
 }   // namespace ns_hkArray_unsigned_int64_hkContainerHeapAllocator_operator_assign
@@ -51191,7 +51191,7 @@ public:
     hkMemoryAllocator* m_heap;          // 0x58
 };
 
-class Allocator
+class hkMemoryAllocator
 {
 public:
     virtual void Unknown00();
@@ -51201,7 +51201,7 @@ public:
     virtual void Free(void* p, uint32_t bytes);     // 0x20
 };
 
-extern Allocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 struct ArrayHolder
 {
@@ -51220,7 +51220,7 @@ void* ArrayHolder::hkcdDynamicTree_Tree_SAHBin_scalar_deleting_dtor_DynamicStora
     m_size = 0;
     if (m_capacityAndFlags >= 0)
     {
-        Allocator& alloc = hkContainerHeapAllocator_s_alloc;
+        hkMemoryAllocator& alloc = hkContainerHeapAllocator_s_alloc;
         alloc.Free(m_data, (m_capacityAndFlags & CAPACITY_MASK) * 8);
     }
     m_data = 0;
@@ -51236,7 +51236,7 @@ namespace ns_hkcdDynamicTree_Tree_SAHTask_scalar_deleting_dtor_DynamicStoragePtr
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
-struct HeapAlloc {
+struct hkMemoryAllocator {
     virtual void v0();
     virtual void v1();
     virtual void v2();
@@ -51267,7 +51267,7 @@ hkArr* target(hkArr* self, uint32_t flags) {
     uint32_t cap = self->capAndFlags;
     self->size = 0;
     if ((cap & 0x80000000u) == 0) {
-        reinterpret_cast<HeapAlloc*>(hkContainerHeapAllocator_s_alloc)->Free(self->data, static_cast<uint32_t>((cap & 0x3fffffffu) * static_cast<size_t>(8)));
+        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->Free(self->data, static_cast<uint32_t>((cap & 0x3fffffffu) * static_cast<size_t>(8)));
     }
     self->data = nullptr;
     self->capAndFlags = 0x80000000u;
@@ -51310,7 +51310,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hknpCompoundShapeInternalsKeyMask_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
     virtual void v1();
     virtual void Free(void* p, uint32_t size);
@@ -51318,7 +51318,7 @@ struct Allocator {
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 void* target(void* self, uint32_t flags) {
@@ -51377,7 +51377,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hknpCompoundShapeInternalsKeyMask_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
     virtual void v1();
     virtual void Free(void* p, uint32_t size);
@@ -51385,7 +51385,7 @@ struct Allocator {
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 void* target(void* self, uint32_t flags) {
@@ -53150,7 +53150,7 @@ template struct hkArray<Elem>;
 // @f4 0x141572340
 namespace ns_hkArray_clearAndDeallocate_DynamicStoragePtr_SAHBin {
 // The engine's memory manager: releases a block of the given size.
-class MemoryAllocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
     virtual void unk08();
@@ -53173,9 +53173,9 @@ struct EntryArray {
 
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 
-static inline MemoryAllocator* Allocator()
+static inline hkMemoryAllocator* Allocator()
 {
-    return reinterpret_cast<MemoryAllocator*>(hkContainerHeapAllocator_s_alloc);
+    return reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc);
 }
 
 void hkArray_clearAndDeallocate_DynamicStoragePtr_SAHBin(EntryArray* array)
@@ -56568,7 +56568,7 @@ RequestResult RequestRunner::hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage
 
 // @f4 0x1415776f0
 namespace ns_hkcdDynamicTree_DynamicStorage_releaseAll_CodecRawUlong {
-class ScrapAllocator {
+class hkMemoryAllocator {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -56594,7 +56594,7 @@ void ScrapArray::hkcdDynamicTree_DynamicStorage_releaseAll_CodecRawUlong() {
     int32_t current = capacity;
     if (current >= 0) {
         uint32_t count = current & 0x3fffffff;
-        reinterpret_cast<ScrapAllocator*>(&hkContainerHeapAllocator_s_alloc)->Deallocate(data, count * 64);
+        reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->Deallocate(data, count * 64);
     }
     data = 0;
     capacity = 0x80000000;

@@ -21,8 +21,8 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long ms);
 extern __declspec(thread) uint32_t etMemContextS;
 extern long UpdateLock_BSFaceGenManager;
 
-struct TintEntry {
-    virtual ~TintEntry();
+struct Entry {
+    virtual ~Entry();
 };
 
 struct TintArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -109,11 +109,11 @@ struct ContextSave {
 };
 
 struct TintIterator {
-    TintEntry** p;
-    TintIterator(TintEntry** at) : p(at) {}
+    Entry** p;
+    TintIterator(Entry** at) : p(at) {}
     bool operator!=(const TintIterator& other) const { return p != other.p; }
     void operator++() { ++p; }
-    TintEntry* operator*() const { return *p; }
+    Entry* operator*() const { return *p; }
 };
 
 static inline void ClearTints(TintArray* a)
@@ -211,8 +211,8 @@ void BSFaceGenManager::BSFaceGenManager_UpdatePendingCustomizationTextures()
                 BSFaceGenManager_PendingCustomizationData_dtor(&empty);
             }
             {
-                TintIterator it(tintingArray.size == 0 ? 0 : (TintEntry**)tintingArray.data);
-                TintIterator end(tintingArray.size == 0 ? 0 : (TintEntry**)tintingArray.data + tintingArray.size);
+                TintIterator it(tintingArray.size == 0 ? 0 : (Entry**)tintingArray.data);
+                TintIterator end(tintingArray.size == 0 ? 0 : (Entry**)tintingArray.data + tintingArray.size);
                 auto destroy = [&]() {
                     if (*it)
                         delete *it;
@@ -237,8 +237,8 @@ void BSFaceGenManager::BSFaceGenManager_UpdatePendingCustomizationTextures()
                 BSFaceGenUtils_StartFaceCustomizationGenerationForNPC(actor, &tintingArray, listBuilder, target, 0, true);
                 state = 3;
                 {
-                TintIterator it(tintingArray.size == 0 ? 0 : (TintEntry**)tintingArray.data);
-                TintIterator end(tintingArray.size == 0 ? 0 : (TintEntry**)tintingArray.data + tintingArray.size);
+                TintIterator it(tintingArray.size == 0 ? 0 : (Entry**)tintingArray.data);
+                TintIterator end(tintingArray.size == 0 ? 0 : (Entry**)tintingArray.data + tintingArray.size);
                 auto destroy = [&]() {
                     if (*it)
                         delete *it;

@@ -1341,11 +1341,11 @@ namespace ns_BSTIntrusiveRBTree_Rotate_ScaleformFile_FileData_2_LeftRight {
 // Right rotation of a red-black tree about a_node: the parent pointer shares its word with the colour bit (bit 0).
 struct TreeNode
 {
-	void* unk00;
-	void* unk08;
+	void* pChange;
+	void* RefCount;
 	TreeNode* right;
 	TreeNode* left;
-	void* unk20;
+	void* pParent;
 	uintptr_t parentAndColor;
 
 	TreeNode* GetParent() const { return reinterpret_cast<TreeNode*>(parentAndColor & ~static_cast<uintptr_t>(1)); }
@@ -2141,24 +2141,24 @@ struct MemoryFile
     uint64_t block;
 };
 
-struct Object
+struct MemoryHeap
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void unk48();
     virtual void unk50();
-    virtual void unk58();
-    virtual void unk60(void* block);
+    virtual void Realloc();
+    virtual void Free(void* block);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_RefCountImplCore_dtor(MemoryFile* owner);
 
@@ -2166,14 +2166,14 @@ void Scaleform_MemoryFile_dtor(MemoryFile* owner)
 {
     RefCountedBlock* block = (RefCountedBlock*)(owner->block & 0xfffffffffffffffcu);
     if (_InterlockedDecrement((long*)&block->unk08) == 0)
-        Scaleform_Memory_pGlobalHeap->unk60(block);
+        Scaleform_Memory_pGlobalHeap->Free(block);
     Scaleform_RefCountImplCore_dtor(owner);
 }
 }   // namespace ns_Scaleform_MemoryFile_dtor
 
 // @f4 0x142116a20
 namespace ns_ScaleformFile_MemoryFile_dtor {
-struct vc0 {
+struct MemoryHeap {
     virtual void s0();
     virtual void s1();
     virtual void s2();
@@ -2248,7 +2248,7 @@ void ScaleformFile_MemoryFile_dtor(__int64 self)
     if (t10 == (int)0) {
         v1046 = (__int64)((__int64)(*(__int64*)Scaleform_Memory_pGlobalHeap));
         __assume(v1046 != 0);
-        ((vc0*)(v1046))->s12((__int64)(v1045));
+        ((MemoryHeap*)(v1046))->s12((__int64)(v1045));
     }
     v1061 = (__int64)(v1006);
     Scaleform_RefCountImplCore_dtor((__int64)(v1061));
@@ -2468,26 +2468,26 @@ void* BSResource_EntryDB_ScaleformFile_DBTraits_scalar_deleting_dtor(void* apArg
 
 // @f4 0x142116e10
 namespace ns_Scaleform_RefCountBase_Scaleform_File_2_scalar_deleting_dtor {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImplCore_dtor(void*, int);
 
 void* Scaleform_RefCountBase_Scaleform_File_2_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -2495,7 +2495,7 @@ void* Scaleform_RefCountBase_Scaleform_File_2_scalar_deleting_dtor(void* apArg1,
     Scaleform_RefCountImplCore_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -2504,31 +2504,31 @@ void* Scaleform_RefCountBase_Scaleform_File_2_scalar_deleting_dtor(void* apArg1,
 // @f4 0x142116e50
 namespace ns_BSScaleformFileOpener_scalar_deleting_dtor {
 struct BSScaleformFileOpener;
-struct Object2;
+struct MemoryHeap;
 
 struct BSScaleformFileOpener
 {
     void* m0; // +0x0
 };
 
-struct Object2
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object2* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_GFx_State_vftable[];
 void Scaleform_RefCountImplCore_dtor(BSScaleformFileOpener*, int);
 
@@ -2538,7 +2538,7 @@ void* BSScaleformFileOpener_scalar_deleting_dtor(BSScaleformFileOpener* apArg1, 
     Scaleform_RefCountImplCore_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -2587,26 +2587,26 @@ void* CArgs::BSResource_EntryDBTraits_CArgs_scalar_deleting_dtor_ScaleformFile(u
 
 // @f4 0x142116f10
 namespace ns_Scaleform_File_scalar_deleting_dtor {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImplCore_dtor(void*, int);
 
 void* Scaleform_File_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -2614,7 +2614,7 @@ void* Scaleform_File_scalar_deleting_dtor(void* apArg1, int apArg2)
     Scaleform_RefCountImplCore_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -2654,31 +2654,31 @@ void* ScaleformFile_FileData_scalar_deleting_dtor(FileData* owner, int flags)
 // @f4 0x142116fb0
 namespace ns_Scaleform_GFx_FileOpener_scalar_deleting_dtor {
 struct FileOpener;
-struct Object2;
+struct MemoryHeap;
 
 struct FileOpener
 {
     void* m0; // +0x0
 };
 
-struct Object2
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object2* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_GFx_State_vftable[];
 void Scaleform_RefCountImplCore_dtor(FileOpener*, int);
 
@@ -2688,7 +2688,7 @@ void* Scaleform_GFx_FileOpener_scalar_deleting_dtor(FileOpener* apArg1, int apAr
     Scaleform_RefCountImplCore_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -2697,31 +2697,31 @@ void* Scaleform_GFx_FileOpener_scalar_deleting_dtor(FileOpener* apArg1, int apAr
 // @f4 0x142117000
 namespace ns_Scaleform_GFx_FileOpenerBase_scalar_deleting_dtor {
 struct FileOpenerBase;
-struct Object2;
+struct MemoryHeap;
 
 struct FileOpenerBase
 {
     void* m0; // +0x0
 };
 
-struct Object2
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object2* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_GFx_State_vftable[];
 void Scaleform_RefCountImplCore_dtor(FileOpenerBase*, int);
 
@@ -2731,7 +2731,7 @@ void* Scaleform_GFx_FileOpenerBase_scalar_deleting_dtor(FileOpenerBase* apArg1, 
     Scaleform_RefCountImplCore_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -2748,20 +2748,20 @@ struct RefObj
     long refCount;
 };
 
-struct AllocManager
+struct MemoryHeap
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
     virtual void unk40();
     virtual void unk48();
     virtual void unk50();
-    virtual void unk58();
+    virtual void Realloc();
     virtual void Release(void* object);
 };
 
@@ -2780,7 +2780,7 @@ MemoryFile* Scaleform_MemoryFile_scalar_deleting_dtor(MemoryFile* ptr, uint32_t 
     RefObj* object = (RefObj*)(ptr->object & 0xfffffffffffffffc);
     if (_InterlockedDecrement(&object->refCount) == 0)
     {
-        AllocManager* manager = (*reinterpret_cast<AllocManager**>(&Scaleform_Memory_pGlobalHeap));
+        MemoryHeap* manager = (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap));
         manager->Release(object);
     }
 
@@ -2788,7 +2788,7 @@ MemoryFile* Scaleform_MemoryFile_scalar_deleting_dtor(MemoryFile* ptr, uint32_t 
 
     if (flags & 1)
     {
-        AllocManager* manager = (*reinterpret_cast<AllocManager**>(&Scaleform_Memory_pGlobalHeap));
+        MemoryHeap* manager = (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap));
         manager->Release(ptr);
     }
 
@@ -2798,26 +2798,26 @@ MemoryFile* Scaleform_MemoryFile_scalar_deleting_dtor(MemoryFile* ptr, uint32_t 
 
 // @f4 0x1421170b0
 namespace ns_ScaleformFile_MemoryFile_scalar_deleting_dtor {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void ScaleformFile_MemoryFile_dtor(void*, int);
 
 void* ScaleformFile_MemoryFile_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -2825,7 +2825,7 @@ void* ScaleformFile_MemoryFile_scalar_deleting_dtor(void* apArg1, int apArg2)
     ScaleformFile_MemoryFile_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -3945,26 +3945,26 @@ BSResource::ErrorCode BSResource::EntryDBBase<SFTraits>::Demand(const ID& arName
 // @f4 0x142117dd0
 namespace ns_BSResource_EntryDBBase_DemandEntry_ScaleformFile {
 // Reference-counted object (count word at +0xc, release through slot 0).
-struct RefCountedObject {
-    virtual ~RefCountedObject();
-    virtual void slot_1();
-    virtual void slot_2();
-    virtual void slot_3();
-    virtual void slot_4();
-    virtual void slot_5();
-    virtual void slot_6();
-    virtual void slot_7();
-    virtual void slot_8();
-    virtual void slot_9();
-    virtual void slot_10();
-    virtual void slot_11();
-    virtual void slot_12();
-    virtual void slot_13();
-    virtual void slot_14();
+struct Stream {
+    virtual ~Stream();
+    virtual void DoOpen();
+    virtual void DoClose();
+    virtual void DoGetKey();
+    virtual void DoGetInfo();
+    virtual void DoClone();
+    virtual void DoRead();
+    virtual void DoReadAt();
+    virtual void DoWrite();
+    virtual void DoSeek();
+    virtual void DoSetEndOfStream();
+    virtual void DoPrefetchAt();
+    virtual void DoStartTaggedPrioritizedRead();
+    virtual void DoWaitTags();
+    virtual void DoPrefetchAll();
     virtual bool Matches(BSFixedString* name);
 
-    uint32_t field_08;
-    uint32_t refCount;
+    uint32_t uiTotalSize;
+    uint32_t uiFlags;
 };
 
 struct Context {
@@ -3978,17 +3978,17 @@ struct Context {
     uint64_t field_38;
 };
 
-int BSResource_EntryDBBaseUtil_DemandEntryAction(void* first, const char* name, Context* second, RefCountedObject** found, int* state, uint8_t flag);
+int BSResource_EntryDBBaseUtil_DemandEntryAction(void* first, const char* name, Context* second, Stream** found, int* state, uint8_t flag);
 int BSResource_RHandleType_operator_assign_ScaleformFile(void* owner, Context* second);
 void BSFixedString_ctor(BSFixedString* text);
 void BSFixedString_dtor(BSFixedString* text);
 const char* BSFixedString_QString(BSFixedString* text);
-void ScaleformFile_DBTraits_Create(RefCountedObject** slot, const char* name, void* extra, void* target);
+void ScaleformFile_DBTraits_Create(Stream** slot, const char* name, void* extra, void* target);
 void BSResource_EntryDBBaseUtil_PostDemandEntryAction(Context* object);
 
 int BSResource_EntryDBBase_DemandEntry_TRI(void* first, const char* apNameText, Context* apEntry, void* arResult, void* arUserArgs, uint8_t abSearchIfNoStream)
 {
-    RefCountedObject* pcurr = nullptr;
+    Stream* pcurr = nullptr;
     int eaction = 0;
     int result = BSResource_EntryDBBaseUtil_DemandEntryAction(first, apNameText, apEntry, &pcurr, &eaction, abSearchIfNoStream);
     BSResource_RHandleType_operator_assign_ScaleformFile(arResult, apEntry);
@@ -4004,15 +4004,15 @@ int BSResource_EntryDBBase_DemandEntry_TRI(void* first, const char* apNameText, 
         BSResource_EntryDBBaseUtil_PostDemandEntryAction(apEntry);
         BSFixedString_dtor(&streamName);
     }
-    RefCountedObject* owned = pcurr;
+    Stream* owned = pcurr;
     if (owned) {
-        uint32_t current = owned->refCount;
+        uint32_t current = owned->uiFlags;
         uint32_t seen;
         uint32_t desired;
         do {
             seen = current;
             desired = seen - 0x1000;
-            current = static_cast<uint32_t>(_InterlockedCompareExchange(&owned->refCount, desired, seen));
+            current = static_cast<uint32_t>(_InterlockedCompareExchange(&owned->uiFlags, desired, seen));
         } while (current != seen);
         if ((desired & 0xfffff000) == 0) {
             delete owned;
@@ -5413,7 +5413,7 @@ struct Iter {
 };
 
 struct Alloc {
-    uint64_t unk00;
+    uint64_t m_addr;
     Alloc() { BSTObjectArenaScrapAllocBase_ctor(this); }
 };
 
@@ -6113,26 +6113,26 @@ struct File;
 struct File
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14(int, int);
+    virtual void GetFilePath();
+    virtual void IsValid();
+    virtual void IsWritable();
+    virtual void Tell();
+    virtual void LTell();
+    virtual void GetLength();
+    virtual void LGetLength();
+    virtual void GetErrorCode();
+    virtual void Write();
+    virtual void Read();
+    virtual void SkipBytes();
+    virtual void BytesAvailable();
+    virtual void Flush();
+    virtual void Seek(int, int);
 };
 
 
 void Scaleform_File_SeekToBegin(File* apArg1)
 {
-    apArg1->vf14(0, 0);
+    apArg1->Seek(0, 0);
 }
 }   // namespace ns_Scaleform_File_SeekToBegin
 

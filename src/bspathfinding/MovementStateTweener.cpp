@@ -274,8 +274,8 @@ extern const unsigned char IMovementQueryTweener_TypeString;
 // GetCCRotation takes the state as its receiver and writes the matrix by reference.
 extern void IMovementState_GetCCRotation(IMovementState const *self, NiMatrix3 &arRetRotation);
 
-struct ReferenceFrame {
-    virtual ~ReferenceFrame();
+struct IMovementQueryTweener {
+    virtual ~IMovementQueryTweener();
     virtual void UnknownSlot1() = 0;
     virtual void GetTransform(NiTransform &) const = 0;
 };
@@ -284,7 +284,7 @@ public:
     virtual ~IMovementControllerRegisterInterface();
     virtual void UnknownSlot1() = 0;
     virtual void UnknownSlot2() = 0;
-    virtual ReferenceFrame *Query(const void *) = 0;
+    virtual IMovementQueryTweener *Query(const void *) = 0;
 };
 class MovementAgent : public BSIntrusiveRefCounted {
 public:
@@ -405,7 +405,7 @@ static inline NiTransform compose(const NiTransform &left, const NiTransform &ri
 
 // src: PC_PDB_2019 0x14254d950
 void MovementStateTweener::DoGetLocation(NiPoint3 &arRetLocation) const {
-    ReferenceFrame *frame = pRegisterInterface ? pRegisterInterface->Query(&IMovementQueryTweener_TypeString) : 0;
+    IMovementQueryTweener *frame = pRegisterInterface ? pRegisterInterface->Query(&IMovementQueryTweener_TypeString) : 0;
     if (frame) {
         NiTransform actorXForm;
         actorXForm.m_fScale = 1.0f;
@@ -579,22 +579,22 @@ void MovementStateTweener_DoGetCurrentSpeed(char* self)
 // @f4 0x14254dfd0
 namespace ns_MovementStateTweener_DoGetRotationSpeed {
 
-class MovementState
+class IMovementQueryTweener
 {
 public:
-    virtual ~MovementState();
+    virtual ~IMovementQueryTweener();
     virtual void Reset();
     virtual void Update();
     virtual void GetVelocity(NiPoint3& velocity, float& blend);
 };
 
-class MovementStateProvider
+class IMovementControllerRegisterInterface
 {
 public:
-    virtual ~MovementStateProvider();
+    virtual ~IMovementControllerRegisterInterface();
     virtual void Reset();
     virtual void Update();
-    virtual MovementState* FindState(uint32_t& typeId);
+    virtual IMovementQueryTweener* FindState(uint32_t& typeId);
 };
 
 struct MovementSource;
@@ -613,7 +613,7 @@ struct MovementSource
 struct MovementStateTweener
 {
     const void* dispatch;
-    MovementStateProvider* provider;
+    IMovementControllerRegisterInterface* provider;
 };
 
 struct MovementStateOwner
@@ -627,8 +627,8 @@ extern uint32_t IMovementQueryTweener_TypeString;
 
 void MovementStateTweener_DoGetRotationSpeed(MovementStateTweener* tweener, NiPoint3& arOutRotationSpeed)
 {
-    MovementStateProvider* provider = tweener->provider;
-    MovementState* state = provider ? provider->FindState(IMovementQueryTweener_TypeString) : 0;
+    IMovementControllerRegisterInterface* provider = tweener->provider;
+    IMovementQueryTweener* state = provider ? provider->FindState(IMovementQueryTweener_TypeString) : 0;
     arOutRotationSpeed = NiPoint3_ZERO;
     MovementStateOwner* owner = reinterpret_cast<MovementStateOwner*>(
         reinterpret_cast<char*>(tweener) - offsetof(MovementStateOwner, tweener));
@@ -681,9 +681,9 @@ static inline NiMatrix3 multiply(const NiMatrix3 &lhs, const NiMatrix3 &rhs) {
 
 
 // Slot nine is unresolved on IMovementState. Both calls pass a point by reference.
-class MovementRotationSource : public IMovementInterface {
+class IMovementState : public IMovementInterface {
 public:
-  virtual ~MovementRotationSource();
+  virtual ~IMovementState();
   virtual unsigned DoGetNumericID() const = 0;
   virtual void DoGetPathingLocation(BSPathingLocation &) const = 0;
   virtual void DoGetLocation(NiPoint3 &) const = 0;
@@ -695,9 +695,9 @@ public:
   virtual void DoGetMovementRotation(NiPoint3 &) const = 0;
 };
 
-class IMovementTransformInterface {
+class IMovementQueryTweener {
 public:
-  virtual ~IMovementTransformInterface();
+  virtual ~IMovementQueryTweener();
   virtual void unresolved_vfunc_1();
   virtual void GetTransform(NiTransform &) const = 0;
 };
@@ -709,7 +709,7 @@ public:
   virtual ~IMovementControllerRegisterInterface();
   virtual void unresolved_vfunc_1();
   virtual void unresolved_vfunc_2();
-  virtual IMovementTransformInterface *QueryInterface(const void *) = 0;
+  virtual IMovementQueryTweener *QueryInterface(const void *) = 0;
 };
 
 class MovementAgent {
@@ -719,7 +719,7 @@ public:
   IMovementState *pMovementState;
 };
 
-class MovementStateTransformOverride : public MovementRotationSource {};
+class MovementStateTransformOverride : public IMovementState {};
 
 class MovementStateTweener : public MovementAgent, public MovementStateTransformOverride {
 public:
@@ -739,9 +739,9 @@ void MovementStateTweener::DoGetMovementRotation(NiPoint3 &arRetMovementRotation
   NiMatrix3 untweenedMovementRot;
   NiPoint3 actorMovementRotEuler;
   if (pRegisterInterface) {
-    IMovementTransformInterface *pTweener = pRegisterInterface->QueryInterface(&IMovementQueryTweener_TypeString);
+    IMovementQueryTweener *pTweener = pRegisterInterface->QueryInterface(&IMovementQueryTweener_TypeString);
     if (pTweener) {
-      reinterpret_cast<const MovementRotationSource *>(pMovementState)->DoGetMovementRotation(actorMovementRotEuler);
+      reinterpret_cast<const IMovementState *>(pMovementState)->DoGetMovementRotation(actorMovementRotEuler);
       MovementUtils::ComputeRotationFromEulerAngles(actorMovementRotEuler.z, actorMovementRotEuler.x, actorMovementRotEuler.y, actorMovementRot);
       NiTransform tweenerXForm;
       tweenerXForm.m_fScale = real_3f800000;
@@ -751,13 +751,13 @@ void MovementStateTweener::DoGetMovementRotation(NiPoint3 &arRetMovementRotation
       return;
     }
   }
-  reinterpret_cast<const MovementRotationSource *>(pMovementState)->DoGetMovementRotation(arRetMovementRotation);
+  reinterpret_cast<const IMovementState *>(pMovementState)->DoGetMovementRotation(arRetMovementRotation);
 }
 }   // namespace ns_MovementStateTweener_DoGetMovementRotation
 
 // @f4 0x14254e250
 namespace ns_MovementStateTweener_MakeActorCCXform {
-struct Source {
+struct IMovementState {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -770,8 +770,8 @@ void IMovementState_GetCCRotation(void* source, void* record);
 // its float at +0x3C to 1.
 void MovementStateTweener_MakeActorCCXform(char* object, NiTransform* arRetXForm)
 {
-    (*reinterpret_cast<Source**>(object + 0x10))->Fill(reinterpret_cast<char*>(arRetXForm) + 0x30);
-    IMovementState_GetCCRotation(*reinterpret_cast<Source**>(object + 0x10), arRetXForm);
+    (*reinterpret_cast<IMovementState**>(object + 0x10))->Fill(reinterpret_cast<char*>(arRetXForm) + 0x30);
+    IMovementState_GetCCRotation(*reinterpret_cast<IMovementState**>(object + 0x10), arRetXForm);
     arRetXForm->m_fScale = 1.0f;
 }
 }   // namespace ns_MovementStateTweener_MakeActorCCXform

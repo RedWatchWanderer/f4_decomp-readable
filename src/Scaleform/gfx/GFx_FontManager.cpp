@@ -16,7 +16,7 @@ struct TaggedStringData
     char text[1];
 };
 
-struct StringProvider
+struct Font
 {
     virtual void unk00();
     virtual const char* getString();
@@ -31,7 +31,7 @@ struct StringNode
     uint8_t unk1c[4];
     void* taggedPointer;
     uint8_t unk28[8];
-    StringProvider* provider;
+    Font* provider;
 };
 
 struct LookupContext
@@ -51,7 +51,7 @@ void Scaleform_HashSetBase_Add_FontHandle(void* self, void* pmemAddr, LookupCont
     else
         str = (const char*)((uintptr_t)data + 0xc);
 
-    StringProvider* provider = node->provider;
+    Font* provider = node->provider;
     uint32_t nodeFlags = node->flags;
     uint32_t providerFlags = provider->flags;
     uint32_t combined = (nodeFlags | providerFlags) & 3;
@@ -1539,24 +1539,24 @@ struct PointerArray
     uint64_t count;
 };
 
-struct VirtualObject
+struct MemoryHeap
 {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void unknown048();
     virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060(void* memory);
+    virtual void Realloc();
+    virtual void Free(void* memory);
 };
 
-extern VirtualObject* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_Array_dtor_MovieDataDef(PointerArray* array)
 {
@@ -1571,7 +1571,7 @@ void Scaleform_Array_dtor_MovieDataDef(PointerArray* array)
         --remaining;
     }
     if (array->elements)
-        Scaleform_Memory_pGlobalHeap->unknown060(array->elements);
+        Scaleform_Memory_pGlobalHeap->Free(array->elements);
 }
 }   // namespace ns_Scaleform_Array_dtor_MovieDataDef
 
@@ -1585,24 +1585,24 @@ struct PointerArray
     uint64_t count;
 };
 
-struct VirtualObject
+struct MemoryHeap
 {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void unknown048();
     virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060(void* memory);
+    virtual void Realloc();
+    virtual void Free(void* memory);
 };
 
-extern VirtualObject* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ArrayBase_dtor_MovieDataDef_AllocatorGH(PointerArray* array)
 {
@@ -1617,7 +1617,7 @@ void Scaleform_ArrayBase_dtor_MovieDataDef_AllocatorGH(PointerArray* array)
         --remaining;
     }
     if (array->elements)
-        Scaleform_Memory_pGlobalHeap->unknown060(array->elements);
+        Scaleform_Memory_pGlobalHeap->Free(array->elements);
 }
 }   // namespace ns_Scaleform_ArrayBase_dtor_MovieDataDef_AllocatorGH
 
@@ -1631,7 +1631,7 @@ struct PointerArray
     uint64_t count;
 };
 
-struct VirtualObject
+struct MemoryHeap
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -1648,7 +1648,7 @@ struct VirtualObject
     virtual void unknown060(void* memory);
 };
 
-extern VirtualObject* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ArrayData_dtor_Ptr_MovieDataDef(PointerArray* array)
 {
@@ -1677,7 +1677,7 @@ struct PointerArray
     uint64_t count;
 };
 
-struct VirtualObject
+struct MemoryHeap
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -1694,7 +1694,7 @@ struct VirtualObject
     virtual void unknown060(void* memory);
 };
 
-extern VirtualObject* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ArrayDataBase_dtor_MovieDataDef_AllocatorGH(PointerArray* array)
 {
@@ -2061,7 +2061,7 @@ void FontManager::Scaleform_GFx_FontManager_dtor() {
 
 // @f4 0x1422de9b0
 namespace ns_Scaleform_GFx_MovieDefImpl_SearchInfo_dtor {
-struct Object
+struct MemoryHeap
 {
     virtual void unk00();
     virtual void unk08();
@@ -2085,7 +2085,7 @@ struct SearchInfo
     uintptr_t blockHandle;
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_HashSetBase_dtor_String_NoCaseHashFunctor_AllocatorGH_HashsetCachedEntry(void* object);
 
@@ -2100,28 +2100,28 @@ void Scaleform_GFx_MovieDefImpl_SearchInfo_dtor(SearchInfo* owner)
 
 // @f4 0x1422de9f0
 namespace ns_Scaleform_RefCountBaseStatImpl_Scaleform_RefCountImpl_75_operator_new {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
+    virtual void Realloc();
+    virtual void Free();
     virtual void vf13();
     virtual void vf14(void*, void*, void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_RefCountBaseStatImpl_Scaleform_RefCountImpl_75_operator_new(void* sz, void* adr)
 {
@@ -2615,26 +2615,26 @@ void* Scaleform_Ptr_Scaleform_GFx_MovieDataDef_scalar_deleting_dtor(Object* apAr
 
 // @f4 0x1422df0f0
 namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_FontManagerBase {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImplCore_dtor(void*, int);
 
 void* Scaleform_RefCountBase_scalar_deleting_dtor_FontManagerBase(void* apArg1, int apArg2)
@@ -2642,7 +2642,7 @@ void* Scaleform_RefCountBase_scalar_deleting_dtor_FontManagerBase(void* apArg1, 
     Scaleform_RefCountImplCore_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -2650,9 +2650,9 @@ void* Scaleform_RefCountBase_scalar_deleting_dtor_FontManagerBase(void* apArg1, 
 
 // @f4 0x1422df130
 namespace ns_Scaleform_GFx_FontManager_scalar_deleting_dtor {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -2669,7 +2669,7 @@ struct Object
     virtual void vf12(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_GFx_FontManager_dtor(void*, int);
 
 void* Scaleform_GFx_FontManager_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -2686,14 +2686,14 @@ void* Scaleform_GFx_FontManager_scalar_deleting_dtor(void* apArg1, int apArg2)
 // @f4 0x1422df170
 namespace ns_Scaleform_Render_Text_FontManagerBase_scalar_deleting_dtor {
 struct FontManagerBase;
-struct Object2;
+struct MemoryHeap;
 
 struct FontManagerBase
 {
     void* m0; // +0x0
 };
 
-struct Object2
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -2710,7 +2710,7 @@ struct Object2
     virtual void vf12(void*);
 };
 
-extern Object2* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_Render_Text_FontManagerBase_vftable[];
 void Scaleform_RefCountImplCore_dtor(FontManagerBase*, int);
 
@@ -3409,7 +3409,7 @@ uint64_t Scaleform_GFx_FontManager_GetEmptyFont(int64_t self)
 // @f4 0x1422e1890
 namespace ns_Scaleform_GFx_FontManagerStates_GetStateAddRef {
 struct FontManagerStates;
-struct FontProvider;
+struct StateBag;
 
 struct FontManagerStates
 {
@@ -3418,15 +3418,15 @@ struct FontManagerStates
     void* m10; // +0x10
     void* pFontLib; // +0x18
     void* pFontMap; // +0x20
-    FontProvider* pFontProvider; // +0x28
+    StateBag* pFontProvider; // +0x28
 };
 
-struct FontProvider
+struct StateBag
 {
-    virtual void vf0();
+    virtual void GetStateBagImpl();
     virtual void vf1();
-    virtual void vf2();
-    virtual void* vf3(int);
+    virtual void SetState();
+    virtual void* GetStateAddRef(int);
 };
 
 void Scaleform_RefCountImpl_AddRef(void*, int);
@@ -3465,7 +3465,7 @@ void* Scaleform_GFx_FontManagerStates_GetStateAddRef(FontManagerStates* apArg1, 
         }
         return apArg1->pFontMap;
     }
-    return apArg1->pFontProvider->vf3(state);
+    return apArg1->pFontProvider->GetStateAddRef(state);
 }
 }   // namespace ns_Scaleform_GFx_FontManagerStates_GetStateAddRef
 

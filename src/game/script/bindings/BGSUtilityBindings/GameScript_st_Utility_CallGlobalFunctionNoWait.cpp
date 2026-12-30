@@ -228,76 +228,76 @@ struct __declspec(novtable) ErrorMessage : ErrorMessageBase
 	BSFixedString sMessage;
 };
 
-class LocalVirtualMachine
+class IVirtualMachine
 {
 public:
 	virtual void v00();
-	virtual void v01();
-	virtual void v02();
-	virtual void v03();
-	virtual void v04();
-	virtual void v05();
-	virtual void v06();
-	virtual void v07();
+	virtual void SetLoader();
+	virtual void SetLinkedCallback();
+	virtual void Update();
+	virtual void UpdateTasklets();
+	virtual void SetOverstressed();
+	virtual void IsCompletelyFrozen();
+	virtual void RegisterObjectType();
 	virtual void v08();
 	virtual void v09();
 	virtual void v0a();
 	virtual void v0b();
-	virtual void v0c();
-	virtual void v0d();
-	virtual void v0e();
-	virtual void v0f();
-	virtual void v10();
-	virtual void v11();
-	virtual void v12();
-	virtual void v13();
-	virtual void v14();
-	virtual void v15();
+	virtual void GetTypeIDForScriptObject();
+	virtual void GetScriptObjectsWithATypeID();
+	virtual void GetParentNativeType();
+	virtual void TypeIsValid();
+	virtual void ReloadType();
+	virtual void TasksToJobs();
+	virtual void CalculateFullReloadList();
+	virtual void GetScriptStructType();
+	virtual void GetScriptStructTypeNoLoad();
+	virtual void GetChildStructTypes();
 	virtual void v16();
 	virtual void v17();
-	virtual void v18();
+	virtual void CreateStruct();
 	virtual void v19();
 	virtual void v1a();
-	virtual void v1b();
+	virtual void BindNativeMethod();
 	virtual void v1c();
 	virtual void v1d();
-	virtual void v1e();
-	virtual void v1f();
-	virtual void v20();
-	virtual void v21();
-	virtual void v22();
-	virtual void v23();
-	virtual void v24();
+	virtual void ForEachBoundObject();
+	virtual void FindBoundObject();
+	virtual void MoveBoundObjects();
+	virtual void ResetAllBoundObjects();
+	virtual void CastObject();
+	virtual void SetPropertyValue();
+	virtual void GetPropertyValue();
 	virtual void v25();
 	virtual void v26();
-	virtual void v27();
-	virtual void v28();
-	virtual void v29();
-	virtual void v2a();
-	virtual void v2b();
+	virtual void HandleImplementsEvent();
+	virtual void AddEventRelay();
+	virtual void RemoveEventRelay();
+	virtual void RemoveAllEventRelays();
+	virtual void SendEvent();
 	virtual bool DispatchStaticCall(const BSFixedString& asScript, const BSFixedString& asFunction,
 		const BSTThreadScrapFunction<bool (BSScrapArray<BSScript::Variable>&)>& arArgs,
 		const BSTSmartPointer<BSScript::IStackCallbackFunctor>& aspCallback);
 	virtual void v2d();
 	virtual void v2e();
-	virtual void v2f();
-	virtual void v30();
-	virtual void v31();
-	virtual void v32();
+	virtual void DispatchUnboundMethodCall();
+	virtual void IsWaitingOnLatent();
+	virtual void ReturnFromLatent();
+	virtual void GetErrorLogger();
 	virtual void v33();
 	virtual void v34();
 	virtual void v35();
 	virtual void v36();
-	virtual void v37();
-	virtual void v38();
-	virtual void v39();
-	virtual void v3a();
-	virtual void v3b();
+	virtual void GetSavePatcherInterface();
+	virtual void RegisterForLogEvent();
+	virtual void UnregisterForLogEvent();
+	virtual void RegisterForStatsEvent();
+	virtual void UnregisterForStatsEvent();
 	virtual void PostError(const BSScript::ICachedErrorMessage& arMessage, unsigned int auiStackID, int aiSeverity);
 };
 
 // src: PC_PDB_2019 0x141451a80
-void GameScript_st_Utility_CallGlobalFunctionNoWait(LocalVirtualMachine& apVM, unsigned int auiStackID, void*, const BSFixedString& arg1, const BSFixedString& arg2, BSScript::Variable aArgs)
+void GameScript_st_Utility_CallGlobalFunctionNoWait(IVirtualMachine& apVM, unsigned int auiStackID, void*, const BSFixedString& arg1, const BSFixedString& arg2, BSScript::Variable aArgs)
 {
 	bool bResult;
 	{

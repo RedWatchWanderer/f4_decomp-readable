@@ -38,14 +38,14 @@ void finishLoadedObjecthkbNullPhysicsInterface(Object* p)
 namespace ns_cleanupLoadedObjecthkbNullPhysicsInterface {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkbNullPhysicsInterface;
 
-struct Object
+struct hkbNullPhysicsInterface
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbNullPhysicsInterface(Object* p)
+void cleanupLoadedObjecthkbNullPhysicsInterface(hkbNullPhysicsInterface* p)
 {
     p->vf0(0);
 }
@@ -136,7 +136,7 @@ void hkbNullPhysicsInterface_operator_delete(GameObject* object, uint64_t index)
 namespace ns_hkbNullPhysicsInterface_scalar_deleting_dtor {
 struct hkbNullPhysicsInterface;
 struct Object2;
-struct Object3;
+struct hkMemoryAllocator;
 
 struct hkbNullPhysicsInterface
 {
@@ -150,14 +150,14 @@ struct hkbNullPhysicsInterface
 struct Object2
 {
     uint8_t pad0[0x58];
-    Object3* m58; // +0x58
+    hkMemoryAllocator* m58; // +0x58
 };
 
-struct Object3
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2(void*, int);
+    virtual void blockAlloc();
+    virtual void blockFree(void*, int);
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
@@ -176,7 +176,7 @@ void* hkbNullPhysicsInterface_scalar_deleting_dtor(hkbNullPhysicsInterface* apAr
         {
             value = apArg1->ma;
         }
-        ((TlsGetValue(hkMemoryRouter_s_memoryRouter, apArg2))->m58)->vf2(apArg1, value);
+        ((TlsGetValue(hkMemoryRouter_s_memoryRouter, apArg2))->m58)->blockFree(apArg1, value);
     }
     return apArg1;
 }

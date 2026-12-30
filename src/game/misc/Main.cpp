@@ -1428,7 +1428,7 @@ void BGSTerrainManager_DeallocateStaticNodes()
 // @f4 0x140d4c530
 namespace ns_Sky_DeleteInstance {
 // Reference: saved FNV singleton material teardown. Target singleton independently bound; concrete type unknown.
-struct Child {virtual ~Child();};extern Child* Sky_pInstance;
+struct Sky {virtual ~Sky();};extern Sky* Sky_pInstance;
 void Sky_DeleteInstance(){delete Sky_pInstance;Sky_pInstance=0;}
 }   // namespace ns_Sky_DeleteInstance
 
@@ -4432,9 +4432,9 @@ namespace ns_BSPackedTaskQueue_Kill {
 class BSPackedTaskQueue {
 public:
     virtual ~BSPackedTaskQueue();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
+    virtual void Push();
+    virtual void TryPush();
+    virtual void Pop();
     virtual bool Next(void* item);
 
     void BSPackedTaskQueue_Kill();
@@ -4766,7 +4766,7 @@ void BSTSingletonSDM_BSFaceGenManager_BSTSingletonSDMOpStaticBuffer_KillSDM()
 
 // @f4 0x140d4f110
 namespace ns_BSTSingletonSDM_BSIdleInputWatcher_BSTSingletonSDMOpStaticBuffer_KillSDM {
-struct SubObject
+struct BSIdleInputWatcher
 {
     virtual void unknown000(bool value);
 };
@@ -4774,7 +4774,7 @@ struct SubObject
 struct Container
 {
     uint8_t unknown000[0x10];
-    SubObject unknown010;
+    BSIdleInputWatcher unknown010;
 };
 
 extern Container* BSTSingletonSDMBase_pinstanceS_BSIdleInputWatcher;
@@ -5066,7 +5066,7 @@ void FOCollisionListenerSDM::KillSDM()
 
 // @f4 0x140d4f440
 namespace ns_BSTSingletonSDM_FavoritesManager_BSTSingletonSDMOpStaticBuffer_KillSDM {
-struct Virtual1
+struct FavoritesManager
 {
 	virtual void* Dtor(unsigned int auiFlags);
 };
@@ -5076,7 +5076,7 @@ void BSTSingletonSDM_FavoritesManager_BSTSingletonSDMOpStaticBuffer_KillSDM()
 {
 	if (BSTSingletonSDMBase_pinstanceS_FavoritesManager)
 	{
-		reinterpret_cast<Virtual1*>(BSTSingletonSDMBase_pinstanceS_FavoritesManager + 0x10)->Dtor(0);
+		reinterpret_cast<FavoritesManager*>(BSTSingletonSDMBase_pinstanceS_FavoritesManager + 0x10)->Dtor(0);
 		BSTSingletonSDMBase_pinstanceS_FavoritesManager = 0;
 	}
 }
@@ -5178,7 +5178,7 @@ void HUDScreenModelSDM::KillSDM()
 
 // @f4 0x140d4f530
 namespace ns_BSTSingletonSDM_HelpMessageManager_BSTSingletonSDMOpStaticBuffer_KillSDM {
-struct Virtual1
+struct HelpMessageManager
 {
 	virtual void* Dtor(unsigned int auiFlags);
 };
@@ -5188,7 +5188,7 @@ void BSTSingletonSDM_HelpMessageManager_BSTSingletonSDMOpStaticBuffer_KillSDM()
 {
 	if (BSTSingletonSDMBase_pinstanceS_HelpMessageManager)
 	{
-		reinterpret_cast<Virtual1*>(BSTSingletonSDMBase_pinstanceS_HelpMessageManager + 0x10)->Dtor(0);
+		reinterpret_cast<HelpMessageManager*>(BSTSingletonSDMBase_pinstanceS_HelpMessageManager + 0x10)->Dtor(0);
 		BSTSingletonSDMBase_pinstanceS_HelpMessageManager = 0;
 	}
 }
@@ -5240,12 +5240,12 @@ void BSTSingletonSDM_KillSDM_LooksMenuEventHelper()
 // @f4 0x140d4f5c0
 namespace ns_BSTSingletonSDM_MainCullingCamera_BSTSingletonSDMOpStaticBuffer_KillSDM {
 // `anonymous_namespace'::MainCullingCamera: the singleton object (destroyed through its virtual destructor).
-class Anonymous_namespace_MainCullingCamera {
+class MainCullingCamera {
 public:
-    virtual ~Anonymous_namespace_MainCullingCamera();
+    virtual ~MainCullingCamera();
 };
 
-extern Anonymous_namespace_MainCullingCamera* BSTSingletonSDMBase_pinstanceS_MainCullingCamera;  // the singleton, constructed in a static buffer
+extern MainCullingCamera* BSTSingletonSDMBase_pinstanceS_MainCullingCamera;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDM<`anonymous_namespace'::MainCullingCamera,BSTSingletonSDMOpStaticBuffer>
 struct Anonymous_namespace_MainCullingCameraSDM {
@@ -5257,7 +5257,7 @@ struct Anonymous_namespace_MainCullingCameraSDM {
 void Anonymous_namespace_MainCullingCameraSDM::KillSDM()
 {
     if (BSTSingletonSDMBase_pinstanceS_MainCullingCamera) {
-        BSTSingletonSDMBase_pinstanceS_MainCullingCamera->~Anonymous_namespace_MainCullingCamera();
+        BSTSingletonSDMBase_pinstanceS_MainCullingCamera->~MainCullingCamera();
         BSTSingletonSDMBase_pinstanceS_MainCullingCamera = nullptr;
     }
 }
@@ -5393,7 +5393,7 @@ void BSTSingletonSDM_MenuControls_BSTSingletonSDMOpStaticBuffer_KillSDM()
 
 // @f4 0x140d4f720
 namespace ns_BSTSingletonSDM_MenuCursor_BSTSingletonSDMOpStaticBuffer_KillSDM {
-struct Virtual1
+struct MenuCursor
 {
 	virtual void* Dtor(unsigned int auiFlags);
 };
@@ -5403,7 +5403,7 @@ void BSTSingletonSDM_MenuCursor_BSTSingletonSDMOpStaticBuffer_KillSDM()
 {
 	if (BSTSingletonSDMBase_pinstanceS_MenuCursor)
 	{
-		reinterpret_cast<Virtual1*>(BSTSingletonSDMBase_pinstanceS_MenuCursor + 0x10)->Dtor(0);
+		reinterpret_cast<MenuCursor*>(BSTSingletonSDMBase_pinstanceS_MenuCursor + 0x10)->Dtor(0);
 		BSTSingletonSDMBase_pinstanceS_MenuCursor = 0;
 	}
 }
@@ -5606,7 +5606,7 @@ void PipboyManagerSDM::KillSDM()
 
 // @f4 0x140d4f930
 namespace ns_BSTSingletonSDM_PlayerControls_BSTSingletonSDMOpStaticBuffer_KillSDM {
-struct Virtual1
+struct PlayerControls
 {
 	virtual void* Dtor(unsigned int auiFlags);
 };
@@ -5616,7 +5616,7 @@ void BSTSingletonSDM_PlayerControls_BSTSingletonSDMOpStaticBuffer_KillSDM()
 {
 	if (BSTSingletonSDMBase_pinstanceS_PlayerControls)
 	{
-		reinterpret_cast<Virtual1*>(BSTSingletonSDMBase_pinstanceS_PlayerControls + 0x10)->Dtor(0);
+		reinterpret_cast<PlayerControls*>(BSTSingletonSDMBase_pinstanceS_PlayerControls + 0x10)->Dtor(0);
 		BSTSingletonSDMBase_pinstanceS_PlayerControls = 0;
 	}
 }
@@ -5708,17 +5708,17 @@ void BSTSingletonSDM_UI3DSceneManager_BSTSingletonSDMOpStaticBuffer_KillSDM()
 
 // @f4 0x140d4fa30
 namespace ns_BSTSingletonSDM_UI_BSTSingletonSDMOpStaticBuffer_KillSDM {
-struct Object
+struct UI
 {
-    virtual void unknown000();
+    virtual void PerformInputProcessing();
     virtual void unknown008(bool value);
 };
 
-extern Object* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
+extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 
 void BSTSingletonSDM_UI_BSTSingletonSDMOpStaticBuffer_KillSDM()
 {
-    Object* object = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
+    UI* object = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
     if (object != NULL)
     {
         object->unknown008(false);
@@ -6127,7 +6127,7 @@ void BSTSingletonSDMBase_KillSDM_BSFaceGenManager()
 
 // @f4 0x140d4fe70
 namespace ns_BSTSingletonSDMBase_KillSDM_BSIdleInputWatcher {
-struct Virtual1
+struct BSIdleInputWatcher
 {
 	virtual void* Dtor(unsigned int auiFlags);
 };
@@ -6137,7 +6137,7 @@ void BSTSingletonSDMBase_KillSDM_BSIdleInputWatcher()
 {
 	if (BSTSingletonSDMBase_pinstanceS_BSIdleInputWatcher)
 	{
-		reinterpret_cast<Virtual1*>(BSTSingletonSDMBase_pinstanceS_BSIdleInputWatcher + 0x10)->Dtor(0);
+		reinterpret_cast<BSIdleInputWatcher*>(BSTSingletonSDMBase_pinstanceS_BSIdleInputWatcher + 0x10)->Dtor(0);
 		BSTSingletonSDMBase_pinstanceS_BSIdleInputWatcher = 0;
 	}
 }
@@ -6419,7 +6419,7 @@ void FOCollisionListenerSDMBase::KillSDM()
 
 // @f4 0x140d501a0
 namespace ns_BSTSingletonSDMBase_KillSDM_FavoritesManager {
-struct Virtual1
+struct FavoritesManager
 {
 	virtual void* Dtor(unsigned int auiFlags);
 };
@@ -6429,7 +6429,7 @@ void BSTSingletonSDMBase_KillSDM_FavoritesManager()
 {
 	if (BSTSingletonSDMBase_pinstanceS_FavoritesManager)
 	{
-		reinterpret_cast<Virtual1*>(BSTSingletonSDMBase_pinstanceS_FavoritesManager + 0x10)->Dtor(0);
+		reinterpret_cast<FavoritesManager*>(BSTSingletonSDMBase_pinstanceS_FavoritesManager + 0x10)->Dtor(0);
 		BSTSingletonSDMBase_pinstanceS_FavoritesManager = 0;
 	}
 }
@@ -6531,7 +6531,7 @@ void HUDScreenModelSDMBase::KillSDM()
 
 // @f4 0x140d50290
 namespace ns_BSTSingletonSDMBase_KillSDM_HelpMessageManager {
-struct Virtual1
+struct HelpMessageManager
 {
 	virtual void* Dtor(unsigned int auiFlags);
 };
@@ -6541,7 +6541,7 @@ void BSTSingletonSDMBase_KillSDM_HelpMessageManager()
 {
 	if (BSTSingletonSDMBase_pinstanceS_HelpMessageManager)
 	{
-		reinterpret_cast<Virtual1*>(BSTSingletonSDMBase_pinstanceS_HelpMessageManager + 0x10)->Dtor(0);
+		reinterpret_cast<HelpMessageManager*>(BSTSingletonSDMBase_pinstanceS_HelpMessageManager + 0x10)->Dtor(0);
 		BSTSingletonSDMBase_pinstanceS_HelpMessageManager = 0;
 	}
 }
@@ -6587,12 +6587,12 @@ void BSTSingletonSDMBase_KillSDM_LooksMenuEventHelper()
 // @f4 0x140d50320
 namespace ns_BSTSingletonSDMBase_KillSDM_MainCullingCamera {
 // `anonymous_namespace'::MainCullingCamera: the singleton object (destroyed through its virtual destructor).
-class Anonymous_namespace_MainCullingCamera {
+class MainCullingCamera {
 public:
-    virtual ~Anonymous_namespace_MainCullingCamera();
+    virtual ~MainCullingCamera();
 };
 
-extern Anonymous_namespace_MainCullingCamera* BSTSingletonSDMBase_pinstanceS_MainCullingCamera;  // the singleton, constructed in a static buffer
+extern MainCullingCamera* BSTSingletonSDMBase_pinstanceS_MainCullingCamera;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<`anonymous_namespace'::MainCullingCamera,BSTSingletonSDMOpStaticBuffer<`anonymous_namespace'::MainCullingCamera>>>
 struct Anonymous_namespace_MainCullingCameraSDMBase {
@@ -6604,7 +6604,7 @@ struct Anonymous_namespace_MainCullingCameraSDMBase {
 void Anonymous_namespace_MainCullingCameraSDMBase::KillSDM()
 {
     if (BSTSingletonSDMBase_pinstanceS_MainCullingCamera) {
-        BSTSingletonSDMBase_pinstanceS_MainCullingCamera->~Anonymous_namespace_MainCullingCamera();
+        BSTSingletonSDMBase_pinstanceS_MainCullingCamera->~MainCullingCamera();
         BSTSingletonSDMBase_pinstanceS_MainCullingCamera = nullptr;
     }
 }
@@ -6747,7 +6747,7 @@ void BSTSingletonSDMBase_KillSDM_MenuControls()
 
 // @f4 0x140d50480
 namespace ns_BSTSingletonSDMBase_KillSDM_MenuCursor {
-struct Virtual1
+struct MenuCursor
 {
 	virtual void* Dtor(unsigned int auiFlags);
 };
@@ -6757,7 +6757,7 @@ void BSTSingletonSDMBase_KillSDM_MenuCursor()
 {
 	if (BSTSingletonSDMBase_pinstanceS_MenuCursor)
 	{
-		reinterpret_cast<Virtual1*>(BSTSingletonSDMBase_pinstanceS_MenuCursor + 0x10)->Dtor(0);
+		reinterpret_cast<MenuCursor*>(BSTSingletonSDMBase_pinstanceS_MenuCursor + 0x10)->Dtor(0);
 		BSTSingletonSDMBase_pinstanceS_MenuCursor = 0;
 	}
 }
@@ -6960,7 +6960,7 @@ void PipboyManagerSDMBase::KillSDM()
 
 // @f4 0x140d50690
 namespace ns_BSTSingletonSDMBase_KillSDM_PlayerControls {
-struct Virtual1
+struct PlayerControls
 {
 	virtual void* Dtor(unsigned int auiFlags);
 };
@@ -6970,7 +6970,7 @@ void BSTSingletonSDMBase_KillSDM_PlayerControls()
 {
 	if (BSTSingletonSDMBase_pinstanceS_PlayerControls)
 	{
-		reinterpret_cast<Virtual1*>(BSTSingletonSDMBase_pinstanceS_PlayerControls + 0x10)->Dtor(0);
+		reinterpret_cast<PlayerControls*>(BSTSingletonSDMBase_pinstanceS_PlayerControls + 0x10)->Dtor(0);
 		BSTSingletonSDMBase_pinstanceS_PlayerControls = 0;
 	}
 }
@@ -9278,7 +9278,7 @@ struct BSPackedTask;
 // BSTCommonMessageQueue<BSPackedTask>: try-lock wrapper around the queue's locked pop (slot 5).
 struct MessageQueue
 {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+    virtual void v0(); virtual void Push(); virtual void TryPush(); virtual void Pop(); virtual void TryPop();
     virtual bool DoTryPop(BSPackedTask& task);
 
     long lock;      // 0x08
@@ -9655,30 +9655,30 @@ extern "C" __declspec(dllimport) int __stdcall TranslateMessage(const tagMSG* me
 extern "C" __declspec(dllimport) int64_t __stdcall DispatchMessageA(const tagMSG* message);
 
 // A worker whose completion event is waited on while the message pump keeps running.
-class BackgroundTask {
+class InitGameDataThread {
 public:
-    virtual ~BackgroundTask();
+    virtual ~InitGameDataThread();
 
-    void* unk08;
+    void* CriticalSection_CriticalSection_DebugInfo;
     void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
+    void* CriticalSection_CriticalSection_OwningThread;
+    void* CriticalSection_CriticalSection_LockSemaphore;
+    void* CriticalSection_CriticalSection_SpinCount;
+    void* m_ThreadHandle;
+    void* m_ParentHandle;
     void* unk40;
     void* unk48;
-    void* doneEvent;   // 0x50
+    void* WorkDone;   // 0x50
 };
 
-extern BackgroundTask* InitGameDataThread_pInstance;
+extern InitGameDataThread* InitGameDataThread_pInstance;
 extern bool RecordRawInputFlag;
 
 // Waits for the background task to finish, pumping window messages meanwhile, then deletes it.
 bool InitGameDataThread_WaitFinished()
 {
     if (InitGameDataThread_pInstance) {
-        while (InitGameDataThread_pInstance && WaitForSingleObject(InitGameDataThread_pInstance->doneEvent, 0) != 0) {
+        while (InitGameDataThread_pInstance && WaitForSingleObject(InitGameDataThread_pInstance->WorkDone, 0) != 0) {
             Sleep(0);
             tagMSG msg;
             memset(&msg, 0, sizeof(msg));

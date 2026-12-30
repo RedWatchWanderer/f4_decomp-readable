@@ -322,15 +322,15 @@ public:
     char unk08[0x10];
 };
 
-class PathingSource {
+class IMovementState {
 public:
     virtual void v0();
-    virtual void v1();
+    virtual void DoGetNumericID();
     virtual void GetPathingLocation(BSPathingLocation& arLocation) const;
 };
 
 // src: RTTI
-class Actor : public TESObjectREFR, public Base110, public PathingSource {
+class Actor : public TESObjectREFR, public Base110, public IMovementState {
 };
 
 extern float fVATSTargetMaxNavmeshZOffsetAbove_uValue_str;

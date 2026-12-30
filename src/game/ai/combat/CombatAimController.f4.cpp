@@ -170,8 +170,8 @@ CombatAimController::CombatAimController(void* apCombatController, uint32_t aePr
 
 // @f4 0x140fef920
 namespace ns_CombatAimController_IsTargetKnown {
-struct HandleBase {
-  virtual ~HandleBase();
+struct NiRefObject {
+  virtual ~NiRefObject();
   virtual void destroy();
   volatile long count;
   void release() {
@@ -182,7 +182,7 @@ struct HandleBase {
 class TESObjectREFR {
 public:
   char formData[0x20];
-  HandleBase handle;
+  NiRefObject handle;
 };
 enum DETECTION_PRIORITY { DETECTION_PRIORITY_LOW = 0, DETECTION_PRIORITY_HIGH = 3 };
 class Actor : public TESObjectREFR {
@@ -290,8 +290,8 @@ bool CombatAimController::IsTargetKnown(float afTime) const {
 
 // @f4 0x140fefad0
 namespace ns_CombatAimController_IsTargetSuspected {
-struct HandleBase {
-  virtual ~HandleBase();
+struct NiRefObject {
+  virtual ~NiRefObject();
   virtual void destroy();
   volatile long count;
   void release() {
@@ -302,7 +302,7 @@ struct HandleBase {
 class TESObjectREFR {
 public:
   char formData[0x20];
-  HandleBase handle;
+  NiRefObject handle;
 };
 enum DETECTION_PRIORITY { DETECTION_PRIORITY_LOW = 0, DETECTION_PRIORITY_HIGH = 3 };
 class Actor : public TESObjectREFR {
@@ -1599,8 +1599,8 @@ CombatProjectileAimController::CombatProjectileAimController(CombatController* a
 
 // @f4 0x140ff1da0
 namespace ns_CombatProjectileAimController_Update {
-struct HandleBase {
-  virtual ~HandleBase();
+struct NiRefObject {
+  virtual ~NiRefObject();
   virtual void destroy();
   volatile long count;
   void destroyNow() throw() { destroy(); }
@@ -1612,7 +1612,7 @@ struct HandleBase {
 class TESObjectREFR {
 public:
   char formData[0x20];
-  HandleBase handle;
+  NiRefObject handle;
 };
 struct ActorSource {
   Actor *direct;
@@ -1721,8 +1721,8 @@ void CombatProjectileAimController::Update() {
 
 // @f4 0x140ff2140
 namespace ns_CombatProjectileAimController_CheckAim_float {
-struct HandleBase {
-  virtual ~HandleBase();
+struct NiRefObject {
+  virtual ~NiRefObject();
   virtual void destroy();
   volatile long count;
   void release() {
@@ -1733,7 +1733,7 @@ struct HandleBase {
 class TESObjectREFR {
 public:
   char formData[0x20];
-  HandleBase handle;
+  NiRefObject handle;
 };
 class Actor : public TESObjectREFR {};
 extern bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(const unsigned &, Actor *&);

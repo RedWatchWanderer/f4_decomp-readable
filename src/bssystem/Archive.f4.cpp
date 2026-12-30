@@ -39,12 +39,12 @@ namespace ns_ArchiveManager_OpenMasterArchives {
 
 extern "C" __declspec(dllimport) unsigned long long __stdcall GetTickCount64();
 
-class ArchiveRefCount
+class NiRefObject
 {
 public:
     virtual void Unk00();
     virtual void DeleteThis();
-    long refCount;               // +0x08
+    long m_uiRefCount;               // +0x08
 };
 
 struct ArchiveName
@@ -58,13 +58,13 @@ public:
     uint64_t unk000[2];
     uint64_t dataSize;           // +0x10
     uint64_t unk018[51];
-    ArchiveRefCount refs;        // +0x1b0
+    NiRefObject refs;        // +0x1b0
 
-    void IncRefCount() { _InterlockedIncrement(&refs.refCount); }
+    void IncRefCount() { _InterlockedIncrement(&refs.m_uiRefCount); }
     uint32_t DecRefCount()
     {
-        ArchiveRefCount* prefs = &refs;
-        uint32_t count = _InterlockedDecrement(&prefs->refCount);
+        NiRefObject* prefs = &refs;
+        uint32_t count = _InterlockedDecrement(&prefs->m_uiRefCount);
         if (count == 0)
             prefs->DeleteThis();
         return count;
@@ -263,12 +263,12 @@ Archive* ArchiveManager::GetArchive(const char* apArchiveName)
 namespace ns_ArchiveManager_GetFile {
 enum ARCHIVE_TYPE { ARCHIVE_ALL = 0xffff };
 class ArchiveFile;
-struct ArchiveRef {
-  virtual ~ArchiveRef();
+struct NiRefObject {
+  virtual ~NiRefObject();
   virtual void DeleteThis();
-  long references;
+  long m_uiRefCount;
   void DecRefCount() {
-    unsigned newRefCount = _InterlockedDecrement(&references);
+    unsigned newRefCount = _InterlockedDecrement(&m_uiRefCount);
     if (!newRefCount)
       DeleteThis();
   }
@@ -276,7 +276,7 @@ struct ArchiveRef {
 class Archive {
 public:
   char streamState[0x1b0];
-  ArchiveRef ref;
+  NiRefObject ref;
   char archiveHeader[0x20];
   unsigned short types;
 };
@@ -302,7 +302,7 @@ struct ArchivePtr {
   Archive *ptr;
   ArchivePtr(Archive *p = 0) : ptr(p) {
     if (p)
-      _InterlockedIncrement(&p->ref.references);
+      _InterlockedIncrement(&p->ref.m_uiRefCount);
   }
   ~ArchivePtr() {
     if (ptr)
@@ -312,7 +312,7 @@ struct ArchivePtr {
     if (ptr != p) {
       Archive *old = ptr;
       if (p)
-        _InterlockedIncrement(&p->ref.references);
+        _InterlockedIncrement(&p->ref.m_uiRefCount);
       ptr = p;
       if (old)
         old->ref.DecRefCount();
@@ -369,7 +369,7 @@ ArchiveFile *ArchiveManager::GetFile(const char *apFileName,
   BSHash_MakeDirAndFile(apFileName, directoryHash, filenameHash);
   Archive *cachedArchive = ArchiveManager_spLastArchive.ptr;
   if (cachedArchive)
-    _InterlockedIncrement(&cachedArchive->ref.references);
+    _InterlockedIncrement(&cachedArchive->ref.m_uiRefCount);
   unsigned __int64 dirIndex;
   if (cachedArchive &&
       (cachedArchive->types & static_cast<unsigned short>(aeArchiveType)) &&
@@ -408,12 +408,12 @@ ArchiveFile *ArchiveManager::GetFile(const char *apFileName,
 // @f4 0x141b5b130
 namespace ns_ArchiveManager_GetArchiveForFile {
 enum ARCHIVE_TYPE { ARCHIVE_ALL = 0xffff };
-struct ArchiveRef {
-  virtual ~ArchiveRef();
+struct NiRefObject {
+  virtual ~NiRefObject();
   virtual void DeleteThis();
-  long references;
+  long m_uiRefCount;
   void DecRefCount() {
-    unsigned newRefCount = _InterlockedDecrement(&references);
+    unsigned newRefCount = _InterlockedDecrement(&m_uiRefCount);
     if (!newRefCount)
       DeleteThis();
   }
@@ -421,7 +421,7 @@ struct ArchiveRef {
 class Archive {
 public:
   char streamState[0x1b0];
-  ArchiveRef ref;
+  NiRefObject ref;
   char archiveHeader[0x20];
   unsigned short types;
 };
@@ -441,7 +441,7 @@ struct ArchivePtr {
   Archive *ptr;
   ArchivePtr(Archive *p = 0) : ptr(p) {
     if (p)
-      _InterlockedIncrement(&p->ref.references);
+      _InterlockedIncrement(&p->ref.m_uiRefCount);
   }
   ~ArchivePtr() {
     if (ptr)
@@ -451,7 +451,7 @@ struct ArchivePtr {
     if (ptr != p) {
       Archive *old = ptr;
       if (p)
-        _InterlockedIncrement(&p->ref.references);
+        _InterlockedIncrement(&p->ref.m_uiRefCount);
       ptr = p;
       if (old)
         old->ref.DecRefCount();
@@ -512,7 +512,7 @@ Archive *ArchiveManager::GetArchiveForFile(const char *apFileName,
   BSHash_MakeDirAndFile(apFileName, directoryHash, filenameHash);
   Archive *cachedArchive = ArchiveManager_spLastArchive.ptr;
   if (cachedArchive)
-    _InterlockedIncrement(&cachedArchive->ref.references);
+    _InterlockedIncrement(&cachedArchive->ref.m_uiRefCount);
   if (cachedArchive &&
       (cachedArchive->types & static_cast<unsigned short>(aeArchiveType)) &&
       Archive_FindDirectory(cachedArchive, directoryHash, uidirectoryIndex, apFileName) &&
@@ -554,12 +554,12 @@ public:
   static void MakeDirAndFile(char const *apString, BSHash &arDirHash,
                              BSHash &arFileHash);
 };
-struct ArchiveRef {
-  virtual ~ArchiveRef();
+struct NiRefObject {
+  virtual ~NiRefObject();
   virtual void DeleteThis();
-  long references;
+  long m_uiRefCount;
   void DecRefCount() {
-    long count = _InterlockedDecrement(&references);
+    long count = _InterlockedDecrement(&m_uiRefCount);
     if (count == 0)
       DeleteThis();
   }
@@ -567,7 +567,7 @@ struct ArchiveRef {
 class Archive {
 public:
   char streamState[0x1b0];
-  ArchiveRef ref;
+  NiRefObject ref;
   char archiveHeader[0x20];
   unsigned short types;
 };
@@ -575,7 +575,7 @@ struct ArchivePtr {
   Archive *ptr;
   ArchivePtr(const ArchivePtr &o) : ptr(o.ptr) {
     if (ptr)
-      _InterlockedIncrement(&ptr->ref.references);
+      _InterlockedIncrement(&ptr->ref.m_uiRefCount);
   }
   ~ArchivePtr() {
     if (ptr)
@@ -1040,12 +1040,12 @@ public:
   }
 };
 
-struct ArchiveRef {
-  virtual ~ArchiveRef();
+struct NiRefObject {
+  virtual ~NiRefObject();
   virtual void DeleteThis();
-  long references;
+  long m_uiRefCount;
   void DecRefCount() {
-    unsigned newRefCount = _InterlockedDecrement(&references);
+    unsigned newRefCount = _InterlockedDecrement(&m_uiRefCount);
     if (!newRefCount)
       DeleteThis();
   }
@@ -1073,7 +1073,7 @@ extern bool ArchiveManager_bCheckRuntimeCollisions;
 class Archive {
 public:
   char streamState[0x1b0];
-  ArchiveRef ref;                            // +0x1b0
+  NiRefObject ref;                            // +0x1b0
   char archiveHead[0xc];                     // +0x1c0..+0x1cc
   unsigned int archiveFlags;                 // +0x1cc
   char folderIndex[0x10];                    // +0x1d0..+0x1e0
@@ -1155,7 +1155,7 @@ struct ArchivePtr {
   Archive *ptr;
   ArchivePtr(Archive *p) : ptr(p) {
     if (p)
-      _InterlockedIncrement(&p->ref.references);
+      _InterlockedIncrement(&p->ref.m_uiRefCount);
   }
   ~ArchivePtr() {
     if (ptr)

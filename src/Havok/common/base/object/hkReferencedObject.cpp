@@ -212,17 +212,17 @@ struct hkReferencedObjectRef
 {
     virtual void vf0();
     virtual void blockAlloc();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8; // +0x8
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    unsigned int m_memSizeAndRefCount; // +0x8
 };
 
 static inline void removeReferenceOf(void* p)
 {
     hkReferencedObjectRef* o = (hkReferencedObjectRef*)p;
-    if (((o->m8 >> 16) & 0xffff) != 0)
+    if (((o->m_memSizeAndRefCount >> 16) & 0xffff) != 0)
     {
-        long* word = (long*)&o->m8;
+        long* word = (long*)&o->m_memSizeAndRefCount;
         long oldVal, newVal;
         do
         {
@@ -231,7 +231,7 @@ static inline void removeReferenceOf(void* p)
         } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
         if ((newVal & 0xffff) == 0)
         {
-            o->vf3();
+            o->deleteThisReferencedObject();
         }
     }
 }
@@ -452,7 +452,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -462,7 +462,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hkReferencedObjectLock_operator_new(unsigned long long nbytes)
@@ -494,17 +494,17 @@ namespace ns_hkReferencedObjectLock_scalar_deleting_dtor {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern char hkBaseObject_vftable;
 
-struct Allocator
+struct hkMemoryAllocator
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10(void* ptr, uint32_t size);
+    virtual void blockAlloc();
+    virtual void blockFree(void* ptr, uint32_t size);
 };
 
 struct TlsData
 {
     char pad00[0x58];
-    Allocator* allocator;
+    hkMemoryAllocator* allocator;
 };
 
 struct hkReferencedObjectLock
@@ -529,8 +529,8 @@ hkReferencedObjectLock* hkReferencedObjectLock_scalar_deleting_dtor(hkReferenced
             size = stored;
 
         TlsData* tls = (TlsData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        Allocator* allocator = tls->allocator;
-        allocator->unk10(self, size);
+        hkMemoryAllocator* allocator = tls->allocator;
+        allocator->blockFree(self, size);
     }
 
     return self;

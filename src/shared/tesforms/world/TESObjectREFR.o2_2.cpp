@@ -1112,23 +1112,23 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
-class VirtualObject
+class hkMemoryAllocator
 {
 public:
     virtual void unknown000();
-    virtual void unknown008(uint32_t value);
+    virtual void blockAlloc(uint32_t value);
 };
 
 struct ThreadData
 {
     uint8_t unknown000[0x58];
-    VirtualObject* unknown058;
+    hkMemoryAllocator* unknown058;
 };
 
 void hkSignal2_GlobalSlot_operator_new_hknpEventHandlerInput()
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->unknown058->unknown008(0x20);
+    data->unknown058->blockAlloc(0x20);
 }
 }   // namespace ns_hkSignal2_GlobalSlot_operator_new_hknpEventHandlerInput
 
@@ -1304,29 +1304,29 @@ namespace ns_NiPointer_NiLight_operator_assign_TESObjectREFR {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+struct NiRefObject {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
+    long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* held;              // 0x00
+    NiRefObject* held;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiLight_operator_assign_TESObjectREFR(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_NiLight_operator_assign_TESObjectREFR(RefCell42a* self, NiRefObject* apObject)
 {
-    RefCounted42a* prev = self->held;
+    NiRefObject* prev = self->held;
 
     if (prev != apObject) {
         if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->count);
+            _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
         if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
+            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
                 prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
@@ -1970,10 +1970,10 @@ int32_t LocalBSScrapArray::CurrentPlaneCollector_operator_call(LocalObject* apOb
 
 // @f4 0x1404281f0
 namespace ns_FindEquippedObjectFunctor_operator_call {
-struct RefObj
+struct TBO_InstanceData
 {
-    virtual ~RefObj() throw();
-    long refCount;      // 0x8
+    virtual ~TBO_InstanceData() throw();
+    long uiRefCount;      // 0x8
 };
 
 struct Target
@@ -1985,7 +1985,7 @@ struct Target
 struct Holder
 {
     uint64_t pad;
-    RefObj* obj;      // 0x8
+    TBO_InstanceData* obj;      // 0x8
 };
 
 struct Owner
@@ -2014,8 +2014,8 @@ bool Owner::FindEquippedObjectFunctor_operator_call(Target** arItem)
                 Holder tmp;
                 Target* t = *arItem;
                 BGSObjectInstance_operator_assign(&result, BGSObjectInstance_ctor_TESForm(&tmp, t, BGSInventoryItem_GetInstanceData(arItem, 0)));
-                RefObj* o = tmp.obj;
-                if (o && _InterlockedDecrement(&o->refCount) == 0)
+                TBO_InstanceData* o = tmp.obj;
+                if (o && _InterlockedDecrement(&o->uiRefCount) == 0)
                     delete o;
             }
         }
@@ -2333,87 +2333,87 @@ uint32_t GetKeywordItemCountFunctor_operator_call_Stack(StackCounter* counter, c
 namespace ns_GetWornMaskVisitor_operator_call {
 bool BGSInventoryItem_IsEquipped_uint(const void* stack, uint32_t index);
 
-class ActivityObjectBase
+class TESForm
 {
 public:
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void unknown028();
     virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078();
-    virtual void unknown080();
-    virtual void unknown088();
-    virtual void unknown090();
-    virtual void unknown098();
-    virtual void unknown0a0();
-    virtual void unknown0a8();
-    virtual void unknown0b0();
-    virtual void unknown0b8();
-    virtual void unknown0c0();
-    virtual void unknown0c8();
-    virtual void unknown0d0();
-    virtual void unknown0d8();
-    virtual void unknown0e0();
-    virtual void unknown0e8();
-    virtual void unknown0f0();
-    virtual void unknown0f8();
-    virtual void unknown100();
-    virtual void unknown108();
-    virtual void unknown110();
-    virtual void unknown118();
-    virtual void unknown120();
-    virtual void unknown128();
-    virtual void unknown130();
-    virtual void unknown138();
-    virtual void unknown140();
-    virtual void unknown148();
-    virtual void unknown150();
-    virtual void unknown158();
-    virtual void unknown160();
-    virtual void unknown168();
-    virtual void unknown170();
-    virtual void unknown178();
-    virtual void unknown180();
-    virtual void unknown188();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange();
+    virtual void RemoveChange();
+    virtual void FindInFileFast();
+    virtual void CheckSaveGame();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void InitItemImpl();
+    virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType();
+    virtual void GetFormDetailedString();
+    virtual void GetKnown();
+    virtual void GetRandomAnim();
+    virtual void GetPlayable();
+    virtual void IsHeadingMarker();
+    virtual void IsHeadtrackMarker();
+    virtual void GetDangerous();
+    virtual void QHasCurrents();
+    virtual void GetObstacle();
+    virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap();
+    virtual void GetMustUpdate();
+    virtual void SetOnLocalMap();
+    virtual void GetIgnoredBySandbox();
+    virtual void SetDelete();
+    virtual void SetAltered();
+    virtual void SaveObjectBound();
+    virtual void LoadObjectBound();
+    virtual void SavePreviewTransform();
+    virtual void LoadPreviewTransform();
+    virtual void IsBoundObject();
+    virtual void IsObject();
+    virtual void IsMagicItem();
+    virtual void IsWater();
     virtual void unknown190();
     virtual void unknown198();
-    virtual void unknown1a0();
-    virtual void unknown1a8();
-    virtual void unknown1b0();
-    virtual void unknown1b8();
-    virtual void unknown1c0();
-    virtual void unknown1c8();
-    virtual void unknown1d0();
-    virtual void unknown1d8();
-    virtual void unknown1e0();
-    virtual void unknown1e8();
-    virtual void unknown1f0();
-    virtual void unknown1f8();
-    virtual void unknown200();
-    virtual void unknown208();
-    virtual void unknown210();
-    virtual void unknown218();
-    virtual void unknown220();
-    virtual void unknown228();
-    virtual void unknown230();
-    virtual uint32_t unknown238();
+    virtual void GetRefCount();
+    virtual void GetTextForParsedSubTag();
+    virtual void Copy();
+    virtual void BelongsInGroup();
+    virtual void CreateGroupData();
+    virtual void GetFormEditorIDLength();
+    virtual void GetFormEditorID();
+    virtual void SetFormEditorID();
+    virtual void IsParentForm();
+    virtual void IsParentFormTree();
+    virtual void IsFormTypeChild();
+    virtual void LoopingActivate();
+    virtual void Activate();
+    virtual void SetFormID();
+    virtual void GetObjectTypeName();
+    virtual void QAvailableInGame();
+    virtual void GetObjectTemplate();
+    virtual void GetPreviewTransform();
+    virtual void GetSoundTagComponent();
+    virtual uint32_t GetFilledSlots();
 };
 
-class ActivityObject : public ActivityObjectBase
+class ActivityObject : public TESForm
 {
 public:
-    uint8_t unknown008[0x12];
+    uint8_t GetFormComponentType[0x12];
     uint8_t unknown01a;
 };
 
@@ -2431,7 +2431,7 @@ uint32_t GetWornMaskVisitor_operator_call(uint32_t* flags, ActivityStack* arItem
             ActivityObject* object = arItem->object;
             uint32_t kind = object->unknown01a;
             if (kind != 0x22 && (kind < 0x2b || kind > 0x2c))
-                *flags |= object->unknown238();
+                *flags |= object->GetFilledSlots();
         }
     }
     return BSContainer::Continue;
@@ -2614,7 +2614,7 @@ struct TESObjectREFR;
 struct Object4;
 struct Object5;
 struct Object6;
-struct Object7;
+struct TBO_InstanceData;
 
 struct Object
 {
@@ -2664,10 +2664,10 @@ struct Object6
     void* m1b8;
 };
 
-struct Object7
+struct TBO_InstanceData
 {
     virtual void* vf0(int);
-    int m8;
+    int uiRefCount;
 };
 
 struct StackObj30
@@ -2691,7 +2691,7 @@ struct StackObj50
 struct StackObj40
 {
     uint8_t pad0[0x8];
-    Object7* m8;
+    TBO_InstanceData* m8;
 };
 
 void* ExtraDataList_GetInstanceData(void*);
@@ -2720,8 +2720,8 @@ int InitWornFunctor_operator_call(InitWornFunctor* apThis, Object* arStack)
     void* result7;
     void* result8;
     void* result9;
-    Object7* value11;
-    Object7* value12;
+    TBO_InstanceData* value11;
+    TBO_InstanceData* value12;
     result = ExtraDataList_GetInstanceData(arStack->m18);
     result2 = BGSObjectInstance_ctor_TESForm(&currentObject, apThis->pCurrentObj, result);
     if (apThis->eCurrentFormType != ARMO_ID)
@@ -2763,10 +2763,10 @@ int InitWornFunctor_operator_call(InitWornFunctor* apThis, Object* arStack)
             }
             result7 = TESObjectARMO_AddToBiped(&armor, value7->m1b8, apThis->rspBipedAnim, value7->m70 & 1, value10);
             apThis->bOK = 1;
-            value11 = (Object7 *)(armor.m8);
+            value11 = (TBO_InstanceData *)(armor.m8);
             if (value11 != 0)
             {
-                if (_InterlockedDecrement((long*)&value11->m8) == 0)
+                if (_InterlockedDecrement((long*)&value11->uiRefCount) == 0)
                 {
                     result8 = value11->vf0(1);
                 }
@@ -2777,7 +2777,7 @@ int InitWornFunctor_operator_call(InitWornFunctor* apThis, Object* arStack)
     value12 = currentObject.m8;
     if (value12 != 0)
     {
-        if (_InterlockedDecrement((long*)&value12->m8) == 0)
+        if (_InterlockedDecrement((long*)&value12->uiRefCount) == 0)
         {
             result9 = value12->vf0(1);
         }
@@ -6432,7 +6432,7 @@ namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESTopic_BGSScene
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESTopic_BGSScene_TESObjectREFR_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
@@ -6469,7 +6469,7 @@ struct TableEntry {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSPointerHandle_RefrAudioUtils_RefrLoopingSoundEntry(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
@@ -10166,16 +10166,16 @@ struct MapEntry
 struct PointerMap
 {
     virtual void vf00();
-    virtual void vf04();
-    virtual void vf08();
-    virtual void vf0c();
-    virtual void vf10(MapEntry*);
-    virtual void vf14();
-    virtual void vf18(MapEntry*);
+    virtual void KeyToHashIndex();
+    virtual void IsKeysEqual();
+    virtual void SetValue();
+    virtual void ClearValue(MapEntry*);
+    virtual void NewItem();
+    virtual void DeleteItem(MapEntry*);
 
-    unsigned int unk04;
-    MapEntry** unk08;
-    int unk0C;
+    unsigned int m_uiHashSize;
+    MapEntry** m_ppkHashTable;
+    int m_kAllocator_m_uiCount;
 
     void __thiscall NiTMapBase_RemoveAll_TESObjectREFR();
 };
@@ -10183,18 +10183,18 @@ void __thiscall PointerMap::NiTMapBase_RemoveAll_TESObjectREFR()
 {
     unsigned int index;
 
-    for (index = 0; index < this->unk04; ++index)
+    for (index = 0; index < this->m_uiHashSize; ++index)
     {
-        while (this->unk08[index] != 0)
+        while (this->m_ppkHashTable[index] != 0)
         {
-            MapEntry* item = this->unk08[index];
-            this->unk08[index] = this->unk08[index]->next;
-            this->vf10(item);
-            this->vf18(item);
+            MapEntry* item = this->m_ppkHashTable[index];
+            this->m_ppkHashTable[index] = this->m_ppkHashTable[index]->next;
+            this->ClearValue(item);
+            this->DeleteItem(item);
         }
     }
 
-    this->unk0C = 0;
+    this->m_kAllocator_m_uiCount = 0;
 }
 }   // namespace ns_NiTMapBase_RemoveAll_TESObjectREFR
 

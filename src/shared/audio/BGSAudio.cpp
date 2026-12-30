@@ -155,10 +155,10 @@ void BGSAudio_InitSDM()
 
 // @f4 0x14082f210
 namespace ns_BGSAudio_KillSDM {
-struct Object;
+struct LooseAudioRegistrar;
 struct Object2;
 
-struct Object
+struct LooseAudioRegistrar
 {
     virtual void* vf0(int);
 };
@@ -182,7 +182,7 @@ struct Table
 };
 
 extern Table fDecibelsPerMillibelC_BGSAudio;
-extern Object* BSTSingletonSDMBase_pinstanceS_LooseAudioRegistrar;
+extern LooseAudioRegistrar* BSTSingletonSDMBase_pinstanceS_LooseAudioRegistrar;
 void BSTScatterTableKernel_NoOpFunctor_uint_TESForm(Object2*, void*);
 
 void BGSAudio_KillSDM()
@@ -1480,19 +1480,19 @@ namespace ns_BGSAudio_lambda_6c017379_operator_call {
 
 extern unsigned char str_empty;
 
-class Keyword
+class BGSKeyword
 {
 public:
-    virtual void slot00(); virtual void slot01(); virtual void slot02(); virtual void slot03(); virtual void slot04(); virtual void slot05();
-    virtual void slot06(); virtual void slot07(); virtual void slot08(); virtual void slot09(); virtual void slot10(); virtual void slot11();
-    virtual void slot12(); virtual void slot13(); virtual void slot14(); virtual void slot15(); virtual void slot16(); virtual void slot17();
-    virtual void slot18(); virtual void slot19(); virtual void slot20(); virtual void slot21(); virtual void slot22(); virtual void slot23();
-    virtual void slot24(); virtual void slot25(); virtual void slot26(); virtual void slot27(); virtual void slot28(); virtual void slot29();
-    virtual void slot30(); virtual void slot31(); virtual void slot32(); virtual void slot33(); virtual void slot34(); virtual void slot35();
-    virtual void slot36(); virtual void slot37(); virtual void slot38(); virtual void slot39(); virtual void slot40(); virtual void slot41();
-    virtual void slot42(); virtual void slot43(); virtual void slot44(); virtual void slot45(); virtual void slot46(); virtual void slot47();
-    virtual void slot48(); virtual void slot49(); virtual void slot50(); virtual void slot51(); virtual void slot52(); virtual void slot53();
-    virtual void slot54(); virtual void slot55(); virtual void slot56(); virtual void slot57();
+    virtual void slot00(); virtual void GetFormComponentType(); virtual void InitializeDataComponent(); virtual void ClearDataComponent(); virtual void InitComponent(); virtual void slot05();
+    virtual void slot06(); virtual void InitializeData(); virtual void ClearData(); virtual void Load(); virtual void LoadPartial(); virtual void LoadEdit();
+    virtual void CreateDuplicateForm(); virtual void AddChange(); virtual void RemoveChange(); virtual void FindInFileFast(); virtual void CheckSaveGame(); virtual void SaveGame();
+    virtual void LoadGame(); virtual void InitLoadGame(); virtual void FinishLoadGame(); virtual void Revert(); virtual void InitItemImpl(); virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile(); virtual void GetSavedFormType(); virtual void GetFormDetailedString(); virtual void GetKnown(); virtual void GetRandomAnim(); virtual void GetPlayable();
+    virtual void IsHeadingMarker(); virtual void IsHeadtrackMarker(); virtual void GetDangerous(); virtual void QHasCurrents(); virtual void GetObstacle(); virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap(); virtual void GetMustUpdate(); virtual void SetOnLocalMap(); virtual void GetIgnoredBySandbox(); virtual void SetDelete(); virtual void SetAltered();
+    virtual void SaveObjectBound(); virtual void LoadObjectBound(); virtual void SavePreviewTransform(); virtual void LoadPreviewTransform(); virtual void IsBoundObject(); virtual void IsObject();
+    virtual void IsMagicItem(); virtual void IsWater(); virtual void slot50(); virtual void slot51(); virtual void GetRefCount(); virtual void GetTextForParsedSubTag();
+    virtual void Copy(); virtual void BelongsInGroup(); virtual void CreateGroupData(); virtual void GetFormEditorIDLength();
 
     virtual const char* GetFullName() const;
 };
@@ -1501,7 +1501,7 @@ public:
 struct Tuple
 {
     unsigned int first;
-    const Keyword* second;
+    const BGSKeyword* second;
 };
 
 // BSTArray<BSTTuple<unsigned int, const BGSKeyword*>, BSScrapArrayAllocator>
@@ -1529,7 +1529,7 @@ struct Array
 };
 
 // BSTArray<...>::Add<unsigned int, const BGSKeyword*>(key, value)
-unsigned int BSTArray_Add_uint_BGSKeyword(Array* apArray, unsigned int aKey, const Keyword* aValue);
+unsigned int BSTArray_Add_uint_BGSKeyword(Array* apArray, unsigned int aKey, const BGSKeyword* aValue);
 
 struct KeyMatch
 {
@@ -1545,10 +1545,10 @@ struct Lambda
 {
     Array* pArray;
 
-    int BGSAudio_lambda_6c017379_operator_call(const Keyword* apKeyword) const;
+    int BGSAudio_lambda_6c017379_operator_call(const BGSKeyword* apKeyword) const;
 };
 
-int Lambda::BGSAudio_lambda_6c017379_operator_call(const Keyword* apKeyword) const
+int Lambda::BGSAudio_lambda_6c017379_operator_call(const BGSKeyword* apKeyword) const
 {
     const char* pName = apKeyword->GetFullName();
     const unsigned char* pDigit = reinterpret_cast<const unsigned char*>(
@@ -3472,12 +3472,12 @@ void KeywordStringSearchTree::KeywordStringSearchTree_Insert(const BGSSoundKeywo
 // @f4 0x140832000
 namespace ns_BSTSingletonSDM_KillSDM_LooseAudioRegistrar {
 // `anonymous_namespace'::LooseAudioRegistrar: the singleton object (destroyed through its virtual destructor).
-class Anonymous_namespace_LooseAudioRegistrar {
+class LooseAudioRegistrar {
 public:
-    virtual ~Anonymous_namespace_LooseAudioRegistrar();
+    virtual ~LooseAudioRegistrar();
 };
 
-extern Anonymous_namespace_LooseAudioRegistrar* BSTSingletonSDMBase_pinstanceS_LooseAudioRegistrar;  // the singleton, constructed in a static buffer
+extern LooseAudioRegistrar* BSTSingletonSDMBase_pinstanceS_LooseAudioRegistrar;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDM<`anonymous_namespace'::LooseAudioRegistrar,BSTSingletonSDMOpStaticBuffer>
 struct Anonymous_namespace_LooseAudioRegistrarSingleton {
@@ -3489,7 +3489,7 @@ struct Anonymous_namespace_LooseAudioRegistrarSingleton {
 void Anonymous_namespace_LooseAudioRegistrarSingleton::KillSDM()
 {
     if (BSTSingletonSDMBase_pinstanceS_LooseAudioRegistrar) {
-        BSTSingletonSDMBase_pinstanceS_LooseAudioRegistrar->~Anonymous_namespace_LooseAudioRegistrar();
+        BSTSingletonSDMBase_pinstanceS_LooseAudioRegistrar->~LooseAudioRegistrar();
         BSTSingletonSDMBase_pinstanceS_LooseAudioRegistrar = nullptr;
     }
 }
@@ -3498,12 +3498,12 @@ void Anonymous_namespace_LooseAudioRegistrarSingleton::KillSDM()
 // @f4 0x140832030
 namespace ns_BSTSingletonSDMBase_KillSDM_LooseAudioRegistrar {
 // `anonymous_namespace'::LooseAudioRegistrar: the singleton object (destroyed through its virtual destructor).
-class Anonymous_namespace_LooseAudioRegistrar {
+class LooseAudioRegistrar {
 public:
-    virtual ~Anonymous_namespace_LooseAudioRegistrar();
+    virtual ~LooseAudioRegistrar();
 };
 
-extern Anonymous_namespace_LooseAudioRegistrar* BSTSingletonSDMBase_pinstanceS_LooseAudioRegistrar;  // the singleton, constructed in a static buffer
+extern LooseAudioRegistrar* BSTSingletonSDMBase_pinstanceS_LooseAudioRegistrar;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<`anonymous_namespace'::LooseAudioRegistrar,BSTSingletonSDMOpStaticBuffer<`anonymous_namespace'::LooseAudioRegistrar>>>
 struct Anonymous_namespace_LooseAudioRegistrarSDMBase {
@@ -3515,7 +3515,7 @@ struct Anonymous_namespace_LooseAudioRegistrarSDMBase {
 void Anonymous_namespace_LooseAudioRegistrarSDMBase::KillSDM()
 {
     if (BSTSingletonSDMBase_pinstanceS_LooseAudioRegistrar) {
-        BSTSingletonSDMBase_pinstanceS_LooseAudioRegistrar->~Anonymous_namespace_LooseAudioRegistrar();
+        BSTSingletonSDMBase_pinstanceS_LooseAudioRegistrar->~LooseAudioRegistrar();
         BSTSingletonSDMBase_pinstanceS_LooseAudioRegistrar = nullptr;
     }
 }
@@ -4494,7 +4494,7 @@ extern "C" char SettingT_INISettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_INISettingCollection_pCollection;
@@ -4523,7 +4523,7 @@ extern "C" char SettingT_INISettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_INISettingCollection_pCollection;
@@ -4552,7 +4552,7 @@ extern "C" char SettingT_INISettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_INISettingCollection_pCollection;
@@ -4581,7 +4581,7 @@ extern "C" char SettingT_INISettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_INISettingCollection_pCollection;

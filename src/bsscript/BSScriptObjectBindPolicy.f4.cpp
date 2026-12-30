@@ -1880,7 +1880,7 @@ struct BSAutoLock
     BSSpinLock* lock;
 };
 
-struct Obj
+struct IObjectHandlePolicy
 {
     virtual void V0();
     virtual void V1();
@@ -1944,7 +1944,7 @@ struct IVirtualMachine
     virtual void V48();
     virtual void V49();
     virtual void V50();
-    virtual Obj* Get198();
+    virtual IObjectHandlePolicy* Get198();
 };
 
 struct Pair

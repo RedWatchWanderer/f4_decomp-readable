@@ -2239,13 +2239,13 @@ void BSTBTreePolicy_ClearEachImpl_lambda_c0639b6d(void* self, void* arFunctor, b
 namespace ns_BSTBTreePolicy_ClearNode_BSSHA1_BSStaticTriShapeDB {
 struct TreeNode
 {
-    uint64_t unk000;
-    uint64_t unk008;
-    uint64_t unk010;
-    uint64_t unk018;
-    uint64_t unk020;
-    uint64_t unk028;
-    uint64_t unk030;
+    uint64_t pChange;
+    uint64_t RefCount;
+    uint64_t pNative;
+    uint64_t pRenderer;
+    uint64_t pParent;
+    uint64_t PNode_pVoidPrev;
+    uint64_t PNode_pVoidNext;
     uint64_t unk038;
     uint64_t unk040;
     uint64_t unk048;
@@ -5401,12 +5401,12 @@ struct CsgStream
     uint64_t unk38;
     void* buffer;
     StreamName name;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
+    uint64_t PageCache_pLRU;
+    uint64_t PageCache_ppTable;
+    uint64_t PageCache_pInfoA;
     uint64_t unk68;
     uint64_t unk70;
-    uint64_t unk78;
+    uint64_t PageCache_pMemory;
     uint64_t unk80;
     BSResource::StreamBase* source;
     void* data;
@@ -5476,7 +5476,7 @@ struct Sub68 {
     BSReadWriteLock lock20;
 };
 
-struct RefObj {
+struct Stream {
     virtual void Release(int del);
     uint32_t unk08;
     int32_t refCount;
@@ -5494,7 +5494,7 @@ struct Obj1c87c40 {
     uint32_t arr30[3];
     uint32_t count3c;
     uint8_t unk40[0x10];
-    RefObj* ref50;
+    Stream* ref50;
     uint8_t unk58[0x10];
     Sub68* sub68;
 };
@@ -5513,7 +5513,7 @@ void LocalFn(Obj1c87c40* self) {
 
     BSReadWriteLock_UnlockRead(&self->sub68->lock20);
 
-    RefObj* ref = self->ref50;
+    Stream* ref = self->ref50;
     if (ref) {
         int32_t cur = ref->refCount;
         int32_t oldVal, newVal;
@@ -5537,7 +5537,7 @@ struct LockHolder {
     BSReadWriteLock lock;
 };
 
-struct RefObj {
+struct Stream {
     virtual void DeleteThis(uint32_t freeMem);
     uint32_t unk08;
     volatile long refCount;
@@ -5569,7 +5569,7 @@ struct Target {
     uint32_t vals[3];
     uint32_t count;
     uint8_t unk40[0x10];
-    RefObj* refObj;
+    Stream* refObj;
     uint8_t unk58[0x10];
     LockHolder* holder;
 
@@ -5740,8 +5740,8 @@ extern "C" __declspec(dllimport) int __stdcall memcpy_s(void* dest, size_t destS
 
 struct Copy {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t original;
+    uint64_t klass;
     uint64_t unk18;
     uint32_t unk20;
     uint32_t unk24;
@@ -5901,7 +5901,7 @@ struct PostFlushNotify {
     ~PostFlushNotify() throw() { BSResource_IEntryDB_PostFlushNotify_dtor(this); }
     void* vtable;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pNext;
     uint64_t unk18;
     uint64_t unk20;
 };
@@ -5913,7 +5913,7 @@ struct HandleArray {
         BSTArrayBase_dtor(&count);
     }
     uint64_t slot00;
-    uint64_t slot08;
+    uint64_t HandleA_pBuffer;
     uint64_t slot10;
     uint64_t slot18;
     uint64_t slot20;
@@ -9723,7 +9723,7 @@ struct Iter {
 };
 
 struct Alloc {
-    uint64_t unk00;
+    uint64_t m_addr;
     Alloc() { BSTObjectArenaScrapAllocBase_ctor(this); }
 };
 
@@ -10733,7 +10733,7 @@ struct HashKey
 
 struct HashTable
 {
-    void* unk00;            // 00
+    void* m_flags;            // 00
     HashKey** entries;      // 08
     unsigned int capacity;  // 10
 };

@@ -26,15 +26,15 @@ void finishLoadedObjecthknpMalleableConstraintData(void* object)
 
 // @f4 0x141e06510
 namespace ns_cleanupLoadedObjecthknpMalleableConstraintData {
-struct Object;
+struct hknpMalleableConstraintData;
 
-struct Object
+struct hknpMalleableConstraintData
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthknpMalleableConstraintData(Object* p)
+void cleanupLoadedObjecthknpMalleableConstraintData(hknpMalleableConstraintData* p)
 {
     p->vf0(0);
 }

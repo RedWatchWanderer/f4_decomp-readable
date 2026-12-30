@@ -24,16 +24,16 @@
 
 // @f4 0x14016adf0
 namespace ns_BGSAnimationSequencer_dtor {
-class OwnedRecord
+class BGSActionData
 {
 public:
-    virtual ~OwnedRecord();
+    virtual ~BGSActionData();
 };
 
 struct TableEntry
 {
     const char* key;
-    OwnedRecord* value;
+    BGSActionData* value;
     TableEntry* next;
 };
 

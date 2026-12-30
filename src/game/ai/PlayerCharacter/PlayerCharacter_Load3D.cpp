@@ -196,7 +196,7 @@ public:
     BSAnimationGraphManager* pPtr;
 };
 
-class AnimGraphHolder
+class IAnimationGraphManagerHolder
 {
 public:
     VFN(0) VFN(1) VFN(2) VFN(3)
@@ -211,7 +211,7 @@ public:
     virtual void ClearMagicNode();          // slot 16 (+0x80)
 };
 
-class PoseBound
+class bhkNPCollisionObject
 {
 public:
     VFN(0) VFN(1) VFN(2) VFN(3) VFN(4) VFN(5) VFN(6) VFN(7)
@@ -413,7 +413,7 @@ public:
     virtual void SetAvoidanceDisabled(bool disabled);
 
     int unknown_008[16];                                // 0x8
-    AnimGraphHolder m_animHolder;                       // 0x48
+    IAnimationGraphManagerHolder m_animHolder;                       // 0x48
     int unknown_050[32];                                // 0x50
     NiPoint3 position;                                  // 0xd0
     int unknown_dc[137];                                // 0xdc
@@ -600,10 +600,10 @@ NiAVObject* PlayerCharacter::Load3D(bool abBackgroundLoading)
         pController->iPriority = bhkCharacterController::PlayerPriority;
         SetAvoidanceDisabled(true);
         bhkCharacterController_SetCollisionGroup(pController, 8);
-        PoseBound* pPoseBound = (PoseBound*)AIProcess_GetPoseBound(this->pCurrentProcess);
+        bhkNPCollisionObject* pPoseBound = (bhkNPCollisionObject*)AIProcess_GetPoseBound(this->pCurrentProcess);
         if ( pPoseBound )
         {
-            pPoseBound = (PoseBound*)AIProcess_GetPoseBound(this->pCurrentProcess);
+            pPoseBound = (bhkNPCollisionObject*)AIProcess_GetPoseBound(this->pCurrentProcess);
             pPoseBound->SetCollisionFilterInfo(0x80008);
         }
         bhkUtilFunctions_SetLayerAndGroup(TESObjectREFR_Get3D(this), L_UNIDENTIFIED, 8);

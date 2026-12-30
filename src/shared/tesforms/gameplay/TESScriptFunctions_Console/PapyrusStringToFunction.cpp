@@ -73,10 +73,10 @@ enum ForEachResult
 class FuncBase
 {
 public:
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
+    virtual void _Copy();
+    virtual void _Move();
+    virtual void _Do_call();
+    virtual void _Target_type();
     virtual void DeleteThis(bool abDealloc);
 };
 
@@ -168,7 +168,7 @@ class ObjectTypeInfo : public IComplexType
 public:
     bool GetStaticFunction(const BSFixedString& asName, BSTSmartPointer<IFunction, BSTSmartPointerIntrusiveRefCount>& apFunc, bool abCheckValid) const;
 
-    uint8_t unknown010[0x48];
+    uint8_t _Do_call[0x48];
 };
 
 class Object
@@ -190,9 +190,9 @@ class IVirtualMachine : public BSIntrusiveRefCounted
 {
 public:
     virtual ~IVirtualMachine();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
+    virtual void _Move();
+    virtual void _Do_call();
+    virtual void _Target_type();
     virtual void unknown020();
     virtual void unknown028();
     virtual void unknown030();

@@ -534,19 +534,19 @@ void HUDActiveEffectsModel::RemoveActiveEffect(const PlayerActiveEffectData& arE
 
 // @f4 0x140a0ac00
 namespace ns_HUDActiveEffectsModel_lambda_7136aa7d_operator_call {
-class RefCountedBase
+class ActiveEffect
 {
 public:
 	virtual void DeletingDestructor(uint32_t a_flags);  // 00
 
-	void IncRef() { _InterlockedIncrement(&refCount); }
+	void IncRef() { _InterlockedIncrement(&uiRefCount); }
 	void DecRef()
 	{
-		if (_InterlockedDecrement(&refCount) == 0)
+		if (_InterlockedDecrement(&uiRefCount) == 0)
 			DeletingDestructor(1);
 	}
 
-	long refCount;  // 08
+	long uiRefCount;  // 08
 };
 
 struct ValueBase
@@ -565,7 +565,7 @@ struct ValueHolder
 	ValueBase* base;  // 10
 };
 
-class Entity : public RefCountedBase
+class Entity : public ActiveEffect
 {
 public:
 	uint8_t      unk10[0x40];

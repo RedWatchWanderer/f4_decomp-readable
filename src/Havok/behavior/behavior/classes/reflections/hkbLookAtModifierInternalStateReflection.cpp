@@ -27,14 +27,14 @@ void finishLoadedObjecthkbLookAtModifierInternalState(void* p)
 namespace ns_cleanupLoadedObjecthkbLookAtModifierInternalState {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkbLookAtModifierInternalState;
 
-struct Object
+struct hkbLookAtModifierInternalState
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbLookAtModifierInternalState(Object* p)
+void cleanupLoadedObjecthkbLookAtModifierInternalState(hkbLookAtModifierInternalState* p)
 {
     p->vf0(0);
 }
@@ -118,15 +118,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void* hkBaseObject_vftable;
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {

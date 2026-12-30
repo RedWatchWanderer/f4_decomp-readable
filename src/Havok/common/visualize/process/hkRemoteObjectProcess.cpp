@@ -73,7 +73,7 @@ hkRemoteObjectProcess* hkRemoteObjectProcess::hkRemoteObjectProcess_ctor()
 // @f4 0x141a8f050
 namespace ns_hkRemoteObjectProcess_dtor {
 struct hkRemoteObjectProcess;
-struct Object2;
+struct hkMemoryAllocator;
 
 struct hkRemoteObjectProcess
 {
@@ -86,13 +86,13 @@ struct hkRemoteObjectProcess
     int m_listeners_m_capacityAndFlags; // +0x4c
 };
 
-struct Object2
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4(void*, int);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void*, int);
 };
 
 extern unsigned char hkBaseObject_vftable[];
@@ -109,7 +109,7 @@ void* hkRemoteObjectProcess_dtor(hkRemoteObjectProcess* apArg1)
     apArg1->m_listeners_m_size = 0;
     if (value >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_listeners_m_data, (value & 0x3fffffff) * 8);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_listeners_m_data, (value & 0x3fffffff) * 8);
     }
     apArg1->m_listeners_m_data = 0;
     apArg1->m_listeners_m_capacityAndFlags = 0x80000000;
@@ -311,7 +311,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -321,7 +321,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hkRemoteObjectProcess_operator_new(unsigned long long nbytes)
@@ -379,15 +379,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkRemoteObjectProcess_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {

@@ -2161,24 +2161,24 @@ void* BGSProcedureTyped_QExpectedParamType_kProcedureStayAwayParamTypes(void* se
 
 // @f4 0x140029b00
 namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureStayAwayParamTypes {
-struct Object
+struct IPackageDataTypeCheck
 {
     virtual void unknown000();
-    virtual void unknown008(uint32_t index);
+    virtual void GetTypeName(uint32_t index);
 };
 
 struct Entry
 {
-    Object* object;
-    uint8_t unknown008[0x10];
+    IPackageDataTypeCheck* object;
+    uint8_t GetTypeName[0x10];
 };
 
 extern Entry kProcedureStayAwayParamTypes_0_pTypeCheck[];
 
 void BGSProcedureTyped_QExpectedParamTypeName_kProcedureStayAwayParamTypes(void* context, uint32_t iparamIndex)
 {
-    Object* object = kProcedureStayAwayParamTypes_0_pTypeCheck[iparamIndex].object;
-    object->unknown008(iparamIndex);
+    IPackageDataTypeCheck* object = kProcedureStayAwayParamTypes_0_pTypeCheck[iparamIndex].object;
+    object->GetTypeName(iparamIndex);
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureStayAwayParamTypes
 

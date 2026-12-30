@@ -57,27 +57,27 @@ int hkSocket_ReaderAdapter_read(ReaderAdapter* stream, void* buf, int nbytes)
 // @f4 0x141997800
 namespace ns_hkSocket_ReaderAdapter_isOk {
 struct Object;
-struct Object2;
+struct hkSocket;
 
 struct Object
 {
     uint8_t pad0[0x10];
-    Object2* m10; // +0x10
+    hkSocket* m10; // +0x10
 };
 
-struct Object2
+struct hkSocket
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4(void*);
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void isOk(void*);
 };
 
 
 void* hkSocket_ReaderAdapter_isOk(Object* apArg1, void* apArg2)
 {
-    apArg1->m10->vf4(apArg2);
+    apArg1->m10->isOk(apArg2);
     return apArg2;
 }
 }   // namespace ns_hkSocket_ReaderAdapter_isOk
@@ -119,27 +119,27 @@ int hkSocket_WriterAdapter_write(WriterAdapter* stream, char* buf, int nbytes)
 // @f4 0x1419978b0
 namespace ns_hkSocket_WriterAdapter_isOk {
 struct Object;
-struct Object2;
+struct hkSocket;
 
 struct Object
 {
     uint8_t pad0[0x10];
-    Object2* m10; // +0x10
+    hkSocket* m10; // +0x10
 };
 
-struct Object2
+struct hkSocket
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4(void*);
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void isOk(void*);
 };
 
 
 void* hkSocket_WriterAdapter_isOk(Object* apArg1, void* apArg2)
 {
-    apArg1->m10->vf4(apArg2);
+    apArg1->m10->isOk(apArg2);
     return apArg2;
 }
 }   // namespace ns_hkSocket_WriterAdapter_isOk
@@ -175,7 +175,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -185,7 +185,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hkBsdSocket_operator_new(unsigned long long nbytes)
@@ -246,15 +246,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void* hkBaseObject_vftable;
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -275,15 +275,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void* hkBaseObject_vftable;
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -304,17 +304,17 @@ extern void* hkBaseObject_vftable;
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern void* imp_TlsGetValue;
 
-struct Object2
+struct hkMemoryAllocator
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10(void* object, uint32_t size);
+    virtual void blockAlloc();
+    virtual void blockFree(void* object, uint32_t size);
 };
 
 struct ThreadData
 {
     char pad00[0x58];
-    Object2* allocator58;
+    hkMemoryAllocator* allocator58;
 };
 
 struct hkSocket
@@ -342,8 +342,8 @@ hkSocket* hkSocket_scalar_deleting_dtor(hkSocket* object, uint8_t flags)
             size = object->size0a;
 
         ThreadData* threadData = (ThreadData*)((void* (*)(DWORD))imp_TlsGetValue)(hkMemoryRouter_s_memoryRouter);
-        Object2* allocator = threadData->allocator58;
-        allocator->unk10(object, size);
+        hkMemoryAllocator* allocator = threadData->allocator58;
+        allocator->blockFree(object, size);
     }
 
     return object;

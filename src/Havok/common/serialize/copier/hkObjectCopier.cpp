@@ -1195,10 +1195,10 @@ struct Object
 
 struct RelArrayFixup
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
+    void* memberIn; // +0x0
+    void* memberOut; // +0x8
     void* m10; // +0x10
-    void* m18; // +0x18
+    void* pointer; // +0x18
     void* m20; // +0x20
 };
 
@@ -1225,10 +1225,10 @@ void hkArray_RelArrayFixup_hkContainerTempAllocator_pushBack(Object* apArg1, Rel
     if (((uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 40) != 0)
     {
         Object3* sub = (Object3*)((uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 40);
-        sub->m0 = e->m0;
-        sub->m8 = e->m8;
+        sub->m0 = e->memberIn;
+        sub->m8 = e->memberOut;
         sub->m10 = e->m10;
-        sub->m18 = e->m18;
+        sub->m18 = e->pointer;
         sub->m20 = e->m20;
     }
     ++apArg1->m8;

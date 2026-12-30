@@ -323,7 +323,7 @@ void hkDefaultError_sectionEnd::dec()
 // @f4 0x1419975a0
 namespace ns_hkDefaultError_dtor {
 struct hkDefaultError;
-struct Object2;
+struct hkMemoryAllocator;
 
 struct hkDefaultError
 {
@@ -336,13 +336,13 @@ struct hkDefaultError
     int m_sectionIds_m_capacityAndFlags; // +0x2c
 };
 
-struct Object2
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4(void*, int);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void*, int);
 };
 
 extern unsigned char hkBaseObject_vftable[];
@@ -356,7 +356,7 @@ void* hkDefaultError_dtor(hkDefaultError* apArg1)
     apArg1->m_sectionIds_m_size = 0;
     if (value >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_sectionIds_m_data, (value & 0x3fffffff) * 4);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_sectionIds_m_data, (value & 0x3fffffff) * 4);
     }
     apArg1->m_sectionIds_m_data = 0;
     apArg1->m_sectionIds_m_capacityAndFlags = 0x80000000;
@@ -388,15 +388,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkDefaultError_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {

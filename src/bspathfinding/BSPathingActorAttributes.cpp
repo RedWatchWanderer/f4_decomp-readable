@@ -63,7 +63,7 @@ void BSPathingActorAttributes::BSPathingActorAttributes_Write(BSPathingStreamWri
 }
 
 // @f4 0x1425621c0
-class DispatchInterface_19 {
+class BSPathingStreamRead {
 public:
     virtual void ReservedSlot0() = 0;
     virtual uint64_t Invoke(uint64_t) = 0;
@@ -119,7 +119,7 @@ public:
 uint64_t BSPathingActorAttributes_Read(uint64_t self, uint64_t arStream)
 {
     uint32_t outputValue1;
-    reinterpret_cast<DispatchInterface_19*>(arStream)->Invoke(self);
+    reinterpret_cast<BSPathingStreamRead*>(arStream)->Invoke(self);
     reinterpret_cast<DispatchInterface_26*>(arStream)->Invoke(self + 0x4);
     reinterpret_cast<DispatchInterface_33*>(arStream)->Invoke(self + 0x8);
     reinterpret_cast<DispatchInterface_40*>(arStream)->Invoke(self + 0x18);

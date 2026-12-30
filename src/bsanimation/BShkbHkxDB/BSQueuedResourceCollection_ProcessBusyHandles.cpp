@@ -44,7 +44,7 @@ template <class Data, class Args>
 class Entry {
 public:
     uint64_t unknown00;
-    uint32_t unknown08;
+    uint32_t uiTimestamp;
     volatile uint32_t flags;
 
     bool IsBusy() const
@@ -91,7 +91,7 @@ private:
     }
 
     uint64_t unknown00;
-    uint64_t unknown08;
+    uint64_t uiTimestamp;
     uint64_t pLeft;
     uint64_t pRight;
     uint64_t ppRoot;
@@ -174,7 +174,7 @@ extern BSFixedString hkxDBDataName;
 // src: PC_PDB_2019 0x1414a88d0
 struct HandleEntry {
     ResourceEntry* entry;
-    uint64_t unknown08;
+    uint64_t uiTimestamp;
     uint32_t nextBusy;
     uint32_t unknown14;
 };

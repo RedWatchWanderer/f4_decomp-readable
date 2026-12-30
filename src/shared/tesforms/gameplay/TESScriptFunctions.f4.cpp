@@ -3537,9 +3537,9 @@ struct ManagerPtr {
     }
 };
 
-class GraphHolder {
+class IAnimationGraphManagerHolder {
 public:
-    virtual ~GraphHolder();
+    virtual ~IAnimationGraphManagerHolder();
     virtual bool NotifyAnimationGraph(const BSFixedString& arEventName);
     virtual void* Other2();
     virtual void* Other3();
@@ -3554,7 +3554,7 @@ public:
     char pad2[0x2d];
 };
 
-class TESObjectREFR : public TESForm, public GraphHolder {
+class TESObjectREFR : public TESForm, public IAnimationGraphManagerHolder {
 public:
     bool SendEvent(const BSFixedString& arEventName) { return NotifyAnimationGraph(arEventName); }
 };

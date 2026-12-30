@@ -178,10 +178,10 @@ namespace ns_BGSObjectInstance_LoadGame_BSPointerHandle {
 // BGSObjectInstance_LoadGame_BSPointerHandle: resolves a reference handle and passes the reference (or null) on to the
 // owner, keeping it alive for the call.
 
-class HandleRefCounted
+class NiRefObject
 {
 public:
-    virtual ~HandleRefCounted() throw();
+    virtual ~NiRefObject() throw();
     virtual void DeleteThis() throw();
 
     volatile long refCountAndFlags;
@@ -195,7 +195,7 @@ public:
     unsigned char pad08[0x18];
 };
 
-class TESObjectREFR : public RefObjectBase, public HandleRefCounted
+class TESObjectREFR : public RefObjectBase, public NiRefObject
 {
 };
 
@@ -206,7 +206,7 @@ struct RefPtr
     ~RefPtr() throw()
     {
         if (object) {
-            HandleRefCounted* counted = object;
+            NiRefObject* counted = object;
             if ((_InterlockedDecrement(&counted->refCountAndFlags) & 0x3ff) == 0) {
                 counted->DeleteThis();
             }

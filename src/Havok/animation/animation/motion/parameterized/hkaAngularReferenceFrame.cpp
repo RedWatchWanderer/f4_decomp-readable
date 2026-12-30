@@ -242,7 +242,7 @@ void* hkaParameterizedReferenceFrame_ctor(hkaParameterizedReferenceFrame* apArg1
 // @f4 0x141f9e030
 namespace ns_hkaAngularReferenceFrame_dtor {
 struct hkaAngularReferenceFrame;
-struct Object2;
+struct hkMemoryAllocator;
 
 class hkVector4f;
 struct hkaAngularReferenceFrame
@@ -254,13 +254,13 @@ struct hkaAngularReferenceFrame
     int m_referenceFrameSamples_m_capacityAndFlags; // +0x54
 };
 
-struct Object2
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4(void*, int);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void*, int);
 };
 
 extern unsigned char hkBaseObject_vftable[];
@@ -274,7 +274,7 @@ void* hkaAngularReferenceFrame_dtor(hkaAngularReferenceFrame* apArg1)
     apArg1->m_referenceFrameSamples_m_size = 0;
     if (value >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_referenceFrameSamples_m_data, (value & 0x3fffffff) * 0x10);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_referenceFrameSamples_m_data, (value & 0x3fffffff) * 0x10);
     }
     apArg1->m_referenceFrameSamples_m_data = 0;
     apArg1->m_referenceFrameSamples_m_capacityAndFlags = 0x80000000;
@@ -293,7 +293,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -303,7 +303,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hkaDefaultAnimatedReferenceFrame_operator_new(unsigned long long nbytes)

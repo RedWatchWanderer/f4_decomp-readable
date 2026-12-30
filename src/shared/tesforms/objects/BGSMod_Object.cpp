@@ -183,10 +183,10 @@ struct Item;
 class Checker {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual bool Unk04(Item* a_item);  // 20
+    virtual void Add();
+    virtual void Remove();
+    virtual void WriteSetting();
+    virtual bool ReadSetting(Item* a_item);  // 20
 };
 
 struct Callback {
@@ -199,7 +199,7 @@ struct Callback {
 uint32_t Callback::BGSMod_Object_lambda_8070c6ed_operator_call(void* a_key, Item* apSetting)
 {
     if (apSetting) {
-        *result &= checker->Unk04(apSetting);
+        *result &= checker->ReadSetting(apSetting);
     }
     return BSContainer::Continue;
 }
@@ -2630,12 +2630,12 @@ unsigned int Mod::Queue(BSAutoQueuedResourceCollection<TESModelDB::TESQueuedHand
 // @f4 0x1402f3290
 namespace ns_BGSMod_Attachment_Mod_Attach3D_LoadData {
 
-class ModelObject
+class NiObject
 {
 public:
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void Slot3();
     virtual NiNode* GetAsNode();
 };
@@ -2652,7 +2652,7 @@ class LoadData
 {
 public:
     char pad000[8];
-    ModelObject* stack[100];        // 0x008
+    NiObject* stack[100];        // 0x008
     char pad328[0x338 - 0x328];
     NiNode* pRoot;                  // 0x338
     char pad340[4];
@@ -2690,7 +2690,7 @@ uint32_t Mod::Attach3D(LoadData& arData, const char* apSuffix) const
     {
         uint32_t index = arData.uiStackIndex;
         arData.uiStackIndex = index + 1;
-        ModelObject* pchild = arData.stack[index];
+        NiObject* pchild = arData.stack[index];
         if (pchild)
         {
             NiNode* a = pchild->GetAsNode();
@@ -3057,7 +3057,7 @@ struct TestArgument;
 TestArgument* ExtraDataList_GetInstanceData(TestContext* context);
 
 // Interface whose second virtual decides whether an item passes.
-struct ItemFilter
+struct BGSKeywordForm
 {
     virtual void Release();
     virtual bool Accepts(TestedItem* item, TestArgument* argument);
@@ -3067,7 +3067,7 @@ struct ItemFilter
 struct FilterOwner
 {
     void* vtable;
-    ItemFilter filter;
+    BGSKeywordForm filter;
 };
 
 // Visitor that records whether every visited item passes the owner's filter.
@@ -3292,7 +3292,7 @@ struct ValueForm
 struct FormSource;
 ValueForm* BGSListForm_GetItemAtIndex(FormSource* source, uint32_t index);
 
-struct KeywordFilter
+struct BGSKeywordForm
 {
     virtual void Unk00();
     virtual bool Matches(TESForm* form, void* extra);
@@ -3301,7 +3301,7 @@ struct KeywordFilter
 struct FilterOwner
 {
     virtual ~FilterOwner();
-    KeywordFilter filter;
+    BGSKeywordForm filter;
 };
 
 struct KeywordList;
@@ -4133,7 +4133,7 @@ public:
 };
 
 
-class KeywordVisitor {
+class BGSKeywordForm {
 public:
     virtual void Reserved();
     virtual bool Visit(BGSKeyword* keyword, TBO_InstanceData* data);
@@ -4141,7 +4141,7 @@ public:
 
 struct KeywordOwner {
     void* tag;
-    KeywordVisitor visitor;
+    BGSKeywordForm visitor;
 };
 
 template <int N>
@@ -4369,11 +4369,11 @@ void BGSObjectInstanceExtra_ForEachModIndexData_lambda_93c84ac3(BGSObjectInstanc
 
 // @f4 0x1402f4ca0
 namespace ns_BGSMod_Attachment_LoadDataT_100_ForEachStackEntry_lambda_1f42233b {
-struct Element
+struct NiObject
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void unk18();
     virtual void* unk20();
 };
@@ -4381,7 +4381,7 @@ struct Element
 struct Source
 {
     uint64_t unk00;
-    Element* elements[103];
+    NiObject* elements[103];
     uint32_t count;
 };
 
@@ -4409,7 +4409,7 @@ void BGSMod_Attachment_LoadDataT_100_ForEachStackEntry_lambda_1f42233b(Source* s
         if (ok != 1)
             return;
 
-        Element* element = source->elements[index];
+        NiObject* element = source->elements[index];
         if (element != 0)
         {
             void* candidate = element->unk20();
@@ -4431,7 +4431,7 @@ void BGSMod_Attachment_LoadDataT_100_ForEachStackEntry_lambda_1f42233b(Source* s
         if (ok != 1)
             return;
 
-        Element* element = source->elements[index];
+        NiObject* element = source->elements[index];
         if (element != 0)
         {
             void* candidate = element->unk20();
@@ -7714,7 +7714,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -7743,7 +7743,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -7772,7 +7772,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -7801,7 +7801,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -7830,7 +7830,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -7872,7 +7872,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -7901,7 +7901,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -7930,7 +7930,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -7959,7 +7959,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -7988,7 +7988,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -8017,7 +8017,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -8046,7 +8046,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -8075,7 +8075,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -8104,7 +8104,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -8133,7 +8133,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -8162,7 +8162,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -8191,7 +8191,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;

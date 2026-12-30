@@ -105,13 +105,13 @@ namespace ns_BGSDecalNode_DetachChildEffect {
 struct Object;
 struct BGSDecalNode;
 struct BSTempEffect;
-struct Object4;
+struct NiRefObject;
 
 struct Object
 {
     virtual void vf0();
-    virtual void vf1();
-    int m8;
+    virtual void DeleteThis();
+    int m_uiRefCount;
     uint8_t padc[0xfc];
     __int64 m108;
 };
@@ -176,11 +176,11 @@ struct BSTempEffect
     virtual void* Get3D();
 };
 
-struct Object4
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1();
-    int m8;
+    virtual void DeleteThis();
+    int m_uiRefCount;
 };
 
 void RemoveFromDecalsListsWithFunctor_RemoveDecalFunctor(void*, void*, void*, int);
@@ -189,13 +189,13 @@ Object* BSFadeNode_FindParentFadeNode(void*, void*);
 
 void BGSDecalNode::DetachChildEffect(BSTempEffect* apDecal)
 {
-    Object4* spobject;
+    NiRefObject* spobject;
     void* tmp2;
     spobject = 0;
     Object* result = BSFadeNode_FindParentFadeNode(this, apDecal);
     if (result != 0)
     {
-        _InterlockedIncrement((long*)&result->m8);
+        _InterlockedIncrement((long*)&result->m_uiRefCount);
         result->m108 &= -0x40000001;
     }
     int value2 = bSkinnedNode;
@@ -205,18 +205,18 @@ void BGSDecalNode::DetachChildEffect(BSTempEffect* apDecal)
     NiNode_DetachChild_NiPointer(this, result3, &spobject);
     if (result != 0)
     {
-        long count0 = _InterlockedDecrement((long*)&result->m8);
+        long count0 = _InterlockedDecrement((long*)&result->m_uiRefCount);
         if (count0 == 0)
         {
-            result->vf1();
+            result->DeleteThis();
         }
     }
-    Object4* value5 = spobject;
+    NiRefObject* value5 = spobject;
     if (value5 != 0)
     {
-        if (_InterlockedDecrement((long*)&value5->m8) == 0)
+        if (_InterlockedDecrement((long*)&value5->m_uiRefCount) == 0)
         {
-            value5->vf1();
+            value5->DeleteThis();
         }
     }
 }
@@ -304,7 +304,7 @@ class Result0
 
 public:
 	virtual void V0();
-	virtual unsigned __int64 V1();
+	virtual unsigned __int64 DeleteThis();
 	volatile long u8;
 	char pad0c[0xfc];
 	unsigned __int64 u108;
@@ -341,7 +341,7 @@ void BGSDecalNode::DetachChildEffect(BSTempEffect* apDecal, unsigned __int64 asp
 	v1 = niPointer;
 	if (!_InterlockedDecrement(&parentFadeNode->u8))
 	{
-	unsigned __int64 r4 = parentFadeNode->V1();
+	unsigned __int64 r4 = parentFadeNode->DeleteThis();
 	v1 = r4;
 	}
 	v2 = v1;
@@ -848,10 +848,10 @@ void NiAVObject_operator_delete(void* ptr)
 
 // @f4 0x14018b230
 namespace ns_RemoveTempDecalFunctor_operator_call {
-struct VObject {
+struct BSTempEffect {
     virtual void Unk_00();
-    virtual void Unk_01();
-    virtual __int64 Unk_02();
+    virtual void DeleteThis();
+    virtual __int64 GetRTTI();
 };
 
 extern unsigned char BSTempEffectGeometryDecal_ms_RTTI[];
@@ -865,7 +865,7 @@ int RemoveTempDecalFunctor_operator_call(__int64 obj, __int64 arEffectPtr, __int
     unsigned int value2;
     ptr = *(__int64*)arEffectPtr;
     if (ptr != 0) {
-        if (((VObject*)ptr)->Unk_02() == (__int64)BSTempEffectGeometryDecal_ms_RTTI) {
+        if (((BSTempEffect*)ptr)->GetRTTI() == (__int64)BSTempEffectGeometryDecal_ms_RTTI) {
             value = *(__int64*)obj;
             ptr2 = *(__int64*)arEffectPtr;
             if (value != 0) {

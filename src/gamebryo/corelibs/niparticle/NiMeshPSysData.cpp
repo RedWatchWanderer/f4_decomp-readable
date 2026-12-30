@@ -128,7 +128,7 @@ NiObject* NiMeshPSysData::CreateClone(NiCloningProcess& kCloning)
 // @f4 0x141c66250
 namespace ns_NiMeshPSysData_CopyMembers {
 uint64_t NiPSysData_CopyMembers();
-class DispatchInterface_2a {
+class NiNode {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -156,23 +156,23 @@ public:
     virtual void ReservedSlot23() = 0;
     virtual void ReservedSlot24() = 0;
     virtual void ReservedSlot25() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t CreateClone(uint64_t) = 0;
 };
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
 };
-class DispatchInterface_5a {
+class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 
 uint32_t NiMeshPSysData_CopyMembers(uint64_t self, uint64_t pkDest, uint64_t kCloning)
 {
     NiPSysData_CopyMembers();
     const uint64_t value291 = *reinterpret_cast<const uint64_t*>(self + 0xb0);
-    const uint64_t callResult421 = reinterpret_cast<DispatchInterface_2a*>(value291)->Invoke(kCloning);
+    const uint64_t callResult421 = reinterpret_cast<NiNode*>(value291)->CreateClone(kCloning);
     const uint64_t value481 = *reinterpret_cast<const uint64_t*>(pkDest + 0xb0);
     if (!(value481 == callResult421)) {
         if (!(callResult421 == 0)) {
@@ -183,7 +183,7 @@ uint32_t NiMeshPSysData_CopyMembers(uint64_t self, uint64_t pkDest, uint64_t kCl
             const uint32_t atomicValue811 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value481)->value));
             if (!(atomicValue811 != 0)) {
                 const uint64_t value871 = *reinterpret_cast<const uint64_t*>(value481);
-                reinterpret_cast<DispatchInterface_5a*>(value481)->Invoke();
+                reinterpret_cast<NiRefObject*>(value481)->DeleteThis();
             }
         }
     }
@@ -337,10 +337,10 @@ struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
 };
-class DispatchInterface_47 {
+class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 
 uint64_t NiMeshPSysData_LinkObject(uint64_t self, uint64_t kStream)
@@ -363,7 +363,7 @@ uint64_t NiMeshPSysData_LinkObject(uint64_t self, uint64_t kStream)
                 return callResult241;
             } else {
                 const uint64_t value681 = *reinterpret_cast<const uint64_t*>(value291);
-                const uint64_t callResult711 = reinterpret_cast<DispatchInterface_47*>(value291)->Invoke();
+                const uint64_t callResult711 = reinterpret_cast<NiRefObject*>(value291)->DeleteThis();
                 return callResult711;
             }
         }

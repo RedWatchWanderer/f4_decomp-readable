@@ -141,10 +141,10 @@ struct Item;
 class Checker {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual bool Unk04(Item* a_item);  // 20
+    virtual void Add();
+    virtual void Remove();
+    virtual void WriteSetting();
+    virtual bool ReadSetting(Item* a_item);  // 20
 };
 
 struct Callback {
@@ -157,7 +157,7 @@ struct Callback {
 uint32_t Callback::ExtraDataList_lambda_8070c6ed_operator_call(void* a_key, Item* apSetting)
 {
     if (apSetting) {
-        *result &= checker->Unk04(apSetting);
+        *result &= checker->ReadSetting(apSetting);
     }
     return BSContainer::Continue;
 }
@@ -1150,7 +1150,7 @@ struct WriteLockScope
     }
 };
 
-class TypeEntry
+class BSExtraData
 {
 public:
     virtual void* Destroy(uint32_t flags);
@@ -1173,7 +1173,7 @@ struct ItemList
 
 struct BaseExtraList
 {
-    TypeEntry* BaseExtraList_UnlinkExtra(uint8_t type);
+    BSExtraData* BaseExtraList_UnlinkExtra(uint8_t type);
 };
 
 struct ExtraDataList
@@ -1200,7 +1200,7 @@ void ExtraDataList::ExtraDataList_RemoveCulledBone(void* aCulledBoneC)
         {
             WriteLockScope scope = { &lock };
             scope.lock->LockForWrite();
-            TypeEntry* removed = map.BaseExtraList_UnlinkExtra(list->type);
+            BSExtraData* removed = map.BaseExtraList_UnlinkExtra(list->type);
             if (removed)
                 removed->Destroy(1);
             scope.Unlock();
@@ -3238,7 +3238,7 @@ void* FindEntryInType35Collection(void* object)
 // @f4 0x14008a080
 namespace ns_ExtraDataList_DecTransCellCount {
 
-class ExtraDataList_DecTransCellCount_Handler {
+class BSExtraData {
 public:
     virtual void Release(uint32_t flags);
 };
@@ -3260,7 +3260,7 @@ struct ExtraDataList {
 
 void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
 ExtraDataList_DecTransCellCount_Entry* ExtraDataList_GetExtraData(ExtraDataList* owner, uint8_t kind);
-ExtraDataList_DecTransCellCount_Handler* BaseExtraList_UnlinkExtra(void* registry, uint32_t kind);
+BSExtraData* BaseExtraList_UnlinkExtra(void* registry, uint32_t kind);
 
 // Drops one count from the entry registered under kind 0x7f and, when it reaches zero, releases its handler, under the write lock.
 uint32_t ExtraDataList::ExtraDataList_DecTransCellCount()
@@ -3278,7 +3278,7 @@ uint32_t ExtraDataList::ExtraDataList_DecTransCellCount()
         if (!count || remaining == 0) {
             BSReadWriteLock* inner = &lock;
             BSReadWriteLock_LockForWrite(inner);
-            ExtraDataList_DecTransCellCount_Handler* handler = BaseExtraList_UnlinkExtra(registry, entry->kind);
+            BSExtraData* handler = BaseExtraList_UnlinkExtra(registry, entry->kind);
             if (handler) {
                 handler->Release(1);
             }
@@ -5458,9 +5458,9 @@ namespace ns_ExtraDataList_GetAttachRef {
 class ExtraDataList;
 struct Object;
 struct TESObjectREFR;
-struct Object3;
+struct NiRefObject;
 struct Object4;
-struct Object5;
+struct TESForm;
 struct Object6;
 struct Object7;
 
@@ -5475,11 +5475,11 @@ struct TESObjectREFR
     unsigned char m20; // +0x20
 };
 
-struct Object3
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void* vf1(Object*);
-    int m8; // +0x8
+    virtual void* DeleteThis(Object*);
+    int m_uiRefCount; // +0x8
 };
 
 struct Object4
@@ -5490,58 +5490,58 @@ struct Object4
     int m34; // +0x34
 };
 
-struct Object5
+struct TESForm
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void vf5();
     virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
-    virtual void vf21();
-    virtual void vf22();
-    virtual void vf23();
-    virtual void vf24();
-    virtual void vf25();
-    virtual void vf26();
-    virtual void vf27();
-    virtual void vf28();
-    virtual void vf29();
-    virtual void vf30();
-    virtual void vf31();
-    virtual void vf32();
-    virtual void vf33();
-    virtual void vf34();
-    virtual void vf35();
-    virtual void vf36();
-    virtual void vf37();
-    virtual void vf38();
-    virtual void vf39();
-    virtual void vf40();
-    virtual void vf41();
-    virtual void vf42();
-    virtual void vf43();
-    virtual void vf44();
-    virtual void vf45();
-    virtual void vf46();
-    virtual void vf47();
-    virtual void vf48();
-    virtual void vf49();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange();
+    virtual void RemoveChange();
+    virtual void FindInFileFast();
+    virtual void CheckSaveGame();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void InitItemImpl();
+    virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType();
+    virtual void GetFormDetailedString();
+    virtual void GetKnown();
+    virtual void GetRandomAnim();
+    virtual void GetPlayable();
+    virtual void IsHeadingMarker();
+    virtual void IsHeadtrackMarker();
+    virtual void GetDangerous();
+    virtual void QHasCurrents();
+    virtual void GetObstacle();
+    virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap();
+    virtual void GetMustUpdate();
+    virtual void SetOnLocalMap();
+    virtual void GetIgnoredBySandbox();
+    virtual void SetDelete();
+    virtual void SetAltered();
+    virtual void SaveObjectBound();
+    virtual void LoadObjectBound();
+    virtual void SavePreviewTransform();
+    virtual void LoadPreviewTransform();
+    virtual void IsBoundObject();
+    virtual void IsObject();
+    virtual void IsMagicItem();
+    virtual void IsWater();
     virtual void vf50();
     virtual void* vf51();
 };
@@ -5561,7 +5561,7 @@ void* NiPointer_TESObjectREFR_operator_assign_BGSAIWorldLocationPrimitive(Object
 void* BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(void*, Object*);
 unsigned char ExtraDataList_HasExtra(void*, unsigned char);
 Object4* ExtraDataList_GetExtraData(void*, unsigned char);
-Object5* TESForm_GetFormByNumericID(int);
+TESForm* TESForm_GetFormByNumericID(int);
 Object6* TESObjectREFR_GetHandle(void*, void*);
 
 void ExtraDataList_GetAttachRef(void* apThis, Object* arspOutRef)
@@ -5569,12 +5569,12 @@ void ExtraDataList_GetAttachRef(void* apThis, Object* arspOutRef)
     int tmp;
     if (arspOutRef->m0 != 0)
     {
-        Object3* value = (Object3*)&arspOutRef->m0->m20;
+        NiRefObject* value = (NiRefObject*)&arspOutRef->m0->m20;
         arspOutRef->m0 = 0;
-        long result = _InterlockedExchangeAdd((long*)&value->m8, -1);
+        long result = _InterlockedExchangeAdd((long*)&value->m_uiRefCount, -1);
         if (((result - 1) & 0x3ff) == 0)
         {
-            value->vf1(arspOutRef);
+            value->DeleteThis(arspOutRef);
         }
     }
     Object4* result3 = (Object4*)(ExtraDataList_GetExtraData(apThis, 0xac));
@@ -5592,7 +5592,7 @@ void ExtraDataList_GetAttachRef(void* apThis, Object* arspOutRef)
             if (result5 != 0)
             {
                 Object4* result6 = (Object4*)(ExtraDataList_GetExtraData(apThis, 0xb3));
-                Object5* result7 = TESForm_GetFormByNumericID(result6->m34);
+                TESForm* result7 = TESForm_GetFormByNumericID(result6->m34);
                 void* value10 = 0;
                 if (result7 != 0)
                 {
@@ -10270,13 +10270,13 @@ struct ExtraDataList;
 void *ExtraDataList_UnlinkExtra(ExtraDataList *owner, char kind);
 void TESPackage_SetIsCreated(void *object, char flag);
 
-struct Entry
+struct ExtraTresPassPackage
 {
-    virtual ~Entry();
+    virtual ~ExtraTresPassPackage();
 
-    void *unk08;
+    void *pNext;
     void *unk10;
-    void *linked;
+    void *pPack;
 };
 
 struct ExtraDataList
@@ -10287,11 +10287,11 @@ struct ExtraDataList
 
 void ExtraDataList::RemoveTrespassPackage()
 {
-    Entry *entry = (Entry *)ExtraDataList_UnlinkExtra(this, 0x1A);
+    ExtraTresPassPackage *entry = (ExtraTresPassPackage *)ExtraDataList_UnlinkExtra(this, 0x1A);
     if (entry)
     {
-        TESPackage_SetIsCreated(entry->linked, 1);
-        entry->linked = 0;
+        TESPackage_SetIsCreated(entry->pPack, 1);
+        entry->pPack = 0;
         delete entry;
     }
 }
@@ -10317,10 +10317,10 @@ struct CrimeNode {
     CrimeNode* next;
 };
 
-struct ExtraData {
+struct ExtraPlayerCrimeList {
     virtual void unk00(uint32_t flags);
     uint8_t unk08[0x10];
-    CrimeNode* crimes;
+    CrimeNode* pCrime;
 };
 
 
@@ -10354,15 +10354,15 @@ static inline void FreeCrimeNode(CrimeNode* node)
 
 void ExtraDataList_RemovePlayerCrimeListExtra(Object* list, Actor* apActor)
 {
-    ExtraData* extra = reinterpret_cast<ExtraData*>(ExtraDataList_UnlinkExtra(reinterpret_cast<Owner*>(list), 0x34));
+    ExtraPlayerCrimeList* extra = reinterpret_cast<ExtraPlayerCrimeList*>(ExtraDataList_UnlinkExtra(reinterpret_cast<Owner*>(list), 0x34));
     if (extra)
     {
-        if (extra->crimes)
+        if (extra->pCrime)
         {
             AllocationContextScope scope;
             scope.Enter(0x5e);
 
-            CrimeNode* node = extra->crimes;
+            CrimeNode* node = extra->pCrime;
             while (node)
             {
                 Crime* crime = node->crime;
@@ -10382,7 +10382,7 @@ void ExtraDataList_RemovePlayerCrimeListExtra(Object* list, Actor* apActor)
                 node = node->next;
             }
 
-            CrimeNode* head = extra->crimes;
+            CrimeNode* head = extra->pCrime;
             while (head->next != 0)
             {
                 CrimeNode* after = head->next->next;
@@ -10391,8 +10391,8 @@ void ExtraDataList_RemovePlayerCrimeListExtra(Object* list, Actor* apActor)
                 head->next = after;
             }
             head->crime = 0;
-            FreeCrimeNode(extra->crimes);
-            extra->crimes = 0;
+            FreeCrimeNode(extra->pCrime);
+            extra->pCrime = 0;
 
             scope.Leave();
         }
@@ -11712,7 +11712,7 @@ bool ExtraDataList_GetAction(void* unused, uint32_t aeType)
 namespace ns_ExtraDataList_ToggleAction {
 struct Object;
 struct ExtraDataList;
-struct Object3;
+struct BSExtraData;
 
 struct Object
 {
@@ -11733,7 +11733,7 @@ struct ExtraDataList
     void ToggleAction(int aeType);
 };
 
-struct Object3
+struct BSExtraData
 {
     virtual void* vf0(int);
 };
@@ -11742,7 +11742,7 @@ extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern "C" void* ExtraDataList_AddExtra(void*, void*);
 extern "C" Object* ExtraDataList_GetExtraData(void*, unsigned char);
-extern "C" Object3* BaseExtraList_UnlinkExtra(void*, int);
+extern "C" BSExtraData* BaseExtraList_UnlinkExtra(void*, int);
 extern "C" void* ExtraAction_ctor_uchar(void*, unsigned char);
 extern "C" void* MemoryManager_Allocate(void*, int, int, int);
 extern "C" void* MemoryManager_UpdateInitState(void*, void*);
@@ -11753,7 +11753,7 @@ void ExtraDataList::ToggleAction(int aeType)
 {
     Object* result;
     void* result2;
-    Object3* result3;
+    BSExtraData* result3;
     void* result4;
     int value6;
     void* result5;
@@ -11778,7 +11778,7 @@ void ExtraDataList::ToggleAction(int aeType)
         if (value2 == 1 && result->m20 == 0)
         {
             result2 = BSReadWriteLock_LockForWrite(&m20);
-            result3 = (Object3*)(BaseExtraList_UnlinkExtra(&m8, result->m12));
+            result3 = (BSExtraData*)(BaseExtraList_UnlinkExtra(&m8, result->m12));
             if (result3 != 0)
             {
                 result4 = result3->vf0(1);
@@ -12956,7 +12956,7 @@ namespace ns_ExtraDataList_RemoveAliasFromExtraInstanceArray {
 class BGSRefAlias;
 struct Object;
 struct ExtraDataList;
-struct Object3;
+struct BSExtraData;
 
 struct Object
 {
@@ -12975,7 +12975,7 @@ struct ExtraDataList
     void RemoveAliasFromExtraInstanceArray(void* apAlias);
 };
 
-struct Object3
+struct BSExtraData
 {
     virtual void* vf0(int);
 };
@@ -12983,7 +12983,7 @@ struct Object3
 extern __declspec(thread) unsigned int BGSSaveLoadGame_iThreadSpecificFlags;
 extern __declspec(thread) int etMemContextS;
 Object* ExtraDataList_GetExtraData(void*, unsigned char);
-Object3* BaseExtraList_UnlinkExtra(void*, int);
+BSExtraData* BaseExtraList_UnlinkExtra(void*, int);
 void* ExtraAliasInstanceArray_RemoveAlias(Object*, void*);
 void* BSReadWriteLock_LockForWrite(void*);
 void* BSReadWriteLock_UnlockWrite(void*);
@@ -13004,7 +13004,7 @@ void ExtraDataList::RemoveAliasFromExtraInstanceArray(void* apAlias)
             if ((((uint8_t)(BGSSaveLoadGame_iThreadSpecificFlags >> 3) & 1)) == 0)
             {
                 BSReadWriteLock_LockForWrite(&m20);
-                Object3* result4 = (Object3*)(BaseExtraList_UnlinkExtra(&m8, result->m12));
+                BSExtraData* result4 = (BSExtraData*)(BaseExtraList_UnlinkExtra(&m8, result->m12));
                 if (result4 != 0)
                 {
                     result4->vf0(1);
@@ -13043,21 +13043,21 @@ void PrintQuestAliasPackages(const ExtraDataList* list, void* apDebugText)
 
 // @f4 0x1400988c0
 namespace ns_ExtraDataList_HasKeyWordOnAlias {
-struct ReferenceCounter
+struct NiRefObject
 {
     virtual void Destroy();
     virtual void DeleteThis();
 
-    long references;
+    long m_uiRefCount;
 
     void Acquire()
     {
-        _InterlockedIncrement(&references);
+        _InterlockedIncrement(&m_uiRefCount);
     }
 
     void Release()
     {
-        if ((_InterlockedDecrement(&references) & 0x3ff) == 0)
+        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
             DeleteThis();
     }
 };
@@ -13072,7 +13072,7 @@ struct ObjectReference
     uint32_t formId;
     uint16_t loadState;
     uint8_t formType;
-    ReferenceCounter handle;
+    NiRefObject handle;
 
     bool UsesReferenceData() const
     {

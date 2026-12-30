@@ -416,7 +416,7 @@ struct AllocationBlock
     void BSEventEveryNEventsModifier_operator_delete(size_t size);
 };
 
-struct ThreadAllocator
+struct hkMemoryAllocator
 {
     virtual void* Allocate(uint32_t size);
     virtual void* Resize(void* block, uint32_t size);
@@ -426,7 +426,7 @@ struct ThreadAllocator
 struct ThreadMemoryContext
 {
     std::aligned_storage<0x58, 8>::type allocatorState;
-    ThreadAllocator* allocator;
+    hkMemoryAllocator* allocator;
 };
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;

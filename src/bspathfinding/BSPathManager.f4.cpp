@@ -86,9 +86,9 @@ public:
 };
 
 
-struct RefCountedObj {
-    virtual ~RefCountedObj();
-    long m_refCount;
+struct BSPathingRequest {
+    virtual ~BSPathingRequest();
+    long uiRefCount;
 };
 
 template <class T>
@@ -100,10 +100,10 @@ public:
         T* prev = m_ptr;
         if (next != prev) {
             if (next) {
-                _InterlockedIncrement(&next->m_refCount);
+                _InterlockedIncrement(&next->uiRefCount);
             }
             m_ptr = next;
-            if (prev && _InterlockedDecrement(&prev->m_refCount) == 0) {
+            if (prev && _InterlockedDecrement(&prev->uiRefCount) == 0) {
                 delete prev;
             }
         }
@@ -115,7 +115,7 @@ class BSActorPathingMessage {
 public:
     uint32_t m_unk00;
     uint32_t m_unk04;
-    SmartPtr<RefCountedObj> m_unk08;
+    SmartPtr<BSPathingRequest> m_unk08;
     BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> m_solution;
 
     BSActorPathingMessage& operator=(const BSActorPathingMessage& a_rhs) {

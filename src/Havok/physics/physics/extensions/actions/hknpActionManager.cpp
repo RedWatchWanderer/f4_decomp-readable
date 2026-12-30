@@ -624,24 +624,24 @@ void hknpActionManagerEx_onWorldDestroyed(void)
 
 // @f4 0x1414d5960
 namespace ns_hknpActionManagerEx_onWorldShifted {
-struct ChildVisitor {
+struct hknpAction {
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48(void* arg);
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void getBodies();
+    virtual void removeBody();
+    virtual void applyAction();
+    virtual void onActionAdded();
+    virtual void onActionRemoved();
+    virtual void onWorldShifted(void* arg);
 };
 
 struct hknpActionManagerEx {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t m_world;
-    ChildVisitor** m_actions_m_data;
+    hknpAction** m_actions_m_data;
     int m_actions_m_size;
     void onWorldShifted(uint64_t unused, void* arg);
 };
@@ -656,8 +656,8 @@ struct ChildOwner {
 void hknpActionManagerEx::onWorldShifted(uint64_t world, void* offset)
 {
     for (int i = 0; i < m_actions_m_size; ++i) {
-        ChildVisitor* child = m_actions_m_data[i];
-        child->unk48(offset);
+        hknpAction* child = m_actions_m_data[i];
+        child->onWorldShifted(offset);
     }
 }
 }   // namespace ns_hknpActionManagerEx_onWorldShifted
@@ -981,10 +981,10 @@ void* hkSignal2_subscribe_hknpBodyId_hknpActionManagerEx(Signal* signal, void* o
 // @f4 0x1414d61b0
 namespace ns_hkArray_hkRefPtr_hknpAction_hkContainerHeapAllocator_dtor {
 // An object whose reference count lives in the low half of the word at +8.
-struct RefCountedObject {
+struct hkReferencedObject {
     virtual void Unk00();
     virtual void Unk08();
-    virtual void Unk10();
+    virtual void getClassType();
     virtual void DeleteThis();
 
     uint16_t refCount;
@@ -992,29 +992,29 @@ struct RefCountedObject {
 };
 
 // The allocator that owns the array's block.
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void Deallocate(void* block, uint32_t size);
 };
 
-extern Allocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 // An array of reference-counted pointers with a capacity whose top bit marks a block it does not own.
 struct PointerArray {
-    RefCountedObject** data;
+    hkReferencedObject** data;
     int32_t size;
     int32_t capacity;
 };
 
 void hkArray_hkRefPtr_hknpAction_hkContainerHeapAllocator_dtor(PointerArray* array)
 {
-    RefCountedObject** items = array->data;
+    hkReferencedObject** items = array->data;
     for (int i = array->size - 1; i >= 0; --i) {
-        RefCountedObject*& slot = items[i];
-        RefCountedObject* object = slot;
+        hkReferencedObject*& slot = items[i];
+        hkReferencedObject* object = slot;
         if (object && object->unk0A != 0) {
             long* word = (long*)&object->refCount;
             long oldValue;
@@ -1031,7 +1031,7 @@ void hkArray_hkRefPtr_hknpAction_hkContainerHeapAllocator_dtor(PointerArray* arr
     }
     array->size = 0;
     if (array->capacity >= 0) {
-        Allocator* allocator = &hkContainerHeapAllocator_s_alloc;
+        hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
         allocator->Deallocate(array->data, (array->capacity & 0x3FFFFFFF) * 8);
     }
     array->data = 0;
@@ -1398,8 +1398,8 @@ struct ThreadBlock {
 class Dispatcher {
 public:
     virtual void unknown00();
-    virtual void unknown08();
-    virtual void Dispatch(void* owner, uint32_t value);  // 0x10
+    virtual void blockAlloc();
+    virtual void blockFree(void* owner, uint32_t value);  // 0x10
 };
 
 // One request with an optional explicit value.  src: reasoned name
@@ -1415,7 +1415,7 @@ void Request_Submit(Request* p, uint64_t nbytes)
     uint16_t own = p->value;
     uint64_t effective = own == 0xffff ? nbytes : own;
     ThreadBlock* block = (ThreadBlock*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    block->dispatcher->Dispatch(p, (uint32_t)effective);
+    block->dispatcher->blockFree(p, (uint32_t)effective);
 }
 }   // namespace ns_hknpActionManager_operator_delete
 
@@ -1647,11 +1647,11 @@ struct TlsContext
     void* unk58;
 };
 
-struct TlsManager
+struct hkMemoryAllocator
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10(void* object, uint32_t value);
+    virtual void blockAlloc();
+    virtual void blockFree(void* object, uint32_t value);
 };
 
 struct hknpActionManager
@@ -1675,8 +1675,8 @@ hknpActionManager* hknpActionManager_scalar_deleting_dtor(hknpActionManager* obj
             value = field;
 
         TlsContext* ctx = (TlsContext*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        TlsManager* manager = *(TlsManager**)&ctx->unk58;
-        manager->unk10(object, value);
+        hkMemoryAllocator* manager = *(hkMemoryAllocator**)&ctx->unk58;
+        manager->blockFree(object, value);
     }
 
     return object;
@@ -1737,8 +1737,8 @@ class ListNode
 {
 public:
     virtual ~ListNode();
-    virtual void unknown008();
-    virtual void unknown010(void* argument);
+    virtual void matchMethod();
+    virtual void call(void* argument);
 
     union
     {
@@ -1770,7 +1770,7 @@ void NodeList::hkSignal1_hknpAction_fire_hknpActionManager(void* p0)
         }
         else
         {
-            node->unknown010(p0);
+            node->call(p0);
             if (node->flags & 3)
             {
                 delete node;
@@ -1994,25 +1994,25 @@ public:
 };
 
 // Memory allocator interface.
-class MemoryAllocator
+class hkMemoryAllocator
 {
 public:
     virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void BufFree(void* memory, int size);
 };
 
 // Heap allocator for container storage.
-class ContainerAllocator : public MemoryAllocator
+class ContainerAllocator : public hkMemoryAllocator
 {
 };
 
 extern ContainerAllocator hkContainerHeapAllocator_s_alloc;
 
 // The allocator container storage comes from.
-inline MemoryAllocator& ContainerHeap()
+inline hkMemoryAllocator& ContainerHeap()
 {
     return hkContainerHeapAllocator_s_alloc;
 }
@@ -2065,8 +2065,8 @@ class ListNode
 {
 public:
     virtual ~ListNode();
-    virtual void unknown008();
-    virtual void unknown010(void* argument);
+    virtual void matchMethod();
+    virtual void call(void* argument);
 
     union
     {
@@ -2098,7 +2098,7 @@ void NodeList::hkSignal1_hknpAction_fire_hknpActionManager_2(void* p0)
         }
         else
         {
-            node->unknown010(p0);
+            node->call(p0);
             if (node->flags & 3)
             {
                 delete node;

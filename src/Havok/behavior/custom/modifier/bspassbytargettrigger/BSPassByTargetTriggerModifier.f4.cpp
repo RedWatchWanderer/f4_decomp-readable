@@ -16,7 +16,7 @@ class Shared
 public:
     virtual void v0();
     virtual void v1();
-    virtual void v2();
+    virtual void getClassType();
     virtual void Destroy();
 
     union

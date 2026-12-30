@@ -225,7 +225,7 @@ GradientRamp::GradientRamp(const GradientRecord *records, unsigned recordCount,
 // @f4 0x142366f80
 namespace ns_Scaleform_Render_GradientData_dtor {
 uint64_t Scaleform_RefCountImplCore_dtor(uint64_t);
-class DispatchInterface_26 {
+class MemoryHeap {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -252,7 +252,7 @@ uint64_t Scaleform_Render_GradientData_dtor(uint64_t self)
     if (!(value61 == 0)) {
         const uint64_t value281 = Scaleform_Memory_pGlobalHeap;
         const uint64_t value351 = *reinterpret_cast<const uint64_t*>(value281);
-        reinterpret_cast<DispatchInterface_26*>(value281)->Invoke(value61);
+        reinterpret_cast<MemoryHeap*>(value281)->Invoke(value61);
     }
     return Scaleform_RefCountImplCore_dtor(self);
 }
@@ -432,7 +432,7 @@ void* Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountImpl_257(void*
 // @f4 0x142367170
 namespace ns_Scaleform_Render_GradientData_scalar_deleting_dtor {
 struct GradientData;
-struct Object2;
+struct MemoryHeap;
 
 struct GradientData
 {
@@ -441,7 +441,7 @@ struct GradientData
     void* m18; // +0x18
 };
 
-struct Object2
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -458,7 +458,7 @@ struct Object2
     virtual void vf12(void*);
 };
 
-extern Object2* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_Render_GradientData_vftable[];
 void Scaleform_RefCountImplCore_dtor(GradientData*);
 
@@ -482,7 +482,7 @@ GradientData* Scaleform_Render_GradientData_scalar_deleting_dtor(GradientData* a
 // @f4 0x1423671d0
 namespace ns_Scaleform_Render_GradientImage_scalar_deleting_dtor {
 struct GradientImage;
-class Type;
+class MemoryHeap;
 
 struct GradientImage
 {
@@ -492,7 +492,7 @@ struct GradientImage
 	unsigned __int64 u30;
 };
 
-class Type
+class MemoryHeap
 {
 
 public:
@@ -512,7 +512,7 @@ public:
 };
 
 extern char Scaleform_Render_GradientImage_vftable[];
-extern Type* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_Render_PrimitiveFillManager_removeGradient(unsigned __int64, GradientImage*);
 void Scaleform_RefCountImpl_Release(unsigned __int64);
 void Scaleform_Render_Image_dtor(GradientImage*);
@@ -1655,27 +1655,27 @@ uint64_t Scaleform_Render_Matrix2x4_float_SetParlToRect(uint64_t self, uint64_t 
 
 // @f4 0x1423682d0
 namespace ns_Scaleform_Render_GradientData_SetRecordCount {
-class MemoryRouter
+class MemoryHeap
 {
 public:
     virtual void V00();
-    virtual void V01();
-    virtual void V02();
-    virtual void V03();
-    virtual void V04();
-    virtual void V05();
-    virtual void V06();
-    virtual void V07();
-    virtual void V08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void V09();
     virtual void* Alloc(unsigned __int64 size, const int* pAlignment);
-    virtual void V11();
+    virtual void Realloc();
     virtual void Free(void* p);
     virtual void V13();
     virtual void* AllocAutoHeap(const void* p, unsigned __int64 size, const int* pAlignment);
 };
 
-extern MemoryRouter* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 namespace Scaleform
 {

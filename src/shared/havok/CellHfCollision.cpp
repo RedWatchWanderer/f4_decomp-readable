@@ -257,10 +257,10 @@ struct TESFile {
     unsigned int m_actualChunkSize;
 };
 
-struct PoolEntry {
+struct hkReferencedObject {
     virtual void Reserved0();
     virtual void Reserved1();
-    virtual void Reserved2();
+    virtual void getClassType();
     virtual void Destroy();
     volatile long refAndFlags;
 };
@@ -268,10 +268,10 @@ struct PoolEntry {
 void MemoryManager_AutoScrapBuffer_ctor_uint64(char**, unsigned int, unsigned int);
 void MemoryManager_AutoScrapBuffer_dtor(char**);
 bool TESFile_GetChunkData_uint(TESFile*, void*, unsigned int);
-PoolEntry* hkSerializeUtil_loadObject_hknpShape(char*, unsigned int, int);
-void BSTArray_hkRefPtr_hknpShape_BSTArrayHeapAllocator_Add_hkRefPtr_hknpShape(Sink*, PoolEntry**);
+hkReferencedObject* hkSerializeUtil_loadObject_hknpShape(char*, unsigned int, int);
+void BSTArray_hkRefPtr_hknpShape_BSTArrayHeapAllocator_Add_hkRefPtr_hknpShape(Sink*, hkReferencedObject**);
 
-static void AddRef(PoolEntry* p)
+static void AddRef(hkReferencedObject* p)
 {
     if (p && (((unsigned short*)&p->refAndFlags)[1] != 0)) {
         long old, desired;
@@ -282,7 +282,7 @@ static void AddRef(PoolEntry* p)
     }
 }
 
-static void Release(PoolEntry* p)
+static void Release(hkReferencedObject* p)
 {
     if (p && (((unsigned short*)&p->refAndFlags)[1] != 0)) {
         long old, desired;
@@ -301,9 +301,9 @@ void CellHfCollision_LoadChunkData(TESFile& reader, Sink* arLoadHfDataA)
     char* buffer;
     MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, size, 8);
     TESFile_GetChunkData_uint(&reader, buffer, size);
-    PoolEntry* entry = hkSerializeUtil_loadObject_hknpShape(buffer, size, 0);
+    hkReferencedObject* entry = hkSerializeUtil_loadObject_hknpShape(buffer, size, 0);
     AddRef(entry);
-    PoolEntry* argument = entry;
+    hkReferencedObject* argument = entry;
     BSTArray_hkRefPtr_hknpShape_BSTArrayHeapAllocator_Add_hkRefPtr_hknpShape(arLoadHfDataA, &argument);
     Release(entry);
     MemoryManager_AutoScrapBuffer_dtor(&buffer);
@@ -312,7 +312,7 @@ void CellHfCollision_LoadChunkData(TESFile& reader, Sink* arLoadHfDataA)
 
 // @f4 0x14005cc80
 namespace ns_CellHfCollision_lambda_99ec5571_operator_call {
-class DispatchInterface_4a {
+class NiCollisionObject {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -354,12 +354,12 @@ public:
     virtual void ReservedSlot37() = 0;
     virtual void ReservedSlot38() = 0;
     virtual void ReservedSlot39() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t SetSceneGraphObject(uint64_t) = 0;
 };
-class DispatchInterface_2f {
+class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 
 uint32_t CellHfCollision_lambda_99ec5571_operator_call(uint64_t self, uint64_t pcolObj)
@@ -372,7 +372,7 @@ uint32_t CellHfCollision_lambda_99ec5571_operator_call(uint64_t self, uint64_t p
             const uint32_t atomicValue381 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value151 + 0x8)->fetch_sub(1) - 1);
             if (!(atomicValue381 != 0)) {
                 const uint64_t value441 = *reinterpret_cast<const uint64_t*>(value151);
-                reinterpret_cast<DispatchInterface_2f*>(value151)->Invoke();
+                reinterpret_cast<NiRefObject*>(value151)->DeleteThis();
             }
         }
         const uint64_t value501 = *reinterpret_cast<const uint64_t*>(value61 + 0x100);
@@ -380,7 +380,7 @@ uint32_t CellHfCollision_lambda_99ec5571_operator_call(uint64_t self, uint64_t p
             const uint64_t value621 = *reinterpret_cast<const uint64_t*>(value501 + 0x10);
             if (!(value621 == value61)) {
                 const uint64_t value681 = *reinterpret_cast<const uint64_t*>(value501);
-                reinterpret_cast<DispatchInterface_4a*>(value501)->Invoke(value61);
+                reinterpret_cast<NiCollisionObject*>(value501)->SetSceneGraphObject(value61);
             }
         }
     }
@@ -390,7 +390,7 @@ uint32_t CellHfCollision_lambda_99ec5571_operator_call(uint64_t self, uint64_t p
 
 // @f4 0x14005ccf0
 namespace ns_CellHfCollision_lambda_99ec5571_helper_func_cdecl {
-class DispatchInterface_4a {
+class NiCollisionObject {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -432,12 +432,12 @@ public:
     virtual void ReservedSlot37() = 0;
     virtual void ReservedSlot38() = 0;
     virtual void ReservedSlot39() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t SetSceneGraphObject(uint64_t) = 0;
 };
-class DispatchInterface_2f {
+class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 
 uint32_t CellHfCollision_lambda_99ec5571_helper_func_cdecl(uint64_t pcolObj)
@@ -450,7 +450,7 @@ uint32_t CellHfCollision_lambda_99ec5571_helper_func_cdecl(uint64_t pcolObj)
             const uint32_t atomicValue381 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value151 + 0x8)->fetch_sub(1) - 1);
             if (!(atomicValue381 != 0)) {
                 const uint64_t value441 = *reinterpret_cast<const uint64_t*>(value151);
-                reinterpret_cast<DispatchInterface_2f*>(value151)->Invoke();
+                reinterpret_cast<NiRefObject*>(value151)->DeleteThis();
             }
         }
         const uint64_t value501 = *reinterpret_cast<const uint64_t*>(value61 + 0x100);
@@ -458,7 +458,7 @@ uint32_t CellHfCollision_lambda_99ec5571_helper_func_cdecl(uint64_t pcolObj)
             const uint64_t value621 = *reinterpret_cast<const uint64_t*>(value501 + 0x10);
             if (!(value621 == value61)) {
                 const uint64_t value681 = *reinterpret_cast<const uint64_t*>(value501);
-                reinterpret_cast<DispatchInterface_4a*>(value501)->Invoke(value61);
+                reinterpret_cast<NiCollisionObject*>(value501)->SetSceneGraphObject(value61);
             }
         }
     }
@@ -586,7 +586,7 @@ int CellHfCollision_lambda_c751aa84_helper_func_cdecl(bhkNPCollisionObject* pcol
 
 // @f4 0x14005cdd0
 namespace ns_CellHfCollision_lambda_d499f39c_operator_call {
-class DispatchInterface_21 {
+class NiCollisionObject {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -628,7 +628,7 @@ public:
     virtual void ReservedSlot37() = 0;
     virtual void ReservedSlot38() = 0;
     virtual void ReservedSlot39() = 0;
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual uint64_t SetSceneGraphObject(uint32_t) = 0;
 };
 typedef uint64_t (*MemberCallback_30)(uint64_t, uint64_t);
 class DispatchInterface_3f {
@@ -673,17 +673,17 @@ public:
     virtual void ReservedSlot37() = 0;
     virtual void ReservedSlot38() = 0;
     virtual void ReservedSlot39() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t SetSceneGraphObject(uint64_t) = 0;
 };
 
 uint32_t CellHfCollision_lambda_d499f39c_operator_call(uint64_t self, uint64_t pcolObj)
 {
     const uint64_t value181 = *reinterpret_cast<const uint64_t*>(pcolObj + 0x10);
-    reinterpret_cast<DispatchInterface_21*>(pcolObj)->Invoke(0);
+    reinterpret_cast<NiCollisionObject*>(pcolObj)->SetSceneGraphObject(0);
     const uint64_t value391 = *reinterpret_cast<const uint64_t*>(pcolObj);
     const uint64_t value421 = *reinterpret_cast<const uint64_t*>(self);
     (*reinterpret_cast<const MemberCallback_30*>(value391 + 0x170))(pcolObj, value421);
-    reinterpret_cast<DispatchInterface_3f*>(pcolObj)->Invoke(value181);
+    reinterpret_cast<DispatchInterface_3f*>(pcolObj)->SetSceneGraphObject(value181);
     return BSContainer::Continue;
 }
 }   // namespace ns_CellHfCollision_lambda_d499f39c_operator_call
@@ -696,21 +696,21 @@ struct Bound
     __m128 max;
 };
 
-struct Shape
+struct hknpShape
 {
     virtual void v00();
     virtual void v01();
-    virtual void v02();
-    virtual void v03();
-    virtual void v04();
-    virtual void v05();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void getType();
+    virtual void calcSize();
     virtual void GetBound(void* node, Bound* out);
 };
 
 struct Node
 {
     char pad00[0x48];
-    Shape* shape;     // 0x48
+    hknpShape* shape;     // 0x48
 };
 
 Node* bhkNPCollisionObject_GetBody(void* object);
@@ -766,11 +766,11 @@ uint32_t BSTArray_Add_NiPointer_bhkNPCollisionObject(Outer_cea0* self, void* obj
 namespace ns_BSTArray_hkRefPtr_hknpShape_BSTArrayHeapAllocator_Add_hkRefPtr_hknpShape {
 extern "C" long _InterlockedCompareExchange(long*, long, long);
 
-class RObj {
+class hkReferencedObject {
 public:
     virtual void Unk0();
     virtual void Unk1();
-    virtual void Unk2();
+    virtual void getClassType();
     virtual void Destroy();
     union RefCountWord {
         uint32_t value;
@@ -784,15 +784,15 @@ struct ArrayContainer {
     BSTArrayBase array;
 };
 
-extern "C" void BSTArray_ConstructItems_hknpShape(ArrayContainer* container, uint32_t index, uint32_t count, RObj** object);
+extern "C" void BSTArray_ConstructItems_hknpShape(ArrayContainer* container, uint32_t index, uint32_t count, hkReferencedObject** object);
 
-uint32_t BSTArray_hkRefPtr_hknpShape_BSTArrayHeapAllocator_Add_hkRefPtr_hknpShape(ArrayContainer* container, RObj** aP0)
+uint32_t BSTArray_hkRefPtr_hknpShape_BSTArrayHeapAllocator_Add_hkRefPtr_hknpShape(ArrayContainer* container, hkReferencedObject** aP0)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&container->allocator);
     uint32_t index = container->array.AddUninitialized(functor, container->allocator.capacity, 8);
 
     if (index != 0xFFFFFFFFu) {
-        RObj* object = *aP0;
+        hkReferencedObject* object = *aP0;
         if (object != nullptr) {
             if (object->refCount.memSizeAndFlags != 0) {
                 uint32_t oldValue;
@@ -803,11 +803,11 @@ uint32_t BSTArray_hkRefPtr_hknpShape_BSTArrayHeapAllocator_Add_hkRefPtr_hknpShap
                 } while (_InterlockedCompareExchange((long*)&object->refCount.value, (long)newValue, (long)oldValue) != (long)oldValue);
             }
         }
-        RObj* stored = *aP0;
+        hkReferencedObject* stored = *aP0;
         BSTArray_ConstructItems_hknpShape(container, index, 1, &stored);
     }
 
-    RObj* oldObject = *aP0;
+    hkReferencedObject* oldObject = *aP0;
     if (oldObject != nullptr) {
         if (oldObject->refCount.memSizeAndFlags != 0) {
             uint32_t oldValue;
@@ -867,22 +867,22 @@ struct Bounds
     __m128 hi;
 };
 
-class BoundSource
+class hknpShape
 {
 public:
     virtual void Dummy00();
     virtual void Dummy08();
-    virtual void Dummy10();
-    virtual void Dummy18();
-    virtual void Dummy20();
-    virtual void Dummy28();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void getType();
+    virtual void calcSize();
     virtual void GetBounds(void* node, Bounds* out);
 };
 
 struct Node
 {
     char pad00[0x48];
-    BoundSource* source; // 0x48
+    hknpShape* source; // 0x48
 };
 
 struct ObjList
@@ -1354,13 +1354,13 @@ hknpShape* hkSerializeUtil_loadObject_hknpShape(const void* buf, int bufLen, hkS
 
 // @f4 0x14005d8b0
 namespace ns_hkObjectResource_stealContents_hknpShape {
-class DispatchInterface_1c {
+class hkBuiltinTypeRegistry {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t getTypeInfoRegistry() = 0;
 };
 uint64_t hknpShape_staticClass();
 uint64_t hkClass_getName(uint64_t);
@@ -1371,7 +1371,7 @@ extern uint64_t hkSingleton_hkBuiltinTypeRegistry_s_instance;
 void hkObjectResource_stealContents_hknpShape(uint64_t self)
 {
     const uint64_t value1 = hkSingleton_hkBuiltinTypeRegistry_s_instance;
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_1c*>(value1)->Invoke();
+    const uint64_t callResult1 = reinterpret_cast<hkBuiltinTypeRegistry*>(value1)->getTypeInfoRegistry();
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self);
     const uint64_t callResult2 = hknpShape_staticClass();
     const uint64_t callResult3 = hkClass_getName(callResult2);
@@ -1714,7 +1714,7 @@ void hkArray::hkArray_unsigned_int_hkContainerHeapAllocator_dtor()
 
 // @f4 0x14005e080
 namespace ns_hkArray_hknpMinMaxQuadTree_MinMaxLevel_hkContainerHeapAllocator_dtor {
-struct HavokAllocator
+struct hkMemoryAllocator
 {
     virtual void AllocateBlock();
     virtual void FreeBlock();
@@ -1723,7 +1723,7 @@ struct HavokAllocator
     virtual void FreeBuffer(void* memory, uint32_t bytes);
 };
 
-extern HavokAllocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 template <class T>
 struct HavokArray
@@ -1738,7 +1738,7 @@ struct HavokArray
         size = 0;
         if (capacity >= 0)
         {
-            HavokAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
+            hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
             allocator->FreeBuffer(data, (capacity & 0x3fffffff) * static_cast<uint32_t>(sizeof(T)));
         }
         data = 0;
@@ -1823,18 +1823,18 @@ struct hkReferencedObject
     };
 };
 
-struct Allocator
+struct hkMemoryAllocator
 {
     virtual void unk00();
-    virtual void unk01();
-    virtual void unk02();
-    virtual void unk03();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void Free(void* block, int32_t size); // slot 4
 };
 
-extern Allocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-inline Allocator& GetAllocator()
+inline hkMemoryAllocator& GetAllocator()
 {
     return hkContainerHeapAllocator_s_alloc;
 }
@@ -2323,7 +2323,7 @@ void IndexArrays::hknpSparseCompactMap_unsigned_short_dtor() {
 // @f4 0x14005e810
 namespace ns_hknpMinMaxQuadTree_MinMaxLevel_dtor {
 // The heap every buffer's block comes from: an object with a virtual free entry.
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -2332,7 +2332,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-extern Allocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 // Frees the buffer's block and marks the buffer empty.
 void hknpMinMaxQuadTree_MinMaxLevel_dtor(ValueBuffer* buffer)
@@ -2342,7 +2342,7 @@ void hknpMinMaxQuadTree_MinMaxLevel_dtor(ValueBuffer* buffer)
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
-        Allocator* allocator = &hkContainerHeapAllocator_s_alloc;
+        hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
         allocator->Deallocate(buffer->data, bytes);
     }
     buffer->data = 0;
@@ -2485,20 +2485,20 @@ void* hknpHeightFieldShape_dtor(char* self)
 // @f4 0x14005e9e0
 namespace ns_hknpMinMaxQuadTree_dtor {
 // Allocator interface; only the release slot is used here.
-struct Allocator
+struct hkMemoryAllocator
 {
     virtual void Reserved0();
-    virtual void Reserved1();
-    virtual void Reserved2();
-    virtual void Reserved3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void Free(void* memory, uint32_t size);
 };
 
-extern Allocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 inline void ReleaseMemory(void* memory, uint32_t size)
 {
-    Allocator* allocator = &hkContainerHeapAllocator_s_alloc;
+    hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
     allocator->Free(memory, size);
 }
 
@@ -2598,17 +2598,17 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-struct VirtualObject
+struct hkMemoryAllocator
 {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010(void* object, unsigned int size);
+    virtual void blockAlloc();
+    virtual void blockFree(void* object, unsigned int size);
 };
 
 struct ThreadData
 {
     uint8_t unknown000[0x58];
-    VirtualObject* unknown058;
+    hkMemoryAllocator* unknown058;
 };
 
 void hknpMinMaxQuadTree_MinMaxLevel_operator_delete(void* p)
@@ -2618,7 +2618,7 @@ void hknpMinMaxQuadTree_MinMaxLevel_operator_delete(void* p)
     ThreadData* threadData = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     unsigned int size = 0x18;
     void* target = p;
-    threadData->unknown058->unknown010(target, size);
+    threadData->unknown058->blockFree(target, size);
 }
 }   // namespace ns_hknpMinMaxQuadTree_MinMaxLevel_operator_delete
 
@@ -2658,11 +2658,11 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
 // Stand-ins (Q5 flagged until include/ has the classes).
-class DispatchTarget {
+class hkMemoryAllocator {
 public:
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2(void*, uint32_t);
+    virtual void blockAlloc();
+    virtual void blockFree(void*, uint32_t);
 };
 
 class Cls {
@@ -2682,8 +2682,8 @@ void Cls::hknpHeightFieldShape_operator_delete(uint64_t nbytes)
         idx = w;
     }
     void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    DispatchTarget* tgt = *(DispatchTarget**)((char*)tls + 0x58);
-    tgt->Slot2(this, (uint32_t)idx);
+    hkMemoryAllocator* tgt = *(hkMemoryAllocator**)((char*)tls + 0x58);
+    tgt->blockFree(this, (uint32_t)idx);
 }
 }   // namespace ns_hknpHeightFieldShape_operator_delete
 
@@ -2709,11 +2709,11 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
 // Stand-ins (Q5 flagged until include/ has the classes).
-class DispatchTarget {
+class hkMemoryAllocator {
 public:
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2(void*, uint32_t);
+    virtual void blockAlloc();
+    virtual void blockFree(void*, uint32_t);
 };
 
 class Cls {
@@ -2733,8 +2733,8 @@ void Cls::hknpPhysicsSystemData_operator_delete(uint64_t nbytes)
         idx = w;
     }
     void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    DispatchTarget* tgt = *(DispatchTarget**)((char*)tls + 0x58);
-    tgt->Slot2(this, (uint32_t)idx);
+    hkMemoryAllocator* tgt = *(hkMemoryAllocator**)((char*)tls + 0x58);
+    tgt->blockFree(this, (uint32_t)idx);
 }
 }   // namespace ns_hknpPhysicsSystemData_operator_delete
 
@@ -2865,11 +2865,11 @@ namespace ns_hknpMinMaxQuadTree_MinMaxLevel_scalar_deleting_dtor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
-struct HeapAlloc {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
@@ -2877,7 +2877,7 @@ extern "C" void* hkContainerHeapAllocator_s_alloc[];
 
 struct TlsAlloc {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
@@ -2892,7 +2892,7 @@ hkArr* target(hkArr* self, uint32_t flags) {
     uint32_t cap = self->capAndFlags;
     self->size = 0;
     if ((cap & 0x80000000u) == 0) {
-        reinterpret_cast<HeapAlloc*>(hkContainerHeapAllocator_s_alloc)->Free(self->data, static_cast<uint32_t>((cap & 0x3fffffffu) * sizeof(uint32_t)));
+        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->Free(self->data, static_cast<uint32_t>((cap & 0x3fffffffu) * sizeof(uint32_t)));
     }
     self->data = nullptr;
     self->capAndFlags = 0x80000000u;
@@ -2940,15 +2940,15 @@ namespace ns_hknpBSHeightFieldShape_scalar_deleting_dtor {
 extern uint8_t hknpBSHeightFieldShape_vftable;
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
-struct Vtable {
+struct hkMemoryAllocator {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10(void* object, uint32_t size);
+    virtual void blockAlloc();
+    virtual void blockFree(void* object, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Vtable* unk58;
+    hkMemoryAllocator* unk58;
 };
 
 struct hknpBSHeightFieldShape {
@@ -2979,8 +2979,8 @@ hknpBSHeightFieldShape* hknpBSHeightFieldShape_scalar_deleting_dtor(hknpBSHeight
             size = stored;
 
         TlsBlock* tls = (TlsBlock*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        Vtable* vt = tls->unk58;
-        vt->unk10(object, size);
+        hkMemoryAllocator* vt = tls->unk58;
+        vt->blockFree(object, size);
     }
 
     return object;
@@ -3027,15 +3027,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkStringPtr_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 // src: PC_PDB_2019 0x14005f230
@@ -3055,15 +3055,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hknpPhysicsSystemData_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 // src: PC_PDB_2019 0x14005f280
@@ -3132,7 +3132,7 @@ unsigned int BSTArray::AddUninitialized()
 namespace ns_BSTArray_NiPointer_bhkNPCollisionObject_BSTArrayHeapAllocator_Clear {
 struct Object;
 struct Object2;
-struct Object3;
+struct NiRefObject;
 
 struct Object
 {
@@ -3143,14 +3143,14 @@ struct Object
 
 struct Object2
 {
-    Object3* m0; // +0x0
+    NiRefObject* m0; // +0x0
 };
 
-struct Object3
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1();
-    int m8; // +0x8
+    virtual void DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -3172,11 +3172,11 @@ void BSTArray_NiPointer_bhkNPCollisionObject_BSTArrayHeapAllocator_Clear(Object*
             {
                 if (cur->m0 != 0)
                 {
-                    Object3* value5 = cur->m0;
-                    long count0 = _InterlockedDecrement((long*)&cur->m0->m8);
+                    NiRefObject* value5 = cur->m0;
+                    long count0 = _InterlockedDecrement((long*)&cur->m0->m_uiRefCount);
                     if (count0 == 0)
                     {
-                        value5->vf1();
+                        value5->DeleteThis();
                     }
                 }
                 cur = (Object2*)((uint8_t*)cur + 0x8);
@@ -4096,7 +4096,7 @@ template void hkArray<unsigned short, hkContainerHeapAllocator>::clearAndDealloc
 // @f4 0x1400601a0
 namespace ns_hkArray_unsigned_int_hkContainerHeapAllocator_clearAndDeallocate {
 // The heap every buffer's block comes from: an object with a virtual free entry.
-class Object {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -4105,7 +4105,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-extern Object hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 // Frees the buffer's block and marks the buffer empty.
 void hkArray_unsigned_int_hkContainerHeapAllocator_clearAndDeallocate(ValueBuffer* buffer)
@@ -4115,7 +4115,7 @@ void hkArray_unsigned_int_hkContainerHeapAllocator_clearAndDeallocate(ValueBuffe
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
-        Object* allocator = &hkContainerHeapAllocator_s_alloc;
+        hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
         allocator->Deallocate(buffer->data, bytes);
     }
     buffer->data = 0;
@@ -4130,9 +4130,9 @@ class hkContainerHeapAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 
@@ -4204,16 +4204,16 @@ namespace ns_hkArray_hknpMotionCinfo_hkContainerHeapAllocator_clearAndDeallocate
 // addr: 0x1400603a0
 // src: reasoned name
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
-extern Allocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 struct Buffer {
     void* data;
@@ -4229,8 +4229,8 @@ void hkArray_hknpMotionCinfo_hkContainerHeapAllocator_clearAndDeallocate(Buffer*
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 0x70;
-        Allocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->unk20(buffer->data, bytes);
+        hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
+        allocator->bufFree(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -4376,9 +4376,9 @@ class hkContainerHeapAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 
@@ -4438,9 +4438,9 @@ class hkContainerHeapAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 

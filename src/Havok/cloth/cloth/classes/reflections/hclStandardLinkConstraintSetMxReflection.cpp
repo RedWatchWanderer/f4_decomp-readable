@@ -19,14 +19,14 @@ void cleanupLoadedObjecthclStandardLinkConstraintSetMxSingle()
 namespace ns_cleanupLoadedObjecthclStandardLinkConstraintSetMx {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hclStandardLinkConstraintSetMx;
 
-struct Object
+struct hclStandardLinkConstraintSetMx
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthclStandardLinkConstraintSetMx(Object* p)
+void cleanupLoadedObjecthclStandardLinkConstraintSetMx(hclStandardLinkConstraintSetMx* p)
 {
     p->vf0(0);
 }
@@ -141,8 +141,8 @@ void hkArray_dtor_hclStandardLinkConstraintSetMx_Single(PhysicsArrayStorage* arr
 // @f4 0x141e02780
 namespace ns_hclStandardLinkConstraintSetMx_dtor {
 // Reference: saved FNV hkxattributeholder.cpp two-array cleanup; own task0848 allocator helper; target strides16/256 and global allocator.
-struct Allocator {virtual void slot0();virtual void slot1();virtual void slot2();virtual void slot3();virtual void ReturnMemory(void*,unsigned);};extern Allocator hkContainerHeapAllocator_s_alloc;
-template<class T>struct Array {T* data;int count;unsigned capacity;void Clear(Allocator* allocator){count=0;if((capacity&0x80000000)==0)allocator->ReturnMemory(data,(capacity&0x3fffffff)*sizeof(T));data=0;capacity=0x80000000;}};
+struct hkMemoryAllocator {virtual void slot0();virtual void blockAlloc();virtual void blockFree();virtual void bufAlloc();virtual void ReturnMemory(void*,unsigned);};extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
+template<class T>struct Array {T* data;int count;unsigned capacity;void Clear(hkMemoryAllocator* allocator){count=0;if((capacity&0x80000000)==0)allocator->ReturnMemory(data,(capacity&0x3fffffff)*sizeof(T));data=0;capacity=0x80000000;}};
 struct SmallEntry {unsigned __int64 field0,field8;};
 struct LargeEntry {unsigned __int64 field0;unsigned __int64 field8;unsigned __int64 field10;unsigned __int64 field18;unsigned __int64 field20;unsigned __int64 field28;unsigned __int64 field30;unsigned __int64 field38;unsigned __int64 field40;unsigned __int64 field48;unsigned __int64 field50;unsigned __int64 field58;unsigned __int64 field60;unsigned __int64 field68;unsigned __int64 field70;unsigned __int64 field78;unsigned __int64 field80;unsigned __int64 field88;unsigned __int64 field90;unsigned __int64 field98;unsigned __int64 fielda0;unsigned __int64 fielda8;unsigned __int64 fieldb0;unsigned __int64 fieldb8;unsigned __int64 fieldc0;unsigned __int64 fieldc8;unsigned __int64 fieldd0;unsigned __int64 fieldd8;unsigned __int64 fielde0;unsigned __int64 fielde8;unsigned __int64 fieldf0;unsigned __int64 fieldf8;};
 struct hclStandardLinkConstraintSetMx {void* field0;void* field8;void* field10;void* field18;Array<LargeEntry> first;Array<SmallEntry> second;void hclConstraintSet_dtor();void hclStandardLinkConstraintSetMx_dtor();};

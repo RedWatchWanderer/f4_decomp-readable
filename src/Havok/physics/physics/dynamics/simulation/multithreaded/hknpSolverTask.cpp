@@ -94,23 +94,23 @@ namespace ns_hkAllocateChunk_unsigned_int {
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
-class ChunkAllocator
+class hkMemoryAllocator
 {
 public:
     virtual void unknown000();
-    virtual int* unknown008(int size);
+    virtual int* blockAlloc(int size);
 };
 
 struct ThreadLocalStorage
 {
     uint8_t unknown000[0x58];
-    ChunkAllocator* unknown058;
+    hkMemoryAllocator* Pool_staminaPair_pPrev;
 };
 
 int* hkAllocateChunk_unsigned_int(int numberOfObjects, int cl)
 {
     ThreadLocalStorage* storage = (ThreadLocalStorage*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    return storage->unknown058->unknown008(numberOfObjects * 4);
+    return storage->Pool_staminaPair_pPrev->blockAlloc(numberOfObjects * 4);
 }
 }   // namespace ns_hkAllocateChunk_unsigned_int
 
@@ -155,25 +155,25 @@ void* hkAllocateStack_ushort(int n, const char*) {
 namespace ns_hkDeallocateChunk_unsigned_int {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
-class Allocator
+class hkMemoryAllocator
 {
 public:
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010(int* address, uint32_t size);
+    virtual void blockAlloc();
+    virtual void blockFree(int* address, uint32_t size);
 };
 
 struct ThreadData
 {
     uint8_t unknown000[0x58];
-    Allocator* allocator;
+    hkMemoryAllocator* allocator;
 };
 
 void hkDeallocateChunk_unsigned_int(int* ptr, int numberOfObjects, int cl)
 {
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    Allocator* allocator = data->allocator;
-    allocator->unknown010(ptr, numberOfObjects * 4);
+    hkMemoryAllocator* allocator = data->allocator;
+    allocator->blockFree(ptr, numberOfObjects * 4);
 }
 }   // namespace ns_hkDeallocateChunk_unsigned_int
 
@@ -339,9 +339,9 @@ class hkContainerHeapAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 
@@ -544,15 +544,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hknpSolverTask_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -939,9 +939,9 @@ class hkContainerHeapAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 

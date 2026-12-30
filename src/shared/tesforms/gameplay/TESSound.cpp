@@ -497,13 +497,13 @@ class TESFullName
 {
 public:
     virtual ~TESFullName();
-    virtual void fn01();
-    virtual void fn02();
-    virtual void fn03();
-    virtual void fn04();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void fn05();
     virtual void fn06();
-    virtual void fn07();
+    virtual void GetFullNameLength();
     virtual const char* GetFullName();                           // slot 8
     void TESFullName_LoadFullNameChunk(TESFile* file);                            // loads FULL
 
@@ -670,13 +670,13 @@ bool TESSound_SetFormEditorID(char* rcx, char* rdx)
 
 // @f4 0x140559e20
 namespace ns_TESSound_Clone3D {
-struct VObject {
+struct NiRefObject {
     virtual void Unk_00();
-    virtual void Unk_01();
+    virtual void DeleteThis();
 };
 struct VObject2 {
     virtual void Unk_00();
-    virtual void Unk_01();
+    virtual void DeleteThis();
 };
 struct NiPointer {
     __int64 ptr;
@@ -714,7 +714,7 @@ void TESSound::Clone3D(TESObjectREFR* apRequester, NiPointer& arsp3d)
         long count0 = _InterlockedDecrement((long*)((unsigned char*)ptr + 8));
         if (count0 == 0) {
             *(__int64*)ptr;
-            ((VObject*)ptr)->Unk_01();
+            ((NiRefObject*)ptr)->DeleteThis();
         }
     }
     if (bLoadMarkers_uValue_str != 0) {
@@ -742,7 +742,7 @@ void TESSound::Clone3D(TESObjectREFR* apRequester, NiPointer& arsp3d)
             long count1 = _InterlockedDecrement((long*)(ptr3 + 8));
             if (count1 == 0) {
                 *(__int64*)ptr3;
-                ((VObject2*)ptr3)->Unk_01();
+                ((VObject2*)ptr3)->DeleteThis();
             }
         }
     }

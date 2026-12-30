@@ -558,13 +558,13 @@ class TESFullName
 {
 public:
     virtual ~TESFullName();
-    virtual void fn01();
-    virtual void fn02();
-    virtual void fn03();
-    virtual void fn04();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void fn05();
     virtual void fn06();
-    virtual void fn07();
+    virtual void GetFullNameLength();
     virtual const char* GetFullName();                           // slot 8
     void LoadFullNameChunk(TESFile* file);                            // loads FULL
 
@@ -3081,12 +3081,12 @@ struct QueuedMagicItem
     uint8_t pad8c[0x34];
     unsigned char mc0; // +0xc0
     uint8_t padc1[0x7];
-    unsigned int mc8; // +0xc8
+    unsigned int BusyList; // +0xc8
     uint8_t padcc[0x4];
-    void* md0; // +0xd0
-    void* md8; // +0xd8
-    void* me0; // +0xe0
-    void* me8; // +0xe8
+    void* pArg; // +0xd0
+    void* pCallback; // +0xd8
+    void* pMagicItem; // +0xe0
+    void* pProjectileModel; // +0xe8
 };
 
 struct EffectSetting
@@ -3123,11 +3123,11 @@ void* QueuedMagicItem_ctor(QueuedMagicItem* apThis, MagicItem* apMagicItem, Effe
     apThis->m60 = BSQueuedResourceCollection_vftable_BSModelDB_IEntryDB;
     (&apThis->m88)[0] = 0x80000000;
     BSTArrayBase_ctor(&apThis->mc0);
-    apThis->mc8 = 0xffffffff;
+    apThis->BusyList = 0xffffffff;
     apThis->m0 = QueuedMagicItem_vftable_QueuedFile;
-    apThis->me0 = apMagicItem;
-    apThis->md0 = 0;
-    apThis->md8 = 0;
+    apThis->pMagicItem = apMagicItem;
+    apThis->pArg = 0;
+    apThis->pCallback = 0;
     apThis->m60 = QueuedMagicItem_vftable_BSResource;
     void* value3;
     if (apAVEffect != 0 && apAVEffect->data_pProjectileBase != 0)
@@ -3138,7 +3138,7 @@ void* QueuedMagicItem_ctor(QueuedMagicItem* apThis, MagicItem* apMagicItem, Effe
     {
         value3 = 0;
     }
-    apThis->me8 = value3;
+    apThis->pProjectileModel = value3;
     if (value3 != 0)
     {
         tmp.m0 = 0;
@@ -3472,7 +3472,7 @@ public:
 
 // A reference-counted object with its count at +0x30 that deletes itself through its first virtual (the deleting
 // destructor, flag 1 = free the memory) when the count reaches zero; DecRefCount returns the new count.
-class RefObjectCountAt30
+class IOTask
 {
 public:
 	virtual void* DeletingDestructor(unsigned int a_flags);
@@ -3486,11 +3486,11 @@ public:
 		return count;
 	}
 
-	void*         unk08;       // 08
-	void*         unk10;       // 10
-	void*         unk18;       // 18
-	void*         unk20;       // 20
-	void*         unk28;       // 28
+	void*         iKey;       // 08
+	void*         pLeft;       // 10
+	void*         pRight;       // 18
+	void*         ppRoot;       // 20
+	void*         uiParentAndBlack;       // 28
 	volatile long m_refCount;  // 30
 };
 
@@ -3500,29 +3500,29 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(MemoryManager* a_manager, int* a_state);
 
 // The constructor of the object created here (0xe0 bytes): takes the owner's word at +0x18 and pointer at +0x10.
-RefObjectCountAt30* AnimationSystemUtils_TESModelAndAnimationHandles_ctor(void* a_memory, unsigned int a_value, void* a_pointer);
+IOTask* AnimationSystemUtils_TESModelAndAnimationHandles_ctor(void* a_memory, unsigned int a_value, void* a_pointer);
 
 // An owner of a lazily created reference-counted object: the object pointer at +8, then the two values its
 // constructor is given.
 struct LazyObjectOwnereb500
 {
 	void*                         unk00;     // 00
-	NiPointer<RefObjectCountAt30> m_object;  // 08
+	NiPointer<IOTask> m_object;  // 08
 	void*                         m_pointer; // 10
 	unsigned int                  m_value;   // 18
 
-	NiPointer<RefObjectCountAt30>& BSAutoQueuedResourceCollection_operator_arrow_AnimationSystemUtils();
+	NiPointer<IOTask>& BSAutoQueuedResourceCollection_operator_arrow_AnimationSystemUtils();
 };
 
 // Returns the object, creating it on first use from the game's memory manager (set up first if needed).
-NiPointer<RefObjectCountAt30>& LazyObjectOwnereb500::BSAutoQueuedResourceCollection_operator_arrow_AnimationSystemUtils()
+NiPointer<IOTask>& LazyObjectOwnereb500::BSAutoQueuedResourceCollection_operator_arrow_AnimationSystemUtils()
 {
 	if (!m_object.m_object) {
 		if (MemoryManager_Instance_uiinitFence != 2)
 			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 		void* memory = MemoryManager_Instance_cbuffer.Allocate(0xe0, 0, false);
-		RefObjectCountAt30* object = memory ? AnimationSystemUtils_TESModelAndAnimationHandles_ctor(memory, m_value, m_pointer) : 0;
-		RefObjectCountAt30* old = m_object.m_object;
+		IOTask* object = memory ? AnimationSystemUtils_TESModelAndAnimationHandles_ctor(memory, m_value, m_pointer) : 0;
+		IOTask* old = m_object.m_object;
 		if (object != old) {
 			if (object) {
 				_InterlockedIncrement(&object->m_refCount);
@@ -3673,7 +3673,7 @@ struct PostFlushNotify {
     ~PostFlushNotify() throw() { BSResource_IEntryDB_PostFlushNotify_dtor(this); }
     void* vtable;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pNext;
     uint64_t unk18;
     uint64_t unk20;
 };
@@ -3685,7 +3685,7 @@ struct HandleArray {
         BSTArrayBase_dtor(&count);
     }
     uint64_t slot00;
-    uint64_t slot08;
+    uint64_t HandleA_pBuffer;
     uint64_t slot10;
     uint64_t slot18;
     uint64_t slot20;
@@ -4770,7 +4770,7 @@ namespace ns_PreloadCountVisitor_VisitWeapon {
 // Counts the objects it is asked about: bumps the running total.
 struct PreloadCountVisitor
 {
-    virtual void Unk00();
+    virtual void VisitModel();
     virtual void VisitWeapon();
 
     int count;                       // 0x08

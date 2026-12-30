@@ -465,14 +465,14 @@ ObjectRefHandle Actor_GetInteractionHandle_Actor::Actor_GetInteractionHandle()
 
 // @f4 0x140e0fa30
 namespace ns_Actor_SeatAvailableOnMount {
-struct Condition {
+struct TESObjectREFR {
     virtual void Vfunc0();
     virtual bool Evaluate(void* subject, void* extra);
 };
 
 struct Actor {
     char pad[0x50];
-    Condition condition;
+    TESObjectREFR condition;
 };
 
 
@@ -496,7 +496,7 @@ namespace ns_Actor_IsSeatOccupied {
 class BGSKeyword;
 extern BSSpinLock ExtraInteraction_Lock;
 
-struct Provider {
+struct TESObjectREFR {
     virtual void Dummy0();
     virtual bool Query(void* key, uint32_t flags);      // slot 1
 };
@@ -513,7 +513,7 @@ struct Capture {
 
 struct Actor {
     char pad00[0x50];
-    Provider provider;    // 0x50
+    TESObjectREFR provider;    // 0x50
 
     bool Actor_IsSeatOccupied(void* arg);
 };

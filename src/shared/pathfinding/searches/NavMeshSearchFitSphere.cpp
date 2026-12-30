@@ -95,7 +95,7 @@ void NavMeshSearchFitSphere_dtor(NavMeshSearchFitSphere* apThis)
 // @f4 0x1407861e0
 namespace ns_MakeUniqueID {
 // Reasoned: a 32-bit key: virtual 0x08 in the high half, the given 16 bits in the low half.
-class MakeUniqueID_Object
+class BSNavmesh
 {
 public:
     virtual void     Unk00();
@@ -104,7 +104,7 @@ public:
     uint32_t MakeUniqueID(uint16_t low);
 };
 
-uint32_t MakeUniqueID_Object::MakeUniqueID(uint16_t ausTriangle)
+uint32_t BSNavmesh::MakeUniqueID(uint16_t ausTriangle)
 {
     return (GetHigh() << 16) | ausTriangle;
 }
@@ -1435,10 +1435,10 @@ void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // An object kept alive by an intrusive reference count.
-struct RefCountedItem {
-    virtual ~RefCountedItem();
+struct BSNavmesh {
+    virtual ~BSNavmesh();
 
-    long refCount;  // 08
+    long uiRefCount;  // 08
 };
 
 // A BSTArray of reference-counted pointers.
@@ -1449,13 +1449,13 @@ struct RefCountedItemArray {
 
 void BSTArray_dtor_BSTSmartPointer_BSNavmesh(RefCountedItemArray* array)
 {
-    RefCountedItem** items = static_cast<RefCountedItem**>(array->allocator.data);
+    BSNavmesh** items = static_cast<BSNavmesh**>(array->allocator.data);
     if (items) {
         uint32_t count = array->base.size;
         if (count) {
             for (uint64_t i = count; i != 0; --i) {
-                RefCountedItem* item = *items;
-                if (item && _InterlockedDecrement(&item->refCount) == 0) {
+                BSNavmesh* item = *items;
+                if (item && _InterlockedDecrement(&item->uiRefCount) == 0) {
                     delete item;
                 }
                 ++items;
@@ -2485,21 +2485,21 @@ void BSFastNavmeshTriLocationArray::Clear(bool abFreeMemory)
 
 // @f4 0x140788500
 namespace ns_BSTArray_Clear_BSTSmartPointer_BSNavmesh {
-struct ReferencedObject
+struct BSNavmesh
 {
-    virtual ~ReferencedObject();
-    long referenceCount;
+    virtual ~BSNavmesh();
+    long uiRefCount;
 
     void Release()
     {
-        if (_InterlockedDecrement(&referenceCount) == 0)
+        if (_InterlockedDecrement(&uiRefCount) == 0)
             delete this;
     }
 };
 
 struct ObjectEntries
 {
-    ReferencedObject** entries;
+    BSNavmesh** entries;
     uint64_t allocationSize;
     uint32_t count;
 
@@ -2510,7 +2510,7 @@ void BSTArrayHeapAllocator_Deallocate(ObjectEntries* entries);
 
 void ObjectEntries::BSTArray_Clear_BSTSmartPointer_BSNavmesh(bool abFreeMemory)
 {
-    ReferencedObject** entry = entries;
+    BSNavmesh** entry = entries;
     if (entry)
     {
         const uint32_t size = count;
@@ -2519,7 +2519,7 @@ void ObjectEntries::BSTArray_Clear_BSTSmartPointer_BSNavmesh(bool abFreeMemory)
             size_t remaining = size;
             do
             {
-                ReferencedObject* object = *entry;
+                BSNavmesh* object = *entry;
                 if (object)
                     object->Release();
                 ++entry;

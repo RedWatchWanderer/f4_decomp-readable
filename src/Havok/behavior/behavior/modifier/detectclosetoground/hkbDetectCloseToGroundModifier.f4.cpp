@@ -53,12 +53,12 @@ extern unsigned long hkMemoryRouter_s_memoryRouter;     // hkMemoryRouter::s_mem
 
 
 
-class Shared
+class hkReferencedObject
 {
 public:
     virtual void v0();
     virtual void v1();
-    virtual void v2();
+    virtual void getClassType();
     virtual void Destroy();
 
     union
@@ -91,12 +91,12 @@ struct SharedRef
 {
     ~SharedRef() throw()
     {
-        Shared* s = shared;
+        hkReferencedObject* s = shared;
         if (s)
             s->Release();
         shared = 0;
     }
-    Shared* shared;
+    hkReferencedObject* shared;
 };
 
 // Stand-in for the base class (destructor hkbNode_dtor).

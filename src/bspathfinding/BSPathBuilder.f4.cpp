@@ -1077,8 +1077,8 @@ public:
 class IPathBuilderTracker {
 public:
   virtual void reserved0();
-  virtual void reserved1();
-  virtual void reserved2();
+  virtual void TrackMessageWithPathingLocation();
+  virtual void TrackMessage();
   virtual void ReportTriangles(const BSScrapArray<BSFastNavmeshTriLocation> &arNodes,
                                   const BSScrapArray<BSFastNavmeshEdgeHandle> &arLinks);
   void Message(const char *apFormatString, ...);

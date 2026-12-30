@@ -62,7 +62,7 @@ hkIArchive::hkIArchive(hkStreamReader* sb, hkBool bs) : hkReferencedObject(&hkIA
 namespace ns_hkIArchive_ctor_int {
 struct hkIArchive;
 struct Object2;
-struct Object3;
+struct hkMemoryAllocator;
 
 struct hkIArchive
 {
@@ -76,13 +76,13 @@ struct hkIArchive
 struct Object2
 {
     uint8_t pad0[0x58];
-    Object3* m58; // +0x58
+    hkMemoryAllocator* m58; // +0x58
 };
 
-struct Object3
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void* vf1(int);
+    virtual void* blockAlloc(int);
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
@@ -116,7 +116,7 @@ hkIArchive* hkIArchive_ctor_int(hkIArchive* apArg1, void* mem, int memSize, unsi
     (&apArg1->m10)[0] = 0;
     apArg1->m18 = byteswap;
     Object2* result = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    void* result2 = result->m58->vf1(0 + 0x28);
+    void* result2 = result->m58->blockAlloc(0 + 0x28);
     void* value4 = 0;
     if (result2 != 0)
     {
@@ -241,23 +241,23 @@ void hkIArchive::readRaw()
 // @f4 0x141941520
 namespace ns_hkIArchive_isOk {
 struct Object;
-struct Object2;
+struct hkStreamReader;
 struct Object3;
 struct Object4;
 
 struct Object
 {
     uint8_t pad0[0x10];
-    Object2* m10; // +0x10
+    hkStreamReader* m10; // +0x10
 };
 
-struct Object2
+struct hkStreamReader
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual Object3* vf4(void*);
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual Object3* isOk(void*);
 };
 
 struct Object3
@@ -276,7 +276,7 @@ void* hkIArchive_isOk(Object* apArg1, Object4* apArg2)
     __int64 tmp;
     if (apArg1->m10 != 0)
     {
-        if (apArg1->m10->vf4(&tmp)->m0 != 0)
+        if (apArg1->m10->isOk(&tmp)->m0 != 0)
         {
             apArg2->m0 = 1;
             return apArg2;

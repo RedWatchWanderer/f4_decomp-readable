@@ -742,25 +742,25 @@ void Scaleform_Render_D3D1x_SysVertexFormat_dtor(void* self) {
 
 // @f4 0x14233ad00
 namespace ns_Scaleform_Ptr_ID3D11InputLayout_operator_assign {
-struct ManagedObject
+struct IUnknown
 {
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
+    virtual void QueryInterface();
+    virtual void AddRef();
+    virtual void Release();
 };
 
 struct ObjectSlot
 {
-    ManagedObject* object;
+    IUnknown* object;
 };
 
-ObjectSlot* Scaleform_Ptr_ID3D11InputLayout_operator_assign(ObjectSlot* slot, ManagedObject* psrc)
+ObjectSlot* Scaleform_Ptr_ID3D11InputLayout_operator_assign(ObjectSlot* slot, IUnknown* psrc)
 {
     if (psrc)
-        psrc->unknown008();
-    ManagedObject* previous = slot->object;
+        psrc->AddRef();
+    IUnknown* previous = slot->object;
     if (previous)
-        previous->unknown010();
+        previous->Release();
     slot->object = psrc;
     return slot;
 }
@@ -768,25 +768,25 @@ ObjectSlot* Scaleform_Ptr_ID3D11InputLayout_operator_assign(ObjectSlot* slot, Ma
 
 // @f4 0x14233ad40
 namespace ns_Scaleform_Ptr_ID3D11PixelShader_operator_assign {
-struct ManagedObject
+struct IUnknown
 {
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
+    virtual void QueryInterface();
+    virtual void AddRef();
+    virtual void Release();
 };
 
 struct ObjectSlot
 {
-    ManagedObject* object;
+    IUnknown* object;
 };
 
-ObjectSlot* Scaleform_Ptr_ID3D11PixelShader_operator_assign(ObjectSlot* slot, ManagedObject* psrc)
+ObjectSlot* Scaleform_Ptr_ID3D11PixelShader_operator_assign(ObjectSlot* slot, IUnknown* psrc)
 {
     if (psrc)
-        psrc->unknown008();
-    ManagedObject* previous = slot->object;
+        psrc->AddRef();
+    IUnknown* previous = slot->object;
     if (previous)
-        previous->unknown010();
+        previous->Release();
     slot->object = psrc;
     return slot;
 }
@@ -794,25 +794,25 @@ ObjectSlot* Scaleform_Ptr_ID3D11PixelShader_operator_assign(ObjectSlot* slot, Ma
 
 // @f4 0x14233ad80
 namespace ns_Scaleform_Ptr_ID3D11VertexShader_operator_assign {
-struct ManagedObject
+struct IUnknown
 {
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
+    virtual void QueryInterface();
+    virtual void AddRef();
+    virtual void Release();
 };
 
 struct ObjectSlot
 {
-    ManagedObject* object;
+    IUnknown* object;
 };
 
-ObjectSlot* Scaleform_Ptr_ID3D11VertexShader_operator_assign(ObjectSlot* slot, ManagedObject* psrc)
+ObjectSlot* Scaleform_Ptr_ID3D11VertexShader_operator_assign(ObjectSlot* slot, IUnknown* psrc)
 {
     if (psrc)
-        psrc->unknown008();
-    ManagedObject* previous = slot->object;
+        psrc->AddRef();
+    IUnknown* previous = slot->object;
     if (previous)
-        previous->unknown010();
+        previous->Release();
     slot->object = psrc;
     return slot;
 }
@@ -888,25 +888,25 @@ void* Scaleform_Render_D3D1x_ShaderManager_scalar_deleting_dtor(void* apArg1, in
 
 // @f4 0x14233aef0
 namespace ns_Scaleform_Render_D3D1x_SysVertexFormat_scalar_deleting_dtor {
-class Heap
+class MemoryHeap
 {
 public:
     virtual void Unknown00();
-    virtual void Unknown08();
-    virtual void Unknown10();
-    virtual void Unknown18();
-    virtual void Unknown20();
-    virtual void Unknown28();
-    virtual void Unknown30();
-    virtual void Unknown38();
-    virtual void Unknown40();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void Unknown48();
     virtual void Unknown50();
-    virtual void Unknown58();
+    virtual void Realloc();
     virtual void Free(void* memory);   // 0x60
 };
 
-extern Heap* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 class ID3D11InputLayout
 {
@@ -1230,7 +1230,7 @@ struct Entry
     uint8_t unknown000[8];
     uint64_t count;
     int64_t unknown010;
-    uint8_t unknown018[0x20];
+    uint8_t ArenaIsEmpty[0x20];
 };
 
 struct Object
@@ -1238,24 +1238,24 @@ struct Object
     Entry* buffer;
 };
 
-struct Allocator
+struct MemoryHeap
 {
     virtual void unknown000() = 0;
-    virtual void unknown008() = 0;
-    virtual void unknown010() = 0;
-    virtual void unknown018() = 0;
-    virtual void unknown020() = 0;
-    virtual void unknown028() = 0;
-    virtual void unknown030() = 0;
-    virtual void unknown038() = 0;
-    virtual void unknown040() = 0;
+    virtual void CreateArena() = 0;
+    virtual void DestroyArena() = 0;
+    virtual void ArenaIsEmpty() = 0;
+    virtual void CreateHeap() = 0;
+    virtual void SetLimitHandler() = 0;
+    virtual void SetLimit() = 0;
+    virtual void AddRef() = 0;
+    virtual void Release() = 0;
     virtual void unknown048() = 0;
     virtual void unknown050() = 0;
-    virtual void unknown058() = 0;
-    virtual void unknown060(Entry* buffer) = 0;
+    virtual void Realloc() = 0;
+    virtual void Free(Entry* buffer) = 0;
 };
 
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_HashSetBase_Clear_SourceFormatHash(Object* object)
 {
@@ -1267,7 +1267,7 @@ void Scaleform_HashSetBase_Clear_SourceFormatHash(Object* object)
             if (object->buffer[i].unknown010 != -2)
                 object->buffer[i].unknown010 = -2;
         }
-        Scaleform_Memory_pGlobalHeap->unknown060(object->buffer);
+        Scaleform_Memory_pGlobalHeap->Free(object->buffer);
         object->buffer = NULL;
     }
 }
@@ -2205,10 +2205,10 @@ bool ShaderManager::Initialize(HAL* phal)
 
 // @f4 0x14233c4b0
 namespace ns_Scaleform_Render_D3D1x_ShaderManager_Reset {
-struct Resource
+struct IUnknown
 {
-    virtual void unk00() = 0;
-    virtual void unk08() = 0;
+    virtual void QueryInterface() = 0;
+    virtual void AddRef() = 0;
     virtual void Release() = 0;
 };
 
@@ -2220,30 +2220,30 @@ struct Registration
 
 struct Slot120
 {
-    Resource* resource;
+    IUnknown* resource;
     uint8_t unk08[0x70];
 };
 
 struct Slot128
 {
-    Resource* resource;
+    IUnknown* resource;
     uint8_t unk08[0x78];
 };
 
-struct Allocator
+struct MemoryHeap
 {
     virtual void unk00() = 0;
-    virtual void unk08() = 0;
-    virtual void unk10() = 0;
-    virtual void unk18() = 0;
-    virtual void unk20() = 0;
-    virtual void unk28() = 0;
-    virtual void unk30() = 0;
-    virtual void unk38() = 0;
-    virtual void unk40() = 0;
+    virtual void CreateArena() = 0;
+    virtual void DestroyArena() = 0;
+    virtual void ArenaIsEmpty() = 0;
+    virtual void CreateHeap() = 0;
+    virtual void SetLimitHandler() = 0;
+    virtual void SetLimit() = 0;
+    virtual void AddRef() = 0;
+    virtual void Release() = 0;
     virtual void unk48() = 0;
     virtual void unk50() = 0;
-    virtual void unk58() = 0;
+    virtual void Realloc() = 0;
     virtual void Deallocate(void* object) = 0;
 };
 
@@ -2286,7 +2286,7 @@ struct Holder
     ListNode* list1Tail;
     Node2* list2Head;
     Node2* list2Tail;
-    uint8_t unk28[0x18];
+    uint8_t SetLimitHandler[0x18];
     Slot128 slots2[0x507];
     union
     {
@@ -2294,14 +2294,14 @@ struct Holder
         struct
         {
             uint8_t unk283c0[0xeda0];
-            Ptr<Resource> special;
+            Ptr<IUnknown> special;
         } tail;
     };
 };
 
 extern Registration* Scaleform_Render_D3D1x_VertexShaderDesc_Descs[0x1fb];
 extern Registration* Scaleform_Render_D3D1x_FragShaderDesc_Descs[0x507];
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 extern "C" void Scaleform_RefCountImpl_Release(void* item);
 
@@ -2323,7 +2323,7 @@ void ShaderManager::Reset()
         Registration* registration = Scaleform_Render_D3D1x_VertexShaderDesc_Descs[i];
         if (registration && registration->unk10)
         {
-            Resource* resource = holder->slots1[i].resource;
+            IUnknown* resource = holder->slots1[i].resource;
             if (resource)
                 resource->Release();
             holder->slots1[i].resource = 0;
@@ -2335,7 +2335,7 @@ void ShaderManager::Reset()
         Registration* registration = Scaleform_Render_D3D1x_FragShaderDesc_Descs[i];
         if (registration && registration->unk10)
         {
-            Resource* resource = holder->slots2[i].resource;
+            IUnknown* resource = holder->slots2[i].resource;
             if (resource)
                 resource->Release();
             holder->slots2[i].resource = 0;
@@ -2443,14 +2443,14 @@ struct VertexShader
 {
     void* pDesc;
     void* pProg;
-    uint8_t unk10[0x68];
+    uint8_t DestroyArena[0x68];
 };
 
 struct FragShader
 {
     void* pDesc;
     void* pProg;
-    uint8_t unk10[0x70];
+    uint8_t DestroyArena[0x70];
 };
 
 struct HAL
@@ -2483,22 +2483,22 @@ struct ShaderInterface
     bool SetStaticShader(uint32_t index, VertexFormat* thing);
 };
 
-struct Allocator
+struct MemoryHeap
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void unk48();
     virtual void* unk50(uint32_t size, uint32_t flags);
 };
 
-extern "C" Allocator* Scaleform_Memory_pGlobalHeap;
+extern "C" MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 extern "C" int Scaleform_Render_D3D1x_VertexShaderDesc_GetShaderIndex(uint32_t index, uint32_t count);
 extern "C" int Scaleform_Render_D3D1x_FragShaderDesc_GetShaderIndex(uint32_t index, uint32_t count);
@@ -2522,7 +2522,7 @@ bool ShaderInterface::SetStaticShader(uint32_t shader, VertexFormat* pformat)
 
     if (pformat != 0 && pformat->pSysFormat == 0)
     {
-        Allocator* allocator = Scaleform_Memory_pGlobalHeap;
+        MemoryHeap* allocator = Scaleform_Memory_pGlobalHeap;
         void* block = allocator->unk50(0x120, 0);
         void* newValue;
         if (block != 0)
@@ -2553,7 +2553,7 @@ bool ShaderInterface::SetStaticShader(uint32_t shader, VertexFormat* pformat)
 // @f4 0x14233c7e0
 namespace ns_Scaleform_Render_D3D1x_ShaderInterface_SetTexture {
 struct Object;
-class Arg3;
+class Texture;
 struct Type2_1168;
 struct Type3_20;
 
@@ -2563,23 +2563,23 @@ struct Object
 	Type2_1168* p1168;
 };
 
-class Arg3
+class Texture
 {
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11();
-	virtual void V12(unsigned int, unsigned __int64);
+	virtual void Initialize();
+	virtual void IsValid();
+	virtual void GetImage();
+	virtual void GetFormat();
+	virtual void GetImageFormat();
+	virtual void GetTextureSize();
+	virtual void GetUVGenMatrix();
+	virtual void ImageLost();
+	virtual void LoseManager();
+	virtual void LoseTextureData();
+	virtual void ReleaseHWTextures();
+	virtual void ApplyTexture(unsigned int, unsigned __int64);
 };
 
 struct Type2_1168
@@ -2593,9 +2593,9 @@ struct Type3_20
 	short a0[1];
 };
 
-void Scaleform_Render_D3D1x_ShaderInterface_SetTexture(Object* apThis, void*, unsigned int var, Arg3* ptexture, unsigned __int64 fm, unsigned int index)
+void Scaleform_Render_D3D1x_ShaderInterface_SetTexture(Object* apThis, void*, unsigned int var, Texture* ptexture, unsigned __int64 fm, unsigned int index)
 {
-	ptexture->V12(apThis->p1168->p20->a0[(unsigned __int64)((unsigned int)var) * 5] + (unsigned int)index, fm);
+	ptexture->ApplyTexture(apThis->p1168->p20->a0[(unsigned __int64)((unsigned int)var) * 5] + (unsigned int)index, fm);
 }
 }   // namespace ns_Scaleform_Render_D3D1x_ShaderInterface_SetTexture
 
@@ -2715,7 +2715,7 @@ public:
     virtual void ReservedSlot13() = 0;
     virtual uint64_t Invoke(uint64_t, uint32_t, uint32_t) = 0;
 };
-class DispatchInterface_2c {
+class MemoryHeap {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -2742,7 +2742,7 @@ void Scaleform_Render_PagedItemBuffer_ensureCountAvailable_MultiKeyCollection(ui
     if (!(value1 != 0)) {
         const uint64_t value2 = Scaleform_Memory_pGlobalHeap;
         const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2);
-        const uint64_t callResult1 = reinterpret_cast<DispatchInterface_2c*>(value2)->Invoke(self, 0x150, 0);
+        const uint64_t callResult1 = reinterpret_cast<MemoryHeap*>(value2)->Invoke(self, 0x150, 0);
         *reinterpret_cast<uint64_t*>(self) = callResult1;
         *reinterpret_cast<uint64_t*>(self + 0x8) = callResult1;
         *reinterpret_cast<uint64_t*>(callResult1) = static_cast<uint64_t>(0);
@@ -2769,26 +2769,26 @@ void Scaleform_Render_PagedItemBuffer_ensureCountAvailable_MultiKeyCollection(ui
 
 // @f4 0x14233c9c0
 namespace ns_Scaleform_Render_PagedItemBuffer_ensureCountAvailable_VertexElement_32 {
-struct Allocator
+struct MemoryHeap
 {
     virtual void  unk00();
-    virtual void  unk01();
-    virtual void  unk02();
-    virtual void  unk03();
-    virtual void  unk04();
-    virtual void  unk05();
-    virtual void  unk06();
-    virtual void  unk07();
-    virtual void  unk08();
+    virtual void  CreateArena();
+    virtual void  DestroyArena();
+    virtual void  ArenaIsEmpty();
+    virtual void  CreateHeap();
+    virtual void  SetLimitHandler();
+    virtual void  SetLimit();
+    virtual void  AddRef();
+    virtual void  Release();
     virtual void  unk09();
     virtual void  unk0A();
-    virtual void  unk0B();
-    virtual void  unk0C();
+    virtual void  Realloc();
+    virtual void  Free();
     virtual void  unk0D();
     virtual void* Allocate(void* owner, uint32_t size, uint32_t flags); // slot 14
 };
 
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // One block of the list: room for 0x20 items.
 struct Block

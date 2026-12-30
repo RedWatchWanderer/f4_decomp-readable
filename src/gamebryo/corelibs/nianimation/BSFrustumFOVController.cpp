@@ -301,19 +301,19 @@ void CreateNS_BSFrustumFOVController_Create(void)
 
 // @f4 0x141c4ab10
 namespace ns_BSFrustumFOVController_dtor {
-struct RefCounted
+struct NiRefObject
 {
 	virtual void* Dtor(unsigned int auiFlags);
 	virtual void DeleteThis();
-	long iRefCount;
+	long m_uiRefCount;
 };
 
 void NiTimeController_dtor(void* apThis);
 
 void BSFrustumFOVController_dtor(char* apThis)
 {
-	RefCounted* pObject = *reinterpret_cast<RefCounted**>(apThis + 0x48);
-	if (pObject && _InterlockedDecrement(&pObject->iRefCount) == 0)
+	NiRefObject* pObject = *reinterpret_cast<NiRefObject**>(apThis + 0x48);
+	if (pObject && _InterlockedDecrement(&pObject->m_uiRefCount) == 0)
 		pObject->DeleteThis();
 	NiTimeController_dtor(apThis);
 }
@@ -331,9 +331,9 @@ class NiInterpController;
 void NiTimeController_dtor(NiInterpController* object);  // NiInterpController's destructor
 
 // src: modding community (NiRefObject: reference count at +8, DeleteThis is vtable slot 1)
-class BSFrustumFOVControllerMemberRef {
+class NiRefObject {
 public:
-    virtual ~BSFrustumFOVControllerMemberRef();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
 
     volatile long refCount;  // 08
@@ -350,14 +350,14 @@ struct BSFrustumFOVControllerDtorView {
     void* unk30;
     void* unk38;
     void* unk40;
-    BSFrustumFOVControllerMemberRef* member;  // 48
+    NiRefObject* member;  // 48
 };
 
 // src: RTTI (slot 0 of BSFrustumFOVController's vtable: its scalar deleting destructor, written out). Releases the reference at
 // +0x48 (an NiPointer), runs NiInterpController's destructor, and returns the memory to the engine heap when bit 0 of flags is set.
 void* ScalarDeletingDestructor(BSFrustumFOVControllerDtorView* object, unsigned int flags)
 {
-    BSFrustumFOVControllerMemberRef* member = object->member;
+    NiRefObject* member = object->member;
     if (member && _InterlockedDecrement(&member->refCount) == 0) {
         member->DeleteThis();
     }

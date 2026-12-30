@@ -3746,8 +3746,8 @@ struct RangeInfo
     float fDistance;
     float fSignalLevel;
     float fTimer;
-    uint32_t unk34;
-    uint32_t unk38;
+    uint32_t BestRange;
+    uint32_t BestSignalLevel;
     uint16_t unk3c;
     bool bInRange;
     bool bPrevInRange;

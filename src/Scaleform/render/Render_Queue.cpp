@@ -79,21 +79,21 @@ Processor::Processor(void* queue, void* hal)
 
 // @f4 0x14232f7f0
 namespace ns_Scaleform_Render_RenderQueue_dtor {
-struct VirtualObject
+struct MemoryHeap
 {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void unknown048();
     virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060(void* object);
+    virtual void Realloc();
+    virtual void Free(void* object);
 };
 
 struct RenderQueue
@@ -102,14 +102,14 @@ struct RenderQueue
     void* pQueue;
 };
 
-extern VirtualObject* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_Render_RenderQueue_dtor(RenderQueue* holder)
 {
     void* object = holder->pQueue;
     if (object != NULL)
     {
-        Scaleform_Memory_pGlobalHeap->unknown060(object);
+        Scaleform_Memory_pGlobalHeap->Free(object);
         holder->pQueue = NULL;
     }
 }
@@ -603,21 +603,21 @@ extern "C" void* Scaleform_Render_RenderQueue_ReserveHead(Scaleform_Render_Rende
 
 // @f4 0x14232fbc0
 namespace ns_Scaleform_Render_RenderQueue_Shutdown {
-struct VirtualObject
+struct MemoryHeap
 {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void unknown048();
     virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060(void* object);
+    virtual void Realloc();
+    virtual void Free(void* object);
 };
 
 struct RenderQueue
@@ -627,14 +627,14 @@ struct RenderQueue
     void Shutdown();
 };
 
-extern VirtualObject* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void RenderQueue::Shutdown()
 {
     void* object = unknown008;
     if (object != NULL)
     {
-        Scaleform_Memory_pGlobalHeap->unknown060(object);
+        Scaleform_Memory_pGlobalHeap->Free(object);
         unknown008 = NULL;
     }
 }

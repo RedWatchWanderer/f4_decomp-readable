@@ -376,7 +376,7 @@ namespace ns_FffTriFileDataS_GetSMVertexCount {
 
 struct Lock
 {
-    void* unk00;
+    void* cs_DebugInfo;
     void* unk08;
 };
 
@@ -393,14 +393,14 @@ struct ScopedLock
 
 struct Entry
 {
-    uint8_t unk00[0x28];
+    uint8_t cs_DebugInfo[0x28];
     uint32_t value;
     uint32_t unk2c;
 };
 
 struct FffTriFileDataS
 {
-    uint8_t unk00[0x18];
+    uint8_t cs_DebugInfo[0x18];
     Entry* statMorphList_pBuffer;
     void* unk20;
     uint32_t statMorphList_iSize;

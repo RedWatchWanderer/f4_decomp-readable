@@ -2369,14 +2369,14 @@ extern "C" void* BGSProcedureTyped_QExpectedParamType_kProcedureUnlockParamTypes
 namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureLockParamTypes {
 // BGSProcedureTyped_QExpectedParamTypeName_kProcedureLockParamTypes: calls virtual function 1 of the object in entry a_index of the table kProcedureLockParamTypes_0_pTypeCheck.
 // src: reasoned (name unknown)
-class Inner {
+class IPackageDataTypeCheck {
 public:
     virtual void Unk00();
-    virtual void Unk01();  // 08
+    virtual void GetTypeName();  // 08
 };
 
 struct Entry {
-    Inner* object;  // 00
+    IPackageDataTypeCheck* object;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
 };
@@ -2391,7 +2391,7 @@ struct Object {
 
 void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedureLockParamTypes(uint32_t iparamIndex)
 {
-    kProcedureLockParamTypes_0_pTypeCheck[iparamIndex].object->Unk01();
+    kProcedureLockParamTypes_0_pTypeCheck[iparamIndex].object->GetTypeName();
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureLockParamTypes
 
@@ -2399,14 +2399,14 @@ void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedureLockParamTypes(u
 namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureUnlockParamTypes {
 // BGSProcedureTyped_QExpectedParamTypeName_kProcedureUnlockParamTypes: calls virtual function 1 of the object in entry a_index of the table kProcedureUnlockParamTypes_0_pTypeCheck.
 // src: reasoned (name unknown)
-class Inner {
+class IPackageDataTypeCheck {
 public:
     virtual void Unk00();
-    virtual void Unk01();  // 08
+    virtual void GetTypeName();  // 08
 };
 
 struct Entry {
-    Inner* object;  // 00
+    IPackageDataTypeCheck* object;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
 };
@@ -2421,7 +2421,7 @@ struct Object {
 
 void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedureUnlockParamTypes(uint32_t iparamIndex)
 {
-    kProcedureUnlockParamTypes_0_pTypeCheck[iparamIndex].object->Unk01();
+    kProcedureUnlockParamTypes_0_pTypeCheck[iparamIndex].object->GetTypeName();
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureUnlockParamTypes
 

@@ -924,7 +924,7 @@ struct BSNavmesh
 struct RefObject
 {
     virtual void Release(int flags) {}
-    uint64_t unk08;
+    uint64_t SourceFiles_pArray;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
@@ -3149,21 +3149,21 @@ struct Unknown_Functor {
 bool BSTArrayBase_SetAllocSize(BSTArrayBase* base, Unknown_Functor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // A reference-counted object whose count sits at 0x08.
-class Unknown_Object {
+class NiRefObject {
 public:
-    virtual ~Unknown_Object();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
 
-    void IncRef() { _InterlockedIncrement(reinterpret_cast<long*>(&refCount)); }
+    void IncRef() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
     void DecRefCount()
     {
-        uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&refCount));
+        uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
         if (newRefCount == 0) {
             DeleteThis();
         }
     }
 
-    uint32_t refCount;
+    uint32_t m_uiRefCount;
 };
 
 // Holds a reference to an Unknown_Object.
@@ -3171,7 +3171,7 @@ class Unknown_Ptr {
 public:
     Unknown_Ptr(const Unknown_Ptr& other) : object(other.object)
     {
-        Unknown_Object* held = other.object;
+        NiRefObject* held = other.object;
         if (held) {
             held->IncRef();
         }
@@ -3179,8 +3179,8 @@ public:
     }
     Unknown_Ptr& operator=(const Unknown_Ptr& other)
     {
-        Unknown_Object* old = object;
-        Unknown_Object* newObject = other.object;
+        NiRefObject* old = object;
+        NiRefObject* newObject = other.object;
         if (old != newObject) {
             if (newObject) {
                 newObject->IncRef();
@@ -3193,7 +3193,7 @@ public:
         return *this;
     }
 
-    Unknown_Object* object;
+    NiRefObject* object;
 };
 
 // A position in the array.
@@ -3924,9 +3924,9 @@ struct EntryIterator {
 struct EntryTable {
     uint32_t field_00;
     uint32_t count;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
+    uint64_t pHeap;
+    uint64_t EntryPages_Root_pVoidPrev;
+    uint64_t EntryPages_Root_pVoidNext;
     Entry* entries;
 };
 
@@ -4506,14 +4506,14 @@ ConcreteFormFactory<NavMesh, 76>::~ConcreteFormFactory()
 // @f4 0x1407455b0
 namespace ns_BSTSmartPointer_operator_assign_BSPathingCell_NavMesh {
 // A reference-counted object; slot 0 is its deleting destructor.
-struct RefCounted {
+struct BSPathingCell {
     virtual void DeleteThis(uint32_t flags);
-    long refCount;  // 08
+    long uiRefCount;  // 08
 };
 
 // NiPointer / BSTSmartPointer.
 struct SmartPointer {
-    RefCounted* object;
+    BSPathingCell* object;
 
     SmartPointer* BSTSmartPointer_operator_assign_BSPathingCell_NavMesh(const SmartPointer& other);
 };
@@ -4521,16 +4521,16 @@ struct SmartPointer {
 // operator=: take a reference to the other pointer's object and release the old one.
 SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_BSPathingCell_NavMesh(const SmartPointer& aRhs)
 {
-    RefCounted* newObject = aRhs.object;
-    RefCounted* oldObject = object;
+    BSPathingCell* newObject = aRhs.object;
+    BSPathingCell* oldObject = object;
     if (newObject != oldObject)
     {
         if (newObject != NULL)
         {
-            _InterlockedIncrement(&newObject->refCount);
+            _InterlockedIncrement(&newObject->uiRefCount);
         }
         object = newObject;
-        if (oldObject != NULL && _InterlockedDecrement(&oldObject->refCount) == 0)
+        if (oldObject != NULL && _InterlockedDecrement(&oldObject->uiRefCount) == 0)
         {
             oldObject->DeleteThis(1);
         }
@@ -4542,14 +4542,14 @@ SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_BSPathingCell_NavMes
 // @f4 0x1407455f0
 namespace ns_BSTSmartPointer_operator_assign_BSPathingDoor_NavMesh {
 // A reference-counted object; slot 0 is its deleting destructor.
-struct RefCounted {
+struct BSPathingDoor {
     virtual void DeleteThis(uint32_t flags);
-    long refCount;  // 08
+    long uiRefCount;  // 08
 };
 
 // NiPointer / BSTSmartPointer.
 struct SmartPointer {
-    RefCounted* object;
+    BSPathingDoor* object;
 
     SmartPointer* BSTSmartPointer_operator_assign_BSPathingDoor_NavMesh(const SmartPointer& other);
 };
@@ -4557,16 +4557,16 @@ struct SmartPointer {
 // operator=: take a reference to the other pointer's object and release the old one.
 SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_BSPathingDoor_NavMesh(const SmartPointer& aRhs)
 {
-    RefCounted* newObject = aRhs.object;
-    RefCounted* oldObject = object;
+    BSPathingDoor* newObject = aRhs.object;
+    BSPathingDoor* oldObject = object;
     if (newObject != oldObject)
     {
         if (newObject != NULL)
         {
-            _InterlockedIncrement(&newObject->refCount);
+            _InterlockedIncrement(&newObject->uiRefCount);
         }
         object = newObject;
-        if (oldObject != NULL && _InterlockedDecrement(&oldObject->refCount) == 0)
+        if (oldObject != NULL && _InterlockedDecrement(&oldObject->uiRefCount) == 0)
         {
             oldObject->DeleteThis(1);
         }
@@ -4578,23 +4578,23 @@ SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_BSPathingDoor_NavMes
 // @f4 0x140745630
 namespace ns_BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCount_operator_assign {
 // A reference-counted object with a virtual destructor; the count lives at +0x30.  src: modding community (BSIntrusiveRefCounted)
-struct RefObject {
-    virtual ~RefObject();
+struct NavMesh {
+    virtual ~NavMesh();
     char unknown008[0x28];
     volatile long refCount;
 };
 
 // A counted pointer.  src: modding community (BSTSmartPointer)
 struct RefPtr {
-    RefObject* object;
+    NavMesh* object;
 
-    RefPtr* BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCount_operator_assign(RefObject* other);
+    RefPtr* BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCount_operator_assign(NavMesh* other);
 };
 
 // Takes a reference to the new object and releases the old one.
-RefPtr* RefPtr::BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCount_operator_assign(RefObject* apRhs)
+RefPtr* RefPtr::BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCount_operator_assign(NavMesh* apRhs)
 {
-    RefObject* old = object;
+    NavMesh* old = object;
     if (apRhs != old) {
         if (apRhs)
             _InterlockedIncrement(&apRhs->refCount);
@@ -5736,15 +5736,15 @@ void BSNavmeshInfoPtrArray::Clear(bool abFreeMemory)
 
 // @f4 0x140746b30
 namespace ns_BSTArray_BSNavmeshClosedDoorInfo_BSTArrayHeapAllocator_Clear {
-class ArrayReferenceObject {
+class BSPathingDoor {
 public:
-    virtual ~ArrayReferenceObject();
+    virtual ~BSPathingDoor();
 
     volatile long referenceCount;
 };
 
 struct ArrayReferenceEntry {
-    ArrayReferenceObject* object;
+    BSPathingDoor* object;
     uint64_t associatedData;
 };
 
@@ -5759,7 +5759,7 @@ void ArrayReferenceStorage::ReleaseEntries(bool abFreeMemory) {
         const uint32_t count = size;
         if (count != 0) {
             for (size_t remaining = count; remaining != 0; --remaining, ++entry) {
-                ArrayReferenceObject* object = entry->object;
+                BSPathingDoor* object = entry->object;
                 if (object && _InterlockedDecrement(&object->referenceCount) == 0) {
                     delete object;
                 }
@@ -6346,16 +6346,16 @@ void BSTScatterTableHeapAllocator_Deallocate_BSTArray_ushort(void*, void* apBloc
 
 // @f4 0x1407471b0
 namespace ns_BSTArray_BSNavmeshClosedDoorInfo_BSTArrayHeapAllocator_DestructItems {
-struct RefCountedObject
+struct BSPathingDoor
 {
     virtual void unk00(int flags) = 0;
 
-    long refCount;
+    long uiRefCount;
 };
 
 struct RefSlot
 {
-    RefCountedObject* object;
+    BSPathingDoor* object;
     uint64_t unk08;
 };
 
@@ -6369,8 +6369,8 @@ void BSTArray_BSNavmeshClosedDoorInfo_BSTArrayHeapAllocator_DestructItems(SlotAr
     RefSlot* slot = &array->slots[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
     {
-        RefCountedObject* object = slot->object;
-        if (object != 0 && _InterlockedDecrement(&object->refCount) == 0)
+        BSPathingDoor* object = slot->object;
+        if (object != 0 && _InterlockedDecrement(&object->uiRefCount) == 0)
             object->unk00(1);
         ++slot;
     }
@@ -6420,20 +6420,20 @@ void BSTArray<BSNavmeshTriangleDoorPortal, BSTArrayHeapAllocator>::DestructItems
 
 // @f4 0x1407472a0
 namespace ns_BSTArray_DestructItems_BSNavmeshObstacleUndoData {
-struct RefCounted
+struct NiRefObject
 {
 	virtual void* Dtor(unsigned int auiFlags);
 	virtual void DeleteThis();
-	long iRefCount;
+	long m_uiRefCount;
 };
 
-void BSTArray_DestructItems_BSNavmeshObstacleUndoData(RefCounted*** apThis, unsigned int aiStartIndex, unsigned int aiCount)
+void BSTArray_DestructItems_BSNavmeshObstacleUndoData(NiRefObject*** apThis, unsigned int aiStartIndex, unsigned int aiCount)
 {
-	RefCounted** ppEntry = *apThis + aiStartIndex;
+	NiRefObject** ppEntry = *apThis + aiStartIndex;
 	for (unsigned int i = 0; i < aiCount; ++i)
 	{
-		RefCounted* pObject = ppEntry[i];
-		if (pObject && !_InterlockedDecrement(&pObject->iRefCount))
+		NiRefObject* pObject = ppEntry[i];
+		if (pObject && !_InterlockedDecrement(&pObject->m_uiRefCount))
 			pObject->DeleteThis();
 	}
 }
@@ -7954,9 +7954,9 @@ void BSCRC32_GenerateCRC_2(unsigned int* a_hash, unsigned short a_key, unsigned 
 
 struct HashTable
 {
-    void* unk00;    // 0x00
-    void* unk08;    // 0x08
-    void* unk10;    // 0x10
+    void* m_flags;    // 0x00
+    void* m_next;    // 0x08
+    void* m_meta;    // 0x10
     void* unk18;    // 0x18
     void* entries;  // 0x20
 
@@ -8060,15 +8060,15 @@ void __fastcall BSTArray_ConstructDefaultItems_BSNavmeshClosedDoorInfo(void*, ui
 void __fastcall BSTArray_BSNavmeshClosedDoorInfo_BSTArrayHeapAllocator_DestructItems(void*, uint32_t, uint32_t);
 }
 
-struct RefObj {
-    virtual ~RefObj() = 0;
+struct BSPathingDoor {
+    virtual ~BSPathingDoor() = 0;
     volatile long refCount;
 };
 struct ArrElem {
-    RefObj* ptr;
+    BSPathingDoor* ptr;
     uint8_t rest[0x8];
     __forceinline ~ArrElem() {
-        RefObj* p = ptr;
+        BSPathingDoor* p = ptr;
         if (p && _InterlockedDecrement(&p->refCount) == 0) {
             delete p;
         }
@@ -8223,15 +8223,15 @@ void __fastcall BSTArray_ConstructDefaultItems_BSNavmeshTriangleDoorPortal(void*
 void __fastcall BSTArray_BSNavmeshTriangleDoorPortal_BSTArrayHeapAllocator_DestructItems(void*, uint32_t, uint32_t);
 }
 
-struct RefObj {
-    virtual ~RefObj() = 0;
+struct BSPathingDoor {
+    virtual ~BSPathingDoor() = 0;
     volatile long refCount;
 };
 struct ArrElem {
-    RefObj* ptr;
+    BSPathingDoor* ptr;
     uint8_t rest[0x8];
     __forceinline ~ArrElem() {
-        RefObj* p = ptr;
+        BSPathingDoor* p = ptr;
         if (p && _InterlockedDecrement(&p->refCount) == 0) {
             delete p;
         }

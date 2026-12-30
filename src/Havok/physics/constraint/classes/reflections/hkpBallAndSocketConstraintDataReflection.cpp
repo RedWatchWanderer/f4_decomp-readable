@@ -35,14 +35,14 @@ void finishLoadedObjecthkpBallAndSocketConstraintData(uint64_t p)
 namespace ns_cleanupLoadedObjecthkpBallAndSocketConstraintData {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkpBallAndSocketConstraintData;
 
-struct Object
+struct hkpBallAndSocketConstraintData
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkpBallAndSocketConstraintData(Object* p)
+void cleanupLoadedObjecthkpBallAndSocketConstraintData(hkpBallAndSocketConstraintData* p)
 {
     p->vf0(0);
 }

@@ -176,11 +176,11 @@ namespace ns_LocalMapCamera_dtor {
 
 
 // An object counted by the engine's intrusive count at +0x10.  src: reasoned
-class RefCountedObject {
+class DefaultState {
 public:
-    virtual ~RefCountedObject();
+    virtual ~DefaultState();
     void* unk08;
-    long refCount;
+    long uiRefCount;
 };
 
 // A pointer that holds one count of a RefCountedObject.  src: reasoned
@@ -191,7 +191,7 @@ public:
     {
         T* held = object;
         if (held) {
-            long count = _InterlockedDecrement(&held->refCount);
+            long count = _InterlockedDecrement(&held->uiRefCount);
             if (count == 0) {
                 delete held;
             }
@@ -215,7 +215,7 @@ public:
     // src: PC_PDB_2019 0x1401dcab0
     ~LocalMapCamera();
 
-    CountedPointer<RefCountedObject> unk50;  // src: reasoned (+0x50)
+    CountedPointer<DefaultState> unk50;  // src: reasoned (+0x50)
     NiPointer<NiCamera> camera;              // src: reasoned (+0x58)
 };
 

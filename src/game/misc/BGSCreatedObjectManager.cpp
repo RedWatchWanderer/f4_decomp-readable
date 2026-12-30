@@ -1590,21 +1590,21 @@ AlchemyItem *CreateNewPotion(const BSTArray<EffectItem> &arEffectDataA, bool abP
 
 // @f4 0x140d15ce0
 namespace ns_MagicItemCreationHelpers_DestroyCreatedItem {
-class Object
+class MagicItem
 {
 public:
-    virtual ~Object();
+    virtual ~MagicItem();
 };
 
 struct Entry
 {
-    Object* object;
+    MagicItem* object;
     int32_t refCount;
     int32_t pad0C;
 };
 
 extern void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
-void TESDataHandler_ReleaseForm(void* registry, Object* object);
+void TESDataHandler_ReleaseForm(void* registry, MagicItem* object);
 
 template <class T>
 struct Array : BSTArrayHeapAllocator, BSTArrayBase
@@ -1871,12 +1871,12 @@ uint32_t Find_BGSCreatedObjectManager(Object* arArray, void** arValue, uint32_t 
 
 // @f4 0x140d16660
 namespace ns_BSTArray_ForEach_BGSCreatedObjectManager {
-struct Obj {
+struct TESForm {
     virtual void* Destroy(int flags);
 };
 
 struct Item {
-    Obj* obj;
+    TESForm* obj;
     uint64_t other;
 };
 
@@ -1893,7 +1893,7 @@ void TESDataHandler_ReleaseForm(void* a, void* b);
 int BSTArray_ForEach_BGSCreatedObjectManager(ItemArray* arr)
 {
     for (Item& it : *arr) {
-        Obj* o = it.obj;
+        TESForm* o = it.obj;
         TESDataHandler_ReleaseForm(BSTSingletonSDMBase_pinstanceS_TESDataHandler, o);
         if (o) {
             o->Destroy(1);
@@ -2310,8 +2310,8 @@ struct EntryTable {
     uint32_t count;
     uint32_t field_08;
     uint32_t field_0c;
-    uint64_t field_10;
-    uint64_t field_18;
+    uint64_t EntryPages_Root_pVoidPrev;
+    uint64_t EntryPages_Root_pVoidNext;
     Entry* entries;
 };
 
@@ -3304,8 +3304,8 @@ struct HashTable {
     uint32_t freeCount;  // +0x08
     uint32_t unk0C;      // +0x0C
     HashEntry* end;      // +0x10
-    uint32_t unk18;      // +0x18
-    uint32_t unk1C;      // +0x1C
+    uint32_t m_version;      // +0x18
+    uint32_t m_mask;      // +0x1C
     HashEntry* entries;  // +0x20
 };
 

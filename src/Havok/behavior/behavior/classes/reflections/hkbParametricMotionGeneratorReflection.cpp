@@ -19,14 +19,14 @@ void finishLoadedObjecthkbParametricMotionGenerator(void* apThis)
 namespace ns_cleanupLoadedObjecthkbParametricMotionGenerator {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkbParametricMotionGenerator;
 
-struct Object
+struct hkbParametricMotionGenerator
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbParametricMotionGenerator(Object* p)
+void cleanupLoadedObjecthkbParametricMotionGenerator(hkbParametricMotionGenerator* p)
 {
     p->vf0(0);
 }

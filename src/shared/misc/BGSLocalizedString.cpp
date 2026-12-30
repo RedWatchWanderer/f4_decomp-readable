@@ -1206,8 +1206,8 @@ struct EntryTable
     uint32_t count;
     uint32_t unk08;
     uint32_t unk0C;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t EntryPages_Root_pVoidPrev;
+    uint64_t EntryPages_Root_pVoidNext;
     Entry* entries;
 };
 
@@ -2001,7 +2001,7 @@ class Stream
 {
 public:
     virtual void DeleteThis(uint32_t free); // slot 0 (a deleting destructor)
-    virtual void Unk01();
+    virtual void DoOpen();
     virtual void OnDetach();            // slot 2
 
     uint32_t      uiTotalSize;
@@ -2575,7 +2575,7 @@ struct TableEntry {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BGSLocalizedString_4(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
@@ -2605,7 +2605,7 @@ namespace ns_BSTScatterTableKernel_GetAt_BGSLocalizedString_5 {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BGSLocalizedString_5(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)

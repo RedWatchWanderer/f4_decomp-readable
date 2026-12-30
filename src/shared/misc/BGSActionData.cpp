@@ -48,17 +48,17 @@ ActionInput::~ActionInput() throw()
 
 // @f4 0x14016a8f0
 namespace ns_ActionInput_SetRef {
-struct Counted
+struct NiRefObject
 {
     virtual void unknown000();
-    virtual void unknown008();
-    long refCount;
+    virtual void DeleteThis();
+    long m_uiRefCount;
 };
 
 struct TESObjectREFR
 {
     uint8_t unknown000[0x20];
-    Counted counted;
+    NiRefObject counted;
 };
 
 struct ActionInput
@@ -74,14 +74,14 @@ void ActionInput::SetRef(TESObjectREFR* apRef)
     if (previous != apRef)
     {
         if (apRef != NULL)
-            _InterlockedIncrement(&apRef->counted.refCount);
+            _InterlockedIncrement(&apRef->counted.m_uiRefCount);
         spRef = apRef;
         if (previous != NULL)
         {
-            Counted* oldCounted = &previous->counted;
-            long newCount = _InterlockedExchangeAdd(&oldCounted->refCount, -1) - 1;
+            NiRefObject* oldCounted = &previous->counted;
+            long newCount = _InterlockedExchangeAdd(&oldCounted->m_uiRefCount, -1) - 1;
             if ((newCount & 0x3ff) == 0)
-                oldCounted->unknown008();
+                oldCounted->DeleteThis();
         }
     }
 }
@@ -89,17 +89,17 @@ void ActionInput::SetRef(TESObjectREFR* apRef)
 
 // @f4 0x14016a940
 namespace ns_ActionInput_SetTargetRef {
-struct Counted
+struct NiRefObject
 {
     virtual void unknown000();
-    virtual void unknown008();
-    long refCount;
+    virtual void DeleteThis();
+    long m_uiRefCount;
 };
 
 struct TESObjectREFR
 {
     uint8_t unknown000[0x20];
-    Counted counted;
+    NiRefObject counted;
 };
 
 struct ActionInput
@@ -115,14 +115,14 @@ void ActionInput::SetTargetRef(TESObjectREFR* apRef)
     if (oldObject != apRef)
     {
         if (apRef != NULL)
-            _InterlockedIncrement(&apRef->counted.refCount);
+            _InterlockedIncrement(&apRef->counted.m_uiRefCount);
         spTargetRef = apRef;
         if (oldObject != NULL)
         {
-            Counted* counted = &oldObject->counted;
-            long newCount = _InterlockedExchangeAdd(&counted->refCount, -1) - 1;
+            NiRefObject* counted = &oldObject->counted;
+            long newCount = _InterlockedExchangeAdd(&counted->m_uiRefCount, -1) - 1;
             if ((newCount & 0x3ff) == 0)
-                counted->unknown008();
+                counted->DeleteThis();
         }
     }
 }

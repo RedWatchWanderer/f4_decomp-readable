@@ -25,15 +25,15 @@ void finishLoadedObjecthknpVehicleDefaultBrake(void* p)
 
 // @f4 0x141e08320
 namespace ns_cleanupLoadedObjecthknpVehicleDefaultBrake {
-struct Object;
+struct hknpVehicleDefaultBrake;
 
-struct Object
+struct hknpVehicleDefaultBrake
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthknpVehicleDefaultBrake(Object* p)
+void cleanupLoadedObjecthknpVehicleDefaultBrake(hknpVehicleDefaultBrake* p)
 {
     p->vf0(0);
 }
@@ -155,7 +155,7 @@ template struct hkArray<Elem>;
 // @f4 0x141e08410
 namespace ns_hknpVehicleDefaultBrake_dtor {
 struct hknpVehicleDefaultBrake;
-struct Object2;
+struct hkMemoryAllocator;
 
 struct hknpVehicleDefaultBrake
 {
@@ -166,13 +166,13 @@ struct hknpVehicleDefaultBrake
     int m_wheelBrakingProperties_m_capacityAndFlags; // +0x1c
 };
 
-struct Object2
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void* vf4(void*, int);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void* bufFree(void*, int);
 };
 
 extern unsigned char hkBaseObject_vftable[];
@@ -184,7 +184,7 @@ void* hknpVehicleDefaultBrake_dtor(hknpVehicleDefaultBrake* apArg1)
     apArg1->m_wheelBrakingProperties_m_size = 0;
     if (value >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_wheelBrakingProperties_m_data, ((value & 0x3fffffff) + (value & 0x3fffffff) * 2) * 4);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_wheelBrakingProperties_m_data, ((value & 0x3fffffff) + (value & 0x3fffffff) * 2) * 4);
     }
     apArg1->m_wheelBrakingProperties_m_data = 0;
     apArg1->m_wheelBrakingProperties_m_capacityAndFlags = 0x80000000;
@@ -231,15 +231,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void* hkBaseObject_vftable;
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {

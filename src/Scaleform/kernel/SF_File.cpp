@@ -249,19 +249,19 @@ class File
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11();
-	virtual void V12();
-	virtual void V13();
+	virtual void GetFilePath();
+	virtual void IsValid();
+	virtual void IsWritable();
+	virtual void Tell();
+	virtual void LTell();
+	virtual void GetLength();
+	virtual void LGetLength();
+	virtual void GetErrorCode();
+	virtual void Write();
+	virtual void Read();
+	virtual void SkipBytes();
+	virtual void BytesAvailable();
+	virtual void Flush();
 	virtual void V14();
 	virtual void V15();
 	virtual void V16();
@@ -1002,9 +1002,9 @@ class File
 {
 public:
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
+    virtual void GetFilePath();
+    virtual void IsValid();
+    virtual void IsWritable();
     virtual int GetSize();
 };
 
@@ -1040,12 +1040,12 @@ class File
 {
 public:
 	virtual void v00();
-	virtual void v01();
-	virtual void v02();
+	virtual void GetFilePath();
+	virtual void IsValid();
 	virtual bool IsWritable();                                // 0x18
-	virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08();
+	virtual void Tell(); virtual void LTell(); virtual void GetLength(); virtual void LGetLength(); virtual void GetErrorCode();
 	virtual int Write(const void* data, int size);            // 0x48
-	virtual void v0a(); virtual void v0b(); virtual void v0c(); virtual void v0d(); virtual void v0e();
+	virtual void Read(); virtual void SkipBytes(); virtual void BytesAvailable(); virtual void Flush(); virtual void v0e();
 	virtual int64_t Seek(int64_t offset, int origin);         // 0x78
 };
 

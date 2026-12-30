@@ -2658,7 +2658,7 @@ struct Codec3Axis6
 struct Tree
 {
     virtual void unknown000();
-    virtual uint32_t unknown008(uint32_t key);
+    virtual uint32_t processLeaf(uint32_t key);
 };
 
 struct NodeHolder
@@ -2685,7 +2685,7 @@ void hkcdStaticTree_Tree_processLeaf_AabbOverlapsWithEarlyExitWrapper(Tree* tree
         NodeHolder* holder = q->unknown000;
         Codec3Axis6* node = leaf->unknown030;
         uint32_t key = ((uint32_t)node->value3 << 16) | node->value4;
-        if (holder->unknown000->unknown008(key) != 0)
+        if (holder->unknown000->processLeaf(key) != 0)
         {
             q->active = NVAPI_ACTIVE;
             return;
@@ -3039,15 +3039,15 @@ public:
 };
 }
 typedef hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::NodeContext NodeContext6;
-class hkcdLeafCollector {
+class AabbCollector {
 public:
-    virtual ~hkcdLeafCollector();
+    virtual ~AabbCollector();
     virtual int processLeaf(int leafIndex, const NodeContext6& context) = 0;   // 08
 };
 template <class TREE>
 struct WrappedAabbQuery {
     int processLeaf(const NodeContext6& context) { return m_collector->processLeaf(context.m_node->getIndex(), context); }
-    hkcdLeafCollector* m_collector;
+    AabbCollector* m_collector;
 };
 namespace hkcdTreeQueriesStacks {
 template <int N, class T>
@@ -3112,8 +3112,8 @@ namespace hkcdStaticTree {
     class DefaultTreeStorage6 : public Tree<DynamicStorage6> {};
 }
 
-struct ICastQuery {
-    virtual ~ICastQuery();
+struct RaycastCollector {
+    virtual ~RaycastCollector();
     virtual int castRay(unsigned int primitiveKey, const hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::NodeContext& context, __m128& hitFraction) = 0;
 };
 
@@ -3126,7 +3126,7 @@ namespace hkcdTreeQueriesStacks {
 
 template <typename TreeStorage>
 struct WrappedRaycastQuery {
-    ICastQuery* m_castQuery;
+    RaycastCollector* m_castQuery;
     int m_result;
 
     __forceinline void processLeaf(const typename TreeStorage::NodeContext& context, Ray& ray) {
@@ -3204,14 +3204,14 @@ namespace hkcdTreeQueriesStacks {
     };
 }
 
-struct IQueryTarget {
-    virtual ~IQueryTarget();
+struct RaycastCollector {
+    virtual ~RaycastCollector();
     virtual int processLeaf(unsigned int primitiveKey, const hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::NodeContext& context, __m128* fraction);
 };
 
 template <typename Tree>
 struct WrappedRaycastQuery {
-    IQueryTarget* m_target;
+    RaycastCollector* m_target;
     int m_hasHit;
 };
 
@@ -3245,7 +3245,7 @@ void hkcdTreeQueries<StackPolicy, N, M>::UnaryTrampoline<Impl, Mode>::processLea
     const Tree& tree, Stack& stack, Query& query, const typename Tree::NodeContext& context)
 {
     WrappedRaycastQuery<hkcdStaticTree::DefaultTreeStorage6>* q = query.m_query;
-    IQueryTarget* target = q->m_target;
+    RaycastCollector* target = q->m_target;
     __m128 hitFraction = _mm_shuffle_ps(query.m_ray.m_direction.m_quad, query.m_ray.m_direction.m_quad, 0xff);
     unsigned int primitiveKey = ((unsigned int)context.m_node->m_keyHi << 16) | context.m_node->m_keyLo;
     int hit = target->processLeaf(primitiveKey, context, &hitFraction);
@@ -3337,7 +3337,7 @@ struct Holder
     Codec3Axis6* payload;
 };
 
-struct TargetObject
+struct AllPairsCollector
 {
     virtual void unk00() = 0;
     virtual void unk08(int first, Holder* second, int third, Holder* fourth) = 0;
@@ -3345,14 +3345,14 @@ struct TargetObject
 
 struct Handle
 {
-    TargetObject* target;
+    AllPairsCollector* target;
 };
 
 void hkcdTreeQueries_BinaryTrampoline_processLeaves_hkcdStaticTree(uint64_t self, uint64_t treeA, uint64_t treeB, uint64_t unused3,
                    Handle** query, Holder* contextA,
                    Holder* contextB)
 {
-    TargetObject* obj = (*query)->target;
+    AllPairsCollector* obj = (*query)->target;
     int first = (uint32_t)contextA->payload->unk03 << 16 | contextA->payload->unk04;
     int third = (uint32_t)contextB->payload->unk03 << 16 | contextB->payload->unk04;
     obj->unk08(first, contextA, third, contextB);
@@ -3374,7 +3374,7 @@ struct RayData {
 };
 
 struct LifoAllocator {
-    uint8_t unk00[0x10];
+    uint8_t pTraits[0x10];
     int32_t slabSize;
     uint8_t unk14[4];
     uint8_t* stackTop;
@@ -3395,7 +3395,7 @@ struct QueryStack {
 
 struct WrappedQuery {
     void* callback;
-    uint8_t unk08[8];
+    uint8_t VTMethods_Data_Data[8];
     RayData ray;
     int32_t result;
 };
@@ -3403,10 +3403,10 @@ struct WrappedQuery {
 void hkcdTreeQueries_unary_RayCastWrapper(void* tree, QueryStack* stack, WrappedQuery* query);
 
 struct VTable {
-    void* unk00;
-    void* unk08;
-    void* unk10;
-    void* unk18;
+    void* pTraits;
+    void* VTMethods_Data_Data;
+    void* VTMethods_Data_Size;
+    void* VTMethods_Data_Policy_Capacity;
     void (*unk20)(void* self, void* buffer, int32_t byteCount);
 };
 
@@ -7379,11 +7379,11 @@ namespace ns_hkcdTreeQueriesStacks_Dynamic_dtor_DefaultTreeStorage6 {
 // src: placeholder name for hkLocalArray destructor hkcdTreeQueriesStacks_Dynamic_dtor_DefaultTreeStorage6 (hkLifoAllocator inline blockFree; shape from local disassembly)
 extern "C" __declspec(dllimport) void *__stdcall TlsGetValue(unsigned long index);
 extern unsigned int hkMemoryRouter_s_memoryRouter;
-struct hkMemoryAllocatorStub {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+struct hkMemoryAllocator {
+    virtual void v0(); virtual void blockAlloc(); virtual void blockFree(); virtual void bufAlloc();
     virtual void bufFree(void *p, int numBytes);
 };
-struct hkContainerHeapAllocatorStub : hkMemoryAllocatorStub { };
+struct hkContainerHeapAllocatorStub : hkMemoryAllocator { };
 extern hkContainerHeapAllocatorStub hkContainerHeapAllocator_s_alloc;
 class hkLifoAllocator {
 public:
@@ -7413,7 +7413,7 @@ hkLocalArrayStub::~hkLocalArrayStub()
     ((hkLifoAllocator *)TlsGetValue(hkMemoryRouter_s_memoryRouter))->blockFree(m_localMemory, numBytes);
     m_size = 0;
     if (m_capacityAndFlags >= 0)
-        static_cast<hkMemoryAllocatorStub &>(hkContainerHeapAllocator_s_alloc).bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * (3 << 5));
+        static_cast<hkMemoryAllocator &>(hkContainerHeapAllocator_s_alloc).bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * (3 << 5));
     m_data = 0;
     m_capacityAndFlags = 0x80000000;
 }

@@ -286,14 +286,14 @@ public:
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;      // TESDataHandler::pinstanceS
 extern const unsigned short TESQuestStage_usInvalidStageIndexC; // the "no quest stage" value (name is a guess)
 
-class BGSSceneMapValue // name is a guess: the value type of the scene map
+class BGSKeywordForm // name is a guess: the value type of the scene map
 {
 public:
-    virtual ~BGSSceneMapValue();
+    virtual ~BGSKeywordForm();
 };
 
 // A map from scene to an owned object, in BGSScene.cpp (its real symbol name is unknown).
-extern BSTHashMap<BGSScene*, BGSSceneMapValue*, BSTDefaultScatterTable> BGSScene_AllKeywordDataMap;
+extern BSTHashMap<BGSScene*, BGSKeywordForm*, BSTDefaultScatterTable> BGSScene_AllKeywordDataMap;
 
 
 // src: PC_PDB_2019 0x14058c080
@@ -347,7 +347,7 @@ void BGSScene::ClearData()
     if (bClearItems)
         SetQuestStages(TESQuestStage_usInvalidStageIndexC, TESQuestStage_usInvalidStageIndexC);
 
-    BGSSceneMapValue* pValue = 0;
+    BGSKeywordForm* pValue = 0;
     if (BGSScene_AllKeywordDataMap.GetAtImpl(this, pValue))
     {
         delete pValue;

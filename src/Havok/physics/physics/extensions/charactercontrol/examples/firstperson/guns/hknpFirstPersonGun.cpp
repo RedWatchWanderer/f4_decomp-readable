@@ -115,7 +115,7 @@ hknpFirstPersonGun* hknpFirstPersonGun::hknpFirstPersonGun_ctor_hkFinishLoadedOb
 
 // @f4 0x141f8bb10
 namespace ns_hknpFirstPersonGun_dtor {
-struct ReferencedObject
+struct hkReferencedObject
 {
     virtual void Destroy();
     virtual void GetClass();
@@ -179,7 +179,7 @@ struct GunName
 
 struct GunResourceArray
 {
-    ReferencedObject** entries;
+    hkReferencedObject** entries;
     int32_t count;
     int32_t capacityAndFlags;
 };
@@ -365,15 +365,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hknpFirstPersonGun_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {

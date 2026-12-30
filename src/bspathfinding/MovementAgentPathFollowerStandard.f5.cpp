@@ -290,8 +290,8 @@ class IMovementFormIDObject
 {
   public:
     virtual ~IMovementFormIDObject();
-    virtual void unk08();
-    virtual void unk10();
+    virtual void DoGetNumericID();
+    virtual void DoGetPathingLocation();
     virtual void GetLocation(NiPoint3& arLocation) const;
 };
 
@@ -303,13 +303,13 @@ class IMovementFormIDManager
 };
 extern IMovementFormIDManager* BSTSingletonExplicit_IMovementFormIDManager_QinstancePtr_pInstanceS;
 
-class IMovementPlayIdleControl
+class IMovementSelectIdle
 {
   public:
-    virtual ~IMovementPlayIdleControl();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
+    virtual ~IMovementSelectIdle();
+    virtual void SelectIdle();
+    virtual void RetrieveIdleData();
+    virtual void PlayIdle();
     virtual void unk20();
     virtual void StopIdle();
 };
@@ -322,7 +322,7 @@ class IMovementControllerRegisterInterface
     virtual ~IMovementControllerRegisterInterface();
     virtual void RegisterInterface();
     virtual void unk10();
-    virtual IMovementPlayIdleControl* QueryInterface(const BSFixedString& arName);
+    virtual IMovementSelectIdle* QueryInterface(const BSFixedString& arName);
 };
 
 class MovementAgent
@@ -494,7 +494,7 @@ void MovementAgentPathFollowerStandard::SetNewPath(
         {
             if (pRegisterInterface)
             {
-                IMovementPlayIdleControl* pControl = pRegisterInterface->QueryInterface(IMovementSelectIdle_TypeString);
+                IMovementSelectIdle* pControl = pRegisterInterface->QueryInterface(IMovementSelectIdle_TypeString);
                 if (pControl)
                     pControl->StopIdle();
             }
@@ -878,8 +878,8 @@ public:
 };
 
 // Our name for the IMovementState vtable view (kit IMovementState.h has unresolved_vfunc placeholders).
-struct MovementStateVTable {
-    virtual ~MovementStateVTable();
+struct IMovementState {
+    virtual ~IMovementState();
     virtual void unresolved_vfunc_1();
     virtual void unresolved_vfunc_2();
     virtual void unresolved_vfunc_3();
@@ -930,8 +930,8 @@ struct BSPathingFaceTarget {
 };
 
 // Our name for the face-target query interface returned for IMovementQueryState_TypeString.
-struct IMovementFaceTargetInterface {
-    virtual ~IMovementFaceTargetInterface();
+struct IMovementQueryState {
+    virtual ~IMovementQueryState();
     virtual const BSPathingFaceTarget *GetFaceTarget() const; // +0x08
     virtual bool IsFaceTargetDone() const;                    // +0x10
 };
@@ -1101,8 +1101,8 @@ public:
     virtual ~MovementAgent();
     void *pMovementController;
     IMovementState *pMovementState;
-    const MovementStateVTable &GetState() const {
-        return *reinterpret_cast<const MovementStateVTable *>(pMovementState);
+    const IMovementState &GetState() const {
+        return *reinterpret_cast<const IMovementState *>(pMovementState);
     }
 };
 
@@ -1243,9 +1243,9 @@ bool MovementAgentPathFollowerStandard::PickPathEndIdle() {
             NiPoint3 faceTargetStoppingAngleWS(0.0f, 0.0f, fStoppingAngleZ);
 
             bool bNeedRetry = false;
-            IMovementFaceTargetInterface *pFaceTarget =
+            IMovementQueryState *pFaceTarget =
                 pRegisterInterface
-                    ? static_cast<IMovementFaceTargetInterface *>(pRegisterInterface->GetInterface(IMovementQueryState_TypeString))
+                    ? static_cast<IMovementQueryState *>(pRegisterInterface->GetInterface(IMovementQueryState_TypeString))
                     : 0;
             bool bUsingGoalAngle = false;
             bool bStrafingIdle = false;
@@ -1409,16 +1409,16 @@ struct SphereArena : BSTObjectArenaScrapAllocBase {
     }
     ~SphereArena() { BSTObjectArena_dtor_ObstacleMovingSphere(this); }
 };
-struct MotionQuery : IMovementInterface {
+struct IMovementMotionDrivenControl : IMovementInterface {
     virtual void getMotion();
     virtual void getTranslation();
     virtual void getRotation();
     virtual bool allowRotation() const;
 };
-struct FacingQuery : IMovementInterface {
+struct IMovementQueryState : IMovementInterface {
     virtual BSPathingFaceTarget *faceTarget() const;
 };
-struct ObstacleQuery : IMovementInterface {
+struct IMovementQueryActorAvoidance : IMovementInterface {
     virtual void getObstacles();
     virtual bool getSpheres(SphereArena &) const;
 };
@@ -1479,11 +1479,11 @@ bool MovementAgentPathFollowerStandard::ShouldRotateTowardsMovementVector(
     const PathFollowerStateUpdateData *apUpdateData, bool &arbAllowRotationViaLocomotion,
     bool &arbAllowRotationViaAnimation) const {
     bool rotate = false;
-    MotionQuery *control = query<MotionQuery>(IMovementMotionDrivenControl_TypeString);
+    IMovementMotionDrivenControl *control = query<IMovementMotionDrivenControl>(IMovementMotionDrivenControl_TypeString);
     bool allowed = !control || control->allowRotation();
     if (spPath && stateMethods(pMovementState)->canRotate(pMovementState) && allowed) {
         bool canStrafe = IMovementState_CanStrafe(pMovementState);
-        FacingQuery *facing = query<FacingQuery>(IMovementQueryState_TypeString);
+        IMovementQueryState *facing = query<IMovementQueryState>(IMovementQueryState_TypeString);
         bool faceTarget = facing && facing->faceTarget()->HasFaceTarget();
         bool moving = IMovementState_RequestedMoving(pMovementState);
         __declspec(align(16)) NiPoint3A location(NiPoint3::ZERO);
@@ -1513,7 +1513,7 @@ bool MovementAgentPathFollowerStandard::ShouldRotateTowardsMovementVector(
                 angle = fmodf(angle - (-pi), 2 * pi) + pi;
             rotate = fabsf(angle) >= (moving ? MaxAngleToConsiderFacingPathWhileMovingSC : fMaxAngleToConsiderForwardC_MovementAgentPathFollowerStandard) && (!canStrafe || !faceTarget);
             if (rotate && spRequest && stateMethods(pMovementState)->useVelocityObstacles(pMovementState)) {
-                ObstacleQuery *queryObstacles = query<ObstacleQuery>(IMovementQueryActorAvoidance_TypeString);
+                IMovementQueryActorAvoidance *queryObstacles = query<IMovementQueryActorAvoidance>(IMovementQueryActorAvoidance_TypeString);
                 if (queryObstacles) {
                     SphereArena sphereObstacles;
                     if (queryObstacles->getSpheres(sphereObstacles) && sphereObstacles.count) {

@@ -463,16 +463,16 @@ void ArrowProjectile_PostLoad3D(ArrowProjectile* arrow, NiAVObject* ap3D)
 namespace ns_ArrowProjectile_UpdateImpl {
 extern float fArrowMinDistanceForTrails_uValue_str;
 
-struct Handle_140fa2460
+struct NiObject
 {
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void v3();
-    virtual Handle_140fa2460* v4();   // 0x20
+    virtual NiObject* v4();   // 0x20
 };
 
-void TESObjectREFR_CullAddonNodes(Handle_140fa2460* h, int arg) throw();
+void TESObjectREFR_CullAddonNodes(NiObject* h, int arg) throw();
 
 class ArrowProjectile
 {
@@ -482,7 +482,7 @@ public:
     V8(za) V8(zb) V8(zc) V8(zd) V8(ze) V8(zf) V8(zg) V8(zh) V8(zi) V8(zj) V8(zk) V8(zl) V8(zm) V8(zn) V8(zo) V8(zp) V8(zq)
     // 1 + 17*8 = 137 so far
     virtual void x0(); virtual void x1(); virtual void x2();
-    virtual Handle_140fa2460* GetHandle();  // slot 140 (0x460)
+    virtual NiObject* GetHandle();  // slot 140 (0x460)
     void ArrowProjectile_UpdateImpl();
     void MissileProjectile_UpdateImpl() throw();
 
@@ -497,9 +497,9 @@ void ArrowProjectile::ArrowProjectile_UpdateImpl()
     MissileProjectile_UpdateImpl();
     bool set = (flags >> 18) & 1;
     if (set && !(fArrowMinDistanceForTrails_uValue_str > timer)) {
-        Handle_140fa2460* h = GetHandle();
+        NiObject* h = GetHandle();
         if (h) {
-            Handle_140fa2460* r = h->v4();
+            NiObject* r = h->v4();
             TESObjectREFR_CullAddonNodes(r, 0);
         }
         flags &= ~0x40000ull;

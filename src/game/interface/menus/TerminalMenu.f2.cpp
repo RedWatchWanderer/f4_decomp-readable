@@ -38,10 +38,10 @@ struct StringHolder
 struct Info
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual StringHolder* unk10();
+    virtual void HasIDCode();
+    virtual StringHolder* QUserEvent();
     uint8_t pad08[0x20];
-    void* unk28;
+    void* strUserEvent_pData;
     uint8_t unk30[8];
     float unk38;
     float unk3c;
@@ -76,7 +76,7 @@ void TerminalMenu::HandleEvent(const ButtonEvent* apEvent)
     InitCancel();
 
     Info* info = (Info*)apEvent;
-    StringHolder* holder = info->unk10();
+    StringHolder* holder = info->QUserEvent();
     if (holder->text == UserEvents_QCancel_CancelStr.text &&
         0.0f != info->unk38 &&
         0.0f == info->unk3c)
@@ -91,7 +91,7 @@ void TerminalMenu::HandleEvent(const ButtonEvent* apEvent)
     {
         if (0.0f > info->unk3c)
             goto retry;
-        if (info->unk28 == UserEvents_QPipboy()->text)
+        if (info->strUserEvent_pData == UserEvents_QPipboy()->text)
             goto finish;
     }
     else
@@ -101,7 +101,7 @@ void TerminalMenu::HandleEvent(const ButtonEvent* apEvent)
 
 retry:
     InitCancel();
-    if (info->unk28 != UserEvents_QCancel_CancelStr.text)
+    if (info->strUserEvent_pData != UserEvents_QCancel_CancelStr.text)
         return;
     if (0.0f == info->unk38)
         return;

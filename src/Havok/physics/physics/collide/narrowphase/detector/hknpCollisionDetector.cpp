@@ -404,15 +404,15 @@ struct Out_176b {
     uint32_t f28;
 };
 
-struct Handler_176b {
+struct hknpCollisionDetector {
     virtual void v0();
-    virtual void v1();
-    virtual void v2(void* ctx, void* arg2, const void* p, uint64_t z1, uint64_t z2, Out_176b* o1, Out_176b* o2, int arg8);
+    virtual void collide();
+    virtual void destructCollisionCache(void* ctx, void* arg2, const void* p, uint64_t z1, uint64_t z2, Out_176b* o1, Out_176b* o2, int arg8);
 };
 
 struct Table30_176b {
     uint8_t unk00[0x5a8];
-    Handler_176b* handlers[16];
+    hknpCollisionDetector* handlers[16];
 };
 
 struct Context_176b {
@@ -435,7 +435,7 @@ void target(void* unused, Context_176b* tl, void* sharedData, uint8_t* cacheToDe
         } else if (kind == 2) {
             cdBodyA->f28 = *(const uint32_t*)p;
         }
-        tl->f30->handlers[kind]->v2(tl, sharedData, p, 0, 0, cdBodyA, cdBodyB, reason);
+        tl->f30->handlers[kind]->destructCollisionCache(tl, sharedData, p, 0, 0, cdBodyA, cdBodyB, reason);
         p = cvxReader.advance(p[9] << 4);
     }
 }

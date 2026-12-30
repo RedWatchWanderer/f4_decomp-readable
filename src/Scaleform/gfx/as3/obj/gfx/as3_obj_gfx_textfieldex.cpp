@@ -124,17 +124,17 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_FocusManager_0(void* unused, VM* vm, Valu
 
 // @f4 0x142406600
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_gfx_FocusManager_1 {
-struct ASStringNode : NativeBaseA, NativeBaseB
+struct FocusManager : NativeBaseA, NativeBaseB
 {
 };
 
-extern void (ASStringNode::*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_gfx_FocusManager_1)(bool& result);
+extern void (FocusManager::*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_gfx_FocusManager_1)(bool& result);
 
 struct Value
 {
     uint64_t unknown00;
     uint64_t unknown08;
-    ASStringNode* target;  // 0x10
+    FocusManager* target;  // 0x10
 };
 
 void Scaleform_GFx_AS3_ThunkFunc0_Func_FocusManager_1(void* self, CallState* vm, Value* obj, ResultSlot* out)
@@ -153,17 +153,17 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_FocusManager_1(void* self, CallState* vm,
 
 // @f4 0x142406670
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_gfx_SystemEx_1 {
-struct ASStringNode : NativeBaseA, NativeBaseB
+struct SystemEx : NativeBaseA, NativeBaseB
 {
 };
 
-extern void (ASStringNode::*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_gfx_SystemEx_1)(bool& result);
+extern void (SystemEx::*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_gfx_SystemEx_1)(bool& result);
 
 struct Value
 {
     uint64_t unknown00;
     uint64_t unknown08;
-    ASStringNode* target;  // 0x10
+    SystemEx* target;  // 0x10
 };
 
 void Scaleform_GFx_AS3_ThunkFunc0_Func_SystemEx_1(void* self, CallState* vm, Value* obj, ResultSlot* out)
@@ -464,17 +464,17 @@ Pickable<ClassTraits::fl_gfx::KeyboardEventEx> ClassTraits::fl_gfx::KeyboardEven
 
 // @f4 0x142406b40
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_gfx_FocusManager_3 {
-struct ASStringNode : NativeBaseA, NativeBaseB
+struct FocusManager : NativeBaseA, NativeBaseB
 {
 };
 
-extern void (ASStringNode::*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_gfx_FocusManager_3)(bool& result);
+extern void (FocusManager::*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_gfx_FocusManager_3)(bool& result);
 
 struct Value
 {
     uint64_t unknown00;
     uint64_t unknown08;
-    ASStringNode* target;  // 0x10
+    FocusManager* target;  // 0x10
 };
 
 void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_gfx_FocusManager(void* self, CallState* vm, Value* obj, ResultSlot* out)
@@ -851,7 +851,7 @@ struct RefObject
     uint32_t refCount;  // 20
 };
 
-struct Holder
+struct Value
 {
     uint64_t unk00;
     uint64_t unk08;
@@ -900,7 +900,7 @@ static inline void ReleaseRef(RefObject* obj)
     }
 }
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_Extensions_11(void* unused, VM* ctx, Holder* holder, void* target)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_Extensions_11(void* unused, VM* ctx, Value* holder, void* target)
 {
     struct Locals
     {
@@ -1047,17 +1047,17 @@ Pickable<ClassTraits::fl_gfx::TextEventEx> ClassTraits::fl_gfx::TextEventEx::Mak
 
 // @f4 0x1424077a0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_gfx_Extensions_12 {
-struct ASStringNode : NativeBaseA, NativeBaseB
+struct Extensions : NativeBaseA, NativeBaseB
 {
 };
 
-extern void (ASStringNode::*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_gfx_Extensions_12)(bool& result);
+extern void (Extensions::*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_gfx_Extensions_12)(bool& result);
 
 struct Value
 {
     uint64_t unknown00;
     uint64_t unknown08;
-    ASStringNode* target;  // 0x10
+    Extensions* target;  // 0x10
 };
 
 void Scaleform_GFx_AS3_ThunkFunc0_Func_Extensions_12(void* self, CallState* vm, Value* obj, ResultSlot* out)
@@ -1309,7 +1309,7 @@ public:
     virtual ~InstanceTraits();
 };
 
-class Instance : public InstanceBase, public InstanceTraits
+class FocusManager : public InstanceBase, public InstanceTraits
 {
 };
 
@@ -1318,7 +1318,7 @@ struct Value
     uint32_t flags;
     uint32_t unk04;
     void* bonus;
-    Instance* object;
+    FocusManager* object;
     void* unk18;
 
     CheckResult Convert2UInt32(uint32_t& out) const;
@@ -1332,7 +1332,7 @@ public:
 };
 
 
-extern void (Instance::*Scaleform_GFx_AS3_ThunkFunc1_Method_FocusManager_InteractiveObject)(ObjectPtr& result, uint32_t argument);
+extern void (FocusManager::*Scaleform_GFx_AS3_ThunkFunc1_Method_FocusManager_InteractiveObject)(ObjectPtr& result, uint32_t argument);
 
 struct UnboxArgs
 {
@@ -1367,7 +1367,7 @@ struct UnboxArgs
 // Script method thunk: unboxes one unsigned argument, calls the bound method and boxes the object it returns.
 void Scaleform_GFx_AS3_ThunkFunc1_Func_FocusManager_InteractiveObject(const ThunkInfo& info, VM& vm, const Value& obj, Value& result, unsigned argc, const Value* argv)
 {
-    Instance* object = obj.object;
+    FocusManager* object = obj.object;
     UnboxArgs args(vm, result, argc, argv);
     if (!vm.IsException())
         (object->*Scaleform_GFx_AS3_ThunkFunc1_Method_FocusManager_InteractiveObject)(args.r, args.a0);
@@ -1702,17 +1702,17 @@ void Scaleform_GFx_AS3_ThunkFunc2_Func_TextFieldEx_3(void* formal, VM* vm, Value
 
 // @f4 0x142408620
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_GamePad {
-struct ASStringNode : NativeBaseA, NativeBaseB
+struct GamePad : NativeBaseA, NativeBaseB
 {
 };
 
-extern void (ASStringNode::*Scaleform_GFx_AS3_ThunkFunc0_Method_GamePad)(bool& result);
+extern void (GamePad::*Scaleform_GFx_AS3_ThunkFunc0_Method_GamePad)(bool& result);
 
 struct Value
 {
     uint64_t unknown00;
     uint64_t unknown08;
-    ASStringNode* target;  // 0x10
+    GamePad* target;  // 0x10
 };
 
 void Scaleform_GFx_AS3_ThunkFunc0_Func_GamePad(void* self, CallState* vm, Value* obj, ResultSlot* out)
@@ -1826,7 +1826,7 @@ struct Value { uint32_t flags; uint32_t pad04; void* bonus; uint64_t val0; uint6
 struct VM { uint8_t pad00[0xa8]; bool exception; };
 struct BaseA { void* a; };
 struct BaseB { void* b; };
-struct Obj : BaseA, BaseB {};
+struct FocusManager : BaseA, BaseB {};
 
 extern "C" CheckResult* Scaleform_GFx_AS3_Value_Convert2UInt32(const Value* self, CheckResult* outRet, uint32_t* outVal);
 extern "C" void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(Value* dst, RefCount* obj);
@@ -1847,7 +1847,7 @@ struct SPtr {
     }
 };
 
-typedef void (Obj::*Method)(SPtr&, uint32_t);
+typedef void (FocusManager::*Method)(SPtr&, uint32_t);
 extern "C" Method Scaleform_GFx_AS3_ThunkFunc1_Method_14_Sprite;
 
 struct CallState {
@@ -1869,7 +1869,7 @@ void Func(
     const Value* argv)
 {
     (void)ti;
-    Obj* obj = reinterpret_cast<Obj*>(selfVal.val0);
+    FocusManager* obj = reinterpret_cast<FocusManager*>(selfVal.val0);
     CallState args(vm, result);
     if (argc > 0) {
         CheckResult cr; Scaleform_GFx_AS3_Value_Convert2UInt32(&argv[0], &cr, &args.a1);
@@ -2924,11 +2924,11 @@ struct Value
 };
 
 
-struct Handler : public HandlerBaseA, public HandlerBaseB
+struct GamePadAnalogEvent : public HandlerBaseA, public HandlerBaseB
 {
 };
 
-typedef void (Handler::*HandlerMethod)(void* data, uint32_t value);
+typedef void (GamePadAnalogEvent::*HandlerMethod)(void* data, uint32_t value);
 
 extern HandlerMethod Scaleform_GFx_AS3_ThunkFunc1_Method_fl_gfx_GamePadAnalogEvent_ulong;
 
@@ -2936,7 +2936,7 @@ struct Owner
 {
     uint64_t unk00;
     uint64_t unk08;
-    Handler* handler;
+    GamePadAnalogEvent* handler;
 };
 
 struct VM
@@ -2974,7 +2974,7 @@ struct CallArgs
 
 void Scaleform_GFx_AS3_ThunkFunc1_Func_GamePadAnalogEvent_ulong(void* self, VM* vm, Owner* obj, void* result, uint32_t argc, const Value* argv)
 {
-    Handler* handler = obj->handler;
+    GamePadAnalogEvent* handler = obj->handler;
     CallArgs args = { vm, result, 0 };
     if (argc > 0)
     {
@@ -3593,17 +3593,17 @@ void CallNumberMethodThunk(void* context, ScaleformVMState* vm, ScaleformValue* 
 
 // @f4 0x14240ace0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_gfx_Extensions_1 {
-struct ASStringNode : NativeBaseA, NativeBaseB
+struct Extensions : NativeBaseA, NativeBaseB
 {
 };
 
-extern void (ASStringNode::*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_gfx_Extensions_1)(bool& result);
+extern void (Extensions::*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_gfx_Extensions_1)(bool& result);
 
 struct Value
 {
     uint64_t unknown00;
     uint64_t unknown08;
-    ASStringNode* target;  // 0x10
+    Extensions* target;  // 0x10
 };
 
 void Scaleform_GFx_AS3_ThunkFunc0_Func_Extensions_1(void* self, CallState* vm, Value* obj, ResultSlot* out)
@@ -3856,17 +3856,17 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_IMEEx_4(void* owner, VM* vm, AnimationCon
 
 // @f4 0x14240b220
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_gfx_Extensions_3 {
-struct ASStringNode : NativeBaseA, NativeBaseB
+struct Extensions : NativeBaseA, NativeBaseB
 {
 };
 
-extern void (ASStringNode::*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_gfx_Extensions_3)(bool& result);
+extern void (Extensions::*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_gfx_Extensions_3)(bool& result);
 
 struct Value
 {
     uint64_t unknown00;
     uint64_t unknown08;
-    ASStringNode* target;  // 0x10
+    Extensions* target;  // 0x10
 };
 
 void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_gfx_Extensions(void* self, CallState* vm, Value* obj, ResultSlot* out)
@@ -9143,7 +9143,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_InstanceTraits_fl_gf
 
 // @f4 0x14240f6c0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_gfx_IMECandidateListStyle_ctor {
-struct Object
+struct IMECandidateListStyle
 {
 	void** pVtable;
 	char pad08[0x38];
@@ -9154,9 +9154,9 @@ struct Object
 	unsigned __int64 u60;
 };
 extern void* Scaleform_GFx_AS3_Instances_fl_gfx_IMECandidateListStyle_vftable[];
-void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(Object* apThis);
+void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(IMECandidateListStyle* apThis);
 
-Object* Scaleform_GFx_AS3_Instances_fl_gfx_IMECandidateListStyle_ctor(Object* apThis)
+IMECandidateListStyle* Scaleform_GFx_AS3_Instances_fl_gfx_IMECandidateListStyle_ctor(IMECandidateListStyle* apThis)
 {
 	Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(apThis);
 	apThis->pVtable = Scaleform_GFx_AS3_Instances_fl_gfx_IMECandidateListStyle_vftable;
@@ -9563,24 +9563,24 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_gfx_M
 
 // @f4 0x14240fab0
 namespace ns_Scaleform_GFx_AS3_Classes_fl_gfx_MouseEventEx_ctor {
-struct Object
+struct MouseEventEx
 {
 	void** pVtable;
 	char pad08[0x48];
-	unsigned int u50;
-	unsigned int u54;
-	unsigned int u58;
+	unsigned int LEFT_BUTTON;
+	unsigned int RIGHT_BUTTON;
+	unsigned int MIDDLE_BUTTON;
 };
 extern void* Scaleform_GFx_AS3_Classes_fl_gfx_MouseEventEx_vftable[];
-void Scaleform_GFx_AS3_Class_ctor(Object* apThis);
+void Scaleform_GFx_AS3_Class_ctor(MouseEventEx* apThis);
 
-Object* Scaleform_GFx_AS3_Classes_fl_gfx_MouseEventEx_ctor(Object* apThis)
+MouseEventEx* Scaleform_GFx_AS3_Classes_fl_gfx_MouseEventEx_ctor(MouseEventEx* apThis)
 {
 	Scaleform_GFx_AS3_Class_ctor(apThis);
 	apThis->pVtable = Scaleform_GFx_AS3_Classes_fl_gfx_MouseEventEx_vftable;
-	apThis->u50 = 0;
-	apThis->u54 = 1;
-	apThis->u58 = 2;
+	apThis->LEFT_BUTTON = 0;
+	apThis->RIGHT_BUTTON = 1;
+	apThis->MIDDLE_BUTTON = 2;
 	return apThis;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_gfx_MouseEventEx_ctor
@@ -11795,25 +11795,25 @@ struct DisplayObjectEx {
     int64_t tagged;
 };
 
-struct Allocator {
+struct MemoryHeap {
     virtual void slot_00();
-    virtual void slot_01();
-    virtual void slot_02();
-    virtual void slot_03();
-    virtual void slot_04();
-    virtual void slot_05();
-    virtual void slot_06();
-    virtual void slot_07();
-    virtual void slot_08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void slot_09();
     virtual void slot_0a();
-    virtual void slot_0b();
+    virtual void Realloc();
     virtual void Free(void* memory);
 };
 
 void Scaleform_GFx_AS3_Traits_dtor(DisplayObjectEx* object);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Counted* counted);
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // Drops a tagged reference held by the object, runs the base teardown and optionally frees the object.
 DisplayObjectEx* Scaleform_GFx_AS3_ClassTraits_fl_gfx_DisplayObjectEx_scalar_deleting_dtor(DisplayObjectEx* object, uint32_t flags)
@@ -11877,25 +11877,25 @@ struct Extensions {
     int64_t tagged;
 };
 
-struct Allocator {
+struct MemoryHeap {
     virtual void slot_00();
-    virtual void slot_01();
-    virtual void slot_02();
-    virtual void slot_03();
-    virtual void slot_04();
-    virtual void slot_05();
-    virtual void slot_06();
-    virtual void slot_07();
-    virtual void slot_08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void slot_09();
     virtual void slot_0a();
-    virtual void slot_0b();
+    virtual void Realloc();
     virtual void Free(void* memory);
 };
 
 void Scaleform_GFx_AS3_Traits_dtor(Extensions* object);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Counted* counted);
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // Drops a tagged reference held by the object, runs the base teardown and optionally frees the object.
 Extensions* Scaleform_GFx_AS3_ClassTraits_fl_gfx_Extensions_scalar_deleting_dtor(Extensions* object, uint32_t flags)
@@ -11959,25 +11959,25 @@ struct FocusEventEx {
     int64_t ITraits;
 };
 
-struct Allocator {
+struct MemoryHeap {
     virtual void slot_00();
-    virtual void slot_01();
-    virtual void slot_02();
-    virtual void slot_03();
-    virtual void slot_04();
-    virtual void slot_05();
-    virtual void slot_06();
-    virtual void slot_07();
-    virtual void slot_08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void slot_09();
     virtual void slot_0a();
-    virtual void slot_0b();
+    virtual void Realloc();
     virtual void Free(void* memory);
 };
 
 void Scaleform_GFx_AS3_Traits_dtor(FocusEventEx* object);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Counted* counted);
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // Drops a tagged reference held by the object, runs the base teardown and optionally frees the object.
 FocusEventEx* Scaleform_GFx_AS3_ClassTraits_fl_gfx_FocusEventEx_scalar_deleting_dtor(FocusEventEx* object, uint32_t flags)
@@ -12005,20 +12005,20 @@ FocusEventEx* Scaleform_GFx_AS3_ClassTraits_fl_gfx_FocusEventEx_scalar_deleting_
 // @f4 0x142411770
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_gfx_FocusEventEx_scalar_deleting_dtor {
 // The global heap; slot 12 frees a block.
-class ScaleformMemoryHeap {
+class MemoryHeap {
 public:
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Unknown07();
-    virtual void Unknown08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void Unknown09();
     virtual void Unknown0A();
-    virtual void Unknown0B();
+    virtual void Realloc();
     virtual void Free(void* block);
 };
 
@@ -12027,7 +12027,7 @@ public:
     void ReleaseResources();
 };
 
-extern ScaleformMemoryHeap* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
 void* Owner_Destroy(Owner* object, unsigned int flags)
@@ -12050,34 +12050,34 @@ struct GcObject {
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(GcObject* object);
 
 // The allocator; slot 12 frees an object.
-struct Allocator {
+struct MemoryHeap {
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
-    virtual void Slot8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void Slot9();
     virtual void Slot10();
-    virtual void Slot11();
+    virtual void Realloc();
     virtual void Free(void* object);
 };
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-struct Object {
+struct FocusEventEx {
     char pad00[0x68];
     uintptr_t gcObject;  // 68 (bit 0 set: tagged, not owned)
 
-    Object* Scaleform_GFx_AS3_Instances_fl_gfx_FocusEventEx_scalar_deleting_dtor(uint32_t flags);
+    FocusEventEx* Scaleform_GFx_AS3_Instances_fl_gfx_FocusEventEx_scalar_deleting_dtor(uint32_t flags);
 };
 // Base class destructor.
-void Scaleform_GFx_AS3_Instances_fl_events_Event_dtor(Object* object);
+void Scaleform_GFx_AS3_Instances_fl_events_Event_dtor(FocusEventEx* object);
 
 // Scalar deleting destructor: release the held GC object, destroy the base, free when asked.
-Object* Object::Scaleform_GFx_AS3_Instances_fl_gfx_FocusEventEx_scalar_deleting_dtor(uint32_t flags)
+FocusEventEx* FocusEventEx::Scaleform_GFx_AS3_Instances_fl_gfx_FocusEventEx_scalar_deleting_dtor(uint32_t flags)
 {
     uintptr_t held = gcObject;
     if (held != 0)
@@ -12113,25 +12113,25 @@ struct FocusManager {
     int64_t tagged;
 };
 
-struct Allocator {
+struct MemoryHeap {
     virtual void slot_00();
-    virtual void slot_01();
-    virtual void slot_02();
-    virtual void slot_03();
-    virtual void slot_04();
-    virtual void slot_05();
-    virtual void slot_06();
-    virtual void slot_07();
-    virtual void slot_08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void slot_09();
     virtual void slot_0a();
-    virtual void slot_0b();
+    virtual void Realloc();
     virtual void Free(void* memory);
 };
 
 void Scaleform_GFx_AS3_Traits_dtor(FocusManager* object);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Counted* counted);
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // Drops a tagged reference held by the object, runs the base teardown and optionally frees the object.
 FocusManager* Scaleform_GFx_AS3_ClassTraits_fl_gfx_FocusManager_scalar_deleting_dtor(FocusManager* object, uint32_t flags)
@@ -12195,25 +12195,25 @@ struct GamePad {
     int64_t ITraits;
 };
 
-struct Allocator {
+struct MemoryHeap {
     virtual void slot_00();
-    virtual void slot_01();
-    virtual void slot_02();
-    virtual void slot_03();
-    virtual void slot_04();
-    virtual void slot_05();
-    virtual void slot_06();
-    virtual void slot_07();
-    virtual void slot_08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void slot_09();
     virtual void slot_0a();
-    virtual void slot_0b();
+    virtual void Realloc();
     virtual void Free(void* memory);
 };
 
 void Scaleform_GFx_AS3_Traits_dtor(GamePad* object);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Counted* counted);
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // Drops a tagged reference held by the object, runs the base teardown and optionally frees the object.
 GamePad* Scaleform_GFx_AS3_ClassTraits_fl_gfx_GamePad_scalar_deleting_dtor(GamePad* object, uint32_t flags)
@@ -12277,25 +12277,25 @@ struct GamePadAnalogEvent {
     int64_t ITraits;
 };
 
-struct Allocator {
+struct MemoryHeap {
     virtual void slot_00();
-    virtual void slot_01();
-    virtual void slot_02();
-    virtual void slot_03();
-    virtual void slot_04();
-    virtual void slot_05();
-    virtual void slot_06();
-    virtual void slot_07();
-    virtual void slot_08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void slot_09();
     virtual void slot_0a();
-    virtual void slot_0b();
+    virtual void Realloc();
     virtual void Free(void* memory);
 };
 
 void Scaleform_GFx_AS3_Traits_dtor(GamePadAnalogEvent* object);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Counted* counted);
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // Drops a tagged reference held by the object, runs the base teardown and optionally frees the object.
 GamePadAnalogEvent* Scaleform_GFx_AS3_ClassTraits_fl_gfx_GamePadAnalogEvent_scalar_deleting_dtor(GamePadAnalogEvent* object, uint32_t flags)
@@ -12386,19 +12386,19 @@ ManagedObject* Scaleform_GFx_AS3_InstanceTraits_fl_gfx_GamePadAnalogEvent_scalar
 
 // @f4 0x142411a70
 namespace ns_Scaleform_GFx_AS3_Instances_fl_gfx_GamePadAnalogEvent_scalar_deleting_dtor {
-struct Scaleform_GFx_AS3_Instances_fl_gfx_GamePadAnalogEvent_scalar_deleting_dtor_Heap {
+struct MemoryHeap {
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Unknown07();
-    virtual void Unknown08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void Unknown09();
     virtual void Unknown10();
-    virtual void Unknown11();
+    virtual void Realloc();
     virtual void Deallocate(void* block);
 };
 
@@ -12406,7 +12406,7 @@ struct Scaleform_GFx_AS3_Instances_fl_gfx_GamePadAnalogEvent_scalar_deleting_dto
 
 void Scaleform_GFx_AS3_Instances_fl_events_Event_dtor(Scaleform_GFx_AS3_Instances_fl_gfx_GamePadAnalogEvent_scalar_deleting_dtor_Object* object);
 
-extern Scaleform_GFx_AS3_Instances_fl_gfx_GamePadAnalogEvent_scalar_deleting_dtor_Heap* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // Scalar deleting destructor: runs the destructor body and frees the object on request.
 Scaleform_GFx_AS3_Instances_fl_gfx_GamePadAnalogEvent_scalar_deleting_dtor_Object* Scaleform_GFx_AS3_Instances_fl_gfx_GamePadAnalogEvent_scalar_deleting_dtor(Scaleform_GFx_AS3_Instances_fl_gfx_GamePadAnalogEvent_scalar_deleting_dtor_Object* object, uint32_t flags)
@@ -12426,25 +12426,25 @@ struct IMECandidateListStyle {
     int64_t tagged;
 };
 
-struct Allocator {
+struct MemoryHeap {
     virtual void slot_00();
-    virtual void slot_01();
-    virtual void slot_02();
-    virtual void slot_03();
-    virtual void slot_04();
-    virtual void slot_05();
-    virtual void slot_06();
-    virtual void slot_07();
-    virtual void slot_08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void slot_09();
     virtual void slot_0a();
-    virtual void slot_0b();
+    virtual void Realloc();
     virtual void Free(void* memory);
 };
 
 void Scaleform_GFx_AS3_Traits_dtor(IMECandidateListStyle* object);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Counted* counted);
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // Drops a tagged reference held by the object, runs the base teardown and optionally frees the object.
 IMECandidateListStyle* Scaleform_GFx_AS3_ClassTraits_fl_gfx_IMECandidateListStyle_scalar_deleting_dtor(IMECandidateListStyle* object, uint32_t flags)
@@ -12472,20 +12472,20 @@ IMECandidateListStyle* Scaleform_GFx_AS3_ClassTraits_fl_gfx_IMECandidateListStyl
 // @f4 0x142411b20
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_gfx_IMECandidateListStyle_scalar_deleting_dtor {
 // The global heap; slot 12 frees a block.
-class ScaleformMemoryHeap {
+class MemoryHeap {
 public:
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Unknown07();
-    virtual void Unknown08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void Unknown09();
     virtual void Unknown0A();
-    virtual void Unknown0B();
+    virtual void Realloc();
     virtual void Free(void* block);
 };
 
@@ -12494,7 +12494,7 @@ public:
     void ReleaseResources();
 };
 
-extern ScaleformMemoryHeap* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
 void* Owner_Destroy(Owner* object, unsigned int flags)
@@ -12545,25 +12545,25 @@ struct IMEEventEx {
     int64_t ITraits;
 };
 
-struct Allocator {
+struct MemoryHeap {
     virtual void slot_00();
-    virtual void slot_01();
-    virtual void slot_02();
-    virtual void slot_03();
-    virtual void slot_04();
-    virtual void slot_05();
-    virtual void slot_06();
-    virtual void slot_07();
-    virtual void slot_08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void slot_09();
     virtual void slot_0a();
-    virtual void slot_0b();
+    virtual void Realloc();
     virtual void Free(void* memory);
 };
 
 void Scaleform_GFx_AS3_Traits_dtor(IMEEventEx* object);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Counted* counted);
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // Drops a tagged reference held by the object, runs the base teardown and optionally frees the object.
 IMEEventEx* Scaleform_GFx_AS3_ClassTraits_fl_gfx_IMEEventEx_scalar_deleting_dtor(IMEEventEx* object, uint32_t flags)
@@ -12623,20 +12623,20 @@ void* Scaleform_GFx_AS3_Classes_fl_gfx_IMEEventEx_scalar_deleting_dtor(void* apT
 // @f4 0x142411c50
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_gfx_IMEEventEx_scalar_deleting_dtor {
 // The global heap; slot 12 frees a block.
-class ScaleformMemoryHeap {
+class MemoryHeap {
 public:
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Unknown07();
-    virtual void Unknown08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void Unknown09();
     virtual void Unknown0A();
-    virtual void Unknown0B();
+    virtual void Realloc();
     virtual void Free(void* block);
 };
 
@@ -12645,7 +12645,7 @@ public:
     void ReleaseResources();
 };
 
-extern ScaleformMemoryHeap* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
 void* Owner_Destroy(Owner* object, unsigned int flags)
@@ -12697,25 +12697,25 @@ struct IMEEx {
     int64_t tagged;
 };
 
-struct Allocator {
+struct MemoryHeap {
     virtual void slot_00();
-    virtual void slot_01();
-    virtual void slot_02();
-    virtual void slot_03();
-    virtual void slot_04();
-    virtual void slot_05();
-    virtual void slot_06();
-    virtual void slot_07();
-    virtual void slot_08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void slot_09();
     virtual void slot_0a();
-    virtual void slot_0b();
+    virtual void Realloc();
     virtual void Free(void* memory);
 };
 
 void Scaleform_GFx_AS3_Traits_dtor(IMEEx* object);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Counted* counted);
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // Drops a tagged reference held by the object, runs the base teardown and optionally frees the object.
 IMEEx* Scaleform_GFx_AS3_ClassTraits_fl_gfx_IMEEx_scalar_deleting_dtor(IMEEx* object, uint32_t flags)
@@ -12779,25 +12779,25 @@ struct InteractiveObjectEx {
     int64_t tagged;
 };
 
-struct Allocator {
+struct MemoryHeap {
     virtual void slot_00();
-    virtual void slot_01();
-    virtual void slot_02();
-    virtual void slot_03();
-    virtual void slot_04();
-    virtual void slot_05();
-    virtual void slot_06();
-    virtual void slot_07();
-    virtual void slot_08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void slot_09();
     virtual void slot_0a();
-    virtual void slot_0b();
+    virtual void Realloc();
     virtual void Free(void* memory);
 };
 
 void Scaleform_GFx_AS3_Traits_dtor(InteractiveObjectEx* object);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Counted* counted);
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // Drops a tagged reference held by the object, runs the base teardown and optionally frees the object.
 InteractiveObjectEx* Scaleform_GFx_AS3_ClassTraits_fl_gfx_InteractiveObjectEx_scalar_deleting_dtor(InteractiveObjectEx* object, uint32_t flags)
@@ -12861,25 +12861,25 @@ struct KeyboardEventEx {
     int64_t ITraits;
 };
 
-struct Allocator {
+struct MemoryHeap {
     virtual void slot_00();
-    virtual void slot_01();
-    virtual void slot_02();
-    virtual void slot_03();
-    virtual void slot_04();
-    virtual void slot_05();
-    virtual void slot_06();
-    virtual void slot_07();
-    virtual void slot_08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void slot_09();
     virtual void slot_0a();
-    virtual void slot_0b();
+    virtual void Realloc();
     virtual void Free(void* memory);
 };
 
 void Scaleform_GFx_AS3_Traits_dtor(KeyboardEventEx* object);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Counted* counted);
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // Drops a tagged reference held by the object, runs the base teardown and optionally frees the object.
 KeyboardEventEx* Scaleform_GFx_AS3_ClassTraits_fl_gfx_KeyboardEventEx_scalar_deleting_dtor(KeyboardEventEx* object, uint32_t flags)
@@ -12907,20 +12907,20 @@ KeyboardEventEx* Scaleform_GFx_AS3_ClassTraits_fl_gfx_KeyboardEventEx_scalar_del
 // @f4 0x142411eb0
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_gfx_KeyboardEventEx_scalar_deleting_dtor {
 // The global heap; slot 12 frees a block.
-class ScaleformMemoryHeap {
+class MemoryHeap {
 public:
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Unknown07();
-    virtual void Unknown08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void Unknown09();
     virtual void Unknown0A();
-    virtual void Unknown0B();
+    virtual void Realloc();
     virtual void Free(void* block);
 };
 
@@ -12929,7 +12929,7 @@ public:
     void ReleaseResources();
 };
 
-extern ScaleformMemoryHeap* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
 void* Owner_Destroy(Owner* object, unsigned int flags)
@@ -12944,7 +12944,7 @@ void* Owner_Destroy(Owner* object, unsigned int flags)
 // @f4 0x142411ef0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_gfx_KeyboardEventEx_scalar_deleting_dtor {
 // Memory allocator interface; only the free entry (slot 12) is used here.
-struct MemoryAllocator
+struct MemoryHeap
 {
     virtual void Function00();
     virtual void Function01();
@@ -12961,7 +12961,7 @@ struct MemoryAllocator
     virtual void Free(void* memory);
 };
 
-extern MemoryAllocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct KeyboardEventEx;
 
@@ -12989,25 +12989,25 @@ struct MouseCursorEvent {
     int64_t tagged;
 };
 
-struct Allocator {
+struct MemoryHeap {
     virtual void slot_00();
-    virtual void slot_01();
-    virtual void slot_02();
-    virtual void slot_03();
-    virtual void slot_04();
-    virtual void slot_05();
-    virtual void slot_06();
-    virtual void slot_07();
-    virtual void slot_08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void slot_09();
     virtual void slot_0a();
-    virtual void slot_0b();
+    virtual void Realloc();
     virtual void Free(void* memory);
 };
 
 void Scaleform_GFx_AS3_Traits_dtor(MouseCursorEvent* object);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Counted* counted);
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // Drops a tagged reference held by the object, runs the base teardown and optionally frees the object.
 MouseCursorEvent* Scaleform_GFx_AS3_ClassTraits_fl_gfx_MouseCursorEvent_scalar_deleting_dtor(MouseCursorEvent* object, uint32_t flags)
@@ -13067,20 +13067,20 @@ void* Scaleform_GFx_AS3_Classes_fl_gfx_MouseCursorEvent_scalar_deleting_dtor(voi
 // @f4 0x142411fe0
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_gfx_MouseCursorEvent_scalar_deleting_dtor {
 // The global heap; slot 12 frees a block.
-class ScaleformMemoryHeap {
+class MemoryHeap {
 public:
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Unknown07();
-    virtual void Unknown08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void Unknown09();
     virtual void Unknown0A();
-    virtual void Unknown0B();
+    virtual void Realloc();
     virtual void Free(void* block);
 };
 
@@ -13089,7 +13089,7 @@ public:
     void ReleaseResources();
 };
 
-extern ScaleformMemoryHeap* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
 void* Owner_Destroy(Owner* object, unsigned int flags)
@@ -13141,25 +13141,25 @@ struct MouseEventEx {
     int64_t ITraits;
 };
 
-struct Allocator {
+struct MemoryHeap {
     virtual void slot_00();
-    virtual void slot_01();
-    virtual void slot_02();
-    virtual void slot_03();
-    virtual void slot_04();
-    virtual void slot_05();
-    virtual void slot_06();
-    virtual void slot_07();
-    virtual void slot_08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void slot_09();
     virtual void slot_0a();
-    virtual void slot_0b();
+    virtual void Realloc();
     virtual void Free(void* memory);
 };
 
 void Scaleform_GFx_AS3_Traits_dtor(MouseEventEx* object);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Counted* counted);
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // Drops a tagged reference held by the object, runs the base teardown and optionally frees the object.
 MouseEventEx* Scaleform_GFx_AS3_ClassTraits_fl_gfx_MouseEventEx_scalar_deleting_dtor(MouseEventEx* object, uint32_t flags)
@@ -13187,24 +13187,24 @@ MouseEventEx* Scaleform_GFx_AS3_ClassTraits_fl_gfx_MouseEventEx_scalar_deleting_
 // @f4 0x1424120e0
 namespace ns_Scaleform_GFx_AS3_Classes_fl_gfx_MouseEventEx_scalar_deleting_dtor {
 // Heap interface with the release entry at slot 12.
-struct Allocator
+struct MemoryHeap
 {
-    virtual ~Allocator();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
+    virtual ~MemoryHeap();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void Slot09();
     virtual void Slot10();
-    virtual void Slot11();
+    virtual void Realloc();
     virtual void Free(void* memory);
 };
 
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // Object kept on the shared allocator.
 struct MouseEventEx
@@ -13227,20 +13227,20 @@ MouseEventEx* MouseEventEx::Scaleform_GFx_AS3_Classes_fl_gfx_MouseEventEx_scalar
 // @f4 0x142412120
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_gfx_MouseEventEx_scalar_deleting_dtor {
 // The global heap; slot 12 frees a block.
-class ScaleformMemoryHeap {
+class MemoryHeap {
 public:
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Unknown07();
-    virtual void Unknown08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void Unknown09();
     virtual void Unknown0A();
-    virtual void Unknown0B();
+    virtual void Realloc();
     virtual void Free(void* block);
 };
 
@@ -13249,7 +13249,7 @@ public:
     void ReleaseResources();
 };
 
-extern ScaleformMemoryHeap* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
 void* Owner_Destroy(Owner* object, unsigned int flags)
@@ -13272,22 +13272,22 @@ struct GcObject {
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(GcObject* object);
 
 // The allocator; slot 12 frees an object.
-struct Allocator {
+struct MemoryHeap {
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
-    virtual void Slot8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void Slot9();
     virtual void Slot10();
-    virtual void Slot11();
+    virtual void Realloc();
     virtual void Free(void* object);
 };
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct Object {
     char pad00[0x68];
@@ -13335,25 +13335,25 @@ struct SystemEx {
     int64_t tagged;
 };
 
-struct Allocator {
+struct MemoryHeap {
     virtual void slot_00();
-    virtual void slot_01();
-    virtual void slot_02();
-    virtual void slot_03();
-    virtual void slot_04();
-    virtual void slot_05();
-    virtual void slot_06();
-    virtual void slot_07();
-    virtual void slot_08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void slot_09();
     virtual void slot_0a();
-    virtual void slot_0b();
+    virtual void Realloc();
     virtual void Free(void* memory);
 };
 
 void Scaleform_GFx_AS3_Traits_dtor(SystemEx* object);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Counted* counted);
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // Drops a tagged reference held by the object, runs the base teardown and optionally frees the object.
 SystemEx* Scaleform_GFx_AS3_ClassTraits_fl_gfx_SystemEx_scalar_deleting_dtor(SystemEx* object, uint32_t flags)
@@ -13417,25 +13417,25 @@ struct TextEventEx {
     int64_t ITraits;
 };
 
-struct Allocator {
+struct MemoryHeap {
     virtual void slot_00();
-    virtual void slot_01();
-    virtual void slot_02();
-    virtual void slot_03();
-    virtual void slot_04();
-    virtual void slot_05();
-    virtual void slot_06();
-    virtual void slot_07();
-    virtual void slot_08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void slot_09();
     virtual void slot_0a();
-    virtual void slot_0b();
+    virtual void Realloc();
     virtual void Free(void* memory);
 };
 
 void Scaleform_GFx_AS3_Traits_dtor(TextEventEx* object);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Counted* counted);
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // Drops a tagged reference held by the object, runs the base teardown and optionally frees the object.
 TextEventEx* Scaleform_GFx_AS3_ClassTraits_fl_gfx_TextEventEx_scalar_deleting_dtor(TextEventEx* object, uint32_t flags)
@@ -13495,20 +13495,20 @@ void* Scaleform_GFx_AS3_Classes_fl_gfx_TextEventEx_scalar_deleting_dtor(void* ap
 // @f4 0x142412330
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_gfx_TextEventEx_scalar_deleting_dtor {
 // The global heap; slot 12 frees a block.
-class ScaleformMemoryHeap {
+class MemoryHeap {
 public:
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Unknown07();
-    virtual void Unknown08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void Unknown09();
     virtual void Unknown0A();
-    virtual void Unknown0B();
+    virtual void Realloc();
     virtual void Free(void* block);
 };
 
@@ -13517,7 +13517,7 @@ public:
     void ReleaseResources();
 };
 
-extern ScaleformMemoryHeap* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
 void* Owner_Destroy(Owner* object, unsigned int flags)
@@ -13569,25 +13569,25 @@ struct TextFieldEx {
     int64_t tagged;
 };
 
-struct Allocator {
+struct MemoryHeap {
     virtual void slot_00();
-    virtual void slot_01();
-    virtual void slot_02();
-    virtual void slot_03();
-    virtual void slot_04();
-    virtual void slot_05();
-    virtual void slot_06();
-    virtual void slot_07();
-    virtual void slot_08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void slot_09();
     virtual void slot_0a();
-    virtual void slot_0b();
+    virtual void Realloc();
     virtual void Free(void* memory);
 };
 
 void Scaleform_GFx_AS3_Traits_dtor(TextFieldEx* object);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Counted* counted);
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // Drops a tagged reference held by the object, runs the base teardown and optionally frees the object.
 TextFieldEx* Scaleform_GFx_AS3_ClassTraits_fl_gfx_TextFieldEx_scalar_deleting_dtor(TextFieldEx* object, uint32_t flags)
@@ -13732,7 +13732,7 @@ void TextField::AppendHtml(unsigned __int64 putf8Str, unsigned __int64 utf8Len, 
 // @f4 0x142412580
 namespace ns_Scaleform_GFx_TextField_ClearImageSubstitutor {
 uint64_t Scaleform_ArrayDataBase_dtor_DocView(uint64_t);
-class DispatchInterface_2f {
+class MemoryHeap {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -13746,7 +13746,7 @@ public:
     virtual void ReservedSlot9() = 0;
     virtual void ReservedSlot10() = 0;
     virtual void ReservedSlot11() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t Free(uint64_t) = 0;
 };
 
 extern uint64_t Scaleform_Memory_pGlobalHeap;
@@ -13761,7 +13761,7 @@ void Scaleform_GFx_TextField_ClearImageSubstitutor(uint64_t self)
     }
     Scaleform_ArrayDataBase_dtor_DocView(value2);
     const uint64_t value4 = Scaleform_Memory_pGlobalHeap;
-    reinterpret_cast<DispatchInterface_2f*>(value4)->Invoke(value2);
+    reinterpret_cast<MemoryHeap*>(value4)->Free(value2);
     *reinterpret_cast<uint64_t*>(value1 + 0x30) = 0;
     return;
 }
@@ -14048,14 +14048,14 @@ unsigned __int64 Scaleform_GFx_AS3_Instances_fl_gfx_GamePadAnalogEvent_GetEventC
 
 // @f4 0x142412a30
 namespace ns_Scaleform_GFx_AS3_Instances_fl_gfx_KeyboardEventEx_GetEventClass {
-struct Object;
+struct KeyboardEventEx;
 struct Type1_28;
 struct Type2_80;
 
-struct Object
+struct KeyboardEventEx
 {
 	char pad00[0x28];
-	Type1_28* p28;
+	Type1_28* pTraits;
 };
 
 struct Type1_28
@@ -14070,10 +14070,10 @@ struct Type2_80
 	unsigned __int64 u328;
 };
 
-unsigned __int64 Scaleform_GFx_AS3_Instances_fl_gfx_KeyboardEventEx_GetEventClass(Object* apThis)
+unsigned __int64 Scaleform_GFx_AS3_Instances_fl_gfx_KeyboardEventEx_GetEventClass(KeyboardEventEx* apThis)
 {
 
-	return apThis->p28->p80->u328;
+	return apThis->pTraits->p80->u328;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_gfx_KeyboardEventEx_GetEventClass
 
@@ -14085,7 +14085,7 @@ struct Inner
     void* value;
 };
 
-struct Middle
+struct Traits
 {
     char pad[0x80];
     Inner* inner;
@@ -14097,7 +14097,7 @@ public:
     void* Scaleform_GFx_AS3_Instances_fl_gfx_MouseEventEx_GetEventClass() const;
 
     char pad[0x28];
-    Middle* middle;
+    Traits* middle;
 };
 
 void* MouseEventEx::Scaleform_GFx_AS3_Instances_fl_gfx_MouseEventEx_GetEventClass() const
@@ -15384,7 +15384,7 @@ struct E
     uint8_t unknown00c;
 };
 
-struct D
+struct MovieImpl
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -15460,7 +15460,7 @@ struct D
 struct C
 {
     uint8_t unknown000[0x10];
-    D* unknown010;
+    MovieImpl* unknown010;
 };
 
 struct B
@@ -15798,7 +15798,7 @@ struct Object2;
 struct Object3;
 struct Object4;
 struct TextField;
-struct Object6;
+struct MemoryHeap;
 struct ASString;
 struct ASStringNode;
 struct Object9;
@@ -15834,24 +15834,24 @@ struct TextField
     Object9* m60;
 };
 
-struct Object6
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void* vf12(void*);
+    virtual void Realloc();
+    virtual void* Free(void*);
     virtual void vf13();
     virtual void vf14();
-    virtual void* vf15(void*);
+    virtual void* GetAllocHeap(void*);
 };
 
 struct ASString
@@ -15880,7 +15880,7 @@ struct StackObj30
     void* m18;
 };
 
-extern "C" Object6* Scaleform_Memory_pGlobalHeap;
+extern "C" MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void* Scaleform_GFx_AS3_VM_Error_ctor(void*, int, void*);
 extern "C" void* Scaleform_GFx_AS3_VM_ThrowArgumentError(void*, void*);
 extern "C" void Scaleform_GFx_ASStringNode_ReleaseNode(void*);
@@ -15911,7 +15911,7 @@ void TextFieldEx::appendHtml(void* apArg2, TextField* textField, ASString* newHt
         unsigned char result4 = Scaleform_GFx_TextField_HasStyleSheet(value5);
         if (result4 == 0)
         {
-            void* result5 = Scaleform_Memory_pGlobalHeap->vf15(value5);
+            void* result5 = Scaleform_Memory_pGlobalHeap->GetAllocHeap(value5);
             ASStringNode* value8 = newHtml->m0;
             void* zero = 0;
             imageInfoArray.m0 = zero;
@@ -15926,7 +15926,7 @@ void TextFieldEx::appendHtml(void* apArg2, TextField* textField, ASString* newHt
             }
             Scaleform_GFx_TextField_SetDirtyFlag(value5);
             Scaleform_ConstructorMov_DestructArray_HTMLImageTagInfo(imageInfoArray.m0, (unsigned __int64)(imageInfoArray.m8));
-            Scaleform_Memory_pGlobalHeap->vf12(imageInfoArray.m0);
+            Scaleform_Memory_pGlobalHeap->Free(imageInfoArray.m0);
         }
     }
 }
@@ -15934,7 +15934,7 @@ void TextFieldEx::appendHtml(void* apArg2, TextField* textField, ASString* newHt
 
 // @f4 0x142413c20
 namespace ns_Scaleform_GFx_AS3_Instances_fl_gfx_GamePadAnalogEvent_clone_AS3_Obj_Gfx_All {
-class DispatchInterface_18 {
+class GamePadAnalogEvent {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -15958,7 +15958,7 @@ public:
     virtual void ReservedSlot19() = 0;
     virtual void ReservedSlot20() = 0;
     virtual void ReservedSlot21() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t Clone(uint64_t) = 0;
 };
 uint64_t Scaleform_GFx_AS3_SPtr_SetPtr_fl_events(uint64_t, uint64_t);
 uint64_t Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(uint64_t);
@@ -15967,7 +15967,7 @@ uint64_t Scaleform_GFx_AS3_Instances_fl_gfx_GamePadAnalogEvent_clone_AS3_Obj_Gfx
 {
     uint64_t outputValue1;
     *reinterpret_cast<uint64_t*>(arg2) = 0;
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_18*>(arg1)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1));
+    const uint64_t callResult1 = reinterpret_cast<GamePadAnalogEvent*>(arg1)->Clone(reinterpret_cast<uintptr_t>(&outputValue1));
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(callResult1);
     Scaleform_GFx_AS3_SPtr_SetPtr_fl_events(arg2, value4);
     const uint64_t value6 = outputValue1;
@@ -15989,7 +15989,7 @@ uint64_t Scaleform_GFx_AS3_Instances_fl_gfx_GamePadAnalogEvent_clone_AS3_Obj_Gfx
 
 // @f4 0x142413c80
 namespace ns_Scaleform_GFx_AS3_Instances_fl_gfx_GamePadAnalogEvent_clone_SPtr {
-class DispatchInterface_11 {
+class GamePadAnalogEvent {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -16013,7 +16013,7 @@ public:
     virtual void ReservedSlot19() = 0;
     virtual void ReservedSlot20() = 0;
     virtual void ReservedSlot21() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t Clone(uint64_t) = 0;
 };
 uint64_t Scaleform_GFx_AS3_SPtr_SetPtr_fl_events(uint64_t, uint64_t);
 uint64_t Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(uint64_t);
@@ -16021,7 +16021,7 @@ uint64_t Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(uint64_t);
 uint64_t Scaleform_GFx_AS3_Instances_fl_gfx_GamePadAnalogEvent_clone_SPtr(uint64_t self, uint64_t result)
 {
     uint64_t outputValue1;
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_11*>(self)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1));
+    const uint64_t callResult1 = reinterpret_cast<GamePadAnalogEvent*>(self)->Clone(reinterpret_cast<uintptr_t>(&outputValue1));
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(callResult1);
     const uint64_t callResult2 = Scaleform_GFx_AS3_SPtr_SetPtr_fl_events(result, value3);
     const uint64_t value5 = outputValue1;
@@ -17064,7 +17064,7 @@ struct FocusManager;
 struct Traits;
 struct Type2_80;
 struct Type3_2d0;
-class Type4_10;
+class MovieImpl;
 struct Arg1;
 
 struct FocusManager
@@ -17091,10 +17091,10 @@ struct Type2_80
 struct Type3_2d0
 {
 	char pad00[0x10];
-	Type4_10* p10;
+	MovieImpl* p10;
 };
 
-class Type4_10
+class MovieImpl
 {
 
 public:
@@ -18854,7 +18854,7 @@ struct Extensions;
 struct Traits;
 struct Type2_80;
 struct Type3_2d0;
-class Type4_10;
+class MovieImpl;
 struct Arg1;
 
 struct Extensions
@@ -18881,60 +18881,60 @@ struct Type2_80
 struct Type3_2d0
 {
 	char pad00[0x10];
-	Type4_10* p10;
+	MovieImpl* p10;
 };
 
-class Type4_10
+class MovieImpl
 {
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11();
-	virtual void V12();
-	virtual void V13();
-	virtual void V14();
-	virtual void V15();
-	virtual void V16();
-	virtual void V17();
-	virtual void V18();
-	virtual void V19();
-	virtual void V20();
-	virtual void V21();
-	virtual void V22();
-	virtual void V23();
-	virtual void V24();
-	virtual void V25();
-	virtual void V26();
-	virtual void V27();
-	virtual void V28();
-	virtual void V29();
-	virtual void V30();
-	virtual void V31();
-	virtual void V32();
-	virtual void V33();
-	virtual void V34();
-	virtual void V35();
-	virtual void V36();
-	virtual void V37();
-	virtual void V38();
-	virtual void V39();
-	virtual void V40();
-	virtual void V41();
-	virtual void V42();
-	virtual void V43();
-	virtual void V44();
-	virtual void V45();
-	virtual unsigned int V46();
+	virtual void GetMovieDef();
+	virtual void GetCurrentFrame();
+	virtual void HasLooped();
+	virtual void GotoFrame();
+	virtual void GotoLabeledFrame();
+	virtual void SetPlayState();
+	virtual void GetPlayState();
+	virtual void IsValid();
+	virtual void SetVisible();
+	virtual void GetVisible();
+	virtual void GetASTimerMs();
+	virtual void SetViewport();
+	virtual void GetViewport();
+	virtual void SetViewScaleMode();
+	virtual void GetViewScaleMode();
+	virtual void SetViewAlignment();
+	virtual void GetViewAlignment();
+	virtual void GetVisibleFrameRect();
+	virtual void GetSafeRect();
+	virtual void SetSafeRect();
+	virtual void SetEdgeAAMode();
+	virtual void GetEdgeAAMode();
+	virtual void Restart();
+	virtual void Advance();
+	virtual void Capture();
+	virtual void GetDisplayHandle();
+	virtual void SetCaptureThread();
+	virtual void ShutdownRendering();
+	virtual void IsShutdownRenderingComplete();
+	virtual void SetPause();
+	virtual void IsPaused();
+	virtual void SetBackgroundColor();
+	virtual void SetBackgroundAlpha();
+	virtual void GetBackgroundAlpha();
+	virtual void HandleEvent();
+	virtual void GetMouseState();
+	virtual void NotifyMouseState();
+	virtual void HitTest();
+	virtual void GetUserData();
+	virtual void SetUserData();
+	virtual void IsMovieFocused();
+	virtual void GetDirtyFlag();
+	virtual void SetMouseCursorCount();
+	virtual void GetMouseCursorCount();
+	virtual void SetControllerCount();
+	virtual unsigned int GetControllerCount();
 };
 
 struct Arg1
@@ -18947,7 +18947,7 @@ void Extensions::numControllersGet(Arg1* result)
 	Type2_80* p802 = pTraits->p80;
 	if (p802->u3c0)
 	{
-	unsigned int r0 = p802->p2d0->p10->V46();
+	unsigned int r0 = p802->p2d0->p10->GetControllerCount();
 	unsigned __int64 v1 = r0;
 	result->u0 = (unsigned int)v1;
 	}
@@ -19180,7 +19180,7 @@ void FocusManager::numFocusGroupsGet(unsigned long& result)
 
 // @f4 0x142415b90
 namespace ns_Scaleform_GFx_AS3_Classes_fl_gfx_SystemEx_printObjectsReport {
-class Target
+class MovieImpl
 {
 public:
     virtual void v0();
@@ -19238,7 +19238,7 @@ public:
     virtual void Call1a0(uint32_t a, uint32_t b, void* c, void* d, void* e);
 };
 
-struct Level3 { char pad[0x10]; Target* target; };
+struct Level3 { char pad[0x10]; MovieImpl* target; };
 struct Level2 { char pad[0x2d0]; Level3* next; };
 struct Traits { char pad[0x80]; Level2* next; };
 
@@ -19251,7 +19251,7 @@ struct SystemEx
 
 void SystemEx::printObjectsReport(uint32_t result, bool runGarbageCollector, unsigned long reportFlags, void*** swfFilter)
 {
-    Target* target = pTraits->next->next->target;
+    MovieImpl* target = pTraits->next->next->target;
     if (runGarbageCollector)
         target->Call188(2);
     target->Call1a0(reportFlags, 0, **swfFilter, 0, 0);
@@ -19266,7 +19266,7 @@ struct SystemEx;
 struct Traits;
 struct Object3;
 struct Object4;
-struct Object5;
+struct MovieImpl;
 
 struct SystemEx
 {
@@ -19290,10 +19290,10 @@ struct Object3
 struct Object4
 {
     uint8_t pad0[0x10];
-    Object5* m10; // +0x10
+    MovieImpl* m10; // +0x10
 };
 
-struct Object5
+struct MovieImpl
 {
     virtual void vf0();
     virtual void vf1();
@@ -19408,7 +19408,7 @@ struct FocusManager;
 struct Traits;
 struct Type2_80;
 struct Type3_2d0;
-class Type4_10;
+class MovieImpl;
 struct Arg1;
 
 struct FocusManager
@@ -19435,10 +19435,10 @@ struct Type2_80
 struct Type3_2d0
 {
 	char pad00[0x10];
-	Type4_10* p10;
+	MovieImpl* p10;
 };
 
-class Type4_10
+class MovieImpl
 {
 
 public:

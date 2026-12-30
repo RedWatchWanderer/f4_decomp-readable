@@ -298,10 +298,10 @@ void BSTempEffect_FinishLoadGame()
 
 // @f4 0x14072e7c0
 namespace ns_BSTempEffect_CreateEffectForLoadGame {
-class DispatchInterface_4f {
+class ITempEffectFactory {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t Create() = 0;
 };
 uint64_t memset_2(uint64_t, uint32_t, uint32_t);
 
@@ -319,7 +319,7 @@ uint64_t BSTempEffect_CreateEffectForLoadGame(uint32_t aeType)
         const uint64_t value571 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uintptr_t>(pTempEffectFactoriesA) + (static_cast<uint64_t>(static_cast<uint32_t>(static_cast<uint8_t>(aeType))) * 8));
         if (!(value571 == 0)) {
             const uint64_t value661 = *reinterpret_cast<const uint64_t*>(value571);
-            return reinterpret_cast<DispatchInterface_4f*>(value571)->Invoke();
+            return reinterpret_cast<ITempEffectFactory*>(value571)->Create();
         } else {
             return static_cast<uint64_t>(0);
         }

@@ -80,18 +80,18 @@ void hkMtcTarget::mtcVirtual() {}
 namespace ns_hkMultiThreadCheck_staticInit {
 class hkMemoryAllocator;
 struct Object;
-struct Object2;
+struct hkMemoryAllocator;
 
 struct Object
 {
     uint8_t pad0[0x58];
-    Object2* m58; // +0x58
+    hkMemoryAllocator* m58; // +0x58
 };
 
-struct Object2
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void* vf1(int);
+    virtual void* blockAlloc(int);
 };
 
 extern __int64 s_stackTreeMemory_3;
@@ -108,7 +108,7 @@ extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int);
 void* hkMultiThreadCheck_staticInit(hkMemoryAllocator* memoryAllocator)
 {
     Object* result = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    void* result2 = result->m58->vf1(0x28);
+    void* result2 = result->m58->blockAlloc(0x28);
     if (result2 != 0)
     {
         void* result3 = hkCriticalSection_ctor(result2, 0x3e8);
@@ -137,15 +137,15 @@ extern int hkMemoryRouter_s_memoryRouter;
 void hkStackTracer_CallTree_quit(void* p);
 void hkStackTracer_CallTree_dtor(void* p);
 
-struct TlsHeap {
+struct hkMemoryAllocator {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10(void* p, uint32_t size);
+    virtual void blockAlloc();
+    virtual void blockFree(void* p, uint32_t size);
 };
 
 struct TlsData {
     uint8_t unk00[0x58];
-    TlsHeap* heap;
+    hkMemoryAllocator* heap;
 };
 
 void hkMultiThreadCheck_staticQuit()
@@ -159,7 +159,7 @@ void hkMultiThreadCheck_staticQuit()
     if (section != 0) {
         DeleteCriticalSection((CRITICAL_SECTION*)section);
         TlsData* tls = (TlsData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        tls->heap->unk10(section, 0x28);
+        tls->heap->blockFree(section, 0x28);
         hkMultiThreadCheck_m_criticalSection = 0;
     }
 }
@@ -558,16 +558,16 @@ void* hkStackTracer_CallTree_scalar_deleting_dtor(void* apArg1)
 namespace ns_hkCriticalSection_scalar_deleting_dtor {
 extern int hkMemoryRouter_s_memoryRouter;
 
-struct Object
+struct hkMemoryAllocator
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10(void* block, uint32_t size);
+    virtual void blockAlloc();
+    virtual void blockFree(void* block, uint32_t size);
 };
 
 struct AllocatorHolder
 {
-    Object* allocator;
+    hkMemoryAllocator* allocator;
 };
 
 
@@ -580,8 +580,8 @@ CRITICAL_SECTION* hkCriticalSection_scalar_deleting_dtor(CRITICAL_SECTION* secti
         void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         ThreadData* threadData = reinterpret_cast<ThreadData*>(tls);
         AllocatorHolder* holder = reinterpret_cast<AllocatorHolder*>(reinterpret_cast<uint8_t*>(tls) + 0x58);
-        Object* allocator = holder->allocator;
-        allocator->unk10(section, 0x28);
+        hkMemoryAllocator* allocator = holder->allocator;
+        allocator->blockFree(section, 0x28);
     }
 
     return section;

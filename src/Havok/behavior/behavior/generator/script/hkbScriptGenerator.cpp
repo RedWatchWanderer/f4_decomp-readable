@@ -161,7 +161,7 @@ struct hkbCharacter;
 struct hkbScriptGenerator;
 struct Object4;
 struct Object5;
-struct Object6;
+struct hkMemoryAllocator;
 struct hkbGeneratorSyncInfo;
 
 class hkbBehaviorGraph;
@@ -195,13 +195,13 @@ struct Object4
 struct Object5
 {
     uint8_t pad0[0x58];
-    Object6* m58; // +0x58
+    hkMemoryAllocator* m58; // +0x58
 };
 
-struct Object6
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void* vf1(int);
+    virtual void* blockAlloc(int);
 };
 
 struct hkbGeneratorSyncInfo
@@ -229,7 +229,7 @@ void hkbScriptGenerator_updateSync(hkbScriptGenerator* apArg1, const hkbContext&
     {
         void* value3 = result->m78;
         Object5* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        void* result3 = result2->m58->vf1(0xa8);
+        void* result3 = result2->m58->blockAlloc(0xa8);
         void* value7 = result3;
         if (result3 != 0)
         {
@@ -262,7 +262,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -272,7 +272,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hkbScriptGenerator_operator_new(unsigned long long nbytes)
@@ -303,15 +303,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkbScriptGenerator_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {

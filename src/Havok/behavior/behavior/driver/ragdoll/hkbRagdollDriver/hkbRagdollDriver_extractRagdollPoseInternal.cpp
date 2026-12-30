@@ -23,15 +23,15 @@ class hkbWorld;
 class hkaBoneAttachment;
 class hkbProjectAssetManager;
 
-struct hkbRagdollMirrorHook
+struct BSIRagdollDriverSingleton
 {
     virtual void slot0() = 0;
     virtual void mirrorPose(const hkbContext& context, hkQsTransformf* pose, int numBones) = 0;
-    virtual void slot2() = 0;
+    virtual void TransformCharacterWorldSpacePoseToWorldSpaceImpl() = 0;
     virtual hkInt16 mirrorBoneIndex(const hkbContext& context, hkInt16 boneIndex) = 0;
 };
 
-extern "C" hkbRagdollMirrorHook* BSIRagdollDriverSingleton_pInstanceS;
+extern "C" BSIRagdollDriverSingleton* BSIRagdollDriverSingleton_pInstanceS;
 extern "C" hkbPhysicsInterface* hkbContext_getPhysicsInterface(const hkbContext*);
 extern "C" void hkbGeneratorOutput_setPoseLocalDense(hkbGeneratorOutput*);
 

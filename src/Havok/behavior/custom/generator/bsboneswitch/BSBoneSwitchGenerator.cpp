@@ -106,7 +106,7 @@ namespace ns_BSBoneSwitchGenerator_collectBindables {
 class BSBoneSwitchGenerator;
 
 // src: reasoned. The node visitor handed down the behavior graph; vtable slot 0 visits one node.
-class NodeVisitor {
+class hkbBindableCollector {
 public:
     virtual void Visit(BSBoneSwitchGenerator* node);
 };
@@ -118,7 +118,7 @@ public:
     virtual void Unk01();
     virtual void getClassType();
     virtual void deleteThisReferencedObject();
-    virtual void Accept(NodeVisitor& visitor);
+    virtual void Accept(hkbBindableCollector& visitor);
 };
 
 // src: RTTI (.?AVBSBoneSwitchGenerator@@); fields from this function
@@ -154,7 +154,7 @@ public:
 
 // src: RTTI (slot 4 of BSBoneSwitchGenerator's vtable) and a reasoned name. Visits the generator, then passes the
 // visitor through each of its child generators.
-void Accept(BSBoneSwitchGenerator* generator, NodeVisitor& arCollector)
+void Accept(BSBoneSwitchGenerator* generator, hkbBindableCollector& arCollector)
 {
     arCollector.Visit(generator);
     int64_t count = generator->childCount;
@@ -305,7 +305,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread's memory router
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void Unused0();
     virtual void* BlockAlloc(int size);
 };
@@ -319,7 +319,7 @@ void* BSBoneSwitchGenerator_ctor(void* memory, const LocalBSBoneSwitchGenerator*
 void* BSBoneSwitchGenerator_cloneNode(const LocalBSBoneSwitchGenerator* object)
 {
     char* router = static_cast<char*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    void* memory = (*reinterpret_cast<Allocator**>(router + 0x58))->BlockAlloc(0xB0);
+    void* memory = (*reinterpret_cast<hkMemoryAllocator**>(router + 0x58))->BlockAlloc(0xB0);
     if (memory) {
         return BSBoneSwitchGenerator_ctor(memory, object);
     }
@@ -521,18 +521,18 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long a_ind
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-class HavokHeap
+class hkMemoryAllocator
 {
 public:
     virtual void Unk_00();
-    virtual void Unk_01();
+    virtual void blockAlloc();
     virtual void BlockFree(void* a_block, int a_bytes);
 };
 
 struct HavokMemoryRouter
 {
     unsigned char pad00[0x58];
-    HavokHeap* heap;
+    hkMemoryAllocator* heap;
 };
 
 class BSBoneSwitchGenerator

@@ -674,10 +674,10 @@ void* ImageSpaceShaderParam::ImageSpaceShaderParam_scalar_deleting_dtor(unsigned
 
 // @f4 0x14282cb60
 namespace ns_NiTNewInterface_NiPointer_NiTexture_Deallocate {
-struct RefCounted {
+struct NiRefObject {
     virtual void Slot0();
     virtual void DeleteThis();
-    uint32_t field_08;
+    uint32_t m_uiRefCount;
 };
 
 struct ArrayHeader {
@@ -691,16 +691,16 @@ void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, bool flag);
 
 // Releases every reference held in a counted array of objects and frees the array block.
-void NiTNewInterface_NiPointer_NiTexture_Deallocate(RefCounted** items)
+void NiTNewInterface_NiPointer_NiTexture_Deallocate(NiRefObject** items)
 {
     if (items) {
         ArrayHeader* header = reinterpret_cast<ArrayHeader*>(items) - 1;
         int count = header->count;
-        RefCounted** cursor = items + count;
+        NiRefObject** cursor = items + count;
         while (--count >= 0) {
-            RefCounted* object = *--cursor;
+            NiRefObject* object = *--cursor;
             if (object) {
-                uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&object->field_08));
+                uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&object->m_uiRefCount));
                 if (newRefCount == 0)
                     object->DeleteThis();
             }

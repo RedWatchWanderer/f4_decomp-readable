@@ -116,16 +116,16 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02(void* block, unsigned int size);
+    virtual void blockAlloc();
+    virtual void blockFree(void* block, unsigned int size);
 };
 
 struct ThreadContext {
     char unk00[0x58];
-    Allocator* allocator;  // 58
+    hkMemoryAllocator* allocator;  // 58
 };
 
 // src: reasoned; a block that starts with its own size
@@ -138,7 +138,7 @@ void hknpBodyManager_PropertyBuffer_destruct(PropertyBuffer* buffer)
 {
     unsigned int size = buffer->size;
     ThreadContext* context = static_cast<ThreadContext*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    context->allocator->Slot02(buffer, size);
+    context->allocator->blockFree(buffer, size);
 }
 }   // namespace ns_hknpBodyManager_PropertyBuffer_destruct
 
@@ -1959,7 +1959,7 @@ unsigned MaximumUnsignedInt(unsigned a, unsigned b) {
 
 // @f4 0x1416e52f0
 namespace ns_hkMemoryAllocator_blockAlloc_unsigned_char {
-struct vc0 {
+struct hkMemoryAllocator {
     virtual void s0();
     virtual void s1();
 };
@@ -1968,14 +1968,14 @@ struct vc0 {
 void hkMemoryAllocator_blockAlloc_unsigned_char(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->s1();
+    ((hkMemoryAllocator*)((__int64)(self)))->s1();
     return;
 }
 }   // namespace ns_hkMemoryAllocator_blockAlloc_unsigned_char
 
 // @f4 0x1416e5300
 namespace ns_hkMemoryAllocator_blockFree_unsigned_char {
-struct vc0 {
+struct hkMemoryAllocator {
     virtual void s0();
     virtual void s1();
     virtual void s2();
@@ -1985,7 +1985,7 @@ struct vc0 {
 void hkMemoryAllocator_blockFree_unsigned_char(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->s2();
+    ((hkMemoryAllocator*)((__int64)(self)))->s2();
     return;
 }
 }   // namespace ns_hkMemoryAllocator_blockFree_unsigned_char
@@ -2092,22 +2092,22 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Slot00();
-    virtual void* Slot01(unsigned int size);
+    virtual void* blockAlloc(unsigned int size);
 };
 
 struct ThreadContext {
     char unk00[0x58];
-    Allocator* allocator;  // 58
+    hkMemoryAllocator* allocator;  // 58
 };
 
 // src: Windows import (TlsGetValue); allocates the size from this thread allocator (slot 1). Name unknown.
 void* hkMemHeapBlockAlloc_unsigned_char(unsigned int n)
 {
     ThreadContext* context = static_cast<ThreadContext*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    return context->allocator->Slot01(n);
+    return context->allocator->blockAlloc(n);
 }
 }   // namespace ns_hkMemHeapBlockAlloc_unsigned_char
 
@@ -2191,16 +2191,16 @@ void hkArray_dtor_hknpBodyManager(hkArray48* self) {
 
 // @f4 0x1416e5680
 namespace ns_hkArray_hkAabb16_hkContainerHeapAllocator_dtor {
-struct Allocator
+struct hkMemoryAllocator
 {
     virtual void Reserved00();
-    virtual void Reserved08();
-    virtual void Reserved10();
-    virtual void Reserved18();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void Free(void* memory, uint32_t size);
 };
 
-extern Allocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 struct SixteenByteArray
 {
@@ -2217,7 +2217,7 @@ void SixteenByteArray::hkArray_hkAabb16_hkContainerHeapAllocator_dtor()
     size = 0;
     if (static_cast<int32_t>(capacityAndFlags) >= 0)
     {
-        Allocator* allocator = &hkContainerHeapAllocator_s_alloc;
+        hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
         allocator->Free(data, (capacityAndFlags & 0x3fffffff) * 16);
     }
     data = 0;
@@ -2453,11 +2453,11 @@ namespace ns_hkArray_clearAndDeallocate_hknpBodyManager {
 // src: reasoned name unknown; kept as the placeholder.
 
 // Allocator interface whose fifth virtual releases a block of a given byte size.
-struct LocalAllocator {
+struct hkMemoryAllocator {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
@@ -2471,7 +2471,7 @@ struct LocalArray {
 
     void FreeBuffer() {
         if (!(capacity & 0x80000000)) {
-            reinterpret_cast<LocalAllocator*>(hkContainerHeapAllocator_s_alloc)->Deallocate(data, (capacity & 0x3fffffff) * 12);
+            reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->Deallocate(data, (capacity & 0x3fffffff) * 12);
         }
         data = 0;
         capacity = 0x80000000;

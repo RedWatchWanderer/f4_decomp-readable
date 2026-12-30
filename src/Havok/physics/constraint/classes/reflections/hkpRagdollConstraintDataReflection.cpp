@@ -44,14 +44,14 @@ void finishLoadedObjecthkpRagdollConstraintData(uint64_t *p,int finishing)
 namespace ns_cleanupLoadedObjecthkpRagdollConstraintData {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkpRagdollConstraintData;
 
-struct Object
+struct hkpRagdollConstraintData
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkpRagdollConstraintData(Object* p)
+void cleanupLoadedObjecthkpRagdollConstraintData(hkpRagdollConstraintData* p)
 {
     p->vf0(0);
 }

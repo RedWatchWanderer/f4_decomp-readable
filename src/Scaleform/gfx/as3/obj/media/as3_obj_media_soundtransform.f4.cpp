@@ -55,9 +55,9 @@ struct LocalVM {
 
 struct BaseA { uint64_t a; };
 struct BaseB { uint64_t b; };
-struct Target : BaseA, BaseB {};
+struct Sound : BaseA, BaseB {};
 
-typedef void (Target::*MethodPtr)(Value&, double, int32_t, void*);
+typedef void (Sound::*MethodPtr)(Value&, double, int32_t, void*);
 extern MethodPtr Scaleform_GFx_AS3_ThunkFunc3_Method_fl_media;
 
 struct UnboxBase {
@@ -105,7 +105,7 @@ struct ThunkInfo {
 
 // src: PC_PDB_2019 0x1423b96b0
 void ThunkInfo::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
-    Target* obj = (Target*)_this.value.vptr.p1;
+    Sound* obj = (Sound*)_this.value.vptr.p1;
     UnboxArgV3 args(vm, result, argc, argv, 0.0, 0, 0);
     if (!vm.handleException) {
         (obj->*Scaleform_GFx_AS3_ThunkFunc3_Method_fl_media)(*args.result, args.a1, args.a2, args.a3);

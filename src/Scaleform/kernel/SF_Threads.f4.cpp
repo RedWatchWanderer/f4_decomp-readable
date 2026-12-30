@@ -951,7 +951,7 @@ namespace ns_Scaleform_AcquireInterface_MultipleWaitHandler {
 // The engine heap (Scaleform::Memory::pGlobalHeap); its Free() is vtable slot 12 (offset 0x60).
 extern unsigned __int64 Scaleform_Memory_pGlobalHeap;
 
-struct GlobalHeap {
+struct MemoryHeap {
     virtual void Slot00() {}
     virtual void Slot01() {}
     virtual void Slot02() {}
@@ -1045,8 +1045,8 @@ public:
             {
                 this->~HandlerArray();
                 if (pHandlerList != 0)
-                    ((GlobalHeap*)Scaleform_Memory_pGlobalHeap)->Free(pHandlerList);
-                ((GlobalHeap*)Scaleform_Memory_pGlobalHeap)->Free(this);
+                    ((MemoryHeap*)Scaleform_Memory_pGlobalHeap)->Free(pHandlerList);
+                ((MemoryHeap*)Scaleform_Memory_pGlobalHeap)->Free(this);
             }
         }
     };

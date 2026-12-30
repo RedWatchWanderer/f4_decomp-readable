@@ -689,11 +689,11 @@ namespace ns_Scaleform_GFx_DisplayObjectBase_dtor {
 class Manager;
 struct LocalRefCounted;
 
-struct Callable {
+struct AvmDisplayObjBase {
     virtual void unk00(uint32_t arg) = 0;
 };
 
-struct LocalManager {
+struct MemoryHeap {
     virtual void unk00() = 0;
     virtual void unk08() = 0;
     virtual void unk10() = 0;
@@ -741,19 +741,19 @@ void Scaleform_GFx_DisplayObjectBase_dtor(DisplayObjectBase* obj)
     obj->unk18 = &Scaleform_GFx_DisplayObjectBase_vftable_LogBase;
 
     if (first)
-        (*reinterpret_cast<LocalManager**>(&Scaleform_Memory_pGlobalHeap))->unk60(first);
+        (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->unk60(first);
 
     if (obj->unk58)
-        (*reinterpret_cast<LocalManager**>(&Scaleform_Memory_pGlobalHeap))->unk60(obj->unk58);
+        (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->unk60(obj->unk58);
 
     if (obj->unk60)
-        (*reinterpret_cast<LocalManager**>(&Scaleform_Memory_pGlobalHeap))->unk60(obj->unk60);
+        (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->unk60(obj->unk60);
 
     uint8_t index = obj->selector;
     if (index)
     {
         uint32_t* slot = reinterpret_cast<uint32_t*>(obj) + index;
-        reinterpret_cast<Callable*>(slot)->unk00(0);
+        reinterpret_cast<AvmDisplayObjBase*>(slot)->unk00(0);
     }
 
     TreeNode* ref = obj->unk48;
@@ -770,28 +770,28 @@ void Scaleform_GFx_DisplayObjectBase_dtor(DisplayObjectBase* obj)
 
 // @f4 0x1421e40c0
 namespace ns_Scaleform_NewOverrideBase_322_operator_new {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
+    virtual void Realloc();
+    virtual void Free();
     virtual void vf13();
     virtual void vf14(void*, void*, void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_NewOverrideBase_322_operator_new(void* sz, void* adr)
 {
@@ -920,9 +920,9 @@ UnkObject *Scaleform_GFx_LogBase_scalar_deleting_dtor(UnkObject *object, unsigne
 
 // @f4 0x1421e4390
 namespace ns_Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountWeakSupportImpl {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -939,7 +939,7 @@ struct Object
     virtual void vf12(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountWeakSupportImpl_dtor(void*, int);
 
 void* Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountWeakSupportImpl(void* apArg1, int apArg2)
@@ -955,9 +955,9 @@ void* Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountWeakSupportImp
 
 // @f4 0x1421e43d0
 namespace ns_Scaleform_RefCountBaseWeakSupport_scalar_deleting_dtor {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -974,7 +974,7 @@ struct Object
     virtual void vf12(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountWeakSupportImpl_dtor(void*, int);
 
 void* Scaleform_RefCountBaseWeakSupport_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -990,9 +990,9 @@ void* Scaleform_RefCountBaseWeakSupport_scalar_deleting_dtor(void* apArg1, int a
 
 // @f4 0x1421e4410
 namespace ns_Scaleform_GFx_DisplayObject_scalar_deleting_dtor {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -1009,7 +1009,7 @@ struct Object
     virtual void vf12(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_GFx_DisplayObject_dtor(void*, int);
 
 void* Scaleform_GFx_DisplayObject_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1025,9 +1025,9 @@ void* Scaleform_GFx_DisplayObject_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x1421e4450
 namespace ns_Scaleform_GFx_DisplayObjectBase_scalar_deleting_dtor {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -1044,7 +1044,7 @@ struct Object
     virtual void vf12(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_GFx_DisplayObjectBase_dtor(void*, int);
 
 void* Scaleform_GFx_DisplayObjectBase_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1061,7 +1061,7 @@ void* Scaleform_GFx_DisplayObjectBase_scalar_deleting_dtor(void* apArg1, int apA
 // @f4 0x1421e4490
 namespace ns_Scaleform_GFx_DisplayObject_ScrollRectInfo_scalar_deleting_dtor {
 struct ScrollRectInfo;
-struct Object2;
+struct MemoryHeap;
 
 struct ScrollRectInfo
 {
@@ -1069,7 +1069,7 @@ struct ScrollRectInfo
     void* m20; // +0x20
 };
 
-struct Object2
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -1086,7 +1086,7 @@ struct Object2
     virtual void vf12(void*);
 };
 
-extern Object2* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountNTSImpl_Release(void*, int);
 
 void* Scaleform_GFx_DisplayObject_ScrollRectInfo_scalar_deleting_dtor(ScrollRectInfo* apArg1, int apArg2)

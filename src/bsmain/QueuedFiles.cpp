@@ -133,9 +133,9 @@ public:
     virtual void Requeue() throw();
     virtual void GenerateKey() throw();
     virtual void TryCompleteTask() throw();
-    virtual void V10() throw();
-    virtual void V11() throw();
-    virtual void V12() throw();
+    virtual void DoOnQueueMe() throw();
+    virtual void DoOnChildrenFinished() throw();
+    virtual void DoOnTaskFinished() throw();
 
     void IncRefCount() throw() {
         _InterlockedIncrement(&m_uiRefCount);
@@ -195,7 +195,7 @@ void QueuedFile::CheckFinished() throw()
         case 3:
             if (_InterlockedCompareExchange(&lState, 4, 3) != 3)
                 return;
-            V11();
+            DoOnChildrenFinished();
             uistateWitness = 5;
             lState = 5;
             break;
@@ -204,7 +204,7 @@ void QueuedFile::CheckFinished() throw()
                 return;
             if (_InterlockedCompareExchange(&lState, 6, 5) != 5)
                 return;
-            V12();
+            DoOnTaskFinished();
             if (spParent) {
                 NiPointer<QueuedFile> spThis(this);
                 QueuedFile* pParent = spParent;
@@ -408,7 +408,7 @@ struct Object3
 {
     virtual void vf0(int);
     uint8_t pad8[0x28];
-    int m30;
+    int iRefCount;
 };
 
 struct QueuedChildren
@@ -451,9 +451,9 @@ void QueuedFile::AddChild(Object3* apChild)
     tmp = apChild;
     if (apChild != 0)
     {
-        _InterlockedIncrement((long*)&apChild->m30);
+        _InterlockedIncrement((long*)&apChild->iRefCount);
         BSTArray_NiPointer_QueuedFile_BSTSmallArrayHeapAllocator_40_Add(&pChildren->m8, &tmp);
-        if (_InterlockedDecrement((long*)&apChild->m30) == 0)
+        if (_InterlockedDecrement((long*)&apChild->iRefCount) == 0)
         {
             apChild->vf0(1);
         }
@@ -867,18 +867,18 @@ namespace ns_QueuedChildren_Add {
 class QueuedChildren;
 extern "C" void BSTArray_NiPointer_QueuedFile_BSTSmallArrayHeapAllocator_40_Add(void* self);
 
-struct RefCounted {
+struct IOTask {
     virtual void Release(uint32_t flags);
     uint8_t unk08[0x28];
     volatile long refCount;
 };
 
-extern "C" void QueuedChildren_Add(QueuedChildren* self, RefCounted** pthing)
+extern "C" void QueuedChildren_Add(QueuedChildren* self, IOTask** pthing)
 {
     if (*pthing != nullptr) {
         BSTArray_NiPointer_QueuedFile_BSTSmallArrayHeapAllocator_40_Add(reinterpret_cast<uint8_t*>(self) + 8);
     }
-    RefCounted* obj = *pthing;
+    IOTask* obj = *pthing;
     if (obj != nullptr) {
         if (_InterlockedDecrement(&obj->refCount) == 0) {
             obj->Release(1);

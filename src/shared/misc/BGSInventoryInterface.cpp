@@ -507,7 +507,7 @@ unsigned int BGSInventoryInterface_FindStackPlayerHasNotTaken(BGSInventoryInterf
 // @f4 0x1401a3b70
 namespace ns_BGSInventoryInterface_GetEquippedItemData {
 class BGSInventoryInterface;
-struct RefObject
+struct TBO_InstanceData
 {
     virtual void Destroy(uint32_t flags) throw();
     volatile long refCount;     // 0x08
@@ -518,13 +518,13 @@ struct Handle
 {
     ~Handle() throw()
     {
-        RefObject* p = object;
+        TBO_InstanceData* p = object;
         if (p && _InterlockedDecrement(&p->refCount) == 0)
             p->Destroy(1);
     }
 
     void* pad00;
-    RefObject* object;    // 0x08
+    TBO_InstanceData* object;    // 0x08
 };
 
 struct Entry

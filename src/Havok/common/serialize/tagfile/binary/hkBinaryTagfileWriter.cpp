@@ -180,16 +180,16 @@ namespace ns_Writer_MemberWriteFlags_dtor {
 // addr: 0x1416dd8e0
 // src: reasoned from disassembly
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
-extern Allocator hkContainerTempAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;
 
 void Writer_MemberWriteFlags_dtor(ByteBuffer* buffer)
 {
@@ -198,8 +198,8 @@ void Writer_MemberWriteFlags_dtor(ByteBuffer* buffer)
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff);
-        Allocator* allocator = &hkContainerTempAllocator_s_alloc;
-        allocator->unk20(buffer->data, bytes);
+        hkMemoryAllocator* allocator = &hkContainerTempAllocator_s_alloc;
+        allocator->bufFree(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -1343,35 +1343,35 @@ struct Key {
     __m128 value;
 };
 
-struct ResultObject {
+struct hkDataObjectImpl {
     virtual void unk00() = 0;
-    virtual Key* unk08(Key* out) = 0;
+    virtual Key* getHandle(Key* out) = 0;
     uint16_t weakRefCount;
-    uint32_t strongRefCount;
+    uint32_t m_count;
 };
 
 struct Object {
-    ResultObject* object;
+    hkDataObjectImpl* object;
 };
 
 struct Container {
     void* unk00;
-    uint8_t unk08[0x10];
+    uint8_t getHandle[0x10];
     Object** valueArray;
 };
 
 int32_t hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_getWithDefault(void* table, Key* key, int32_t start);
 
-ResultObject** Writer_ListenerCache_getCachedDataObject(Container* container, ResultObject** out, ResultObject** defaultHolder)
+hkDataObjectImpl** Writer_ListenerCache_getCachedDataObject(Container* container, hkDataObjectImpl** out, hkDataObjectImpl** defaultHolder)
 {
-    ResultObject* result;
+    hkDataObjectImpl* result;
     if (container->unk00 == 0 || *defaultHolder == 0)
         goto fallback;
     {
         Key key;
-        Key* keyPtr = (*defaultHolder)->unk08(&key);
+        Key* keyPtr = (*defaultHolder)->getHandle(&key);
         key.value = _mm_loadu_ps(reinterpret_cast<const float*>(keyPtr));
-        int32_t index = hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_getWithDefault(&container->unk08, &key, -1);
+        int32_t index = hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_getWithDefault(&container->getHandle, &key, -1);
         if (index == -1)
             goto fallback;
         result = container->valueArray[index]->object;
@@ -1384,7 +1384,7 @@ store:
     if (result != 0)
     {
         ++result->weakRefCount;
-        ++result->strongRefCount;
+        ++result->m_count;
     }
     return out;
 }
@@ -1462,29 +1462,29 @@ int HandleMap::hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_getWithDefault
 
 // @f4 0x1417eab50
 namespace ns_Writer_getWrittenClassId {
-struct LookupSource
+struct hkDataClassImpl
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual long long unk10();
+    virtual void getWorld();
+    virtual long long getName();
 };
 
 struct Writer
 {
     char unk00[0x38];
     long long unk38;
-    long long getWrittenClassId(LookupSource** source);
+    long long getWrittenClassId(hkDataClassImpl** source);
 };
 
 long long hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(long long* slot, long long key, long long notFound);
 
-long long Writer::getWrittenClassId(LookupSource** klass)
+long long Writer::getWrittenClassId(hkDataClassImpl** klass)
 {
-    LookupSource* provider = *klass;
+    hkDataClassImpl* provider = *klass;
     if (provider == 0)
         return 0;
 
-    long long key = provider->unk10();
+    long long key = provider->getName();
     return hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(&unk38, key, -1);
 }
 }   // namespace ns_Writer_getWrittenClassId
@@ -2327,42 +2327,42 @@ void Writer::writeObjectReal(const hkDataObject& obj) {
 // @f4 0x1417ecb80
 namespace ns_Writer_writeObjectTree {
 struct Entry { char pad[20]; int id; };          // 24-byte entries
-struct Ref {
+struct hkDataRefCounted {
     virtual void Release(int);
     unsigned short uses;                          // +0x08
     short pad;
-    int refs;                                     // +0x0c
+    int m_count;                                     // +0x0c
 };
-struct Table {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10();
-    virtual void Lookup(Ref** out, Entry* e);     // +0x58
+struct hkDataWorld {
+    virtual void v0(); virtual void v1(); virtual void getClassType(); virtual void deleteThisReferencedObject();
+    virtual void newClass(); virtual void newObject(); virtual void newArray(); virtual void getType();
+    virtual void getContents(); virtual void findAllClasses(); virtual void findClass();
+    virtual void Lookup(hkDataRefCounted** out, Entry* e);     // +0x58
 };
-struct Inner { virtual void v0(); virtual Table* GetTable(); };
-struct Source { virtual void v0(); virtual void v1(); virtual Inner* GetInner(); };
+struct hkDataClassImpl { virtual void v0(); virtual hkDataWorld* GetTable(); };
+struct hkDataObjectImpl { virtual void v0(); virtual void getHandle(); virtual hkDataClassImpl* GetInner(); };
 struct Owner { char pad[120]; Entry* entries; int count; };   // +0x78, +0x80
 
 void hkOArchive_write8u(Owner*, unsigned char);
-__int64 Writer_scanObjectTree(Owner*, Table*, Source**, int);
+__int64 Writer_scanObjectTree(Owner*, hkDataWorld*, hkDataObjectImpl**, int);
 void Writer_writeHeader(Owner*);
-void Writer_writeObjectReal(Owner*, Ref**);
+void Writer_writeObjectReal(Owner*, hkDataRefCounted**);
 
-int* Writer_writeObjectTree(Owner* self, int* result, Source** topObj)
+int* Writer_writeObjectTree(Owner* self, int* result, hkDataObjectImpl** topObj)
 {
-    Table* table = (*topObj)->GetInner()->GetTable();
+    hkDataWorld* table = (*topObj)->GetInner()->GetTable();
     Writer_writeHeader(self);
     Writer_scanObjectTree(self, table, topObj, 0);
     for (int i = 1; i < self->count; ++i) {
         Entry* e = &self->entries[i];
         if (e->id != -1) {
-            Ref* ref;
+            hkDataRefCounted* ref;
             table->Lookup(&ref, e);
             Writer_writeObjectReal(self, &ref);
-            Ref* r = ref;
+            hkDataRefCounted* r = ref;
             if (r) {
                 --r->uses;
-                if (--r->refs == 0)
+                if (--r->m_count == 0)
                     r->Release(1);
             }
         }

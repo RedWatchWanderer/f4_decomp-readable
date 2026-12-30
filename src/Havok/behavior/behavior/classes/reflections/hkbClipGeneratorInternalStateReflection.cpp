@@ -24,14 +24,14 @@ void finishLoadedObjecthkbClipGeneratorInternalState(void* p)
 namespace ns_cleanupLoadedObjecthkbClipGeneratorInternalState {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkbClipGeneratorInternalState;
 
-struct Object
+struct hkbClipGeneratorInternalState
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbClipGeneratorInternalState(Object* p)
+void cleanupLoadedObjecthkbClipGeneratorInternalState(hkbClipGeneratorInternalState* p)
 {
     p->vf0(0);
 }

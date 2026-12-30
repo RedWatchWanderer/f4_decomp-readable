@@ -93,7 +93,7 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator) throw();
 
 // An object shared through a reference count; the second virtual function destroys it.
-class CountedObject {
+class NiRefObject {
 public:
     virtual void Unk00() throw();
     virtual void DeleteThis() throw();
@@ -121,7 +121,7 @@ struct CountedPointer {
         }
     }
 
-    CountedObject* object;
+    NiRefObject* object;
 };
 
 struct HeapBlock : BSTArrayHeapAllocator {
@@ -617,7 +617,7 @@ namespace ns_BSTArray_BSShadowLight_ShadowMapData_BSTArrayHeapAllocator_dtor {
 struct Object;
 struct Object2;
 struct Object3;
-struct Object4;
+struct NiRefObject;
 struct Object5;
 
 struct Object
@@ -636,10 +636,10 @@ struct Object2
 struct Object3
 {
     Object5* m0; // +0x0
-    Object4* m8; // +0x8
+    NiRefObject* m8; // +0x8
 };
 
-struct Object4
+struct NiRefObject
 {
     virtual void vf0();
     virtual void vf1();
@@ -674,7 +674,7 @@ void BSTArray_BSShadowLight_ShadowMapData_BSTArrayHeapAllocator_dtor(Object* apA
             {
                 if (cur->m8 != 0)
                 {
-                    Object4* value5 = cur->m8;
+                    NiRefObject* value5 = cur->m8;
                     long count0 = _InterlockedDecrement((long*)&cur->m8->m8);
                     if (count0 == 0)
                     {

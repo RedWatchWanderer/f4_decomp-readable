@@ -599,72 +599,72 @@ void SPECIALMenu::Call(const Scaleform::GFx::FunctionHandler::Params& params)
 
 // @f4 0x140bb9160
 namespace ns_SPECIALMenu_SetPlayerName {
-struct Object {
+struct TESActorBase {
     virtual void Method0();
-    virtual void Method1();
-    virtual void Method2();
-    virtual void Method3();
-    virtual void Method4();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void Method5();
     virtual void Method6();
-    virtual void Method7();
-    virtual void Method8();
-    virtual void Method9();
-    virtual void Method10();
-    virtual void Method11();
-    virtual void Method12();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
     virtual void Update(uint32_t);
-    void* f008;
+    void* SourceFiles;
     void* f010;
     void* f018;
     void* f020;
     void* f028;
     void* f030;
-    void* f038;
+    void* ObjectTemplate_ItemA_pBuffer;
     void* f040;
     void* f048;
     void* f050;
-    void* f058;
-    void* f060;
+    void* PreviewTransform_pTransform;
+    void* SoundTagComponent;
     void* f068;
     void* f070;
     void* f078;
     void* f080;
-    void* f088;
-    void* f090;
-    void* f098;
-    void* f0A0;
-    void* f0A8;
-    void* f0B0;
-    void* f0B8;
+    void* pDeathItem;
+    void* pVoiceType;
+    void* pBaseTemplateForm;
+    void* ppTemplateFormA;
+    void* pLegendChance;
+    void* pLegendTemplate;
+    void* FactionsA_pBuffer;
     void* f0C0;
     void* f0C8;
     void* f0D0;
-    void* f0D8;
+    void* pContainerObjectsA;
     void* f0E0;
     void* f0E8;
-    void* f0F0;
+    void* pSpellData;
     void* f0F8;
     void* f100;
     void* f108;
-    void* f110;
-    void* f118;
+    void* AIPackList_listPackages_m_item;
+    void* AIPackList_listPackages_m_pkNext;
     void* f120;
-    void* component;
+    void* strFullName;
 };
 struct Event { void* value; bool flag; };
 extern void* pPlayer_2;
 extern __declspec(thread) int etMemContextS;
-Object* Actor_GetNPC(void*);
+TESActorBase* Actor_GetNPC(void*);
 void BGSLocalizedString_SetString(void*, void*);
 void* SPECIALMenuEvent_QSource();
 void BSTEventSource_SPECIALMenuEvent_NameChangedEvent_Notify(void*, Event*);
 void SPECIALMenu_SetPlayerName(void*, void* astrNewName)
 {
-    Object* object = Actor_GetNPC(pPlayer_2);
+    TESActorBase* object = Actor_GetNPC(pPlayer_2);
     int saved = etMemContextS;
     etMemContextS = 0x62;
-    BGSLocalizedString_SetString(&object->component, astrNewName);
+    BGSLocalizedString_SetString(&object->strFullName, astrNewName);
     etMemContextS = saved;
     Actor_GetNPC(pPlayer_2)->Update(0x20);
     Event event = { astrNewName, false };
@@ -1198,23 +1198,23 @@ bool IsInArray(BSTEventSinkSPECIALMenuEvent_NameChangedEventPtrArray& arArray, B
 
 // @f4 0x140bbac50
 namespace ns_BSGFxObject_make_unique_ptr_char_14 {
-struct Object {
+struct BSGFxShaderFXTarget {
     virtual void* Destroy(unsigned int flags);
 };
 
-Object* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* source, void* argument);
+BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* source, void* argument);
 void* MemoryManager_Allocate(void* heap, unsigned __int64 size, unsigned int alignment, bool flag);
 void MemoryManager_UpdateInitState(void* heap, void* state);
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
 // Constructs a new object from a source and stores it in a smart-pointer slot, releasing the old one.
-void BSGFxObject_make_unique_ptr_char_14(Object** arPointer, char* arParam1, void* arParam2)
+void BSGFxObject_make_unique_ptr_char_14(BSGFxShaderFXTarget** arPointer, char* arParam1, void* arParam2)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
-    Object* created;
+    BSGFxShaderFXTarget* created;
     if (memory) {
         if (arParam1)
             arParam1 += 8;

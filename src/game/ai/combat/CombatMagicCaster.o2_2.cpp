@@ -2884,28 +2884,28 @@ struct CombatInventoryItemMagic
 struct Object3
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
-    virtual void vf21();
-    virtual void* vf22(CombatInventoryItemMagic*);
+    virtual void DeleteThis();
+    virtual void GetObjectType();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void GetMinRange();
+    virtual void GetMaxRange();
+    virtual void GetOptimalRange();
+    virtual void GetEquipRange();
+    virtual void CalculateScore();
+    virtual void Clone();
+    virtual void CheckBusy();
+    virtual void CheckShouldEquip();
+    virtual void GetResource();
+    virtual void Equip();
+    virtual void Unequip();
+    virtual void IsValid();
+    virtual void GetDescription();
+    virtual void GetType();
+    virtual void GetEquipType();
+    virtual void GetCategory();
+    virtual void CreateCaster();
+    virtual void* GetMagic(CombatInventoryItemMagic*);
 };
 
 
@@ -2925,7 +2925,7 @@ void* CombatMagicCasterWard_ctor(CombatMagicCasterWard* apArg1, CombatInventoryI
     {
         _InterlockedIncrement((long*)&apMagicItem->m_uiRefCount);
     }
-    apArg1->pMagic = apArg1->spMagicItem->vf22(apMagicItem);
+    apArg1->pMagic = apArg1->spMagicItem->GetMagic(apMagicItem);
     apArg1->m0 = CombatMagicCasterWard_vftable;
     (&apArg1->CooldownTimer_fStartTime)[0] = 0xff7fffff;
     apArg1->CooldownTimer_fTargetTime = 0xff7fffff;

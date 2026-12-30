@@ -1179,12 +1179,12 @@ void BSBatchRenderer_BeginPass(uint32_t auiPass, BSShader* apShader) {
 // @f4 0x14287fbb0
 namespace ns_BSBatchRenderer_EndPass {
 uint64_t BSGraphics_Renderer_PopDebugMarker(uint64_t);
-class DispatchInterface_19 {
+class BSShader {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual uint64_t RestoreTechnique(uint32_t) = 0;
 };
 
 extern uint64_t BSBatchRenderer_pLastShader;
@@ -1199,7 +1199,7 @@ uint32_t BSBatchRenderer_EndPass()
     if (!(value41 == 0)) {
         const uint64_t value161 = *reinterpret_cast<const uint64_t*>(value41);
         const uint32_t value191 = BSBatchRenderer_uiLastPass;
-        reinterpret_cast<DispatchInterface_19*>(value41)->Invoke(value191);
+        reinterpret_cast<BSShader*>(value41)->RestoreTechnique(value191);
     }
     const uint8_t value281 = BSBatchRenderer_bPIXEventStarted;
     if (!(value281 == 0)) {
@@ -1314,7 +1314,7 @@ void BSRenderPass::BSBatchRenderer_RenderPassImmediately_Skinned(bool abAlphaPas
 
 // @f4 0x14287fdc0
 namespace ns_BSBatchRenderer_RenderPassImmediately_Custom {
-class DispatchInterface_1a {
+class BSShader {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -1323,7 +1323,7 @@ public:
     virtual void ReservedSlot4() = 0;
     virtual void ReservedSlot5() = 0;
     virtual void ReservedSlot6() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t SetupGeometry(uint64_t) = 0;
 };
 uint64_t BSRenderPass_GetAlphaProperty(uint64_t);
 uint64_t BSShader_SetupGeometryAlphaBlending(uint64_t, uint64_t, uint64_t);
@@ -1338,18 +1338,18 @@ public:
     virtual void ReservedSlot5() = 0;
     virtual void ReservedSlot6() = 0;
     virtual void ReservedSlot7() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t RestoreGeometry(uint64_t) = 0;
 };
 
 uint64_t BSBatchRenderer_RenderPassImmediately_Custom(uint64_t apRenderPass)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(apRenderPass + 0x8);
-    reinterpret_cast<DispatchInterface_1a*>(value1)->Invoke(apRenderPass);
+    reinterpret_cast<BSShader*>(value1)->SetupGeometry(apRenderPass);
     const uint64_t callResult2 = BSRenderPass_GetAlphaProperty(apRenderPass);
     const uint64_t value5 = *reinterpret_cast<const uint64_t*>(apRenderPass + 0x10);
     BSShader_SetupGeometryAlphaBlending(value1, callResult2, value5);
     BSBatchRenderer_Draw(apRenderPass);
-    return reinterpret_cast<DispatchInterface_4f*>(value1)->Invoke(apRenderPass);
+    return reinterpret_cast<DispatchInterface_4f*>(value1)->RestoreGeometry(apRenderPass);
 }
 }   // namespace ns_BSBatchRenderer_RenderPassImmediately_Custom
 
@@ -1484,15 +1484,15 @@ class BSBatchRenderer;
 bool BSBatchRenderer_RenderPassImmediately(BSRenderPass* node, uint32_t mode, bool force);
 void BSBatchRenderer_RenderPassImmediatelySameTechnique(BSRenderPass* node, bool force);
 
-class PendingTask {
+class BSShader {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
+    virtual void DeleteThis();
+    virtual void SetupTechnique();
     virtual void Finish(uint32_t result);
 };
 
-extern PendingTask* BSBatchRenderer_pLastShader;
+extern BSShader* BSBatchRenderer_pLastShader;
 extern uint32_t BSBatchRenderer_uiLastPass;
 extern bool BSBatchRenderer_bPIXEventStarted;
 extern void* BSBatchRenderer_pLastMaterial;
@@ -1650,7 +1650,7 @@ inline RenderPassState &CurrentPassState() {
   return BSGraphics_pCurContext ? BSGraphics_pCurContext->state : BSGraphics_pDefaultContext->state;
 }
 
-struct ActiveShader {
+struct BSShader {
   virtual void Destroy() = 0;
   virtual void Reload() = 0;
   virtual bool SetupTechnique(unsigned) = 0;
@@ -1658,7 +1658,7 @@ struct ActiveShader {
 };
 class BSGeometry;
 struct RenderManager;
-extern ActiveShader *BSBatchRenderer_pLastShader;
+extern BSShader *BSBatchRenderer_pLastShader;
 extern unsigned BSBatchRenderer_uiLastPass;
 extern bool BSBatchRenderer_bPIXEventStarted;
 extern void *BSBatchRenderer_pLastMaterial;
@@ -2550,8 +2550,8 @@ struct HashBucket
 struct HashTable
 {
     HashBucket* buckets;
-    void* unk08;
-    void* unk10;
+    void* m_next;
+    void* m_meta;
 };
 
 extern bool BSBatchRenderer_bRegisterCommandBuffers;

@@ -845,10 +845,10 @@ class IProcedureTreeExecState
 public:
     virtual void vf00(); virtual void CleanUp(); virtual void RecycleChildren(); virtual void GetDialogueTopicSelection();
     virtual void GetHoldPositionLocation(); virtual void QType(); virtual void SaveGame(); virtual void LoadGame();
-    virtual void vf08(); virtual void vf09(); virtual void vf10(); virtual void vf11();
-    virtual void vf12(); virtual void vf13(); virtual void vf14(); virtual void vf15();
-    virtual void vf16(); virtual void vf17(); virtual void vf18(); virtual void vf19();
-    virtual void vf20(); virtual void vf21(); virtual void vf22(); virtual void vf23();
+    virtual void GetParentCell(); virtual void GetWorldSpace(); virtual void GetOuterBoundRadius(); virtual void GetRadius();
+    virtual void IsMobile(); virtual void GetPathingShouldOrientAtEnd(); virtual void GetPreferSoftPathing(); virtual void GetPathingOrientAtEndTolerance();
+    virtual void GetWorldLocation(); virtual void IsSpherical(); virtual void GetAsRef(); virtual void IsValid();
+    virtual void IsAirborne(); virtual void GetHeight(); virtual void SetRadius(); virtual void vf23();
     virtual void vf24(); virtual void vf25();
     virtual void InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer); // slot 26
 };

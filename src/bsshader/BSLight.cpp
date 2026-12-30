@@ -1627,17 +1627,17 @@ uint8_t* NiTPointerListBase_RemovePos_NiPointer(uint8_t* self, uint8_t* a1, uint
 
 // @f4 0x142c09da0
 namespace ns_atexit_BSLight_spFadeNodeListFenceObject {
-struct RefObject
+struct NiRefObject
 {
-    virtual ~RefObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
     volatile long refs;
 };
-extern RefObject* BSLight_spFadeNodeListFenceObject;
+extern NiRefObject* BSLight_spFadeNodeListFenceObject;
 
 void atexit_BSLight_spFadeNodeListFenceObject()
 {
-    RefObject* object = BSLight_spFadeNodeListFenceObject;
+    NiRefObject* object = BSLight_spFadeNodeListFenceObject;
     if (object && _InterlockedDecrement(&object->refs) == 0)
         object->DeleteThis();
 }
@@ -2054,7 +2054,7 @@ void BSLight::RemoveFadeNode(BSFadeNode* apGeom)
 
 // @f4 0x14285bb70
 namespace ns_BSLight_InitSDM {
-struct vc0 {
+struct NiRefObject {
     virtual void s0();
     virtual void s1();
 };
@@ -2090,7 +2090,7 @@ void BSLight_InitSDM(__int64 dummy)
         BSLight_spFadeNodeListFenceObject = (void*)result;
         if (prev != 0) {
             if (_InterlockedDecrement((long*)(prev + 8)) == 0) {
-                ((vc0*)prev)->s1();
+                ((NiRefObject*)prev)->s1();
             }
             old = (__int64)BSLight_spFadeNodeListFenceObject;
         }
@@ -2104,22 +2104,22 @@ void BSLight_InitSDM(__int64 dummy)
 
 // @f4 0x14285bc30
 namespace ns_BSLight_KillSDM {
-struct RefCounted
+struct NiRefObject
 {
 	virtual void* Dtor(unsigned int auiFlags);
 	virtual void DeleteThis();
-	long iRefCount;
+	long m_uiRefCount;
 };
 
-extern RefCounted* BSLight_spFadeNodeListFenceObject;
+extern NiRefObject* BSLight_spFadeNodeListFenceObject;
 
 void BSLight_KillSDM()
 {
-	RefCounted* pObject = BSLight_spFadeNodeListFenceObject;
+	NiRefObject* pObject = BSLight_spFadeNodeListFenceObject;
 	if (pObject)
 	{
 		BSLight_spFadeNodeListFenceObject = 0;
-		if (_InterlockedDecrement(&pObject->iRefCount) == 0)
+		if (_InterlockedDecrement(&pObject->m_uiRefCount) == 0)
 			pObject->DeleteThis();
 	}
 }

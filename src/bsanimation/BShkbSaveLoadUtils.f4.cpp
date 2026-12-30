@@ -1400,16 +1400,16 @@ namespace BSCRC32 {
     void GenerateCRC(unsigned int& crc, unsigned __int64 value, unsigned int seed);
 }
 
-class ClipActivationListener {
+class IAnimationClipLoaderSingleton {
 public:
-    virtual ~ClipActivationListener();
+    virtual ~IAnimationClipLoaderSingleton();
     virtual void ListenerSlot1();
     virtual void ListenerSlot2();
     virtual void ListenerSlot3();
     virtual hkBool activateClip(const hkbContext& context, hkbClipGenerator& clip);
 };
 
-extern "C" ClipActivationListener* IAnimationClipLoaderSingleton_pInstance;
+extern "C" IAnimationClipLoaderSingleton* IAnimationClipLoaderSingleton_pInstance;
 
 struct ClipSaveDataStorage {
     BSFixedString animationName;

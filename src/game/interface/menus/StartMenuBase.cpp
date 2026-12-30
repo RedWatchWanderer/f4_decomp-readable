@@ -515,7 +515,7 @@ public:
     virtual void PreDisplay(); virtual void PostDisplay(); virtual void PassesRenderConditionText(); virtual void SetIsTopButtonBar(); virtual void OnMenuStackChanged();
     virtual void OnMenuDisplayStateChanged(); virtual void OnAddedToMenuStack(); virtual void OnRemovedFromMenuStack(); virtual void CanAdvanceMovie(); virtual void CanHandleWhenDisabled();
     virtual void OnButtonEventRelease(); virtual void CacheShaderFXQuadsForRenderer_Impl(); virtual void TransferCachedShaderFXQuadsForRenderer(); virtual void SetViewportRect(); virtual void AppendShaderFXInfos();
-    virtual void v20(); virtual void v21(); virtual void v22();
+    virtual void DoLoadGame(); virtual void InitMainList(); virtual void GetIsMenuReady();
     virtual void SaveMenuSettings();
 
     char pad08[0x18];

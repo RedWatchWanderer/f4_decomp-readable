@@ -882,16 +882,16 @@ void BSResource_CacheDrive_Task_OnInitialCachingComplete()
 
 // @f4 0x141b89bd0
 namespace ns_BSResource_CacheDrive_Task_OnValid {
-struct RefCounted;
+struct Stream;
 
 // Entry of the candidate table: 0x20 bytes, laid out by value in the table.
-struct LooseFileLocation
+struct Location
 {
     virtual void Unk000();
     virtual void Unk008();
     virtual void Unk010();
     // Checks the entry against the caller's data; returns 0 when it matches and fills both outputs.
-    virtual int32_t Unk018(void* data, RefCounted** first, RefCounted** second, bool flag, void* context);
+    virtual int32_t Unk018(void* data, Stream** first, Stream** second, bool flag, void* context);
 
     uint32_t unk08;
     uint32_t unk0c;
@@ -920,14 +920,14 @@ struct Op
     virtual void Unk000();
     virtual void Unk008(struct CacheDrive* source);
     virtual void Unk010();
-    virtual void Unk018(void* data, RefCounted** first, RefCounted** second, bool flag, void* context);
+    virtual void Unk018(void* data, Stream** first, Stream** second, bool flag, void* context);
 
     uint32_t unk08;
     uint32_t unk0c;
     uint32_t unk10;
     uint32_t unk14;
     OwnerState state;    // 18
-    LooseFileLocation* found;    // 38
+    Location* found;    // 38
 };
 
 // First argument: holds the owner.
@@ -947,7 +947,7 @@ struct CacheDrive
     uint32_t unk14;
     uint32_t unk18;
     uint32_t unk1c;
-    LooseFileLocation* entries;  // 20
+    Location* entries;  // 20
     uint32_t count;      // 28
 };
 
@@ -962,9 +962,9 @@ struct CacheEvent
 };
 
 // Object whose word at 0x0C counts references in its upper 20 bits.
-struct RefCounted
+struct Stream
 {
-    virtual ~RefCounted();
+    virtual ~Stream();
 
     // Drops one reference and deletes the object when none are left.
     void DecRef()
@@ -996,27 +996,27 @@ extern float real_42c80000;
 
 void* BSFixedString_QString(OwnerState* state);
 void BSFixedString_ctor_char(void* storage, void* param);
-void BSResource_RegisterStreamAt(void* data, LooseFileLocation* found);
+void BSResource_RegisterStreamAt(void* data, Location* found);
 void BSResource_CacheDrive_VMessage(void* manager, void* data);
 void atexit_atonexit(void* param);
 void BSTEventSource_BSResource_CacheEvent_Notify(void* system, CacheEvent* args);
 
 // Checks one candidate against the owner's data; 2 when there is no data.
-inline int32_t TestCandidate(LooseFileLocation* candidate, void* data, RefCounted** first)
+inline int32_t TestCandidate(Location* candidate, void* data, Stream** first)
 {
-    RefCounted* second = 0;
+    Stream* second = 0;
     if (!data)
         return 2;
     return candidate->Unk018(data, first, &second, false, 0);
 }
 
 // Tries each candidate in turn until one matches the owner's data, and remembers the match.
-inline int32_t FindCandidate(Op* owner, CacheDrive* source, RefCounted** first)
+inline int32_t FindCandidate(Op* owner, CacheDrive* source, Stream** first)
 {
     void* data = BSFixedString_QString(&owner->state);
     uint32_t remaining = source->count;
-    LooseFileLocation* entry = source->entries;
-    RefCounted* spare;
+    Location* entry = source->entries;
+    Stream* spare;
     int32_t result = 1;
     if (remaining != 0) {
         do {
@@ -1040,7 +1040,7 @@ inline int32_t FindCandidate(Op* owner, CacheDrive* source, RefCounted** first)
 void BSResource_CacheDrive_Task_OnValid(Holder* holder, CacheDrive* arCacheDrive)
 {
     Op* owner = holder->owner;
-    RefCounted* first = 0;
+    Stream* first = 0;
     int32_t result;
 
     if (owner->found != 0) {
@@ -3052,7 +3052,7 @@ void BSTEventSinkBSResource_CacheEventPtrArray::BSTArray_BSTEventSink_BSResource
 // @f4 0x141b8b6a0
 namespace ns_BSTArray_dtor_CacheDrive {
 // A counted reference whose first virtual slot destroys it.  src: RTTI (vtable)
-struct RefObj {
+struct Op {
     virtual void Release(int freeMemory) = 0;
     volatile long refCount;                       // +0x08
 };
@@ -3068,13 +3068,13 @@ void BSTArrayHeapAllocator_dtor(void*);
 
 // Destroys the held references and frees the backing block.  src: RTTI
 void BSTArray_dtor_CacheDrive(Target* self) {
-    RefObj** items = (RefObj**)self->data;
+    Op** items = (Op**)self->data;
     if (items) {
         uint32_t n = self->size;
         if (n) {
-            RefObj** p = items;
+            Op** p = items;
             for (size_t i = 0; i < n; ++i) {
-                RefObj* obj = *p;
+                Op* obj = *p;
                 if (obj && _InterlockedDecrement(&obj->refCount) == 0)
                     obj->Release(1);
                 ++p;
@@ -3175,9 +3175,9 @@ extern const CacheDriveDispatch BSResource_CacheDrive_Impl_vftable;
 extern uint32_t BSResource_CachePauseEvent_uiCount;
 extern uint32_t BSResource_PauseBlockMutex_uiCount;
 
-struct CacheResource
+struct Task
 {
-    virtual ~CacheResource();
+    virtual ~Task();
     volatile long references;
 };
 
@@ -3186,7 +3186,7 @@ struct Impl
     const CacheDriveDispatch* dispatch;
     uint8_t threadState[0x58];
     void* threadHandle;
-    CacheResource* resource;
+    Task* resource;
     uintptr_t queueState;
     uintptr_t ioState;
     void* readyEvent;
@@ -3203,7 +3203,7 @@ void BSResource_CacheDrive_Impl_dtor(Impl* drive)
     --BSResource_CachePauseEvent_uiCount;
     CloseHandle(drive->readyEvent);
 
-    CacheResource* resource = drive->resource;
+    Task* resource = drive->resource;
     if (resource && !_InterlockedDecrement(&resource->references))
         delete resource;
 
@@ -3215,23 +3215,23 @@ void BSResource_CacheDrive_Impl_dtor(Impl* drive)
 // @f4 0x141b8ba60
 namespace ns_BSTSmartPointer_operator_assign_BSResource_CacheDrive {
 // A reference-counted object with a virtual destructor; the count lives at +0x50.  src: modding community (BSIntrusiveRefCounted)
-struct RefObject {
-    virtual ~RefObject();
+struct Impl {
+    virtual ~Impl();
     char unknown008[0x48];
     volatile long refCount;
 };
 
 // A counted pointer.  src: modding community (BSTSmartPointer)
 struct RefPtr {
-    RefObject* object;
+    Impl* object;
 
-    RefPtr* BSTSmartPointer_operator_assign_BSResource_CacheDrive(RefObject* other);
+    RefPtr* BSTSmartPointer_operator_assign_BSResource_CacheDrive(Impl* other);
 };
 
 // Takes a reference to the new object and releases the old one.
-RefPtr* RefPtr::BSTSmartPointer_operator_assign_BSResource_CacheDrive(RefObject* apRhs)
+RefPtr* RefPtr::BSTSmartPointer_operator_assign_BSResource_CacheDrive(Impl* apRhs)
 {
-    RefObject* old = object;
+    Impl* old = object;
     if (apRhs != old) {
         if (apRhs)
             _InterlockedIncrement(&apRhs->refCount);
@@ -4091,21 +4091,21 @@ int32_t AsyncFunctor::BSResource_AsyncFunctor_Read(void* apBuffer, uint64_t auiB
 
 // @f4 0x141b8c810
 namespace ns_BSTArray_Remove_CacheDrive {
-struct RefCounted {
+struct Op {
     virtual void* Destroy(uint32_t flags) = 0;
-    uint32_t refCount;
+    uint32_t uiRefCount;
 };
 
 struct RefArray {
-    RefCounted** data;
+    Op** data;
     uint32_t capacity;
     uint32_t pad_0c;
     BSTArrayBase base;
 };
 
-static inline void Release(RefCounted* object)
+static inline void Release(Op* object)
 {
-    if (object && _InterlockedDecrement(&object->refCount) == 0)
+    if (object && _InterlockedDecrement(&object->uiRefCount) == 0)
         object->Destroy(1);
 }
 
@@ -4113,7 +4113,7 @@ static inline void Release(RefCounted* object)
 void BSTArray_Remove_CacheDrive(RefArray* array, uint32_t aiIndex, uint32_t aiHowMany)
 {
     if (aiHowMany == array->base.size) {
-        RefCounted** item = array->data;
+        Op** item = array->data;
         if (item) {
             if (array->base.size != 0) {
                 for (uint64_t remaining = array->base.size; remaining != 0; ++item, --remaining)
@@ -4122,7 +4122,7 @@ void BSTArray_Remove_CacheDrive(RefArray* array, uint32_t aiIndex, uint32_t aiHo
             array->base.size = 0;
         }
     } else {
-        RefCounted** item = array->data + aiIndex;
+        Op** item = array->data + aiIndex;
         if (aiHowMany != 0) {
             for (uint64_t remaining = aiHowMany; remaining != 0; ++item, --remaining)
                 Release(*item);
@@ -4538,26 +4538,26 @@ void Node::BSResource_CacheDrive_ValidateContext_ValidateTask(NodeOwner** a_owne
 
 // @f4 0x141b8cd50
 namespace ns_BSResource_AsyncFunctor_Wait {
-class StreamSource
+class AsyncStream
 {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0A();
+    virtual void DoOpen();
+    virtual void DoClose();
+    virtual void DoGetKey();
+    virtual void DoGetInfo();
+    virtual void DoClone();
+    virtual void DoStartRead();
+    virtual void DoStartPacketAlignedBufferedRead();
+    virtual void DoStartWrite();
+    virtual void DoTruncate();
+    virtual void DoPrefetchAt();
     virtual int Read(uint64_t* size);
 };
 
 struct StreamCursor
 {
-    StreamSource* source;
+    AsyncStream* source;
     uint64_t unk08;
     uint64_t position;
 

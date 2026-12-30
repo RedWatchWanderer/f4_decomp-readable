@@ -1406,7 +1406,7 @@ struct SubObject
     uint32_t value;
 };
 
-struct Object
+struct DisplayObjectBase
 {
     virtual void unk00();
     virtual void unk08();
@@ -1474,7 +1474,7 @@ struct Object
     virtual void unk1f8();
     virtual void unk200();
     virtual void unk208();
-    virtual Object* unk210();
+    virtual DisplayObjectBase* unk210();
 
     uint8_t field08[0x30];
     SubObject* sub;
@@ -1492,8 +1492,8 @@ void Scaleform_GFx_AS3_Instances_fl_display_LoaderInfo_bytesLoadedGet(void *arg,
 {
     if (Scaleform_GFx_AS3_Instances_fl_display_LoaderInfo_GetContentDispObj(arg) != 0)
     {
-        Object *obj = (Object *)Scaleform_GFx_AS3_Instances_fl_display_LoaderInfo_GetContentDispObj(arg);
-        Object *result = obj->unk210();
+        DisplayObjectBase *obj = (DisplayObjectBase *)Scaleform_GFx_AS3_Instances_fl_display_LoaderInfo_GetContentDispObj(arg);
+        DisplayObjectBase *result = obj->unk210();
         *out = result->sub->value;
     }
     else
@@ -1505,7 +1505,7 @@ void Scaleform_GFx_AS3_Instances_fl_display_LoaderInfo_bytesLoadedGet(void *arg,
 
 // @f4 0x142257800
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_LoaderInfo_bytesTotalGet {
-struct Object;
+struct DisplayObjectBase;
 struct Object2;
 struct Object3;
 struct Object4;
@@ -1513,7 +1513,7 @@ struct Object5;
 struct Object6;
 struct LoaderInfo;
 
-struct Object
+struct DisplayObjectBase
 {
     virtual void vf0();
     virtual void vf1();
@@ -1620,14 +1620,14 @@ struct LoaderInfo
     void bytesTotalGet(Object6* apArg2);
 };
 
-Object* Scaleform_GFx_AS3_Instances_fl_display_LoaderInfo_GetContentDispObj(void*);
+DisplayObjectBase* Scaleform_GFx_AS3_Instances_fl_display_LoaderInfo_GetContentDispObj(void*);
 
 void LoaderInfo::bytesTotalGet(Object6* apArg2)
 {
-    Object* result = Scaleform_GFx_AS3_Instances_fl_display_LoaderInfo_GetContentDispObj(this);
+    DisplayObjectBase* result = Scaleform_GFx_AS3_Instances_fl_display_LoaderInfo_GetContentDispObj(this);
     if (result != 0)
     {
-        Object* result2 = Scaleform_GFx_AS3_Instances_fl_display_LoaderInfo_GetContentDispObj(this);
+        DisplayObjectBase* result2 = Scaleform_GFx_AS3_Instances_fl_display_LoaderInfo_GetContentDispObj(this);
         Object2* result3 = result2->vf66();
         apArg2->m0 = result3->m38->m18->m40->m50;
         return;
@@ -1640,7 +1640,7 @@ void LoaderInfo::bytesTotalGet(Object6* apArg2)
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_cacheAsBitmapGet {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
-struct SubObject
+struct DisplayObjectBase
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -1705,7 +1705,7 @@ struct SubObject
 struct DisplayObject
 {
     uint8_t unknown000[0x60];
-    SubObject* unknown060;
+    DisplayObjectBase* unknown060;
     void cacheAsBitmapGet(bool& result);
 };
 
@@ -2713,7 +2713,7 @@ namespace Scaleform
 
 // @f4 0x142258670
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_MovieClip_currentFrameGet {
-struct DisplayObject
+struct Sprite
 {
     virtual void unk00();
     virtual void unk08();
@@ -2828,13 +2828,13 @@ struct DisplayObject
 struct MovieClip
 {
     char unk00[0x60];
-    DisplayObject* source;
+    Sprite* source;
     void currentFrameGet(int* out);
 };
 
 void MovieClip::currentFrameGet(int* result)
 {
-    DisplayObject* source = this->source;
+    Sprite* source = this->source;
     if (source == 0)
     {
         *result = 0;
@@ -3111,18 +3111,18 @@ void* Scaleform_GFx_AS3_Instances_fl_display_MovieClip_currentLabelsGet_AS3_Obj_
 // @f4 0x142258860
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_MovieClip_currentLabelsGet_SPtr {
 struct Object;
-struct Object2;
+struct Array;
 struct Object3;
 
 struct Object
 {
-    Object2* m0;
+    Array* m0;
 };
 
-struct Object2
+struct Array
 {
     uint8_t pad0[0x20];
-    int m20;
+    int RefCount;
 };
 
 struct Object3
@@ -3151,15 +3151,15 @@ void Scaleform_GFx_AS3_Instances_fl_display_MovieClip_currentLabelsGet_SPtr(void
         }
         if ((((unsigned __int64)result->m0) & 1) != 0)
         {
-            result->m0 = (Object2*)((uint8_t*)result->m0 - 1);
+            result->m0 = (Array*)((uint8_t*)result->m0 - 1);
         }
         else
         {
-            if ((result->m0->m20 & 0x3fffff) != 0)
+            if ((result->m0->RefCount & 0x3fffff) != 0)
             {
                 void* value4 = result->m0;
-                auto t1 = result->m0->m20;
-                result->m0->m20 = t1 - 1;
+                auto t1 = result->m0->RefCount;
+                result->m0->RefCount = t1 - 1;
                 Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value4);
             }
         }
@@ -3753,22 +3753,22 @@ void Stage::displayStateSet(const Value&, const ASString&)
 // @f4 0x142258e10
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_BitmapData_dispose {
 struct BitmapData;
-struct Object2;
+struct RefCountVImpl;
 
 struct BitmapData
 {
     uint8_t pad0[0x48];
-    Object2* m48; // +0x48
+    RefCountVImpl* m48; // +0x48
     uint8_t pad50[0x8];
     void* m58; // +0x58
     int dispose();
 };
 
-struct Object2
+struct RefCountVImpl
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
+    virtual void AddRef();
+    virtual void Release();
 };
 
 
@@ -3776,7 +3776,7 @@ int BitmapData::dispose()
 {
     if (m48 != 0)
     {
-        m48->vf2();
+        m48->Release();
     }
     m48 = 0;
     m58 = 0;
@@ -4923,18 +4923,18 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Stage_focusSet {
 class MemoryManager {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void unk48();
     virtual void unk50();
-    virtual void unk58();
-    virtual void unk60(void* block);
+    virtual void Realloc();
+    virtual void Free(void* block);
 };
 
 
@@ -5055,7 +5055,7 @@ void Stage::focusSet(const Value& result, InteractiveObject* value)
             }
         } else {
             if (--handle->refCount == 0)
-                Scaleform_Memory_pGlobalHeap->unk60(handle);
+                Scaleform_Memory_pGlobalHeap->Free(handle);
             slot->handle = 0;
         }
     }
@@ -5197,12 +5197,12 @@ void Stage::frameRateSet(const Value&, double)
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_MovieClip_framesLoadedGet {
 struct MovieClip;
 struct Object2;
-struct Object3;
+struct Sprite;
 
 struct MovieClip
 {
     uint8_t pad0[0x60];
-    Object3* m60; // +0x60
+    Sprite* m60; // +0x60
     void framesLoadedGet(Object2* apArg2);
 };
 
@@ -5211,7 +5211,7 @@ struct Object2
     int m0; // +0x0
 };
 
-struct Object3
+struct Sprite
 {
     virtual void vf0();
     virtual void vf1();
@@ -6097,7 +6097,7 @@ void* Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_getObjectsUn
 // @f4 0x14225cd70
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_BitmapData_getPixel32 {
 struct BitmapData;
-struct Object2;
+struct Traits;
 struct Object3;
 struct Object4;
 struct Object5;
@@ -6105,11 +6105,11 @@ struct Object5;
 struct BitmapData
 {
     uint8_t pad0[0x28];
-    Object2* pTraits;
+    Traits* pTraits;
     void getPixel32(Object5* apArg2, long apArg3, long apArg4);
 };
 
-struct Object2
+struct Traits
 {
     uint8_t pad0[0x80];
     void* m80;
@@ -6245,16 +6245,16 @@ void* Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_globalToLocal3D_AS3_O
 
 // @f4 0x14225d7f0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_globalToLocal_AS3_Obj_Display_All {
-struct Object;
+struct Point;
 
-struct Object
+struct Point
 {
     void* m0; // +0x0
 };
 
-void Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_globalToLocal_SPtr(void*, Object*);
+void Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_globalToLocal_SPtr(void*, Point*);
 
-void* Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_globalToLocal_AS3_Obj_Display_All(void* apArg1, Object* apArg2)
+void* Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_globalToLocal_AS3_Obj_Display_All(void* apArg1, Point* apArg2)
 {
     apArg2->m0 = 0;
     Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_globalToLocal_SPtr(apArg1, apArg2);
@@ -6764,7 +6764,7 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Sprite_graphicsGet_SPtr {
 struct Sprite;
 struct Traits;
 struct Object3;
-struct Object4;
+struct DisplayObject;
 struct Object5;
 struct Object6;
 struct Object7;
@@ -6776,7 +6776,7 @@ struct Sprite
     uint8_t pad0[0x28];
     Traits* m28;
     uint8_t pad30[0x30];
-    Object4* m60;
+    DisplayObject* m60;
     uint8_t pad68[0x10];
     void* m78;
     void graphicsGet(Object8* apArg2);
@@ -6794,7 +6794,7 @@ struct Object3
     void* m2d8;
 };
 
-struct Object4
+struct DisplayObject
 {
     virtual void vf0();
     virtual void vf1();
@@ -8095,16 +8095,16 @@ void Scaleform::GFx::AS3::Instances::fl_display::DisplayObject::loaderInfoGet(
 
 // @f4 0x1422601e0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_local3DToGlobal_AS3_Obj_Display_All {
-struct Object;
+struct Vector3D;
 
-struct Object
+struct Vector3D
 {
     void* m0; // +0x0
 };
 
-void Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_local3DToGlobal_SPtr(void*, Object*);
+void Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_local3DToGlobal_SPtr(void*, Vector3D*);
 
-void* Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_local3DToGlobal_AS3_Obj_Display_All(void* apArg1, Object* apArg2)
+void* Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_local3DToGlobal_AS3_Obj_Display_All(void* apArg1, Vector3D* apArg2)
 {
     apArg2->m0 = 0;
     Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_local3DToGlobal_SPtr(apArg1, apArg2);
@@ -8558,55 +8558,55 @@ class Unknown
 {
 public:
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078();
-    virtual void unknown080();
-    virtual void unknown088();
-    virtual void unknown090();
-    virtual void unknown098();
-    virtual void unknown0a0();
-    virtual void unknown0a8();
-    virtual void unknown0b0();
-    virtual void unknown0b8();
-    virtual void unknown0c0();
-    virtual void unknown0c8();
-    virtual void unknown0d0();
-    virtual void unknown0d8();
-    virtual void unknown0e0();
-    virtual void unknown0e8();
-    virtual void unknown0f0();
-    virtual void unknown0f8();
-    virtual void unknown100();
-    virtual void unknown108();
-    virtual void unknown110();
-    virtual void unknown118();
-    virtual void unknown120();
-    virtual void unknown128();
-    virtual void unknown130();
-    virtual void unknown138();
-    virtual void unknown140();
-    virtual void unknown148();
-    virtual void unknown150();
-    virtual void unknown158();
-    virtual void unknown160();
-    virtual void unknown168();
-    virtual void unknown170();
-    virtual void unknown178();
-    virtual void unknown180();
-    virtual double unknown188();
+    virtual void CreateRenderNode();
+    virtual void GetMatrix();
+    virtual void SetMatrix();
+    virtual void GetMatrix3D();
+    virtual void SetMatrix3D();
+    virtual void GetProjectionMatrix3D();
+    virtual void SetProjectionMatrix3D();
+    virtual void ClearProjectionMatrix3D();
+    virtual void GetViewMatrix3D();
+    virtual void SetViewMatrix3D();
+    virtual void ClearViewMatrix3D();
+    virtual void UpdateViewAndPerspective();
+    virtual void UpdateTransform3D();
+    virtual void Has3D();
+    virtual void GetBlendMode();
+    virtual void SetBlendMode();
+    virtual void GetRatio();
+    virtual void SetRatio();
+    virtual void SetScale9Grid();
+    virtual void PropagateScale9GridExists();
+    virtual void SetX();
+    virtual void GetX();
+    virtual void SetY();
+    virtual void GetY();
+    virtual void SetZ();
+    virtual void GetZ();
+    virtual void SetXScale();
+    virtual void GetXScale();
+    virtual void SetYScale();
+    virtual void GetYScale();
+    virtual void SetZScale();
+    virtual void GetZScale();
+    virtual void SetRotation();
+    virtual void GetRotation();
+    virtual void SetXRotation();
+    virtual void GetXRotation();
+    virtual void SetYRotation();
+    virtual void GetYRotation();
+    virtual void SetFOV();
+    virtual void GetFOV();
+    virtual void SetFocalLength();
+    virtual void GetFocalLength();
+    virtual void SetProjectionCenter();
+    virtual void GetProjectionCenter();
+    virtual void SetWidth();
+    virtual void GetWidth();
+    virtual void SetHeight();
+    virtual void GetHeight();
+    virtual double GetMouseX();
 };
 
 struct DisplayObject
@@ -8618,7 +8618,7 @@ struct DisplayObject
 
 void DisplayObject::mouseXGet(double& result)
 {
-    result = object->unknown188();
+    result = object->GetMouseX();
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_mouseXGet
 
@@ -8628,56 +8628,56 @@ class Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_mouseYGet_Task
 {
 public:
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078();
-    virtual void unknown080();
-    virtual void unknown088();
-    virtual void unknown090();
-    virtual void unknown098();
-    virtual void unknown0a0();
-    virtual void unknown0a8();
-    virtual void unknown0b0();
-    virtual void unknown0b8();
-    virtual void unknown0c0();
-    virtual void unknown0c8();
-    virtual void unknown0d0();
-    virtual void unknown0d8();
-    virtual void unknown0e0();
-    virtual void unknown0e8();
-    virtual void unknown0f0();
-    virtual void unknown0f8();
-    virtual void unknown100();
-    virtual void unknown108();
-    virtual void unknown110();
-    virtual void unknown118();
-    virtual void unknown120();
-    virtual void unknown128();
-    virtual void unknown130();
-    virtual void unknown138();
-    virtual void unknown140();
-    virtual void unknown148();
-    virtual void unknown150();
-    virtual void unknown158();
-    virtual void unknown160();
-    virtual void unknown168();
-    virtual void unknown170();
-    virtual void unknown178();
-    virtual void unknown180();
-    virtual void unknown188();
-    virtual double unknown190();
+    virtual void CreateRenderNode();
+    virtual void GetMatrix();
+    virtual void SetMatrix();
+    virtual void GetMatrix3D();
+    virtual void SetMatrix3D();
+    virtual void GetProjectionMatrix3D();
+    virtual void SetProjectionMatrix3D();
+    virtual void ClearProjectionMatrix3D();
+    virtual void GetViewMatrix3D();
+    virtual void SetViewMatrix3D();
+    virtual void ClearViewMatrix3D();
+    virtual void UpdateViewAndPerspective();
+    virtual void UpdateTransform3D();
+    virtual void Has3D();
+    virtual void GetBlendMode();
+    virtual void SetBlendMode();
+    virtual void GetRatio();
+    virtual void SetRatio();
+    virtual void SetScale9Grid();
+    virtual void PropagateScale9GridExists();
+    virtual void SetX();
+    virtual void GetX();
+    virtual void SetY();
+    virtual void GetY();
+    virtual void SetZ();
+    virtual void GetZ();
+    virtual void SetXScale();
+    virtual void GetXScale();
+    virtual void SetYScale();
+    virtual void GetYScale();
+    virtual void SetZScale();
+    virtual void GetZScale();
+    virtual void SetRotation();
+    virtual void GetRotation();
+    virtual void SetXRotation();
+    virtual void GetXRotation();
+    virtual void SetYRotation();
+    virtual void GetYRotation();
+    virtual void SetFOV();
+    virtual void GetFOV();
+    virtual void SetFocalLength();
+    virtual void GetFocalLength();
+    virtual void SetProjectionCenter();
+    virtual void GetProjectionCenter();
+    virtual void SetWidth();
+    virtual void GetWidth();
+    virtual void SetHeight();
+    virtual void GetHeight();
+    virtual void GetMouseX();
+    virtual double GetMouseY();
 };
 
 struct DisplayObject
@@ -8689,7 +8689,7 @@ struct DisplayObject
 
 void DisplayObject::mouseYGet(double& result)
 {
-    result = task->unknown190();
+    result = task->GetMouseY();
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_mouseYGet
 
@@ -8963,7 +8963,7 @@ void Stage::nativeWindowGet(SPtr<fl_display::NativeWindow>&)
 
 // @f4 0x142260bf0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_MovieClip_nextFrame {
-struct DisplayObject
+struct Sprite
 {
     virtual int unk00();
     virtual int unk08();
@@ -9096,13 +9096,13 @@ struct MovieClip
     uint64_t pImpl_pObject;
     uint64_t unk50;
     uint64_t pLoaderInfo;
-    DisplayObject* state;
+    Sprite* state;
     void nextFrame();
 };
 
 void MovieClip::nextFrame()
 {
-    DisplayObject* state = this->state;
+    Sprite* state = this->state;
 
     const int limit = state->unk378();
     const int current = state->unk358();
@@ -9370,18 +9370,18 @@ struct SceneInfo {
     uint32_t value;
 };
 
-struct Sub {
+struct TimelineDef {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual uint32_t unk50();
+    virtual void GetKey();
+    virtual void GetResourceTypeCode();
+    virtual void GetResourceReport();
+    virtual void GetType();
+    virtual void Display();
+    virtual void DefPointTestLocal();
+    virtual void GetBoundsLocal();
+    virtual void GetRectBoundsLocal();
+    virtual void GetVersion();
+    virtual uint32_t GetFrameCount();
 };
 
 struct Holder {
@@ -9417,8 +9417,8 @@ void Scene::numFramesGet(uint32_t* result)
         *result = inner->value;
         return;
     }
-    Sub* sub = *(Sub**)(SpriteObj + 0x110);
-    *result = sub->unk50();
+    TimelineDef* sub = *(TimelineDef**)(SpriteObj + 0x110);
+    *result = sub->GetFrameCount();
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Scene_numFramesGet
 
@@ -9807,9 +9807,9 @@ struct LoaderInfo;
 struct Object2;
 struct Object3;
 struct Object4;
-struct Object5;
+struct Object;
 struct Object6;
-struct Object7;
+struct FlashUI;
 
 struct LoaderInfo
 {
@@ -9826,7 +9826,7 @@ struct Object2
 
 struct Object3
 {
-    Object5* m0; // +0x0
+    Object* m0; // +0x0
 };
 
 struct Object4
@@ -9834,7 +9834,7 @@ struct Object4
     void* m0; // +0x0
 };
 
-struct Object5
+struct Object
 {
     uint8_t pad0[0x20];
     int m20; // +0x20
@@ -9843,10 +9843,10 @@ struct Object5
 struct Object6
 {
     uint8_t pad0[0x20];
-    Object7* m20; // +0x20
+    FlashUI* m20; // +0x20
 };
 
-struct Object7
+struct FlashUI
 {
     virtual void vf0();
     virtual void vf1(int, const char*);
@@ -9873,7 +9873,7 @@ void LoaderInfo::Scaleform_GFx_AS3_Instances_fl_display_LoaderInfo_parametersGet
             if ((((unsigned __int64)apArg2->m0) & 1) != 0)
             {
                 void* value3 = result->m0;
-                (&apArg2->m0)[0] = (Object5*)((uint8_t*)apArg2->m0 - 1);
+                (&apArg2->m0)[0] = (Object*)((uint8_t*)apArg2->m0 - 1);
                 value8 = value3;
             }
             else
@@ -9893,7 +9893,7 @@ void LoaderInfo::Scaleform_GFx_AS3_Instances_fl_display_LoaderInfo_parametersGet
             }
             value9 = value8;
         }
-        apArg2->m0 = (Object5*)value9;
+        apArg2->m0 = (Object*)value9;
         value10 = value9;
     }
     this->m28->m80->m20->vf1(2, "The method LoaderInfo::parametersGet() is not implemented\012");
@@ -10544,7 +10544,7 @@ void MovieClip::play()
 
 // @f4 0x142261b90
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_MovieClip_prevFrame {
-struct DisplayObject
+struct Sprite
 {
     virtual void unk00() = 0;
     virtual void unk08() = 0;
@@ -10677,13 +10677,13 @@ struct MovieClip
     uint64_t unk48;
     uint64_t unk50;
     uint64_t unk58;
-    DisplayObject* subObject;
+    Sprite* subObject;
     void prevFrame();
 };
 
 void MovieClip::prevFrame()
 {
-    DisplayObject* sub = subObject;
+    Sprite* sub = subObject;
     int count = sub->unk358();
     if (count > 0)
         sub->unk370((uint32_t)(count - 1));
@@ -11111,12 +11111,12 @@ void Scaleform_GFx_AS3_Instances_fl_display_Stage_removeChildAt_SPtr(void)
 
 // @f4 0x142262160
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_removeChildren {
-struct Provider {
+struct AvmDisplayObjBase {
     virtual void unk00() = 0;
-    virtual void unk08() = 0;
-    virtual void unk10() = 0;
-    virtual void unk18() = 0;
-    virtual void unk20() = 0;
+    virtual void ToAvmInteractiveObjBase() = 0;
+    virtual void ToAvmSpriteBase() = 0;
+    virtual void ToAvmButttonBase() = 0;
+    virtual void ToAvmTextFieldBase() = 0;
     virtual void* unk28() = 0;
 };
 
@@ -11230,7 +11230,7 @@ void DisplayObjectContainer::removeChildren(void* result, long beginIndex, long 
     int count = table->count;
 
     if (beginIndex >= 0 && beginIndex < count && endIndex >= 0) {
-        Provider* provider = (Provider*)&table->slots[table->index];
+        AvmDisplayObjBase* provider = (AvmDisplayObjBase*)&table->slots[table->index];
         void* allocated = provider->unk28();
         AllocatedItem* item = (AllocatedItem*)allocated;
         void* handler = allocated ? (void*)(item - 1) : 0;
@@ -11407,7 +11407,7 @@ void DisplayObjInstance::rootGet(SPtr<Instances::fl_display::DisplayObject>& res
 
 // @f4 0x142262370
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_rotationGet {
-struct DisplayObject {
+struct DisplayObjectBase {
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
@@ -11458,12 +11458,12 @@ struct Outer {
     uint64_t unk48;
     uint64_t unk50;
     uint64_t unk58;
-    DisplayObject* inner;
+    DisplayObjectBase* inner;
 };
 
 void Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_rotationGet(Outer* self, double* result)
 {
-    DisplayObject* inner = self->inner;
+    DisplayObjectBase* inner = self->inner;
     *result = inner->unk110();
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_rotationGet
@@ -11676,7 +11676,7 @@ void Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_rotationYSet(Binding* 
 
 // @f4 0x142262430
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_rotationZGet {
-struct DisplayObject {
+struct DisplayObjectBase {
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
@@ -11727,12 +11727,12 @@ struct Outer {
     uint64_t unk48;
     uint64_t unk50;
     uint64_t unk58;
-    DisplayObject* inner;
+    DisplayObjectBase* inner;
 };
 
 void Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_rotationZGet(Outer* self, double* result)
 {
-    DisplayObject* inner = self->inner;
+    DisplayObjectBase* inner = self->inner;
     *result = inner->getValue();
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_rotationZGet
@@ -11842,7 +11842,7 @@ struct CreatedObject {
     uint32_t refCount;
 };
 
-struct ScaleInterface {
+struct MovieImpl {
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
@@ -11864,7 +11864,7 @@ struct ScaleInterface {
 struct LinkedObject {
     uint64_t unk00;
     uint64_t unk08;
-    ScaleInterface* interface;
+    MovieImpl* interface;
 };
 
 struct EObject {
@@ -12106,7 +12106,7 @@ struct Stage;
 struct Traits;
 struct Object5;
 struct Object6;
-struct Object7;
+struct MovieImpl;
 
 struct Object
 {
@@ -12142,10 +12142,10 @@ struct Object5
 struct Object6
 {
     uint8_t pad0[0x10];
-    Object7* m10; // +0x10
+    MovieImpl* m10; // +0x10
 };
 
-struct Object7
+struct MovieImpl
 {
     virtual void vf0();
     virtual void vf1();
@@ -12171,7 +12171,7 @@ void Stage::scaleModeSet(void* apArg2, Object* apArg3)
 {
     Object2* value = apArg3->m0;
     ++apArg3->m0->m18;
-    Object7* value2 = m28->m80->m2d0->m10;
+    MovieImpl* value2 = m28->m80->m2d0->m10;
     int result = Scaleform_String_CompareNoCase_SF_String(value->m0, "noScale");
     int value9;
     if (result == 0)
@@ -12327,7 +12327,7 @@ void DisplayObject::scaleXSet(const Value&, double value)
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_scaleYGet {
 extern double real_4059000000000000;
 
-class ScaleformGFxAS3InstancesFlDisplayDisplayObject
+class DisplayObjectBase
 {
 public:
     virtual void unknown000();
@@ -12366,13 +12366,13 @@ public:
 struct DisplayObject
 {
     uint8_t unknown000[0x60];
-    ScaleformGFxAS3InstancesFlDisplayDisplayObject* object;
+    DisplayObjectBase* object;
     void scaleYGet(double& result);
 };
 
 void DisplayObject::scaleYGet(double& result)
 {
-    ScaleformGFxAS3InstancesFlDisplayDisplayObject* object = this->object;
+    DisplayObjectBase* object = this->object;
     result = object->unknown0f0() / real_4059000000000000;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_scaleYGet
@@ -12432,7 +12432,7 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_scaleZGet {
 extern double real_4059000000000000;
 
 // Inner Scaleform display object; the getter is vtable slot 32 (byte 0x100).
-class InnerDisplayObject {
+class DisplayObjectBase {
 public:
     virtual double v00();
     virtual double v01();
@@ -12471,7 +12471,7 @@ public:
 
 struct DisplayObject {
     unsigned char pad00[0x60];   // +0x00 .. +0x5f
-    InnerDisplayObject* m_pDispObj;  // +0x60
+    DisplayObjectBase* m_pDispObj;  // +0x60
     void scaleZGet(double* result) const;
 };
 
@@ -13443,17 +13443,17 @@ void Sprite::soundTransformSet(const Value&, fl_media::SoundTransform*)
 // @f4 0x1422636d0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Stage_stageFocusRectGet {
 struct Stage;
-struct Object2;
+struct InteractiveObject;
 struct Object3;
 
 struct Stage
 {
     uint8_t pad0[0x60];
-    Object2* m60; // +0x60
+    InteractiveObject* m60; // +0x60
     void stageFocusRectGet(Object3* apArg2);
 };
 
-struct Object2
+struct InteractiveObject
 {
     virtual void vf0();
     virtual void vf1();
@@ -14586,7 +14586,7 @@ struct Traits
     void* vm;
 };
 
-struct Slot
+struct AvmDisplayObjBase
 {
     virtual void unk00();
     virtual void unk08();
@@ -14681,7 +14681,7 @@ void DisplayObjectContainer::swapChildren(uint32_t result, DisplayObject* child1
     if (thing != 0)
     {
         uint8_t index = thing->index;
-        Slot* slot = reinterpret_cast<Slot*>(&thing->entries[index]);
+        AvmDisplayObjBase* slot = reinterpret_cast<AvmDisplayObjBase*>(&thing->entries[index]);
         void* obj = slot->getObject();
         if (obj != 0)
             avm = reinterpret_cast<AvmContainer*>(reinterpret_cast<char*>(obj) - 0x48);
@@ -15325,7 +15325,7 @@ void Stage::textSnapshotGet(SPtr<fl_text::TextSnapshot>&)
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_MovieClip_totalFramesGet {
 struct MovieClip;
 struct Object2;
-struct Object3;
+struct TimelineDef;
 struct Object4;
 
 struct MovieClip
@@ -15338,22 +15338,22 @@ struct MovieClip
 struct Object2
 {
     uint8_t pad0[0x110];
-    Object3* m110; // +0x110
+    TimelineDef* m110; // +0x110
 };
 
-struct Object3
+struct TimelineDef
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual int vf10(void*);
+    virtual void GetKey();
+    virtual void GetResourceTypeCode();
+    virtual void GetResourceReport();
+    virtual void GetType();
+    virtual void Display();
+    virtual void DefPointTestLocal();
+    virtual void GetBoundsLocal();
+    virtual void GetRectBoundsLocal();
+    virtual void GetVersion();
+    virtual int GetFrameCount(void*);
 };
 
 struct Object4
@@ -15364,7 +15364,7 @@ struct Object4
 
 void MovieClip::totalFramesGet(Object4* result)
 {
-    result->m0 = m60->m110->vf10(result);
+    result->m0 = m60->m110->GetFrameCount(result);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_MovieClip_totalFramesGet
 
@@ -16020,17 +16020,17 @@ void* Sprite::useHandCursorSet(void* result, unsigned char apArg3)
 // @f4 0x142264c60
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_visibleGet {
 struct DisplayObject;
-struct Object2;
+struct DisplayObjectBase;
 struct Object3;
 
 struct DisplayObject
 {
     uint8_t pad0[0x60];
-    Object2* m60; // +0x60
+    DisplayObjectBase* m60; // +0x60
     void visibleGet(Object3* apArg2);
 };
 
-struct Object2
+struct DisplayObjectBase
 {
     virtual void vf0();
     virtual void vf1();
@@ -16708,7 +16708,7 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_zGet {
 extern double real_3fa999999999999a;
 
 // Interface whose slot 26 (0xd0) returns the object's z value.
-class DisplayObject {
+class DisplayObjectBase {
 public:
     virtual void v00();
     virtual void v01();
@@ -16742,7 +16742,7 @@ public:
 // src: PC_PDB_2019 0x1422650d0 (DisplayObject::zGet)
 struct LocalDisplayObject {
     unsigned char pad00[0x60];
-    DisplayObject* pDispObj;
+    DisplayObjectBase* pDispObj;
 };
 
 void Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_zGet(LocalDisplayObject* self, double& result)

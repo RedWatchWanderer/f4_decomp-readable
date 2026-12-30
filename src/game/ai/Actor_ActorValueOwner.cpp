@@ -566,13 +566,13 @@ struct Target;
 class Effect {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void Unk05();
     virtual void Unk06();
-    virtual void Unk07();
+    virtual void InitializeData();
     virtual void Apply(Target* target, float amount);
 };
 
@@ -2613,10 +2613,10 @@ class Unknown_Value;
 class Unknown_Values {
 public:
     virtual void Unk00();
-    virtual float Unk08(Unknown_Value* value);
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual void Unk20();
+    virtual float GetFormComponentType(Unknown_Value* value);
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void Unk28();
     virtual void Unk30(int kind, Unknown_Value* value, float amount);
 };
@@ -2955,11 +2955,11 @@ extern UnknownCopy* AttackInjuredAlt2_pForm;
 void AttackConditionModified(Actor* apActor, Unknown_Value* arInfo, bool abCrippleStatusChanged)
 {
     if (abCrippleStatusChanged && apActor) {
-        bool depleted = !(apActor->unk58.Unk08(arInfo) > 0.0f);
+        bool depleted = !(apActor->unk58.GetFormComponentType(arInfo) > 0.0f);
         if (apActor == TESObjectREFR_pPlayerRefr) {
             Unknown_Value* current = BSTSingletonImplicit_ActorValue_QInstance()->unk20;
             Unknown_Value* target = BSTSingletonImplicit_ActorValue_QInstance()->unk20;
-            apActor->unk58.Unk30(1, target, CombatFormulas_CalculateActorAimStability(apActor) - apActor->unk58.Unk08(current));
+            apActor->unk58.Unk30(1, target, CombatFormulas_CalculateActorAimStability(apActor) - apActor->unk58.GetFormComponentType(current));
             if (depleted && bPlayerUnequipAttackCondition_uValue_str && !apActor->pRace->IsFlag19Set()) {
                 ActorUtils_UnequipItems(apActor, arInfo);
             }
@@ -3321,19 +3321,19 @@ struct Manager
 
 Manager* BSTSingletonImplicit_ActorValue_QInstance();
 
-struct ValueSink
+struct Actor
 {
     virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
     virtual void SetValue(void* owner, float value);
 };
 
 struct SinkOwner
 {
     uint8_t unk00[0x58];
-    ValueSink sink;
+    Actor sink;
 
     int Actor_GetActorBaseAggression();
     void BrainConditionModified(bool enabled, float amount);
@@ -3686,23 +3686,23 @@ struct Target
     bool Bit28() const { return ((flags >> 0x1c) & 1) != 0; }
 };
 
-struct Dispatcher
+struct Actor
 {
     virtual void unk00() {}
-    virtual void unk08() {}
-    virtual void unk10() {}
-    virtual void unk18() {}
-    virtual void unk20() {}
+    virtual void GetFormComponentType() {}
+    virtual void InitializeDataComponent() {}
+    virtual void ClearDataComponent() {}
+    virtual void InitComponent() {}
     virtual void unk28() {}
     virtual void unk30() {}
-    virtual void unk38() {}
-    virtual void unk40(Target* target, float amount) {}
+    virtual void InitializeData() {}
+    virtual void ClearData(Target* target, float amount) {}
 };
 
 struct Object
 {
     uint8_t unk00[0x58];
-    Dispatcher dispatcher;
+    Actor dispatcher;
 };
 
 struct FloatValue
@@ -3743,8 +3743,8 @@ int Actor_ActorValueOwner_lambda_3523f550_operator_call(Context* context, Target
                     Object* object = node->object;
                     float amount = Actor_GetRestoreActorValueRate(object, apForm);
                     if (amount > 0.0f) {
-                        Dispatcher* dispatcher = &object->dispatcher;
-                        dispatcher->unk40(apForm, amount * factor);
+                        Actor* dispatcher = &object->dispatcher;
+                        dispatcher->ClearData(apForm, amount * factor);
                     }
                 }
             }
@@ -4652,14 +4652,14 @@ namespace ns_IAnimationGraphManagerHolder_ForEachAnimationGraph_lambda_c2498440 
 // gives one, hands it with a_arg to BSAnimationGraphManager_ForEachAnimationGraph_lambda_c2498440, then drops the reference (deleting the result at zero).
 // src: reasoned (the shape of a smart pointer local; name unknown)
 
-class Result {
+class BSAnimationGraphManager {
 public:
-    virtual ~Result();
+    virtual ~BSAnimationGraphManager();
 
     volatile long refCount;  // 08
 };
 
-void BSAnimationGraphManager_ForEachAnimationGraph_lambda_c2498440(Result* a_result, void* a_arg);
+void BSAnimationGraphManager_ForEachAnimationGraph_lambda_c2498440(BSAnimationGraphManager* a_result, void* a_arg);
 
 class IAnimationGraphManagerHolder {
 public:
@@ -4667,18 +4667,18 @@ public:
     virtual void NotifyAnimationGraphImpl();
     virtual void EventSuccessfullyProcessed();
     virtual void ModifyInitialAnimationStateImpl();
-    virtual bool GetAnimationGraphManagerImpl(Result** a_result);  // 20
+    virtual bool GetAnimationGraphManagerImpl(BSAnimationGraphManager** a_result);  // 20
 
     void IAnimationGraphManagerHolder_ForEachAnimationGraph_lambda_c2498440(void* a_arg);
 };
 
 void IAnimationGraphManagerHolder::IAnimationGraphManagerHolder_ForEachAnimationGraph_lambda_c2498440(void* arFunctor)
 {
-    Result* spmanager = 0;
+    BSAnimationGraphManager* spmanager = 0;
     if (GetAnimationGraphManagerImpl(&spmanager)) {
         BSAnimationGraphManager_ForEachAnimationGraph_lambda_c2498440(spmanager, arFunctor);
     }
-    Result* held = spmanager;
+    BSAnimationGraphManager* held = spmanager;
     if (held && _InterlockedDecrement(&held->refCount) == 0) {
         delete held;
     }

@@ -2135,13 +2135,13 @@ void init_sWeatherFactory()
 
 // @f4 0x142b6ad10
 namespace ns_atexit_TESWeather_kImageSpaceLUTData {
-class Object
+class NiRefObject
 {
 public:
     virtual void unk00();
-    virtual void unk08();
+    virtual void DeleteThis();
 
-    long refCount;
+    long m_uiRefCount;
 };
 
 struct FixedStringHandle
@@ -2151,23 +2151,23 @@ struct FixedStringHandle
 
 void BSFixedString_dtor(FixedStringHandle* str);
 
-extern Object* TESWeather_kImageSpaceLUTData_pTextureA_0;
+extern NiRefObject* TESWeather_kImageSpaceLUTData_pTextureA_0;
 extern FixedStringHandle TESWeather_kImageSpaceLUTData_fWeightA_0;
 
 void atexit_TESWeather_kImageSpaceLUTData()
 {
     int total = 3;
     int index = total;
-    Object** handle = &TESWeather_kImageSpaceLUTData_pTextureA_0;
+    NiRefObject** handle = &TESWeather_kImageSpaceLUTData_pTextureA_0;
     do
     {
         --handle;
-        Object* object = *handle;
+        NiRefObject* object = *handle;
         if (object != 0)
         {
-            long count0 = _InterlockedDecrement(&object->refCount);
+            long count0 = _InterlockedDecrement(&object->m_uiRefCount);
             if (count0 == 0)
-                object->unk08();
+                object->DeleteThis();
         }
         --index;
     } while (index >= 0);

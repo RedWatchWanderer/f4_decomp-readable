@@ -1036,8 +1036,8 @@ struct BGSProcedureActivateExecState
 struct Object3
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void* vf2(void*);
+    virtual void Create();
+    virtual void* Destroy(void*);
 };
 
 struct BSPathingRequest
@@ -1061,7 +1061,7 @@ void BGSProcedureSitSleepExecState::InitSit(IAITarget* apFurniture)
         Object3* result3 = (Object3*)(BSTFactoryManager_GetFactory_IProcedureTreeExecState(result2, result));
         if (result3 != 0)
         {
-            result3->vf2(value);
+            result3->Destroy(value);
         }
         value6 = value;
     }
@@ -1104,7 +1104,7 @@ class KeyedHandler
 {
 public:
     virtual void Slot00();
-    virtual void Slot01();
+    virtual void Create();
     virtual void Release(BGSProcedureActivateExecState* object);  // slot 2
 };
 
@@ -1192,9 +1192,9 @@ extern "C" void BGSProcedureSitSleepExecState_SetExternalTarget(BGSProcedureSitS
 
 // @f4 0x1406fffa0
 namespace ns_BGSProcedureSitSleepExecState_SetPathRequest {
-class RefCounted {
+class BSPathingRequest {
 public:
-    virtual ~RefCounted();
+    virtual ~BSPathingRequest();
 
     volatile long refCount;
 };
@@ -1220,18 +1220,18 @@ struct SmartPointer {
 };
 
 struct Listener;
-void BGSProcedureActivateExecState_SetPathRequest(Listener* listener, const SmartPointer<RefCounted>* value);
+void BGSProcedureActivateExecState_SetPathRequest(Listener* listener, const SmartPointer<BSPathingRequest>* value);
 
 struct BGSProcedureSitSleepExecState {
-    void BGSProcedureSitSleepExecState_SetPathRequest(const SmartPointer<RefCounted>* value);
+    void BGSProcedureSitSleepExecState_SetPathRequest(const SmartPointer<BSPathingRequest>* value);
 
     uint8_t unk00[0x10];
     Listener* listener;
-    SmartPointer<RefCounted> value;
+    SmartPointer<BSPathingRequest> value;
 };
 
 // Stores value and notifies the listener.
-void BGSProcedureSitSleepExecState::BGSProcedureSitSleepExecState_SetPathRequest(const SmartPointer<RefCounted>* arNewPath) {
+void BGSProcedureSitSleepExecState::BGSProcedureSitSleepExecState_SetPathRequest(const SmartPointer<BSPathingRequest>* arNewPath) {
     value = *arNewPath;
     if (listener) {
         BGSProcedureActivateExecState_SetPathRequest(listener, arNewPath);
@@ -1814,16 +1814,16 @@ int BGSProcedureSleep_lambda_5a40a908_operator_call(Target** slot)
 // @f4 0x140701050
 namespace ns_UnitTestBGSProcedureSitSleep {
 // An object made by a factory (deleted through its virtual destructor).
-class D1050Object {
+class IProcedure {
 public:
-    virtual ~D1050Object();
+    virtual ~IProcedure();
 };
 
 // A factory filed in the registry: slot 1 makes an object.
 class D1050Factory {
 public:
     virtual void Unk00();
-    virtual D1050Object* Create();  // 1
+    virtual IProcedure* Create();  // 1
 };
 
 // One registry entry (24 bytes): its key, factory and chain link.
@@ -1872,9 +1872,9 @@ __forceinline D1050Entry* D1050Find(D1050Registry* registry, void* const& key)
 }
 
 // Makes an object through the factory registered under a name, or returns NULL.
-__forceinline D1050Object* D1050Make(D1050Registry* registry, void* const& name)
+__forceinline IProcedure* D1050Make(D1050Registry* registry, void* const& name)
 {
-    D1050Object* object = NULL;
+    IProcedure* object = NULL;
     D1050Entry* entry = D1050Find(registry, name);
     if (entry && entry->factory) {
         object = entry->factory->Create();
@@ -2042,20 +2042,20 @@ int BGSProcedureSleep_lambda_42c335c2_operator_call(TypeMatcher* matcher, Form**
 
 // @f4 0x1407014f0
 namespace ns_BSTSmartPointer_operator_assign_BSPathingRequest_PathingRequestFlyLand {
-struct RefCounted
+struct BSPathingRequest
 {
 	virtual void* Dtor(unsigned int auiFlags);
-	long iRefCount;
+	long uiRefCount;
 };
 
-RefCounted** BSTSmartPointer_operator_assign_BSPathingRequest_PathingRequestFlyLand(RefCounted** apThis, RefCounted* const* aRhs)
+BSPathingRequest** BSTSmartPointer_operator_assign_BSPathingRequest_PathingRequestFlyLand(BSPathingRequest** apThis, BSPathingRequest* const* aRhs)
 {
-	RefCounted* pNew = *aRhs;
-	RefCounted* pOld = *apThis;
+	BSPathingRequest* pNew = *aRhs;
+	BSPathingRequest* pOld = *apThis;
 	if (pNew)
-		_InterlockedIncrement(&pNew->iRefCount);
+		_InterlockedIncrement(&pNew->uiRefCount);
 	*apThis = pNew;
-	if (pOld && !_InterlockedDecrement(&pOld->iRefCount))
+	if (pOld && !_InterlockedDecrement(&pOld->uiRefCount))
 		pOld->Dtor(1);
 	return apThis;
 }
@@ -2961,14 +2961,14 @@ extern "C" void* BGSProcedureTyped_QExpectedParamType_kProcedureSleepParamTypes(
 namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureSitParamTypes {
 // BGSProcedureTyped_QExpectedParamTypeName_kProcedureSitParamTypes: calls virtual function 1 of the object in entry a_index of the table kProcedureSitParamTypes_0_pTypeCheck.
 // src: reasoned (name unknown)
-class Inner {
+class IPackageDataTypeCheck {
 public:
     virtual void Unk00();
-    virtual void Unk01();  // 08
+    virtual void GetTypeName();  // 08
 };
 
 struct Entry {
-    Inner* object;  // 00
+    IPackageDataTypeCheck* object;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
 };
@@ -2983,7 +2983,7 @@ struct Object {
 
 void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedureSitParamTypes(uint32_t iparamIndex)
 {
-    kProcedureSitParamTypes_0_pTypeCheck[iparamIndex].object->Unk01();
+    kProcedureSitParamTypes_0_pTypeCheck[iparamIndex].object->GetTypeName();
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureSitParamTypes
 
@@ -2991,14 +2991,14 @@ void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedureSitParamTypes(ui
 namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureSleepParamTypes {
 // BGSProcedureTyped_QExpectedParamTypeName_kProcedureSleepParamTypes: calls virtual function 1 of the object in entry a_index of the table kProcedureSleepParamTypes_0_pTypeCheck.
 // src: reasoned (name unknown)
-class Inner {
+class IPackageDataTypeCheck {
 public:
     virtual void Unk00();
-    virtual void Unk01();  // 08
+    virtual void GetTypeName();  // 08
 };
 
 struct Entry {
-    Inner* object;  // 00
+    IPackageDataTypeCheck* object;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
 };
@@ -3013,7 +3013,7 @@ struct Object {
 
 void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedureSleepParamTypes(uint32_t iparamIndex)
 {
-    kProcedureSleepParamTypes_0_pTypeCheck[iparamIndex].object->Unk01();
+    kProcedureSleepParamTypes_0_pTypeCheck[iparamIndex].object->GetTypeName();
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureSleepParamTypes
 

@@ -21,7 +21,7 @@ struct hkcdConvexPenetrationUtil;
 struct ShapeInterface
 {
     virtual void unknown000();
-    virtual void unknown008(uint64_t second, const hkVector4f& point,
+    virtual void getSupportingVertices(uint64_t second, const hkVector4f& point,
                             uint64_t fourth, hkcdConvexPenetrationUtil* fifth,
                             hkVector4f* sixth, hkVector4f* seventh,
                             hkVector4f* eighth);
@@ -51,7 +51,7 @@ void hkcdConvexPenetrationUtil_getPointForSimplex(hkcdConvexPenetrationUtil* obj
 {
     hkVector4f firstPoint;
     hkVector4f secondPoint;
-    object->m_shapeInterface_m_storage->unknown008(object->m_shapeA_m_storage, direction, object->m_shapeB_m_storage,
+    object->m_shapeInterface_m_storage->getSupportingVertices(object->m_shapeA_m_storage, direction, object->m_shapeB_m_storage,
                                    object, &result->unknown010, &secondPoint,
                                    &firstPoint);
     result->unknown000.unknown000 = _mm_sub_ps(result->unknown010.unknown000,

@@ -1761,14 +1761,14 @@ struct Object2
 struct Object3
 {
     virtual void vf0();
-    virtual void* vf1(void*);
+    virtual void* AddRef(void*);
 };
 
 struct Object4
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void* vf2(void*);
+    virtual void AddRef();
+    virtual void* Release(void*);
 };
 
 struct HMatrix
@@ -1779,8 +1779,8 @@ struct HMatrix
 struct SortKeyInterface
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void* vf2(void*);
+    virtual void AddRef();
+    virtual void* Release(void*);
 };
 
 struct Object7
@@ -1814,11 +1814,11 @@ MaskEffect* Scaleform_Render_MaskEffect_ctor(MaskEffect* apArg1, void* node, int
     apArg1->m30 = (SortKeyInterface*)(&result->m0)[0];
     void* value2b = result->m8;
     apArg1->m38 = value2b;
-    ((Object3*)apArg1->m30)->vf1(value2b);
+    ((Object3*)apArg1->m30)->AddRef(value2b);
     apArg1->m40 = 0;
     apArg1->m50 = node;
     apArg1->m48 = 0;
-    tmp.m0->vf2(tmp.m8);
+    tmp.m0->Release(tmp.m8);
     Object2* result4 = Scaleform_Render_SortKey_ctor_SortKeyMaskType(&tmp, zero + 1);
     apArg1->m58 = 0;
     apArg1->m60 = 0;
@@ -1826,11 +1826,11 @@ MaskEffect* Scaleform_Render_MaskEffect_ctor(MaskEffect* apArg1, void* node, int
     apArg1->m70 = (&result4->m0)[0];
     void* value6b = result4->m8;
     apArg1->m78 = value6b;
-    ((Object3*)apArg1->m70)->vf1(value6b);
+    ((Object3*)apArg1->m70)->AddRef(value6b);
     apArg1->m80 = 0;
     apArg1->m90 = node;
     apArg1->m88 = 0;
-    tmp.m0->vf2(tmp.m8);
+    tmp.m0->Release(tmp.m8);
     Object2* result7 = Scaleform_Render_SortKey_ctor_SortKeyMaskType(&tmp, zero + 2);
     apArg1->m98 = 0;
     apArg1->ma0 = 0;
@@ -1838,11 +1838,11 @@ MaskEffect* Scaleform_Render_MaskEffect_ctor(MaskEffect* apArg1, void* node, int
     apArg1->mb0 = (&result7->m0)[0];
     void* value10b = result7->m8;
     apArg1->mb8 = value10b;
-    ((Object3*)apArg1->mb0)->vf1(value10b);
+    ((Object3*)apArg1->mb0)->AddRef(value10b);
     apArg1->mc0 = 0;
     apArg1->md0 = node;
     apArg1->mc8 = 0;
-    tmp.m0->vf2(tmp.m8);
+    tmp.m0->Release(tmp.m8);
     apArg1->md8 = mes;
     void* matrix = areaMatrix->m0;
     (&apArg1->me0)[0] = matrix;
@@ -1943,14 +1943,14 @@ struct Object2
 struct Object3
 {
     virtual void vf0();
-    virtual void* vf1(void*);
+    virtual void* AddRef(void*);
 };
 
 struct Object4
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void* vf2(void*);
+    virtual void AddRef();
+    virtual void* Release(void*);
 };
 
 struct UserDataState
@@ -1962,8 +1962,8 @@ struct UserDataState
 struct SortKeyInterface
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void* vf2(void*);
+    virtual void AddRef();
+    virtual void* Release(void*);
 };
 
 struct StackObj20
@@ -1989,11 +1989,11 @@ UserDataEffect* Scaleform_Render_UserDataEffect_ctor(UserDataEffect* apArg1, voi
     apArg1->StartEntry_Key_pImpl = (SortKeyInterface*)(&result->m0)[0];
     void* value2b = result->m8;
     apArg1->StartEntry_Key_Data = value2b;
-    ((Object3*)apArg1->StartEntry_Key_pImpl)->vf1(value2b);
+    ((Object3*)apArg1->StartEntry_Key_pImpl)->AddRef(value2b);
     apArg1->StartEntry_pBundle = 0;
     apArg1->StartEntry_pSourceNode = node;
     apArg1->StartEntry_Removed = 0;
-    tmp.m0->vf2(tmp.m8);
+    tmp.m0->Release(tmp.m8);
     Object2* result4 = Scaleform_Render_SortKey_ctor_UserDataState(&tmp, zero + 15, 0);
     apArg1->EndEntry_pNextPattern = 0;
     apArg1->EndEntry_pChain = 0;
@@ -2001,17 +2001,17 @@ UserDataEffect* Scaleform_Render_UserDataEffect_ctor(UserDataEffect* apArg1, voi
     apArg1->EndEntry_Key_pImpl = (&result4->m0)[0];
     void* value6b = result4->m8;
     apArg1->EndEntry_Key_Data = value6b;
-    ((Object3*)apArg1->EndEntry_Key_pImpl)->vf1(value6b);
+    ((Object3*)apArg1->EndEntry_Key_pImpl)->AddRef(value6b);
     apArg1->EndEntry_pBundle = 0;
     apArg1->EndEntry_pSourceNode = node;
     apArg1->EndEntry_Removed = 0;
-    tmp.m0->vf2(tmp.m8);
+    tmp.m0->Release(tmp.m8);
     Object2* result7 = Scaleform_Render_SortKey_ctor_UserDataState(&tmp, zero + 14, state->pData);
-    result7->m0->vf1(result7->m8);
-    apArg1->StartEntry_Key_pImpl->vf2(apArg1->StartEntry_Key_Data);
+    result7->m0->AddRef(result7->m8);
+    apArg1->StartEntry_Key_pImpl->Release(apArg1->StartEntry_Key_Data);
     apArg1->StartEntry_Key_pImpl = (SortKeyInterface*)(&result7->m0)[0];
     apArg1->StartEntry_Key_Data = (&result7->m8)[0];
-    tmp.m0->vf2(tmp.m8);
+    tmp.m0->Release(tmp.m8);
     return apArg1;
 }
 }   // namespace ns_Scaleform_Render_UserDataEffect_ctor
@@ -3531,8 +3531,8 @@ struct Pair
 
 struct VTable
 {
-    void* unk00;
-    void (*unk08)(void*, void*);
+    void* pTraits;
+    void (*pNext)(void*, void*);
     void (*unk10)(void*, void*);
 };
 
@@ -3545,7 +3545,7 @@ struct UserDataState
 struct UserDataEffect
 {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pNext;
     uint64_t unk10;
     uint64_t StartEntry_pNextPattern;
     uint64_t StartEntry_pChain;
@@ -3563,7 +3563,7 @@ void UserDataEffect::rebuildBundles(UserDataState* state)
 
     VTable* sourceVtable = *(VTable**)pair->first;
     void* sourceArg = pair->second;
-    sourceVtable->unk08(pair->first, sourceArg);
+    sourceVtable->pNext(pair->first, sourceArg);
 
     VTable* ownerVtable = *(VTable**)StartEntry_Key.first;
     ownerVtable->unk10(StartEntry_Key.first, StartEntry_Key.second);

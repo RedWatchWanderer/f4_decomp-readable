@@ -394,8 +394,8 @@ struct NiNode;
 struct NodeBase
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8;
+    virtual void* DeleteThis();
+    int m_uiRefCount;
     uint8_t padc[0x1c];
     NiNode* m28;
 };
@@ -409,8 +409,8 @@ struct FlagsObj
 struct RefObj
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8;
+    virtual void* DeleteThis();
+    int m_uiRefCount;
     uint8_t padc[0xfc];
     __int64 m108;
 };
@@ -507,17 +507,17 @@ void BSMagicShaderParticles::Remove()
             RefObj* result3 = BSFadeNode_FindParentFadeNode(spParticlesRoot_m_pObject);
             if (result3 != 0)
             {
-                _InterlockedIncrement((long*)&result3->m8);
+                _InterlockedIncrement((long*)&result3->m_uiRefCount);
             }
             value3->vf61(spParticlesRoot_m_pObject);
             if (result3 != 0)
             {
                 result3->m108 &= -0x40000001;
                 BSFadeNode_AtomicUpdateGeomArray(result3, 0);
-                long count0 = _InterlockedDecrement((long*)&result3->m8);
+                long count0 = _InterlockedDecrement((long*)&result3->m_uiRefCount);
                 if (count0 == 0)
                 {
-                    result3->vf1();
+                    result3->DeleteThis();
                 }
             }
             value9 = (NodeBase *)(value3);
@@ -527,10 +527,10 @@ void BSMagicShaderParticles::Remove()
     {
         NodeBase* value10 = spParticlesRoot_m_pObject;
         spParticlesRoot_m_pObject = 0;
-        long count1 = _InterlockedDecrement((long*)&value10->m8);
+        long count1 = _InterlockedDecrement((long*)&value10->m_uiRefCount);
         if (count1 == 0)
         {
-            value10->vf1();
+            value10->DeleteThis();
         }
     }
     bAttached = 0;
@@ -620,7 +620,7 @@ void BSGraphics_Renderer_ReleaseTriShapeDataAccess(LockRegistry* registry, TriSh
 
 struct TriShape
 {
-    uint64_t reserved000;
+    uint64_t uiVertexDesc;
     uint8_t reserved008[0x138];
     void* skinInstance;
     void* rendererData;
@@ -1140,23 +1140,23 @@ void NiObjectNET_RemoveExtraData(NiAVObject* object, const BSFixedString& name);
 // src: modding community (vtable slots)
 struct NiObject {
     virtual void Reserved00();
-    virtual void Reserved01();
+    virtual void DeleteThis();
     virtual const NiRTTI* GetRTTI() const;
     virtual void Reserved03();
     virtual void Reserved04();
-    virtual void Reserved05();
-    virtual void Reserved06();
-    virtual void Reserved07();
-    virtual void Reserved08();
-    virtual void Reserved09();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
     virtual NiObjectNET* AsObjectNET();
-    virtual void Reserved11();
-    virtual void Reserved12();
-    virtual void Reserved13();
-    virtual void Reserved14();
-    virtual void Reserved15();
-    virtual void Reserved16();
-    virtual void Reserved17();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
     virtual NiParticleSystem* AsParticleSystem();
 };
 
@@ -2128,15 +2128,15 @@ namespace ns_NiPSysMeshEmitter_RemoveAllGeometryEmitters {
 // src: PDB 1.10.155 (NiPSysMeshEmitter::RemoveAllGeometryEmitters)
 
 // An object of the engine's reference-counted hierarchy: vtable at +0, count at +8.
-class GeometryEmitter {
+class NiRefObject {
 public:
-    virtual ~GeometryEmitter();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
     void DecRefCount();
     long m_uiRefCount;
 };
 
-inline void GeometryEmitter::DecRefCount()
+inline void NiRefObject::DecRefCount()
 {
     long lOldCount = _InterlockedDecrement(&m_uiRefCount);
     if (lOldCount == 0)
@@ -2145,14 +2145,14 @@ inline void GeometryEmitter::DecRefCount()
 
 // The engine's fixed-size pointer array: block at +0, then 16-bit capacity, size and grow-by.
 struct GeometryEmitterArray {
-    GeometryEmitter** m_pBase;
+    NiRefObject** m_pBase;
     uint16_t m_usMaxSize;
     uint16_t m_usSize;
     uint16_t m_usGrowBy;
 
     uint16_t GetSize() const { return m_usSize; }
-    GeometryEmitter* GetAt(uint16_t usIndex) const { return m_pBase[usIndex]; }
-    void SetAt(uint16_t usIndex, GeometryEmitter* pkValue) { m_pBase[usIndex] = pkValue; }
+    NiRefObject* GetAt(uint16_t usIndex) const { return m_pBase[usIndex]; }
+    void SetAt(uint16_t usIndex, NiRefObject* pkValue) { m_pBase[usIndex] = pkValue; }
     void SetSize(uint16_t usSize) { m_usSize = usSize; }
     void SetGrowBy(uint16_t usGrowBy) { m_usGrowBy = usGrowBy; }
 };
@@ -2172,7 +2172,7 @@ void NiPSysMeshEmitter::RemoveAllGeometryEmitters()
 {
     for (uint16_t i = 0; i < m_kGeometryEmitters.GetSize(); i++)
     {
-        GeometryEmitter* pkEmitter = m_kGeometryEmitters.GetAt(i);
+        NiRefObject* pkEmitter = m_kGeometryEmitters.GetAt(i);
         if (pkEmitter)
         {
             m_kGeometryEmitters.SetAt(i, 0);

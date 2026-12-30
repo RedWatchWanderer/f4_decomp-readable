@@ -1067,7 +1067,7 @@ NiPointer<TESObjectREFR> HUDRolloverBuildRobotGetter::GetRobot() const
 
 // @f4 0x140abb730
 namespace ns_HUDRolloverModel_lambda_708fe2cb_operator_call {
-struct vc0 {
+struct NiRefObject {
     virtual void s0();
     virtual void s1();
 };
@@ -1194,7 +1194,7 @@ __int64 HUDRolloverModel_lambda_708fe2cb_operator_call(__int64 a0, __int64 a1)
             t32 = (unsigned int)(interlockedDecrement & (unsigned int)1023);
             if (t32 == (unsigned int)0) {
                 v1140 = (__int64)(*(__int64*)((char*)(v1136)));
-                ((vc0*)(v1136))->s1();
+                ((NiRefObject*)(v1136))->s1();
             }
         }
         if ((unsigned char)*(unsigned char*)((char*)((__int64)&autoDoorHandle) + 32) != (unsigned char)(v1059)) {

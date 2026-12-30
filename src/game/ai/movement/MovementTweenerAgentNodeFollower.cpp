@@ -166,7 +166,7 @@ void MovementTweenerAgentNodeFollower_dtor(MovementTweenerAgentNodeFollower* apA
 // @f4 0x140f3efd0
 namespace ns_MovementTweenerAgentNodeFollower_Activate {
 
-struct ReferenceCount
+struct NiRefObject
 {
     virtual void Destroy();
     virtual void DeleteThis();
@@ -183,7 +183,7 @@ struct ReferenceCount
 
 struct Actor : TESForm
 {
-    ReferenceCount references;
+    NiRefObject references;
 };
 
 struct IMovementState

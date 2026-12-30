@@ -1799,16 +1799,16 @@ void AllocatorArray::BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_dtor_TESScript
 namespace ns_BSTArray_dtor_BSTSmartPointer_BSPathingDoor {
 extern "C" long _InterlockedDecrement(long* value);
 
-struct RefCounted
+struct BSPathingDoor
 {
     virtual void unknown000(int value);
-    long refCount;
+    long uiRefCount;
 };
 
 struct Object
 {
     uint8_t unknown000[0x8];
-    RefCounted** entries;
+    BSPathingDoor** entries;
     uint8_t unknown010[0x8];
     uint32_t count;
 };
@@ -1818,7 +1818,7 @@ void BSTArrayBase_dtor(uint32_t* count);
 
 void BSTArray_dtor_BSTSmartPointer_BSPathingDoor(Object* object)
 {
-    RefCounted** entries = object->entries;
+    BSPathingDoor** entries = object->entries;
     if (entries != NULL)
     {
         uint32_t count = object->count;
@@ -1827,8 +1827,8 @@ void BSTArray_dtor_BSTSmartPointer_BSPathingDoor(Object* object)
             uint64_t remaining = count;
             do
             {
-                RefCounted* entry = *entries;
-                if (entry != NULL && _InterlockedDecrement(&entry->refCount) == 0)
+                BSPathingDoor* entry = *entries;
+                if (entry != NULL && _InterlockedDecrement(&entry->uiRefCount) == 0)
                     entry->unknown000(1);
                 ++entries;
             } while (--remaining != 0);

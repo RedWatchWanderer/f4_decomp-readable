@@ -22,14 +22,14 @@ void finishLoadedObjecthkcdShape(void* apThis)
 namespace ns_cleanupLoadedObjecthkcdShape {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkcdShape;
 
-struct Object
+struct hkcdShape
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkcdShape(Object* p)
+void cleanupLoadedObjecthkcdShape(hkcdShape* p)
 {
     p->vf0(0);
 }

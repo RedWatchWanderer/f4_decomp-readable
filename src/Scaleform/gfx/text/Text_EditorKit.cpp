@@ -99,7 +99,7 @@ public:
     virtual void ReservedSlot9() = 0;
     virtual void ReservedSlot10() = 0;
     virtual void ReservedSlot11() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t Free(uint64_t) = 0;
 };
 class DispatchInterface_57 {
 public:
@@ -115,9 +115,9 @@ public:
     virtual void ReservedSlot9() = 0;
     virtual void ReservedSlot10() = 0;
     virtual void ReservedSlot11() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t Free(uint64_t) = 0;
 };
-class DispatchInterface_37 {
+class MemoryHeap {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -148,15 +148,15 @@ void Scaleform_AutoPtr_Scaleform_GFx_Text_EditorKit_RestrictParams_dtor(uint64_t
             if (!(atomicValue391 != 0)) {
                 const uint64_t value451 = Scaleform_Memory_pGlobalHeap;
                 const uint64_t value521 = *reinterpret_cast<const uint64_t*>(value451);
-                reinterpret_cast<DispatchInterface_37*>(value451)->Invoke((value311 & 0xfffffffffffffffcULL));
+                reinterpret_cast<MemoryHeap*>(value451)->Invoke((value311 & 0xfffffffffffffffcULL));
             }
             const uint64_t value581 = Scaleform_Memory_pGlobalHeap;
             const uint64_t value651 = *reinterpret_cast<const uint64_t*>(value101);
             const uint64_t value681 = *reinterpret_cast<const uint64_t*>(value581);
-            reinterpret_cast<DispatchInterface_47*>(value581)->Invoke(value651);
+            reinterpret_cast<DispatchInterface_47*>(value581)->Free(value651);
             const uint64_t value741 = Scaleform_Memory_pGlobalHeap;
             const uint64_t value841 = *reinterpret_cast<const uint64_t*>(value741);
-            reinterpret_cast<DispatchInterface_57*>(value741)->Invoke(value101);
+            reinterpret_cast<DispatchInterface_57*>(value741)->Free(value101);
         }
         *reinterpret_cast<uint64_t*>(self) = 0;
     }
@@ -167,7 +167,7 @@ void Scaleform_AutoPtr_Scaleform_GFx_Text_EditorKit_RestrictParams_dtor(uint64_t
 // @f4 0x1423ec960
 namespace ns_Scaleform_GFx_Text_CompositionString_dtor {
 struct CompositionString;
-struct Object2;
+struct MemoryHeap;
 struct Object3;
 struct EditorKit;
 struct Object5;
@@ -188,7 +188,7 @@ struct CompositionString
     void Scaleform_GFx_Text_CompositionString_dtor();
 };
 
-struct Object2
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -228,7 +228,7 @@ struct FormatEntry
     void* m10;
 };
 
-extern Object2* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_GFx_Text_CompositionString_vftable[];
 void* Scaleform_Render_Text_DocView_CreateHighlighterManager(void*);
 bool Scaleform_Render_Text_Highlighter_FreeHighlighter(void*, int);
@@ -391,7 +391,7 @@ extern "C" void Scaleform_GFx_Text_EditorKit_RestrictParams_dtor(RestrictParams*
 
 // @f4 0x1423ecb80
 namespace ns_Scaleform_NewOverrideBase_325_operator_new {
-struct AllocatorStub
+struct MemoryHeap
 {
     virtual void v0();
     virtual void v1();
@@ -410,7 +410,7 @@ struct AllocatorStub
     virtual void Report(void *owner, void *argument, unsigned int *code);
 };
 
-extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
+extern "C" MemoryHeap *Scaleform_Memory_pGlobalHeap;
 
 // src: reasoned name - reports one object to the global allocator with a fixed diagnostic code.
 void ReportWithCode(void *sz, void *adr)
@@ -436,7 +436,7 @@ public:
     virtual void ReservedSlot9() = 0;
     virtual void ReservedSlot10() = 0;
     virtual void ReservedSlot11() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t Free(uint64_t) = 0;
 };
 class DispatchInterface_64 {
 public:
@@ -452,9 +452,9 @@ public:
     virtual void ReservedSlot9() = 0;
     virtual void ReservedSlot10() = 0;
     virtual void ReservedSlot11() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t Free(uint64_t) = 0;
 };
-class DispatchInterface_44 {
+class MemoryHeap {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -486,15 +486,15 @@ uint64_t Scaleform_AutoPtr_operator_assign_Text(uint64_t self, uint64_t p)
                 if (!(atomicValue521 != 0)) {
                     const uint64_t value581 = Scaleform_Memory_pGlobalHeap;
                     const uint64_t value651 = *reinterpret_cast<const uint64_t*>(value581);
-                    reinterpret_cast<DispatchInterface_44*>(value581)->Invoke((value441 & 0xfffffffffffffffcULL));
+                    reinterpret_cast<MemoryHeap*>(value581)->Invoke((value441 & 0xfffffffffffffffcULL));
                 }
                 const uint64_t value711 = Scaleform_Memory_pGlobalHeap;
                 const uint64_t value781 = *reinterpret_cast<const uint64_t*>(value151);
                 const uint64_t value811 = *reinterpret_cast<const uint64_t*>(value711);
-                reinterpret_cast<DispatchInterface_54*>(value711)->Invoke(value781);
+                reinterpret_cast<DispatchInterface_54*>(value711)->Free(value781);
                 const uint64_t value871 = Scaleform_Memory_pGlobalHeap;
                 const uint64_t value971 = *reinterpret_cast<const uint64_t*>(value871);
-                reinterpret_cast<DispatchInterface_64*>(value871)->Invoke(value151);
+                reinterpret_cast<DispatchInterface_64*>(value871)->Free(value151);
             }
         }
         *reinterpret_cast<uint64_t*>(self) = p;
@@ -1294,7 +1294,7 @@ public:
     virtual void ReservedSlot9() = 0;
     virtual void ReservedSlot10() = 0;
     virtual void ReservedSlot11() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t Free(uint64_t) = 0;
 };
 class DispatchInterface_58 {
 public:
@@ -1310,9 +1310,9 @@ public:
     virtual void ReservedSlot9() = 0;
     virtual void ReservedSlot10() = 0;
     virtual void ReservedSlot11() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t Free(uint64_t) = 0;
 };
-class DispatchInterface_38 {
+class MemoryHeap {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -1343,15 +1343,15 @@ void Scaleform_GFx_Text_EditorKit_ClearRestrict(uint64_t self)
             if (!(atomicValue401 != 0)) {
                 const uint64_t value461 = Scaleform_Memory_pGlobalHeap;
                 const uint64_t value531 = *reinterpret_cast<const uint64_t*>(value461);
-                reinterpret_cast<DispatchInterface_38*>(value461)->Invoke((value321 & 0xfffffffffffffffcULL));
+                reinterpret_cast<MemoryHeap*>(value461)->Invoke((value321 & 0xfffffffffffffffcULL));
             }
             const uint64_t value591 = Scaleform_Memory_pGlobalHeap;
             const uint64_t value661 = *reinterpret_cast<const uint64_t*>(value101);
             const uint64_t value691 = *reinterpret_cast<const uint64_t*>(value591);
-            reinterpret_cast<DispatchInterface_48*>(value591)->Invoke(value661);
+            reinterpret_cast<DispatchInterface_48*>(value591)->Free(value661);
             const uint64_t value751 = Scaleform_Memory_pGlobalHeap;
             const uint64_t value851 = *reinterpret_cast<const uint64_t*>(value751);
-            reinterpret_cast<DispatchInterface_58*>(value751)->Invoke(value101);
+            reinterpret_cast<DispatchInterface_58*>(value751)->Free(value101);
         }
         *reinterpret_cast<uint64_t*>(self + 0x30) = 0;
     }
@@ -1470,7 +1470,7 @@ void EditorKit::CopyToClipboard(uint64_t startPos, uint64_t endPos, bool useRich
 // @f4 0x1423ee190
 namespace ns_Scaleform_GFx_Text_EditorKit_CreateCompositionString {
 struct EditorKit;
-class Type;
+class MemoryHeap;
 struct Local8;
 
 struct EditorKit
@@ -1480,7 +1480,7 @@ struct EditorKit
     unsigned __int64 CreateCompositionString();
 };
 
-class Type
+class MemoryHeap
 {
 
 public:
@@ -1507,14 +1507,14 @@ struct Local8
 	char pad04[0x4];
 };
 
-extern Type* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 unsigned __int64 Scaleform_GFx_Text_CompositionString_ctor(unsigned __int64, EditorKit*);
 void Scaleform_RefCountImpl_Release(unsigned __int64);
 
 unsigned __int64 EditorKit::CreateCompositionString()
 {
 	Local8 kLocal8;
-	Type* v0 = Scaleform_Memory_pGlobalHeap;
+	MemoryHeap* v0 = Scaleform_Memory_pGlobalHeap;
 	kLocal8.u0 = 0x4a;
 	unsigned __int64 r0 = v0->V14(this, 0x100, &kLocal8);
 	unsigned __int64 v1;
@@ -5300,11 +5300,11 @@ class CompositionString
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual unsigned __int64 V5();
+	virtual void GetPosition();
+	virtual void GetLength();
+	virtual void GetText();
+	virtual void GetTextFormat();
+	virtual unsigned __int64 GetAllocator();
 	char pad08[0x8];
 	unsigned __int64 pDefaultFormat;
 	char pad18[0x10];
@@ -5325,14 +5325,14 @@ void CompositionString::SetText(unsigned __int64 pwstr, unsigned __int64 nchars)
 {
 	Scaleform_GFx_Text_CompositionString_ClearHighlighting();
 	Scaleform_Render_Text_Paragraph_Clear(&k28);
-	unsigned __int64 r2 = V5();
+	unsigned __int64 r2 = GetAllocator();
 	Scaleform_Render_Text_Paragraph_SetText(&k28, r2, pwstr, nchars);
 	unsigned __int64 u302 = String_Text_Size;
 	unsigned __int64 u102 = pDefaultFormat;
-	unsigned __int64 r4 = V5();
+	unsigned __int64 r4 = GetAllocator();
 	Scaleform_Render_Text_Paragraph_SetTextFormat(&k28, r4, u102, 0, u302);
 	unsigned __int64 u103 = pDefaultFormat;
-	unsigned __int64 r6 = V5();
+	unsigned __int64 r6 = GetAllocator();
 	Scaleform_Render_Text_Paragraph_AppendTermNull(&k28, r6, u103);
 	Scaleform_GFx_Text_CompositionString_Reformat(this);
 }
@@ -5530,8 +5530,8 @@ struct HighlightDescStorage
 struct LocalEditorKit
 {
     virtual void vf00();
-    virtual void vf08();
-    virtual bool vf10();
+    virtual void AddDrawCursorInfo();
+    virtual bool IsReadOnly();
     uint8_t pad08[8];
     void* docView;
     uint8_t pad18[0x28];
@@ -5572,7 +5572,7 @@ public:
 void Scaleform::GFx::Text::EditorKit::UpdateWideCursor()
 {
     LocalEditorKit* kit = (LocalEditorKit*)this;
-    if (kit->vf10())
+    if (kit->IsReadOnly())
         return;
     if ((kit->flagsA1 & 1) == 0)
         return;

@@ -462,19 +462,19 @@ int BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_ForEach_InitTrackFunctor(FormRe
 
 // @f4 0x1404b71f0
 namespace ns_BGSMusicPaletteTrack_ForEachPlayingSubTrack_FinishFunctor {
-struct Element
+struct BSIMusicTrack
 {
     virtual void unknown000() = 0;
-    virtual void unknown008() = 0;
-    virtual void unknown010() = 0;
-    virtual void unknown018() = 0;
-    virtual void unknown020(uint8_t flag, float value) = 0;
+    virtual void DoUpdate() = 0;
+    virtual void DoPlay() = 0;
+    virtual void DoPause() = 0;
+    virtual void DoFinish(uint8_t flag, float value) = 0;
 };
 
 struct Entry
 {
-    Element** elements;
-    uint8_t unknown008[0x10];
+    BSIMusicTrack** elements;
+    uint8_t DoUpdate[0x10];
 };
 
 struct FinishFunctor
@@ -502,8 +502,8 @@ void BGSMusicPaletteTrack::ForEachPlayingSubTrack(const FinishFunctor* arFunc)
             uint8_t flag = arFunc->bImmediate;
             float value = arFunc->fFadeTime;
             Entry* entry = &entries[i];
-            Element* element = entry->elements[index];
-            element->unknown020(flag, value);
+            BSIMusicTrack* element = entry->elements[index];
+            element->DoFinish(flag, value);
         }
     }
 }
@@ -1088,26 +1088,26 @@ int InitTrackFunctor::operator()(BSIMusicTrack **apTrack)
 // @f4 0x1404b7c40
 namespace ns_PauseFunctor_operator_call {
 struct Arg1;
-class Type1_0;
+class BSIMusicTrack;
 
 struct Arg1
 {
-	Type1_0* p0;
+	BSIMusicTrack* p0;
 };
 
-class Type1_0
+class BSIMusicTrack
 {
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
+	virtual void DoUpdate();
+	virtual void DoPlay();
+	virtual void DoPause();
 };
 
 unsigned int PauseFunctor_operator_call(void*, Arg1* apTrack)
 {
-	apTrack->p0->V3();
+	apTrack->p0->DoPause();
 	return BSContainer::Continue;
 }
 }   // namespace ns_PauseFunctor_operator_call
@@ -1115,25 +1115,25 @@ unsigned int PauseFunctor_operator_call(void*, Arg1* apTrack)
 // @f4 0x1404b7c60
 namespace ns_PlayFunctor_operator_call {
 struct Arg1;
-class Type1_0;
+class BSIMusicTrack;
 
 struct Arg1
 {
-	Type1_0* p0;
+	BSIMusicTrack* p0;
 };
 
-class Type1_0
+class BSIMusicTrack
 {
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
+	virtual void DoUpdate();
+	virtual void DoPlay();
 };
 
 unsigned int PlayFunctor_operator_call(void*, Arg1* apTrack)
 {
-	apTrack->p0->V2();
+	apTrack->p0->DoPlay();
 	return BSContainer::Continue;
 }
 }   // namespace ns_PlayFunctor_operator_call
@@ -1480,7 +1480,7 @@ void BSIMusicTrack_DoSetDuckingAttenuation()
 
 // @f4 0x1404b8030
 namespace ns_BSIMusicTrack_Finish {
-struct vc0 {
+struct BSIMusicTrack {
     virtual void s0();
     virtual void s1();
     virtual void s2();
@@ -1492,7 +1492,7 @@ struct vc0 {
 void BSIMusicTrack_Finish(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->s4();
+    ((BSIMusicTrack*)((__int64)(self)))->s4();
     return;
 }
 }   // namespace ns_BSIMusicTrack_Finish
@@ -1718,7 +1718,7 @@ void BSTScatterTableKernel_NoOpFunctor_BSIMusicTrack()
 
 // @f4 0x1404b8230
 namespace ns_BSIMusicTrack_Pause {
-struct vc0 {
+struct BSIMusicTrack {
     virtual void s0();
     virtual void s1();
     virtual void s2();
@@ -1729,7 +1729,7 @@ struct vc0 {
 void BSIMusicTrack_Pause(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->s3();
+    ((BSIMusicTrack*)((__int64)(self)))->s3();
     return;
 }
 }   // namespace ns_BSIMusicTrack_Pause

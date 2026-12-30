@@ -180,22 +180,22 @@ struct RecursiveLock
     }
 };
 
-struct RefCounted
+struct BSAnimationGraphManager
 {
-    virtual ~RefCounted() throw();
-    long references;
+    virtual ~BSAnimationGraphManager() throw();
+    long uiRefCount;
 };
 
 struct ObjectPtr
 {
-    RefCounted* object;
+    BSAnimationGraphManager* object;
 
     ObjectPtr() throw() : object(0) {}
 
     void Release() throw()
     {
-        RefCounted* current = object;
-        if (current && _InterlockedDecrement(&current->references) == 0)
+        BSAnimationGraphManager* current = object;
+        if (current && _InterlockedDecrement(&current->uiRefCount) == 0)
         {
             delete current;
         }
@@ -239,7 +239,7 @@ struct BGSFootIkRaycastInterfaceDB
 
 extern RecursiveLock CachedCharacterMapLockS;
 void BSSpinLock_Lock(RecursiveLock* lock, uint32_t spinCount) throw();
-void BSAnimationGraphManager_ForEachAnimationGraph_RegisterFootIKDataFunctor(RefCounted* object, VisitContext* const& context) throw();
+void BSAnimationGraphManager_ForEachAnimationGraph_RegisterFootIKDataFunctor(BSAnimationGraphManager* object, VisitContext* const& context) throw();
 
 void BGSFootIkRaycastInterfaceDB::BGSFootIkRaycastInterfaceDB_RegisterFootIKData(TESObjectREFR& request)
 {
@@ -249,7 +249,7 @@ void BGSFootIkRaycastInterfaceDB::BGSFootIkRaycastInterfaceDB_RegisterFootIKData
     ObjectPtr resolved;
     if (reinterpret_cast<Provider::GetObject>(operations[4])(&provider, resolved))
     {
-        RefCounted* object = resolved.object;
+        BSAnimationGraphManager* object = resolved.object;
         VisitContext footIKRegisterFunctor = { Targets(), &request };
         VisitContext* hkbgraphVisitor = &footIKRegisterFunctor;
         BSAnimationGraphManager_ForEachAnimationGraph_RegisterFootIKDataFunctor(object, hkbgraphVisitor);
@@ -311,8 +311,8 @@ struct LazyStatic;
 struct LazyResult;
 
 // src: reasoned name. Any object with a virtual destructor in vtable slot 0.
-struct VirtualDestructible {
-    virtual ~VirtualDestructible();
+struct BGSFootIkRaycastInterfaceDB {
+    virtual ~BGSFootIkRaycastInterfaceDB();
 };
 
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_BGSFootIkRaycastInterfaceDB;  // the cached result
@@ -325,7 +325,7 @@ void BGSFootIkRaycastInterfaceDB_KillSDM()
     LazyResult* result = BSTSingletonSDMBase_pinstanceS_BGSFootIkRaycastInterfaceDB;
     BSIFootIkRaycastInterfaceDB_pInstanceS = 0;
     if (result) {
-        reinterpret_cast<VirtualDestructible*>(result)->~VirtualDestructible();
+        reinterpret_cast<BGSFootIkRaycastInterfaceDB*>(result)->~BGSFootIkRaycastInterfaceDB();
         BSTSingletonSDMBase_pinstanceS_BGSFootIkRaycastInterfaceDB = 0;
     }
 }
@@ -757,9 +757,9 @@ float BGSFootIkRaycastInterfaceDB_GetPhysicsToAnimConversionImpl()
 
 // @f4 0x140808250
 namespace ns_CachedRaycastData_castRay_uint {
-class Object;
+class CachedRaycastData;
 
-class Object
+class CachedRaycastData
 {
 
 public:
@@ -768,7 +768,7 @@ public:
 	virtual void V2(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64);
 };
 
-unsigned __int64 CachedRaycastData_castRay(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 arFromWS, unsigned __int64 arToWS, void*, unsigned __int64 arHitFractionOut, unsigned __int64 arNormalWSOut)
+unsigned __int64 CachedRaycastData_castRay(CachedRaycastData* apThis, unsigned __int64 auiArg1, unsigned __int64 arFromWS, unsigned __int64 arToWS, void*, unsigned __int64 arHitFractionOut, unsigned __int64 arNormalWSOut)
 {
 	apThis->V2(auiArg1, arFromWS, arToWS, arHitFractionOut, arNormalWSOut);
 	return auiArg1;
@@ -1248,7 +1248,7 @@ struct HashEntry {
 struct HashTable {
     uint32_t field00;
     uint32_t capacity;
-    uint64_t field08;
+    uint64_t m_next;
     HashEntry* sentinel;
 };
 
@@ -1584,9 +1584,9 @@ bhkPickData::bhkPickData(CFilter aiFilter, const hkVector4f& arFrom, const hkVec
 // @f4 0x140809610
 namespace ns_BSTArray_CachedRaycastData_BSTArrayHeapAllocator_dtor {
 // src: reasoned name. A 0x28-byte polymorphic item stored in place in the array.
-class InPlaceArrayItem28 {
+class CachedRaycastData {
 public:
-    virtual ~InPlaceArrayItem28();
+    virtual ~CachedRaycastData();
 
     char unk08[0x20];  // 08
 };
@@ -1602,11 +1602,11 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);  // BSTArrayH
 // as a free function). Destroys every item in place, frees the block, then runs the base destructors.
 void BSTArray_CachedRaycastData_BSTArrayHeapAllocator_dtor(InPlaceItemArray28* array)
 {
-    InPlaceArrayItem28* items = static_cast<InPlaceArrayItem28*>(array->data);
+    CachedRaycastData* items = static_cast<CachedRaycastData*>(array->data);
     if (items) {
         uint32_t count = array->size;
         for (uint32_t i = 0; i < count; ++i, ++items) {
-            items->~InPlaceArrayItem28();
+            items->~CachedRaycastData();
         }
         array->Deallocate();
         array->size = 0;
@@ -3426,14 +3426,14 @@ void BSTSingletonSDMBase_InitSDM_BGSFootIkRaycastInterfaceDB()
 
 // @f4 0x14080a6a0
 namespace ns_BSTSingletonSDM_KillSDM_BGSFootIkRaycastInterfaceDB {
-struct Object;
+struct BGSFootIkRaycastInterfaceDB;
 
-struct Object
+struct BGSFootIkRaycastInterfaceDB
 {
     virtual void vf0(int);
 };
 
-extern Object* BSTSingletonSDMBase_pinstanceS_BGSFootIkRaycastInterfaceDB;
+extern BGSFootIkRaycastInterfaceDB* BSTSingletonSDMBase_pinstanceS_BGSFootIkRaycastInterfaceDB;
 
 void BSTSingletonSDM_KillSDM_BGSFootIkRaycastInterfaceDB()
 {
@@ -3447,14 +3447,14 @@ void BSTSingletonSDM_KillSDM_BGSFootIkRaycastInterfaceDB()
 
 // @f4 0x14080a6d0
 namespace ns_BSTSingletonSDMBase_KillSDM_BGSFootIkRaycastInterfaceDB {
-struct Object;
+struct BGSFootIkRaycastInterfaceDB;
 
-struct Object
+struct BGSFootIkRaycastInterfaceDB
 {
     virtual void vf0(int);
 };
 
-extern Object* BSTSingletonSDMBase_pinstanceS_BGSFootIkRaycastInterfaceDB;
+extern BGSFootIkRaycastInterfaceDB* BSTSingletonSDMBase_pinstanceS_BGSFootIkRaycastInterfaceDB;
 
 void BSTSingletonSDMBase_KillSDM_BGSFootIkRaycastInterfaceDB()
 {
@@ -4394,16 +4394,16 @@ void init_bhkConvert_vHk2BSScaleSC_BGSFootIkRaycastInterfaceDB()
 // @f4 0x142bc2790
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSFootIkRaycastInterfaceDB {
 // Object whose reference count is kept in the low ten bits of a flags word.
-struct CountedObject
+struct NiRefObject
 {
-    virtual ~CountedObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
 
-    long refCountAndFlags;  // 0x08
+    long m_uiRefCount;  // 0x08
 
     void DecRef()
     {
-        if (((_InterlockedExchangeAdd(&refCountAndFlags, -1) - 1) & 0x3ff) == 0)
+        if (((_InterlockedExchangeAdd(&m_uiRefCount, -1) - 1) & 0x3ff) == 0)
             DeleteThis();
     }
 };
@@ -4411,7 +4411,7 @@ struct CountedObject
 // One slot of the global table.
 struct TableSlot
 {
-    CountedObject* object;
+    NiRefObject* object;
     uint64_t data;
 
     ~TableSlot()

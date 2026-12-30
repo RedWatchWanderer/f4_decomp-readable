@@ -168,11 +168,11 @@ public:
 
     Unknown_Array points;
     const BSPathingSolution* path;
-    bool unk28;
+    bool bResult;
 };
 
 CheckPathAgainstPolygonFunctor::CheckPathAgainstPolygonFunctor(const BSPathingSolution& arPath, float afStartParameter, float afMaxDist, float afIterationDistance)
-    : points(static_cast<uint32_t>(fabsf(afMaxDist) / afIterationDistance) + 2), path(&arPath), unk28(false)
+    : points(static_cast<uint32_t>(fabsf(afMaxDist) / afIterationDistance) + 2), path(&arPath), bResult(false)
 {
     uint32_t count = static_cast<uint32_t>(fabsf(afMaxDist) / afIterationDistance);
     path->ComputeLocationFromParameter(afStartParameter, points.AddItem());

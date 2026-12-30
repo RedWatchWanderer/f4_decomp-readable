@@ -3142,8 +3142,8 @@ void CombatBehaviorAttackFromCover::ProcessEvent(const CombatActorHitEvent&)
 
 // @f4 0x1411c1d00
 namespace ns_CombatBehaviorWaitBehindCover_Update {
-struct HandleBase {
-  virtual ~HandleBase();
+struct NiRefObject {
+  virtual ~NiRefObject();
   virtual void destroy();
   volatile long count;
   void release() {
@@ -3153,7 +3153,7 @@ struct HandleBase {
 };
 struct Actor {
   char objectData[0x20];
-  HandleBase handle;
+  NiRefObject handle;
   char referenceAndActorState[0x104];
   unsigned movementFlags;
 };
@@ -6043,34 +6043,34 @@ extern float xmm_80000000800000008000000080000000;
 struct Actor;
 
 
-struct Target
+struct IMovementQueryPathFollowing
 {
     virtual void unk00() = 0;
-    virtual void unk08() = 0;
-    virtual void unk10() = 0;
-    virtual void unk18() = 0;
-    virtual void unk20() = 0;
-    virtual void unk28() = 0;
-    virtual void unk30() = 0;
-    virtual void unk38() = 0;
-    virtual void unk40() = 0;
-    virtual void unk48() = 0;
-    virtual void unk50() = 0;
-    virtual void unk58() = 0;
-    virtual void unk60() = 0;
-    virtual void unk68() = 0;
+    virtual void QLastGoalReached() = 0;
+    virtual void QLastPathInterrupted() = 0;
+    virtual void QCurrentPathParameter() = 0;
+    virtual void IsPathing() = 0;
+    virtual void IsMoving() = 0;
+    virtual void GetCurrentRequest() = 0;
+    virtual void GetCurrentPath() = 0;
+    virtual void GetCurrentGoalAndRadius() = 0;
+    virtual void GetDistanceToCurrentGoal() = 0;
+    virtual void HasCurrentGoalAngle() = 0;
+    virtual void CalculateAnticipatedLocation() = 0;
+    virtual void CalculateAnticipatedLocationAndDirection() = 0;
+    virtual void CalculateMaximumSpeedToFollowPath() = 0;
     virtual void unk70() = 0;
     virtual void unk78() = 0;
-    virtual void unk80() = 0;
-    virtual void unk88() = 0;
-    virtual void unk90() = 0;
-    virtual void unk98() = 0;
-    virtual void unkA0() = 0;
-    virtual void unkA8() = 0;
-    virtual void unkB0() = 0;
-    virtual void unkB8() = 0;
-    virtual void unkC0() = 0;
-    virtual void unkC8() = 0;
+    virtual void FindClosestPointOnPath() = 0;
+    virtual void GetDistanceToParameter() = 0;
+    virtual void GetDistanceToStoppingPoint() = 0;
+    virtual void GetStoppingPoint() = 0;
+    virtual void GetNextAction() = 0;
+    virtual void GetNumNodesRemaining() = 0;
+    virtual void GetNextNode() = 0;
+    virtual void GetLastNode() = 0;
+    virtual void GetLastNodeIndex() = 0;
+    virtual void IterateOverNextNodes() = 0;
     virtual bool getPoint(NiPoint3* point) = 0;
 };
 
@@ -6079,7 +6079,7 @@ struct MovementControllerNPC
     virtual void unk00() = 0;
     virtual void RegisterInterface() = 0;
     virtual void unk10() = 0;
-    virtual Target* find(const uint8_t* key) = 0;
+    virtual IMovementQueryPathFollowing* find(const uint8_t* key) = 0;
 };
 
 struct Wrapper
@@ -6087,15 +6087,15 @@ struct Wrapper
     MovementControllerNPC* iface;
 };
 
-struct Counter
+struct NiRefObject
 {
     virtual void unk00() {}
     virtual void release() {}
-    long refCount;
+    long m_uiRefCount;
 
     void decrement()
     {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
+        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
             release();
     }
 };
@@ -6124,9 +6124,9 @@ struct Actor
     virtual void GetSaveParentCell() = 0; virtual void SetParentCell() = 0; virtual void IsDead() = 0; virtual void ProcessInWater() = 0; virtual void ApplyCurrent() = 0; virtual void GetDecalGroup() = 0; virtual void InitDefaultWornImpl() = 0; virtual void HasKeywordHelper() = 0; virtual void PlayPickUpSound() = 0;
     virtual float getCurrent() = 0;
 
-    uint8_t unk08[0x18];
-    Counter counter;
-    uint8_t unk30[0x98];
+    uint8_t QLastGoalReached[0x18];
+    NiRefObject counter;
+    uint8_t GetCurrentRequest[0x98];
     float data_Angle_z;
 };
 
@@ -6178,7 +6178,7 @@ void CombatChangePositionPathController_Update(CombatChangePositionPathControlle
     if (!node)
         return;
     Wrapper* wrapper = Actor_QMovementControllerNPC(node);
-    Target* target = wrapper->iface->find(&IMovementQueryPathFollowing_TypeString);
+    IMovementQueryPathFollowing* target = wrapper->iface->find(&IMovementQueryPathFollowing_TypeString);
     if (!target)
         goto release;
     if (!target->getPoint(&pathTangent.point))

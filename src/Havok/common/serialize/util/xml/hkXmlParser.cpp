@@ -741,7 +741,7 @@ class hkReferencedObject {
 public:
     virtual void Method0();
     virtual void Method1();
-    virtual void Method2();
+    virtual void getClassType();
     virtual void DeleteThis();
 
     unsigned short m_referenceCount;
@@ -837,7 +837,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -847,7 +847,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hkXmlParser_Characters_operator_new(unsigned long long nbytes)
@@ -867,7 +867,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -877,7 +877,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hkXmlParser_EndElement_operator_new(unsigned long long nbytes)
@@ -913,7 +913,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -923,7 +923,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hkXmlParser_StartElement_operator_new(unsigned long long nbytes)
@@ -1079,7 +1079,7 @@ void hkStringPtr_dtor(void* object);
 
 struct ThreadContext
 {
-    uint64_t unk00;
+    uint64_t m_data;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
@@ -1125,15 +1125,15 @@ void hkStringPtr_dtor(void* self);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern char hkBaseObject_vftable;
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10(void* ptr, uint32_t size);
+    virtual void blockAlloc();
+    virtual void blockFree(void* ptr, uint32_t size);
 };
 
 struct TlsBlock {
     char pad00[0x58];
-    Allocator* allocator;
+    hkMemoryAllocator* allocator;
 };
 
 struct Characters {
@@ -1154,8 +1154,8 @@ Characters* hkXmlParser_Characters_scalar_deleting_dtor(Characters* self, int fl
             size = self->memSize;
 
         TlsBlock* tls = (TlsBlock*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        Allocator* allocator = tls->allocator;
-        allocator->unk10(self, size);
+        hkMemoryAllocator* allocator = tls->allocator;
+        allocator->blockFree(self, size);
     }
 
     return self;
@@ -1215,7 +1215,7 @@ void* hkXmlParserEndElement_VectorDeletingDestructor(hkXmlParserEndElement* self
 namespace ns_hkTree_Node_scalar_deleting_dtor {
 struct Object;
 struct Object2;
-struct Object3;
+struct hkMemoryAllocator;
 
 struct Object
 {
@@ -1226,14 +1226,14 @@ struct Object
 struct Object2
 {
     uint8_t pad0[0x58];
-    Object3* m58; // +0x58
+    hkMemoryAllocator* m58; // +0x58
 };
 
-struct Object3
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2(Object*, int);
+    virtual void blockAlloc();
+    virtual void blockFree(Object*, int);
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
@@ -1267,7 +1267,7 @@ Object* hkTree_Node_scalar_deleting_dtor(Object* apArg1, int apArg2)
     apArg1->m18 = 0;
     if ((apArg2 & 1) != 0)
     {
-        TlsGetValue(hkMemoryRouter_s_memoryRouter)->m58->vf2(apArg1, 0x20);
+        TlsGetValue(hkMemoryRouter_s_memoryRouter)->m58->blockFree(apArg1, 0x20);
     }
     return apArg1;
 }
@@ -1279,15 +1279,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void* hkBaseObject_vftable;
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -1308,15 +1308,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkXmlParser_StartElement_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -1337,15 +1337,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkXmlParser_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {

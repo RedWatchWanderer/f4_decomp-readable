@@ -1276,7 +1276,7 @@ uint64_t * Scaleform_Render_Text_Paragraph_TextBuffer_ctor(uint64_t *self,uint64
 // @f4 0x142276b80
 namespace ns_Scaleform_ArrayBase_dtor_ParagraphPtrWrapper {
 struct Object;
-struct Object2;
+struct MemoryHeap;
 
 struct Object
 {
@@ -1284,7 +1284,7 @@ struct Object
     void* m8; // +0x8
 };
 
-struct Object2
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -1301,7 +1301,7 @@ struct Object2
     virtual void vf12(void*);
 };
 
-extern Object2* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_ConstructorMov_DestructArray_ParagraphPtrWrapper(void*, void*);
 
 void Scaleform_ArrayBase_dtor_ParagraphPtrWrapper(Object* apArg1)
@@ -1314,7 +1314,7 @@ void Scaleform_ArrayBase_dtor_ParagraphPtrWrapper(Object* apArg1)
 // @f4 0x142276bc0
 namespace ns_Scaleform_ArrayData_dtor_StyledText {
 struct Object;
-struct Object2;
+struct MemoryHeap;
 
 struct Object
 {
@@ -1322,7 +1322,7 @@ struct Object
     void* m8; // +0x8
 };
 
-struct Object2
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -1339,7 +1339,7 @@ struct Object2
     virtual void vf12(void*);
 };
 
-extern Object2* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_ConstructorMov_DestructArray_ParagraphPtrWrapper(void*, void*);
 
 void Scaleform_ArrayData_dtor_StyledText(Object* apArg1)
@@ -1410,7 +1410,7 @@ ArrayDataBase<TFRange, AllocatorLH<TFRange, 2>, ArrayDefaultPolicy>::~ArrayDataB
 // @f4 0x142276c80
 namespace ns_Scaleform_ArrayDataBase_dtor_ParagraphPtrWrapper {
 struct Object;
-struct Object2;
+struct MemoryHeap;
 
 struct Object
 {
@@ -1418,7 +1418,7 @@ struct Object
     void* m8; // +0x8
 };
 
-struct Object2
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -1435,7 +1435,7 @@ struct Object2
     virtual void vf12(void*);
 };
 
-extern Object2* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_ConstructorMov_DestructArray_ParagraphPtrWrapper(void*, void*);
 
 void Scaleform_ArrayDataBase_dtor_ParagraphPtrWrapper(Object* apArg1)
@@ -1448,7 +1448,7 @@ void Scaleform_ArrayDataBase_dtor_ParagraphPtrWrapper(Object* apArg1)
 // @f4 0x142276cc0
 namespace ns_Scaleform_ArrayLH_dtor_StyledText {
 struct Object;
-struct Object2;
+struct MemoryHeap;
 
 struct Object
 {
@@ -1456,7 +1456,7 @@ struct Object
     void* m8; // +0x8
 };
 
-struct Object2
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -1473,7 +1473,7 @@ struct Object2
     virtual void vf12(void*);
 };
 
-extern Object2* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_ConstructorMov_DestructArray_ParagraphPtrWrapper(void*, void*);
 
 void Scaleform_ArrayLH_dtor_StyledText(Object* apArg1)
@@ -1781,7 +1781,7 @@ void Scaleform_Render_Text_StyledText_ParagraphPtrWrapper_dtor(int64_t *self)
 namespace ns_Scaleform_Render_Text_StyledText_dtor {
 struct StyledText;
 struct TextFormat;
-struct Object3;
+struct MemoryHeap;
 struct ParagraphFormat;
 
 struct StyledText
@@ -1802,7 +1802,7 @@ struct TextFormat
     int m8; // +0x8
 };
 
-struct Object3
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -1825,7 +1825,7 @@ struct ParagraphFormat
     int m8; // +0x8
 };
 
-extern Object3* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_Render_Text_StyledText_vftable[];
 void Scaleform_RefCountNTSImplCore_dtor(void*);
 void Scaleform_RefCountNTSImpl_Release(void*);
@@ -1902,9 +1902,9 @@ void Scaleform_Render_Text_Paragraph_TextBuffer_dtor() {
 
 // @f4 0x1422770a0
 namespace ns_Scaleform_NewOverrideBase_74_operator_delete {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -1921,7 +1921,7 @@ struct Object
     virtual void vf12(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_NewOverrideBase_74_operator_delete(void* p)
 {
@@ -3725,7 +3725,7 @@ void Paragraph::CharactersIterator::operator+=(UPInt n)
 namespace ns_Scaleform_RangeData_scalar_deleting_dtor_Ptr {
 struct Object;
 struct TextFormat;
-struct Object3;
+struct MemoryHeap;
 
 struct Object
 {
@@ -3739,7 +3739,7 @@ struct TextFormat
     int m8; // +0x8
 };
 
-struct Object3
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -3756,7 +3756,7 @@ struct Object3
     virtual void vf12(void*);
 };
 
-extern Object3* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void operator_delete_BGSAIWorldLocation(Object*);
 void Scaleform_Render_Text_TextFormat_dtor(void*, int);
 
@@ -3783,26 +3783,26 @@ Object* Scaleform_RangeData_scalar_deleting_dtor_Ptr(Object* apArg1, int apArg2)
 
 // @f4 0x142277f20
 namespace ns_Scaleform_RefCountBaseNTS_scalar_deleting_dtor_StyledText {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountNTSImplCore_dtor(void*, int);
 
 void* Scaleform_RefCountBaseNTS_scalar_deleting_dtor_StyledText(void* apArg1, int apArg2)
@@ -3810,7 +3810,7 @@ void* Scaleform_RefCountBaseNTS_scalar_deleting_dtor_StyledText(void* apArg1, in
     Scaleform_RefCountNTSImplCore_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -3887,26 +3887,26 @@ Paragraph* Scaleform_Render_Text_Paragraph_scalar_deleting_dtor(Paragraph* objec
 
 // @f4 0x142277fd0
 namespace ns_Scaleform_Render_Text_ParagraphFormat_scalar_deleting_dtor {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_Render_Text_ParagraphFormat_dtor(void*, int);
 
 void* Scaleform_Render_Text_ParagraphFormat_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -3914,7 +3914,7 @@ void* Scaleform_Render_Text_ParagraphFormat_scalar_deleting_dtor(void* apArg1, i
     Scaleform_Render_Text_ParagraphFormat_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -3993,9 +3993,9 @@ void* Scaleform::Render::Text::StyledText::ParagraphPtrWrapper::Scaleform_Render
 
 // @f4 0x1422780a0
 namespace ns_Scaleform_Render_Text_StyledText_scalar_deleting_dtor {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -4012,7 +4012,7 @@ struct Object
     virtual void vf12(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_Render_Text_StyledText_dtor(void*, int);
 
 void* Scaleform_Render_Text_StyledText_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -4028,26 +4028,26 @@ void* Scaleform_Render_Text_StyledText_scalar_deleting_dtor(void* apArg1, int ap
 
 // @f4 0x1422780e0
 namespace ns_Scaleform_Render_Text_TextFormat_scalar_deleting_dtor {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_Render_Text_TextFormat_dtor(void*, int);
 
 void* Scaleform_Render_Text_TextFormat_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -4055,7 +4055,7 @@ void* Scaleform_Render_Text_TextFormat_scalar_deleting_dtor(void* apArg1, int ap
     Scaleform_Render_Text_TextFormat_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -6281,7 +6281,7 @@ void Scaleform_Render_Text_Paragraph_Clear(int64_t self)
 
 // @f4 0x1422790a0
 namespace ns_Scaleform_Render_Text_StyledText_Clear {
-struct vc0 {
+struct MemoryHeap {
     virtual void s0();
     virtual void s1();
     virtual void s2();
@@ -6373,7 +6373,7 @@ void Scaleform_Render_Text_StyledText_Clear(__int64 self)
                 v1014 = (__int64)((__int64)(*(__int64*)Scaleform_Memory_pGlobalHeap));
                 v1015 = (__int64)(v1011);
                 v1016 = (__int64)(*(__int64*)((char*)(v1014)));
-                v1021 = (__int64)((vc0*)(v1014))->s15((__int64)(v1015));
+                v1021 = (__int64)((MemoryHeap*)(v1014))->s15((__int64)(v1015));
                 v1039 = ((vc2*)v1021)->alloc(144, 0);
                 v1048 = (__int64)(v1039);
                 if (v1039 != (__int64)0) {
@@ -6657,10 +6657,10 @@ namespace Scaleform
 // @f4 0x142279f20
 namespace ns_Scaleform_Render_Text_StyledText_CopyStyledText {
 // Minimal stand-ins for the allocator and styled-text objects used here.
-class AllocatorHeap;
+class MemoryHeap;
 class StyledText;
 
-class AllocatorHeap {
+class MemoryHeap {
 public:
     virtual void* slot0();
     virtual void* slot1();
@@ -6678,7 +6678,7 @@ public:
 class Allocator {
     char reserved[0x30];
 public:
-    AllocatorHeap* heap;
+    MemoryHeap* heap;
 };
 
 class StyledText {
@@ -7062,7 +7062,7 @@ wchar_t* Paragraph::CreatePosition(Allocator* pallocator, uint64_t pos, uint64_t
 
 // @f4 0x14227a350
 namespace ns_Scaleform_Render_Text_Paragraph_TextBuffer_CreatePosition {
-struct Heap {
+struct MemoryHeap {
     virtual void v00() = 0;
     virtual void v01() = 0;
     virtual void v02() = 0;
@@ -7079,7 +7079,7 @@ struct Heap {
 
 struct Allocator {
     unsigned char reserved[0x30];
-    Heap* pHeap;  // src: PDB 1.10.155
+    MemoryHeap* pHeap;  // src: PDB 1.10.155
 };
 
 struct TextBuffer {
@@ -7104,7 +7104,7 @@ wchar_t*TextBuffer::CreatePosition(Allocator* pallocator, unsigned __int64 pos, 
         if (oldText == nullptr)
             newText = pallocator->pHeap->Alloc(newEnd * 2, 0);
         else
-            newText = ((Heap*)Scaleform_Memory_pGlobalHeap)->Realloc(oldText, newEnd * 2);
+            newText = ((MemoryHeap*)Scaleform_Memory_pGlobalHeap)->Realloc(oldText, newEnd * 2);
         pText = (wchar_t*)newText;
         Allocated = Size + length;
     }
@@ -7543,10 +7543,10 @@ namespace Scaleform
 
 // @f4 0x14227a850
 namespace ns_Scaleform_Render_Text_Paragraph_TextBuffer_Free {
-struct Object;
+struct MemoryHeap;
 struct TextBuffer;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -7571,7 +7571,7 @@ struct TextBuffer
     int Free();
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 int TextBuffer::Free()
 {
@@ -7585,10 +7585,10 @@ int TextBuffer::Free()
 
 // @f4 0x14227a890
 namespace ns_Scaleform_Render_Text_Paragraph_FreeText {
-struct Object;
+struct MemoryHeap;
 struct Paragraph;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -7613,7 +7613,7 @@ struct Paragraph
     int FreeText();
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 int Paragraph::FreeText()
 {
@@ -11283,7 +11283,7 @@ void Scaleform_ArrayBase_RemoveAt_StyledText(PtrArray* array, uint64_t index)
 // @f4 0x14227f5e0
 namespace ns_Scaleform_Render_Text_StyledText_RemoveParagraph {
 struct StyledText;
-struct Object2;
+struct MemoryHeap;
 struct Paragraph;
 struct Object4;
 struct Object5;
@@ -11299,7 +11299,7 @@ struct StyledText
     void RemoveParagraph(Object4* apArg2, Paragraph* apArg3);
 };
 
-struct Object2
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -11335,7 +11335,7 @@ struct Object5
     int m8; // +0x8
 };
 
-extern Object2* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_ArrayBase_RemoveAt_StyledText(void*, void*);
 
 void StyledText::RemoveParagraph(Object4* paraIter, Paragraph* ppara)
@@ -12281,7 +12281,7 @@ void Scaleform_Render_Text_StyledText_SetDefaultTextFormat_2(int64_t self,int64_
 
 // @f4 0x1422802e0
 namespace ns_Scaleform_Render_Text_Paragraph_SetFormat_Text_StyledText {
-class SysAllocator
+class MemoryHeap
 {
 public:
     virtual void v0();
@@ -12298,7 +12298,7 @@ public:
     virtual void v11();
     virtual void Free(void* apMemory);
 };
-extern SysAllocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 namespace Scaleform { namespace Render { namespace Text {
 
@@ -12798,7 +12798,7 @@ void StyledText::SetParagraphFormat(const ParagraphFormat& fmt, UPInt startPos, 
 
 // @f4 0x142280960
 namespace ns_Scaleform_RangeDataArray_SetRange_Ptr_Render_Text_TextFormat_ArrayLH_int64 {
-struct vc0 {
+struct MemoryHeap {
     virtual void s0();
     virtual void s1();
     virtual void s2();
@@ -12847,7 +12847,7 @@ void Scaleform_RangeDataArray_SetRange_Ptr_Render_Text_TextFormat_ArrayLH_int64(
             Scaleform_Render_Text_TextFormat_dtor((__int64)(releasedPtr));
             manager = (__int64)((__int64)(*(__int64*)Scaleform_Memory_pGlobalHeap));
             releaseArg = (__int64)(oldPtr);
-            return ((vc0*)(manager))->s12((__int64)(releaseArg));
+            return ((MemoryHeap*)(manager))->s12((__int64)(releaseArg));
         }
     }
     return;
@@ -12877,7 +12877,7 @@ struct MemoryHeap {
     virtual char* unk58(char* oldData, size_t size) = 0;
 };
 
-struct Context {
+struct Allocator {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -12891,7 +12891,7 @@ extern "C" MemoryHeap* Scaleform_Memory_pGlobalHeap;
 size_t Scaleform_UTF8Util_GetLength(const char* str, size_t length);
 void Scaleform_UTF8Util_DecodeString(char* dest, const char* src, size_t length);
 
-void Scaleform_Render_Text_Paragraph_TextBuffer_SetString_char(TextBuffer* buffer, Context* pallocator, const char* putf8Str, size_t utf8length)
+void Scaleform_Render_Text_Paragraph_TextBuffer_SetString_char(TextBuffer* buffer, Allocator* pallocator, const char* putf8Str, size_t utf8length)
 {
     size_t count;
     if (utf8length == (size_t)-1) {

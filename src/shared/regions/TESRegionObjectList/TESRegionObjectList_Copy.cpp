@@ -4,19 +4,19 @@
 // src: public symbol name, PC_PDB_2019 0x140295fc0
 
 // TESRegionObject
-class LocalTESRegionObject
+class TESRegionObject
 {
 public:
-    virtual ~LocalTESRegionObject();
+    virtual ~TESRegionObject();
 
     // Copy
-    LocalTESRegionObject* TESRegionObject_Copy(bool abCopyChildren, LocalTESRegionObject* apParent) const;
+    TESRegionObject* TESRegionObject_Copy(bool abCopyChildren, TESRegionObject* apParent) const;
 };
 
 // BSSimpleList<TESRegionObject*>
 struct LocalBSSimpleList
 {
-    LocalTESRegionObject* m_item;
+    TESRegionObject* m_item;
     LocalBSSimpleList* m_pkNext;
 
     LocalBSSimpleList()
@@ -56,7 +56,7 @@ public:
     // Copy
     TESRegionObjectList* Copy(TESRegionObjectList* apCopyInto);
     // Add
-    bool Add(LocalTESRegionObject* apObject);
+    bool Add(TESRegionObject* apObject);
 
     bool bOwnsTESRegionObjectMemory;  // 0x18
     unsigned int iCount;              // 0x1C
@@ -70,10 +70,10 @@ TESRegionObjectList* TESRegionObjectList::Copy(TESRegionObjectList* apCopyInto)
         pList = new TESRegionObjectList(bOwnsTESRegionObjectMemory);
     for (; pNode && pNode->m_item; pNode = pNode->m_pkNext)
     {
-        LocalTESRegionObject* pObject = pNode->m_item;
+        TESRegionObject* pObject = pNode->m_item;
         if (pList->bOwnsTESRegionObjectMemory)
         {
-            LocalTESRegionObject* pCopy = pObject->TESRegionObject_Copy(true, 0);
+            TESRegionObject* pCopy = pObject->TESRegionObject_Copy(true, 0);
             if (!pList->Add(pCopy) && pCopy)
                 delete pCopy;
         }

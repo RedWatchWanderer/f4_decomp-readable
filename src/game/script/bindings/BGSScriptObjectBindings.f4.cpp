@@ -85,65 +85,65 @@ class IVirtualMachine
 {
 public:
     virtual void Unk00() = 0;
-    virtual void Unk01() = 0;
-    virtual void Unk02() = 0;
-    virtual void Unk03() = 0;
-    virtual void Unk04() = 0;
-    virtual void Unk05() = 0;
-    virtual void Unk06() = 0;
-    virtual void Unk07() = 0;
+    virtual void SetLoader() = 0;
+    virtual void SetLinkedCallback() = 0;
+    virtual void Update() = 0;
+    virtual void UpdateTasklets() = 0;
+    virtual void SetOverstressed() = 0;
+    virtual void IsCompletelyFrozen() = 0;
+    virtual void RegisterObjectType() = 0;
     virtual void Unk08() = 0;
     virtual void Unk09() = 0;
     virtual void Unk0A() = 0;
     virtual void Unk0B() = 0;
-    virtual void Unk0C() = 0;
-    virtual void Unk0D() = 0;
-    virtual void Unk0E() = 0;
-    virtual void Unk0F() = 0;
-    virtual void Unk10() = 0;
-    virtual void Unk11() = 0;
-    virtual void Unk12() = 0;
-    virtual void Unk13() = 0;
-    virtual void Unk14() = 0;
-    virtual void Unk15() = 0;
+    virtual void GetTypeIDForScriptObject() = 0;
+    virtual void GetScriptObjectsWithATypeID() = 0;
+    virtual void GetParentNativeType() = 0;
+    virtual void TypeIsValid() = 0;
+    virtual void ReloadType() = 0;
+    virtual void TasksToJobs() = 0;
+    virtual void CalculateFullReloadList() = 0;
+    virtual void GetScriptStructType() = 0;
+    virtual void GetScriptStructTypeNoLoad() = 0;
+    virtual void GetChildStructTypes() = 0;
     virtual void Unk16() = 0;
     virtual void Unk17() = 0;
-    virtual void Unk18() = 0;
+    virtual void CreateStruct() = 0;
     virtual void Unk19() = 0;
     virtual void Unk1A() = 0;
-    virtual void Unk1B() = 0;
+    virtual void BindNativeMethod() = 0;
     virtual void Unk1C() = 0;
     virtual void Unk1D() = 0;
-    virtual void Unk1E() = 0;
-    virtual void Unk1F() = 0;
-    virtual void Unk20() = 0;
-    virtual void Unk21() = 0;
-    virtual void Unk22() = 0;
-    virtual void Unk23() = 0;
-    virtual void Unk24() = 0;
+    virtual void ForEachBoundObject() = 0;
+    virtual void FindBoundObject() = 0;
+    virtual void MoveBoundObjects() = 0;
+    virtual void ResetAllBoundObjects() = 0;
+    virtual void CastObject() = 0;
+    virtual void SetPropertyValue() = 0;
+    virtual void GetPropertyValue() = 0;
     virtual void Unk25() = 0;
     virtual void Unk26() = 0;
-    virtual void Unk27() = 0;
-    virtual void Unk28() = 0;
-    virtual void Unk29() = 0;
-    virtual void Unk2A() = 0;
-    virtual void Unk2B() = 0;
-    virtual void Unk2C() = 0;
+    virtual void HandleImplementsEvent() = 0;
+    virtual void AddEventRelay() = 0;
+    virtual void RemoveEventRelay() = 0;
+    virtual void RemoveAllEventRelays() = 0;
+    virtual void SendEvent() = 0;
+    virtual void DispatchStaticCall() = 0;
     virtual void Unk2D() = 0;
     virtual void Unk2E() = 0;
-    virtual void Unk2F() = 0;
-    virtual void Unk30() = 0;
-    virtual void Unk31() = 0;
-    virtual void Unk32() = 0;
+    virtual void DispatchUnboundMethodCall() = 0;
+    virtual void IsWaitingOnLatent() = 0;
+    virtual void ReturnFromLatent() = 0;
+    virtual void GetErrorLogger() = 0;
     virtual void Unk33() = 0;
     virtual void Unk34() = 0;
     virtual void Unk35() = 0;
     virtual void Unk36() = 0;
-    virtual void Unk37() = 0;
-    virtual void Unk38() = 0;
-    virtual void Unk39() = 0;
-    virtual void Unk3A() = 0;
-    virtual void Unk3B() = 0;
+    virtual void GetSavePatcherInterface() = 0;
+    virtual void RegisterForLogEvent() = 0;
+    virtual void UnregisterForLogEvent() = 0;
+    virtual void RegisterForStatsEvent() = 0;
+    virtual void UnregisterForStatsEvent() = 0;
     virtual void ReportError(CachedErrorMessageBase* message, uint32_t stackID, uint32_t severity) = 0;
     virtual void ReportErrorNoStack(CachedErrorMessageBase* message, uint32_t severity) = 0;
 };
@@ -185,19 +185,19 @@ public:
     Unknown_Object* object;
 };
 
-class Unknown_TypeSource
+class IObjectHandlePolicy
 {
 public:
     virtual void Unk00() = 0;
-    virtual void Unk01() = 0;
-    virtual void Unk02() = 0;
-    virtual void Unk03() = 0;
-    virtual void Unk04() = 0;
-    virtual void Unk05() = 0;
+    virtual void HandleIsType() = 0;
+    virtual void GetHandleType() = 0;
+    virtual void IsHandleLoaded() = 0;
+    virtual void IsHandleObjectAvailable() = 0;
+    virtual void ShouldAttemptToCleanHandle() = 0;
     virtual Unknown_Type* GetType() = 0;
 };
 
-extern Unknown_TypeSource* BSScript_Object_pHandlePolicy;
+extern IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 
 class Unknown;
 extern Unknown* BSTSingletonSDMBase_pinstanceS_InventoryEventHandler;
@@ -301,19 +301,19 @@ public:
 };
 
 // Script type information, reference counted.  src: modding community (BSScript::ObjectTypeInfo)
-class LocalObjectTypeInfo
+class ObjectTypeInfo
 {
 public:
-    virtual ~LocalObjectTypeInfo();
+    virtual ~ObjectTypeInfo();
 
     void DecRef()
     {
-        if (_InterlockedDecrement(&refCount) == 0) {
+        if (_InterlockedDecrement(&uiRefCount) == 0) {
             delete this;
         }
     }
 
-    long refCount;
+    long uiRefCount;
     uint32_t unk0C;
     uint64_t unk10;
     uint64_t unk18;
@@ -330,13 +330,13 @@ struct ObjectTypeInfoPtr
     ObjectTypeInfoPtr() : info(0) {}
     ~ObjectTypeInfoPtr()
     {
-        LocalObjectTypeInfo* held = info;
-        if (held && _InterlockedDecrement(&held->refCount) == 0) {
+        ObjectTypeInfo* held = info;
+        if (held && _InterlockedDecrement(&held->uiRefCount) == 0) {
             delete held;
         }
     }
 
-    LocalObjectTypeInfo* info;
+    ObjectTypeInfo* info;
 };
 
 class ScriptObject;
@@ -349,75 +349,75 @@ struct ScriptObjectPtr
     ScriptObject* object;
 };
 
-class VirtualMachine
+class IVirtualMachine
 {
 public:
     virtual void Unk00() = 0;
-    virtual void Unk01() = 0;
-    virtual void Unk02() = 0;
-    virtual void Unk03() = 0;
-    virtual void Unk04() = 0;
-    virtual void Unk05() = 0;
-    virtual void Unk06() = 0;
-    virtual void Unk07() = 0;
+    virtual void SetLoader() = 0;
+    virtual void SetLinkedCallback() = 0;
+    virtual void Update() = 0;
+    virtual void UpdateTasklets() = 0;
+    virtual void SetOverstressed() = 0;
+    virtual void IsCompletelyFrozen() = 0;
+    virtual void RegisterObjectType() = 0;
     virtual bool GetScriptObjectType(const BSFixedString& name, ObjectTypeInfoPtr* type) = 0;
     virtual void Unk09() = 0;
     virtual void Unk0A() = 0;
     virtual void Unk0B() = 0;
-    virtual void Unk0C() = 0;
-    virtual void Unk0D() = 0;
-    virtual void Unk0E() = 0;
-    virtual void Unk0F() = 0;
-    virtual void Unk10() = 0;
-    virtual void Unk11() = 0;
-    virtual void Unk12() = 0;
-    virtual void Unk13() = 0;
-    virtual void Unk14() = 0;
-    virtual void Unk15() = 0;
+    virtual void GetTypeIDForScriptObject() = 0;
+    virtual void GetScriptObjectsWithATypeID() = 0;
+    virtual void GetParentNativeType() = 0;
+    virtual void TypeIsValid() = 0;
+    virtual void ReloadType() = 0;
+    virtual void TasksToJobs() = 0;
+    virtual void CalculateFullReloadList() = 0;
+    virtual void GetScriptStructType() = 0;
+    virtual void GetScriptStructTypeNoLoad() = 0;
+    virtual void GetChildStructTypes() = 0;
     virtual void Unk16() = 0;
     virtual void Unk17() = 0;
-    virtual void Unk18() = 0;
+    virtual void CreateStruct() = 0;
     virtual void Unk19() = 0;
     virtual void Unk1A() = 0;
-    virtual void Unk1B() = 0;
+    virtual void BindNativeMethod() = 0;
     virtual void Unk1C() = 0;
     virtual void Unk1D() = 0;
-    virtual void Unk1E() = 0;
-    virtual void Unk1F() = 0;
-    virtual void Unk20() = 0;
-    virtual void Unk21() = 0;
+    virtual void ForEachBoundObject() = 0;
+    virtual void FindBoundObject() = 0;
+    virtual void MoveBoundObjects() = 0;
+    virtual void ResetAllBoundObjects() = 0;
     virtual bool CastObject(Unknown_Ref* object, ObjectTypeInfoPtr* type, ScriptObjectPtr* result) = 0;
-    virtual void Unk23() = 0;
-    virtual void Unk24() = 0;
+    virtual void SetPropertyValue() = 0;
+    virtual void GetPropertyValue() = 0;
     virtual void Unk25() = 0;
     virtual void Unk26() = 0;
-    virtual void Unk27() = 0;
-    virtual void Unk28() = 0;
-    virtual void Unk29() = 0;
-    virtual void Unk2A() = 0;
-    virtual void Unk2B() = 0;
-    virtual void Unk2C() = 0;
+    virtual void HandleImplementsEvent() = 0;
+    virtual void AddEventRelay() = 0;
+    virtual void RemoveEventRelay() = 0;
+    virtual void RemoveAllEventRelays() = 0;
+    virtual void SendEvent() = 0;
+    virtual void DispatchStaticCall() = 0;
     virtual void Unk2D() = 0;
     virtual void Unk2E() = 0;
-    virtual void Unk2F() = 0;
-    virtual void Unk30() = 0;
-    virtual void Unk31() = 0;
-    virtual void Unk32() = 0;
+    virtual void DispatchUnboundMethodCall() = 0;
+    virtual void IsWaitingOnLatent() = 0;
+    virtual void ReturnFromLatent() = 0;
+    virtual void GetErrorLogger() = 0;
     virtual void Unk33() = 0;
     virtual void Unk34() = 0;
     virtual void Unk35() = 0;
     virtual void Unk36() = 0;
-    virtual void Unk37() = 0;
-    virtual void Unk38() = 0;
-    virtual void Unk39() = 0;
-    virtual void Unk3A() = 0;
-    virtual void Unk3B() = 0;
+    virtual void GetSavePatcherInterface() = 0;
+    virtual void RegisterForLogEvent() = 0;
+    virtual void UnregisterForLogEvent() = 0;
+    virtual void RegisterForStatsEvent() = 0;
+    virtual void UnregisterForStatsEvent() = 0;
     virtual void ReportError(CachedErrorMessageBase* message, uint32_t stackID, uint32_t severity) = 0;
 };
 
 int BSFixedString_QLength(const BSFixedString& name);
 
-ScriptObjectPtr GameScript_mem_ScriptObject_CastAs(VirtualMachine* apVM, uint32_t auiStackID, Unknown_Object* apSelf, const BSFixedString& arg1)
+ScriptObjectPtr GameScript_mem_ScriptObject_CastAs(IVirtualMachine* apVM, uint32_t auiStackID, Unknown_Object* apSelf, const BSFixedString& arg1)
 {
     ScriptObjectPtr result;
     if (BSFixedString_QLength(arg1)) {
@@ -482,69 +482,69 @@ struct CachedErrorMessageString : CachedErrorMessageBase
 };
 
 
-class VirtualMachine
+class IVirtualMachine
 {
 public:
     virtual void Unk00() = 0;
-    virtual void Unk01() = 0;
-    virtual void Unk02() = 0;
-    virtual void Unk03() = 0;
-    virtual void Unk04() = 0;
-    virtual void Unk05() = 0;
-    virtual void Unk06() = 0;
-    virtual void Unk07() = 0;
+    virtual void SetLoader() = 0;
+    virtual void SetLinkedCallback() = 0;
+    virtual void Update() = 0;
+    virtual void UpdateTasklets() = 0;
+    virtual void SetOverstressed() = 0;
+    virtual void IsCompletelyFrozen() = 0;
+    virtual void RegisterObjectType() = 0;
     virtual void Unk08() = 0;
     virtual void Unk09() = 0;
     virtual void Unk0A() = 0;
     virtual void Unk0B() = 0;
-    virtual void Unk0C() = 0;
-    virtual void Unk0D() = 0;
-    virtual void Unk0E() = 0;
-    virtual void Unk0F() = 0;
-    virtual void Unk10() = 0;
-    virtual void Unk11() = 0;
-    virtual void Unk12() = 0;
-    virtual void Unk13() = 0;
-    virtual void Unk14() = 0;
-    virtual void Unk15() = 0;
+    virtual void GetTypeIDForScriptObject() = 0;
+    virtual void GetScriptObjectsWithATypeID() = 0;
+    virtual void GetParentNativeType() = 0;
+    virtual void TypeIsValid() = 0;
+    virtual void ReloadType() = 0;
+    virtual void TasksToJobs() = 0;
+    virtual void CalculateFullReloadList() = 0;
+    virtual void GetScriptStructType() = 0;
+    virtual void GetScriptStructTypeNoLoad() = 0;
+    virtual void GetChildStructTypes() = 0;
     virtual void Unk16() = 0;
     virtual void Unk17() = 0;
-    virtual void Unk18() = 0;
+    virtual void CreateStruct() = 0;
     virtual void Unk19() = 0;
     virtual void Unk1A() = 0;
-    virtual void Unk1B() = 0;
+    virtual void BindNativeMethod() = 0;
     virtual void Unk1C() = 0;
     virtual void Unk1D() = 0;
-    virtual void Unk1E() = 0;
-    virtual void Unk1F() = 0;
-    virtual void Unk20() = 0;
-    virtual void Unk21() = 0;
-    virtual void Unk22() = 0;
-    virtual void Unk23() = 0;
-    virtual void Unk24() = 0;
+    virtual void ForEachBoundObject() = 0;
+    virtual void FindBoundObject() = 0;
+    virtual void MoveBoundObjects() = 0;
+    virtual void ResetAllBoundObjects() = 0;
+    virtual void CastObject() = 0;
+    virtual void SetPropertyValue() = 0;
+    virtual void GetPropertyValue() = 0;
     virtual void Unk25() = 0;
     virtual void Unk26() = 0;
-    virtual void Unk27() = 0;
-    virtual void Unk28() = 0;
-    virtual void Unk29() = 0;
-    virtual void Unk2A() = 0;
-    virtual void Unk2B() = 0;
-    virtual void Unk2C() = 0;
+    virtual void HandleImplementsEvent() = 0;
+    virtual void AddEventRelay() = 0;
+    virtual void RemoveEventRelay() = 0;
+    virtual void RemoveAllEventRelays() = 0;
+    virtual void SendEvent() = 0;
+    virtual void DispatchStaticCall() = 0;
     virtual void Unk2D() = 0;
     virtual void Unk2E() = 0;
-    virtual void Unk2F() = 0;
-    virtual void Unk30() = 0;
-    virtual void Unk31() = 0;
-    virtual void Unk32() = 0;
+    virtual void DispatchUnboundMethodCall() = 0;
+    virtual void IsWaitingOnLatent() = 0;
+    virtual void ReturnFromLatent() = 0;
+    virtual void GetErrorLogger() = 0;
     virtual void Unk33() = 0;
     virtual void Unk34() = 0;
     virtual void Unk35() = 0;
     virtual void Unk36() = 0;
-    virtual void Unk37() = 0;
-    virtual void Unk38() = 0;
-    virtual void Unk39() = 0;
-    virtual void Unk3A() = 0;
-    virtual void Unk3B() = 0;
+    virtual void GetSavePatcherInterface() = 0;
+    virtual void RegisterForLogEvent() = 0;
+    virtual void UnregisterForLogEvent() = 0;
+    virtual void RegisterForStatsEvent() = 0;
+    virtual void UnregisterForStatsEvent() = 0;
     virtual void ReportError(CachedErrorMessageBase* message, uint32_t stackID, uint32_t severity) = 0;
     virtual void ReportErrorNoStack(CachedErrorMessageBase* message, uint32_t severity) = 0;
 };
@@ -608,7 +608,7 @@ class Unknown;
 extern Unknown* BSTSingletonSDMBase_pinstanceS_AnimCallbackMgr;
 bool GameScript_AnimCallbackMgr_AddEvent(Unknown* handler, const AnimEvent& key, Unknown_Ref& ref);
 
-class Unknown_TypeSource
+class IObjectHandlePolicy
 {
 public:
     virtual void Unk00() = 0;
@@ -620,12 +620,12 @@ public:
     virtual Unknown_Type* GetType() = 0;
 };
 
-extern Unknown_TypeSource* BSScript_Object_pHandlePolicy;
+extern IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 Unknown_Type* BSScript_Object_GetHandle(Unknown_Object* object);
 extern const char str_Cannot_register_for_an_animation_event_o[];
-void BSScript_IVirtualMachine_PostErrorToLogger_char_57(VirtualMachine* vm, const char* text, uint32_t stackID, uint32_t severity);
+void BSScript_IVirtualMachine_PostErrorToLogger_char_57(IVirtualMachine* vm, const char* text, uint32_t stackID, uint32_t severity);
 
-bool GameScript_mem_ScriptObject_RegisterForAnimationEvent(VirtualMachine* apVM, uint32_t auiStackID, Unknown_Object* apSelf, Unknown_Form* arg1, const BSFixedString& arg2)
+bool GameScript_mem_ScriptObject_RegisterForAnimationEvent(IVirtualMachine* apVM, uint32_t auiStackID, Unknown_Object* apSelf, Unknown_Form* arg1, const BSFixedString& arg2)
 {
     bool result = false;
     Unknown_Type* expected = BSScript_Object_pHandlePolicy->GetType();
@@ -705,69 +705,69 @@ struct CachedErrorMessageBuffer : CachedErrorMessageBase
 
 class Unknown_Arg;
 
-class VirtualMachine
+class IVirtualMachine
 {
 public:
     virtual void Unk00() = 0;
-    virtual void Unk01() = 0;
-    virtual void Unk02() = 0;
-    virtual void Unk03() = 0;
-    virtual void Unk04() = 0;
-    virtual void Unk05() = 0;
-    virtual void Unk06() = 0;
-    virtual void Unk07() = 0;
+    virtual void SetLoader() = 0;
+    virtual void SetLinkedCallback() = 0;
+    virtual void Update() = 0;
+    virtual void UpdateTasklets() = 0;
+    virtual void SetOverstressed() = 0;
+    virtual void IsCompletelyFrozen() = 0;
+    virtual void RegisterObjectType() = 0;
     virtual void Unk08() = 0;
     virtual void Unk09() = 0;
     virtual void Unk0A() = 0;
     virtual void Unk0B() = 0;
-    virtual void Unk0C() = 0;
-    virtual void Unk0D() = 0;
-    virtual void Unk0E() = 0;
-    virtual void Unk0F() = 0;
-    virtual void Unk10() = 0;
-    virtual void Unk11() = 0;
-    virtual void Unk12() = 0;
-    virtual void Unk13() = 0;
-    virtual void Unk14() = 0;
-    virtual void Unk15() = 0;
+    virtual void GetTypeIDForScriptObject() = 0;
+    virtual void GetScriptObjectsWithATypeID() = 0;
+    virtual void GetParentNativeType() = 0;
+    virtual void TypeIsValid() = 0;
+    virtual void ReloadType() = 0;
+    virtual void TasksToJobs() = 0;
+    virtual void CalculateFullReloadList() = 0;
+    virtual void GetScriptStructType() = 0;
+    virtual void GetScriptStructTypeNoLoad() = 0;
+    virtual void GetChildStructTypes() = 0;
     virtual void Unk16() = 0;
     virtual void Unk17() = 0;
-    virtual void Unk18() = 0;
+    virtual void CreateStruct() = 0;
     virtual void Unk19() = 0;
     virtual void Unk1A() = 0;
-    virtual void Unk1B() = 0;
+    virtual void BindNativeMethod() = 0;
     virtual void Unk1C() = 0;
     virtual void Unk1D() = 0;
-    virtual void Unk1E() = 0;
-    virtual void Unk1F() = 0;
-    virtual void Unk20() = 0;
-    virtual void Unk21() = 0;
-    virtual void Unk22() = 0;
-    virtual void Unk23() = 0;
-    virtual void Unk24() = 0;
+    virtual void ForEachBoundObject() = 0;
+    virtual void FindBoundObject() = 0;
+    virtual void MoveBoundObjects() = 0;
+    virtual void ResetAllBoundObjects() = 0;
+    virtual void CastObject() = 0;
+    virtual void SetPropertyValue() = 0;
+    virtual void GetPropertyValue() = 0;
     virtual void Unk25() = 0;
     virtual void Unk26() = 0;
-    virtual void Unk27() = 0;
-    virtual void Unk28() = 0;
-    virtual void Unk29() = 0;
-    virtual void Unk2A() = 0;
-    virtual void Unk2B() = 0;
-    virtual void Unk2C() = 0;
+    virtual void HandleImplementsEvent() = 0;
+    virtual void AddEventRelay() = 0;
+    virtual void RemoveEventRelay() = 0;
+    virtual void RemoveAllEventRelays() = 0;
+    virtual void SendEvent() = 0;
+    virtual void DispatchStaticCall() = 0;
     virtual void Unk2D() = 0;
     virtual void Unk2E() = 0;
-    virtual void Unk2F() = 0;
-    virtual void Unk30() = 0;
-    virtual void Unk31() = 0;
-    virtual void Unk32() = 0;
+    virtual void DispatchUnboundMethodCall() = 0;
+    virtual void IsWaitingOnLatent() = 0;
+    virtual void ReturnFromLatent() = 0;
+    virtual void GetErrorLogger() = 0;
     virtual void Unk33() = 0;
     virtual void Unk34() = 0;
     virtual void Unk35() = 0;
     virtual void Unk36() = 0;
-    virtual void Unk37() = 0;
-    virtual void Unk38() = 0;
-    virtual void Unk39() = 0;
-    virtual void Unk3A() = 0;
-    virtual void Unk3B() = 0;
+    virtual void GetSavePatcherInterface() = 0;
+    virtual void RegisterForLogEvent() = 0;
+    virtual void UnregisterForLogEvent() = 0;
+    virtual void RegisterForStatsEvent() = 0;
+    virtual void UnregisterForStatsEvent() = 0;
     virtual void ReportError(CachedErrorMessageBase* message, uint32_t stackID, uint32_t severity) = 0;
     virtual void ReportErrorNoStack(CachedErrorMessageBase* message, uint32_t severity) = 0;
 };
@@ -809,7 +809,7 @@ public:
     Unknown_Object* object;
 };
 
-class Unknown_TypeSource
+class IObjectHandlePolicy
 {
 public:
     virtual void Unk00() = 0;
@@ -821,7 +821,7 @@ public:
     virtual Unknown_Type* GetType() = 0;
 };
 
-extern Unknown_TypeSource* BSScript_Object_pHandlePolicy;
+extern IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 
 class Unknown;
 extern Unknown* BSTSingletonSDMBase_pinstanceS_CustomEventHandler;
@@ -829,10 +829,10 @@ bool GameScript_CustomEventHandler_CanReceiveCustomEvent(Unknown* handler, Unkno
 void GameScript_CustomEventHandler_RegisterForCustomEvent(Unknown* handler, Unknown_Ref* other, Unknown_Arg* argument, Unknown_Ref* ref);
 void BSScript_Object_CastToString(Unknown_Object* object, char* buffer, uint32_t size, uint32_t flags);
 const char* BSFixedString_QString(Unknown_Arg* argument);
-void BSScript_IVirtualMachine_PostErrorToLogger_char_53(VirtualMachine* vm, const char* text, uint32_t stackID, uint32_t severity);
+void BSScript_IVirtualMachine_PostErrorToLogger_char_53(IVirtualMachine* vm, const char* text, uint32_t stackID, uint32_t severity);
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 
-void GameScript_mem_ScriptObject_RegisterForCustomEvent(VirtualMachine* apVM, uint32_t auiStackID, Unknown_Object* apSelf, Unknown_Object* arg1, Unknown_Arg* arg2)
+void GameScript_mem_ScriptObject_RegisterForCustomEvent(IVirtualMachine* apVM, uint32_t auiStackID, Unknown_Object* apSelf, Unknown_Object* arg1, Unknown_Arg* arg2)
 {
     Unknown_Type* expected = BSScript_Object_pHandlePolicy->GetType();
     if (BSScript_Object_GetHandle(apSelf) != expected) {
@@ -866,7 +866,7 @@ struct FormObject {
     uint8_t formType;
 };
 
-struct HandlePolicy {
+struct IObjectHandlePolicy {
     virtual void slot_00();
     virtual void slot_01();
     virtual void slot_02();
@@ -879,11 +879,11 @@ struct HandlePolicy {
 
 struct HandleSource {
     virtual void slot_00();
-    virtual void slot_01();
-    virtual void slot_02();
-    virtual void slot_03();
-    virtual void slot_04();
-    virtual void slot_05();
+    virtual void HandleIsType();
+    virtual void GetHandleType();
+    virtual void IsHandleLoaded();
+    virtual void IsHandleObjectAvailable();
+    virtual void ShouldAttemptToCleanHandle();
     virtual uint64_t GetCurrentHandle();
 };
 
@@ -893,7 +893,7 @@ struct ErrorMessage {
     char name[8];
 };
 
-struct VirtualMachine {
+struct IVirtualMachine {
     virtual void slot_00();
     virtual void slot_01();
     virtual void slot_02();
@@ -945,7 +945,7 @@ struct VirtualMachine {
     virtual void slot_30();
     virtual void slot_31();
     virtual void slot_32();
-    virtual HandlePolicy* GetHandlePolicy();
+    virtual IObjectHandlePolicy* GetHandlePolicy();
     virtual void later_00();
     virtual void later_01();
     virtual void later_02();
@@ -970,7 +970,7 @@ extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 
 uint64_t BSScript_Object_GetHandle(ScriptObject* object);
-bool GameScript_CheckDetectionLOSValid(FormObject* viewer, FormObject* target, VirtualMachine* vm, uint32_t stackId);
+bool GameScript_CheckDetectionLOSValid(FormObject* viewer, FormObject* target, IVirtualMachine* vm, uint32_t stackId);
 void GameScript_LOSEventHandler_RegisterForDetectGainLOSEvent(void* singleton, ScriptObject** object, uint64_t viewerHandle, uint64_t targetHandle);
 void BSScript_Object_IncRef(ScriptObject* object);
 int BSScript_Object_DecRef(ScriptObject* object);
@@ -1003,11 +1003,11 @@ struct ScriptObjectRef {
     }
 };
 
-void GameScript_mem_ScriptObject_RegisterForDetectionLOSGain(VirtualMachine* apVM, uint32_t auiStackID, ScriptObject* apSelf, FormObject* arg1, FormObject* arg2)
+void GameScript_mem_ScriptObject_RegisterForDetectionLOSGain(IVirtualMachine* apVM, uint32_t auiStackID, ScriptObject* apSelf, FormObject* arg1, FormObject* arg2)
 {
     if (BSScript_Object_GetHandle(apSelf) != BSScript_Object_pHandlePolicy->GetCurrentHandle()) {
         if (GameScript_CheckDetectionLOSValid(arg1, arg2, apVM, auiStackID)) {
-            HandlePolicy* policy = apVM->GetHandlePolicy();
+            IObjectHandlePolicy* policy = apVM->GetHandlePolicy();
             uint64_t viewerHandle = policy->GetHandle(arg1->formType, arg1);
             uint64_t targetHandle = policy->GetHandle(arg2->formType, arg2);
             ScriptObjectRef reference(apSelf);
@@ -1033,7 +1033,7 @@ struct FormObject {
     uint8_t formType;
 };
 
-struct HandlePolicy {
+struct IObjectHandlePolicy {
     virtual void slot_00();
     virtual void slot_01();
     virtual void slot_02();
@@ -1046,11 +1046,11 @@ struct HandlePolicy {
 
 struct HandleSource {
     virtual void slot_00();
-    virtual void slot_01();
-    virtual void slot_02();
-    virtual void slot_03();
-    virtual void slot_04();
-    virtual void slot_05();
+    virtual void HandleIsType();
+    virtual void GetHandleType();
+    virtual void IsHandleLoaded();
+    virtual void IsHandleObjectAvailable();
+    virtual void ShouldAttemptToCleanHandle();
     virtual uint64_t GetCurrentHandle();
 };
 
@@ -1060,7 +1060,7 @@ struct ErrorMessage {
     char name[8];
 };
 
-struct VirtualMachine {
+struct IVirtualMachine {
     virtual void slot_00();
     virtual void slot_01();
     virtual void slot_02();
@@ -1112,7 +1112,7 @@ struct VirtualMachine {
     virtual void slot_30();
     virtual void slot_31();
     virtual void slot_32();
-    virtual HandlePolicy* GetHandlePolicy();
+    virtual IObjectHandlePolicy* GetHandlePolicy();
     virtual void later_00();
     virtual void later_01();
     virtual void later_02();
@@ -1137,7 +1137,7 @@ extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 
 uint64_t BSScript_Object_GetHandle(ScriptObject* object);
-bool GameScript_CheckDetectionLOSValid(FormObject* viewer, FormObject* target, VirtualMachine* vm, uint32_t stackId);
+bool GameScript_CheckDetectionLOSValid(FormObject* viewer, FormObject* target, IVirtualMachine* vm, uint32_t stackId);
 void GameScript_LOSEventHandler_RegisterForDetectLostLOSEvent(void* singleton, ScriptObject** object, uint64_t viewerHandle, uint64_t targetHandle);
 void BSScript_Object_IncRef(ScriptObject* object);
 int BSScript_Object_DecRef(ScriptObject* object);
@@ -1170,11 +1170,11 @@ struct ScriptObjectRef {
     }
 };
 
-void GameScript_mem_ScriptObject_RegisterForDetectionLOSLost(VirtualMachine* apVM, uint32_t auiStackID, ScriptObject* apSelf, FormObject* arg1, FormObject* arg2)
+void GameScript_mem_ScriptObject_RegisterForDetectionLOSLost(IVirtualMachine* apVM, uint32_t auiStackID, ScriptObject* apSelf, FormObject* arg1, FormObject* arg2)
 {
     if (BSScript_Object_GetHandle(apSelf) != BSScript_Object_pHandlePolicy->GetCurrentHandle()) {
         if (GameScript_CheckDetectionLOSValid(arg1, arg2, apVM, auiStackID)) {
-            HandlePolicy* policy = apVM->GetHandlePolicy();
+            IObjectHandlePolicy* policy = apVM->GetHandlePolicy();
             uint64_t viewerHandle = policy->GetHandle(arg1->formType, arg1);
             uint64_t targetHandle = policy->GetHandle(arg2->formType, arg2);
             ScriptObjectRef reference(apSelf);
@@ -1255,16 +1255,16 @@ class Unknown_TypeTable
 {
 public:
     virtual void Unk00() = 0;
-    virtual void Unk01() = 0;
-    virtual void Unk02() = 0;
-    virtual void Unk03() = 0;
-    virtual void Unk04() = 0;
-    virtual void Unk05() = 0;
-    virtual void Unk06() = 0;
+    virtual void HandleIsType() = 0;
+    virtual void GetHandleType() = 0;
+    virtual void IsHandleLoaded() = 0;
+    virtual void IsHandleObjectAvailable() = 0;
+    virtual void ShouldAttemptToCleanHandle() = 0;
+    virtual void EmptyHandle() = 0;
     virtual Unknown_Handle* GetHandle(uint32_t formType, const Unknown_Form* form) = 0;
 };
 
-class VirtualMachine
+class IVirtualMachine
 {
 public:
     virtual void Unk00() = 0;
@@ -1368,19 +1368,19 @@ public:
     Unknown_Object* object;
 };
 
-class Unknown_TypeSource
+class IObjectHandlePolicy
 {
 public:
     virtual void Unk00() = 0;
-    virtual void Unk01() = 0;
-    virtual void Unk02() = 0;
-    virtual void Unk03() = 0;
-    virtual void Unk04() = 0;
-    virtual void Unk05() = 0;
+    virtual void HandleIsType() = 0;
+    virtual void GetHandleType() = 0;
+    virtual void IsHandleLoaded() = 0;
+    virtual void IsHandleObjectAvailable() = 0;
+    virtual void ShouldAttemptToCleanHandle() = 0;
     virtual Unknown_Type* GetType() = 0;
 };
 
-extern Unknown_TypeSource* BSScript_Object_pHandlePolicy;
+extern IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 
 extern const char str_Cannot_register_unbound_script_to_receiv_3[];
 extern const char str_Cannot_register_for_LOS_gain_events_with[];
@@ -1389,9 +1389,9 @@ extern const char str_Cannot_register_for_LOS_gain_events_with_2[];
 class Unknown;
 extern Unknown* BSTSingletonSDMBase_pinstanceS_LOSEventHandler;
 void GameScript_LOSEventHandler_RegisterForDirectGainLOSEvent(Unknown* handler, Unknown_Ref* ref, Unknown_Handle* first, Unknown_Param* firstParam, Unknown_Handle* second, Unknown_Param* secondParam);
-void BSScript_IVirtualMachine_PostErrorToLogger_char_55_uint(VirtualMachine* vm, const char* text, uint32_t stackID, uint32_t severity);
+void BSScript_IVirtualMachine_PostErrorToLogger_char_55_uint(IVirtualMachine* vm, const char* text, uint32_t stackID, uint32_t severity);
 
-void GameScript_mem_ScriptObject_RegisterForDirectLOSGain(VirtualMachine* apVM, uint32_t auiStackID, Unknown_Object* apSelf, Unknown_Form* arg1, Unknown_Form* arg2, Unknown_Param* arg3, Unknown_Param* arg4)
+void GameScript_mem_ScriptObject_RegisterForDirectLOSGain(IVirtualMachine* apVM, uint32_t auiStackID, Unknown_Object* apSelf, Unknown_Form* arg1, Unknown_Form* arg2, Unknown_Param* arg3, Unknown_Param* arg4)
 {
     Unknown_Type* expected = BSScript_Object_pHandlePolicy->GetType();
     if (BSScript_Object_GetHandle(apSelf) != expected) {
@@ -1471,20 +1471,20 @@ struct Unknown_Form
     uint8_t formType;
 };
 
-class Unknown_Registry
+class IObjectHandlePolicy
 {
 public:
     virtual void Unk00() = 0;
-    virtual void Unk01() = 0;
-    virtual void Unk02() = 0;
-    virtual void Unk03() = 0;
-    virtual void Unk04() = 0;
-    virtual void Unk05() = 0;
+    virtual void HandleIsType() = 0;
+    virtual void GetHandleType() = 0;
+    virtual void IsHandleLoaded() = 0;
+    virtual void IsHandleObjectAvailable() = 0;
+    virtual void ShouldAttemptToCleanHandle() = 0;
     virtual void Unk06() = 0;
     virtual Unknown_Info* GetInfo(uint32_t formType, Unknown_Form* form) = 0;
 };
 
-class VirtualMachine
+class IVirtualMachine
 {
 public:
     virtual void Unk00() = 0;
@@ -1538,7 +1538,7 @@ public:
     virtual void Unk30() = 0;
     virtual void Unk31() = 0;
     virtual void Unk32() = 0;
-    virtual Unknown_Registry* GetObjectRegistry() = 0;
+    virtual IObjectHandlePolicy* GetObjectRegistry() = 0;
     virtual void Unk34() = 0;
     virtual void Unk35() = 0;
     virtual void Unk36() = 0;
@@ -1592,11 +1592,11 @@ class Unknown_TypeSource
 {
 public:
     virtual void Unk00() = 0;
-    virtual void Unk01() = 0;
-    virtual void Unk02() = 0;
-    virtual void Unk03() = 0;
-    virtual void Unk04() = 0;
-    virtual void Unk05() = 0;
+    virtual void HandleIsType() = 0;
+    virtual void GetHandleType() = 0;
+    virtual void IsHandleLoaded() = 0;
+    virtual void IsHandleObjectAvailable() = 0;
+    virtual void ShouldAttemptToCleanHandle() = 0;
     virtual Unknown_Type* GetType() = 0;
 };
 
@@ -1606,16 +1606,16 @@ class Unknown_Handler;
 extern Unknown_Handler* BSTSingletonSDMBase_pinstanceS_LOSEventHandler;
 extern const char str_Cannot_register_for_LOS_lost_events_with[];
 extern const char str_Cannot_register_for_LOS_lost_events_with_2[];
-void BSScript_IVirtualMachine_PostErrorToLogger_char_55_uint(VirtualMachine* vm, const char* text, uint32_t stackID, uint32_t severity);
+void BSScript_IVirtualMachine_PostErrorToLogger_char_55_uint(IVirtualMachine* vm, const char* text, uint32_t stackID, uint32_t severity);
 void GameScript_LOSEventHandler_RegisterForDirectLostLOSEvent(Unknown_Handler* handler, Unknown_Ref* ref, Unknown_Info* first, Unknown_Extra* firstExtra, Unknown_Info* second, Unknown_Extra* secondExtra);
 
-void GameScript_mem_ScriptObject_RegisterForDirectLOSLost(VirtualMachine* apVM, uint32_t auiStackID, Unknown_Object* apSelf, Unknown_Form* arg1, Unknown_Form* arg2, Unknown_Extra* arg3, Unknown_Extra* arg4)
+void GameScript_mem_ScriptObject_RegisterForDirectLOSLost(IVirtualMachine* apVM, uint32_t auiStackID, Unknown_Object* apSelf, Unknown_Form* arg1, Unknown_Form* arg2, Unknown_Extra* arg3, Unknown_Extra* arg4)
 {
     Unknown_Type* expected = BSScript_Object_pHandlePolicy->GetType();
     if (BSScript_Object_GetHandle(apSelf) != expected) {
         if (arg1) {
             if (arg2) {
-                Unknown_Registry* registry = apVM->GetObjectRegistry();
+                IObjectHandlePolicy* registry = apVM->GetObjectRegistry();
                 Unknown_Info* firstInfo = registry->GetInfo(arg1->formType, arg1);
                 Unknown_Info* secondInfo = registry->GetInfo(arg2->formType, arg2);
                 Unknown_Ref ref(apSelf);
@@ -1676,9 +1676,9 @@ struct CachedErrorMessageString : CachedErrorMessageBase
     BSFixedString cachedText;
 };
 
-class Unknown_TypeSource;
+class IObjectHandlePolicy;
 
-class VirtualMachine
+class IVirtualMachine
 {
 public:
     virtual void Unk00() = 0;
@@ -1732,7 +1732,7 @@ public:
     virtual void Unk30() = 0;
     virtual void Unk31() = 0;
     virtual void Unk32() = 0;
-    virtual Unknown_TypeSource* Unk33() = 0;
+    virtual IObjectHandlePolicy* Unk33() = 0;
     virtual void Unk34() = 0;
     virtual void Unk35() = 0;
     virtual void Unk36() = 0;
@@ -1782,7 +1782,7 @@ public:
     Unknown_Object* object;
 };
 
-class Unknown_TypeSource
+class IObjectHandlePolicy
 {
 public:
     virtual void Unk00() = 0;
@@ -1794,17 +1794,17 @@ public:
     virtual Unknown_Type* GetType() = 0;
 };
 
-extern Unknown_TypeSource* BSScript_Object_pHandlePolicy;
+extern IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 
 class Unknown;
 extern Unknown* BSTSingletonSDMBase_pinstanceS_DistanceEventHandler;
 extern const char str_Cannot_register_for_a_distance_less_than[];
 bool GameScript_DistanceEventHandler_ValidDistanceObject(Unknown* handler, Unknown_Type* type);
 void GameScript_DistanceEventHandler_RegisterForDistanceLessThanEvent(Unknown* handler, Unknown_Ref* ref, Unknown_Type* first, Unknown_Type* second, float distance);
-void GameScript_LogHandleError(Unknown_Type* type, const char* text, VirtualMachine* vm, uint32_t stackID, uint32_t severity);
-void BSScript_IVirtualMachine_PostErrorToLogger_char_72(VirtualMachine* vm, const char* text, uint32_t stackID, uint32_t severity);
+void GameScript_LogHandleError(Unknown_Type* type, const char* text, IVirtualMachine* vm, uint32_t stackID, uint32_t severity);
+void BSScript_IVirtualMachine_PostErrorToLogger_char_72(IVirtualMachine* vm, const char* text, uint32_t stackID, uint32_t severity);
 
-void GameScript_mem_ScriptObject_RegisterForDistanceLessThanEvent(VirtualMachine* apVM, uint32_t auiStackID, Unknown_Object* apSelf, Unknown_Object* arg1, Unknown_Object* arg2, float arg3)
+void GameScript_mem_ScriptObject_RegisterForDistanceLessThanEvent(IVirtualMachine* apVM, uint32_t auiStackID, Unknown_Object* apSelf, Unknown_Object* arg1, Unknown_Object* arg2, float arg3)
 {
     Unknown_Type* expected = BSScript_Object_pHandlePolicy->GetType();
     if (BSScript_Object_GetHandle(apSelf) != expected) {
@@ -1878,8 +1878,8 @@ struct CachedErrorMessageString : CachedErrorMessageBase
 };
 
 
-class Unknown_TypeSource;
-class VirtualMachine
+class IObjectHandlePolicy;
+class IVirtualMachine
 {
 public:
     virtual void Unk00() = 0;
@@ -1933,7 +1933,7 @@ public:
     virtual void Unk30() = 0;
     virtual void Unk31() = 0;
     virtual void Unk32() = 0;
-    virtual Unknown_TypeSource* Unk33() = 0;
+    virtual IObjectHandlePolicy* Unk33() = 0;
     virtual void Unk34() = 0;
     virtual void Unk35() = 0;
     virtual void Unk36() = 0;
@@ -1983,29 +1983,29 @@ public:
     Unknown_Object* object;
 };
 
-class Unknown_TypeSource
+class IObjectHandlePolicy
 {
 public:
     virtual void Unk00() = 0;
-    virtual void Unk01() = 0;
-    virtual void Unk02() = 0;
-    virtual void Unk03() = 0;
-    virtual void Unk04() = 0;
-    virtual void Unk05() = 0;
+    virtual void HandleIsType() = 0;
+    virtual void GetHandleType() = 0;
+    virtual void IsHandleLoaded() = 0;
+    virtual void IsHandleObjectAvailable() = 0;
+    virtual void ShouldAttemptToCleanHandle() = 0;
     virtual Unknown_Type* GetType() = 0;
 };
 
-extern Unknown_TypeSource* BSScript_Object_pHandlePolicy;
+extern IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 
 
 class Unknown;
 extern Unknown* BSTSingletonSDMBase_pinstanceS_DistanceEventHandler;
 bool GameScript_DistanceEventHandler_ValidDistanceObject(Unknown* handler, Unknown_Type* type);
 void GameScript_DistanceEventHandler_RegisterForDistanceGreaterThanEvent(Unknown* handler, Unknown_Ref* ref, Unknown_Type* first, Unknown_Type* second, float distance);
-void GameScript_LogHandleError(Unknown_Type* type, const char* text, VirtualMachine* vm, uint32_t stackID, uint32_t severity);
-void BSScript_IVirtualMachine_PostErrorToLogger_char_75(VirtualMachine* vm, const char* text, uint32_t stackID, uint32_t severity);
+void GameScript_LogHandleError(Unknown_Type* type, const char* text, IVirtualMachine* vm, uint32_t stackID, uint32_t severity);
+void BSScript_IVirtualMachine_PostErrorToLogger_char_75(IVirtualMachine* vm, const char* text, uint32_t stackID, uint32_t severity);
 
-void GameScript_mem_ScriptObject_RegisterForDistanceGreaterThanEvent(VirtualMachine* apVM, uint32_t auiStackID, Unknown_Object* apSelf, Unknown_Object* arg1, Unknown_Object* arg2, float arg3)
+void GameScript_mem_ScriptObject_RegisterForDistanceGreaterThanEvent(IVirtualMachine* apVM, uint32_t auiStackID, Unknown_Object* apSelf, Unknown_Object* arg1, Unknown_Object* arg2, float arg3)
 {
     Unknown_Type* expected = BSScript_Object_pHandlePolicy->GetType();
     if (BSScript_Object_GetHandle(apSelf) != expected) {
@@ -2357,7 +2357,7 @@ struct CachedErrorMessageString : CachedErrorMessageBase
     BSFixedString cachedText;
 };
 
-class VirtualMachine
+class IVirtualMachine
 {
 public:
     virtual void Unk00() = 0;
@@ -2461,25 +2461,25 @@ public:
     Unknown_Object* object;
 };
 
-class Unknown_TypeSource
+class IObjectHandlePolicy
 {
 public:
     virtual void Unk00() = 0;
-    virtual void Unk01() = 0;
-    virtual void Unk02() = 0;
-    virtual void Unk03() = 0;
-    virtual void Unk04() = 0;
-    virtual void Unk05() = 0;
+    virtual void HandleIsType() = 0;
+    virtual void GetHandleType() = 0;
+    virtual void IsHandleLoaded() = 0;
+    virtual void IsHandleObjectAvailable() = 0;
+    virtual void ShouldAttemptToCleanHandle() = 0;
     virtual Unknown_Type* GetType() = 0;
 };
 
-extern Unknown_TypeSource* BSScript_Object_pHandlePolicy;
+extern IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 
 class Unknown;
 extern Unknown* BSTSingletonSDMBase_pinstanceS_MenuEventHandler;
 void GameScript_MenuEventHandler_RegisterForLooksMenuEvent(Unknown* handler, Unknown_Ref* ref);
 
-void GameScript_mem_ScriptObject_RegisterForLooksMenuEvent(VirtualMachine* apVM, uint32_t auiStackID, Unknown_Object* apSelf)
+void GameScript_mem_ScriptObject_RegisterForLooksMenuEvent(IVirtualMachine* apVM, uint32_t auiStackID, Unknown_Object* apSelf)
 {
     Unknown_Type* expected = BSScript_Object_pHandlePolicy->GetType();
     if (BSScript_Object_GetHandle(apSelf) != expected) {
@@ -2551,7 +2551,7 @@ struct CachedErrorMessageText : CachedErrorMessageBase
 
 class Unknown_Arg;
 
-class VirtualMachine
+class IVirtualMachine
 {
 public:
     virtual void Unk00() = 0;
@@ -2655,19 +2655,19 @@ public:
     Unknown_Object* object;
 };
 
-class Unknown_TypeSource
+class IObjectHandlePolicy
 {
 public:
     virtual void Unk00() = 0;
-    virtual void Unk01() = 0;
-    virtual void Unk02() = 0;
-    virtual void Unk03() = 0;
-    virtual void Unk04() = 0;
-    virtual void Unk05() = 0;
+    virtual void HandleIsType() = 0;
+    virtual void GetHandleType() = 0;
+    virtual void IsHandleLoaded() = 0;
+    virtual void IsHandleObjectAvailable() = 0;
+    virtual void ShouldAttemptToCleanHandle() = 0;
     virtual Unknown_Type* GetType() = 0;
 };
 
-extern Unknown_TypeSource* BSScript_Object_pHandlePolicy;
+extern IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 
@@ -2677,7 +2677,7 @@ bool GameScript_MenuEventHandler_ValidMenuName(Unknown* handler, Unknown_Arg* me
 void GameScript_MenuEventHandler_RegisterForMenuOpenCloseEvent(Unknown* handler, Unknown_Ref* ref, Unknown_Arg* menuName);
 const char* BSFixedString_QString(Unknown_Arg* menuName);
 
-void GameScript_mem_ScriptObject_RegisterForMenuOpenCloseEvent(VirtualMachine* apVM, uint32_t auiStackID, Unknown_Object* apSelf, Unknown_Arg* arg1)
+void GameScript_mem_ScriptObject_RegisterForMenuOpenCloseEvent(IVirtualMachine* apVM, uint32_t auiStackID, Unknown_Object* apSelf, Unknown_Arg* arg1)
 {
     Unknown_Type* expected = BSScript_Object_pHandlePolicy->GetType();
     if (BSScript_Object_GetHandle(apSelf) != expected) {
@@ -2742,7 +2742,7 @@ struct CachedErrorMessageString : CachedErrorMessageBase
 };
 
 
-class VirtualMachine
+class IVirtualMachine
 {
 public:
     virtual void Unk00() = 0;
@@ -2846,25 +2846,25 @@ public:
     Unknown_Object* object;
 };
 
-class Unknown_TypeSource
+class IObjectHandlePolicy
 {
 public:
     virtual void Unk00() = 0;
-    virtual void Unk01() = 0;
-    virtual void Unk02() = 0;
-    virtual void Unk03() = 0;
-    virtual void Unk04() = 0;
-    virtual void Unk05() = 0;
+    virtual void HandleIsType() = 0;
+    virtual void GetHandleType() = 0;
+    virtual void IsHandleLoaded() = 0;
+    virtual void IsHandleObjectAvailable() = 0;
+    virtual void ShouldAttemptToCleanHandle() = 0;
     virtual Unknown_Type* GetType() = 0;
 };
 
-extern Unknown_TypeSource* BSScript_Object_pHandlePolicy;
+extern IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 
 class Unknown;
 extern Unknown* BSTSingletonSDMBase_pinstanceS_SleepEventHandler;
 void GameScript_SleepEventHandler_RegisterObjForEvents(Unknown* handler, Unknown_Ref* ref);
 
-void GameScript_mem_ScriptObject_RegisterForPlayerSleep(VirtualMachine* apVM, uint32_t auiStackID, Unknown_Object* apSelf)
+void GameScript_mem_ScriptObject_RegisterForPlayerSleep(IVirtualMachine* apVM, uint32_t auiStackID, Unknown_Object* apSelf)
 {
     Unknown_Type* expected = BSScript_Object_pHandlePolicy->GetType();
     if (BSScript_Object_GetHandle(apSelf) != expected) {
@@ -2922,7 +2922,7 @@ struct CachedErrorMessageString : CachedErrorMessageBase
 
 class Unknown_Arg;
 
-class VirtualMachine
+class IVirtualMachine
 {
 public:
     virtual void Unk00() = 0;
@@ -3026,25 +3026,25 @@ public:
     Unknown_Object* object;
 };
 
-class Unknown_TypeSource
+class IObjectHandlePolicy
 {
 public:
     virtual void Unk00() = 0;
-    virtual void Unk01() = 0;
-    virtual void Unk02() = 0;
-    virtual void Unk03() = 0;
-    virtual void Unk04() = 0;
-    virtual void Unk05() = 0;
+    virtual void HandleIsType() = 0;
+    virtual void GetHandleType() = 0;
+    virtual void IsHandleLoaded() = 0;
+    virtual void IsHandleObjectAvailable() = 0;
+    virtual void ShouldAttemptToCleanHandle() = 0;
     virtual Unknown_Type* GetType() = 0;
 };
 
-extern Unknown_TypeSource* BSScript_Object_pHandlePolicy;
+extern IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 
 class Unknown;
 extern Unknown* BSTSingletonSDMBase_pinstanceS_TeleportEventHandler;
 void GameScript_TeleportEventHandler_RegisterObjForEvents(Unknown* handler, Unknown_Ref* ref);
 
-void GameScript_mem_ScriptObject_RegisterForPlayerTeleport(VirtualMachine* apVM, uint32_t auiStackID, Unknown_Object* apSelf)
+void GameScript_mem_ScriptObject_RegisterForPlayerTeleport(IVirtualMachine* apVM, uint32_t auiStackID, Unknown_Object* apSelf)
 {
     Unknown_Type* expected = BSScript_Object_pHandlePolicy->GetType();
     if (BSScript_Object_GetHandle(apSelf) != expected) {
@@ -3101,7 +3101,7 @@ struct CachedErrorMessageString : CachedErrorMessageBase
 };
 
 
-class VirtualMachine
+class IVirtualMachine
 {
 public:
     virtual void Unk00() = 0;
@@ -3205,7 +3205,7 @@ public:
     Unknown_Object* object;
 };
 
-class Unknown_TypeSource
+class IObjectHandlePolicy
 {
 public:
     virtual void Unk00() = 0;
@@ -3217,13 +3217,13 @@ public:
     virtual Unknown_Type* GetType() = 0;
 };
 
-extern Unknown_TypeSource* BSScript_Object_pHandlePolicy;
+extern IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 
 class Unknown;
 extern Unknown* BSTSingletonSDMBase_pinstanceS_WaitEventHandler;
 void GameScript_WaitEventHandler_RegisterObjForEvents(Unknown* handler, Unknown_Ref* ref);
 
-void GameScript_mem_ScriptObject_RegisterForPlayerWait(VirtualMachine* apVM, uint32_t auiStackID, Unknown_Object* apSelf)
+void GameScript_mem_ScriptObject_RegisterForPlayerWait(IVirtualMachine* apVM, uint32_t auiStackID, Unknown_Object* apSelf)
 {
     Unknown_Type* expected = BSScript_Object_pHandlePolicy->GetType();
     if (BSScript_Object_GetHandle(apSelf) != expected) {
@@ -3524,7 +3524,7 @@ struct CachedErrorMessageLambda : CachedErrorMessageBase
     BSFixedString cachedText;
 };
 
-class VirtualMachine
+class IVirtualMachine
 {
 public:
     virtual void Unk00() = 0;
@@ -3628,25 +3628,25 @@ public:
     Unknown_Object* object;
 };
 
-class Unknown_TypeSource
+class IObjectHandlePolicy
 {
 public:
     virtual void Unk00() = 0;
-    virtual void Unk01() = 0;
-    virtual void Unk02() = 0;
-    virtual void Unk03() = 0;
-    virtual void Unk04() = 0;
-    virtual void Unk05() = 0;
+    virtual void HandleIsType() = 0;
+    virtual void GetHandleType() = 0;
+    virtual void IsHandleLoaded() = 0;
+    virtual void IsHandleObjectAvailable() = 0;
+    virtual void ShouldAttemptToCleanHandle() = 0;
     virtual Unknown_Type* GetType() = 0;
 };
 
-extern Unknown_TypeSource* BSScript_Object_pHandlePolicy;
+extern IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 
 class Unknown;
 extern Unknown* BSTSingletonSDMBase_pinstanceS_TrackedStatsEventHandler;
 bool GameScript_TrackedStatsEventHandler_RegisterObjForEvent(Unknown* handler, Unknown_Ref* ref, Unknown_Arg* argument, uint32_t flags);
 
-void GameScript_mem_ScriptObject_RegisterForTrackedStatsEvent(VirtualMachine* apVM, uint32_t auiStackID, Unknown_Object* apSelf, Unknown_Arg* arg1, uint32_t arg2)
+void GameScript_mem_ScriptObject_RegisterForTrackedStatsEvent(IVirtualMachine* apVM, uint32_t auiStackID, Unknown_Object* apSelf, Unknown_Arg* arg1, uint32_t arg2)
 {
     Unknown_Type* expected = BSScript_Object_pHandlePolicy->GetType();
     if (BSScript_Object_GetHandle(apSelf) != expected) {
@@ -4033,7 +4033,7 @@ struct CachedErrorMessageString : CachedErrorMessageBase
 
 class Unknown_Arg;
 
-class VirtualMachine
+class IVirtualMachine
 {
 public:
     virtual void Unk00() = 0;
@@ -4137,25 +4137,25 @@ public:
     Unknown_Object* object;
 };
 
-class Unknown_TypeSource
+class IObjectHandlePolicy
 {
 public:
     virtual void Unk00() = 0;
-    virtual void Unk01() = 0;
-    virtual void Unk02() = 0;
-    virtual void Unk03() = 0;
-    virtual void Unk04() = 0;
-    virtual void Unk05() = 0;
+    virtual void HandleIsType() = 0;
+    virtual void GetHandleType() = 0;
+    virtual void IsHandleLoaded() = 0;
+    virtual void IsHandleObjectAvailable() = 0;
+    virtual void ShouldAttemptToCleanHandle() = 0;
     virtual Unknown_Type* GetType() = 0;
 };
 
-extern Unknown_TypeSource* BSScript_Object_pHandlePolicy;
+extern IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 
 class Unknown;
 extern Unknown* BSTSingletonSDMBase_pinstanceS_TimerEventHandler;
 void GameScript_TimerEventHandler_StartTimer(Unknown* timers, float interval, uint32_t timerID, Unknown_Ref* ref);
 
-void GameScript_mem_ScriptObject_StartTimer(VirtualMachine* apVM, uint32_t auiStackID, Unknown_Object* apSelf, float arg1, uint32_t arg2)
+void GameScript_mem_ScriptObject_StartTimer(IVirtualMachine* apVM, uint32_t auiStackID, Unknown_Object* apSelf, float arg1, uint32_t arg2)
 {
     Unknown_Type* expected = BSScript_Object_pHandlePolicy->GetType();
     if (BSScript_Object_GetHandle(apSelf) != expected) {
@@ -4410,7 +4410,7 @@ struct CachedErrorMessageString : CachedErrorMessageBase
 };
 
 
-class VirtualMachine
+class IVirtualMachine
 {
 public:
     virtual void Unk00() = 0;
@@ -4535,7 +4535,7 @@ class Unknown;
 extern Unknown* BSTSingletonSDMBase_pinstanceS_AnimCallbackMgr;
 void GameScript_AnimCallbackMgr_RemoveEvent(Unknown* handler, const AnimEvent& key, Unknown_Ref& ref);
 
-void GameScript_mem_ScriptObject_UnregisterForAnimationEvent(VirtualMachine* apVM, uint32_t auiStackID, Unknown_Object* apSelf, Unknown_Form* form, const BSFixedString& arg2)
+void GameScript_mem_ScriptObject_UnregisterForAnimationEvent(IVirtualMachine* apVM, uint32_t auiStackID, Unknown_Object* apSelf, Unknown_Form* form, const BSFixedString& arg2)
 {
     if (form) {
         Unknown_Ref ref(apSelf);
@@ -4593,7 +4593,7 @@ struct CachedErrorMessageString : CachedErrorMessageBase
 };
 
 
-class VirtualMachine
+class IVirtualMachine
 {
 public:
     virtual void Unk00() = 0;
@@ -4700,7 +4700,7 @@ class Unknown;
 extern Unknown* BSTSingletonSDMBase_pinstanceS_CustomEventHandler;
 void GameScript_CustomEventHandler_UnregisterForCustomEvent(Unknown* handler, Unknown_Ref* target, Unknown_Arg* argument, Unknown_Ref* source);
 
-void GameScript_mem_ScriptObject_UnregisterForCustomEvent(VirtualMachine* apVM, uint32_t auiStackID, Unknown_Object* apSelf, Unknown_Object* target, Unknown_Arg* arg2)
+void GameScript_mem_ScriptObject_UnregisterForCustomEvent(IVirtualMachine* apVM, uint32_t auiStackID, Unknown_Object* apSelf, Unknown_Object* target, Unknown_Arg* arg2)
 {
     if (target) {
         Unknown_Ref sourceRef(apSelf);
@@ -4760,9 +4760,9 @@ struct CachedErrorMessageString : CachedErrorMessageBase
 
 
 class Unknown_Type;
-class Unknown_TypeSource;
+class IObjectHandlePolicy;
 
-class VirtualMachine
+class IVirtualMachine
 {
 public:
     virtual void Unk00() = 0;
@@ -4816,7 +4816,7 @@ public:
     virtual void Unk30() = 0;
     virtual void Unk31() = 0;
     virtual void Unk32() = 0;
-    virtual Unknown_TypeSource* GetTypeSource() = 0;
+    virtual IObjectHandlePolicy* GetTypeSource() = 0;
     virtual void Unk34() = 0;
     virtual void Unk35() = 0;
     virtual void Unk36() = 0;
@@ -4864,15 +4864,15 @@ public:
     Unknown_Object* object;
 };
 
-class Unknown_TypeSource
+class IObjectHandlePolicy
 {
 public:
     virtual void Unk00() = 0;
-    virtual void Unk01() = 0;
-    virtual void Unk02() = 0;
-    virtual void Unk03() = 0;
-    virtual void Unk04() = 0;
-    virtual void Unk05() = 0;
+    virtual void HandleIsType() = 0;
+    virtual void GetHandleType() = 0;
+    virtual void IsHandleLoaded() = 0;
+    virtual void IsHandleObjectAvailable() = 0;
+    virtual void ShouldAttemptToCleanHandle() = 0;
     virtual Unknown_Type* GetType() = 0;
 };
 
@@ -4894,7 +4894,7 @@ static uint32_t ToState(int32_t value)
     return value == 0 ? 2 : 1;
 }
 
-void GameScript_mem_ScriptObject_UnregisterForHitEvent(VirtualMachine* apVM, uint32_t auiStackID, Unknown_Object* apSelf, Unknown_Form* form,
+void GameScript_mem_ScriptObject_UnregisterForHitEvent(IVirtualMachine* apVM, uint32_t auiStackID, Unknown_Object* apSelf, Unknown_Form* form,
                    Unknown_Form* arg2, Unknown_Arg* arg3, Unknown_Arg* arg4,
                    int32_t arg5, int32_t arg6, int32_t arg7, int32_t arg8, bool arg9)
 {
@@ -4958,9 +4958,9 @@ struct CachedErrorMessageString : CachedErrorMessageBase
 };
 
 class Unknown_Arg;
-class Unknown_TypeSource;
+class IObjectHandlePolicy;
 
-class VirtualMachine
+class IVirtualMachine
 {
 public:
     virtual void Unk00() = 0;
@@ -5014,7 +5014,7 @@ public:
     virtual void Unk30() = 0;
     virtual void Unk31() = 0;
     virtual void Unk32() = 0;
-    virtual Unknown_TypeSource* Unk33() = 0;
+    virtual IObjectHandlePolicy* Unk33() = 0;
     virtual void Unk34() = 0;
     virtual void Unk35() = 0;
     virtual void Unk36() = 0;
@@ -5064,15 +5064,15 @@ public:
     Unknown_Object* object;
 };
 
-class Unknown_TypeSource
+class IObjectHandlePolicy
 {
 public:
     virtual void Unk00() = 0;
-    virtual void Unk01() = 0;
-    virtual void Unk02() = 0;
-    virtual void Unk03() = 0;
-    virtual void Unk04() = 0;
-    virtual void Unk05() = 0;
+    virtual void HandleIsType() = 0;
+    virtual void GetHandleType() = 0;
+    virtual void IsHandleLoaded() = 0;
+    virtual void IsHandleObjectAvailable() = 0;
+    virtual void ShouldAttemptToCleanHandle() = 0;
     virtual Unknown_Type* GetType() = 0;
 };
 
@@ -5081,7 +5081,7 @@ class Unknown;
 extern Unknown* BSTSingletonSDMBase_pinstanceS_CombatEventHandler;
 void GameScript_CombatEventHandler_UnregisterForMagicEffectApplyEvent(Unknown* handler, Unknown_Ref* ref, Unknown_Type* type, Unknown_Type* baseType, Unknown_Arg* argument, bool flag);
 
-void GameScript_mem_ScriptObject_UnregisterForMagicEffectApplyEvent(VirtualMachine* apVM, uint32_t auiStackID, Unknown_Object* apSelf, Unknown_Object* typeObject, Unknown_Object* arg2, Unknown_Arg* arg3, bool arg4)
+void GameScript_mem_ScriptObject_UnregisterForMagicEffectApplyEvent(IVirtualMachine* apVM, uint32_t auiStackID, Unknown_Object* apSelf, Unknown_Object* typeObject, Unknown_Object* arg2, Unknown_Arg* arg3, bool arg4)
 {
     if (typeObject) {
         Unknown_Type* baseType;
@@ -5144,7 +5144,7 @@ struct CachedErrorMessageString : CachedErrorMessageBase
 
 class Unknown_Arg;
 
-class VirtualMachine
+class IVirtualMachine
 {
 public:
     virtual void Unk00() = 0;
@@ -5254,7 +5254,7 @@ bool GameScript_MenuEventHandler_ValidMenuName(Unknown* handler, Unknown_Arg* me
 void GameScript_MenuEventHandler_UnregisterForMenuOpenCloseEvent(Unknown* handler, Unknown_Ref* ref, Unknown_Arg* menuName);
 const char* BSFixedString_QString(Unknown_Arg* menuName);
 
-void GameScript_mem_ScriptObject_UnregisterForMenuOpenCloseEvent(VirtualMachine* apVM, uint32_t auiStackID, Unknown_Object* apSelf, Unknown_Arg* arg1)
+void GameScript_mem_ScriptObject_UnregisterForMenuOpenCloseEvent(IVirtualMachine* apVM, uint32_t auiStackID, Unknown_Object* apSelf, Unknown_Arg* arg1)
 {
     Unknown* handler = BSTSingletonSDMBase_pinstanceS_MenuEventHandler;
     if (GameScript_MenuEventHandler_ValidMenuName(handler, arg1)) {
@@ -5459,7 +5459,7 @@ struct CachedErrorMessageString : CachedErrorMessageBase
 };
 
 
-class VirtualMachine
+class IVirtualMachine
 {
 public:
     virtual void Unk00() = 0;
@@ -5568,7 +5568,7 @@ extern Unknown* BSTSingletonSDMBase_pinstanceS_CombatEventHandler;
 extern const char str_Cannot_unregister_for_a_radiation_damage[];
 void GameScript_CombatEventHandler_UnregisterForRadiationDamageEvent(Unknown* handler, Unknown_Ref* ref, Unknown_Type* type);
 
-void GameScript_mem_ScriptObject_UnregisterForRadiationDamageEvent(VirtualMachine* apVM, uint32_t auiStackID, Unknown_Object* apSelf, Unknown_Object* source)
+void GameScript_mem_ScriptObject_UnregisterForRadiationDamageEvent(IVirtualMachine* apVM, uint32_t auiStackID, Unknown_Object* apSelf, Unknown_Object* source)
 {
     if (source) {
         Unknown_Ref ref(apSelf);
@@ -5628,7 +5628,7 @@ class Unknown_Arg;
 class Unknown_Type;
 class Unknown_Ref;
 
-class VirtualMachine
+class IVirtualMachine
 {
 public:
     virtual void Unk00() = 0;
@@ -5733,7 +5733,7 @@ public:
 };
 
 
-void GameScript_mem_ScriptObject_UnregisterForRemoteEvent(VirtualMachine* apVM, uint32_t auiStackID, Unknown_Object* apSelf, Unknown_Object* typeSource, Unknown_Arg* arg2)
+void GameScript_mem_ScriptObject_UnregisterForRemoteEvent(IVirtualMachine* apVM, uint32_t auiStackID, Unknown_Object* apSelf, Unknown_Object* typeSource, Unknown_Arg* arg2)
 {
     if (typeSource) {
         Unknown_Type* type = BSScript_Object_GetHandle(typeSource);

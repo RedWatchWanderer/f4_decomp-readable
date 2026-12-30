@@ -5,15 +5,15 @@
 struct File
 {
     virtual int32_t unk00() = 0;
-    virtual int32_t unk08() = 0;
-    virtual int32_t unk10() = 0;
-    virtual int32_t unk18() = 0;
-    virtual int32_t unk20() = 0;
-    virtual int32_t unk28() = 0;
-    virtual int32_t unk30() = 0;
-    virtual int32_t unk38() = 0;
-    virtual int32_t unk40() = 0;
-    virtual int32_t unk48() = 0;
+    virtual int32_t GetFilePath() = 0;
+    virtual int32_t IsValid() = 0;
+    virtual int32_t IsWritable() = 0;
+    virtual int32_t Tell() = 0;
+    virtual int32_t LTell() = 0;
+    virtual int32_t GetLength() = 0;
+    virtual int32_t LGetLength() = 0;
+    virtual int32_t GetErrorCode() = 0;
+    virtual int32_t Write() = 0;
     virtual int32_t read(void* dest, int32_t count) = 0;
 };
 
@@ -21,7 +21,7 @@ struct Stream
 {
     uint8_t unk00[0x20];
     File* pInput;
-    uint8_t unk28[0x24];
+    uint8_t LTell[0x24];
     uint32_t Pos;
     uint32_t DataSize;
     uint32_t FilePos;
@@ -42,7 +42,7 @@ bool Stream::PopulateBuffer(int32_t size)
         File* initialSource = stream->pInput;
         if (initialSource != nullptr)
         {
-            int32_t value = initialSource->unk20();
+            int32_t value = initialSource->Tell();
             stream->ResyncFile = false;
             stream->FilePos = value;
         }

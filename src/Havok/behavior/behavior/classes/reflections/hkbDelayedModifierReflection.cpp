@@ -18,14 +18,14 @@ void finishLoadedObjecthkbDelayedModifier(void* apThis)
 namespace ns_cleanupLoadedObjecthkbDelayedModifier {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkbDelayedModifier;
 
-struct Object
+struct hkbDelayedModifier
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbDelayedModifier(Object* p)
+void cleanupLoadedObjecthkbDelayedModifier(hkbDelayedModifier* p)
 {
     p->vf0(0);
 }

@@ -28,14 +28,14 @@ void finishLoadedObjecthclSimClothPose(uint64_t p)
 namespace ns_cleanupLoadedObjecthclSimClothPose {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hclSimClothPose;
 
-struct Object
+struct hclSimClothPose
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthclSimClothPose(Object* p)
+void cleanupLoadedObjecthclSimClothPose(hclSimClothPose* p)
 {
     p->vf0(0);
 }

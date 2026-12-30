@@ -211,13 +211,13 @@ struct RefrOrInv {
     uint64_t f10;
 };
 
-struct Policy {
+struct IObjectHandlePolicy {
     virtual void v0();
     virtual bool IsValidHandle(uint32_t kind, uint64_t handle);
 };
 
 extern "C" {
-    extern Policy* BSScript_Object_pHandlePolicy;
+    extern IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
     void GameScript_RefrOrInventoryObj_ctor_BGSGameScriptInventoryObj(RefrOrInv* self);
     uint32_t BSScript_TypeInfo_GetRawType(const Variable* var);
     void** BSScript_Variable_AsObjectReference(const Variable* var);
@@ -1011,13 +1011,13 @@ struct RefrOrInv_141437980 {
     uint64_t f10;
 };
 
-struct Policy_141437980 {
+struct IObjectHandlePolicy {
     virtual void v0();
     virtual bool IsValidHandle(uint32_t kind, uint64_t handle);
 };
 
 extern "C" {
-    extern Policy_141437980* BSScript_Object_pHandlePolicy;
+    extern IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
     void GameScript_RefrOrInventoryObj_ctor_BGSGameScriptInventoryObj(RefrOrInv_141437980* self);
     uint32_t BSScript_TypeInfo_GetRawType(const Variable_141437980* var);
     void** BSScript_Variable_AsObjectReference(const Variable_141437980* var);
@@ -2654,7 +2654,7 @@ struct ObjectRefHandle {
 extern ObjectRefHandle BSUntypedPointerHandle_21_5_hNull;
 
 // Virtual interface of a delay functor (slot 0 destroys it).
-class DelayFunctorInterface {
+class DelayFunctor {
 public:
     virtual void* DeleteThis(uint32_t auiFlags);
 };
@@ -2675,9 +2675,9 @@ struct DelayFunctorBase {
 struct DisableFunctor : DelayFunctorBase {
     ObjectRefHandle targetHandle;
     bool fadeOut;
-    void* unk20;
+    void* pVM_pPtr;
 
-    DisableFunctor() : DelayFunctorBase(GameScript_DisableFunctor_vftable), targetHandle(BSUntypedPointerHandle_21_5_hNull), fadeOut(false), unk20(0) {}
+    DisableFunctor() : DelayFunctorBase(GameScript_DisableFunctor_vftable), targetHandle(BSUntypedPointerHandle_21_5_hNull), fadeOut(false), pVM_pPtr(0) {}
 };
 
 struct DelayFunctorPointer {
@@ -2692,7 +2692,7 @@ struct DelayFunctorPointer {
     ~DelayFunctorPointer()
     {
         if (pPtr && _InterlockedDecrement(&pPtr->refCount) == 0)
-            reinterpret_cast<DelayFunctorInterface*>(pPtr)->DeleteThis(1);
+            reinterpret_cast<DelayFunctor*>(pPtr)->DeleteThis(1);
     }
 
     DelayFunctorPointer& operator=(DelayFunctorBase* object)
@@ -4631,7 +4631,7 @@ void* UnpackScriptForm(const void* akVar) {
 
 // @f4 0x14143b490
 namespace ns_BSScript_TypeTraits_ActorValueInfo_ExtractFromVariable_BGSTESObjectREFRBindings {
-struct IHandler {
+struct IObjectHandlePolicy {
     virtual bool Unk00();
     virtual bool Accept(int id, void* data);
     virtual bool Unk10();
@@ -4647,7 +4647,7 @@ struct IHandler {
     virtual void* Commit(int id, void* data);
 };
 
-extern IHandler* BSScript_Object_pHandlePolicy;
+extern IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 extern int BSScript_TypeInfo_GetRawType(void* self);
 extern void** BSScript_Variable_AsObjectReference(void* self);
 extern void* BSScript_Object_GetHandle(void* self);
@@ -18038,17 +18038,17 @@ union ScriptType
     uint64_t encoded;
 };
 
-struct TypeInfo
+struct ObjectTypeInfo
 {
-    virtual ~TypeInfo();
-    long references;
+    virtual ~ObjectTypeInfo();
+    long uiRefCount;
 };
 
 struct TypeRegistry;
 struct TypeRegistryDispatch
 {
     void* reserved[9];
-    bool (*findType)(TypeRegistry* registry, uint32_t formType, TypeInfo** result);
+    bool (*findType)(TypeRegistry* registry, uint32_t formType, ObjectTypeInfo** result);
 };
 
 struct TypeRegistry
@@ -18056,11 +18056,11 @@ struct TypeRegistry
     TypeRegistryDispatch* dispatch;
 };
 
-ScriptType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(ScriptType* result, TypeInfo* const* info, bool isArray);
+ScriptType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(ScriptType* result, ObjectTypeInfo* const* info, bool isArray);
 
 ScriptType* BSScript_TypeTraits_BGSMessage_QTypeInfo_BGSTESObjectREFRBindings(ScriptType* result, TypeRegistry* registry)
 {
-    TypeInfo* info = 0;
+    ObjectTypeInfo* info = 0;
     ScriptType resolvedType;
     ScriptType fallbackType;
     const ScriptType* selection;
@@ -18076,8 +18076,8 @@ ScriptType* BSScript_TypeTraits_BGSMessage_QTypeInfo_BGSTESObjectREFRBindings(Sc
     }
     *result = *selection;
 
-    TypeInfo* retainedInfo = info;
-    if (retainedInfo && !_InterlockedDecrement(&retainedInfo->references))
+    ObjectTypeInfo* retainedInfo = info;
+    if (retainedInfo && !_InterlockedDecrement(&retainedInfo->uiRefCount))
         delete retainedInfo;
     return result;
 }
@@ -18197,10 +18197,10 @@ uint64_t* BSScript_TypeTraits_TESKey_QTypeInfo_BGSTESObjectREFRBindings(uint64_t
 
 // @f4 0x141444470
 namespace ns_BSScript_TypeTraits_TESObjectCELL_QTypeInfo_BGSTESObjectREFRBindings {
-class Counted
+class ObjectTypeInfo
 {
 public:
-    virtual ~Counted();
+    virtual ~ObjectTypeInfo();
 
     volatile long refCount;     // 0x08
 };
@@ -18221,25 +18221,25 @@ class IVirtualMachine
 {
 public:
     virtual void Unknown00();
-    virtual void Unknown08();
-    virtual void Unknown10();
-    virtual void Unknown18();
-    virtual void Unknown20();
-    virtual void Unknown28();
-    virtual void Unknown30();
-    virtual void Unknown38();
+    virtual void SetLoader();
+    virtual void SetLinkedCallback();
+    virtual void Update();
+    virtual void UpdateTasklets();
+    virtual void SetOverstressed();
+    virtual void IsCompletelyFrozen();
+    virtual void RegisterObjectType();
     virtual void Unknown40();
-    virtual bool GetObject(uint32_t id, Counted** object);   // 0x48
+    virtual bool GetObject(uint32_t id, ObjectTypeInfo** object);   // 0x48
 };
 
-Value BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(Counted** object, uint32_t flags);
+Value BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(ObjectTypeInfo** object, uint32_t flags);
 
 // Fetches object 0x3F from the source as a value (type 1 when it has none).
 Value BSScript_TypeTraits_TESObjectCELL_QTypeInfo_BGSTESObjectREFRBindings(IVirtualMachine* arVM)
 {
-    Counted* pobjType = 0;
+    ObjectTypeInfo* pobjType = 0;
     Value result = arVM->GetObject(0x3f, &pobjType) ? BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&pobjType, 0) : Value(1);
-    Counted* held = pobjType;
+    ObjectTypeInfo* held = pobjType;
     if (held && _InterlockedDecrement(&held->refCount) == 0)
         delete held;
     return result;
@@ -18249,12 +18249,12 @@ Value BSScript_TypeTraits_TESObjectCELL_QTypeInfo_BGSTESObjectREFRBindings(IVirt
 // @f4 0x1414444f0
 namespace ns_BSScript_TypeTraits_TESTopic_QTypeInfo {
 // Counted object; the last release deletes it.
-class CountedObject
+class ObjectTypeInfo
 {
 public:
-    virtual ~CountedObject();
+    virtual ~ObjectTypeInfo();
 
-    long refCount;  // 0x08
+    long uiRefCount;  // 0x08
 };
 
 // Status value returned by the lookup.
@@ -18270,26 +18270,26 @@ class IVirtualMachine
 {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
+    virtual void SetLoader();
+    virtual void SetLinkedCallback();
+    virtual void Update();
+    virtual void UpdateTasklets();
+    virtual void SetOverstressed();
+    virtual void IsCompletelyFrozen();
+    virtual void RegisterObjectType();
     virtual void Unk08();
-    virtual bool Find(uint32_t type, CountedObject** entry);
+    virtual bool Find(uint32_t type, ObjectTypeInfo** entry);
 };
 
-LookupStatus BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(CountedObject** entry, uint32_t flags);
+LookupStatus BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(ObjectTypeInfo** entry, uint32_t flags);
 
 // Looks up the type 0x4e entry and returns its status, or status 1 when there is none.
 LookupStatus BSScript_TypeTraits_TESTopic_QTypeInfo(IVirtualMachine* arVM)
 {
-    CountedObject* pobjType = 0;
+    ObjectTypeInfo* pobjType = 0;
     LookupStatus status = arVM->Find(0x4e, &pobjType) ? BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&pobjType, 0) : LookupStatus(1);
-    CountedObject* object = pobjType;
-    if (object && _InterlockedDecrement(&object->refCount) == 0)
+    ObjectTypeInfo* object = pobjType;
+    if (object && _InterlockedDecrement(&object->uiRefCount) == 0)
         delete object;
     return status;
 }
@@ -18437,22 +18437,22 @@ uint64_t* BSScript_TypeTraits_BGSVoiceType_QTypeInfo_BGSTESObjectREFRBindings(ui
 
 // @f4 0x1414447f0
 namespace ns_BSScript_TypeTraits_TESKey_QTypeInfo_BGSTESObjectREFRBindings_2 {
-struct RefCountedEntry {
+struct ObjectTypeInfo {
 	virtual void DeleteThis(uint32_t flags);
-	long refCount;
+	long uiRefCount;
 };
 
 struct IVirtualMachine {
 	virtual void Unk00();
-	virtual void Unk01();
-	virtual void Unk02();
-	virtual void Unk03();
-	virtual void Unk04();
-	virtual void Unk05();
-	virtual void Unk06();
-	virtual void Unk07();
+	virtual void SetLoader();
+	virtual void SetLinkedCallback();
+	virtual void Update();
+	virtual void UpdateTasklets();
+	virtual void SetOverstressed();
+	virtual void IsCompletelyFrozen();
+	virtual void RegisterObjectType();
 	virtual void Unk08();
-	virtual bool GetEntry(uint32_t id, RefCountedEntry** out);
+	virtual bool GetEntry(uint32_t id, ObjectTypeInfo** out);
 };
 
 struct EntryResult {
@@ -18467,14 +18467,14 @@ struct EntryResult {
 	}
 };
 
-extern EntryResult BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(RefCountedEntry** entry, uint32_t flags);
+extern EntryResult BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(ObjectTypeInfo** entry, uint32_t flags);
 
 EntryResult BSScript_TypeTraits_TESKey_QTypeInfo_BGSTESObjectREFRBindings_2(IVirtualMachine* arVM)
 {
-	RefCountedEntry* pobjType = 0;
+	ObjectTypeInfo* pobjType = 0;
 	EntryResult result = arVM->GetEntry(0x2f, &pobjType) ? BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&pobjType, 0) : EntryResult(1);
-	RefCountedEntry* held = pobjType;
-	if (held && _InterlockedDecrement(&held->refCount) == 0)
+	ObjectTypeInfo* held = pobjType;
+	if (held && _InterlockedDecrement(&held->uiRefCount) == 0)
 		held->DeleteThis(1);
 	return result;
 }

@@ -2432,35 +2432,35 @@ struct Flags {
 
 
 
-struct RefObj2 {
+struct NiRefObject {
     virtual void V0();
     virtual void ReleaseThis();
-    long refCount;
+    long m_uiRefCount;
 };
 
 struct SmartPtr2 {
-    RefObj2* ptr;
+    NiRefObject* ptr;
     SmartPtr2(const SmartPtr2& o) : ptr(o.ptr) {
-        RefObj2* p = o.ptr;
+        NiRefObject* p = o.ptr;
         if (p) {
-            _InterlockedIncrement(&p->refCount);
+            _InterlockedIncrement(&p->m_uiRefCount);
         }
         ptr = p;
     }
     ~SmartPtr2() {
-        RefObj2* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+        NiRefObject* p = ptr;
+        if (p && _InterlockedDecrement(&p->m_uiRefCount) == 0) {
             p->ReleaseThis();
         }
     }
 };
 
 struct RawSmartPtr2 {
-    RefObj2* ptr;
+    NiRefObject* ptr;
     RawSmartPtr2() {}
     ~RawSmartPtr2() {
-        RefObj2* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+        NiRefObject* p = ptr;
+        if (p && _InterlockedDecrement(&p->m_uiRefCount) == 0) {
             p->ReleaseThis();
         }
     }
@@ -2753,19 +2753,19 @@ struct NodePtr {
     }
 };
 
-struct Ref {
+struct BSPathingRequest {
     virtual void DeleteThis(uint32_t flags);
-    long refCount;
+    long uiRefCount;
 };
 
 struct RefPtr {
-    Ref* ptr;
-    RefPtr(Ref* p) : ptr(p) {
-        if (ptr) _InterlockedIncrement(&ptr->refCount);
+    BSPathingRequest* ptr;
+    RefPtr(BSPathingRequest* p) : ptr(p) {
+        if (ptr) _InterlockedIncrement(&ptr->uiRefCount);
     }
     ~RefPtr() {
-        Ref* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+        BSPathingRequest* p = ptr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             p->DeleteThis(1);
         }
     }
@@ -2778,7 +2778,7 @@ bool CombatPathManager_SetPath(void* map, void* k, const RefPtr& a, NodePtr* n);
 
 // Allocates a tracking node and registers it in both global tables.
 // src: reasoned name
-bool RegisterTrackingNode(Ref** self, void* apPath) {
+bool RegisterTrackingNode(BSPathingRequest** self, void* apPath) {
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
@@ -4169,15 +4169,15 @@ public:
 };
 
 
-class CombatRefBase {
+class NiRefObject {
 public:
-    virtual ~CombatRefBase();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
     volatile long uiRefCount;
 };
 
-class CombatObject : public CombatRefBase {};
-class CombatSharedObject : public CombatRefBase {};
+class CombatObject : public NiRefObject {};
+class CombatSharedObject : public NiRefObject {};
 
 template <class ObjT, class MgrT, class SaveT, class LoadT>
 class CombatObjectT {
@@ -4811,10 +4811,10 @@ struct RequestGeneric {
 class CombatPathT {
 public:
     virtual ~CombatPathT();
-    virtual void v08(); virtual void v10(); virtual void v18(); virtual void v20(); virtual void v28();
-    virtual void v30(); virtual void v38(); virtual void v40(); virtual void v48(); virtual void v50();
-    virtual void v58(); virtual void v60(); virtual void v68(); virtual void v70(); virtual void v78();
-    virtual void v80(); virtual void v88();
+    virtual void DeleteThis(); virtual void GetObjectType(); virtual void SaveGame(); virtual void v20(); virtual void Update();
+    virtual void Queue(); virtual void Start(); virtual void v40(); virtual void v48(); virtual void GetPathDistance();
+    virtual void CheckFinalPathSegment(); virtual void CalculatePathLocation(); virtual void v68(); virtual void v70(); virtual void SetAccelerationDecelerationMult();
+    virtual void GetPathRequest(); virtual void GetRequest();
     virtual BSPathingRequest* GetPathingRequest();
     virtual void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
 

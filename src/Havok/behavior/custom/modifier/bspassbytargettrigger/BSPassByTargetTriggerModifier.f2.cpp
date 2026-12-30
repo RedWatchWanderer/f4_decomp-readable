@@ -72,14 +72,14 @@ struct hkbEventProperty {
     int m_id;
     hkbEventPayload *m_payload;
 };
-class MovementInterface {
+class BSIPassByTargetTriggerModifierSingleton {
 public:
-    virtual ~MovementInterface();
+    virtual ~BSIPassByTargetTriggerModifierSingleton();
     virtual bool isActive(const hkbContext &);
     virtual void getActorPosition(const hkbContext &, hkVector4f &, const hkVector4f &);
     virtual void getMovementDirection(const hkbContext &, hkVector4f &);
 };
-extern MovementInterface *BSIPassByTargetTriggerModifierSingleton_pInstanceS;
+extern BSIPassByTargetTriggerModifierSingleton *BSIPassByTargetTriggerModifierSingleton_pInstanceS;
 
 class BSPassByTargetTriggerModifier : public hkbModifier {
     hkVector4f m_targetPosition;

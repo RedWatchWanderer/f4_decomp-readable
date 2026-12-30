@@ -488,7 +488,7 @@ public:
 class TrapListenerUpdater {
 public:
     virtual void Update(float afDelta);
-    uint64_t unk18;
+    uint64_t pZones;
 };
 
 class TESTrapListener : public TrapListenerBase, public TrapListenerUpdater {

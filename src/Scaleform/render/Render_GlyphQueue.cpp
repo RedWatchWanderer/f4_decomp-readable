@@ -946,7 +946,7 @@ struct DispatchKind
     void* data;    // 08
 };
 
-class DispatchTarget
+class MemoryHeap
 {
 public:
     virtual void v00();
@@ -966,7 +966,7 @@ public:
     virtual void* Dispatch(void* first, void* second, DispatchKind* kind);  // 70
 };
 
-extern DispatchTarget* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // Forwards both arguments to the global object's dispatch entry with kind 0x4b.
 void* Scaleform_AllocatorBaseLH_75_Alloc(void* pheapAddr, void* size)
@@ -1187,7 +1187,7 @@ void GlyphQueue::CleanUpTexture(unsigned int textureId)
 
 // @f4 0x142473ac0
 namespace ns_Scaleform_Hash_Clear_Render {
-struct Allocator
+struct MemoryHeap
 {
     virtual void v00();
     virtual void v08();
@@ -1204,7 +1204,7 @@ struct Allocator
     virtual void Free(void* block);
 };
 
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct Slot
 {
@@ -1244,7 +1244,7 @@ void Scaleform_Hash_Clear_Render(Owner* owner)
 
 // @f4 0x142473b20
 namespace ns_Scaleform_HashSetBase_Clear_GlyphParamHash {
-struct Allocator
+struct MemoryHeap
 {
     virtual void v00();
     virtual void v08();
@@ -1261,7 +1261,7 @@ struct Allocator
     virtual void Free(void* block);
 };
 
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct Slot
 {
@@ -1642,7 +1642,7 @@ struct Node
 };
 
 // src: reasoned name
-struct Allocator
+struct MemoryHeap
 {
     virtual void Slot00();
     virtual void Slot01();
@@ -1659,7 +1659,7 @@ struct Allocator
     virtual void Release(void* block);  // slot 12
 };
 
-extern "C" Allocator* Scaleform_Memory_pGlobalHeap;
+extern "C" MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // src: reasoned name
 struct NodeList
@@ -1692,7 +1692,7 @@ void Scaleform_ListAllocBase_ClearAndRelease_GlyphNode(NodeList* list)
 namespace ns_Scaleform_ListAllocBase_ClearAndRelease_GlyphSlot {
 struct Object;
 struct Type1_0;
-class Type;
+class MemoryHeap;
 
 struct Object
 {
@@ -1709,7 +1709,7 @@ struct Type1_0
 	unsigned __int64 u3398;
 };
 
-class Type
+class MemoryHeap
 {
 
 public:
@@ -1728,7 +1728,7 @@ public:
 	virtual void V12(Type1_0*);
 };
 
-extern Type* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ListAllocBase_ClearAndRelease_GlyphSlot(Object* apThis)
 {
@@ -3008,7 +3008,7 @@ GlyphNode* Scaleform_ListAllocBase_allocate_GlyphNode(Pool* self)
 namespace ns_Scaleform_ListAllocBase_allocate_GlyphSlot {
 struct Object;
 struct Object2;
-struct Object3;
+struct MemoryHeap;
 struct Object4;
 struct Object5;
 
@@ -3027,7 +3027,7 @@ struct Object2
     void* m0; // +0x0
 };
 
-struct Object3
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -3058,7 +3058,7 @@ struct Object5
     void* m3398; // +0x3398
 };
 
-extern Object3* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void* Scaleform_ListAllocBase_allocate_GlyphSlot(Object* apArg1)
 {

@@ -748,18 +748,18 @@ struct AllocationContext {
 };
 
 // A singleton destroyed at shutdown.  src: reasoned name
-struct Singleton {
-    virtual ~Singleton();
+struct SoundCallbackMgr {
+    virtual ~SoundCallbackMgr();
 };
 
-extern Singleton* BSTSingletonSDMBase_pinstanceS_SoundCallbackMgr;
+extern SoundCallbackMgr* BSTSingletonSDMBase_pinstanceS_SoundCallbackMgr;
 
 // Destroys the singleton (without freeing it) in allocation context 0x17 and clears the pointer.
 void GameScript_CleanupBGSSoundDescriptorFormBindings()
 {
     AllocationContext context(0x17);
     if (BSTSingletonSDMBase_pinstanceS_SoundCallbackMgr) {
-        BSTSingletonSDMBase_pinstanceS_SoundCallbackMgr->~Singleton();
+        BSTSingletonSDMBase_pinstanceS_SoundCallbackMgr->~SoundCallbackMgr();
         BSTSingletonSDMBase_pinstanceS_SoundCallbackMgr = 0;
     }
     context.Restore();
@@ -1282,12 +1282,12 @@ void BSTSingletonSDMBase_InitSDM_SoundCallbackMgr()
 // @f4 0x14144e700
 namespace ns_BSTSingletonSDM_KillSDM_SoundCallbackMgr {
 // GameScript::SoundCallbackMgr: the singleton object (destroyed through its virtual destructor).
-class GameScript_SoundCallbackMgr {
+class SoundCallbackMgr {
 public:
-    virtual ~GameScript_SoundCallbackMgr();
+    virtual ~SoundCallbackMgr();
 };
 
-extern GameScript_SoundCallbackMgr* BSTSingletonSDMBase_pinstanceS_SoundCallbackMgr_global;  // the singleton, constructed in a static buffer
+extern SoundCallbackMgr* BSTSingletonSDMBase_pinstanceS_SoundCallbackMgr_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDM<GameScript::SoundCallbackMgr,BSTSingletonSDMOpStaticBuffer>
 struct GameScript_SoundCallbackMgrSDM {
@@ -1299,7 +1299,7 @@ struct GameScript_SoundCallbackMgrSDM {
 void GameScript_SoundCallbackMgrSDM::KillSDM()
 {
     if (BSTSingletonSDMBase_pinstanceS_SoundCallbackMgr_global) {
-        BSTSingletonSDMBase_pinstanceS_SoundCallbackMgr_global->~GameScript_SoundCallbackMgr();
+        BSTSingletonSDMBase_pinstanceS_SoundCallbackMgr_global->~SoundCallbackMgr();
         BSTSingletonSDMBase_pinstanceS_SoundCallbackMgr_global = nullptr;
     }
 }
@@ -1308,12 +1308,12 @@ void GameScript_SoundCallbackMgrSDM::KillSDM()
 // @f4 0x14144e730
 namespace ns_BSTSingletonSDMBase_KillSDM_SoundCallbackMgr {
 // GameScript::SoundCallbackMgr: the singleton object (destroyed through its virtual destructor).
-class GameScript_SoundCallbackMgr {
+class SoundCallbackMgr {
 public:
-    virtual ~GameScript_SoundCallbackMgr();
+    virtual ~SoundCallbackMgr();
 };
 
-extern GameScript_SoundCallbackMgr* BSTSingletonSDMBase_pinstanceS_SoundCallbackMgr_global;  // the singleton, constructed in a static buffer
+extern SoundCallbackMgr* BSTSingletonSDMBase_pinstanceS_SoundCallbackMgr_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<GameScript::SoundCallbackMgr,BSTSingletonSDMOpStaticBuffer<GameScript::SoundCallbackMgr>>>
 struct GameScript_SoundCallbackMgrSDMBase {
@@ -1325,7 +1325,7 @@ struct GameScript_SoundCallbackMgrSDMBase {
 void GameScript_SoundCallbackMgrSDMBase::KillSDM()
 {
     if (BSTSingletonSDMBase_pinstanceS_SoundCallbackMgr_global) {
-        BSTSingletonSDMBase_pinstanceS_SoundCallbackMgr_global->~GameScript_SoundCallbackMgr();
+        BSTSingletonSDMBase_pinstanceS_SoundCallbackMgr_global->~SoundCallbackMgr();
         BSTSingletonSDMBase_pinstanceS_SoundCallbackMgr_global = nullptr;
     }
 }
@@ -1681,7 +1681,7 @@ extern void Setting_dtor(Setting* setting);
 struct Collection
 {
     virtual void unk0() = 0;                   // 0x00
-    virtual void unk1() = 0;                   // 0x08
+    virtual void Add() = 0;                   // 0x08
     virtual void Remove(Setting* setting) = 0; // 0x10
 };
 

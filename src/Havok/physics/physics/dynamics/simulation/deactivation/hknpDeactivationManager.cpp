@@ -9507,23 +9507,23 @@ namespace ns_hkAllocateChunk_int {
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
-class ChunkAllocator
+class hkMemoryAllocator
 {
 public:
     virtual void unknown000();
-    virtual int* unknown008(int size);
+    virtual int* blockAlloc(int size);
 };
 
 struct ThreadLocalStorage
 {
     uint8_t unknown000[0x58];
-    ChunkAllocator* unknown058;
+    hkMemoryAllocator* Pool_staminaPair_pPrev;
 };
 
 int* hkAllocateChunk_int(int numberOfObjects, int cl)
 {
     ThreadLocalStorage* storage = (ThreadLocalStorage*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    return storage->unknown058->unknown008(numberOfObjects * 4);
+    return storage->Pool_staminaPair_pPrev->blockAlloc(numberOfObjects * 4);
 }
 }   // namespace ns_hkAllocateChunk_int
 
@@ -9531,25 +9531,25 @@ int* hkAllocateChunk_int(int numberOfObjects, int cl)
 namespace ns_hkDeallocateChunk_int {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
-class Allocator
+class hkMemoryAllocator
 {
 public:
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010(int* address, uint32_t size);
+    virtual void blockAlloc();
+    virtual void blockFree(int* address, uint32_t size);
 };
 
 struct ThreadData
 {
     uint8_t unknown000[0x58];
-    Allocator* allocator;
+    hkMemoryAllocator* allocator;
 };
 
 void hkDeallocateChunk_int(int* ptr, int numberOfObjects, int cl)
 {
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    Allocator* allocator = data->allocator;
-    allocator->unknown010(ptr, numberOfObjects * 4);
+    hkMemoryAllocator* allocator = data->allocator;
+    allocator->blockFree(ptr, numberOfObjects * 4);
 }
 }   // namespace ns_hkDeallocateChunk_int
 
@@ -9770,9 +9770,9 @@ class hkContainerHeapAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 
@@ -9920,7 +9920,7 @@ template struct hkArray<Elem>;
 // @f4 0x141759730
 namespace ns_hkInplaceArray_int_5_hkContainerHeapAllocator_dtor {
 // The heap every buffer's block comes from: an object with a virtual free entry.
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -9929,7 +9929,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-extern Allocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 // Frees the buffer's block and marks the buffer empty.
 void hkInplaceArray_int_5_hkContainerHeapAllocator_dtor(ValueBuffer* buffer)
@@ -9939,7 +9939,7 @@ void hkInplaceArray_int_5_hkContainerHeapAllocator_dtor(ValueBuffer* buffer)
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
-        Allocator* allocator = &hkContainerHeapAllocator_s_alloc;
+        hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
         allocator->Deallocate(buffer->data, bytes);
     }
     buffer->data = 0;
@@ -9993,11 +9993,11 @@ void hkPointerMap_unsigned_int64_int_hkContainerHeapAllocator_dtor(void* apArg1)
 
 // @f4 0x141759890
 namespace ns_hknpDeactivatedIsland_dtor {
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void f0() {}
-    virtual void f1() {}
-    virtual void f2() {}
-    virtual void f3() {}
+    virtual void blockAlloc() {}
+    virtual void blockFree() {}
+    virtual void bufAlloc() {}
     virtual void Free(void* ptr, int size) {}
 };
 
@@ -10012,7 +10012,7 @@ struct hkArray {
     void clearAndDeallocate() {
         m_size = 0;
         if (m_capacityAndFlags >= 0) {
-            ((Allocator*)&hkContainerHeapAllocator_s_alloc)->Free(m_data, (m_capacityAndFlags & 0x3fffffff) * (int)sizeof(T));
+            ((hkMemoryAllocator*)&hkContainerHeapAllocator_s_alloc)->Free(m_data, (m_capacityAndFlags & 0x3fffffff) * (int)sizeof(T));
         }
         m_data = 0;
         m_capacityAndFlags = (int32_t)0x80000000;
@@ -10218,10 +10218,10 @@ extern int hkMemoryRouter_s_memoryRouter;
 
 void hknpDeactivatedIsland_dtor(void* arg, uint32_t flags);
 
-struct WorkerObject {
+struct hkMemoryAllocator {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10(void* arg, uint32_t size);
+    virtual void blockAlloc();
+    virtual void blockFree(void* arg, uint32_t size);
 };
 
 struct TlsData {
@@ -10236,7 +10236,7 @@ struct TlsData {
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    WorkerObject* unk58;
+    hkMemoryAllocator* unk58;
 };
 
 void* hknpDeactivatedIsland_scalar_deleting_dtor(void* arg, uint32_t flags)
@@ -10244,7 +10244,7 @@ void* hknpDeactivatedIsland_scalar_deleting_dtor(void* arg, uint32_t flags)
     hknpDeactivatedIsland_dtor(arg, flags);
     if ((flags & 1) != 0 && arg != 0) {
         TlsData* tls = (TlsData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        tls->unk58->unk10(arg, 0x60);
+        tls->unk58->blockFree(arg, 0x60);
     }
     return arg;
 }
@@ -10730,9 +10730,9 @@ namespace ns_hkArray_clearAndDeallocate_ActivationInfo {
 class hkContainerHeapAllocator {
 public:
     virtual void slot0();
-    virtual void slot1();
+    virtual void blockAlloc();
     virtual void slot2();
-    virtual void slot3();
+    virtual void bufAlloc();
     virtual void blockFree(void* ptr, int numBytes);
 };
 

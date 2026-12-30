@@ -3522,7 +3522,7 @@ void init_bhkConvert_vHk2BSScaleSC_PipboyInventoryMenu()
 
 // @f4 0x142bced10
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyInventoryMenu {
-struct ReferencedObject
+struct NiRefObject
 {
     virtual void Destroy();
     virtual void DeleteThis();
@@ -3531,7 +3531,7 @@ struct ReferencedObject
 
 struct ReferenceSlot
 {
-    ReferencedObject* object;
+    NiRefObject* object;
     uint64_t handle;
 };
 
@@ -3544,7 +3544,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pip
     ReferenceSlot* slot = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + slotCount;
     do
     {
-        ReferencedObject* object = (--slot)->object;
+        NiRefObject* object = (--slot)->object;
         if (object && (_InterlockedDecrement(&object->references) & 0x3ff) == 0)
             object->DeleteThis();
     } while (--index >= 0);

@@ -2,27 +2,27 @@
 
 // src: PC_PDB_2019 0x1421f67d0
 
-class MemoryAllocator
+class MemoryHeap
 {
 public:
     virtual void Method0();
-    virtual void Method1();
-    virtual void Method2();
-    virtual void Method3();
-    virtual void Method4();
-    virtual void Method5();
-    virtual void Method6();
-    virtual void Method7();
-    virtual void Method8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void Method9();
     virtual void Method10();
-    virtual void Method11();
-    virtual void Method12();
+    virtual void Realloc();
+    virtual void Free();
     virtual void Method13();
     virtual void* Allocate(void const* ptr, unsigned long long size, unsigned int* align);
 };
 
-extern MemoryAllocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 namespace Scaleform
 {

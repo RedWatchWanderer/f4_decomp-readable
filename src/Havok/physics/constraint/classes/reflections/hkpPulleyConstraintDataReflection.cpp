@@ -29,14 +29,14 @@ void finishLoadedObjecthkpPulleyConstraintData(uint64_t *p)
 namespace ns_cleanupLoadedObjecthkpPulleyConstraintData {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkpPulleyConstraintData;
 
-struct Object
+struct hkpPulleyConstraintData
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkpPulleyConstraintData(Object* p)
+void cleanupLoadedObjecthkpPulleyConstraintData(hkpPulleyConstraintData* p)
 {
     p->vf0(0);
 }

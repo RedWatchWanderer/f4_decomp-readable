@@ -886,16 +886,16 @@ void BSTTupleTESActorBaseUshortArray::BSTArray_BSTTuple_TESActorBase_unsigned_sh
 
 // @f4 0x1401063e0
 namespace ns_BSTArray_NiPointer_TESObjectREFR_BSScrapArrayAllocator_dtor {
-struct HandleReference
+struct NiRefObject
 {
-    virtual ~HandleReference();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
 
-    long referenceState;
+    long m_uiRefCount;
 
     void Release()
     {
-        const long remaining = _InterlockedDecrement(&referenceState);
+        const long remaining = _InterlockedDecrement(&m_uiRefCount);
         if ((remaining & 0x3ff) == 0)
             DeleteThis();
     }
@@ -903,9 +903,9 @@ struct HandleReference
 
 struct ObjectReference
 {
-    HandleReference& Handle()
+    NiRefObject& Handle()
     {
-        return *reinterpret_cast<HandleReference*>(reinterpret_cast<uint8_t*>(this) + 0x20);
+        return *reinterpret_cast<NiRefObject*>(reinterpret_cast<uint8_t*>(this) + 0x20);
     }
 };
 
@@ -1057,24 +1057,24 @@ void LoadingStatusChanged_EventSource::BSTEventSource_LoadingStatusChanged_Event
 // @f4 0x1401066e0
 namespace ns_NiPointer_ImageSpaceModifierInstance_dtor {
 // A reference-counted object that deletes itself through its second virtual function.
-struct RefObject {
+struct NiRefObject {
     virtual void Unknown00();
     virtual void DeleteThis();
 
-    long refCount;
+    long m_uiRefCount;
 };
 
 // A counted reference; dropping the last one deletes the object.
 struct RefPointer {
     ~RefPointer();
 
-    RefObject* object;
+    NiRefObject* object;
 };
 
 RefPointer::~RefPointer()
 {
-    RefObject* released = object;
-    if (released && _InterlockedDecrement(&released->refCount) == 0)
+    NiRefObject* released = object;
+    if (released && _InterlockedDecrement(&released->m_uiRefCount) == 0)
         released->DeleteThis();
 }
 }   // namespace ns_NiPointer_ImageSpaceModifierInstance_dtor
@@ -1134,8 +1134,8 @@ class Type
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2(Object*);
+	virtual void Add();
+	virtual void Remove(Object*);
 };
 
 extern Type* SettingT_INIPrefSettingCollection_pCollection;
@@ -1147,7 +1147,7 @@ void SettingT_INIPrefSettingCollection_dtor(Object* apThis)
 {
 	apThis->pVtable = SettingT_INIPrefSettingCollection_vftable;
 	SettingT_INIPrefSettingCollection_InitCollection();
-	SettingT_INIPrefSettingCollection_pCollection->V2(apThis);
+	SettingT_INIPrefSettingCollection_pCollection->Remove(apThis);
 	Setting_dtor(apThis);
 }
 }   // namespace ns_SettingT_INIPrefSettingCollection_dtor
@@ -1250,23 +1250,23 @@ void* LoadedAreaBound_operator_new(uint64_t blocksize)
 // @f4 0x1401069a0
 namespace ns_BSTSmartPointer_operator_assign_TESModelDB {
 // A reference-counted object with a virtual destructor; the count lives at +0x30.  src: modding community (BSIntrusiveRefCounted)
-struct RefObject {
-    virtual ~RefObject();
+struct IOTask {
+    virtual ~IOTask();
     char unknown008[0x28];
     volatile long refCount;
 };
 
 // A counted pointer.  src: modding community (BSTSmartPointer)
 struct RefPtr {
-    RefObject* object;
+    IOTask* object;
 
-    RefPtr* BSTSmartPointer_operator_assign_TESModelDB(RefObject* other);
+    RefPtr* BSTSmartPointer_operator_assign_TESModelDB(IOTask* other);
 };
 
 // Takes a reference to the new object and releases the old one.
-RefPtr* RefPtr::BSTSmartPointer_operator_assign_TESModelDB(RefObject* apRhs)
+RefPtr* RefPtr::BSTSmartPointer_operator_assign_TESModelDB(IOTask* apRhs)
 {
-    RefObject* old = object;
+    IOTask* old = object;
     if (apRhs != old) {
         if (apRhs)
             _InterlockedIncrement(&apRhs->refCount);
@@ -1283,29 +1283,29 @@ namespace ns_NiPointer_BSFadeNode_operator_assign_TES {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+struct NiRefObject {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
+    long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* held;              // 0x00
+    NiRefObject* held;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSFadeNode_operator_assign_TES(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_BSFadeNode_operator_assign_TES(RefCell42a* self, NiRefObject* apObject)
 {
-    RefCounted42a* prev = self->held;
+    NiRefObject* prev = self->held;
 
     if (prev != apObject) {
         if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->count);
+            _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
         if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
+            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
                 prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
@@ -1337,29 +1337,29 @@ namespace ns_NiPointer_LoadedAreaBound_operator_assign {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+struct NiRefObject {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
+    long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* held;              // 0x00
+    NiRefObject* held;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_LoadedAreaBound_operator_assign(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_LoadedAreaBound_operator_assign(RefCell42a* self, NiRefObject* apObject)
 {
-    RefCounted42a* prev = self->held;
+    NiRefObject* prev = self->held;
 
     if (prev != apObject) {
         if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->count);
+            _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
         if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
+            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
                 prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
@@ -1391,29 +1391,29 @@ namespace ns_NiPointer_NiTexture_operator_assign_TES {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+struct NiRefObject {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
+    long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* held;              // 0x00
+    NiRefObject* held;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiTexture_operator_assign_TES(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_NiTexture_operator_assign_TES(RefCell42a* self, NiRefObject* apObject)
 {
-    RefCounted42a* prev = self->held;
+    NiRefObject* prev = self->held;
 
     if (prev != apObject) {
         if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->count);
+            _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
         if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
+            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
                 prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
@@ -1487,7 +1487,7 @@ public:
 
 // A reference-counted object with its count at +0x30 that deletes itself through its first virtual (the deleting
 // destructor, flag 1 = free the memory) when the count reaches zero; DecRefCount returns the new count.
-class RefObjectCountAt30
+class IOTask
 {
 public:
 	virtual void* DeletingDestructor(unsigned int a_flags);
@@ -1501,11 +1501,11 @@ public:
 		return count;
 	}
 
-	void*         unk08;       // 08
-	void*         unk10;       // 10
-	void*         unk18;       // 18
-	void*         unk20;       // 20
-	void*         unk28;       // 28
+	void*         iKey;       // 08
+	void*         pLeft;       // 10
+	void*         pRight;       // 18
+	void*         ppRoot;       // 20
+	void*         uiParentAndBlack;       // 28
 	volatile long m_refCount;  // 30
 };
 
@@ -1515,29 +1515,29 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(MemoryManager* a_manager, int* a_state);
 
 // The constructor of the object created here (0xd0 bytes): takes the owner's word at +0x18 and pointer at +0x10.
-RefObjectCountAt30* TESModelDB_TESQueuedHandles_ctor(void* a_memory, unsigned int a_value, void* a_pointer);
+IOTask* TESModelDB_TESQueuedHandles_ctor(void* a_memory, unsigned int a_value, void* a_pointer);
 
 // An owner of a lazily created reference-counted object: the object pointer at +8, then the two values its
 // constructor is given.
 struct LazyObjectOwner106db0
 {
 	void*                         unk00;     // 00
-	NiPointer<RefObjectCountAt30> m_object;  // 08
+	NiPointer<IOTask> m_object;  // 08
 	void*                         m_pointer; // 10
 	unsigned int                  m_value;   // 18
 
-	NiPointer<RefObjectCountAt30>& BSAutoQueuedResourceCollection_operator_arrow_TESModelDB();
+	NiPointer<IOTask>& BSAutoQueuedResourceCollection_operator_arrow_TESModelDB();
 };
 
 // Returns the object, creating it on first use from the game's memory manager (set up first if needed).
-NiPointer<RefObjectCountAt30>& LazyObjectOwner106db0::BSAutoQueuedResourceCollection_operator_arrow_TESModelDB()
+NiPointer<IOTask>& LazyObjectOwner106db0::BSAutoQueuedResourceCollection_operator_arrow_TESModelDB()
 {
 	if (!m_object.m_object) {
 		if (MemoryManager_Instance_uiinitFence != 2)
 			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 		void* memory = MemoryManager_Instance_cbuffer.Allocate(0xd0, 0, false);
-		RefObjectCountAt30* object = memory ? TESModelDB_TESQueuedHandles_ctor(memory, m_value, m_pointer) : 0;
-		RefObjectCountAt30* old = m_object.m_object;
+		IOTask* object = memory ? TESModelDB_TESQueuedHandles_ctor(memory, m_value, m_pointer) : 0;
+		IOTask* old = m_object.m_object;
 		if (object != old) {
 			if (object) {
 				_InterlockedIncrement(&object->m_refCount);

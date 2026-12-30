@@ -382,7 +382,7 @@ void WaterShaderData_LoadFrom(WaterVisualData* water, WaterRecordReader& reader)
 namespace ns_TESWaterForm_dtor {
 struct TESWaterForm;
 struct NiTexture;
-struct Object3;
+struct NiRefObject;
 struct Object4;
 struct TESObjectACTI;
 struct Object6;
@@ -401,7 +401,7 @@ struct TESWaterForm
     unsigned char m88; // +0x88
     uint8_t pad89[0x147];
     NiTexture* spNoiseTexture0_m_pObject; // +0x1d0
-    Object3* spNoiseTexture1_m_pObject; // +0x1d8
+    NiRefObject* spNoiseTexture1_m_pObject; // +0x1d8
     Object4* spNoiseTexture2_m_pObject; // +0x1e0
     TESObjectACTI* pPlaceableAutoWater; // +0x1e8
     Object6* pPlaceableLODWater; // +0x1f0
@@ -414,18 +414,18 @@ struct NiTexture
     int m_uiRefCount; // +0x8
 };
 
-struct Object3
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8; // +0x8
+    virtual void* DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 struct Object4
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8; // +0x8
+    virtual void* DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 struct TESObjectACTI
@@ -462,20 +462,20 @@ void TESWaterForm_dtor(TESWaterForm* apThis)
     }
     if (apThis->spNoiseTexture1_m_pObject != 0)
     {
-        Object3* value3 = apThis->spNoiseTexture1_m_pObject;
+        NiRefObject* value3 = apThis->spNoiseTexture1_m_pObject;
         apThis->spNoiseTexture1_m_pObject = 0;
-        if (_InterlockedDecrement((long*)&value3->m8) == 0)
+        if (_InterlockedDecrement((long*)&value3->m_uiRefCount) == 0)
         {
-            value3->vf1();
+            value3->DeleteThis();
         }
     }
     if (apThis->spNoiseTexture2_m_pObject != 0)
     {
         Object4* value5 = apThis->spNoiseTexture2_m_pObject;
         apThis->spNoiseTexture2_m_pObject = 0;
-        if (_InterlockedDecrement((long*)&value5->m8) == 0)
+        if (_InterlockedDecrement((long*)&value5->m_uiRefCount) == 0)
         {
-            value5->vf1();
+            value5->DeleteThis();
         }
     }
     if (apThis->pPlaceableAutoWater != 0)
@@ -492,17 +492,17 @@ void TESWaterForm_dtor(TESWaterForm* apThis)
     apThis->pPlaceableLODWater = 0;
     if (value10 != 0)
     {
-        if (_InterlockedDecrement((long*)&value10->m8) == 0)
+        if (_InterlockedDecrement((long*)&value10->m_uiRefCount) == 0)
         {
-            value10->vf1();
+            value10->DeleteThis();
         }
     }
     if (apThis->spNoiseTexture1_m_pObject != 0)
     {
-        Object3* value12 = apThis->spNoiseTexture1_m_pObject;
-        if (_InterlockedDecrement((long*)&apThis->spNoiseTexture1_m_pObject->m8) == 0)
+        NiRefObject* value12 = apThis->spNoiseTexture1_m_pObject;
+        if (_InterlockedDecrement((long*)&apThis->spNoiseTexture1_m_pObject->m_uiRefCount) == 0)
         {
-            value12->vf1();
+            value12->DeleteThis();
         }
     }
     if (apThis->spNoiseTexture0_m_pObject != 0)

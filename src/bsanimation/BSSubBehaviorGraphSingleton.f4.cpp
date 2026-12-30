@@ -2459,7 +2459,7 @@ struct ScopedMemoryContext_140d33590
     uint32_t saved;
 };
 
-class QueuedFile_140d33590
+class IOTask
 {
 public:
     virtual void* DeleteThis(unsigned int flags);
@@ -2483,7 +2483,7 @@ public:
 };
 
 struct Queue_140d33590 { char data[0xf00]; };
-bool QueueWithOverflow_NiPointer_BSSubBehaviorGraphSingletonData_64_Pop(Queue_140d33590* q, NiPointer_140d33590<QueuedFile_140d33590>& out) throw();
+bool QueueWithOverflow_NiPointer_BSSubBehaviorGraphSingletonData_64_Pop(Queue_140d33590* q, NiPointer_140d33590<IOTask>& out) throw();
 
 struct CleanupQueue_140d33590
 {
@@ -2493,7 +2493,7 @@ struct CleanupQueue_140d33590
     // Pops one queued entry; the entry is released when it leaves scope.
     bool PopItem()
     {
-        NiPointer_140d33590<QueuedFile_140d33590> item;
+        NiPointer_140d33590<IOTask> item;
         return QueueWithOverflow_NiPointer_BSSubBehaviorGraphSingletonData_64_Pop(&ItemQueue, item);
     }
 

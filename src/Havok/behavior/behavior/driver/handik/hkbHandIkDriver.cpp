@@ -1003,10 +1003,10 @@ struct ThreadContext
     void* context;
 };
 
-struct Dispatcher
+struct hkMemoryAllocator
 {
     virtual void unk00();
-    virtual void unk08();
+    virtual void blockAlloc();
     virtual void dispatch(void* object, uint32_t size);
 };
 
@@ -1016,7 +1016,7 @@ void hkbHandIkDriver_InternalHandData_operator_delete(void* p)
     {
         void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         ThreadContext* threadContext = (ThreadContext*)tls;
-        Dispatcher* dispatcher = (Dispatcher*)threadContext->context;
+        hkMemoryAllocator* dispatcher = (hkMemoryAllocator*)threadContext->context;
         dispatcher->dispatch(p, 0xf0);
     }
 }
@@ -1145,11 +1145,11 @@ namespace ns_hkbHandIkDriver_InternalHandData_scalar_deleting_dtor {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 void hkbHandIkDriver_InternalHandData_dtor(void* object, uint32_t flags);
 
-struct Worker
+struct hkMemoryAllocator
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10(void* object, uint32_t size);
+    virtual void blockAlloc();
+    virtual void blockFree(void* object, uint32_t size);
 };
 
 struct TlsData
@@ -1175,7 +1175,7 @@ void* hkbHandIkDriver_InternalHandData_scalar_deleting_dtor(void* object, uint32
     if ((flags & 1) != 0 && object != 0)
     {
         TlsData* tls = (TlsData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        ((Worker*)tls->unk58)->unk10(object, 0xf0);
+        ((hkMemoryAllocator*)tls->unk58)->blockFree(object, 0xf0);
     }
 
     return object;
@@ -1188,15 +1188,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkbHandIkDriver_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -1219,15 +1219,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void* hkBaseObject_vftable;
 
-struct Heap {
+struct hkMemoryAllocator {
     virtual void V0() = 0;
-    virtual void V1() = 0;
+    virtual void blockAlloc() = 0;
     virtual void blockFree(void* p, int numBytes) = 0;
 };
 
 struct Router {
     uint64_t f0[11];
-    Heap* m_heap;
+    hkMemoryAllocator* m_heap;
 };
 
 struct hkRefObj {

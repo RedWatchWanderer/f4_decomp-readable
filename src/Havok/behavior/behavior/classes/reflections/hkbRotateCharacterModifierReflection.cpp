@@ -19,14 +19,14 @@ void finishLoadedObjecthkbRotateCharacterModifier(void* apThis)
 namespace ns_cleanupLoadedObjecthkbRotateCharacterModifier {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkbRotateCharacterModifier;
 
-struct Object
+struct hkbRotateCharacterModifier
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbRotateCharacterModifier(Object* p)
+void cleanupLoadedObjecthkbRotateCharacterModifier(hkbRotateCharacterModifier* p)
 {
     p->vf0(0);
 }

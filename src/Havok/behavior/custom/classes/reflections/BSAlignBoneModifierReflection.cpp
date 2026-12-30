@@ -18,14 +18,14 @@ void finishLoadedObjectBSAlignBoneModifier(void* apThis)
 namespace ns_cleanupLoadedObjectBSAlignBoneModifier {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct BSAlignBoneModifier;
 
-struct Object
+struct BSAlignBoneModifier
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjectBSAlignBoneModifier(Object* p)
+void cleanupLoadedObjectBSAlignBoneModifier(BSAlignBoneModifier* p)
 {
     p->vf0(0);
 }

@@ -25,14 +25,14 @@ void finishLoadedObjecthkbGeneratorTransitionEffectInternalState(void* p)
 namespace ns_cleanupLoadedObjecthkbGeneratorTransitionEffectInternalState {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkbGeneratorTransitionEffectInternalState;
 
-struct Object
+struct hkbGeneratorTransitionEffectInternalState
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbGeneratorTransitionEffectInternalState(Object* p)
+void cleanupLoadedObjecthkbGeneratorTransitionEffectInternalState(hkbGeneratorTransitionEffectInternalState* p)
 {
     p->vf0(0);
 }

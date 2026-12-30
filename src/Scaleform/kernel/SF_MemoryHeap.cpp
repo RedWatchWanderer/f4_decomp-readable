@@ -121,48 +121,48 @@ void Scaleform_MemoryHeap_ReleaseOnFree(void* self, void* ptr, void* a3, void* a
 }
 
 // @f4 0x14210ea10
-class Type;
+class MemoryHeap;
 
-class Type
+class MemoryHeap
 {
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
+	virtual void CreateArena();
+	virtual void DestroyArena();
+	virtual void ArenaIsEmpty();
+	virtual void CreateHeap();
+	virtual void SetLimitHandler();
+	virtual void SetLimit();
+	virtual void AddRef();
+	virtual void Release();
 	virtual void V9();
 	virtual void V10();
-	virtual void V11();
-	virtual void V12();
+	virtual void Realloc();
+	virtual void Free();
 	virtual void V13();
 	virtual void V14();
-	virtual void V15();
-	virtual void V16();
-	virtual void V17();
-	virtual void V18();
-	virtual void V19();
-	virtual void V20();
-	virtual void V21();
-	virtual void V22();
-	virtual void V23();
-	virtual void V24();
-	virtual void V25();
-	virtual void V26();
-	virtual void V27();
-	virtual void V28();
-	virtual void V29();
-	virtual void V30();
+	virtual void GetAllocHeap();
+	virtual void GetUsableSize();
+	virtual void AllocSysDirect();
+	virtual void FreeSysDirect();
+	virtual void GetStats();
+	virtual void GetFootprint();
+	virtual void GetTotalFootprint();
+	virtual void GetUsedSpace();
+	virtual void GetTotalUsedSpace();
+	virtual void GetRootStats();
+	virtual void VisitMem();
+	virtual void VisitRootSegments();
+	virtual void VisitHeapSegments();
+	virtual void SetTracer();
+	virtual void destroyItself();
+	virtual void ultimateCheck();
 };
 
-extern Type* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_MemoryHeap_UltimateCheck()
 {
-	Scaleform_Memory_pGlobalHeap->V30();
+	Scaleform_Memory_pGlobalHeap->ultimateCheck();
 }

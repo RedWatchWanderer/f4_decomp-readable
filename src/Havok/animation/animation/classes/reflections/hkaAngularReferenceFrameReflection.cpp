@@ -29,15 +29,15 @@ void finishLoadedObjecthkaAngularReferenceFrame(void* object)
 
 // @f4 0x141e126c0
 namespace ns_cleanupLoadedObjecthkaAngularReferenceFrame {
-struct Object;
+struct hkaAngularReferenceFrame;
 
-struct Object
+struct hkaAngularReferenceFrame
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthkaAngularReferenceFrame(Object* p)
+void cleanupLoadedObjecthkaAngularReferenceFrame(hkaAngularReferenceFrame* p)
 {
     p->vf0(0);
 }

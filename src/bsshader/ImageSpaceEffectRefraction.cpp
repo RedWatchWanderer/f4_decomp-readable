@@ -41,7 +41,7 @@ ImageSpaceEffectRefraction* ImageSpaceEffectRefraction_ctor(ImageSpaceEffectRefr
 namespace ns_ImageSpaceEffectRefraction_dtor {
 struct ImageSpaceEffectRefraction;
 struct Type1_30;
-class Type2_0;
+class ImageSpaceEffectParam;
 
 
 struct ImageSpaceEffectRefraction
@@ -58,10 +58,10 @@ struct ImageSpaceEffectRefraction
 
 struct Type1_30
 {
-	Type2_0* p0;
+	ImageSpaceEffectParam* p0;
 };
 
-class Type2_0
+class ImageSpaceEffectParam
 {
 
 public:
@@ -77,7 +77,7 @@ void ImageSpaceEffect_dtor(ImageSpaceEffectRefraction*);
 void ImageSpaceEffectRefraction_dtor(ImageSpaceEffectRefraction* apThis)
 {
 	apThis->pVtable = ImageSpaceEffectRefraction_vftable;
-	Type2_0* v0 = apThis->pEffectParamList_m_pBase->p0;
+	ImageSpaceEffectParam* v0 = apThis->pEffectParamList_m_pBase->p0;
 	if (v0)
 	{
 	v0->V0(1);

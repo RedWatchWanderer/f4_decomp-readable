@@ -4801,15 +4801,15 @@ public:
 };
 
 
-class CombatRefBase {
+class NiRefObject {
 public:
-    virtual ~CombatRefBase();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
     volatile long uiRefCount;
 };
 
-class CombatObject : public CombatRefBase {};
-class CombatSharedObject : public CombatRefBase {};
+class CombatObject : public NiRefObject {};
+class CombatSharedObject : public NiRefObject {};
 
 template <class ObjT, class MgrT, class SaveT, class LoadT>
 class CombatObjectT {
@@ -5243,15 +5243,15 @@ public:
 };
 
 
-struct BSIntrusiveObj {
-    virtual ~BSIntrusiveObj();
+struct TBO_InstanceData {
+    virtual ~TBO_InstanceData();
     volatile long refCount;
 };
 struct BSSmartPtr {
-    BSIntrusiveObj* ptr;
+    TBO_InstanceData* ptr;
     BSSmartPtr() : ptr(0) {}
     ~BSSmartPtr() {
-        BSIntrusiveObj* p = ptr;
+        TBO_InstanceData* p = ptr;
         if (p && _InterlockedDecrement(&p->refCount) == 0) {
             delete p;
         }
@@ -5338,15 +5338,15 @@ public:
 };
 
 
-struct BSIntrusiveObj {
-    virtual ~BSIntrusiveObj();
+struct TBO_InstanceData {
+    virtual ~TBO_InstanceData();
     volatile long refCount;
 };
 struct BSSmartPtr {
-    BSIntrusiveObj* ptr;
+    TBO_InstanceData* ptr;
     BSSmartPtr() : ptr(0) {}
     ~BSSmartPtr() {
-        BSIntrusiveObj* p = ptr;
+        TBO_InstanceData* p = ptr;
         if (p && _InterlockedDecrement(&p->refCount) == 0) {
             delete p;
         }

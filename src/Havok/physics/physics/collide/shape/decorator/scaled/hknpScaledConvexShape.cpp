@@ -638,7 +638,7 @@ struct FilterInput {
     const void* m_shape;
 };
 
-struct Dispatcher {
+struct hknpCollisionFilter {
     virtual void d0() {}
     virtual void d1() {}
     virtual void d2() {}
@@ -688,7 +688,7 @@ void hknpScaledConvexShapeBase::queryAabbImpl(hknpCollisionQueryContext* queryCo
         return;
     }
 
-    Dispatcher* dispatcher = *(Dispatcher**)&query;
+    hknpCollisionFilter* dispatcher = *(hknpCollisionFilter**)&query;
     if (!dispatcher) goto appendHit;
 
     shapeFilterInputA.m_materialId = *(const hkUint16*)((const char*)&query + 8);
@@ -1360,15 +1360,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hknpScaledConvexShape_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -1389,15 +1389,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hknpShape_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -1689,11 +1689,11 @@ struct hknpShape
 
     virtual void reserved0() = 0;
     virtual void reserved1() = 0;
-    virtual void reserved2() = 0;
-    virtual void reserved3() = 0;
+    virtual void getClassType() = 0;
+    virtual void deleteThisReferencedObject() = 0;
     virtual hknpShapeType::Enum getType() const = 0;
-    virtual void reserved5() = 0;
-    virtual void reserved6() = 0;
+    virtual void calcSize() = 0;
+    virtual void calcAabb() = 0;
     virtual void* getMutationSignals() = 0;
 
     unsigned __int64 field08;

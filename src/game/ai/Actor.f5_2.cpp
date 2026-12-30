@@ -3057,8 +3057,8 @@ enum ACTOR_LOS_LOCATION {
 
 class Actor;
 
-struct ReferenceCount {
-    virtual ~ReferenceCount();
+struct NiRefObject {
+    virtual ~NiRefObject();
     virtual void DeleteThis();
     volatile long count;
     void Release() {
@@ -3355,7 +3355,7 @@ public:
     virtual void SetSpeakingDone();
     virtual NiPoint3 GetPoint(unsigned);
     char form[0x18];
-    ReferenceCount refCount;
+    NiRefObject refCount;
     char referenceFields[0x88];
     TESObjectCELL* cell;
     char rotation[0x10];
@@ -3376,7 +3376,7 @@ struct CombatTarget {
     TargetInfo* info;
     TargetInfo* GetDetectionState() const { return info; }
 };
-struct HitReference {
+struct hkReferencedObject {
     virtual void Destroy();
     virtual void Visit();
     virtual void* Type();
@@ -3417,7 +3417,7 @@ struct RayQuery {
     char shapeData[0x10];
     __m128 start, direction, inverse;
     char hitData[0x70];
-    HitReference* hit;
+    hkReferencedObject* hit;
     void* result;
     Collector* collector;
     unsigned mode;

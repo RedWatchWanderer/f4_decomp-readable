@@ -22,14 +22,14 @@ void finishLoadedObjecthkbBehaviorReferenceGenerator(void* p)
 namespace ns_cleanupLoadedObjecthkbBehaviorReferenceGenerator {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkbBehaviorReferenceGenerator;
 
-struct Object
+struct hkbBehaviorReferenceGenerator
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbBehaviorReferenceGenerator(Object* p)
+void cleanupLoadedObjecthkbBehaviorReferenceGenerator(hkbBehaviorReferenceGenerator* p)
 {
     p->vf0(0);
 }

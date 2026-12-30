@@ -88,7 +88,7 @@ PathingLockData* PathingLockData_ctor(PathingLockData* apThis)
 namespace ns_PathingLockData_ctor_BSPointerHandle {
 uint8_t* InitializeFields0And8And10And18And20(uint8_t* fields) throw();
 
-struct RefHolder
+struct NiRefObject
 {
     virtual void Dummy0();
     virtual void Destroy() throw();
@@ -98,7 +98,7 @@ struct RefHolder
 struct Found
 {
     uint8_t pad[0x20];
-    RefHolder holder;     // 0x20
+    NiRefObject holder;     // 0x20
 };
 
 struct Temp_ActorLockData_dtor
@@ -143,7 +143,7 @@ PathingLockData::PathingLockData(const uint32_t* ahActor, bool abRespectMinUse) 
             Temp_ActorLockData_dtor tmp;
             ActorLockData_operator_assign(fields18, ActorLockData_ctor_Actor(&tmp, f));
         }
-        RefHolder* h = &f->holder;
+        NiRefObject* h = &f->holder;
         if (((_InterlockedExchangeAdd(&h->refCount, -1) - 1) & 0x3ff) == 0)
             h->Destroy();
     }

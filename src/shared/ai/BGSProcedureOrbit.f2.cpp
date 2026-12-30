@@ -67,19 +67,19 @@ template <class T> struct RequestPtr {
       set(0);
   }
 };
-struct MovementPathing {
+struct IMovementQueryPathingState {
   virtual void reserved();
   virtual void GetCurrentRequest(RequestPtr<BSPathingRequest> &);
-  virtual void reserved2();
+  virtual void GetCurrentPath();
   virtual unsigned GoalReached(const RequestPtr<BSPathingRequest> &);
   virtual unsigned GoalFailed(const RequestPtr<BSPathingRequest> &);
 };
 class MovementControllerNPC {
 public:
   virtual ~MovementControllerNPC();
-  virtual void reserved1();
+  virtual void RegisterInterface();
   virtual void reserved2();
-  virtual MovementPathing *QueryInterface(const void *);
+  virtual IMovementQueryPathingState *QueryInterface(const void *);
   long refCount;
 };
 extern char IMovementQueryPathingState_TypeString;
@@ -87,12 +87,12 @@ class TESWorldSpace;
 class IAIWorldLocation {
 public:
   virtual ~IAIWorldLocation();
-  virtual void reserved1();
-  virtual void reserved2();
-  virtual void reserved3();
-  virtual void reserved4();
-  virtual void reserved5();
-  virtual void reserved6();
+  virtual void Clone();
+  virtual void RecycleChildren();
+  virtual void IsInSameSpaceAs();
+  virtual void GetRefDistanceSqFrom();
+  virtual void IsRefAt();
+  virtual void GetOrientation();
   virtual const NiPoint3 &GetLocation() const;
   virtual TESObjectCELL *GetCell() const;
   virtual TESWorldSpace *GetWorldSpace() const;
@@ -150,14 +150,14 @@ struct ParameterArray {
 class BGSProcedureOrbit {
 public:
   virtual ~BGSProcedureOrbit();
-  virtual void reserved1();
-  virtual void reserved2();
-  virtual void reserved3();
-  virtual void reserved4();
-  virtual void reserved5();
-  virtual void reserved6();
-  virtual void reserved7();
-  virtual void reserved8();
+  virtual void Copy();
+  virtual void Compare();
+  virtual void Save();
+  virtual void Load();
+  virtual void InitItem();
+  virtual void Validate();
+  virtual void ValidateExecState();
+  virtual void CreateExecState();
   virtual void InitExecState(BGSProcessContext &) const;
   ParameterArray Parameters;
   void ProcessHigh(BGSProcessContext &) const throw();
@@ -193,7 +193,7 @@ void BGSProcedureOrbit::ProcessHigh(BGSProcessContext &arContext) const
     if (state->request.ptr) {
       RequestPtr<MovementControllerNPC> controller(actor->QMovementControllerNPC());
       if (controller) {
-        MovementPathing *pathing =
+        IMovementQueryPathingState *pathing =
             controller.ptr->QueryInterface(&IMovementQueryPathingState_TypeString);
         if (pathing) {
           RequestPtr<BSPathingRequest> current;

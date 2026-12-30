@@ -3931,7 +3931,7 @@ namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESLevCharacter_T
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESLevCharacter_TESForm_TESActorBaseData_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
@@ -4452,16 +4452,16 @@ struct MapEntry
 struct PointerMap
 {
     virtual void vf00();
-    virtual void vf04();
-    virtual void vf08();
-    virtual void vf0c();
-    virtual void vf10(MapEntry*);
-    virtual void vf14();
-    virtual void vf18(MapEntry*);
+    virtual void KeyToHashIndex();
+    virtual void IsKeysEqual();
+    virtual void SetValue();
+    virtual void ClearValue(MapEntry*);
+    virtual void NewItem();
+    virtual void DeleteItem(MapEntry*);
 
-    unsigned int unk04;
-    MapEntry** unk08;
-    int unk0C;
+    unsigned int m_uiHashSize;
+    MapEntry** m_ppkHashTable;
+    int m_kAllocator_m_uiCount;
 
     void __thiscall NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_RemoveAll();
 };
@@ -4469,18 +4469,18 @@ void __thiscall PointerMap::NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_boo
 {
     unsigned int index;
 
-    for (index = 0; index < this->unk04; ++index)
+    for (index = 0; index < this->m_uiHashSize; ++index)
     {
-        while (this->unk08[index] != 0)
+        while (this->m_ppkHashTable[index] != 0)
         {
-            MapEntry* item = this->unk08[index];
-            this->unk08[index] = this->unk08[index]->next;
-            this->vf10(item);
-            this->vf18(item);
+            MapEntry* item = this->m_ppkHashTable[index];
+            this->m_ppkHashTable[index] = this->m_ppkHashTable[index]->next;
+            this->ClearValue(item);
+            this->DeleteItem(item);
         }
     }
 
-    this->unk0C = 0;
+    this->m_kAllocator_m_uiCount = 0;
 }
 }   // namespace ns_NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_RemoveAll
 
@@ -4559,7 +4559,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESLevCharacter_TESForm_T
 namespace ns_NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_SetAt {
 // Reference: FNV nitmapbase.cpp insertion; target key is 64-bit and value is one byte.
 struct Node {Node* next;unsigned __int64 key;unsigned char value;};
-struct Map {virtual void slot0();virtual unsigned int Hash(unsigned __int64);virtual bool Equals(unsigned __int64,unsigned __int64);virtual void Initialize(Node*,unsigned __int64,unsigned char);virtual void slot4();virtual Node* Allocate();unsigned int buckets;Node** table;unsigned int count;void NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_SetAt(unsigned __int64,unsigned char);};
+struct Map {virtual void slot0();virtual unsigned int Hash(unsigned __int64);virtual bool Equals(unsigned __int64,unsigned __int64);virtual void Initialize(Node*,unsigned __int64,unsigned char);virtual void ClearValue();virtual Node* Allocate();unsigned int buckets;Node** table;unsigned int count;void NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_SetAt(unsigned __int64,unsigned char);};
 void Map::NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_SetAt(unsigned __int64 key,unsigned char val){unsigned int index=Hash(key);Node* item=table[index];while(item){if(Equals(key,item->key)){item->value=val;return;}item=item->next;}item=Allocate();Initialize(item,key,val);item->next=table[index];table[index]=item;++count;}
 }   // namespace ns_NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_SetAt
 
@@ -5049,13 +5049,13 @@ namespace ns_atexit_TESActorBaseData_fAlignGoodMinKarma {
 template <class T>
 struct SettingT {
     virtual void slot0();
-    virtual void slot1();
+    virtual void Add();
     virtual void slot2();
 };
 
 struct SettingRegistrar {
     virtual void slot0();
-    virtual void slot1();
+    virtual void Add();
     virtual void registerSetting(SettingT<GameSettingCollection>*);
 };
 

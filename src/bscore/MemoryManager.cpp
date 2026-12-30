@@ -513,7 +513,7 @@ void MemoryManager::StepCompactingStoreMerge() const
 
 // @f4 0x141b0e570
 namespace ns_MemoryManager_GetHeapStats {
-class DispatchInterface_34 {
+class IMemoryHeap {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -527,7 +527,7 @@ public:
     virtual void ReservedSlot9() = 0;
     virtual void ReservedSlot10() = 0;
     virtual void ReservedSlot11() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t GetHeapStats(uint64_t) = 0;
 };
 
 uint8_t MemoryManager_GetHeapStats(uint64_t self, uint64_t auiIndex, uint64_t abFullBlockInfo, uint64_t apStats)
@@ -538,7 +538,7 @@ uint8_t MemoryManager_GetHeapStats(uint64_t self, uint64_t auiIndex, uint64_t ab
         const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + (static_cast<uint64_t>(static_cast<uint32_t>(auiIndex)) * 8));
         if (!(value3 == 0)) {
             const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3);
-            const uint64_t callResult1 = reinterpret_cast<DispatchInterface_34*>(value3)->Invoke(apStats);
+            const uint64_t callResult1 = reinterpret_cast<IMemoryHeap*>(value3)->GetHeapStats(apStats);
             return 1;
         }
         return 0;
@@ -549,7 +549,7 @@ uint8_t MemoryManager_GetHeapStats(uint64_t self, uint64_t auiIndex, uint64_t ab
         const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3 + (static_cast<uint64_t>((static_cast<uint32_t>(auiIndex) - static_cast<uint32_t>(value1))) * 8));
         if (!(value4 == 0)) {
             const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value4);
-            const uint64_t callResult1 = reinterpret_cast<DispatchInterface_34*>(value4)->Invoke(apStats);
+            const uint64_t callResult1 = reinterpret_cast<IMemoryHeap*>(value4)->GetHeapStats(apStats);
             return 1;
         }
         return 0;
@@ -614,7 +614,7 @@ bool MemoryManager::MemoryManager_GetPhysicalHeapStats(uint32_t auiPhysicalHeapI
 
 // @f4 0x141b0e610
 namespace ns_MemoryManager_GetDefaultHeapStats {
-class DispatchInterface_34 {
+class IMemoryHeap {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -628,7 +628,7 @@ public:
     virtual void ReservedSlot9() = 0;
     virtual void ReservedSlot10() = 0;
     virtual void ReservedSlot11() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t GetHeapStats(uint64_t) = 0;
 };
 
 uint8_t MemoryManager_GetDefaultHeapStats(uint64_t self, uint64_t auiDefaultHeapIndex, uint64_t abFullBlockInfo, uint64_t apStats)
@@ -639,7 +639,7 @@ uint8_t MemoryManager_GetDefaultHeapStats(uint64_t self, uint64_t auiDefaultHeap
         const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + (static_cast<uint64_t>(static_cast<uint32_t>(auiDefaultHeapIndex)) * 8));
         if (!(value3 == 0)) {
             const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3);
-            const uint64_t callResult1 = reinterpret_cast<DispatchInterface_34*>(value3)->Invoke(apStats);
+            const uint64_t callResult1 = reinterpret_cast<IMemoryHeap*>(value3)->GetHeapStats(apStats);
             return 1;
         }
         return 0;
@@ -650,7 +650,7 @@ uint8_t MemoryManager_GetDefaultHeapStats(uint64_t self, uint64_t auiDefaultHeap
         const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3 + (static_cast<uint64_t>((static_cast<uint32_t>(auiDefaultHeapIndex) - static_cast<uint32_t>(value1))) * 8));
         if (!(value4 == 0)) {
             const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value4);
-            const uint64_t callResult1 = reinterpret_cast<DispatchInterface_34*>(value4)->Invoke(apStats);
+            const uint64_t callResult1 = reinterpret_cast<IMemoryHeap*>(value4)->GetHeapStats(apStats);
             return 1;
         }
         return 0;

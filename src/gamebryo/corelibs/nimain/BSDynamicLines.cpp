@@ -440,33 +440,33 @@ void BSDynamicLines::BSDynamicLines_UpdateDynamicColors(NiColorA* apColors) cons
 // @f4 0x1429770a0
 namespace ns_BSDynamicLines_scalar_deleting_dtor {
 // Reference: saved FNV niconsoledirect3dtexture.cpp owned-resource deleting teardown; own target RTTI, two resource paths and allocator mode independently resolved.
-struct Service {
+struct IRendererResourceManager {
 virtual void slot0();
 virtual void slot1();
 virtual void slot2();
 virtual void slot3();
-virtual void slot4();
-virtual void slot5();
-virtual void slot6();
-virtual void slot7();
+virtual void CreateTriShapeRendererData();
+virtual void CreateSubIndexTriShape();
+virtual void IncRefTriShape();
+virtual void DecRefTriShape();
 virtual void slot8();
 virtual void slot9();
-virtual void slot10();
-virtual void slot11();
-virtual void slot12();
-virtual void slot13();
-virtual void slot14();
-virtual void slot15();
-virtual void slot16();
-virtual void slot17();
-virtual void slot18();
+virtual void IncRefDynamicTriShape();
+virtual void DecRefDynamicTriShape();
+virtual void ConvertBSTriShapeToBSDynamicTriShape();
+virtual void ApplyMaterials();
+virtual void SetTriShapeStreamDynamicFlags();
+virtual void CreateParticleShape();
+virtual void IncRefParticleShape();
+virtual void DecRefParticleShape();
+virtual void CreateLineShape();
 virtual void slot19();
 virtual void slot20();
 virtual void slot21();
-virtual void slot22();
-virtual void slot23();
-virtual void slot24();
-virtual void Release(void*);};extern Service* IRendererResourceManager_pInstance;extern void NiFree(void*);
+virtual void IncRefLines();
+virtual void DecRefLines();
+virtual void IncRefDynamicLines();
+virtual void Release(void*);};extern IRendererResourceManager* IRendererResourceManager_pInstance;extern void NiFree(void*);
 struct MemoryManager {void MemoryManager_UpdateInitState(int*);void Deallocate(void*,bool);};extern MemoryManager MemoryManager_Instance_cbuffer;extern int MemoryManager_Instance_uiinitFence;extern const unsigned char BSDynamicLines_vftable[];
 // src: RTTI BSDynamicLines. Explicit ABI storage view; component headers remain unknown.
 class NiTimeController;

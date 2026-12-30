@@ -427,7 +427,7 @@ extern float appTimer_fRealTimeDelta;               // pick sensitivity setting
 class LockpickMouseMoveEvent {
 public:
     virtual void Slot00();
-    virtual void Slot01();
+    virtual void HasIDCode();
     virtual const LockpickControlName* GetUserEvent();  // slot 2
 
     uint8_t unk08[0x1c];

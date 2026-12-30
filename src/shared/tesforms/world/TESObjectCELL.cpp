@@ -254,18 +254,18 @@ AnimatedRefJobData::AnimatedRefJobData(
 // @f4 0x1403ac480
 namespace ns_CELLJobs_Clear {
 struct Object;
-struct Object2;
+struct NiRefObject;
 
 struct Object
 {
-    Object2* m0; // +0x0
+    NiRefObject* m0; // +0x0
 };
 
-struct Object2
+struct NiRefObject
 {
     virtual void vf0();
     virtual void vf1();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -289,8 +289,8 @@ void CELLJobs_Clear(bool abFreeMemory)
             {
                 if (cur->m0 != 0)
                 {
-                    Object2* value5 = cur->m0;
-                    long count0 = _InterlockedDecrement((long*)&cur->m0->m8);
+                    NiRefObject* value5 = cur->m0;
+                    long count0 = _InterlockedDecrement((long*)&cur->m0->m_uiRefCount);
                     if (count0 == 0)
                     {
                         value5->vf1();
@@ -6626,7 +6626,7 @@ struct InterlockedWord4At8 {
     volatile long value;
 };
 uint64_t NiObjectGarbage_Add(uint64_t);
-class DispatchInterface_38 {
+class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
     virtual uint64_t Invoke() = 0;
@@ -6646,7 +6646,7 @@ void TESObjectCELL_FreeCellHfCollision(uint64_t self)
             const uint32_t atomicValue471 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value371)->value));
             if (!(atomicValue471 != 0)) {
                 const uint64_t value531 = *reinterpret_cast<const uint64_t*>(value371);
-                reinterpret_cast<DispatchInterface_38*>(value371)->Invoke();
+                reinterpret_cast<NiRefObject*>(value371)->Invoke();
             }
         }
     }
@@ -7580,17 +7580,17 @@ namespace ns_TESObjectCELL_CheckSkyCellActorsProcessLevel {
 // cell lists check whether its process level should change for the sky cell.
 
 // src: modding community (NiRefObject)
-class LocalNiRefObject
+class NiRefObject
 {
 public:
-    virtual ~LocalNiRefObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
 
     volatile long m_uiRefCount;   // 08
 };
 
 // src: PC_PDB_2019 (BSHandleRefObject: the low 10 bits of the count are references)
-class LocalBSHandleRefObject : public LocalNiRefObject
+class LocalBSHandleRefObject : public NiRefObject
 {
 public:
     void DecRefCount()
@@ -7795,7 +7795,7 @@ public:
 };
 
 // src: PC_PDB_2019 (TESObjectREFR, reduced: BSHandleRefObject base at +0x20)
-class LocalTESObjectREFR : public LocalTESForm, public LocalBSHandleRefObject
+class TESObjectREFR : public LocalTESForm, public LocalBSHandleRefObject
 {
 public:
     virtual bool TryChangeSkyCellActorsProcessLevel();   // slot 186 (Actor overrides it)
@@ -7820,13 +7820,13 @@ public:
 // NiPointer<TESObjectREFR> as seen by the caller: the strong reference it receives is released by hand.
 struct RefSmartPtr
 {
-    LocalTESObjectREFR* m_pObject;
+    TESObjectREFR* m_pObject;
 };
 
 // BSPointerHandleManagerInterface<TESObjectREFR,HandleManager>::GetSmartPointer
-bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(LocalBSPointerHandle<LocalTESObjectREFR>& arHandle, RefSmartPtr& arSmartPointer) throw();
+bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(LocalBSPointerHandle<TESObjectREFR>& arHandle, RefSmartPtr& arSmartPointer) throw();
 
-inline RefSmartPtr LocalGetSmartPointer(LocalBSPointerHandle<LocalTESObjectREFR>& arHandle)
+inline RefSmartPtr LocalGetSmartPointer(LocalBSPointerHandle<TESObjectREFR>& arHandle)
 {
     RefSmartPtr spResult;
     spResult.m_pObject = 0;
@@ -7837,9 +7837,9 @@ inline RefSmartPtr LocalGetSmartPointer(LocalBSPointerHandle<LocalTESObjectREFR>
 // src: PC_PDB_2019 (LOADED_CELL_DATA, reduced: the actor handles at +0x150)
 struct ActorHandleArray : BSTArrayHeapAllocator, BSTArrayBase
 {
-    LocalBSPointerHandle<LocalTESObjectREFR>& operator[](unsigned int uiIndex) const
+    LocalBSPointerHandle<TESObjectREFR>& operator[](unsigned int uiIndex) const
     {
-        return ((LocalBSPointerHandle<LocalTESObjectREFR>*)data)[uiIndex];
+        return ((LocalBSPointerHandle<TESObjectREFR>*)data)[uiIndex];
     }
 };
 
@@ -7894,7 +7894,7 @@ void TESObjectCELL::TESObjectCELL_SetInterior(bool abVal)
 
 // @f4 0x1403b5560
 namespace ns_TESObjectCELL_SetPublic {
-struct ObjectBase
+struct TESForm
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -7912,7 +7912,7 @@ struct ObjectBase
     virtual void unknown068(int value);
 };
 
-struct TESObjectCELL : ObjectBase
+struct TESObjectCELL : TESForm
 {
     uint8_t unknown008[0x38];
     uint16_t sCellFlags;
@@ -9193,7 +9193,7 @@ struct ExtraList {
     volatile long refCount;  // +8
 };
 
-class Ref {
+class TESObjectREFR {
 public:
     virtual void v00();
     virtual void v01();
@@ -9234,12 +9234,12 @@ public:
     unsigned char reserved[0x20];        // up to +0x28
     volatile long refCount;              // +0x28
     unsigned char reserved2[0xb0];       // up to +0xe0
-    unsigned char* linkedRef;            // +0xe0
+    unsigned char* data_pObjectReference;            // +0xe0
     ExtraList* extras;                   // +0xe4? -> use +0x20 separately
 };
 
 struct RefArray {
-    Ref** data;   // +0x70 from this
+    TESObjectREFR** data;   // +0x70 from this
     unsigned char reserved[8];
     unsigned int count;     // +0x80 from this
 };
@@ -9262,17 +9262,17 @@ void TESObjectCELL_AddObstaclesAndDoors(TESObjectCELL* selfRaw)
 
     int count = static_cast<int>(self->refs.count);
     for (int i = count - 1; i >= 0; --i) {
-        Ref* ref = self->refs.data[i];
+        TESObjectREFR* ref = self->refs.data[i];
         if (!ref)
             continue;
         _InterlockedIncrement(&ref->refCount);
         if (ref->IsObstacleCandidate())
             NavMeshObstacleManager_AddObstacleForReference(BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager, ref);
 
-        if (ref->linkedRef[0x1a] == 0x20) {
+        if (ref->data_pObjectReference[0x1a] == 0x20) {
             int state = BGSOpenCloseForm_GetOpenState(ref);
             if (state == 1) {
-                if (!(ref->linkedRef[0x130] & 0x10))
+                if (!(ref->data_pObjectReference[0x130] & 0x10))
                     NavMeshObstacleManager_AddObstacleForReference(BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager, ref);
             } else {
                 NavMeshObstacleManager_OnDoorClose(BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager, ref);
@@ -9926,17 +9926,17 @@ void TESObjectCELL::ClearReference3D() throw() {
 
 // @f4 0x1403b9530
 namespace ns_TESObjectCELL_AttachLights {
-struct Counted
+struct NiRefObject
 {
     virtual void Unk00();
     virtual void Destroy();
-    uint32_t refCount;      // 0x08
+    uint32_t m_uiRefCount;      // 0x08
 };
 
 struct Item
 {
     char pad00[0x20];
-    Counted counted;      // 0x20
+    NiRefObject counted;      // 0x20
 };
 
 void TESObjectCELL_CellRefLockEnter(void* container) throw();
@@ -9963,13 +9963,13 @@ void TESObjectCELL::TESObjectCELL_AttachLights(bool abAttach)
         Item* item = ReferencesA_pBuffer[i];
         if (item)
         {
-            _InterlockedIncrement((long*)&item->counted.refCount);
+            _InterlockedIncrement((long*)&item->counted.m_uiRefCount);
             if (abAttach)
                 TESObjectREFR_AddLight(item);
             else
                 TESObjectREFR_RemoveLight(item, 0);
-            Counted* c = &item->counted;
-            if (((_InterlockedExchangeAdd((long*)&c->refCount, -1) - 1) & 0x3ff) == 0)
+            NiRefObject* c = &item->counted;
+            if (((_InterlockedExchangeAdd((long*)&c->m_uiRefCount, -1) - 1) & 0x3ff) == 0)
                 c->Destroy();
         }
     }
@@ -10696,13 +10696,13 @@ int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 
 struct Out_BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign;
 
-struct Pair
+struct EXTERIOR_DATA
 {
-    uint32_t first;     // 0x00
-    uint32_t second;    // 0x04
+    uint32_t iCellX;     // 0x00
+    uint32_t iCellY;    // 0x04
 };
 
-class Named
+class TESWorldSpace
 {
 public:
     virtual void v0();
@@ -10773,15 +10773,15 @@ public:
     void TESObjectCELL_GetLocalMapTexturePath(Out_BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign* out);
 
     bool IsEmpty() const { return (flags & 1) != 0; }
-    uint32_t GetSecond() const { return (!IsEmpty() && indices) ? indices->second : 0; }
-    uint32_t GetFirst() const { return (!IsEmpty() && indices) ? indices->first : 0; }
+    uint32_t GetSecond() const { return (!IsEmpty() && indices) ? indices->iCellY : 0; }
+    uint32_t GetFirst() const { return (!IsEmpty() && indices) ? indices->iCellX : 0; }
 
     char pad00[0x40];
     uint8_t flags;                  // 0x40
     char pad41[0x50 - 0x41];
-    Pair* indices;        // 0x50
+    EXTERIOR_DATA* indices;        // 0x50
     char pad58[0xc8 - 0x58];
-    Named* named;         // 0xC8
+    TESWorldSpace* named;         // 0xC8
 };
 
 void BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(Out_BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign* out, const char* text);
@@ -11483,17 +11483,17 @@ namespace ns_TESObjectCELL_GetLootBag {
 // first one whose base object is the loot bag container.
 
 // src: modding community (NiRefObject)
-class LocalNiRefObject
+class NiRefObject
 {
 public:
-    virtual ~LocalNiRefObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
 
     volatile long m_uiRefCount;   // 08
 };
 
 // src: PC_PDB_2019 (BSHandleRefObject: the low 10 bits of the count are references)
-class LocalBSHandleRefObject : public LocalNiRefObject
+class LocalBSHandleRefObject : public NiRefObject
 {
 public:
     void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
@@ -12933,17 +12933,17 @@ private:
 };
 
 // src: modding community (NiRefObject)
-class LocalNiRefObject
+class NiRefObject
 {
 public:
-    virtual ~LocalNiRefObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
 
     volatile long m_uiRefCount;   // 08
 };
 
 // src: PC_PDB_2019 (BSHandleRefObject: the low 10 bits of the count are references)
-class LocalBSHandleRefObject : public LocalNiRefObject
+class LocalBSHandleRefObject : public NiRefObject
 {
 public:
     void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
@@ -12955,10 +12955,10 @@ public:
 };
 
 // src: PC_PDB_2019 (TESForm, reduced to the vtable size this function needs)
-class LocalTESForm
+class TESObjectREFR
 {
 public:
-    virtual ~LocalTESForm();
+    virtual ~TESObjectREFR();
     virtual void VirtualSlot001();
     virtual void VirtualSlot002();
     virtual void VirtualSlot003();
@@ -13100,7 +13100,7 @@ public:
 };
 
 // src: PC_PDB_2019 (TESObjectREFR: the handle-ref base starts at 0x20)
-class LocalTESObjectREFR : public LocalTESForm, public LocalBSHandleRefObject
+class LocalTESObjectREFR : public TESObjectREFR, public LocalBSHandleRefObject
 {
 };
 
@@ -15029,18 +15029,18 @@ Out* TESObjectCELL_GetAutoWaterRotationalVelocity(Self* self, Out* out)
 // @f4 0x1403c3160
 namespace ns_TESObjectCELL_KillSDM {
 struct Object;
-struct Object2;
+struct NiRefObject;
 
 struct Object
 {
-    Object2* m0; // +0x0
+    NiRefObject* m0; // +0x0
 };
 
-struct Object2
+struct NiRefObject
 {
     virtual void vf0();
     virtual void vf1();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -15065,8 +15065,8 @@ void TESObjectCELL_KillSDM()
             {
                 if (cur->m0 != 0)
                 {
-                    Object2* value5 = cur->m0;
-                    long count0 = _InterlockedDecrement((long*)&cur->m0->m8);
+                    NiRefObject* value5 = cur->m0;
+                    long count0 = _InterlockedDecrement((long*)&cur->m0->m_uiRefCount);
                     if (count0 == 0)
                     {
                         value5->vf1();
@@ -15141,7 +15141,7 @@ void TESObjectCELL_DetachHavokForReferences(TESObjectCELL* self)
 // @f4 0x1403c32d0
 namespace ns_TESObjectCELL_DetachHavokForActors {
 // The intrusive reference count base at +0x20 of an entry.  src: reasoned name
-class RefCount
+class NiRefObject
 {
 public:
     virtual void Slot0();      // 0x00
@@ -15169,7 +15169,7 @@ struct Entry
     uint8_t m_auUnk008[0x12];
     uint8_t m_uiType;          // 0x1a
     uint8_t m_auUnk01B[0x05];
-    RefCount m_kRef;           // 0x20
+    NiRefObject m_kRef;           // 0x20
     uint8_t m_auUnk030[0xb0];
     void* m_pE0;               // 0xe0
     uint8_t m_auUnk0E8[0x18];
@@ -18497,7 +18497,7 @@ void TESObjectCELL_lambda_a53cbaf1_operator_call(int32_t* self, Obj* arRef)
 
 // @f4 0x1403c93b0
 namespace ns_RefUnloadHelper {
-class Object
+class TESObjectREFR
 {
 public:
     virtual void Slot0();
@@ -18700,16 +18700,16 @@ struct BGSSaveLoadGame
     uint32_t iGlobalFlags;
 };
 
-bool BGSSaveLoadGame_GetOldChange(BGSSaveLoadGame* world, Object* object, uint32_t mode);
-void BGSSaveLoadGame_UnloadForm(BGSSaveLoadGame* world, Object* object, uint32_t mode);
-bool TESObjectREFR_MoveToEditorLocation(Object* object, void* arg, uint32_t mode);
-void* TESObjectREFR_GetHandle(Object* object, void* out);
+bool BGSSaveLoadGame_GetOldChange(BGSSaveLoadGame* world, TESObjectREFR* object, uint32_t mode);
+void BGSSaveLoadGame_UnloadForm(BGSSaveLoadGame* world, TESObjectREFR* object, uint32_t mode);
+bool TESObjectREFR_MoveToEditorLocation(TESObjectREFR* object, void* arg, uint32_t mode);
+void* TESObjectREFR_GetHandle(TESObjectREFR* object, void* out);
 void DeferredDeleter_Add_BSPointerHandle(void* value);
 
 extern BGSSaveLoadGame* pSaveLoadGame;
-extern Object* TESObjectREFR_pPlayerRefr;
+extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 
-void RefUnloadHelper(Object* object, void* apCell)
+void RefUnloadHelper(TESObjectREFR* object, void* apCell)
 {
     object->Notify();
     BGSSaveLoadGame_UnloadForm(pSaveLoadGame, object, 0);
@@ -19451,7 +19451,7 @@ int32_t AddForm(FormList* list, uint64_t apChild)
 namespace ns_TESObjectCELL_lambda_2d4453cd_operator_call {
 struct Object;
 struct Object2;
-struct Object3;
+struct NiRefObject;
 
 struct Object
 {
@@ -19466,11 +19466,11 @@ struct Object2
     void* m0; // +0x0
 };
 
-struct Object3
+struct NiRefObject
 {
     virtual void unk0();
     virtual void* unk8();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -19484,8 +19484,8 @@ int TESObjectCELL_lambda_2d4453cd_operator_call(Object2* apArg1, void* apObjRoot
     {
         _InterlockedIncrement((long*)&result->m28);
         TESObjectCELL_lambda_4406c6e1_operator_call(apArg1->m0, result);
-        Object3* sub = (Object3*)&result->m20;
-        long result3 = _InterlockedExchangeAdd((long*)&sub->m8, -1);
+        NiRefObject* sub = (NiRefObject*)&result->m20;
+        long result3 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
         if (((result3 - 1) & 0x3ff) == 0)
         {
             sub->unk8();

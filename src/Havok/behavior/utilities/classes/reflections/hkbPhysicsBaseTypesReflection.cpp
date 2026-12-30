@@ -215,7 +215,7 @@ void hkbShapeSetup_operator_delete(void* p)
 namespace ns_hkbCharacterControllerSetup_scalar_deleting_dtor {
 struct hkbCharacterControllerSetup;
 struct Object2;
-struct Object3;
+struct hkMemoryAllocator;
 
 struct hkbCharacterControllerSetup
 {
@@ -228,14 +228,14 @@ struct hkbCharacterControllerSetup
 struct Object2
 {
     uint8_t pad0[0x58];
-    Object3* m58; // +0x58
+    hkMemoryAllocator* m58; // +0x58
 };
 
-struct Object3
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2(hkbCharacterControllerSetup*, int);
+    virtual void blockAlloc();
+    virtual void blockFree(hkbCharacterControllerSetup*, int);
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
@@ -272,7 +272,7 @@ hkbCharacterControllerSetup* hkbCharacterControllerSetup_scalar_deleting_dtor(hk
     if ((apArg2 & 1) != 0)
     {
         Object2* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        result2->m58->vf2(apArg1, 0x28);
+        result2->m58->blockFree(apArg1, 0x28);
     }
     return apArg1;
 }
@@ -291,16 +291,16 @@ struct hkbRigidBodySetup
     uint64_t m_shapeSetup_m_fileName;
 };
 
-struct TaskObject
+struct hkMemoryAllocator
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10(hkbRigidBodySetup* arg, uint32_t size);
+    virtual void blockAlloc();
+    virtual void blockFree(hkbRigidBodySetup* arg, uint32_t size);
 };
 
 struct ThreadContext
 {
-    uint64_t unk00;
+    uint64_t m_data;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
@@ -311,7 +311,7 @@ struct ThreadContext
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    TaskObject* task;
+    hkMemoryAllocator* task;
 };
 
 hkbRigidBodySetup* hkbRigidBodySetup_scalar_deleting_dtor(hkbRigidBodySetup* arg, uint32_t flags)
@@ -320,7 +320,7 @@ hkbRigidBodySetup* hkbRigidBodySetup_scalar_deleting_dtor(hkbRigidBodySetup* arg
     if ((flags & 1) != 0 && arg != 0)
     {
         ThreadContext* context = (ThreadContext*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        context->task->unk10(arg, 0x20);
+        context->task->blockFree(arg, 0x20);
     }
     return arg;
 }

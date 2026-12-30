@@ -114,16 +114,16 @@ namespace ns_hkInplaceArray_char_1024_hkContainerTempAllocator_dtor {
 // addr: 0x1416dd8e0
 // src: reasoned from disassembly
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
-extern Allocator hkContainerTempAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;
 
 void hkInplaceArray_char_1024_hkContainerTempAllocator_dtor(ByteBuffer* buffer)
 {
@@ -132,8 +132,8 @@ void hkInplaceArray_char_1024_hkContainerTempAllocator_dtor(ByteBuffer* buffer)
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff);
-        Allocator* allocator = &hkContainerTempAllocator_s_alloc;
-        allocator->unk20(buffer->data, bytes);
+        hkMemoryAllocator* allocator = &hkContainerTempAllocator_s_alloc;
+        allocator->bufFree(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -1202,11 +1202,11 @@ struct TaskContext
     void* dispatcher;
 };
 
-struct TaskDispatcher
+struct hkMemoryAllocator
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10(void* task, uint32_t flags) = 0;
+    virtual void blockAlloc();
+    virtual void blockFree(void* task, uint32_t flags) = 0;
 };
 
 void hknpHybridBroadPhaseTaskContext_operator_delete(void* p)
@@ -1216,8 +1216,8 @@ void hknpHybridBroadPhaseTaskContext_operator_delete(void* p)
 
     void* tls = ((void* (*)(uint32_t))imp_TlsGetValue)(hkMemoryRouter_s_memoryRouter);
     TaskContext* context = (TaskContext*)tls;
-    TaskDispatcher* dispatcher = (TaskDispatcher*)context->dispatcher;
-    dispatcher->unk10(p, 0x100);
+    hkMemoryAllocator* dispatcher = (hkMemoryAllocator*)context->dispatcher;
+    dispatcher->blockFree(p, 0x100);
 }
 }   // namespace ns_hknpHybridBroadPhaseTaskContext_operator_delete
 

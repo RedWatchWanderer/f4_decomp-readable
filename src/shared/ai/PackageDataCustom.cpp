@@ -2155,39 +2155,39 @@ namespace ns_TESCustomPackageData_BuildFleeProcedureTree {
 class F18E0Package {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void Unk13();
-    virtual void Unk14();
-    virtual void Unk15();
-    virtual void Unk16();
+    virtual void Copy();
+    virtual void Compare();
+    virtual void Save();
+    virtual void Load();
+    virtual void InitItem();
+    virtual void Validate();
+    virtual void ValidateExecState();
+    virtual void CreateExecState();
+    virtual void InitExecState();
+    virtual void InitActorLocation();
+    virtual void InitActorAnimPose();
+    virtual void Process();
+    virtual void GetFollowTarget();
+    virtual void GetEscortTargets();
+    virtual void CheckGuardWarnTargets();
+    virtual void GetWarningToLeave();
     virtual uint32_t GetTypeValue();  // 17
-    virtual void Unk18();
-    virtual void Unk19();
-    virtual void Unk20();
-    virtual void Unk21();
-    virtual void Unk22();
-    virtual void Unk23();
-    virtual void Unk24();
-    virtual void Unk25();
-    virtual void Unk26();
-    virtual void Unk27();
-    virtual void Unk28();
-    virtual void Unk29();
-    virtual void Unk30();
-    virtual void Unk31();
-    virtual void Unk32();
-    virtual void Unk33();
+    virtual void QExpectedParamType();
+    virtual void QExpectedParamName();
+    virtual void GetParamRequired();
+    virtual void GetCanSucceed();
+    virtual void GetSuccessCompletesPackage();
+    virtual void GetContinueWhenDone();
+    virtual void GetSandbox();
+    virtual void GetCombatProcedure();
+    virtual void IsForceGreet();
+    virtual void GetAllowPreferredSpeed();
+    virtual void GetFlagOverrides();
+    virtual void SetFlagOverrides();
+    virtual void SetParameterListToPointerMode();
+    virtual void QType();
+    virtual void GetMentalOnly();
+    virtual void CanHaveFlagOverrides();
     virtual void Initialize(bool unk);  // 34
 
     char data[0x08];   // 08 (the package data)

@@ -454,7 +454,7 @@ void* BSTObjectArena_Page_ctor_NiPointer(UnknownObject* self, void* ptr_to_ptr, 
 
 // @f4 0x141ba5e60
 namespace ns_BSTObjectArena_NiPointer_NiRefObject_BSTObjectArenaHeapAlloc_256_dtor {
-struct RefObj {
+struct NiRefObject {
     virtual void Destroy0();
     virtual void DeleteThis();
     volatile long refCount;
@@ -467,7 +467,7 @@ struct RefObj {
     }
 };
 struct QueueElem {
-    RefObj* ptr;
+    NiRefObject* ptr;
     ~QueueElem() {
         if (ptr != 0) {
             ptr->DecRef();
@@ -592,7 +592,7 @@ uint32_t BSTObjectArena_NiPointer_NiRefObject_BSTObjectArenaHeapAlloc_256_Add(ui
 
 // @f4 0x141ba6040
 namespace ns_BSTObjectArena_NiPointer_NiRefObject_BSTObjectArenaHeapAlloc_256_Clear {
-struct RefObj_141ba6040 {
+struct NiRefObject {
     virtual void Destroy0();
     virtual void DeleteThis();
     volatile long refCount;
@@ -605,7 +605,7 @@ struct RefObj_141ba6040 {
     }
 };
 struct QueueElem_141ba6040 {
-    RefObj_141ba6040* ptr;
+    NiRefObject* ptr;
     ~QueueElem_141ba6040() {
         if (ptr != 0) {
             ptr->DecRef();

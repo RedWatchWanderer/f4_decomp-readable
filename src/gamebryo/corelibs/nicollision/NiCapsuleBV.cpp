@@ -59,14 +59,14 @@ NiBoundingVolume* NiCapsuleBV_CreateFromStream(void* stream)
 namespace ns_NiCapsuleBV_LoadBinary {
 uint64_t NiBoundingVolume_LoadBinary();
 uint64_t NiPoint3_LoadBinary(uint64_t, uint64_t);
-class DispatchInterface_49 {
+class NiBinaryStream {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
+    virtual uint64_t DoRead(uint64_t, uint32_t) = 0;
 };
 class DispatchInterface_67 {
 public:
@@ -75,7 +75,7 @@ public:
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
+    virtual uint64_t DoRead(uint64_t, uint32_t) = 0;
 };
 uint64_t NiCapsuleBV_CalculateCapsule(uint64_t);
 
@@ -85,10 +85,10 @@ uint64_t NiCapsuleBV_LoadBinary(uint64_t self, uint64_t stream)
     NiPoint3_LoadBinary(self + 0x8, stream);
     NiPoint3_LoadBinary(self + 0x14, stream);
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(stream + 0x398);
-    const uint64_t callResult4 = reinterpret_cast<DispatchInterface_49*>(value4)->Invoke(self + 0x20, 4);
+    const uint64_t callResult4 = reinterpret_cast<NiBinaryStream*>(value4)->DoRead(self + 0x20, 4);
     *reinterpret_cast<uint64_t*>(value4 + 0x8) = (*reinterpret_cast<const uint64_t*>(value4 + 0x8) + callResult4);
     const uint64_t value8 = *reinterpret_cast<const uint64_t*>(stream + 0x398);
-    const uint64_t callResult5 = reinterpret_cast<DispatchInterface_67*>(value8)->Invoke(self + 0x3c, 4);
+    const uint64_t callResult5 = reinterpret_cast<DispatchInterface_67*>(value8)->DoRead(self + 0x3c, 4);
     *reinterpret_cast<uint64_t*>(value8 + 0x8) = (*reinterpret_cast<const uint64_t*>(value8 + 0x8) + callResult5);
     return NiCapsuleBV_CalculateCapsule(self);
 }

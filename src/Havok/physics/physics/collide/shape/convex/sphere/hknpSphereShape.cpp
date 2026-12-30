@@ -211,16 +211,16 @@ namespace ns_hknpConvexShape_allocateConvexShape {
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
-struct AllocatorObject
+struct hkMemoryAllocator
 {
     virtual void unknown000();
-    virtual void* unknown008(int size);
+    virtual void* blockAlloc(int size);
 };
 
 struct ThreadLocal
 {
     uint8_t unknown000[0x58];
-    AllocatorObject* allocator;
+    hkMemoryAllocator* allocator;
 };
 
 void* hknpConvexShape_allocateConvexShape(int numVertices, int sizeOfBaseClass, int& shapeSizeOut)
@@ -231,7 +231,7 @@ void* hknpConvexShape_allocateConvexShape(int numVertices, int sizeOfBaseClass, 
 
     ThreadLocal* local = (ThreadLocal*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int size = shapeSizeOut;
-    return local->allocator->unknown008(size);
+    return local->allocator->blockAlloc(size);
 }
 }   // namespace ns_hknpConvexShape_allocateConvexShape
 

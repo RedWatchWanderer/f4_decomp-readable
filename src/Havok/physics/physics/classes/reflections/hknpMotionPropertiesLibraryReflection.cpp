@@ -20,14 +20,14 @@ void finishLoadedObjecthknpMotionPropertiesLibrary(void* apThis)
 namespace ns_cleanupLoadedObjecthknpMotionPropertiesLibrary {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hknpMotionPropertiesLibrary;
 
-struct Object
+struct hknpMotionPropertiesLibrary
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthknpMotionPropertiesLibrary(Object* p)
+void cleanupLoadedObjecthknpMotionPropertiesLibrary(hknpMotionPropertiesLibrary* p)
 {
     p->vf0(0);
 }

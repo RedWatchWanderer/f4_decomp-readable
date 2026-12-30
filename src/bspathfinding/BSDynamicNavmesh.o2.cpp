@@ -232,21 +232,21 @@ struct Unknown_Functor {
 bool BSTArrayBase_SetAllocSize(BSTArrayBase* base, Unknown_Functor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // A reference-counted object whose count sits at 0x08.
-class Unknown_Object {
+class NiRefObject {
 public:
-    virtual ~Unknown_Object();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
 
-    void IncRef() { _InterlockedIncrement(reinterpret_cast<long*>(&refCount)); }
+    void IncRef() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
     void DecRefCount()
     {
-        uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&refCount));
+        uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
         if (newRefCount == 0) {
             DeleteThis();
         }
     }
 
-    uint32_t refCount;
+    uint32_t m_uiRefCount;
 };
 
 // Holds a reference to an Unknown_Object.
@@ -254,7 +254,7 @@ class Unknown_Ptr {
 public:
     Unknown_Ptr(const Unknown_Ptr& other) : object(other.object)
     {
-        Unknown_Object* held = other.object;
+        NiRefObject* held = other.object;
         if (held) {
             held->IncRef();
         }
@@ -262,8 +262,8 @@ public:
     }
     Unknown_Ptr& operator=(const Unknown_Ptr& other)
     {
-        Unknown_Object* old = object;
-        Unknown_Object* newObject = other.object;
+        NiRefObject* old = object;
+        NiRefObject* newObject = other.object;
         if (old != newObject) {
             if (newObject) {
                 newObject->IncRef();
@@ -276,7 +276,7 @@ public:
         return *this;
     }
 
-    Unknown_Object* object;
+    NiRefObject* object;
 };
 
 // A position in the array.
@@ -1766,16 +1766,16 @@ void AllocatorArray::BSTArray_dtor_ConnectExternalPortals()
 namespace ns_BSTObjectArena_dtor_NavMesh {
 extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void* q, void* page);
 extern "C" void BSTObjectArenaScrapAllocBase_dtor(void* q);
-struct RefObj {
+struct NavMesh {
     virtual void ReleaseThis(uint32_t flags) = 0;
     uint8_t pad08[0x28];
-    long refCount;
+    long uiRefCount;
 };
 struct SmartPtr {
-    RefObj* ptr;
+    NavMesh* ptr;
     ~SmartPtr() {
-        RefObj* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) p->ReleaseThis(1);
+        NavMesh* p = ptr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) p->ReleaseThis(1);
     }
 };
 struct Page { SmartPtr items[32]; Page* next; };

@@ -357,15 +357,15 @@ struct hkMemoryAllocator {
 extern "C" unsigned char hkContainerHeapAllocator_s_alloc[8];
 
 
-struct hkRefCounted {
+struct hkReferencedObject {
     virtual void slot0() = 0;
     virtual void slot1() = 0;
-    virtual void slot2() = 0;
+    virtual void getClassType() = 0;
     virtual void destroy() = 0;
     hkRefCountBits m_refCount;
 };
 
-__forceinline void removeRef(hkRefCounted* obj)
+__forceinline void removeRef(hkReferencedObject* obj)
 {
     if (obj == nullptr || obj->m_refCount.m_words.m_hi == 0)
         return;
@@ -383,9 +383,9 @@ __forceinline void removeRef(hkRefCounted* obj)
         obj->destroy();
 }
 
-__forceinline void clearRefPtr(hkRefCounted*& ptr)
+__forceinline void clearRefPtr(hkReferencedObject*& ptr)
 {
-    hkRefCounted* const obj = ptr;
+    hkReferencedObject* const obj = ptr;
     if (obj != nullptr && obj->m_refCount.m_words.m_hi != 0) {
         uint32_t newValue;
         for (;;) {
@@ -423,7 +423,7 @@ public:
     ~Iterator();
     void* m_fs;
     const char* m_wildcard;
-    hkRefCounted* m_impl;
+    hkReferencedObject* m_impl;
     unsigned char m_entry[40];
     hkArray m_todo;
 };
@@ -449,7 +449,7 @@ Iterator::~Iterator()
     hkStringPtr_dtor(entry);
 
     clearRefPtr(m_impl);
-    clearRefPtr((hkRefCounted*&)m_fs);
+    clearRefPtr((hkReferencedObject*&)m_fs);
 }
 }
 }   // namespace ns_hkFileSystem_Iterator_dtor
@@ -464,7 +464,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -474,7 +474,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hkBufferedStreamReader_operator_new(unsigned long long nbytes)
@@ -494,7 +494,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -504,7 +504,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hkBufferedStreamWriter_operator_new(unsigned long long nbytes)
@@ -642,7 +642,7 @@ struct Object3;
 
 struct DirectoryListing
 {
-    void* m0; // +0x0
+    void* m_entries_m_data; // +0x0
     int m_entries_m_size; // +0x8
     int m_entries_m_capacityAndFlags; // +0xc
     void addEntry(Entry* apArg2);
@@ -678,10 +678,10 @@ void DirectoryListing::addEntry(Entry* ent)
     {
         hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, this, 0x28);
     }
-    Object3* value4 = (Object3*)((uint8_t*)m0 + (__int64)m_entries_m_size * 40);
-    if (((uint8_t*)m0 + (__int64)m_entries_m_size * 40) != 0)
+    Object3* value4 = (Object3*)((uint8_t*)m_entries_m_data + (__int64)m_entries_m_size * 40);
+    if (((uint8_t*)m_entries_m_data + (__int64)m_entries_m_size * 40) != 0)
     {
-        Object3* sub = (Object3*)((uint8_t*)m0 + (__int64)m_entries_m_size * 40);
+        Object3* sub = (Object3*)((uint8_t*)m_entries_m_data + (__int64)m_entries_m_size * 40);
         sub->m0 = ent->m0;
         hkStringPtr_ctor_2(&sub->m8, &ent->m8);
         sub->m10 = ent->m10;

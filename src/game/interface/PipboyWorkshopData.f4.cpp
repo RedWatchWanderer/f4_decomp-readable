@@ -458,10 +458,10 @@ struct PipboyStringValue : public PipboyValue
 
 struct PipboyUIntValue : public PipboyValue
 {
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
+    virtual void ClearDirtyToGame();
+    virtual void Serialize();
+    virtual void SerializeChanges();
+    virtual void GetType();
     virtual void MarkChanged();   // 0x28
     unsigned int value;           // 0x18 (after the base)
 };

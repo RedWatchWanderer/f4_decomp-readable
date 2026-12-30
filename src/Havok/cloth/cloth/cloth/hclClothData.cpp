@@ -52,13 +52,13 @@ namespace ns_hclClothData_dtor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned);
 extern unsigned hkMemoryRouter_s_memoryRouter;
 extern void* hclClothData_vftable[];extern void* hkBaseObject_vftable[];
-struct Heap;struct HeapVtable{void* v0;void* v1;void* v2;void* v3;void (*Free)(Heap*,void*,int);};struct Heap{HeapVtable* vtable;void Free(void* p,int n){vtable->Free(this,p,n);}};extern Heap hkContainerHeapAllocator_s_alloc;
+struct Heap;struct HeapVtable{void* v0;void* v1;void* getClassType;void* v3;void (*Free)(Heap*,void*,int);};struct Heap{HeapVtable* vtable;void Free(void* p,int n){vtable->Free(this,p,n);}};extern Heap hkContainerHeapAllocator_s_alloc;
 struct Array{void* data;int count,capacity;void Clear(int stride){count=0;if(capacity>=0)hkContainerHeapAllocator_s_alloc.Free(data,(capacity&0x3fffffff)*stride);data=0;capacity=0x80000000u;}};
-struct Ref {virtual void Delete(unsigned);virtual void v1();virtual void v2();virtual void Release();union{long refs;struct{unsigned short count,flags;};};void Drop(){if(flags){long old,next;do{old=refs;next=(old&0xffff0000)|((old-1)&0xffff);}while(_InterlockedCompareExchange(&refs,next,old)!=old);if((unsigned short)next==0)Release();}}};
-inline void Reset(Ref*& p){if(p)p->Drop();p=0;}
+struct hkReferencedObject {virtual void Delete(unsigned);virtual void v1();virtual void getClassType();virtual void Release();union{long refs;struct{unsigned short count,flags;};};void Drop(){if(flags){long old,next;do{old=refs;next=(old&0xffff0000)|((old-1)&0xffff);}while(_InterlockedCompareExchange(&refs,next,old)!=old);if((unsigned short)next==0)Release();}}};
+inline void Reset(hkReferencedObject*& p){if(p)p->Drop();p=0;}
 struct Pool {virtual void v0();virtual void v1();virtual void Free(void*,unsigned);};struct TLS {void* fields[11];Pool* pool;};
 inline void PoolFree(void* p,unsigned bytes){((TLS*)TlsGetValue(hkMemoryRouter_s_memoryRouter))->pool->Free(p,bytes);}
-struct RefArray {Ref** data;int count,capacity;void Clear(){count=0;if(capacity>=0)hkContainerHeapAllocator_s_alloc.Free(data,(capacity&0x3fffffff)*8);data=0;capacity=0x80000000u;}};
+struct RefArray {hkReferencedObject** data;int count,capacity;void Clear(){count=0;if(capacity>=0)hkContainerHeapAllocator_s_alloc.Free(data,(capacity&0x3fffffff)*8);data=0;capacity=0x80000000u;}};
 struct Part{void* data;void hkStringPtr_dtor();};
 struct hclClothData{void** vtable;void* p8;Part part;RefArray a,b,c,d,e,f;void hclClothData_dtor();};
 void hclClothData::hclClothData_dtor(){vtable=hclClothData_vftable;
@@ -256,17 +256,17 @@ int64_t hclClothInstance_ctor(int64_t, int64_t, uint32_t, void*);
 void hkVector4f_setTransformedPos_hkTransformf(float*, float*, float*);
 void hclSimClothInstance_updateAabbs(int64_t);
 
-struct Router
+struct hkMemoryAllocator
 {
     virtual int64_t vf0();
-    virtual int64_t vf1(int size);
+    virtual int64_t blockAlloc(int size);
 };
 
 int64_t hclClothData_createInstance(int64_t aThis, uint32_t* options)
 {
     void* tls = imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    Router* router = *(Router**)((uint8_t*)tls + 0x58);
-    int64_t block = router->vf1(0x60);
+    hkMemoryAllocator* router = *(hkMemoryAllocator**)((uint8_t*)tls + 0x58);
+    int64_t block = router->blockAlloc(0x60);
     int64_t inst = (block != 0) ? hclClothInstance_ctor(block, aThis, *options, (uint32_t*)((uint8_t*)options + 0x10)) : block;
     if (*(uint8_t*)((uint8_t*)options + 4) != 0)
     {

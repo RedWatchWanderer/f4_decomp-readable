@@ -1134,7 +1134,7 @@ extern "C" void* LocationCleared_QEventSource();
 extern "C" void BSTEventSource_LocationCleared_Event_Notify(void* source, const void* event);
 
 // The keyword-form subobject at offset 0x38: virtual slot 1 tests a keyword.
-class KeywordChecker {
+class BGSKeywordForm {
 public:
     virtual bool FirstSlot(void* keyword, unsigned int flags);
     virtual bool HasKeyword(void* keyword, unsigned int flags);
@@ -1148,8 +1148,8 @@ struct DefaultObjectManager {
 struct RefTypeFlagCheckCounter {
     void* location;
     void* flagTable;
-    uint64_t reserved10;
-    uint32_t reserved18;
+    uint64_t pSearchType;
+    uint32_t eSearchFlag;
     uint8_t flag1c;
     uint8_t flag1d;
     uint32_t matched20;
@@ -1169,7 +1169,7 @@ struct LocationClearedEvent {
 class BGSLocation {
 public:
     char pad00[0x38];
-    KeywordChecker keywordChecker;
+    BGSKeywordForm keywordChecker;
     char pad40[0xF0];
     uint32_t uiLastChecked;
     bool bCleared;
@@ -1190,8 +1190,8 @@ bool BGSLocation::CheckLocationCleared(unsigned int auiCurrentTime, bool abForce
         RefTypeFlagCheckCounter counter;
         counter.flagTable = BossLocRefTypeList_pForm;
         counter.location = this;
-        counter.reserved10 = 0;
-        counter.reserved18 = 0;
+        counter.pSearchType = 0;
+        counter.eSearchFlag = 0;
         counter.flag1c = 1;
         counter.flag1d = 1;
         counter.matched20 = 0;
@@ -5191,58 +5191,58 @@ struct IdArray
     }
 };
 
-struct GameObject
+struct TESForm
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void unk28();
     virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual void unk50();
-    virtual void unk58();
-    virtual void unk60();
-    virtual void unk68();
-    virtual void unk70();
-    virtual void unk78();
-    virtual void unk80();
-    virtual void unk88();
-    virtual void unk90();
-    virtual void unk98();
-    virtual void unka0();
-    virtual void unka8();
-    virtual void unkb0();
-    virtual void unkb8();
-    virtual void unkc0();
-    virtual void unkc8();
-    virtual void unkd0();
-    virtual void unkd8();
-    virtual void unke0();
-    virtual void unke8();
-    virtual void unkf0();
-    virtual void unkf8();
-    virtual void unk100();
-    virtual void unk108();
-    virtual void unk110();
-    virtual void unk118();
-    virtual void unk120();
-    virtual void unk128();
-    virtual void unk130();
-    virtual void unk138();
-    virtual void unk140();
-    virtual void unk148();
-    virtual void unk150();
-    virtual void unk158();
-    virtual void unk160();
-    virtual void unk168();
-    virtual void unk170();
-    virtual void unk178();
-    virtual void unk180();
-    virtual void unk188();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange();
+    virtual void RemoveChange();
+    virtual void FindInFileFast();
+    virtual void CheckSaveGame();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void InitItemImpl();
+    virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType();
+    virtual void GetFormDetailedString();
+    virtual void GetKnown();
+    virtual void GetRandomAnim();
+    virtual void GetPlayable();
+    virtual void IsHeadingMarker();
+    virtual void IsHeadtrackMarker();
+    virtual void GetDangerous();
+    virtual void QHasCurrents();
+    virtual void GetObstacle();
+    virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap();
+    virtual void GetMustUpdate();
+    virtual void SetOnLocalMap();
+    virtual void GetIgnoredBySandbox();
+    virtual void SetDelete();
+    virtual void SetAltered();
+    virtual void SaveObjectBound();
+    virtual void LoadObjectBound();
+    virtual void SavePreviewTransform();
+    virtual void LoadPreviewTransform();
+    virtual void IsBoundObject();
+    virtual void IsObject();
+    virtual void IsMagicItem();
+    virtual void IsWater();
     virtual void unk190();
     virtual void* unk198();
 };
@@ -5256,9 +5256,9 @@ struct Holder
 extern void* pSaveLoadGame;
 extern void* BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager;
 
-GameObject* TESForm_GetFormByNumericID(uint32_t id);
+TESForm* TESForm_GetFormByNumericID(uint32_t id);
 void BGSSaveLoadGame_LoadCreatedReference(void* global, uint32_t id);
-void BGSDynamicPersistenceManager_PromoteReference(void* global, GameObject* object, void* item);
+void BGSDynamicPersistenceManager_PromoteReference(void* global, TESForm* object, void* item);
 
 int BSTArray_unsigned_int_BSTArrayHeapAllocator_ForEach_lambda_6abf1cb5(IdArray* array, Holder** functor)
 {
@@ -5267,7 +5267,7 @@ int BSTArray_unsigned_int_BSTArrayHeapAllocator_ForEach_lambda_6abf1cb5(IdArray*
     for (; it != last; ++it)
     {
         uint32_t id = *it;
-        GameObject* object = TESForm_GetFormByNumericID(id);
+        TESForm* object = TESForm_GetFormByNumericID(id);
         if (object == 0)
         {
             BGSSaveLoadGame_LoadCreatedReference(pSaveLoadGame, id);
@@ -5411,7 +5411,7 @@ public:
 
 // The form vtable up to slot 0x198, the constant IsReference() the loop tests.
 // src: CommonLibF4 TESForm
-class LocalTESForm : public FormBase {
+class TESForm : public FormBase {
 public:
     virtual void InitializeData();
     virtual void ClearData();
@@ -5485,13 +5485,13 @@ struct FormIDArray : BSTArrayHeapAllocator, BSTArrayBase {
 // The persistence manager, reached through its only instance.  src: PDB 1.10.155
 extern BGSDynamicPersistenceManager* BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager;
 
-extern LocalTESForm* TESForm_GetFormByNumericID(uint32_t formID);                                             // src: PDB 1.10.155 TESForm::GetFormByNumericID
-extern void BGSDynamicPersistenceManager_DemoteReference(BGSDynamicPersistenceManager* manager, LocalTESForm* form, void* owner, bool force);  // src: PDB 1.10.155 BGSDynamicPersistenceManager::DemoteReference
+extern TESForm* TESForm_GetFormByNumericID(uint32_t formID);                                             // src: PDB 1.10.155 TESForm::GetFormByNumericID
+extern void BGSDynamicPersistenceManager_DemoteReference(BGSDynamicPersistenceManager* manager, TESForm* form, void* owner, bool force);  // src: PDB 1.10.155 BGSDynamicPersistenceManager::DemoteReference
 
 // src: PC_PDB_2019 0x140384cb0
 int32_t BSTArray_unsigned_int_BSTArrayHeapAllocator_ForEach_lambda_9034dfe2(FormIDArray* array, const DemoteFunctor* functor) {
     for (uint32_t* it = array->begin(), *itEnd = array->end(); it != itEnd; ++it) {
-        LocalTESForm* form = TESForm_GetFormByNumericID(*it);
+        TESForm* form = TESForm_GetFormByNumericID(*it);
         if (form != nullptr && form->IsReference() != nullptr) {
             BGSDynamicPersistenceManager_DemoteReference(BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager, form, functor->owner, false);
         }
@@ -7203,7 +7203,7 @@ struct HashTable
     uint32_t limit;      // 0x08
     uint32_t unk0C;      // 0x0C
     void* end;           // 0x10
-    int unk18;
+    int m_version;
     HashEntry* buckets;   // 0x20
 };
 
@@ -8596,7 +8596,7 @@ struct HashTable
     uint32_t limit;      // 0x08
     uint32_t unk0C;      // 0x0C
     void* end;           // 0x10
-    int unk18;
+    int m_version;
     HashEntry* buckets;   // 0x20
 };
 
@@ -8692,16 +8692,16 @@ uint64_t OverrideData_dtor(uint64_t self)
 
 // @f4 0x140388570
 namespace ns_NiPointer_QueuedPromoteLocationReferencesTask_operator_assign {
-struct RefCounted
+struct IOTask
 {
 	virtual void* Dtor(unsigned int auiFlags);
 	char pad08[0x28];
 	long iRefCount;
 };
 
-RefCounted** NiPointer_QueuedPromoteLocationReferencesTask_operator_assign(RefCounted** apThis, RefCounted* apObject)
+IOTask** NiPointer_QueuedPromoteLocationReferencesTask_operator_assign(IOTask** apThis, IOTask* apObject)
 {
-	RefCounted* pOld = *apThis;
+	IOTask* pOld = *apThis;
 	if (pOld != apObject)
 	{
 		if (apObject)
@@ -10087,7 +10087,7 @@ struct TableEntry {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTArray_BSTTuple_BGSLocation_2(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
@@ -10166,7 +10166,7 @@ struct TableEntry {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BGSLocation_4(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
@@ -10207,7 +10207,7 @@ struct HashTable
 {
     uint32_t unk00;        // 0x00
     uint32_t mask;         // 0x04
-    uint64_t unk08;        // 0x08
+    uint64_t m_next;        // 0x08
     TableBucket* end;      // 0x10
     uint64_t unk18;        // 0x18
     TableBucket* buckets;  // 0x20

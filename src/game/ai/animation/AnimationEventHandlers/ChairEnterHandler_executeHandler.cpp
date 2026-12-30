@@ -177,111 +177,111 @@ class ActorFormVirtuals
 {
 public:
     virtual void Unk000();  // 0x0
-    virtual void Unk008();  // 0x8
-    virtual void Unk010();  // 0x10
-    virtual void Unk018();  // 0x18
-    virtual void Unk020();  // 0x20
+    virtual void GetFormComponentType();  // 0x8
+    virtual void InitializeDataComponent();  // 0x10
+    virtual void ClearDataComponent();  // 0x18
+    virtual void InitComponent();  // 0x20
     virtual void Unk028();  // 0x28
     virtual void CopyComponent();  // 0x30
     virtual void InitializeData();  // 0x38
     virtual void ClearData();  // 0x40
     virtual void Load();  // 0x48
-    virtual void Unk050();  // 0x50
+    virtual void LoadPartial();  // 0x50
     virtual void LoadEdit();  // 0x58
-    virtual void Unk060();  // 0x60
+    virtual void CreateDuplicateForm();  // 0x60
     virtual void AddChange();  // 0x68
-    virtual void Unk070();  // 0x70
-    virtual void Unk078();  // 0x78
+    virtual void RemoveChange();  // 0x70
+    virtual void FindInFileFast();  // 0x78
     virtual void CheckSaveGame();  // 0x80
     virtual void SaveGame();  // 0x88
     virtual void LoadGame();  // 0x90
     virtual void InitLoadGame();  // 0x98
     virtual void FinishLoadGame();  // 0xa0
     virtual void Revert();  // 0xa8
-    virtual void Unk0B0();  // 0xb0
+    virtual void InitItemImpl();  // 0xb0
     virtual void TESForm_GetLastSourceFile();  // 0xb8
     virtual void GetFile();  // 0xc0
-    virtual void Unk0C8();  // 0xc8
+    virtual void GetSavedFormType();  // 0xc8
     virtual void GetFormDetailedString();  // 0xd0
-    virtual void Unk0D8();  // 0xd8
-    virtual void Unk0E0();  // 0xe0
-    virtual void Unk0E8();  // 0xe8
-    virtual void Unk0F0();  // 0xf0
-    virtual void Unk0F8();  // 0xf8
-    virtual void Unk100();  // 0x100
+    virtual void GetKnown();  // 0xd8
+    virtual void GetRandomAnim();  // 0xe0
+    virtual void GetPlayable();  // 0xe8
+    virtual void IsHeadingMarker();  // 0xf0
+    virtual void IsHeadtrackMarker();  // 0xf8
+    virtual void GetDangerous();  // 0x100
     virtual void IsFlagged();  // 0x108
     virtual void GetObstacle();  // 0x110
-    virtual void Unk118();  // 0x118
-    virtual void Unk120();  // 0x120
-    virtual void Unk128();  // 0x128
+    virtual void QIsLODLandObject();  // 0x118
+    virtual void GetOnLocalMap();  // 0x120
+    virtual void GetMustUpdate();  // 0x128
     virtual void SetOnLocalMap();  // 0x130
-    virtual void Unk138();  // 0x138
-    virtual void Unk140();  // 0x140
+    virtual void GetIgnoredBySandbox();  // 0x138
+    virtual void SetDelete();  // 0x140
     virtual void SetAltered();  // 0x148
-    virtual void Unk150();  // 0x150
-    virtual void Unk158();  // 0x158
-    virtual void Unk160();  // 0x160
-    virtual void Unk168();  // 0x168
-    virtual void Unk170();  // 0x170
-    virtual void Unk178();  // 0x178
-    virtual void Unk180();  // 0x180
+    virtual void SaveObjectBound();  // 0x150
+    virtual void LoadObjectBound();  // 0x158
+    virtual void SavePreviewTransform();  // 0x160
+    virtual void LoadPreviewTransform();  // 0x168
+    virtual void IsBoundObject();  // 0x170
+    virtual void IsObject();  // 0x178
+    virtual void IsMagicItem();  // 0x180
     virtual void IsWater();  // 0x188
     virtual void Unk190();  // 0x190
     virtual void Unk198();  // 0x198
-    virtual void Unk1A0();  // 0x1a0
+    virtual void GetRefCount();  // 0x1a0
     virtual void GetTextForParsedSubTag();  // 0x1a8
     virtual void Copy();  // 0x1b0
     virtual void BelongsInGroup();  // 0x1b8
-    virtual void Unk1C0();  // 0x1c0
-    virtual void Unk1C8();  // 0x1c8
-    virtual void Unk1D0();  // 0x1d0
-    virtual void Unk1D8();  // 0x1d8
-    virtual void Unk1E0();  // 0x1e0
-    virtual void Unk1E8();  // 0x1e8
-    virtual void Unk1F0();  // 0x1f0
-    virtual void Unk1F8();  // 0x1f8
-    virtual void Unk200();  // 0x200
+    virtual void CreateGroupData();  // 0x1c0
+    virtual void GetFormEditorIDLength();  // 0x1c8
+    virtual void GetFormEditorID();  // 0x1d0
+    virtual void SetFormEditorID();  // 0x1d8
+    virtual void IsParentForm();  // 0x1e0
+    virtual void IsParentFormTree();  // 0x1e8
+    virtual void IsFormTypeChild();  // 0x1f0
+    virtual void LoopingActivate();  // 0x1f8
+    virtual void Activate();  // 0x200
     virtual void SetFormID();  // 0x208
-    virtual void Unk210();  // 0x210
-    virtual void Unk218();  // 0x218
-    virtual void Unk220();  // 0x220
-    virtual void Unk228();  // 0x228
-    virtual void Unk230();  // 0x230
-    virtual void Unk238();  // 0x238
-    virtual void Unk240();  // 0x240
-    virtual void Unk248();  // 0x248
+    virtual void GetObjectTypeName();  // 0x210
+    virtual void QAvailableInGame();  // 0x218
+    virtual void GetObjectTemplate();  // 0x220
+    virtual void GetPreviewTransform();  // 0x228
+    virtual void GetSoundTagComponent();  // 0x230
+    virtual void GetFilledSlots();  // 0x238
+    virtual void GetFilledSlotsImpl();  // 0x240
+    virtual void GetDesirability();  // 0x248
     virtual void Predestroy();  // 0x250
-    virtual void Unk258();  // 0x258
+    virtual void PreModelLoaderQueueing();  // 0x258
     virtual void Unk260();  // 0x260
     virtual void GetEditorLocation();  // 0x268
-    virtual void Unk270();  // 0x270
-    virtual void Unk278();  // 0x278
+    virtual void IsTalking();  // 0x270
+    virtual void ForceEditorLocation();  // 0x278
     virtual void Update3DPosition();  // 0x280
     virtual void UpdateSoundCallBack();  // 0x288
     virtual void SetDialoguewithPlayer();  // 0x290
-    virtual void Unk298();  // 0x298
-    virtual void Unk2A0();  // 0x2a0
-    virtual void Unk2A8();  // 0x2a8
-    virtual void Unk2B0();  // 0x2b0
-    virtual void Unk2B8();  // 0x2b8
-    virtual void Unk2C0();  // 0x2c0
-    virtual void Unk2C8();  // 0x2c8
+    virtual void AddDynamicIdleCRC();  // 0x298
+    virtual void GetPreviousDynamicIdleCRCS();  // 0x2a0
+    virtual void GetFullLODRef();  // 0x2a8
+    virtual void SetFullLODRef();  // 0x2b0
+    virtual void GetSequencer();  // 0x2b8
+    virtual void QCanUpdateSync();  // 0x2c0
+    virtual void GetAllowPromoteToPersistent();  // 0x2c8
     virtual void DoesFloat();  // 0x2d0
-    virtual void Unk2D8();  // 0x2d8
-    virtual void Unk2E0();  // 0x2e0
+    virtual void CheckForCurrentAliasPackage();  // 0x2d8
+    virtual void GetCurrentScene();  // 0x2e0
     virtual void SetCurrentScene();  // 0x2e8
     virtual void UpdateInDialogue();  // 0x2f0
-    virtual void Unk2F8();  // 0x2f8
-    virtual void Unk300();  // 0x300
+    virtual void GetExclusiveBranch();  // 0x2f8
+    virtual void SetExclusiveBranch();  // 0x300
     virtual void StopCurrentDialogue();  // 0x308
     virtual void FadeCurrentDialogue();  // 0x310
-    virtual void Unk318();  // 0x318
-    virtual void Unk320();  // 0x320
+    virtual void PauseCurrentDialogue();  // 0x318
+    virtual void ResumeCurrentDialogue();  // 0x320
     virtual void SetActorCause();  // 0x328
-    virtual void Unk330();  // 0x330
-    virtual void Unk338();  // 0x338
+    virtual void GetActorCause();  // 0x330
+    virtual void GetActorWidthOrRefDiameter();  // 0x338
     virtual void GetActorHeightOrRefBound();  // 0x340
-    virtual void Unk348();  // 0x348
+    virtual void GetStartingAngle();  // 0x348
     virtual void CopyDword2D8To0And2DCTo4And2E0To8();  // 0x350
     virtual void SetStartingPosition();  // 0x358
     virtual void UpdateRefLight();  // 0x360
@@ -291,82 +291,82 @@ public:
     virtual void ApplyBuildData();  // 0x380
     virtual void DoTrap();  // 0x388
     virtual void SetEquipStateLocked();  // 0x390
-    virtual void Unk398();  // 0x398
+    virtual void SendContainerChangedEvent();  // 0x398
     virtual void UnequipArmorFromSlot();  // 0x3a0
     virtual void RemoveAllObjectsWorn();  // 0x3a8
     virtual void PostRemoveWornObject();  // 0x3b0
-    virtual void Unk3B8();  // 0x3b8
-    virtual void Unk3C0();  // 0x3c0
+    virtual void Set3DUpdateFlag();  // 0x3b8
+    virtual void ClearAll3DUpdateFlags();  // 0x3c0
     virtual void AdjustItemWeight();  // 0x3c8
     virtual void AddObjecttoContainer();  // 0x3d0
     virtual void GetLookingAtLocation();  // 0x3d8
     virtual void GetMagicCaster();  // 0x3e0
-    virtual void Unk3E8();  // 0x3e8
-    virtual void Unk3F0();  // 0x3f0
-    virtual void Unk3F8();  // 0x3f8
-    virtual void Unk400();  // 0x400
+    virtual void GetMagicTarget();  // 0x3e8
+    virtual void IsChild();  // 0x3f0
+    virtual void GetTemplateActorBase();  // 0x3f8
+    virtual void SetTemplateActorBase();  // 0x400
     virtual void GetFaceNodeSkinned();  // 0x408
-    virtual void Unk410();  // 0x410
-    virtual void Unk418();  // 0x418
+    virtual void GetFaceNode();  // 0x410
+    virtual void ClampToGround();  // 0x418
     virtual void DetachHavok();  // 0x420
     virtual void InitHavok();  // 0x428
     virtual void Load3D();  // 0x430
     virtual void Release3DRelatedData();  // 0x438
     virtual void Set3D();  // 0x440
     virtual void ShouldBackgroundClone();  // 0x448
-    virtual void Unk450();  // 0x450
+    virtual void IsReadyForAttach();  // 0x450
     virtual void Get3D();  // 0x458
     virtual void Unk460();  // 0x460
-    virtual void Unk468();  // 0x468
-    virtual void Unk470();  // 0x470
+    virtual void GetFullyLoaded3D();  // 0x468
+    virtual void Is3rdPersonVisible();  // 0x470
     virtual void PopulateGraphProjectsToLoad();  // 0x478
     virtual void GetTESModel();  // 0x480
-    virtual void Unk488();  // 0x488
+    virtual void GetVisualsRace();  // 0x488
     virtual void GetPhysicsTransform();  // 0x490
     virtual void GetBoundMin();  // 0x498
     virtual void GetBoundMax();  // 0x4a0
-    virtual void Unk4A8();  // 0x4a8
-    virtual void Unk4B0();  // 0x4b0
+    virtual void GetBehaviorRootNameOverrides();  // 0x4a8
+    virtual void GetBehaviorRootNameReplacement();  // 0x4b0
     virtual void GetBehaviorRootData();  // 0x4b8
-    virtual void Unk4C0();  // 0x4c0
+    virtual void OnHeadInitialized();  // 0x4c0
     virtual void InitNonNPCAnimation();  // 0x4c8
     virtual void CheckAndFixSkinAndBoneOrder();  // 0x4d0
     virtual void ModifyAnimationUpdateData();  // 0x4d8
-    virtual void Unk4E0();  // 0x4e0
+    virtual void ShouldSaveAnimationOnUnloading();  // 0x4e0
     virtual void ShouldSaveAnimationOnSaving();  // 0x4e8
-    virtual void Unk4F0();  // 0x4f0
+    virtual void ShouldPerformRevert();  // 0x4f0
     virtual void UpdateAnimation();  // 0x4f8
-    virtual void Unk500();  // 0x500
+    virtual void CollectPickNodes();  // 0x500
     virtual void Unk508();  // 0x508
     virtual void Unk510();  // 0x510
     virtual void GetCurrentBiped();  // 0x518
-    virtual void Unk520();  // 0x520
+    virtual void SetBiped();  // 0x520
     virtual void AttachWeapon();  // 0x528
     virtual void RemoveWeapon();  // 0x530
     virtual void CreateInventoryList();  // 0x538
-    virtual void Unk540();  // 0x540
-    virtual void Unk548();  // 0x548
-    virtual void Unk550();  // 0x550
+    virtual void DestroyInventoryList();  // 0x540
+    virtual void SetRunsInLow();  // 0x548
+    virtual void SetObjectReference();  // 0x550
     virtual void MoveHavok();  // 0x558
     virtual void GetLinearVelocity();  // 0x560
-    virtual void Unk568();  // 0x568
-    virtual void Unk570();  // 0x570
-    virtual void Unk578();  // 0x578
-    virtual void Unk580();  // 0x580
+    virtual void ApplyMovementDelta();  // 0x568
+    virtual void SetActionComplete();  // 0x570
+    virtual void SetMovementComplete();  // 0x578
+    virtual void Disable();  // 0x580
     virtual void ResetInventory();  // 0x588
     virtual void GetCurrent3D();  // 0x590
     virtual void Unk598();  // 0x598
     virtual void Unk5A0();  // 0x5a0
     virtual void Unk5A8();  // 0x5a8
     virtual void Unk5B0();  // 0x5b0
-    virtual void Unk5B8();  // 0x5b8
-    virtual void Unk5C0();  // 0x5c0
+    virtual void OnAddCellPerformQueueReference();  // 0x5b8
+    virtual void DoMoveToHigh();  // 0x5c0
     virtual void TryMoveToMiddleLow();  // 0x5c8
     virtual void TryChangeSkyCellActorsProcessLevel();  // 0x5d0
-    virtual void Unk5D8();  // 0x5d8
-    virtual void Unk5E0();  // 0x5e0
+    virtual void SetDisplayGeometry();  // 0x5d8
+    virtual void TryUpdateActorLastSeenTime();  // 0x5e0
     virtual void SaveGameTest();  // 0x5e8
-    virtual void Unk5F0();  // 0x5f0
+    virtual void GetSaveParentCell();  // 0x5f0
     virtual void SetParentCell();  // 0x5f8
     virtual bool IsDead(bool abNotEssential) const;  // 0x600
 };
@@ -376,40 +376,40 @@ class ActorStateVirtuals
 {
 public:
     virtual void Unk000();  // 0x0
-    virtual void Unk008();  // 0x8
-    virtual void Unk010();  // 0x10
+    virtual void DoGetNumericID();  // 0x8
+    virtual void DoGetPathingLocation();  // 0x10
     virtual void CopyDwordMinus58To0AndMinus54To4AndMinus50To8();  // 0x18
-    virtual void Unk020();  // 0x20
-    virtual void Unk028();  // 0x28
-    virtual void Unk030();  // 0x30
-    virtual void Unk038();  // 0x38
-    virtual void Unk040();  // 0x40
-    virtual void Unk048();  // 0x48
+    virtual void DoGetEulerAngles();  // 0x20
+    virtual void DoGetMovementSpeed();  // 0x28
+    virtual void DoGetAnimationSpeed();  // 0x30
+    virtual void DoGetCurrentSpeed();  // 0x38
+    virtual void DoGetRotationSpeed();  // 0x40
+    virtual void DoGetMovementRotation();  // 0x48
     virtual void DoGetCurrentMaxSpeeds();  // 0x50
     virtual void DoGetMovementRadius();  // 0x58
     virtual void DoGetMovementWidth();  // 0x60
     virtual void DoGetMovementLength();  // 0x68
     virtual void DoGetMovementHeight();  // 0x70
-    virtual void Unk078();  // 0x78
+    virtual void DoGetMovementPitch();  // 0x78
     virtual void DoGetLookingHeight();  // 0x80
     virtual void DoGetPathingRadius();  // 0x88
     virtual void DoMakeDefaultMovementParameters();  // 0x90
-    virtual void Unk098();  // 0x98
+    virtual void DoGetDefaultMovementParameters();  // 0x98
     virtual void DoGetFlightAngleGain();  // 0xa0
-    virtual void Unk0A8();  // 0xa8
-    virtual void Unk0B0();  // 0xb0
-    virtual void Unk0B8();  // 0xb8
+    virtual void DoGetCharacterState();  // 0xa8
+    virtual void DoGetUseVelocityObstacles();  // 0xb0
+    virtual void DoGetCollisionFilter();  // 0xb8
     virtual void DoCanRotate();  // 0xc0
-    virtual void Unk0C8();  // 0xc8
+    virtual void DoUpdatePathingRequest();  // 0xc8
     virtual void DoGetFaceTargetSource();  // 0xd0
-    virtual void Unk0D8();  // 0xd8
+    virtual void DoGetFaceTargetAllowRoll();  // 0xd8
     virtual void DoShouldDecelerateToStop();  // 0xe0
     virtual void DoGetMaxAngles();  // 0xe8
-    virtual void Unk0F0();  // 0xf0
-    virtual void Unk0F8();  // 0xf8
-    virtual void Unk100();  // 0x100
+    virtual void DoGetLookingLocation();  // 0xf0
+    virtual void DoGetSprinting();  // 0xf8
+    virtual void DoIsHovering();  // 0x100
     virtual void SetWeaponMagicDrawn();  // 0x108
-    virtual void Unk110();  // 0x110
+    virtual void SetWeaponState();  // 0x110
     virtual bool DoSetSitSleepState(SIT_SLEEP_STATE aeState);  // 0x118
 };
 

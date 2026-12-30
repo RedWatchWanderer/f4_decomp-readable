@@ -2662,12 +2662,12 @@ bool CleanupQueue_CleanNextItem_BehaviorGraphQueuePolicy(CleanupQueue* self)
 namespace ns_CleanupQueue_CleanupNow_BehaviorGraphQueuePolicy {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
-class Shared
+class hkReferencedObject
 {
 public:
     virtual void v0();
     virtual void v1();
-    virtual void v2();
+    virtual void getClassType();
     virtual void Destroy();
 
     union
@@ -2719,13 +2719,13 @@ struct ScopedMemoryContext
 
 struct Owner
 {
-    void CleanupQueue_CleanupNow_BehaviorGraphQueuePolicy(Shared** handle);
+    void CleanupQueue_CleanupNow_BehaviorGraphQueuePolicy(hkReferencedObject** handle);
 };
 
-void Owner::CleanupQueue_CleanupNow_BehaviorGraphQueuePolicy(Shared** aItem)
+void Owner::CleanupQueue_CleanupNow_BehaviorGraphQueuePolicy(hkReferencedObject** aItem)
 {
     ScopedMemoryContext scope(0x7a);
-    Shared* p = *aItem;
+    hkReferencedObject* p = *aItem;
     if (p)
     {
         p->AddRef();
@@ -2740,8 +2740,8 @@ struct LoadedBehavior
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
     uint16_t refCountLo;
     uint16_t refCountHi;
 };
@@ -2763,7 +2763,7 @@ static inline void ReleaseLoadedBehavior(LoadedBehavior* behavior)
         } while (_InterlockedCompareExchange(count, newValue, oldValue) != oldValue);
         if ((newValue & 0xffff) == 0)
         {
-            behavior->vf3();
+            behavior->deleteThisReferencedObject();
         }
     }
 }
@@ -3115,7 +3115,7 @@ namespace ns_BSTScatterTableKernel_GetAt_BSUniqueBehaviorServer_3 {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSUniqueBehaviorServer_3(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
@@ -3145,7 +3145,7 @@ namespace ns_BSTScatterTableKernel_GetAt_BSUniqueBehaviorServer_4 {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSUniqueBehaviorServer_4(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)

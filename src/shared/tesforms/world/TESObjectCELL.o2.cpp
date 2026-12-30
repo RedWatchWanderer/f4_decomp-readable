@@ -1463,7 +1463,7 @@ struct HashEntry {
 struct HashTable {
     uint32_t unk00;
     uint32_t mask;
-    uint64_t field08;
+    uint64_t m_next;
     HashEntry* end;
     uint64_t unk18;
     HashEntry* buckets;
@@ -1523,7 +1523,7 @@ struct HashEntry {
 struct HashTable {
     uint32_t unk00;
     uint32_t mask;
-    uint64_t field08;
+    uint64_t m_next;
     HashEntry* end;
     uint64_t unk18;
     HashEntry* buckets;
@@ -2427,19 +2427,19 @@ void BSTScatterTableBase_KillTable_BSPointerHandle_TESForm(Table* table, void (*
 
 // @f4 0x1403d1360
 namespace ns_BSTScatterTableBase_KillTable_NiPointer_BSMultiBoundNode {
-struct RefCounted
+struct NiRefObject
 {
     virtual void unk00();
-    virtual void unk08();
-    long refCount;
+    virtual void DeleteThis();
+    long m_uiRefCount;
 };
 
 struct HashEntry
 {
     uint32_t key;
     uint32_t unk04;
-    RefCounted* value;
-    RefCounted* unk10;
+    NiRefObject* value;
+    NiRefObject* unk10;
 };
 
 struct HashTable
@@ -2449,11 +2449,11 @@ struct HashTable
     uint32_t limit;
     uint32_t unk0C;
     void* end;
-    int unk18;
+    int m_version;
     HashEntry* buckets;
 };
 
-typedef void (*ReleaseEntryFn)(uint32_t* key, RefCounted** value);
+typedef void (*ReleaseEntryFn)(uint32_t* key, NiRefObject** value);
 
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -2473,10 +2473,10 @@ void BSTScatterTableBase_KillTable_NiPointer_BSMultiBoundNode(HashTable* table, 
             {
                 uint32_t key = entry->key;
                 aFunctor(&key, &entry->value);
-                RefCounted* value = entry->value;
+                NiRefObject* value = entry->value;
                 entry->unk10 = 0;
-                if (value != 0 && _InterlockedDecrement(&value->refCount) == 0)
-                    value->unk08();
+                if (value != 0 && _InterlockedDecrement(&value->m_uiRefCount) == 0)
+                    value->DeleteThis();
             }
             ++entry;
         }
@@ -3241,33 +3241,33 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_5939b18c(NiAVObject* apAVObject
 namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_7da93d17 {
 extern uint8_t g_vectorfConstants_2_m128_f32_0;
 
-struct NextObj {
+struct NiObject {
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void v3();
     virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
-    virtual void v13();
-    virtual void v14();
-    virtual void v15();
-    virtual void v16();
-    virtual void v17();
-    virtual void v18();
-    virtual void v19();
-    virtual void v20();
-    virtual void v21();
-    virtual void v22();
-    virtual void v23();
-    virtual void v24();
-    virtual void* v25();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void* IsbhkNPCollisionObject();
 };
 
 struct NiAVObject {
@@ -3287,9 +3287,9 @@ int NiAVObject::BSVisit_TraverseScenegraphNPCollision_lambda_7da93d17(void* visi
     uint32_t i = 0;
     int result = 0;
     if (this) {
-        NextObj* next = *(NextObj**)((uint8_t*)this + 0x100);
+        NiObject* next = *(NiObject**)((uint8_t*)this + 0x100);
         if (next) {
-            if (next->v25()) {
+            if (next->IsbhkNPCollisionObject()) {
                 bhkNPCollisionObject_SetVelocity(next, &g_vectorfConstants_2_m128_f32_0, &g_vectorfConstants_2_m128_f32_0);
             }
         }
@@ -3317,14 +3317,14 @@ namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_82343323 {
 // Stand-in types for the object graph walked by BSVisit_TraverseScenegraphNPCollision_lambda_82343323.
 // src: reasoned name — recursive search over a node tree.
 
-struct Node;
+struct NiAVObject;
 
 struct SearchData {
     char unused[0x10];
 };
 
 // Object stored at Node+0x100.  Its vtable entry at +0xc8 is the probe below.
-struct Probe {
+struct NiObject {
     virtual void p00() {}
     virtual void p01() {}
     virtual void p02() {}
@@ -3356,36 +3356,36 @@ struct Probe {
 // The child collection returned by the Node vtable entry at +0x20.
 struct ChildList {
     char pad0[0x128];
-    Node** items;
+    NiAVObject** items;
     char pad1[0x2];
     uint16_t count;
 };
 
 // Recursive node.  The vtable entry at +0x20 yields the child collection.
-struct Node {
+struct NiAVObject {
     virtual void n00() {}
     virtual void n01() {}
     virtual void n02() {}
     virtual void n03() {}
     virtual ChildList* children() { return 0; }
     char pad0[0xF8];
-    Probe* probe;
+    NiObject* m_spCollisionObject;
 };
 
-void bhkNPCollisionObject_ReleaseSystemInstance(Probe* p);
+void bhkNPCollisionObject_ReleaseSystemInstance(NiObject* p);
 
-int BSVisit_TraverseScenegraphNPCollision_lambda_82343323(Node* apAVObject, SearchData* visitor) {
+int BSVisit_TraverseScenegraphNPCollision_lambda_82343323(NiAVObject* apAVObject, SearchData* visitor) {
     uint32_t i = 0;
     int found = 0;
     if (apAVObject) {
-        Probe* p = apAVObject->probe;
+        NiObject* p = apAVObject->m_spCollisionObject;
         if (p && p->test()) bhkNPCollisionObject_ReleaseSystemInstance(p);
         ChildList* cl = apAVObject->children();
         if (cl) {
             uint16_t count = cl->count;
             for (; i < count; ++i) {
                 if (found == 1) break;
-                Node* child = cl->items[i];
+                NiAVObject* child = cl->items[i];
                 found = BSVisit_TraverseScenegraphNPCollision_lambda_82343323(child, visitor);
             }
         }
@@ -5144,16 +5144,16 @@ void ScrapArr::BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_dtor() {
 
 // @f4 0x1403d4200
 namespace ns_BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_dtor {
-struct HandleRefObject
+struct NiRefObject
 {
-    virtual ~HandleRefObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
 
-    long packedRefCount;
+    long m_uiRefCount;
 
     void Release()
     {
-        if ((_InterlockedDecrement(&packedRefCount) & 0x3ff) == 0)
+        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
         {
             DeleteThis();
         }
@@ -5167,7 +5167,7 @@ struct ObjectReference
     uint32_t formFlags;
     uint32_t formId;
     uint16_t formType;
-    HandleRefObject handleRef;
+    NiRefObject handleRef;
 };
 
 struct ReferenceArray
@@ -5580,15 +5580,15 @@ struct PadBase {
     uint64_t pad[3];
 };
 
-struct RefBase {
+struct NiRefObject {
     virtual void Unused() = 0;
     virtual void ReleaseThis() = 0;
     volatile long refCount;
 };
 
-struct RefObj : PadBase, RefBase {
+struct RefObj : PadBase, NiRefObject {
     uint32_t DecRef() {
-        RefBase* b = this;
+        NiRefObject* b = this;
         uint32_t r = (uint32_t)_InterlockedDecrement(&b->refCount);
         if ((r & 0x3ff) == 0) {
             b->ReleaseThis();
@@ -5672,18 +5672,18 @@ namespace ns_BSTObjectArena_NiPointer_BSLeafAnimNode_BSTObjectArenaScrapAlloc_32
 extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void* q, void* page);
 extern "C" void BSTObjectArenaScrapAllocBase_dtor(void* q);
 
-struct RefObj {
+struct NiRefObject {
     virtual void Unused() {}
     virtual void ReleaseThis() = 0;
-    long refCount;
+    long m_uiRefCount;
     uint32_t DecRef() {
-        uint32_t r = (uint32_t)_InterlockedDecrement(&refCount);
+        uint32_t r = (uint32_t)_InterlockedDecrement(&m_uiRefCount);
         if (r == 0) ReleaseThis();
         return r;
     }
 };
 struct SmartPtr {
-    RefObj* ptr;
+    NiRefObject* ptr;
     ~SmartPtr() {
         if (ptr) ptr->DecRef();
     }
@@ -5718,8 +5718,8 @@ namespace ns_BSTObjectArena_NiPointer_TESObjectREFR_BSTObjectArenaScrapAlloc_32_
 extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void* q, void* page);
 extern "C" void BSTObjectArenaScrapAllocBase_dtor(void* q);
 
-struct RefBase {
-    virtual ~RefBase();
+struct NiRefObject {
+    virtual ~NiRefObject();
     virtual void DeleteThis();
     volatile long refCount;
 
@@ -5732,7 +5732,7 @@ struct RefBase {
 
 struct TargetObj {
     uint8_t pad[0x20];
-    RefBase ref;
+    NiRefObject ref;
 };
 
 struct Item {
@@ -5815,15 +5815,15 @@ struct PadBase {
     uint64_t pad[3];
 };
 
-struct RefBase {
+struct NiRefObject {
     virtual void Unused() = 0;
     virtual void ReleaseThis() = 0;
     volatile long refCount;
 };
 
-struct RefObj : PadBase, RefBase {
+struct RefObj : PadBase, NiRefObject {
     uint32_t DecRef() {
-        RefBase* b = this;
+        NiRefObject* b = this;
         uint32_t r = (uint32_t)_InterlockedDecrement(&b->refCount);
         if ((r & 0x3ff) == 0) {
             b->ReleaseThis();
@@ -6458,7 +6458,7 @@ void ExteriorCellSingleton::ExteriorCellSingleton_dtor()
 namespace ns_LOADED_CELL_DATA_dtor {
 struct LOADED_CELL_DATA;
 struct NiNode;
-struct Object3;
+struct NiRefObject;
 struct Object4;
 struct Object5;
 struct Object6;
@@ -6519,7 +6519,7 @@ struct LOADED_CELL_DATA
     Object6* spLightMarkerNode_m_pObject;
     Object5* spSoundMarkerNode_m_pObject;
     Object4* spMultiBoundNode_m_pObject;
-    Object3* spCombinedObjects_m_pObject;
+    NiRefObject* spCombinedObjects_m_pObject;
     NiNode* spCombinedStaticCollision_m_pObject;
 };
 
@@ -6530,39 +6530,39 @@ struct NiNode
     int m_uiRefCount;
 };
 
-struct Object3
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8;
+    virtual void* DeleteThis();
+    int m_uiRefCount;
 };
 
 struct Object4
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8;
+    virtual void* DeleteThis();
+    int m_uiRefCount;
 };
 
 struct Object5
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8;
+    virtual void* DeleteThis();
+    int m_uiRefCount;
 };
 
 struct Object6
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8;
+    virtual void* DeleteThis();
+    int m_uiRefCount;
 };
 
 struct Object7
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8;
+    virtual void* DeleteThis();
+    int m_uiRefCount;
 };
 
 struct BSPortalGraph
@@ -6613,47 +6613,47 @@ void LOADED_CELL_DATA_dtor(LOADED_CELL_DATA* apThis)
     }
     if (apThis->spCombinedObjects_m_pObject != 0)
     {
-        Object3* value3 = apThis->spCombinedObjects_m_pObject;
-        long c2 = _InterlockedDecrement((long*)&apThis->spCombinedObjects_m_pObject->m8);
+        NiRefObject* value3 = apThis->spCombinedObjects_m_pObject;
+        long c2 = _InterlockedDecrement((long*)&apThis->spCombinedObjects_m_pObject->m_uiRefCount);
         if (c2 == 0)
         {
-            value3->vf1();
+            value3->DeleteThis();
         }
     }
     if (apThis->spMultiBoundNode_m_pObject != 0)
     {
         Object4* value5 = apThis->spMultiBoundNode_m_pObject;
-        long c3 = _InterlockedDecrement((long*)&apThis->spMultiBoundNode_m_pObject->m8);
+        long c3 = _InterlockedDecrement((long*)&apThis->spMultiBoundNode_m_pObject->m_uiRefCount);
         if (c3 == 0)
         {
-            value5->vf1();
+            value5->DeleteThis();
         }
     }
     if (apThis->spSoundMarkerNode_m_pObject != 0)
     {
         Object5* value7 = apThis->spSoundMarkerNode_m_pObject;
-        long c4 = _InterlockedDecrement((long*)&apThis->spSoundMarkerNode_m_pObject->m8);
+        long c4 = _InterlockedDecrement((long*)&apThis->spSoundMarkerNode_m_pObject->m_uiRefCount);
         if (c4 == 0)
         {
-            value7->vf1();
+            value7->DeleteThis();
         }
     }
     if (apThis->spLightMarkerNode_m_pObject != 0)
     {
         Object6* value9 = apThis->spLightMarkerNode_m_pObject;
-        long c5 = _InterlockedDecrement((long*)&apThis->spLightMarkerNode_m_pObject->m8);
+        long c5 = _InterlockedDecrement((long*)&apThis->spLightMarkerNode_m_pObject->m_uiRefCount);
         if (c5 == 0)
         {
-            value9->vf1();
+            value9->DeleteThis();
         }
     }
     if (apThis->spCell3D_m_pObject != 0)
     {
         Object7* value11 = apThis->spCell3D_m_pObject;
-        long c6 = _InterlockedDecrement((long*)&apThis->spCell3D_m_pObject->m8);
+        long c6 = _InterlockedDecrement((long*)&apThis->spCell3D_m_pObject->m_uiRefCount);
         if (c6 == 0)
         {
-            value11->vf1();
+            value11->DeleteThis();
         }
     }
     if (apThis->spPortalGraph_m_pObject != 0)
@@ -6800,17 +6800,17 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-struct VirtualObject
+struct hkMemoryAllocator
 {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010(void* object, unsigned int size);
+    virtual void blockAlloc();
+    virtual void blockFree(void* object, unsigned int size);
 };
 
 struct ThreadData
 {
     uint8_t unknown000[0x58];
-    VirtualObject* unknown058;
+    hkMemoryAllocator* unknown058;
 };
 
 void hkSignal2_MemberSlot_operator_delete_FOCollisionListener(void* p)
@@ -6820,7 +6820,7 @@ void hkSignal2_MemberSlot_operator_delete_FOCollisionListener(void* p)
     ThreadData* threadData = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     unsigned int size = 0x28;
     void* target = p;
-    threadData->unknown058->unknown010(target, size);
+    threadData->unknown058->blockFree(target, size);
 }
 }   // namespace ns_hkSignal2_MemberSlot_operator_delete_FOCollisionListener
 
@@ -6962,29 +6962,29 @@ namespace ns_NiPointer_BSPortalGraph_operator_assign {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+struct NiRefObject {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
+    long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* held;              // 0x00
+    NiRefObject* held;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSPortalGraph_operator_assign(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_BSPortalGraph_operator_assign(RefCell42a* self, NiRefObject* apObject)
 {
-    RefCounted42a* prev = self->held;
+    NiRefObject* prev = self->held;
 
     if (prev != apObject) {
         if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->count);
+            _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
         if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
+            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
                 prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
@@ -8194,7 +8194,7 @@ void* NavMeshArray_scalar_deleting_dtor(void* apArg1, int apArg2)
 namespace ns_hkSignal2_Slot_scalar_deleting_dtor_hknpEventHandlerInput {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
-struct HavokAllocator
+struct hkMemoryAllocator
 {
     virtual void Destroy();
     virtual void* Allocate(int32_t size);
@@ -8203,10 +8203,10 @@ struct HavokAllocator
 
 struct HavokThreadMemory
 {
-    HavokAllocator* GetHeap() const
+    hkMemoryAllocator* GetHeap() const
     {
         const size_t heapOffset = 0x58;
-        return *reinterpret_cast<HavokAllocator* const*>(
+        return *reinterpret_cast<hkMemoryAllocator* const*>(
             this + heapOffset);
     }
 };
@@ -9586,9 +9586,9 @@ void ScrapArr::BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_Clear(bool abFree
 // @f4 0x1403d8bd0
 namespace ns_BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_Clear {
 // A handle-counted object: the low ten bits of the count at +8 are the references.
-struct HandleRefObject
+struct NiRefObject
 {
-	virtual ~HandleRefObject();
+	virtual ~NiRefObject();
 	virtual void DeleteThis();
 
 	volatile long refCount;
@@ -9610,7 +9610,7 @@ struct FormBase
 	void* unk18;
 };
 
-struct Reference : FormBase, HandleRefObject
+struct Reference : FormBase, NiRefObject
 {
 };
 
@@ -9827,15 +9827,15 @@ struct PadBase {
     uint64_t pad[3];
 };
 
-struct RefBase {
+struct NiRefObject {
     virtual void Unused() = 0;
     virtual void ReleaseThis() = 0;
     volatile long refCount;
 };
 
-struct RefObj : PadBase, RefBase {
+struct RefObj : PadBase, NiRefObject {
     uint32_t DecRef() {
-        RefBase* b = this;
+        NiRefObject* b = this;
         uint32_t r = (uint32_t)_InterlockedDecrement(&b->refCount);
         if ((r & 0x3ff) == 0) {
             b->ReleaseThis();
@@ -9924,18 +9924,18 @@ void ChunkQueue::Clear(bool abFreeMemory) {
 namespace ns_BSTObjectArena_Clear_BSLeafAnimNode {
 extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void* q, void* page);
 
-struct RefObj {
+struct NiRefObject {
     virtual void Unused() {}
     virtual void ReleaseThis() = 0;
-    long refCount;
+    long m_uiRefCount;
     uint32_t DecRef() {
-        uint32_t r = (uint32_t)_InterlockedDecrement(&refCount);
+        uint32_t r = (uint32_t)_InterlockedDecrement(&m_uiRefCount);
         if (r == 0) ReleaseThis();
         return r;
     }
 };
 struct SmartPtr {
-    RefObj* ptr;
+    NiRefObject* ptr;
     ~SmartPtr() {
         if (ptr) ptr->DecRef();
     }
@@ -9971,7 +9971,7 @@ void ChunkQueue::Clear(bool abFreeMemory) {
 namespace ns_BSTObjectArena_NiPointer_BSTriShape_BSTObjectArenaScrapAlloc_32_Clear {
 extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void* q, void* page);
 
-struct RefObj {
+struct NiRefObject {
     virtual void Unused() = 0;
     virtual void ReleaseThis() = 0;
     volatile long refCount;
@@ -9986,10 +9986,10 @@ struct RefObj {
 };
 
 struct Item {
-    RefObj* ptr;
+    NiRefObject* ptr;
 
     ~Item() {
-        RefObj* p = ptr;
+        NiRefObject* p = ptr;
         if (p) {
             p->DecRef();
         }
@@ -10065,8 +10065,8 @@ void ChunkQueue::Clear(bool abFreeMemory) {
 namespace ns_BSTObjectArena_NiPointer_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Clear {
 extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void* q, void* page);
 
-struct RefBase {
-    virtual ~RefBase();
+struct NiRefObject {
+    virtual ~NiRefObject();
     virtual void DeleteThis();
     volatile long refCount;
 
@@ -10079,7 +10079,7 @@ struct RefBase {
 
 struct TargetObj {
     uint8_t pad[0x20];
-    RefBase ref;
+    NiRefObject ref;
 };
 
 struct Item {
@@ -10167,15 +10167,15 @@ struct PadBase {
     uint64_t pad[3];
 };
 
-struct RefBase {
+struct NiRefObject {
     virtual void Unused() = 0;
     virtual void ReleaseThis() = 0;
     volatile long refCount;
 };
 
-struct RefObj : PadBase, RefBase {
+struct RefObj : PadBase, NiRefObject {
     uint32_t DecRef() {
-        RefBase* b = this;
+        NiRefObject* b = this;
         uint32_t r = (uint32_t)_InterlockedDecrement(&b->refCount);
         if ((r & 0x3ff) == 0) {
             b->ReleaseThis();
@@ -10411,7 +10411,7 @@ extern "C" void BSTObjectArena_RemoveHeadPage_Actor_64(void* self, uint8_t flag)
 
 // The reference counted part of an entry.
 // src: reasoned name
-struct RefCounted {
+struct NiRefObject {
     virtual void DeleteThis(uint32_t flags);  // slot 0
     virtual void Release();                   // slot 1
     volatile long refCount;                   // +0x08
@@ -10421,7 +10421,7 @@ struct RefCounted {
 // src: reasoned name
 struct Entry {
     char pad0[0x20];
-    RefCounted counted;  // +0x20
+    NiRefObject counted;  // +0x20
 };
 
 // A cursor walking an array of entry pointers.
@@ -10440,7 +10440,7 @@ void AdvanceCursor(Cursor* self, bool abFreeMemory)
 {
     Entry* entry = *self->current;
     if (entry) {
-        RefCounted* counted = &entry->counted;
+        NiRefObject* counted = &entry->counted;
         long count = _InterlockedDecrement(&counted->refCount);
         if ((count & 0x3ff) == 0)
             counted->Release();
@@ -10455,16 +10455,16 @@ void AdvanceCursor(Cursor* self, bool abFreeMemory)
 // @f4 0x1403d9980
 namespace ns_BSTObjectArena_ClearFront_BSLeafAnimNode {
 // A reference-counted object; the second virtual slot is its release.  src: reasoned name
-struct ReferencedObject {
+struct NiRefObject {
     virtual void Destroy();
     virtual void Release();
-    int32_t refCount;  // +0x08
+    int32_t m_uiRefCount;  // +0x08
 };
 
 // One 0x100-byte block of entry pointers; the next block follows the entries.
 // src: reasoned name
 struct EntryBlock {
-    ReferencedObject* entries[0x20];  // +0x000
+    NiRefObject* entries[0x20];  // +0x000
     EntryBlock* next;                 // +0x100
 };
 
@@ -10473,7 +10473,7 @@ struct EntryList {
     char pad00[8];           // +0x00
     EntryBlock* block;       // +0x08
     char pad10[0x20];        // +0x10
-    ReferencedObject** cursor;  // +0x30
+    NiRefObject** cursor;  // +0x30
     uint32_t count;          // +0x38
 };
 
@@ -10483,15 +10483,15 @@ extern "C" void BSTObjectArena_RemoveHeadPage_BSLeafAnimNode(EntryList* self, bo
 // it is exhausted.  src: reasoned name
 void PopEntry(EntryList* self, bool abFreeMemory)
 {
-    ReferencedObject* object = *self->cursor;
+    NiRefObject* object = *self->cursor;
     if (object != NULL) {
-        long count = _InterlockedDecrement((long*)&object->refCount);
+        long count = _InterlockedDecrement((long*)&object->m_uiRefCount);
         if (count == 0)
             object->Release();
     }
 
     ++self->cursor;
-    if (self->cursor >= (ReferencedObject**)((char*)self->block + 0x100))
+    if (self->cursor >= (NiRefObject**)((char*)self->block + 0x100))
         BSTObjectArena_RemoveHeadPage_BSLeafAnimNode(self, abFreeMemory);
 
     --self->count;
@@ -10540,10 +10540,10 @@ namespace ns_BSTObjectArena_ClearFront_NiPointer_TESObjectREFR {
 // entry's reference is released, the cursor steps to the next slot, and a_flag is passed on when
 // the cursor runs off the end of its 32-slot block.
 
-class HandleRefCounted
+class NiRefObject
 {
 public:
-    virtual ~HandleRefCounted();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
 
     volatile long refCountAndFlags;
@@ -10557,7 +10557,7 @@ public:
     unsigned char pad08[0x18];
 };
 
-class QueueObject : public QueueObjectBase, public HandleRefCounted
+class QueueObject : public QueueObjectBase, public NiRefObject
 {
 };
 
@@ -10576,7 +10576,7 @@ void BSTObjectArena_ClearFront_NiPointer_TESObjectREFR(ObjectQueue* a_queue, boo
 {
     QueueObject* object = *a_queue->front;
     if (object) {
-        HandleRefCounted* counted = object;
+        NiRefObject* counted = object;
         if ((_InterlockedDecrement(&counted->refCountAndFlags) & 0x3ff) == 0) {
             counted->DeleteThis();
         }
@@ -10591,7 +10591,7 @@ void BSTObjectArena_ClearFront_NiPointer_TESObjectREFR(ObjectQueue* a_queue, boo
 
 // @f4 0x1403d9ab0
 namespace ns_BSTObjectArena_ClearFront_TESObjectREFR_64 {
-struct ReferenceCount
+struct NiRefObject
 {
     virtual void Destroy();
     virtual void DeleteThis();
@@ -10601,7 +10601,7 @@ struct ReferenceCount
 struct QueuedReference
 {
     uint8_t referenceState[0x20];
-    ReferenceCount counted;
+    NiRefObject counted;
 };
 
 struct ReferenceQueue
@@ -10622,7 +10622,7 @@ void ReferenceQueue::BSTObjectArena_ClearFront_TESObjectREFR_64(bool abFreeMemor
     QueuedReference* reference = *front;
     if (reference)
     {
-        ReferenceCount* counted = &reference->counted;
+        NiRefObject* counted = &reference->counted;
         const long remaining = _InterlockedExchangeAdd(&counted->packedCount, -1) - 1;
         if ((remaining & 0x3ff) == 0)
             counted->DeleteThis();
@@ -10958,18 +10958,18 @@ extern "C" void BSTBTreePolicy_DeleteNode_CollectedObjectData(BSTBTreePolicy_Del
 
 // @f4 0x1403da060
 namespace ns_BSTArray_DestructItems_bhkNPCollisionObjectBase {
-struct RefCounted
+struct NiRefObject
 {
     virtual void unk00();
-    virtual void unk08();
+    virtual void DeleteThis();
 
-    uint32_t refCount;
+    uint32_t m_uiRefCount;
     uint32_t unk0c;
 };
 
 struct Slot
 {
-    RefCounted* object;
+    NiRefObject* object;
     uint64_t unk08;
 };
 
@@ -10984,9 +10984,9 @@ void BSTArray_DestructItems_bhkNPCollisionObjectBase(SlotArray* array, uint32_t 
     Slot* slot = &array->slots[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
     {
-        RefCounted* object = slot->object;
-        if (object && _InterlockedDecrement((long*)&object->refCount) == 0)
-            object->unk08();
+        NiRefObject* object = slot->object;
+        if (object && _InterlockedDecrement((long*)&object->m_uiRefCount) == 0)
+            object->DeleteThis();
         ++slot;
     }
 }
@@ -10999,14 +10999,14 @@ namespace ns_BSTArray_CELLJobs_AnimatedRefJobData_BSTArrayHeapAllocator_Destruct
 extern "C" long _InterlockedDecrement(volatile long* addend);
 
 // Refcounted target: vtable pointer at +0, refcount at +8.
-struct RefTarget {
+struct NiRefObject {
     virtual void vfn0() = 0;
     virtual void vfn1() = 0;
     volatile long refCount;   // +8
 };
 
 struct Element {
-    RefTarget* target;   // +0
+    NiRefObject* target;   // +0
     uint64_t unk08;
     uint64_t unk10;
 };
@@ -11020,7 +11020,7 @@ void BSTArray_CELLJobs_AnimatedRefJobData_BSTArrayHeapAllocator_DestructItems(Ho
 {
     Element* elem = self->data + aiStartIndex;
     for (uint32_t i = 0; i < aiCount; ++i) {
-        RefTarget* p = elem->target;
+        NiRefObject* p = elem->target;
         if (p) {
             if (_InterlockedDecrement(&p->refCount) == 0)
                 p->vfn1();
@@ -11032,20 +11032,20 @@ void BSTArray_CELLJobs_AnimatedRefJobData_BSTArrayHeapAllocator_DestructItems(Ho
 
 // @f4 0x1403da120
 namespace ns_BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_DestructItems {
-struct RefCounted
+struct NiRefObject
 {
 	virtual void* Dtor(unsigned int auiFlags);
 	virtual void DeleteThis();
-	long iRefCount;
+	long m_uiRefCount;
 };
 
-void BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_DestructItems(RefCounted*** apThis, unsigned int aiStartIndex, unsigned int aiCount)
+void BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_DestructItems(NiRefObject*** apThis, unsigned int aiStartIndex, unsigned int aiCount)
 {
-	RefCounted** ppEntry = *apThis + aiStartIndex;
+	NiRefObject** ppEntry = *apThis + aiStartIndex;
 	for (unsigned int i = 0; i < aiCount; ++i)
 	{
-		RefCounted* pObject = ppEntry[i];
-		if (pObject && !_InterlockedDecrement(&pObject->iRefCount))
+		NiRefObject* pObject = ppEntry[i];
+		if (pObject && !_InterlockedDecrement(&pObject->m_uiRefCount))
 			pObject->DeleteThis();
 	}
 }
@@ -11235,7 +11235,7 @@ namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSGeometry_NiPoin
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSGeometry_NiPointer_TESObjectCELL_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
@@ -11265,7 +11265,7 @@ namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiNode_TESObjectR
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiNode_TESObjectREFR_TESObjectCELL_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
@@ -11335,7 +11335,7 @@ struct TableEntry {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_TESObjectCELL_4(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
@@ -13021,7 +13021,7 @@ void BSTArray_Remove_TESObjectCELL(void* self, uint32_t index, uint32_t count)
 
 // @f4 0x1403dc690
 namespace ns_BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_Remove {
-struct RefCounted {
+struct NiRefObject {
     virtual void Vfunc0();
     virtual void DeleteThis();
     volatile long refCount;
@@ -13029,10 +13029,10 @@ struct RefCounted {
 
 struct Counted {
     char pad[0x20];
-    RefCounted ref;
+    NiRefObject ref;
 };
 
-static void Release(RefCounted* r)
+static void Release(NiRefObject* r)
 {
     if ((_InterlockedDecrement(&r->refCount) & 0x3ff) == 0) {
         r->DeleteThis();
@@ -13558,17 +13558,17 @@ Iterator Array::BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_RemoveFas
 
 // @f4 0x1403dcdc0
 namespace ns_BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_RemoveFast_uint {
-struct ReferenceHandle
+struct NiRefObject
 {
-    virtual ~ReferenceHandle();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
 
-    long references;
+    long m_uiRefCount;
 
     void Release()
     {
         const long countMask = 0x3ff;
-        if (((_InterlockedExchangeAdd(&references, -1) - 1) & countMask) == 0)
+        if (((_InterlockedExchangeAdd(&m_uiRefCount, -1) - 1) & countMask) == 0)
             DeleteThis();
     }
 };
@@ -13580,7 +13580,7 @@ struct ObjectReference
     uint32_t formFlags;
     uint32_t formId;
     uint64_t formRuntimeData;
-    ReferenceHandle handle;
+    NiRefObject handle;
 };
 
 struct ObjectReferencePtr

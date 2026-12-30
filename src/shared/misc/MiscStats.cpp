@@ -566,7 +566,7 @@ template void BSTArray<MiscStat, BSTArrayHeapAllocator>::ConstructItems<const Mi
 
 // @f4 0x1401e1ae0
 namespace ns_BSTArray_ForEach_MiscStat {
-struct Visitor {
+struct IMiscStatVisitor {
     virtual int Visit(void* a, void* b, uint32_t c, uint32_t d, uint8_t e);
 };
 
@@ -585,7 +585,7 @@ struct EntryArray {
     uint32_t count;
 };
 
-int BSTArray_ForEach_MiscStat(EntryArray* arr, Visitor** functor)
+int BSTArray_ForEach_MiscStat(EntryArray* arr, IMiscStatVisitor** functor)
 {
     Entry* end = nullptr;
     Entry* it = nullptr;
@@ -731,7 +731,7 @@ void MiscStat_dtor(MiscStat* obj)
 namespace ns_MiscStatManager_IMiscStatVisitorWrapper_operator_call {
 struct Arg1;
 struct Object;
-class Type2_0;
+class IMiscStatVisitor;
 
 struct Member8_Arg1
 {
@@ -749,20 +749,20 @@ struct Arg1
 
 struct Object
 {
-	Type2_0* p0;
+	IMiscStatVisitor* p0;
 };
 
-class Type2_0
+class IMiscStatVisitor
 {
 
 public:
-	virtual void V0(Arg1*, void*, unsigned int, unsigned int, unsigned char);
+	virtual void Visit(Arg1*, void*, unsigned int, unsigned int, unsigned char);
 };
 
 void MiscStatManager_IMiscStatVisitorWrapper_operator_call(Object* apThis, Arg1* arMiscStat)
 {
 	unsigned int u102 = arMiscStat->u10;
-	apThis->p0->V0(arMiscStat, &arMiscStat->k8, arMiscStat->u14, u102, (unsigned char)arMiscStat->u18);
+	apThis->p0->Visit(arMiscStat, &arMiscStat->k8, arMiscStat->u14, u102, (unsigned char)arMiscStat->u18);
 }
 }   // namespace ns_MiscStatManager_IMiscStatVisitorWrapper_operator_call
 

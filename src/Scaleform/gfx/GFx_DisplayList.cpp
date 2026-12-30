@@ -242,14 +242,14 @@ DisplayList* Scaleform_GFx_DisplayList_ctor(DisplayList* apArg1)
 // @f4 0x142205090
 namespace ns_Scaleform_ArrayBase_dtor_DepthToIndexMapElem {
 struct Object;
-struct Object2;
+struct MemoryHeap;
 
 struct Object
 {
     void* m0; // +0x0
 };
 
-struct Object2
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -266,7 +266,7 @@ struct Object2
     virtual void vf12(void*);
 };
 
-extern Object2* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ArrayBase_dtor_DepthToIndexMapElem(Object* apArg1)
 {
@@ -286,14 +286,14 @@ void Scaleform_ArrayBase_dtor_DisplayEntry(void)
 // @f4 0x1422050c0
 namespace ns_Scaleform_ArrayData_dtor_DepthToIndexMapElem {
 struct Object;
-struct Object2;
+struct MemoryHeap;
 
 struct Object
 {
     void* m0; // +0x0
 };
 
-struct Object2
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -310,7 +310,7 @@ struct Object2
     virtual void vf12(void*);
 };
 
-extern Object2* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ArrayData_dtor_DepthToIndexMapElem(Object* apArg1)
 {
@@ -330,14 +330,14 @@ void Scaleform_ArrayData_dtor_DisplayEntry(void)
 // @f4 0x1422050f0
 namespace ns_Scaleform_ArrayDataBase_dtor_DepthToIndexMapElem {
 struct Object;
-struct Object2;
+struct MemoryHeap;
 
 struct Object
 {
     void* m0; // +0x0
 };
 
-struct Object2
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -354,7 +354,7 @@ struct Object2
     virtual void vf12(void*);
 };
 
-extern Object2* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ArrayDataBase_dtor_DepthToIndexMapElem(Object* apArg1)
 {

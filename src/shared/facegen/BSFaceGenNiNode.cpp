@@ -906,23 +906,23 @@ extern "C" bool BSFaceGenNiNode_QMorphLoaded(const BSFaceGenNiNode* self, uint8_
 
 // @f4 0x140685f80
 namespace ns_BSFaceGenNiNode_ResetFaceBaseMorphData {
-struct Object_140685f80 {
+struct NiObject {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void unk18();
     virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void* unk48();
-    virtual void* unk50();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void* IsTriStrips();
+    virtual void* IsTriShape();
 };
 
 struct BSFaceGenNiNode {
     uint8_t unk000[0x128];
-    Object_140685f80** m_kChildren_m_pBase;
+    NiObject** m_kChildren_m_pBase;
     uint8_t unk130[0x2];
     uint16_t m_kChildren_m_usSize;
     void ResetFaceBaseMorphData();
@@ -939,11 +939,11 @@ void BSFaceGenNiNode::ResetFaceBaseMorphData()
     uint16_t count = m_kChildren_m_usSize;
     for (uint32_t i = 0; i < count; ++i)
     {
-        Object_140685f80* entry = m_kChildren_m_pBase[i];
+        NiObject* entry = m_kChildren_m_pBase[i];
         if (entry == 0)
             continue;
 
-        void* something = entry->unk50();
+        void* something = entry->IsTriShape();
         if (something == 0)
             continue;
 

@@ -356,23 +356,23 @@ int ImpactDebugDataManager::GetDebugLogLevel()
 
 // @f4 0x140d1b1c0
 namespace ns_BGSImpactManager_ImpactDebugDataManager_TrackImpact {
-struct Obj {
-    virtual void vf0(); virtual void vf8(); virtual void vf10(); virtual void vf18();
-    virtual void vf20(); virtual void vf28(); virtual void vf30(); virtual void vf38();
-    virtual void vf40(); virtual void vf48(); virtual void vf50(); virtual void vf58();
-    virtual void vf60(); virtual void vf68(); virtual void vf70(); virtual void vf78();
-    virtual void vf80(); virtual void vf88(); virtual void vf90(); virtual void vf98();
-    virtual void vfa0(); virtual void vfa8(); virtual void vfb0(); virtual void vfb8();
-    virtual void vfc0(); virtual void vfc8(); virtual void vfd0(); virtual void vfd8();
-    virtual void vfe0(); virtual void vfe8(); virtual void vff0(); virtual void vff8();
-    virtual void vf100(); virtual void vf108(); virtual void vf110(); virtual void vf118();
-    virtual void vf120(); virtual void vf128(); virtual void vf130(); virtual void vf138();
-    virtual void vf140(); virtual void vf148(); virtual void vf150(); virtual void vf158();
-    virtual void vf160(); virtual void vf168(); virtual void vf170(); virtual void vf178();
-    virtual void vf180(); virtual void vf188(); virtual void vf190(); virtual void vf198();
-    virtual void vf1a0(); virtual void vf1a8(); virtual void vf1b0(); virtual void vf1b8();
-    virtual void vf1c0(); virtual void vf1c8();
-    virtual const char* vf1d0();
+struct TESForm {
+    virtual void vf0(); virtual void GetFormComponentType(); virtual void InitializeDataComponent(); virtual void ClearDataComponent();
+    virtual void InitComponent(); virtual void vf28(); virtual void vf30(); virtual void InitializeData();
+    virtual void ClearData(); virtual void Load(); virtual void LoadPartial(); virtual void LoadEdit();
+    virtual void CreateDuplicateForm(); virtual void AddChange(); virtual void RemoveChange(); virtual void FindInFileFast();
+    virtual void CheckSaveGame(); virtual void SaveGame(); virtual void LoadGame(); virtual void InitLoadGame();
+    virtual void FinishLoadGame(); virtual void Revert(); virtual void InitItemImpl(); virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile(); virtual void GetSavedFormType(); virtual void GetFormDetailedString(); virtual void GetKnown();
+    virtual void GetRandomAnim(); virtual void GetPlayable(); virtual void IsHeadingMarker(); virtual void IsHeadtrackMarker();
+    virtual void GetDangerous(); virtual void QHasCurrents(); virtual void GetObstacle(); virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap(); virtual void GetMustUpdate(); virtual void SetOnLocalMap(); virtual void GetIgnoredBySandbox();
+    virtual void SetDelete(); virtual void SetAltered(); virtual void SaveObjectBound(); virtual void LoadObjectBound();
+    virtual void SavePreviewTransform(); virtual void LoadPreviewTransform(); virtual void IsBoundObject(); virtual void IsObject();
+    virtual void IsMagicItem(); virtual void IsWater(); virtual void vf190(); virtual void vf198();
+    virtual void GetRefCount(); virtual void GetTextForParsedSubTag(); virtual void Copy(); virtual void BelongsInGroup();
+    virtual void CreateGroupData(); virtual void GetFormEditorIDLength();
+    virtual const char* GetFormEditorID();
 };
 
 struct Entry {
@@ -393,19 +393,19 @@ struct Tracker {
     unsigned char enabled;
     unsigned char dirty;
 
-    void Add(Obj* a, Obj* b, Obj* c, Obj* d, int level);
+    void Add(TESForm* a, TESForm* b, TESForm* c, TESForm* d, int level);
 };
 
 extern const char* pNotSetStringC;
 extern const char* BSFixedString_QString(void* p);
 
-void Tracker::Add(Obj* apInitiatingForm, Obj* apImpactedMat, Obj* apImpactDataSet, Obj* apImpactData, int aeItemLogLevel) {
+void Tracker::Add(TESForm* apInitiatingForm, TESForm* apImpactedMat, TESForm* apImpactDataSet, TESForm* apImpactData, int aeItemLogLevel) {
     lock.Lock();
     if (enabled && maxLevel >= aeItemLogLevel) {
-        const char* s1 = apInitiatingForm ? apInitiatingForm->vf1d0() : pNotSetStringC;
+        const char* s1 = apInitiatingForm ? apInitiatingForm->GetFormEditorID() : pNotSetStringC;
         const char* s2 = apImpactedMat ? BSFixedString_QString((char*)apImpactedMat + 0x60) : pNotSetStringC;
-        const char* s3 = apImpactDataSet ? apImpactDataSet->vf1d0() : pNotSetStringC;
-        const char* s4 = apImpactData ? apImpactData->vf1d0() : pNotSetStringC;
+        const char* s3 = apImpactDataSet ? apImpactDataSet->GetFormEditorID() : pNotSetStringC;
+        const char* s4 = apImpactData ? apImpactData->GetFormEditorID() : pNotSetStringC;
         const char* def = pNotSetStringC;
         if (!s1) s1 = def;
         if (!s2) s2 = def;
@@ -2741,7 +2741,7 @@ extern "C" char SettingT_INISettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_INISettingCollection_pCollection;

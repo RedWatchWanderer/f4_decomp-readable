@@ -141,7 +141,7 @@ class ObjectPart
 {
 public:
     virtual void unknown000();
-    virtual bool unknown008(GlobalSubject* subject, EntryValue* value);
+    virtual bool GetFormComponentType(GlobalSubject* subject, EntryValue* value);
 };
 
 struct TESObjectREFR
@@ -160,7 +160,7 @@ bool TESObjectREFR::ActorUtils_IsLegendaryNPC()
     if (subject)
     {
         EntryValue* value = ExtraDataList_GetInstanceData(spExtraList);
-        if (part.unknown008(subject, value))
+        if (part.GetFormComponentType(subject, value))
             return true;
     }
     return false;
@@ -429,11 +429,11 @@ extern GlobalSubject* KeywordRoboticsExpertCommandMode_pForm;
 
 EntryValue* ExtraDataList_GetInstanceData(ObjectEntry* entry);
 
-class ObjectPart
+class TESObjectREFR
 {
 public:
     virtual void unknown000();
-    virtual bool unknown008(GlobalSubject* subject, EntryValue* value);
+    virtual bool GetFormComponentType(GlobalSubject* subject, EntryValue* value);
 };
 
 struct Actor
@@ -441,7 +441,7 @@ struct Actor
     bool ActorUtils_IsInRoboticsExpertCommandMode();
 
     uint8_t unknown000[0x50];
-    ObjectPart part;
+    TESObjectREFR part;
     uint8_t unknown058[0xa8];
     ObjectEntry* spExtraList;
 };
@@ -452,7 +452,7 @@ bool Actor::ActorUtils_IsInRoboticsExpertCommandMode()
     if (subject)
     {
         EntryValue* value = ExtraDataList_GetInstanceData(spExtraList);
-        if (part.unknown008(subject, value))
+        if (part.GetFormComponentType(subject, value))
             return true;
     }
     return false;
@@ -501,62 +501,62 @@ bool TESObjectREFR::ActorUtils_PlayerCanRepairKit()
 // @f4 0x140ca5760
 namespace ns_ActorUtils_HasRepairKits {
 // src: reasoned (the current quest object: slot 46 says whether it is running, form id at 0x14)
-class Quest
+class TESForm
 {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void Unk05();
     virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void Unk13();
-    virtual void Unk14();
-    virtual void Unk15();
-    virtual void Unk16();
-    virtual void Unk17();
-    virtual void Unk18();
-    virtual void Unk19();
-    virtual void Unk20();
-    virtual void Unk21();
-    virtual void Unk22();
-    virtual void Unk23();
-    virtual void Unk24();
-    virtual void Unk25();
-    virtual void Unk26();
-    virtual void Unk27();
-    virtual void Unk28();
-    virtual void Unk29();
-    virtual void Unk30();
-    virtual void Unk31();
-    virtual void Unk32();
-    virtual void Unk33();
-    virtual void Unk34();
-    virtual void Unk35();
-    virtual void Unk36();
-    virtual void Unk37();
-    virtual void Unk38();
-    virtual void Unk39();
-    virtual void Unk40();
-    virtual void Unk41();
-    virtual void Unk42();
-    virtual void Unk43();
-    virtual void Unk44();
-    virtual void Unk45();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange();
+    virtual void RemoveChange();
+    virtual void FindInFileFast();
+    virtual void CheckSaveGame();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void InitItemImpl();
+    virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType();
+    virtual void GetFormDetailedString();
+    virtual void GetKnown();
+    virtual void GetRandomAnim();
+    virtual void GetPlayable();
+    virtual void IsHeadingMarker();
+    virtual void IsHeadtrackMarker();
+    virtual void GetDangerous();
+    virtual void QHasCurrents();
+    virtual void GetObstacle();
+    virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap();
+    virtual void GetMustUpdate();
+    virtual void SetOnLocalMap();
+    virtual void GetIgnoredBySandbox();
+    virtual void SetDelete();
+    virtual void SetAltered();
+    virtual void SaveObjectBound();
+    virtual void LoadObjectBound();
+    virtual void SavePreviewTransform();
+    virtual void LoadPreviewTransform();
     virtual bool IsRunning(); // slot 46
 
     uint8_t  unk08[0xC];
-    uint32_t formID; // 0x14
+    uint32_t iFormID; // 0x14
 };
 
-extern Quest* RepairKitObject_pForm;
+extern TESForm* RepairKitObject_pForm;
 
 // src: reasoned
 struct TESObjectREFR
@@ -568,8 +568,8 @@ struct TESObjectREFR
 // Whether the reference belongs to the running current quest.
 bool TESObjectREFR::ActorUtils_HasRepairKits()
 {
-    Quest* quest = RepairKitObject_pForm;
-    if (quest && quest->IsRunning() && TESObjectREFR_HasObjectId(quest->formID, NULL))
+    TESForm* quest = RepairKitObject_pForm;
+    if (quest && quest->IsRunning() && TESObjectREFR_HasObjectId(quest->iFormID, NULL))
         return true;
     return false;
 }
@@ -1798,8 +1798,8 @@ public:
     virtual void InitializeDataComponent();
     virtual void ClearDataComponent();
     virtual void InitComponent();
-    virtual void Unk_05();
-    virtual void Unk_06();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
     virtual void InitializeData();
     virtual void ClearData();
     virtual void Load();
@@ -1843,7 +1843,7 @@ public:
     virtual void IsObject();
     virtual void IsMagicItem();
     virtual void IsWater();
-    virtual void Unk_32();
+    virtual void InitPhysicsSystemImpl();
     virtual __m128* GetPosition(__m128* a_out, bool a_world);
 
     unsigned char pad08[0x298];
@@ -2044,13 +2044,13 @@ uint32_t ActorUtils_lambda_006c0694_operator_call(char* self, char* apKeyword)
 
 // @f4 0x140ca7560
 namespace ns_ActorUtils_lambda_5dbedc48_operator_call {
-class Handler
+class Actor
 {
 public:
     virtual void v00();
-    virtual void v01();
-    virtual void v02();
-    virtual void v03();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
     virtual void Apply(void* target, float amount);
 };
 
@@ -2070,7 +2070,7 @@ inline void* Source::QTarget() const
 struct Manager
 {
     char pad00[0x58];
-    Handler handler; // +0x58
+    Actor handler; // +0x58
 };
 
 struct Owner
@@ -3598,10 +3598,10 @@ class ActorValueOwner
 {
 public:
     virtual void Fn00();
-    virtual void Fn01();
-    virtual void Fn02();
-    virtual void Fn03();
-    virtual void Fn04();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void Fn05();
     virtual void ModActorValue(int aeModifier, TESForm* apActorValue, float afDelta); // slot 6
 };
@@ -4752,7 +4752,7 @@ namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSDamageType_int
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSDamageType_int_ActorUtils_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
@@ -5763,7 +5763,7 @@ extern "C" char SettingT_INISettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_INISettingCollection_pCollection;
@@ -5788,7 +5788,7 @@ namespace ns_atexit_fVertibirdAvoidNodeSpacingS {
 class INISettingCollection {
 public:
     virtual void Reserved00() = 0;
-    virtual void Reserved01() = 0;
+    virtual void Add() = 0;
     virtual void RegisterSetting(void* setting) = 0;
 };
 

@@ -716,8 +716,8 @@ struct BGSTerrainNode
 struct Global
 {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_toAddress;
+    uint64_t m_toClass;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
@@ -1022,73 +1022,73 @@ struct NiPoint3
 struct WaterNode;
 struct BSMultiBoundNode;
 struct SegmentData;
-struct SegmentSource;
-struct WaterElement;
+struct BSSubIndexTriShape;
+struct NiObject;
 
 class TESWorldSpace;
 
 
-struct ManagerObject
+struct NiNode
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void unk18();
     virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual void unk50();
-    virtual void unk58();
-    virtual void unk60();
-    virtual void unk68();
-    virtual void unk70();
-    virtual void unk78();
-    virtual void unk80();
-    virtual void unk88();
-    virtual void unk90();
-    virtual void unk98();
-    virtual void unkA0();
-    virtual void unkA8();
-    virtual void unkB0();
-    virtual void unkB8();
-    virtual void unkC0();
-    virtual void unkC8();
-    virtual void unkD0();
-    virtual void unkD8();
-    virtual void unkE0();
-    virtual void unkE8();
-    virtual void unkF0();
-    virtual void unkF8();
-    virtual void unk100();
-    virtual void unk108();
-    virtual void unk110();
-    virtual void unk118();
-    virtual void unk120();
-    virtual void unk128();
-    virtual void unk130();
-    virtual void unk138();
-    virtual void unk140();
-    virtual void unk148();
-    virtual void unk150();
-    virtual void unk158();
-    virtual void unk160();
-    virtual void unk168();
-    virtual void unk170();
-    virtual void unk178();
-    virtual void unk180();
-    virtual void unk188();
-    virtual void unk190();
-    virtual void unk198();
-    virtual void unk1a0();
-    virtual void unk1a8();
-    virtual void unk1b0();
-    virtual void unk1b8();
-    virtual void unk1c0();
-    virtual void unk1c8();
-    virtual void unk1d0(BSMultiBoundNode* node, bool attach);
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
+    virtual void UpdateControllers();
+    virtual void PerformOp();
+    virtual void AttachProperty();
+    virtual void SetMaterialNeedsUpdate();
+    virtual void SetDefaultMaterialNeedsUpdateFlag();
+    virtual void SetAppCulled();
+    virtual void GetObjectByName();
+    virtual void SetSelectiveUpdateFlags();
+    virtual void UpdateDownwardPass();
+    virtual void UpdateSelectedDownwardPass();
+    virtual void UpdateRigidDownwardPass();
+    virtual void UpdateWorldBound();
+    virtual void UpdateWorldData();
+    virtual void UpdateTransformAndBounds();
+    virtual void UpdateTransforms();
+    virtual void PreAttachUpdate();
+    virtual void PostAttachUpdate();
+    virtual void OnVisible();
+    virtual void AttachChild(BSMultiBoundNode* node, bool attach);
 };
 
 struct BSGeometry
@@ -1218,86 +1218,86 @@ struct BSMultiBoundNode
 };
 
 
-struct SegmentSource
+struct BSSubIndexTriShape
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void unk18();
     virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual void unk50();
-    virtual void unk58();
-    virtual void unk60();
-    virtual void unk68();
-    virtual void unk70();
-    virtual void unk78();
-    virtual void unk80();
-    virtual void unk88();
-    virtual void unk90();
-    virtual void unk98();
-    virtual void unkA0();
-    virtual void unkA8();
-    virtual void unkB0();
-    virtual void unkB8();
-    virtual void unkC0();
-    virtual void unkC8();
-    virtual void unkD0();
-    virtual void unkD8();
-    virtual void unkE0();
-    virtual void unkE8();
-    virtual void unkF0();
-    virtual void unkF8();
-    virtual void unk100();
-    virtual void unk108();
-    virtual void unk110();
-    virtual void unk118();
-    virtual void unk120();
-    virtual void unk128();
-    virtual void unk130();
-    virtual void unk138();
-    virtual void unk140();
-    virtual void unk148();
-    virtual void unk150();
-    virtual void unk158();
-    virtual void unk160();
-    virtual void unk168();
-    virtual void unk170();
-    virtual void unk178();
-    virtual void unk180();
-    virtual void unk188();
-    virtual void unk190();
-    virtual void unk198();
-    virtual void unk1a0();
-    virtual void unk1a8();
-    virtual void unk1b0();
-    virtual void unk1b8();
-    virtual void unk1c0();
-    virtual void unk1c8();
-    virtual void unk1d0();
-    virtual SegmentData* unk1d8();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
+    virtual void UpdateControllers();
+    virtual void PerformOp();
+    virtual void AttachProperty();
+    virtual void SetMaterialNeedsUpdate();
+    virtual void SetDefaultMaterialNeedsUpdateFlag();
+    virtual void SetAppCulled();
+    virtual void GetObjectByName();
+    virtual void SetSelectiveUpdateFlags();
+    virtual void UpdateDownwardPass();
+    virtual void UpdateSelectedDownwardPass();
+    virtual void UpdateRigidDownwardPass();
+    virtual void UpdateWorldBound();
+    virtual void UpdateWorldData();
+    virtual void UpdateTransformAndBounds();
+    virtual void UpdateTransforms();
+    virtual void PreAttachUpdate();
+    virtual void PostAttachUpdate();
+    virtual void OnVisible();
+    virtual void UpdatePropertyControllers();
+    virtual SegmentData* GetSegmentData();
 };
 
-struct WaterElement
+struct NiObject
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void unk18();
     virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual void* unk50();
-    virtual void unk58();
-    virtual void unk60();
-    virtual SegmentSource* unk68();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void* IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual BSSubIndexTriShape* IsSubIndexTriShape();
 };
 
 struct WaterNode
@@ -1305,8 +1305,8 @@ struct WaterNode
     uint8_t unk00[0x60];
     NiPoint3 kTrans;
     uint8_t unk6c[0xbc];
-    WaterElement** unk128;
-    uint8_t unk130[4];
+    NiObject** unk128;
+    uint8_t SetGroup[4];
     uint16_t unk134;
 };
 
@@ -1335,7 +1335,7 @@ public:
     bool bPrepared;
 };
 
-ManagerObject* BGSTerrainManager_GetLODLandRootForLevel(uint32_t index);
+NiNode* BGSTerrainManager_GetLODLandRootForLevel(uint32_t index);
 void NiAVObject_Update(void* object, Request* request);
 void BSGeometrySegmentData_EnableAllSegments(SegmentData* data);
 void TESWaterSystem_AddLODWater(void* waterSystem, void* object, void* worldSpace, void* node,
@@ -1351,8 +1351,8 @@ void BGSTerrainChunk::Attach()
     {
         if (spNode)
         {
-            ManagerObject* manager = BGSTerrainManager_GetLODLandRootForLevel((pNode->uiNodeState >> 21) & 0x3fc);
-            manager->unk1d0(spNode, true);
+            NiNode* manager = BGSTerrainManager_GetLODLandRootForLevel((pNode->uiNodeState >> 21) & 0x3fc);
+            manager->AttachChild(spNode, true);
 
             Prepare();
 
@@ -1372,10 +1372,10 @@ void BGSTerrainChunk::Attach()
 
                 for (uint32_t slot = 0; slot < spWaterNode->unk134; ++slot)
                 {
-                    void* waterObject = spWaterNode->unk128[slot]->unk50();
-                    SegmentSource* source = spWaterNode->unk128[slot]->unk68();
+                    void* waterObject = spWaterNode->unk128[slot]->IsTriShape();
+                    BSSubIndexTriShape* source = spWaterNode->unk128[slot]->IsSubIndexTriShape();
                     if (source)
-                        BSGeometrySegmentData_EnableAllSegments(source->unk1d8());
+                        BSGeometrySegmentData_EnableAllSegments(source->GetSegmentData());
                     TESWaterSystem_AddLODWater(BSTSingletonSDMBase_pinstanceS_TESWaterSystem, waterObject, pNode->pManager->pWorld,
                                   BGSTerrainManager_spWaterNode, spWaterNode, true);
                     NiAVObject_Update(BGSTerrainManager_spWaterNode, &upd);
@@ -1383,7 +1383,7 @@ void BGSTerrainChunk::Attach()
                 bWaterAttached = true;
             }
 
-            ManagerObject* manager2 = BGSTerrainManager_GetLODLandRootForLevel(
+            NiNode* manager2 = BGSTerrainManager_GetLODLandRootForLevel(
                 (pNode->uiNodeState >> 21) & 0x3fc);
             NiAVObject_Update(manager2, &upd);
             bAttached = true;
@@ -2245,16 +2245,16 @@ void BGSTerrainChunk_lambda_b7836572_operator_call(void** apThis, void* apA, voi
 // @f4 0x1407ba620
 namespace ns_BGSTerrainChunk_lambda_2c828c22_operator_call {
 struct ObjectPair {
-    void* field_0;
-    void* field_8;
+    void* obj;
+    void* klass;
 };
 
 extern void BSResource_RHandleType_operator_assign_BGSTerrainChunk(void* object, void* value);
 extern void* BGSBtrDB_AttachWaterFunctor_operator_call(void* first, void* key, void* second);
 
 void* BGSTerrainChunk_lambda_2c828c22_operator_call(ObjectPair* object, void* aKey, void* apEntry) {
-    BSResource_RHandleType_operator_assign_BGSTerrainChunk(object->field_8, apEntry);
-    return BGSBtrDB_AttachWaterFunctor_operator_call(object->field_0, aKey, object->field_8);
+    BSResource_RHandleType_operator_assign_BGSTerrainChunk(object->klass, apEntry);
+    return BGSBtrDB_AttachWaterFunctor_operator_call(object->obj, aKey, object->klass);
 }
 }   // namespace ns_BGSTerrainChunk_lambda_2c828c22_operator_call
 
@@ -4059,17 +4059,17 @@ void RotateTreeRightWithParentTagAt28(uintptr_t* root, uintptr_t* node) {
 // @f4 0x1407bc0c0
 namespace ns_BSResource_StreamRequestGetStreamKey_BGSTerrainChunk {
 // Hands out a value.  src: reasoned name
-struct Stream {
+struct StreamBase {
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
+    virtual void DoOpen();
+    virtual void DoClose();
     virtual void* Get() = 0;  // vtable +0x18
 };
 
 // An object with an optional part at +0x10.  src: reasoned name
 struct Owner {
     char unknown000[0x10];
-    Stream* part;
+    StreamBase* part;
 
     void* BSResource_StreamRequestGetStreamKey_BGSTerrainChunk();
 };
@@ -4972,7 +4972,7 @@ struct Object2;
 struct Object3;
 struct AttachWaterFunctor;
 struct Object5;
-struct Object6;
+struct NiObject;
 struct Object7;
 struct Object8;
 
@@ -4999,7 +4999,7 @@ struct Object3
 
 struct AttachWaterFunctor
 {
-    unsigned char m0;
+    unsigned char bAttach;
 };
 
 struct Object5
@@ -5010,19 +5010,19 @@ struct Object5
     unsigned short m134;
 };
 
-struct Object6
+struct NiObject
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void vf3();
     virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void* vf10();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void* IsTriShape();
 };
 
 struct Object7
@@ -5057,14 +5057,14 @@ int BGSBtrDB_AttachWaterFunctor_operator_call(AttachWaterFunctor* apThis, void* 
     if (value11 != 0)
     {
         Object5* value3 = value11->m10;
-        if (((value3 != 0 && value11->m22 != apThis->m0) && value11->m21 != 0) && value3->m134 != 0)
+        if (((value3 != 0 && value11->m22 != apThis->bAttach) && value11->m21 != 0) && value3->m134 != 0)
         {
             StackObj30 upd;
             for (unsigned int cur = 0; cur < (unsigned int)value3->m134; cur++)
             {
-                Object6* sub = (Object6*)(((void**)value3->m128)[cur]);
-                void* result = sub->vf10();
-                if (apThis->m0 != 0)
+                NiObject* sub = (NiObject*)(((void**)value3->m128)[cur]);
+                void* result = sub->IsTriShape();
+                if (apThis->bAttach != 0)
                 {
                     TESWaterSystem_AddLODWater(BSTSingletonSDMBase_pinstanceS_TESWaterSystem, result, value11->m0->m0->m8, BGSTerrainManager_spWaterNode, value3, 1);
                     upd.m0 = 0;
@@ -5078,7 +5078,7 @@ int BGSBtrDB_AttachWaterFunctor_operator_call(AttachWaterFunctor* apThis, void* 
                     TESWaterSystem_RemoveLODWater(BSTSingletonSDMBase_pinstanceS_TESWaterSystem, result, BGSTerrainManager_spWaterNode, value3);
                 }
             }
-            (&value11->m22)[0] = apThis->m0;
+            (&value11->m22)[0] = apThis->bAttach;
         }
     }
     return BSContainer::Continue;
@@ -6114,26 +6114,26 @@ void BSResource_EntryDBBase_Demand_BGSBtrDB_char_BGSTerrainChunk(void* target, v
 // @f4 0x1407be100
 namespace ns_BSResource_EntryDBBase_DemandEntry_BGSBtrDB {
 // Reference-counted object (count word at +0xc, release through slot 0).
-struct RefCountedObject {
-    virtual ~RefCountedObject();
-    virtual void slot_1();
-    virtual void slot_2();
-    virtual void slot_3();
-    virtual void slot_4();
-    virtual void slot_5();
-    virtual void slot_6();
-    virtual void slot_7();
-    virtual void slot_8();
-    virtual void slot_9();
-    virtual void slot_10();
-    virtual void slot_11();
-    virtual void slot_12();
-    virtual void slot_13();
-    virtual void slot_14();
+struct Stream {
+    virtual ~Stream();
+    virtual void DoOpen();
+    virtual void DoClose();
+    virtual void DoGetKey();
+    virtual void DoGetInfo();
+    virtual void DoClone();
+    virtual void DoRead();
+    virtual void DoReadAt();
+    virtual void DoWrite();
+    virtual void DoSeek();
+    virtual void DoSetEndOfStream();
+    virtual void DoPrefetchAt();
+    virtual void DoStartTaggedPrioritizedRead();
+    virtual void DoWaitTags();
+    virtual void DoPrefetchAll();
     virtual bool Matches(BSFixedString* name);
 
-    uint32_t field_08;
-    uint32_t refCount;
+    uint32_t uiTotalSize;
+    uint32_t uiFlags;
 };
 
 struct Context {
@@ -6147,17 +6147,17 @@ struct Context {
     uint64_t field_38;
 };
 
-int BSResource_EntryDBBaseUtil_DemandEntryAction(void* first, const char* name, Context* second, RefCountedObject** found, int* state, uint8_t flag);
+int BSResource_EntryDBBaseUtil_DemandEntryAction(void* first, const char* name, Context* second, Stream** found, int* state, uint8_t flag);
 int BSResource_RHandleType_operator_assign_BGSTerrainChunk(void* owner, Context* second);
 void BSFixedString_ctor(BSFixedString* text);
 void BSFixedString_dtor(BSFixedString* text);
 const char* BSFixedString_QString(BSFixedString* text);
-void BGSBtrDB_DBTraits_Create(RefCountedObject** slot, const char* name, void* extra, void* target);
+void BGSBtrDB_DBTraits_Create(Stream** slot, const char* name, void* extra, void* target);
 void BSResource_EntryDBBaseUtil_PostDemandEntryAction(Context* object);
 
 int BSResource_EntryDBBase_DemandEntry_BGSBtrDB(void* first, const char* apNameText, Context* apEntry, void* arResult, void* arUserArgs, uint8_t abSearchIfNoStream)
 {
-    RefCountedObject* pcurr = nullptr;
+    Stream* pcurr = nullptr;
     int eaction = 0;
     int result = BSResource_EntryDBBaseUtil_DemandEntryAction(first, apNameText, apEntry, &pcurr, &eaction, abSearchIfNoStream);
     BSResource_RHandleType_operator_assign_BGSTerrainChunk(arResult, apEntry);
@@ -6173,15 +6173,15 @@ int BSResource_EntryDBBase_DemandEntry_BGSBtrDB(void* first, const char* apNameT
         BSResource_EntryDBBaseUtil_PostDemandEntryAction(apEntry);
         BSFixedString_dtor(&streamName);
     }
-    RefCountedObject* owned = pcurr;
+    Stream* owned = pcurr;
     if (owned) {
-        uint32_t current = owned->refCount;
+        uint32_t current = owned->uiFlags;
         uint32_t seen;
         uint32_t desired;
         do {
             seen = current;
             desired = seen - 0x1000;
-            current = static_cast<uint32_t>(_InterlockedCompareExchange(&owned->refCount, desired, seen));
+            current = static_cast<uint32_t>(_InterlockedCompareExchange(&owned->uiFlags, desired, seen));
         } while (current != seen);
         if ((desired & 0xfffff000) == 0) {
             delete owned;
@@ -7662,7 +7662,7 @@ struct Iter {
 };
 
 struct Alloc {
-    uint64_t unk00;
+    uint64_t m_addr;
     Alloc() { BSTObjectArenaScrapAllocBase_ctor(this); }
 };
 
@@ -8362,7 +8362,7 @@ struct HashKey
 
 struct HashTable
 {
-    void* unk00;            // 00
+    void* m_flags;            // 00
     HashKey** entries;      // 08
     unsigned int capacity;  // 10
 };

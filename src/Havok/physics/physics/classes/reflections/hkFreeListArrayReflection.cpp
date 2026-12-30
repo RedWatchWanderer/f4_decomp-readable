@@ -34,13 +34,13 @@ void finishLoadedObjecthkFreeListArrayhknpMotionPropertieshknpMotionPropertiesId
 
 // @f4 0x141994880
 namespace ns_cleanupLoadedObjecthkFreeListArrayhknpMotionPropertieshknpMotionPropertiesId8hknpMotionPropertiesFre {
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 extern uint32_t hkContainerHeapAllocator_s_alloc;
@@ -53,8 +53,8 @@ void cleanupLoadedObjecthkFreeListArrayhknpMotionPropertieshknpMotionPropertiesI
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 64;
-        Allocator* allocator = reinterpret_cast<Allocator*>(&hkContainerHeapAllocator_s_alloc);
-        allocator->unk20(p->data, bytes);
+        hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc);
+        allocator->bufFree(p->data, bytes);
     }
     p->data = 0;
     p->count = static_cast<int32_t>(0x80000000u);
@@ -280,7 +280,7 @@ namespace ns_hkFreeListArray_scalar_deleting_dtor_hknpMotionProperties {
 struct hknpMotionProperties;
 struct hknpMotionPropertiesId;
 struct hkFreeListArrayElement_hknpMotionProperties;
-struct Allocator;
+struct hkMemoryAllocator;
 struct ThreadContext;
 struct Deleter;
 
@@ -298,13 +298,13 @@ struct hkFreeListArray_hknpMotionProperties_hknpMotionPropertiesId_8
     int pad14;
 };
 
-struct Allocator
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void* vf4(void*, int);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void* bufFree(void*, int);
 };
 
 struct ThreadContext
@@ -316,8 +316,8 @@ struct ThreadContext
 struct Deleter
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void* vf2(hkFreeListArray_hknpMotionProperties_hknpMotionPropertiesId_8*, int);
+    virtual void blockAlloc();
+    virtual void* blockFree(hkFreeListArray_hknpMotionProperties_hknpMotionPropertiesId_8*, int);
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
@@ -332,14 +332,14 @@ void* hkFreeListArray_hknpMotionProperties_hknpMotionPropertiesId_8_ScalarDeleti
     int capacity = self->m_elements.mc;
     if (capacity >= 0)
     {
-        ((Allocator*)hkContainerHeapAllocator_s_alloc)->vf4(self->m_elements.m0, (capacity & 0x3fffffff) * 0x40);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->m_elements.m0, (capacity & 0x3fffffff) * 0x40);
     }
     self->m_elements.m0 = nullptr;
     self->m_elements.mc = 0x80000000;
     if ((flags & 1) != 0)
     {
         ThreadContext* context = imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        context->m58->vf2(self, 0x18);
+        context->m58->blockFree(self, 0x18);
     }
     return self;
 }

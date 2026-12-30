@@ -1516,7 +1516,7 @@ uint32_t Unknown::TESAmmo_lambda_2f1ad5b4_operator_call(const Unknown_Event* apC
 
 // @f4 0x14030d870
 namespace ns_TESAmmo_lambda_ac199c06_operator_call {
-struct vc0 {
+struct bhkPhysicsSystem {
     virtual void s0();
     virtual void s1();
     virtual void s2();
@@ -1558,7 +1558,7 @@ struct vc0 {
     virtual void s38();
     virtual void s39();
     virtual __int64 s40(__int64);
-    ~vc0() throw() {}
+    ~bhkPhysicsSystem() throw() {}
 };
 
 int TESAmmo_lambda_ad6e5855_operator_call(__int64, __int64);
@@ -1625,7 +1625,7 @@ int TESAmmo_lambda_ac199c06_operator_call(__int64 self, __int64 arData)
     v1011 = (__int64)((__int64)(arData));
     v1012 = (__int64)(*(__int64*)((char*)(v1010)));
     v1013 = (__int64)((__int64)(arData) + (__int64)8);
-    v1018 = (__int64)((vc0*)(v1010))->s40((__int64)(v1013));
+    v1018 = (__int64)((bhkPhysicsSystem*)(v1010))->s40((__int64)(v1013));
     pnewSystem = (__int64)(v1018);
     __int64 v1071;
     __int64 v1036;
@@ -1707,7 +1707,7 @@ struct Object4;
 struct Object5;
 struct Object6;
 struct Object7;
-struct Object8;
+struct NiCollisionObject;
 
 struct Object
 {
@@ -1742,7 +1742,7 @@ struct Object5
 struct Object6
 {
     uint8_t pad0[0x100];
-    Object8* m100;
+    NiCollisionObject* m100;
 };
 
 struct Object7
@@ -1751,52 +1751,52 @@ struct Object7
     int m8;
 };
 
-struct Object8
+struct NiCollisionObject
 {
     virtual void vf0();
-    virtual void* vf1();
-    virtual void vf2();
+    virtual void* DeleteThis();
+    virtual void GetRTTI();
     virtual void vf3();
     virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
-    virtual void vf21();
-    virtual void vf22();
-    virtual void vf23();
-    virtual void vf24();
-    virtual void vf25();
-    virtual void vf26();
-    virtual void vf27();
-    virtual void vf28();
-    virtual void vf29();
-    virtual void vf30();
-    virtual void vf31();
-    virtual void vf32();
-    virtual void vf33();
-    virtual void vf34();
-    virtual void vf35();
-    virtual void vf36();
-    virtual void vf37();
-    virtual void vf38();
-    virtual void vf39();
-    virtual void vf40(void*);
-    int m8;
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
+    virtual void SetSceneGraphObject(void*);
+    int m_uiRefCount;
     uint8_t padc[0x4];
-    void* m10;
+    void* m_pkSceneObject;
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -1822,29 +1822,29 @@ int TESAmmo_lambda_ad6e5855_operator_call(Object* apArg1, Object3* apColObj)
         if (apColObj->m10->m100 != result2)
         {
             Object6* value7 = apColObj->m10;
-            Object8* value8 = apColObj->m10->m100;
+            NiCollisionObject* value8 = apColObj->m10->m100;
             if (result2 != 0)
             {
                 void* value5 = apColObj->m10;
                 void* value6 = apColObj->m10->m100;
                 _InterlockedIncrement((long*)((uint8_t*)result2 + 8));
                 value7 = (Object6*)value5;
-                value8 = (Object8*)value6;
+                value8 = (NiCollisionObject*)value6;
             }
-            value7->m100 = (Object8*)result2;
+            value7->m100 = (NiCollisionObject*)result2;
             if (value8 != 0)
             {
                 long count0 = _InterlockedDecrement((long*)((uint8_t*)value8 + 8));
                 if (count0 == 0)
                 {
-                    value8->vf1();
+                    value8->DeleteThis();
                 }
             }
             value10 = value7;
         }
-        if (value10->m100 != 0 && value10->m100->m10 != value10)
+        if (value10->m100 != 0 && value10->m100->m_pkSceneObject != value10)
         {
-            value10->m100->vf40(value10);
+            value10->m100->SetSceneGraphObject(value10);
         }
         ++apArg1->m8->m0;
     }

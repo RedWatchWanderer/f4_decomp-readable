@@ -4486,9 +4486,9 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemPotion_C
 
 // @f4 0x141073ff0
 namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterCloak {
-struct RefCounted {
-  virtual ~RefCounted();
-  long refCount;
+struct TBO_InstanceData {
+  virtual ~TBO_InstanceData();
+  long uiRefCount;
 };
 
 class CombatInventoryItemPotion;
@@ -4498,7 +4498,7 @@ template <class Item, class Caster> struct CombatInventoryItemMagicT {
   void *vtable;
   uint64_t unk08;
   uint64_t unk10;
-  RefCounted *caster;
+  TBO_InstanceData *caster;
 };
 
 typedef CombatInventoryItemMagicT<CombatInventoryItemPotion,
@@ -4514,9 +4514,9 @@ void MemoryManager_Deallocate(char *manager, void *memory, unsigned int flags);
 
 // src: RTTI class and reasoned name for scalar deleting destruction.
 void *DestroyCombatInventoryItemMagicT(TargetItem *item, unsigned int flags) {
-  RefCounted *caster = item->caster;
+  TBO_InstanceData *caster = item->caster;
   if (caster) {
-    if (_InterlockedDecrement(&caster->refCount) == 0) {
+    if (_InterlockedDecrement(&caster->uiRefCount) == 0) {
       delete caster;
     }
   }

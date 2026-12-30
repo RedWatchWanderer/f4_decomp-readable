@@ -706,19 +706,19 @@ struct BSAutoWriteLock
     BSReadWriteLock* lock;
 };
 
-class Listener
+class IMultiActivateUser
 {
 public:
     virtual void V0();
-    virtual void V1();
-    virtual void V2();
+    virtual void UpdatePickRef();
+    virtual void PopulateData();
     virtual void Notify(uint32_t index);
 };
 
 struct Entry
 {
     char pad00[0x10];
-    Listener* listener;     // 0x10
+    IMultiActivateUser* listener;     // 0x10
     char pad18[0x4];
     uint8_t enabled;                  // 0x1c
     char pad1d[0x3];

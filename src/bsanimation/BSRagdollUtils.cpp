@@ -847,15 +847,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void* hkBaseObject_vftable;
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -874,7 +874,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 namespace ns_hkbnpRagdollSkeletonRemapData_scalar_deleting_dtor {
 struct hkbnpRagdollSkeletonRemapData;
 struct Object2;
-struct Object3;
+struct hkMemoryAllocator;
 
 struct hkbnpRagdollSkeletonRemapData
 {
@@ -888,14 +888,14 @@ struct hkbnpRagdollSkeletonRemapData
 struct Object2
 {
     uint8_t pad0[0x58];
-    Object3* m58; // +0x58
+    hkMemoryAllocator* m58; // +0x58
 };
 
-struct Object3
+struct hkMemoryAllocator
 {
     virtual void unk0();
-    virtual void unk8();
-    virtual void* unk10(void*, int);
+    virtual void blockAlloc();
+    virtual void* blockFree(void*, int);
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
@@ -915,7 +915,7 @@ void* hkbnpRagdollSkeletonRemapData_scalar_deleting_dtor(hkbnpRagdollSkeletonRem
             value2 = apArg1->ma;
         }
         Object2* result2 = (Object2*)(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        result2->m58->unk10(apArg1, value2);
+        result2->m58->blockFree(apArg1, value2);
         value5 = value2;
     }
     return apArg1;
@@ -928,15 +928,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void* hkBaseObject_vftable;
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {

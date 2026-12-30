@@ -8,14 +8,14 @@
 namespace ns_cleanupLoadedObjecthclBoneSpaceSkinPNOperator {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hclBoneSpaceSkinPNOperator;
 
-struct Object
+struct hclBoneSpaceSkinPNOperator
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthclBoneSpaceSkinPNOperator(Object* p)
+void cleanupLoadedObjecthclBoneSpaceSkinPNOperator(hclBoneSpaceSkinPNOperator* p)
 {
     p->vf0(0);
 }
@@ -136,18 +136,18 @@ struct WorkItem
     uint16_t queueIndex;
 };
 
-class ThreadService
+class hkMemoryAllocator
 {
 public:
-    virtual ~ThreadService();
-    virtual void Dispatch(uint32_t operation);
+    virtual ~hkMemoryAllocator();
+    virtual void blockAlloc(uint32_t operation);
     virtual void Submit(WorkItem* item, uint32_t queueIndex);
 };
 
 struct ThreadContext
 {
     uint8_t threadState[0x58];
-    ThreadService* service;
+    hkMemoryAllocator* service;
 };
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;

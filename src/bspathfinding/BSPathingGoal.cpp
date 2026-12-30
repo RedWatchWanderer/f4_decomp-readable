@@ -88,7 +88,7 @@ void FillLightDesc(const LightSource& light, LightDesc& arOutFaceTarget)
 
 // @f4 0x142503970
 uint64_t BSPathingLocation_Write(uint64_t);
-class DispatchInterface_24 {
+class BSPathingStreamWrite {
 public:
     virtual void ReservedSlot0() = 0;
     virtual uint64_t Invoke(float) = 0;
@@ -128,7 +128,7 @@ uint64_t BSPathingGoal_Write(uint64_t self, uint64_t arStream)
 {
     BSPathingLocation_Write((self + 16));
     const float value3 = *reinterpret_cast<const float*>(self + 0x44);
-    reinterpret_cast<DispatchInterface_24*>(arStream)->Invoke(value3);
+    reinterpret_cast<BSPathingStreamWrite*>(arStream)->Invoke(value3);
     const float value6 = *reinterpret_cast<const float*>(self + 0x40);
     reinterpret_cast<DispatchInterface_32*>(arStream)->Invoke(value6);
     const float value9 = *reinterpret_cast<const float*>(self);

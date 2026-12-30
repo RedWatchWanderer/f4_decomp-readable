@@ -508,15 +508,15 @@ void BGSSynchronizedAnimationInstance::RevertActorForSyncAnim(Actor &arActor) th
 
 // @f4 0x14080fc60
 namespace ns_BGSSynchronizedAnimationInstance_PrepareActorForSyncAnim {
-class DispatchInterface_41 {
+class IAnimationGraphManagerHolder {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t GetAnimationGraphManagerImpl(uint64_t) = 0;
 };
-class DispatchInterface_6f {
+class BSAnimationGraphManager {
 public:
 
     virtual uint64_t Invoke(uint32_t) = 0;
@@ -539,7 +539,7 @@ void BGSSynchronizedAnimationInstance_PrepareActorForSyncAnim(uint64_t self, uin
     hkbgraphVisitor = reinterpret_cast<uintptr_t>(&moveRegisterFunctor);
     moveRegisterFunctor.value3 = 1;
     localState2 = 0;
-    const uint64_t callResult651 = reinterpret_cast<DispatchInterface_41*>(arActor + 0x48)->Invoke(reinterpret_cast<uintptr_t>(&localState2));
+    const uint64_t callResult651 = reinterpret_cast<IAnimationGraphManagerHolder*>(arActor + 0x48)->GetAnimationGraphManagerImpl(reinterpret_cast<uintptr_t>(&localState2));
     if (!(static_cast<uint8_t>(callResult651) == 0)) {
         const uint64_t value721 = localState2;
         BSAnimationGraphManager_ForEachAnimationGraph_BGSSynchronizedAnimationManager(value721, reinterpret_cast<uintptr_t>(&hkbgraphVisitor));
@@ -549,7 +549,7 @@ void BGSSynchronizedAnimationInstance_PrepareActorForSyncAnim(uint64_t self, uin
         const uint32_t atomicValue971 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value871 + 0x8)->fetch_sub(1) - 1);
         if (!(atomicValue971 != 0)) {
             const uint64_t value1031 = *reinterpret_cast<const uint64_t*>(value871);
-            reinterpret_cast<DispatchInterface_6f*>(value871)->Invoke(1);
+            reinterpret_cast<BSAnimationGraphManager*>(value871)->Invoke(1);
         }
     }
     *reinterpret_cast<uint32_t*>(arActor + 0x134) = (*reinterpret_cast<const uint32_t*>(arActor + 0x134) | 0x200000);
@@ -2842,37 +2842,37 @@ struct EntryID
     uint32_t type;
 };
 
-struct StreamObject
+struct Stream
 {
-    virtual ~StreamObject();
-    virtual void unk08();
-    virtual void unk10();
+    virtual ~Stream();
+    virtual void DoOpen();
+    virtual void DoClose();
 
-    uint32_t unk08Value;
-    long refCountAndFlags;
+    uint32_t uiTotalSize;
+    long uiFlags;
 
     void ClearFlag()
     {
         for (;;)
         {
-            long oldValue = refCountAndFlags;
+            long oldValue = uiFlags;
             long newValue = oldValue & 0xFFFFFFF1;
-            if (_InterlockedCompareExchange(&refCountAndFlags, newValue, oldValue) == oldValue)
+            if (_InterlockedCompareExchange(&uiFlags, newValue, oldValue) == oldValue)
                 break;
         }
-        unk10();
+        DoClose();
     }
 
     void DecRef()
     {
-        long current = refCountAndFlags;
+        long current = uiFlags;
         long expected;
         long nextValue;
         do
         {
             expected = current;
             nextValue = expected - 0x1000;
-            current = _InterlockedCompareExchange(&refCountAndFlags, nextValue, expected);
+            current = _InterlockedCompareExchange(&uiFlags, nextValue, expected);
         } while (current != expected);
         if ((nextValue & 0xFFFFF000) == 0)
             delete this;
@@ -2893,12 +2893,12 @@ struct BinaryStream
 struct Database
 {
     void BSResource_SDirectory2_Goto(const EntryID* id);
-    bool BSResource_SDirectory2_Next_BSTSmartPointer(EntryID* id, StreamObject** stream);
+    bool BSResource_SDirectory2_Next_BSTSmartPointer(EntryID* id, Stream** stream);
     void BSResource_SDirectory2_HandlePolicy_ReleaseReader();
 };
 
 void BSResource_SDirectory2_GetReader(Database** database);
-void BSResourceNiBinaryStream_ctor_BSTSmartPointer(BinaryStream* stream, StreamObject** source, bool flag1, bool flag2);
+void BSResourceNiBinaryStream_ctor_BSTSmartPointer(BinaryStream* stream, Stream** source, bool flag1, bool flag2);
 void* ReadSyncAnimData(BinaryStream* stream);
 void BSResourceNiBinaryStream_dtor(BinaryStream* stream);
 
@@ -2907,7 +2907,7 @@ struct Query;
 uint32_t BSResource_EntryDBBase_DirectoryForEachStream_lambda_7be37b06(Query* query, uint32_t auiDirectoryID, FileID** arFunctor)
 {
     EntryID id;
-    StreamObject* spstream = 0;
+    Stream* spstream = 0;
     Database* hr;
     BSResource_SDirectory2_GetReader(&hr);
 
@@ -3547,14 +3547,14 @@ namespace ns_IAnimationGraphManagerHolder_ForEachAnimationGraph_AnimationSystemU
 // gives one, hands it with a_arg to BSAnimationGraphManager_ForEachAnimationGraph_BGSSynchronizedAnimationManager, then drops the reference (deleting the result at zero).
 // src: reasoned (the shape of a smart pointer local; name unknown)
 
-class Result {
+class BSAnimationGraphManager {
 public:
-    virtual ~Result();
+    virtual ~BSAnimationGraphManager();
 
     volatile long refCount;  // 08
 };
 
-void BSAnimationGraphManager_ForEachAnimationGraph_BGSSynchronizedAnimationManager(Result* a_result, void* a_arg);
+void BSAnimationGraphManager_ForEachAnimationGraph_BGSSynchronizedAnimationManager(BSAnimationGraphManager* a_result, void* a_arg);
 
 class IAnimationGraphManagerHolder {
 public:
@@ -3562,18 +3562,18 @@ public:
     virtual void NotifyAnimationGraphImpl();
     virtual void EventSuccessfullyProcessed();
     virtual void ModifyInitialAnimationStateImpl();
-    virtual bool GetAnimationGraphManagerImpl(Result** a_result);  // 20
+    virtual bool GetAnimationGraphManagerImpl(BSAnimationGraphManager** a_result);  // 20
 
     void IAnimationGraphManagerHolder_ForEachAnimationGraph_AnimationSystemUtils(void* a_arg);
 };
 
 void IAnimationGraphManagerHolder::IAnimationGraphManagerHolder_ForEachAnimationGraph_AnimationSystemUtils(void* arFunctor)
 {
-    Result* spmanager = 0;
+    BSAnimationGraphManager* spmanager = 0;
     if (GetAnimationGraphManagerImpl(&spmanager)) {
         BSAnimationGraphManager_ForEachAnimationGraph_BGSSynchronizedAnimationManager(spmanager, arFunctor);
     }
-    Result* held = spmanager;
+    BSAnimationGraphManager* held = spmanager;
     if (held && _InterlockedDecrement(&held->refCount) == 0) {
         delete held;
     }
@@ -3707,7 +3707,7 @@ struct HashNode {
 struct HashTable {
     uint32_t unk00;
     uint32_t bucketMask;
-    uint64_t unk08;
+    uint64_t m_next;
     HashNode* end;
     uint64_t unk18;
     HashNode* buckets;
@@ -5245,10 +5245,10 @@ void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // An object kept alive by an intrusive reference count.
-struct RefCountedItem {
-    virtual ~RefCountedItem();
+struct BGSSynchronizedAnimationInstance {
+    virtual ~BGSSynchronizedAnimationInstance();
 
-    long refCount;  // 08
+    long uiRefCount;  // 08
 };
 
 // A BSTArray of reference-counted pointers.
@@ -5259,13 +5259,13 @@ struct RefCountedItemArray {
 
 void BSTArray_dtor_BGSSynchronizedAnimationInstance(RefCountedItemArray* array)
 {
-    RefCountedItem** items = static_cast<RefCountedItem**>(array->allocator.data);
+    BGSSynchronizedAnimationInstance** items = static_cast<BGSSynchronizedAnimationInstance**>(array->allocator.data);
     if (items) {
         uint32_t count = array->base.size;
         if (count) {
             for (uint64_t i = count; i != 0; --i) {
-                RefCountedItem* item = *items;
-                if (item && _InterlockedDecrement(&item->refCount) == 0) {
+                BGSSynchronizedAnimationInstance* item = *items;
+                if (item && _InterlockedDecrement(&item->uiRefCount) == 0) {
                     delete item;
                 }
                 ++items;
@@ -5446,7 +5446,7 @@ struct HashTable
     uint32_t limit;    // 08
     uint32_t unk0C;    // 0C
     void* end;         // 10
-    int unk18;
+    int m_version;
     HashEntry* buckets;  // 20
 };
 
@@ -7819,7 +7819,7 @@ struct TableEntry {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BGSSynchronizedAnimationManager_3(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
@@ -7884,7 +7884,7 @@ namespace ns_BSTScatterTableKernel_GetAt_BGSSynchronizedAnimationManager_4 {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BGSSynchronizedAnimationManager_4(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
@@ -8921,21 +8921,21 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_BGSSynchronizedAnimationManager
 
 // @f4 0x14081ae10
 namespace ns_BSTArray_Remove_BGSSynchronizedAnimationInstance {
-struct RefCounted {
+struct BGSSynchronizedAnimationInstance {
     virtual void* Destroy(uint32_t flags) = 0;
-    uint32_t refCount;
+    uint32_t uiRefCount;
 };
 
 struct RefArray {
-    RefCounted** data;
+    BGSSynchronizedAnimationInstance** data;
     uint32_t capacity;
     uint32_t pad_0c;
     BSTArrayBase base;
 };
 
-static inline void Release(RefCounted* object)
+static inline void Release(BGSSynchronizedAnimationInstance* object)
 {
-    if (object && _InterlockedDecrement(reinterpret_cast<long*>(&object->refCount)) == 0)
+    if (object && _InterlockedDecrement(reinterpret_cast<long*>(&object->uiRefCount)) == 0)
         object->Destroy(1);
 }
 
@@ -8943,7 +8943,7 @@ static inline void Release(RefCounted* object)
 void BSTArray_Remove_BGSSynchronizedAnimationInstance(RefArray* array, uint32_t aiIndex, uint32_t aiHowMany)
 {
     if (aiHowMany == array->base.size) {
-        RefCounted** item = array->data;
+        BGSSynchronizedAnimationInstance** item = array->data;
         if (item) {
             if (array->base.size != 0) {
                 for (uint64_t remaining = array->base.size; remaining != 0; ++item, --remaining)
@@ -8952,7 +8952,7 @@ void BSTArray_Remove_BGSSynchronizedAnimationInstance(RefArray* array, uint32_t 
             array->base.size = 0;
         }
     } else {
-        RefCounted** item = array->data + aiIndex;
+        BGSSynchronizedAnimationInstance** item = array->data + aiIndex;
         if (aiHowMany != 0) {
             for (uint64_t remaining = aiHowMany; remaining != 0; ++item, --remaining)
                 Release(*item);
@@ -10317,17 +10317,17 @@ void init_bhkConvert_vHk2BSScaleSC_BGSSynchronizedAnimationManager()
 // @f4 0x142bc2860
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSynchronizedAnimationManager {
 // Stand-in for a ref-counted object: the count's low 10 bits are the references, slot 1 frees it.
-struct RefCountedObj
+struct NiRefObject
 {
 	virtual void Unk00();
 	virtual void DeleteThis();
-	long refCount;
+	long m_uiRefCount;
 };
 
 // One 16-byte slot of a large static table; only the object pointer is used here.
 struct RefSlot
 {
-	RefCountedObj* obj;
+	NiRefObject* obj;
 	void* unk08;
 };
 
@@ -10342,8 +10342,8 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 	do
 	{
 		--slot;
-		RefCountedObj* obj = slot->obj;
-		if (obj && (_InterlockedDecrement(&obj->refCount) & 0x3ff) == 0)
+		NiRefObject* obj = slot->obj;
+		if (obj && (_InterlockedDecrement(&obj->m_uiRefCount) & 0x3ff) == 0)
 			obj->DeleteThis();
 	} while (--i >= 0);
 }
@@ -10414,7 +10414,7 @@ void BSTArrayHeapAllocator_dtor(void* ptr);
 
 // A reference-counted element held by the global array. The virtual release
 // routine is the first entry of its vtable; the count sits just after it.
-struct RefCounted {
+struct BGSSynchronizedAnimationInstance {
     virtual void Release(uint32_t arg) = 0;
     volatile long refCount;
 };
@@ -10423,9 +10423,9 @@ void atexit_DeferredSceneRemovalA() {
     if (DeferredSceneRemovalA.data) {
         uint32_t count = DeferredSceneRemovalA_iSize;
         if (count) {
-            RefCounted** elements = static_cast<RefCounted**>(DeferredSceneRemovalA.data);
+            BGSSynchronizedAnimationInstance** elements = static_cast<BGSSynchronizedAnimationInstance**>(DeferredSceneRemovalA.data);
             for (uint32_t i = 0; i < count; ++i) {
-                RefCounted* element = elements[i];
+                BGSSynchronizedAnimationInstance* element = elements[i];
                 if (element) {
                     if (_InterlockedDecrement(&element->refCount) == 0) {
                         element->Release(1);

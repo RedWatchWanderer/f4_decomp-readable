@@ -37,10 +37,10 @@ struct ScopedMemoryContext {
     ~ScopedMemoryContext() { etMemContextS = previous; }
 };
 
-class DoorObject {
+class BSPathingDoor {
 public:
-    virtual ~DoorObject();
-    long refCount;
+    virtual ~BSPathingDoor();
+    long uiRefCount;
 };
 class PathingCell {
 public:
@@ -49,12 +49,12 @@ public:
 };
 
 struct DoorPortal {
-    DoorObject *ptr;
+    BSPathingDoor *ptr;
     unsigned data[2];
     ~DoorPortal() {
-        DoorObject *object = ptr;
+        BSPathingDoor *object = ptr;
         if (object) {
-            if (_InterlockedDecrement(&object->refCount) == 0)
+            if (_InterlockedDecrement(&object->uiRefCount) == 0)
                 delete object;
         }
     }

@@ -331,18 +331,18 @@ public:
 void BSFixedStringCS_operator_assign(Unknown_Name* name, const Unknown_Name* source);
 
 // The keywords of a rule.  src: PC_PDB_2019 BGSKeywordForm
-class Unknown_Keywords {
+class BGSKeywordForm {
 public:
     virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual void Unk20();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void Unk28();
-    virtual void Unk30(const Unknown_Keywords* source);
+    virtual void Unk30(const BGSKeywordForm* source);
 
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pKeywordsA;
     uint64_t unk18;
 };
 
@@ -361,7 +361,7 @@ struct Unknown_Rule {
     }
 
     Unknown_Name strText;
-    Unknown_Keywords KeywordList;
+    BGSKeywordForm KeywordList;
     float fCompareVal;
     uint8_t ucPropertyBridgeArrayIndex;
     uint8_t ucOperator;
@@ -370,7 +370,7 @@ struct Unknown_Rule {
 };
 
 // A BSTArray<BGSInstanceNamingRules::RuleData>.  src: PC_PDB_2019 BGSInstanceNamingRules::RuleSet
-class Unknown_RuleSet {
+class RuleSet {
 public:
     Unknown_Rule& At(uint32_t index) { return static_cast<Unknown_Rule*>(unk00.data)[index]; }
 
@@ -399,7 +399,7 @@ public:
     void BSTArray_BGSInstanceNamingRules_RuleData_BSTArrayHeapAllocator_Add(const Unknown_Rule* entry);
 
     // Copies the rules into dest.
-    bool CopyTo(Unknown_RuleSet* dest)
+    bool CopyTo(RuleSet* dest)
     {
         if (dest->unk10.size >= unk10.size) {
             uint32_t index = 0;
@@ -464,7 +464,7 @@ public:
     virtual void Copy(TESForm* apCopy);
 
     uint32_t eType;
-    Unknown_RuleSet pRuleSetA[10];
+    RuleSet pRuleSetA[10];
 };
 
 // Copies the components, the type and the ten rule sets of another naming-rules form.
@@ -477,8 +477,8 @@ void BGSInstanceNamingRules::Copy(TESForm* apCopy)
         BGSInstanceNamingRules* source = static_cast<BGSInstanceNamingRules*>(apCopy);
         eType = source->eType;
         for (uint32_t i = 0; i < 10; ++i) {
-            Unknown_RuleSet& dest = pRuleSetA[i];
-            Unknown_RuleSet& src = source->pRuleSetA[i];
+            RuleSet& dest = pRuleSetA[i];
+            RuleSet& src = source->pRuleSetA[i];
             src.CopyTo(&dest);
         }
     }
@@ -571,16 +571,16 @@ namespace ns_BGSInstanceNamingRules_RuleData_operator_assign {
 void BSFixedStringCS_operator_assign(void* dest, const void* source); // assigns the name string
 
 // src: reasoned (a polymorphic member with an assignment in slot 6)
-class Part
+class BGSKeywordForm
 {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void Unk05();
-    virtual void Assign(const Part* other); // slot 6
+    virtual void Assign(const BGSKeywordForm* other); // slot 6
 
     uint8_t unk08[0x18];
 };
@@ -591,7 +591,7 @@ struct Record
     Record& operator=(const Record& other);
 
     uint8_t        name[8]; // 0x00
-    Part part;    // 0x08
+    BGSKeywordForm part;    // 0x08
     uint32_t       value;   // 0x28
     bool           flag2C;  // 0x2C
     bool           flag2D;  // 0x2D
@@ -1062,27 +1062,27 @@ void BGSInstanceNamingRules_Revert(BGSInstanceNamingRules* self)
 
 // @f4 0x1402d3610
 namespace ns_BGSInstanceNamingRules_lambda_bc039cda_operator_call {
-class Element
+class BGSKeywordForm
 {
 public:
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020(void* source);
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent(void* source);
 };
 
 struct Entry
 {
     uint8_t unknown000[8];
-    Element element;
-    uint8_t unknown010[0x28];
+    BGSKeywordForm element;
+    uint8_t InitializeDataComponent[0x28];
 };
 
 struct ItemArray
 {
     Entry* entries;
-    uint8_t unknown008[8];
+    uint8_t GetFormComponentType[8];
     uint32_t count;
 };
 
@@ -1099,7 +1099,7 @@ uint32_t Processor::BGSInstanceNamingRules_lambda_bc039cda_operator_call(ItemArr
     Entry* end = arRuleSet->count == 0 ? 0 : arRuleSet->entries + arRuleSet->count;
     for (Entry* entry = begin; entry != end; ++entry)
     {
-        entry->element.unknown020(source);
+        entry->element.InitComponent(source);
     }
     return BSContainer::Continue;
 }
@@ -1108,7 +1108,7 @@ uint32_t Processor::BGSInstanceNamingRules_lambda_bc039cda_operator_call(ItemArr
 // @f4 0x1402d3690
 namespace ns_BGSInstanceNamingRules_lambda_76c3c6ee_operator_call {
 // The handler interface whose fourth slot is invoked.
-struct Handler
+struct BGSKeywordForm
 {
     virtual void slot0();     // 0x00
     virtual void slot1();     // 0x08
@@ -1121,7 +1121,7 @@ struct Handler
 struct Holder
 {
     unsigned char pad08[8];
-    Handler handler;          // 0x08
+    BGSKeywordForm handler;          // 0x08
 };
 
 // The first input's first member points at a node with a value.
@@ -1227,16 +1227,16 @@ int RuleSet::BGSInstanceNamingRules_lambda_d40a7e52_helper_func_cdecl()
 
 // @f4 0x1402d3a70
 namespace ns_BGSInstanceNamingRules_lambda_ce548e73_operator_call {
-struct VirtualObject
+struct BGSKeywordForm
 {
     virtual void unknown000();
-    virtual bool unknown008(void* context, void* value);
+    virtual bool GetFormComponentType(void* context, void* value);
 };
 
 struct VirtualTarget
 {
     uint8_t unknown000[0x8];
-    VirtualObject object;
+    BGSKeywordForm object;
 };
 
 struct Holder
@@ -1255,7 +1255,7 @@ bool BGSInstanceNamingRules_lambda_ce548e73_operator_call(Object* object, void* 
 {
     Holder* holder = object->holder;
     VirtualTarget* target = holder->target;
-    bool succeeded = target->object.unknown008(apKeyword, *object->argument);
+    bool succeeded = target->object.GetFormComponentType(apKeyword, *object->argument);
     *object->result = succeeded;
     return *object->result != 0;
 }
@@ -1263,20 +1263,20 @@ bool BGSInstanceNamingRules_lambda_ce548e73_operator_call(Object* object, void* 
 
 // @f4 0x1402d3ad0
 namespace ns_BGSInstanceNamingRules_lambda_586ec1f8_operator_call {
-struct Payload {
+struct BGSKeywordForm {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void unk28();
-    virtual void Assign(const Payload* other);
+    virtual void Assign(const BGSKeywordForm* other);
     uint8_t unk08Fields[0x18];
 };
 
 struct Entry {
     void* ref;
-    Payload payload;
+    BGSKeywordForm payload;
     uint32_t unk28;
     uint8_t unk2c;
     uint8_t unk2d;
@@ -1592,41 +1592,41 @@ struct ScrapBuffer
 void MemoryManager_AutoScrapBuffer_ctor_uint64(ScrapBuffer* buffer, uint64_t size, uint32_t alignment);
 void MemoryManager_AutoScrapBuffer_dtor(ScrapBuffer* buffer);
 
-class ListEntry
+class BridgeI
 {
 public:
     virtual uint32_t GetCount();
-    virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06();
+    virtual void GetPropertyIndex(); virtual void GetPropertyName(); virtual void GetPropertyDisplayName();
+    virtual void GetPropertyDisplayNameGS(); virtual void GetPropertyDisplayScale(); virtual void GetPropertyHigherIsBad();
     virtual const char* GetName(uint32_t index);   // +0x38
 };
 
-class ListOwner
+class IFormFactory
 {
 public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06();
-    virtual ListEntry* GetList();                    // +0x38
+    virtual void v00(); virtual void Create(); virtual void GetFormName(); virtual void GetFormID();
+    virtual void GetObjectName(); virtual void GetObjectType(); virtual void GetObjectCategory();
+    virtual BridgeI* GetList();                    // +0x38
 };
 
 class NamedObject
 {
 public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
-    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
-    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
-    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
-    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
-    virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
-    virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
-    virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47();
-    virtual void v48(); virtual void v49(); virtual void v50(); virtual void v51();
-    virtual void v52(); virtual void v53(); virtual void v54(); virtual void v55();
-    virtual void v56();
+    virtual void v00(); virtual void GetFormComponentType(); virtual void InitializeDataComponent(); virtual void ClearDataComponent();
+    virtual void InitComponent(); virtual void v05(); virtual void v06(); virtual void InitializeData();
+    virtual void ClearData(); virtual void Load(); virtual void LoadPartial(); virtual void LoadEdit();
+    virtual void CreateDuplicateForm(); virtual void AddChange(); virtual void RemoveChange(); virtual void FindInFileFast();
+    virtual void CheckSaveGame(); virtual void SaveGame(); virtual void LoadGame(); virtual void InitLoadGame();
+    virtual void FinishLoadGame(); virtual void Revert(); virtual void InitItemImpl(); virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile(); virtual void GetSavedFormType(); virtual void GetFormDetailedString(); virtual void GetKnown();
+    virtual void GetRandomAnim(); virtual void GetPlayable(); virtual void IsHeadingMarker(); virtual void IsHeadtrackMarker();
+    virtual void GetDangerous(); virtual void QHasCurrents(); virtual void GetObstacle(); virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap(); virtual void GetMustUpdate(); virtual void SetOnLocalMap(); virtual void GetIgnoredBySandbox();
+    virtual void SetDelete(); virtual void SetAltered(); virtual void SaveObjectBound(); virtual void LoadObjectBound();
+    virtual void SavePreviewTransform(); virtual void LoadPreviewTransform(); virtual void IsBoundObject(); virtual void IsObject();
+    virtual void IsMagicItem(); virtual void IsWater(); virtual void v50(); virtual void v51();
+    virtual void GetRefCount(); virtual void GetTextForParsedSubTag(); virtual void Copy(); virtual void BelongsInGroup();
+    virtual void CreateGroupData();
     virtual uint32_t GetNameLength();               // +0x1C8
     virtual const char* GetName();                  // +0x1D0
 
@@ -1636,20 +1636,20 @@ public:
     uint8_t  kind;                                  // +0x20
 };
 
-class OutStream
+class Stream
 {
 public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+    virtual void v00(); virtual void DoOpen(); virtual void DoClose(); virtual void DoGetKey();
+    virtual void DoGetInfo(); virtual void DoClone(); virtual void DoRead(); virtual void DoReadAt();
     virtual void Write(const void* data, uint64_t size, uint64_t* written);   // +0x40
 
-    uint32_t mode;
-    uint32_t flags;                                 // +0x0C
+    uint32_t uiTotalSize;
+    uint32_t uiFlags;                                 // +0x0C
 };
 
 struct OutFile
 {
-    OutStream* stream;
+    Stream* stream;
 };
 
 struct LineContext
@@ -1686,7 +1686,7 @@ extern "C" const char str_empty_19[];
 extern "C" const char str_empty_20[];
 
 const char* TESDataHandler_GetFormName(void* handler, uint8_t kind);
-ListOwner* IFormFactory_GetFormFactory(uint8_t kind);
+IFormFactory* IFormFactory_GetFormFactory(uint8_t kind);
 void BGSKeywordForm_ForEachKeyword_lambda_58078e5e(RecordSub* sub, bool* out);
 
 static inline void AddText(const char* text, uint64_t length)
@@ -1733,8 +1733,8 @@ int BGSInstanceNamingRules_lambda_eec7ad35_operator_call(LineContext* context, R
 
     AddField(GetTextAfterLocalizationId(record->text), 0);
 
-    ListOwner* owner = IFormFactory_GetFormFactory((*context->object)->kind);
-    ListEntry* list;
+    IFormFactory* owner = IFormFactory_GetFormFactory((*context->object)->kind);
+    BridgeI* list;
     uint32_t index;
     if (owner && (list = owner->GetList()) != 0 && (index = record->entryIndex) < list->GetCount())
     {
@@ -1760,11 +1760,11 @@ int BGSInstanceNamingRules_lambda_eec7ad35_operator_call(LineContext* context, R
     BGSKeywordForm_ForEachKeyword_lambda_58078e5e(&record->sub, &extra);
 
     uibytesWritten = 0;
-    OutStream* stream = context->file->stream;
-    if (stream->flags & 1)
+    Stream* stream = context->file->stream;
+    if (stream->uiFlags & 1)
         stream->Write(buff.data, BGSInstanceNamingRulesUtils_pCurrentTarget - buff.data, &uibytesWritten);
     stream = context->file->stream;
-    if (stream->flags & 1)
+    if (stream->uiFlags & 1)
         stream->Write(str_empty_20, 2, &uibytesWritten);
 
     MemoryManager_AutoScrapBuffer_dtor(&buff);

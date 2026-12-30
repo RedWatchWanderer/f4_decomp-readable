@@ -255,9 +255,9 @@ public:
 
 
 // The callback a fade runs when it ends.  src: reasoned (the virtual destructor, the call, the count at +8)
-class FadeCallback {
+class IFadeDoneCallback {
 public:
-    virtual ~FadeCallback();
+    virtual ~IFadeDoneCallback();
     virtual void Run();
     volatile long refCount;           // +08
 };
@@ -303,7 +303,7 @@ class GameMenuBase : public IMenu {
 class FaderMenu : public GameMenuBase {
 public:
     // Holds the fade's callback.  src: PC_PDB_2019 (class name)
-    class FadeCallbackAccessor : public BSTSmartPointer<FadeCallback> {
+    class FadeCallbackAccessor : public BSTSmartPointer<IFadeDoneCallback> {
     public:
         // Runs the callback, if any.  src: reasoned
         void Run()

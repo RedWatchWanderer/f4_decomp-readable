@@ -766,7 +766,7 @@ public:
 
 // A reference-counted object that deletes itself through its first virtual (the deleting destructor, flag 1 = free
 // the memory) when the count at +8 reaches zero.
-class DeletedRefObject
+class BSNavmesh
 {
 public:
 	virtual void* DeletingDestructor(unsigned int a_flags);
@@ -789,7 +789,7 @@ struct ObstacleTaskNavMeshOperation
 {
 	NiPointer<NiRefObject>      m_first;   // 0
 	uint64_t unk8;  // 8
-	NiPointer<DeletedRefObject> m_second;  // 10
+	NiPointer<BSNavmesh> m_second;  // 10
 
 	void ObstacleTaskNavMeshOperation_dtor();
 };
@@ -805,14 +805,14 @@ void ObstacleTaskNavMeshOperation::ObstacleTaskNavMeshOperation_dtor()
 // @f4 0x1407679d0
 namespace ns_BSTSmartPointer_operator_assign_NavMeshObstacleTask {
 // A reference-counted object; slot 0 is its deleting destructor.
-struct RefCounted {
+struct BSNavmesh {
     virtual void DeleteThis(uint32_t flags);
-    long refCount;  // 08
+    long uiRefCount;  // 08
 };
 
 // NiPointer / BSTSmartPointer.
 struct SmartPointer {
-    RefCounted* object;
+    BSNavmesh* object;
 
     SmartPointer* BSTSmartPointer_operator_assign_NavMeshObstacleTask(const SmartPointer& other);
 };
@@ -820,16 +820,16 @@ struct SmartPointer {
 // operator=: take a reference to the other pointer's object and release the old one.
 SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_NavMeshObstacleTask(const SmartPointer& aRhs)
 {
-    RefCounted* newObject = aRhs.object;
-    RefCounted* oldObject = object;
+    BSNavmesh* newObject = aRhs.object;
+    BSNavmesh* oldObject = object;
     if (newObject != oldObject)
     {
         if (newObject != NULL)
         {
-            _InterlockedIncrement(&newObject->refCount);
+            _InterlockedIncrement(&newObject->uiRefCount);
         }
         object = newObject;
-        if (oldObject != NULL && _InterlockedDecrement(&oldObject->refCount) == 0)
+        if (oldObject != NULL && _InterlockedDecrement(&oldObject->uiRefCount) == 0)
         {
             oldObject->DeleteThis(1);
         }

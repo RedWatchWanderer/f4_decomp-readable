@@ -1929,8 +1929,8 @@ public:
 };
 
 struct CallbackImpl {
-    virtual void vf00() = 0;
-    virtual void vf08() = 0;
+    virtual void _Copy() = 0;
+    virtual void _Move() = 0;
     virtual void DoCall(uint32_t&& aeResult, void*&& apData, const BSTArray<BSPlatform::BSCreation>& arCreations) = 0;
 };
 
@@ -10279,9 +10279,9 @@ namespace ns_std_Func_class_operator_call_BSTArray_uint {
 namespace std { __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_function_call(); }
 
 struct FuncImpl {
-    virtual void dummy0();
-    virtual void dummy1();
-    virtual void Invoke(uint32_t* a, void** b);
+    virtual void _Copy();
+    virtual void _Move();
+    virtual void _Do_call(uint32_t* a, void** b);
 };
 
 struct Holder {
@@ -10292,7 +10292,7 @@ struct Holder {
 void std_Func_class_operator_call_BSTArray_uint(Holder* self, uint32_t _Vx0, void* _Vx1) {
     if (!self->impl)
         std::_Xbad_function_call();
-    self->impl->Invoke(&_Vx0, &_Vx1);
+    self->impl->_Do_call(&_Vx0, &_Vx1);
 }
 }   // namespace ns_std_Func_class_operator_call_BSTArray_uint
 
@@ -10304,9 +10304,9 @@ namespace std
 }
 struct Virtual3
 {
-	virtual void F0();
-	virtual void F1();
-	virtual void F2(void* apA, void* apB);
+	virtual void _Copy();
+	virtual void _Move();
+	virtual void _Do_call(void* apA, void* apB);
 };
 
 void std_Func_class_operator_call_BSTArray_BSCreation(char* apThis, int _Vx0, void* _Vx1)
@@ -10314,7 +10314,7 @@ void std_Func_class_operator_call_BSTArray_BSCreation(char* apThis, int _Vx0, vo
 	Virtual3* pImpl = *reinterpret_cast<Virtual3**>(apThis + 0x18);
 	if (!pImpl)
 		std::_Xbad_function_call();
-	pImpl->F2(&_Vx0, &_Vx1);
+	pImpl->_Do_call(&_Vx0, &_Vx1);
 }
 }   // namespace ns_std_Func_class_operator_call_BSTArray_BSCreation
 
@@ -10326,9 +10326,9 @@ namespace std
 }
 struct Virtual3
 {
-	virtual void F0();
-	virtual void F1();
-	virtual void F2(void* apA, void* apB);
+	virtual void _Copy();
+	virtual void _Move();
+	virtual void _Do_call(void* apA, void* apB);
 };
 
 void std_Func_class_operator_call_BSPlatform_BSCreation(char* apThis, int _Vx0, void* _Vx1)
@@ -10336,7 +10336,7 @@ void std_Func_class_operator_call_BSPlatform_BSCreation(char* apThis, int _Vx0, 
 	Virtual3* pImpl = *reinterpret_cast<Virtual3**>(apThis + 0x18);
 	if (!pImpl)
 		std::_Xbad_function_call();
-	pImpl->F2(&_Vx0, &_Vx1);
+	pImpl->_Do_call(&_Vx0, &_Vx1);
 }
 }   // namespace ns_std_Func_class_operator_call_BSPlatform_BSCreation
 
@@ -10345,16 +10345,16 @@ namespace ns_std_Func_class_operator_call_BSPlatform_int {
 // The callable behind a std::function: slot 2 invokes it with each argument by reference.
 struct Callable
 {
-    virtual void unk00();
-    virtual void unk01();
-    virtual void Invoke(uint32_t& a, void*& b, uint32_t& c); // slot 2
+    virtual void _Copy();
+    virtual void _Move();
+    virtual void _Do_call(uint32_t& a, void*& b, uint32_t& c); // slot 2
 };
 
 struct Function
 {
     void std_Func_class_operator_call_BSPlatform_int(uint32_t a, void* b, uint32_t c);
 
-    uint8_t             unk00[0x18];
+    uint8_t             _Copy[0x18];
     Callable* impl; // 0x18
 };
 
@@ -10365,7 +10365,7 @@ void Function::std_Func_class_operator_call_BSPlatform_int(uint32_t _Vx0, void* 
     {
         std::_Xbad_function_call();
     }
-    impl->Invoke(_Vx0, _Vx1, _Vx2);
+    impl->_Do_call(_Vx0, _Vx1, _Vx2);
 }
 }   // namespace ns_std_Func_class_operator_call_BSPlatform_int
 
@@ -13022,17 +13022,17 @@ struct Result {
 class Object {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual Result Unk04(void* a_arg1, void* a_arg2, uint32_t a_arg3);  // 20
+    virtual void Call();
+    virtual void BaseClone();
+    virtual void GetError();
+    virtual Result Clone(void* a_arg1, void* a_arg2, uint32_t a_arg3);  // 20
 
     Result bnet_Callback_MakePtr_Balance(void* a_arg1, void* a_arg2);
 };
 
 Result Object::bnet_Callback_MakePtr_Balance(void* a_arg1, void* a_arg2)
 {
-    return Unk04(a_arg1, a_arg2, 0);
+    return Clone(a_arg1, a_arg2, 0);
 }
 }   // namespace ns_bnet_Callback_MakePtr_Balance
 
@@ -13050,17 +13050,17 @@ struct Result {
 class Object {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual Result Unk04(void* a_arg1, void* a_arg2, uint32_t a_arg3);  // 20
+    virtual void Call();
+    virtual void BaseClone();
+    virtual void GetError();
+    virtual Result Clone(void* a_arg1, void* a_arg2, uint32_t a_arg3);  // 20
 
     Result bnet_Callback_MakePtr_Catalog(void* a_arg1, void* a_arg2);
 };
 
 Result Object::bnet_Callback_MakePtr_Catalog(void* a_arg1, void* a_arg2)
 {
-    return Unk04(a_arg1, a_arg2, 0);
+    return Clone(a_arg1, a_arg2, 0);
 }
 }   // namespace ns_bnet_Callback_MakePtr_Catalog
 
@@ -13078,17 +13078,17 @@ struct Result {
 class Object {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual Result Unk04(void* a_arg1, void* a_arg2, uint32_t a_arg3);  // 20
+    virtual void Call();
+    virtual void BaseClone();
+    virtual void GetError();
+    virtual Result Clone(void* a_arg1, void* a_arg2, uint32_t a_arg3);  // 20
 
     Result bnet_Callback_MakePtr_PurchaseResult(void* a_arg1, void* a_arg2);
 };
 
 Result Object::bnet_Callback_MakePtr_PurchaseResult(void* a_arg1, void* a_arg2)
 {
-    return Unk04(a_arg1, a_arg2, 0);
+    return Clone(a_arg1, a_arg2, 0);
 }
 }   // namespace ns_bnet_Callback_MakePtr_PurchaseResult
 

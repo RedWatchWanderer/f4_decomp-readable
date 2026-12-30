@@ -17,14 +17,14 @@ void finishLoadedObjecthkbComputeRotationFromAxisAngleModifier(void* apThis)
 namespace ns_cleanupLoadedObjecthkbComputeRotationFromAxisAngleModifier {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkbComputeRotationFromAxisAngleModifier;
 
-struct Object
+struct hkbComputeRotationFromAxisAngleModifier
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbComputeRotationFromAxisAngleModifier(Object* p)
+void cleanupLoadedObjecthkbComputeRotationFromAxisAngleModifier(hkbComputeRotationFromAxisAngleModifier* p)
 {
     p->vf0(0);
 }

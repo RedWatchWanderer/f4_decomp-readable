@@ -514,19 +514,19 @@ void* hkSignal2_MemberSlot_scalar_deleting_dtor_hknpUniqueBodyIdHitCollector(hkS
 // @f4 0x141db4f70
 namespace ns_hknpClosestUniqueBodyIdHitCollector_scalar_deleting_dtor {
 struct Object;
-struct Object2;
+struct hkMemoryAllocator;
 
 struct Object
 {
     uint8_t pad0[0x58];
-    Object2* m58; // +0x58
+    hkMemoryAllocator* m58; // +0x58
 };
 
-struct Object2
+struct hkMemoryAllocator
 {
     virtual void unk0();
-    virtual void unk8();
-    virtual void* unk10(void*, int);
+    virtual void blockAlloc();
+    virtual void* blockFree(void*, int);
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
@@ -538,7 +538,7 @@ void* hknpClosestUniqueBodyIdHitCollector_scalar_deleting_dtor(void* apArg1, int
     if ((apArg2 & 1) != 0 && apArg1 != 0)
     {
         Object* result2 = (Object*)(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        result2->m58->unk10(apArg1, 0x410);
+        result2->m58->blockFree(apArg1, 0x410);
     }
     return apArg1;
 }

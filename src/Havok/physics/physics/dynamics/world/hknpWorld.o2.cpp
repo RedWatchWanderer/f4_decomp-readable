@@ -201,7 +201,7 @@ class hknpBodyQualityLibrary {
 public:
     virtual void Fn0();
     virtual void Fn1();
-    virtual void Fn2();
+    virtual void getClassType();
     virtual void DeleteThis();
 
     union {

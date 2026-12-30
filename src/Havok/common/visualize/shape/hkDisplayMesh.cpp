@@ -54,9 +54,9 @@ struct hkReferencedObject {
 class hkMeshBody : public hkReferencedObject {
 public:
     virtual void func0() = 0;
-    virtual void func1() = 0;
-    virtual void func2() = 0;
-    virtual void func3() = 0;
+    virtual void getClassType() = 0;
+    virtual void deleteThisReferencedObject() = 0;
+    virtual void getMeshShape() = 0;
     virtual void getTransform(hkMatrix4f& matrix) = 0;
 };
 
@@ -159,16 +159,16 @@ void hkDisplayMesh_getWireframeGeometry() {
 
 // @f4 0x141aaae70
 namespace ns_hkDisplayMesh_freeSerializedMeshData {
-class Object {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
-extern Object hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 struct hkDisplayMesh {
     uint8_t unk00[0x78];
@@ -185,8 +185,8 @@ void hkDisplayMesh::freeSerializedMeshData()
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff);
-        Object* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->unk20(m_meshAsTagfile_m_data, bytes);
+        hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
+        allocator->bufFree(m_meshAsTagfile_m_data, bytes);
     }
     m_meshAsTagfile_m_data = 0;
     m_meshAsTagfile_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
@@ -262,37 +262,37 @@ struct PtrArray {
     uint32_t sizeAndFlags;
 };
 
-struct Intermediate {
+struct hkVtableClassRegistry {
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void* unk30(void* key);
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void registerVtable();
+    virtual void getClassFromVtable();
+    virtual void* getClassFromVirtualInstance(void* key);
 };
 
-struct Dispatcher {
+struct hkBuiltinTypeRegistry {
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual Intermediate* unk30(void* key);
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void getTypeInfoRegistry();
+    virtual void getClassNameRegistry();
+    virtual hkVtableClassRegistry* getVtableClassRegistry(void* key);
 };
 
 struct FlagResult {
     uint8_t flag;
 };
 
-struct FactoryOwner {
+struct hkMemoryAllocator {
     virtual void unk00();
-    virtual void* unk08(int type);
+    virtual void* blockAlloc(int type);
 };
 
 struct ThreadContext {
-    uint64_t unk00;
+    uint64_t m_data;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
@@ -303,10 +303,10 @@ struct ThreadContext {
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    FactoryOwner* factoryOwner;
+    hkMemoryAllocator* factoryOwner;
 };
 
-extern Dispatcher* hkSingleton_hkBuiltinTypeRegistry_s_instance;
+extern hkBuiltinTypeRegistry* hkSingleton_hkBuiltinTypeRegistry_s_instance;
 extern uint8_t hkMeshBodyClass;
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern Object hkContainerHeapAllocator_s_alloc;
@@ -320,15 +320,15 @@ void hkForwardingDisplayGeometryBuilder_buildDisplayGeometries(hkForwardingDispl
     FlagResult local;
     void* created;
 
-    Dispatcher* dispatcher = hkSingleton_hkBuiltinTypeRegistry_s_instance;
-    Intermediate* intermediate = dispatcher->unk30(source);
-    void* result = intermediate->unk30(source);
+    hkBuiltinTypeRegistry* dispatcher = hkSingleton_hkBuiltinTypeRegistry_s_instance;
+    hkVtableClassRegistry* intermediate = dispatcher->getVtableClassRegistry(source);
+    void* result = intermediate->getClassFromVirtualInstance(source);
     FlagResult* flagResult = hkClass_isSuperClass(&hkMeshBodyClass, &local, result);
 
     if (flagResult->flag)
     {
         ThreadContext* context = (ThreadContext*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        void* factory = context->factoryOwner->unk08(0x90);
+        void* factory = context->factoryOwner->blockAlloc(0x90);
         if (factory != 0)
             created = hkDisplayMesh_ctor(factory, source);
         else
@@ -424,15 +424,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkDisplayMesh_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {

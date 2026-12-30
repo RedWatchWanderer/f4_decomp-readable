@@ -9418,19 +9418,19 @@ namespace hkbInternal
 // @f4 0x141a43650
 namespace ns_hkLuaMemoryCallback {
 struct Object;
-struct Object2;
+struct hkMemoryAllocator;
 
 struct Object
 {
     uint8_t pad0[0x58];
-    Object2* m58; // +0x58
+    hkMemoryAllocator* m58; // +0x58
 };
 
-struct Object2
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void* vf1(int);
-    virtual void* vf2(void*, int);
+    virtual void* blockAlloc(int);
+    virtual void* blockFree(void*, int);
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
@@ -9445,7 +9445,7 @@ void* hkLuaMemoryCallback(void* userData, void* oldMemory, void* oldSize, void* 
         if (newSize != 0)
         {
             Object* result = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-            void* result2 = result->m58->vf1((int)(__int64)newSize);
+            void* result2 = result->m58->blockAlloc((int)(__int64)newSize);
             if (oldMemory != 0)
             {
                 hkString_memCpy(result2, oldMemory, 0);
@@ -9457,7 +9457,7 @@ void* hkLuaMemoryCallback(void* userData, void* oldMemory, void* oldSize, void* 
     if (oldMemory != 0)
     {
         Object* result4 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        result4->m58->vf2(oldMemory, (int)(__int64)oldSize);
+        result4->m58->blockFree(oldMemory, (int)(__int64)oldSize);
     }
     return 0;
 }
@@ -12924,7 +12924,7 @@ struct Visitor;
 
 struct Visitor
 {
-    virtual void vf0();
+    virtual void reset();
     virtual void vf1();
     virtual void vf2();
     virtual void vf3();
@@ -13075,7 +13075,7 @@ struct Visitor;
 
 struct Visitor
 {
-    virtual void vf0();
+    virtual void reset();
     virtual void vf1();
     virtual void vf2();
     virtual void vf3();
@@ -13376,7 +13376,7 @@ struct Visitor;
 
 struct Visitor
 {
-    virtual void vf0();
+    virtual void reset();
     virtual void vf1();
     virtual void vf2();
     virtual void vf3();
@@ -13531,7 +13531,7 @@ struct Visitor;
 
 struct Visitor
 {
-    virtual void vf0();
+    virtual void reset();
     virtual void vf1();
     virtual void vf2();
     virtual void vf3();
@@ -13674,7 +13674,7 @@ struct Visitor;
 
 struct Visitor
 {
-    virtual void vf0();
+    virtual void reset();
     virtual void vf1();
     virtual void vf2();
     virtual void vf3();
@@ -13830,7 +13830,7 @@ struct Visitor;
 
 struct Visitor
 {
-    virtual void vf0();
+    virtual void reset();
     virtual void vf1();
     virtual void vf2();
     virtual void vf3();
@@ -13972,7 +13972,7 @@ struct Visitor;
 
 struct Visitor
 {
-    virtual void vf0();
+    virtual void reset();
     virtual void vf1();
     virtual void vf2();
     virtual void vf3();
@@ -14125,7 +14125,7 @@ struct Visitor;
 
 struct Visitor
 {
-    virtual void vf0();
+    virtual void reset();
     virtual void vf1();
     virtual void vf2();
     virtual void vf3();
@@ -14555,7 +14555,7 @@ struct Visitor;
 
 struct Visitor
 {
-    virtual void vf0();
+    virtual void reset();
     virtual void vf1();
     virtual void vf2();
     virtual void vf3();
@@ -15688,7 +15688,7 @@ struct Visitor;
 
 struct Visitor
 {
-    virtual void vf0();
+    virtual void reset();
     virtual void vf1();
     virtual void vf2();
     virtual void vf3();
@@ -16501,7 +16501,7 @@ struct Visitor;
 
 struct Visitor
 {
-    virtual void vf0();
+    virtual void reset();
     virtual void vf1();
     virtual void vf2();
     virtual void vf3();
@@ -16651,7 +16651,7 @@ struct Visitor;
 
 struct Visitor
 {
-    virtual void vf0();
+    virtual void reset();
     virtual void vf1();
     virtual void vf2();
     virtual void vf3();
@@ -17367,7 +17367,7 @@ struct Visitor;
 
 struct Visitor
 {
-    virtual void vf0();
+    virtual void reset();
     virtual void vf1();
     virtual void vf2();
     virtual void vf3();
@@ -19550,7 +19550,7 @@ namespace hkbInternal
 
 // @f4 0x141a477f0
 namespace ns_hkbInternal_hks_Visitor_visit_item_hkbInternal_hks_StructProto {
-struct VObject {
+struct Visitor {
     virtual void Unk_00();
     virtual void Unk_01();
     virtual void Unk_02();
@@ -19608,7 +19608,7 @@ void hkbInternal_hks_Visitor_visit_item_hkbInternal_hks_StructProto(__int64 obj,
     __int64 value4;
     unsigned char flag;
     __int64 value5;
-    ((VObject*)obj)->Unk_2A((__int64)&value);
+    ((Visitor*)obj)->Unk_2A((__int64)&value);
     value2 = value;
     if (value2 != 0) {
         ptr = *(__int64*)(obj + 8);
@@ -20466,12 +20466,12 @@ struct CompilerStateInterface
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void* vf8(void*, CompilerStateInterface*);
+    virtual void getCurrentLine();
+    virtual void getSourceName();
+    virtual void getLastLine();
+    virtual void setLexer();
+    virtual void getCurrentToken();
+    virtual void* getLexer(void*, CompilerStateInterface*);
 };
 
 extern unsigned char hkbInternal_hks_Preprocessor_PreprocessorStateProxy_vftable[];
@@ -20482,7 +20482,7 @@ PreprocessorStateProxy* hkbInternal_hks_Preprocessor_PreprocessorStateProxy_ctor
     apArg1->m_lexer = 0;
     apArg1->m_internedSourceName = 0;
     apArg1->m0 = hkbInternal_hks_Preprocessor_PreprocessorStateProxy_vftable;
-    apArg1->m_lexer = prevState->vf8(s, prevState);
+    apArg1->m_lexer = prevState->getLexer(s, prevState);
     return apArg1;
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_PreprocessorStateProxy_ctor
@@ -21812,13 +21812,13 @@ struct Object7;
 struct ExpListEntry
 {
     ~ExpListEntry();
-    Object7* m0; // +0x0
+    Object7* m_listTyping_m_state; // +0x0
     uint8_t pad8[0x78];
-    Object5* m80; // +0x80
+    Object5* m_listTyping_m_firstNode; // +0x80
     uint8_t pad88[0x28];
-    Object4* mb0; // +0xb0
+    Object4* m_typeConstraints_m_state; // +0xb0
     uint8_t padb8[0x78];
-    Object2* m130; // +0x130
+    Object2* m_typeConstraints_m_firstNode; // +0x130
 };
 
 struct Object2
@@ -21862,27 +21862,27 @@ void hkbInternal_hks_MemoryManager_release(void*, void*, int, int);
 // src: PC_PDB_2019 0x141a4a9e0
 ExpListEntry::~ExpListEntry()
 {
-    if (this->m130->m68 != 0)
+    if (this->m_typeConstraints_m_firstNode->m68 != 0)
     {
-        void* value2 = this->m130->m68;
+        void* value2 = this->m_typeConstraints_m_firstNode->m68;
         Object3* cur = (Object3*)value2;
         void* value4;
         do
         {
             value4 = cur->m68;
-            hkbInternal_hks_MemoryManager_release(this->mb0->m10, cur, 0x21 + 0x57, 0x21);
+            hkbInternal_hks_MemoryManager_release(this->m_typeConstraints_m_state->m10, cur, 0x21 + 0x57, 0x21);
             cur = (Object3*)value4;
         } while (cur != 0);
     }
-    if (this->m80->m68 != 0)
+    if (this->m_listTyping_m_firstNode->m68 != 0)
     {
-        void* value5 = this->m80->m68;
+        void* value5 = this->m_listTyping_m_firstNode->m68;
         Object6* cur2 = (Object6*)value5;
         void* value8;
         do
         {
             value8 = cur2->m68;
-            hkbInternal_hks_MemoryManager_release(this->m0->m10, cur2, 0x21 + 0x57, 0x21);
+            hkbInternal_hks_MemoryManager_release(this->m_listTyping_m_state->m10, cur2, 0x21 + 0x57, 0x21);
             cur2 = (Object6*)value8;
         } while (cur2 != 0);
     }

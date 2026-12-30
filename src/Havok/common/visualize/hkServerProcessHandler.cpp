@@ -295,7 +295,7 @@ struct hkServerProcessHandler : public hkObjectBase, public hkHandlerBase, publi
     uint64_t m_contexts;
 };
 
-struct NewObject {
+struct hkProcess {
     virtual void LocalUnk00();
     virtual void LocalUnk08();
     virtual void LocalUnk10();
@@ -305,10 +305,10 @@ struct NewObject {
     virtual void finalize();
 
     void* unk08;
-    void* field10;
-    void* field18;
-    void* field20;
-    void* field28;
+    void* m_inStream;
+    void* m_outStream;
+    void* m_displayHandler;
+    void* m_processHandler;
 };
 
 extern "C" {
@@ -331,13 +331,13 @@ hkResult hkServerProcessHandler::createProcess(int id)
     void* storage = hkProcessFactory_createProcess_int(hkSingleton_hkProcessFactory_s_instance, id, &m_contexts);
 
     if (storage != 0) {
-        NewObject* created = (NewObject*)storage;
-        created->field10 = value18;
-        created->field18 = value20;
+        hkProcess* created = (hkProcess*)storage;
+        created->m_inStream = value18;
+        created->m_outStream = value20;
         void* owner = 0;
         if (this) owner = static_cast<hkHandlerBase*>(this);
-        created->field28 = owner;
-        created->field20 = value28;
+        created->m_processHandler = owner;
+        created->m_displayHandler = value28;
 
         m_processList.pushBack(created);
 
@@ -547,25 +547,25 @@ public:
     hkBool consumeCommands(hkDisplaySerializeIStream* stream);
 };
 
-class hkProcessBase {
+class hkProcess {
 public:
     virtual void f0() = 0;
-    virtual void f1() = 0;
-    virtual void f2() = 0;
-    virtual void f3() = 0;
-    virtual void f4() = 0;
-    virtual void f5() = 0;
-    virtual void f6() = 0;
+    virtual void getProcessTag() = 0;
+    virtual void getType() = 0;
+    virtual void getConsumableCommands() = 0;
+    virtual void consumeCommand() = 0;
+    virtual void isOk() = 0;
+    virtual void init() = 0;
     virtual void step(float frameTimeInMs) = 0;
 };
 
 struct ProcessList {
-    hkProcessBase** m_data;
+    hkProcess** m_data;
     int m_size;
     int m_capacity;
 };
 
-class DelegateBase {
+class hkServerDebugDisplayHandler {
 public:
     virtual void g0() {}
     virtual void g1() {}
@@ -579,7 +579,7 @@ public:
 
 struct DelegateHolder {
     char m_pad[0x10];
-    DelegateBase m_base;
+    hkServerDebugDisplayHandler m_base;
     char m_rest[0x30];
 };
 
@@ -794,7 +794,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -804,7 +804,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hkDisplaySerializeOStream_operator_new(unsigned long long nbytes)
@@ -824,7 +824,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -834,7 +834,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hkServerDebugDisplayHandler_operator_new(unsigned long long nbytes)

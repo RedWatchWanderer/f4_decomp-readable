@@ -1222,12 +1222,12 @@ public:
   virtual void VAPrintX();
   virtual void Print(int aiColumn, int aiType, const char *apFormat, ...);
 };
-struct HandleBase {
-  virtual ~HandleBase();
+struct NiRefObject {
+  virtual ~NiRefObject();
   virtual void DeleteThis();
-  long count;
+  long m_uiRefCount;
   void release() {
-    long remaining = _InterlockedDecrement(&count);
+    long remaining = _InterlockedDecrement(&m_uiRefCount);
     if (!(remaining & 0x3ff))
       DeleteThis();
   }
@@ -1235,7 +1235,7 @@ struct HandleBase {
 class TESObjectREFR {
 public:
   char formData[0x20];
-  HandleBase handle;
+  NiRefObject handle;
   const char *GetBaseFullName() const;
 };
 struct RefPtr {
@@ -2190,12 +2190,12 @@ public:
       BSReadWriteLock_UnlockRead(lock);
   }
 };
-struct HandleBase {
-  virtual ~HandleBase();
+struct NiRefObject {
+  virtual ~NiRefObject();
   virtual void DeleteThis();
-  long count;
+  long m_uiRefCount;
   void release() {
-    long remaining = _InterlockedDecrement(&count);
+    long remaining = _InterlockedDecrement(&m_uiRefCount);
     if (!(remaining & 0x3ff))
       DeleteThis();
   }
@@ -2204,7 +2204,7 @@ class TESObjectREFR {
 public:
   char formData[0x1a];
   unsigned char formType;
-  HandleBase handle;
+  NiRefObject handle;
 };
 class Actor : public TESObjectREFR {
 public:
@@ -2968,10 +2968,10 @@ struct BSAutoWriteLock
     BSReadWriteLock* lock;
 };
 
-class RefCounted
+class BGSSynchronizedAnimationInstance
 {
 public:
-    virtual ~RefCounted();
+    virtual ~BGSSynchronizedAnimationInstance();
     volatile long refCount;     // 0x08
 };
 
@@ -2999,7 +2999,7 @@ void BGSSynchronizedAnimationManager::ProcessesScenes()
 {
     BSAutoWriteLock guard(&SynchAnimALock);
     BSTArray_ConditionalRemove_BGSSynchronizedAnimationInstance(CurrentSynchAnimA, Predicate(), 0);
-    RefCounted** it = (RefCounted**)DeferredSceneRemovalA.data;
+    BGSSynchronizedAnimationInstance** it = (BGSSynchronizedAnimationInstance**)DeferredSceneRemovalA.data;
     if (it)
     {
         if (DeferredSceneRemovalA_iSize)
@@ -3007,7 +3007,7 @@ void BGSSynchronizedAnimationManager::ProcessesScenes()
             uint64_t n = DeferredSceneRemovalA_iSize;
             do
             {
-                RefCounted* p = *it;
+                BGSSynchronizedAnimationInstance* p = *it;
                 if (p && _InterlockedDecrement(&p->refCount) == 0)
                     delete p;
                 ++it;

@@ -281,9 +281,9 @@ public:
     void Deallocate();
 };
 
-class LookupManager;
+class IObjectHandlePolicy;
 
-class ObjectLookup {
+class IVirtualMachine {
 public:
     virtual void vf00();
     virtual void vf01();
@@ -336,10 +336,10 @@ public:
     virtual void vf48();
     virtual void vf49();
     virtual void vf50();
-    virtual LookupManager* GetLookupManager();
+    virtual IObjectHandlePolicy* GetLookupManager();
 };
 
-class LookupManager {
+class IObjectHandlePolicy {
 public:
     virtual void vf00();
     virtual void vf01();
@@ -405,8 +405,8 @@ void GameScript_ObjectBindPolicy_ResolveNPCTemplate(BSScript::ObjectBindPolicy* 
     typedef BSTSmartPointer<BSScript::BoundScript, BSTSmartPointerIntrusiveRefCount> BoundScriptPointer;
     typedef BSScrapArray<BoundScriptPointer> BoundScriptArray;
 
-    ObjectLookup* lookup = static_cast<ObjectLookup*>(a_self->m_unk08);
-    LookupManager* manager = lookup->GetLookupManager();
+    IVirtualMachine* lookup = static_cast<IVirtualMachine*>(a_self->m_unk08);
+    IObjectHandlePolicy* manager = lookup->GetLookupManager();
     TESForm* form = manager->LookupForm(0x2D, auiNPCHandle);
     if (!form)
         return;
@@ -982,7 +982,7 @@ struct PropertyMap
     uint64_t entries;
 };
 
-struct ScriptObject
+struct IVMObjectBindInterface
 {
     virtual void slot00();
     virtual void slot08();
@@ -1017,7 +1017,7 @@ struct ObjectBindPolicy
     virtual void CollectProperties(uint64_t objTarget, void* boundScript, bool postSaveConstOnly, PropertyMap* properties, uint32_t* nonConvertedCount);
 
     void* unk08;
-    ScriptObject* scriptObject;
+    IVMObjectBindInterface* scriptObject;
 };
 
 void GameScript_ObjectBindPolicy_ResolveProperties_BoundScript(ObjectBindPolicy* policy, uint64_t auiCObjTarget, void* akObject, void* akBoundScript, bool abPostSaveConstOnly)
@@ -1139,7 +1139,7 @@ public:
 };
 
 // Decides what object handles mean.
-class HandlePolicy {
+class IObjectHandlePolicy {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -1204,7 +1204,7 @@ public:
     virtual void Unk30();
     virtual void Unk31();
     virtual void Unk32();
-    virtual HandlePolicy* GetHandlePolicy();
+    virtual IObjectHandlePolicy* GetHandlePolicy();
 };
 
 struct LoadContext;
@@ -1509,7 +1509,7 @@ const char* BSFixedString_QString(const void* name) throw();
 
 struct Key;
 
-class Resolver
+class IObjectHandlePolicy
 {
 public:
     virtual void r0() throw();
@@ -1530,7 +1530,7 @@ public:
     virtual void Resolve(Key* key, Name_BSFixedString_dtor* out) throw();
 };
 
-class Provider
+class IVirtualMachine
 {
 public:
     virtual void p0() throw();
@@ -1584,7 +1584,7 @@ public:
     virtual void p48() throw();
     virtual void p49() throw();
     virtual void p50() throw();
-    virtual Resolver* GetResolver() throw();
+    virtual IObjectHandlePolicy* GetResolver() throw();
 };
 
 
@@ -1592,7 +1592,7 @@ struct Entry
 {
     Key* key;
     char* inner;
-    Provider* provider;
+    IVirtualMachine* provider;
 };
 
 struct Owner
@@ -1608,7 +1608,7 @@ void Owner::BGSGameScriptObjectBindPolicy_lambda_172af002_operator_call(BSFixedS
 {
     Name_BSFixedString_dtor sobjAttachedToString;
     BSFixedString_ctor(&sobjAttachedToString);
-    Resolver* resolver = entry->provider->GetResolver();
+    IObjectHandlePolicy* resolver = entry->provider->GetResolver();
     resolver->Resolve(entry->key, &sobjAttachedToString);
     const char* a = BSFixedString_QString(&sobjAttachedToString);
     const char* b = BSFixedString_QString(entry->inner + 0x10);

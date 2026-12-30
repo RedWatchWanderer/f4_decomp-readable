@@ -3203,7 +3203,7 @@ extern void* BShkbHkxDB_StreamAdaptor_vftable;
 struct RefCountedStream
 {
     virtual void unk00() = 0;
-    virtual void unk08() = 0;
+    virtual void DoOpen() = 0;
     uint32_t unk08Data;
     uint32_t refCount;
     uint64_t unk10;
@@ -3218,7 +3218,7 @@ struct StreamAdaptor
     uint32_t state;
     uint32_t unk0c;
     RefCountedStream* stream;
-    uint64_t unk18;
+    uint64_t uiStreamPos;
 };
 
 StreamAdaptor* BShkbHkxDB_StreamAdaptor_ctor(StreamAdaptor* object, RefCountedStream** arpStream)
@@ -3242,7 +3242,7 @@ StreamAdaptor* BShkbHkxDB_StreamAdaptor_ctor(StreamAdaptor* object, RefCountedSt
         } while (observed != previous);
     }
 
-    object->unk18 = 0;
+    object->uiStreamPos = 0;
 
     RefCountedStream* target = object->stream;
     for (;;)
@@ -3253,7 +3253,7 @@ StreamAdaptor* BShkbHkxDB_StreamAdaptor_ctor(StreamAdaptor* object, RefCountedSt
             break;
     }
 
-    target->unk08();
+    target->DoOpen();
 
     return object;
 }
@@ -3878,7 +3878,7 @@ void ResetHavokReferenceSlot(hkReferencedObject*& slot)
 namespace ns_BShkbHkxDB_StreamAdaptor_dtor {
 // A Havok reference-counted object: the refcount sits at +0x0C and its low bits
 // carry the access lock.  src: modding community (Havok)
-struct HkObject
+struct Stream
 {
     virtual void DeleteThis(int flag);
     virtual void Lock();
@@ -3891,11 +3891,11 @@ struct HkObject
 // The adaptor's reference to one such object.  src: modding community (Havok)
 struct HkRefPtr
 {
-    HkObject* m_pObject;  // 0x00
+    Stream* m_pObject;  // 0x00
 
     ~HkRefPtr() throw()
     {
-        HkObject* object = m_pObject;
+        Stream* object = m_pObject;
         if (object != NULL)
         {
             long oldValue = object->m_iRefCount;
@@ -3943,7 +3943,7 @@ StreamAdaptor::~StreamAdaptor() throw()
 {
     this->m_pVtable = BShkbHkxDB_StreamAdaptor_vftable;
 
-    HkObject* object = this->m_kObject.m_pObject;
+    Stream* object = this->m_kObject.m_pObject;
     long oldValue;
     do
     {
@@ -4313,7 +4313,7 @@ struct PostFlushNotify {
     ~PostFlushNotify() throw() { BSResource_IEntryDB_PostFlushNotify_dtor(this); }
     void* vtable;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pNext;
     uint64_t unk18;
     uint64_t unk20;
 };
@@ -4325,7 +4325,7 @@ struct HandleArray {
         BSTArrayBase_dtor(&count);
     }
     uint64_t slot00;
-    uint64_t slot08;
+    uint64_t HandleA_pBuffer;
     uint64_t slot10;
     uint64_t slot18;
     uint64_t slot20;
@@ -5827,7 +5827,7 @@ struct HashTable
     uint32_t capacity;
     uint32_t freeCount;
     uint32_t freeIndex;
-    uint64_t unk10;
+    uint64_t m_meta;
     HashEntry buffer[32];
     HashEntry* entries;
 };
@@ -5964,7 +5964,7 @@ struct Iter {
 };
 
 struct Alloc {
-    uint64_t unk00;
+    uint64_t m_addr;
     Alloc() { BSTObjectArenaScrapAllocBase_ctor(this); }
 };
 

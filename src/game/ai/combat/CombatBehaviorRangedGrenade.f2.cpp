@@ -334,9 +334,9 @@ struct CombatActorPtr
 class CombatProjectileAimController : public NiRefObject
 {
 public:
-    virtual void Fn02();
-    virtual void Fn03();
-    virtual void Fn04();
+    virtual void GetObjectType();
+    virtual void SaveGame();
+    virtual void LoadGame();
     virtual void Fn05();
     virtual void Fn06();
     virtual void Fn07();

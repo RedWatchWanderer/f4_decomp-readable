@@ -199,7 +199,7 @@ struct RangeArray
 
 extern unsigned __int64 Scaleform_Memory_pGlobalHeap;  // Scaleform::Memory::pGlobalHeap  // src: PDB 1.10.155
 
-struct Heap
+struct MemoryHeap
 {
     virtual void* slot0() = 0;
     virtual void* slot1() = 0;
@@ -355,7 +355,7 @@ void* Scaleform_GFx_GetCharRanges_Scaleform_GFx_FontDataCompactedGfx(void* resul
     Scaleform_GFx_BuildStringFromRanges(result, &ranges);
     if (ranges.data.data != nullptr)
     {
-        Heap* heap = (Heap*)Scaleform_Memory_pGlobalHeap;
+        MemoryHeap* heap = (MemoryHeap*)Scaleform_Memory_pGlobalHeap;
         heap->free(ranges.data.data);
     }
     return result;
@@ -391,7 +391,7 @@ struct RangeArray
 
 extern unsigned __int64 Scaleform_Memory_pGlobalHeap;  // Scaleform::Memory::pGlobalHeap  // src: PDB 1.10.155
 
-struct Heap
+struct MemoryHeap
 {
     virtual void* slot0() = 0;
     virtual void* slot1() = 0;
@@ -551,7 +551,7 @@ void* Scaleform_GFx_GetCharRanges_Scaleform_GFx_FontDataCompactedSwf(void* resul
     Scaleform_GFx_BuildStringFromRanges(result, &ranges);
     if (ranges.data.data != nullptr)
     {
-        Heap* heap = (Heap*)Scaleform_Memory_pGlobalHeap;
+        MemoryHeap* heap = (MemoryHeap*)Scaleform_Memory_pGlobalHeap;
         heap->free(ranges.data.data);
     }
     return result;
@@ -4151,7 +4151,7 @@ struct FontDataCompactedGfx
     uint8_t pad24[0x4];
     void* volatile m28; // +0x28
     void* m30; // +0x30
-    void* m38; // +0x38
+    void* Container_Data; // +0x38
     void* m40; // +0x40
     void* m48; // +0x48
     void* m50; // +0x50
@@ -4159,7 +4159,7 @@ struct FontDataCompactedGfx
     uint8_t pad5c[0x4];
     void* volatile m60; // +0x60
     uint8_t pad68[0x10];
-    void* m78; // +0x78
+    void* CompactedFontValue_Name_Data; // +0x78
     void* m80; // +0x80
     void* m88; // +0x88
 };
@@ -4183,13 +4183,13 @@ FontDataCompactedGfx* Scaleform_GFx_FontDataCompactedGfx_ctor(FontDataCompactedG
     apThis->m28;
     apThis->m30 = 0;
     apThis->m0 = Scaleform_GFx_FontDataCompactedGfx_vftable;
-    (&apThis->m38)[0] = 0;
+    (&apThis->Container_Data)[0] = 0;
     (&apThis->m40)[0] = 0;
     (&apThis->m48)[0] = 0;
     apThis->m58 = 1;
     apThis->m50 = fontData;
-    (&apThis->m60)[0] = &apThis->m38;
-    apThis->m78 = 0;
+    (&apThis->m60)[0] = &apThis->Container_Data;
+    apThis->CompactedFontValue_Name_Data = 0;
     apThis->m80 = 0;
     apThis->m88 = 0;
     return apThis;
@@ -4856,7 +4856,7 @@ void ReleaseRefPointerArray(RefPointerArray* array)
 
 // @f4 0x142307300
 namespace ns_Scaleform_GFx_CompactedFont_dtor_ArrayPagedLH_POD {
-struct Allocator
+struct MemoryHeap
 {
     virtual void unk00();
     virtual void unk01();
@@ -4873,7 +4873,7 @@ struct Allocator
     virtual void Free(void* block); // slot 12
 };
 
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct Object;
 
@@ -4901,7 +4901,7 @@ void Object::Scaleform_GFx_CompactedFont_dtor_ArrayPagedLH_POD()
 // @f4 0x142307330
 namespace ns_Scaleform_GFx_CompactedFont_dtor_ArrayUnsafeLH_POD {
 uint64_t Scaleform_RefCountNTSImplCore_dtor(uint64_t);
-class DispatchInterface_1c {
+class MemoryHeap {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -4926,7 +4926,7 @@ uint64_t Scaleform_GFx_CompactedFont_dtor_ArrayUnsafeLH_POD(uint64_t self)
     if (!(value61 == 0)) {
         const uint64_t value181 = Scaleform_Memory_pGlobalHeap;
         const uint64_t value251 = *reinterpret_cast<const uint64_t*>(value181);
-        reinterpret_cast<DispatchInterface_1c*>(value181)->Invoke(value61);
+        reinterpret_cast<MemoryHeap*>(value181)->Invoke(value61);
     }
     return Scaleform_RefCountNTSImplCore_dtor(self);
 }
@@ -4937,7 +4937,7 @@ namespace ns_Scaleform_Hash_dtor_ushort {
 struct Element
 {
     int64_t unknown000;
-    uint8_t unknown008[8];
+    uint8_t CreateArena[8];
 };
 
 struct Buffer
@@ -4952,24 +4952,24 @@ struct Object
     Buffer* buffer;
 };
 
-struct Allocator
+struct MemoryHeap
 {
     virtual void unknown000() = 0;
-    virtual void unknown008() = 0;
-    virtual void unknown010() = 0;
-    virtual void unknown018() = 0;
-    virtual void unknown020() = 0;
-    virtual void unknown028() = 0;
-    virtual void unknown030() = 0;
-    virtual void unknown038() = 0;
-    virtual void unknown040() = 0;
+    virtual void CreateArena() = 0;
+    virtual void DestroyArena() = 0;
+    virtual void ArenaIsEmpty() = 0;
+    virtual void CreateHeap() = 0;
+    virtual void SetLimitHandler() = 0;
+    virtual void SetLimit() = 0;
+    virtual void AddRef() = 0;
+    virtual void Release() = 0;
     virtual void unknown048() = 0;
     virtual void unknown050() = 0;
-    virtual void unknown058() = 0;
-    virtual void unknown060(Buffer* buffer) = 0;
+    virtual void Realloc() = 0;
+    virtual void Free(Buffer* buffer) = 0;
 };
 
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_Hash_dtor_ushort(Object* object)
 {
@@ -4982,7 +4982,7 @@ void Scaleform_Hash_dtor_ushort(Object* object)
                 object->buffer->elements[i].unknown000 = -2;
         }
         Buffer* buffer = object->buffer;
-        Scaleform_Memory_pGlobalHeap->unknown060(buffer);
+        Scaleform_Memory_pGlobalHeap->Free(buffer);
         object->buffer = NULL;
     }
 }
@@ -4990,25 +4990,25 @@ void Scaleform_Hash_dtor_ushort(Object* object)
 
 // @f4 0x1423073c0
 namespace ns_Scaleform_Hash_dtor_FontData {
-class HeapAllocator
+class MemoryHeap
 {
 public:
     virtual void Func00();
-    virtual void Func01();
-    virtual void Func02();
-    virtual void Func03();
-    virtual void Func04();
-    virtual void Func05();
-    virtual void Func06();
-    virtual void Func07();
-    virtual void Func08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void Func09();
     virtual void Func10();
-    virtual void Func11();
+    virtual void Realloc();
     virtual void Deallocate(void* block);
 };
 
-extern HeapAllocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 
 struct TableData
@@ -5046,7 +5046,7 @@ namespace ns_Scaleform_HashIdentityLH_dtor {
 struct Element
 {
     int64_t unknown000;
-    uint8_t unknown008[8];
+    uint8_t CreateArena[8];
 };
 
 struct Buffer
@@ -5061,24 +5061,24 @@ struct Object
     Buffer* buffer;
 };
 
-struct Allocator
+struct MemoryHeap
 {
     virtual void unknown000() = 0;
-    virtual void unknown008() = 0;
-    virtual void unknown010() = 0;
-    virtual void unknown018() = 0;
-    virtual void unknown020() = 0;
-    virtual void unknown028() = 0;
-    virtual void unknown030() = 0;
-    virtual void unknown038() = 0;
-    virtual void unknown040() = 0;
+    virtual void CreateArena() = 0;
+    virtual void DestroyArena() = 0;
+    virtual void ArenaIsEmpty() = 0;
+    virtual void CreateHeap() = 0;
+    virtual void SetLimitHandler() = 0;
+    virtual void SetLimit() = 0;
+    virtual void AddRef() = 0;
+    virtual void Release() = 0;
     virtual void unknown048() = 0;
     virtual void unknown050() = 0;
-    virtual void unknown058() = 0;
-    virtual void unknown060(Buffer* buffer) = 0;
+    virtual void Realloc() = 0;
+    virtual void Free(Buffer* buffer) = 0;
 };
 
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_HashIdentityLH_dtor(Object* object)
 {
@@ -5091,7 +5091,7 @@ void Scaleform_HashIdentityLH_dtor(Object* object)
                 object->buffer->elements[i].unknown000 = -2;
         }
         Buffer* buffer = object->buffer;
-        Scaleform_Memory_pGlobalHeap->unknown060(buffer);
+        Scaleform_Memory_pGlobalHeap->Free(buffer);
         object->buffer = NULL;
     }
 }
@@ -5117,7 +5117,7 @@ struct Object
     Buffer* buffer;
 };
 
-struct Allocator
+struct MemoryHeap
 {
     virtual void unknown000() = 0;
     virtual void unknown008() = 0;
@@ -5134,7 +5134,7 @@ struct Allocator
     virtual void unknown060(Buffer* buffer) = 0;
 };
 
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_HashLH_dtor_ushort(Object* object)
 {
@@ -5155,7 +5155,7 @@ void Scaleform_HashLH_dtor_ushort(Object* object)
 
 // @f4 0x1423074e0
 namespace ns_Scaleform_HashLH_dtor_FontData {
-class HeapAllocator
+class MemoryHeap
 {
 public:
     virtual void Func00();
@@ -5173,7 +5173,7 @@ public:
     virtual void Deallocate(void* block);
 };
 
-extern HeapAllocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 
 struct TableData
@@ -5226,7 +5226,7 @@ struct Object
     Buffer* buffer;
 };
 
-struct Allocator
+struct MemoryHeap
 {
     virtual void unknown000() = 0;
     virtual void unknown008() = 0;
@@ -5243,7 +5243,7 @@ struct Allocator
     virtual void unknown060(Buffer* buffer) = 0;
 };
 
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_HashSet_dtor_ushort_IdentityHash(Object* object)
 {
@@ -5264,7 +5264,7 @@ void Scaleform_HashSet_dtor_ushort_IdentityHash(Object* object)
 
 // @f4 0x1423075a0
 namespace ns_Scaleform_HashSet_dtor_FontData {
-class HeapAllocator
+class MemoryHeap
 {
 public:
     virtual void Func00();
@@ -5282,7 +5282,7 @@ public:
     virtual void Deallocate(void* block);
 };
 
-extern HeapAllocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 
 struct TableData
@@ -5335,7 +5335,7 @@ struct Object
     Buffer* buffer;
 };
 
-struct Allocator
+struct MemoryHeap
 {
     virtual void unknown000() = 0;
     virtual void unknown008() = 0;
@@ -5352,7 +5352,7 @@ struct Allocator
     virtual void unknown060(Buffer* buffer) = 0;
 };
 
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_HashSetBase_dtor_ushort_IdentityHash(Object* object)
 {
@@ -5373,7 +5373,7 @@ void Scaleform_HashSetBase_dtor_ushort_IdentityHash(Object* object)
 
 // @f4 0x142307660
 namespace ns_Scaleform_HashSetBase_dtor_FontData {
-class HeapAllocator
+class MemoryHeap
 {
 public:
     virtual void Func00();
@@ -5391,7 +5391,7 @@ public:
     virtual void Deallocate(void* block);
 };
 
-extern HeapAllocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 
 struct TableData
@@ -5444,7 +5444,7 @@ struct Object
     Buffer* buffer;
 };
 
-struct Allocator
+struct MemoryHeap
 {
     virtual void unknown000() = 0;
     virtual void unknown008() = 0;
@@ -5461,7 +5461,7 @@ struct Allocator
     virtual void unknown060(Buffer* buffer) = 0;
 };
 
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_HashUncachedLH_dtor_ushort(Object* object)
 {
@@ -5508,7 +5508,7 @@ void Scaleform_Render_Font_dtor(Font* apThis)
 // @f4 0x1423077e0
 namespace ns_Scaleform_GFx_FontData_dtor {
 struct FontData;
-struct Object2;
+struct MemoryHeap;
 struct Object3;
 struct Object4;
 struct Object5;
@@ -5530,7 +5530,7 @@ struct FontData
     Object3* m80;
 };
 
-struct Object2
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -5564,7 +5564,7 @@ struct Object5
     void* m0;
 };
 
-extern Object2* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_Render_Font_vftable[];
 extern unsigned char Scaleform_GFx_FontData_vftable[];
 void Scaleform_RefCountImplCore_dtor(FontData*);
@@ -5683,7 +5683,7 @@ void Scaleform_GFx_FontDataBound_dtor(FontDataBound* apThis)
 // @f4 0x1423079b0
 namespace ns_Scaleform_GFx_FontDataCompactedGfx_dtor {
 struct FontDataCompactedGfx;
-struct Object2;
+struct MemoryHeap;
 
 struct FontDataCompactedGfx
 {
@@ -5698,7 +5698,7 @@ struct FontDataCompactedGfx
     void* m78; // +0x78
 };
 
-struct Object2
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -5715,7 +5715,7 @@ struct Object2
     virtual void vf12(void*);
 };
 
-extern Object2* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern bool Scaleform_Render_Font_vftable[];
 extern unsigned char Scaleform_GFx_FontDataCompactedGfx_vftable[];
 void Scaleform_RefCountImplCore_dtor(void*);
@@ -5741,7 +5741,7 @@ void Scaleform_GFx_FontDataCompactedGfx_dtor(FontDataCompactedGfx* apArg1)
 // @f4 0x142307a20
 namespace ns_Scaleform_GFx_FontDataCompactedSwf_dtor {
 struct FontDataCompactedSwf;
-struct Object2;
+struct MemoryHeap;
 
 struct FontDataCompactedSwf
 {
@@ -5756,7 +5756,7 @@ struct FontDataCompactedSwf
     void* m88; // +0x88
 };
 
-struct Object2
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -5773,7 +5773,7 @@ struct Object2
     virtual void vf12(void*);
 };
 
-extern Object2* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_Render_Font_vftable[];
 extern unsigned char Scaleform_GFx_FontDataCompactedSwf_vftable[];
 void Scaleform_RefCountImplCore_dtor(void*);
@@ -5800,11 +5800,11 @@ void Scaleform_GFx_FontDataCompactedSwf_dtor(FontDataCompactedSwf* apArg1)
 // @f4 0x142307a90
 namespace ns_Scaleform_GFx_FontResource_dtor {
 uint64_t Scaleform_RefCountImpl_Release(uint64_t);
-class DispatchInterface_23 {
+class KeyInterface {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t Release(uint64_t) = 0;
 };
 
 extern unsigned char Scaleform_GFx_FontResource_vftable[];
@@ -5826,7 +5826,7 @@ uint64_t Scaleform_GFx_FontResource_dtor(uint64_t self)
     }
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2);
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x30);
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_23*>(value2)->Invoke(value4);
+    const uint64_t callResult1 = reinterpret_cast<KeyInterface*>(value2)->Release(value4);
     const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0x18);
     if (value6 == 0) {
         *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(Scaleform_GFx_Resource_vftable);
@@ -5875,7 +5875,7 @@ void GFxSystemFontResourceKey::Scaleform_GFx_GFxSystemFontResourceKey_dtor() {
 
 // @f4 0x142307b70
 namespace ns_Scaleform_RefCountBaseStatImpl_operator_new {
-struct VTableObject
+struct MemoryHeap
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -5894,7 +5894,7 @@ struct VTableObject
     virtual void unknown070(uint64_t source, uint64_t object, uint32_t* code);
 };
 
-extern VTableObject* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_RefCountBaseStatImpl_operator_new(uint64_t sz, uint64_t adr)
 {
@@ -6285,7 +6285,7 @@ namespace Scaleform
 namespace ns_Scaleform_GFx_CompactedFont_scalar_deleting_dtor_ArrayPagedLH_POD {
 // 81 B: conditional virtual dispatch on a global object (slot 12), a side-effect
 // call, then a second dispatch gated on the flag's low bit; returns self.
-struct G {
+struct MemoryHeap {
     virtual void v00();
     virtual void v01();
     virtual void v02();
@@ -6306,7 +6306,7 @@ struct T {
     void* field28;
 };
 
-extern G* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern void Scaleform_RefCountNTSImplCore_dtor(T* self);
 
 // src: reasoned name (deregister/reset with optional re-dispatch)
@@ -6325,7 +6325,7 @@ void* Scaleform_GFx_CompactedFont_scalar_deleting_dtor_ArrayPagedLH_POD(T* self,
 namespace ns_Scaleform_GFx_CompactedFont_scalar_deleting_dtor_ArrayUnsafeLH_POD {
 // 81 B: conditional virtual dispatch on a global object (slot 12), a side-effect
 // call, then a second dispatch gated on the flag's low bit; returns self.
-struct G {
+struct MemoryHeap {
     virtual void v00();
     virtual void v01();
     virtual void v02();
@@ -6346,7 +6346,7 @@ struct T {
     void* field28;
 };
 
-extern G* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern void Scaleform_RefCountNTSImplCore_dtor(T* self);
 
 // src: reasoned name (deregister/reset with optional re-dispatch)
@@ -6447,17 +6447,17 @@ class MemoryHeap
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
-	virtual void Unknown04();
-	virtual void Unknown05();
-	virtual void Unknown06();
-	virtual void Unknown07();
-	virtual void Unknown08();
+	virtual void CreateArena();
+	virtual void DestroyArena();
+	virtual void ArenaIsEmpty();
+	virtual void CreateHeap();
+	virtual void SetLimitHandler();
+	virtual void SetLimit();
+	virtual void AddRef();
+	virtual void Release();
 	virtual void Unknown09();
 	virtual void Unknown10();
-	virtual void Unknown11();
+	virtual void Realloc();
 	virtual void Deallocate(void* apMemory);
 };
 
@@ -6572,7 +6572,7 @@ void* Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountImpl_75(void* 
 // @f4 0x142308530
 namespace ns_Scaleform_Render_Font_scalar_deleting_dtor {
 struct Font;
-class Type;
+class MemoryHeap;
 
 struct Font
 {
@@ -6581,7 +6581,7 @@ struct Font
 	Member28_Object k28;
 };
 
-class Type
+class MemoryHeap
 {
 
 public:
@@ -6601,7 +6601,7 @@ public:
 };
 
 extern char Scaleform_Render_Font_vftable[];
-extern Type* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_Render_FontCacheHandleRef_releaseFont(void*);
 void Scaleform_RefCountImplCore_dtor(Font*);
 
@@ -6774,7 +6774,7 @@ void* Scaleform_GFx_FontDataCompactedSwf_scalar_deleting_dtor(void* apThis, unsi
 namespace ns_Scaleform_GFx_FontResource_scalar_deleting_dtor {
 struct FontResource;
 class KeyInterface;
-class Type;
+class MemoryHeap;
 
 struct FontResource
 {
@@ -6791,11 +6791,11 @@ class KeyInterface
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2(unsigned __int64);
+	virtual void AddRef();
+	virtual void Release(unsigned __int64);
 };
 
-class Type
+class MemoryHeap
 {
 
 public:
@@ -6816,7 +6816,7 @@ public:
 
 extern char Scaleform_GFx_FontResource_vftable[];
 extern char Scaleform_GFx_Resource_vftable[];
-extern Type* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImpl_Release(unsigned __int64);
 
 FontResource* Scaleform_GFx_FontResource_scalar_deleting_dtor(FontResource* apThis, unsigned int auiArg1)
@@ -6826,7 +6826,7 @@ FontResource* Scaleform_GFx_FontResource_scalar_deleting_dtor(FontResource* apTh
 	if (p282)
 	{
 	unsigned __int64 u302 = apThis->FontKey_hKeyData;
-	p282->V2(apThis->FontKey_hKeyData);
+	p282->Release(apThis->FontKey_hKeyData);
 	}
 	unsigned __int64 u182 = apThis->pFont;
 	if (u182)
@@ -7298,7 +7298,7 @@ struct Object
     Buffer* buffer;
 };
 
-struct Allocator
+struct MemoryHeap
 {
     virtual void unknown000() = 0;
     virtual void unknown008() = 0;
@@ -7315,7 +7315,7 @@ struct Allocator
     virtual void unknown060(Buffer* buffer) = 0;
 };
 
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_HashSetBase_Clear_ushort_IdentityHash(Object* object)
 {
@@ -7674,7 +7674,7 @@ void Scaleform_ConstructorMov_Construct_ShapeDataBase(ReferenceHolder* p, Refere
 // @f4 0x142309ca0
 namespace ns_Scaleform_GFx_FontResource_CreateFontResourceKey {
 // src: Scaleform's memory heap interface (Alloc is virtual 0x50)
-class Scaleform_GFx_FontResource_CreateFontResourceKey_Heap
+class MemoryHeap
 {
 public:
     virtual void  Unk00();
@@ -7690,7 +7690,7 @@ public:
     virtual void* Alloc(uint64_t size, uint64_t flags); // 0x50
 };
 
-extern Scaleform_GFx_FontResource_CreateFontResourceKey_Heap* Scaleform_Memory_pGlobalHeap; // the global heap
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap; // the global heap
 extern uint8_t             GFxSystemFontResourceKeyInterface_Instance[];
 
 struct Scaleform_GFx_FontResource_CreateFontResourceKey_Object;
@@ -8675,15 +8675,15 @@ void* Scaleform_Render_Font_GetCharRanges(void* apArg1, void* apArg2)
 // @f4 0x14230a700
 namespace ns_Scaleform_GFx_FontDataBound_GetCharRanges {
 struct Object;
-class Type1_38;
+class Font;
 
 struct Object
 {
 	char pad00[0x38];
-	Type1_38* p38;
+	Font* p38;
 };
 
-class Type1_38
+class Font
 {
 
 public:
@@ -9123,12 +9123,12 @@ namespace ns_Scaleform_GFx_FontDataBound_GetGlyphBounds {
 class Font {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
+    virtual void GetName();
+    virtual void GetGlyphIndex();
+    virtual void GetAdvance();
+    virtual void GetKerningAdjustment();
+    virtual void GetGlyphWidth();
+    virtual void GetGlyphHeight();
     virtual void Unk07();  // 38
 };
 
@@ -9194,7 +9194,7 @@ extern "C" const float real_41a00000;
 
 // Base font interface. Its virtual slot 22 supplies the glyph-height fallback
 // used when the requested glyph has no advance entry.
-struct RenderFontBase {
+struct Font {
     virtual void v00();
     virtual void v01();
     virtual void v02();
@@ -9234,7 +9234,7 @@ struct AdvanceEntry {
 namespace Scaleform { namespace GFx {
 
 // src: PC_PDB_2019 0x14230af70
-struct FontData : RenderFontBase {
+struct FontData : Font {
     char pad38[0x68 - sizeof(void*)];
     AdvanceEntry* advanceData;   // +0x68
     uint64_t advanceCount;       // +0x70
@@ -9312,28 +9312,28 @@ struct ValueLookupBlock {
 // forwarding entry at 0xb0; the counter used as the divisor lives at 0x94.
 struct FontDataCompactedGfx {
     virtual float virt00() = 0;
-    virtual float virt01() = 0;
-    virtual float virt02() = 0;
-    virtual float virt03() = 0;
-    virtual float virt04() = 0;
-    virtual float virt05() = 0;
-    virtual float virt06() = 0;
-    virtual float virt07() = 0;
-    virtual float virt08() = 0;
-    virtual float virt09() = 0;
-    virtual float virt0a() = 0;
-    virtual float virt0b() = 0;
-    virtual float virt0c() = 0;
-    virtual float virt0d() = 0;
-    virtual float virt0e() = 0;
-    virtual float virt0f() = 0;
-    virtual float virt10() = 0;
-    virtual float virt11() = 0;
-    virtual float virt12() = 0;
-    virtual float virt13() = 0;
-    virtual float virt14() = 0;
-    virtual float virt15() = 0;
-    virtual float virt16() = 0;   // vtable slot at 0xb0
+    virtual float GetName() = 0;
+    virtual float GetGlyphIndex() = 0;
+    virtual float GetAdvance() = 0;
+    virtual float GetKerningAdjustment() = 0;
+    virtual float GetGlyphWidth() = 0;
+    virtual float GetGlyphHeight() = 0;
+    virtual float GetGlyphBounds() = 0;
+    virtual float IsHintedVectorGlyph() = 0;
+    virtual float IsHintedRasterGlyph() = 0;
+    virtual float GetTextureGlyph() = 0;
+    virtual float GetTextureGlyphData() = 0;
+    virtual float SetTextureGlyphData() = 0;
+    virtual float GetTextureGlyphHeight() = 0;
+    virtual float GetPermanentGlyphShape() = 0;
+    virtual float GetTemporaryGlyphShape() = 0;
+    virtual float GetGlyphRaster() = 0;
+    virtual float GetCharValue() = 0;
+    virtual float GetGlyphShapeCount() = 0;
+    virtual float HasVectorOrRasterGlyphs() = 0;
+    virtual float GetCharRanges() = 0;
+    virtual float GetNominalGlyphWidth() = 0;
+    virtual float GetNominalGlyphHeight() = 0;   // vtable slot at 0xb0
 
     uint64_t field08;
     uint64_t field10;
@@ -9361,7 +9361,7 @@ float Scaleform_GFx_CompactedFont_GetGlyphHeight_ArrayUnsafeLH_POD(ValueLookupBl
 float Scaleform_GFx_FontDataCompactedGfx_GetGlyphHeight(FontDataCompactedGfx* self, unsigned int glyphIndex)
 {
     if ((glyphIndex & 0xffff) == 0xffff)
-        return self->virt16();
+        return self->GetNominalGlyphHeight();
 
     uint32_t count = self->CompactedFontValue_NominalSize;
     return Scaleform_GFx_CompactedFont_GetGlyphHeight_ArrayUnsafeLH_POD(&self->CompactedFontValue, glyphIndex) * real_44800000 / (float)count;
@@ -9386,27 +9386,27 @@ struct GlyphTable {
 class FontDataCompactedSwf {
 public:
     virtual ~FontDataCompactedSwf();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void Unk13();
-    virtual void Unk14();
-    virtual void Unk15();
-    virtual void Unk16();
-    virtual void Unk17();
-    virtual void Unk18();
-    virtual void Unk19();
-    virtual void Unk20();
-    virtual void Unk21();
+    virtual void GetName();
+    virtual void GetGlyphIndex();
+    virtual void GetAdvance();
+    virtual void GetKerningAdjustment();
+    virtual void GetGlyphWidth();
+    virtual void GetGlyphHeight();
+    virtual void GetGlyphBounds();
+    virtual void IsHintedVectorGlyph();
+    virtual void IsHintedRasterGlyph();
+    virtual void GetTextureGlyph();
+    virtual void GetTextureGlyphData();
+    virtual void SetTextureGlyphData();
+    virtual void GetTextureGlyphHeight();
+    virtual void GetPermanentGlyphShape();
+    virtual void GetTemporaryGlyphShape();
+    virtual void GetGlyphRaster();
+    virtual void GetCharValue();
+    virtual void GetGlyphShapeCount();
+    virtual void HasVectorOrRasterGlyphs();
+    virtual void GetCharRanges();
+    virtual void GetNominalGlyphWidth();
     virtual float GetDefaultAdvance(uint32_t glyphIndex);  // slot 22
 
     GlyphTable& GetGlyphTable() { return *reinterpret_cast<GlyphTable*>(reinterpret_cast<uint8_t*>(this) + 0x60); }
@@ -9881,7 +9881,7 @@ namespace ns_Scaleform_GFx_FontDataBound_GetGlyphWidth {
 class Font {
 public:
     virtual void Unk00();
-    virtual void Unk01();
+    virtual void GetName();
     virtual void Unk02();
     virtual void Unk03();
     virtual void Unk04();
@@ -9920,27 +9920,27 @@ class FontDataCompactedGfx
 {
 public:
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
-    virtual void v13();
-    virtual void v14();
-    virtual void v15();
-    virtual void v16();
-    virtual void v17();
-    virtual void v18();
-    virtual void v19();
-    virtual void v20();
-    virtual float V21();
+    virtual void GetName();
+    virtual void GetGlyphIndex();
+    virtual void GetAdvance();
+    virtual void GetKerningAdjustment();
+    virtual void GetGlyphWidth();
+    virtual void GetGlyphHeight();
+    virtual void GetGlyphBounds();
+    virtual void IsHintedVectorGlyph();
+    virtual void IsHintedRasterGlyph();
+    virtual void GetTextureGlyph();
+    virtual void GetTextureGlyphData();
+    virtual void SetTextureGlyphData();
+    virtual void GetTextureGlyphHeight();
+    virtual void GetPermanentGlyphShape();
+    virtual void GetTemporaryGlyphShape();
+    virtual void GetGlyphRaster();
+    virtual void GetCharValue();
+    virtual void GetGlyphShapeCount();
+    virtual void HasVectorOrRasterGlyphs();
+    virtual void GetCharRanges();
+    virtual float GetNominalGlyphWidth();
 
     float Scaleform_GFx_FontDataCompactedGfx_GetGlyphWidth(uint32_t index);
 
@@ -9953,7 +9953,7 @@ public:
 float FontDataCompactedGfx::Scaleform_GFx_FontDataCompactedGfx_GetGlyphWidth(uint32_t glyphIndex)
 {
     if ((glyphIndex & 0xffff) == 0xffff)
-        return V21();
+        return GetNominalGlyphWidth();
     uint32_t n = CompactedFontValue_NominalSize;
     return track.Scaleform_GFx_CompactedFont_GetGlyphWidth_ArrayUnsafeLH_POD(glyphIndex) * real_44800000 / (float)n;
 }
@@ -9971,12 +9971,12 @@ struct Table
 class FontDataCompactedSwf
 {
 public:
-    virtual void Slot00(); virtual void Slot01(); virtual void Slot02(); virtual void Slot03();
-    virtual void Slot04(); virtual void Slot05(); virtual void Slot06(); virtual void Slot07();
-    virtual void Slot08(); virtual void Slot09(); virtual void Slot10(); virtual void Slot11();
-    virtual void Slot12(); virtual void Slot13(); virtual void Slot14(); virtual void Slot15();
-    virtual void Slot16(); virtual void Slot17(); virtual void Slot18(); virtual void Slot19();
-    virtual void Slot20();
+    virtual void Slot00(); virtual void GetName(); virtual void GetGlyphIndex(); virtual void GetAdvance();
+    virtual void GetKerningAdjustment(); virtual void GetGlyphWidth(); virtual void GetGlyphHeight(); virtual void GetGlyphBounds();
+    virtual void IsHintedVectorGlyph(); virtual void IsHintedRasterGlyph(); virtual void GetTextureGlyph(); virtual void GetTextureGlyphData();
+    virtual void SetTextureGlyphData(); virtual void GetTextureGlyphHeight(); virtual void GetPermanentGlyphShape(); virtual void GetTemporaryGlyphShape();
+    virtual void GetGlyphRaster(); virtual void GetCharValue(); virtual void GetGlyphShapeCount(); virtual void HasVectorOrRasterGlyphs();
+    virtual void GetCharRanges();
     virtual float Fallback(uint32_t index);
 
     char pad08[0x60 - 0x8];
@@ -10707,19 +10707,19 @@ namespace ns_Scaleform_GFx_FontDataBound_GetPermanentGlyphShape {
 class Font {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0A();
-    virtual void Unk0B();
-    virtual void Unk0C();
-    virtual void Unk0D();
+    virtual void GetName();
+    virtual void GetGlyphIndex();
+    virtual void GetAdvance();
+    virtual void GetKerningAdjustment();
+    virtual void GetGlyphWidth();
+    virtual void GetGlyphHeight();
+    virtual void GetGlyphBounds();
+    virtual void IsHintedVectorGlyph();
+    virtual void IsHintedRasterGlyph();
+    virtual void GetTextureGlyph();
+    virtual void GetTextureGlyphData();
+    virtual void SetTextureGlyphData();
+    virtual void GetTextureGlyphHeight();
     virtual void Unk0E();  // 70
 };
 
@@ -13445,7 +13445,7 @@ namespace Scaleform {
 
 // @f4 0x142310670
 namespace ns_Scaleform_ArrayUnsafeBase_char_Scaleform_AllocatorGH_POD_char_2_Reserve {
-class HeapAllocator
+class MemoryHeap
 {
 public:
     virtual void Func00();
@@ -13463,7 +13463,7 @@ public:
     virtual void Deallocate(void* block);
 };
 
-extern HeapAllocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct Buffer
 {
@@ -13488,7 +13488,7 @@ void Scaleform_ArrayUnsafeBase_char_Scaleform_AllocatorGH_POD_char_2_Reserve(Buf
 // @f4 0x142310720
 namespace ns_Scaleform_ArrayUnsafeBase_Reserve_AllocatorGH_POD {
 // The allocator singleton: a virtual interface whose Allocate and Free slots the buffer uses.  src: reasoned name
-class HeapManager {
+class MemoryHeap {
 public:
     virtual void unknown00();
     virtual void unknown08();
@@ -13505,7 +13505,7 @@ public:
     virtual void Free(void* object);  // 0x60
 };
 
-extern "C" HeapManager* Scaleform_Memory_pGlobalHeap;
+extern "C" MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // The block and the write position inside it.  src: reasoned name
 struct BufferHead {
@@ -13794,7 +13794,7 @@ namespace ns_Scaleform_GFx_FontResource_ResolveTextureGlyphs {
 struct FontResource;
 class Font;
 struct Local8;
-class Type;
+class MemoryHeap;
 
 struct FontResource
 {
@@ -13809,17 +13809,17 @@ class Font
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual unsigned __int64 V11();
+	virtual void GetName();
+	virtual void GetGlyphIndex();
+	virtual void GetAdvance();
+	virtual void GetKerningAdjustment();
+	virtual void GetGlyphWidth();
+	virtual void GetGlyphHeight();
+	virtual void GetGlyphBounds();
+	virtual void IsHintedVectorGlyph();
+	virtual void IsHintedRasterGlyph();
+	virtual void GetTextureGlyph();
+	virtual unsigned __int64 GetTextureGlyphData();
 };
 
 struct Local8
@@ -13828,7 +13828,7 @@ struct Local8
 	char pad04[0x4];
 };
 
-class Type
+class MemoryHeap
 {
 
 public:
@@ -13849,17 +13849,17 @@ public:
 	virtual unsigned __int64 V14(FontResource*, unsigned int, void*);
 };
 
-extern Type* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 unsigned __int64 Scaleform_GFx_FontDataBound_ctor(unsigned __int64, Font*, unsigned __int64);
 void Scaleform_RefCountImpl_Release(Font*);
 
 void FontResource::ResolveTextureGlyphs()
 {
 	Local8 kLocal8;
-	unsigned __int64 r0 = pFont->V11();
+	unsigned __int64 r0 = pFont->GetTextureGlyphData();
 	if (r0)
 	{
-	Type* v0 = Scaleform_Memory_pGlobalHeap;
+	MemoryHeap* v0 = Scaleform_Memory_pGlobalHeap;
 	kLocal8.u0 = 0x4b;
 	unsigned __int64 r1 = v0->V14(this, 0x48, &kLocal8);
 	unsigned __int64 v1;
@@ -15852,13 +15852,13 @@ void atexit_Scaleform_GFx_GFxSystemFontResourceKeyInterface_Instance()
 
 // @f4 0x142c01820
 namespace ns_atexit_Scaleform_GFx_TextureGlyphData_GetTextureGlyph_dummyTextureGlyph {
-class Object {
+class RefCountVImpl {
 public:
     virtual void Unk00();
-    virtual void Unk01();
+    virtual void AddRef();
     virtual void Release();  // slot 2
 };
-extern Object* dummyTextureGlyph_pImage_pObject;
+extern RefCountVImpl* dummyTextureGlyph_pImage_pObject;
 extern char dummyTextureGlyph[];
 void Scaleform_RefCountImplCore_dtor(void* object);
 

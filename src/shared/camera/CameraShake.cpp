@@ -18,8 +18,8 @@ class AllTestItem;
 class AllTestTester {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
+    virtual void Add();
+    virtual void Remove();
     virtual bool Test(AllTestItem* item);  // 03 (reasoned name)
 };
 
@@ -48,9 +48,9 @@ class AllTestItem;
 class AllTestTesterS4 {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
+    virtual void Add();
+    virtual void Remove();
+    virtual void WriteSetting();
     virtual bool Test(AllTestItem* item);  // 04 (reasoned name)
 };
 

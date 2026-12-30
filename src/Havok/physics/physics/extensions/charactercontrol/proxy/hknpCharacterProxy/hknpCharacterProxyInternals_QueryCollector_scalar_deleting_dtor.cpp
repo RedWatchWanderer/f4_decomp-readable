@@ -38,7 +38,7 @@ class hkMemoryRouterAllocator
 {
 public:
 	virtual void Unk00();
-	virtual void Unk01();
+	virtual void blockAlloc();
 	virtual void blockFree(void* p, int numBytes);  // 10
 };
 

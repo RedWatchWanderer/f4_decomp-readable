@@ -29,15 +29,15 @@ void finishLoadedObjecthkbClipGenerator(void* p)
 
 // @f4 0x1418e1ca0
 namespace ns_cleanupLoadedObjecthkbClipGenerator {
-struct Object;
+struct hkbClipGenerator;
 
-struct Object
+struct hkbClipGenerator
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthkbClipGenerator(Object* p)
+void cleanupLoadedObjecthkbClipGenerator(hkbClipGenerator* p)
 {
     p->vf0(0);
 }
@@ -96,14 +96,14 @@ void finishLoadedObjecthkbClipTriggerArray(void* p)
 namespace ns_cleanupLoadedObjecthkbClipTriggerArray {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkbClipTriggerArray;
 
-struct Object
+struct hkbClipTriggerArray
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbClipTriggerArray(Object* p)
+void cleanupLoadedObjecthkbClipTriggerArray(hkbClipTriggerArray* p)
 {
     p->vf0(0);
 }

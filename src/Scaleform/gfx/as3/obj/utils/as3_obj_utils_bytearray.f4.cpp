@@ -1341,9 +1341,9 @@ struct LocalVM {
 
 struct BaseA { uint64_t a; };
 struct BaseB { uint64_t b; };
-struct Target : BaseA, BaseB {};
+struct ByteArray : BaseA, BaseB {};
 
-typedef void (Target::*MethodPtr)(ASString&, uint32_t, const ASString&);
+typedef void (ByteArray::*MethodPtr)(ASString&, uint32_t, const ASString&);
 extern MethodPtr Scaleform_GFx_AS3_ThunkFunc2_Method_ByteArray_19;
 
 struct UnboxBase {
@@ -1395,7 +1395,7 @@ struct ThunkInfo {
 
 // src: PC_PDB_2019 0x14229c320
 void ThunkInfo::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
-    Target* obj = (Target*)_this.value.p1;
+    ByteArray* obj = (ByteArray*)_this.value.p1;
     ASString def2(&vm.strHolder->stringMgr->emptyNode);
     UnboxArgV2 args(vm, result, argc, argv, 0u, def2);
     if (!vm.handleException) {
@@ -3063,7 +3063,7 @@ struct SPtr {
     }
 };
 
-struct LocalVU {
+struct VU {
     union {
         bool vbool;
         int32_t vint;
@@ -3081,7 +3081,7 @@ struct Value {
     uint32_t flags;
     uint32_t unk04;
     void* bonus;
-    LocalVU value;
+    VU value;
 
 };
 
@@ -3098,9 +3098,9 @@ struct LocalVM {
 
 struct BaseA { uint64_t a; };
 struct BaseB { uint64_t b; };
-struct Target : BaseA, BaseB {};
+struct ByteArray : BaseA, BaseB {};
 
-typedef void (Target::*MethodPtr)(SPtr&, const ASString&);
+typedef void (ByteArray::*MethodPtr)(SPtr&, const ASString&);
 extern MethodPtr Scaleform_GFx_AS3_ThunkFunc1_Method_Classes_fl_utils_ByteArray_2;
 
 struct UnboxBase {
@@ -3145,7 +3145,7 @@ struct ThunkInfo {
 
 // src: PC_PDB_2019 0x14229d350
 void ThunkInfo::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
-    Target* obj = (Target*)_this.value.vptr.p1;
+    ByteArray* obj = (ByteArray*)_this.value.vptr.p1;
     ASString def1(&vm.strHolder->stringMgr->emptyNode);
     UnboxArgV1 args(vm, result, argc, argv, def1);
     if (!vm.handleException) {
@@ -6291,7 +6291,7 @@ void Scaleform_GFx_AS3_Value_ReleaseInternal(Value* v);
 const Value& Scaleform_GFx_AS3_Value_GetUndefined();
 }
 
-struct VU {
+struct Extra {
     uint64_t lo;
     uint64_t hi;
 };
@@ -6301,7 +6301,7 @@ struct Value {
     uint32_t Flags;
     uint32_t unk04;
     uint64_t Bonus;
-    VU value;
+    Extra value;
 
     KindType GetKind() const { return static_cast<KindType>(Flags & 0x1f); }
     bool IsWeakRef() const { return ((Flags >> 9) & 1) != 0; }
@@ -15764,11 +15764,11 @@ struct SysFile
 {
     void* unk00;
     void* unk08;
-    File* unk10;
+    File* pFile_pObject;
 
     ~SysFile()
     {
-        File* provider = unk10;
+        File* provider = pFile_pObject;
         if (provider)
             Scaleform_RefCountImpl_Release((Child*)provider);
         Scaleform_RefCountImplCore_dtor(this);
@@ -15859,7 +15859,7 @@ void ByteArray::writeFile(void* unused, ContextContent** filename)
             owner->unk00->unk60(owner, released);
         }
 
-        if (!ok || file.unk10->unk00->unk48(file.unk10, unk50, unk48) != unk48)
+        if (!ok || file.pFile_pObject->unk00->unk48(file.pFile_pObject, unk50, unk48) != unk48)
         {
             SimpleGuard guard;
             void* errorResult = Scaleform_GFx_AS3_VM_Error_ctor((FindResult*)&guard, 0x5dd, resource);

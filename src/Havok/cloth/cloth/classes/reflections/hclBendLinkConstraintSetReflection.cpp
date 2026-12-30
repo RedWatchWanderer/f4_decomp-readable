@@ -48,14 +48,14 @@ void cleanupLoadedObjecthclBendLinkConstraintSetLink()
 namespace ns_cleanupLoadedObjecthclBendLinkConstraintSet {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hclBendLinkConstraintSet;
 
-struct Object
+struct hclBendLinkConstraintSet
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthclBendLinkConstraintSet(Object* p)
+void cleanupLoadedObjecthclBendLinkConstraintSet(hclBendLinkConstraintSet* p)
 {
     p->vf0(0);
 }
@@ -209,11 +209,11 @@ void hclBendLinkConstraintSet_operator_delete(void* p, hk_size_t nbytes)
 // @f4 0x141df45f0
 namespace ns_hclBendLinkConstraintSet_scalar_deleting_dtor {
 // Reference: saved FNV hkawaveletcompressedanimationclass.cpp ClearAndNotify; own task0851 allocator/TLS helper. Target stride20, prefix20, base and fallbacksize30.
-struct Allocator {virtual void slot0();virtual void slot1();virtual void slot2();virtual void slot3();virtual void ReturnMemory(void*,unsigned);};extern Allocator hkContainerHeapAllocator_s_alloc;
+struct hkMemoryAllocator {virtual void slot0();virtual void blockAlloc();virtual void blockFree();virtual void bufAlloc();virtual void ReturnMemory(void*,unsigned);};extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 struct Link {unsigned a,b,c,d,e;};
-struct Array {Link* data;int count;unsigned capacity;void Clear(Allocator* allocator){unsigned cap=capacity;count=0;if((cap&0x80000000)==0)allocator->ReturnMemory(data,(cap&0x3fffffff)*sizeof(Link));data=0;capacity=0x80000000;}};
+struct Array {Link* data;int count;unsigned capacity;void Clear(hkMemoryAllocator* allocator){unsigned cap=capacity;count=0;if((cap&0x80000000)==0)allocator->ReturnMemory(data,(cap&0x3fffffff)*sizeof(Link));data=0;capacity=0x80000000;}};
 extern unsigned hkMemoryRouter_s_memoryRouter;extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned);
-struct Callback{virtual void slot0();virtual void slot1();virtual void Notify(void*,unsigned);};
+struct Callback{virtual void slot0();virtual void blockAlloc();virtual void Notify(void*,unsigned);};
 struct ThreadData{
 void* field0;
 void* field8;

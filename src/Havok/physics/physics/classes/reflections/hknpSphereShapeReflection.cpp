@@ -25,15 +25,15 @@ void finishLoadedObjecthknpSphereShape(void* object)
 
 // @f4 0x141de92a0
 namespace ns_cleanupLoadedObjecthknpSphereShape {
-struct Object;
+struct hknpSphereShape;
 
-struct Object
+struct hknpSphereShape
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthknpSphereShape(Object* p)
+void cleanupLoadedObjecthknpSphereShape(hknpSphereShape* p)
 {
     p->vf0(0);
 }

@@ -1067,12 +1067,12 @@ namespace ns_BSTScatterTableKernel_GetAt_AnimationSpeedInformation {
 // The table is a private stand-in of BSTScatterTable (field names after CommonLibF4 BSTHashMap.h); the counted object
 // and its pointer are private stand-ins (BSTSmartPointer-style: the last release deletes the object).
 
-class RefCounted
+class AnimationSpeedContour
 {
 public:
-    virtual ~RefCounted();
+    virtual ~AnimationSpeedContour();
 
-    long refCount;
+    long uiRefCount;
 };
 
 template <class T>
@@ -1085,9 +1085,9 @@ public:
         if (ptr != old)
         {
             if (ptr)
-                _InterlockedIncrement(&ptr->refCount);
+                _InterlockedIncrement(&ptr->uiRefCount);
             _ptr = ptr;
-            if (old && _InterlockedDecrement(&old->refCount) == 0)
+            if (old && _InterlockedDecrement(&old->uiRefCount) == 0)
                 delete old;
         }
         return *this;
@@ -1104,11 +1104,11 @@ public:
     struct Entry
     {
         uint64_t key;
-        CountedPointer<RefCounted> value;
+        CountedPointer<AnimationSpeedContour> value;
         Entry* next;
     };
 
-    bool BSTScatterTableKernel_GetAt_AnimationSpeedInformation(Entry* table, uint32_t hash, const uint64_t& key, CountedPointer<RefCounted>& value) const;
+    bool BSTScatterTableKernel_GetAt_AnimationSpeedInformation(Entry* table, uint32_t hash, const uint64_t& key, CountedPointer<AnimationSpeedContour>& value) const;
 
     unsigned char unknown000[4];
     uint32_t capacity;
@@ -1118,7 +1118,7 @@ public:
 };
 
 bool ScatterTable::BSTScatterTableKernel_GetAt_AnimationSpeedInformation(Entry* apTable, uint32_t auiHashValue, const uint64_t& aKey,
-                                 CountedPointer<RefCounted>& aValue) const
+                                 CountedPointer<AnimationSpeedContour>& aValue) const
 {
     Entry* result = 0;
     if (apTable)
@@ -1312,19 +1312,19 @@ void BSTScatterTableBase_KillTable_BSTSmartPointer_AnimationSpeedContour(HashTab
 
 // @f4 0x1416ece20
 namespace ns_LoadStringHelper_BSStaticStringT_260 {
-class Stream
+class NiBinaryStream
 {
 public:
     virtual void v00();
     virtual void v01();
-    virtual void v02();
-    virtual void v03();
-    virtual void v04();
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
     virtual int64_t Read(void* buffer, uint64_t size);     // +0x28
 
     void LoadStringHelper_BSStaticStringT_260(void* out);
 
-    int64_t position;                                      // 0x08
+    int64_t m_uiAbsoluteCurrentPos;                                      // 0x08
 };
 
 struct ScrapBuffer
@@ -1339,10 +1339,10 @@ void MemoryManager_AutoScrapBuffer_ctor_uint64(ScrapBuffer* self, uint32_t size,
 void BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(void* out, const char* text) throw();
 extern const char str_empty[];
 
-void Stream::LoadStringHelper_BSStaticStringT_260(void* arString)
+void NiBinaryStream::LoadStringHelper_BSStaticStringT_260(void* arString)
 {
     uint8_t length = 0;
-    position += Read(&length, 1);
+    m_uiAbsoluteCurrentPos += Read(&length, 1);
     if (!length)
     {
         BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(arString, str_empty);
@@ -1352,7 +1352,7 @@ void Stream::LoadStringHelper_BSStaticStringT_260(void* arString)
     MemoryManager_AutoScrapBuffer_ctor_uint64(&stringBuffer, length, 8);
     char* data = (char*)stringBuffer.data;
     uint32_t n = length;
-    position += Read(data, n);
+    m_uiAbsoluteCurrentPos += Read(data, n);
     BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(arString, data);
     MemoryManager_AutoScrapBuffer_dtor(&stringBuffer);
 }
@@ -1439,22 +1439,22 @@ void NiStreamLoadBinary_char_uint(NiBinaryStream* binstream, void* value, unsign
 // @f4 0x1416ed000
 namespace ns_NiStreamLoadBinary_unsigned_char_NiBinaryStream {
 // A byte stream.  src: reasoned name
-struct Stream {
+struct NiBinaryStream {
     virtual void Unknown00();
     virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
     virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x28
-    uint64_t position;
+    uint64_t m_uiAbsoluteCurrentPos;
 
     void NiStreamLoadBinary_unsigned_char_NiBinaryStream(void* buffer);
 };
 
 // Reads 1 bytes and moves on by what was read.
-void Stream::NiStreamLoadBinary_unsigned_char_NiBinaryStream(void* value)
+void NiBinaryStream::NiStreamLoadBinary_unsigned_char_NiBinaryStream(void* value)
 {
-    position += Read(value, 1);
+    m_uiAbsoluteCurrentPos += Read(value, 1);
 }
 }   // namespace ns_NiStreamLoadBinary_unsigned_char_NiBinaryStream
 
@@ -1481,23 +1481,23 @@ void NiStreamSaveBinary_char(NiBinaryStream* binstream, const void* value, unsig
 // @f4 0x1416ed040
 namespace ns_NiStreamSaveBinary_unsigned_char_NiBinaryStream {
 // A byte stream.  src: reasoned name
-struct Stream {
+struct NiBinaryStream {
     virtual void Unknown00();
     virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
+    virtual void DoRead();
     virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x30
-    uint64_t position;
+    uint64_t m_uiAbsoluteCurrentPos;
 
     void NiStreamSaveBinary_unsigned_char_NiBinaryStream(void* buffer);
 };
 
 // Reads 1 bytes and moves on by what was read.
-void Stream::NiStreamSaveBinary_unsigned_char_NiBinaryStream(void* value)
+void NiBinaryStream::NiStreamSaveBinary_unsigned_char_NiBinaryStream(void* value)
 {
-    position += Read(value, 1);
+    m_uiAbsoluteCurrentPos += Read(value, 1);
 }
 }   // namespace ns_NiStreamSaveBinary_unsigned_char_NiBinaryStream
 
@@ -1999,14 +1999,14 @@ void BSTScatterTableEntry_dtor_AnimationSpeedContour(NamedResource* resource)
 // @f4 0x1416edae0
 namespace ns_BSTSmartPointer_operator_assign_AnimationSpeedInformation {
 // A reference-counted object; slot 0 is its deleting destructor.
-struct RefCounted {
+struct AnimationSpeedContour {
     virtual void DeleteThis(uint32_t flags);
-    long refCount;  // 08
+    long uiRefCount;  // 08
 };
 
 // NiPointer / BSTSmartPointer.
 struct SmartPointer {
-    RefCounted* object;
+    AnimationSpeedContour* object;
 
     SmartPointer* BSTSmartPointer_operator_assign_AnimationSpeedInformation(const SmartPointer& other);
 };
@@ -2014,16 +2014,16 @@ struct SmartPointer {
 // operator=: take a reference to the other pointer's object and release the old one.
 SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_AnimationSpeedInformation(const SmartPointer& aRhs)
 {
-    RefCounted* newObject = aRhs.object;
-    RefCounted* oldObject = object;
+    AnimationSpeedContour* newObject = aRhs.object;
+    AnimationSpeedContour* oldObject = object;
     if (newObject != oldObject)
     {
         if (newObject != NULL)
         {
-            _InterlockedIncrement(&newObject->refCount);
+            _InterlockedIncrement(&newObject->uiRefCount);
         }
         object = newObject;
-        if (oldObject != NULL && _InterlockedDecrement(&oldObject->refCount) == 0)
+        if (oldObject != NULL && _InterlockedDecrement(&oldObject->uiRefCount) == 0)
         {
             oldObject->DeleteThis(1);
         }
@@ -2368,7 +2368,7 @@ void BSTTupleFloatAnimationSpeedInformationTypes_RequestedSpeedArray::Clear(bool
 
 // @f4 0x1416ee010
 namespace ns_BSTArray_Clear_AnimationSpeedContour {
-struct RefCounted
+struct AnimationSpeedContour
 {
     virtual void DeleteThis(uint32_t freeMemory);
     volatile long refCount;
@@ -2376,7 +2376,7 @@ struct RefCounted
 
 struct RefArray
 {
-    RefCounted** entries;
+    AnimationSpeedContour** entries;
     uint32_t unknown08;
     uint32_t unknown0c;
     uint32_t count;
@@ -2389,7 +2389,7 @@ void BSTArrayHeapAllocator_Deallocate(RefArray* array);
 // Releases every reference held by the array, optionally freeing its storage, and empties it.
 void RefArray::BSTArray_Clear_AnimationSpeedContour(bool abFreeMemory)
 {
-    RefCounted** entry = entries;
+    AnimationSpeedContour** entry = entries;
     if (entry)
     {
         if (count)
@@ -2397,7 +2397,7 @@ void RefArray::BSTArray_Clear_AnimationSpeedContour(bool abFreeMemory)
             size_t remaining = count;
             do
             {
-                RefCounted* object = *entry;
+                AnimationSpeedContour* object = *entry;
                 if (object && _InterlockedDecrement(&object->refCount) == 0)
                 {
                     object->DeleteThis(1);
@@ -2494,10 +2494,10 @@ void BSTScatterTableHeapAllocator_Deallocate_AnimationSpeedContour(void*, void* 
 
 // @f4 0x1416ee1c0
 namespace ns_BSTScatterTableKernel_DestructEntry_AnimationSpeedContour {
-struct RefCounted
+struct AnimationSpeedContour
 {
 	virtual void* Dtor(unsigned int auiFlags);
-	long iRefCount;
+	long uiRefCount;
 };
 
 class BSFixedString
@@ -2515,8 +2515,8 @@ inline void* operator new(unsigned __int64, void* apWhere) throw()
 void BSTScatterTableKernel_DestructEntry_AnimationSpeedContour(void** apEntry)
 {
 	apEntry[2] = 0;
-	RefCounted* pObject = static_cast<RefCounted*>(apEntry[1]);
-	if (pObject && !_InterlockedDecrement(&pObject->iRefCount))
+	AnimationSpeedContour* pObject = static_cast<AnimationSpeedContour*>(apEntry[1]);
+	if (pObject && !_InterlockedDecrement(&pObject->uiRefCount))
 		pObject->Dtor(1);
 	reinterpret_cast<BSFixedString*>(apEntry)->~BSFixedString();
 }
@@ -2592,7 +2592,7 @@ namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBS
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationSpeedInformation_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
@@ -2622,7 +2622,7 @@ namespace ns_BSTScatterTableKernel_GetAt_AnimationSpeedInformation_2 {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_AnimationSpeedInformation_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)

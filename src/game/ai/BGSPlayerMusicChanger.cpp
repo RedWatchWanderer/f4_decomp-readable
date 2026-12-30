@@ -47,14 +47,14 @@ bool BGSPlayerMusicChanger_lambda_4b841932_operator_call(void* context, ManagedO
 
 // @f4 0x140e90030
 namespace ns_BGSPlayerMusicChanger_ProcessEvent_BGSActorDeathEvent {
-struct HandleObject
+struct NiRefObject
 {
-    virtual ~HandleObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
-    long references;
+    long m_uiRefCount;
     void release()
     {
-        if ((_InterlockedDecrement(&references) & 0x3ff) == 0)
+        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
             DeleteThis();
     }
 };
@@ -62,7 +62,7 @@ struct HandleObject
 struct Ref
 {
     char pad00[0x20];
-    HandleObject handle;
+    NiRefObject handle;
 };
 
 

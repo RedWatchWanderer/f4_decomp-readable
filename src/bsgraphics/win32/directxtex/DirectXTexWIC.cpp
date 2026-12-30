@@ -230,13 +230,13 @@ struct _GUID { uint32_t Data1; uint16_t Data2; uint16_t Data3; uint8_t Data4[8];
 typedef _GUID GUID;
 enum DXGI_FORMAT { DXGI_FORMAT_UNKNOWN = 0 };
 
-struct IUnknownStandIn {  // src: reasoned
+struct IUnknown {  // src: reasoned
   virtual long QueryInterface(const GUID& riid, void** ppv) = 0;
   virtual unsigned long AddRef() = 0;
   virtual unsigned long Release() = 0;
 };
-struct IWICBitmapFrameDecode : public IUnknownStandIn {};
-struct IWICStream : public IUnknownStandIn {
+struct IWICBitmapFrameDecode : public IUnknown {};
+struct IWICStream : public IUnknown {
   virtual long Read() = 0;
   virtual long Write() = 0;
   virtual long Seek() = 0;
@@ -252,7 +252,7 @@ struct IWICStream : public IUnknownStandIn {
   virtual long InitializeFromFilename() = 0;
   virtual long InitializeFromMemory(uint8_t* buffer, unsigned int size) = 0;
 };
-struct IWICBitmapDecoder : public IUnknownStandIn {
+struct IWICBitmapDecoder : public IUnknown {
   virtual long QueryCapability() = 0;
   virtual long Initialize() = 0;
   virtual long GetContainerFormat() = 0;
@@ -265,7 +265,7 @@ struct IWICBitmapDecoder : public IUnknownStandIn {
   virtual long GetFrameCount() = 0;
   virtual long GetFrame(unsigned int index, IWICBitmapFrameDecode** frame) = 0;
 };
-struct IWICImagingFactory : public IUnknownStandIn {
+struct IWICImagingFactory : public IUnknown {
   virtual long CreateDecoderFromFilename() = 0;
   virtual long CreateDecoderFromStream(IWICStream* stream, const GUID* vendor, int options,
                                        IWICBitmapDecoder** decoder) = 0;
@@ -382,13 +382,13 @@ struct _GUID { uint32_t Data1; uint16_t Data2; uint16_t Data3; uint8_t Data4[8];
 typedef _GUID GUID;
 enum DXGI_FORMAT { DXGI_FORMAT_UNKNOWN = 0 };
 
-struct IUnknownStandIn {  // src: reasoned
+struct IUnknown {  // src: reasoned
   virtual long QueryInterface(const GUID& riid, void** ppv) = 0;
   virtual unsigned long AddRef() = 0;
   virtual unsigned long Release() = 0;
 };
-struct IWICBitmapFrameDecode : public IUnknownStandIn {};
-struct IWICStream : public IUnknownStandIn {
+struct IWICBitmapFrameDecode : public IUnknown {};
+struct IWICStream : public IUnknown {
   virtual long Read() = 0;
   virtual long Write() = 0;
   virtual long Seek() = 0;
@@ -404,7 +404,7 @@ struct IWICStream : public IUnknownStandIn {
   virtual long InitializeFromFilename() = 0;
   virtual long InitializeFromMemory(uint8_t* buffer, unsigned int size) = 0;
 };
-struct IWICBitmapDecoder : public IUnknownStandIn {
+struct IWICBitmapDecoder : public IUnknown {
   virtual long QueryCapability() = 0;
   virtual long Initialize() = 0;
   virtual long GetContainerFormat() = 0;
@@ -417,7 +417,7 @@ struct IWICBitmapDecoder : public IUnknownStandIn {
   virtual long GetFrameCount() = 0;
   virtual long GetFrame(unsigned int index, IWICBitmapFrameDecode** frame) = 0;
 };
-struct IWICImagingFactory : public IUnknownStandIn {
+struct IWICImagingFactory : public IUnknown {
   virtual long CreateDecoderFromFilename(const wchar_t* filename, const GUID* vendor, unsigned long access,
                                          int options, IWICBitmapDecoder** decoder) = 0;
   virtual long CreateDecoderFromStream(IWICStream* stream, const GUID* vendor, int options,
@@ -1848,15 +1848,15 @@ struct _GUID { uint32_t Data1; uint16_t Data2; uint16_t Data3; uint8_t Data4[8];
 typedef _GUID GUID;
 enum DXGI_FORMAT { DXGI_FORMAT_UNKNOWN = 0 };
 
-struct IUnknownStandIn {  // src: reasoned
+struct IUnknown {  // src: reasoned
   virtual long QueryInterface(const GUID& riid, void** ppv) = 0;
   virtual unsigned long AddRef() = 0;
   virtual unsigned long Release() = 0;
 };
-struct IStream : public IUnknownStandIn {};
-struct IPropertyBag2 : public IUnknownStandIn {};
-struct IWICBitmapFrameEncode : public IUnknownStandIn {};
-struct IWICBitmapEncoderInfo : public IUnknownStandIn {
+struct IStream : public IUnknown {};
+struct IPropertyBag2 : public IUnknown {};
+struct IWICBitmapFrameEncode : public IUnknown {};
+struct IWICBitmapEncoderInfo : public IUnknown {
   virtual long GetComponentType() = 0;
   virtual long GetCLSID() = 0;
   virtual long GetSigningStatus() = 0;
@@ -1877,7 +1877,7 @@ struct IWICBitmapEncoderInfo : public IUnknownStandIn {
   virtual long DoesSupportLossless() = 0;
   virtual long DoesSupportMultiframe(int* supportsMultiframe) = 0;
 };
-struct IWICBitmapEncoder : public IUnknownStandIn {
+struct IWICBitmapEncoder : public IUnknown {
   virtual long Initialize(IStream* stream, int cacheOption) = 0;
   virtual long GetContainerFormat() = 0;
   virtual long GetEncoderInfo(IWICBitmapEncoderInfo** info) = 0;
@@ -1888,7 +1888,7 @@ struct IWICBitmapEncoder : public IUnknownStandIn {
   virtual long CreateNewFrame(IWICBitmapFrameEncode** frame, IPropertyBag2** options) = 0;
   virtual long Commit() = 0;
 };
-struct IWICImagingFactory : public IUnknownStandIn {
+struct IWICImagingFactory : public IUnknown {
   virtual long CreateDecoderFromFilename() = 0;
   virtual long CreateDecoderFromStream() = 0;
   virtual long CreateDecoderFromFileHandle() = 0;
@@ -1956,18 +1956,18 @@ long DirectX_EncodeMultiframe(const DirectX::Image* images, size_t nimages, unsi
 
 // @f4 0x141d3e920
 namespace ns_ScopedObject_IPropertyBag2_dtor {
-struct Virtual3
+struct IUnknown
 {
-	virtual void F0();
-	virtual void F1();
-	virtual void F2();
+	virtual void QueryInterface();
+	virtual void AddRef();
+	virtual void Release();
 };
 
-void ScopedObject_IPropertyBag2_dtor(Virtual3** apObject)
+void ScopedObject_IPropertyBag2_dtor(IUnknown** apObject)
 {
 	if (*apObject)
 	{
-		(*apObject)->F2();
+		(*apObject)->Release();
 		*apObject = 0;
 	}
 }
@@ -1975,18 +1975,18 @@ void ScopedObject_IPropertyBag2_dtor(Virtual3** apObject)
 
 // @f4 0x141d3e950
 namespace ns_ScopedObject_IStream_dtor {
-struct Virtual3
+struct IUnknown
 {
-	virtual void F0();
-	virtual void F1();
-	virtual void F2();
+	virtual void QueryInterface();
+	virtual void AddRef();
+	virtual void Release();
 };
 
-void ScopedObject_IStream_dtor(Virtual3** apObject)
+void ScopedObject_IStream_dtor(IUnknown** apObject)
 {
 	if (*apObject)
 	{
-		(*apObject)->F2();
+		(*apObject)->Release();
 		*apObject = 0;
 	}
 }
@@ -1994,18 +1994,18 @@ void ScopedObject_IStream_dtor(Virtual3** apObject)
 
 // @f4 0x141d3e980
 namespace ns_ScopedObject_IWICBitmap_dtor {
-struct Virtual3
+struct IUnknown
 {
-	virtual void F0();
-	virtual void F1();
-	virtual void F2();
+	virtual void QueryInterface();
+	virtual void AddRef();
+	virtual void Release();
 };
 
-void ScopedObject_IWICBitmap_dtor(Virtual3** apObject)
+void ScopedObject_IWICBitmap_dtor(IUnknown** apObject)
 {
 	if (*apObject)
 	{
-		(*apObject)->F2();
+		(*apObject)->Release();
 		*apObject = 0;
 	}
 }
@@ -2057,18 +2057,18 @@ void RefOwner::ScopedObject_IWICBitmapEncoder_dtor() {
 
 // @f4 0x141d3ea10
 namespace ns_ScopedObject_IWICBitmapEncoderInfo_dtor {
-struct Virtual3
+struct IUnknown
 {
-	virtual void F0();
-	virtual void F1();
-	virtual void F2();
+	virtual void QueryInterface();
+	virtual void AddRef();
+	virtual void Release();
 };
 
-void ScopedObject_IWICBitmapEncoderInfo_dtor(Virtual3** apObject)
+void ScopedObject_IWICBitmapEncoderInfo_dtor(IUnknown** apObject)
 {
 	if (*apObject)
 	{
-		(*apObject)->F2();
+		(*apObject)->Release();
 		*apObject = 0;
 	}
 }
@@ -2076,18 +2076,18 @@ void ScopedObject_IWICBitmapEncoderInfo_dtor(Virtual3** apObject)
 
 // @f4 0x141d3ea40
 namespace ns_ScopedObject_IWICBitmapFrameDecode_dtor {
-struct Virtual3
+struct IUnknown
 {
-	virtual void F0();
-	virtual void F1();
-	virtual void F2();
+	virtual void QueryInterface();
+	virtual void AddRef();
+	virtual void Release();
 };
 
-void ScopedObject_IWICBitmapFrameDecode_dtor(Virtual3** apObject)
+void ScopedObject_IWICBitmapFrameDecode_dtor(IUnknown** apObject)
 {
 	if (*apObject)
 	{
-		(*apObject)->F2();
+		(*apObject)->Release();
 		*apObject = 0;
 	}
 }
@@ -2095,18 +2095,18 @@ void ScopedObject_IWICBitmapFrameDecode_dtor(Virtual3** apObject)
 
 // @f4 0x141d3ea70
 namespace ns_ScopedObject_IWICBitmapFrameEncode_dtor {
-struct Virtual3
+struct IUnknown
 {
-	virtual void F0();
-	virtual void F1();
-	virtual void F2();
+	virtual void QueryInterface();
+	virtual void AddRef();
+	virtual void Release();
 };
 
-void ScopedObject_IWICBitmapFrameEncode_dtor(Virtual3** apObject)
+void ScopedObject_IWICBitmapFrameEncode_dtor(IUnknown** apObject)
 {
 	if (*apObject)
 	{
-		(*apObject)->F2();
+		(*apObject)->Release();
 		*apObject = 0;
 	}
 }
@@ -2114,18 +2114,18 @@ void ScopedObject_IWICBitmapFrameEncode_dtor(Virtual3** apObject)
 
 // @f4 0x141d3eaa0
 namespace ns_ScopedObject_IWICBitmapScaler_dtor {
-struct Virtual3
+struct IUnknown
 {
-	virtual void F0();
-	virtual void F1();
-	virtual void F2();
+	virtual void QueryInterface();
+	virtual void AddRef();
+	virtual void Release();
 };
 
-void ScopedObject_IWICBitmapScaler_dtor(Virtual3** apObject)
+void ScopedObject_IWICBitmapScaler_dtor(IUnknown** apObject)
 {
 	if (*apObject)
 	{
-		(*apObject)->F2();
+		(*apObject)->Release();
 		*apObject = 0;
 	}
 }
@@ -2133,18 +2133,18 @@ void ScopedObject_IWICBitmapScaler_dtor(Virtual3** apObject)
 
 // @f4 0x141d3ead0
 namespace ns_ScopedObject_IWICFormatConverter_dtor {
-struct Virtual3
+struct IUnknown
 {
-	virtual void F0();
-	virtual void F1();
-	virtual void F2();
+	virtual void QueryInterface();
+	virtual void AddRef();
+	virtual void Release();
 };
 
-void ScopedObject_IWICFormatConverter_dtor(Virtual3** apObject)
+void ScopedObject_IWICFormatConverter_dtor(IUnknown** apObject)
 {
 	if (*apObject)
 	{
-		(*apObject)->F2();
+		(*apObject)->Release();
 		*apObject = 0;
 	}
 }

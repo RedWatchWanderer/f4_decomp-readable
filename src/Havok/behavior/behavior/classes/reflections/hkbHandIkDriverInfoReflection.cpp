@@ -56,15 +56,15 @@ void finishLoadedObjecthkbHandIkDriverInfo(void* p)
 
 // @f4 0x1419b5880
 namespace ns_cleanupLoadedObjecthkbHandIkDriverInfo {
-struct Object;
+struct hkbHandIkDriverInfo;
 
-struct Object
+struct hkbHandIkDriverInfo
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthkbHandIkDriverInfo(Object* p)
+void cleanupLoadedObjecthkbHandIkDriverInfo(hkbHandIkDriverInfo* p)
 {
     p->vf0(0);
 }
@@ -128,9 +128,9 @@ class hkContainerHeapAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 
@@ -233,16 +233,16 @@ struct Hand
     void* threadState;
 };
 
-struct Dispatcher
+struct hkMemoryAllocator
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10(void* data, uint32_t size);
+    virtual void blockAlloc();
+    virtual void blockFree(void* data, uint32_t size);
 };
 
 struct ThreadContext
 {
-    uint64_t unk00;
+    uint64_t m_data;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
@@ -253,7 +253,7 @@ struct ThreadContext
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    Dispatcher* dispatcher;
+    hkMemoryAllocator* dispatcher;
 };
 
 Hand* hkbHandIkDriverInfo_Hand_scalar_deleting_dtor(Hand* task, uint32_t flags)
@@ -263,8 +263,8 @@ Hand* hkbHandIkDriverInfo_Hand_scalar_deleting_dtor(Hand* task, uint32_t flags)
     if ((flags & 1) != 0 && task != 0)
     {
         ThreadContext* context = (ThreadContext*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        Dispatcher* dispatcher = context->dispatcher;
-        dispatcher->unk10(task, 0x60);
+        hkMemoryAllocator* dispatcher = context->dispatcher;
+        dispatcher->blockFree(task, 0x60);
     }
 
     return task;
@@ -277,15 +277,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkbHandIkDriverInfo_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {

@@ -18,14 +18,14 @@ void finishLoadedObjectBSDecomposeVectorModifier(void* apThis)
 namespace ns_cleanupLoadedObjectBSDecomposeVectorModifier {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct BSDecomposeVectorModifier;
 
-struct Object
+struct BSDecomposeVectorModifier
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjectBSDecomposeVectorModifier(Object* p)
+void cleanupLoadedObjectBSDecomposeVectorModifier(BSDecomposeVectorModifier* p)
 {
     p->vf0(0);
 }

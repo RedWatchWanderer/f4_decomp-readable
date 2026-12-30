@@ -112,7 +112,7 @@ extern char* BSGraphics_pDefaultContext;
 
 class RenderTarget {};
 
-class ScaleformHAL {
+class HAL {
 public:
     virtual void pad0() = 0;
     virtual void pad1() = 0;
@@ -136,7 +136,7 @@ public:
 class BSScaleformRenderer : public BSTEventSource<SFRendererInitializedEvent> {
 public:
     ScaleformPtr<RenderTarget> spRenderer;       // 0x58
-    ScaleformPtr<ScaleformHAL> spRenderConfig;            // 0x60
+    ScaleformPtr<HAL> spRenderConfig;            // 0x60
     ScaleformPtr<RenderTarget> spTextureManager; // 0x68
     RenderTarget* pRenderTargets[100];           // 0x70
     bool bInitialized;                                    // 0x390
@@ -507,103 +507,103 @@ namespace ns_BSScaleformRenderer_LostDevice {
 // entry at byte offset 0x308 (index 97) is the routine invoked here.
 struct HAL {
     virtual void slot00() = 0;
-    virtual void slot01() = 0;
-    virtual void slot02() = 0;
-    virtual void slot03() = 0;
-    virtual void slot04() = 0;
-    virtual void slot05() = 0;
-    virtual void slot06() = 0;
-    virtual void slot07() = 0;
-    virtual void slot08() = 0;
-    virtual void slot09() = 0;
-    virtual void slot10() = 0;
-    virtual void slot11() = 0;
-    virtual void slot12() = 0;
+    virtual void initHAL() = 0;
+    virtual void initMatrices() = 0;
+    virtual void shutdownHAL() = 0;
+    virtual void IsInitialized() = 0;
+    virtual void BeginFrame() = 0;
+    virtual void EndFrame() = 0;
+    virtual void FinishFrame() = 0;
+    virtual void Flush() = 0;
+    virtual void BeginScene() = 0;
+    virtual void EndScene() = 0;
+    virtual void beginDisplay() = 0;
+    virtual void endDisplay() = 0;
     virtual void slot13() = 0;
     virtual void slot14() = 0;
-    virtual void slot15() = 0;
-    virtual void slot16() = 0;
-    virtual void slot17() = 0;
-    virtual void slot18() = 0;
-    virtual void slot19() = 0;
-    virtual void slot20() = 0;
+    virtual void CalcHWViewMatrix() = 0;
+    virtual void GetOrientationMatrix() = 0;
+    virtual void updateViewport() = 0;
+    virtual void clearSolidRectangle() = 0;
+    virtual void GetRenderBufferManager() = 0;
+    virtual void GetDefaultRenderTarget() = 0;
     virtual void slot21() = 0;
-    virtual void slot22() = 0;
-    virtual void slot23() = 0;
-    virtual void slot24() = 0;
-    virtual void slot25() = 0;
-    virtual void slot26() = 0;
-    virtual void slot27() = 0;
-    virtual void slot28() = 0;
-    virtual void slot29() = 0;
-    virtual void slot30() = 0;
-    virtual void slot31() = 0;
-    virtual void slot32() = 0;
-    virtual void slot33() = 0;
-    virtual void slot34() = 0;
-    virtual void slot35() = 0;
-    virtual void slot36() = 0;
-    virtual void slot37() = 0;
-    virtual void slot38() = 0;
-    virtual void slot39() = 0;
-    virtual void slot40() = 0;
-    virtual void slot41() = 0;
-    virtual void slot42() = 0;
-    virtual void slot43() = 0;
-    virtual void slot44() = 0;
-    virtual void slot45() = 0;
-    virtual void slot46() = 0;
-    virtual void slot47() = 0;
-    virtual void slot48() = 0;
-    virtual void slot49() = 0;
-    virtual void slot50() = 0;
-    virtual void slot51() = 0;
-    virtual void slot52() = 0;
-    virtual void slot53() = 0;
-    virtual void slot54() = 0;
-    virtual void slot55() = 0;
-    virtual void slot56() = 0;
-    virtual void slot57() = 0;
-    virtual void slot58() = 0;
-    virtual void slot59() = 0;
-    virtual void slot60() = 0;
-    virtual void slot61() = 0;
-    virtual void slot62() = 0;
-    virtual void slot63() = 0;
-    virtual void slot64() = 0;
-    virtual void slot65() = 0;
-    virtual void slot66() = 0;
-    virtual void slot67() = 0;
-    virtual void slot68() = 0;
-    virtual void slot69() = 0;
-    virtual void slot70() = 0;
-    virtual void slot71() = 0;
-    virtual void slot72() = 0;
-    virtual void slot73() = 0;
-    virtual void slot74() = 0;
-    virtual void slot75() = 0;
-    virtual void slot76() = 0;
-    virtual void slot77() = 0;
-    virtual void slot78() = 0;
-    virtual void slot79() = 0;
+    virtual void CreateTempRenderTarget() = 0;
+    virtual void SetRenderTarget() = 0;
+    virtual void PushRenderTarget() = 0;
+    virtual void PopRenderTarget() = 0;
+    virtual void createDefaultRenderBuffer() = 0;
+    virtual void destroyRenderBuffers() = 0;
+    virtual void CreatePrimitiveFill() = 0;
+    virtual void IsPrepassRequired() = 0;
+    virtual void SetDisplayPass() = 0;
+    virtual void GetDisplayPass() = 0;
+    virtual void DrawBundleEntries() = 0;
+    virtual void Draw() = 0;
+    virtual void DrawProcessedPrimitive() = 0;
+    virtual void DrawProcessedComplexMeshes() = 0;
+    virtual void PushMask_BeginSubmit() = 0;
+    virtual void EndMaskSubmit() = 0;
+    virtual void PopMask() = 0;
+    virtual void PushBlendMode() = 0;
+    virtual void PopBlendMode() = 0;
+    virtual void applyBlendModeEnable() = 0;
+    virtual void applyBlendModeImpl() = 0;
+    virtual void applyBlendModeEnableImpl() = 0;
+    virtual void shouldRenderTargetBlend() = 0;
+    virtual void IsRasterModeSupported() = 0;
+    virtual void PrepareCacheable() = 0;
+    virtual void PushFilters() = 0;
+    virtual void PopFilters() = 0;
+    virtual void drawUncachedFilter() = 0;
+    virtual void drawCachedFilter() = 0;
+    virtual void DrawableCommandGetFlags() = 0;
+    virtual void DrawableCxform() = 0;
+    virtual void DrawableCompare() = 0;
+    virtual void DrawableCopyChannel() = 0;
+    virtual void DrawableMerge() = 0;
+    virtual void DrawableCopyPixels() = 0;
+    virtual void DrawablePaletteMap() = 0;
+    virtual void DrawableCopyback() = 0;
+    virtual void GetStats() = 0;
+    virtual void GetEvent() = 0;
+    virtual void GetTextureManager() = 0;
+    virtual void GetMeshCache() = 0;
+    virtual void GetRQCacheInterface() = 0;
+    virtual void GetRQProcessor() = 0;
+    virtual void GetRenderSync() = 0;
+    virtual void MapVertexFormat() = 0;
+    virtual void GetMaximumBatchCount() = 0;
+    virtual void SetStereoImpl() = 0;
+    virtual void SetStereoParams() = 0;
+    virtual void SetStereoDisplay() = 0;
+    virtual void GetViewportScaling() = 0;
+    virtual void PushUserData() = 0;
+    virtual void PopUserData() = 0;
+    virtual void shouldRenderFilters() = 0;
+    virtual void drawScreenQuad() = 0;
+    virtual void profilerApplyUniform() = 0;
+    virtual void profilerDrawCacheablePrimArea() = 0;
+    virtual void applyDepthStencilMode() = 0;
+    virtual void checkDepthStencilBufferCaps() = 0;
     virtual void slot80() = 0;
     virtual void slot81() = 0;
-    virtual void slot82() = 0;
-    virtual void slot83() = 0;
-    virtual void slot84() = 0;
-    virtual void slot85() = 0;
-    virtual void slot86() = 0;
-    virtual void slot87() = 0;
-    virtual void slot88() = 0;
+    virtual void beginMaskDisplay() = 0;
+    virtual void endMaskDisplay() = 0;
+    virtual void applyRasterModeImpl() = 0;
+    virtual void drawFilter() = 0;
+    virtual void drawBlendPrimitive() = 0;
+    virtual void setBatchUnitSquareVertexStream() = 0;
+    virtual void setBatchUnitSquareVertexStreamPerDraw() = 0;
     virtual void slot89() = 0;
     virtual void slot90() = 0;
-    virtual void slot91() = 0;
-    virtual void slot92() = 0;
-    virtual void slot93() = 0;
-    virtual void slot94() = 0;
-    virtual void slot95() = 0;
-    virtual void slot96() = 0;
-    virtual void slot97() = 0;
+    virtual void setLinearStreamSource() = 0;
+    virtual void setInstancedStreamSource() = 0;
+    virtual void drawPrimitive() = 0;
+    virtual void drawIndexedPrimitive() = 0;
+    virtual void drawIndexedInstanced() = 0;
+    virtual void InitHAL() = 0;
+    virtual void ShutdownHAL() = 0;
 };
 
 struct BSScaleformRenderer {
@@ -615,7 +615,7 @@ struct BSScaleformRenderer {
 };
 
 void BSScaleformRenderer::LostDevice() {
-    spRenderConfig->slot97();
+    spRenderConfig->ShutdownHAL();
     bInitialized = false;
 }
 }   // namespace ns_BSScaleformRenderer_LostDevice
@@ -1264,7 +1264,7 @@ void Scaleform_Render_HALInitParams_dtor(HALInitParams* self) {
 // @f4 0x14204e590
 namespace ns_Scaleform_Render_ImageData_dtor {
 uint64_t Scaleform_Render_ImageData_freePlanes();
-class DispatchInterface_2b {
+class MemoryHeap {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -1295,7 +1295,7 @@ uint64_t Scaleform_Render_ImageData_dtor(uint64_t self)
         return callResult1;
     }
     const uint64_t value4 = Scaleform_Memory_pGlobalHeap;
-    return reinterpret_cast<DispatchInterface_2b*>(value4)->Invoke(value2);
+    return reinterpret_cast<MemoryHeap*>(value4)->Invoke(value2);
 }
 }   // namespace ns_Scaleform_Render_ImageData_dtor
 
@@ -1303,7 +1303,7 @@ uint64_t Scaleform_Render_ImageData_dtor(uint64_t self)
 namespace ns_Scaleform_Render_D3D1x_MappedTexture_dtor {
 extern void* Scaleform_Render_MappedTextureBase_vftable[]; // ??_7MappedTextureBase@Render@Scaleform@@6B@
 
-struct Allocator
+struct MemoryHeap
 {
     virtual void unk00();
     virtual void unk01();
@@ -1320,7 +1320,7 @@ struct Allocator
     virtual void Free(void* block); // slot 12
 };
 
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // A block with its reference count first.
 struct Palette
@@ -1364,7 +1364,7 @@ void MappedTexture::Scaleform_Render_D3D1x_MappedTexture_dtor()
 namespace ns_Scaleform_Render_MappedTextureBase_dtor {
 extern void* Scaleform_Render_MappedTextureBase_vftable[]; // ??_7MappedTextureBase@Render@Scaleform@@6B@
 
-struct Allocator
+struct MemoryHeap
 {
     virtual void unk00();
     virtual void unk01();
@@ -1381,7 +1381,7 @@ struct Allocator
     virtual void Free(void* block); // slot 12
 };
 
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // A block with its reference count first.
 struct Palette
@@ -1426,10 +1426,10 @@ namespace ns_Scaleform_Render_D3D1x_RenderTargetData_dtor {
 extern const unsigned char Scaleform_Render_RenderBuffer_RenderTargetData_vftable[];
 extern const unsigned char Scaleform_Render_D3D1x_RenderTargetData_vftable[];
 
-class RefCounted
+class RenderBuffer
 {
 public:
-    virtual ~RefCounted() {}
+    virtual ~RenderBuffer() {}
     virtual void AddRef() = 0;
     virtual void Release() = 0;
 };
@@ -1452,7 +1452,7 @@ namespace Scaleform
 {
 namespace Render
 {
-class DepthStencilBuffer : public RefCounted
+class DepthStencilBuffer : public RenderBuffer
 {
 };
 
@@ -1502,25 +1502,25 @@ Scaleform::D3D1x::RenderTargetData::~RenderTargetData()
 
 // @f4 0x14204e7c0
 namespace ns_Scaleform_Ptr_Scaleform_Render_DepthStencilBuffer_operator_assign_BSScaleformRenderer_Win32 {
-struct ManagedObject
+struct RenderBuffer
 {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
+    virtual void AddRef();
+    virtual void Release();
 };
 
 struct ObjectSlot
 {
-    ManagedObject* object;
+    RenderBuffer* object;
 };
 
-ObjectSlot* Scaleform_Ptr_Scaleform_Render_DepthStencilBuffer_operator_assign_BSScaleformRenderer_Win32(ObjectSlot* slot, ManagedObject* psrc)
+ObjectSlot* Scaleform_Ptr_Scaleform_Render_DepthStencilBuffer_operator_assign_BSScaleformRenderer_Win32(ObjectSlot* slot, RenderBuffer* psrc)
 {
     if (psrc)
-        psrc->unknown008();
-    ManagedObject* previous = slot->object;
+        psrc->AddRef();
+    RenderBuffer* previous = slot->object;
     if (previous)
-        previous->unknown010();
+        previous->Release();
     slot->object = psrc;
     return slot;
 }
@@ -1666,9 +1666,9 @@ ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_TextureManager_operator_ass
 
 // @f4 0x14204ea00
 namespace ns_BSScaleformTextureManager_scalar_deleting_dtor {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -1685,7 +1685,7 @@ struct Object
     virtual void vf12(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_Render_D3D1x_TextureManager_dtor(void*, int);
 
 void* BSScaleformTextureManager_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1892,41 +1892,41 @@ void* Scaleform_Render_D3D1x_RenderTargetData_scalar_deleting_dtor(RenderTargetD
 // @f4 0x14204eba0
 namespace ns_Scaleform_Render_RenderBuffer_RenderTargetData_scalar_deleting_dtor {
 struct RenderTargetData;
-struct DepthStencilBuffer;
-struct Object3;
+struct RenderBuffer;
+struct MemoryHeap;
 
 struct RenderTargetData
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    DepthStencilBuffer* pDepthStencilBuffer; // +0x10
+    RenderBuffer* pDepthStencilBuffer; // +0x10
 };
 
-struct DepthStencilBuffer
+struct RenderBuffer
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2(int);
+    virtual void AddRef();
+    virtual void Release(int);
 };
 
-struct Object3
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object3* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_Render_RenderBuffer_RenderTargetData_vftable[];
 
 void* Scaleform_Render_RenderBuffer_RenderTargetData_scalar_deleting_dtor(RenderTargetData* apArg1, int apArg2)
@@ -1934,11 +1934,11 @@ void* Scaleform_Render_RenderBuffer_RenderTargetData_scalar_deleting_dtor(Render
     apArg1->m0 = Scaleform_Render_RenderBuffer_RenderTargetData_vftable;
     if (apArg1->pDepthStencilBuffer != 0)
     {
-        apArg1->pDepthStencilBuffer->vf2(apArg2);
+        apArg1->pDepthStencilBuffer->Release(apArg2);
     }
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -2565,25 +2565,25 @@ struct Texture;
 struct TextureManager
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
+    virtual void CreateTexture();
+    virtual void GetTextureFormatSupport();
+    virtual void GetTextureUseCaps();
+    virtual void IsNonPow2Supported();
+    virtual void CreateDepthStencilSurface();
+    virtual void CreateDSBuffer();
+    virtual void CanCreateTextureCurrentThread();
+    virtual void ProcessQueues();
+    virtual void BeginFrame();
+    virtual void EndFrame();
+    virtual void BeginScene();
+    virtual void EndScene();
+    virtual void GetDrawableImageFormat();
+    virtual void IsDrawableImageFormat();
+    virtual void GetImageSwizzler();
+    virtual void processTextureKillList();
+    virtual void processInitTextures();
+    virtual void getTextureFormat();
+    virtual void isScanlineCompatible();
     virtual void vf20();
     virtual void vf21(Texture*, int, int);
 };

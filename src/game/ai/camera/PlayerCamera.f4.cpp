@@ -255,10 +255,10 @@ PlayerCamera::PlayerCamera()
 
 // @f4 0x141248c10
 namespace ns_PlayerCamera_dtor {
-struct State{virtual void Delete(unsigned);virtual void slot1();virtual void slot2();virtual void slot3();virtual void slot4();virtual void slot5();virtual void slot6();virtual void slot7();virtual void slot8();virtual void slot9();virtual void Stop();unsigned long long unk08;long refs;void Drop(){if(!_InterlockedDecrement(&refs))Delete(1);}};
-struct Smart{State* ptr;void reset(){State* old=ptr;if(old){ptr=0;old->Drop();}}};
-struct Ref{virtual void Delete(unsigned);virtual void slot1();virtual void slot2();virtual void Release();union{long refs;struct{unsigned short count,flags;};};void Drop(){if(flags){long old,next;do{old=refs;next=(old&0xffff0000)|((old-1)&0xffff);}while(_InterlockedCompareExchange(&refs,next,old)!=old);if((unsigned short)next==0)Release();}}};
-void Reset(Ref*& p){if(p)p->Drop();p=0;}
+struct TESCameraState{virtual void Delete(unsigned);virtual void ShouldHandleEvent();virtual void slot2();virtual void slot3();virtual void slot4();virtual void slot5();virtual void slot6();virtual void slot7();virtual void slot8();virtual void Begin();virtual void Stop();unsigned long long unk08;long refs;void Drop(){if(!_InterlockedDecrement(&refs))Delete(1);}};
+struct Smart{TESCameraState* ptr;void reset(){TESCameraState* old=ptr;if(old){ptr=0;old->Drop();}}};
+struct hkReferencedObject{virtual void Delete(unsigned);virtual void slot1();virtual void getClassType();virtual void Release();union{long refs;struct{unsigned short count,flags;};};void Drop(){if(flags){long old,next;do{old=refs;next=(old&0xffff0000)|((old-1)&0xffff);}while(_InterlockedCompareExchange(&refs,next,old)!=old);if((unsigned short)next==0)Release();}}};
+void Reset(hkReferencedObject*& p){if(p)p->Drop();p=0;}
 struct SmallStorage{unsigned capacity;union{Smart* heap;Smart local[13];};void BSTSmallArrayHeapAllocatorCore_Deallocate();Smart* data(){return capacity>>31?local:heap;}};
 struct SmallArray:SmallStorage,BSTArrayBase{void BSTArray_dtor_TESCameraState();void clear(){if(data()){unsigned count=size;Smart* p=data();if(count)for(size_t n=count;n;--n,++p)if(p->ptr)p->ptr->Drop();BSTSmallArrayHeapAllocatorCore_Deallocate();size=0;}}};
 extern void* PlayerCamera_vftable_TESCamera[];extern void* PlayerCamera_vftable_BSInputEventReceiver[];extern void* PlayerCamera_vftable_IdleInputEvent[];extern void* PlayerCamera_vftable_UserEventEnabledEvent[];extern void* PlayerCamera_vftable_OtherEventEnabledEvent[];extern void* BSTEventSink_OtherEventEnabledEvent_vftable[];extern void* BSTEventSink_UserEventEnabledEvent_vftable[];extern void* BSTEventSink_IdleInputEvent_vftable[];
@@ -268,7 +268,7 @@ struct EventSource{void BSTEventSource_IdleInputEvent_UnregisterSink(void*);};st
 struct EnableManager{void BSInputEnableManager_UnregisterForUserEventEnabled(void*);void BSInputEnableManager_UnregisterForOtherEventEnabled(void*);};extern EnableManager* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 void FreeCameraShake();extern void* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 // src: PC_PDB_2019 0x141248c10
-struct PlayerCamera{void** vtable;unsigned long long unk08,unk10,unk18,unk20;State* current;unsigned long long unk30;void** receiver;unsigned long long unk40;void** idleSink;void** userSink;void** otherSink;unsigned singleton,target;SmallArray temp;Smart states[13];unsigned bodyId,unk14c;Ref* shape;Ref* world;void TESCamera_dtor();void PlayerCamera_dtor();};
+struct PlayerCamera{void** vtable;unsigned long long unk08,unk10,unk18,unk20;TESCameraState* current;unsigned long long unk30;void** receiver;unsigned long long unk40;void** idleSink;void** userSink;void** otherSink;unsigned singleton,target;SmallArray temp;Smart states[13];unsigned bodyId,unk14c;hkReferencedObject* shape;hkReferencedObject* world;void TESCamera_dtor();void PlayerCamera_dtor();};
 void PlayerCamera::PlayerCamera_dtor(){
  vtable=PlayerCamera_vftable_TESCamera;receiver=PlayerCamera_vftable_BSInputEventReceiver;idleSink=PlayerCamera_vftable_IdleInputEvent;userSink=PlayerCamera_vftable_UserEventEnabledEvent;otherSink=PlayerCamera_vftable_OtherEventEnabledEvent;
  if(current)current->Stop();for(unsigned i=0;i<13;++i)states[i].reset();
@@ -1883,71 +1883,71 @@ public:
     virtual void GetFilledSlots();
     virtual void GetFilledSlotsImpl();
     virtual void GetDesirability();
-    virtual void Unk250();
-    virtual void Unk258();
+    virtual void Predestroy();
+    virtual void PreModelLoaderQueueing();
     virtual void Unk260();
     virtual void Unk268();
-    virtual void Unk270();
-    virtual void Unk278();
-    virtual void Unk280();
-    virtual void Unk288();
-    virtual void Unk290();
-    virtual void Unk298();
-    virtual void Unk2A0();
-    virtual void Unk2A8();
-    virtual void Unk2B0();
-    virtual void Unk2B8();
-    virtual void Unk2C0();
-    virtual void Unk2C8();
-    virtual void Unk2D0();
-    virtual void Unk2D8();
-    virtual void Unk2E0();
-    virtual void Unk2E8();
-    virtual void Unk2F0();
-    virtual void Unk2F8();
-    virtual void Unk300();
-    virtual void Unk308();
-    virtual void Unk310();
-    virtual void Unk318();
-    virtual void Unk320();
-    virtual void Unk328();
-    virtual void Unk330();
-    virtual void Unk338();
-    virtual void Unk340();
-    virtual void Unk348();
-    virtual void Unk350();
-    virtual void Unk358();
-    virtual void Unk360();
-    virtual void Unk368();
-    virtual void Unk370();
-    virtual void Unk378();
+    virtual void IsTalking();
+    virtual void ForceEditorLocation();
+    virtual void Update3DPosition();
+    virtual void UpdateSoundCallBack();
+    virtual void SetDialoguewithPlayer();
+    virtual void AddDynamicIdleCRC();
+    virtual void GetPreviousDynamicIdleCRCS();
+    virtual void GetFullLODRef();
+    virtual void SetFullLODRef();
+    virtual void GetSequencer();
+    virtual void QCanUpdateSync();
+    virtual void GetAllowPromoteToPersistent();
+    virtual void DoesFloat();
+    virtual void CheckForCurrentAliasPackage();
+    virtual void GetCurrentScene();
+    virtual void SetCurrentScene();
+    virtual void UpdateInDialogue();
+    virtual void GetExclusiveBranch();
+    virtual void SetExclusiveBranch();
+    virtual void StopCurrentDialogue();
+    virtual void FadeCurrentDialogue();
+    virtual void PauseCurrentDialogue();
+    virtual void ResumeCurrentDialogue();
+    virtual void SetActorCause();
+    virtual void GetActorCause();
+    virtual void GetActorWidthOrRefDiameter();
+    virtual void GetActorHeightOrRefBound();
+    virtual void GetStartingAngle();
+    virtual void GetStartingLocation();
+    virtual void SetStartingPosition();
+    virtual void UpdateRefLight();
+    virtual void RemoveItem();
+    virtual void AddWornOutfitImpl();
+    virtual void AddWornItem();
     virtual void Unk380();
     virtual void Unk388();
-    virtual void Unk390();
-    virtual void Unk398();
-    virtual void Unk3A0();
-    virtual void Unk3A8();
-    virtual void Unk3B0();
-    virtual void Unk3B8();
-    virtual void Unk3C0();
-    virtual void Unk3C8();
-    virtual void Unk3D0();
-    virtual void Unk3D8();
-    virtual void Unk3E0();
-    virtual void Unk3E8();
-    virtual void Unk3F0();
-    virtual void Unk3F8();
-    virtual void Unk400();
-    virtual void Unk408();
-    virtual void Unk410();
-    virtual void Unk418();
-    virtual void Unk420();
-    virtual void Unk428();
-    virtual void Unk430();
-    virtual void Unk438();
-    virtual void Unk440();
-    virtual void Unk448();
-    virtual void Unk450();
+    virtual void SetEquipStateLocked();
+    virtual void SendContainerChangedEvent();
+    virtual void UnequipArmorFromSlot();
+    virtual void RemoveAllObjectsWorn();
+    virtual void PostRemoveWornObject();
+    virtual void Set3DUpdateFlag();
+    virtual void ClearAll3DUpdateFlags();
+    virtual void AdjustItemWeight();
+    virtual void AddObjecttoContainer();
+    virtual void GetLookingAtLocation();
+    virtual void GetMagicCaster();
+    virtual void GetMagicTarget();
+    virtual void IsChild();
+    virtual void GetTemplateActorBase();
+    virtual void SetTemplateActorBase();
+    virtual void GetFaceNodeSkinned();
+    virtual void GetFaceNode();
+    virtual void ClampToGround();
+    virtual void DetachHavok();
+    virtual void InitHavok();
+    virtual void Load3D();
+    virtual void Release3DRelatedData();
+    virtual void Set3D();
+    virtual void ShouldBackgroundClone();
+    virtual void IsReadyForAttach();
     virtual NiAVObject* Get3D(bool abFirstPerson) const;
 
     TESFileArray* SourceFiles;
@@ -2827,7 +2827,7 @@ public:
 class BSInputEventUser {
 public:
   virtual ~BSInputEventUser();
-  virtual void Reserved01();
+  virtual void ShouldHandleEvent();
   virtual void Reserved02();
   virtual void Reserved03();
   virtual void Reserved04();
@@ -3299,10 +3299,10 @@ struct GlobalState
 
 extern GlobalState* BSTSingletonSDMBase_pinstanceS_PlayerControls;
 
-struct CameraTarget
+struct ThirdPersonState
 {
     virtual void Release(int flags) = 0;
-    virtual void unk08() = 0;
+    virtual void ShouldHandleEvent() = 0;
     virtual void unk10() = 0;
     virtual void unk18() = 0;
     virtual void unk20() = 0;
@@ -3310,23 +3310,23 @@ struct CameraTarget
     virtual void unk30() = 0;
     virtual void unk38() = 0;
     virtual void unk40() = 0;
-    virtual void unk48() = 0;
-    virtual void unk50() = 0;
-    virtual void unk58() = 0;
-    virtual void unk60() = 0;
-    virtual void unk68() = 0;
-    virtual void unk70() = 0;
-    virtual void unk78() = 0;
-    virtual void unk80() = 0;
-    virtual void unk88() = 0;
+    virtual void Begin() = 0;
+    virtual void End() = 0;
+    virtual void Update() = 0;
+    virtual void GetRotation() = 0;
+    virtual void GetTranslation() = 0;
+    virtual void SaveGame() = 0;
+    virtual void LoadGame() = 0;
+    virtual void Revert() = 0;
+    virtual void ProcessWeaponDrawnChange() = 0;
     virtual bool GetFreeRotationMode() const = 0;
 
     uint8_t data08[8];
     long refCount;
     uint8_t data14[0xc];
-    uint32_t kind;
+    uint32_t uiID;
     uint8_t data24[0x108];
-    bool animatorMode;
+    bool bAnimatorMode;
 };
 
 class Actor;
@@ -3335,10 +3335,10 @@ typedef BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> > ActorHandle;
 
 class CameraStateRef {
 public:
-    CameraTarget* ptr;
-    CameraStateRef(CameraTarget* p) : ptr(p) { if (ptr) _InterlockedIncrement(&ptr->refCount); }
+    ThirdPersonState* ptr;
+    CameraStateRef(ThirdPersonState* p) : ptr(p) { if (ptr) _InterlockedIncrement(&ptr->refCount); }
     CameraStateRef(const CameraStateRef& r) : ptr(r.ptr) { if (r.ptr) _InterlockedIncrement(&r.ptr->refCount); }
-    CameraTarget* operator->() const { return ptr; }
+    ThirdPersonState* operator->() const { return ptr; }
     operator bool() const { return ptr != 0; }
     ~CameraStateRef() { if (ptr && !_InterlockedDecrement(&ptr->refCount)) ptr->Release(1); }
 };
@@ -3353,12 +3353,12 @@ public:
     uint8_t data30[0x34];
     ActorHandle hCameraTarget;
     uint8_t tempReturnStates[0x78];
-    CameraTarget* CameraStatesA[13];
+    ThirdPersonState* CameraStatesA[13];
     bool QCameraEquals(int i) const { return target.ptr && target.ptr == CameraStatesA[i]; }
-    bool IsThirdPerson() const { return target.ptr ? target.ptr->kind >= 8 : false; }
+    bool IsThirdPerson() const { return target.ptr ? target.ptr->uiID >= 8 : false; }
 };
 
-struct ActorRefBase
+struct NiRefObject
 {
     virtual void unk00() {}
     virtual void Release() {}
@@ -3370,7 +3370,7 @@ class Actor
 {
 public:
     uint8_t data00[0x20];
-    ActorRefBase refBase;
+    NiRefObject refBase;
     bool UseScreenSpaceMovement() const;
 };
 
@@ -3395,7 +3395,7 @@ bool PlayerCamera::AllowCharacterRotation() const
     NiPointer<Actor> spactor;
     const bool blocked = (target.ptr && QCameraEquals(3)) ||
         (IsThirdPerson() && (BSTSingletonSDMBase_pinstanceS_PlayerControls->flag8a ||
-          (GetThirdPersonState() && (GetThirdPersonState()->animatorMode ||
+          (GetThirdPersonState() && (GetThirdPersonState()->bAnimatorMode ||
             (GetThirdPersonState()->GetFreeRotationMode() &&
              BSPointerHandleManagerInterface<Actor,HandleManager>::GetSmartPointer(hCameraTarget, spactor) &&
              !spactor.ptr->UseScreenSpaceMovement())))));
@@ -3405,35 +3405,35 @@ bool PlayerCamera::AllowCharacterRotation() const
 
 // @f4 0x14124ea20
 namespace ns_ShouldAdjust1stPersonFOVOnly {
-class RefCounted {
+class NiRefObject {
 public:
     virtual void V00();
     virtual void DeleteThis();
     void DecRef() {
-        if ((_InterlockedDecrement((long*)&refCount) & 0x3ff) == 0)
+        if ((_InterlockedDecrement((long*)&m_uiRefCount) & 0x3ff) == 0)
             DeleteThis();
     }
-    uint32_t refCount;
+    uint32_t m_uiRefCount;
 };
 
-class Queryable {
+class IAnimationGraphManagerHolder {
 public:
     virtual void V00();
-    virtual void V08();
-    virtual void V10();
-    virtual void V18();
-    virtual void V20();
-    virtual void V28();
-    virtual void V30();
-    virtual void V38();
-    virtual void V40();
-    virtual void V48();
-    virtual void V50();
-    virtual void V58();
-    virtual void V60();
-    virtual void V68();
-    virtual void V70();
-    virtual void V78();
+    virtual void NotifyAnimationGraphImpl();
+    virtual void EventSuccessfullyProcessed();
+    virtual void ModifyInitialAnimationStateImpl();
+    virtual void GetAnimationGraphManagerImpl();
+    virtual void SetAnimationGraphManagerImpl();
+    virtual void PopulateGraphNodesToTarget();
+    virtual void ConstructAnimationGraph();
+    virtual void InitializeAnimationGraphVariables();
+    virtual void SetupAnimEventSinks();
+    virtual void DoFailedToLoadGraph();
+    virtual void CreateAnimationChannels();
+    virtual void PostCreateAnimationGraphManager();
+    virtual void PostChangeAnimationManager();
+    virtual void ShouldUpdateAnimation();
+    virtual void GetGraphVariableCacheSize();
     virtual void V80();
     virtual bool Query(int what, uint8_t* out);
 };
@@ -3443,11 +3443,11 @@ struct TrackedObject {
     void* unk08;
     void* unk10;
     void* unk18;
-    RefCounted ref;
+    NiRefObject ref;
     void* unk30;
     void* unk38;
     void* unk40;
-    Queryable query;
+    IAnimationGraphManagerHolder query;
 };
 
 bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(uint32_t* handle, TrackedObject** out);

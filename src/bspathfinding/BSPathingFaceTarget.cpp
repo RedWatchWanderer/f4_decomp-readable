@@ -5,7 +5,7 @@
 #include <intrin.h>
 
 // @f4 0x1425345b0
-class DispatchInterface_18 {
+class BSPathingStreamWrite {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -47,7 +47,7 @@ public:
 uint64_t BSPathingFaceTarget_Write(uint64_t self, uint64_t arStream)
 {
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self);
-    reinterpret_cast<DispatchInterface_18*>(arStream)->Invoke(value2);
+    reinterpret_cast<BSPathingStreamWrite*>(arStream)->Invoke(value2);
     const float value5 = *reinterpret_cast<const float*>(self + 0x10);
     reinterpret_cast<DispatchInterface_26*>(arStream)->Invoke(value5);
     const float value8 = *reinterpret_cast<const float*>(self + 0x4);

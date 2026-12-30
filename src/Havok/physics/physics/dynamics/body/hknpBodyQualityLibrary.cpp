@@ -244,17 +244,17 @@ void hkSignal_destroy(void* self);
 extern char hkBaseObject_vftable;
 extern DWORD hkMemoryRouter_s_memoryRouter;
 
-struct Allocator
+struct hkMemoryAllocator
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10(void* object, uint32_t size);
+    virtual void blockAlloc();
+    virtual void blockFree(void* object, uint32_t size);
 };
 
 struct TlsBlock
 {
     char pad00[0x58];
-    Allocator* allocator;
+    hkMemoryAllocator* allocator;
 };
 
 struct hknpBodyQualityLibrary
@@ -276,7 +276,7 @@ hknpBodyQualityLibrary* hknpBodyQualityLibrary_scalar_deleting_dtor(hknpBodyQual
             size = self->memSize;
 
         TlsBlock* tls = (TlsBlock*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        tls->allocator->unk10(self, size);
+        tls->allocator->blockFree(self, size);
     }
 
     return self;

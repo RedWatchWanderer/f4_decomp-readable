@@ -33,15 +33,15 @@ void finishLoadedObjecthkbBoolVariableSequencedData(void* p)
 
 // @f4 0x1419cc0a0
 namespace ns_cleanupLoadedObjecthkbBoolVariableSequencedData {
-struct Object;
+struct hkbBoolVariableSequencedData;
 
-struct Object
+struct hkbBoolVariableSequencedData
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthkbBoolVariableSequencedData(Object* p)
+void cleanupLoadedObjecthkbBoolVariableSequencedData(hkbBoolVariableSequencedData* p)
 {
     p->vf0(0);
 }
@@ -84,15 +84,15 @@ void finishLoadedObjecthkbEventSequencedData(void* p)
 
 // @f4 0x1419cc100
 namespace ns_cleanupLoadedObjecthkbEventSequencedData {
-struct Object;
+struct hkbEventSequencedData;
 
-struct Object
+struct hkbEventSequencedData
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthkbEventSequencedData(Object* p)
+void cleanupLoadedObjecthkbEventSequencedData(hkbEventSequencedData* p)
 {
     p->vf0(0);
 }
@@ -128,15 +128,15 @@ void finishLoadedObjecthkbIntVariableSequencedData(void* p)
 
 // @f4 0x1419cc150
 namespace ns_cleanupLoadedObjecthkbIntVariableSequencedData {
-struct Object;
+struct hkbIntVariableSequencedData;
 
-struct Object
+struct hkbIntVariableSequencedData
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthkbIntVariableSequencedData(Object* p)
+void cleanupLoadedObjecthkbIntVariableSequencedData(hkbIntVariableSequencedData* p)
 {
     p->vf0(0);
 }
@@ -177,15 +177,15 @@ void finishLoadedObjecthkbRealVariableSequencedData(void* p)
 
 // @f4 0x1419cc1b0
 namespace ns_cleanupLoadedObjecthkbRealVariableSequencedData {
-struct Object;
+struct hkbRealVariableSequencedData;
 
-struct Object
+struct hkbRealVariableSequencedData
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthkbRealVariableSequencedData(Object* p)
+void cleanupLoadedObjecthkbRealVariableSequencedData(hkbRealVariableSequencedData* p)
 {
     p->vf0(0);
 }
@@ -615,13 +615,13 @@ namespace ns_hkbBoolVariableSequencedData_dtor {
 // src: RTTI
 class Allocator;
 
-class LocalAllocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 extern Allocator hkContainerHeapAllocator_s_alloc;
@@ -642,8 +642,8 @@ void hkbBoolVariableSequencedData_dtor(hkbBoolVariableSequencedData* buffer)
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        LocalAllocator* allocator = reinterpret_cast<LocalAllocator*>(&hkContainerHeapAllocator_s_alloc);
-        allocator->unk20(buffer->m_samples_m_data, bytes);
+        hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc);
+        allocator->bufFree(buffer->m_samples_m_data, bytes);
     }
     buffer->m_samples_m_data = 0;
     buffer->m_samples_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
@@ -654,7 +654,7 @@ void hkbBoolVariableSequencedData_dtor(hkbBoolVariableSequencedData* buffer)
 // @f4 0x1419cc520
 namespace ns_hkbEventSequencedData_dtor {
 struct hkbEventSequencedData;
-struct Object2;
+struct hkMemoryAllocator;
 
 struct hkbEventSequencedData
 {
@@ -665,13 +665,13 @@ struct hkbEventSequencedData
     int m_events_m_capacityAndFlags; // +0x1c
 };
 
-struct Object2
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4(void*, int);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void*, int);
 };
 
 extern unsigned char hkBaseObject_vftable[];
@@ -683,7 +683,7 @@ void* hkbEventSequencedData_dtor(hkbEventSequencedData* apArg1)
     apArg1->m_events_m_size = 0;
     if (value >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_events_m_data, (value & 0x3fffffff) * 0x20);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_events_m_data, (value & 0x3fffffff) * 0x20);
     }
     apArg1->m_events_m_data = 0;
     apArg1->m_events_m_capacityAndFlags = 0x80000000;
@@ -733,7 +733,7 @@ hkbIntVariableSequencedData::~hkbIntVariableSequencedData()
 // @f4 0x1419cc5e0
 namespace ns_hkbRealVariableSequencedData_dtor {
 struct hkbRealVariableSequencedData;
-struct Object2;
+struct hkMemoryAllocator;
 
 struct hkbRealVariableSequencedData
 {
@@ -744,13 +744,13 @@ struct hkbRealVariableSequencedData
     int m_samples_m_capacityAndFlags; // +0x1c
 };
 
-struct Object2
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4(void*, int);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void*, int);
 };
 
 extern unsigned char hkBaseObject_vftable[];
@@ -762,7 +762,7 @@ void* hkbRealVariableSequencedData_dtor(hkbRealVariableSequencedData* apArg1)
     apArg1->m_samples_m_size = 0;
     if (value >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_samples_m_data, (value & 0x3fffffff) * 8);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_samples_m_data, (value & 0x3fffffff) * 8);
     }
     apArg1->m_samples_m_data = 0;
     apArg1->m_samples_m_capacityAndFlags = 0x80000000;
@@ -1049,15 +1049,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void* hkBaseObject_vftable;
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {

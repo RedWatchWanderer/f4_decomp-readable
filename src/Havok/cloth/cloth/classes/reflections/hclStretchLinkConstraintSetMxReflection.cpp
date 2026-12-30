@@ -62,14 +62,14 @@ void finishLoadedObjecthclStretchLinkConstraintSetMx(hclStretchLinkConstraintSet
 namespace ns_cleanupLoadedObjecthclStretchLinkConstraintSetMx {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hclStretchLinkConstraintSetMx;
 
-struct Object
+struct hclStretchLinkConstraintSetMx
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthclStretchLinkConstraintSetMx(Object* p)
+void cleanupLoadedObjecthclStretchLinkConstraintSetMx(hclStretchLinkConstraintSetMx* p)
 {
     p->vf0(0);
 }
@@ -166,7 +166,7 @@ void Arr::Clear() {
 // @f4 0x141e03470
 namespace ns_hkArray_dtor_hclStretchLinkConstraintSetMx_Single {
 // Allocator interface; slot 4 frees a block of a given size.
-class BlockAllocator
+class hkMemoryAllocator
 {
 public:
     virtual void Function00();
@@ -176,10 +176,10 @@ public:
     virtual void Free(void* memory, int size);
 };
 
-extern BlockAllocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 // The global allocator the arrays use.
-inline BlockAllocator* GetAllocator()
+inline hkMemoryAllocator* GetAllocator()
 {
     return &hkContainerHeapAllocator_s_alloc;
 }
@@ -396,11 +396,11 @@ void Element192Array::hkArray_clearAndDeallocate_hclStretchLinkConstraintSetMx_B
 // @f4 0x141e03770
 namespace ns_hkArray_clearAndDeallocate_hclStretchLinkConstraintSetMx_Single {
 // The Havok container heap allocator; slot 4 frees a buffer.
-struct HeapAllocator {
+struct hkMemoryAllocator {
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void BufFree(void* buffer, int32_t bytes);
 };
 // The allocator instance (hkContainerHeapAllocator::s_alloc).
@@ -426,7 +426,7 @@ void HavokArray::hkArray_clearAndDeallocate_hclStretchLinkConstraintSetMx_Single
     size = 0;
     if (capacity >= 0)
     {
-        reinterpret_cast<HeapAllocator*>(hkContainerHeapAllocator_s_alloc)->BufFree(data, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(Single)));
+        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->BufFree(data, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(Single)));
     }
     data = NULL;
     capacity = static_cast<int32_t>(0x80000000);

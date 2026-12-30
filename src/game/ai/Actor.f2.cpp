@@ -299,13 +299,13 @@ namespace ns_Actor_SetHeading_float {
 // angle is wrapped into one full turn before it is handed to the reference.
 
 // A node of the animation graph.
-class AnimNode
+class IMovementMotionDrivenControl
 {
 public:
-    virtual ~AnimNode();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
+    virtual ~IMovementMotionDrivenControl();
+    virtual void SetAnimationDriven();
+    virtual void SetMotionDriven();
+    virtual void SetAnimationDrivenAllowRotation();
     virtual bool IsPlaying();   // 0x20
 };
 
@@ -316,7 +316,7 @@ public:
     virtual ~MovementControllerNPC();
     virtual void RegisterInterface();
     virtual void vf02();
-    virtual AnimNode* GetNode(const BSFixedString& arName);   // 0x18
+    virtual IMovementMotionDrivenControl* GetNode(const BSFixedString& arName);   // 0x18
 };
 
 // The animation state of an actor. The state word packs the animation stage and
@@ -386,7 +386,7 @@ void Actor::SetHeading(float afAngle)
         if (!pController)
             return;
 
-        AnimNode* pNode = pController->GetNode(IMovementMotionDrivenControl_TypeString);
+        IMovementMotionDrivenControl* pNode = pController->GetNode(IMovementMotionDrivenControl_TypeString);
         if (!pNode)
             return;
 
@@ -836,7 +836,7 @@ extern const float real_3f800000; // 1.0
 struct Scale
 {
     virtual void  unk00();
-    virtual void  unk01();
+    virtual void  GetFormComponentType();
     virtual float Get(); // slot 2
 };
 
@@ -2120,31 +2120,31 @@ float AIProcess_GetStanceHeight(ResponseTableHolder* pHolder, const ResponseKey*
 
 // The animation state object embedded at 0x48 in the actor. It answers identifier queries and
 // hands the answer back through a flag.
-class ActorAnimationState
+class IAnimationGraphManagerHolder
 {
 public:
     virtual void Reserved00();
-    virtual void Reserved01();
-    virtual void Reserved02();
-    virtual void Reserved03();
-    virtual void Reserved04();
-    virtual void Reserved05();
-    virtual void Reserved06();
-    virtual void Reserved07();
-    virtual void Reserved08();
-    virtual void Reserved09();
-    virtual void Reserved10();
-    virtual void Reserved11();
-    virtual void Reserved12();
-    virtual void Reserved13();
-    virtual void Reserved14();
-    virtual void Reserved15();
+    virtual void NotifyAnimationGraphImpl();
+    virtual void EventSuccessfullyProcessed();
+    virtual void ModifyInitialAnimationStateImpl();
+    virtual void GetAnimationGraphManagerImpl();
+    virtual void SetAnimationGraphManagerImpl();
+    virtual void PopulateGraphNodesToTarget();
+    virtual void ConstructAnimationGraph();
+    virtual void InitializeAnimationGraphVariables();
+    virtual void SetupAnimEventSinks();
+    virtual void DoFailedToLoadGraph();
+    virtual void CreateAnimationChannels();
+    virtual void PostCreateAnimationGraphManager();
+    virtual void PostChangeAnimationManager();
+    virtual void ShouldUpdateAnimation();
+    virtual void GetGraphVariableCacheSize();
     virtual void Reserved16();
     virtual void QueryFlag(int id, bool& result) const; // 0x88
 };
 
 // Asks the animation state one identifier query and returns its flag.
-inline bool QueryAnimationFlag(const ActorAnimationState& animation, int id)
+inline bool QueryAnimationFlag(const IAnimationGraphManagerHolder& animation, int id)
 {
     bool result = false;
     animation.QueryFlag(id, result);
@@ -2156,8 +2156,8 @@ class ActorBase
 {
 public:
     virtual ~ActorBase();
-    unsigned char Reserved08[0x40];   // 0x08
-    ActorAnimationState m_animation;  // 0x48
+    unsigned char InitializeAnimationGraphVariables[0x40];   // 0x08
+    IAnimationGraphManagerHolder m_animation;  // 0x48
     unsigned char Reserved50[0x88];   // 0x50
     float m_unkD8;                    // 0xd8
     unsigned char ReservedDC[0x4c];   // 0xdc
@@ -4871,7 +4871,7 @@ struct FaceTargetSourceData
     float heading;       // 0x10
 };
 
-class FaceTargetSourceObject
+class IMovementQueryState
 {
 public:
     virtual void Unused0();
@@ -4884,7 +4884,7 @@ public:
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
-    virtual FaceTargetSourceObject* GetFaceTargetSource(const void* type);
+    virtual IMovementQueryState* GetFaceTargetSource(const void* type);
 };
 
 class ActorState
@@ -4934,7 +4934,7 @@ public:
 float Actor::GetLookAtHeading() const
 {
     MovementControllerNPC* controller = this->spMovementController;
-    FaceTargetSourceObject* source = nullptr;
+    IMovementQueryState* source = nullptr;
 
     if (!controller || (source = controller->GetFaceTargetSource(IMovementQueryState_TypeString)) == nullptr)
         return FLT_MAX;
@@ -5874,9 +5874,9 @@ struct MovementTarget {
 };
 
 // The interface found below (type not identified).
-class UnknownMovementInterface {
+class IMovementQueryState {
 public:
-    virtual ~UnknownMovementInterface();
+    virtual ~IMovementQueryState();
     virtual const MovementTarget* VirtualSlot01() const;
 };
 
@@ -5890,7 +5890,7 @@ public:
     virtual ~MovementControllerNPC();
     virtual void VirtualSlot01();
     virtual void VirtualSlot02();
-    virtual UnknownMovementInterface* VirtualSlot03(void* const* apInterfaceID);
+    virtual IMovementQueryState* VirtualSlot03(void* const* apInterfaceID);
 };
 
 template <class T>
@@ -5918,7 +5918,7 @@ public:
 float Actor::GetDesiredAimHeading() const {
     float fHeading = FLT_MAX;
     if (spMovementController) {
-        UnknownMovementInterface* pInterface = spMovementController->VirtualSlot03(&IMovementQueryState_TypeString);
+        IMovementQueryState* pInterface = spMovementController->VirtualSlot03(&IMovementQueryState_TypeString);
         if (pInterface) {
             const MovementTarget* pTarget = pInterface->VirtualSlot01();
             if (pTarget->iKind == 2 || pTarget->iKind == 3) {
@@ -5951,7 +5951,7 @@ struct MovementTarget
 };
 
 // Interface and slot names below are reasoned guesses.
-class MovementTargetSource
+class IMovementQueryState
 {
 public:
     virtual void UnknownVirtual0();
@@ -5964,7 +5964,7 @@ public:
     virtual void UnknownVirtual0();
     virtual void UnknownVirtual8();
     virtual void UnknownVirtual10();
-    virtual MovementTargetSource* GetInterface(const BSFixedString& kName);
+    virtual IMovementQueryState* GetInterface(const BSFixedString& kName);
 };
 
 class Actor
@@ -6090,7 +6090,7 @@ inline float NiASin(float fValue)
 float Actor::GetDesiredAimLooking() const
 {
     if (spMovementController) {
-        MovementTargetSource* pSource = spMovementController->GetInterface(IMovementQueryState_TypeString);
+        IMovementQueryState* pSource = spMovementController->GetInterface(IMovementQueryState_TypeString);
         if (pSource) {
             MovementTarget* pTarget = pSource->GetTarget();
             if (pTarget->eType - 2 <= 1) {
@@ -7047,72 +7047,72 @@ public:
     virtual void Unk00();
 };
 
-class VehicleBody {
+class bhkCharacterController {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void Unk03();
     virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0a();
-    virtual void Unk0b();
-    virtual void Unk0c();
-    virtual void Unk0d();
-    virtual void Unk0e();
-    virtual void Unk0f();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void Unk13();
-    virtual void Unk14();
-    virtual void Unk15();
-    virtual void Unk16();
-    virtual void Unk17();
-    virtual void Unk18();
-    virtual void Unk19();
-    virtual void Unk1a();
-    virtual void Unk1b();
-    virtual void Unk1c();
-    virtual void Unk1d();
-    virtual void Unk1e();
-    virtual void Unk1f();
-    virtual void Unk20();
-    virtual void Unk21();
-    virtual void Unk22();
-    virtual void Unk23();
-    virtual void Unk24();
-    virtual void Unk25();
-    virtual void Unk26();
-    virtual void Unk27();
-    virtual void Unk28();
-    virtual void Unk29();
-    virtual void Unk2a();
-    virtual void Unk2b();
-    virtual void Unk2c();
-    virtual void Unk2d();
-    virtual void Unk2e();
-    virtual void Unk2f();
-    virtual void Unk30();
-    virtual void Unk31();
-    virtual void Unk32();
-    virtual void Unk33();
-    virtual void Unk34();
-    virtual void Unk35();
-    virtual void Unk36();
-    virtual void Unk37();
-    virtual void Unk38();
-    virtual void Unk39();
-    virtual void Unk3a();
-    virtual void Unk3b();
-    virtual void Unk3c();
-    virtual void Unk3d();
-    virtual void Unk3e();
-    virtual void Unk3f();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
+    virtual void SetSceneGraphObject();
+    virtual void UpdateWorldData();
+    virtual void Initialize();
+    virtual void Convert();
+    virtual void LockMotionImpl();
+    virtual void CreateInstance();
+    virtual void AddToWorld();
+    virtual void RemoveFromWorld();
+    virtual void SetCollisionFilterInfo();
+    virtual void GetKeepDistanceImpl();
+    virtual void InitPhysicsSystemImpl();
+    virtual void GetPositionImpl();
+    virtual void SetPositionImpl();
+    virtual void GetPredictedPositionImpl();
+    virtual void ClearPreviousStepCachedDataImpl();
+    virtual void GetTransformImpl();
+    virtual void SetTransformImpl();
+    virtual void GetLinearVelocityImpl();
+    virtual void SetLinearVelocityImpl();
+    virtual void CheckPenetrationImpl();
+    virtual void IntegrateStepImpl();
+    virtual void FinishMoveImpl();
+    virtual void CheckSupportImpl();
+    virtual void SetWorldImpl();
     virtual void* GetPhysics();
 
     uint8_t unk008[0x248];
@@ -7321,7 +7321,7 @@ public:
 
 struct ActorHost;
 Actor* Actor_GetControllingActor_Actor_Interaction(ActorHost* host);
-VehicleBody* AIProcess_GetCharController(void* vehicle);
+bhkCharacterController* AIProcess_GetCharController(void* vehicle);
 void TESObjectREFR_GetLinearVelocity(Actor* actor, NiPoint3* velocity);
 
 struct SpeedSource {
@@ -7332,7 +7332,7 @@ struct SpeedSource {
 float SpeedSource::Actor_DoGetCurrentSpeed() {
     NiPoint3 linearVelocity(NiPoint3_ZERO.x, NiPoint3_ZERO.y, NiPoint3_ZERO.z);
     Actor* actor = Actor_GetControllingActor_Actor_Interaction(reinterpret_cast<ActorHost*>(reinterpret_cast<char*>(this) - 0x128));
-    VehicleBody* body;
+    bhkCharacterController* body;
     if (actor->vehicle && (body = AIProcess_GetCharController(actor->vehicle)) != 0 && body->GetPhysics() && !actor->IsMovementBlocked(true)) {
         linearVelocity = body->velocity;
     } else {
@@ -7997,7 +7997,7 @@ void StoreMovementDeltaDerivedInfoOnProcess(const Actor &arActor,
 namespace ns_Actor_lambda_e91425d5_operator_call {
 extern float real_3f800000;
 
-class Calculator
+class Actor
 {
 public:
     virtual void unknown000();
@@ -8014,7 +8014,7 @@ public:
 struct Context
 {
     uint8_t unknown000[0x58];
-    Calculator calculator;
+    Actor calculator;
 };
 
 struct Result

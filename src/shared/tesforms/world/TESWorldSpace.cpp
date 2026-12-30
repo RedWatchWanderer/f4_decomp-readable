@@ -148,10 +148,10 @@ struct Item;
 class Checker {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual bool Unk04(Item* a_item);  // 20
+    virtual void Add();
+    virtual void Remove();
+    virtual void WriteSetting();
+    virtual bool ReadSetting(Item* a_item);  // 20
 };
 
 struct Callback {
@@ -164,7 +164,7 @@ struct Callback {
 uint32_t Callback::TESWorldSpace_lambda_8070c6ed_operator_call(void* a_key, Item* apSetting)
 {
     if (apSetting) {
-        *result &= checker->Unk04(apSetting);
+        *result &= checker->ReadSetting(apSetting);
     }
     return BSContainer::Continue;
 }
@@ -175,13 +175,13 @@ namespace ns_TESWorldSpace_InitializeData {
 // addr: 0x140490800
 
 // src: PC_PDB_2019 0x140490800 (stand-in layouts; offsets from PDB)
-struct PortalGraphStub { virtual void Slot0(); virtual void DeleteThis(); long refCount; void DecRefCount() { uint32_t n = _InterlockedDecrement(&refCount); if (n == 0) DeleteThis(); } }; // src: reasoned
+struct NiRefObject { virtual void Slot0(); virtual void DeleteThis(); long refCount; void DecRefCount() { uint32_t n = _InterlockedDecrement(&refCount); if (n == 0) DeleteThis(); } }; // src: reasoned
 class FormBase { public: virtual void Slot0(); char pad[0x18]; };
-class TESTextureStub { public: virtual void Slot0(); virtual void Slot1(); virtual void Clear(); char pad[8]; }; // src: reasoned
+class TESTexture { public: virtual void Slot0(); virtual void GetFormComponentType(); virtual void Clear(); char pad[8]; }; // src: reasoned
 
 struct PortalPtr {
-    static void Reset(PortalGraphStub*& p) {
-        PortalGraphStub* g = p;
+    static void Reset(NiRefObject*& p) {
+        NiRefObject* g = p;
         if (g) {
             p = 0;
             g->DecRefCount();
@@ -203,7 +203,7 @@ public:
     unsigned short sParentUseFlags; // 0x8a
     unsigned char cWorldFlags;   // 0x8c
     char pad8d[0x160 - 0x8d];
-    PortalGraphStub* spPortalGraph; // 0x160
+    NiRefObject* spPortalGraph; // 0x160
     void* pMultiboundRefMap;     // 0x168
     void* pRefMultiboundMap;     // 0x170
     char pad178[0x188 - 0x178];
@@ -224,8 +224,8 @@ public:
     char pad224[4];
     BGSEncounterZone* pEncounterZone;        // 0x228
     BGSLocation* pLocation;             // 0x230
-    TESTextureStub CanopyShadowTexture; // 0x238
-    TESTextureStub WaterEnvMap;  // 0x248
+    TESTexture CanopyShadowTexture; // 0x238
+    TESTexture WaterEnvMap;  // 0x248
     char pad258[0x2b8 - 0x258];
     unsigned long long fNorthRotation; // 0x2b8 (float + level data bytes)
     void* pLvlDataCellA;         // 0x2c0
@@ -3800,7 +3800,7 @@ void TESWorldSpace::AddToSky(TESObjectREFR* apRef) {
 
 // @f4 0x1404967c0
 namespace ns_TESWorldSpace_RemoveFromSky {
-class Counted
+class NiRefObject
 {
 public:
     virtual void v00();
@@ -3813,7 +3813,7 @@ struct TESObjectREFR
     char pad00[0x1a];
     uint8_t cFormType;               // 0x1a
     char pad1b[5];
-    Counted counted;  // 0x20 (refCount lands at 0x28)
+    NiRefObject counted;  // 0x20 (refCount lands at 0x28)
 };
 
 struct Obj;
@@ -3837,7 +3837,7 @@ struct FormPtr
         TESObjectREFR* f = form;
         if (f)
         {
-            Counted* c = &f->counted;
+            NiRefObject* c = &f->counted;
             if (((_InterlockedExchangeAdd(&c->refCount, -1) - 1) & 0x3ff) == 0)
                 c->Destroy();
         }
@@ -5647,9 +5647,9 @@ struct EntryIterator {
 struct EntryTable {
     uint32_t field_00;
     uint32_t count;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
+    uint64_t pHeap;
+    uint64_t EntryPages_Root_pVoidPrev;
+    uint64_t EntryPages_Root_pVoidNext;
     Entry* entries;
 };
 
@@ -5707,9 +5707,9 @@ struct EntryIterator {
 struct EntryTable {
     uint32_t field_00;
     uint32_t count;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
+    uint64_t pHeap;
+    uint64_t EntryPages_Root_pVoidPrev;
+    uint64_t EntryPages_Root_pVoidNext;
     Entry* entries;
 };
 
@@ -7758,8 +7758,8 @@ struct LinkedRef
 		return owner;
 	}
 
-	uint64_t unk000;  // 000
-	uint64_t unk008;  // 008
+	uint64_t pKeyword;  // 000
+	uint64_t pREFR;  // 008
 	uint64_t unk010;  // 010
 	uint64_t unk018;  // 018
 	uint64_t unk020;  // 020
@@ -7851,8 +7851,8 @@ struct LinkedRef
 		return owner;
 	}
 
-	uint64_t unk000;  // 000
-	uint64_t unk008;  // 008
+	uint64_t pKeyword;  // 000
+	uint64_t pREFR;  // 008
 	uint64_t unk010;  // 010
 	uint64_t unk018;  // 018
 	uint64_t unk020;  // 020
@@ -9182,7 +9182,7 @@ struct TableEntry {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_TESWorldSpace_2(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
@@ -9258,7 +9258,7 @@ struct HashTable
 {
     uint32_t unk00;        // 0x00
     uint32_t mask;         // 0x04
-    uint64_t unk08;        // 0x08
+    uint64_t m_next;        // 0x08
     TableBucket* end;      // 0x10
     uint64_t unk18;        // 0x18
     TableBucket* buckets;  // 0x20
@@ -9661,8 +9661,8 @@ bool BSTArrayBase_InitialReserve(void*, void*, int, int);
 
 
 struct WorldSkyCellSaveData {
-    void* m0;
-    int m8;
+    void* pWorld;
+    int uiSkyCellID;
 };
 
 class BSTArray {
@@ -9692,8 +9692,8 @@ bool BSTArray_WorldSkyCellSaveData_BSScrapArrayAllocator_InitialSetup(BSTArray* 
         {
             if (p != nullptr)
             {
-                p->m0 = nullptr;
-                p->m8 = 0;
+                p->pWorld = nullptr;
+                p->uiSkyCellID = 0;
             }
             p = (WorldSkyCellSaveData*)((uint8_t*)p + 16);
         } while (--count != 0);
@@ -10379,11 +10379,11 @@ struct MapItem
 struct LocalNiTMapBase
 {
     virtual void unk00();
-    virtual void unk01();
-    virtual void unk02();
-    virtual void unk03();
+    virtual void KeyToHashIndex();
+    virtual void IsKeysEqual();
+    virtual void SetValue();
     virtual void ClearValue(MapItem* item); // slot 4
-    virtual void unk05();
+    virtual void NewItem();
     virtual void FreeItem(MapItem* item);   // slot 6
 
     void NiTMapBase_RemoveAll_TESWorldSpace();
@@ -10663,7 +10663,7 @@ bool BSTScatterTableKernel_SetAt_BGSLocation_BSTScatterTableHeapAllocator(Scatte
 // @f4 0x14049e420
 namespace ns_NiTMapBase_SetAt_TESWorldSpace {
 struct Entry{Entry* next;void* key;void* value;};
-struct Map{virtual void slot0();virtual unsigned Hash(void*);virtual bool Equal(void*,void*);virtual void Set(Entry*,void*,void*);virtual void slot4();virtual Entry* Allocate();unsigned capacity;Entry** buckets;unsigned count;void NiTMapBase_SetAt_TESWorldSpace(void*,void*);};
+struct Map{virtual void slot0();virtual unsigned Hash(void*);virtual bool Equal(void*,void*);virtual void Set(Entry*,void*,void*);virtual void ClearValue();virtual Entry* Allocate();unsigned capacity;Entry** buckets;unsigned count;void NiTMapBase_SetAt_TESWorldSpace(void*,void*);};
 void Map::NiTMapBase_SetAt_TESWorldSpace(void* key,void* val){unsigned index=Hash(key);Entry* item=buckets[index];while(item){if(Equal(key,item->key)){item->value=val;return;}item=item->next;}item=Allocate();Set(item,key,val);item->next=buckets[index];buckets[index]=item;++count;}
 }   // namespace ns_NiTMapBase_SetAt_TESWorldSpace
 
@@ -12262,7 +12262,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -12323,7 +12323,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -12352,7 +12352,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -12381,7 +12381,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -12410,7 +12410,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -12439,7 +12439,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -12468,7 +12468,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -12497,7 +12497,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -12526,7 +12526,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -12555,7 +12555,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -12584,7 +12584,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -12613,7 +12613,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -12642,7 +12642,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -12671,7 +12671,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -12700,7 +12700,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -12729,7 +12729,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
@@ -12758,7 +12758,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct SettingCollection
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void Remove(void *setting);
 };
 extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;

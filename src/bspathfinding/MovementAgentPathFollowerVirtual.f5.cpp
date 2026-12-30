@@ -141,15 +141,15 @@ public:
   virtual void vf2();
   virtual IMovementMessageInterface *GetInterface(const MovementInterfaceName &arName);
 };
-class IVirtualPathingManager {
+class IMovementFormIDManager {
 public:
-  virtual ~IVirtualPathingManager();
-  virtual void vf1();
-  virtual void vf2();
-  virtual void vf3();
+  virtual ~IMovementFormIDManager();
+  virtual void GetMovementState();
+  virtual void ForOneMovementController();
+  virtual void ForEachMovementController();
   virtual bool IsVirtualPathingPaused();
 };
-extern IVirtualPathingManager *BSTSingletonExplicit_IMovementFormIDManager_QinstancePtr_pInstanceS;
+extern IMovementFormIDManager *BSTSingletonExplicit_IMovementFormIDManager_QinstancePtr_pInstanceS;
 extern const float real_41200000;
 
 struct MovementPlannerUpdateDataLargeDelta {

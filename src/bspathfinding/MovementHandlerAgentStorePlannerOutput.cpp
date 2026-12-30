@@ -143,7 +143,7 @@ class MovementHandlerAgentStorePlannerOutput;
 
 extern const void* IMovementQueryDesiredDeltas_TypeString;
 
-struct Registry {
+struct IMovementControllerRegisterInterface {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -155,7 +155,7 @@ struct Registry {
 // registry kept at +0x60 (its fifth virtual function) and forgets the registry.
 void MovementHandlerAgentStorePlannerOutput_UnregisterWithController(MovementHandlerAgentStorePlannerOutput* object)
 {
-    Registry*& registry = *reinterpret_cast<Registry**>(reinterpret_cast<char*>(object) + 0x60);
+    IMovementControllerRegisterInterface*& registry = *reinterpret_cast<IMovementControllerRegisterInterface**>(reinterpret_cast<char*>(object) + 0x60);
     if (registry) {
         registry->Remove(&IMovementQueryDesiredDeltas_TypeString);
         registry = 0;

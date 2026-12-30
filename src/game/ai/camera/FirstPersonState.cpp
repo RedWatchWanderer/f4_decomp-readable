@@ -1154,7 +1154,7 @@ public:
     virtual void GetDecalGroup();
     virtual void InitDefaultWornImpl();
     virtual void HasKeywordHelper();
-    virtual void Unk198();
+    virtual void PlayPickUpSound();
     virtual float GetHeading() const;   // slot 199 (+0x638)
 
     uint64_t uiUnk08;   // 0x8
@@ -1725,7 +1725,7 @@ struct Object;
 struct Object
 {
     virtual void vf0();
-    virtual void vf1(void*);
+    virtual void Add(void*);
 };
 
 extern Object* SettingT_INISettingCollection_pCollection;
@@ -1743,7 +1743,7 @@ void init_fFirstPersonSittingAngleLimit_G()
     int value = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection(DEG_90_FirstPersonState);
-    SettingT_INISettingCollection_pCollection->vf1(fFirstPersonSittingAngleLimit_G);
+    SettingT_INISettingCollection_pCollection->Add(fFirstPersonSittingAngleLimit_G);
     etMemContextS = value;
     atexit_atonexit(atexit_fFirstPersonSittingAngleLimit_G);
 }

@@ -196,7 +196,7 @@ const Ptr<GFx::CharacterHandle>& Ptr<GFx::CharacterHandle>::operator=(const Ptr<
 // @f4 0x142203ed0
 namespace ns_Scaleform_GFx_InteractiveObject_scalar_deleting_dtor {
 struct InteractiveObject;
-struct Object2;
+struct MemoryHeap;
 
 struct InteractiveObject
 {
@@ -207,24 +207,24 @@ struct InteractiveObject
     void* mb0; // +0xb0
 };
 
-struct Object2
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object2* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_GFx_InteractiveObject_vftable_RefCountBaseWeakSupport[];
 extern unsigned char Scaleform_GFx_InteractiveObject_vftable_LogBase[];
 void Scaleform_GFx_Resource_Release(void*);
@@ -243,7 +243,7 @@ void* Scaleform_GFx_InteractiveObject_scalar_deleting_dtor(InteractiveObject* ap
     Scaleform_GFx_DisplayObject_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -1033,72 +1033,72 @@ struct MovieImpl
 struct Object4
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
-    virtual void vf21();
-    virtual void vf22();
-    virtual void vf23();
-    virtual void vf24();
-    virtual void vf25();
-    virtual void vf26();
-    virtual void vf27();
-    virtual void vf28();
-    virtual void vf29();
-    virtual void vf30();
-    virtual void vf31();
-    virtual void vf32();
-    virtual void vf33();
-    virtual void vf34();
-    virtual void vf35();
-    virtual void vf36();
-    virtual void vf37();
-    virtual void vf38();
-    virtual void vf39();
-    virtual void vf40();
-    virtual void vf41();
-    virtual void vf42();
-    virtual void vf43();
-    virtual void vf44();
-    virtual void vf45();
-    virtual void vf46();
-    virtual void vf47();
-    virtual void vf48();
-    virtual void vf49();
-    virtual void vf50();
-    virtual void vf51();
-    virtual void vf52();
-    virtual void vf53();
-    virtual void vf54();
-    virtual void vf55();
+    virtual void SetMovie();
+    virtual void AdvanceFrame();
+    virtual void ChangeMouseCursorType();
+    virtual void CheckAvm();
+    virtual void ClearDisplayList();
+    virtual void CreateMovieDefRootNode();
+    virtual void DoActions();
+    virtual void FindTarget();
+    virtual void ForceCollect();
+    virtual void ForceEmergencyCollect();
+    virtual void SuspendGC();
+    virtual void ScheduleGC();
+    virtual void GenerateMouseEvents();
+    virtual void GenerateTouchEvents();
+    virtual void GenerateGestureEvents();
+    virtual void GetRootMovie();
+    virtual void Init();
+    virtual void NotifyMouseEvent();
+    virtual void NotifyOnResize();
+    virtual void NotifyQueueSetFocus();
+    virtual void NotifyTransferFocus();
+    virtual void NotifyOnFocusChange();
+    virtual void NotifyGamePadAnalogEvent();
+    virtual void NotifyStatusEvent();
+    virtual void NotifyAccelerometerEvent();
+    virtual void NotifyGeolocationEvent();
+    virtual void OnMovieFocus();
+    virtual void OnNextFrame();
+    virtual void OnDeviceOrientationChanged();
+    virtual void OnAppLifecycleEvent();
+    virtual void OnAccelerometerEvent();
+    virtual void OnGeolocationEvent();
+    virtual void PrintObjectsReport();
+    virtual void GetObjectsTree();
+    virtual void GetDisplayObjectsTree();
+    virtual void ProcessLoadQueueEntry();
+    virtual void ProcessLoadVarsMT();
+    virtual void ProcessLoadBinaryMT();
+    virtual void RegisterAuxASClasses();
+    virtual void ResolveStickyVariables();
+    virtual void SetExternalInterfaceRetVal();
+    virtual void SetMemoryParams();
+    virtual void Shutdown();
+    virtual void CreateString();
+    virtual void CreateStringW();
+    virtual void CreateObject();
+    virtual void CreateArray();
+    virtual void CreateFunction();
+    virtual void SetVariable();
+    virtual void GetVariable();
+    virtual void SetVariableArray();
+    virtual void SetVariableArraySize();
+    virtual void GetVariableArraySize();
+    virtual void GetVariableArray();
+    virtual void IsAvailable();
     virtual void vf56();
     virtual void vf57();
-    virtual void vf58();
-    virtual void vf59();
-    virtual void vf60();
+    virtual void InvokeArgs();
+    virtual void GetMemoryContext();
+    virtual void GetStringManager();
 };
 
 
 void InteractiveObject::GetStringManager()
 {
-    m20->m10->m18->vf60();
+    m20->m10->m18->GetStringManager();
 }
 }   // namespace ns_Scaleform_GFx_InteractiveObject_GetStringManager
 
@@ -1518,7 +1518,7 @@ struct InteractiveObject;
 struct CharacterHandle;
 struct Object3;
 struct Object4;
-struct Object5;
+struct MemoryHeap;
 
 struct InteractiveObject
 {
@@ -1544,24 +1544,24 @@ struct Object4
     void* m8; // +0x8
 };
 
-struct Object5
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object5* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_GFx_CharacterHandle_dtor(void*);
 
 void Scaleform_GFx_InteractiveObject_MoveNameHandle(Object3* apArg1, InteractiveObject* poldChar)
@@ -1578,7 +1578,7 @@ void Scaleform_GFx_InteractiveObject_MoveNameHandle(Object3* apArg1, Interactive
         if (value2->m0 <= 0)
         {
             Scaleform_GFx_CharacterHandle_dtor(value2);
-            Scaleform_Memory_pGlobalHeap->vf12(value2);
+            Scaleform_Memory_pGlobalHeap->Free(value2);
         }
         value5 = value2;
     }
@@ -1591,7 +1591,7 @@ void Scaleform_GFx_InteractiveObject_MoveNameHandle(Object3* apArg1, Interactive
         if (value6->RefCount <= 0)
         {
             Scaleform_GFx_CharacterHandle_dtor(value6);
-            Scaleform_Memory_pGlobalHeap->vf12(value6);
+            Scaleform_Memory_pGlobalHeap->Free(value6);
         }
         value9 = value6;
     }
@@ -1636,8 +1636,8 @@ void Scaleform_GFx_InteractiveObject_OnEventUnload(int64_t self)
 // @f4 0x142204a20
 namespace ns_Scaleform_GFx_InteractiveObject_OnFocus {
 struct InteractiveObject;
-struct Object2;
-struct Object3;
+struct AvmDisplayObjBase;
+struct AvmInteractiveObjBase;
 
 struct InteractiveObject
 {
@@ -1645,31 +1645,31 @@ struct InteractiveObject
     unsigned char m6d; // +0x6d
 };
 
-struct Object2
+struct AvmDisplayObjBase
 {
     virtual void vf0();
-    virtual Object3* vf1(int, void*, int);
+    virtual AvmInteractiveObjBase* ToAvmInteractiveObjBase(int, void*, int);
 };
 
-struct Object3
+struct AvmInteractiveObjBase
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16(int, void*, int, int);
+    virtual void ToAvmInteractiveObjBase();
+    virtual void ToAvmSpriteBase();
+    virtual void ToAvmButttonBase();
+    virtual void ToAvmTextFieldBase();
+    virtual void ToAvmDispContainerBase();
+    virtual void GetAbsolutePath();
+    virtual void HasEventHandler();
+    virtual void OnEvent();
+    virtual void OnEventLoad();
+    virtual void OnEventUnload();
+    virtual void OnUnloading();
+    virtual void ActsAsButton();
+    virtual void GetCursorType();
+    virtual void CloneInternalData();
+    virtual void CopyPhysicalProperties();
+    virtual void OnFocus(int, void*, int, int);
 };
 
 
@@ -1677,9 +1677,9 @@ void Scaleform_GFx_InteractiveObject_OnFocus(InteractiveObject* apArg1, int even
 {
     if (apArg1->m6d != 0)
     {
-        Object2* sub = (Object2*)((uint8_t*)apArg1 + ((unsigned __int64)(unsigned int)apArg1->m6d) * 4);
-        Object3* result = (Object3*)(sub->vf1(event, oldOrNewFocusCh, controllerIdx));
-        result->vf16(event, oldOrNewFocusCh, controllerIdx, fmt);
+        AvmDisplayObjBase* sub = (AvmDisplayObjBase*)((uint8_t*)apArg1 + ((unsigned __int64)(unsigned int)apArg1->m6d) * 4);
+        AvmInteractiveObjBase* result = (AvmInteractiveObjBase*)(sub->ToAvmInteractiveObjBase(event, oldOrNewFocusCh, controllerIdx));
+        result->OnFocus(event, oldOrNewFocusCh, controllerIdx, fmt);
     }
 }
 }   // namespace ns_Scaleform_GFx_InteractiveObject_OnFocus

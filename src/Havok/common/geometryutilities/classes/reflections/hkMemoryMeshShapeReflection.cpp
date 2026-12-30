@@ -29,15 +29,15 @@ void finishLoadedObjecthkMemoryMeshShape(void* object)
 
 // @f4 0x141df0360
 namespace ns_cleanupLoadedObjecthkMemoryMeshShape {
-struct Object;
+struct hkMemoryMeshShape;
 
-struct Object
+struct hkMemoryMeshShape
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthkMemoryMeshShape(Object* p)
+void cleanupLoadedObjecthkMemoryMeshShape(hkMemoryMeshShape* p)
 {
     p->vf0(0);
 }
@@ -147,16 +147,16 @@ hkRefPtr::~hkRefPtr() {
 namespace ns_hkMemoryMeshShape_Section_dtor {
 class Allocator;
 
-struct RefObject
+struct hkReferencedObject
 {
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10();
+    virtual void getClassType();
     virtual void release();
 
     union
     {
-        uint32_t packed;
+        uint32_t m_memSizeAndRefCount;
         struct
         {
             uint16_t refCount;
@@ -169,7 +169,7 @@ struct TaskVTable
 {
     void (*unk00)();
     void (*unk08)();
-    void (*unk10)();
+    void (*getClassType)();
     void (*unk18)();
     void (*unk20)(void* self, void* ptr, uint32_t count);
 };
@@ -183,14 +183,14 @@ extern Allocator hkContainerHeapAllocator_s_alloc;
 
 struct Section
 {
-    RefObject* m_vertexBuffer;
-    RefObject* m_material;
+    hkReferencedObject* m_vertexBuffer;
+    hkReferencedObject* m_material;
     void* m_boneMatrixMap_m_mapping_m_data;
     uint32_t m_boneMatrixMap_m_mapping_m_size;
     uint32_t m_boneMatrixMap_m_mapping_m_capacityAndFlags;
 };
 
-static inline void ReleaseRef(RefObject* object)
+static inline void ReleaseRef(hkReferencedObject* object)
 {
     if (object == 0)
         return;
@@ -201,9 +201,9 @@ static inline void ReleaseRef(RefObject* object)
     uint32_t newCount;
     do
     {
-        oldCount = object->packed;
+        oldCount = object->m_memSizeAndRefCount;
         newCount = (((oldCount - 1) ^ oldCount) & 0xffffu) ^ oldCount;
-    } while (_InterlockedCompareExchange((long*)&object->packed, (long)newCount, (long)oldCount) != (long)oldCount);
+    } while (_InterlockedCompareExchange((long*)&object->m_memSizeAndRefCount, (long)newCount, (long)oldCount) != (long)oldCount);
 
     if ((newCount & 0xffffu) == 0)
         object->release();
@@ -252,15 +252,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkMemoryMeshShape_Section_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 void* target(void* self, uint32_t flags) {

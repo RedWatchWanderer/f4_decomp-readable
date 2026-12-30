@@ -211,24 +211,24 @@ Integer* ActorTurnDeltaChannel_Actor_float_ctor(Integer* integer)
 
 // @f4 0x140f62ca0
 namespace ns_ActorTurnDeltaChannel_Actor_float_Reset {
-struct Callback
+struct IAnimationGraphManagerHolder
 {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078();
+    virtual void NotifyAnimationGraphImpl();
+    virtual void EventSuccessfullyProcessed();
+    virtual void ModifyInitialAnimationStateImpl();
+    virtual void GetAnimationGraphManagerImpl();
+    virtual void SetAnimationGraphManagerImpl();
+    virtual void PopulateGraphNodesToTarget();
+    virtual void ConstructAnimationGraph();
+    virtual void InitializeAnimationGraphVariables();
+    virtual void SetupAnimEventSinks();
+    virtual void DoFailedToLoadGraph();
+    virtual void CreateAnimationChannels();
+    virtual void PostCreateAnimationGraphManager();
+    virtual void PostChangeAnimationManager();
+    virtual void ShouldUpdateAnimation();
+    virtual void GetGraphVariableCacheSize();
     virtual void unknown080();
     virtual void unknown088();
     virtual void unknown090();
@@ -238,7 +238,7 @@ struct Callback
 struct Actor
 {
     uint8_t unknown000[0x48];
-    Callback callback;
+    IAnimationGraphManagerHolder callback;
 };
 
 extern unsigned char FixedStrings_strTurnDelta[];
@@ -400,25 +400,25 @@ void ActorDirectionChannel<Actor, float>::operator()(const BSFixedString& __form
 namespace ns_ActorDirectionChannel_Actor_float_Reset {
 extern unsigned char FixedStrings_strDirection[];
 
-class Object
+class IAnimationGraphManagerHolder
 {
 public:
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078();
+    virtual void NotifyAnimationGraphImpl();
+    virtual void EventSuccessfullyProcessed();
+    virtual void ModifyInitialAnimationStateImpl();
+    virtual void GetAnimationGraphManagerImpl();
+    virtual void SetAnimationGraphManagerImpl();
+    virtual void PopulateGraphNodesToTarget();
+    virtual void ConstructAnimationGraph();
+    virtual void InitializeAnimationGraphVariables();
+    virtual void SetupAnimEventSinks();
+    virtual void DoFailedToLoadGraph();
+    virtual void CreateAnimationChannels();
+    virtual void PostCreateAnimationGraphManager();
+    virtual void PostChangeAnimationManager();
+    virtual void ShouldUpdateAnimation();
+    virtual void GetGraphVariableCacheSize();
     virtual void unknown080();
     virtual void unknown088(int count, uint32_t* values);
     virtual void unknown090();
@@ -428,7 +428,7 @@ public:
 struct Actor
 {
     uint8_t unknown000[0x48];
-    Object object;
+    IAnimationGraphManagerHolder object;
 };
 
 void ActorDirectionChannel_Actor_float_Reset(uint32_t* target, Actor* arActorC)
@@ -562,25 +562,25 @@ template void ActorDirectionDegreesChannel<Actor, float>::operator()(
 namespace ns_ActorDirectionDegreesChannel_Actor_float_Reset {
 extern unsigned char FixedStrings_strDirection[];
 
-class Object
+class IAnimationGraphManagerHolder
 {
 public:
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078();
+    virtual void NotifyAnimationGraphImpl();
+    virtual void EventSuccessfullyProcessed();
+    virtual void ModifyInitialAnimationStateImpl();
+    virtual void GetAnimationGraphManagerImpl();
+    virtual void SetAnimationGraphManagerImpl();
+    virtual void PopulateGraphNodesToTarget();
+    virtual void ConstructAnimationGraph();
+    virtual void InitializeAnimationGraphVariables();
+    virtual void SetupAnimEventSinks();
+    virtual void DoFailedToLoadGraph();
+    virtual void CreateAnimationChannels();
+    virtual void PostCreateAnimationGraphManager();
+    virtual void PostChangeAnimationManager();
+    virtual void ShouldUpdateAnimation();
+    virtual void GetGraphVariableCacheSize();
     virtual void unknown080();
     virtual void unknown088(int count, uint32_t* values);
     virtual void unknown090();
@@ -590,7 +590,7 @@ public:
 struct Actor
 {
     uint8_t unknown000[0x48];
-    Object object;
+    IAnimationGraphManagerHolder object;
 };
 
 void ActorDirectionDegreesChannel_Actor_float_Reset(uint32_t* target, Actor* arActorC)
@@ -610,16 +610,16 @@ struct BGSObjectInstanceT
     void* object;
 };
 
-struct CountedObject
+struct TBO_InstanceData
 {
     virtual void Release(int flags) = 0;
-    long refCount;
+    long uiRefCount;
 };
 
 struct ParseContext
 {
     void* unk00;
-    CountedObject* object;
+    TBO_InstanceData* object;
 };
 
 void Actor_GetCurrentWeapon(Actor const& actor, BGSObjectInstanceT* weapon, BGSEquipIndex equipIndex);
@@ -631,9 +631,9 @@ void HandleWeaponSpeedChannel(BGSEquipIndex aEquipIndex, Actor const& arActorC, 
     BGSObjectInstanceT weapon;
     Actor_GetCurrentWeapon(arActorC, &weapon, aEquipIndex);
     float value = CombatFormulas_CalcWeaponAnimationSpeed(arActorC, &weapon, aEquipIndex);
-    CountedObject* counted = (CountedObject *)(weapon.object);
+    TBO_InstanceData* counted = (TBO_InstanceData *)(weapon.object);
     arfVal = value;
-    if (counted != 0 && _InterlockedDecrement(&counted->refCount) == 0)
+    if (counted != 0 && _InterlockedDecrement(&counted->uiRefCount) == 0)
         counted->Release(1);
 }
 }   // namespace ns_HandleWeaponSpeedChannel
@@ -641,7 +641,7 @@ void HandleWeaponSpeedChannel(BGSEquipIndex aEquipIndex, Actor const& arActorC, 
 // @f4 0x140f63180
 namespace ns_ActorWeaponSpeedChannel_Actor_float_operator_call {
 
-struct Counted
+struct TBO_InstanceData
 {
     virtual void* Delete(uint32_t flags);
     volatile long refCount;                 // 0x08
@@ -650,11 +650,11 @@ struct Counted
 struct WeaponInstance
 {
     void* object;                           // 0x00
-    Counted* extra;               // 0x08
+    TBO_InstanceData* extra;               // 0x08
 
     ~WeaponInstance() throw()
     {
-        Counted* counted = extra;
+        TBO_InstanceData* counted = extra;
         if (counted && _InterlockedDecrement(&counted->refCount) == 0)
             counted->Delete(1);
     }
@@ -784,24 +784,24 @@ void* ActorCopyGraphVariableChannel_Actor_float_operator_call(void*, void* a, vo
 
 // @f4 0x140f63330
 namespace ns_ActorCopyGraphVariableChannel_Actor_int_operator_call {
-struct Slot48
+struct IAnimationGraphManagerHolder
 {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078();
+    virtual void NotifyAnimationGraphImpl();
+    virtual void EventSuccessfullyProcessed();
+    virtual void ModifyInitialAnimationStateImpl();
+    virtual void GetAnimationGraphManagerImpl();
+    virtual void SetAnimationGraphManagerImpl();
+    virtual void PopulateGraphNodesToTarget();
+    virtual void ConstructAnimationGraph();
+    virtual void InitializeAnimationGraphVariables();
+    virtual void SetupAnimEventSinks();
+    virtual void DoFailedToLoadGraph();
+    virtual void CreateAnimationChannels();
+    virtual void PostCreateAnimationGraphManager();
+    virtual void PostChangeAnimationManager();
+    virtual void ShouldUpdateAnimation();
+    virtual void GetGraphVariableCacheSize();
     virtual void unknown080();
     virtual void unknown088();
     virtual void unknown090();
@@ -812,7 +812,7 @@ struct Slot48
 struct Object
 {
     uint8_t unknown000[0x48];
-    Slot48 unknown048;
+    IAnimationGraphManagerHolder unknown048;
 };
 
 void ActorCopyGraphVariableChannel_Actor_int_operator_call(void* first, void* arChannelName, void* third, Object* arActorC, void* ariVariableToSet)
@@ -896,11 +896,11 @@ struct Obj
     virtual void v0();
     virtual float Compute(void* arg);
     float value;        // 0x08
-    float f0c;
-    float f10;
-    float f14;
-    float f18;
-    float f1c;
+    float ZeroOutMovementDeltaStart;
+    float ZeroOutTime;
+    float DampenMaxSpeedC;
+    float DampenMaxAccelC;
+    float DampenBlendOutTimeC;
 
     void ActorMovementDeltaSmoothedChannel_Actor_float_operator_call(void* unused1, void* unused2, void* arg, float* out);
 };
@@ -908,7 +908,7 @@ struct Obj
 void Obj::ActorMovementDeltaSmoothedChannel_Actor_float_operator_call(void* unused1, void* unused2, void* arActorC, float* arfVariableToSet)
 {
     float target = Compute(arActorC);
-    float result = RotationSpeedQuadraticSmoother(value, target, &f0c, &f10, f14, f18, f1c);
+    float result = RotationSpeedQuadraticSmoother(value, target, &ZeroOutMovementDeltaStart, &ZeroOutTime, DampenMaxSpeedC, DampenMaxAccelC, DampenBlendOutTimeC);
     *arfVariableToSet = result;
     float a = result < 0.0f ? -result : result;
     if (!(a >= real_3f800000))
@@ -922,17 +922,17 @@ namespace ns_ActorMovementDeltaSmoothedChannel_Actor_float_Reset {
 struct Object
 {
     virtual void unknown000();
-    virtual float unknown008();
+    virtual float GetCurrentMovementDelta();
     float value008;
-    uint32_t unknown00c;
-    uint32_t unknown010;
+    uint32_t ZeroOutMovementDeltaStart;
+    uint32_t ZeroOutTime;
 };
 
 void ActorMovementDeltaSmoothedChannel_Actor_float_Reset(Object* object)
 {
-    float value = object->unknown008();
-    object->unknown00c = 0;
-    object->unknown010 = 0;
+    float value = object->GetCurrentMovementDelta();
+    object->ZeroOutMovementDeltaStart = 0;
+    object->ZeroOutTime = 0;
     object->value008 = value;
 }
 }   // namespace ns_ActorMovementDeltaSmoothedChannel_Actor_float_Reset
@@ -1154,23 +1154,23 @@ struct Result
     float value;
 };
 
-struct SubObject
+struct IMovementState
 {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040(Result* result);
+    virtual void DoGetNumericID();
+    virtual void DoGetPathingLocation();
+    virtual void DoGetLocation();
+    virtual void DoGetEulerAngles();
+    virtual void DoGetMovementSpeed();
+    virtual void DoGetAnimationSpeed();
+    virtual void DoGetCurrentSpeed();
+    virtual void DoGetRotationSpeed(Result* result);
 };
 
 struct Actor
 {
     uint8_t unknown000[0x128];
-    SubObject subObject;
+    IMovementState subObject;
 };
 
 extern float RAD_TO_DEG_ActorAnimationChannels;
@@ -1179,7 +1179,7 @@ float ActorTurnDeltaSmoothedChannel_Actor_float_GetCurrentMovementDelta(void* co
 {
     Result currentRotationSpeed;
     Result* resultPointer = &currentRotationSpeed;
-    arActorC->subObject.unknown040(resultPointer);
+    arActorC->subObject.DoGetRotationSpeed(resultPointer);
     return -(RAD_TO_DEG_ActorAnimationChannels * currentRotationSpeed.value);
 }
 }   // namespace ns_ActorTurnDeltaSmoothedChannel_Actor_float_GetCurrentMovementDelta
@@ -2315,23 +2315,23 @@ void init_bhkConvert_vHk2BSScaleSC_ActorAnimationChannels()
 
 // @f4 0x142be6e40
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorAnimationChannels {
-struct HandleObject
+struct NiRefObject
 {
-    virtual ~HandleObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
 
-    long countAndFlags;
+    long m_uiRefCount;
 };
 
 struct HandleSlot
 {
-    HandleObject* object;
+    NiRefObject* object;
     uint32_t generation;
 
     void Release()
     {
-        HandleObject* reference = object;
-        if (reference && (_InterlockedDecrement(&reference->countAndFlags) & 0x3ff) == 0)
+        NiRefObject* reference = object;
+        if (reference && (_InterlockedDecrement(&reference->m_uiRefCount) & 0x3ff) == 0)
         {
             reference->DeleteThis();
         }

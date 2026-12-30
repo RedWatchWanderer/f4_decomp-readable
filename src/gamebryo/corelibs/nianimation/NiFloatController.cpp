@@ -257,7 +257,7 @@ void NiFloatController_SaveBinary(FloatController* controller, BinaryStream* str
 
 // @f4 0x141c56830
 namespace ns_NiFloatController_IsEqual {
-class ControlledInterpolator {
+class NiFloatData {
 public:
     virtual void UnusedSlot0();
     virtual void UnusedSlot1();
@@ -290,12 +290,12 @@ public:
     virtual void UnusedSlot28();
     virtual void UnusedSlot29();
     virtual void UnusedSlot30();
-    virtual bool IsEqual(const ControlledInterpolator* other) const;
+    virtual bool IsEqual(const NiFloatData* other) const;
 };
 
 struct NiFloatController {
     char base[0x50];
-    ControlledInterpolator* interpolator;
+    NiFloatData* interpolator;
 };
 
 bool NiTimeController_IsEqual(const NiFloatController* controller, const NiFloatController* other);

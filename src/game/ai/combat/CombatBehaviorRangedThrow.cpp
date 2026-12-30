@@ -1315,7 +1315,7 @@ namespace ns_CombatStaticBlackboard_ctor_CombatBehaviorContextThrow {
 class LayoutField {
 public:
     virtual void Unk00();
-    virtual void Unk01();
+    virtual void GetObjectSize();
     virtual void Unk02();
     virtual void Construct(void* part);  // 03 (reasoned name)
 

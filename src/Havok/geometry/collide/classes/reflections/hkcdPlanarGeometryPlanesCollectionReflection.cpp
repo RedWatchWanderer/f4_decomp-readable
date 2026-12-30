@@ -21,14 +21,14 @@ void finishLoadedObjecthkcdPlanarGeometryPlanesCollection(void* apThis)
 namespace ns_cleanupLoadedObjecthkcdPlanarGeometryPlanesCollection {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkcdPlanarGeometryPlanesCollection;
 
-struct Object
+struct hkcdPlanarGeometryPlanesCollection
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkcdPlanarGeometryPlanesCollection(Object* p)
+void cleanupLoadedObjecthkcdPlanarGeometryPlanesCollection(hkcdPlanarGeometryPlanesCollection* p)
 {
     p->vf0(0);
 }

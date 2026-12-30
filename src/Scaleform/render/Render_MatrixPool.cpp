@@ -115,7 +115,7 @@ struct Object2;
 struct DataPage;
 struct Object4;
 struct Object5;
-struct Object6;
+struct MemoryHeap;
 
 struct MatrixPool
 {
@@ -154,7 +154,7 @@ struct Object5
     void* m0; // +0x0
 };
 
-struct Object6
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -171,7 +171,7 @@ struct Object6
     virtual void vf12(void*);
 };
 
-extern Object6* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_Render_MatrixPoolImpl_MatrixPool_vftable[];
 void Scaleform_RefCountImplCore_dtor(MatrixPool*);
 
@@ -1567,7 +1567,7 @@ namespace ns_Scaleform_Render_MatrixPoolImpl_EntryHandleTable_allocEntryPage {
 // pool's allocator, threads its 0xf9 eight-byte blocks into a free list, and links the page at the front of the
 // pool's page list. Returns false when the allocation fails.
 
-class PoolAllocator
+class MemoryHeap
 {
 public:
     virtual void Unk00();
@@ -1603,7 +1603,7 @@ struct Pool
 {
     bool AddPage();
 
-    PoolAllocator* allocator;   // 00
+    MemoryHeap* allocator;   // 00
     char unk08[0x20 - 0x08];
     PageLink pages;             // 20
 };
@@ -2302,7 +2302,7 @@ bool MatrixPool::ensureAllocSpace(unsigned __int64 size)
 
 // @f4 0x142340590
 namespace ns_Scaleform_Render_MatrixPoolImpl_MatrixPool_freeDataPage {
-class DispatchInterface_56 {
+class MemoryHeap {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -2337,7 +2337,7 @@ uint64_t Scaleform_Render_MatrixPoolImpl_MatrixPool_freeDataPage(uint64_t self, 
     if (!(value9 == 0)) {
         const uint64_t value12 = Scaleform_Memory_pGlobalHeap;
         const uint64_t value13 = *reinterpret_cast<const uint64_t*>(value12);
-        const uint64_t callResult1 = reinterpret_cast<DispatchInterface_56*>(value12)->Invoke(value9, value4);
+        const uint64_t callResult1 = reinterpret_cast<MemoryHeap*>(value12)->Invoke(value9, value4);
         *reinterpret_cast<uint64_t*>(self + 0x80) = page;
         return callResult1;
     }

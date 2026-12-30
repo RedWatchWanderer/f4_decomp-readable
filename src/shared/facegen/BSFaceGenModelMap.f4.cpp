@@ -871,17 +871,17 @@ struct BSFixedString {
         BSFixedString_dtor(this);
     }
 };
-struct Entry {
-    virtual ~Entry();
+struct NiRefObject {
+    virtual ~NiRefObject();
     virtual void DeleteThis();
     volatile long refCount;
 };
 
 struct NiPtr {
-    Entry* ptr;
+    NiRefObject* ptr;
 
     __forceinline ~NiPtr() {
-        Entry* p = ptr;
+        NiRefObject* p = ptr;
         if (p) {
             long c = _InterlockedExchangeAdd(&p->refCount, -1) - 1;
             if (c == 0) {

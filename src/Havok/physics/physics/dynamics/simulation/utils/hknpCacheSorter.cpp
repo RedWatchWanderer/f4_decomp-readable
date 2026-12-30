@@ -1340,17 +1340,17 @@ void LocalHkDeallocateStack(T* p, int n)
 }
 
 // src: Havok (hkMemoryAllocator)
-class MemAlloc
+class hkMemoryAllocator
 {
 public:
-    virtual ~MemAlloc();
+    virtual ~hkMemoryAllocator();
     virtual void* blockAlloc(int numBytes);
     virtual void blockFree(void* p, int numBytes);
     virtual void* bufAlloc(int& reqNumBytesInOut);
     virtual void bufFree(void* p, int numBytes);   // slot 4
 };
 
-extern MemAlloc hkContainerHeapAllocator_s_alloc;   // hkContainerHeapAllocator::s_alloc
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // hkContainerHeapAllocator::s_alloc
 
 struct Element
 {
@@ -1369,7 +1369,7 @@ public:
     int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
     void clear() { m_size = 0; }
 
-    void _clearAndDeallocate(MemAlloc& alloc)
+    void _clearAndDeallocate(hkMemoryAllocator& alloc)
     {
         clear();
         if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)

@@ -36,67 +36,67 @@
 
 // @f4 0x140263af0
 namespace ns_NVFlex_DebrisInstanceManager_ctor {
-struct VObject {
+struct NiNode {
     virtual void Unk_00();
-    virtual void Unk_01();
-    virtual void Unk_02();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void Unk_03();
     virtual void Unk_04();
-    virtual void Unk_05();
-    virtual void Unk_06();
-    virtual void Unk_07();
-    virtual void Unk_08();
-    virtual void Unk_09();
-    virtual void Unk_0A();
-    virtual void Unk_0B();
-    virtual void Unk_0C();
-    virtual void Unk_0D();
-    virtual void Unk_0E();
-    virtual void Unk_0F();
-    virtual void Unk_10();
-    virtual void Unk_11();
-    virtual void Unk_12();
-    virtual void Unk_13();
-    virtual void Unk_14();
-    virtual void Unk_15();
-    virtual void Unk_16();
-    virtual void Unk_17();
-    virtual void Unk_18();
-    virtual void Unk_19();
-    virtual void Unk_1A();
-    virtual void Unk_1B();
-    virtual void Unk_1C();
-    virtual void Unk_1D();
-    virtual void Unk_1E();
-    virtual void Unk_1F();
-    virtual void Unk_20();
-    virtual void Unk_21();
-    virtual void Unk_22();
-    virtual void Unk_23();
-    virtual void Unk_24();
-    virtual void Unk_25();
-    virtual void Unk_26();
-    virtual void Unk_27();
-    virtual void Unk_28();
-    virtual void Unk_29();
-    virtual void Unk_2A();
-    virtual void Unk_2B();
-    virtual void Unk_2C();
-    virtual void Unk_2D();
-    virtual void Unk_2E();
-    virtual void Unk_2F();
-    virtual void Unk_30();
-    virtual void Unk_31();
-    virtual void Unk_32();
-    virtual void Unk_33();
-    virtual void Unk_34();
-    virtual void Unk_35();
-    virtual void Unk_36();
-    virtual void Unk_37();
-    virtual void Unk_38();
-    virtual void Unk_39();
-    virtual void Unk_3A();
-    virtual void Unk_3B();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
+    virtual void UpdateControllers();
+    virtual void PerformOp();
+    virtual void AttachProperty();
+    virtual void SetMaterialNeedsUpdate();
+    virtual void SetDefaultMaterialNeedsUpdateFlag();
+    virtual void SetAppCulled();
+    virtual void GetObjectByName();
+    virtual void SetSelectiveUpdateFlags();
+    virtual void UpdateDownwardPass();
+    virtual void UpdateSelectedDownwardPass();
+    virtual void UpdateRigidDownwardPass();
+    virtual void UpdateWorldBound();
+    virtual void UpdateWorldData();
+    virtual void UpdateTransformAndBounds();
+    virtual void UpdateTransforms();
+    virtual void PreAttachUpdate();
+    virtual void PostAttachUpdate();
+    virtual void OnVisible();
+    virtual void AttachChild();
+    virtual void InsertChildAt();
     virtual void Unk_3C();
     virtual void Unk_3D();
     virtual void Unk_3E();
@@ -150,7 +150,7 @@ __int64 NVFlex_DebrisInstanceManager_ctor(__int64 obj, __int64 unused, __int64 u
     __int64 ptr2 = *(__int64*)(obj + 0x18);
     *(__int64*)(ptr2 + 0x108) |= (__int64)2048;
     *(int*)(ptr2 + 0xbc) = 1065353216;
-    ((VObject*)BSShaderManager_St)->Unk_41(10, *(__int64*)(obj + 0x18));
+    ((NiNode*)BSShaderManager_St)->Unk_41(10, *(__int64*)(obj + 0x18));
     return obj;
 }
 }   // namespace ns_NVFlex_DebrisInstanceManager_ctor
@@ -206,7 +206,7 @@ NVFlex::DebrisInstanceManager::~DebrisInstanceManager() throw()
 namespace ns_NVFlex_DebrisInstanceManager_Reset {
 struct DebrisInstanceManager;
 struct Object2;
-struct Object3;
+struct NiRefObject;
 
 struct DebrisInstanceManager
 {
@@ -224,15 +224,15 @@ struct DebrisInstanceManager
 struct Object2
 {
     uint8_t pad0[8];
-    Object3* m8;
+    NiRefObject* m8;
     void* m10;
 };
 
-struct Object3
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8;
+    virtual void* DeleteThis();
+    int m_uiRefCount;
 };
 
 void BSTScatterTableKernel_NoOpFunctor_DebrisInstanceGroup(void*, void*);
@@ -242,7 +242,7 @@ void DebrisInstanceManager::Reset()
 {
     int cur2;
     Object2* cur;
-    Object3* value7;
+    NiRefObject* value7;
     if (this->m18)
     {
         NiNode_DetachAllChildren((this->m18));
@@ -266,10 +266,10 @@ void DebrisInstanceManager::Reset()
                 if (value7)
                 {
                     long count0;
-                    count0 = _InterlockedDecrement((long*)&value7->m8);
+                    count0 = _InterlockedDecrement((long*)&value7->m_uiRefCount);
                     if (0 == count0)
                     {
-                        value7->vf1();
+                        value7->DeleteThis();
                     }
                 }
             }
@@ -554,17 +554,17 @@ uint32_t BSTArray_NiPointer_BSGeometry_BSScrapArrayAllocator_Add_BSGeometry(Scra
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_DebrisInstanceGroup {
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
 
-struct DebrisInstanceGroup {
-    virtual ~DebrisInstanceGroup();
+struct NiRefObject {
+    virtual ~NiRefObject();
     virtual void DeleteThis();
     volatile long refCount;
 };
 
 struct NiPtr {
-    DebrisInstanceGroup* ptr;
+    NiRefObject* ptr;
 
     __forceinline ~NiPtr() {
-        DebrisInstanceGroup* p = ptr;
+        NiRefObject* p = ptr;
         if (p) {
             long c = _InterlockedExchangeAdd(&p->refCount, -1) - 1;
             if (c == 0) {
@@ -1133,10 +1133,10 @@ namespace ns_BSTScatterTableBase_dtor_DebrisInstanceGroup {
 // src: reasoned from PC_PDB_2019 0x140364e60 (BSTScatterTableBase destructor, BSGeometry to NiPointer of BSFadeNode)
 
 // src: reasoned from PC_PDB_2019 0x140364e60
-class RefObj
+class NiRefObject
 {
 public:
-    virtual ~RefObj();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
     volatile long m_uiRefCount;
 };
@@ -1145,7 +1145,7 @@ public:
 struct Entry
 {
     void* key;
-    RefObj* value;
+    NiRefObject* value;
     Entry* pNext;
 };
 
@@ -1163,7 +1163,7 @@ struct Table
 
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
-void BSTScatterTableKernel_NoOpFunctor_DebrisInstanceGroup(Entry* apEntry, RefObj** apValue);
+void BSTScatterTableKernel_NoOpFunctor_DebrisInstanceGroup(Entry* apEntry, NiRefObject** apValue);
 void MemoryManager_UpdateInitState(char* apBuffer, unsigned int* apFence);
 void MemoryManager_Deallocate(char* apMgr, void* apMemory, bool abAligned);
 
@@ -1179,7 +1179,7 @@ void BSTScatterTableBase_dtor_DebrisInstanceGroup(Table* apThis)
             if (pEntry->pNext)
             {
                 BSTScatterTableKernel_NoOpFunctor_DebrisInstanceGroup(pEntry, &pEntry->value);
-                RefObj* pObj = pEntry->value;
+                NiRefObject* pObj = pEntry->value;
                 pEntry->pNext = 0;
                 if (pObj)
                 {
@@ -1360,15 +1360,15 @@ extern volatile long NiRefObject_ms_uiObjects;              // NiRefObject::ms_u
 extern void*         BSTSingletonSDMBase_pinstanceS_NVFlex;              // the manager instance
 
 // src: modding community (NiRefObject: reference count at 0x08)
-struct LocalNiRefObject
+struct NiRefObject
 {
-    virtual ~LocalNiRefObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis(); // slot 1
 
     volatile long refCount; // 0x08
 };
 
-void NiNode_DetachAllChildren(LocalNiRefObject* solver); // detaches from the solver
+void NiNode_DetachAllChildren(NiRefObject* solver); // detaches from the solver
 void BSTScatterTableBase_dtor_DebrisInstanceGroup(void* member);                  // destroys the instance list
 
 namespace NVFlex
@@ -1382,7 +1382,7 @@ public:
     void**                 vtable;     // 0x00
     volatile long          refCount;   // 0x08
     uint64_t               unk10;
-    LocalNiRefObject* solver;     // 0x18
+    NiRefObject* solver;     // 0x18
     uint64_t               unk20;
     uint8_t                instances[0x20]; // 0x28
 };
@@ -1395,7 +1395,7 @@ NVFlex::DebrisInstanceManager* NVFlex::DebrisInstanceManager::NVFlex_DebrisInsta
     vtable = NVFlex_DebrisInstanceManager_vftable;
     NiNode_DetachAllChildren(solver);
     BSTScatterTableBase_dtor_DebrisInstanceGroup(instances);
-    LocalNiRefObject* s = solver;
+    NiRefObject* s = solver;
     if (s && _InterlockedDecrement(&s->refCount) == 0)
     {
         s->DeleteThis();
@@ -1474,14 +1474,14 @@ void* Unsigned___int64NiPointerNVFlex_DebrisInstanceGroupEntryAllocator::BSTScat
 
 // @f4 0x140265240
 namespace ns_BSTArray_NiPointer_BSGeometry_BSScrapArrayAllocator_Clear {
-struct RefCountedObject {
+struct NiRefObject {
     virtual void DeleteThis();
     virtual void DeleteThisWithFlag();
-    uint32_t refCount;
+    uint32_t m_uiRefCount;
 
     uint32_t DecRefCount()
     {
-        uint32_t count = static_cast<uint32_t>(_InterlockedDecrement(reinterpret_cast<long*>(&refCount)));
+        uint32_t count = static_cast<uint32_t>(_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)));
         if (count == 0) {
             DeleteThisWithFlag();
         }
@@ -1503,9 +1503,9 @@ void BSTArray_NiPointer_BSGeometry_BSScrapArrayAllocator_Clear(RefCountedArray* 
         uint32_t count = array->base.size;
         if (count != 0) {
             size_t remaining = count;
-            RefCountedObject** entry = static_cast<RefCountedObject**>(array->allocator.data);
+            NiRefObject** entry = static_cast<NiRefObject**>(array->allocator.data);
             do {
-                RefCountedObject* object = *entry;
+                NiRefObject* object = *entry;
                 if (object) {
                     object->DecRefCount();
                 }

@@ -18,14 +18,14 @@ void finishLoadedObjectBSBoneSwitchGenerator(void* apThis)
 namespace ns_cleanupLoadedObjectBSBoneSwitchGenerator {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct BSBoneSwitchGenerator;
 
-struct Object
+struct BSBoneSwitchGenerator
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjectBSBoneSwitchGenerator(Object* p)
+void cleanupLoadedObjectBSBoneSwitchGenerator(BSBoneSwitchGenerator* p)
 {
     p->vf0(0);
 }

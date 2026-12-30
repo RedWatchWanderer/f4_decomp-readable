@@ -16,14 +16,14 @@ void cleanupLoadedObjecthclMoveParticlesOperatorVertexParticlePair()
 namespace ns_cleanupLoadedObjecthclMoveParticlesOperator {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hclMoveParticlesOperator;
 
-struct Object
+struct hclMoveParticlesOperator
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthclMoveParticlesOperator(Object* p)
+void cleanupLoadedObjecthclMoveParticlesOperator(hclMoveParticlesOperator* p)
 {
     p->vf0(0);
 }

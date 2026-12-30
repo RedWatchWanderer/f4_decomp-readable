@@ -3198,9 +3198,9 @@ void BSTEventSinkShowingFeaturedItemVaultBoyEventPtrArray::BSTArray_dtor_BSTEven
 // @f4 0x140a41b80
 namespace ns_BSTArray_dtor_BSGFxFunctionBase {
 // src: reasoned name. An object owned by the array and deleted through its virtual destructor.
-class OwnedArrayItem {
+class BSGFxFunctionBase {
 public:
-    virtual ~OwnedArrayItem();
+    virtual ~BSGFxFunctionBase();
 };
 
 // A BSTArray of owned object pointers on the engine heap.
@@ -3214,7 +3214,7 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);  // BSTArrayH
 // as a free function). Deletes every item, frees the block, then runs the base destructors.
 void BSTArray_dtor_BSGFxFunctionBase(OwnedItemArray* array)
 {
-    OwnedArrayItem** items = static_cast<OwnedArrayItem**>(array->data);
+    BSGFxFunctionBase** items = static_cast<BSGFxFunctionBase**>(array->data);
     if (items) {
         uint32_t count = array->size;
         for (uint32_t i = 0; i < count; ++i, ++items) {
@@ -5937,9 +5937,9 @@ void BSTEventSinkShowingFeaturedItemVaultBoyEventPtrArray::Clear(bool abFreeMemo
 // @f4 0x140a44440
 namespace ns_BSTArray_Clear_BSGFxFunctionBase {
 // src: reasoned name. An object owned by the array and deleted through its virtual destructor.
-class OwnedArrayItem {
+class BSGFxFunctionBase {
 public:
-    virtual ~OwnedArrayItem();
+    virtual ~BSGFxFunctionBase();
 };
 
 // A BSTArray of owned object pointers on the engine heap.
@@ -5950,7 +5950,7 @@ struct OwnedItemArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 // item, frees the block when asked to, and empties the array.
 void BSTArray_Clear_BSGFxFunctionBase(OwnedItemArray* array, bool abFreeMemory)
 {
-    OwnedArrayItem** items = static_cast<OwnedArrayItem**>(array->data);
+    BSGFxFunctionBase** items = static_cast<BSGFxFunctionBase**>(array->data);
     if (items) {
         uint32_t count = array->size;
         for (uint32_t i = 0; i < count; ++i, ++items) {

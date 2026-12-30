@@ -20,7 +20,7 @@ namespace ns_BSTriShape_CopyMembers {
 extern "C" void BSGeometry_CopyMembers(void* a, void* b);
 extern "C" void BSGeometry_SetRendererData(void* a, void* p);
 
-struct Allocator {  // src: reasoned name (global memory manager interface)
+struct IRendererResourceManager {  // src: reasoned name (global memory manager interface)
     virtual void reserve0() = 0;
     virtual void reserve1() = 0;
     virtual void reserve2() = 0;
@@ -31,7 +31,7 @@ struct Allocator {  // src: reasoned name (global memory manager interface)
     virtual void releaseB(void* p) = 0;
 };
 
-extern Allocator* IRendererResourceManager_pInstance;
+extern IRendererResourceManager* IRendererResourceManager_pInstance;
 
 struct TrackedRecord {  // src: reasoned name
     char pad0[0x148];
@@ -437,7 +437,7 @@ BSDynPosData* BSDynPosData_scalar_deleting_dtor(BSDynPosData* apArg1, int apArg2
 // @f4 0x141bb6840
 namespace ns_BSTriShape_scalar_deleting_dtor {
 struct BSTriShape;
-struct Object2;
+struct IRendererResourceManager;
 
 struct BSTriShape
 {
@@ -446,19 +446,19 @@ struct BSTriShape
     void* pRendererData; // +0x148
 };
 
-struct Object2
+struct IRendererResourceManager
 {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
     virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void* vf7(void*);
+    virtual void CreateTriShapeRendererData();
+    virtual void CreateSubIndexTriShape();
+    virtual void IncRefTriShape();
+    virtual void* DecRefTriShape(void*);
 };
 
-extern Object2* IRendererResourceManager_pInstance;
+extern IRendererResourceManager* IRendererResourceManager_pInstance;
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BSTriShape_vftable[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -473,7 +473,7 @@ BSTriShape* BSTriShape_scalar_deleting_dtor(BSTriShape* apArg1, int apArg2)
     apArg1->m0 = BSTriShape_vftable;
     if (value != 0)
     {
-        IRendererResourceManager_pInstance->vf7(value);
+        IRendererResourceManager_pInstance->DecRefTriShape(value);
         BSGeometry_SetRendererData(apArg1, 0);
     }
     BSGeometry_dtor(apArg1);

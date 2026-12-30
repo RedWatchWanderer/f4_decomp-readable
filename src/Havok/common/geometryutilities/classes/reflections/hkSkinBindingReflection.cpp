@@ -18,14 +18,14 @@ void finishLoadedObjecthkSkinBinding(void* apThis)
 namespace ns_cleanupLoadedObjecthkSkinBinding {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkSkinBinding;
 
-struct Object
+struct hkSkinBinding
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkSkinBinding(Object* p)
+void cleanupLoadedObjecthkSkinBinding(hkSkinBinding* p)
 {
     p->vf0(0);
 }

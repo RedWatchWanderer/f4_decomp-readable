@@ -222,15 +222,15 @@ struct ActivationResult {
   bool m_allowed;
   ActivationResult(const ActivationResult &other) throw() : m_allowed(other.m_allowed) {}
 };
-class AnimationListener {
+class IAnimationClipLoaderSingleton {
 public:
-  virtual ~AnimationListener();
-  virtual void v1();
-  virtual void v2();
-  virtual void v3();
+  virtual ~IAnimationClipLoaderSingleton();
+  virtual void GetBindingForClipGeneratorImpl();
+  virtual void GetBindingForDynamicClipImpl();
+  virtual void DeactivateDynamicClipImpl();
   virtual ActivationResult isActivationAllowed(const hkbContext &context, class hkbClipGenerator *clip) throw();
 };
-extern AnimationListener *IAnimationClipLoaderSingleton_pInstance;
+extern IAnimationClipLoaderSingleton *IAnimationClipLoaderSingleton_pInstance;
 
 class hkbClipGenerator : public hkbGenerator
 {

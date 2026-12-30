@@ -84,15 +84,15 @@ void finishLoadedObjecthkxMaterial(void* self)
 
 // @f4 0x141a97cb0
 namespace ns_cleanupLoadedObjecthkxMaterial {
-struct Object;
+struct hkxMaterial;
 
-struct Object
+struct hkxMaterial
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthkxMaterial(Object* p)
+void cleanupLoadedObjecthkxMaterial(hkxMaterial* p)
 {
     p->vf0(0);
 }
@@ -223,9 +223,9 @@ class hkContainerHeapAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 
@@ -958,9 +958,9 @@ class hkContainerHeapAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 

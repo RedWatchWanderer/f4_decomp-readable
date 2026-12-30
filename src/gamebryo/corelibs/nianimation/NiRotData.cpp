@@ -332,17 +332,17 @@ void NiRotData::GuaranteeKeysAtStartAndEnd(float startTime, float endTime) {
 
 // @f4 0x141c44ab0
 namespace ns_NiRotData_GetSequenceData {
-struct Object;
+struct NiRefObject;
 struct NiRotData;
 struct Object3;
 struct Object4;
 struct Object5;
 
-struct Object
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8;
+    virtual void* DeleteThis();
+    int m_uiRefCount;
 };
 
 class NiRotKey;
@@ -371,25 +371,25 @@ struct Object4
 struct Object5
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8;
+    virtual void* DeleteThis();
+    int m_uiRefCount;
 };
 
-extern "C" void NiObject_CreateDeepCopy(NiRotData*, Object**, float, void*);
+extern "C" void NiObject_CreateDeepCopy(NiRotData*, NiRefObject**, float, void*);
 extern "C" void NiAnimationKey_CopySequence(int, int, void*, int, float, float, void*, void*);
-extern "C" void NiRotData_ReplaceAnim(Object*, void*, int, int);
+extern "C" void NiRotData_ReplaceAnim(NiRefObject*, void*, int, int);
 
 void NiRotData::GetSequenceData(float fStartTime, float fEndTime, Object3* apArg4)
 {
-    Object* spDeepCopy;
+    NiRefObject* spDeepCopy;
     int uiNewNumKeys;
     void* pkNewKeys;
     (&spDeepCopy)[0] = 0;
     NiObject_CreateDeepCopy(this, &spDeepCopy, fEndTime, apArg4);
-    Object* value8 = spDeepCopy;
+    NiRefObject* value8 = spDeepCopy;
     if (value8 != 0)
     {
-        _InterlockedIncrement((long*)&value8->m8);
+        _InterlockedIncrement((long*)&value8->m_uiRefCount);
     }
     if (m_uiNumKeys != 0)
     {
@@ -407,32 +407,32 @@ void NiRotData::GetSequenceData(float fStartTime, float fEndTime, Object3* apArg
         if (value8 != 0)
         {
             void* value9 = apArg4->m0;
-            _InterlockedIncrement((long*)&value8->m8);
+            _InterlockedIncrement((long*)&value8->m_uiRefCount);
             value10 = (Object5*)value9;
         }
         (&apArg4->m0)[0] = (Object5*)value8;
         if (value10 != 0)
         {
-            long count0 = _InterlockedDecrement((long*)&value10->m8);
+            long count0 = _InterlockedDecrement((long*)&value10->m_uiRefCount);
             if (count0 == 0)
             {
-                value10->vf1();
+                value10->DeleteThis();
             }
         }
     }
     if (value8 != 0)
     {
-        if (_InterlockedDecrement((long*)&value8->m8) == 0)
+        if (_InterlockedDecrement((long*)&value8->m_uiRefCount) == 0)
         {
-            value8->vf1();
+            value8->DeleteThis();
         }
     }
-    Object* value12 = spDeepCopy;
+    NiRefObject* value12 = spDeepCopy;
     if (value12 != 0)
     {
-        if (_InterlockedDecrement((long*)&value12->m8) == 0)
+        if (_InterlockedDecrement((long*)&value12->m_uiRefCount) == 0)
         {
-            value12->vf1();
+            value12->DeleteThis();
         }
     }
 }

@@ -630,7 +630,7 @@ struct Arg1
 	unsigned int u48;
 };
 
-struct Member10_Object
+struct BSPathingLocation
 {
 	char data[0x30];
 };
@@ -641,7 +641,7 @@ struct BSPathingGoal
 	unsigned int TargetPoint_y;
 	unsigned int TargetPoint_z;
 	unsigned int fTargetAngleTolerance;
-	Member10_Object Location;
+	BSPathingLocation Location;
 	unsigned int fZDelta;
 	unsigned int fGoalRadius;
 	unsigned int fNormalizedSpeedAtGoal;

@@ -430,10 +430,10 @@ namespace ns_Iterate_RightLeft {
 // A node of a binary search tree. The parent link carries a flag in its lowest bit.
 struct TreeNode
 {
-    uint64_t field_00;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
+    uint64_t pChange;
+    uint64_t RefCount;
+    uint64_t pNative;
+    uint64_t pRenderer;
     uintptr_t parentAndFlag;
     TreeNode* left;
     TreeNode* right;

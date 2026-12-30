@@ -167,12 +167,12 @@ public:
 class Listener {
 public:
     virtual void V00();
-    virtual void V01();
+    virtual void GetObjectSize();
     virtual void V02();
     virtual void V03();
     virtual void Apply(void* target);
 
-    uint64_t unk08;
+    uint64_t Name_pData;
     uint32_t offset;
 };
 
@@ -274,18 +274,18 @@ void CombatBehaviorThread_Ascend(ThreadContext* context);
 // The thread's current context object (a field of the thread-local block).
 extern __declspec(thread) ThreadContext* CombatBehaviorController_pCurrentThread;
 
-class Node
+class CombatPath
 {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
+    virtual void DeleteThis();
+    virtual void GetObjectType();
+    virtual void SaveGame();
+    virtual void LoadGame();
     virtual void Update();   // slot 5
 
     char unk08[0x14 - 0x08];
-    uint32_t state;   // 14
+    uint32_t eState;   // 14
 };
 
 struct Runner
@@ -293,13 +293,13 @@ struct Runner
     void Step();
     bool CombatBehavior_CheckTargetChanged();
 
-    Node* node;   // 00
+    CombatPath* node;   // 00
 };
 
 void Runner::Step()
 {
     node->Update();
-    if (node->state - 1 > 3 || CombatBehavior_CheckTargetChanged())
+    if (node->eState - 1 > 3 || CombatBehavior_CheckTargetChanged())
         CombatBehaviorThread_Ascend(CombatBehaviorController_pCurrentThread);
 }
 }   // namespace ns_CombatBehaviorStrafe_Update
@@ -337,7 +337,7 @@ extern "C" unsigned StrafeRestrictionTimer_uiOffset;
 
 // The refcounted subobject embedded in Actor; slot 1 is DeleteThis.
 // src: PDB 1.10.155
-struct RefCountedObject
+struct NiRefObject
 {
     virtual void destroying() {}
     virtual void DeleteThis() {}
@@ -347,7 +347,7 @@ struct RefCountedObject
 struct Actor
 {
     char pad0[0x20];
-    RefCountedObject handleRefObject;
+    NiRefObject handleRefObject;
 };
 
 // src: PDB 1.10.155
@@ -477,7 +477,7 @@ void CombatBehaviorStrafe::Exit()
 
     if (heldActor != nullptr)
     {
-        RefCountedObject* ref = &heldActor->handleRefObject;
+        NiRefObject* ref = &heldActor->handleRefObject;
         if ((_InterlockedDecrement(&ref->m_uiRefCount) & 0x3ff) == 0)
             ref->DeleteThis();
     }
@@ -930,7 +930,7 @@ extern "C" unsigned MaintainOptimalRangeRestrictionTimer_uiOffset;
 
 // The refcounted subobject embedded in Actor; slot 1 is DeleteThis.
 // src: PDB 1.10.155
-struct RefCountedObject
+struct NiRefObject
 {
     virtual void destroying() {}
     virtual void DeleteThis() {}
@@ -940,7 +940,7 @@ struct RefCountedObject
 struct Actor
 {
     char pad0[0x20];
-    RefCountedObject handleRefObject;
+    NiRefObject handleRefObject;
 };
 
 // src: PDB 1.10.155
@@ -1070,7 +1070,7 @@ void CombatBehaviorAdjustRange::Exit()
 
     if (heldActor != nullptr)
     {
-        RefCountedObject* ref = &heldActor->handleRefObject;
+        NiRefObject* ref = &heldActor->handleRefObject;
         if ((_InterlockedDecrement(&ref->m_uiRefCount) & 0x3ff) == 0)
             ref->DeleteThis();
     }
@@ -1298,22 +1298,22 @@ bool CombatBehaviorRangedMovement_lambda_36dc13d7_helper_func_cdecl(ManagedObjec
 namespace ns_CombatBehaviorRangedMovement_lambda_07bf5ba0_operator_call {
 struct Reference;
 
-struct Object {
+struct NiRefObject {
     virtual void unk00();
-    virtual void unk08();
+    virtual void DeleteThis();
 
     void Release()
     {
-        if ((_InterlockedDecrement(&packedRefCount) & 0x3ff) == 0)
-            unk08();
+        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
+            DeleteThis();
     }
 
-    long packedRefCount;
+    long m_uiRefCount;
 };
 
 struct LocalReference {
-    uint64_t field00; uint64_t unk08; uint64_t unk10; uint64_t unk18;
-    Object handleRef;
+    uint64_t field00; uint64_t DeleteThis; uint64_t unk10; uint64_t unk18;
+    NiRefObject handleRef;
 };
 
 struct Params {
@@ -1369,22 +1369,22 @@ int CombatBehaviorRangedMovement_lambda_07bf5ba0_operator_call(Filter* self, con
 namespace ns_CombatBehaviorRangedMovement_lambda_2614a4ee_operator_call {
 struct Reference;
 
-struct Object {
+struct NiRefObject {
     virtual void unk00();
-    virtual void unk08();
+    virtual void DeleteThis();
 
     void Release()
     {
-        if ((_InterlockedDecrement(&packedRefCount) & 0x3ff) == 0)
-            unk08();
+        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
+            DeleteThis();
     }
 
-    long packedRefCount;
+    long m_uiRefCount;
 };
 
 struct LocalReference {
-    uint64_t field00; uint64_t unk08; uint64_t unk10; uint64_t unk18;
-    Object handleRef;
+    uint64_t field00; uint64_t DeleteThis; uint64_t unk10; uint64_t unk18;
+    NiRefObject handleRef;
 };
 
 struct Filter {
@@ -2720,10 +2720,10 @@ void CombatBehaviorTreeNode_ctor(void* node);
 // Node with a vtable, a 64-bit value and a flag byte, 0x38 bytes.
 struct TreeNode {
     void* vtable;
-    void* field_08;
-    void* field_10;
-    void* field_18;
-    void* field_20;
+    void* RefCount;
+    void* pNative;
+    void* pRenderer;
+    void* pParent;
     uint64_t value;
     bool flag;
 };
@@ -3294,7 +3294,7 @@ void RecordStack::CombatBehaviorStack_Deallocate_CombatBehaviorContextRangedMove
 
 // @f4 0x141191eb0
 namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorMaintainOptimalRange {
-class RefObject
+class NiRefObject
 {
 public:
     virtual void v00();
@@ -3307,11 +3307,11 @@ struct Item
 {
     ~Item()
     {
-        RefObject* p = object;
+        NiRefObject* p = object;
         if (p && _InterlockedDecrement(&p->refCount) == 0)
             p->DeleteThis();
     }
-    RefObject* object;        // 0x00
+    NiRefObject* object;        // 0x00
     char pad08[0x18];
 };
 
@@ -4174,7 +4174,7 @@ namespace ns_CombatStaticBlackboard_ctor_CombatBehaviorContextRangedMovement {
 class LayoutField {
 public:
     virtual void Unk00();
-    virtual void Unk01();
+    virtual void GetObjectSize();
     virtual void Unk02();
     virtual void Construct(void* part);  // 03 (reasoned name)
 
@@ -7606,11 +7606,11 @@ extern "C" void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAdjustRange_LoadG
 
 // @f4 0x141195520
 namespace ns_CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorMaintainOptimalRange {
-struct CountedObject
+struct NiRefObject
 {
     virtual void Slot00();
     virtual void Destroy();
-    uint32_t refCount;
+    uint32_t m_uiRefCount;
 };
 
 // Record appended to the block's data area.
@@ -7624,7 +7624,7 @@ struct Record
 // Entry reached through an offset held in the block.
 struct Entry
 {
-    CountedObject* object;
+    NiRefObject* object;
     uint64_t unk08;
     uint64_t unk10;
 };
@@ -7675,7 +7675,7 @@ struct Source;
 
 void CombatBehaviorStack_CheckBuffer(CombatBehaviorThread* block, uint32_t size);
 void AITimer_LoadGame(void* target, Source* source);
-CountedObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(Source* source);
+NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(Source* source);
 void BGSLoadGameBuffer_LoadDataEndian(Source* source, void* target, uint32_t size, uint32_t count);
 
 void CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorMaintainOptimalRange(void* unused, CombatBehaviorThread* block, Source* apLoadGameBuffer)
@@ -7693,16 +7693,16 @@ void CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorMaintainOptimalRang
     }
     Entry* entry = (Entry*)(block->Stack_pBuffer + block->uiStackPosition);
     AITimer_LoadGame(&entry->unk08, apLoadGameBuffer);
-    CountedObject* object = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
-    CountedObject* old = entry->object;
+    NiRefObject* object = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
+    NiRefObject* old = entry->object;
     if (old != object)
     {
         if (object)
-            _InterlockedIncrement((long*)&object->refCount);
+            _InterlockedIncrement((long*)&object->m_uiRefCount);
         entry->object = object;
         if (old)
         {
-            uint32_t remaining = _InterlockedDecrement((long*)&old->refCount);
+            uint32_t remaining = _InterlockedDecrement((long*)&old->m_uiRefCount);
             if (remaining == 0)
                 old->Destroy();
         }

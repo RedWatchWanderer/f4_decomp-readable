@@ -145,12 +145,12 @@ void NVGodrays_GetBufferProperties(uint64_t out_downsampleSteps, uint64_t out_ms
 
 // @f4 0x142878dc0
 namespace ns_NVGodrays_SetupDepthPass {
-struct IUnk {
+struct IUnknown {
     virtual long QueryInterface(void *, void **);
     virtual unsigned long AddRef();
     virtual unsigned long Release();
 };
-struct ID3D11DepthStencilView : IUnk {};
+struct ID3D11DepthStencilView : IUnknown {};
 struct GFSDK_GodraysLib_Ctx;
 enum GFSDK_GodraysLib_Status { GFSDK_GODRAYS_STATUS_OK = 0 };
 __declspec(dllimport) GFSDK_GodraysLib_Status GFSDK_GodraysLib_GetInternalDepth(
@@ -177,9 +177,9 @@ inline RenderPassState &CurrentPassState() {
 }
 
 struct DepthEntry {
-    IUnk *res;
-    IUnk *views[4][4];
-    IUnk *a, *b;
+    IUnknown *res;
+    IUnknown *views[4][4];
+    IUnknown *a, *b;
 };
 struct Quality {
     unsigned bufferSize;
@@ -196,7 +196,7 @@ extern void BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(void *se
 extern void BSGraphics_RenderTargetManager_SetCurrentRenderTarget(void *self, int aIndex, int aRenderTarget, int aMode);
 extern void BSGraphics_Renderer_UpdateViewPort(void *self, void *arShadowState, unsigned int aiWidth, unsigned int aiHeight, bool abForceMatchRenderTarget);
 
-static inline void SafeRelease(IUnk *&p) {
+static inline void SafeRelease(IUnknown *&p) {
     if (p) {
         p->Release();
         p = 0;
@@ -210,7 +210,7 @@ void SetupDepthPass() {
     GFSDK_GodraysLib_GetInternalDepth(NVGodrays_godrays_ctx, &pLibDepthTarget);
     DepthEntry &e = BSGraphics_gRenderer_Data_pDepthStencilTargetsA_0_pTexture[BSGraphics_RenderTargetManager_GetPlatformTargetFromDepthStencilTarget(&BSGraphics_gRenderTargetManager, 10)];
     if (e.views[0][0] != pLibDepthTarget) {
-        IUnk **p = &e.views[0][0];
+        IUnknown **p = &e.views[0][0];
         for (int i = 0; i < 4; i++, p++) {
             SafeRelease(p[0]);
             SafeRelease(p[4]);

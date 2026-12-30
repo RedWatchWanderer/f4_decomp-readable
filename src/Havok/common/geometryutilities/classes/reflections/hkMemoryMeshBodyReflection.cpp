@@ -25,15 +25,15 @@ void finishLoadedObjecthkMemoryMeshBody(void* object)
 
 // @f4 0x141aab210
 namespace ns_cleanupLoadedObjecthkMemoryMeshBody {
-struct Object;
+struct hkMemoryMeshBody;
 
-struct Object
+struct hkMemoryMeshBody
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthkMemoryMeshBody(Object* p)
+void cleanupLoadedObjecthkMemoryMeshBody(hkMemoryMeshBody* p)
 {
     p->vf0(0);
 }

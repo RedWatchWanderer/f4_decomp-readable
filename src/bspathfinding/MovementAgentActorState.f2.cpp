@@ -19,9 +19,9 @@ class IMovementQueryState { public: virtual ~IMovementQueryState(); virtual cons
 class PathQuery;
 struct PathMethods { void* queryMethods[26]; bool (*GetPathTangent)(PathQuery*,NiPoint3&); };
 class PathQuery { public: PathMethods* methods; };
-class RegisterInterface { public: virtual ~RegisterInterface(); virtual void Register(); virtual void Unregister(); virtual PathQuery* Query(const unsigned char&); };
+class IMovementControllerRegisterInterface { public: virtual ~IMovementControllerRegisterInterface(); virtual void Register(); virtual void Unregister(); virtual PathQuery* Query(const unsigned char&); };
 class MovementAgentActorState : public MovementPlannerAgent, public IMovementSetState, public IMovementQueryState {
-    BSPathingFaceTarget CurrentFaceTarget; unsigned MyID; RegisterInterface* pRegisterInterface; int eState; void* spParameters; size_t lock; unsigned ePriority;
+    BSPathingFaceTarget CurrentFaceTarget; unsigned MyID; IMovementControllerRegisterInterface* pRegisterInterface; int eState; void* spParameters; size_t lock; unsigned ePriority;
 public: virtual bool CanIgnoreFaceTarget() const;
 };
 // src: PC_PDB_2019 0x142502ca0

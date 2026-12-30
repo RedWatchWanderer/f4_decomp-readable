@@ -283,13 +283,13 @@ struct GetRagdollPoseAABBFunctor
 };
 }
 // The interface's first slots with the manager accessor named (slot 4).
-class AnimationGraphHolder
+class IAnimationGraphManagerHolder
 {
 public:
-    virtual ~AnimationGraphHolder();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
+    virtual ~IAnimationGraphManagerHolder();
+    virtual void NotifyAnimationGraphImpl();
+    virtual void EventSuccessfullyProcessed();
+    virtual void ModifyInitialAnimationStateImpl();
     virtual bool GetAnimationGraphManagerImpl(ManagerPointer& aspManager) const;
     bool GetAnimationGraphManager(ManagerPointer& aspManager) const { return GetAnimationGraphManagerImpl(aspManager); }
     // Q14: Bind the output smart pointer to a temporary for the duration of the visit.
@@ -307,7 +307,7 @@ struct ReferenceBases
     BSTEventSink<BSActiveGraphIfInactiveEvent> kGraphSink;   // 0x30
     BSTEventSink<BSAnimationGraphEvent> kAnimationSink;      // 0x38
     BSTEventSink<BGSInventoryListEvent::Event> kInventorySink;   // 0x40
-    AnimationGraphHolder kAnimationHolder;                   // 0x48
+    IAnimationGraphManagerHolder kAnimationHolder;                   // 0x48
 };
 
 // Q14: Construct both owners from handles. REFRHandleSmartPointer is our short name.

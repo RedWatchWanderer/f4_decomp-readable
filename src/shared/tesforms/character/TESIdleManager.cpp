@@ -1939,16 +1939,16 @@ namespace ns_ClearArray_TESIdleForm_BSTArrayHeapAllocator {
 // ClearArray_TESIdleForm_BSTArrayHeapAllocator: deletes every item an array points to; then, when the array has a buffer, empties it and, when asked,
 // also gives the buffer back. The items are a private polymorphic stand-in; the array uses the shared include/ types.
 
-class Item
+class TESIdleForm
 {
 public:
-    virtual ~Item();
+    virtual ~TESIdleForm();
 };
 
 struct ItemArray
 {
-    Item** begin() { return base.size == 0 ? 0 : static_cast<Item**>(allocator.data); }
-    Item** end() { return base.size == 0 ? 0 : static_cast<Item**>(allocator.data) + base.size; }
+    TESIdleForm** begin() { return base.size == 0 ? 0 : static_cast<TESIdleForm**>(allocator.data); }
+    TESIdleForm** end() { return base.size == 0 ? 0 : static_cast<TESIdleForm**>(allocator.data) + base.size; }
 
     void ClearArray_TESIdleForm_BSTArrayHeapAllocator(bool release);
 
@@ -1958,7 +1958,7 @@ struct ItemArray
 
 void ItemArray::ClearArray_TESIdleForm_BSTArrayHeapAllocator(bool abFreeMemory)
 {
-    for (Item* item : *this)
+    for (TESIdleForm* item : *this)
         delete item;
     if (allocator.data)
     {
@@ -2099,7 +2099,7 @@ int32_t Find_TESIdleForm(BSTPointerArray* array, void* const* key, uint32_t star
 
 // @f4 0x1405ac680
 namespace ns_BSTArray_ForEach_TESIdleForm {
-class Item
+class TESIdleForm
 {
 public:
     virtual void unknown000(int value);
@@ -2109,19 +2109,19 @@ class ItemArray
 {
 public:
     bool empty() const { return count == 0; }
-    Item** begin() const { return empty() ? 0 : data; }
-    Item** end() const { return empty() ? 0 : data + count; }
+    TESIdleForm** begin() const { return empty() ? 0 : data; }
+    TESIdleForm** end() const { return empty() ? 0 : data + count; }
 
     uint32_t BSTArray_ForEach_TESIdleForm();
 
-    Item** data;
+    TESIdleForm** data;
     uint8_t unknown010[0x8];
     uint32_t count;
 };
 
 uint32_t ItemArray::BSTArray_ForEach_TESIdleForm()
 {
-    for (Item* item : *this)
+    for (TESIdleForm* item : *this)
     {
         if (item != 0)
             item->unknown000(1);
@@ -3657,16 +3657,16 @@ struct MapEntry
 struct PointerMap
 {
     virtual void vf00();
-    virtual void vf04();
-    virtual void vf08();
-    virtual void vf0c();
-    virtual void vf10(MapEntry*);
-    virtual void vf14();
-    virtual void vf18(MapEntry*);
+    virtual void KeyToHashIndex();
+    virtual void IsKeysEqual();
+    virtual void SetValue();
+    virtual void ClearValue(MapEntry*);
+    virtual void NewItem();
+    virtual void DeleteItem(MapEntry*);
 
-    unsigned int unk04;
-    MapEntry** unk08;
-    int unk0C;
+    unsigned int m_uiHashSize;
+    MapEntry** m_ppkHashTable;
+    int m_kAllocator_m_uiCount;
 
     void __thiscall NiTMapBase_RemoveAll_IDLE_ANIM_ROOT();
 };
@@ -3674,18 +3674,18 @@ void __thiscall PointerMap::NiTMapBase_RemoveAll_IDLE_ANIM_ROOT()
 {
     unsigned int index;
 
-    for (index = 0; index < this->unk04; ++index)
+    for (index = 0; index < this->m_uiHashSize; ++index)
     {
-        while (this->unk08[index] != 0)
+        while (this->m_ppkHashTable[index] != 0)
         {
-            MapEntry* item = this->unk08[index];
-            this->unk08[index] = this->unk08[index]->next;
-            this->vf10(item);
-            this->vf18(item);
+            MapEntry* item = this->m_ppkHashTable[index];
+            this->m_ppkHashTable[index] = this->m_ppkHashTable[index]->next;
+            this->ClearValue(item);
+            this->DeleteItem(item);
         }
     }
 
-    this->unk0C = 0;
+    this->m_kAllocator_m_uiCount = 0;
 }
 }   // namespace ns_NiTMapBase_RemoveAll_IDLE_ANIM_ROOT
 

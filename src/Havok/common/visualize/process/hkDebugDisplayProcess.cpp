@@ -110,14 +110,14 @@ void hkDebugDisplayProcess_registerProcess()
 // @f4 0x1418ea000
 namespace ns_hkDebugDisplayProcess_addGeometry {
 struct hkDebugDisplayProcess;
-struct Object2;
+struct hkDebugDisplayHandler;
 
 struct hkDebugDisplayProcess
 {
-    Object2* m0; // +0x0
+    hkDebugDisplayHandler* m0; // +0x0
 };
 
-struct Object2
+struct hkDebugDisplayHandler
 {
     virtual void vf0();
     virtual void vf1(void*, void*, void*, void*, int, void*, int);
@@ -134,25 +134,25 @@ void* hkDebugDisplayProcess_addGeometry(hkDebugDisplayProcess* apArg1, void* apA
 // @f4 0x1418ea050
 namespace ns_hkDebugDisplayProcess_addGeometryInstance {
 struct Object;
-struct Object2;
+struct hkDebugDisplayHandler;
 
 struct Object
 {
-    Object2* m0; // +0x0
+    hkDebugDisplayHandler* m0; // +0x0
 };
 
-struct Object2
+struct hkDebugDisplayHandler
 {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
-    virtual void vf3(void*, void*, void*, void*, int, void*);
+    virtual void addGeometryInstance(void*, void*, void*, void*, int, void*);
 };
 
 
 void* hkDebugDisplayProcess_addGeometryInstance(Object* apArg1, void* apArg2, void* instID, void* transform, void* id, int tag, void* shapeIdHint)
 {
-    (((Object*)((uint8_t*)apArg1 - 0x10))->m0)->vf3(apArg2, instID, transform, id, tag, shapeIdHint);
+    (((Object*)((uint8_t*)apArg1 - 0x10))->m0)->addGeometryInstance(apArg2, instID, transform, id, tag, shapeIdHint);
     return apArg2;
 }
 }   // namespace ns_hkDebugDisplayProcess_addGeometryInstance
@@ -189,7 +189,7 @@ public:
 	virtual hkResult func00(int unused);
 	virtual hkResult func01(int unused);
 	virtual hkResult func02(int unused);
-	virtual hkResult func03(int unused);
+	virtual hkResult addGeometryInstance(int unused);
 	virtual hkResult setGeometryPickable(hkBool isPickable, unsigned __int64 id, int tag);
 };
 
@@ -244,14 +244,14 @@ hkResult hkDebugDisplayProcess::setGeometryVisibility(int geometryIndex, bool is
 
 // @f4 0x1418ea110
 namespace ns_hkDebugDisplayProcess_setGeometryColor {
-struct Target
+struct hkDebugDisplayHandler
 {
     virtual void vf0() = 0;
     virtual void vf1() = 0;
     virtual void vf2() = 0;
-    virtual void vf3() = 0;
-    virtual void vf4() = 0;
-    virtual void vf5() = 0;
+    virtual void addGeometryInstance() = 0;
+    virtual void setGeometryPickable() = 0;
+    virtual void setGeometryVisibility() = 0;
     virtual void setGeometryTransparency(unsigned __int64 alphaBits, unsigned __int64 id, int tag, int extra) = 0;
 };
 
@@ -264,7 +264,7 @@ public:
 // src: PC_PDB_2019 0x1418ea110
 unsigned __int64 hkDebugDisplayProcess::setGeometryTransparency(unsigned __int64 alphaBits, unsigned __int64 color, int id, int tag)
 {
-    Target* target = *(Target**)((char*)this - 0x10);
+    hkDebugDisplayHandler* target = *(hkDebugDisplayHandler**)((char*)this - 0x10);
     target->setGeometryTransparency(alphaBits, color, id, tag);
     return alphaBits;
 }
@@ -278,21 +278,21 @@ struct Result
     Result() {}
 };
 
-struct Handler
+struct hkDebugDisplayHandler
 {
     virtual void unk0();
     virtual void unk8();
     virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual Result unk38(float alpha, uint64_t id, int tag);
+    virtual void addGeometryInstance();
+    virtual void setGeometryPickable();
+    virtual void setGeometryVisibility();
+    virtual void setGeometryColor();
+    virtual Result setGeometryTransparency(float alpha, uint64_t id, int tag);
 };
 
 struct Process
 {
-    Handler* m0; // +0x0
+    hkDebugDisplayHandler* m0; // +0x0
 };
 
 struct hkDebugDisplayProcess
@@ -302,7 +302,7 @@ struct hkDebugDisplayProcess
 
 Result hkDebugDisplayProcess::hkDebugDisplayProcess_setGeometryTransparency(float alpha, uint64_t id, int tag)
 {
-    return ((Process*)((uint8_t*)this - 0x10))->m0->unk38(alpha, id, tag);
+    return ((Process*)((uint8_t*)this - 0x10))->m0->setGeometryTransparency(alpha, id, tag);
 }
 }   // namespace ns_hkDebugDisplayProcess_setGeometryTransparency
 
@@ -362,33 +362,33 @@ void* hkDebugDisplayProcess_updateGeometry_hkMatrix4f(char* p, void* a2, __int64
 // @f4 0x1418ea1d0
 namespace ns_hkDebugDisplayProcess_skinGeometry {
 struct Object;
-struct Object2;
+struct hkDebugDisplayHandler;
 
 struct Object
 {
-    Object2* m0; // +0x0
+    hkDebugDisplayHandler* m0; // +0x0
 };
 
-struct Object2
+struct hkDebugDisplayHandler
 {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
+    virtual void addGeometryInstance();
+    virtual void setGeometryPickable();
+    virtual void setGeometryVisibility();
+    virtual void setGeometryColor();
+    virtual void setGeometryTransparency();
     virtual void vf8();
     virtual void vf9();
-    virtual void vf10();
-    virtual void vf11(void*, void*, void*, void*, int, void*, int);
+    virtual void updateGeometries();
+    virtual void skinGeometry(void*, void*, void*, void*, int, void*, int);
 };
 
 
 void* hkDebugDisplayProcess_skinGeometry(Object* apArg1, void* apArg2, void* ids, void* numIds, void* poseModel, int numPoseModel, void* worldFromModel, int tag)
 {
-    (((Object*)((uint8_t*)apArg1 - 0x10))->m0)->vf11(apArg2, ids, numIds, poseModel, numPoseModel, worldFromModel, tag);
+    (((Object*)((uint8_t*)apArg1 - 0x10))->m0)->skinGeometry(apArg2, ids, numIds, poseModel, numPoseModel, worldFromModel, tag);
     return apArg2;
 }
 }   // namespace ns_hkDebugDisplayProcess_skinGeometry
@@ -404,17 +404,17 @@ struct hkDebugDisplayTarget
 	virtual void slot00();
 	virtual void slot01();
 	virtual void slot02();
-	virtual void slot03();
-	virtual void slot04();
-	virtual void slot05();
-	virtual void slot06();
-	virtual void slot07();
+	virtual void addGeometryInstance();
+	virtual void setGeometryPickable();
+	virtual void setGeometryVisibility();
+	virtual void setGeometryColor();
+	virtual void setGeometryTransparency();
 	virtual void slot08();
 	virtual void slot09();
-	virtual void slot10();
-	virtual void slot11();
-	virtual void slot12();
-	virtual void slot13();
+	virtual void updateGeometries();
+	virtual void skinGeometry();
+	virtual void addTextureSearchPath();
+	virtual void clearTextureSearchPaths();
 	virtual unsigned __int64 removeGeometry(unsigned __int64 id, int tag, int context, unsigned __int64 shapeIdHint);
 };
 
@@ -510,13 +510,13 @@ hkResult hkDebugDisplayProcess::updateCamera(const hkVector4f& from, const hkVec
 
 // @f4 0x1418ea2d0
 namespace ns_hkDebugDisplayProcess_displayPoint {
-struct Target {
+struct hkDebugDisplayHandler {
     virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7();
     virtual void s8(); virtual void s9(); virtual void s10(); virtual void s11(); virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15();
     virtual hkResult* displayPoint(hkResult* ret, const hkVector4f& position, unsigned int color, int id, int tag);
 };
 hkResult* hkDebugDisplayProcess_displayPoint(char* thiz, hkResult* ret, const hkVector4f& position, unsigned int color, int id, int tag) {
-    Target* t = *(Target**)(thiz - 0x10);
+    hkDebugDisplayHandler* t = *(hkDebugDisplayHandler**)(thiz - 0x10);
     t->displayPoint(ret, position, color, id, tag);
     return ret;
 }
@@ -582,52 +582,52 @@ hkResult hkDebugDisplayProcess::displayLine(const hkVector4f& start, const hkVec
 // @f4 0x1418ea360
 namespace ns_hkDebugDisplayProcess_displayTriangle {
 struct Object;
-struct Object2;
+struct hkDebugDisplayHandler;
 
 struct Object
 {
-    Object2* m0; // +0x0
+    hkDebugDisplayHandler* m0; // +0x0
 };
 
-struct Object2
+struct hkDebugDisplayHandler
 {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
+    virtual void addGeometryInstance();
+    virtual void setGeometryPickable();
+    virtual void setGeometryVisibility();
+    virtual void setGeometryColor();
+    virtual void setGeometryTransparency();
     virtual void vf8();
     virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18(void*, void*, void*, void*, int, int, int);
+    virtual void updateGeometries();
+    virtual void skinGeometry();
+    virtual void addTextureSearchPath();
+    virtual void clearTextureSearchPaths();
+    virtual void removeGeometry();
+    virtual void updateCamera();
+    virtual void displayPoint();
+    virtual void displayLine();
+    virtual void displayTriangle(void*, void*, void*, void*, int, int, int);
 };
 
 
 void* hkDebugDisplayProcess_displayTriangle(Object* apArg1, void* apArg2, void* a, void* b, void* c, int color, int id, int tag)
 {
-    (((Object*)((uint8_t*)apArg1 - 0x10))->m0)->vf18(apArg2, a, b, c, color, id, tag);
+    (((Object*)((uint8_t*)apArg1 - 0x10))->m0)->displayTriangle(apArg2, a, b, c, color, id, tag);
     return apArg2;
 }
 }   // namespace ns_hkDebugDisplayProcess_displayTriangle
 
 // @f4 0x1418ea3b0
 namespace ns_hkDebugDisplayProcess_displayPoint2d {
-struct Target {
+struct hkDebugDisplayHandler {
     virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7(); virtual void s8(); virtual void s9(); virtual void s10(); virtual void s11(); virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15(); virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19(); virtual void s20();
     virtual hkResult* displayPoint2d(hkResult* ret, const hkVector4f& position, unsigned int color, int id, int tag);
 };
 hkResult* hkDebugDisplayProcess_displayPoint2d(char* thiz, hkResult* ret, const hkVector4f& position, unsigned int color, int id, int tag) {
-    Target* t = *(Target**)(thiz - 0x10);
+    hkDebugDisplayHandler* t = *(hkDebugDisplayHandler**)(thiz - 0x10);
     t->displayPoint2d(ret, position, color, id, tag);
     return ret;
 }
@@ -636,44 +636,44 @@ hkResult* hkDebugDisplayProcess_displayPoint2d(char* thiz, hkResult* ret, const 
 // @f4 0x1418ea3f0
 namespace ns_hkDebugDisplayProcess_displayLine2d {
 struct Object;
-struct Object2;
+struct hkDebugDisplayHandler;
 
 struct Object
 {
-    Object2* m0; // +0x0
+    hkDebugDisplayHandler* m0; // +0x0
 };
 
-struct Object2
+struct hkDebugDisplayHandler
 {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
+    virtual void addGeometryInstance();
+    virtual void setGeometryPickable();
+    virtual void setGeometryVisibility();
+    virtual void setGeometryColor();
+    virtual void setGeometryTransparency();
     virtual void vf8();
     virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
-    virtual void vf21();
-    virtual void vf22(void*, void*, void*, int, int, int);
+    virtual void updateGeometries();
+    virtual void skinGeometry();
+    virtual void addTextureSearchPath();
+    virtual void clearTextureSearchPaths();
+    virtual void removeGeometry();
+    virtual void updateCamera();
+    virtual void displayPoint();
+    virtual void displayLine();
+    virtual void displayTriangle();
+    virtual void displayText();
+    virtual void display3dText();
+    virtual void displayPoint2d();
+    virtual void displayLine2d(void*, void*, void*, int, int, int);
 };
 
 
 void* hkDebugDisplayProcess_displayLine2d(Object* apArg1, void* apArg2, void* start, void* end, int color, int id, int tag)
 {
-    (((Object*)((uint8_t*)apArg1 - 0x10))->m0)->vf22(apArg2, start, end, color, id, tag);
+    (((Object*)((uint8_t*)apArg1 - 0x10))->m0)->displayLine2d(apArg2, start, end, color, id, tag);
     return apArg2;
 }
 }   // namespace ns_hkDebugDisplayProcess_displayLine2d
@@ -745,27 +745,27 @@ public:
     virtual void reserved0();
     virtual void reserved1();
     virtual void reserved2();
-    virtual void reserved3();
-    virtual void reserved4();
-    virtual void reserved5();
-    virtual void reserved6();
-    virtual void reserved7();
+    virtual void addGeometryInstance();
+    virtual void setGeometryPickable();
+    virtual void setGeometryVisibility();
+    virtual void setGeometryColor();
+    virtual void setGeometryTransparency();
     virtual void reserved8();
     virtual void reserved9();
-    virtual void reserved10();
-    virtual void reserved11();
-    virtual void reserved12();
-    virtual void reserved13();
-    virtual void reserved14();
-    virtual void reserved15();
-    virtual void reserved16();
-    virtual void reserved17();
-    virtual void reserved18();
-    virtual void reserved19();
-    virtual void reserved20();
-    virtual void reserved21();
-    virtual void reserved22();
-    virtual void reserved23();
+    virtual void updateGeometries();
+    virtual void skinGeometry();
+    virtual void addTextureSearchPath();
+    virtual void clearTextureSearchPaths();
+    virtual void removeGeometry();
+    virtual void updateCamera();
+    virtual void displayPoint();
+    virtual void displayLine();
+    virtual void displayTriangle();
+    virtual void displayText();
+    virtual void display3dText();
+    virtual void displayPoint2d();
+    virtual void displayLine2d();
+    virtual void displayTriangle2d();
     virtual hkResult displayText2d(const char* text, const hkVector4f& pos, float sizeScale, unsigned int color, int id, int tag);
 };
 
@@ -857,42 +857,42 @@ hkResult hkDebugDisplayProcess::displayText(const char* text, unsigned int color
 // @f4 0x1418ea520
 namespace ns_hkDebugDisplayProcess_display3dText {
 struct Object;
-struct Object2;
+struct hkDebugDisplayHandler;
 
 struct Object
 {
-    Object2* m0; // +0x0
+    hkDebugDisplayHandler* m0; // +0x0
 };
 
-struct Object2
+struct hkDebugDisplayHandler
 {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
+    virtual void addGeometryInstance();
+    virtual void setGeometryPickable();
+    virtual void setGeometryVisibility();
+    virtual void setGeometryColor();
+    virtual void setGeometryTransparency();
     virtual void vf8();
     virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20(void*, void*, void*, int, int, int);
+    virtual void updateGeometries();
+    virtual void skinGeometry();
+    virtual void addTextureSearchPath();
+    virtual void clearTextureSearchPaths();
+    virtual void removeGeometry();
+    virtual void updateCamera();
+    virtual void displayPoint();
+    virtual void displayLine();
+    virtual void displayTriangle();
+    virtual void displayText();
+    virtual void display3dText(void*, void*, void*, int, int, int);
 };
 
 
 void* hkDebugDisplayProcess_display3dText(Object* apArg1, void* apArg2, void* text, void* pos, int color, int id, int tag)
 {
-    (((Object*)((uint8_t*)apArg1 - 0x10))->m0)->vf20(apArg2, text, pos, color, id, tag);
+    (((Object*)((uint8_t*)apArg1 - 0x10))->m0)->display3dText(apArg2, text, pos, color, id, tag);
     return apArg2;
 }
 }   // namespace ns_hkDebugDisplayProcess_display3dText
@@ -901,38 +901,38 @@ void* hkDebugDisplayProcess_display3dText(Object* apArg1, void* apArg2, void* te
 namespace ns_hkDebugDisplayProcess_displayAnnotation {
 // Virtual handler reached through a back-pointer stored 0x10 before this
 // sub-object; the forwarded method lives at vtable byte offset 0xc8 (slot 25).
-class Handler {
+class hkDebugDisplayHandler {
 public:
     virtual void v00();
     virtual void v01();
     virtual void v02();
-    virtual void v03();
-    virtual void v04();
-    virtual void v05();
-    virtual void v06();
-    virtual void v07();
+    virtual void addGeometryInstance();
+    virtual void setGeometryPickable();
+    virtual void setGeometryVisibility();
+    virtual void setGeometryColor();
+    virtual void setGeometryTransparency();
     virtual void v08();
     virtual void v09();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
-    virtual void v13();
-    virtual void v14();
-    virtual void v15();
-    virtual void v16();
-    virtual void v17();
-    virtual void v18();
-    virtual void v19();
-    virtual void v20();
-    virtual void v21();
-    virtual void v22();
-    virtual void v23();
-    virtual void v24();
-    virtual void v25(void* arg2, int arg3, int arg4, int arg5);
+    virtual void updateGeometries();
+    virtual void skinGeometry();
+    virtual void addTextureSearchPath();
+    virtual void clearTextureSearchPaths();
+    virtual void removeGeometry();
+    virtual void updateCamera();
+    virtual void displayPoint();
+    virtual void displayLine();
+    virtual void displayTriangle();
+    virtual void displayText();
+    virtual void display3dText();
+    virtual void displayPoint2d();
+    virtual void displayLine2d();
+    virtual void displayTriangle2d();
+    virtual void displayText2d();
+    virtual void displayAnnotation(void* arg2, int arg3, int arg4, int arg5);
 };
 
 struct Holder {
-    Handler* handler;   // +0x00
+    hkDebugDisplayHandler* handler;   // +0x00
 };
 
 struct SubObject {
@@ -943,7 +943,7 @@ struct SubObject {
 void* hkDebugDisplayProcess_displayAnnotation(SubObject* self, void* arg2, int text, int id, int tag)
 {
     Holder* holder = (Holder*)((char*)self - 0x10);
-    holder->handler->v25(arg2, text, id, tag);
+    holder->handler->displayAnnotation(arg2, text, id, tag);
     return arg2;
 }
 }   // namespace ns_hkDebugDisplayProcess_displayAnnotation
@@ -953,42 +953,42 @@ namespace ns_hkDebugDisplayProcess_displayGeometry_hkTransformf {
 // generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
 
 struct Object;
-struct Object2;
+struct hkDebugDisplayHandler;
 
 struct Object
 {
-    Object2* m0; // +0x0
+    hkDebugDisplayHandler* m0; // +0x0
 };
 
-struct Object2
+struct hkDebugDisplayHandler
 {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
+    virtual void addGeometryInstance();
+    virtual void setGeometryPickable();
+    virtual void setGeometryVisibility();
+    virtual void setGeometryColor();
+    virtual void setGeometryTransparency();
     virtual void vf8();
     virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
-    virtual void vf21();
-    virtual void vf22();
-    virtual void vf23();
-    virtual void vf24();
-    virtual void vf25();
-    virtual void vf26();
+    virtual void updateGeometries();
+    virtual void skinGeometry();
+    virtual void addTextureSearchPath();
+    virtual void clearTextureSearchPaths();
+    virtual void removeGeometry();
+    virtual void updateCamera();
+    virtual void displayPoint();
+    virtual void displayLine();
+    virtual void displayTriangle();
+    virtual void displayText();
+    virtual void display3dText();
+    virtual void displayPoint2d();
+    virtual void displayLine2d();
+    virtual void displayTriangle2d();
+    virtual void displayText2d();
+    virtual void displayAnnotation();
+    virtual void displayBone();
     virtual void vf27();
     virtual void vf28(void*, void*, void*, int, int, int);
 };
@@ -1005,12 +1005,12 @@ void* hkDebugDisplayProcess_displayGeometry_hkTransformf(Object* apArg1, void* a
 
 // @f4 0x1418ea5f0
 namespace ns_hkDebugDisplayProcess_displayGeometry {
-struct Target {
+struct hkDebugDisplayHandler {
     virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7(); virtual void s8(); virtual void s9(); virtual void s10(); virtual void s11(); virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15(); virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19(); virtual void s20(); virtual void s21(); virtual void s22(); virtual void s23(); virtual void s24(); virtual void s25(); virtual void s26();
     virtual hkResult* displayGeometry(hkResult* ret, const hkVector4f& position, unsigned int color, int id, int tag);
 };
 hkResult* hkDebugDisplayProcess_displayGeometry(char* thiz, hkResult* ret, const hkVector4f& geometries, unsigned int color, int id, int tag) {
-    Target* t = *(Target**)(thiz - 0x10);
+    hkDebugDisplayHandler* t = *(hkDebugDisplayHandler**)(thiz - 0x10);
     t->displayGeometry(ret, geometries, color, id, tag);
     return ret;
 }
@@ -1085,50 +1085,50 @@ hkResult hkDebugDisplayProcess::holdImmediate()
 
 // @f4 0x1418ea660
 namespace ns_hkDebugDisplayProcess_holdImmediate {
-struct Object {
+struct hkDebugDisplayHandler {
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
+    virtual void addGeometryInstance();
+    virtual void setGeometryPickable();
+    virtual void setGeometryVisibility();
+    virtual void setGeometryColor();
+    virtual void setGeometryTransparency();
     virtual void unk40();
     virtual void unk48();
-    virtual void unk50();
-    virtual void unk58();
-    virtual void unk60();
-    virtual void unk68();
-    virtual void unk70();
-    virtual void unk78();
-    virtual void unk80();
-    virtual void unk88();
-    virtual void unk90();
-    virtual void unk98();
-    virtual void unka0();
-    virtual void unka8();
-    virtual void unkb0();
-    virtual void unkb8();
-    virtual void unkc0();
-    virtual void unkc8();
-    virtual void unkd0();
+    virtual void updateGeometries();
+    virtual void skinGeometry();
+    virtual void addTextureSearchPath();
+    virtual void clearTextureSearchPaths();
+    virtual void removeGeometry();
+    virtual void updateCamera();
+    virtual void displayPoint();
+    virtual void displayLine();
+    virtual void displayTriangle();
+    virtual void displayText();
+    virtual void display3dText();
+    virtual void displayPoint2d();
+    virtual void displayLine2d();
+    virtual void displayTriangle2d();
+    virtual void displayText2d();
+    virtual void displayAnnotation();
+    virtual void displayBone();
     virtual void unkd8();
     virtual void unke0();
-    virtual void unke8();
-    virtual void unkf0();
+    virtual void sendMemStatsDump();
+    virtual void holdImmediate();
 };
 
 struct Holder {
     uint64_t unk00;
     uint64_t unk08;
-    Object* object;
+    hkDebugDisplayHandler* object;
 };
 
 void* hkDebugDisplayProcess_holdImmediate(Holder* holder, void* arg)
 {
-    Object* object = *(Object**)((unsigned char*)holder - 0x10);
-    object->unkf0();
+    hkDebugDisplayHandler* object = *(hkDebugDisplayHandler**)((unsigned char*)holder - 0x10);
+    object->holdImmediate();
     return arg;
 }
 }   // namespace ns_hkDebugDisplayProcess_holdImmediate
@@ -1143,7 +1143,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -1153,7 +1153,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hkDebugDisplayProcess_operator_new(unsigned long long nbytes)
@@ -1289,15 +1289,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkDebugDisplayProcess_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -1323,17 +1323,17 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern void* hkProcess_vftable[];
 
-struct MemoryAllocator
+struct hkMemoryAllocator
 {
     virtual void Unk00();
-    virtual void Unk01();
+    virtual void blockAlloc();
     virtual void BlockFree(void* p, int numBytes);
 };
 
 struct MemoryRouter
 {
     uint8_t unk00[0x58];
-    MemoryAllocator* heap;
+    hkMemoryAllocator* heap;
 };
 
 struct hkProcess

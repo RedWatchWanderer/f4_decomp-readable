@@ -110,11 +110,11 @@ VatsEffectTarget::VatsEffectTarget(NiAVObject* apObject) : bPartiallyLit(false) 
 
 // @f4 0x1401e7e60
 namespace ns_VatsEffectTarget_dtor {
-struct OcclusionQuery
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1();
-    long uiInUse;
+    virtual void DeleteThis();
+    long m_uiRefCount;
 };
 
 struct SmallArray
@@ -135,7 +135,7 @@ struct VatsEffectTarget
     uint8_t table[0x28];
     uint8_t fixedString[0x8];
     uint8_t savedStates[0x18];
-    OcclusionQuery* queries[2];
+    NiRefObject* queries[2];
     uint32_t results[2];
     uint8_t partiallyLit;
 };
@@ -150,11 +150,11 @@ void BSGraphics_Renderer_DestroyOcclusionQuery(void*, void*);
 
 void VatsEffectTarget_dtor(VatsEffectTarget* apThis)
 {
-    OcclusionQuery** query = apThis->queries;
+    NiRefObject** query = apThis->queries;
     __int64 index = 2;
     do
     {
-        OcclusionQuery* q = *query;
+        NiRefObject* q = *query;
         if (q != nullptr)
         {
             BSGraphics_Renderer_DestroyOcclusionQuery(BSGraphics_gRenderer, q);
@@ -184,12 +184,12 @@ void VatsEffectTarget_dtor(VatsEffectTarget* apThis)
             uint64_t n = count;
             do
             {
-                OcclusionQuery* e = (OcclusionQuery*)*p;
+                NiRefObject* e = (NiRefObject*)*p;
                 if (e != nullptr)
                 {
-                    long refs = _InterlockedDecrement(&e->uiInUse);
+                    long refs = _InterlockedDecrement(&e->m_uiRefCount);
                     if (refs == 0)
-                        e->vf1();
+                        e->DeleteThis();
                 }
                 ++p;
             } while (--n != 0);
@@ -590,9 +590,9 @@ void VatsEffectControl_RemoveTarget(SmartPointer* arspTarget)
 
 // @f4 0x1401e8650
 namespace ns_VatsEffectControl_ClearTargets {
-struct VObject {
+struct NiRefObject {
     virtual void Unk_00();
-    virtual void Unk_01();
+    virtual void DeleteThis();
 };
 
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -652,7 +652,7 @@ void VatsEffectControl_ClearTargets(void)
                 ptr2 = *(__int64*)cursor2;
                 if (ptr2 != 0) {
                     if (_InterlockedDecrement((long*)(ptr2 + 8)) == 0) {
-                        ((VObject*)ptr2)->Unk_01();
+                        ((NiRefObject*)ptr2)->DeleteThis();
                     }
                 }
                 cursor2 = cursor2 + 8;
@@ -724,7 +724,7 @@ extern void* BSShaderManager_St;
 
 struct VatsEffectTarget;
 struct NiNodeLite;
-struct BSGeometryLite;
+struct BSGeometry;
 
 struct AccumulatorData
 {
@@ -757,7 +757,7 @@ struct NiNodeLite
     unsigned short childCount;
 };
 
-struct NiAVObjectLite
+struct NiObject
 {
     virtual void dtr() {}
     virtual void DeleteThis() {}
@@ -767,70 +767,70 @@ struct NiAVObjectLite
     virtual void* IsSwitchNode() { return nullptr; }
     virtual void* IsFadeNode() { return nullptr; }
     virtual void* IsMultiBoundNode() { return nullptr; }
-    virtual BSGeometryLite* IsGeometry() { return nullptr; }
+    virtual BSGeometry* IsGeometry() { return nullptr; }
 };
 
-struct BSGeometryLite
+struct BSGeometry
 {
     virtual void v0() {}
-    virtual void v1() {}
-    virtual void v2() {}
+    virtual void DeleteThis() {}
+    virtual void GetRTTI() {}
     virtual void v3() {}
     virtual void v4() {}
-    virtual void v5() {}
-    virtual void v6() {}
-    virtual void v7() {}
-    virtual void v8() {}
-    virtual void v9() {}
-    virtual void v10() {}
-    virtual void v11() {}
-    virtual void v12() {}
-    virtual void v13() {}
-    virtual void v14() {}
-    virtual void v15() {}
-    virtual void v16() {}
-    virtual void v17() {}
-    virtual void v18() {}
-    virtual void v19() {}
-    virtual void v20() {}
-    virtual void v21() {}
-    virtual void v22() {}
-    virtual void v23() {}
-    virtual void v24() {}
-    virtual void v25() {}
-    virtual void v26() {}
-    virtual void v27() {}
-    virtual void v28() {}
-    virtual void v29() {}
-    virtual void v30() {}
-    virtual void v31() {}
-    virtual void v32() {}
-    virtual void v33() {}
-    virtual void v34() {}
-    virtual void v35() {}
-    virtual void v36() {}
-    virtual void v37() {}
-    virtual void v38() {}
-    virtual void v39() {}
-    virtual void v40() {}
-    virtual void v41() {}
-    virtual void v42() {}
-    virtual void v43() {}
-    virtual void v44() {}
-    virtual void v45() {}
-    virtual void v46() {}
-    virtual void v47() {}
-    virtual void v48() {}
-    virtual void v49() {}
-    virtual void v50() {}
-    virtual void v51() {}
-    virtual void v52() {}
-    virtual void v53() {}
-    virtual void v54() {}
-    virtual void v55() {}
-    virtual void v56() {}
-    virtual void v57() {}
-    virtual void v58() {}
+    virtual void IsSwitchNode() {}
+    virtual void IsFadeNode() {}
+    virtual void IsMultiBoundNode() {}
+    virtual void IsGeometry() {}
+    virtual void IsTriStrips() {}
+    virtual void IsTriShape() {}
+    virtual void IsDynamicTriShape() {}
+    virtual void IsSegmentedTriShape() {}
+    virtual void IsSubIndexTriShape() {}
+    virtual void IsNiGeometry() {}
+    virtual void IsNiTriBasedGeom() {}
+    virtual void IsNiTriShape() {}
+    virtual void IsParticlesGeom() {}
+    virtual void IsParticleSystem() {}
+    virtual void IsLinesGeom() {}
+    virtual void IsLight() {}
+    virtual void IsBhkNiCollisionObject() {}
+    virtual void IsBhkBlendCollisionObject() {}
+    virtual void IsBhkRigidBody() {}
+    virtual void IsBhkLimitedHingeConstraint() {}
+    virtual void IsbhkNPCollisionObject() {}
+    virtual void CreateClone() {}
+    virtual void LoadBinary() {}
+    virtual void LinkObject() {}
+    virtual void RegisterStreamables() {}
+    virtual void SaveBinary() {}
+    virtual void IsEqual() {}
+    virtual void ProcessClone() {}
+    virtual void PostLinkObject() {}
+    virtual void StreamCanSkip() {}
+    virtual void GetStreamableRTTI() {}
+    virtual void GetBlockAllocationSize() {}
+    virtual void GetGroup() {}
+    virtual void SetGroup() {}
+    virtual void IsNiControllerManager() {}
+    virtual void UpdateControllers() {}
+    virtual void PerformOp() {}
+    virtual void AttachProperty() {}
+    virtual void SetMaterialNeedsUpdate() {}
+    virtual void SetDefaultMaterialNeedsUpdateFlag() {}
+    virtual void SetAppCulled() {}
+    virtual void GetObjectByName() {}
+    virtual void SetSelectiveUpdateFlags() {}
+    virtual void UpdateDownwardPass() {}
+    virtual void UpdateSelectedDownwardPass() {}
+    virtual void UpdateRigidDownwardPass() {}
+    virtual void UpdateWorldBound() {}
+    virtual void UpdateWorldData() {}
+    virtual void UpdateTransformAndBounds() {}
+    virtual void UpdateTransforms() {}
+    virtual void PreAttachUpdate() {}
+    virtual void PostAttachUpdate() {}
+    virtual void OnVisible() {}
+    virtual void UpdatePropertyControllers() {}
     virtual BSGeometrySegmentData* GetSegmentData() { return nullptr; }
 };
 
@@ -909,14 +909,14 @@ void VatsEffectControl_RenderDebugMask(void* apCamera)  // VatsEffectControl::Re
                 void** objects = &target->objectsData;
                 if ((target->allocFlags & 0x80000000u) == 0)
                     objects = *(void***)objects;
-                NiAVObjectLite* segmentObj = (NiAVObjectLite*)objects[segIndex];
+                NiObject* segmentObj = (NiObject*)objects[segIndex];
 
                 unsigned int geoMax = 0;
                 if (segmentObj)
                 {
                     unsigned int visitControl = 0;
                     visitor.uimaxSegmentCount = &geoMax;
-                    BSGeometryLite* geometry = segmentObj->IsGeometry();
+                    BSGeometry* geometry = segmentObj->IsGeometry();
                     if (geometry)
                     {
                         BSGeometrySegmentData* segData = geometry->GetSegmentData();
@@ -1430,55 +1430,55 @@ public:
 };
 
 // Reasoned names: the object behind spAccumulator brackets a camera pass (slots 40/41).
-class BSShaderAccumulatorRegistry
+class BSShaderAccumulator
 {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void Unk03();
     virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void Unk13();
-    virtual void Unk14();
-    virtual void Unk15();
-    virtual void Unk16();
-    virtual void Unk17();
-    virtual void Unk18();
-    virtual void Unk19();
-    virtual void Unk20();
-    virtual void Unk21();
-    virtual void Unk22();
-    virtual void Unk23();
-    virtual void Unk24();
-    virtual void Unk25();
-    virtual void Unk26();
-    virtual void Unk27();
-    virtual void Unk28();
-    virtual void Unk29();
-    virtual void Unk30();
-    virtual void Unk31();
-    virtual void Unk32();
-    virtual void Unk33();
-    virtual void Unk34();
-    virtual void Unk35();
-    virtual void Unk36();
-    virtual void Unk37();
-    virtual void Unk38();
-    virtual void Unk39();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
     virtual void BeginCamera(NiCamera* apCamera);
     virtual void EndCamera();
 };
 
 extern int BSShaderManager_usRenderMode;
-extern BSShaderAccumulatorRegistry* spAccumulator;
+extern BSShaderAccumulator* spAccumulator;
 extern bool BSShaderManager_St_bEffectShaderVATSHighlight;
 
 void RegisterRecurse_NiAVObject_bool(NiNode* apNode, bool abFlag);
@@ -1542,73 +1542,73 @@ struct Info
 {
     uint8_t unknown000[0x2c];
     uint32_t unknown02c;
-    uint8_t unknown030[0xd];
+    uint8_t IsFadeNode[0xd];
     uint8_t unknown03d;
 };
 
-class Source
+class BSGeometry
 {
 public:
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void unknown018();
     virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078();
-    virtual void unknown080();
-    virtual void unknown088();
-    virtual void unknown090();
-    virtual void unknown098();
-    virtual void unknown0a0();
-    virtual void unknown0a8();
-    virtual void unknown0b0();
-    virtual void unknown0b8();
-    virtual void unknown0c0();
-    virtual void unknown0c8();
-    virtual void unknown0d0();
-    virtual void unknown0d8();
-    virtual void unknown0e0();
-    virtual void unknown0e8();
-    virtual void unknown0f0();
-    virtual void unknown0f8();
-    virtual void unknown100();
-    virtual void unknown108();
-    virtual void unknown110();
-    virtual void unknown118();
-    virtual void unknown120();
-    virtual void unknown128();
-    virtual void unknown130();
-    virtual void unknown138();
-    virtual void unknown140();
-    virtual void unknown148();
-    virtual void unknown150();
-    virtual void unknown158();
-    virtual void unknown160();
-    virtual void unknown168();
-    virtual void unknown170();
-    virtual void unknown178();
-    virtual void unknown180();
-    virtual void unknown188();
-    virtual void unknown190();
-    virtual void unknown198();
-    virtual void unknown1a0();
-    virtual void unknown1a8();
-    virtual void unknown1b0();
-    virtual void unknown1b8();
-    virtual void unknown1c0();
-    virtual void unknown1c8();
-    virtual void unknown1d0();
-    virtual Info* unknown1d8();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
+    virtual void UpdateControllers();
+    virtual void PerformOp();
+    virtual void AttachProperty();
+    virtual void SetMaterialNeedsUpdate();
+    virtual void SetDefaultMaterialNeedsUpdateFlag();
+    virtual void SetAppCulled();
+    virtual void GetObjectByName();
+    virtual void SetSelectiveUpdateFlags();
+    virtual void UpdateDownwardPass();
+    virtual void UpdateSelectedDownwardPass();
+    virtual void UpdateRigidDownwardPass();
+    virtual void UpdateWorldBound();
+    virtual void UpdateWorldData();
+    virtual void UpdateTransformAndBounds();
+    virtual void UpdateTransforms();
+    virtual void PreAttachUpdate();
+    virtual void PostAttachUpdate();
+    virtual void OnVisible();
+    virtual void UpdatePropertyControllers();
+    virtual Info* GetSegmentData();
 };
 
 struct Object
@@ -1616,11 +1616,11 @@ struct Object
     uint32_t* unknown000;
 };
 
-int VatsEffectControl_lambda_a800e53e_operator_call(Object* object, Source* apGeometry)
+int VatsEffectControl_lambda_a800e53e_operator_call(Object* object, BSGeometry* apGeometry)
 {
     if (apGeometry)
     {
-        Info* info = apGeometry->unknown1d8();
+        Info* info = apGeometry->GetSegmentData();
         if (info)
         {
             uint32_t value = 1;
@@ -1932,73 +1932,73 @@ unsigned int GetMaxSubSegmentCount(VatsEffectTarget& arTarget, unsigned int auiS
 
 // @f4 0x1401ea360
 namespace ns_VatsEffectControl_lambda_5eba1d33_operator_call {
-class Arg1;
+class BSGeometry;
 struct Object;
 
-class Arg1
+class BSGeometry
 {
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
+	virtual void DeleteThis();
+	virtual void GetRTTI();
 	virtual void V3();
 	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11();
-	virtual void V12();
-	virtual void V13();
-	virtual void V14();
-	virtual void V15();
-	virtual void V16();
-	virtual void V17();
-	virtual void V18();
-	virtual void V19();
-	virtual void V20();
-	virtual void V21();
-	virtual void V22();
-	virtual void V23();
-	virtual void V24();
-	virtual void V25();
-	virtual void V26();
-	virtual void V27();
-	virtual void V28();
-	virtual void V29();
-	virtual void V30();
-	virtual void V31();
-	virtual void V32();
-	virtual void V33();
-	virtual void V34();
-	virtual void V35();
-	virtual void V36();
-	virtual void V37();
-	virtual void V38();
-	virtual void V39();
-	virtual void V40();
-	virtual void V41();
-	virtual void V42();
-	virtual void V43();
-	virtual void V44();
-	virtual void V45();
-	virtual void V46();
-	virtual void V47();
-	virtual void V48();
-	virtual void V49();
-	virtual void V50();
-	virtual void V51();
-	virtual void V52();
-	virtual void V53();
-	virtual void V54();
-	virtual void V55();
-	virtual void V56();
-	virtual void V57();
-	virtual void V58();
-	virtual unsigned __int64 V59();
+	virtual void IsSwitchNode();
+	virtual void IsFadeNode();
+	virtual void IsMultiBoundNode();
+	virtual void IsGeometry();
+	virtual void IsTriStrips();
+	virtual void IsTriShape();
+	virtual void IsDynamicTriShape();
+	virtual void IsSegmentedTriShape();
+	virtual void IsSubIndexTriShape();
+	virtual void IsNiGeometry();
+	virtual void IsNiTriBasedGeom();
+	virtual void IsNiTriShape();
+	virtual void IsParticlesGeom();
+	virtual void IsParticleSystem();
+	virtual void IsLinesGeom();
+	virtual void IsLight();
+	virtual void IsBhkNiCollisionObject();
+	virtual void IsBhkBlendCollisionObject();
+	virtual void IsBhkRigidBody();
+	virtual void IsBhkLimitedHingeConstraint();
+	virtual void IsbhkNPCollisionObject();
+	virtual void CreateClone();
+	virtual void LoadBinary();
+	virtual void LinkObject();
+	virtual void RegisterStreamables();
+	virtual void SaveBinary();
+	virtual void IsEqual();
+	virtual void ProcessClone();
+	virtual void PostLinkObject();
+	virtual void StreamCanSkip();
+	virtual void GetStreamableRTTI();
+	virtual void GetBlockAllocationSize();
+	virtual void GetGroup();
+	virtual void SetGroup();
+	virtual void IsNiControllerManager();
+	virtual void UpdateControllers();
+	virtual void PerformOp();
+	virtual void AttachProperty();
+	virtual void SetMaterialNeedsUpdate();
+	virtual void SetDefaultMaterialNeedsUpdateFlag();
+	virtual void SetAppCulled();
+	virtual void GetObjectByName();
+	virtual void SetSelectiveUpdateFlags();
+	virtual void UpdateDownwardPass();
+	virtual void UpdateSelectedDownwardPass();
+	virtual void UpdateRigidDownwardPass();
+	virtual void UpdateWorldBound();
+	virtual void UpdateWorldData();
+	virtual void UpdateTransformAndBounds();
+	virtual void UpdateTransforms();
+	virtual void PreAttachUpdate();
+	virtual void PostAttachUpdate();
+	virtual void OnVisible();
+	virtual void UpdatePropertyControllers();
+	virtual unsigned __int64 GetSegmentData();
 };
 
 struct Object
@@ -2008,11 +2008,11 @@ struct Object
 
 void BSTArray_Add_BSGeometrySegmentData(unsigned __int64, unsigned __int64);
 
-unsigned int VatsEffectControl_lambda_5eba1d33_operator_call(Object* apThis, Arg1* apGeometry)
+unsigned int VatsEffectControl_lambda_5eba1d33_operator_call(Object* apThis, BSGeometry* apGeometry)
 {
 	if (apGeometry)
 	{
-	unsigned __int64 r0 = apGeometry->V59();
+	unsigned __int64 r0 = apGeometry->GetSegmentData();
 	unsigned __int64 v0 = r0;
 	if (v0)
 	{
@@ -2073,64 +2073,64 @@ class BSGeometry;
 class Unknown_Object {
 public:
     virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void Unk18();
     virtual void Unk20();
-    virtual void Unk28();
-    virtual void Unk30();
-    virtual void Unk38();
-    virtual void Unk40();
-    virtual void Unk48();
-    virtual BSGeometry* Unk50();
-    virtual void Unk58();
-    virtual void Unk60();
-    virtual void Unk68();
-    virtual void Unk70();
-    virtual void Unk78();
-    virtual void Unk80();
-    virtual void Unk88();
-    virtual void Unk90();
-    virtual void Unk98();
-    virtual void Unka0();
-    virtual void Unka8();
-    virtual void Unkb0();
-    virtual void Unkb8();
-    virtual void Unkc0();
-    virtual void Unkc8();
-    virtual void Unkd0();
-    virtual void Unkd8();
-    virtual void Unke0();
-    virtual void Unke8();
-    virtual void Unkf0();
-    virtual void Unkf8();
-    virtual void Unk100();
-    virtual void Unk108();
-    virtual void Unk110();
-    virtual void Unk118();
-    virtual void Unk120();
-    virtual void Unk128();
-    virtual void Unk130();
-    virtual void Unk138();
-    virtual void Unk140();
-    virtual void Unk148();
-    virtual void Unk150();
-    virtual void Unk158();
-    virtual void Unk160();
-    virtual void Unk168();
-    virtual void Unk170();
-    virtual void Unk178();
-    virtual void Unk180();
-    virtual void Unk188();
-    virtual void Unk190();
-    virtual void Unk198();
-    virtual void Unk1a0();
-    virtual void Unk1a8();
-    virtual void Unk1b0();
-    virtual void Unk1b8();
-    virtual void Unk1c0();
-    virtual void Unk1c8();
-    virtual void Unk1d0();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual BSGeometry* IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
+    virtual void UpdateControllers();
+    virtual void PerformOp();
+    virtual void AttachProperty();
+    virtual void SetMaterialNeedsUpdate();
+    virtual void SetDefaultMaterialNeedsUpdateFlag();
+    virtual void SetAppCulled();
+    virtual void GetObjectByName();
+    virtual void SetSelectiveUpdateFlags();
+    virtual void UpdateDownwardPass();
+    virtual void UpdateSelectedDownwardPass();
+    virtual void UpdateRigidDownwardPass();
+    virtual void UpdateWorldBound();
+    virtual void UpdateWorldData();
+    virtual void UpdateTransformAndBounds();
+    virtual void UpdateTransforms();
+    virtual void PreAttachUpdate();
+    virtual void PostAttachUpdate();
+    virtual void OnVisible();
+    virtual void UpdatePropertyControllers();
     virtual BSGeometrySegmentData* GetSegmentData();
 };
 
@@ -2176,7 +2176,7 @@ public:
 // Adds every segment of the geometry that has primitives and is not in the array yet; always continues.
 int Unknown::VatsEffectControl_lambda_ae99e279_operator_call(Unknown_Object* apGeom) const
 {
-    BSGeometry* geometry = apGeom->Unk50();
+    BSGeometry* geometry = apGeom->IsTriShape();
     if (geometry) {
         BSGeometrySegmentData* segmentData = geometry->GetSegmentData();
         if (segmentData) {
@@ -3656,7 +3656,7 @@ Self::Self()
 namespace ns_BSTArray_dtor_GeometrySegmentState {
 struct Object;
 struct Object2;
-struct Object3;
+struct NiRefObject;
 
 struct Object
 {
@@ -3667,16 +3667,16 @@ struct Object
 
 struct Object2
 {
-    Object3* m0; // +0x0
+    NiRefObject* m0; // +0x0
     uint8_t pad8[0x8];
     unsigned char m10; // +0x10
 };
 
-struct Object3
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1();
-    int m8; // +0x8
+    virtual void DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -3706,12 +3706,12 @@ void BSTArray_dtor_GeometrySegmentState(Object* apArg1)
                 BSTScatterTableBase_dtor_uint_BSFixedString(cur3);
                 if (cur2->m0 != 0)
                 {
-                    Object3* __restrict value9 = cur2->m0;
+                    NiRefObject* __restrict value9 = cur2->m0;
                     long count0;
-                    count0 = _InterlockedDecrement((long*)&cur2->m0->m8);
+                    count0 = _InterlockedDecrement((long*)&cur2->m0->m_uiRefCount);
                     if (!count0)
                     {
-                        value9->vf1();
+                        value9->DeleteThis();
                     }
                 }
                 cur2 = (Object2*)((uint8_t*)cur2 + 0x40);
@@ -3939,17 +3939,17 @@ void BSTSmartPointer_VatsEffectTarget_BSTSmartPointerIntrusiveRefCount_dtor(RefC
 
 // @f4 0x1401ec530
 namespace ns_NiPointer_BSGeometrySegmentData_dtor {
-struct RefCounted
+struct NiRefObject
 {
 	virtual void* Dtor(unsigned int auiFlags);
 	virtual void DeleteThis();
-	long iRefCount;
+	long m_uiRefCount;
 };
 
-void NiPointer_BSGeometrySegmentData_dtor(RefCounted** apObject)
+void NiPointer_BSGeometrySegmentData_dtor(NiRefObject** apObject)
 {
-	RefCounted* pObject = *apObject;
-	if (pObject && _InterlockedDecrement(&pObject->iRefCount) == 0)
+	NiRefObject* pObject = *apObject;
+	if (pObject && _InterlockedDecrement(&pObject->m_uiRefCount) == 0)
 		pObject->DeleteThis();
 }
 }   // namespace ns_NiPointer_BSGeometrySegmentData_dtor
@@ -3970,10 +3970,10 @@ uint64_t BSGeometrySegmentFlagData_dtor(uint64_t self)
 namespace ns_VatsEffectTarget_GeometrySegmentState_dtor {
 uint64_t BSFixedString_dtor(uint64_t);
 uint64_t BSTScatterTableBase_dtor_uint_BSFixedString(uint64_t);
-class DispatchInterface_31 {
+class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 
 uint64_t VatsEffectTarget_GeometrySegmentState_dtor(uint64_t self)
@@ -3988,7 +3988,7 @@ uint64_t VatsEffectTarget_GeometrySegmentState_dtor(uint64_t self)
     if (atomicValue4 != 0) {
         return callResult2;
     }
-    return reinterpret_cast<DispatchInterface_31*>(value3)->Invoke();
+    return reinterpret_cast<NiRefObject*>(value3)->DeleteThis();
 }
 }   // namespace ns_VatsEffectTarget_GeometrySegmentState_dtor
 
@@ -4459,7 +4459,7 @@ void BSTSmallArrayHeapAllocator_32_Allocate(void* apArg1, void* auiMinNewSize, v
 namespace ns_BSTArray_Clear_GeometrySegmentState {
 struct Object;
 struct Object2;
-struct Object3;
+struct NiRefObject;
 
 struct Object
 {
@@ -4470,16 +4470,16 @@ struct Object
 
 struct Object2
 {
-    Object3* m0; // +0x0
+    NiRefObject* m0; // +0x0
     uint8_t pad8[0x8];
     unsigned char m10; // +0x10
 };
 
-struct Object3
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1();
-    int m8; // +0x8
+    virtual void DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -4505,13 +4505,13 @@ void BSTArray_Clear_GeometrySegmentState(Object* apArg1, unsigned char abFreeMem
             {
                 BSFixedString_dtor((uint8_t*)cur2 + 0x28);
                 BSTScatterTableBase_dtor_uint_BSFixedString(cur2);
-                Object3* hoist0 = cur->m0;
+                NiRefObject* hoist0 = cur->m0;
                 if (hoist0 != 0)
                 {
-                    Object3* value9 = hoist0;
-                    long fc_t1 = _InterlockedDecrement ( ( long * ) & cur -> m0 -> m8 ) ;
+                    NiRefObject* value9 = hoist0;
+                    long fc_t1 = _InterlockedDecrement ( ( long * ) & cur -> m0 -> m_uiRefCount ) ;
                     if ( fc_t1 == 0 ) {
-                        value9->vf1();
+                        value9->DeleteThis();
                     }
                 }
                 cur = (Object2*)((uint8_t*)cur + 0x40);
@@ -4596,14 +4596,14 @@ void Array::BSTArray_Clear_BSTSmartPointer_VatsEffectTarget(bool abFreeMemory)
 
 // @f4 0x1401ece50
 namespace ns_BSTArray_NiPointer_BSGeometrySegmentData_BSScrapArrayAllocator_Clear {
-struct RefCountedObject {
+struct NiRefObject {
     virtual void DeleteThis();
     virtual void DeleteThisWithFlag();
-    uint32_t refCount;
+    uint32_t m_uiRefCount;
 
     uint32_t DecRefCount()
     {
-        uint32_t count = static_cast<uint32_t>(_InterlockedDecrement(reinterpret_cast<long*>(&refCount)));
+        uint32_t count = static_cast<uint32_t>(_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)));
         if (count == 0) {
             DeleteThisWithFlag();
         }
@@ -4625,9 +4625,9 @@ void BSTArray_NiPointer_BSGeometrySegmentData_BSScrapArrayAllocator_Clear(RefCou
         uint32_t count = array->base.size;
         if (count != 0) {
             size_t remaining = count;
-            RefCountedObject** entry = static_cast<RefCountedObject**>(array->allocator.data);
+            NiRefObject** entry = static_cast<NiRefObject**>(array->allocator.data);
             do {
-                RefCountedObject* object = *entry;
+                NiRefObject* object = *entry;
                 if (object) {
                     object->DecRefCount();
                 }
@@ -4887,9 +4887,9 @@ void BSTArray_DestructItems_VatsEffectTarget(Unknown_Buffer* buffer, uint32_t ai
 
 // @f4 0x1401ed1f0
 namespace ns_BSTArray_DestructItems_BSGeometrySegmentData {
-class RefCounted { public: virtual ~RefCounted(); virtual void DeleteThis(); volatile long refCount; };
-struct RefPtrArray { void* owner; RefCounted** data; void ReleaseRange(uint32_t index, uint32_t count); };
-void RefPtrArray::ReleaseRange(uint32_t aiStartIndex, uint32_t aiCount) { RefCounted** p = data + aiStartIndex; for (uint32_t i = 0; i < aiCount; i++) { RefCounted* o = p[i]; if (o && _InterlockedDecrement(&o->refCount) == 0) o->DeleteThis(); } }
+class NiRefObject { public: virtual ~NiRefObject(); virtual void DeleteThis(); volatile long refCount; };
+struct RefPtrArray { void* owner; NiRefObject** data; void ReleaseRange(uint32_t index, uint32_t count); };
+void RefPtrArray::ReleaseRange(uint32_t aiStartIndex, uint32_t aiCount) { NiRefObject** p = data + aiStartIndex; for (uint32_t i = 0; i < aiCount; i++) { NiRefObject* o = p[i]; if (o && _InterlockedDecrement(&o->refCount) == 0) o->DeleteThis(); } }
 }   // namespace ns_BSTArray_DestructItems_BSGeometrySegmentData
 
 // @f4 0x1401ed240
@@ -4897,10 +4897,10 @@ namespace ns_BSTArray_DestructItems_NiAVObject {
 // BSTArray_DestructItems_NiAVObject: releases a_count reference-counted entries of a small-buffer array, starting
 // at a_index. Bit 31 of the header says the entries are stored inline instead of on the heap.
 
-class RefCountedObject
+class NiRefObject
 {
 public:
-    virtual ~RefCountedObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
 
     volatile long refCount;
@@ -4911,17 +4911,17 @@ struct SmallRefArray
     unsigned int header;
     union
     {
-        RefCountedObject* inlineEntries[1];
-        RefCountedObject** heapEntries;
+        NiRefObject* inlineEntries[1];
+        NiRefObject** heapEntries;
     };
 };
 
 void BSTArray_DestructItems_NiAVObject(SmallRefArray* a_array, unsigned int aiStartIndex, unsigned int aiCount)
 {
-    RefCountedObject** entries = (a_array->header & 0x80000000) ? a_array->inlineEntries : a_array->heapEntries;
-    RefCountedObject** entry = entries + aiStartIndex;
+    NiRefObject** entries = (a_array->header & 0x80000000) ? a_array->inlineEntries : a_array->heapEntries;
+    NiRefObject** entry = entries + aiStartIndex;
     for (unsigned int i = 0; i < aiCount; ++i) {
-        RefCountedObject* object = entry[i];
+        NiRefObject* object = entry[i];
         if (object && _InterlockedDecrement(&object->refCount) == 0) {
             object->DeleteThis();
         }
@@ -5681,18 +5681,18 @@ void init_strLimbNodeName()
 // @f4 0x142b5e2c0
 namespace ns_atexit_VatsEffectControl_EffectOccluders {
 struct Object;
-struct Object2;
+struct NiRefObject;
 
 struct Object
 {
-    Object2* m0; // +0x0
+    NiRefObject* m0; // +0x0
 };
 
-struct Object2
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1();
-    int m8; // +0x8
+    virtual void DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -5718,11 +5718,11 @@ void atexit_VatsEffectControl_EffectOccluders()
             {
                 if (cur->m0 != 0)
                 {
-                    Object2* value5 = cur->m0;
-                    long count0 = _InterlockedDecrement((long*)&cur->m0->m8);
+                    NiRefObject* value5 = cur->m0;
+                    long count0 = _InterlockedDecrement((long*)&cur->m0->m_uiRefCount);
                     if (count0 == 0)
                     {
-                        value5->vf1();
+                        value5->DeleteThis();
                     }
                 }
                 cur = (Object*)((uint8_t*)cur + 0x8);
@@ -5955,17 +5955,17 @@ void atexit_VatsEffectControl_Targets()
 
 // @f4 0x142b5e8c0
 namespace ns_atexit_spAccumulator {
-struct RefObject
+struct NiRefObject
 {
-    virtual ~RefObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
     volatile long refs;
 };
-extern RefObject* spAccumulator;
+extern NiRefObject* spAccumulator;
 
 void atexit_spAccumulator()
 {
-    RefObject* object = spAccumulator;
+    NiRefObject* object = spAccumulator;
     if (object && _InterlockedDecrement(&object->refs) == 0)
         object->DeleteThis();
 }
@@ -5973,17 +5973,17 @@ void atexit_spAccumulator()
 
 // @f4 0x142b5e8e0
 namespace ns_atexit_spCustomCamera {
-struct RefObject
+struct NiRefObject
 {
-    virtual ~RefObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
     volatile long refs;
 };
-extern RefObject* spCustomCamera;
+extern NiRefObject* spCustomCamera;
 
 void atexit_spCustomCamera()
 {
-    RefObject* object = spCustomCamera;
+    NiRefObject* object = spCustomCamera;
     if (object && _InterlockedDecrement(&object->refs) == 0)
         object->DeleteThis();
 }

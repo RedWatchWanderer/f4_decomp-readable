@@ -727,7 +727,7 @@ class PSysModifier
 {
 public:
     virtual void Unk_00();
-    virtual void Unk_01();
+    virtual void DeleteThis();
     virtual const NiRTTI* GetRTTI() const;
 
     unsigned char pad08[0x8];

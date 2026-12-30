@@ -3563,7 +3563,7 @@ struct Object;
 struct Object
 {
     virtual void vf0();
-    virtual void vf1(void*);
+    virtual void Add(void*);
 };
 
 extern Object* SettingT_INISettingCollection_pCollection;
@@ -3581,7 +3581,7 @@ void init_iExteriorBufferSize()
     int value = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    SettingT_INISettingCollection_pCollection->vf1(iExteriorBufferSize);
+    SettingT_INISettingCollection_pCollection->Add(iExteriorBufferSize);
     etMemContextS = value;
     atexit_atonexit(atexit_iExteriorBufferSize);
 }
@@ -3948,7 +3948,7 @@ extern "C" char SettingT_GameSettingCollection_vftable;
 struct LoggerStub
 {
     virtual void v0();
-    virtual void v1();
+    virtual void Add();
     virtual void AddSetting(void *setting);
 };
 extern "C" LoggerStub *SettingT_GameSettingCollection_pCollection;

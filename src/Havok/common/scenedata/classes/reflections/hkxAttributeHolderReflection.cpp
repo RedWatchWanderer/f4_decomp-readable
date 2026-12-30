@@ -25,14 +25,14 @@ void finishLoadedObjecthkxAttributeHolder(void* p)
 namespace ns_cleanupLoadedObjecthkxAttributeHolder {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkxAttributeHolder;
 
-struct Object
+struct hkxAttributeHolder
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkxAttributeHolder(Object* p)
+void cleanupLoadedObjecthkxAttributeHolder(hkxAttributeHolder* p)
 {
     p->vf0(0);
 }

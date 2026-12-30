@@ -596,7 +596,7 @@ void CopyPixel24To32(uint8_t* destination, const uint8_t* source)
 
 // @f4 0x14242f190
 namespace ns_Scaleform_ArrayUnsafeBase_Reserve_AllocatorGH {
-class HeapAllocator
+class MemoryHeap
 {
 public:
     virtual void Func00();
@@ -614,7 +614,7 @@ public:
     virtual void Deallocate(void* block);
 };
 
-extern HeapAllocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct Buffer
 {

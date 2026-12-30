@@ -146,132 +146,132 @@ public:
 	virtual void GetFilledSlots();
 	virtual void GetFilledSlotsImpl();
 	virtual void GetDesirability();
-	virtual void vf4a();
-	virtual void vf4b();
+	virtual void Predestroy();
+	virtual void PreModelLoaderQueueing();
 	virtual void vf4c();
 	virtual void vf4d();
-	virtual void vf4e();
-	virtual void vf4f();
-	virtual void vf50();
-	virtual void vf51();
-	virtual void vf52();
-	virtual void vf53();
-	virtual void vf54();
-	virtual void vf55();
-	virtual void vf56();
-	virtual void vf57();
-	virtual void vf58();
-	virtual void vf59();
-	virtual void vf5a();
-	virtual void vf5b();
-	virtual void vf5c();
-	virtual void vf5d();
-	virtual void vf5e();
-	virtual void vf5f();
-	virtual void vf60();
-	virtual void vf61();
-	virtual void vf62();
-	virtual void vf63();
-	virtual void vf64();
-	virtual void vf65();
-	virtual void vf66();
-	virtual void vf67();
-	virtual void vf68();
-	virtual void vf69();
-	virtual void vf6a();
-	virtual void vf6b();
-	virtual void vf6c();
-	virtual void vf6d();
-	virtual void vf6e();
-	virtual void vf6f();
+	virtual void IsTalking();
+	virtual void ForceEditorLocation();
+	virtual void Update3DPosition();
+	virtual void UpdateSoundCallBack();
+	virtual void SetDialoguewithPlayer();
+	virtual void AddDynamicIdleCRC();
+	virtual void GetPreviousDynamicIdleCRCS();
+	virtual void GetFullLODRef();
+	virtual void SetFullLODRef();
+	virtual void GetSequencer();
+	virtual void QCanUpdateSync();
+	virtual void GetAllowPromoteToPersistent();
+	virtual void DoesFloat();
+	virtual void CheckForCurrentAliasPackage();
+	virtual void GetCurrentScene();
+	virtual void SetCurrentScene();
+	virtual void UpdateInDialogue();
+	virtual void GetExclusiveBranch();
+	virtual void SetExclusiveBranch();
+	virtual void StopCurrentDialogue();
+	virtual void FadeCurrentDialogue();
+	virtual void PauseCurrentDialogue();
+	virtual void ResumeCurrentDialogue();
+	virtual void SetActorCause();
+	virtual void GetActorCause();
+	virtual void GetActorWidthOrRefDiameter();
+	virtual void GetActorHeightOrRefBound();
+	virtual void GetStartingAngle();
+	virtual void GetStartingLocation();
+	virtual void SetStartingPosition();
+	virtual void UpdateRefLight();
+	virtual void RemoveItem();
+	virtual void AddWornOutfitImpl();
+	virtual void AddWornItem();
 	virtual void vf70();
 	virtual void vf71();
-	virtual void vf72();
-	virtual void vf73();
-	virtual void vf74();
-	virtual void vf75();
-	virtual void vf76();
-	virtual void vf77();
-	virtual void vf78();
-	virtual void vf79();
-	virtual void vf7a();
-	virtual void vf7b();
-	virtual void vf7c();
-	virtual void vf7d();
-	virtual void vf7e();
-	virtual void vf7f();
-	virtual void vf80();
-	virtual void vf81();
-	virtual void vf82();
-	virtual void vf83();
-	virtual void vf84();
-	virtual void vf85();
-	virtual void vf86();
-	virtual void vf87();
-	virtual void vf88();
-	virtual void vf89();
-	virtual void vf8a();
+	virtual void SetEquipStateLocked();
+	virtual void SendContainerChangedEvent();
+	virtual void UnequipArmorFromSlot();
+	virtual void RemoveAllObjectsWorn();
+	virtual void PostRemoveWornObject();
+	virtual void Set3DUpdateFlag();
+	virtual void ClearAll3DUpdateFlags();
+	virtual void AdjustItemWeight();
+	virtual void AddObjecttoContainer();
+	virtual void GetLookingAtLocation();
+	virtual void GetMagicCaster();
+	virtual void GetMagicTarget();
+	virtual void IsChild();
+	virtual void GetTemplateActorBase();
+	virtual void SetTemplateActorBase();
+	virtual void GetFaceNodeSkinned();
+	virtual void GetFaceNode();
+	virtual void ClampToGround();
+	virtual void DetachHavok();
+	virtual void InitHavok();
+	virtual void Load3D();
+	virtual void Release3DRelatedData();
+	virtual void Set3D();
+	virtual void ShouldBackgroundClone();
+	virtual void IsReadyForAttach();
 	virtual void vf8b();
 	virtual void vf8c();
-	virtual void vf8d();
-	virtual void vf8e();
-	virtual void vf8f();
-	virtual void vf90();
-	virtual void vf91();
-	virtual void vf92();
-	virtual void vf93();
-	virtual void vf94();
-	virtual void vf95();
-	virtual void vf96();
-	virtual void vf97();
-	virtual void vf98();
-	virtual void vf99();
-	virtual void vf9a();
-	virtual void vf9b();
-	virtual void vf9c();
-	virtual void vf9d();
-	virtual void vf9e();
-	virtual void vf9f();
-	virtual void vfa0();
+	virtual void GetFullyLoaded3D();
+	virtual void Is3rdPersonVisible();
+	virtual void PopulateGraphProjectsToLoad();
+	virtual void GetTESModel();
+	virtual void GetVisualsRace();
+	virtual void GetPhysicsTransform();
+	virtual void GetBoundMin();
+	virtual void GetBoundMax();
+	virtual void GetBehaviorRootNameOverrides();
+	virtual void GetBehaviorRootNameReplacement();
+	virtual void GetBehaviorRootData();
+	virtual void OnHeadInitialized();
+	virtual void InitNonNPCAnimation();
+	virtual void CheckAndFixSkinAndBoneOrder();
+	virtual void ModifyAnimationUpdateData();
+	virtual void ShouldSaveAnimationOnUnloading();
+	virtual void ShouldSaveAnimationOnSaving();
+	virtual void ShouldPerformRevert();
+	virtual void UpdateAnimation();
+	virtual void CollectPickNodes();
 	virtual void vfa1();
 	virtual void vfa2();
-	virtual void vfa3();
-	virtual void vfa4();
-	virtual void vfa5();
-	virtual void vfa6();
-	virtual void vfa7();
-	virtual void vfa8();
-	virtual void vfa9();
-	virtual void vfaa();
-	virtual void vfab();
-	virtual void vfac();
-	virtual void vfad();
-	virtual void vfae();
-	virtual void vfaf();
-	virtual void vfb0();
-	virtual void vfb1();
-	virtual void vfb2();
+	virtual void GetCurrentBiped();
+	virtual void SetBiped();
+	virtual void AttachWeapon();
+	virtual void RemoveWeapon();
+	virtual void CreateInventoryList();
+	virtual void DestroyInventoryList();
+	virtual void SetRunsInLow();
+	virtual void SetObjectReference();
+	virtual void MoveHavok();
+	virtual void GetLinearVelocity();
+	virtual void ApplyMovementDelta();
+	virtual void SetActionComplete();
+	virtual void SetMovementComplete();
+	virtual void Disable();
+	virtual void ResetInventory();
+	virtual void GetCurrent3D();
 	virtual void vfb3();
 	virtual void vfb4();
 	virtual void vfb5();
 	virtual void vfb6();
-	virtual void vfb7();
-	virtual void vfb8();
-	virtual void vfb9();
-	virtual void vfba();
-	virtual void vfbb();
-	virtual void vfbc();
-	virtual void vfbd();
-	virtual void vfbe();
-	virtual void vfbf();
-	virtual void vfc0();
-	virtual void vfc1();
-	virtual void vfc2();
-	virtual void vfc3();
-	virtual void vfc4();
-	virtual void vfc5();
-	virtual void vfc6();
-	virtual float vfc7();   // slot 199 (+0x638)
+	virtual void OnAddCellPerformQueueReference();
+	virtual void DoMoveToHigh();
+	virtual void TryMoveToMiddleLow();
+	virtual void TryChangeSkyCellActorsProcessLevel();
+	virtual void SetDisplayGeometry();
+	virtual void TryUpdateActorLastSeenTime();
+	virtual void SaveGameTest();
+	virtual void GetSaveParentCell();
+	virtual void SetParentCell();
+	virtual void IsDead();
+	virtual void ProcessInWater();
+	virtual void ApplyCurrent();
+	virtual void GetDecalGroup();
+	virtual void InitDefaultWornImpl();
+	virtual void HasKeywordHelper();
+	virtual void PlayPickUpSound();
+	virtual float GetHeading();   // slot 199 (+0x638)
 	uint8_t pad08[0x18];
 };
 
@@ -484,7 +484,7 @@ CombatBehaviorFaceAngle::CombatBehaviorFaceAngle(float afAngle, bool abRelative)
 	if (abRelative)
 	{
 		ActorSmartPtr<Actor> spattacker(CombatBehaviorController_pCurrentThread->pTree->pController->GetAttacker());
-		fAngle += spattacker.pPointer->vfc7();
+		fAngle += spattacker.pPointer->GetHeading();
 	}
 }
 }   // namespace ns_CombatBehaviorFaceAngle_ctor
@@ -3422,16 +3422,16 @@ struct Flags {
     int64_t val;
 };
 
-struct RefObj {
+struct CombatPathingRequest {
     virtual void Destroy(uint32_t flags);
-    long refCount;
+    long uiRefCount;
 };
 
 struct SmartPtr {
-    RefObj* ptr;
+    CombatPathingRequest* ptr;
     SmartPtr() : ptr(0) {}
     ~SmartPtr() {
-        if (ptr && _InterlockedDecrement(&ptr->refCount) == 0) {
+        if (ptr && _InterlockedDecrement(&ptr->uiRefCount) == 0) {
             ptr->Destroy(1);
         }
     }
@@ -3740,14 +3740,14 @@ class CombatPathingRequest
 {
 public:
     virtual void Fn00();
-    virtual void Fn01();
-    virtual void Fn02();
-    virtual void Fn03();
-    virtual void Fn04();
-    virtual void Fn05();
-    virtual void Fn06();
-    virtual void Fn07();
-    virtual bool Fn08(CombatNavmeshSearch* apSearch) throw(); // slot 8
+    virtual void GetType();
+    virtual void CopyTo();
+    virtual void Write();
+    virtual void Read();
+    virtual void CheckValid();
+    virtual void PrintDebugText();
+    virtual void UpdateRequest();
+    virtual bool SetupSearch(CombatNavmeshSearch* apSearch) throw(); // slot 8
 };
 
 struct BSTSmartPointerIntrusiveRefCount {};
@@ -3815,7 +3815,7 @@ public:
     CombatNavmeshSearchT(CombatPathBuilder* apBuilder, const BSTSmartPointer<CombatPathingRequest>& arspRequest)
         : CombatNavmeshSearch(apBuilder, arspRequest)
     {
-        if (!spRequest->Fn08(this))
+        if (!spRequest->SetupSearch(this))
             eState = 2;
         Goal::Initialize(this);
         Search::Setup(this);
@@ -3957,19 +3957,19 @@ struct NodePtr {
     }
 };
 
-struct Ref {
+struct BSPathingRequest {
     virtual void DeleteThis(uint32_t flags);
-    long refCount;
+    long uiRefCount;
 };
 
 struct RefPtr {
-    Ref* ptr;
-    RefPtr(Ref* p) : ptr(p) {
-        if (ptr) _InterlockedIncrement(&ptr->refCount);
+    BSPathingRequest* ptr;
+    RefPtr(BSPathingRequest* p) : ptr(p) {
+        if (ptr) _InterlockedIncrement(&ptr->uiRefCount);
     }
     ~RefPtr() {
-        Ref* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+        BSPathingRequest* p = ptr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             p->DeleteThis(1);
         }
     }
@@ -3982,7 +3982,7 @@ bool CombatPathManager_SetPath(void* map, void* k, const RefPtr& a, NodePtr* n);
 
 // Allocates a tracking node and registers it in both global tables.
 // src: reasoned name
-bool RegisterTrackingNode(Ref** self, void* apPath) {
+bool RegisterTrackingNode(BSPathingRequest** self, void* apPath) {
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }

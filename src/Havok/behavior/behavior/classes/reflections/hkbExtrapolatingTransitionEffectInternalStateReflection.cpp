@@ -31,14 +31,14 @@ void finishLoadedObjecthkbExtrapolatingTransitionEffectInternalState(uint64_t p)
 namespace ns_cleanupLoadedObjecthkbExtrapolatingTransitionEffectInternalState {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkbExtrapolatingTransitionEffectInternalState;
 
-struct Object
+struct hkbExtrapolatingTransitionEffectInternalState
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbExtrapolatingTransitionEffectInternalState(Object* p)
+void cleanupLoadedObjecthkbExtrapolatingTransitionEffectInternalState(hkbExtrapolatingTransitionEffectInternalState* p)
 {
     p->vf0(0);
 }
@@ -69,7 +69,7 @@ void* getVtablehkbExtrapolatingTransitionEffectInternalState()
 // @f4 0x141de3980
 namespace ns_hkbExtrapolatingTransitionEffectInternalState_dtor {
 struct hkbExtrapolatingTransitionEffectInternalState;
-struct Object2;
+struct hkMemoryAllocator;
 
 class hkQsTransformf;
 struct hkbExtrapolatingTransitionEffectInternalState
@@ -87,13 +87,13 @@ struct hkbExtrapolatingTransitionEffectInternalState
     int m_boneWeights_m_capacityAndFlags; // +0x16c
 };
 
-struct Object2
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void* vf4(void*, int);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void* bufFree(void*, int);
 };
 
 extern unsigned char hkBaseObject_vftable[];
@@ -105,7 +105,7 @@ void* hkbExtrapolatingTransitionEffectInternalState_dtor(hkbExtrapolatingTransit
     apArg1->m_boneWeights_m_size = 0;
     if (value >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_boneWeights_m_data, (value & 0x3fffffff) * 4);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_boneWeights_m_data, (value & 0x3fffffff) * 4);
     }
     apArg1->m_boneWeights_m_data = 0;
     apArg1->m_boneWeights_m_capacityAndFlags = 0x80000000;
@@ -113,7 +113,7 @@ void* hkbExtrapolatingTransitionEffectInternalState_dtor(hkbExtrapolatingTransit
     apArg1->m_additivePose_m_size = 0;
     if (value3 >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_additivePose_m_data, ((value3 & 0x3fffffff) + (value3 & 0x3fffffff) * 2) * 0x10);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_additivePose_m_data, ((value3 & 0x3fffffff) + (value3 & 0x3fffffff) * 2) * 0x10);
     }
     apArg1->m_additivePose_m_data = 0;
     (&apArg1->m_additivePose_m_capacityAndFlags)[0] = 0x80000000;
@@ -121,7 +121,7 @@ void* hkbExtrapolatingTransitionEffectInternalState_dtor(hkbExtrapolatingTransit
     apArg1->m_pose_m_size = 0;
     if (value5 >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_pose_m_data, ((value5 & 0x3fffffff) + (value5 & 0x3fffffff) * 2) * 0x10);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_pose_m_data, ((value5 & 0x3fffffff) + (value5 & 0x3fffffff) * 2) * 0x10);
     }
     apArg1->m_pose_m_data = 0;
     (&apArg1->m_pose_m_capacityAndFlags)[0] = 0x80000000;
@@ -151,15 +151,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkbExtrapolatingTransitionEffectInternalState_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {

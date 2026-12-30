@@ -1116,7 +1116,7 @@ void PlayerControls::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const
 // @f4 0x140f43f30
 namespace ns_PlayerControls_LoadGame {
 uint64_t BGSLoadGameBuffer_LoadDataEndian(uint64_t, uint64_t, uint32_t, uint32_t);
-class DispatchInterface_35 {
+class HeldStateHandler {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -1129,9 +1129,9 @@ public:
     virtual void ReservedSlot8() = 0;
     virtual void ReservedSlot9() = 0;
     virtual void ReservedSlot10() = 0;
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual uint64_t SetHeldStateActive(uint32_t) = 0;
 };
-class DispatchInterface_5d {
+class AttackBlockHandler {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -1144,7 +1144,7 @@ public:
     virtual void ReservedSlot8() = 0;
     virtual void ReservedSlot9() = 0;
     virtual void ReservedSlot10() = 0;
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual uint64_t SetHeldStateActive(uint32_t) = 0;
 };
 class DispatchInterface_85 {
 public:
@@ -1159,7 +1159,7 @@ public:
     virtual void ReservedSlot8() = 0;
     virtual void ReservedSlot9() = 0;
     virtual void ReservedSlot10() = 0;
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual uint64_t SetHeldStateActive(uint32_t) = 0;
 };
 uint64_t PlayerControls_SetupHeldStatesForForceRelease(uint64_t);
 
@@ -1169,15 +1169,15 @@ uint64_t PlayerControls_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, reinterpret_cast<uintptr_t>(&outputValue1), 1, 1);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x1f0);
     const uint8_t value3 = outputValue1;
-    reinterpret_cast<DispatchInterface_35*>(value2)->Invoke(static_cast<uint32_t>(value3));
+    reinterpret_cast<HeldStateHandler*>(value2)->SetHeldStateActive(static_cast<uint32_t>(value3));
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, reinterpret_cast<uintptr_t>(&outputValue1), 1, 1);
     const uint64_t value7 = *reinterpret_cast<const uint64_t*>(self + 0x220);
     const uint8_t value8 = outputValue1;
-    reinterpret_cast<DispatchInterface_5d*>(value7)->Invoke(static_cast<uint32_t>(value8));
+    reinterpret_cast<AttackBlockHandler*>(value7)->SetHeldStateActive(static_cast<uint32_t>(value8));
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, reinterpret_cast<uintptr_t>(&outputValue1), 1, 1);
     const uint64_t value12 = *reinterpret_cast<const uint64_t*>(self + 0x228);
     const uint8_t value13 = outputValue1;
-    reinterpret_cast<DispatchInterface_85*>(value12)->Invoke(static_cast<uint32_t>(value13));
+    reinterpret_cast<DispatchInterface_85*>(value12)->SetHeldStateActive(static_cast<uint32_t>(value13));
     const uint64_t callResult7 = PlayerControls_SetupHeldStatesForForceRelease(self);
     return callResult7;
 }
@@ -2117,13 +2117,13 @@ void DeleteAndClear_ActivateHandler(ObjectHolder* holder)
 namespace ns_DeleteAndClear_AttackBlockHandler {
 // DeleteAndClear_AttackBlockHandler: deletes the object it holds (through its virtual destructor) and clears the pointer.
 // src: reasoned (name unknown)
-class Inner {
+class AttackBlockHandler {
 public:
-    virtual ~Inner();
+    virtual ~AttackBlockHandler();
 };
 
 struct Object {
-    Inner* object;  // 00
+    AttackBlockHandler* object;  // 00
 
     void DeleteAndClear_AttackBlockHandler();
 };
@@ -2138,16 +2138,16 @@ void Object::DeleteAndClear_AttackBlockHandler()
 // @f4 0x140f46ca0
 namespace ns_DeleteAndClear_AutoMoveHandler {
 // Object owned through a base pointer; deleted through its virtual destructor.
-class OwnedObject
+class AutoMoveHandler
 {
 public:
-    virtual ~OwnedObject();
+    virtual ~AutoMoveHandler();
 };
 
 // Sole owner of an object.
 struct OwnedObjectPtr
 {
-    OwnedObject* object;
+    AutoMoveHandler* object;
 
     void DeleteAndClear_AutoMoveHandler();
 };
@@ -2165,13 +2165,13 @@ void OwnedObjectPtr::DeleteAndClear_AutoMoveHandler()
 namespace ns_DeleteAndClear_GrabRotationHandler {
 // DeleteAndClear_GrabRotationHandler: deletes the object it holds (through its virtual destructor) and clears the pointer.
 // src: reasoned (name unknown)
-class Inner {
+class GrabRotationHandler {
 public:
-    virtual ~Inner();
+    virtual ~GrabRotationHandler();
 };
 
 struct Object {
-    Inner* object;  // 00
+    GrabRotationHandler* object;  // 00
 
     void DeleteAndClear_GrabRotationHandler();
 };
@@ -2187,13 +2187,13 @@ void Object::DeleteAndClear_GrabRotationHandler()
 namespace ns_DeleteAndClear_JumpHandler {
 // DeleteAndClear_JumpHandler: deletes the object it holds (through its virtual destructor) and clears the pointer.
 // src: reasoned (name unknown)
-class Inner {
+class JumpHandler {
 public:
-    virtual ~Inner();
+    virtual ~JumpHandler();
 };
 
 struct Object {
-    Inner* object;  // 00
+    JumpHandler* object;  // 00
 
     void DeleteAndClear_JumpHandler();
 };
@@ -2209,13 +2209,13 @@ void Object::DeleteAndClear_JumpHandler()
 namespace ns_DeleteAndClear_LookHandler {
 // DeleteAndClear_LookHandler: deletes the object it holds (through its virtual destructor) and clears the pointer.
 // src: reasoned (name unknown)
-class Inner {
+class LookHandler {
 public:
-    virtual ~Inner();
+    virtual ~LookHandler();
 };
 
 struct Object {
-    Inner* object;  // 00
+    LookHandler* object;  // 00
 
     void DeleteAndClear_LookHandler();
 };
@@ -2230,14 +2230,14 @@ void Object::DeleteAndClear_LookHandler()
 // @f4 0x140f46d60
 namespace ns_DeleteAndClear_MeleeThrowHandler {
 // An object owned through a single pointer and destroyed through its virtual destructor.
-class OwnedObject
+class MeleeThrowHandler
 {
 public:
-    virtual ~OwnedObject();
+    virtual ~MeleeThrowHandler();
 };
 
 // Deletes the owned object, if any, and clears the owning pointer.
-void DeleteAndClear_MeleeThrowHandler(OwnedObject** arpThing)
+void DeleteAndClear_MeleeThrowHandler(MeleeThrowHandler** arpThing)
 {
     if (*arpThing)
         delete *arpThing;
@@ -2249,13 +2249,13 @@ void DeleteAndClear_MeleeThrowHandler(OwnedObject** arpThing)
 namespace ns_DeleteAndClear_MovementHandler {
 // DeleteAndClear_MovementHandler: deletes the object it holds (through its virtual destructor) and clears the pointer.
 // src: reasoned (name unknown)
-class Inner {
+class MovementHandler {
 public:
-    virtual ~Inner();
+    virtual ~MovementHandler();
 };
 
 struct Object {
-    Inner* object;  // 00
+    MovementHandler* object;  // 00
 
     void DeleteAndClear_MovementHandler();
 };
@@ -2271,13 +2271,13 @@ void Object::DeleteAndClear_MovementHandler()
 namespace ns_DeleteAndClear_ReadyWeaponHandler {
 // DeleteAndClear_ReadyWeaponHandler: deletes the object it holds (through its virtual destructor) and clears the pointer.
 // src: reasoned (name unknown)
-class Inner {
+class ReadyWeaponHandler {
 public:
-    virtual ~Inner();
+    virtual ~ReadyWeaponHandler();
 };
 
 struct Object {
-    Inner* object;  // 00
+    ReadyWeaponHandler* object;  // 00
 
     void DeleteAndClear_ReadyWeaponHandler();
 };
@@ -2293,13 +2293,13 @@ void Object::DeleteAndClear_ReadyWeaponHandler()
 namespace ns_DeleteAndClear_RunHandler {
 // DeleteAndClear_RunHandler: deletes the object it holds (through its virtual destructor) and clears the pointer.
 // src: reasoned (name unknown)
-class Inner {
+class RunHandler {
 public:
-    virtual ~Inner();
+    virtual ~RunHandler();
 };
 
 struct Object {
-    Inner* object;  // 00
+    RunHandler* object;  // 00
 
     void DeleteAndClear_RunHandler();
 };
@@ -2315,13 +2315,13 @@ void Object::DeleteAndClear_RunHandler()
 namespace ns_DeleteAndClear_SneakHandler {
 // DeleteAndClear_SneakHandler: deletes the object it holds (through its virtual destructor) and clears the pointer.
 // src: reasoned (name unknown)
-class Inner {
+class SneakHandler {
 public:
-    virtual ~Inner();
+    virtual ~SneakHandler();
 };
 
 struct Object {
-    Inner* object;  // 00
+    SneakHandler* object;  // 00
 
     void DeleteAndClear_SneakHandler();
 };
@@ -2337,13 +2337,13 @@ void Object::DeleteAndClear_SneakHandler()
 namespace ns_DeleteAndClear_SprintHandler {
 // DeleteAndClear_SprintHandler: deletes the object it holds (through its virtual destructor) and clears the pointer.
 // src: reasoned (name unknown)
-class Inner {
+class SprintHandler {
 public:
-    virtual ~Inner();
+    virtual ~SprintHandler();
 };
 
 struct Object {
-    Inner* object;  // 00
+    SprintHandler* object;  // 00
 
     void DeleteAndClear_SprintHandler();
 };
@@ -2359,13 +2359,13 @@ void Object::DeleteAndClear_SprintHandler()
 namespace ns_DeleteAndClear_TogglePOVHandler {
 // DeleteAndClear_TogglePOVHandler: deletes the object it holds (through its virtual destructor) and clears the pointer.
 // src: reasoned (name unknown)
-class Inner {
+class TogglePOVHandler {
 public:
-    virtual ~Inner();
+    virtual ~TogglePOVHandler();
 };
 
 struct Object {
-    Inner* object;  // 00
+    TogglePOVHandler* object;  // 00
 
     void DeleteAndClear_TogglePOVHandler();
 };
@@ -2381,13 +2381,13 @@ void Object::DeleteAndClear_TogglePOVHandler()
 namespace ns_DeleteAndClear_ToggleRunHandler {
 // DeleteAndClear_ToggleRunHandler: deletes the object it holds (through its virtual destructor) and clears the pointer.
 // src: reasoned (name unknown)
-class Inner {
+class ToggleRunHandler {
 public:
-    virtual ~Inner();
+    virtual ~ToggleRunHandler();
 };
 
 struct Object {
-    Inner* object;  // 00
+    ToggleRunHandler* object;  // 00
 
     void DeleteAndClear_ToggleRunHandler();
 };
@@ -7234,7 +7234,7 @@ struct Object;
 struct Object
 {
     virtual void vf0();
-    virtual void vf1(void*);
+    virtual void Add(void*);
 };
 
 extern Object* SettingT_INIPrefSettingCollection_pCollection;
@@ -7252,7 +7252,7 @@ void init_fGamepadHeadingSensitivity_G()
     int value = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INIPrefSettingCollection_InitCollection(fGamepadHeadingSensitivityDefault_uValue_str);
-    SettingT_INIPrefSettingCollection_pCollection->vf1(fGamepadHeadingSensitivity_G);
+    SettingT_INIPrefSettingCollection_pCollection->Add(fGamepadHeadingSensitivity_G);
     etMemContextS = value;
     atexit_atonexit(atexit_fGamepadHeadingSensitivity_G);
 }

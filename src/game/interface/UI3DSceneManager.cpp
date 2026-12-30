@@ -1126,8 +1126,8 @@ struct MenuLight
 struct Global
 {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_toAddress;
+    uint64_t m_toClass;
     uint64_t unk18;
     uint64_t unk20;
     ShadowSceneNode* unk28;
@@ -1623,20 +1623,20 @@ void INTERFACE_LIGHT_SCHEMEArray::Clear(bool abFreeMemory)
 
 // @f4 0x1412b7e40
 namespace ns_BSTArray_DestructItems_ImageSpaceModifierInstance {
-struct RefCounted
+struct NiRefObject
 {
 	virtual void* Dtor(unsigned int auiFlags);
 	virtual void DeleteThis();
-	long iRefCount;
+	long m_uiRefCount;
 };
 
-void BSTArray_DestructItems_ImageSpaceModifierInstance(RefCounted*** apThis, unsigned int aiStartIndex, unsigned int aiCount)
+void BSTArray_DestructItems_ImageSpaceModifierInstance(NiRefObject*** apThis, unsigned int aiStartIndex, unsigned int aiCount)
 {
-	RefCounted** ppEntry = *apThis + aiStartIndex;
+	NiRefObject** ppEntry = *apThis + aiStartIndex;
 	for (unsigned int i = 0; i < aiCount; ++i)
 	{
-		RefCounted* pObject = ppEntry[i];
-		if (pObject && !_InterlockedDecrement(&pObject->iRefCount))
+		NiRefObject* pObject = ppEntry[i];
+		if (pObject && !_InterlockedDecrement(&pObject->m_uiRefCount))
 			pObject->DeleteThis();
 	}
 }

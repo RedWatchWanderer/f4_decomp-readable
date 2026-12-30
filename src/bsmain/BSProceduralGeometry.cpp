@@ -140,7 +140,7 @@ Entry* CopyEntry(Entry* dst, const Entry* arRHS)
 
 // @f4 0x141cdaa90
 namespace ns_BSProceduralGeometry_Lightning_GenerationParams_SaveBinary {
-class DispatchInterface_2b {
+class NiBinaryStream {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -148,7 +148,7 @@ public:
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
     virtual void ReservedSlot5() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
+    virtual uint64_t DoWrite(uint64_t, uint32_t) = 0;
 };
 class DispatchInterface_49 {
 public:
@@ -158,7 +158,7 @@ public:
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
     virtual void ReservedSlot5() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
+    virtual uint64_t DoWrite(uint64_t, uint32_t) = 0;
 };
 class DispatchInterface_67 {
 public:
@@ -168,19 +168,19 @@ public:
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
     virtual void ReservedSlot5() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
+    virtual uint64_t DoWrite(uint64_t, uint32_t) = 0;
 };
 
 uint64_t BSProceduralGeometry_Lightning_GenerationParams_SaveBinary(uint64_t self, NiStream* arStream)
 {
     const uint64_t value1 = reinterpret_cast<uint64_t>(arStream->m_pkOstr);
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_2b*>(value1)->Invoke(self, 2);
+    const uint64_t callResult1 = reinterpret_cast<NiBinaryStream*>(value1)->DoWrite(self, 2);
     *reinterpret_cast<uint64_t*>(value1 + 0x8) = (*reinterpret_cast<const uint64_t*>(value1 + 0x8) + callResult1);
     const uint64_t value5 = reinterpret_cast<uint64_t>(arStream->m_pkOstr);
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_49*>(value5)->Invoke(self + 0x2, 2);
+    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_49*>(value5)->DoWrite(self + 0x2, 2);
     *reinterpret_cast<uint64_t*>(value5 + 0x8) = (*reinterpret_cast<const uint64_t*>(value5 + 0x8) + callResult2);
     const uint64_t value9 = reinterpret_cast<uint64_t>(arStream->m_pkOstr);
-    const uint64_t callResult3 = reinterpret_cast<DispatchInterface_67*>(value9)->Invoke(self + 0x4, 2);
+    const uint64_t callResult3 = reinterpret_cast<DispatchInterface_67*>(value9)->DoWrite(self + 0x4, 2);
     *reinterpret_cast<uint64_t*>(value9 + 0x8) = (*reinterpret_cast<const uint64_t*>(value9 + 0x8) + callResult3);
     return callResult3;
 }
@@ -188,14 +188,14 @@ uint64_t BSProceduralGeometry_Lightning_GenerationParams_SaveBinary(uint64_t sel
 
 // @f4 0x141cdab20
 namespace ns_BSProceduralGeometry_Lightning_GenerationParams_LoadBinary {
-class DispatchInterface_2b {
+class NiBinaryStream {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
+    virtual uint64_t DoRead(uint64_t, uint32_t) = 0;
 };
 class DispatchInterface_49 {
 public:
@@ -204,7 +204,7 @@ public:
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
+    virtual uint64_t DoRead(uint64_t, uint32_t) = 0;
 };
 class DispatchInterface_67 {
 public:
@@ -213,19 +213,19 @@ public:
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
+    virtual uint64_t DoRead(uint64_t, uint32_t) = 0;
 };
 
 uint64_t BSProceduralGeometry_Lightning_GenerationParams_LoadBinary(uint64_t self, NiStream* arStream)
 {
     const uint64_t value1 = reinterpret_cast<uint64_t>(arStream->m_pkIstr);
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_2b*>(value1)->Invoke(self, 2);
+    const uint64_t callResult1 = reinterpret_cast<NiBinaryStream*>(value1)->DoRead(self, 2);
     *reinterpret_cast<uint64_t*>(value1 + 0x8) = (*reinterpret_cast<const uint64_t*>(value1 + 0x8) + callResult1);
     const uint64_t value5 = reinterpret_cast<uint64_t>(arStream->m_pkIstr);
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_49*>(value5)->Invoke(self + 0x2, 2);
+    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_49*>(value5)->DoRead(self + 0x2, 2);
     *reinterpret_cast<uint64_t*>(value5 + 0x8) = (*reinterpret_cast<const uint64_t*>(value5 + 0x8) + callResult2);
     const uint64_t value9 = reinterpret_cast<uint64_t>(arStream->m_pkIstr);
-    const uint64_t callResult3 = reinterpret_cast<DispatchInterface_67*>(value9)->Invoke(self + 0x4, 2);
+    const uint64_t callResult3 = reinterpret_cast<DispatchInterface_67*>(value9)->DoRead(self + 0x4, 2);
     *reinterpret_cast<uint64_t*>(value9 + 0x8) = (*reinterpret_cast<const uint64_t*>(value9 + 0x8) + callResult3);
     return callResult3;
 }
@@ -267,7 +267,7 @@ unsigned char BSProceduralGeometry_Lightning_operator_eq_GenerationParams(Object
 
 // @f4 0x141cdabe0
 namespace ns_BSProceduralGeometry_Lightning_ProcessParams_SaveBinary {
-class DispatchInterface_2b {
+class NiBinaryStream {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -275,7 +275,7 @@ public:
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
     virtual void ReservedSlot5() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
+    virtual uint64_t DoWrite(uint64_t, uint32_t) = 0;
 };
 class DispatchInterface_49 {
 public:
@@ -285,7 +285,7 @@ public:
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
     virtual void ReservedSlot5() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
+    virtual uint64_t DoWrite(uint64_t, uint32_t) = 0;
 };
 class DispatchInterface_67 {
 public:
@@ -295,7 +295,7 @@ public:
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
     virtual void ReservedSlot5() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
+    virtual uint64_t DoWrite(uint64_t, uint32_t) = 0;
 };
 class DispatchInterface_85 {
 public:
@@ -305,7 +305,7 @@ public:
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
     virtual void ReservedSlot5() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
+    virtual uint64_t DoWrite(uint64_t, uint32_t) = 0;
 };
 class DispatchInterface_a3 {
 public:
@@ -315,7 +315,7 @@ public:
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
     virtual void ReservedSlot5() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
+    virtual uint64_t DoWrite(uint64_t, uint32_t) = 0;
 };
 class DispatchInterface_c1 {
 public:
@@ -325,7 +325,7 @@ public:
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
     virtual void ReservedSlot5() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
+    virtual uint64_t DoWrite(uint64_t, uint32_t) = 0;
 };
 class DispatchInterface_df {
 public:
@@ -335,7 +335,7 @@ public:
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
     virtual void ReservedSlot5() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
+    virtual uint64_t DoWrite(uint64_t, uint32_t) = 0;
 };
 class DispatchInterface_fd {
 public:
@@ -345,34 +345,34 @@ public:
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
     virtual void ReservedSlot5() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
+    virtual uint64_t DoWrite(uint64_t, uint32_t) = 0;
 };
 
 uint64_t BSProceduralGeometry_Lightning_ProcessParams_SaveBinary(uint64_t self, NiStream* arStream)
 {
     const uint64_t value1 = reinterpret_cast<uint64_t>(arStream->m_pkOstr);
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_2b*>(value1)->Invoke(self, 4);
+    const uint64_t callResult1 = reinterpret_cast<NiBinaryStream*>(value1)->DoWrite(self, 4);
     *reinterpret_cast<uint64_t*>(value1 + 0x8) = (*reinterpret_cast<const uint64_t*>(value1 + 0x8) + callResult1);
     const uint64_t value5 = reinterpret_cast<uint64_t>(arStream->m_pkOstr);
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_49*>(value5)->Invoke(self + 0x4, 4);
+    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_49*>(value5)->DoWrite(self + 0x4, 4);
     *reinterpret_cast<uint64_t*>(value5 + 0x8) = (*reinterpret_cast<const uint64_t*>(value5 + 0x8) + callResult2);
     const uint64_t value9 = reinterpret_cast<uint64_t>(arStream->m_pkOstr);
-    const uint64_t callResult3 = reinterpret_cast<DispatchInterface_67*>(value9)->Invoke(self + 0x8, 4);
+    const uint64_t callResult3 = reinterpret_cast<DispatchInterface_67*>(value9)->DoWrite(self + 0x8, 4);
     *reinterpret_cast<uint64_t*>(value9 + 0x8) = (*reinterpret_cast<const uint64_t*>(value9 + 0x8) + callResult3);
     const uint64_t value13 = reinterpret_cast<uint64_t>(arStream->m_pkOstr);
-    const uint64_t callResult4 = reinterpret_cast<DispatchInterface_85*>(value13)->Invoke(self + 0xc, 4);
+    const uint64_t callResult4 = reinterpret_cast<DispatchInterface_85*>(value13)->DoWrite(self + 0xc, 4);
     *reinterpret_cast<uint64_t*>(value13 + 0x8) = (*reinterpret_cast<const uint64_t*>(value13 + 0x8) + callResult4);
     const uint64_t value17 = reinterpret_cast<uint64_t>(arStream->m_pkOstr);
-    const uint64_t callResult5 = reinterpret_cast<DispatchInterface_a3*>(value17)->Invoke(self + 0x10, 4);
+    const uint64_t callResult5 = reinterpret_cast<DispatchInterface_a3*>(value17)->DoWrite(self + 0x10, 4);
     *reinterpret_cast<uint64_t*>(value17 + 0x8) = (*reinterpret_cast<const uint64_t*>(value17 + 0x8) + callResult5);
     const uint64_t value21 = reinterpret_cast<uint64_t>(arStream->m_pkOstr);
-    const uint64_t callResult6 = reinterpret_cast<DispatchInterface_c1*>(value21)->Invoke(self + 0x18, 1);
+    const uint64_t callResult6 = reinterpret_cast<DispatchInterface_c1*>(value21)->DoWrite(self + 0x18, 1);
     *reinterpret_cast<uint64_t*>(value21 + 0x8) = (*reinterpret_cast<const uint64_t*>(value21 + 0x8) + callResult6);
     const uint64_t value25 = reinterpret_cast<uint64_t>(arStream->m_pkOstr);
-    const uint64_t callResult7 = reinterpret_cast<DispatchInterface_df*>(value25)->Invoke(self + 0x19, 1);
+    const uint64_t callResult7 = reinterpret_cast<DispatchInterface_df*>(value25)->DoWrite(self + 0x19, 1);
     *reinterpret_cast<uint64_t*>(value25 + 0x8) = (*reinterpret_cast<const uint64_t*>(value25 + 0x8) + callResult7);
     const uint64_t value29 = reinterpret_cast<uint64_t>(arStream->m_pkOstr);
-    const uint64_t callResult8 = reinterpret_cast<DispatchInterface_fd*>(value29)->Invoke(self + 0x1a, 1);
+    const uint64_t callResult8 = reinterpret_cast<DispatchInterface_fd*>(value29)->DoWrite(self + 0x1a, 1);
     *reinterpret_cast<uint64_t*>(value29 + 0x8) = (*reinterpret_cast<const uint64_t*>(value29 + 0x8) + callResult8);
     return callResult8;
 }
@@ -380,14 +380,14 @@ uint64_t BSProceduralGeometry_Lightning_ProcessParams_SaveBinary(uint64_t self, 
 
 // @f4 0x141cdad00
 namespace ns_BSProceduralGeometry_Lightning_ProcessParams_LoadBinary {
-class DispatchInterface_2b {
+class NiBinaryStream {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
+    virtual uint64_t DoRead(uint64_t, uint32_t) = 0;
 };
 class DispatchInterface_49 {
 public:
@@ -396,7 +396,7 @@ public:
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
+    virtual uint64_t DoRead(uint64_t, uint32_t) = 0;
 };
 class DispatchInterface_67 {
 public:
@@ -405,7 +405,7 @@ public:
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
+    virtual uint64_t DoRead(uint64_t, uint32_t) = 0;
 };
 class DispatchInterface_85 {
 public:
@@ -414,7 +414,7 @@ public:
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
+    virtual uint64_t DoRead(uint64_t, uint32_t) = 0;
 };
 class DispatchInterface_a3 {
 public:
@@ -423,7 +423,7 @@ public:
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
+    virtual uint64_t DoRead(uint64_t, uint32_t) = 0;
 };
 class DispatchInterface_c1 {
 public:
@@ -432,7 +432,7 @@ public:
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
+    virtual uint64_t DoRead(uint64_t, uint32_t) = 0;
 };
 class DispatchInterface_df {
 public:
@@ -441,7 +441,7 @@ public:
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
+    virtual uint64_t DoRead(uint64_t, uint32_t) = 0;
 };
 class DispatchInterface_fd {
 public:
@@ -450,34 +450,34 @@ public:
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
+    virtual uint64_t DoRead(uint64_t, uint32_t) = 0;
 };
 
 uint64_t BSProceduralGeometry_Lightning_ProcessParams_LoadBinary(uint64_t self, NiStream* arStream)
 {
     const uint64_t value1 = reinterpret_cast<uint64_t>(arStream->m_pkIstr);
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_2b*>(value1)->Invoke(self, 4);
+    const uint64_t callResult1 = reinterpret_cast<NiBinaryStream*>(value1)->DoRead(self, 4);
     *reinterpret_cast<uint64_t*>(value1 + 0x8) = (*reinterpret_cast<const uint64_t*>(value1 + 0x8) + callResult1);
     const uint64_t value5 = reinterpret_cast<uint64_t>(arStream->m_pkIstr);
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_49*>(value5)->Invoke(self + 0x4, 4);
+    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_49*>(value5)->DoRead(self + 0x4, 4);
     *reinterpret_cast<uint64_t*>(value5 + 0x8) = (*reinterpret_cast<const uint64_t*>(value5 + 0x8) + callResult2);
     const uint64_t value9 = reinterpret_cast<uint64_t>(arStream->m_pkIstr);
-    const uint64_t callResult3 = reinterpret_cast<DispatchInterface_67*>(value9)->Invoke(self + 0x8, 4);
+    const uint64_t callResult3 = reinterpret_cast<DispatchInterface_67*>(value9)->DoRead(self + 0x8, 4);
     *reinterpret_cast<uint64_t*>(value9 + 0x8) = (*reinterpret_cast<const uint64_t*>(value9 + 0x8) + callResult3);
     const uint64_t value13 = reinterpret_cast<uint64_t>(arStream->m_pkIstr);
-    const uint64_t callResult4 = reinterpret_cast<DispatchInterface_85*>(value13)->Invoke(self + 0xc, 4);
+    const uint64_t callResult4 = reinterpret_cast<DispatchInterface_85*>(value13)->DoRead(self + 0xc, 4);
     *reinterpret_cast<uint64_t*>(value13 + 0x8) = (*reinterpret_cast<const uint64_t*>(value13 + 0x8) + callResult4);
     const uint64_t value17 = reinterpret_cast<uint64_t>(arStream->m_pkIstr);
-    const uint64_t callResult5 = reinterpret_cast<DispatchInterface_a3*>(value17)->Invoke(self + 0x10, 4);
+    const uint64_t callResult5 = reinterpret_cast<DispatchInterface_a3*>(value17)->DoRead(self + 0x10, 4);
     *reinterpret_cast<uint64_t*>(value17 + 0x8) = (*reinterpret_cast<const uint64_t*>(value17 + 0x8) + callResult5);
     const uint64_t value21 = reinterpret_cast<uint64_t>(arStream->m_pkIstr);
-    const uint64_t callResult6 = reinterpret_cast<DispatchInterface_c1*>(value21)->Invoke(self + 0x18, 1);
+    const uint64_t callResult6 = reinterpret_cast<DispatchInterface_c1*>(value21)->DoRead(self + 0x18, 1);
     *reinterpret_cast<uint64_t*>(value21 + 0x8) = (*reinterpret_cast<const uint64_t*>(value21 + 0x8) + callResult6);
     const uint64_t value25 = reinterpret_cast<uint64_t>(arStream->m_pkIstr);
-    const uint64_t callResult7 = reinterpret_cast<DispatchInterface_df*>(value25)->Invoke(self + 0x19, 1);
+    const uint64_t callResult7 = reinterpret_cast<DispatchInterface_df*>(value25)->DoRead(self + 0x19, 1);
     *reinterpret_cast<uint64_t*>(value25 + 0x8) = (*reinterpret_cast<const uint64_t*>(value25 + 0x8) + callResult7);
     const uint64_t value29 = reinterpret_cast<uint64_t>(arStream->m_pkIstr);
-    const uint64_t callResult8 = reinterpret_cast<DispatchInterface_fd*>(value29)->Invoke(self + 0x1a, 1);
+    const uint64_t callResult8 = reinterpret_cast<DispatchInterface_fd*>(value29)->DoRead(self + 0x1a, 1);
     *reinterpret_cast<uint64_t*>(value29 + 0x8) = (*reinterpret_cast<const uint64_t*>(value29 + 0x8) + callResult8);
     return callResult8;
 }

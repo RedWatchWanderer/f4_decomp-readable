@@ -80,7 +80,7 @@ Object::Object(void* pbindingDefImpl, void* pasRoot, void* pparent, const Handle
 namespace ns_Scaleform_GFx_DisplayList_dtor {
 struct DisplayList;
 struct DepthToIndexContainer;
-struct Object3;
+struct MemoryHeap;
 
 struct DisplayList
 {
@@ -93,7 +93,7 @@ struct DepthToIndexContainer
     void* Array_Data_Data; // +0x0
 };
 
-struct Object3
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -110,7 +110,7 @@ struct Object3
     virtual void vf12(void*);
 };
 
-extern Object3* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_ArrayDataBase_dtor_DisplayEntry(DisplayList*);
 
 void Scaleform_GFx_DisplayList_dtor(DisplayList* apArg1)
@@ -198,10 +198,10 @@ template const Ptr<GFx::FontManager>& Ptr<GFx::FontManager>::operator=(GFx::Font
 
 // @f4 0x1422089d0
 namespace ns_Scaleform_GFx_DisplayList_DepthToIndexContainer_scalar_deleting_dtor {
-struct Object;
+struct MemoryHeap;
 struct DepthToIndexContainer;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -223,7 +223,7 @@ struct DepthToIndexContainer
     void* Array_Data_Data; // +0x0
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void* Scaleform_GFx_DisplayList_DepthToIndexContainer_scalar_deleting_dtor(DepthToIndexContainer* apArg1, int apArg2)
 {
@@ -238,9 +238,9 @@ void* Scaleform_GFx_DisplayList_DepthToIndexContainer_scalar_deleting_dtor(Depth
 
 // @f4 0x142208a20
 namespace ns_Scaleform_GFx_DisplayObjContainer_scalar_deleting_dtor {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -257,7 +257,7 @@ struct Object
     virtual void vf12(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_GFx_DisplayObjContainer_dtor(void*, int);
 
 void* Scaleform_GFx_DisplayObjContainer_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -3058,23 +3058,23 @@ struct ASMovieRootBase
 struct Result
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
+    virtual void ToAvmInteractiveObjBase();
+    virtual void ToAvmSpriteBase();
+    virtual void ToAvmButttonBase();
+    virtual void ToAvmTextFieldBase();
+    virtual void ToAvmDispContainerBase();
+    virtual void GetAbsolutePath();
+    virtual void HasEventHandler();
     virtual void process(EventId* data);
 };
 
-struct Handler
+struct AvmDisplayObjBase
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
+    virtual void ToAvmInteractiveObjBase();
+    virtual void ToAvmSpriteBase();
+    virtual void ToAvmButttonBase();
+    virtual void ToAvmTextFieldBase();
     virtual Result* getResult();
 };
 
@@ -3174,7 +3174,7 @@ void* Scaleform_GFx_DisplayObjContainer_PropagateMouseEvent(DisplayObjContainer*
         if (index)
         {
             uint32_t* slots = reinterpret_cast<uint32_t*>(object);
-            Handler* handler = reinterpret_cast<Handler*>(slots + index);
+            AvmDisplayObjBase* handler = reinterpret_cast<AvmDisplayObjBase*>(slots + index);
             Result* result = handler->getResult();
             result->process(id);
         }

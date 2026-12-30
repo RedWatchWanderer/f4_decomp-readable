@@ -107,16 +107,16 @@ extern const void* hclBoneSpaceMeshMeshDeformOperator_vftable[];
 extern const void* hclOperator_vftable[];
 extern const void* hkBaseObject_vftable[];
 
-struct HavokAllocator
+struct hkMemoryAllocator
 {
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void Free(void* block, uint32_t size);
 };
 
-extern HavokAllocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 struct hkStringPtr
 {
@@ -145,7 +145,7 @@ struct VertexIndexArray
         count = 0;
         if (capacity >= 0)
         {
-            HavokAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
+            hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
             allocator->Free(indices, (capacity & 0x3fffffff) * sizeof(uint16_t));
         }
         indices = 0;

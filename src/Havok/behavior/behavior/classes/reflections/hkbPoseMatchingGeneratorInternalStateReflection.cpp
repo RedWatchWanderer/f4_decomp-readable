@@ -23,14 +23,14 @@ void finishLoadedObjecthkbPoseMatchingGeneratorInternalState(void* p)
 namespace ns_cleanupLoadedObjecthkbPoseMatchingGeneratorInternalState {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkbPoseMatchingGeneratorInternalState;
 
-struct Object
+struct hkbPoseMatchingGeneratorInternalState
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbPoseMatchingGeneratorInternalState(Object* p)
+void cleanupLoadedObjecthkbPoseMatchingGeneratorInternalState(hkbPoseMatchingGeneratorInternalState* p)
 {
     p->vf0(0);
 }

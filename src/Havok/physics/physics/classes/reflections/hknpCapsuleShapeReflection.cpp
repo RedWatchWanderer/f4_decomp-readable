@@ -25,15 +25,15 @@ void finishLoadedObjecthknpCapsuleShape(void* object)
 
 // @f4 0x141dea090
 namespace ns_cleanupLoadedObjecthknpCapsuleShape {
-struct Object;
+struct hknpCapsuleShape;
 
-struct Object
+struct hknpCapsuleShape
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthknpCapsuleShape(Object* p)
+void cleanupLoadedObjecthknpCapsuleShape(hknpCapsuleShape* p)
 {
     p->vf0(0);
 }

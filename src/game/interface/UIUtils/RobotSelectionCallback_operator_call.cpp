@@ -145,7 +145,7 @@ void Actor_SetEssentialDown(Actor* actor, bool value);
 void NiMatrix3_FromEulerAnglesXYZ(NiMatrix3* matrix, float x, float y, float z);
 void BSUIMessageData_SendUIPtrMessage(const BSFixedString& name, int type, void* data);
 
-class PlayerSlots {
+class PlayerCharacter {
 public:
     virtual void s000();
     virtual void s001();
@@ -396,7 +396,7 @@ public:
     virtual void s246();
     virtual void s247();
     virtual void s248();
-    virtual void Slot249();
+    virtual void InitiateGetUpPackage();
 };
 
 struct RobotSelectionCallback {
@@ -475,6 +475,6 @@ void RobotSelectionCallback::operator()(char acButtonPressed)
         }
 
     } else {
-        reinterpret_cast<PlayerSlots*>(pPlayer_2)->Slot249();
+        reinterpret_cast<PlayerCharacter*>(pPlayer_2)->InitiateGetUpPackage();
     }
 }

@@ -794,15 +794,15 @@ void hkParserBuffer_dtor(void* self);
 extern char hkBaseObject_vftable;
 extern DWORD hkMemoryRouter_s_memoryRouter;
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10(void* ptr, uint32_t size);
+    virtual void blockAlloc();
+    virtual void blockFree(void* ptr, uint32_t size);
 };
 
 struct TlsBlock {
     char pad00[0x58];
-    Allocator* allocator;
+    hkMemoryAllocator* allocator;
 };
 
 struct hkXmlLexAnalyzer {
@@ -823,8 +823,8 @@ hkXmlLexAnalyzer* hkXmlLexAnalyzer_scalar_deleting_dtor(hkXmlLexAnalyzer* self, 
             size = self->size0a;
 
         TlsBlock* tls = (TlsBlock*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        Allocator* allocator = tls->allocator;
-        allocator->unk10(self, size);
+        hkMemoryAllocator* allocator = tls->allocator;
+        allocator->blockFree(self, size);
     }
 
     return self;

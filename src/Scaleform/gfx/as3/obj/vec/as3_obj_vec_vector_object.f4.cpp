@@ -15971,9 +15971,9 @@ struct LocalVM {
 
 struct BaseA { uint64_t a; };
 struct BaseB { uint64_t b; };
-struct Target : BaseA, BaseB {};
+struct Vector_String : BaseA, BaseB {};
 
-typedef void (Target::*MethodPtr)(int32_t&, const ASString&, int32_t);
+typedef void (Vector_String::*MethodPtr)(int32_t&, const ASString&, int32_t);
 extern MethodPtr Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_String_21;
 
 struct UnboxBase {
@@ -16023,7 +16023,7 @@ struct ThunkInfo {
 
 // src: PC_PDB_2019 0x1422c4120
 void ThunkInfo::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
-    Target* obj = (Target*)_this.value.vptr.p1;
+    Vector_String* obj = (Vector_String*)_this.value.vptr.p1;
     ASString def1(&vm.strHolder->stringMgr->emptyNode);
     UnboxArgV2 args(vm, result, argc, argv, def1, 0);
     if (!vm.handleException) {
@@ -16122,9 +16122,9 @@ struct LocalVM {
 
 struct BaseA { uint64_t a; };
 struct BaseB { uint64_t b; };
-struct Target : BaseA, BaseB {};
+struct Vector_String : BaseA, BaseB {};
 
-typedef void (Target::*MethodPtr)(int32_t&, const ASString&, int32_t);
+typedef void (Vector_String::*MethodPtr)(int32_t&, const ASString&, int32_t);
 extern MethodPtr Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_String_22;
 
 struct UnboxBase {
@@ -16174,7 +16174,7 @@ struct ThunkInfo {
 
 // src: PC_PDB_2019 0x1422c42c0
 void ThunkInfo::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
-    Target* obj = (Target*)_this.value.vptr.p1;
+    Vector_String* obj = (Vector_String*)_this.value.vptr.p1;
     ASString def1(&vm.strHolder->stringMgr->emptyNode);
     UnboxArgV2 args(vm, result, argc, argv, def1, 0x7FFFFFFF);
     if (!vm.handleException) {
@@ -17209,9 +17209,9 @@ struct LocalVM {
 
 struct BaseA { uint64_t a; };
 struct BaseB { uint64_t b; };
-struct Target : BaseA, BaseB {};
+struct Vector_double : BaseA, BaseB {};
 
-typedef void (Target::*MethodPtr)(int32_t&, double, int32_t);
+typedef void (Vector_double::*MethodPtr)(int32_t&, double, int32_t);
 extern MethodPtr Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_double_22;
 
 struct UnboxBase {
@@ -17259,7 +17259,7 @@ struct ThunkInfo {
 
 // src: PC_PDB_2019 0x1422c5220
 void ThunkInfo::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
-    Target* obj = (Target*)_this.value.vptr.p1;
+    Vector_double* obj = (Vector_double*)_this.value.vptr.p1;
     UnboxArgV2 args(vm, result, argc, argv, Scaleform_GFx_NumberUtil_NaN(), 0x7FFFFFFF);
     if (!vm.handleException) {
         (obj->*Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_double_22)(args.r, args.a1, args.a2);
@@ -18859,8 +18859,8 @@ struct DefArgs {
 struct LocalVM { uint8_t unk00[0xA8]; bool handleException; };
 struct BaseA { uint64_t a; };
 struct BaseB { uint64_t b; };
-struct Target : BaseA, BaseB {};
-typedef void (Target::*MethodPtr)(int32_t&, const Value&, int32_t);
+struct Vector_object : BaseA, BaseB {};
+typedef void (Vector_object::*MethodPtr)(int32_t&, const Value&, int32_t);
 extern MethodPtr Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_object_21;
 
 struct UnboxBase {
@@ -18890,7 +18890,7 @@ struct ThunkInfo {
 };
 // src: PC_PDB_2019 0x1422c6ea0
 void ThunkInfo::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
-    Target* obj = (Target*)_this.value.vptr.p1;
+    Vector_object* obj = (Vector_object*)_this.value.vptr.p1;
     DefArgs def_ags(Value(Scaleform_GFx_AS3_Value_GetUndefined()), 0);
     UnboxArgV2 args(vm, result, argc, argv, def_ags);
     if (!vm.handleException) {
@@ -18960,8 +18960,8 @@ struct DefArgs {
 struct LocalVM { uint8_t unk00[0xA8]; bool handleException; };
 struct BaseA { uint64_t a; };
 struct BaseB { uint64_t b; };
-struct Target : BaseA, BaseB {};
-typedef void (Target::*MethodPtr)(int32_t&, const Value&, int32_t);
+struct Vector_object : BaseA, BaseB {};
+typedef void (Vector_object::*MethodPtr)(int32_t&, const Value&, int32_t);
 extern MethodPtr Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_object_22;
 
 struct UnboxBase {
@@ -18991,7 +18991,7 @@ struct ThunkInfo {
 };
 // src: PC_PDB_2019 0x1422c7070
 void ThunkInfo::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
-    Target* obj = (Target*)_this.value.vptr.p1;
+    Vector_object* obj = (Vector_object*)_this.value.vptr.p1;
     DefArgs def_ags(Value(Scaleform_GFx_AS3_Value_GetUndefined()), 0x7FFFFFFF);
     UnboxArgV2 args(vm, result, argc, argv, def_ags);
     if (!vm.handleException) {

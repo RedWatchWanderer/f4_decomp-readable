@@ -36,7 +36,7 @@ hkOArchive::hkOArchive(hkStreamWriter* sw, hkBool bs) : m_writer(sw), m_byteSwap
 namespace ns_hkOArchive_ctor_hkArray {
 struct hkOArchive;
 struct Object2;
-struct Object3;
+struct hkMemoryAllocator;
 
 struct hkOArchive
 {
@@ -50,13 +50,13 @@ struct hkOArchive
 struct Object2
 {
     uint8_t pad0[0x58];
-    Object3* m58; // +0x58
+    hkMemoryAllocator* m58; // +0x58
 };
 
-struct Object3
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void* vf1(int);
+    virtual void* blockAlloc(int);
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
@@ -90,7 +90,7 @@ hkOArchive* hkOArchive_ctor_hkArray(hkOArchive* apArg1, void* arr, unsigned char
     (&apArg1->m10)[0] = 0;
     apArg1->m18 = bs;
     Object2* result = (Object2*)(TlsGetValue(hkMemoryRouter_s_memoryRouter, arr, bs));
-    void* result2 = result->m58->vf1(0 + 0x28);
+    void* result2 = result->m58->blockAlloc(0 + 0x28);
     void* value4 = 0;
     if (result2 != 0)
     {
@@ -479,27 +479,27 @@ Object2* hkOArchive_getByteSwap(Object* apArg1, Object2* apArg2)
 // @f4 0x1417c5ee0
 namespace ns_hkOArchive_isOk {
 struct Object;
-struct Object2;
+struct hkStreamWriter;
 
 struct Object
 {
     uint8_t pad0[0x10];
-    Object2* m10; // +0x10
+    hkStreamWriter* m10; // +0x10
 };
 
-struct Object2
+struct hkStreamWriter
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4(void*);
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void isOk(void*);
 };
 
 
 void* hkOArchive_isOk(Object* apArg1, void* apArg2)
 {
-    apArg1->m10->vf4(apArg2);
+    apArg1->m10->isOk(apArg2);
     return apArg2;
 }
 }   // namespace ns_hkOArchive_isOk

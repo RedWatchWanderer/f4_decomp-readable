@@ -109,9 +109,9 @@ struct BSParticleSystemManager;
 struct Object
 {
     virtual void vf0();
-    virtual void* vf1();
-    virtual void* vf2();
-    int m8;
+    virtual void* DeleteThis();
+    virtual void* GetRTTI();
+    int m_uiRefCount;
     uint8_t padc[0x164];
     int m170;
 };
@@ -162,18 +162,18 @@ void BSParticleSystemManager_AttachChild(BSParticleSystemManager* apArg1, Object
     BSReadWriteLock_LockForWrite(ParticleSystemManagerLock);
     if (apArg2 != 0)
     {
-        if (apArg2->vf2() == BSMasterParticleSystem_ms_RTTI)
+        if (apArg2->GetRTTI() == BSMasterParticleSystem_ms_RTTI)
         {
             unsigned int idx = apArg2->m170;
             if (idx != (unsigned int)-1)
             {
                 NiAVObject_AttachParent(apArg2, apArg1);
                 void* tmp = apArg2;
-                _InterlockedIncrement((long*)&apArg2->m8);
+                _InterlockedIncrement((long*)&apArg2->m_uiRefCount);
                 SetAtAndGrow2(&apArg1->m_kChildren, idx, tmp);
-                if (_InterlockedDecrement((long*)&apArg2->m8) == 0)
+                if (_InterlockedDecrement((long*)&apArg2->m_uiRefCount) == 0)
                 {
-                    apArg2->vf1();
+                    apArg2->DeleteThis();
                 }
             }
         }
@@ -189,10 +189,10 @@ struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
 };
-class DispatchInterface_2e {
+class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 
 uint64_t BSParticleSystemManager_DetachChild(uint64_t self, uint64_t pkChild)
@@ -210,7 +210,7 @@ uint64_t BSParticleSystemManager_DetachChild(uint64_t self, uint64_t pkChild)
             return callResult211;
         } else {
             const uint64_t value431 = *reinterpret_cast<const uint64_t*>(value271);
-            const uint64_t callResult461 = reinterpret_cast<DispatchInterface_2e*>(value271)->Invoke();
+            const uint64_t callResult461 = reinterpret_cast<NiRefObject*>(value271)->DeleteThis();
             return callResult461;
         }
     }
@@ -305,10 +305,10 @@ struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
 };
-class DispatchInterface_2e {
+class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 
 uint64_t BSParticleSystemManager_DetachChildAt(uint64_t self, uint64_t i)
@@ -326,7 +326,7 @@ uint64_t BSParticleSystemManager_DetachChildAt(uint64_t self, uint64_t i)
             return callResult211;
         } else {
             const uint64_t value431 = *reinterpret_cast<const uint64_t*>(value271);
-            const uint64_t callResult461 = reinterpret_cast<DispatchInterface_2e*>(value271)->Invoke();
+            const uint64_t callResult461 = reinterpret_cast<NiRefObject*>(value271)->DeleteThis();
             return callResult461;
         }
     }
@@ -459,10 +459,10 @@ struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
 };
-class DispatchInterface_2e {
+class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 
 uint64_t BSParticleSystemManager_SetAt(uint64_t self, uint64_t i, uint64_t pkChild)
@@ -480,7 +480,7 @@ uint64_t BSParticleSystemManager_SetAt(uint64_t self, uint64_t i, uint64_t pkChi
             return callResult211;
         } else {
             const uint64_t value431 = *reinterpret_cast<const uint64_t*>(value271);
-            const uint64_t callResult461 = reinterpret_cast<DispatchInterface_2e*>(value271)->Invoke();
+            const uint64_t callResult461 = reinterpret_cast<NiRefObject*>(value271)->DeleteThis();
             return callResult461;
         }
     }
@@ -680,53 +680,53 @@ class Item
 {
 public:
     virtual void v00();
-    virtual void v01();
-    virtual void v02();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void v03();
     virtual void v04();
-    virtual void v05();
-    virtual void v06();
-    virtual void v07();
-    virtual void v08();
-    virtual void v09();
-    virtual void v0a();
-    virtual void v0b();
-    virtual void v0c();
-    virtual void v0d();
-    virtual void v0e();
-    virtual void v0f();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
-    virtual void v13();
-    virtual void v14();
-    virtual void v15();
-    virtual void v16();
-    virtual void v17();
-    virtual void v18();
-    virtual void v19();
-    virtual void v1a();
-    virtual void v1b();
-    virtual void v1c();
-    virtual void v1d();
-    virtual void v1e();
-    virtual void v1f();
-    virtual void v20();
-    virtual void v21();
-    virtual void v22();
-    virtual void v23();
-    virtual void v24();
-    virtual void v25();
-    virtual void v26();
-    virtual void v27();
-    virtual void v28();
-    virtual void v29();
-    virtual void v2a();
-    virtual void v2b();
-    virtual void v2c();
-    virtual void v2d();
-    virtual void v2e();
-    virtual void v2f();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
+    virtual void UpdateControllers();
+    virtual void PerformOp();
+    virtual void AttachProperty();
+    virtual void SetMaterialNeedsUpdate();
+    virtual void SetDefaultMaterialNeedsUpdateFlag();
+    virtual void SetAppCulled();
+    virtual void GetObjectByName();
+    virtual void SetSelectiveUpdateFlags();
     virtual void Handle(void* arg, uint32_t flag);     // 0x180
 
     uint32_t state;                     // 0x08
@@ -776,54 +776,54 @@ namespace ns_BSParticleSystemManager_UpdateAll {
 struct Element
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void unk18();
     virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual void unk50();
-    virtual void unk58();
-    virtual void unk60();
-    virtual void unk68();
-    virtual void unk70();
-    virtual void unk78();
-    virtual void unk80();
-    virtual void unk88();
-    virtual void unk90();
-    virtual void unk98();
-    virtual void unka0();
-    virtual void unka8();
-    virtual void unkb0();
-    virtual void unkb8();
-    virtual void unkc0();
-    virtual void unkc8();
-    virtual void unkd0();
-    virtual void unkd8();
-    virtual void unke0();
-    virtual void unke8();
-    virtual void unkf0();
-    virtual void unkf8();
-    virtual void unk100();
-    virtual void unk108();
-    virtual void unk110();
-    virtual void unk118();
-    virtual void unk120();
-    virtual void unk128();
-    virtual void unk130();
-    virtual void unk138();
-    virtual void unk140();
-    virtual void unk148();
-    virtual void unk150();
-    virtual void unk158();
-    virtual void unk160();
-    virtual void unk168();
-    virtual void unk170();
-    virtual void unk178();
-    virtual void unk180(void* context, int flags);
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
+    virtual void UpdateControllers();
+    virtual void PerformOp();
+    virtual void AttachProperty();
+    virtual void SetMaterialNeedsUpdate();
+    virtual void SetDefaultMaterialNeedsUpdateFlag();
+    virtual void SetAppCulled();
+    virtual void GetObjectByName();
+    virtual void SetSelectiveUpdateFlags();
+    virtual void UpdateDownwardPass(void* context, int flags);
 
     uint32_t type;
     uint8_t unk0c[0x172];
@@ -933,7 +933,7 @@ void BSParticleSystemManager::UpdateAll(void* updateData)
         }
         else
         {
-            element->unk180(updateData, 0);
+            element->UpdateDownwardPass(updateData, 0);
         }
     }
 
@@ -1205,9 +1205,9 @@ bool BSParticleSystemManager_IsValidMasterParticleSystem(NiAVObject* apObject)
 
 // @f4 0x141cd66c0
 namespace ns_BSParticleSystemManager_RemoveMasterParticleSystem_uint {
-struct VObject {
+struct NiRefObject {
     virtual void Unk_00();
-    virtual void Unk_01();
+    virtual void DeleteThis();
 };
 typedef void (*Callback)(__int64, __int64, __int64);
 
@@ -1240,7 +1240,7 @@ void BSParticleSystemManager_RemoveMasterParticleSystem_uint(__int64 obj, unsign
         if (ptr3 != 0) {
             interlockedDecrement = _InterlockedDecrement((long*)(ptr3 + 8));
             if (interlockedDecrement == 0) {
-                ((VObject*)ptr3)->Unk_01();
+                ((NiRefObject*)ptr3)->DeleteThis();
             }
         }
     }
@@ -1344,7 +1344,7 @@ namespace ns_BSParticleSystemManager_ReplaceEmitterRecurse {
 class BSMasterParticleSystem;
 // Reference: saved confirmed F03 FUN_00aae800 traversal; target omits logging/world checks and instead marks system and assigns modifier context.
 extern const unsigned char NiParticleSystem_ms_RTTI[],BSPSysMultiTargetEmitterCtlr_ms_RTTI[];
-struct Modifier {virtual void slot0();virtual void slot1();virtual const void* GetRTTI();
+struct Modifier {virtual void slot0();virtual void DeleteThis();virtual const void* GetRTTI();
 void* field8;
 void* field10;
 void* field18;
@@ -1361,19 +1361,19 @@ void* field68;
 void* field70;
 void* field78;
 void* context;};
-struct Object {virtual void slot0();virtual void slot1();virtual const void* GetRTTI();virtual void slot3();virtual Object* AsNode();
-virtual void slot5();
-virtual void slot6();
-virtual void slot7();
-virtual void slot8();
-virtual void slot9();
-virtual void slot10();
-virtual void slot11();
-virtual void slot12();
-virtual void slot13();
-virtual void slot14();
-virtual void slot15();
-virtual void slot16();
+struct Object {virtual void slot0();virtual void DeleteThis();virtual const void* GetRTTI();virtual void slot3();virtual Object* AsNode();
+virtual void IsSwitchNode();
+virtual void IsFadeNode();
+virtual void IsMultiBoundNode();
+virtual void IsGeometry();
+virtual void IsTriStrips();
+virtual void IsTriShape();
+virtual void IsDynamicTriShape();
+virtual void IsSegmentedTriShape();
+virtual void IsSubIndexTriShape();
+virtual void IsNiGeometry();
+virtual void IsNiTriBasedGeom();
+virtual void IsNiTriShape();
 virtual void* Category();void* field8;void* field10;Modifier* modifiers;
 void* field20;
 void* field28;
@@ -2055,9 +2055,9 @@ int BSContainer_ArrayElementDeleter_operator_call_BSParticleSystemManager(void* 
 // @f4 0x141cd71a0
 namespace ns_CullChildMarkersFunctor_operator_call_BSParticleSystemManager {
 // Interned engine string (BSFixedString: one pointer into the string pool).
-struct FixedString
+struct BSFixedString
 {
-    const char* data;
+    const char* pData;
 
     const char* BSFixedString_QString() const;  // c_str
 };
@@ -2065,58 +2065,58 @@ struct FixedString
 const char* BSstristr_BGSModelMaterialSwap(const char* text, const char* pattern);
 
 // Scene-graph object: name at 0x10, visibility setter in slot 45.
-class SceneObject
+class NiAVObject
 {
 public:
     virtual void Slot000();
-    virtual void Slot001();
-    virtual void Slot002();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void Slot003();
     virtual void Slot004();
-    virtual void Slot005();
-    virtual void Slot006();
-    virtual void Slot007();
-    virtual void Slot008();
-    virtual void Slot009();
-    virtual void Slot010();
-    virtual void Slot011();
-    virtual void Slot012();
-    virtual void Slot013();
-    virtual void Slot014();
-    virtual void Slot015();
-    virtual void Slot016();
-    virtual void Slot017();
-    virtual void Slot018();
-    virtual void Slot019();
-    virtual void Slot020();
-    virtual void Slot021();
-    virtual void Slot022();
-    virtual void Slot023();
-    virtual void Slot024();
-    virtual void Slot025();
-    virtual void Slot026();
-    virtual void Slot027();
-    virtual void Slot028();
-    virtual void Slot029();
-    virtual void Slot030();
-    virtual void Slot031();
-    virtual void Slot032();
-    virtual void Slot033();
-    virtual void Slot034();
-    virtual void Slot035();
-    virtual void Slot036();
-    virtual void Slot037();
-    virtual void Slot038();
-    virtual void Slot039();
-    virtual void Slot040();
-    virtual void Slot041();
-    virtual void Slot042();
-    virtual void Slot043();
-    virtual void Slot044();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
+    virtual void UpdateControllers();
+    virtual void PerformOp();
+    virtual void AttachProperty();
+    virtual void SetMaterialNeedsUpdate();
+    virtual void SetDefaultMaterialNeedsUpdateFlag();
     virtual void SetMarkerState(bool state);  // slot 45
 
     void* unk08;
-    FixedString name;  // 0x10
+    BSFixedString m_kName;  // 0x10
 };
 
 // Visitor that applies one state to every marker object.
@@ -2124,14 +2124,14 @@ struct MarkerVisitor
 {
     bool state;
 
-    uint32_t CullChildMarkersFunctor_operator_call_BSParticleSystemManager(SceneObject* object);
+    uint32_t CullChildMarkersFunctor_operator_call_BSParticleSystemManager(NiAVObject* object);
 };
 
 // Applies the state when the object's name marks it as an editor, LRT, interaction or furniture marker.
-uint32_t MarkerVisitor::CullChildMarkersFunctor_operator_call_BSParticleSystemManager(SceneObject* apObject)
+uint32_t MarkerVisitor::CullChildMarkersFunctor_operator_call_BSParticleSystemManager(NiAVObject* apObject)
 {
     if (apObject) {
-        const char* name = apObject->name.BSFixedString_QString();
+        const char* name = apObject->m_kName.BSFixedString_QString();
         if (name && *name &&
             (BSstristr_BGSModelMaterialSwap(name, "EditorMarker") || BSstristr_BGSModelMaterialSwap(name, "LRTMarker") ||
              BSstristr_BGSModelMaterialSwap(name, "AnimInteractionMarker") || BSstristr_BGSModelMaterialSwap(name, "FurnitureMarker")))
@@ -2344,57 +2344,57 @@ unsigned int NiParticles::GetActiveVertexCount() const
 
 // @f4 0x141cd74a0
 namespace ns_BSMasterParticleSystem_GetChildParticleCount {
-class Inner
+class NiParticlesData
 {
 public:
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void v3();
     virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
-    virtual void v13();
-    virtual void v14();
-    virtual void v15();
-    virtual void v16();
-    virtual void v17();
-    virtual void v18();
-    virtual void v19();
-    virtual void v20();
-    virtual void v21();
-    virtual void v22();
-    virtual void v23();
-    virtual void v24();
-    virtual void v25();
-    virtual void v26();
-    virtual void v27();
-    virtual void v28();
-    virtual void v29();
-    virtual void v30();
-    virtual void v31();
-    virtual void v32();
-    virtual void v33();
-    virtual void v34();
-    virtual void v35();
-    virtual void v36();
-    virtual void v37();
-    virtual void v38();
-    virtual void v39();
-    virtual void v40();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
+    virtual void SetActiveVertexCount();
     virtual uint16_t GetCount();
 };
 
 struct Element
 {
     char pad00[0x160];
-    Inner* inner;     // 0x160
+    NiParticlesData* inner;     // 0x160
 };
 
 struct BSMasterParticleSystem
@@ -2473,10 +2473,10 @@ struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
 };
-class DispatchInterface_2e {
+class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 
 uint64_t BSParticleSystemManager_RemoveMasterParticleSystem_BSMasterParticleSystem(uint64_t self, uint64_t apMasterParticleSystem)
@@ -2494,7 +2494,7 @@ uint64_t BSParticleSystemManager_RemoveMasterParticleSystem_BSMasterParticleSyst
             return callResult211;
         } else {
             const uint64_t value431 = *reinterpret_cast<const uint64_t*>(value271);
-            const uint64_t callResult461 = reinterpret_cast<DispatchInterface_2e*>(value271)->Invoke();
+            const uint64_t callResult461 = reinterpret_cast<NiRefObject*>(value271)->DeleteThis();
             return callResult461;
         }
     }
@@ -2565,17 +2565,17 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSParticleSystemManager()
 
 // @f4 0x142bfe700
 namespace ns_atexit_BSParticleSystemManager_spInstance {
-struct RefObject
+struct NiRefObject
 {
-    virtual ~RefObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
     volatile long refs;
 };
-extern RefObject* BSParticleSystemManager_spInstance;
+extern NiRefObject* BSParticleSystemManager_spInstance;
 
 void atexit_BSParticleSystemManager_spInstance()
 {
-    RefObject* object = BSParticleSystemManager_spInstance;
+    NiRefObject* object = BSParticleSystemManager_spInstance;
     if (object && _InterlockedDecrement(&object->refs) == 0)
         object->DeleteThis();
 }

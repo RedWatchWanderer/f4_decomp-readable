@@ -4411,7 +4411,7 @@ class BSFile
 public:
     virtual void v0();
     virtual void v1();
-    virtual void v2();
+    virtual void Seek();
     virtual void GetPosition();
     virtual void GetBufferInfo();
     virtual void DoRead();
@@ -6751,7 +6751,7 @@ struct TableEntry {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_TESFile_2(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
@@ -6780,7 +6780,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_TESFile_2(TableEntry* apTable
 namespace ns_NiTMapBase_GetAt_uint_TESFile {
 // src: New Vegas Hash-map lookup by key reference.
 
-struct CombatThreatRecord
+struct TESFile
 {
     void* m_pThreatActor;
     float fRadius;
@@ -6791,7 +6791,7 @@ struct NiTMapItem
 {
     NiTMapItem* pkNext;
     unsigned int uiHash;
-    CombatThreatRecord* pkData;
+    TESFile* pkData;
 };
 
 struct NiTMapBase
@@ -6801,11 +6801,11 @@ struct NiTMapBase
     virtual ~NiTMapBase();
     virtual unsigned int __thiscall GetHash(unsigned int key);
     virtual bool __thiscall Matches(unsigned int key, unsigned int uiHash);
-    bool __thiscall Lookup(unsigned int key, CombatThreatRecord*& value);
+    bool __thiscall Lookup(unsigned int key, TESFile*& value);
 };
 
 
-bool __thiscall NiTMapBase::Lookup(unsigned int key, CombatThreatRecord*& val)
+bool __thiscall NiTMapBase::Lookup(unsigned int key, TESFile*& val)
 {
     NiTMapItem* item;
     unsigned int index = GetHash(key);
@@ -7073,7 +7073,7 @@ bool NiTMapBase_IsKeysEqual_uint_TESFile(const void* context, unsigned int key1,
 // @f4 0x140135d10
 namespace ns_NiTMapBase_KeyToHashIndex_uint_TESFile {
 struct HashTable {
-    uint64_t unk00;
+    uint64_t m_flags;
     uint32_t capacity;
 };
 
@@ -7807,9 +7807,9 @@ class RMapBase
     virtual void v00();
     virtual unsigned int KeyToHashIndex(unsigned int key);
     virtual bool IsKeysEqual(unsigned int key1, unsigned int key2);
-    virtual void v0C();
+    virtual void SetValue();
     virtual void ClearValue(RMapItem* pkItem);
-    virtual void v14();
+    virtual void NewItem();
     virtual void DeleteItem(RMapItem* pkItem);
 
     unsigned int m_uiHashSize;
@@ -8209,9 +8209,9 @@ struct PointerMap
     virtual void Slot0();
     virtual unsigned int Hash(unsigned int key);
     virtual bool Equal(unsigned int key, unsigned int usKey);
-    virtual void Slot3(MapEntry* node, unsigned int key, AnimSequenceBase* value);
-    virtual void Slot4();
-    virtual MapEntry* Slot5();
+    virtual void SetValue(MapEntry* node, unsigned int key, AnimSequenceBase* value);
+    virtual void ClearValue();
+    virtual MapEntry* NewItem();
     unsigned int m_uiHashSize;
     MapEntry** m_ppkHashTable;
     unsigned int m_uiCount;
@@ -8234,8 +8234,8 @@ void PointerMap::InsertOrUpdate(unsigned int key, AnimSequenceBase* val)
         }
         item = item->m_pkNext;
     }
-    item = Slot5();
-    Slot3(item, key, val);
+    item = NewItem();
+    SetValue(item, key, val);
     item->m_pkNext = m_ppkHashTable[index];
     m_ppkHashTable[index] = item;
     m_uiCount++;

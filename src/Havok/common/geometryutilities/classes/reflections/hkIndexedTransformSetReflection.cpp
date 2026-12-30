@@ -20,14 +20,14 @@ void finishLoadedObjecthkIndexedTransformSet(void* apThis)
 namespace ns_cleanupLoadedObjecthkIndexedTransformSet {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkIndexedTransformSet;
 
-struct Object
+struct hkIndexedTransformSet
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkIndexedTransformSet(Object* p)
+void cleanupLoadedObjecthkIndexedTransformSet(hkIndexedTransformSet* p)
 {
     p->vf0(0);
 }
@@ -72,9 +72,9 @@ class hkContainerHeapAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 

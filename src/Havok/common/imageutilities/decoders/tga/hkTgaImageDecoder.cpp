@@ -109,16 +109,16 @@ template struct hkArray<Elem>;
 
 // @f4 0x142038440
 namespace ns_hkImage_Descriptor_dtor {
-class Object {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
-extern Object hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 struct Descriptor {
     uint32_t m_imageWidth;
@@ -135,8 +135,8 @@ void hkImage_Descriptor_dtor(Descriptor* buffer)
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 12;
-        Object* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->unk20(buffer->m_channelInfos_m_data, bytes);
+        hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
+        allocator->bufFree(buffer->m_channelInfos_m_data, bytes);
     }
     buffer->m_channelInfos_m_data = 0;
     buffer->m_channelInfos_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);

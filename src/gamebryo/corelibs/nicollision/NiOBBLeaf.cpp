@@ -59,9 +59,9 @@ struct CollisionNode
     virtual bool vfn1();
     virtual bool vfn2(void* a, void* b, void* c, unsigned d, unsigned e, int f, int g);
     Bounds sub;
-    void* unk80;
-    void* unk84;
-    int unk88;
+    void* m_pLeft;
+    void* m_pRight;
+    int m_uiChangeStamp;
     bool S_try(void* p, void* a2, void* a3, unsigned a4, unsigned n, int k1, int k2)
     {
         return vfn2(p, a2, a3, a4, n, k1, k2);
@@ -76,23 +76,23 @@ bool CollisionNode::NiOBBLeaf_TestCollision(CollisionNode* pTestNode, unsigned c
 
 {
 
-    if (uiChangeStamp0 != unk88)
+    if (uiChangeStamp0 != m_uiChangeStamp)
 
     {
 
         sub.NiOBBox_Transform(pkObj0 + 0x70);
 
-        unk88 = uiChangeStamp0;
+        m_uiChangeStamp = uiChangeStamp0;
 
     }
 
-    if (uiChangeStamp1 != pTestNode->unk88)
+    if (uiChangeStamp1 != pTestNode->m_uiChangeStamp)
 
     {
 
         pTestNode->sub.NiOBBox_Transform(pkObj1 + 0x70);
 
-        pTestNode->unk88 = uiChangeStamp1;
+        pTestNode->m_uiChangeStamp = uiChangeStamp1;
 
     }
 
@@ -100,13 +100,13 @@ bool CollisionNode::NiOBBLeaf_TestCollision(CollisionNode* pTestNode, unsigned c
 
         return false;
 
-    if (pTestNode->vfn1() || iTestMaxDepth == 0 || (!pTestNode->unk80 && !pTestNode->unk84))
+    if (pTestNode->vfn1() || iTestMaxDepth == 0 || (!pTestNode->m_pLeft && !pTestNode->m_pRight))
 
         return true;
 
-    return S_try(pTestNode->unk80, pkObj0, pkObj1, iMaxDepth, iTestMaxDepth - 1, uiChangeStamp0, uiChangeStamp1) ||
+    return S_try(pTestNode->m_pLeft, pkObj0, pkObj1, iMaxDepth, iTestMaxDepth - 1, uiChangeStamp0, uiChangeStamp1) ||
 
-           S_try(pTestNode->unk84, pkObj0, pkObj1, iMaxDepth, iTestMaxDepth - 1, uiChangeStamp0, uiChangeStamp1);
+           S_try(pTestNode->m_pRight, pkObj0, pkObj1, iMaxDepth, iTestMaxDepth - 1, uiChangeStamp0, uiChangeStamp1);
 
 }
 }   // namespace ns_NiOBBLeaf_TestCollision
@@ -170,7 +170,7 @@ struct Bounds {
 struct Node {
     virtual void slot0();
     virtual bool isLeaf();
-    virtual void slot2();
+    virtual void TestCollision();
     virtual int NiOBBLeaf_FindCollisions(Node* other,NiAVObject* a1,NiAVObject* a2,NiAVObject* bodyA,NiAVObject* bodyB,int a5,int depth,unsigned int stampA,unsigned int stampB,void* a9);
     int NiOBBLeaf_FaceFaceCollision(Node*,void*,void*,NiAVObject*,NiAVObject*,void*);
     int NiOBBNode_BoxBoxCollision(Node*,void*,void*,NiAVObject*,NiAVObject*,void*);

@@ -841,9 +841,9 @@ void AllocatorArray::BSTArray_HUDFloatingQuestMarkers_QuestMarker_BSScrapArrayAl
 
 // @f4 0x140a37d50
 namespace ns_BSTArray_dtor_HUDFloatingQuestMarkers {
-struct Object
+struct QuestMarker
 {
-    virtual ~Object();
+    virtual ~QuestMarker();
 };
 
 void BSTArrayBase_dtor(BSTArrayBase* base);               // destructor
@@ -860,7 +860,7 @@ void Array::BSTArray_dtor_HUDFloatingQuestMarkers()
 {
     if (data)
     {
-        Object** element = static_cast<Object**>(data);
+        QuestMarker** element = static_cast<QuestMarker**>(data);
         uint32_t count = size;
         if (count)
         {

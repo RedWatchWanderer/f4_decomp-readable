@@ -106,23 +106,23 @@ void* Scaleform_GFx_ZLibAllocFunc(void* opaque, uint32_t items, uint32_t size);
 void Scaleform_GFx_ZLibFreeFunc(void* opaque, void* address);
 
 // The stream compressed data is read from.
-class RefCountImpl {
+class File {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
+    virtual void GetFilePath();
+    virtual void IsValid();
+    virtual void IsWritable();
     virtual uint32_t GetSize();
 };
 
-void Scaleform_RefCountImpl_AddRef(RefCountImpl* source);
-void Scaleform_RefCountImpl_Release(RefCountImpl* source);
+void Scaleform_RefCountImpl_AddRef(File* source);
+void Scaleform_RefCountImpl_Release(File* source);
 
 // A counted pointer to a source stream.  src: modding community (BSTSmartPointer)
 class SourcePointer {
 public:
     SourcePointer() : object(0) {}
-    SourcePointer& operator=(RefCountImpl* incoming) {
+    SourcePointer& operator=(File* incoming) {
         if (incoming) {
             Scaleform_RefCountImpl_AddRef(incoming);
         }
@@ -132,9 +132,9 @@ public:
         object = incoming;
         return *this;
     }
-    RefCountImpl* operator->() const { return object; }
+    File* operator->() const { return object; }
 
-    RefCountImpl* object;
+    File* object;
 };
 
 // The part of the inflated output not handed out yet.
@@ -145,7 +145,7 @@ struct PendingRange {
 
 // Inflates data read from a source stream.  src: reasoned name (wraps zlib inflate)
 struct InflateReader {
-    InflateReader(RefCountImpl* source);
+    InflateReader(File* source);
 
     SourcePointer source;
     z_stream stream;
@@ -158,7 +158,7 @@ struct InflateReader {
 };
 
 // Takes source (holding a reference) and starts inflating it.
-InflateReader::InflateReader(RefCountImpl* pin) {
+InflateReader::InflateReader(File* pin) {
     source = pin;
     sourceSize = pin->GetSize();
     sourceRead = 0;
@@ -618,15 +618,15 @@ class File
 {
 public:
     virtual void v00();
-    virtual void v08();
-    virtual void v10();
-    virtual void v18();
-    virtual void v20();
-    virtual void v28();
-    virtual void v30();
-    virtual void v38();
-    virtual void v40();
-    virtual void v48();
+    virtual void GetFilePath();
+    virtual void IsValid();
+    virtual void IsWritable();
+    virtual void Tell();
+    virtual void LTell();
+    virtual void GetLength();
+    virtual void LGetLength();
+    virtual void GetErrorCode();
+    virtual void Write();
     virtual int Read(uint8_t* buffer, uint32_t size);
 };
 
@@ -711,19 +711,19 @@ namespace ns_Scaleform_GFx_ZLibFile_LGetLength {
 class ZLibFile {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual int32_t Unk06();  // 30
+    virtual void GetFilePath();
+    virtual void IsValid();
+    virtual void IsWritable();
+    virtual void Tell();
+    virtual void LTell();
+    virtual int32_t GetLength();  // 30
 
     int64_t Scaleform_GFx_ZLibFile_LGetLength();
 };
 
 int64_t ZLibFile::Scaleform_GFx_ZLibFile_LGetLength()
 {
-    return Unk06();
+    return GetLength();
 }
 }   // namespace ns_Scaleform_GFx_ZLibFile_LGetLength
 
@@ -908,25 +908,25 @@ class ZLibFile
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11();
-	virtual void V12();
-	virtual void V13();
-	virtual void V14(unsigned __int64, unsigned int);
+	virtual void GetFilePath();
+	virtual void IsValid();
+	virtual void IsWritable();
+	virtual void Tell();
+	virtual void LTell();
+	virtual void GetLength();
+	virtual void LGetLength();
+	virtual void GetErrorCode();
+	virtual void Write();
+	virtual void Read();
+	virtual void SkipBytes();
+	virtual void BytesAvailable();
+	virtual void Flush();
+	virtual void Seek(unsigned __int64, unsigned int);
 };
 
 void Scaleform_GFx_ZLibFile_SkipBytes(ZLibFile* apThis, unsigned __int64 numBytes)
 {
-	apThis->V14(numBytes, 1);
+	apThis->Seek(numBytes, 1);
 }
 }   // namespace ns_Scaleform_GFx_ZLibFile_SkipBytes
 
@@ -958,25 +958,25 @@ int Scaleform_GFx_ZLibFile_Write() { return 0; }
 
 // @f4 0x1424005a0
 namespace ns_Scaleform_GFx_ZLibAllocFunc {
-struct Dispatcher {
+struct MemoryHeap {
     virtual void slot00() {}
-    virtual void slot01() {}
-    virtual void slot02() {}
-    virtual void slot03() {}
-    virtual void slot04() {}
-    virtual void slot05() {}
-    virtual void slot06() {}
-    virtual void slot07() {}
-    virtual void slot08() {}
+    virtual void CreateArena() {}
+    virtual void DestroyArena() {}
+    virtual void ArenaIsEmpty() {}
+    virtual void CreateHeap() {}
+    virtual void SetLimitHandler() {}
+    virtual void SetLimit() {}
+    virtual void AddRef() {}
+    virtual void Release() {}
     virtual void slot09() {}
     virtual void slot10() {}
-    virtual void slot11() {}
-    virtual void slot12() {}
+    virtual void Realloc() {}
+    virtual void Free() {}
     virtual void slot13() {}
     virtual void dispatch(void* target, int factor, int count) {}
 };
 
-extern Dispatcher* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_GFx_ZLibAllocFunc(void* opaque, unsigned int items, unsigned int size)
 {
@@ -986,32 +986,32 @@ void Scaleform_GFx_ZLibAllocFunc(void* opaque, unsigned int items, unsigned int 
 
 // @f4 0x1424005c0
 namespace ns_Scaleform_GFx_ZLibFreeFunc {
-class Type;
+class MemoryHeap;
 
-class Type
+class MemoryHeap
 {
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
+	virtual void CreateArena();
+	virtual void DestroyArena();
+	virtual void ArenaIsEmpty();
+	virtual void CreateHeap();
+	virtual void SetLimitHandler();
+	virtual void SetLimit();
+	virtual void AddRef();
+	virtual void Release();
 	virtual void V9();
 	virtual void V10();
-	virtual void V11();
-	virtual void V12();
+	virtual void Realloc();
+	virtual void Free();
 };
 
-extern Type* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_GFx_ZLibFreeFunc()
 {
-	Scaleform_Memory_pGlobalHeap->V12();
+	Scaleform_Memory_pGlobalHeap->Free();
 }
 }   // namespace ns_Scaleform_GFx_ZLibFreeFunc
 

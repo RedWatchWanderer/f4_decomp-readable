@@ -129,7 +129,7 @@ void hkcdPlanarGeometryPlanesCollection::append(const hkcdPlanarGeometryPlanesCo
 namespace ns_hkcdPlanarGeometryPlanesCollection_weldPlanes {
 struct hkcdPlanarGeometryPlanesCollection;
 struct Object2;
-struct Object3;
+struct hkMemoryAllocator;
 struct Object4;
 struct Object5;
 
@@ -149,13 +149,13 @@ struct Object2
     int mc;
 };
 
-struct Object3
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void* vf4(void*, int);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void* bufFree(void*, int);
 };
 
 struct Object4
@@ -167,8 +167,8 @@ struct Object4
 struct Object5
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void* vf2(void*, int);
+    virtual void blockAlloc();
+    virtual void* blockFree(void*, int);
 };
 
 struct StackObj30
@@ -210,25 +210,25 @@ void hkcdPlanarGeometryPlanesCollection::weldPlanes(void* planesRemapTableOut)
         (&value8->m8)[0] = 0;
         if (value4 >= 0)
         {
-            Object3* allocator = (Object3*)hkContainerHeapAllocator_s_alloc;
+            hkMemoryAllocator* allocator = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
             void* data = value8->m0;
             int bytes = (value4 & 0x3fffffff) * 0x10;
-            allocator->vf4(data, bytes);
+            allocator->bufFree(data, bytes);
         }
         (&value8->m0)[0] = 0;
         (&value8->mc)[0] = 0x80000000;
         Object4* result4 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        result4->m58->vf2(value8, 0x30);
+        result4->m58->blockFree(value8, 0x30);
         (&m_cache)[0] = 0;
     }
     int remapCount = remapTable.mc;
     (&remapTable.m8)[0] = 0;
     if (remapCount >= 0)
     {
-        Object3* allocator = (Object3*)hkContainerHeapAllocator_s_alloc;
+        hkMemoryAllocator* allocator = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
         void* data = remapTable.m0;
         int bytes = (remapCount & 0x3fffffff) * 4;
-        allocator->vf4(data, bytes);
+        allocator->bufFree(data, bytes);
     }
     (&remapTable.m0)[0] = 0;
     (&remapTable.mc)[0] = 0x80000000;
@@ -236,10 +236,10 @@ void hkcdPlanarGeometryPlanesCollection::weldPlanes(void* planesRemapTableOut)
     (&weldedPlanes.m8)[0] = 0;
     if (weldedCount >= 0)
     {
-        Object3* allocator = (Object3*)hkContainerHeapAllocator_s_alloc;
+        hkMemoryAllocator* allocator = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
         void* data = weldedPlanes.m0;
         int bytes = (weldedCount & 0x3fffffff) * 0x40;
-        allocator->vf4(data, bytes);
+        allocator->bufFree(data, bytes);
     }
 }
 }   // namespace ns_hkcdPlanarGeometryPlanesCollection_weldPlanes
@@ -921,11 +921,11 @@ struct ThreadData
     void* unk58;
 };
 
-struct Allocator
+struct hkMemoryAllocator
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10(void* object, uint32_t size);
+    virtual void blockAlloc();
+    virtual void blockFree(void* object, uint32_t size);
 };
 
 void hkcdPlanarGeometryPredicates_OrientationCacheBase_12_operator_delete(void* p)
@@ -934,8 +934,8 @@ void hkcdPlanarGeometryPredicates_OrientationCacheBase_12_operator_delete(void* 
     {
         void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         ThreadData* threadData = (ThreadData*)tls;
-        Allocator* allocator = (Allocator*)threadData->unk58;
-        allocator->unk10(p, 0x30);
+        hkMemoryAllocator* allocator = (hkMemoryAllocator*)threadData->unk58;
+        allocator->blockFree(p, 0x30);
     }
 }
 }   // namespace ns_hkcdPlanarGeometryPredicates_OrientationCacheBase_12_operator_delete
@@ -963,15 +963,15 @@ extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
 extern "C" void* hkContainerHeapAllocator_s_alloc[];
 
-struct TlsAlloc {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    TlsAlloc* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 
@@ -997,15 +997,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkcdPlanarGeometryPlanesCollection_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -1347,7 +1347,7 @@ template struct hkArray<Elem>;
 namespace ns_hkcdPlanarGeometryPlanesCollection_clearCaches {
 struct hkcdPlanarGeometryPlanesCollection;
 struct Object2;
-struct Object3;
+struct hkMemoryAllocator;
 struct Object4;
 struct Object5;
 
@@ -1365,13 +1365,13 @@ struct Object2
     int mc; // +0xc
 };
 
-struct Object3
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4(void*, int);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void*, int);
 };
 
 struct Object4
@@ -1383,8 +1383,8 @@ struct Object4
 struct Object5
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2(void*, int);
+    virtual void blockAlloc();
+    virtual void blockFree(void*, int);
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
@@ -1401,11 +1401,11 @@ void hkcdPlanarGeometryPlanesCollection::clearCaches()
         m_cache->m8 = 0;
         if (value2 >= 0)
         {
-            ((Object3*)hkContainerHeapAllocator_s_alloc)->vf4(value->m0, (value2 & 0x3fffffff) * 0x10);
+            ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(value->m0, (value2 & 0x3fffffff) * 0x10);
         }
         value->m0 = 0;
         value->mc = 0x80000000;
-        TlsGetValue(hkMemoryRouter_s_memoryRouter)->m58->vf2(value, 0x30);
+        TlsGetValue(hkMemoryRouter_s_memoryRouter)->m58->blockFree(value, 0x30);
         m_cache = 0;
         value3 = value;
     }

@@ -17,14 +17,14 @@ void finishLoadedObjectBSModifyOnceModifier(void* apThis)
 namespace ns_cleanupLoadedObjectBSModifyOnceModifier {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct BSModifyOnceModifier;
 
-struct Object
+struct BSModifyOnceModifier
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjectBSModifyOnceModifier(Object* p)
+void cleanupLoadedObjectBSModifyOnceModifier(BSModifyOnceModifier* p)
 {
     p->vf0(0);
 }

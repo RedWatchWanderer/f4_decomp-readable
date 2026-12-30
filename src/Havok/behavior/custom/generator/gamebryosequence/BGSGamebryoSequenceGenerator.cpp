@@ -303,14 +303,14 @@ inline void DestructArray(T* a_data, int a_count)
 		a_data[i].~T();
 }
 
-struct GeneratorObserver
+struct IGamebryoSequenceGeneratorHolderSingleton
 {
 	virtual void Unk00();
-	virtual void Unk01();
+	virtual void ActivateSequenceImpl();
 	virtual void OnReset(void* a_generator);  // 10
 };
 
-extern GeneratorObserver* IGamebryoSequenceGeneratorHolderSingleton_pInstance;
+extern IGamebryoSequenceGeneratorHolderSingleton* IGamebryoSequenceGeneratorHolderSingleton_pInstance;
 
 class BGSGamebryoSequenceGenerator
 {
@@ -547,9 +547,9 @@ class hkContainerHeapAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 
@@ -798,24 +798,24 @@ void* DestroyCountedObjectHolder(void* holder, unsigned flags) {
 
 // @f4 0x14171e610
 namespace ns_IGamebryoSequenceGeneratorHolderSingleton_ActivateSequence {
-class Type;
+class IGamebryoSequenceGeneratorHolderSingleton;
 
-class Type
+class IGamebryoSequenceGeneratorHolderSingleton
 {
 
 public:
 	virtual void V0();
-	virtual unsigned char V1(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64);
+	virtual unsigned char ActivateSequenceImpl(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64);
 };
 
-extern Type* IGamebryoSequenceGeneratorHolderSingleton_pInstance;
+extern IGamebryoSequenceGeneratorHolderSingleton* IGamebryoSequenceGeneratorHolderSingleton_pInstance;
 
 unsigned char IGamebryoSequenceGeneratorHolderSingleton_ActivateSequence(unsigned __int64 arRootGraphC, unsigned __int64 arGamebryoSequenceGenerator, unsigned __int64 arfSequenceLength, unsigned __int64 arEventA)
 {
-	Type* v0 = IGamebryoSequenceGeneratorHolderSingleton_pInstance;
+	IGamebryoSequenceGeneratorHolderSingleton* v0 = IGamebryoSequenceGeneratorHolderSingleton_pInstance;
 	if (v0)
 	{
-	unsigned char r0 = v0->V1(arRootGraphC, arGamebryoSequenceGenerator, arfSequenceLength, arEventA);
+	unsigned char r0 = v0->ActivateSequenceImpl(arRootGraphC, arGamebryoSequenceGenerator, arfSequenceLength, arEventA);
 	return (unsigned char)r0;
 	}
 	return 0;
@@ -941,9 +941,9 @@ class hkContainerHeapAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 

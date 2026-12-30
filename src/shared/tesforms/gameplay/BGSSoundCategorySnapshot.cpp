@@ -1409,7 +1409,7 @@ struct HashTable
 {
     uint32_t unk00;
     uint32_t bucketCount;
-    uint64_t unk08;
+    uint64_t m_next;
     ListNode* sentinel;
 };
 

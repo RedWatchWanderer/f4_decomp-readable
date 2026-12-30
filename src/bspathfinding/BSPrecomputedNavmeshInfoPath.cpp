@@ -425,18 +425,18 @@ bool BSPrecomputedNavmeshInfoPathMap::Read(BSPathingStreamRead& arStream)
 // @f4 0x142515e90
 namespace ns_BSPrecomputedNavmeshInfoPathUtils_MergePaths_BSTArray {
 class BSNavmeshInfo;
-class Door {
+class BSPathingDoor {
 public:
-    virtual ~Door();
-    long refs;
+    virtual ~BSPathingDoor();
+    long uiRefCount;
 };
 struct DoorPtr {
-    Door* ptr;
+    BSPathingDoor* ptr;
     DoorPtr() : ptr(0) {}
     DoorPtr(const DoorPtr& other) : ptr(other.ptr) {
-        if (other.ptr) _InterlockedIncrement(&other.ptr->refs);
+        if (other.ptr) _InterlockedIncrement(&other.ptr->uiRefCount);
     }
-    ~DoorPtr() throw() { Door* door = ptr; if (door && !_InterlockedDecrement(&door->refs)) delete door; }
+    ~DoorPtr() throw() { BSPathingDoor* door = ptr; if (door && !_InterlockedDecrement(&door->uiRefCount)) delete door; }
 };
 extern void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator*) throw();
 extern void BSTArrayBase_dtor(BSTArrayBase*) throw();
@@ -1588,7 +1588,7 @@ namespace ns_BSTScatterTableKernel_GetAt_BSPrecomputedNavmeshInfoPath_2 {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSPrecomputedNavmeshInfoPath_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
@@ -1801,7 +1801,7 @@ void* BSTScatterTableEntry_QValue_BSNavmeshInfo_uint(UnkObject* self) {
 // @f4 0x142517a20
 namespace ns_BSPathingStream_Trait_Read_BSTArray_BSNavmeshInfo {
 // A source object whose vtable supplies the number of items to collect.  src: vtable slot +0x20
-struct ItemCollector {
+struct BSPathingStreamRead {
     virtual void unused0() = 0;
     virtual void unused1() = 0;
     virtual void unused2() = 0;
@@ -1814,11 +1814,11 @@ struct ItemArray {
     void** items;
 };
 
-void BSPathingStream_Trait_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_Read(ItemCollector* self, void** item);
+void BSPathingStream_Trait_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_Read(BSPathingStreamRead* self, void** item);
 void BSTArray_SetSize_BSNavmeshInfo(ItemArray* array, uint32_t count);
 
 // src: reasoned from the call graph -- gathers item pointers from a source into an array.
-bool CollectItemPointers(ItemCollector* self, ItemArray* arRetVal)
+bool CollectItemPointers(BSPathingStreamRead* self, ItemArray* arRetVal)
 {
     uint32_t count;
     self->GetItemCount(&count);
@@ -1837,7 +1837,7 @@ class BSNavmeshInfoMap
 {
 public:
     virtual void Dummy0();
-    virtual void Dummy1();
+    virtual void GetNavMeshInfoFixID();
     virtual const BSNavmeshInfo* GetInfo(uint32_t auiID);
 };
 
@@ -1958,13 +1958,13 @@ public:
   virtual void ReadValue11();
   virtual void ReadFormID(unsigned &);
 };
-class NavmeshInfoMap {
+class BSNavmeshInfoMap {
 public:
-  virtual ~NavmeshInfoMap();
+  virtual ~BSNavmeshInfoMap();
   virtual void Clear();
   virtual const BSNavmeshInfo *Get(unsigned id);
 };
-extern NavmeshInfoMap *BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
+extern BSNavmeshInfoMap *BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
 struct BSTDefaultScatterTable {};
 template <class K, class V, class Policy> class BSTHashMap {
 public:

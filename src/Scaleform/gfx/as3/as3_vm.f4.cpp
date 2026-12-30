@@ -8484,23 +8484,23 @@ ReadArgs::~ReadArgs()
 
 // @f4 0x14206d340
 namespace ns_Scaleform_GFx_AS3_ReadArgsObject_dtor {
-struct ScaleformAllocator {
+struct MemoryHeap {
     virtual void vf00();
-    virtual void vf08();
-    virtual void vf10();
-    virtual void vf18();
-    virtual void vf20();
-    virtual void vf28();
-    virtual void vf30();
-    virtual void vf38();
-    virtual void vf40();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf48();
     virtual void vf50();
-    virtual void vf58();
+    virtual void Realloc();
     virtual void Free(void* ptr);
 };
 
-extern ScaleformAllocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern void Scaleform_GFx_AS3_Value_ReleaseInternal(void* val);
 
 namespace Scaleform {
@@ -30143,7 +30143,7 @@ void Value::ReleaseWeakRef()
 
 // @f4 0x14208a0c0
 namespace ns_Scaleform_GFx_Value_ObjectInterface_CreateEmptyMovieClip {
-struct Heap {
+struct MemoryHeap {
   virtual void v0();
   virtual void v1();
   virtual void v2();
@@ -30158,7 +30158,7 @@ struct Heap {
   virtual void v11();
   virtual void Free(void *p);
 };
-extern Heap *Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap *Scaleform_Memory_pGlobalHeap;
 extern void Scaleform_GFx_AS3_Value_ReleaseInternal(void *);
 
 namespace Scaleform {
@@ -52720,7 +52720,7 @@ void VM::ExecuteMethodIndUnsafe(const Value& func, const Value& real_func, const
 
 // @f4 0x142098d10
 namespace ns_Scaleform_GFx_AS3_ExecutePropertyUnsafe {
-struct Heap {
+struct MemoryHeap {
   virtual void v0();
   virtual void v1();
   virtual void v2();
@@ -52735,7 +52735,7 @@ struct Heap {
   virtual void v11();
   virtual void Free(void *p);
 };
-extern Heap *Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap *Scaleform_Memory_pGlobalHeap;
 extern void Scaleform_GFx_AS3_Value_ReleaseInternal(void *);
 namespace Scaleform {
 namespace GFx {
@@ -77778,7 +77778,7 @@ VTable& Traits::GetVT() const {
 
 // @f4 0x1420ae9b0
 namespace ns_Scaleform_GFx_AS3_MovieRoot_GetVariable {
-class Allocator
+class MemoryHeap
 {
 public:
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
@@ -77786,8 +77786,8 @@ public:
     virtual void v08(); virtual void v09(); virtual void v0a(); virtual void v0b();
     virtual void Free(void* block);     // 0x60
 };
-extern Allocator* Scaleform_Memory_pGlobalHeap;
-static inline Allocator& GetHeap() { return *Scaleform_Memory_pGlobalHeap; }
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
+static inline MemoryHeap& GetHeap() { return *Scaleform_Memory_pGlobalHeap; }
 
 namespace Scaleform { namespace GFx {
 
@@ -82294,7 +82294,7 @@ namespace Scaleform
 
 // @f4 0x1420b2ef0
 namespace ns_Scaleform_GFx_AS3_MovieRoot_IsAvailable {
-class Allocator
+class MemoryHeap
 {
 public:
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
@@ -82302,8 +82302,8 @@ public:
     virtual void v08(); virtual void v09(); virtual void v0a(); virtual void v0b();
     virtual void Free(void* block);     // 0x60
 };
-extern Allocator* Scaleform_Memory_pGlobalHeap;
-static inline Allocator& GetHeap() { return *Scaleform_Memory_pGlobalHeap; }
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
+static inline MemoryHeap& GetHeap() { return *Scaleform_Memory_pGlobalHeap; }
 
 namespace Scaleform { namespace GFx { namespace AS3 {
 
@@ -93460,7 +93460,7 @@ template void ArrayData<Render::FillStyleType, AllocatorLH<Render::FillStyleType
 
 // @f4 0x1420c2970
 namespace ns_Scaleform_GFx_Value_ObjectInterface_PushBack {
-class Allocator
+class MemoryHeap
 {
 public:
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
@@ -93469,7 +93469,7 @@ public:
     virtual void Free(void* block);     // 0x60
 };
 
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 namespace Scaleform { namespace GFx {
 

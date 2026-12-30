@@ -434,9 +434,9 @@ BasicEventHandler::BasicEventHandler(GameVM& apGameVM) :
 
 // @f4 0x141457780
 namespace ns_GameScript_BasicEventHandler_dtor {
-class EventHandlerReference {
+class IVirtualMachine {
 public:
-    virtual ~EventHandlerReference();
+    virtual ~IVirtualMachine();
     volatile long referenceCount;
 };
 
@@ -631,7 +631,7 @@ void DestroyBasicEventHandler(void* object) {
     vtables[59] = GameScript_BasicEventHandler_vftable_PowerOnEvent;
     vtables[60] = GameScript_BasicEventHandler_vftable_WorkshopNPCTransferEvent;
     vtables[61] = GameScript_BasicEventHandler_vftable_WorkshopModeEvent;
-    auto ref = *reinterpret_cast<EventHandlerReference**>(static_cast<unsigned char*>(object) + 0x218);
+    auto ref = *reinterpret_cast<IVirtualMachine**>(static_cast<unsigned char*>(object) + 0x218);
     if (ref && _InterlockedDecrement(&ref->referenceCount) == 0) {
         delete ref;
     }
@@ -1352,16 +1352,16 @@ struct TESCommandModeGiveCommandEvent
     TESForm* reference;
 };
 
-class IObjectHandlePolicy
+class HandlePolicy
 {
 public:
-    virtual ~IObjectHandlePolicy();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
+    virtual ~HandlePolicy();
+    virtual void HandleIsType();
+    virtual void GetHandleType();
+    virtual void IsHandleLoaded();
+    virtual void IsHandleObjectAvailable();
+    virtual void ShouldAttemptToCleanHandle();
+    virtual void EmptyHandle();
     virtual uint64_t GetHandleForObject(uint8_t type, const TESForm* object);
 };
 
@@ -1488,7 +1488,7 @@ uint32_t BasicEventHandler::GameScript_BasicEventHandler_ProcessEvent_TESCommand
 {
     SavedContext saved = {etMemContextS};
     etMemContextS = 0x12;
-    IObjectHandlePolicy* policy = *reinterpret_cast<IObjectHandlePolicy**>(reinterpret_cast<char*>(this) + 0x148);
+    HandlePolicy* policy = *reinterpret_cast<HandlePolicy**>(reinterpret_cast<char*>(this) + 0x148);
     uint64_t handle = policy->GetHandleForObject(arEvt.reference->GetFormType(), arEvt.reference);
     ArgumentFunction filter;
     filter.impl = 0;
@@ -1509,12 +1509,12 @@ uint32_t BasicEventHandler::GameScript_BasicEventHandler_ProcessEvent_TESCommand
 
 // @f4 0x14145acf0
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESDeathEvent {
-struct HandleRefObject {
-  virtual ~HandleRefObject();
+struct NiRefObject {
+  virtual ~NiRefObject();
   virtual void deleteThis() throw();
   volatile long references;
 };
-struct Actor : TESForm, HandleRefObject {};
+struct Actor : TESForm, NiRefObject {};
 struct ActorPtr {
   Actor *ptr;
 };
@@ -1561,7 +1561,7 @@ struct SingleActorArgument {
   VirtualMachine *vm;
   ~SingleActorArgument() throw() {
     if (actor) {
-      HandleRefObject *ref = actor;
+      NiRefObject *ref = actor;
       if ((_InterlockedDecrement(&ref->references) & 0x3ff) == 0)
         ref->deleteThis();
     }
@@ -1575,15 +1575,15 @@ struct ArgumentBuilder {
   ArgumentBuilder(const SingleActorArgument &actor) throw()
       : function(BSCore_CreateThreadScrapFunction_SingleActorArgument(actor)) {}
 };
-struct StackCallback {
-  virtual ~StackCallback() throw();
+struct IStackCallbackFunctor {
+  virtual ~IStackCallbackFunctor() throw();
   volatile long references;
 };
 struct CallbackPtr {
-  StackCallback *ptr;
+  IStackCallbackFunctor *ptr;
   CallbackPtr() throw() : ptr(0) {}
   ~CallbackPtr() throw() {
-    StackCallback *callback = ptr;
+    IStackCallbackFunctor *callback = ptr;
     if (callback && !_InterlockedDecrement(&callback->references))
       delete callback;
   }
@@ -1695,19 +1695,19 @@ struct ArgumentFunction
     }
 };
 
-struct StackCallback
+struct IStackCallbackFunctor
 {
-    virtual ~StackCallback();
+    virtual ~IStackCallbackFunctor();
     long refCount;
 };
 
 struct CallbackPointer
 {
-    StackCallback* object;
+    IStackCallbackFunctor* object;
 
     void Release()
     {
-        StackCallback* current = object;
+        IStackCallbackFunctor* current = object;
         if (current && _InterlockedDecrement(&current->refCount) == 0)
             delete current;
     }
@@ -1871,15 +1871,15 @@ public:
 };
 typedef ScrapFunction<bool(Arguments &)> ArgumentBuilder;
 typedef ScrapFunction<bool(const ScriptObjectPtr &)> EventFilter;
-struct StackCallback {
-  virtual ~StackCallback();
+struct IStackCallbackFunctor {
+  virtual ~IStackCallbackFunctor();
   volatile long references;
 };
 struct CallbackPtr {
-  StackCallback *ptr;
+  IStackCallbackFunctor *ptr;
   CallbackPtr() : ptr(0) {}
   ~CallbackPtr() throw() {
-    StackCallback *callback = ptr;
+    IStackCallbackFunctor *callback = ptr;
     if (callback && !_InterlockedDecrement(&callback->references))
       delete callback;
   }
@@ -2011,15 +2011,15 @@ public:
 };
 typedef ScrapFunction<bool(Arguments &)> ArgumentBuilder;
 typedef ScrapFunction<bool(const ScriptObjectPtr &)> EventFilter;
-struct StackCallback {
-  virtual ~StackCallback();
+struct IStackCallbackFunctor {
+  virtual ~IStackCallbackFunctor();
   volatile long references;
 };
 struct CallbackPtr {
-  StackCallback *ptr;
+  IStackCallbackFunctor *ptr;
   CallbackPtr() : ptr(0) {}
   ~CallbackPtr() throw() {
-    StackCallback *callback = ptr;
+    IStackCallbackFunctor *callback = ptr;
     if (callback && !_InterlockedDecrement(&callback->references))
       delete callback;
   }
@@ -3082,19 +3082,19 @@ bool PackStruct(const Src& src, VarArray& arArgs) {
 
 // @f4 0x14145fc70
 namespace ns_BGSGameScriptBasicEventHandler_lambda_f84effd3_operator_call {
-struct Allocator
+struct HandlePolicy
 {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void* unknown038(uint64_t size, void* value);
+    virtual void HandleIsType();
+    virtual void GetHandleType();
+    virtual void IsHandleLoaded();
+    virtual void IsHandleObjectAvailable();
+    virtual void ShouldAttemptToCleanHandle();
+    virtual void EmptyHandle();
+    virtual void* GetHandleForObject(uint64_t size, void* value);
 };
 
-struct Target
+struct IVirtualMachine
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -3135,9 +3135,9 @@ struct Target
 struct Inner
 {
     uint8_t unknown000[0x208];
-    Allocator* allocator;
+    HandlePolicy* allocator;
     uint8_t unknown210[0x8];
-    Target* target;
+    IVirtualMachine* target;
 };
 
 struct Object
@@ -3147,9 +3147,9 @@ struct Object
 
 int BGSGameScriptBasicEventHandler_lambda_f84effd3_operator_call(Object* object, void* apAlias)
 {
-    Allocator* allocator = object->inner->allocator;
-    void* allocated = allocator->unknown038(0xa0, apAlias);
-    Target* target = object->inner->target;
+    HandlePolicy* allocator = object->inner->allocator;
+    void* allocated = allocator->GetHandleForObject(0xa0, apAlias);
+    IVirtualMachine* target = object->inner->target;
     target->unknown108(allocated);
     return BSContainer::Continue;
 }
@@ -3753,12 +3753,12 @@ void BSScript_Variable_FromObject_BSScriptVariable(Variable* variable, const Obj
 struct IObjectHandlePolicy
 {
     virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual void Unk20();
-    virtual void Unk28();
-    virtual void Unk30();
+    virtual void HandleIsType();
+    virtual void GetHandleType();
+    virtual void IsHandleLoaded();
+    virtual void IsHandleObjectAvailable();
+    virtual void ShouldAttemptToCleanHandle();
+    virtual void EmptyHandle();
     virtual uint64_t GetHandleForObject(uint32_t formType, const void* object);
 };
 
@@ -3766,56 +3766,56 @@ struct IObjectHandlePolicy
 struct IVirtualMachine
 {
     virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual void Unk20();
-    virtual void Unk28();
-    virtual void Unk30();
-    virtual void Unk38();
+    virtual void SetLoader();
+    virtual void SetLinkedCallback();
+    virtual void Update();
+    virtual void UpdateTasklets();
+    virtual void SetOverstressed();
+    virtual void IsCompletelyFrozen();
+    virtual void RegisterObjectType();
     virtual void Unk40();
     virtual bool GetScriptObjectType(uint32_t formType, ObjectTypeInfoPointer& typeInfo);
     virtual void Unk50();
     virtual void Unk58();
-    virtual void Unk60();
-    virtual void Unk68();
-    virtual void Unk70();
-    virtual void Unk78();
-    virtual void Unk80();
-    virtual void Unk88();
-    virtual void Unk90();
-    virtual void Unk98();
-    virtual void UnkA0();
-    virtual void UnkA8();
+    virtual void GetTypeIDForScriptObject();
+    virtual void GetScriptObjectsWithATypeID();
+    virtual void GetParentNativeType();
+    virtual void TypeIsValid();
+    virtual void ReloadType();
+    virtual void TasksToJobs();
+    virtual void CalculateFullReloadList();
+    virtual void GetScriptStructType();
+    virtual void GetScriptStructTypeNoLoad();
+    virtual void GetChildStructTypes();
     virtual void UnkB0();
     virtual bool CreateObject(const BSFixedString& className, ObjectPointer& object);
-    virtual void UnkC0();
+    virtual void CreateStruct();
     virtual void UnkC8();
     virtual void UnkD0();
-    virtual void UnkD8();
+    virtual void BindNativeMethod();
     virtual void UnkE0();
     virtual void UnkE8();
-    virtual void UnkF0();
+    virtual void ForEachBoundObject();
     virtual bool FindBoundObject(uint64_t handle, const char* className, bool allowConstructed, ObjectPointer& object, bool exactMatch);
-    virtual void Unk100();
-    virtual void Unk108();
-    virtual void Unk110();
-    virtual void Unk118();
-    virtual void Unk120();
+    virtual void MoveBoundObjects();
+    virtual void ResetAllBoundObjects();
+    virtual void CastObject();
+    virtual void SetPropertyValue();
+    virtual void GetPropertyValue();
     virtual void Unk128();
     virtual void Unk130();
-    virtual void Unk138();
-    virtual void Unk140();
-    virtual void Unk148();
-    virtual void Unk150();
-    virtual void Unk158();
-    virtual void Unk160();
+    virtual void HandleImplementsEvent();
+    virtual void AddEventRelay();
+    virtual void RemoveEventRelay();
+    virtual void RemoveAllEventRelays();
+    virtual void SendEvent();
+    virtual void DispatchStaticCall();
     virtual void Unk168();
     virtual void Unk170();
-    virtual void Unk178();
-    virtual void Unk180();
-    virtual void Unk188();
-    virtual void Unk190();
+    virtual void DispatchUnboundMethodCall();
+    virtual void IsWaitingOnLatent();
+    virtual void ReturnFromLatent();
+    virtual void GetErrorLogger();
     virtual IObjectHandlePolicy* GetObjectHandlePolicy();
 };
 
@@ -4118,7 +4118,7 @@ Variable BSScript_Internal_CreateVarFromValue_BGSMod_Attachment_Mod(const void* 
 
 // @f4 0x141460ed0
 namespace ns_BSScript_Internal_CreateVarFromValue_BGSLocation_BGSGameScriptBasicEventHandler {
-struct RefCounted {
+struct ObjectTypeInfo {
     virtual void DeleteThis(uint32_t flag);
 
     long refCount;
@@ -4166,7 +4166,7 @@ struct Info {
     uint8_t field_10[8];
 };
 
-struct Factory {
+struct IObjectHandlePolicy {
     virtual void slot_00();
     virtual void slot_01();
     virtual void slot_02();
@@ -4187,7 +4187,7 @@ struct IVirtualMachine {
     virtual void slot_06();
     virtual void slot_07();
     virtual void slot_08();
-    virtual bool slot_09(uint32_t code, RefCounted** out);
+    virtual bool slot_09(uint32_t code, ObjectTypeInfo** out);
     virtual void slot_0a();
     virtual void slot_0b();
     virtual void slot_0c();
@@ -4201,7 +4201,7 @@ struct IVirtualMachine {
     virtual void slot_14();
     virtual void slot_15();
     virtual void slot_16();
-    virtual bool slot_17(void* key, RefCounted** out);
+    virtual bool slot_17(void* key, ObjectTypeInfo** out);
     virtual void slot_18();
     virtual void slot_19();
     virtual void slot_1a();
@@ -4209,7 +4209,7 @@ struct IVirtualMachine {
     virtual void slot_1c();
     virtual void slot_1d();
     virtual void slot_1e();
-    virtual bool slot_1f(void* handle, void* key, void* arg, RefCounted** out, bool flag);
+    virtual bool slot_1f(void* handle, void* key, void* arg, ObjectTypeInfo** out, bool flag);
     virtual void slot_20();
     virtual void slot_21();
     virtual void slot_22();
@@ -4229,26 +4229,26 @@ struct IVirtualMachine {
     virtual void slot_30();
     virtual void slot_31();
     virtual void slot_32();
-    virtual Factory* slot_33();
+    virtual IObjectHandlePolicy* slot_33();
 };
 
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 
-TypeDesc* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(TypeDesc* result, RefCounted** object, int flag);
+TypeDesc* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(TypeDesc* result, ObjectTypeInfo** object, int flag);
 Info* BSScript_TypeInfo_GetObjectTypeInfo(TypeDesc* type);
 void* BSFixedString_QString(void* key);
-void BSScript_Internal_BindCObject_BGSLocation_BGSGameScriptBasicEventHandler(RefCounted** object, void* name, Factory* factory, IVirtualMachine* context);
+void BSScript_Internal_BindCObject_BGSLocation_BGSGameScriptBasicEventHandler(ObjectTypeInfo** object, void* name, IObjectHandlePolicy* factory, IVirtualMachine* context);
 TypeDesc* BSScript_TypeInfo_ctor_ObjectTypeInfo(TypeDesc* result, Info* info, int flag);
 void BSScript_Variable_Cleanup(VariableValue* variable);
-void BSScript_Variable_FromObject_BSScriptVariable(Variable* variable, RefCounted** object);
-int BSScript_Object_DecRef(RefCounted* object);
-void BSScript_Object_dtor(RefCounted* object);
+void BSScript_Variable_FromObject_BSScriptVariable(Variable* variable, ObjectTypeInfo** object);
+int BSScript_Object_DecRef(ObjectTypeInfo* object);
+void BSScript_Object_dtor(ObjectTypeInfo* object);
 void MemoryManager_UpdateInitState(void* heap, int* state);
 void MemoryManager_Deallocate(void* heap, void* memory, bool flag);
 
 // Drops one reference and frees the object when it was the last.
-inline void ReleaseObject(RefCounted* object)
+inline void ReleaseObject(ObjectTypeInfo* object)
 {
     if (object != 0) {
         if (BSScript_Object_DecRef(object) == 0) {
@@ -4264,7 +4264,7 @@ Variable BSScript_Internal_CreateVarFromValue_BGSLocation_BGSGameScriptBasicEven
 {
     Variable result;
     if (name != 0) {
-        RefCounted* owner = 0;
+        ObjectTypeInfo* owner = 0;
         TypeDesc buffer;
         TypeDesc one;
         TypeDesc* source;
@@ -4278,7 +4278,7 @@ Variable BSScript_Internal_CreateVarFromValue_BGSLocation_BGSGameScriptBasicEven
         if (owner != 0)
             owner->DecRef();
         Info* info = BSScript_TypeInfo_GetObjectTypeInfo(&type);
-        RefCounted* pnewObj = 0;
+        ObjectTypeInfo* pnewObj = 0;
         void* handle = arVM->slot_33()->slot_07(0x6b, name);
         void* key = BSFixedString_QString(&info->field_10);
         if (!arVM->slot_1f(handle, key, 0, &pnewObj, false)) {
@@ -4566,13 +4566,13 @@ struct IObjectHandlePolicy {
 
 struct Registry {
     virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual void Unk20();
-    virtual void Unk28();
-    virtual void Unk30();
-    virtual void Unk38();
+    virtual void SetLoader();
+    virtual void SetLinkedCallback();
+    virtual void Update();
+    virtual void UpdateTasklets();
+    virtual void SetOverstressed();
+    virtual void IsCompletelyFrozen();
+    virtual void RegisterObjectType();
     virtual void Unk40();
     virtual void Unk48();
     virtual void Unk50();
@@ -4622,8 +4622,8 @@ void BSScript_Internal_BindCObject_TESForm_BGSGameScriptBasicEventHandler(Owner*
 namespace ns_BSScript_Internal_BindCObject_BGSMod_Attachment_Mod {
 // src: reasoned from the code. Reference-counted payload: the vtable pointer sits at +0,
 // the atomic reference count at +0x08 and the value the source validates at +0x10.
-struct Payload {
-    virtual ~Payload();
+struct ObjectTypeInfo {
+    virtual ~ObjectTypeInfo();
     volatile long references;   // +0x08
     int pad0c;
     void* value;                // +0x10
@@ -4632,7 +4632,7 @@ struct Payload {
 // src: reasoned from the code. The owner's link keeps the payload pointer at +0x08.
 struct PayloadLink {
     void* unk00;
-    Payload* payload;           // +0x08
+    ObjectTypeInfo* payload;           // +0x08
 };
 
 // src: reasoned from the code. Resolver: slot 1 accepts an id plus a payload handle,
@@ -4715,7 +4715,7 @@ void BSScript_Internal_BindCObject_BGSMod_Attachment_Mod(PayloadLink** self, voi
                    IVirtualMachine* arVM)
 {
     int id = 0;
-    Payload* held = 0;
+    ObjectTypeInfo* held = 0;
     if ((*self)->payload) {
         held = (*self)->payload;
         _InterlockedIncrement(&held->references);
@@ -4874,13 +4874,13 @@ struct Wrapper
 struct IObjectHandlePolicy
 {
     virtual void slot_00();
-    virtual bool slot_08(uint32_t value, void* item);
-    virtual void slot_10();
-    virtual void slot_18();
-    virtual void slot_20();
-    virtual void slot_28();
-    virtual void* slot_30();
-    virtual void* slot_38(uint32_t size, void* owner);
+    virtual bool HandleIsType(uint32_t value, void* item);
+    virtual void GetHandleType();
+    virtual void IsHandleLoaded();
+    virtual void IsHandleObjectAvailable();
+    virtual void ShouldAttemptToCleanHandle();
+    virtual void* EmptyHandle();
+    virtual void* GetHandleForObject(uint32_t size, void* owner);
 };
 
 struct Registry;
@@ -4889,56 +4889,56 @@ extern void BSScript_ObjectBindPolicy_BindObject(Registry* registry, void* owner
 struct IVirtualMachine
 {
     virtual void slot_00();
-    virtual void slot_08();
-    virtual void slot_10();
-    virtual void slot_18();
-    virtual void slot_20();
-    virtual void slot_28();
-    virtual void slot_30();
-    virtual void slot_38();
+    virtual void SetLoader();
+    virtual void SetLinkedCallback();
+    virtual void Update();
+    virtual void UpdateTasklets();
+    virtual void SetOverstressed();
+    virtual void IsCompletelyFrozen();
+    virtual void RegisterObjectType();
     virtual void slot_40();
     virtual void slot_48();
     virtual void slot_50();
     virtual void slot_58();
-    virtual bool slot_60(void* key, uint32_t* result);
-    virtual void slot_68();
-    virtual void slot_70();
-    virtual void slot_78();
-    virtual void slot_80();
-    virtual void slot_88();
-    virtual void slot_90();
-    virtual void slot_98();
-    virtual void slot_a0();
-    virtual void slot_a8();
+    virtual bool GetTypeIDForScriptObject(void* key, uint32_t* result);
+    virtual void GetScriptObjectsWithATypeID();
+    virtual void GetParentNativeType();
+    virtual void TypeIsValid();
+    virtual void ReloadType();
+    virtual void TasksToJobs();
+    virtual void CalculateFullReloadList();
+    virtual void GetScriptStructType();
+    virtual void GetScriptStructTypeNoLoad();
+    virtual void GetChildStructTypes();
     virtual void slot_b0();
     virtual void slot_b8();
-    virtual void slot_c0();
+    virtual void CreateStruct();
     virtual void slot_c8();
     virtual void slot_d0();
-    virtual void slot_d8();
+    virtual void BindNativeMethod();
     virtual void slot_e0();
     virtual void slot_e8();
-    virtual void slot_f0();
-    virtual void slot_f8();
-    virtual void slot_100();
-    virtual void slot_108();
-    virtual void slot_110();
-    virtual void slot_118();
-    virtual void slot_120();
+    virtual void ForEachBoundObject();
+    virtual void FindBoundObject();
+    virtual void MoveBoundObjects();
+    virtual void ResetAllBoundObjects();
+    virtual void CastObject();
+    virtual void SetPropertyValue();
+    virtual void GetPropertyValue();
     virtual void slot_128();
     virtual void slot_130();
-    virtual void slot_138();
-    virtual void slot_140();
-    virtual void slot_148();
-    virtual void slot_150();
-    virtual void slot_158();
-    virtual void slot_160();
+    virtual void HandleImplementsEvent();
+    virtual void AddEventRelay();
+    virtual void RemoveEventRelay();
+    virtual void RemoveAllEventRelays();
+    virtual void SendEvent();
+    virtual void DispatchStaticCall();
     virtual void slot_168();
     virtual void slot_170();
-    virtual void slot_178();
-    virtual void slot_180();
-    virtual void slot_188();
-    virtual void slot_190();
+    virtual void DispatchUnboundMethodCall();
+    virtual void IsWaitingOnLatent();
+    virtual void ReturnFromLatent();
+    virtual void GetErrorLogger();
     virtual void slot_198();
     virtual void slot_1a0();
     virtual Registry* slot_1a8();
@@ -4953,9 +4953,9 @@ void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptBasicEventHandler(
         shared = wrapper->node->pType;
         _InterlockedIncrement(reinterpret_cast<long*>(&shared->uiRefCount));
     }
-    if (arVM->slot_60(&shared->field_10, &value)) {
-        void* item = akHandlePolicy->slot_38(0x40, akCObj);
-        if (akHandlePolicy->slot_08(value, item) || item == akHandlePolicy->slot_30()) {
+    if (arVM->GetTypeIDForScriptObject(&shared->field_10, &value)) {
+        void* item = akHandlePolicy->GetHandleForObject(0x40, akCObj);
+        if (akHandlePolicy->HandleIsType(value, item) || item == akHandlePolicy->EmptyHandle()) {
             BSScript_ObjectBindPolicy_BindObject(arVM->slot_1a8(), wrapper, item);
         }
     }
@@ -4971,17 +4971,17 @@ void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptBasicEventHandler(
 namespace ns_BSScript_Internal_BindCObject_ActorValueInfo_BGSGameScriptBasicEventHandler {
 // src: reasoned from the code. Reference-counted payload: the vtable pointer sits at +0,
 // the atomic reference count at +0x08 and the value the source validates at +0x10.
-struct Payload {
-    virtual ~Payload();
+struct ObjectTypeInfo {
+    virtual ~ObjectTypeInfo();
     volatile long references;   // +0x08
     int pad0c;
-    void* value;                // +0x10
+    void* sName;                // +0x10
 };
 
 // src: reasoned from the code. The owner's link keeps the payload pointer at +0x08.
 struct PayloadLink {
     void* unk00;
-    Payload* payload;           // +0x08
+    ObjectTypeInfo* payload;           // +0x08
 };
 
 // src: reasoned from the code. Resolver: slot 1 accepts an id plus a payload handle,
@@ -5064,13 +5064,13 @@ void BSScript_Internal_BindCObject_ActorValueInfo_BGSGameScriptBasicEventHandler
                    IVirtualMachine* arVM)
 {
     int id = 0;
-    Payload* held = 0;
+    ObjectTypeInfo* held = 0;
     if ((*self)->payload) {
         held = (*self)->payload;
         _InterlockedIncrement(&held->references);
     }
 
-    if (arVM->vm12(&held->value, &id)) {
+    if (arVM->vm12(&held->sName, &id)) {
         void* handle = akHandlePolicy->vm07(0x62, akCObj);
         if (akHandlePolicy->vm01(id, handle) || handle == akHandlePolicy->vm06()) {
             BSScript_ObjectBindPolicy_BindObject(arVM->vm53(), self, handle);
@@ -5087,17 +5087,17 @@ void BSScript_Internal_BindCObject_ActorValueInfo_BGSGameScriptBasicEventHandler
 namespace ns_BSScript_Internal_BindCObject_BGSKeyword_BGSGameScriptBasicEventHandler {
 // src: reasoned from the code. Reference-counted payload: the vtable pointer sits at +0,
 // the atomic reference count at +0x08 and the value the source validates at +0x10.
-struct Payload {
-    virtual ~Payload();
+struct ObjectTypeInfo {
+    virtual ~ObjectTypeInfo();
     volatile long references;   // +0x08
     int pad0c;
-    void* value;                // +0x10
+    void* sName;                // +0x10
 };
 
 // src: reasoned from the code. The owner's link keeps the payload pointer at +0x08.
 struct PayloadLink {
     void* unk00;
-    Payload* payload;           // +0x08
+    ObjectTypeInfo* payload;           // +0x08
 };
 
 // src: reasoned from the code. Resolver: slot 1 accepts an id plus a payload handle,
@@ -5180,13 +5180,13 @@ void BSScript_Internal_BindCObject_BGSKeyword_BGSGameScriptBasicEventHandler(Pay
                    IVirtualMachine* arVM)
 {
     int id = 0;
-    Payload* held = 0;
+    ObjectTypeInfo* held = 0;
     if ((*self)->payload) {
         held = (*self)->payload;
         _InterlockedIncrement(&held->references);
     }
 
-    if (arVM->vm12(&held->value, &id)) {
+    if (arVM->vm12(&held->sName, &id)) {
         void* handle = akHandlePolicy->vm07(0x4, akCObj);
         if (akHandlePolicy->vm01(id, handle) || handle == akHandlePolicy->vm06()) {
             BSScript_ObjectBindPolicy_BindObject(arVM->vm53(), self, handle);
@@ -8775,10 +8775,10 @@ void MemoryManager_UpdateInitState(int*, int*);
 class FuncImpl {
 public:
     virtual ~FuncImpl();
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void vd();
+    virtual void _Move();
+    virtual void _Do_call();
+    virtual void _Target_type();
+    virtual void _Delete_this();
     virtual void v3(int);
 
     void std_Func_impl_Delete_this_lambda_184a234d(bool flag);

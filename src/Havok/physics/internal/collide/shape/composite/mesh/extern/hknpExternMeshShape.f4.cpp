@@ -547,7 +547,7 @@ struct hknpCollisionFilterData {
     unsigned long long m_userData;
 };
 
-struct hknpMaterialFilter {
+struct hknpShapeTagCodec {
     virtual void u0();
     virtual void u1();
     virtual void u2();
@@ -570,7 +570,7 @@ struct hknpFilterInput {
     __forceinline hknpFilterInput() : m_materialId(0xffff), m_collisionFilterInfo(0), m_userData(0) {}
 };
 
-struct hknpCollisionFilterObj {
+struct hknpCollisionFilter {
     virtual void u0();
     virtual void u1();
     virtual void u2();
@@ -580,7 +580,7 @@ struct hknpCollisionFilterObj {
 };
 
 struct hknpCollisionFilterContext {
-    hknpCollisionFilterObj* m_filter;
+    hknpCollisionFilter* m_filter;
     hknpCollisionFilterData m_filterData;
 };
 
@@ -645,7 +645,7 @@ namespace hknpExternMeshShapeInternals {
         const hknpCollisionFilterContext* m_collisionFilter;
         const hknpQueryTarget* m_queryTarget;
         const hknpQueryTarget* m_hitTarget;
-        hknpMaterialFilter* m_materialFilter;
+        hknpShapeTagCodec* m_materialFilter;
         const hknpCollisionFilterData* m_defaultFilterData;
         COLLECTOR* m_collector;
 

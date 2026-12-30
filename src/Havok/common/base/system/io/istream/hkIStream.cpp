@@ -58,7 +58,7 @@ void* hkIstream_ctor_hkStreamReader(hkIstream* apArg1, hkStreamReader* sb)
 namespace ns_hkIstream_ctor_int {
 struct hkIstream;
 struct Object2;
-struct Object3;
+struct hkMemoryAllocator;
 
 class hkStreamReader;
 struct hkIstream
@@ -72,13 +72,13 @@ struct hkIstream
 struct Object2
 {
     uint8_t pad0[0x58];
-    Object3* m58; // +0x58
+    hkMemoryAllocator* m58; // +0x58
 };
 
-struct Object3
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void* vf1(int);
+    virtual void* blockAlloc(int);
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
@@ -111,7 +111,7 @@ hkIstream* hkIstream_ctor_int(hkIstream* apArg1, void* mem, int memSize)
     (&apArg1->m0)[0] = hkIstream_vftable;
     apArg1->m_streamReader = 0;
     Object2* result = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    void* result2 = result->m58->vf1(0 + 0x28);
+    void* result2 = result->m58->blockAlloc(0 + 0x28);
     void* value4 = 0;
     if (result2 != 0)
     {
@@ -132,7 +132,7 @@ namespace ns_hkIstream_ctor_hkMemoryTrack {
 class hkMemoryTrack;
 struct hkIstream;
 struct Object2;
-struct Object3;
+struct hkMemoryAllocator;
 
 struct hkIstream
 {
@@ -145,13 +145,13 @@ struct hkIstream
 struct Object2
 {
     uint8_t pad0[0x58];
-    Object3* m58;
+    hkMemoryAllocator* m58;
 };
 
-struct Object3
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void* vf1(int);
+    virtual void* blockAlloc(int);
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
@@ -184,7 +184,7 @@ hkIstream* hkIstream_ctor_hkMemoryTrack(hkIstream* apArg1, void* track)
     (&apArg1->m0)[0] = hkIstream_vftable;
     apArg1->m_streamReader = 0;
     Object2* result = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    void* result2 = result->m58->vf1(0x28);
+    void* result2 = result->m58->blockAlloc(0x28);
     void* value4 = 0;
     if (result2 != 0)
     {
@@ -252,24 +252,24 @@ struct Result {
     uint8_t value;
 };
 
-struct Provider {
+struct hkStreamReader {
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual Result* unk20(Result* out);
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual Result* isOk(Result* out);
 };
 
 struct Holder {
     uint64_t unk00;
     uint64_t unk08;
-    Provider* provider;
+    hkStreamReader* provider;
 };
 
 Result* hkIstream_isOk(Holder* holder, Result* out) {
-    Provider* provider = holder->provider;
+    hkStreamReader* provider = holder->provider;
     if (provider != 0) {
-        provider->unk20(out);
+        provider->isOk(out);
     } else {
         out->value = 0;
     }
@@ -343,28 +343,28 @@ hkIstream& hkIstream::operator>>(hkBool& b)  // src: PC_PDB_2019 0x1417c9760
 // @f4 0x1417c9870
 namespace ns_hkIstream_operator_shr_char {
 struct Object;
-struct Object2;
+struct hkStreamReader;
 
 struct Object
 {
     uint8_t pad0[0x10];
-    Object2* m10; // +0x10
+    hkStreamReader* m10; // +0x10
 };
 
-struct Object2
+struct hkStreamReader
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5(void*, int);
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void isOk();
+    virtual void read(void*, int);
 };
 
 
 void* hkIstream_operator_shr_char(Object* apArg1, void* c)
 {
-    apArg1->m10->vf5(c, 1);
+    apArg1->m10->read(c, 1);
     return apArg1;
 }
 }   // namespace ns_hkIstream_operator_shr_char
@@ -906,7 +906,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -916,7 +916,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hkMemoryStreamReader_operator_new(unsigned long long nbytes)
@@ -936,7 +936,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -946,7 +946,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hkMemoryTrackStreamReader_operator_new(unsigned long long nbytes)

@@ -100,7 +100,7 @@ void hknpRagdollData::checkConsistency() const
 // @f4 0x1418dc000
 namespace ns_hknpRagdoll_dtor {
 struct hknpRagdoll;
-struct Object2;
+struct hkMemoryAllocator;
 
 class hkaSkeleton;
 struct hknpRagdoll
@@ -113,13 +113,13 @@ struct hknpRagdoll
     int m_boneToBodyMap_m_capacityAndFlags; // +0x54
 };
 
-struct Object2
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4(void*, int);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void*, int);
 };
 
 extern unsigned char hknpRagdoll_vftable[];
@@ -152,7 +152,7 @@ void hknpRagdoll_dtor(hknpRagdoll* apArg1)
     apArg1->m_boneToBodyMap_m_size = 0;
     if (value >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_boneToBodyMap_m_data, (value & 0x3fffffff) * 4);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_boneToBodyMap_m_data, (value & 0x3fffffff) * 4);
     }
     apArg1->m_boneToBodyMap_m_data = 0;
     (&apArg1->m_boneToBodyMap_m_capacityAndFlags)[0] = 0x80000000;
@@ -660,7 +660,7 @@ void hkArrayUtil::constructWithArray<hknpConstraintCinfo>(
 // @f4 0x1418dd310
 namespace ns_hknpRagdollData_dtor {
 struct hknpRagdollData;
-struct Object2;
+struct hkMemoryAllocator;
 
 class hkaSkeleton;
 struct hknpRagdollData
@@ -672,13 +672,13 @@ struct hknpRagdollData
     int m_boneToBodyMap_m_capacityAndFlags; // +0x8c
 };
 
-struct Object2
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4(void*, int);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void*, int);
 };
 
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
@@ -709,7 +709,7 @@ void hknpRagdollData_dtor(hknpRagdollData* apArg1)
     apArg1->m_boneToBodyMap_m_size = 0;
     if (value >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_boneToBodyMap_m_data, (value & 0x3fffffff) * 4);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_boneToBodyMap_m_data, (value & 0x3fffffff) * 4);
     }
     apArg1->m_boneToBodyMap_m_data = 0;
     (&apArg1->m_boneToBodyMap_m_capacityAndFlags)[0] = 0x80000000;
@@ -1259,15 +1259,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hknpRagdoll_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -1288,15 +1288,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hknpRagdollData_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -1414,25 +1414,25 @@ HashSlot* hkArrayBase_hknpConstraintCinfo_reserve(HashTable* table, HashSlot* sl
 namespace ns_hkArrayBase_hkRefPtr_hkReferencedObject_copy {
 // src: PC_PDB_2019 0x1418ddf60
 
-struct hkRefObj {
+struct hkReferencedObject {
     virtual void v0();
     virtual void v1();
-    virtual void v2();
+    virtual void getClassType();
     virtual void destroy();
     union {
         struct {
             uint16_t refCount;
             uint16_t memSizeAndFlags;
         };
-        long combined;
+        long m_memSizeAndRefCount;
     };
 
     void addReference() const {
         if (memSizeAndFlags != 0) {
             for (;;) {
-                long oldVal = combined;
+                long oldVal = m_memSizeAndRefCount;
                 long newVal = (oldVal & 0xFFFF0000) | ((oldVal + 1) & 0xFFFF);
-                if (_InterlockedCompareExchange(const_cast<long*>(&combined), newVal, oldVal) == oldVal) {
+                if (_InterlockedCompareExchange(const_cast<long*>(&m_memSizeAndRefCount), newVal, oldVal) == oldVal) {
                     break;
                 }
             }
@@ -1442,11 +1442,11 @@ struct hkRefObj {
     void removeReference() const {
         if (memSizeAndFlags != 0) {
             for (;;) {
-                long oldVal = combined;
+                long oldVal = m_memSizeAndRefCount;
                 long newVal = (oldVal & 0xFFFF0000) | ((oldVal - 1) & 0xFFFF);
-                if (_InterlockedCompareExchange(const_cast<long*>(&combined), newVal, oldVal) == oldVal) {
+                if (_InterlockedCompareExchange(const_cast<long*>(&m_memSizeAndRefCount), newVal, oldVal) == oldVal) {
                     if (static_cast<uint16_t>(newVal) == 0) {
-                        const_cast<hkRefObj*>(this)->destroy();
+                        const_cast<hkReferencedObject*>(this)->destroy();
                     }
                     break;
                 }
@@ -1456,7 +1456,7 @@ struct hkRefObj {
 };
 
 struct hkRefPtr {
-    const hkRefObj* m_pntr;
+    const hkReferencedObject* m_pntr;
     void operator=(const hkRefPtr& other) {
         if (other.m_pntr) {
             other.m_pntr->addReference();

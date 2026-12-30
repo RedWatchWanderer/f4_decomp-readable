@@ -150,15 +150,15 @@ void cleanupLoadedObjecthkbStateMachineProspectiveTransitionInfo() {
 
 // @f4 0x141de72f0
 namespace ns_cleanupLoadedObjecthkbStateMachineTransitionInfoArray {
-struct Object;
+struct TransitionInfoArray;
 
-struct Object
+struct TransitionInfoArray
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthkbStateMachineTransitionInfoArray(Object* p)
+void cleanupLoadedObjecthkbStateMachineTransitionInfoArray(TransitionInfoArray* p)
 {
     p->vf0(0);
 }
@@ -205,14 +205,14 @@ void finishLoadedObjecthkbStateMachineEventPropertyArray(void* p)
 namespace ns_cleanupLoadedObjecthkbStateMachineEventPropertyArray {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct EventPropertyArray;
 
-struct Object
+struct EventPropertyArray
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbStateMachineEventPropertyArray(Object* p)
+void cleanupLoadedObjecthkbStateMachineEventPropertyArray(EventPropertyArray* p)
 {
     p->vf0(0);
 }
@@ -230,15 +230,15 @@ void* getVtablehkbStateMachineEventPropertyArray()
 
 // @f4 0x141de73a0
 namespace ns_cleanupLoadedObjecthkbStateMachineStateInfo {
-struct Object;
+struct StateInfo;
 
-struct Object
+struct StateInfo
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthkbStateMachineStateInfo(Object* p)
+void cleanupLoadedObjecthkbStateMachineStateInfo(StateInfo* p)
 {
     p->vf0(0);
 }
@@ -308,15 +308,15 @@ void finishLoadedObjecthkbStateMachine(void* p)
 
 // @f4 0x141de7450
 namespace ns_cleanupLoadedObjecthkbStateMachine {
-struct Object;
+struct hkbStateMachine;
 
-struct Object
+struct hkbStateMachine
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthkbStateMachine(Object* p)
+void cleanupLoadedObjecthkbStateMachine(hkbStateMachine* p)
 {
     p->vf0(0);
 }

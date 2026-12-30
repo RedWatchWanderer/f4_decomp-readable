@@ -21,14 +21,14 @@ void finishLoadedObjecthkbExtractRagdollPoseModifier(void* apThis)
 namespace ns_cleanupLoadedObjecthkbExtractRagdollPoseModifier {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkbExtractRagdollPoseModifier;
 
-struct Object
+struct hkbExtractRagdollPoseModifier
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbExtractRagdollPoseModifier(Object* p)
+void cleanupLoadedObjecthkbExtractRagdollPoseModifier(hkbExtractRagdollPoseModifier* p)
 {
     p->vf0(0);
 }

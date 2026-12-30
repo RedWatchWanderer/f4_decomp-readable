@@ -22,11 +22,11 @@ struct ThreadData
     void* unk58;
 };
 
-struct Allocator
+struct hkMemoryAllocator
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10(void* object, uint32_t size);
+    virtual void blockAlloc();
+    virtual void blockFree(void* object, uint32_t size);
 };
 
 void hkcdStaticTree_DefaultTreeStorage4_operator_delete(void* p)
@@ -35,8 +35,8 @@ void hkcdStaticTree_DefaultTreeStorage4_operator_delete(void* p)
     {
         void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         ThreadData* threadData = (ThreadData*)tls;
-        Allocator* allocator = (Allocator*)threadData->unk58;
-        allocator->unk10(p, 0x30);
+        hkMemoryAllocator* allocator = (hkMemoryAllocator*)threadData->unk58;
+        allocator->blockFree(p, 0x30);
     }
 }
 }   // namespace ns_hkcdStaticTree_DefaultTreeStorage4_operator_delete
@@ -55,11 +55,11 @@ struct ThreadData
     void* unk58;
 };
 
-struct Allocator
+struct hkMemoryAllocator
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10(void* object, uint32_t size);
+    virtual void blockAlloc();
+    virtual void blockFree(void* object, uint32_t size);
 };
 
 void hkcdStaticTree_DefaultTreeStorage5_operator_delete(void* p)
@@ -68,8 +68,8 @@ void hkcdStaticTree_DefaultTreeStorage5_operator_delete(void* p)
     {
         void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         ThreadData* threadData = (ThreadData*)tls;
-        Allocator* allocator = (Allocator*)threadData->unk58;
-        allocator->unk10(p, 0x30);
+        hkMemoryAllocator* allocator = (hkMemoryAllocator*)threadData->unk58;
+        allocator->blockFree(p, 0x30);
     }
 }
 }   // namespace ns_hkcdStaticTree_DefaultTreeStorage5_operator_delete
@@ -88,11 +88,11 @@ struct ThreadData
     void* unk58;
 };
 
-struct Allocator
+struct hkMemoryAllocator
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10(void* object, uint32_t size);
+    virtual void blockAlloc();
+    virtual void blockFree(void* object, uint32_t size);
 };
 
 void hkcdStaticTree_DefaultTreeStorage6_operator_delete(void* p)
@@ -101,15 +101,15 @@ void hkcdStaticTree_DefaultTreeStorage6_operator_delete(void* p)
     {
         void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         ThreadData* threadData = (ThreadData*)tls;
-        Allocator* allocator = (Allocator*)threadData->unk58;
-        allocator->unk10(p, 0x30);
+        hkMemoryAllocator* allocator = (hkMemoryAllocator*)threadData->unk58;
+        allocator->blockFree(p, 0x30);
     }
 }
 }   // namespace ns_hkcdStaticTree_DefaultTreeStorage6_operator_delete
 
 // @f4 0x141a600c0
 namespace ns_hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage32_scalar_deleting_dtor {
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -118,7 +118,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-extern Allocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 ValueBuffer* hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage32_scalar_deleting_dtor(ValueBuffer* buffer)
 {
@@ -127,7 +127,7 @@ ValueBuffer* hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage32_scalar_deleting
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 32;
-        Allocator* allocator = &hkContainerHeapAllocator_s_alloc;
+        hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
         allocator->Deallocate(buffer->data, bytes);
     }
     buffer->data = 0;
@@ -138,7 +138,7 @@ ValueBuffer* hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage32_scalar_deleting
 
 // @f4 0x141a60110
 namespace ns_hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage4_scalar_deleting_dtor {
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -147,7 +147,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-extern Allocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 ValueBuffer* hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage4_scalar_deleting_dtor(ValueBuffer* buffer)
 {
@@ -156,7 +156,7 @@ ValueBuffer* hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage4_scalar_deleting_
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
-        Allocator* allocator = &hkContainerHeapAllocator_s_alloc;
+        hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
         allocator->Deallocate(buffer->data, bytes);
     }
     buffer->data = 0;
@@ -253,16 +253,16 @@ template void* hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>::clearAndDe
 
 // @f4 0x141a601b0
 namespace ns_hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage6_scalar_deleting_dtor {
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
-extern Allocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 struct SmallBuffer {
     void* data;
@@ -277,8 +277,8 @@ SmallBuffer* hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage6_scalar_deleting_
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 6;
-        Allocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->unk20(buffer->data, bytes);
+        hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
+        allocator->bufFree(buffer->data, bytes);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -420,7 +420,7 @@ DefaultTreeStorage4* hkcdStaticTree_DefaultTreeStorage4_scalar_deleting_dtor(Def
 // @f4 0x141a60300
 namespace ns_hkcdStaticTree_DefaultTreeStorage5_scalar_deleting_dtor {
 struct DefaultTreeStorage5;
-struct Object2;
+struct hkMemoryAllocator;
 struct Object3;
 struct Object4;
 
@@ -431,13 +431,13 @@ struct DefaultTreeStorage5
     int m_nodes_m_capacityAndFlags; // +0xc
 };
 
-struct Object2
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4(void*, int);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void*, int);
 };
 
 struct Object3
@@ -449,8 +449,8 @@ struct Object3
 struct Object4
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2(DefaultTreeStorage5*, int);
+    virtual void blockAlloc();
+    virtual void blockFree(DefaultTreeStorage5*, int);
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
@@ -463,14 +463,14 @@ DefaultTreeStorage5* hkcdStaticTree_DefaultTreeStorage5_scalar_deleting_dtor(Def
     apArg1->m_nodes_m_size = 0;
     if (value >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_nodes_m_data, (value & 0x3fffffff) + (value & 0x3fffffff) * 4);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_nodes_m_data, (value & 0x3fffffff) + (value & 0x3fffffff) * 4);
     }
     apArg1->m_nodes_m_data = 0;
     apArg1->m_nodes_m_capacityAndFlags = 0x80000000;
     if ((apArg2 & 1) != 0)
     {
         Object3* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        result2->m58->vf2(apArg1, 0x30);
+        result2->m58->blockFree(apArg1, 0x30);
     }
     return apArg1;
 }
@@ -481,13 +481,13 @@ namespace ns_hkcdStaticTree_DefaultTreeStorage6_scalar_deleting_dtor {
 // src: RTTI
 class Allocator;
 
-class LocalAllocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 extern Allocator hkContainerHeapAllocator_s_alloc;
@@ -511,8 +511,8 @@ struct TlsHolder {
 class TlsObject {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10(void* block, uint32_t size);
+    virtual void blockAlloc();
+    virtual void blockFree(void* block, uint32_t size);
 };
 
 struct DefaultTreeStorage6 {
@@ -528,8 +528,8 @@ DefaultTreeStorage6* hkcdStaticTree_DefaultTreeStorage6_scalar_deleting_dtor(Def
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 6;
-        LocalAllocator* allocator = reinterpret_cast<LocalAllocator*>(reinterpret_cast<uint32_t*>(&hkContainerHeapAllocator_s_alloc));
-        allocator->unk20(buffer->m_nodes_m_data, bytes);
+        hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(reinterpret_cast<uint32_t*>(&hkContainerHeapAllocator_s_alloc));
+        allocator->bufFree(buffer->m_nodes_m_data, bytes);
     }
     buffer->m_nodes_m_data = 0;
     buffer->m_nodes_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
@@ -538,7 +538,7 @@ DefaultTreeStorage6* hkcdStaticTree_DefaultTreeStorage6_scalar_deleting_dtor(Def
     {
         TlsHolder* holder = static_cast<TlsHolder*>(TlsGetValue((*reinterpret_cast<DWORD*>(&hkMemoryRouter_s_memoryRouter))));
         TlsObject* object = static_cast<TlsObject*>(holder->unk58);
-        object->unk10(buffer, 0x30);
+        object->blockFree(buffer, 0x30);
     }
 
     return buffer;

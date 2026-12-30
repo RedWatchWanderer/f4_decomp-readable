@@ -2751,7 +2751,7 @@ class TransformerBase
 {
 public:
     virtual void unknown000();
-    virtual void unknown008(VertexType* element, uint8_t* field);
+    virtual void Transform(VertexType* element, uint8_t* field);
 };
 
 class StrokeSorter
@@ -2770,7 +2770,7 @@ void StrokeSorter::Scaleform_Render_StrokeSorter_Transform_TransformerBase(Trans
     for (uint64_t index = 0; index < count; ++index)
     {
         VertexType* element = &pages[index >> 4][index & 0xf];
-        tr->unknown008(element, element->unknown004);
+        tr->Transform(element, element->unknown004);
     }
 }
 }   // namespace ns_Scaleform_Render_StrokeSorter_Transform_TransformerBase

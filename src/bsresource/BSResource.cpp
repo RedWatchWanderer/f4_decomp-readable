@@ -298,7 +298,7 @@ void BSResource_UnregisterLocation(void* apLocation)
 // @f4 0x141b7d210
 namespace ns_BSResource_UnmountGlobalLocations {
 // src: reasoned; the global at 0x145c07eb8 (an enable flag at +8, vtable slot 2 runs it)
-class Runner {
+class Location {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -306,12 +306,12 @@ public:
     bool enabled;  // 08
 };
 
-extern Runner* BSTSingletonSDMBase_pinstanceS_GlobalLocations;
+extern Location* BSTSingletonSDMBase_pinstanceS_GlobalLocations;
 
 // src: reasoned; runs the global runner (slot 2) when it is enabled. Name unknown.
 void BSResource_UnmountGlobalLocations()
 {
-    Runner* runner = BSTSingletonSDMBase_pinstanceS_GlobalLocations;
+    Location* runner = BSTSingletonSDMBase_pinstanceS_GlobalLocations;
     if (runner->enabled) {
         runner->Slot02();
     }
@@ -721,7 +721,7 @@ struct Context {
     uint64_t unk38;
 };
 
-struct VisitorView {
+struct Location {
     virtual void unk00();
     virtual void unk08();
     virtual void LocalUnk10();
@@ -741,7 +741,7 @@ void BSResource_RegisterPrefix(void* apPrefixText, void* apPrefixSkip, void* apO
     BSResource_SDirectory2_GetWriter(&locs.child);
     locs.unk30 = apPrefixSkip;
     locs.unk38 = BSTSingletonImplicit_BSResource_RemapTable_QInstance();
-    ((VisitorView*)&locs)->visit(apPrefixText, &locs.unk20);
+    ((Location*)&locs)->visit(apPrefixText, &locs.unk20);
     locs.unk20 = &BSResource_RegisterPrefix_Traverser_vftable;
     BSResource_SDirectory2_HandlePolicy_ReleaseWriter(locs.child);
     locs.unk20 = &BSResource_LocationTraverser_vftable;
@@ -2616,7 +2616,7 @@ void BSResource_GlobalPaths_Traverse_BSResource_GetInfoFunctor(GlobalPaths* sour
 
 // @f4 0x141b7f650
 namespace ns_BSResource_LocationTree_Traverse_BSResource_GetInfoFunctor {
-struct VObject {
+struct Location {
     virtual void Unk_00();
     virtual void Unk_01();
     virtual void Unk_02();
@@ -2628,11 +2628,11 @@ struct VObject {
 };
 struct VObject2 {
     virtual void Unk_00();
-    virtual void Unk_01();
-    virtual void Unk_02();
-    virtual void Unk_03();
-    virtual void Unk_04();
-    virtual void Unk_05();
+    virtual void DoMount();
+    virtual void DoUnmount();
+    virtual void DoCreateStream();
+    virtual void DoCreateAsyncStream();
+    virtual void DoTraversePrefix();
     virtual void Unk_06();
     virtual __int64 Unk_07(__int64, __int64, __int64);
 };
@@ -2646,7 +2646,7 @@ __int64 BSResource_LocationTree_Traverse_BSResource_GetInfoFunctor(__int64 obj, 
     ptr = *(__int64*)(obj + 0x10);
     result = 0;
     if (ptr != 0) {
-        result = ((VObject*)ptr)->Unk_07(apPath, *(__int64*)arFunctor, *(__int64*)(arFunctor + 8));
+        result = ((Location*)ptr)->Unk_07(apPath, *(__int64*)arFunctor, *(__int64*)(arFunctor + 8));
         if ((unsigned int)result == 0) return result;
     }
     ptr2 = *(__int64*)(obj + 0x18);
@@ -2815,7 +2815,7 @@ int BSResource_GlobalPaths_Traverse_BSResource_GetInfoLocationFunctor(GlobalPath
 
 // @f4 0x141b7f810
 namespace ns_BSResource_LocationTree_Traverse_BSResource_GetInfoLocationFunctor {
-struct VObject {
+struct Location {
     virtual void Unk_00();
     virtual void Unk_01();
     virtual void Unk_02();
@@ -2826,11 +2826,11 @@ struct VObject {
 };
 struct VObject2 {
     virtual void Unk_00();
-    virtual void Unk_01();
-    virtual void Unk_02();
-    virtual void Unk_03();
-    virtual void Unk_04();
-    virtual void Unk_05();
+    virtual void DoMount();
+    virtual void DoUnmount();
+    virtual void DoCreateStream();
+    virtual void DoCreateAsyncStream();
+    virtual void DoTraversePrefix();
     virtual __int64 Unk_06(__int64, __int64, __int64);
 };
 
@@ -2843,7 +2843,7 @@ __int64 BSResource_LocationTree_Traverse_BSResource_GetInfoLocationFunctor(__int
     ptr = *(__int64*)(obj + 0x10);
     result = 0;
     if (ptr != 0) {
-        result = ((VObject*)ptr)->Unk_06(apPath, *(__int64*)arFunctor, *(__int64*)(arFunctor + 8));
+        result = ((Location*)ptr)->Unk_06(apPath, *(__int64*)arFunctor, *(__int64*)(arFunctor + 8));
         if ((unsigned int)result == 0) return result;
     }
     ptr2 = *(__int64*)(obj + 0x18);
@@ -4447,7 +4447,7 @@ void BSResource_LocationTree_DoCreateStream(uint64_t object, uint64_t apPath, ui
 namespace ns_BSResource_GlobalPaths_DoDelete {
 extern char* BSFixedString_QString(void* slot);
 
-struct FileSystem {
+struct Location {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
@@ -4468,11 +4468,11 @@ void BSResource_GlobalPaths_DoDelete(void* self, char* apPath) {
         char* path = BSFixedString_QString(entries + i);
         strcpy_s(buffer, 260, path);
         strcat_s(buffer, 260, apPath);
-        ok = reinterpret_cast<FileSystem*>(*reinterpret_cast<void**>(static_cast<char*>(self) + 0x30))->Method(buffer);
+        ok = reinterpret_cast<Location*>(*reinterpret_cast<void**>(static_cast<char*>(self) + 0x30))->Method(buffer);
         ++i;
     }
     if (ok) {
-        reinterpret_cast<FileSystem*>(*reinterpret_cast<void**>(static_cast<char*>(self) + 0x30))->Method(apPath);
+        reinterpret_cast<Location*>(*reinterpret_cast<void**>(static_cast<char*>(self) + 0x30))->Method(apPath);
     }
 }
 }   // namespace ns_BSResource_GlobalPaths_DoDelete
@@ -4773,7 +4773,7 @@ struct TableEntry {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSResource_IEntryDB_BSResource_2(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
@@ -5087,12 +5087,12 @@ void Array::BSTArray_BSFixedString_BSTArrayHeapAllocator_InsertUninitialized(uin
 
 // @f4 0x141b82870
 namespace ns_BSTSingletonSDM_BSResource_DevNull_BSTSingletonSDMOpStaticBuffer_KillSDM {
-struct GlobalService
+struct DevNull
 {
     virtual void Destroy(unsigned flags);
 };
 
-extern GlobalService* BSTSingletonSDMBase_pinstanceS_DevNull;
+extern DevNull* BSTSingletonSDMBase_pinstanceS_DevNull;
 
 void BSTSingletonSDM_BSResource_DevNull_BSTSingletonSDMOpStaticBuffer_KillSDM()
 {
@@ -5107,12 +5107,12 @@ void BSTSingletonSDM_BSResource_DevNull_BSTSingletonSDMOpStaticBuffer_KillSDM()
 // @f4 0x141b828a0
 namespace ns_BSTSingletonSDM_KillSDM_EventSources {
 // BSResource::`anonymous_namespace'::EventSources: the singleton object (destroyed through its virtual destructor).
-class BSResource_Anonymous_namespace_EventSources {
+class EventSources {
 public:
-    virtual ~BSResource_Anonymous_namespace_EventSources();
+    virtual ~EventSources();
 };
 
-extern BSResource_Anonymous_namespace_EventSources* BSTSingletonSDMBase_pinstanceS_EventSources_global;  // the singleton, constructed in a static buffer
+extern EventSources* BSTSingletonSDMBase_pinstanceS_EventSources_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDM<BSResource::`anonymous_namespace'::EventSources,BSTSingletonSDMOpStaticBuffer>
 struct BSResource_Anonymous_namespace_EventSourcesSDM {
@@ -5124,7 +5124,7 @@ struct BSResource_Anonymous_namespace_EventSourcesSDM {
 void BSResource_Anonymous_namespace_EventSourcesSDM::KillSDM()
 {
     if (BSTSingletonSDMBase_pinstanceS_EventSources_global) {
-        BSTSingletonSDMBase_pinstanceS_EventSources_global->~BSResource_Anonymous_namespace_EventSources();
+        BSTSingletonSDMBase_pinstanceS_EventSources_global->~EventSources();
         BSTSingletonSDMBase_pinstanceS_EventSources_global = nullptr;
     }
 }
@@ -5150,18 +5150,18 @@ void BSTSingletonSDM_KillSDM_ExtensionToDB()
 // @f4 0x141b82900
 namespace ns_BSTSingletonSDM_KillSDM_GlobalLocations {
 // Polymorphic singleton owned by a global pointer.
-class GlobalSingletonObject {
+class GlobalLocations {
 public:
-    virtual ~GlobalSingletonObject();
+    virtual ~GlobalLocations();
 };
 
-extern GlobalSingletonObject* BSTSingletonSDMBase_pinstanceS_GlobalLocations;
+extern GlobalLocations* BSTSingletonSDMBase_pinstanceS_GlobalLocations;
 
 // src: reasoned name; destroys the global singleton in place and clears the pointer.
 void ShutdownGlobalSingleton()
 {
     if (BSTSingletonSDMBase_pinstanceS_GlobalLocations) {
-        BSTSingletonSDMBase_pinstanceS_GlobalLocations->~GlobalSingletonObject();
+        BSTSingletonSDMBase_pinstanceS_GlobalLocations->~GlobalLocations();
         BSTSingletonSDMBase_pinstanceS_GlobalLocations = 0;
     }
 }
@@ -5170,12 +5170,12 @@ void ShutdownGlobalSingleton()
 // @f4 0x141b82930
 namespace ns_BSTSingletonSDM_KillSDM_GlobalPaths {
 // BSResource::`anonymous_namespace'::GlobalPaths: the singleton object (destroyed through its virtual destructor).
-class BSResource_Anonymous_namespace_GlobalPaths {
+class GlobalPaths {
 public:
-    virtual ~BSResource_Anonymous_namespace_GlobalPaths();
+    virtual ~GlobalPaths();
 };
 
-extern BSResource_Anonymous_namespace_GlobalPaths* BSTSingletonSDMBase_pinstanceS_GlobalPaths_global;  // the singleton, constructed in a static buffer
+extern GlobalPaths* BSTSingletonSDMBase_pinstanceS_GlobalPaths_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDM<BSResource::`anonymous_namespace'::GlobalPaths,BSTSingletonSDMOpStaticBuffer>
 struct BSResource_Anonymous_namespace_GlobalPathsSDM {
@@ -5187,7 +5187,7 @@ struct BSResource_Anonymous_namespace_GlobalPathsSDM {
 void BSResource_Anonymous_namespace_GlobalPathsSDM::KillSDM()
 {
     if (BSTSingletonSDMBase_pinstanceS_GlobalPaths_global) {
-        BSTSingletonSDMBase_pinstanceS_GlobalPaths_global->~BSResource_Anonymous_namespace_GlobalPaths();
+        BSTSingletonSDMBase_pinstanceS_GlobalPaths_global->~GlobalPaths();
         BSTSingletonSDMBase_pinstanceS_GlobalPaths_global = nullptr;
     }
 }
@@ -5196,12 +5196,12 @@ void BSResource_Anonymous_namespace_GlobalPathsSDM::KillSDM()
 // @f4 0x141b82960
 namespace ns_BSTSingletonSDMBase_KillSDM_DevNull {
 // BSResource::`anonymous_namespace'::DevNull: the singleton object (destroyed through its virtual destructor).
-class BSResource_Anonymous_namespace_DevNull {
+class DevNull {
 public:
-    virtual ~BSResource_Anonymous_namespace_DevNull();
+    virtual ~DevNull();
 };
 
-extern BSResource_Anonymous_namespace_DevNull* BSTSingletonSDMBase_pinstanceS_DevNull_global;  // the singleton, constructed in a static buffer
+extern DevNull* BSTSingletonSDMBase_pinstanceS_DevNull_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<BSResource::`anonymous_namespace'::DevNull,BSTSingletonSDMOpStaticBuffer<BSResource::`anonymous_namespace'::DevNull>>>
 struct BSResource_Anonymous_namespace_DevNullSDMBase {
@@ -5213,7 +5213,7 @@ struct BSResource_Anonymous_namespace_DevNullSDMBase {
 void BSResource_Anonymous_namespace_DevNullSDMBase::KillSDM()
 {
     if (BSTSingletonSDMBase_pinstanceS_DevNull_global) {
-        BSTSingletonSDMBase_pinstanceS_DevNull_global->~BSResource_Anonymous_namespace_DevNull();
+        BSTSingletonSDMBase_pinstanceS_DevNull_global->~DevNull();
         BSTSingletonSDMBase_pinstanceS_DevNull_global = nullptr;
     }
 }
@@ -5222,12 +5222,12 @@ void BSResource_Anonymous_namespace_DevNullSDMBase::KillSDM()
 // @f4 0x141b82990
 namespace ns_BSTSingletonSDMBase_KillSDM_EventSources {
 // BSResource::`anonymous_namespace'::EventSources: the singleton object (destroyed through its virtual destructor).
-class BSResource_Anonymous_namespace_EventSources {
+class EventSources {
 public:
-    virtual ~BSResource_Anonymous_namespace_EventSources();
+    virtual ~EventSources();
 };
 
-extern BSResource_Anonymous_namespace_EventSources* BSTSingletonSDMBase_pinstanceS_EventSources_global;  // the singleton, constructed in a static buffer
+extern EventSources* BSTSingletonSDMBase_pinstanceS_EventSources_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<BSResource::`anonymous_namespace'::EventSources,BSTSingletonSDMOpStaticBuffer<BSResource::`anonymous_namespace'::EventSources>>>
 struct BSResource_Anonymous_namespace_EventSourcesSDMBase {
@@ -5239,7 +5239,7 @@ struct BSResource_Anonymous_namespace_EventSourcesSDMBase {
 void BSResource_Anonymous_namespace_EventSourcesSDMBase::KillSDM()
 {
     if (BSTSingletonSDMBase_pinstanceS_EventSources_global) {
-        BSTSingletonSDMBase_pinstanceS_EventSources_global->~BSResource_Anonymous_namespace_EventSources();
+        BSTSingletonSDMBase_pinstanceS_EventSources_global->~EventSources();
         BSTSingletonSDMBase_pinstanceS_EventSources_global = nullptr;
     }
 }
@@ -5263,12 +5263,12 @@ void BSTSingletonSDMBase_KillSDM_ExtensionToDB()
 // @f4 0x141b829f0
 namespace ns_BSTSingletonSDMBase_KillSDM_GlobalLocations {
 // BSResource::`anonymous_namespace'::GlobalLocations: the singleton object (destroyed through its virtual destructor).
-class BSResource_Anonymous_namespace_GlobalLocations {
+class GlobalLocations {
 public:
-    virtual ~BSResource_Anonymous_namespace_GlobalLocations();
+    virtual ~GlobalLocations();
 };
 
-extern BSResource_Anonymous_namespace_GlobalLocations* BSTSingletonSDMBase_pinstanceS_GlobalLocations_global;  // the singleton, constructed in a static buffer
+extern GlobalLocations* BSTSingletonSDMBase_pinstanceS_GlobalLocations_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<BSResource::`anonymous_namespace'::GlobalLocations,BSTSingletonSDMOpStaticBuffer<BSResource::`anonymous_namespace'::GlobalLocations>>>
 struct BSResource_Anonymous_namespace_GlobalLocationsSDMBase {
@@ -5280,7 +5280,7 @@ struct BSResource_Anonymous_namespace_GlobalLocationsSDMBase {
 void BSResource_Anonymous_namespace_GlobalLocationsSDMBase::KillSDM()
 {
     if (BSTSingletonSDMBase_pinstanceS_GlobalLocations_global) {
-        BSTSingletonSDMBase_pinstanceS_GlobalLocations_global->~BSResource_Anonymous_namespace_GlobalLocations();
+        BSTSingletonSDMBase_pinstanceS_GlobalLocations_global->~GlobalLocations();
         BSTSingletonSDMBase_pinstanceS_GlobalLocations_global = nullptr;
     }
 }
@@ -5289,12 +5289,12 @@ void BSResource_Anonymous_namespace_GlobalLocationsSDMBase::KillSDM()
 // @f4 0x141b82a20
 namespace ns_BSTSingletonSDMBase_KillSDM_GlobalPaths {
 // BSResource::`anonymous_namespace'::GlobalPaths: the singleton object (destroyed through its virtual destructor).
-class BSResource_Anonymous_namespace_GlobalPaths {
+class GlobalPaths {
 public:
-    virtual ~BSResource_Anonymous_namespace_GlobalPaths();
+    virtual ~GlobalPaths();
 };
 
-extern BSResource_Anonymous_namespace_GlobalPaths* BSTSingletonSDMBase_pinstanceS_GlobalPaths_global;  // the singleton, constructed in a static buffer
+extern GlobalPaths* BSTSingletonSDMBase_pinstanceS_GlobalPaths_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<BSResource::`anonymous_namespace'::GlobalPaths,BSTSingletonSDMOpStaticBuffer<BSResource::`anonymous_namespace'::GlobalPaths>>>
 struct BSResource_Anonymous_namespace_GlobalPathsSDMBase {
@@ -5306,7 +5306,7 @@ struct BSResource_Anonymous_namespace_GlobalPathsSDMBase {
 void BSResource_Anonymous_namespace_GlobalPathsSDMBase::KillSDM()
 {
     if (BSTSingletonSDMBase_pinstanceS_GlobalPaths_global) {
-        BSTSingletonSDMBase_pinstanceS_GlobalPaths_global->~BSResource_Anonymous_namespace_GlobalPaths();
+        BSTSingletonSDMBase_pinstanceS_GlobalPaths_global->~GlobalPaths();
         BSTSingletonSDMBase_pinstanceS_GlobalPaths_global = nullptr;
     }
 }
@@ -6044,7 +6044,7 @@ public:
     uint32_t capacity;
     uint32_t growSize;
     uint32_t threshold;
-    void* unk10;
+    void* EntryPages_Root_pVoidPrev;
     TableEntry inlineEntries[128];
     TableEntry* entries;
 };

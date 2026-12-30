@@ -2677,10 +2677,10 @@ void QueuedCellAttachManager::QueueAttach(const NiPointer<NiNode>& apParentNode,
 namespace ns_QueuedCellAttachManager_UnqueueAttach_TESObjectCELL_Reference {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long ms);
 
-struct RefTarget {
+struct NiRefObject {
     virtual void f0();
-    virtual void f1();
-    long refs;
+    virtual void DeleteThis();
+    long m_uiRefCount;
 };
 
 class SmartPtr {
@@ -2690,14 +2690,14 @@ public:
     {
         if (p != 0)
         {
-            long n = _InterlockedDecrement(&p->refs);
+            long n = _InterlockedDecrement(&p->m_uiRefCount);
             if (n == 0)
             {
-                p->f1();
+                p->DeleteThis();
             }
         }
     }
-    RefTarget* p;
+    NiRefObject* p;
 };
 
 void QueuedCellAttachManager_UnqueueAttachImpl(void* apManager, void* apChildRef, SmartPtr* apOut);

@@ -58,7 +58,7 @@ public:
     virtual void InitComponent();
     virtual void v5();
     virtual void v6();
-    virtual void v7();
+    virtual void GetModel();
     virtual void SetModel(const char* apModel);
 };
 

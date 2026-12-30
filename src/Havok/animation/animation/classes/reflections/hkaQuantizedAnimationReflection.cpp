@@ -31,15 +31,15 @@ void finishLoadedObjecthkaQuantizedAnimation(void* object, int flags)
 
 // @f4 0x141e13a20
 namespace ns_cleanupLoadedObjecthkaQuantizedAnimation {
-struct Object;
+struct hkaQuantizedAnimation;
 
-struct Object
+struct hkaQuantizedAnimation
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthkaQuantizedAnimation(Object* p)
+void cleanupLoadedObjecthkaQuantizedAnimation(hkaQuantizedAnimation* p)
 {
     p->vf0(0);
 }
@@ -99,15 +99,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkaQuantizedAnimation_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {

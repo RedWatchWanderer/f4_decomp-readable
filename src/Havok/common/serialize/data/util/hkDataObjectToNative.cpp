@@ -33,8 +33,8 @@ class hkClass
 {
 public:
     virtual void unknown000();
-    virtual void unknown008();
-    virtual const char* unknown010() const;
+    virtual void getWorld();
+    virtual const char* getName() const;
 };
 
 class hkClassNameRegistry
@@ -61,7 +61,7 @@ public:
 const hkClass* hkDataObjectToNative_findClassOf(hkDataObjectToNative* object, const hkDataObject& obj)
 {
     const hkClass* dataClass = obj.m_impl->getClass();
-    const char* className = dataClass->unknown010();
+    const char* className = dataClass->getName();
     return object->classReg->getClassByName(className);
 }
 }   // namespace ns_hkDataObjectToNative_findClassOf
@@ -419,12 +419,12 @@ namespace ns_hkMemHeapBufAlloc_signed_char {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern void* (*imp_TlsGetValue)(uint32_t index);
 
-struct ThreadContext
+struct hkMemoryAllocator
 {
     virtual void unk00() = 0;
-    virtual void unk08() = 0;
-    virtual void unk10() = 0;
-    virtual uint32_t unk18(uint32_t* value) = 0;
+    virtual void blockAlloc() = 0;
+    virtual void blockFree() = 0;
+    virtual uint32_t bufAlloc(uint32_t* value) = 0;
 };
 
 struct ThreadLocalData
@@ -440,16 +440,16 @@ struct ThreadLocalData
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    ThreadContext* context;
+    hkMemoryAllocator* context;
 };
 
 uint32_t hkMemHeapBufAlloc_signed_char(uint32_t* value)
 {
     ThreadLocalData* tls = (ThreadLocalData*)imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    ThreadContext* context = tls->context;
+    hkMemoryAllocator* context = tls->context;
 
     uint32_t local = *value;
-    uint32_t result = context->unk18(&local);
+    uint32_t result = context->bufAlloc(&local);
     *value = local;
     return result;
 }
@@ -460,12 +460,12 @@ namespace ns_hkMemHeapBufAlloc_char_hkDataObjectToNative {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern void* (*imp_TlsGetValue)(uint32_t index);
 
-struct ThreadContext
+struct hkMemoryAllocator
 {
     virtual void unk00() = 0;
-    virtual void unk08() = 0;
-    virtual void unk10() = 0;
-    virtual uint32_t unk18(uint32_t* value) = 0;
+    virtual void blockAlloc() = 0;
+    virtual void blockFree() = 0;
+    virtual uint32_t bufAlloc(uint32_t* value) = 0;
 };
 
 struct ThreadLocalData
@@ -481,16 +481,16 @@ struct ThreadLocalData
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    ThreadContext* context;
+    hkMemoryAllocator* context;
 };
 
 uint32_t hkMemHeapBufAlloc_char_hkDataObjectToNative(uint32_t* value)
 {
     ThreadLocalData* tls = (ThreadLocalData*)imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    ThreadContext* context = tls->context;
+    hkMemoryAllocator* context = tls->context;
 
     uint32_t local = *value;
-    uint32_t result = context->unk18(&local);
+    uint32_t result = context->bufAlloc(&local);
     *value = local;
     return result;
 }
@@ -501,12 +501,12 @@ namespace ns_hkMemHeapBufAlloc_unsigned_char {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern void* (*imp_TlsGetValue)(uint32_t index);
 
-struct ThreadContext
+struct hkMemoryAllocator
 {
     virtual void unk00() = 0;
-    virtual void unk08() = 0;
-    virtual void unk10() = 0;
-    virtual uint32_t unk18(uint32_t* value) = 0;
+    virtual void blockAlloc() = 0;
+    virtual void blockFree() = 0;
+    virtual uint32_t bufAlloc(uint32_t* value) = 0;
 };
 
 struct ThreadLocalData
@@ -522,16 +522,16 @@ struct ThreadLocalData
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    ThreadContext* context;
+    hkMemoryAllocator* context;
 };
 
 uint32_t hkMemHeapBufAlloc_unsigned_char(uint32_t* value)
 {
     ThreadLocalData* tls = (ThreadLocalData*)imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    ThreadContext* context = tls->context;
+    hkMemoryAllocator* context = tls->context;
 
     uint32_t local = *value;
-    uint32_t result = context->unk18(&local);
+    uint32_t result = context->bufAlloc(&local);
     *value = local;
     return result;
 }
@@ -541,19 +541,19 @@ uint32_t hkMemHeapBufAlloc_unsigned_char(uint32_t* value)
 namespace ns_hkMemHeapBufAlloc_short {
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
-class MemHeap
+class hkMemoryAllocator
 {
 public:
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void* unknown018(int* size);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void* bufAlloc(int* size);
 };
 
 struct ThreadData
 {
     uint8_t unknown000[0x58];
-    MemHeap* heap;
+    hkMemoryAllocator* heap;
 };
 
 short* hkMemHeapBufAlloc_short(int& count)
@@ -561,9 +561,9 @@ short* hkMemHeapBufAlloc_short(int& count)
     int size;
     ThreadData* threadData = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int* sizePtr = &size;
-    MemHeap* heap = threadData->heap;
+    hkMemoryAllocator* heap = threadData->heap;
     size = count + count;
-    void* result = heap->unknown018(sizePtr);
+    void* result = heap->bufAlloc(sizePtr);
     count = size / 2;
     return (short*)result;
 }
@@ -573,19 +573,19 @@ short* hkMemHeapBufAlloc_short(int& count)
 namespace ns_hkMemHeapBufAlloc_unsigned_short {
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
-class MemHeap
+class hkMemoryAllocator
 {
 public:
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void* unknown018(int* size);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void* bufAlloc(int* size);
 };
 
 struct ThreadData
 {
     uint8_t unknown000[0x58];
-    MemHeap* heap;
+    hkMemoryAllocator* heap;
 };
 
 short* hkMemHeapBufAlloc_unsigned_short(int& count)
@@ -593,9 +593,9 @@ short* hkMemHeapBufAlloc_unsigned_short(int& count)
     int size;
     ThreadData* threadData = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int* sizePtr = &size;
-    MemHeap* heap = threadData->heap;
+    hkMemoryAllocator* heap = threadData->heap;
     size = count + count;
-    void* result = heap->unknown018(sizePtr);
+    void* result = heap->bufAlloc(sizePtr);
     count = size / 2;
     return (short*)result;
 }
@@ -611,12 +611,12 @@ struct Object
     int32_t count;
 };
 
-struct Allocator
+struct hkMemoryAllocator
 {
     virtual void* unk00() = 0;
-    virtual void* unk08() = 0;
-    virtual void* unk10() = 0;
-    virtual void* unk18(int32_t& size) = 0;
+    virtual void* blockAlloc() = 0;
+    virtual void* blockFree() = 0;
+    virtual void* bufAlloc(int32_t& size) = 0;
 };
 
 struct ThreadStorage
@@ -632,7 +632,7 @@ struct ThreadStorage
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    Allocator* allocator;
+    hkMemoryAllocator* allocator;
 };
 
 void* hkMemHeapBufAlloc_int(Object* buffer)
@@ -640,9 +640,9 @@ void* hkMemHeapBufAlloc_int(Object* buffer)
     ThreadStorage* storage = (ThreadStorage*)imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int32_t byteSize;
     int32_t* sizePtr = &byteSize;
-    Allocator* allocator = storage->allocator;
+    hkMemoryAllocator* allocator = storage->allocator;
     *sizePtr = buffer->count * 4;
-    void* memory = allocator->unk18(byteSize);
+    void* memory = allocator->bufAlloc(byteSize);
     buffer->count = byteSize / 4;
     return memory;
 }
@@ -727,19 +727,19 @@ struct ThreadData {
     void* heap;
 };
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void* unknown018(int* size);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void* bufAlloc(int* size);
 };
 
 char** hkMemHeapBufAlloc_char_hkDataObjectToNative_2(int& reqInOut)
 {
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    Allocator* allocator = (Allocator*)data->heap;
+    hkMemoryAllocator* allocator = (hkMemoryAllocator*)data->heap;
     int bytes = reqInOut << 3;
-    void* block = allocator->unknown018(&bytes);
+    void* block = allocator->bufAlloc(&bytes);
     reqInOut = bytes / 8;
     return (char**)block;
 }
@@ -756,19 +756,19 @@ struct ThreadData {
     void* heap;
 };
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void* unknown018(int* size);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void* bufAlloc(int* size);
 };
 
 char** hkMemHeapBufAlloc_void(int& reqInOut)
 {
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    Allocator* allocator = (Allocator*)data->heap;
+    hkMemoryAllocator* allocator = (hkMemoryAllocator*)data->heap;
     int bytes = reqInOut << 3;
-    void* block = allocator->unknown018(&bytes);
+    void* block = allocator->bufAlloc(&bytes);
     reqInOut = bytes / 8;
     return (char**)block;
 }
@@ -778,12 +778,12 @@ char** hkMemHeapBufAlloc_void(int& reqInOut)
 namespace ns_hkMemHeapBufAlloc_hkVariant {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
-struct Object
+struct hkMemoryAllocator
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void* unk18(int& size);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void* bufAlloc(int& size);
 };
 
 struct TlsData
@@ -799,7 +799,7 @@ struct TlsData
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    Object* allocator;
+    hkMemoryAllocator* allocator;
 };
 
 struct CountHolder
@@ -810,9 +810,9 @@ struct CountHolder
 void* hkMemHeapBufAlloc_hkVariant(CountHolder* holder)
 {
     TlsData* tls = (TlsData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    Object* allocator = tls->allocator;
+    hkMemoryAllocator* allocator = tls->allocator;
     int size = holder->count * 16;
-    void* result = allocator->unk18(size);
+    void* result = allocator->bufAlloc(size);
     holder->count = size / 16;
     return result;
 }
@@ -823,12 +823,12 @@ namespace ns_hkMemHeapBufAlloc_hkBool {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern void* (*imp_TlsGetValue)(uint32_t index);
 
-struct ThreadContext
+struct hkMemoryAllocator
 {
     virtual void unk00() = 0;
-    virtual void unk08() = 0;
-    virtual void unk10() = 0;
-    virtual uint32_t unk18(uint32_t* value) = 0;
+    virtual void blockAlloc() = 0;
+    virtual void blockFree() = 0;
+    virtual uint32_t bufAlloc(uint32_t* value) = 0;
 };
 
 struct ThreadLocalData
@@ -844,16 +844,16 @@ struct ThreadLocalData
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    ThreadContext* context;
+    hkMemoryAllocator* context;
 };
 
 uint32_t hkMemHeapBufAlloc_hkBool(uint32_t* value)
 {
     ThreadLocalData* tls = (ThreadLocalData*)imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    ThreadContext* context = tls->context;
+    hkMemoryAllocator* context = tls->context;
 
     uint32_t local = *value;
-    uint32_t result = context->unk18(&local);
+    uint32_t result = context->bufAlloc(&local);
     *value = local;
     return result;
 }
@@ -863,19 +863,19 @@ uint32_t hkMemHeapBufAlloc_hkBool(uint32_t* value)
 namespace ns_hkMemHeapBufAlloc_hkHalf {
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
-class MemHeap
+class hkMemoryAllocator
 {
 public:
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void* unknown018(int* size);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void* bufAlloc(int* size);
 };
 
 struct ThreadData
 {
     uint8_t unknown000[0x58];
-    MemHeap* heap;
+    hkMemoryAllocator* heap;
 };
 
 short* hkMemHeapBufAlloc_hkHalf(int& count)
@@ -883,9 +883,9 @@ short* hkMemHeapBufAlloc_hkHalf(int& count)
     int size;
     ThreadData* threadData = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int* sizePtr = &size;
-    MemHeap* heap = threadData->heap;
+    hkMemoryAllocator* heap = threadData->heap;
     size = count + count;
-    void* result = heap->unknown018(sizePtr);
+    void* result = heap->bufAlloc(sizePtr);
     count = size / 2;
     return (short*)result;
 }
@@ -896,12 +896,12 @@ namespace ns_hkMemHeapBufAlloc_hkMatrix3f {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern void* (*imp_TlsGetValue)(uint32_t index);
 
-struct Manager
+struct hkMemoryAllocator
 {
     virtual void* unk00();
-    virtual void* unk08();
-    virtual void* unk10();
-    virtual void* unk18(int* count);
+    virtual void* blockAlloc();
+    virtual void* blockFree();
+    virtual void* bufAlloc(int* count);
 };
 
 struct ThreadLocalData
@@ -917,16 +917,16 @@ struct ThreadLocalData
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    Manager* manager;
+    hkMemoryAllocator* manager;
 };
 
 void* hkMemHeapBufAlloc_hkMatrix3f(int* value)
 {
     void* tls = imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
     ThreadLocalData* data = static_cast<ThreadLocalData*>(tls);
-    Manager* __restrict manager = data->manager;
+    hkMemoryAllocator* __restrict manager = data->manager;
     int count = *value * 48;
-    void* result = manager->unk18(&count);
+    void* result = manager->bufAlloc(&count);
     *value = count / 48;
     return result;
 }
@@ -939,19 +939,19 @@ namespace ns_hkMemHeapBufAlloc_hkMatrix4f {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
 
-class Allocator
+class hkMemoryAllocator
 {
 public:
     virtual void unknown000() = 0;
-    virtual void unknown008() = 0;
-    virtual void unknown010() = 0;
-    virtual hkMatrix4f* unknown018(int* bytes) = 0;
+    virtual void blockAlloc() = 0;
+    virtual void blockFree() = 0;
+    virtual hkMatrix4f* bufAlloc(int* bytes) = 0;
 };
 
 struct ThreadData
 {
     uint8_t unknown000[0x58];
-    Allocator* allocator;
+    hkMemoryAllocator* allocator;
 };
 
 hkMatrix4f* hkMemHeapBufAlloc_hkMatrix4f(int& reqInOut)
@@ -959,9 +959,9 @@ hkMatrix4f* hkMemHeapBufAlloc_hkMatrix4f(int& reqInOut)
     ThreadData* threadData = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int bytes;
     int* size = &bytes;
-    Allocator* allocator = threadData->allocator;
+    hkMemoryAllocator* allocator = threadData->allocator;
     bytes = reqInOut * 64;
-    hkMatrix4f* result = allocator->unknown018(size);
+    hkMatrix4f* result = allocator->bufAlloc(size);
     reqInOut = bytes / 64;
     return result;
 }
@@ -972,12 +972,12 @@ namespace ns_hkMemHeapBufAlloc_hkQsTransformf {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern void* (*imp_TlsGetValue)(uint32_t index);
 
-struct Manager
+struct hkMemoryAllocator
 {
     virtual void* unk00();
-    virtual void* unk08();
-    virtual void* unk10();
-    virtual void* unk18(int* count);
+    virtual void* blockAlloc();
+    virtual void* blockFree();
+    virtual void* bufAlloc(int* count);
 };
 
 struct ThreadLocalData
@@ -993,16 +993,16 @@ struct ThreadLocalData
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    Manager* manager;
+    hkMemoryAllocator* manager;
 };
 
 void* hkMemHeapBufAlloc_hkQsTransformf(int* value)
 {
     void* tls = imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
     ThreadLocalData* data = static_cast<ThreadLocalData*>(tls);
-    Manager* __restrict manager = data->manager;
+    hkMemoryAllocator* __restrict manager = data->manager;
     int count = *value * 48;
-    void* result = manager->unk18(&count);
+    void* result = manager->bufAlloc(&count);
     *value = count / 48;
     return result;
 }
@@ -1012,11 +1012,11 @@ void* hkMemHeapBufAlloc_hkQsTransformf(int* value)
 namespace ns_hkMemHeapBufAlloc_hkQuaternionf {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
-struct Object
+struct hkMemoryAllocator
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
+    virtual void blockAlloc();
+    virtual void blockFree();
     virtual void* Allocate(int& size);
 };
 
@@ -1033,7 +1033,7 @@ struct TlsData
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    Object* allocator;
+    hkMemoryAllocator* allocator;
 };
 
 struct CountHolder
@@ -1044,7 +1044,7 @@ struct CountHolder
 void* hkMemHeapBufAlloc_hkQuaternionf(CountHolder* holder)
 {
     TlsData* tls = (TlsData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    Object* allocator = tls->allocator;
+    hkMemoryAllocator* allocator = tls->allocator;
     int size = holder->count * 16;
     void* result = allocator->Allocate(size);
     holder->count = size / 16;
@@ -1057,12 +1057,12 @@ namespace ns_hkMemHeapBufAlloc_hkRotationf {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern void* (*imp_TlsGetValue)(uint32_t index);
 
-struct Manager
+struct hkMemoryAllocator
 {
     virtual void* unk00();
-    virtual void* unk08();
-    virtual void* unk10();
-    virtual void* unk18(int* count);
+    virtual void* blockAlloc();
+    virtual void* blockFree();
+    virtual void* bufAlloc(int* count);
 };
 
 struct ThreadLocalData
@@ -1078,16 +1078,16 @@ struct ThreadLocalData
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    Manager* manager;
+    hkMemoryAllocator* manager;
 };
 
 void* hkMemHeapBufAlloc_hkRotationf(int* value)
 {
     void* tls = imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
     ThreadLocalData* data = static_cast<ThreadLocalData*>(tls);
-    Manager* __restrict manager = data->manager;
+    hkMemoryAllocator* __restrict manager = data->manager;
     int count = *value * 48;
-    void* result = manager->unk18(&count);
+    void* result = manager->bufAlloc(&count);
     *value = count / 48;
     return result;
 }
@@ -1104,19 +1104,19 @@ struct ThreadData {
     void* heap;
 };
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void* unknown018(int* size);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void* bufAlloc(int* size);
 };
 
 char** hkMemHeapBufAlloc_hkStringPtr(int& reqInOut)
 {
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    Allocator* allocator = (Allocator*)data->heap;
+    hkMemoryAllocator* allocator = (hkMemoryAllocator*)data->heap;
     int bytes = reqInOut << 3;
-    void* block = allocator->unknown018(&bytes);
+    void* block = allocator->bufAlloc(&bytes);
     reqInOut = bytes / 8;
     return (char**)block;
 }
@@ -1129,19 +1129,19 @@ namespace ns_hkMemHeapBufAlloc_hkTransformf {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
 
-class Allocator
+class hkMemoryAllocator
 {
 public:
     virtual void unknown000() = 0;
-    virtual void unknown008() = 0;
-    virtual void unknown010() = 0;
-    virtual hkMatrix4f* unknown018(int* bytes) = 0;
+    virtual void blockAlloc() = 0;
+    virtual void blockFree() = 0;
+    virtual hkMatrix4f* bufAlloc(int* bytes) = 0;
 };
 
 struct ThreadData
 {
     uint8_t unknown000[0x58];
-    Allocator* allocator;
+    hkMemoryAllocator* allocator;
 };
 
 hkMatrix4f* hkMemHeapBufAlloc_hkTransformf(int& reqInOut)
@@ -1149,9 +1149,9 @@ hkMatrix4f* hkMemHeapBufAlloc_hkTransformf(int& reqInOut)
     ThreadData* threadData = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int bytes;
     int* size = &bytes;
-    Allocator* allocator = threadData->allocator;
+    hkMemoryAllocator* allocator = threadData->allocator;
     bytes = reqInOut * 64;
-    hkMatrix4f* result = allocator->unknown018(size);
+    hkMatrix4f* result = allocator->bufAlloc(size);
     reqInOut = bytes / 64;
     return result;
 }
@@ -1161,11 +1161,11 @@ hkMatrix4f* hkMemHeapBufAlloc_hkTransformf(int& reqInOut)
 namespace ns_hkMemHeapBufAlloc_hkVector4f {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
-struct Object
+struct hkMemoryAllocator
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
+    virtual void blockAlloc();
+    virtual void blockFree();
     virtual void* Allocate(int& size);
 };
 
@@ -1182,7 +1182,7 @@ struct TlsData
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    Object* allocator;
+    hkMemoryAllocator* allocator;
 };
 
 struct CountHolder
@@ -1193,7 +1193,7 @@ struct CountHolder
 void* hkMemHeapBufAlloc_hkVector4f(CountHolder* holder)
 {
     TlsData* tls = (TlsData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    Object* allocator = tls->allocator;
+    hkMemoryAllocator* allocator = tls->allocator;
     int size = holder->count * 16;
     void* result = allocator->Allocate(size);
     holder->count = size / 16;
@@ -1212,19 +1212,19 @@ struct ThreadData {
     void* heap;
 };
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void* unknown018(int* size);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void* bufAlloc(int* size);
 };
 
 char** hkMemHeapBufAlloc_int64(int& reqInOut)
 {
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    Allocator* allocator = (Allocator*)data->heap;
+    hkMemoryAllocator* allocator = (hkMemoryAllocator*)data->heap;
     int bytes = reqInOut << 3;
-    void* block = allocator->unknown018(&bytes);
+    void* block = allocator->bufAlloc(&bytes);
     reqInOut = bytes / 8;
     return (char**)block;
 }
@@ -1241,19 +1241,19 @@ struct ThreadData {
     void* heap;
 };
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void* unknown018(int* size);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void* bufAlloc(int* size);
 };
 
 char** hkMemHeapBufAlloc_unsigned_int64(int& reqInOut)
 {
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    Allocator* allocator = (Allocator*)data->heap;
+    hkMemoryAllocator* allocator = (hkMemoryAllocator*)data->heap;
     int bytes = reqInOut << 3;
-    void* block = allocator->unknown018(&bytes);
+    void* block = allocator->bufAlloc(&bytes);
     reqInOut = bytes / 8;
     return (char**)block;
 }

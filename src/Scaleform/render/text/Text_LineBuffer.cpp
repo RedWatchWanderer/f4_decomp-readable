@@ -262,36 +262,36 @@ uint8_t* InitializeFields0And10And18And20And24(uint8_t* fields) {
 
 // @f4 0x1423e9340
 namespace ns_Scaleform_ArrayBase_dtor_LineBuffer {
-class VirtualObject
+class MemoryHeap
 {
 public:
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void unknown048();
     virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060(uint64_t value);
+    virtual void Realloc();
+    virtual void Free(uint64_t value);
 };
 
-extern VirtualObject* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ArrayBase_dtor_LineBuffer(const uint64_t& source)
 {
     uint64_t value = source;
-    Scaleform_Memory_pGlobalHeap->unknown060(value);
+    Scaleform_Memory_pGlobalHeap->Free(value);
 }
 }   // namespace ns_Scaleform_ArrayBase_dtor_LineBuffer
 
 // @f4 0x1423e9360
 namespace ns_Scaleform_ArrayData_dtor_LineBuffer {
-class VirtualObject
+class MemoryHeap
 {
 public:
     virtual void unknown000();
@@ -309,7 +309,7 @@ public:
     virtual void unknown060(uint64_t value);
 };
 
-extern VirtualObject* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ArrayData_dtor_LineBuffer(const uint64_t& source)
 {
@@ -320,7 +320,7 @@ void Scaleform_ArrayData_dtor_LineBuffer(const uint64_t& source)
 
 // @f4 0x1423e9380
 namespace ns_Scaleform_ArrayDataBase_dtor_LineBuffer {
-class VirtualObject
+class MemoryHeap
 {
 public:
     virtual void unknown000();
@@ -338,7 +338,7 @@ public:
     virtual void unknown060(uint64_t value);
 };
 
-extern VirtualObject* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ArrayDataBase_dtor_LineBuffer(const uint64_t& source)
 {
@@ -349,7 +349,7 @@ void Scaleform_ArrayDataBase_dtor_LineBuffer(const uint64_t& source)
 
 // @f4 0x1423e93a0
 namespace ns_Scaleform_ArrayLH_dtor_LineBuffer {
-class VirtualObject
+class MemoryHeap
 {
 public:
     virtual void unknown000();
@@ -367,7 +367,7 @@ public:
     virtual void unknown060(uint64_t value);
 };
 
-extern VirtualObject* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ArrayLH_dtor_LineBuffer(const uint64_t& source)
 {
@@ -681,7 +681,7 @@ uint64_t Scaleform_Render_Text_LineBuffer_CalcLineSize(uint32_t count, uint32_t 
 
 // @f4 0x1423e9800
 namespace ns_Scaleform_ArrayBase_Clear_LineBuffer {
-struct Manager
+struct MemoryHeap
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -705,7 +705,7 @@ struct Object
     uint64_t unknown010;
 };
 
-extern Manager* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ArrayBase_Clear_LineBuffer(Object* object)
 {
@@ -1422,7 +1422,7 @@ LineBuffer::Iterator LineBuffer::FindLineByTextPos(UPInt textPos)
 
 // @f4 0x1423eac70
 namespace ns_Scaleform_Render_Text_LineBuffer_TextLineAllocator_FreeLine {
-struct Allocator
+struct MemoryHeap
 {
     virtual void unk00();
     virtual void unk01();
@@ -1439,7 +1439,7 @@ struct Allocator
     virtual void Free(void* block); // slot 12
 };
 
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_Render_Text_LineBuffer_Line_Release(void* block);
 
@@ -3111,7 +3111,7 @@ void LineBuffer::RemoveLines(unsigned lineIdx, unsigned num)
 
 // @f4 0x1423eb700
 namespace ns_Scaleform_ArrayBase_RemoveMultipleAt_Text {
-struct vc0 {
+struct MemoryHeap {
     virtual void s0();
     virtual void s1();
     virtual void s2();
@@ -3164,7 +3164,7 @@ void Scaleform_ArrayBase_RemoveMultipleAt_Text(__int64 self, __int64 index, __in
                 if (v1009 != (__int64)0) {
                     v1010 = (__int64)((__int64)(*(__int64*)Scaleform_Memory_pGlobalHeap));
                     v1011 = (__int64)(*(__int64*)((char*)(v1010)));
-                    v1001 = (__int64)((vc0*)(v1010))->s12((__int64)(v1009), (__int64)(v1005), (__int64)(v1006));
+                    v1001 = (__int64)((MemoryHeap*)(v1010))->s12((__int64)(v1009), (__int64)(v1005), (__int64)(v1006));
                     *(__int64*)((char*)(v1007)) = (__int64)(v1008);
                 }
                 *(__int64*)((char*)(v1007) + 16) = (__int64)(v1008);

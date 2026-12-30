@@ -40,15 +40,15 @@ void finishLoadedObjecthkcdPlanarCsgOperand(void* p)
 
 // @f4 0x141de9340
 namespace ns_cleanupLoadedObjecthkcdPlanarCsgOperand {
-struct Object;
+struct hkcdPlanarCsgOperand;
 
-struct Object
+struct hkcdPlanarCsgOperand
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthkcdPlanarCsgOperand(Object* p)
+void cleanupLoadedObjecthkcdPlanarCsgOperand(hkcdPlanarCsgOperand* p)
 {
     p->vf0(0);
 }
@@ -113,15 +113,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkcdPlanarCsgOperand_GeomSource_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 void* target(void* self, uint32_t flags) {

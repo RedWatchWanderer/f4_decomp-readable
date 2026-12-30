@@ -83,7 +83,7 @@ struct BGSSaveGameBuffer
 struct Visitor
 {
     void* m0; // +0x0
-    void* m8; // +0x8
+    void* visited; // +0x8
 };
 
 struct Num
@@ -110,7 +110,7 @@ void MiscStatManager_SaveGame(BGSSaveGameBuffer& arSaveGameBuffer)
     auto t1 = arSaveGameBuffer.m14;
     (*(int*)((uint8_t*)arSaveGameBuffer.m8 + ((unsigned int)t1))) = result;
     arSaveGameBuffer.m14 = value2;
-    visit.m8 = &arSaveGameBuffer;
+    visit.visited = &arSaveGameBuffer;
     visit.m0 = MiscStatManager_SaveStatVisitor_vftable;
     MiscStatManager_VisitStats(&visit);
 }

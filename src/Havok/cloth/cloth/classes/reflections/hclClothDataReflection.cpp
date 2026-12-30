@@ -40,7 +40,7 @@ void finishLoadedObjecthclClothData(uint64_t p)
 
 // @f4 0x141df8ef0
 namespace ns_cleanupLoadedObjecthclClothData {
-struct Object
+struct hclClothData
 {
     virtual void Call(uint32_t flags); // slot 0
 
@@ -48,7 +48,7 @@ struct Object
 };
 
 // Calls virtual function 0 with 0.
-void Object::cleanupLoadedObjecthclClothData()
+void hclClothData::cleanupLoadedObjecthclClothData()
 {
     Call(0);
 }
@@ -434,9 +434,9 @@ class hkContainerHeapAllocator
 {
 public:
 	virtual void Unk00() = 0;
-	virtual void Unk01() = 0;
-	virtual void Unk02() = 0;
-	virtual void Unk03() = 0;
+	virtual void blockAlloc() = 0;
+	virtual void blockFree() = 0;
+	virtual void bufAlloc() = 0;
 	virtual void BufFree(void* a_ptr, int32_t a_numBytes) = 0;  // 0x20
 };
 

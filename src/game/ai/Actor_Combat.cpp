@@ -1980,7 +1980,7 @@ namespace ns_Actor_GetArmorRating {
 // The object at +0x58: its second virtual function receives one pointer.
 struct Receiver {
     virtual void unk00();
-    virtual float unk08(void* value);
+    virtual float GetFormComponentType(void* value);
 };
 
 struct Actor {
@@ -2005,7 +2005,7 @@ char* BSTSingletonImplicit_ActorValue_QInstance(Actor* self);
 float Actor::GetArmorRating()
 {
     char* source = BSTSingletonImplicit_ActorValue_QInstance(this);
-    return receiver.unk08(*(void**)(source + 0xa8));
+    return receiver.GetFormComponentType(*(void**)(source + 0xa8));
 }
 }   // namespace ns_Actor_GetArmorRating
 
@@ -3667,31 +3667,31 @@ bool Actor::IsStartingAction() {
 namespace ns_Actor_IsMidAction {
 extern uint32_t BGSEquipIndex_INVALID;
 
-struct Holder {
+struct IAnimationGraphManagerHolder {
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
-    virtual void Slot8();
-    virtual void Slot9();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
+    virtual void NotifyAnimationGraphImpl();
+    virtual void EventSuccessfullyProcessed();
+    virtual void ModifyInitialAnimationStateImpl();
+    virtual void GetAnimationGraphManagerImpl();
+    virtual void SetAnimationGraphManagerImpl();
+    virtual void PopulateGraphNodesToTarget();
+    virtual void ConstructAnimationGraph();
+    virtual void InitializeAnimationGraphVariables();
+    virtual void SetupAnimEventSinks();
+    virtual void DoFailedToLoadGraph();
+    virtual void CreateAnimationChannels();
+    virtual void PostCreateAnimationGraphManager();
+    virtual void PostChangeAnimationManager();
+    virtual void ShouldUpdateAnimation();
+    virtual void GetGraphVariableCacheSize();
     virtual void Slot16();
     virtual void Query(uint32_t what, uint8_t* result);
 };
 
 struct Actor {
     uint8_t pad0[0x48];
-    Holder holder;
-    uint8_t pad1[0x134 - 0x48 - sizeof(Holder)];
+    IAnimationGraphManagerHolder holder;
+    uint8_t pad1[0x134 - 0x48 - sizeof(IAnimationGraphManagerHolder)];
     int32_t flags;
 
     bool Check_Actor_IsAttacking(uint32_t id);
@@ -3888,23 +3888,23 @@ bool Actor::CanParry() const
 
 // @f4 0x140e010a0
 namespace ns_Actor_CanCast {
-struct Sub {
+struct IAnimationGraphManagerHolder {
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
-    virtual void v13();
-    virtual void v14();
-    virtual void v15();
+    virtual void NotifyAnimationGraphImpl();
+    virtual void EventSuccessfullyProcessed();
+    virtual void ModifyInitialAnimationStateImpl();
+    virtual void GetAnimationGraphManagerImpl();
+    virtual void SetAnimationGraphManagerImpl();
+    virtual void PopulateGraphNodesToTarget();
+    virtual void ConstructAnimationGraph();
+    virtual void InitializeAnimationGraphVariables();
+    virtual void SetupAnimEventSinks();
+    virtual void DoFailedToLoadGraph();
+    virtual void CreateAnimationChannels();
+    virtual void PostCreateAnimationGraphManager();
+    virtual void PostChangeAnimationManager();
+    virtual void ShouldUpdateAnimation();
+    virtual void GetGraphVariableCacheSize();
     virtual void v16();
     virtual void v17();
     virtual void v18();
@@ -3915,8 +3915,8 @@ struct Sub {
 
 struct Actor {
     char pad00[0x48];
-    Sub sub;                  // 0x48
-    char pad_[0x43c - 0x48 - sizeof(Sub)];
+    IAnimationGraphManagerHolder sub;                  // 0x48
+    char pad_[0x43c - 0x48 - sizeof(IAnimationGraphManagerHolder)];
     uint32_t uiFlags;                     // 0x43c
     bool Bit21() const { return (uiFlags >> 21) & 1; }
     bool CanCast(uint32_t which);
@@ -3950,24 +3950,24 @@ bool Actor::CanCast(uint32_t aeSource)
 // @f4 0x140e01130
 namespace ns_Actor_CanEquip {
 // src: reasoned layout from this function: the object at +0x48 (slot 17 answers a query into a flag)
-class FlagQueryTarget {
+class IAnimationGraphManagerHolder {
 public:
     virtual void v00();
-    virtual void v01();
-    virtual void v02();
-    virtual void v03();
-    virtual void v04();
-    virtual void v05();
-    virtual void v06();
-    virtual void v07();
-    virtual void v08();
-    virtual void v09();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
-    virtual void v13();
-    virtual void v14();
-    virtual void v15();
+    virtual void NotifyAnimationGraphImpl();
+    virtual void EventSuccessfullyProcessed();
+    virtual void ModifyInitialAnimationStateImpl();
+    virtual void GetAnimationGraphManagerImpl();
+    virtual void SetAnimationGraphManagerImpl();
+    virtual void PopulateGraphNodesToTarget();
+    virtual void ConstructAnimationGraph();
+    virtual void InitializeAnimationGraphVariables();
+    virtual void SetupAnimEventSinks();
+    virtual void DoFailedToLoadGraph();
+    virtual void CreateAnimationChannels();
+    virtual void PostCreateAnimationGraphManager();
+    virtual void PostChangeAnimationManager();
+    virtual void ShouldUpdateAnimation();
+    virtual void GetGraphVariableCacheSize();
     virtual void v16();
     virtual void v17(uint32_t query, bool* result);
 };
@@ -3975,7 +3975,7 @@ public:
 // src: reasoned layout from this function: the owner (the queried object at +0x48)
 struct Actor {
     uint8_t unk00[0x48];
-    FlagQueryTarget target;   // 48
+    IAnimationGraphManagerHolder target;   // 48
     bool CanEquip();
 };
 
@@ -4096,7 +4096,7 @@ struct BGSObjectInstanceT
 
 struct Actor;
 
-struct RefCountedWeaponInstance
+struct TBO_InstanceData
 {
     virtual void Release(uint32_t flags);
     volatile long refCount;
@@ -4128,7 +4128,7 @@ void Actor::AnticipateMeleeAttack(BGSEquipIndex aEquipIndex)
     BGSObjectInstanceT<TESObjectWEAP> weapon;
     Actor_GetCurrentItem_TESObjectWEAP_43(this, &weapon, aEquipIndex);
     Actor* target = Actor_FindMeleeTarget(this, &weapon);
-    RefCountedWeaponInstance* instance = (RefCountedWeaponInstance*)weapon.handle;
+    TBO_InstanceData* instance = (TBO_InstanceData*)weapon.handle;
     if (instance != 0 && _InterlockedDecrement(&instance->refCount) == 0)
     {
         instance->Release(1);
@@ -5057,24 +5057,24 @@ extern "C" bool Actor_IsAttackReady(Actor* self)
 // @f4 0x140e04000
 namespace ns_Actor_IsLeftCastReady {
 // src: reasoned layout from this function: the object at +0x48 (slot 21 answers a keyed query into a flag)
-class KeyedFlagTarget {
+class IAnimationGraphManagerHolder {
 public:
     virtual void v00();
-    virtual void v01();
-    virtual void v02();
-    virtual void v03();
-    virtual void v04();
-    virtual void v05();
-    virtual void v06();
-    virtual void v07();
-    virtual void v08();
-    virtual void v09();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
-    virtual void v13();
-    virtual void v14();
-    virtual void v15();
+    virtual void NotifyAnimationGraphImpl();
+    virtual void EventSuccessfullyProcessed();
+    virtual void ModifyInitialAnimationStateImpl();
+    virtual void GetAnimationGraphManagerImpl();
+    virtual void SetAnimationGraphManagerImpl();
+    virtual void PopulateGraphNodesToTarget();
+    virtual void ConstructAnimationGraph();
+    virtual void InitializeAnimationGraphVariables();
+    virtual void SetupAnimEventSinks();
+    virtual void DoFailedToLoadGraph();
+    virtual void CreateAnimationChannels();
+    virtual void PostCreateAnimationGraphManager();
+    virtual void PostChangeAnimationManager();
+    virtual void ShouldUpdateAnimation();
+    virtual void GetGraphVariableCacheSize();
     virtual void v16();
     virtual void v17();
     virtual void v18();
@@ -5086,7 +5086,7 @@ public:
 // src: reasoned layout from this function: the owner (the queried object at +0x48)
 struct Actor {
     uint8_t unk00[0x48];
-    KeyedFlagTarget target;   // 48
+    IAnimationGraphManagerHolder target;   // 48
     bool IsLeftCastReady();
 };
 
@@ -5104,24 +5104,24 @@ bool Actor::IsLeftCastReady()
 // @f4 0x140e04040
 namespace ns_Actor_IsRightCastReady {
 // src: reasoned layout from this function: the object at +0x48 (slot 21 answers a keyed query into a flag)
-class KeyedFlagTarget {
+class IAnimationGraphManagerHolder {
 public:
     virtual void v00();
-    virtual void v01();
-    virtual void v02();
-    virtual void v03();
-    virtual void v04();
-    virtual void v05();
-    virtual void v06();
-    virtual void v07();
-    virtual void v08();
-    virtual void v09();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
-    virtual void v13();
-    virtual void v14();
-    virtual void v15();
+    virtual void NotifyAnimationGraphImpl();
+    virtual void EventSuccessfullyProcessed();
+    virtual void ModifyInitialAnimationStateImpl();
+    virtual void GetAnimationGraphManagerImpl();
+    virtual void SetAnimationGraphManagerImpl();
+    virtual void PopulateGraphNodesToTarget();
+    virtual void ConstructAnimationGraph();
+    virtual void InitializeAnimationGraphVariables();
+    virtual void SetupAnimEventSinks();
+    virtual void DoFailedToLoadGraph();
+    virtual void CreateAnimationChannels();
+    virtual void PostCreateAnimationGraphManager();
+    virtual void PostChangeAnimationManager();
+    virtual void ShouldUpdateAnimation();
+    virtual void GetGraphVariableCacheSize();
     virtual void v16();
     virtual void v17();
     virtual void v18();
@@ -5133,7 +5133,7 @@ public:
 // src: reasoned layout from this function: the owner (the queried object at +0x48)
 struct Actor {
     uint8_t unk00[0x48];
-    KeyedFlagTarget target;   // 48
+    IAnimationGraphManagerHolder target;   // 48
     bool IsRightCastReady();
 };
 
@@ -5151,24 +5151,24 @@ bool Actor::IsRightCastReady()
 // @f4 0x140e04080
 namespace ns_Actor_IsEquipReady {
 // src: reasoned layout from this function: the object at +0x48 (slot 17 answers a query into a flag)
-class FlagQueryTarget {
+class IAnimationGraphManagerHolder {
 public:
     virtual void v00();
-    virtual void v01();
-    virtual void v02();
-    virtual void v03();
-    virtual void v04();
-    virtual void v05();
-    virtual void v06();
-    virtual void v07();
-    virtual void v08();
-    virtual void v09();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
-    virtual void v13();
-    virtual void v14();
-    virtual void v15();
+    virtual void NotifyAnimationGraphImpl();
+    virtual void EventSuccessfullyProcessed();
+    virtual void ModifyInitialAnimationStateImpl();
+    virtual void GetAnimationGraphManagerImpl();
+    virtual void SetAnimationGraphManagerImpl();
+    virtual void PopulateGraphNodesToTarget();
+    virtual void ConstructAnimationGraph();
+    virtual void InitializeAnimationGraphVariables();
+    virtual void SetupAnimEventSinks();
+    virtual void DoFailedToLoadGraph();
+    virtual void CreateAnimationChannels();
+    virtual void PostCreateAnimationGraphManager();
+    virtual void PostChangeAnimationManager();
+    virtual void ShouldUpdateAnimation();
+    virtual void GetGraphVariableCacheSize();
     virtual void v16();
     virtual void v17(uint32_t query, bool* result);
 };
@@ -5176,7 +5176,7 @@ public:
 // src: reasoned layout from this function: the owner (the queried object at +0x48)
 struct Actor {
     uint8_t unk00[0x48];
-    FlagQueryTarget target;   // 48
+    IAnimationGraphManagerHolder target;   // 48
     bool IsEquipReady();
 };
 
@@ -6431,7 +6431,7 @@ void ContractedDisease_NotifyOfContractedDisease()
 // @f4 0x140e07cc0
 namespace ns_Actor_Combat_lambda_bfc5a609_operator_call {
 struct MagicItem;
-struct Owner;
+struct Actor;
 struct Context;
 
 // The world object this predicate looks at; only the two virtuals it asks about are of interest.
@@ -6551,14 +6551,14 @@ struct MagicItem
 struct TimeSource
 {
     virtual void Unk_000();
-    virtual float Unk_008(void* entry);
+    virtual float GetFormComponentType(void* entry);
 };
 
 // The object that owns the world state this predicate runs against.
-struct Owner
+struct Actor
 {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
@@ -6574,20 +6574,20 @@ struct Owner
 // The small record the predicate is handed.
 struct Context
 {
-    Owner* owner;        // 00
+    Actor* owner;        // 00
     int32_t* id;         // 08
     void** condition;    // 10
     void** other;        // 18
 };
 
-extern Owner* TESObjectREFR_pPlayerRefr;
+extern Actor* TESObjectREFR_pPlayerRefr;
 extern void* pPlayer_2;
 
-int Actor_GetMagicCastingSource_BGSEquipIndex(Owner* owner, int32_t id);
+int Actor_GetMagicCastingSource_BGSEquipIndex(Actor* owner, int32_t id);
 void* MagicUtilities_GetAssociatedResource(MagicItem* object, int32_t value);
-float MagicItem_GetCost(MagicItem* object, Owner* owner);
+float MagicItem_GetCost(MagicItem* object, Actor* owner);
 void PlayerCharacter_ShowInsufficientChargeMessage(void* list, int32_t id);
-void TESObjectREFR_QuickRelease_MagicItem(Owner* owner, MagicItem* object, void* condition, void* other);
+void TESObjectREFR_QuickRelease_MagicItem(Actor* owner, MagicItem* object, void* condition, void* other);
 
 int Actor_Combat_lambda_bfc5a609_operator_call(Context* context, MagicItem* apEnch)
 {
@@ -6612,7 +6612,7 @@ int Actor_Combat_lambda_bfc5a609_operator_call(Context* context, MagicItem* apEn
             whole -= 1.0f;
         }
 
-        if (context->owner->timeSource.Unk_008(entry) >= whole)
+        if (context->owner->timeSource.GetFormComponentType(entry) >= whole)
         {
         }
         else
@@ -6677,14 +6677,14 @@ VisitResult Actor_Combat_lambda_0a08e2cb_operator_call(FormMatchVisitor* visitor
 
 // @f4 0x140e07e50
 namespace ns_Actor_Combat_lambda_41f4d82f_operator_call {
-struct Iface {
+struct TESObjectREFR {
     virtual void v0();
-    virtual bool v1(void* a, void* b);
+    virtual bool GetFormComponentType(void* a, void* b);
 };
 
 struct Inner {
     uint8_t pad00[0x50];
-    Iface iface;
+    TESObjectREFR iface;
     uint8_t pad58[0xa8];
     void* field100;
 };
@@ -6704,7 +6704,7 @@ uint8_t Outer::Actor_Combat_lambda_41f4d82f_operator_call() {
     if (g) {
         void* f = inner->field100;
         void* r = ExtraDataList_GetInstanceData(f);
-        if (inner->iface.v1(g, r)) result = 0;
+        if (inner->iface.GetFormComponentType(g, r)) result = 0;
     }
     return result;
 }
@@ -9375,17 +9375,17 @@ void AIProcess::ForEachActorKnowledge()
 
 // @f4 0x140e0a9f0
 namespace ns_Actor_ForEachAttackState_lambda_193bef10 {
-struct Ref {
+struct TBO_InstanceData {
     virtual void DeleteThis(int freeMem) {}
-    long refCount;
+    long uiRefCount;
 };
 
 struct Obj {
     uint64_t f00;
-    Ref* sp08;
+    TBO_InstanceData* sp08;
     ~Obj() {
-        Ref* p = sp08;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+        TBO_InstanceData* p = sp08;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             p->DeleteThis(1);
         }
     }
@@ -9456,17 +9456,17 @@ int __fastcall Actor::ForEachAttackState(void** arArg) {
 
 // @f4 0x140e0ac90
 namespace ns_Actor_ForEachAttackState_lambda_7ef71a16 {
-struct Ref {
+struct TBO_InstanceData {
     virtual void DeleteThis(int freeMem) {}
-    long refCount;
+    long uiRefCount;
 };
 
 struct Obj {
     uint64_t f00;
-    Ref* sp08;
+    TBO_InstanceData* sp08;
     ~Obj() {
-        Ref* p = sp08;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+        TBO_InstanceData* p = sp08;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             p->DeleteThis(1);
         }
     }
@@ -10969,7 +10969,7 @@ AutoCacheCombatActorHandles* AutoCacheCombatActorHandles_ctor(AutoCacheCombatAct
 namespace ns_SweepAttackFunctor_ctor {
 struct SweepAttackFunctor;
 struct Localm18;
-class Type2_8;
+class TBO_InstanceData;
 
 struct SweepAttackFunctor
 {
@@ -10983,10 +10983,10 @@ struct SweepAttackFunctor
 struct Localm18
 {
 	char pad00[0x8];
-	Type2_8* p8;
+	TBO_InstanceData* p8;
 };
 
-class Type2_8
+class TBO_InstanceData
 {
 
 public:
@@ -11006,7 +11006,7 @@ SweepAttackFunctor* SweepAttackFunctor_ctor(SweepAttackFunctor* apThis, unsigned
 	apThis->EquipIndex = (unsigned int)aEquipIndex;
 	Actor_GetCurrentItem_TESObjectWEAP_43(apAttacker, &kLocalm18, (unsigned int)aEquipIndex);
 	float attackReach = Actor_GetAttackReach(apThis->pAttacker, &kLocalm18);
-	Type2_8* v0 = kLocalm18.p8;
+	TBO_InstanceData* v0 = kLocalm18.p8;
 	apThis->fAttackReach = attackReach;
 	if (v0)
 	{
@@ -11211,17 +11211,17 @@ void* BGSObjectInstanceT_TESObjectARMO_operator_assign(void* apThis)
 
 // @f4 0x140e0d120
 namespace ns_BSPointerHandleSmartPointer_operator_assign_Actor_NiPointer {
-struct Counted
+struct NiRefObject
 {
     virtual void unknown000();
-    virtual void unknown008();
-    long refCount;
+    virtual void DeleteThis();
+    long m_uiRefCount;
 };
 
 struct RefObject
 {
     uint8_t unknown000[0x20];
-    Counted counted;
+    NiRefObject counted;
 };
 
 struct RefPtr
@@ -11236,14 +11236,14 @@ RefPtr& BSPointerHandleSmartPointer_operator_assign_Actor_NiPointer(RefPtr* self
     if (previous != next)
     {
         if (next != NULL)
-            _InterlockedIncrement(&next->counted.refCount);
+            _InterlockedIncrement(&next->counted.m_uiRefCount);
         self->object = next;
         if (previous != NULL)
         {
-            Counted* oldCounted = &previous->counted;
-            long newCount = _InterlockedDecrement(&oldCounted->refCount);
+            NiRefObject* oldCounted = &previous->counted;
+            long newCount = _InterlockedDecrement(&oldCounted->m_uiRefCount);
             if ((newCount & 0x3ff) == 0)
-                oldCounted->unknown008();
+                oldCounted->DeleteThis();
         }
     }
     return *self;

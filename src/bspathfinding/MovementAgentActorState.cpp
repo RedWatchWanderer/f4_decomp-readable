@@ -226,7 +226,7 @@ class MovementAgentActorState;
 extern const void* IMovementSetState_TypeString;  // an interface id
 extern const void* IMovementQueryState_TypeString;  // an interface id
 
-struct Registry {
+struct IMovementControllerRegisterInterface {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -238,7 +238,7 @@ struct Registry {
 // interfaces from the registry kept at +0x50 and forgets the registry.
 void MovementAgentActorState_UnregisterWithController(MovementAgentActorState* object)
 {
-    Registry*& registry = *reinterpret_cast<Registry**>(reinterpret_cast<char*>(object) + 0x50);
+    IMovementControllerRegisterInterface*& registry = *reinterpret_cast<IMovementControllerRegisterInterface**>(reinterpret_cast<char*>(object) + 0x50);
     if (registry) {
         registry->Remove(&IMovementSetState_TypeString);
         registry->Remove(&IMovementQueryState_TypeString);
@@ -251,7 +251,7 @@ void MovementAgentActorState_UnregisterWithController(MovementAgentActorState* o
 namespace ns_MovementAgentActorState_Activate {
 class MovementAgentActorState;
 
-struct Source {
+struct IMovementState {
     virtual void Unused0();
     virtual uint32_t GetValue();
 };
@@ -261,7 +261,7 @@ struct Source {
 void MovementAgentActorState_Activate(MovementAgentActorState* object)
 {
     char* bytes = reinterpret_cast<char*>(object);
-    *reinterpret_cast<uint32_t*>(bytes + 0x4C) = (*reinterpret_cast<Source**>(bytes + 0x10))->GetValue();
+    *reinterpret_cast<uint32_t*>(bytes + 0x4C) = (*reinterpret_cast<IMovementState**>(bytes + 0x10))->GetValue();
 }
 }   // namespace ns_MovementAgentActorState_Activate
 

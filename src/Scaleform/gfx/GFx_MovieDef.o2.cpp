@@ -936,8 +936,8 @@ extern "C" String* Scaleform_String_ctor_SF_String(String*, const String*, const
 struct ProgressHandler
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void* vf2(String*, bool);
+    virtual void ProgressUpdate();
+    virtual void* LoadTagUpdate(String*, bool);
 };
 
 struct LoadStates
@@ -949,14 +949,14 @@ struct LoadStates
 struct LoadProcess
 {
     uint8_t pad0[0x18];
-    LoadStates* m18;
+    LoadStates* pLoadStates_pObject;
 
     void ReportProgress(const String& fileURL, const TagInfo& tagInfo, bool calledFromDefSprite);
 };
 
 void LoadProcess::ReportProgress(const String& fileURL, const TagInfo& tagInfo, bool calledFromDefSprite)
 {
-    ProgressHandler* pBindProcess = this->m18->pProgressHandler;
+    ProgressHandler* pBindProcess = this->pLoadStates_pObject->pProgressHandler;
     if (pBindProcess == 0)
         return;
 
@@ -972,7 +972,7 @@ void LoadProcess::ReportProgress(const String& fileURL, const TagInfo& tagInfo, 
     str.m10 = tag8;
     str.m14 = tag12;
 
-    pBindProcess->vf2(&str, calledFromDefSprite);
+    pBindProcess->LoadTagUpdate(&str, calledFromDefSprite);
 
     Object5* ref = (Object5*)(((uintptr_t)str.m0) & ~(uintptr_t)3);
     if (_InterlockedDecrement(&ref->m8) == 0)

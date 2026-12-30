@@ -17,14 +17,14 @@ void cleanupLoadedObjecthclAntiPinchConstraintSetPerParticle()
 namespace ns_cleanupLoadedObjecthclAntiPinchConstraintSet {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hclAntiPinchConstraintSet;
 
-struct Object
+struct hclAntiPinchConstraintSet
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthclAntiPinchConstraintSet(Object* p)
+void cleanupLoadedObjecthclAntiPinchConstraintSet(hclAntiPinchConstraintSet* p)
 {
     p->vf0(0);
 }
@@ -122,7 +122,7 @@ hclConstraintSet* hclConstraintSet_ctor_hkFinishLoadedObjectFlag(hclConstraintSe
 // @f4 0x141df4030
 namespace ns_hkArray_dtor_hclAntiPinchConstraintSet {
 // The heap every buffer's block comes from: an object with a virtual free entry.
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -131,7 +131,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-extern Allocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 // Frees the buffer's block and marks the buffer empty.
 void hkArray_dtor_hclAntiPinchConstraintSet(ValueBuffer* buffer)
@@ -141,7 +141,7 @@ void hkArray_dtor_hclAntiPinchConstraintSet(ValueBuffer* buffer)
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
-        Allocator* allocator = &hkContainerHeapAllocator_s_alloc;
+        hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
         allocator->Deallocate(buffer->data, bytes);
     }
     buffer->data = 0;

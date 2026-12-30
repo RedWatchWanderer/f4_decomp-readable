@@ -443,13 +443,13 @@ void* hkcdDynamicAabbTree_rebuild(Object3* apArg1, Object5* apArg2)
 
 // @f4 0x141f35fd0
 namespace ns_hkcdDynamicAabbTree_clear {
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 extern uint32_t hkContainerHeapAllocator_s_alloc;
@@ -481,8 +481,8 @@ void hkcdDynamicAabbTree::clear()
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 48;
-        Allocator* allocator = reinterpret_cast<Allocator*>(&hkContainerHeapAllocator_s_alloc);
-        allocator->unk20(tree->data, bytes);
+        hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc);
+        allocator->bufFree(tree->data, bytes);
     }
     tree->data = 0;
     tree->count = static_cast<int32_t>(0x80000000u);
@@ -2894,14 +2894,14 @@ namespace hkcdDynamicTree {
     };
 }
 
-struct RayQueryTarget {
+struct RaycastCollector {
     virtual void unused0();
     virtual unsigned int processLeaf(unsigned int userData, const hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32>::NodeContext& leaf, hkSimdFloat32& maxFraction);
 };
 
 template <typename Storage>
 struct WrappedRaycastQuery {
-    RayQueryTarget* m_target;
+    RaycastCollector* m_target;
     unsigned int m_flags;
 };
 
@@ -2930,7 +2930,7 @@ template <typename Query>
 void hkcdDynamicTree::Tree<Storage>::processLeaf(Query& q, const NodeContext& leaf) const
 {
     WrappedRaycastQuery<hkcdDynamicTree::DefaultTree48Storage>* query = q.m_query;
-    RayQueryTarget* target = query->m_target;
+    RaycastCollector* target = query->m_target;
     hkSimdFloat32 maxFraction;
     maxFraction.m_real = _mm_shuffle_ps(q.m_ray.m_direction.m_quad, q.m_ray.m_direction.m_quad, 0xff);
     query->m_flags |= target->processLeaf(leaf.m_node->m_userData, leaf, maxFraction);
@@ -3186,7 +3186,7 @@ namespace hkcdTreeQueriesStacks
     };
 }
 
-class hkCollector
+class AabbCollector
 {
 public:
     virtual void dummy0();
@@ -3196,13 +3196,13 @@ public:
 class hkCollectorOwner
 {
 public:
-    hkCollector* collector;
+    AabbCollector* collector;
 };
 
 template <class Storage>
 struct WrappedAabbQuery
 {
-    hkCollector* collector;
+    AabbCollector* collector;
 
     int processLeaf(const hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32>::NodeContext& leaf)
     {
@@ -3270,7 +3270,7 @@ struct Holder
 
 struct ValueHolder
 {
-    uint64_t unk00;
+    uint64_t map_;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
@@ -3320,7 +3320,7 @@ namespace ns_hkcdTreeQueries_UnaryTrampoline_processLeaf_DefaultTree48Storage_Sp
 struct RaycastCollector
 {
     virtual void unk00() = 0;
-    virtual uint32_t unk08(int value, void* context, __m128& out) = 0;
+    virtual uint32_t processLeaf(int value, void* context, __m128& out) = 0;
 };
 
 struct Holder
@@ -3332,7 +3332,7 @@ struct Holder
 
 struct ValueHolder
 {
-    uint64_t unk00;
+    uint64_t map_;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
@@ -3367,7 +3367,7 @@ void hkcdTreeQueries_UnaryTrampoline_processLeaf_SphereCastWrapper(void* tree, v
 
     __m128 out = _mm_shuffle_ps(original, original, 0xff);
     int value = ((ValueHolder*)valueHolderAddress)->value;
-    uint32_t result = object->unk08(value, context, out);
+    uint32_t result = object->processLeaf(value, context, out);
     holder->flags |= result;
 
     __m128 fresh = query->vec;

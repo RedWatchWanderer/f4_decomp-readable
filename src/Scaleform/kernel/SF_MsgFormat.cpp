@@ -2631,8 +2631,8 @@ struct ValueType {
 
 struct LocaleProvider {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
+    virtual void MakeFormatter();
+    virtual void GetLocale();
     virtual void* unk18();
 };
 
@@ -2788,22 +2788,22 @@ struct StrFormatter;
 struct StrFormatter
 {
     uint64_t m0;
-    uint64_t m8;
-    uint8_t m10;
+    uint64_t pParentFmt;
+    uint8_t IsConverted;
     uint8_t pad11[0x7];
-    uint64_t m18;
-    uint64_t m20;
+    uint64_t Value_pStr;
+    uint64_t Value_Size;
 };
 
 extern uint64_t Scaleform_StrFormatter_vftable;
 
 StrFormatter* Scaleform_StrFormatter_ctor_StringDataPtr(StrFormatter* apArg1, const StringDataPtr& v)
 {
-    apArg1->m8 = 0;
-    apArg1->m10 = 0;
+    apArg1->pParentFmt = 0;
+    apArg1->IsConverted = 0;
     ((void**)apArg1)[0] = &Scaleform_StrFormatter_vftable;
-    apArg1->m18 = v.ptr;
-    apArg1->m20 = v.ptr2;
+    apArg1->Value_pStr = v.ptr;
+    apArg1->Value_Size = v.ptr2;
     return apArg1;
 }
 }   // namespace ns_Scaleform_StrFormatter_ctor_StringDataPtr
@@ -3123,18 +3123,18 @@ class MemoryHeap
 {
 public:
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void unknown048();
     virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060(char* data);
+    virtual void Realloc();
+    virtual void Free(char* data);
 };
 
 struct StringBuffer
@@ -3154,7 +3154,7 @@ void Scaleform_ArrayBase_dtor_MsgFormat(StringBuffer* const object)
 {
     char* data = object->pData;
     if (data != 0)
-        Scaleform_Memory_pGlobalHeap->unknown060(data);
+        Scaleform_Memory_pGlobalHeap->Free(data);
 }
 }   // namespace ns_Scaleform_ArrayBase_dtor_MsgFormat
 
@@ -3166,18 +3166,18 @@ class MemoryHeap
 {
 public:
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void unknown048();
     virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060(char* data);
+    virtual void Realloc();
+    virtual void Free(char* data);
 };
 
 struct StringBuffer
@@ -3197,7 +3197,7 @@ void Scaleform_ArrayData_dtor_MsgFormat(StringBuffer* const object)
 {
     char* data = object->pData;
     if (data != 0)
-        Scaleform_Memory_pGlobalHeap->unknown060(data);
+        Scaleform_Memory_pGlobalHeap->Free(data);
 }
 }   // namespace ns_Scaleform_ArrayData_dtor_MsgFormat
 
@@ -3302,7 +3302,7 @@ struct Object
     Entry* buffer;
 };
 
-struct Allocator
+struct MemoryHeap
 {
     virtual void unknown000() = 0;
     virtual void unknown008() = 0;
@@ -3319,7 +3319,7 @@ struct Allocator
     virtual void unknown060(Entry* buffer) = 0;
 };
 
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_Hash_dtor_int(Object* object)
 {
@@ -3353,7 +3353,7 @@ struct Object
     Entry* buffer;
 };
 
-struct Allocator
+struct MemoryHeap
 {
     virtual void unknown000() = 0;
     virtual void unknown008() = 0;
@@ -3370,7 +3370,7 @@ struct Allocator
     virtual void unknown060(Entry* buffer) = 0;
 };
 
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_HashSet_dtor_int(Object* object)
 {
@@ -3404,7 +3404,7 @@ struct Object
     Entry* buffer;
 };
 
-struct Allocator
+struct MemoryHeap
 {
     virtual void unknown000() = 0;
     virtual void unknown008() = 0;
@@ -3421,7 +3421,7 @@ struct Allocator
     virtual void unknown060(Entry* buffer) = 0;
 };
 
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_HashSetBase_dtor_StringDataPtr(Object* object)
 {
@@ -3475,7 +3475,7 @@ struct SwitchFormatter
     Element* StringSet;
 };
 
-struct Allocator
+struct MemoryHeap
 {
     virtual void unknown000() = 0;
     virtual void unknown008() = 0;
@@ -3492,7 +3492,7 @@ struct Allocator
     virtual void unknown060(Element* buffer) = 0;
 };
 
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_FmtResource_vftable[];
 
 void Scaleform_SwitchFormatter_dtor(SwitchFormatter* object)
@@ -4199,7 +4199,7 @@ char* Scaleform_AppendCharLeft(char* buffer, char* end, uint32_t codepoint)
 namespace ns_Scaleform_DoubleFormatter_AppendSignCharLeft {
 struct DoubleFormatter;
 
-struct Source {
+struct MsgFormat {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -4207,7 +4207,7 @@ struct Source {
     uint64_t unk20;
 };
 
-struct Inner {
+struct LocaleProvider {
     virtual void unk00();
     virtual void unk08();
     virtual void* unk10();
@@ -4215,7 +4215,7 @@ struct Inner {
 
 struct DoubleFormatter {
     uint64_t unk00;
-    Source* pParentFmt;
+    MsgFormat* pParentFmt;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
@@ -4230,10 +4230,10 @@ char* Scaleform_AppendCharLeft(char*,char*,uint32_t);
 
 void DoubleFormatter::AppendSignCharLeft(bool negative, bool show_sign)
 {
-    Source* source = pParentFmt;
+    MsgFormat* source = pParentFmt;
     if (source != 0)
     {
-        Inner* inner = (Inner*)source->unk20;
+        LocaleProvider* inner = (LocaleProvider*)source->unk20;
         if (inner != 0)
         {
             uint8_t* info = (uint8_t*)inner->unk10();
@@ -4267,7 +4267,7 @@ void DoubleFormatter::AppendSignCharLeft(bool negative, bool show_sign)
 
 // @f4 0x1421b68f0
 namespace ns_Scaleform_LongFormatter_AppendSignCharLeft {
-struct Source {
+struct LocaleProvider {
     virtual void unk00();
     virtual void unk08();
     virtual void* unk10();
@@ -4275,7 +4275,7 @@ struct Source {
 
 struct Inner {
     uint8_t unk00[0x20];
-    Source* source;
+    LocaleProvider* source;
 };
 
 struct Value {
@@ -4309,7 +4309,7 @@ void LongFormatter::AppendSignCharLeft(bool negative)
     Inner* inner = this->inner;
     if (inner != 0)
     {
-        Source* source = inner->source;
+        LocaleProvider* source = inner->source;
         if (source != 0)
         {
             Value* value = (Value*)source->unk10();

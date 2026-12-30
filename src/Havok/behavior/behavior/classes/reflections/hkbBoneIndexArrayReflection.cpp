@@ -29,14 +29,14 @@ void finishLoadedObjecthkbBoneIndexArray(uint64_t *p)
 namespace ns_cleanupLoadedObjecthkbBoneIndexArray {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkbBoneIndexArray;
 
-struct Object
+struct hkbBoneIndexArray
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbBoneIndexArray(Object* p)
+void cleanupLoadedObjecthkbBoneIndexArray(hkbBoneIndexArray* p)
 {
     p->vf0(0);
 }

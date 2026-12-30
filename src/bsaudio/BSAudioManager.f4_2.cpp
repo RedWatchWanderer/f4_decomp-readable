@@ -399,17 +399,17 @@ public:
 class SoundParams
 {
 public:
-    virtual void Unk00();
+    virtual void OutputModelChangedImpl();
     virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0A();
+    virtual void IsSeeking();
+    virtual void GetCurrentPlaybackPosition();
+    virtual void PriorityTest();
+    virtual void SyncOpen();
+    virtual void StartAsyncOpen();
+    virtual void TestAsyncOpenReady();
+    virtual void FinishAsyncOpen();
+    virtual void HandleExternalOpen();
+    virtual void Prepare();
     virtual void Apply(void* source, bool immediate);  // 58
 };
 
@@ -439,12 +439,12 @@ protected:
 
 struct SoundPoolKey;
 
-class SoundParamsPool
+class BSAudio
 {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
+    virtual void Init();
+    virtual void Shutdown();
     virtual SoundParams* Acquire(SoundPoolKey* key);  // 18
     virtual void Release(SoundParams* params);        // 20
 };
@@ -466,7 +466,7 @@ struct SoundRequest
     uint32_t id;  // 9C
 };
 
-extern SoundParamsPool* tPlatformInstanceS;
+extern BSAudio* tPlatformInstanceS;
 extern SoundPoolKey NullID;
 extern BSTArray<SoundEntry> PendingIOA;
 

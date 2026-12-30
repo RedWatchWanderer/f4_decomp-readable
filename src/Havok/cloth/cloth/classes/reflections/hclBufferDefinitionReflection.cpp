@@ -29,14 +29,14 @@ void finishLoadedObjecthclBufferDefinition(uint64_t p)
 namespace ns_cleanupLoadedObjecthclBufferDefinition {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hclBufferDefinition;
 
-struct Object
+struct hclBufferDefinition
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthclBufferDefinition(Object* p)
+void cleanupLoadedObjecthclBufferDefinition(hclBufferDefinition* p)
 {
     p->vf0(0);
 }
@@ -127,7 +127,7 @@ void hclBufferDefinition_operator_delete(void* p, hk_size_t nbytes)
 namespace ns_hclBufferDefinition_scalar_deleting_dtor {
 struct hclBufferDefinition;
 struct Result1;
-class Type2_58;
+class hkMemoryAllocator;
 
 struct hclBufferDefinition
 {
@@ -141,16 +141,16 @@ struct hclBufferDefinition
 struct Result1
 {
 	char pad00[0x58];
-	Type2_58* p58;
+	hkMemoryAllocator* p58;
 };
 
-class Type2_58
+class hkMemoryAllocator
 {
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2(hclBufferDefinition*, unsigned int);
+	virtual void blockAlloc();
+	virtual void blockFree(hclBufferDefinition*, unsigned int);
 };
 
 extern unsigned int hkMemoryRouter_s_memoryRouter;
@@ -172,7 +172,7 @@ hclBufferDefinition* hclBufferDefinition_scalar_deleting_dtor(hclBufferDefinitio
 	v1 = (unsigned short)v0;
 	}
 	Result1* r1 = (Result1*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-	r1->p58->V2(apThis, v1);
+	r1->p58->blockFree(apThis, v1);
 	}
 	return apThis;
 }

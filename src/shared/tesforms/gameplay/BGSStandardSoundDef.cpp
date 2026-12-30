@@ -234,7 +234,7 @@ extern float real_7f7fffff;
 struct DynamicAttenuationCharacteristics
 {
     virtual void unknown000();
-    virtual float unknown008();
+    virtual float GetMaxDistance();
 };
 
 struct BGSSoundOutput
@@ -259,7 +259,7 @@ float BGSStandardSoundDef_DoGetMaxAudibleDistance(const BGSStandardSoundDef* out
     {
         DynamicAttenuationCharacteristics* object = inner->pAttenuation;
         if (object != NULL)
-            result = object->unknown008();
+            result = object->GetMaxDistance();
     }
     return result;
 }
@@ -301,20 +301,20 @@ int BGSStandardSoundDef_DoGetType()
 
 // @f4 0x1404c2020
 namespace ns_BGSStandardSoundDef_DoAudibilityTest {
-struct SoundSub {
+struct BSISoundOutputModel {
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual bool v7();
+    virtual void DoGetUsesHRTF();
+    virtual void DoGetHasSpeakerBias();
+    virtual void DoGetSpeakerBias();
+    virtual void DoGetAttenuatesWithDistance();
+    virtual void DoGetUseDoppler();
+    virtual void DoGetUseSoSDelay();
+    virtual bool DoGetAudibility();
 };
 
 struct BGSSoundOutput {
     char pad[0x20];
-    SoundSub sub;
+    BSISoundOutputModel sub;
 };
 
 extern void* pPlayer_2;
@@ -334,7 +334,7 @@ public:
 
 bool BGSStandardSoundDef::DoAudibilityTest()
 {
-    if (ref48 && ref48->sub.v7()) {
+    if (ref48 && ref48->sub.DoGetAudibility()) {
         if (ref40 && !TESCondition_IsTrue_TESObjectREFR(ref40, pPlayer_2, pPlayer_2))
             return false;
         return true;
@@ -915,7 +915,7 @@ namespace ns_BGSSoundOutput_GetMaxAudibleDistance {
 struct DynamicAttenuationCharacteristics
 {
     virtual void unknown000();
-    virtual float unknown008();
+    virtual float GetMaxDistance();
 };
 
 struct BGSSoundOutput
@@ -931,7 +931,7 @@ float BGSSoundOutput::GetMaxAudibleDistance()
 {
     DynamicAttenuationCharacteristics* child = pAttenuation;
     if (child != 0)
-        return child->unknown008();
+        return child->GetMaxDistance();
     return real_7f7fffff;
 }
 }   // namespace ns_BGSSoundOutput_GetMaxAudibleDistance

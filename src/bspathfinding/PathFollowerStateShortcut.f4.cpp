@@ -10,7 +10,7 @@
 
 // @f4 0x1425693f0
 struct Ref {
- virtual void Delete(unsigned); virtual void slot1(); virtual void slot2(); virtual void Release();
+ virtual void Delete(unsigned); virtual void slot1(); virtual void getClassType(); virtual void Release();
  union { long refs; struct { unsigned short count, flags; }; };
  void Add(){if(flags){long old,next;do{old=refs;next=(old&0xffff0000)|((old+1)&0xffff);}while(_InterlockedCompareExchange(&refs,next,old)!=old);}}
  void Drop() { if(flags) { long old,next; do { old=refs; next=(old&0xffff0000)|((old-1)&0xffff); } while(_InterlockedCompareExchange(&refs,next,old)!=old); if((unsigned short)next==0) Release(); } }

@@ -46,14 +46,14 @@ void finishLoadedObjecthclLocalRangeConstraintSet(hclLocalRangeConstraintSet* p)
 namespace ns_cleanupLoadedObjecthclLocalRangeConstraintSet {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hclLocalRangeConstraintSet;
 
-struct Object
+struct hclLocalRangeConstraintSet
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthclLocalRangeConstraintSet(Object* p)
+void cleanupLoadedObjecthclLocalRangeConstraintSet(hclLocalRangeConstraintSet* p)
 {
     p->vf0(0);
 }
@@ -125,11 +125,11 @@ hclLocalRangeConstraintSet::hclLocalRangeConstraintSet()
 // @f4 0x141dfc0e0
 namespace ns_hkArray_dtor_hclLocalRangeConstraintSet {
 // The Havok container heap allocator; slot 4 frees a buffer.
-struct HeapAllocator {
+struct hkMemoryAllocator {
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void BufFree(void* buffer, int32_t bytes);
 };
 // The allocator instance (hkContainerHeapAllocator::s_alloc).
@@ -155,7 +155,7 @@ void HavokArray::hkArray_dtor_hclLocalRangeConstraintSet()
     size = 0;
     if (capacity >= 0)
     {
-        reinterpret_cast<HeapAllocator*>(hkContainerHeapAllocator_s_alloc)->BufFree(data, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(LocalConstraint)));
+        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->BufFree(data, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(LocalConstraint)));
     }
     data = NULL;
     capacity = static_cast<int32_t>(0x80000000);
@@ -243,11 +243,11 @@ void Array::hkArrayBase_clearAndDeallocate_hclLocalRangeConstraintSet(Allocator&
 // @f4 0x141dfc280
 namespace ns_hkArray_clearAndDeallocate_hclLocalRangeConstraintSet {
 // The Havok container heap allocator; slot 4 frees a buffer.
-struct HeapAllocator {
+struct hkMemoryAllocator {
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void BufFree(void* buffer, int32_t bytes);
 };
 // The allocator instance (hkContainerHeapAllocator::s_alloc).
@@ -273,7 +273,7 @@ void HavokArray::hkArray_clearAndDeallocate_hclLocalRangeConstraintSet()
     size = 0;
     if (capacity >= 0)
     {
-        reinterpret_cast<HeapAllocator*>(hkContainerHeapAllocator_s_alloc)->BufFree(data, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(LocalConstraint)));
+        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->BufFree(data, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(LocalConstraint)));
     }
     data = NULL;
     capacity = static_cast<int32_t>(0x80000000);

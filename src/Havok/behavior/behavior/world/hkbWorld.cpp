@@ -1295,7 +1295,7 @@ extern unsigned long hkMemoryRouter_s_memoryRouter;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-class hkChunkAllocator
+class hkMemoryAllocator
 {
 public:
     virtual void* Alloc(int numBytes, int alignment);
@@ -1305,7 +1305,7 @@ public:
 struct hkThreadLocalAllocator
 {
     unsigned char m_unk000[0x58];   // 0x00
-    hkChunkAllocator* m_allocator;  // 0x58
+    hkMemoryAllocator* m_allocator;  // 0x58
 };
 
 namespace hkbWorld
@@ -1342,7 +1342,7 @@ extern unsigned int hkMemoryRouter_s_memoryRouter;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
-struct Manager
+struct hkMemoryAllocator
 {
     virtual void* v00();
     virtual void* allocate(unsigned int bytes);
@@ -1351,7 +1351,7 @@ struct Manager
 struct ThreadData
 {
     char before[0x58];
-    Manager* manager;
+    hkMemoryAllocator* manager;
 };
 
 void* hkAllocateChunk_hkbBehaviorGraph_GenerateWorkingData(int numberOfObjects, int cl)
@@ -1371,7 +1371,7 @@ extern unsigned int hkMemoryRouter_s_memoryRouter;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
-struct Manager
+struct hkMemoryAllocator
 {
     virtual void* v00();
     virtual void* allocate(unsigned int bytes);
@@ -1380,7 +1380,7 @@ struct Manager
 struct ThreadData
 {
     char before[0x58];
-    Manager* manager;
+    hkMemoryAllocator* manager;
 };
 
 void* hkAllocateChunk_hkbBehaviorGraph_GenerateWorkingData(int numberOfObjects, int cl)
@@ -1400,7 +1400,7 @@ extern unsigned long hkMemoryRouter_s_memoryRouter;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-class hkChunkAllocator
+class hkMemoryAllocator
 {
 public:
     virtual void* Alloc(int numBytes, int alignment);
@@ -1410,7 +1410,7 @@ public:
 struct hkThreadLocalAllocator
 {
     unsigned char m_unk000[0x58];   // 0x00
-    hkChunkAllocator* m_allocator;  // 0x58
+    hkMemoryAllocator* m_allocator;  // 0x58
 };
 
 namespace hkbWorld
@@ -1535,11 +1535,11 @@ void* hkAllocateStack_hkbSceneCharacters_SceneCharacterInfo(int n)
 namespace ns_hkDeallocateChunk_hkbWorld_StepWorkingData {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
-struct DispatchObject
+struct hkMemoryAllocator
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10(void* arg, uint32_t offset);
+    virtual void blockAlloc();
+    virtual void blockFree(void* arg, uint32_t offset);
 };
 
 struct ThreadData
@@ -1555,13 +1555,13 @@ struct ThreadData
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    DispatchObject* dispatcher;
+    hkMemoryAllocator* dispatcher;
 };
 
 void hkDeallocateChunk_hkbWorld_StepWorkingData(void* ptr, uint32_t numberOfObjects)
 {
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    data->dispatcher->unk10(ptr, numberOfObjects << 5);
+    data->dispatcher->blockFree(ptr, numberOfObjects << 5);
 }
 }   // namespace ns_hkDeallocateChunk_hkbWorld_StepWorkingData
 
@@ -1569,11 +1569,11 @@ void hkDeallocateChunk_hkbWorld_StepWorkingData(void* ptr, uint32_t numberOfObje
 namespace ns_hkDeallocateChunk_hkbBehaviorGraph_GenerateWorkingData {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
-struct Target
+struct hkMemoryAllocator
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10(void* arg, uint32_t count);
+    virtual void blockAlloc();
+    virtual void blockFree(void* arg, uint32_t count);
 };
 
 struct TlsBlock
@@ -1589,13 +1589,13 @@ struct TlsBlock
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    Target* target;
+    hkMemoryAllocator* target;
 };
 
 void hkDeallocateChunk_hkbBehaviorGraph_GenerateWorkingData(void* ptr, uint32_t numberOfObjects)
 {
     TlsBlock* tlsBlock = (TlsBlock*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    tlsBlock->target->unk10(ptr, numberOfObjects * 96);
+    tlsBlock->target->blockFree(ptr, numberOfObjects * 96);
 }
 }   // namespace ns_hkDeallocateChunk_hkbBehaviorGraph_GenerateWorkingData
 
@@ -1603,10 +1603,10 @@ void hkDeallocateChunk_hkbBehaviorGraph_GenerateWorkingData(void* ptr, uint32_t 
 namespace ns_hkDeallocateChunk_hkbContext {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
-struct Target
+struct hkMemoryAllocator
 {
     virtual void unk00();
-    virtual void unk08();
+    virtual void blockAlloc();
     virtual void invoke(void* arg, uint32_t count);
 };
 
@@ -1623,7 +1623,7 @@ struct TlsBlock
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    Target* target;
+    hkMemoryAllocator* target;
 };
 
 void hkDeallocateChunk_hkbContext(void* ptr, uint32_t numberOfObjects)
@@ -1637,16 +1637,16 @@ void hkDeallocateChunk_hkbContext(void* ptr, uint32_t numberOfObjects)
 namespace ns_hkDeallocateChunk_hkbGeneratorOutput {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
-struct DispatchInterface
+struct hkMemoryAllocator
 {
     virtual void unk00() = 0;
-    virtual void unk08() = 0;
-    virtual void unk10(void* arg, uint32_t tableIndex) = 0;
+    virtual void blockAlloc() = 0;
+    virtual void blockFree(void* arg, uint32_t tableIndex) = 0;
 };
 
 struct ThreadContext
 {
-    void* unk00;
+    void* m_data;
     void* unk08;
     void* unk10;
     void* unk18;
@@ -1657,13 +1657,13 @@ struct ThreadContext
     void* unk40;
     void* unk48;
     void* unk50;
-    DispatchInterface* dispatcher;
+    hkMemoryAllocator* dispatcher;
 };
 
 void hkDeallocateChunk_hkbGeneratorOutput(void* ptr, uint32_t numberOfObjects)
 {
     ThreadContext* context = (ThreadContext*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    context->dispatcher->unk10(ptr, numberOfObjects << 4);
+    context->dispatcher->blockFree(ptr, numberOfObjects << 4);
 }
 }   // namespace ns_hkDeallocateChunk_hkbGeneratorOutput
 
@@ -2451,13 +2451,13 @@ hkRefPtr::~hkRefPtr() {
 
 // @f4 0x1418c53a0
 namespace ns_hkbSceneCharacters_dtor {
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 extern uint32_t hkContainerHeapAllocator_s_alloc;
@@ -2480,8 +2480,8 @@ void hkbSceneCharacters_dtor(hkbSceneCharacters* buffer)
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        Allocator* allocator = reinterpret_cast<Allocator*>(&hkContainerHeapAllocator_s_alloc);
-        allocator->unk20(buffer->m_characterInfos_m_data, bytes);
+        hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc);
+        allocator->bufFree(buffer->m_characterInfos_m_data, bytes);
     }
     buffer->m_characterInfos_m_data = 0;
     buffer->m_characterInfos_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
@@ -2492,13 +2492,13 @@ void hkbSceneCharacters_dtor(hkbSceneCharacters* buffer)
 
 // @f4 0x1418c5420
 namespace ns_hkbSharedEventQueue_dtor {
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 typedef void (*DeleteFn)(void*);
@@ -2525,8 +2525,8 @@ void hkbSharedEventQueue_dtor(hkbSharedEventQueue* buffer)
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 40;
-        Allocator* allocator = reinterpret_cast<Allocator*>(&hkContainerHeapAllocator_s_alloc);
-        allocator->unk20(buffer->m_queue_m_data, bytes);
+        hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc);
+        allocator->bufFree(buffer->m_queue_m_data, bytes);
     }
 
     buffer->m_queue_m_data = 0;
@@ -2544,7 +2544,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -2554,7 +2554,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hkbAttachmentFixupSceneModifier_operator_new(unsigned long long nbytes)
@@ -2590,7 +2590,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -2600,7 +2600,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hkbAttachmentSceneModifier_operator_new(unsigned long long nbytes)
@@ -2620,7 +2620,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -2630,7 +2630,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hkbCharacterControllerSceneModifier_operator_new(unsigned long long nbytes)
@@ -2650,7 +2650,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -2660,7 +2660,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hkbDockingSceneModifier_operator_new(unsigned long long nbytes)
@@ -2680,7 +2680,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -2690,7 +2690,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hkbFootIkSceneModifier_operator_new(unsigned long long nbytes)
@@ -2710,7 +2710,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -2720,7 +2720,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hkbHandIkFixupSceneModifier_operator_new(unsigned long long nbytes)
@@ -2740,7 +2740,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -2750,7 +2750,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hkbHandIkSceneModifier_operator_new(unsigned long long nbytes)
@@ -2770,7 +2770,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class Handler
+class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
@@ -2780,7 +2780,7 @@ public:
 struct ThreadData
 {
     unsigned char unknown000[0x58];
-    Handler* handler;
+    hkMemoryAllocator* handler;
 };
 
 void hkbRagdollSceneModifier_operator_new(unsigned long long nbytes)
@@ -3032,11 +3032,11 @@ extern uint32_t hkMemoryRouter_s_memoryRouter;
 
 void hkbAttachmentManager_dtor(void* object);
 
-struct TlsContext
+struct hkMemoryAllocator
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10(void* object, uint32_t size);
+    virtual void blockAlloc();
+    virtual void blockFree(void* object, uint32_t size);
 };
 
 struct TlsBlock
@@ -3052,7 +3052,7 @@ struct TlsBlock
     void* unk40;
     void* unk48;
     void* unk50;
-    TlsContext* context;
+    hkMemoryAllocator* context;
 };
 
 void* hkbAttachmentManager_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -3062,7 +3062,7 @@ void* hkbAttachmentManager_scalar_deleting_dtor(void* object, uint32_t flags)
     if ((flags & 1) != 0 && object != 0)
     {
         TlsBlock* tls = (TlsBlock*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        tls->context->unk10(object, 0x20);
+        tls->context->blockFree(object, 0x20);
     }
 
     return object;
@@ -3075,10 +3075,10 @@ extern uint32_t hkMemoryRouter_s_memoryRouter;
 
 void hkbContext_dtor(void* arg, uint32_t flags);
 
-struct WorkerObject {
+struct hkMemoryAllocator {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10(void* arg, uint32_t size);
+    virtual void blockAlloc();
+    virtual void blockFree(void* arg, uint32_t size);
 };
 
 struct TlsData {
@@ -3093,7 +3093,7 @@ struct TlsData {
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    WorkerObject* unk58;
+    hkMemoryAllocator* unk58;
 };
 
 void* hkbContext_scalar_deleting_dtor(void* arg, uint32_t flags)
@@ -3101,7 +3101,7 @@ void* hkbContext_scalar_deleting_dtor(void* arg, uint32_t flags)
     hkbContext_dtor(arg, flags);
     if ((flags & 1) != 0 && arg != 0) {
         TlsData* tls = (TlsData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        tls->unk58->unk10(arg, 0x60);
+        tls->unk58->blockFree(arg, 0x60);
     }
     return arg;
 }
@@ -3113,15 +3113,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void* hkBaseObject_vftable;
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -3172,15 +3172,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void* hkBaseObject_vftable;
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -3201,15 +3201,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void* hkBaseObject_vftable;
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -3230,15 +3230,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void* hkBaseObject_vftable;
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -3256,7 +3256,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 // @f4 0x1418c5dc0
 namespace ns_hkbSharedEventQueue_scalar_deleting_dtor {
 struct hkbSharedEventQueue;
-struct Object2;
+struct hkMemoryAllocator;
 struct Object3;
 struct Object4;
 
@@ -3268,13 +3268,13 @@ struct hkbSharedEventQueue
     unsigned char m10; // +0x10
 };
 
-struct Object2
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4(void*, int);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void*, int);
 };
 
 struct Object3
@@ -3286,8 +3286,8 @@ struct Object3
 struct Object4
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2(void*, int);
+    virtual void blockAlloc();
+    virtual void blockFree(void*, int);
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
@@ -3302,14 +3302,14 @@ void* hkbSharedEventQueue_scalar_deleting_dtor(hkbSharedEventQueue* apArg1, int 
     apArg1->m_queue_m_size = 0;
     if (value2 >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_queue_m_data, ((value2 & 0x3fffffff) + (value2 & 0x3fffffff) * 4) * 8);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_queue_m_data, ((value2 & 0x3fffffff) + (value2 & 0x3fffffff) * 4) * 8);
     }
     apArg1->m_queue_m_data = 0;
     apArg1->m_queue_m_capacityAndFlags = 0x80000000;
     if ((apArg2 & 1) != 0)
     {
         Object3* result3 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        result3->m58->vf2(apArg1, 0x38);
+        result3->m58->blockFree(apArg1, 0x38);
     }
     return apArg1;
 }
@@ -3321,15 +3321,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkbWorld_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {

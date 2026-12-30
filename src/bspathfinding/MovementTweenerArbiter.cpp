@@ -281,7 +281,7 @@ class MovementTweenerArbiter;
 extern const void* IMovementSetTweener_TypeString;  // an interface id
 extern const void* IMovementQueryTweener_TypeString;  // an interface id
 
-struct Registry {
+struct IMovementControllerRegisterInterface {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -293,7 +293,7 @@ struct Registry {
 // registry kept at +0x100 and forgets the registry.
 void MovementTweenerArbiter_UnregisterWithController(MovementTweenerArbiter* object)
 {
-    Registry*& registry = *reinterpret_cast<Registry**>(reinterpret_cast<char*>(object) + 0x100);
+    IMovementControllerRegisterInterface*& registry = *reinterpret_cast<IMovementControllerRegisterInterface**>(reinterpret_cast<char*>(object) + 0x100);
     if (registry) {
         registry->Remove(&IMovementSetTweener_TypeString);
         registry->Remove(&IMovementQueryTweener_TypeString);
@@ -306,7 +306,7 @@ void MovementTweenerArbiter_UnregisterWithController(MovementTweenerArbiter* obj
 namespace ns_MovementTweenerArbiter_Activate {
 class MovementTweenerArbiter;
 
-struct Source {
+struct IMovementState {
     virtual void Unused0();
     virtual uint32_t GetValue();
 };
@@ -316,7 +316,7 @@ struct Source {
 void MovementTweenerArbiter_Activate(MovementTweenerArbiter* object)
 {
     char* bytes = reinterpret_cast<char*>(object);
-    *reinterpret_cast<uint32_t*>(bytes + 0xE0) = (*reinterpret_cast<Source**>(bytes + 0x10))->GetValue();
+    *reinterpret_cast<uint32_t*>(bytes + 0xE0) = (*reinterpret_cast<IMovementState**>(bytes + 0x10))->GetValue();
 }
 }   // namespace ns_MovementTweenerArbiter_Activate
 
@@ -570,25 +570,25 @@ class MovementTweenerArbiter;
 
 extern const void* IMovementQueryTweenerState_TypeString;  // an interface id
 
-struct Tweener {
+struct IMovementQueryTweenerState {
     virtual void Unused0();
     virtual bool IsActive();
 };
 
-struct Registry {
+struct IMovementControllerRegisterInterface {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
-    virtual Tweener* Find(const void* const* id);
+    virtual IMovementQueryTweenerState* Find(const void* const* id);
 };
 
 // src: RTTI (slot 5 of MovementTweenerArbiter's vtable); the function's name is not known. Answers whether the tweener
 // interface IMovementQueryTweenerState_TypeString of the registry at +0xE0 exists and reports itself active.
 bool MovementTweenerArbiter_GetTweenerActive(MovementTweenerArbiter* object)
 {
-    Registry* registry = *reinterpret_cast<Registry**>(reinterpret_cast<char*>(object) + 0xE0);
+    IMovementControllerRegisterInterface* registry = *reinterpret_cast<IMovementControllerRegisterInterface**>(reinterpret_cast<char*>(object) + 0xE0);
     if (registry) {
-        Tweener* tweener = registry->Find(&IMovementQueryTweenerState_TypeString);
+        IMovementQueryTweenerState* tweener = registry->Find(&IMovementQueryTweenerState_TypeString);
         if (tweener) {
             return tweener->IsActive();
         }

@@ -106,15 +106,15 @@ namespace ns_GameScript_mem_RefCollectionAlias_GetAt {
 // index is outside the collection and reports the error to the script VM.
 struct VirtualMachine;
 
-struct RefCountedBase {
+struct NiRefObject {
     virtual void Destroy();
     virtual void Release();
-    long refCount;
+    long m_uiRefCount;
 };
 
 struct ObjectRef {
     uint8_t unk_0000[0x20];
-    RefCountedBase refBase;
+    NiRefObject refBase;
 };
 
 class TESQuest;
@@ -135,8 +135,8 @@ ObjectRef* GameScript_mem_RefCollectionAlias_GetAt(VirtualMachine* apVM, uint32_
             TESQuest_GetAtRefCollection(collection, alias, arg1, &object);
             ObjectRef* found = object;
             if (found != 0) {
-                RefCountedBase* base = &found->refBase;
-                long remaining = _InterlockedExchangeAdd(&base->refCount, -1) - 1;
+                NiRefObject* base = &found->refBase;
+                long remaining = _InterlockedExchangeAdd(&base->m_uiRefCount, -1) - 1;
                 if ((remaining & 0x3ff) == 0) {
                     base->Release();
                 }
@@ -1408,12 +1408,12 @@ extern "C" {
     void* __fastcall BSScript_Object_GetHandle(void* sub);
 }
 
-struct Mgr {
+struct IObjectHandlePolicy {
     virtual void v0();
     virtual bool __fastcall Check(uint32_t id, void* val);
 };
 
-extern "C" Mgr* BSScript_Object_pHandlePolicy;
+extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name

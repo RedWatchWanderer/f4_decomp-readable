@@ -565,7 +565,7 @@ float GetEquippedWeaponChargeProgress(const EquippedItem* arEquippedWeapon, cons
 
 // @f4 0x140662120
 namespace ns_GetUnarmedWeapon {
-struct RefObject
+struct TBO_InstanceData
 {
     virtual void* Delete(uint32_t flags);
     volatile long refCount;     // 0x08
@@ -582,13 +582,13 @@ struct Handle
     Handle(void* key, int flags) throw() { BGSObjectInstance_ctor_TESForm(this, key, flags); }
     ~Handle() throw()
     {
-        RefObject* p = second;
+        TBO_InstanceData* p = second;
         if (p && _InterlockedDecrement(&p->refCount) == 0)
             p->Delete(1);
     }
 
     void* first;                    // 0x00
-    RefObject* second;    // 0x08
+    TBO_InstanceData* second;    // 0x08
 };
 
 struct Source;

@@ -2015,7 +2015,7 @@ static inline void* HeapAllocate(size_t size) {
 }
 
 struct Extra {
-    void* field00;
+    void* pWeakProxy;
     void* field08;
     void* field10;
     void* field18;

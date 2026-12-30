@@ -18,14 +18,14 @@ void finishLoadedObjectBGSGamebryoSequenceGenerator(void* apThis)
 namespace ns_cleanupLoadedObjectBGSGamebryoSequenceGenerator {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct BGSGamebryoSequenceGenerator;
 
-struct Object
+struct BGSGamebryoSequenceGenerator
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjectBGSGamebryoSequenceGenerator(Object* p)
+void cleanupLoadedObjectBGSGamebryoSequenceGenerator(BGSGamebryoSequenceGenerator* p)
 {
     p->vf0(0);
 }

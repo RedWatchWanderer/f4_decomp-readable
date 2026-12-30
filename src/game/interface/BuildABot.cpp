@@ -2698,18 +2698,18 @@ extern "C" uint8_t BuildABot_InitializedAnimation;
 
 // The intrusively reference-counted object handed back by the query.
 // src: reasoned name
-class ResultObject {
+class BSAnimationGraphManager {
 public:
     virtual void Delete(uint32_t uiFree);   // +0x00
-    virtual void Unknown08();               // +0x08
+    virtual void ProcessEvent();               // +0x08
 
-    long m_iRefCount;                       // +0x08
+    long uiRefCount;                       // +0x08
 };
 
 // Releases the object, deleting it when the count reaches zero.  src: reasoned name
-inline void ReleaseResult(ResultObject* pObject)
+inline void ReleaseResult(BSAnimationGraphManager* pObject)
 {
-    if (pObject != NULL && _InterlockedDecrement(&pObject->m_iRefCount) == 0)
+    if (pObject != NULL && _InterlockedDecrement(&pObject->uiRefCount) == 0)
         pObject->Delete(1);
 }
 
@@ -2721,23 +2721,23 @@ struct LookupContext {
 
 // The query object at owner+0x48; its slot-0x20 virtual fills the result.
 // src: reasoned name
-class QueryObject {
+class IAnimationGraphManagerHolder {
 public:
     virtual void Unknown00();   // +0x00
-    virtual void Unknown08();   // +0x08
-    virtual void Unknown10();   // +0x10
-    virtual void Unknown18();   // +0x18
-    virtual bool GetResult(ResultObject** ppResult);  // +0x20
+    virtual void NotifyAnimationGraphImpl();   // +0x08
+    virtual void EventSuccessfullyProcessed();   // +0x10
+    virtual void ModifyInitialAnimationStateImpl();   // +0x18
+    virtual bool GetResult(BSAnimationGraphManager** ppResult);  // +0x20
 };
 
 // The step object: the query at +0x48.  src: reasoned name
 struct Actor {
     char pad00[0x48];
-    QueryObject m_kQuery;   // +0x48
+    IAnimationGraphManagerHolder m_kQuery;   // +0x48
 };
 
 // Applies the context to the result.  src: reasoned name
-extern "C" void BSAnimationGraphManager_ForEachAnimationGraph_BuildABot(ResultObject* pResult, LookupContext** ppContext);
+extern "C" void BSAnimationGraphManager_ForEachAnimationGraph_BuildABot(BSAnimationGraphManager* pResult, LookupContext** ppContext);
 
 // Runs the step and returns whether it succeeded.  src: reasoned name
 extern "C" bool BuildABot_InitializeToIdleAnimation(Actor* pOwner, bool bArg);
@@ -2750,7 +2750,7 @@ bool BuildABot_InitializeAnimation(Actor& pOwner)
     moveRegisterFunctor.m_ucFlag = BuildABot_bEnabled;
     moveRegisterFunctor.m_pSelf = &pOwner;
 
-    ResultObject* pResult = NULL;
+    BSAnimationGraphManager* pResult = NULL;
     LookupContext* hkbgraphVisitor = &moveRegisterFunctor;
     if (pOwner.m_kQuery.GetResult(&pResult))
         BSAnimationGraphManager_ForEachAnimationGraph_BuildABot(pResult, &hkbgraphVisitor);
@@ -4800,14 +4800,14 @@ uint32_t (BuildABotFormCollector::*g_ForceEmit)(TESForm*) const = &BuildABotForm
 namespace ns_BuildABot_lambda_a2667641_operator_call {
 // The polymorphic query object stored inline at offset 0x158 of the inner
 // object.  Its second virtual slot is the predicate tested below.
-struct Query158 {
+struct BGSKeywordForm {
     virtual void Unused();
     virtual bool Evaluate(void* context, void* reserved);
 };
 
 struct Inner158 {
     char pad[0x158];
-    Query158 query;
+    BGSKeywordForm query;
 };
 
 struct Level0 {
@@ -7302,14 +7302,14 @@ namespace ns_IAnimationGraphManagerHolder_ForEachAnimationGraph_BuildABot {
 // gives one, hands it with a_arg to BSAnimationGraphManager_ForEachAnimationGraph_BuildABot, then drops the reference (deleting the result at zero).
 // src: reasoned (the shape of a smart pointer local; name unknown)
 
-class Result {
+class BSAnimationGraphManager {
 public:
-    virtual ~Result();
+    virtual ~BSAnimationGraphManager();
 
     volatile long refCount;  // 08
 };
 
-void BSAnimationGraphManager_ForEachAnimationGraph_BuildABot(Result* a_result, void* a_arg);
+void BSAnimationGraphManager_ForEachAnimationGraph_BuildABot(BSAnimationGraphManager* a_result, void* a_arg);
 
 class IAnimationGraphManagerHolder {
 public:
@@ -7317,18 +7317,18 @@ public:
     virtual void NotifyAnimationGraphImpl();
     virtual void EventSuccessfullyProcessed();
     virtual void ModifyInitialAnimationStateImpl();
-    virtual bool GetAnimationGraphManagerImpl(Result** a_result);  // 20
+    virtual bool GetAnimationGraphManagerImpl(BSAnimationGraphManager** a_result);  // 20
 
     void IAnimationGraphManagerHolder_ForEachAnimationGraph_BuildABot(void* a_arg);
 };
 
 void IAnimationGraphManagerHolder::IAnimationGraphManagerHolder_ForEachAnimationGraph_BuildABot(void* arFunctor)
 {
-    Result* spmanager = 0;
+    BSAnimationGraphManager* spmanager = 0;
     if (GetAnimationGraphManagerImpl(&spmanager)) {
         BSAnimationGraphManager_ForEachAnimationGraph_BuildABot(spmanager, arFunctor);
     }
-    Result* held = spmanager;
+    BSAnimationGraphManager* held = spmanager;
     if (held && _InterlockedDecrement(&held->refCount) == 0) {
         delete held;
     }
@@ -7795,9 +7795,9 @@ struct Unknown_Functor {
 bool BSTArrayBase_InsertUninitialized(BSTArrayBase& base, const Unknown_Functor& functor, void* data, uint32_t capacity, uint32_t index, uint32_t itemSize);
 
 // The keyword component.  src: RTTI (BGSKeywordForm)
-class Unknown_KeywordForm {
+class BGSKeywordForm {
 public:
-    virtual ~Unknown_KeywordForm();
+    virtual ~BGSKeywordForm();
     virtual bool HasKeyword(const BGSKeyword* apKeyword, void* apData) const;
 };
 
@@ -7851,7 +7851,7 @@ public:
 };
 
 // The object whose keywords are tested; its keyword component sits at 0x158.
-class Unknown_Object : public Unknown_ObjectHead, public Unknown_KeywordForm {
+class Unknown_Object : public Unknown_ObjectHead, public BGSKeywordForm {
 };
 
 // A BSScrapArray of objects.
@@ -9197,8 +9197,8 @@ struct EntryTable {
     uint32_t count;
     uint32_t field_08;
     uint32_t field_0c;
-    uint64_t field_10;
-    uint64_t field_18;
+    uint64_t EntryPages_Root_pVoidPrev;
+    uint64_t EntryPages_Root_pVoidNext;
     Entry* entries;
 };
 
@@ -9251,8 +9251,8 @@ struct EntryTable {
     uint32_t count;
     uint32_t field_08;
     uint32_t field_0c;
-    uint64_t field_10;
-    uint64_t field_18;
+    uint64_t EntryPages_Root_pVoidPrev;
+    uint64_t EntryPages_Root_pVoidNext;
     Entry* entries;
 };
 
@@ -10429,13 +10429,13 @@ namespace ns_BSTObjectArena_NiPointer_BSFadeNode_BSTObjectArenaScrapAlloc_32_dto
 extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void* q, void* page);
 extern "C" void BSTObjectArenaScrapAllocBase_dtor(void* q);
 
-struct RefObj {
+struct NiRefObject {
     virtual void Unused() {}
     virtual void ReleaseThis() = 0;
-    long refCount;
+    long m_uiRefCount;
 
     uint32_t DecRef() {
-        uint32_t r = _InterlockedDecrement(&refCount);
+        uint32_t r = _InterlockedDecrement(&m_uiRefCount);
         if (r == 0) {
             ReleaseThis();
         }
@@ -10444,7 +10444,7 @@ struct RefObj {
 };
 
 struct Item {
-    RefObj* ptr;
+    NiRefObject* ptr;
 
     ~Item() {
         if (ptr) {
@@ -10517,18 +10517,18 @@ namespace ns_BSTObjectArena_NiPointer_BSGeometry_BSTObjectArenaScrapAlloc_32_dto
 extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void* q, void* page);
 extern "C" void BSTObjectArenaScrapAllocBase_dtor(void* q);
 
-struct RefObj {
+struct NiRefObject {
     virtual void Unused() {}
     virtual void ReleaseThis() = 0;
-    long refCount;
+    long m_uiRefCount;
     uint32_t DecRef() {
-        uint32_t r = (uint32_t)_InterlockedDecrement(&refCount);
+        uint32_t r = (uint32_t)_InterlockedDecrement(&m_uiRefCount);
         if (r == 0) ReleaseThis();
         return r;
     }
 };
 struct SmartPtr {
-    RefObj* ptr;
+    NiRefObject* ptr;
     ~SmartPtr() {
         if (ptr) ptr->DecRef();
     }
@@ -10714,16 +10714,16 @@ void BSTScatterTableBase_dtor_BGSMod_Attachment_Mod_BSTSetKeyValuePolicy(Contain
 
 // @f4 0x1409f2e60
 namespace ns_BSTScatterTableBase_dtor_NiPointer_BSGeometry {
-struct Object3
+struct NiRefObject
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8;
+    virtual void* DeleteThis();
+    int m_uiRefCount;
 };
 
 struct Object2
 {
-    Object3* m0;
+    NiRefObject* m0;
     void* m8;
 };
 
@@ -10758,14 +10758,14 @@ void BSTScatterTableBase_dtor_NiPointer_BSGeometry(Object* apArg1)
                 if (pTable->m8 != zero)
                 {
                     BSTScatterTableKernel_NoOpFunctor_NiPointer_BSGeometry(pTable, pTable);
-                    Object3* value = pTable->m0;
+                    NiRefObject* value = pTable->m0;
                     pTable->m8 = zero;
                     if (value != nullptr)
                     {
-                        long refCount = _InterlockedDecrement((long*)&value->m8);
+                        long refCount = _InterlockedDecrement((long*)&value->m_uiRefCount);
                         if (refCount == 0)
                         {
-                            value->vf1();
+                            value->DeleteThis();
                         }
                     }
                 }
@@ -10859,7 +10859,7 @@ int BSContainer_ArrayElementDeleter_BuildABot_ModTreeNode_operator_call(void* ap
 // @f4 0x1409f35a0
 namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_5b65a8b5_operator_call {
 // The inner handler interface.  src: reasoned name
-struct Handler {
+struct IKeywordFormBase {
     virtual void Unknown00();
     virtual bool Run(void* argument, uint32_t flags);  // +0x08
 };
@@ -10880,7 +10880,7 @@ struct LookupOwner {
 bool RunLookup(LookupOwner* self, void** akKey)
 {
     LookupRecord* record = self->record;
-    Handler* handler = *(Handler**)record->handle;
+    IKeywordFormBase* handler = *(IKeywordFormBase**)record->handle;
 
     bool value = handler->Run(*akKey, 0);
     *record->result = value;
@@ -10890,10 +10890,10 @@ bool RunLookup(LookupOwner* self, void** akKey)
 
 // @f4 0x1409f35e0
 namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_a2667641_operator_call {
-class DispatchInterface_1f {
+class BGSKeywordForm {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
+    virtual uint64_t GetFormComponentType(uint64_t, uint32_t) = 0;
 };
 uint64_t BSTArray_TESBoundObject_BSScrapArrayAllocator_Insert(uint64_t, uint32_t, uint64_t);
 
@@ -10903,7 +10903,7 @@ bool BSTSetBase_SetForEachConstShimFunctor_lambda_a2667641_operator_call(uint64_
     const uint64_t value91 = *reinterpret_cast<const uint64_t*>(akKey);
     const uint64_t value151 = *reinterpret_cast<const uint64_t*>(value61);
     const uint64_t value181 = *reinterpret_cast<const uint64_t*>(value151);
-    const uint64_t callResult311 = reinterpret_cast<DispatchInterface_1f*>((value181 + 0x158))->Invoke(value91, 0);
+    const uint64_t callResult311 = reinterpret_cast<BGSKeywordForm*>((value181 + 0x158))->GetFormComponentType(value91, 0);
     if (!(static_cast<uint8_t>(callResult311) == 0)) {
         const uint64_t value381 = *reinterpret_cast<const uint64_t*>(value61);
         const uint64_t value411 = *reinterpret_cast<const uint64_t*>(value61 + 0x8);
@@ -12075,7 +12075,7 @@ void BSTObjectArena_Clear_Mod(ObjectArena* arena, bool abFreeMemory)
 namespace ns_BSTObjectArena_NiPointer_BSFadeNode_BSTObjectArenaScrapAlloc_32_Clear {
 extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void* q, void* page);
 
-struct RefObj {
+struct NiRefObject {
     virtual void Unused() = 0;
     virtual void ReleaseThis() = 0;
     volatile long refCount;
@@ -12090,10 +12090,10 @@ struct RefObj {
 };
 
 struct Item {
-    RefObj* ptr;
+    NiRefObject* ptr;
 
     ~Item() {
-        RefObj* p = ptr;
+        NiRefObject* p = ptr;
         if (p) {
             p->DecRef();
         }
@@ -12169,13 +12169,13 @@ void ChunkQueue::Clear(bool abFreeMemory) {
 namespace ns_BSTObjectArena_NiPointer_BSGeometry_BSTObjectArenaScrapAlloc_32_Clear {
 extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void* q, void* page);
 
-struct RefObj {
+struct NiRefObject {
     virtual void Unused() {}
     virtual void ReleaseThis() = 0;
-    long refCount;
+    long m_uiRefCount;
 
     uint32_t DecRef() {
-        uint32_t r = _InterlockedDecrement(&refCount);
+        uint32_t r = _InterlockedDecrement(&m_uiRefCount);
         if (r == 0) {
             ReleaseThis();
         }
@@ -12184,10 +12184,10 @@ struct RefObj {
 };
 
 struct Item {
-    RefObj* ptr;
+    NiRefObject* ptr;
 
     ~Item() {
-        RefObj* p = ptr;
+        NiRefObject* p = ptr;
         if (p) {
             p->DecRef();
         }
@@ -15962,16 +15962,16 @@ void atexit_BuildABot_spInputLayer()
 
 // @f4 0x142bc71d0
 namespace ns_atexit_BuildABot_spOriginalInstanceData {
-struct Object
+struct TBO_InstanceData
 {
-    virtual ~Object();
+    virtual ~TBO_InstanceData();
     volatile long refs;
 };
-extern Object* BuildABot_spOriginalInstanceData;
+extern TBO_InstanceData* BuildABot_spOriginalInstanceData;
 
 void atexit_BuildABot_spOriginalInstanceData()
 {
-    Object* object = BuildABot_spOriginalInstanceData;
+    TBO_InstanceData* object = BuildABot_spOriginalInstanceData;
     if (object && _InterlockedDecrement(&object->refs) == 0)
         delete object;
 }

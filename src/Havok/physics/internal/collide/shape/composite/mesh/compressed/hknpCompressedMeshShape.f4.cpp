@@ -6826,10 +6826,10 @@ public:
 };
 
 // Private stand-in: the source geometry interface (triangle count in slot 1, vertex count in slot 2).
-class hknpCompressedMeshShapeGeometryStandIn
+class hknpCompressedMeshShapeCinfo
 {
 public:
-    virtual ~hknpCompressedMeshShapeGeometryStandIn();
+    virtual ~hknpCompressedMeshShapeCinfo();
     virtual int getNumTriangles() const = 0;
     virtual int getNumVertices() const = 0;
 };
@@ -6838,7 +6838,7 @@ namespace hknpCompressedMeshShapeInternals
 {
     struct GeometryProvider
     {
-        hknpCompressedMeshShapeGeometryStandIn* m_geometry;
+        hknpCompressedMeshShapeCinfo* m_geometry;
     };
 }
 

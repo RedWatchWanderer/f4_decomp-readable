@@ -29,11 +29,11 @@ public:
     NiPoint3(const NiPoint3 &p) : x(p.x),y(p.y),z(p.z) {}
     NiPoint3 &operator=(const NiPoint3 &p) { x=p.x; y=p.y; z=p.z; return *this; }
 };
-struct ReferenceCount {
+struct NiRefObject {
     virtual void Destroy();
     virtual void DeleteThis();
-    long count;
-    void release() { unsigned n = _InterlockedDecrement(&count); if (!(n & 0x3ff)) DeleteThis(); }
+    long m_uiRefCount;
+    void release() { unsigned n = _InterlockedDecrement(&m_uiRefCount); if (!(n & 0x3ff)) DeleteThis(); }
 };
 struct TESBoundObject;
 struct FormVTable {
@@ -58,7 +58,7 @@ public:
     RefVTable *vtable;
     char formData[18];
     unsigned char formType;
-    ReferenceCount handleRefObject;
+    NiRefObject handleRefObject;
     char refData[0xb8-0x30];
     TESObjectCELL *pParentCell;
     char transform[16];

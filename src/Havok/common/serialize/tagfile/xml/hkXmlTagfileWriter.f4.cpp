@@ -424,8 +424,8 @@ class AddDataObjectListener {
 public:
     virtual ~AddDataObjectListener();
     virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
     virtual hkDataObject addDataObjectCallback(const hkDataObject& object) = 0;
 };
 

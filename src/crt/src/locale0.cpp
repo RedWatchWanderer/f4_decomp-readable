@@ -25,7 +25,7 @@ struct Tag {};
 struct Resource
 {
     virtual void Release(int flags);
-    virtual void Reserved1();
+    virtual void _Incref();
     virtual Resource* GetOwned();
 };
 
@@ -52,7 +52,7 @@ public:
 class _Facet_base {
 public:
     virtual void Unk00();
-    virtual void Unk01();
+    virtual void _Incref();
     virtual Object* Detach();  // slot 2
 };
 struct _Fac_node {

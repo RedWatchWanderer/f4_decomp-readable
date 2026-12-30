@@ -10415,17 +10415,17 @@ void BGSProcedureTreeOneChildExecState_CleanUp(Holder *holder) {
 
 // @f4 0x1406bd230
 namespace ns_BGSProcedureTreeSimultaneousExecState_CleanUp {
-class Object
+class IProcedureTreeExecState
 {
 public:
     virtual void unknown000();
-    virtual void unknown008(void* handler);
+    virtual void CleanUp(void* handler);
 };
 
 struct Item
 {
     uint8_t unknown000[8];
-    Object* object;
+    IProcedureTreeExecState* object;
 };
 
 struct BGSProcedureTreeSimultaneousExecState
@@ -10447,7 +10447,7 @@ void BGSProcedureTreeSimultaneousExecState_CleanUp(BGSProcedureTreeSimultaneousE
         end = begin + count;
     }
     for (Item* item = begin; item != end; ++item)
-        item->object->unknown008(arContext);
+        item->object->CleanUp(arContext);
 }
 }   // namespace ns_BGSProcedureTreeSimultaneousExecState_CleanUp
 

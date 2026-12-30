@@ -240,13 +240,13 @@ public:
 
 // src: PDB 1.10.155 (the virtual destructor, GetAnimationGraphManagerImpl in slot 4 and
 // GetAnimationGraphManager; the int SetGraphVariable overload has no map name and keeps its FUN_ placeholder)
-class IAnimationGraphManagerHolderX
+class IAnimationGraphManagerHolder
 {
 public:
-    virtual ~IAnimationGraphManagerHolderX();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
+    virtual ~IAnimationGraphManagerHolder();
+    virtual void NotifyAnimationGraphImpl();
+    virtual void EventSuccessfullyProcessed();
+    virtual void ModifyInitialAnimationStateImpl();
     virtual bool GetAnimationGraphManagerImpl(BSTSmartPointer<BSAnimationGraphManager>& arspManager) const;
 
     bool GetAnimationGraphManager(BSTSmartPointer<BSAnimationGraphManager>& arspManager) const
@@ -362,7 +362,7 @@ private:
 // member pParentCell; the size, 0x110); its other slots by their offset
 class TESObjectREFR : public TESFormX, public BSHandleRefObjectX, public BSTEventSink<BSActiveGraphIfInactiveEvent>,
     public BSTEventSink<BSAnimationGraphEvent>, public BSTEventSink<BGSInventoryListEvent::Event>,
-    public IAnimationGraphManagerHolderX, public IKeywordFormBase, public ActorValueOwner,
+    public IAnimationGraphManagerHolder, public IKeywordFormBase, public ActorValueOwner,
     public BSTEventSource<ActorValueEvents::ActorValueChangedEvent>
 {
 public:

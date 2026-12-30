@@ -449,18 +449,18 @@ bool BGSStandardSoundDef_DoMultiResolve(BGSAutoWeaponSoundDef* self, SoundArg* a
 
 // @f4 0x1402cbb00
 namespace ns_BGSAutoWeaponSoundDef_DoAudibilityTest {
-struct Interface
+struct BSISoundDescriptor
 {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual bool unknown018();
+    virtual void DoResolve();
+    virtual void DoMultiResolve();
+    virtual bool DoAudibilityTest();
 };
 
 struct BGSSoundDescriptorForm
 {
     uint8_t unknown000[0x20];
-    Interface unknown020;
+    BSISoundDescriptor unknown020;
 };
 
 struct BGSAutoWeaponSoundDef
@@ -472,7 +472,7 @@ struct BGSAutoWeaponSoundDef
 bool BGSAutoWeaponSoundDef_DoAudibilityTest(BGSAutoWeaponSoundDef* object)
 {
     BGSSoundDescriptorForm* container = object->pBaseDescriptor;
-    if (container != NULL && container->unknown020.unknown018())
+    if (container != NULL && container->unknown020.DoAudibilityTest())
         return true;
     return false;
 }

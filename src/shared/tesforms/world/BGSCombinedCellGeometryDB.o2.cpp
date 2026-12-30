@@ -1600,16 +1600,16 @@ void atexit_BSTSingletonImplicit_instance_BSTextureDB() { BSTextureDB_TextureIDs
 
 // @f4 0x142b67ec0
 namespace ns_atexit_BGSCombinedCellGeometryDB_spPreloadTaskInstance {
-struct Object
+struct PreloadTask
 {
-    virtual ~Object();
+    virtual ~PreloadTask();
     volatile long refs;
 };
-extern Object* BGSCombinedCellGeometryDB_spPreloadTaskInstance;
+extern PreloadTask* BGSCombinedCellGeometryDB_spPreloadTaskInstance;
 
 void atexit_BGSCombinedCellGeometryDB_spPreloadTaskInstance()
 {
-    Object* object = BGSCombinedCellGeometryDB_spPreloadTaskInstance;
+    PreloadTask* object = BGSCombinedCellGeometryDB_spPreloadTaskInstance;
     if (object && _InterlockedDecrement(&object->refs) == 0)
         delete object;
 }

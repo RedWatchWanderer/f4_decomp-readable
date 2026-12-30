@@ -51,13 +51,13 @@ LocalOp::LocalOp() : Mid(0x1a) {
 // @f4 0x141eb4350
 namespace ns_hclBoneSpaceMeshMeshDeformPOperator_dtor {
 // The engine's memory manager: releases a block of the given size.
-class MemoryAllocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t size);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t size);
 };
 
 // A heap block of 256-byte items; the top bit of capacity marks storage that must not be freed.
@@ -69,7 +69,7 @@ struct HeapArray {
 
 struct hclBoneSpaceMeshMeshDeformPOperator {
     const void* vtable;     // 0x00
-    uint8_t unk08[0x90];
+    uint8_t blockAlloc[0x90];
     HeapArray m_localPs;   // 0x98 (size at 0xa0, capacity at 0xa4)
     HeapArray m_localUnpackedPs;    // 0xa8
 };
@@ -79,9 +79,9 @@ extern uint8_t hkContainerHeapAllocator_s_alloc[];
 
 void hclBoneSpaceMeshMeshDeformOperator_dtor(hclBoneSpaceMeshMeshDeformPOperator* self);
 
-static inline MemoryAllocator* Allocator()
+static inline hkMemoryAllocator* Allocator()
 {
-    return reinterpret_cast<MemoryAllocator*>(hkContainerHeapAllocator_s_alloc);
+    return reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc);
 }
 
 static inline void Release(HeapArray* array)
@@ -89,7 +89,7 @@ static inline void Release(HeapArray* array)
     uint32_t capacity = array->capacity;
     array->size = 0;
     if ((int)capacity >= 0)
-        Allocator()->unk20(array->items, (capacity & 0x3fffffff) * 256);
+        Allocator()->bufFree(array->items, (capacity & 0x3fffffff) * 256);
     array->items = 0;
     array->capacity = 0x80000000;
 }

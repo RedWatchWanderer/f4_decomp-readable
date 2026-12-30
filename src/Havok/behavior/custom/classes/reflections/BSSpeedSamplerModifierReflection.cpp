@@ -16,14 +16,14 @@ void finishLoadedObjectBSSpeedSamplerModifier(void* apThis)
 namespace ns_cleanupLoadedObjectBSSpeedSamplerModifier {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct BSSpeedSamplerModifier;
 
-struct Object
+struct BSSpeedSamplerModifier
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjectBSSpeedSamplerModifier(Object* p)
+void cleanupLoadedObjectBSSpeedSamplerModifier(BSSpeedSamplerModifier* p)
 {
     p->vf0(0);
 }

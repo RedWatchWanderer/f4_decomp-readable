@@ -662,14 +662,14 @@ struct ActorCausePtr {
       pPtr->DecRefCount();
   }
 };
-class InstanceData {
+class TBO_InstanceData {
 public:
-  virtual ~InstanceData();
+  virtual ~TBO_InstanceData();
   long uiRefCount;
 };
 struct WeaponSourceData {
   void *pObject;
-  BSTSmartPointer<InstanceData> spInstanceData;
+  BSTSmartPointer<TBO_InstanceData> spInstanceData;
 };
 
 template <class T> class TargetListOwner : public BSSimpleList<T> {
@@ -842,7 +842,7 @@ extern "C" void Explosion_InitHavok(void* rcx)
 // @f4 0x140fac420
 namespace ns_Explosion_AttachDistant {
 class Explosion;
-class Type;
+class NiNode;
 
 class Explosion
 {
@@ -993,7 +993,7 @@ public:
     void AttachDistant();
 };
 
-class Type
+class NiNode
 {
 
 public:
@@ -1059,7 +1059,7 @@ public:
 };
 
 extern unsigned __int64 tes_2;
-extern Type* BGSTerrainManager_spLODRoot;
+extern NiNode* BGSTerrainManager_spLODRoot;
 unsigned __int64 TES_GetWorldSpace(unsigned __int64);
 unsigned __int64 TESWorldSpace_GetTerrainManager(unsigned __int64, unsigned int);
 
@@ -1075,7 +1075,7 @@ void Explosion::AttachDistant()
 	unsigned __int64 terrainManager = TESWorldSpace_GetTerrainManager(worldSpace2, 0);
 	if (terrainManager)
 	{
-	Type* v0 = BGSTerrainManager_spLODRoot;
+	NiNode* v0 = BGSTerrainManager_spLODRoot;
 	if (v0)
 	{
 	v0->V58(r0, 1);
@@ -1618,7 +1618,7 @@ void Explosion_FinishLoadGame(void* apArg1)
 namespace ns_Explosion_GetOwnerActor {
 struct Explosion;
 struct Object2;
-struct Object3;
+struct NiRefObject;
 
 struct Explosion
 {
@@ -1635,11 +1635,11 @@ struct Object2
     unsigned char m20; // +0x20
 };
 
-struct Object3
+struct NiRefObject
 {
     virtual void unk0();
     virtual void* unk8();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -1653,9 +1653,9 @@ void* Explosion::GetOwnerActor()
     Object2* value6;
     if (spowner != 0)
     {
-        Object3* sub = (Object3*)&spowner->m20;
+        NiRefObject* sub = (NiRefObject*)&spowner->m20;
         value6 = (spowner->m1a == 0x41 ? spowner : 0);
-        long result2 = _InterlockedExchangeAdd((long*)&sub->m8, -1);
+        long result2 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
         if (((result2 - 1) & 0x3ff) == 0)
         {
             sub->unk8();
@@ -6310,7 +6310,7 @@ __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 }
 
 // Thread-local memory tracker reached through TlsGetValue's slot.
-struct HavokMemoryTracker {
+struct hkMemoryAllocator {
     virtual void trackerSlot0();
     virtual void trackerSlot1();
     virtual void registerObject(void* object, unsigned long long size);
@@ -6318,7 +6318,7 @@ struct HavokMemoryTracker {
 
 struct HavokThreadMemory {
     unsigned char gap00[0x58];
-    HavokMemoryTracker* tracker;
+    hkMemoryAllocator* tracker;
 };
 
 // src: RTTI
@@ -6741,7 +6741,7 @@ namespace ns_BSPointerHandleManagerInterface_Explosion_HandleManager_Destroy {
 extern "C" void BSReadWriteLock_LockForWrite(void* lock);
 extern "C" void BSReadWriteLock_UnlockWrite(void* lock);
 
-struct RefObj {
+struct NiRefObject {
     union {
         volatile long refCountRaw;
         struct {
@@ -6749,7 +6749,7 @@ struct RefObj {
             uint32_t flags : 22;
         };
     };
-    virtual ~RefObj();
+    virtual ~NiRefObject();
     virtual void Destroy();
 };
 
@@ -6758,7 +6758,7 @@ struct PoolEntry {
     uint32_t gen : 5;
     uint32_t valid : 1;
     uint32_t pad : 5;
-    RefObj* obj;
+    NiRefObject* obj;
 };
 
 struct Handle {
@@ -6781,7 +6781,7 @@ void Handle::Release() {
         PoolEntry* entry = &BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_address[idx];
         if (entry->valid && ((entry->gen ^ (h >> 21)) & 0x1f) == 0) {
             entry->obj->flags = 0;
-            RefObj* obj = entry->obj;
+            NiRefObject* obj = entry->obj;
             if (obj) {
                 entry->obj = NULL;
                 if ((_InterlockedDecrement(&obj->refCountRaw) & 0x3ff) == 0) {

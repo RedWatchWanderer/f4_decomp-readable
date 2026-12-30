@@ -27,14 +27,14 @@ void finishLoadedObjecthkxAnimatedQuaternion(void* p)
 namespace ns_cleanupLoadedObjecthkxAnimatedQuaternion {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkxAnimatedQuaternion;
 
-struct Object
+struct hkxAnimatedQuaternion
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkxAnimatedQuaternion(Object* p)
+void cleanupLoadedObjecthkxAnimatedQuaternion(hkxAnimatedQuaternion* p)
 {
     p->vf0(0);
 }
@@ -71,16 +71,16 @@ namespace ns_hkxAnimatedQuaternion_dtor {
 // addr: 0x1415d86a0
 // src: reasoned from RTTI (hkBaseObject-derived array holder destructor)
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
-extern Allocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 extern const void* const hkBaseObject_vftable[];
 
 struct hkxAnimatedQuaternion {
@@ -98,8 +98,8 @@ void hkxAnimatedQuaternion_dtor(hkxAnimatedQuaternion* buffer)
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
-        Allocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->unk20(buffer->m_quaternions_m_data, bytes);
+        hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
+        allocator->bufFree(buffer->m_quaternions_m_data, bytes);
     }
     buffer->m_quaternions_m_data = 0;
     buffer->m_quaternions_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
@@ -127,7 +127,7 @@ void hkxAnimatedQuaternion_operator_delete(GameObject* p, uint64_t nbytes)
 // @f4 0x141ab97f0
 namespace ns_hkxAnimatedQuaternion_scalar_deleting_dtor {
 struct hkxAnimatedQuaternion;
-struct Object2;
+struct hkMemoryAllocator;
 struct Object3;
 struct Object4;
 
@@ -142,13 +142,13 @@ struct hkxAnimatedQuaternion
     int m_quaternions_m_capacityAndFlags; // +0x1c
 };
 
-struct Object2
+struct hkMemoryAllocator
 {
     virtual void unk0();
-    virtual void unk8();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void* unk20(void*, int);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void* bufFree(void*, int);
 };
 
 struct Object3
@@ -160,8 +160,8 @@ struct Object3
 struct Object4
 {
     virtual void unk0();
-    virtual void unk8();
-    virtual void* unk10(hkxAnimatedQuaternion*, int);
+    virtual void blockAlloc();
+    virtual void* blockFree(hkxAnimatedQuaternion*, int);
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
@@ -174,7 +174,7 @@ hkxAnimatedQuaternion* hkxAnimatedQuaternion_scalar_deleting_dtor(hkxAnimatedQua
     apArg1->m_quaternions_m_size = 0;
     if (value >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->unk20(apArg1->m_quaternions_m_data, (value & 0x3fffffff) * 4);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_quaternions_m_data, (value & 0x3fffffff) * 4);
     }
     apArg1->m_quaternions_m_data = 0;
     apArg1->m_quaternions_m_capacityAndFlags = 0x80000000;
@@ -188,7 +188,7 @@ hkxAnimatedQuaternion* hkxAnimatedQuaternion_scalar_deleting_dtor(hkxAnimatedQua
             value3 = apArg1->ma;
         }
         Object3* result2 = (Object3*)(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        result2->m58->unk10(apArg1, value3);
+        result2->m58->blockFree(apArg1, value3);
         value6 = value3;
     }
     return apArg1;

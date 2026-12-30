@@ -507,21 +507,21 @@ class Actor;
 class PlayerCharacter;
 class TESObjectREFR;
 
-class RefCountObject
+class NiRefObject
 {
 public:
     virtual void unk00();
     virtual void deleteThis();
-    long refCount;
+    long m_uiRefCount;
 
     void addRef()
     {
-        _InterlockedIncrement(&refCount);
+        _InterlockedIncrement(&m_uiRefCount);
     }
 
     void release()
     {
-        long remaining = _InterlockedExchangeAdd(&refCount, -1) - 1;
+        long remaining = _InterlockedExchangeAdd(&m_uiRefCount, -1) - 1;
         if ((remaining & 0x3ff) == 0)
             deleteThis();
     }
@@ -531,7 +531,7 @@ class TESObjectREFR
 {
 public:
     char unk00[0x20];
-    RefCountObject handleRefObject;
+    NiRefObject handleRefObject;
     char unk30[0xa8];
     float height;
 };
@@ -2648,10 +2648,10 @@ class BSShaderMaterial
 {
 public:
     virtual void Reserved00();
-    virtual void Reserved08();
-    virtual void Reserved10();
-    virtual void Reserved18();
-    virtual void Reserved20();
+    virtual void Create();
+    virtual void CopyMembers();
+    virtual void ComputeCRC32();
+    virtual void GetDefault();
     virtual void Reserved28();
     virtual int GetFeature() const;
 };
@@ -2679,25 +2679,25 @@ class NiAVObject
 {
 public:
     virtual void Reserved00();
-    virtual void Reserved08();
-    virtual void Reserved10();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void Reserved18();
     virtual NiNode* IsNode();
-    virtual void Reserved28();
-    virtual void Reserved30();
-    virtual void Reserved38();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
     virtual BSGeometry* IsGeometry();
-    virtual void Reserved48();
-    virtual void Reserved50();
-    virtual void Reserved58();
-    virtual void Reserved60();
-    virtual void Reserved68();
-    virtual void Reserved70();
-    virtual void Reserved78();
-    virtual void Reserved80();
-    virtual void Reserved88();
-    virtual void Reserved90();
-    virtual void Reserved98();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
     virtual void ReservedA0();
     virtual void ReservedA8();
     virtual void ReservedB0();
@@ -2710,19 +2710,19 @@ public:
     virtual void ReservedE8();
     virtual void ReservedF0();
     virtual void ReservedF8();
-    virtual void Reserved100();
-    virtual void Reserved108();
-    virtual void Reserved110();
-    virtual void Reserved118();
-    virtual void Reserved120();
-    virtual void Reserved128();
-    virtual void Reserved130();
-    virtual void Reserved138();
-    virtual void Reserved140();
-    virtual void Reserved148();
-    virtual void Reserved150();
-    virtual void Reserved158();
-    virtual void Reserved160();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
+    virtual void UpdateControllers();
+    virtual void PerformOp();
+    virtual void AttachProperty();
+    virtual void SetMaterialNeedsUpdate();
+    virtual void SetDefaultMaterialNeedsUpdateFlag();
     virtual void SetAppCulled(bool culled);
 
     void* reserved08;

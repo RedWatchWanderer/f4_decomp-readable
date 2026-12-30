@@ -1141,10 +1141,10 @@ extern "C" void BSTSmartPointer_dtor_BSConnectPoint(BSTSmartPointer_dtor_BSConne
 // @f4 0x1401b2290
 namespace ns_BSConnectPoint_ChildOrigin_dtor {
 uint64_t NiExtraData_dtor(uint64_t);
-class DispatchInterface_2b {
+class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 
 extern unsigned char BSConnectPoint_ChildOrigin_vftable[];
@@ -1164,7 +1164,7 @@ uint64_t BSConnectPoint_ChildOrigin_dtor(uint64_t self)
     if (atomicValue4 != 0) {
         return NiExtraData_dtor(self);
     }
-    reinterpret_cast<DispatchInterface_2b*>(value3)->Invoke();
+    reinterpret_cast<NiRefObject*>(value3)->DeleteThis();
     return NiExtraData_dtor(self);
 }
 }   // namespace ns_BSConnectPoint_ChildOrigin_dtor
@@ -1357,7 +1357,7 @@ namespace ns_BSTScatterTableKernel_GetAt_BGSKeywordFunc_2 {
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BGSKeywordFunc_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)

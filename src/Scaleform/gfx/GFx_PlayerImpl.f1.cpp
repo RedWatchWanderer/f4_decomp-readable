@@ -1473,7 +1473,7 @@ namespace ns_Scaleform_GFx_MovieImpl_GetASTimerMs {
 extern const char str_timer[];
 extern const unsigned char Scaleform_String_InitStruct_vftable[];
 
-struct ScaleHeap
+struct MemoryHeap
 {
     virtual void h0() {}
     virtual void h1() {}
@@ -1490,7 +1490,7 @@ struct ScaleHeap
     virtual void free(void* data) {}
 };
 
-extern ScaleHeap* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 extern "C" void Scaleform_RefCountImpl_Release(void*);
 extern "C" unsigned __int64 Scaleform_Timer_GetTicks();

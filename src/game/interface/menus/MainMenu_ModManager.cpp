@@ -5928,16 +5928,16 @@ namespace ns_ClearArray_ModManager_AsyncModRequest_BSTArrayHeapAllocator {
 // ClearArray_ModManager_AsyncModRequest_BSTArrayHeapAllocator: deletes every item an array points to; then, when the array has a buffer, empties it and, when asked,
 // also gives the buffer back. The items are a private polymorphic stand-in; the array uses the shared include/ types.
 
-class Item
+class AsyncModRequest
 {
 public:
-    virtual ~Item();
+    virtual ~AsyncModRequest();
 };
 
 struct ItemArray
 {
-    Item** begin() { return base.size == 0 ? 0 : static_cast<Item**>(allocator.data); }
-    Item** end() { return base.size == 0 ? 0 : static_cast<Item**>(allocator.data) + base.size; }
+    AsyncModRequest** begin() { return base.size == 0 ? 0 : static_cast<AsyncModRequest**>(allocator.data); }
+    AsyncModRequest** end() { return base.size == 0 ? 0 : static_cast<AsyncModRequest**>(allocator.data) + base.size; }
 
     void ClearArray_ModManager_AsyncModRequest_BSTArrayHeapAllocator(bool release);
 
@@ -5947,7 +5947,7 @@ struct ItemArray
 
 void ItemArray::ClearArray_ModManager_AsyncModRequest_BSTArrayHeapAllocator(bool abFreeMemory)
 {
-    for (Item* item : *this)
+    for (AsyncModRequest* item : *this)
         delete item;
     if (allocator.data)
     {
@@ -6163,7 +6163,7 @@ unsigned Find<BSString, BSTArrayHeapAllocator, BSString>(const BSTArray<BSString
 
 // @f4 0x140b75950
 namespace ns_BSTArray_ForEach_ModManager {
-class Object
+class AsyncModRequest
 {
 public:
     virtual void* Destroy(uint32_t flags);
@@ -6171,19 +6171,19 @@ public:
 
 struct PointerArray
 {
-    Object** data;    // 0x00
+    AsyncModRequest** data;    // 0x00
     uint32_t capacity;          // 0x08
     uint32_t pad0C;
     BSTArrayBase base;          // 0x10
 
-    Object** begin() { return base.size == 0 ? 0 : data; }
-    Object** end() { return base.size == 0 ? 0 : data + base.size; }
+    AsyncModRequest** begin() { return base.size == 0 ? 0 : data; }
+    AsyncModRequest** end() { return base.size == 0 ? 0 : data + base.size; }
 };
 
 int BSTArray_ForEach_ModManager(PointerArray* array)
 {
-    Object** it = array->begin();
-    Object** last = array->end();
+    AsyncModRequest** it = array->begin();
+    AsyncModRequest** last = array->end();
     for (; it != last; ++it)
     {
         if (*it)
@@ -10591,11 +10591,11 @@ extern void MemoryManager_UpdateInitState(unsigned char* initState, unsigned* fe
 extern void MemoryManager_Deallocate(unsigned char* buffer, void* object, bool deallocate);
 
 struct FuncImpl {
-	virtual void slot0() = 0;
-	virtual void slot1() = 0;
-	virtual void slot2() = 0;
-	virtual void slot3() = 0;
-	virtual void slot4() = 0;
+	virtual void _Copy() = 0;
+	virtual void _Move() = 0;
+	virtual void _Do_call() = 0;
+	virtual void _Target_type() = 0;
+	virtual void _Delete_this() = 0;
 	virtual void destroy(int flag) = 0;
 
 	void std_Func_impl_Delete_this_Callable_fun(bool deallocate);
@@ -11611,14 +11611,14 @@ void init_ModManager_strLastUsername()
 
 // @f4 0x142bcda50
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MainMenu_ModManager {
-struct HandleObject {
-    virtual ~HandleObject();
+struct NiRefObject {
+    virtual ~NiRefObject();
     virtual void DeleteThis();
     volatile long flagsAndReferences;
 };
 
 struct HandleEntry {
-    HandleObject* object;
+    NiRefObject* object;
     uint64_t state;
 };
 
@@ -11630,7 +11630,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Mai
     int remaining = handleCount - 1;
     const HandleEntry* entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + handleCount;
     do {
-        HandleObject* object = (--entry)->object;
+        NiRefObject* object = (--entry)->object;
         if (object && ((static_cast<uint32_t>(_InterlockedExchangeAdd(&object->flagsAndReferences, -1)) - 1) & 0x3ff) == 0) {
             object->DeleteThis();
         }

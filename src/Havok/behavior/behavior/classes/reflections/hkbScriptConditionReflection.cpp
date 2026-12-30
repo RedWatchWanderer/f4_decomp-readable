@@ -29,14 +29,14 @@ void finishLoadedObjecthkbScriptCondition(uint64_t p)
 namespace ns_cleanupLoadedObjecthkbScriptCondition {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkbScriptCondition;
 
-struct Object
+struct hkbScriptCondition
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbScriptCondition(Object* p)
+void cleanupLoadedObjecthkbScriptCondition(hkbScriptCondition* p)
 {
     p->vf0(0);
 }

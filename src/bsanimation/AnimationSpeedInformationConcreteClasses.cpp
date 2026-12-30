@@ -296,14 +296,14 @@ const void* BGSProcedureRangeExecState::SpeedSampledAnimationSpeedContour_GetCon
 // @f4 0x1416efc30
 namespace ns_SpeedSampledAnimationSpeedContour_LoadBinaryImpl {
 
-class Stream
+class NiBinaryStream
 {
 public:
     virtual void Unk00();
     virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
     virtual uint64_t Read(void* buffer, uint32_t size);
     uint64_t m_uiAbsoluteCurrentPos;
 };
@@ -344,7 +344,7 @@ public:
 extern "C" void BSSpeedSampleStateData_LoadBinary(BSSpeedSampleStateData* state);
 extern "C" void BSTArray_BSTTuple_float_float_BSTArrayHeapAllocator_SetSize(SpeedArray* array, uint32_t count);
 
-static inline uint64_t ReadBytes(Stream* stream, void* buffer, uint32_t size)
+static inline uint64_t ReadBytes(NiBinaryStream* stream, void* buffer, uint32_t size)
 {
     uint64_t result = stream->Read(buffer, size);
     stream->m_uiAbsoluteCurrentPos += result;
@@ -354,7 +354,7 @@ static inline uint64_t ReadBytes(Stream* stream, void* buffer, uint32_t size)
 // src: PC_PDB_2019 0x1416efc30
 void SpeedSampledAnimationSpeedContour::LoadBinaryImpl(NiBinaryStream& arStream, unsigned int auiStreamVersionC)
 {
-    Stream* stream = (Stream*)&arStream;
+    NiBinaryStream* stream = (NiBinaryStream*)&arStream;
 
     BSSpeedSampleStateData_LoadBinary(&StoredSpeedData);
 
@@ -366,7 +366,7 @@ void SpeedSampledAnimationSpeedContour::LoadBinaryImpl(NiBinaryStream& arStream,
         for (uint32_t index = 0; index < uinumOptimalArray; index++)
         {
             ReadBytes(stream, &OptimalDirectionAndSpeedA.data[index].first, 4);
-            Stream* stream2 = stream;
+            NiBinaryStream* stream2 = stream;
             uint64_t result = stream2->Read(&OptimalDirectionAndSpeedA.data[index].second, 4);
             stream2->m_uiAbsoluteCurrentPos += result;
         }
@@ -3074,7 +3074,7 @@ struct HashTable
     uint32_t capacity;
     uint32_t freeCount;
     uint32_t freeIndex;
-    uint64_t unk10;
+    uint64_t m_meta;
     HashEntry buffer[32];
     HashEntry* entries;
 };

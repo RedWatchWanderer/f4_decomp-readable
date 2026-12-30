@@ -10,12 +10,12 @@ public:
 
 // One 24-byte element: a raw pointer, a string handle and a byte flag.
 struct PushedSpeedContourInfo {
-    void* field0;
+    void* Identifier_ulIdentifier;
     BSFixedString field8;
-    bool field16;
+    bool bInUse;
 
     PushedSpeedContourInfo(const PushedSpeedContourInfo& other)
-        : field0(other.field0), field8(other.field8), field16(other.field16) {}
+        : Identifier_ulIdentifier(other.Identifier_ulIdentifier), field8(other.field8), bInUse(other.bInUse) {}
 };
 
 // Small-array stand-in: bit 31 of flags says the elements live inline at

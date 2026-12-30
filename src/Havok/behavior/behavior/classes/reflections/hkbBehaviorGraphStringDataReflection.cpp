@@ -28,15 +28,15 @@ void finishLoadedObjecthkbBehaviorGraphStringData(void* p)
 
 // @f4 0x141a6a530
 namespace ns_cleanupLoadedObjecthkbBehaviorGraphStringData {
-struct Object;
+struct hkbBehaviorGraphStringData;
 
-struct Object
+struct hkbBehaviorGraphStringData
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthkbBehaviorGraphStringData(Object* p)
+void cleanupLoadedObjecthkbBehaviorGraphStringData(hkbBehaviorGraphStringData* p)
 {
     p->vf0(0);
 }

@@ -252,7 +252,7 @@ int BGSTerminal_MenuItem_GetResultType(const FlagsHolder* holder)
 // @f4 0x140307100
 namespace ns_BGSTerminal_MenuItem_ClearExistingResult {
 struct MemoryManager;
-struct ManagedPayload
+struct TESTexture
 {
     virtual void Destroy(uint32_t flags);
 };
@@ -275,7 +275,7 @@ struct MenuItem
     union
     {
         TextPayload* text;
-        ManagedPayload* object;
+        TESTexture* object;
         void* pointer;
     } data;
     uintptr_t auxiliary;
@@ -303,7 +303,7 @@ void MenuItem::BGSTerminal_MenuItem_ClearExistingResult()
     }
     if (flags & 0x10)
     {
-        ManagedPayload* object = data.object;
+        TESTexture* object = data.object;
         if (object)
             object->Destroy(1);
         data.object = 0;
@@ -826,17 +826,17 @@ public:
     ObjectRefHandle GetHandle_AIProcess_GetOccupiedFurniture();
 };
 
-class NameHolder
+class TESFullName
 {
 public:
     virtual void v00();
-    virtual void v08();
-    virtual void v10();
-    virtual void v18();
-    virtual void v20();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void v28();
     virtual void v30();
-    virtual void v38();
+    virtual void GetFullNameLength();
     virtual const char* GetName();
 };
 
@@ -844,7 +844,7 @@ class TESKey
 {
 public:
     uint8_t pad00[0x68];
-    NameHolder name;
+    TESFullName name;
 };
 
 class REFR_LOCK

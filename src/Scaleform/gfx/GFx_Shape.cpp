@@ -25,7 +25,7 @@ Object* Scaleform_GFx_PathAllocator_ctor(Object* apArg1, unsigned short apArg2)
 
 // @f4 0x1421e33b0
 namespace ns_Scaleform_GFx_PathAllocator_dtor {
-class Manager;
+class MemoryHeap;
 
 struct PathAllocator
 {
@@ -34,25 +34,25 @@ struct PathAllocator
     uint16_t unk10;
 };
 
-class Manager
+class MemoryHeap
 {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void unk48();
     virtual void unk50();
-    virtual void unk58();
-    virtual void unk60(void* item);
+    virtual void Realloc();
+    virtual void Free(void* item);
 };
 
-extern Manager* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_GFx_PathAllocator_dtor(PathAllocator* list)
 {
@@ -62,7 +62,7 @@ void Scaleform_GFx_PathAllocator_dtor(PathAllocator* list)
         do
         {
             void* next = *(void**)item;
-            Scaleform_Memory_pGlobalHeap->unk60(item);
+            Scaleform_Memory_pGlobalHeap->Free(item);
             item = next;
         } while (item != 0);
     }
@@ -76,27 +76,27 @@ void Scaleform_GFx_PathAllocator_dtor(PathAllocator* list)
 namespace ns_Scaleform_GFx_PathAllocator_AllocMemoryBlock {
 // src: PC_PDB_2019 0x1421e3400
 
-class MemoryRouter
+class MemoryHeap
 {
 public:
     virtual void V00();
-    virtual void V01();
-    virtual void V02();
-    virtual void V03();
-    virtual void V04();
-    virtual void V05();
-    virtual void V06();
-    virtual void V07();
-    virtual void V08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void V09();
     virtual void V10();
-    virtual void V11();
-    virtual void V12();
+    virtual void Realloc();
+    virtual void Free();
     virtual void V13();
     virtual void* Alloc(const void* p, unsigned __int64 size, const int* pAlignment);
 };
 
-extern MemoryRouter* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 namespace Scaleform
 {

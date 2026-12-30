@@ -337,18 +337,18 @@ struct BSFixedString {
     __forceinline BSFixedString(const BSFixedString& o) { BSFixedString_ctor_2(this, &o); }
 };
 
-struct Entry {
-    virtual ~Entry();
+struct NiRefObject {
+    virtual ~NiRefObject();
     virtual void DeleteThis();
     volatile long refCount;
 };
 
 struct NiPtr {
-    Entry* ptr;
+    NiRefObject* ptr;
 
     __forceinline NiPtr& operator=(const NiPtr& other) {
-        Entry* old = ptr;
-        Entry* p = other.ptr;
+        NiRefObject* old = ptr;
+        NiRefObject* p = other.ptr;
         if (old != p) {
             if (p) {
                 _InterlockedIncrement(&p->refCount);
@@ -362,7 +362,7 @@ struct NiPtr {
     }
 
     __forceinline NiPtr(const NiPtr& other) : ptr(other.ptr) {
-        Entry* p = other.ptr;
+        NiRefObject* p = other.ptr;
         if (p) {
             _InterlockedIncrement(&p->refCount);
         }
@@ -541,17 +541,17 @@ int64_t BSTScatterTableEntry_ctor_BSFaceGenModelMap(int64_t self,uint64_t apNext
 
 // @f4 0x140681300
 namespace ns_BSTScatterTableBase_dtor_BSFaceGenModelMap {
-struct Object3
+struct NiRefObject
 {
     virtual void vf0();
     virtual void* vf1();
-    int m8;
+    int m_uiRefCount;
 };
 
 struct Object2
 {
     uint8_t pad0[0x8];
-    Object3* m8;
+    NiRefObject* m8;
     void* m10;
 };
 
@@ -587,11 +587,11 @@ void BSTScatterTableBase_dtor_BSFaceGenModelMap(Object* apArg1)
                 if (pTable->m10 != zero)
                 {
                     BSTScatterTableKernel_NoOpFunctor_BSFaceGenModelMap(pTable, (uint8_t*)pTable + 8);
-                    Object3* value = pTable->m8;
+                    NiRefObject* value = pTable->m8;
                     pTable->m10 = zero;
                     if (value != nullptr)
                     {
-                        long refCount = _InterlockedDecrement((long*)&value->m8);
+                        long refCount = _InterlockedDecrement((long*)&value->m_uiRefCount);
                         if (refCount == 0)
                         {
                             value->vf1();
@@ -647,7 +647,7 @@ void BSTScatterTableDefaultKVStorage_dtor_BSFaceGenModelMap(Object* object)
 // @f4 0x140681400
 namespace ns_BSTScatterTableEntry_dtor_BSFaceGenModelMap {
 uint64_t BSFixedString_dtor(uint64_t);
-class DispatchInterface_23 {
+class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
     virtual uint64_t Invoke() = 0;
@@ -664,7 +664,7 @@ uint64_t BSTScatterTableEntry_dtor_BSFaceGenModelMap(uint64_t self)
     if (atomicValue3 != 0) {
         return BSFixedString_dtor(self);
     }
-    reinterpret_cast<DispatchInterface_23*>(value2)->Invoke();
+    reinterpret_cast<NiRefObject*>(value2)->Invoke();
     return BSFixedString_dtor(self);
 }
 }   // namespace ns_BSTScatterTableEntry_dtor_BSFaceGenModelMap
@@ -836,16 +836,16 @@ OwnedRef** NiPointer_BSFaceGenModelMap_Entry_operator_assign(OwnedRef** destinat
 // @f4 0x140681610
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSFaceGenModelMap {
 struct Object;
-struct Entry;
+struct NiRefObject;
 
 struct Object
 {
     uint8_t pad0[0x8];
-    Entry* m8; // +0x8
+    NiRefObject* m8; // +0x8
     void* m10; // +0x10
 };
 
-struct Entry
+struct NiRefObject
 {
     virtual void vf0();
     virtual void* vf1(int);
@@ -864,7 +864,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSFaceGenModelMap(Object* apArg1
     apArg1->m10 = 0;
     if (apArg1->m8 != 0)
     {
-        Entry* value = apArg1->m8;
+        NiRefObject* value = apArg1->m8;
         if (_InterlockedDecrement((long*)&apArg1->m8->m8) == 0)
         {
             value->vf1(apArg2);
@@ -1346,10 +1346,10 @@ void* BSTHashMapBase_RemoveAt_BSFaceGenModelMap(void* apArg1, void* apArg2)
 // @f4 0x140681d80
 namespace ns_BSTScatterTableBase_RemoveAtImpl_BSFaceGenModelMap {
 // Reference-counted object: vtable, then the count; slot 1 deletes it.
-struct RefCountedObject {
-    virtual ~RefCountedObject();
+struct NiRefObject {
+    virtual ~NiRefObject();
     virtual void DeleteThis();
-    long refCount;
+    long m_uiRefCount;
 };
 
 struct StringKey {
@@ -1359,7 +1359,7 @@ struct StringKey {
 // One slot of the scatter table: key, value, chain link (null = slot free).
 struct ScatterEntry {
     StringKey key;
-    RefCountedObject* value;
+    NiRefObject* value;
     ScatterEntry* next;
 };
 
@@ -1416,9 +1416,9 @@ ScatterIterator* ScatterTable_Erase(ScatterTable* table, ScatterIterator* result
                     ++entry;
                 }
             }
-            RefCountedObject* value = next->value;
+            NiRefObject* value = next->value;
             next->next = 0;
-            if (value && _InterlockedDecrement(&value->refCount) == 0) {
+            if (value && _InterlockedDecrement(&value->m_uiRefCount) == 0) {
                 value->DeleteThis();
             }
             BSFixedString_dtor(&next->key);

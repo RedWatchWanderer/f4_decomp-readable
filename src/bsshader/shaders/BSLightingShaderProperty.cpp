@@ -531,7 +531,7 @@ public:
     uint32_t version;
     uint32_t unk0C;
     uint64_t unk010; uint64_t unk018; uint64_t unk020; uint64_t unk028; uint64_t unk030; uint64_t unk038;
-    uint64_t unk040; uint64_t unk048; uint64_t unk050; uint64_t unk058; uint64_t unk060; uint64_t unk068;
+    uint64_t unk040; uint64_t unk048; uint64_t unk050; uint64_t unk058; uint64_t unk060; uint64_t spLookupTexture_m_pObject;
     uint64_t unk070; uint64_t unk078; uint64_t unk080; uint64_t unk088; uint64_t unk090; uint64_t unk098;
     uint64_t unk0A0; uint64_t unk0A8; uint64_t unk0B0; uint64_t unk0B8; uint64_t unk0C0; uint64_t unk0C8;
     uint64_t unk0D0; uint64_t unk0D8; uint64_t unk0E0; uint64_t unk0E8; uint64_t unk0F0; uint64_t unk0F8;
@@ -594,7 +594,7 @@ public:
 
     uint64_t unk008; uint64_t unk010; uint64_t unk018; uint64_t unk020; uint64_t unk028; uint64_t unk030;
     uint64_t unk038; uint64_t unk040; uint64_t unk048; uint64_t unk050; uint64_t unk058; uint64_t unk060;
-    uint64_t unk068; uint64_t unk070;
+    uint64_t spLookupTexture_m_pObject; uint64_t unk070;
     NiObject* textureSet;
 };
 
@@ -618,7 +618,7 @@ class BSLightingShaderProperty : public BSShaderProperty
 public:
     virtual void SaveBinary(NiStream& stream);
 
-    uint64_t unk060; uint64_t unk068; uint64_t unk070; uint64_t unk078; uint64_t unk080; uint64_t unk088;
+    uint64_t unk060; uint64_t spLookupTexture_m_pObject; uint64_t unk070; uint64_t unk078; uint64_t unk080; uint64_t unk088;
     uint64_t unk090; uint64_t unk098; uint64_t unk0A0; uint64_t unk0A8; uint64_t unk0B0;
     NiColor* emitColor;
     BSFixedString rootName;
@@ -1147,8 +1147,8 @@ BSLightingShaderProperty* BSLightingShaderProperty_GetRootName(const BSLightingS
 // @f4 0x1427cd3f0
 namespace ns_BSLightingShaderProperty_SetRefractionRecurse {
 struct Type;extern Type BSLightingShaderProperty_ms_RTTI;struct Node;struct Object;
-struct Property{virtual void v0();virtual void v1();virtual Type* GetType();void* p8;void* p10;void* p18;void* p20;void* p28;unsigned __int64 flags:32;void BSShaderProperty_SetFlag(unsigned,bool);void BSShaderProperty_MakeUnique();void BSLightingShaderProperty_SetRefractionPower(float);unsigned __int64 GetFlags(){return flags;}};
-struct Object{virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual Node* AsNode();virtual void v5();virtual void v6();virtual void v7();virtual void v8();virtual void v9();virtual Object* AsGeometry();void* p8;void* p10;void* p18;void* p20;void* p28;void* p30;void* p38;void* p40;void* p48;void* p50;void* p58;void* p60;void* p68;void* p70;void* p78;void* p80;void* p88;void* p90;void* p98;void* pa0;void* pa8;void* pb0;void* pb8;void* pc0;void* pc8;void* pd0;void* pd8;void* pe0;void* pe8;void* pf0;void* pf8;void* p100;void* p108;void* p110;void* p118;void* p120;void* p128;void* p130;Property* property;};
+struct Property{virtual void v0();virtual void DeleteThis();virtual Type* GetType();void* p8;void* p10;void* p18;void* p20;void* p28;unsigned __int64 flags:32;void BSShaderProperty_SetFlag(unsigned,bool);void BSShaderProperty_MakeUnique();void BSLightingShaderProperty_SetRefractionPower(float);unsigned __int64 GetFlags(){return flags;}};
+struct Object{virtual void v0();virtual void DeleteThis();virtual void GetRTTI();virtual void v3();virtual Node* AsNode();virtual void IsSwitchNode();virtual void IsFadeNode();virtual void IsMultiBoundNode();virtual void IsGeometry();virtual void IsTriStrips();virtual Object* AsGeometry();void* p8;void* p10;void* p18;void* p20;void* p28;void* p30;void* p38;void* p40;void* p48;void* p50;void* p58;void* p60;void* p68;void* p70;void* p78;void* p80;void* p88;void* p90;void* p98;void* pa0;void* pa8;void* pb0;void* pb8;void* pc0;void* pc8;void* pd0;void* pd8;void* pe0;void* pe8;void* pf0;void* pf8;void* p100;void* p108;void* p110;void* p118;void* p120;void* p128;void* p130;Property* property;};
 struct Node{void* p0;void* p8;void* p10;void* p18;void* p20;void* p28;void* p30;void* p38;void* p40;void* p48;void* p50;void* p58;void* p60;void* p68;void* p70;void* p78;void* p80;void* p88;void* p90;void* p98;void* pa0;void* pa8;void* pb0;void* pb8;void* pc0;void* pc8;void* pd0;void* pd8;void* pe0;void* pe8;void* pf0;void* pf8;void* p100;void* p108;void* p110;void* p118;void* p120;Object** children;unsigned short capacity,count;};
 void BSLightingShaderProperty_SetRefractionRecurse(Object*apObject,bool abEnable,float afRefractionPower,bool abTinted){if(!apObject)return;if(apObject->AsGeometry()){Property*p=apObject->AsGeometry()->property;if(p){p->BSShaderProperty_SetFlag(2,abEnable);if(p->GetType()==&BSLightingShaderProperty_ms_RTTI&&(p->GetFlags()&0x8000ui64)<=0){p->BSShaderProperty_MakeUnique();p->BSShaderProperty_SetFlag(13,abEnable);p->BSLightingShaderProperty_SetRefractionPower(afRefractionPower);}}}else{Node*n=apObject->AsNode();if(n){unsigned count=n->count;for(unsigned i=0;i<count;++i){Object*c=n->children[i];if(c)BSLightingShaderProperty_SetRefractionRecurse(c,abEnable,afRefractionPower,abTinted);}}}}
 }   // namespace ns_BSLightingShaderProperty_SetRefractionRecurse
@@ -1500,18 +1500,18 @@ extern FlagsObject* NiAlphaProperty_ms_spDefault;
 void BSCRC32_GenerateCRC(void*, const void*, uint32_t, uint32_t);
 }
 
-struct VirtualObject {
+struct BSShaderMaterial {
     virtual void unk00() = 0;
-    virtual void unk08() = 0;
-    virtual void unk10() = 0;
-    virtual uint32_t unk18(uint32_t arg, bool flag) = 0;
+    virtual void Create() = 0;
+    virtual void CopyMembers() = 0;
+    virtual uint32_t ComputeCRC32(uint32_t arg, bool flag) = 0;
     uint8_t unknown08[0x28];
-    uint32_t unk30;
+    uint32_t uiUniqueCode;
 };
 
 struct MainObject {
     uint8_t unk00[0x58];
-    VirtualObject* unk58;
+    BSShaderMaterial* unk58;
     uint8_t unk60[0x10];
     NiColorA kProjectedUVParams;
     NiColorA kProjectedUVColor;
@@ -1567,8 +1567,8 @@ unsigned int BSLightingShaderProperty::ComputeCRC32(NiAlphaProperty* apAlphaProp
     db.unk38 = 0.0f;
 
     MainObject* self = (MainObject*)this;
-    VirtualObject* vobj = self->unk58;
-    uint32_t seed = vobj->unk18(vobj->unk30, false);
+    BSShaderMaterial* vobj = self->unk58;
+    uint32_t seed = vobj->ComputeCRC32(vobj->uiUniqueCode, false);
     NiColorA* source = self->pEmitColor;
 
     db.unk00 = self->unkC8;

@@ -1419,7 +1419,7 @@ class NiObject
 public:
     virtual void Unk00();
     virtual void DeleteThis();
-    virtual void Unk02();
+    virtual void InitItem();
     virtual const NiRTTI* GetRTTI() const;
 };
 

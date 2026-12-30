@@ -33,14 +33,14 @@ void finishLoadedObjecthkpStiffSpringConstraintData(uint64_t *p)
 namespace ns_cleanupLoadedObjecthkpStiffSpringConstraintData {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkpStiffSpringConstraintData;
 
-struct Object
+struct hkpStiffSpringConstraintData
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkpStiffSpringConstraintData(Object* p)
+void cleanupLoadedObjecthkpStiffSpringConstraintData(hkpStiffSpringConstraintData* p)
 {
     p->vf0(0);
 }

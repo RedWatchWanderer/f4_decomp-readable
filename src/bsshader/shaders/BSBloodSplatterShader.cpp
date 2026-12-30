@@ -198,7 +198,7 @@ void BSGraphics_RenderTargetManager_SetTextureRenderTarget_BSGraphicsRenderTarge
 
 struct BSShader {
   virtual ~BSShader();
-  virtual void Reserved1();
+  virtual void DeleteThis();
   virtual bool SetupTechnique(unsigned int auiCurrentPass);
   char reserved[0x118 - 8];
  protected:
@@ -339,12 +339,12 @@ bool BSBloodSplatterShader_lambda_9af8c162_helper_func_cdecl(void* aHandle)
 // @f4 0x1428338a0
 namespace ns_BSBloodSplatterShader_scalar_deleting_dtor {
 // Reference: saved FNV nimaterialcolorcontroller.cpp retained-reference deleting cleanup. Target uses global retention and dual vtable ABI prefix.
-struct Ref {virtual void slot0();virtual void DeleteThis();long count;};extern Ref* BSBloodSplatterShader_spDefaultFlareTexture;extern void* BSBloodSplatterShader_pInstance;
+struct NiRefObject {virtual void slot0();virtual void DeleteThis();long count;};extern NiRefObject* BSBloodSplatterShader_spDefaultFlareTexture;extern void* BSBloodSplatterShader_pInstance;
 struct MemoryManager {void UpdateInitState(int*);void Deallocate(void*,bool);};extern MemoryManager MemoryManager_Instance_cbuffer;extern int MemoryManager_Instance_uiinitFence;
 extern const unsigned char BSBloodSplatterShader_vftable_NiRefObject[],BSBloodSplatterShader_vftable_BSReloadShaderI[];
 // src: RTTI BSBloodSplatterShader primary and BSReloadShaderI groups. Explicit ABI prefix view.
 struct BSBloodSplatterShader {const void* vtable0;void* field8;const void* vtable10;void BSShader_dtor();BSBloodSplatterShader* BSBloodSplatterShader_scalar_deleting_dtor(unsigned);};
-BSBloodSplatterShader* BSBloodSplatterShader::BSBloodSplatterShader_scalar_deleting_dtor(unsigned flags){vtable0=BSBloodSplatterShader_vftable_NiRefObject;vtable10=BSBloodSplatterShader_vftable_BSReloadShaderI;Ref* p=BSBloodSplatterShader_spDefaultFlareTexture;BSBloodSplatterShader_pInstance=0;if(p){BSBloodSplatterShader_spDefaultFlareTexture=0;if(!_InterlockedDecrement(&p->count))p->DeleteThis();}BSShader_dtor();if(flags&1){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.Deallocate(this,false);}return this;}
+BSBloodSplatterShader* BSBloodSplatterShader::BSBloodSplatterShader_scalar_deleting_dtor(unsigned flags){vtable0=BSBloodSplatterShader_vftable_NiRefObject;vtable10=BSBloodSplatterShader_vftable_BSReloadShaderI;NiRefObject* p=BSBloodSplatterShader_spDefaultFlareTexture;BSBloodSplatterShader_pInstance=0;if(p){BSBloodSplatterShader_spDefaultFlareTexture=0;if(!_InterlockedDecrement(&p->count))p->DeleteThis();}BSShader_dtor();if(flags&1){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.Deallocate(this,false);}return this;}
 }   // namespace ns_BSBloodSplatterShader_scalar_deleting_dtor
 
 // @f4 0x142833970
@@ -484,17 +484,17 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSBloodSplatterShader()
 
 // @f4 0x142c09400
 namespace ns_atexit_BSBloodSplatterShader_spDefaultFlareTexture {
-struct RefObject
+struct NiRefObject
 {
-    virtual ~RefObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
     volatile long refs;
 };
-extern RefObject* BSBloodSplatterShader_spDefaultFlareTexture;
+extern NiRefObject* BSBloodSplatterShader_spDefaultFlareTexture;
 
 void atexit_BSBloodSplatterShader_spDefaultFlareTexture()
 {
-    RefObject* object = BSBloodSplatterShader_spDefaultFlareTexture;
+    NiRefObject* object = BSBloodSplatterShader_spDefaultFlareTexture;
     if (object && _InterlockedDecrement(&object->refs) == 0)
         object->DeleteThis();
 }

@@ -116,10 +116,10 @@ struct Item;
 class Checker {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual bool Unk04(Item* a_item);  // 20
+    virtual void Add();
+    virtual void Remove();
+    virtual void WriteSetting();
+    virtual bool ReadSetting(Item* a_item);  // 20
 };
 
 struct Callback {
@@ -132,7 +132,7 @@ struct Callback {
 uint32_t Callback::TESObjectARMO_lambda_8070c6ed_operator_call(void* a_key, Item* apSetting)
 {
     if (apSetting) {
-        *result &= checker->Unk04(apSetting);
+        *result &= checker->ReadSetting(apSetting);
     }
     return BSContainer::Continue;
 }
@@ -225,7 +225,7 @@ BaseFormComponent* GetComponentsARMO(TESForm* apForm, unsigned int auiType)
 // @f4 0x140330d60
 namespace ns_TESObjectARMO_InstanceData_dtor {
 extern uint64_t (*TESObjectARMO_dtor_data)();
-class DispatchInterface_1f {
+class InstanceData {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -250,13 +250,13 @@ public:
     virtual void ReservedSlot8() = 0;
     virtual void ReservedSlot9() = 0;
     virtual void ReservedSlot10() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteMaterialSwapArray() = 0;
 };
 class DispatchInterface_31 {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteKeywordData() = 0;
 };
 uint64_t BGSTypedFormValuePair_Clear(uint64_t);
 uint64_t TBO_InstanceData_dtor(uint64_t);
@@ -267,9 +267,9 @@ uint64_t TESObjectARMO_InstanceData_dtor(uint64_t self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(TESObjectARMO_InstanceData_vftable);
     TESObjectARMO_dtor_data();
-    reinterpret_cast<DispatchInterface_1f*>(self)->Invoke();
-    reinterpret_cast<DispatchInterface_28*>(self)->Invoke();
-    reinterpret_cast<DispatchInterface_31*>(self)->Invoke();
+    reinterpret_cast<InstanceData*>(self)->Invoke();
+    reinterpret_cast<DispatchInterface_28*>(self)->DeleteMaterialSwapArray();
+    reinterpret_cast<DispatchInterface_31*>(self)->DeleteKeywordData();
     BGSTypedFormValuePair_Clear(self + 0x30);
     BGSTypedFormValuePair_Clear(self + 0x38);
     return TBO_InstanceData_dtor(self);
@@ -283,13 +283,13 @@ namespace ns_TESObjectARMO_InstanceData_operator_assign {
 struct Object;
 struct Object2;
 struct Object3;
-struct Object4;
+struct BGSKeywordForm;
 struct Object5;
 struct Object6;
 struct Object7;
 struct Object8;
 struct Object9;
-struct Object10;
+struct BGSBlockBashData;
 
 struct Object
 {
@@ -314,8 +314,8 @@ struct Object2
     uint8_t pad0[0x10];
     Object7* m10; // +0x10
     Object9* m18; // +0x18
-    Object10* m20; // +0x20
-    Object4* m28; // +0x28
+    BGSBlockBashData* m20; // +0x20
+    BGSKeywordForm* m28; // +0x28
     unsigned char m30; // +0x30
     uint8_t pad31[0x7];
     unsigned char m38; // +0x38
@@ -335,13 +335,13 @@ struct Object3
     int m18; // +0x18
 };
 
-struct Object4
+struct BGSKeywordForm
 {
     virtual void* vf0(int);
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void vf5();
     virtual void* vf6(void*);
 };
@@ -378,13 +378,13 @@ struct Object9
     int m10; // +0x10
 };
 
-struct Object10
+struct BGSBlockBashData
 {
     virtual void* vf0(int);
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void vf5();
     virtual void* vf6(void*);
 };
@@ -434,7 +434,7 @@ void* TESObjectARMO_InstanceData_operator_assign(Object2* apArg1, Object* arData
             {
                 value4 = 0;
             }
-            apArg1->m28 = (Object4*)value4;
+            apArg1->m28 = (BGSKeywordForm*)value4;
         }
         apArg1->m28->vf6(arData->m28);
     }
@@ -558,7 +558,7 @@ void* TESObjectARMO_InstanceData_operator_assign(Object2* apArg1, Object* arData
                 void* result28 = BGSBlockBashData_ctor(result27);
                 value40 = result28;
             }
-            apArg1->m20 = (Object10*)value40;
+            apArg1->m20 = (BGSBlockBashData*)value40;
             value41 = value40;
         }
         apArg1->m20->vf6(arData->m20);
@@ -2200,7 +2200,7 @@ bool TestIndexedArmorInstance(const void *armor, void *apRace,
 
 // @f4 0x140332e60
 namespace ns_TESObjectARMO_GetShield {
-struct Base {
+struct BGSBipedObjectForm {
     virtual void a0();
     virtual void a1();
     virtual void a2();
@@ -2212,7 +2212,7 @@ struct Base {
 };
 struct TESObjectARMO {
     char m_pad_0[0x1e0];
-    Base m_base;
+    BGSBipedObjectForm m_base;
     void GetShield();
 };
 
@@ -2615,102 +2615,102 @@ bool GetDamageTypes_Object::GetDamageTypes(GetDamageTypes_Result* result) const
 
 // @f4 0x140333040
 namespace ns_ModActorValues {
-class Arg2;
+class TESObjectARMO;
 struct Object;
 struct Result0;
 
-class Arg2
+class TESObjectARMO
 {
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
+	virtual void GetFormComponentType();
+	virtual void InitializeDataComponent();
+	virtual void ClearDataComponent();
+	virtual void InitComponent();
 	virtual void V5();
 	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11();
-	virtual void V12();
-	virtual void V13();
-	virtual void V14();
-	virtual void V15();
-	virtual void V16();
-	virtual void V17();
-	virtual void V18();
-	virtual void V19();
-	virtual void V20();
-	virtual void V21();
-	virtual void V22();
-	virtual void V23();
-	virtual void V24();
-	virtual void V25();
-	virtual void V26();
-	virtual void V27();
-	virtual void V28();
-	virtual void V29();
-	virtual void V30();
-	virtual void V31();
-	virtual void V32();
-	virtual void V33();
-	virtual void V34();
-	virtual void V35();
-	virtual void V36();
-	virtual void V37();
-	virtual void V38();
-	virtual void V39();
-	virtual void V40();
-	virtual void V41();
-	virtual void V42();
-	virtual void V43();
-	virtual void V44();
-	virtual void V45();
-	virtual void V46();
-	virtual void V47();
-	virtual void V48();
-	virtual void V49();
+	virtual void InitializeData();
+	virtual void ClearData();
+	virtual void Load();
+	virtual void LoadPartial();
+	virtual void LoadEdit();
+	virtual void CreateDuplicateForm();
+	virtual void AddChange();
+	virtual void RemoveChange();
+	virtual void FindInFileFast();
+	virtual void CheckSaveGame();
+	virtual void SaveGame();
+	virtual void LoadGame();
+	virtual void InitLoadGame();
+	virtual void FinishLoadGame();
+	virtual void Revert();
+	virtual void InitItemImpl();
+	virtual void GetRevertFile();
+	virtual void GetDescriptionOwnerFile();
+	virtual void GetSavedFormType();
+	virtual void GetFormDetailedString();
+	virtual void GetKnown();
+	virtual void GetRandomAnim();
+	virtual void GetPlayable();
+	virtual void IsHeadingMarker();
+	virtual void IsHeadtrackMarker();
+	virtual void GetDangerous();
+	virtual void QHasCurrents();
+	virtual void GetObstacle();
+	virtual void QIsLODLandObject();
+	virtual void GetOnLocalMap();
+	virtual void GetMustUpdate();
+	virtual void SetOnLocalMap();
+	virtual void GetIgnoredBySandbox();
+	virtual void SetDelete();
+	virtual void SetAltered();
+	virtual void SaveObjectBound();
+	virtual void LoadObjectBound();
+	virtual void SavePreviewTransform();
+	virtual void LoadPreviewTransform();
+	virtual void IsBoundObject();
+	virtual void IsObject();
+	virtual void IsMagicItem();
+	virtual void IsWater();
 	virtual void V50();
 	virtual void V51();
-	virtual void V52();
-	virtual void V53();
-	virtual void V54();
-	virtual void V55();
-	virtual void V56();
-	virtual void V57();
-	virtual void V58();
-	virtual void V59();
-	virtual void V60();
-	virtual void V61();
-	virtual void V62();
-	virtual void V63();
-	virtual void V64();
-	virtual void V65();
-	virtual void V66();
-	virtual void V67();
-	virtual void V68();
-	virtual void V69();
-	virtual void V70();
-	virtual void V71();
-	virtual void V72();
-	virtual void V73();
-	virtual void V74();
-	virtual void V75();
-	virtual void V76();
-	virtual void V77();
+	virtual void GetRefCount();
+	virtual void GetTextForParsedSubTag();
+	virtual void Copy();
+	virtual void BelongsInGroup();
+	virtual void CreateGroupData();
+	virtual void GetFormEditorIDLength();
+	virtual void GetFormEditorID();
+	virtual void SetFormEditorID();
+	virtual void IsParentForm();
+	virtual void IsParentFormTree();
+	virtual void IsFormTypeChild();
+	virtual void LoopingActivate();
+	virtual void Activate();
+	virtual void SetFormID();
+	virtual void GetObjectTypeName();
+	virtual void QAvailableInGame();
+	virtual void GetObjectTemplate();
+	virtual void GetPreviewTransform();
+	virtual void GetSoundTagComponent();
+	virtual void GetFilledSlots();
+	virtual void GetFilledSlotsImpl();
+	virtual void GetDesirability();
+	virtual void IsBoundAnimObject();
+	virtual void GetWaterType();
+	virtual void IsAutoCalc();
+	virtual void SetAutoCalc();
 	virtual void V78();
-	virtual void V79();
-	virtual void V80();
-	virtual void V81();
+	virtual void UnClone3D();
+	virtual void IsMarker();
+	virtual void IsOcclusionMarker();
 	virtual void V82();
-	virtual void V83();
-	virtual void V84();
-	virtual void V85();
-	virtual void V86();
-	virtual Result0* V87();
+	virtual void IncRef();
+	virtual void DecRef();
+	virtual void LoadGraphics();
+	virtual void CreateInstanceData();
+	virtual Result0* GetBaseInstanceData();
 };
 
 struct Object
@@ -2725,11 +2725,11 @@ struct Result0
 	unsigned __int64 u38;
 };
 
-void BGSTypedFormValuePair_ModValues(void*, unsigned __int64, Arg2*, unsigned __int64, unsigned char);
+void BGSTypedFormValuePair_ModValues(void*, unsigned __int64, TESObjectARMO*, unsigned __int64, unsigned char);
 
-void ModActorValues(Object* arData, unsigned __int64 arMod, Arg2* apObj, unsigned char acRank)
+void ModActorValues(Object* arData, unsigned __int64 arMod, TESObjectARMO* apObj, unsigned char acRank)
 {
-	Result0* r0 = apObj->V87();
+	Result0* r0 = apObj->GetBaseInstanceData();
 	BGSTypedFormValuePair_ModValues(&arData->k38, arMod, apObj, r0->u38, (unsigned char)((unsigned char)acRank));
 }
 }   // namespace ns_ModActorValues
@@ -2861,103 +2861,103 @@ struct LinkedHandleOwner {
     uint32_t handle;
 };
 
-class LinkedHandleSource
+class TESBoundObject
 {
 public:
     virtual void Unknown000();
-    virtual void Unknown001();
-    virtual void Unknown002();
-    virtual void Unknown003();
-    virtual void Unknown004();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void Unknown005();
     virtual void Unknown006();
-    virtual void Unknown007();
-    virtual void Unknown008();
-    virtual void Unknown009();
-    virtual void Unknown010();
-    virtual void Unknown011();
-    virtual void Unknown012();
-    virtual void Unknown013();
-    virtual void Unknown014();
-    virtual void Unknown015();
-    virtual void Unknown016();
-    virtual void Unknown017();
-    virtual void Unknown018();
-    virtual void Unknown019();
-    virtual void Unknown020();
-    virtual void Unknown021();
-    virtual void Unknown022();
-    virtual void Unknown023();
-    virtual void Unknown024();
-    virtual void Unknown025();
-    virtual void Unknown026();
-    virtual void Unknown027();
-    virtual void Unknown028();
-    virtual void Unknown029();
-    virtual void Unknown030();
-    virtual void Unknown031();
-    virtual void Unknown032();
-    virtual void Unknown033();
-    virtual void Unknown034();
-    virtual void Unknown035();
-    virtual void Unknown036();
-    virtual void Unknown037();
-    virtual void Unknown038();
-    virtual void Unknown039();
-    virtual void Unknown040();
-    virtual void Unknown041();
-    virtual void Unknown042();
-    virtual void Unknown043();
-    virtual void Unknown044();
-    virtual void Unknown045();
-    virtual void Unknown046();
-    virtual void Unknown047();
-    virtual void Unknown048();
-    virtual void Unknown049();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange();
+    virtual void RemoveChange();
+    virtual void FindInFileFast();
+    virtual void CheckSaveGame();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void InitItemImpl();
+    virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType();
+    virtual void GetFormDetailedString();
+    virtual void GetKnown();
+    virtual void GetRandomAnim();
+    virtual void GetPlayable();
+    virtual void IsHeadingMarker();
+    virtual void IsHeadtrackMarker();
+    virtual void GetDangerous();
+    virtual void QHasCurrents();
+    virtual void GetObstacle();
+    virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap();
+    virtual void GetMustUpdate();
+    virtual void SetOnLocalMap();
+    virtual void GetIgnoredBySandbox();
+    virtual void SetDelete();
+    virtual void SetAltered();
+    virtual void SaveObjectBound();
+    virtual void LoadObjectBound();
+    virtual void SavePreviewTransform();
+    virtual void LoadPreviewTransform();
+    virtual void IsBoundObject();
+    virtual void IsObject();
+    virtual void IsMagicItem();
+    virtual void IsWater();
     virtual void Unknown050();
     virtual void Unknown051();
-    virtual void Unknown052();
-    virtual void Unknown053();
-    virtual void Unknown054();
-    virtual void Unknown055();
-    virtual void Unknown056();
-    virtual void Unknown057();
-    virtual void Unknown058();
-    virtual void Unknown059();
-    virtual void Unknown060();
-    virtual void Unknown061();
-    virtual void Unknown062();
-    virtual void Unknown063();
-    virtual void Unknown064();
-    virtual void Unknown065();
-    virtual void Unknown066();
-    virtual void Unknown067();
-    virtual void Unknown068();
-    virtual void Unknown069();
-    virtual void Unknown070();
-    virtual void Unknown071();
-    virtual void Unknown072();
-    virtual void Unknown073();
-    virtual void Unknown074();
-    virtual void Unknown075();
-    virtual void Unknown076();
-    virtual void Unknown077();
+    virtual void GetRefCount();
+    virtual void GetTextForParsedSubTag();
+    virtual void Copy();
+    virtual void BelongsInGroup();
+    virtual void CreateGroupData();
+    virtual void GetFormEditorIDLength();
+    virtual void GetFormEditorID();
+    virtual void SetFormEditorID();
+    virtual void IsParentForm();
+    virtual void IsParentFormTree();
+    virtual void IsFormTypeChild();
+    virtual void LoopingActivate();
+    virtual void Activate();
+    virtual void SetFormID();
+    virtual void GetObjectTypeName();
+    virtual void QAvailableInGame();
+    virtual void GetObjectTemplate();
+    virtual void GetPreviewTransform();
+    virtual void GetSoundTagComponent();
+    virtual void GetFilledSlots();
+    virtual void GetFilledSlotsImpl();
+    virtual void GetDesirability();
+    virtual void IsBoundAnimObject();
+    virtual void GetWaterType();
+    virtual void IsAutoCalc();
+    virtual void SetAutoCalc();
     virtual void Unknown078();
-    virtual void Unknown079();
-    virtual void Unknown080();
-    virtual void Unknown081();
+    virtual void UnClone3D();
+    virtual void IsMarker();
+    virtual void IsOcclusionMarker();
     virtual void Unknown082();
-    virtual void Unknown083();
-    virtual void Unknown084();
-    virtual void Unknown085();
-    virtual void Unknown086();
+    virtual void IncRef();
+    virtual void DecRef();
+    virtual void LoadGraphics();
+    virtual void CreateInstanceData();
     virtual LinkedHandleOwner* GetLinkedOwner();  // slot 87
 };
 
 uint32_t BGSMod_Property_Mod_StepValue_int(void* table, uint32_t oldHandle, uint32_t newHandle, bool flag);
 
 // src: reasoned name (replaces the owner's handle with the one the source links to, or none)
-void UpdateLinkedHandle(LinkedHandleOwner* arData, void* arMod, LinkedHandleSource* apObj, bool acRank)
+void UpdateLinkedHandle(LinkedHandleOwner* arData, void* arMod, TESBoundObject* apObj, bool acRank)
 {
     uint32_t newHandle = apObj && apObj->GetLinkedOwner() ? apObj->GetLinkedOwner()->handle : 0;
     arData->handle = BGSMod_Property_Mod_StepValue_int(arMod, arData->handle, newHandle, acRank);
@@ -5089,27 +5089,27 @@ uint32_t TESObjectARMO_ArmorAddonArray::AddUninitialized()
 
 // @f4 0x140335350
 namespace ns_BGSMod_Property_Bridge_TESObjectARMO_InstanceData_ApplyMods_BGSObjectInstanceExtra {
-struct Object
+struct TBO_InstanceData
 {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078();
-    virtual void unknown080();
-    virtual void unknown088();
-    virtual void unknown090(void* value);
+    virtual void GetKeywordData();
+    virtual void DeleteKeywordData();
+    virtual void CreateKeywordData();
+    virtual void GetBlockBashData();
+    virtual void DeleteBlockBashData();
+    virtual void CreateBlockBashData();
+    virtual void GetEnchantmentArray();
+    virtual void DeleteEnchantmentArray();
+    virtual void CreateEnchantmentArray();
+    virtual void GetMaterialSwapArray();
+    virtual void DeleteMaterialSwapArray();
+    virtual void CreateMaterialSwapArray();
+    virtual void GetWeight();
+    virtual void GetValue();
+    virtual void GetHealth();
+    virtual void GetColorRemappingIndex();
+    virtual void PostAttach3D();
+    virtual void PostApplyMods(void* value);
 };
 
 struct ArgList
@@ -5120,14 +5120,14 @@ struct ArgList
 
 extern "C" void BGSObjectInstanceExtra_ForEachObjectModPropertyModAndRank_lambda_cf880af0(void* context, ArgList* args, void* value, bool flag);
 
-void BGSMod_Property_Bridge_TESObjectARMO_InstanceData_ApplyMods(void* owner, Object* apData, void* arExtra, void* apObj)
+void BGSMod_Property_Bridge_TESObjectARMO_InstanceData_ApplyMods(void* owner, TBO_InstanceData* apData, void* arExtra, void* apObj)
 {
     ArgList args;
     args.unknown000 = &apData;
     args.unknown008 = &apObj;
     BGSObjectInstanceExtra_ForEachObjectModPropertyModAndRank_lambda_cf880af0(arExtra, &args, apObj, true);
     if (apData != 0)
-        apData->unknown090(apObj);
+        apData->PostApplyMods(apObj);
 }
 }   // namespace ns_BGSMod_Property_Bridge_TESObjectARMO_InstanceData_ApplyMods_BGSObjectInstanceExtra
 

@@ -102,15 +102,15 @@ struct RecordReader {
     template <class T> void Read(T& value) { BGSLoadGameBuffer_LoadDataEndian(this, &value, sizeof(T), sizeof(T)); }
 };
 
-struct NamedObject {
+struct TESFullName {
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void Unk05();
     virtual void Unk06();
-    virtual void Unk07();
+    virtual void GetFullNameLength();
     virtual const char* GetName();
 };
 
@@ -119,7 +119,7 @@ struct NamedForm {
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    NamedObject name;   // 0x20
+    TESFullName name;   // 0x20
 };
 
 struct Point2 {

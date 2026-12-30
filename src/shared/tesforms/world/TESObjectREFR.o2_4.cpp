@@ -438,20 +438,20 @@ struct ExtraPointer {
     }
     void Release();
 };
-class HandleRef {
+class NiRefObject {
 public:
-    virtual ~HandleRef();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
-    long count;
-    void Release() { if (!(_InterlockedDecrement(&count) & 0x3ff)) DeleteThis(); }
+    long m_uiRefCount;
+    void Release() { if (!(_InterlockedDecrement(&m_uiRefCount) & 0x3ff)) DeleteThis(); }
 };
 class TESObjectREFR {
 public:
     char formData[0x14];
     unsigned formID;
     void* formState;
-    HandleRef handle;
-    void IncRefCount() { _InterlockedIncrement(&handle.count); }
+    NiRefObject handle;
+    void IncRefCount() { _InterlockedIncrement(&handle.m_uiRefCount); }
     void DecRefCount() { handle.Release(); }
     char referenceData[0xd0];
     ExtraDataList* extraList;
@@ -502,7 +502,7 @@ public:
 struct BSHandleEntry {
     uint32_t uiHandleBits;
     uint32_t uiPad;
-    HandleRef* pObject;
+    NiRefObject* pObject;
 };
 
 extern BSHandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
@@ -519,7 +519,7 @@ public:
             BSHandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
             arPointer = rEntry.pObject ? reinterpret_cast<T*>(reinterpret_cast<char*>(rEntry.pObject) - 0x20) : 0;
             if ((rEntry.uiHandleBits & 0x4000000) == 0 || (rEntry.uiHandleBits & 0x3e00000) != (uiBits & 0x3e00000)
-                || (static_cast<uint32_t>(arPointer.m_pObject->handle.count) >> 11) != uiIndex)
+                || (static_cast<uint32_t>(arPointer.m_pObject->handle.m_uiRefCount) >> 11) != uiIndex)
                 arPointer = 0;
         } else {
             arPointer = 0;
@@ -597,7 +597,7 @@ void TESObjectREFR::AddObjecttoContainer(TESBoundObject* apObj, ExtraPointer& ex
                 if (resolved) resolved->handle.Release();
             }
             Handle container;
-            if (this && !(handle.count & 0x3ff)) container.bits = BSUntypedPointerHandle_21_5_hNull;
+            if (this && !(handle.m_uiRefCount & 0x3ff)) container.bits = BSUntypedPointerHandle_21_5_hNull;
             else BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&container, this);
             TESObjectREFR* reference = spref;
             ExtraDataList_SetContainerReferenceHandle(reference->extraList, &container);

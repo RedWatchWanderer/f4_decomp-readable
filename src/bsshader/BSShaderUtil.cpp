@@ -798,58 +798,58 @@ struct CanDegradeVisitor {
 
 struct ShaderPropertyStandIn {
     virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void Slot03();
     virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
-    virtual void Slot16();
-    virtual void Slot17();
-    virtual void Slot18();
-    virtual void Slot19();
-    virtual void Slot20();
-    virtual void Slot21();
-    virtual void Slot22();
-    virtual void Slot23();
-    virtual void Slot24();
-    virtual void Slot25();
-    virtual void Slot26();
-    virtual void Slot27();
-    virtual void Slot28();
-    virtual void Slot29();
-    virtual void Slot30();
-    virtual void Slot31();
-    virtual void Slot32();
-    virtual void Slot33();
-    virtual void Slot34();
-    virtual void Slot35();
-    virtual void Slot36();
-    virtual void Slot37();
-    virtual void Slot38();
-    virtual void Slot39();
-    virtual void Slot40();
-    virtual void Slot41();
-    virtual void Slot42();
-    virtual void Slot43();
-    virtual void Slot44();
-    virtual void Slot45();
-    virtual void Slot46();
-    virtual void Slot47();
-    virtual void Slot48();
-    virtual void Slot49();
-    virtual void Slot50();
-    virtual void Slot51();
-    virtual void Slot52();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
+    virtual void Type();
+    virtual void Update();
+    virtual void SetupGeometry();
+    virtual void GetRenderPasses();
+    virtual void GetRenderPasses_ShadowMapOrMask();
+    virtual void GetRenderPasses_LocalMap();
+    virtual void CreateVatsMaskRenderPass();
+    virtual void GetNumberofPasses();
+    virtual void GetRenderDepthPass();
+    virtual void CanMerge();
+    virtual void SetMaterialAlpha();
+    virtual void QMaterialAlpha();
+    virtual void GetRootName();
     virtual void ForEachTexture(CanDegradeVisitor& visitor);
 };
 
@@ -2369,7 +2369,7 @@ inline long AtomicDecrement(volatile long* value)
 }
 
 
-class Ref
+class NiRefObject
 {
 public:
     virtual void Dummy0();
@@ -2380,14 +2380,14 @@ public:
 struct Ext
 {
     char pad00[0x18];
-    Ref* ref;         // 0x18
+    NiRefObject* ref;         // 0x18
     int32_t value;              // 0x20
 };
 
 struct BSGeometry
 {
     char pad00[0x138];
-    Ref* ref;         // 0x138
+    NiRefObject* ref;         // 0x138
 };
 
 extern char UndoTintExtraTag;
@@ -2401,8 +2401,8 @@ void BSShaderUtil_UndoTintGeometry(BSGeometry* apGeom, void* unused)
     Ext* ext = NiObjectNET_GetExtraData(apGeom, &UndoTintExtraTag);
     if (!ext)
         return;
-    Ref* incoming = ext->ref;
-    Ref* old = apGeom->ref;
+    NiRefObject* incoming = ext->ref;
+    NiRefObject* old = apGeom->ref;
     if (old != incoming)
     {
         if (incoming)
@@ -2670,76 +2670,76 @@ void* BSShaderUtil_lambda_0e61fceb_ctor(void** self, void* value) { *self = valu
 
 // @f4 0x1428228f0
 namespace ns_BSShaderUtil_lambda_0e61fceb_operator_call {
-struct Interface
+struct BSShaderProperty
 {
     virtual void unknown000() = 0;
-    virtual void unknown008() = 0;
-    virtual void unknown010() = 0;
+    virtual void DeleteThis() = 0;
+    virtual void GetRTTI() = 0;
     virtual void unknown018() = 0;
     virtual void unknown020() = 0;
-    virtual void unknown028() = 0;
-    virtual void unknown030() = 0;
-    virtual void unknown038() = 0;
-    virtual void unknown040() = 0;
-    virtual void unknown048() = 0;
-    virtual void unknown050() = 0;
-    virtual void unknown058() = 0;
-    virtual void unknown060() = 0;
-    virtual void unknown068() = 0;
-    virtual void unknown070() = 0;
-    virtual void unknown078() = 0;
-    virtual void unknown080() = 0;
-    virtual void unknown088() = 0;
-    virtual void unknown090() = 0;
-    virtual void unknown098() = 0;
-    virtual void unknown0a0() = 0;
-    virtual void unknown0a8() = 0;
-    virtual void unknown0b0() = 0;
-    virtual void unknown0b8() = 0;
-    virtual void unknown0c0() = 0;
-    virtual void unknown0c8() = 0;
-    virtual void unknown0d0() = 0;
-    virtual void unknown0d8() = 0;
-    virtual void unknown0e0() = 0;
-    virtual void unknown0e8() = 0;
-    virtual void unknown0f0() = 0;
-    virtual void unknown0f8() = 0;
-    virtual void unknown100() = 0;
-    virtual void unknown108() = 0;
-    virtual void unknown110() = 0;
-    virtual void unknown118() = 0;
-    virtual void unknown120() = 0;
-    virtual void unknown128() = 0;
-    virtual void unknown130() = 0;
-    virtual void unknown138() = 0;
-    virtual void unknown140() = 0;
-    virtual void unknown148() = 0;
-    virtual void unknown150() = 0;
-    virtual void unknown158() = 0;
-    virtual void unknown160() = 0;
-    virtual void unknown168() = 0;
-    virtual void unknown170() = 0;
-    virtual void unknown178() = 0;
-    virtual void unknown180() = 0;
-    virtual void unknown188() = 0;
-    virtual void unknown190() = 0;
-    virtual void unknown198() = 0;
-    virtual void unknown1a0() = 0;
-    virtual void unknown1a8(void* value) = 0;
+    virtual void IsSwitchNode() = 0;
+    virtual void IsFadeNode() = 0;
+    virtual void IsMultiBoundNode() = 0;
+    virtual void IsGeometry() = 0;
+    virtual void IsTriStrips() = 0;
+    virtual void IsTriShape() = 0;
+    virtual void IsDynamicTriShape() = 0;
+    virtual void IsSegmentedTriShape() = 0;
+    virtual void IsSubIndexTriShape() = 0;
+    virtual void IsNiGeometry() = 0;
+    virtual void IsNiTriBasedGeom() = 0;
+    virtual void IsNiTriShape() = 0;
+    virtual void IsParticlesGeom() = 0;
+    virtual void IsParticleSystem() = 0;
+    virtual void IsLinesGeom() = 0;
+    virtual void IsLight() = 0;
+    virtual void IsBhkNiCollisionObject() = 0;
+    virtual void IsBhkBlendCollisionObject() = 0;
+    virtual void IsBhkRigidBody() = 0;
+    virtual void IsBhkLimitedHingeConstraint() = 0;
+    virtual void IsbhkNPCollisionObject() = 0;
+    virtual void CreateClone() = 0;
+    virtual void LoadBinary() = 0;
+    virtual void LinkObject() = 0;
+    virtual void RegisterStreamables() = 0;
+    virtual void SaveBinary() = 0;
+    virtual void IsEqual() = 0;
+    virtual void ProcessClone() = 0;
+    virtual void PostLinkObject() = 0;
+    virtual void StreamCanSkip() = 0;
+    virtual void GetStreamableRTTI() = 0;
+    virtual void GetBlockAllocationSize() = 0;
+    virtual void GetGroup() = 0;
+    virtual void SetGroup() = 0;
+    virtual void IsNiControllerManager() = 0;
+    virtual void Type() = 0;
+    virtual void Update() = 0;
+    virtual void SetupGeometry() = 0;
+    virtual void GetRenderPasses() = 0;
+    virtual void GetRenderPasses_ShadowMapOrMask() = 0;
+    virtual void GetRenderPasses_LocalMap() = 0;
+    virtual void CreateVatsMaskRenderPass() = 0;
+    virtual void GetNumberofPasses() = 0;
+    virtual void GetRenderDepthPass() = 0;
+    virtual void CanMerge() = 0;
+    virtual void SetMaterialAlpha() = 0;
+    virtual void QMaterialAlpha() = 0;
+    virtual void GetRootName() = 0;
+    virtual void ForEachTexture(void* value) = 0;
 };
 
 struct Object
 {
     uint8_t unknown000[0x138];
-    Interface* target;
+    BSShaderProperty* target;
 };
 
 bool BSShaderUtil_lambda_0e61fceb_operator_call(void* const& object, Object* apGeometry)
 {
-    Interface* target = apGeometry->target;
+    BSShaderProperty* target = apGeometry->target;
     if (target != NULL)
     {
-        target->unknown1a8(object);
+        target->ForEachTexture(object);
     }
     return true;
 }
@@ -2747,68 +2747,68 @@ bool BSShaderUtil_lambda_0e61fceb_operator_call(void* const& object, Object* apG
 
 // @f4 0x142822930
 namespace ns_BSShaderUtil_lambda_d171ebc8_operator_call {
-struct Object
+struct BSShaderProperty
 {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void unknown018();
     virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078();
-    virtual void unknown080();
-    virtual void unknown088();
-    virtual void unknown090();
-    virtual void unknown098();
-    virtual void unknown0a0();
-    virtual void unknown0a8();
-    virtual void unknown0b0();
-    virtual void unknown0b8();
-    virtual void unknown0c0();
-    virtual void unknown0c8();
-    virtual void unknown0d0();
-    virtual void unknown0d8();
-    virtual void unknown0e0();
-    virtual void unknown0e8();
-    virtual void unknown0f0();
-    virtual void unknown0f8();
-    virtual void unknown100();
-    virtual void unknown108();
-    virtual void unknown110();
-    virtual void unknown118();
-    virtual void unknown120();
-    virtual void unknown128();
-    virtual void unknown130();
-    virtual void unknown138();
-    virtual void unknown140();
-    virtual void unknown148();
-    virtual void unknown150();
-    virtual void unknown158();
-    virtual void unknown160();
-    virtual void unknown168();
-    virtual void unknown170();
-    virtual void unknown178();
-    virtual void unknown180();
-    virtual void unknown188();
-    virtual void unknown190();
-    virtual void unknown198();
-    virtual void unknown1a0();
-    virtual void unknown1a8(void* value);
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
+    virtual void Type();
+    virtual void Update();
+    virtual void SetupGeometry();
+    virtual void GetRenderPasses();
+    virtual void GetRenderPasses_ShadowMapOrMask();
+    virtual void GetRenderPasses_LocalMap();
+    virtual void CreateVatsMaskRenderPass();
+    virtual void GetNumberofPasses();
+    virtual void GetRenderDepthPass();
+    virtual void CanMerge();
+    virtual void SetMaterialAlpha();
+    virtual void QMaterialAlpha();
+    virtual void GetRootName();
+    virtual void ForEachTexture(void* value);
 };
 
 struct Container
 {
     uint8_t unknown000[0x138];
-    Object* object;
+    BSShaderProperty* object;
 };
 
 struct Holder
@@ -2818,10 +2818,10 @@ struct Holder
 
 int BSShaderUtil_lambda_d171ebc8_operator_call(Holder* holder, Container* apGeometry)
 {
-    Object* object = apGeometry->object;
+    BSShaderProperty* object = apGeometry->object;
     if (object != NULL)
     {
-        object->unknown1a8(holder->value);
+        object->ForEachTexture(holder->value);
     }
     return BSVisit::Continue;
 }
@@ -2915,67 +2915,67 @@ uint32_t DoClearRenderPasses(Object* apAVObject)
 
 // @f4 0x142822a20
 namespace ns_CanObjectMerge {
-class Target {
+class BSShaderProperty {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void Unk03();
     virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void Unk13();
-    virtual void Unk14();
-    virtual void Unk15();
-    virtual void Unk16();
-    virtual void Unk17();
-    virtual void Unk18();
-    virtual void Unk19();
-    virtual void Unk20();
-    virtual void Unk21();
-    virtual void Unk22();
-    virtual void Unk23();
-    virtual void Unk24();
-    virtual void Unk25();
-    virtual void Unk26();
-    virtual void Unk27();
-    virtual void Unk28();
-    virtual void Unk29();
-    virtual void Unk30();
-    virtual void Unk31();
-    virtual void Unk32();
-    virtual void Unk33();
-    virtual void Unk34();
-    virtual void Unk35();
-    virtual void Unk36();
-    virtual void Unk37();
-    virtual void Unk38();
-    virtual void Unk39();
-    virtual void Unk40();
-    virtual void Unk41();
-    virtual void Unk42();
-    virtual void Unk43();
-    virtual void Unk44();
-    virtual void Unk45();
-    virtual void Unk46();
-    virtual void Unk47();
-    virtual void Unk48();
-    virtual void Unk49();
-    virtual void Unk50();
-    virtual void Unk51();
-    virtual void Unk52();
-    virtual void Unk53();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
+    virtual void Type();
+    virtual void Update();
+    virtual void SetupGeometry();
+    virtual void GetRenderPasses();
+    virtual void GetRenderPasses_ShadowMapOrMask();
+    virtual void GetRenderPasses_LocalMap();
+    virtual void CreateVatsMaskRenderPass();
+    virtual void GetNumberofPasses();
+    virtual void GetRenderDepthPass();
+    virtual void CanMerge();
+    virtual void SetMaterialAlpha();
+    virtual void QMaterialAlpha();
+    virtual void GetRootName();
+    virtual void ForEachTexture();
     virtual int32_t GetKind();  // slot 54
 };
 struct BSTriShape {
     char pad00[0x138];
-    Target* target;  // 138
+    BSShaderProperty* target;  // 138
 };
 
 // True when the object exists and its target's kind (slot 54) is 8.
@@ -3566,69 +3566,69 @@ uint32_t BSTObjectArena_ForEach_BSShaderUtil(UnkShapeBucketList* a_list, UnkComb
 
 // @f4 0x142823360
 namespace ns_BSFadeNode_ForEachGeometry_lambda_0e61fceb {
-class VirtualTarget
+class BSShaderProperty
 {
 public:
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void unknown018();
     virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078();
-    virtual void unknown080();
-    virtual void unknown088();
-    virtual void unknown090();
-    virtual void unknown098();
-    virtual void unknown0a0();
-    virtual void unknown0a8();
-    virtual void unknown0b0();
-    virtual void unknown0b8();
-    virtual void unknown0c0();
-    virtual void unknown0c8();
-    virtual void unknown0d0();
-    virtual void unknown0d8();
-    virtual void unknown0e0();
-    virtual void unknown0e8();
-    virtual void unknown0f0();
-    virtual void unknown0f8();
-    virtual void unknown100();
-    virtual void unknown108();
-    virtual void unknown110();
-    virtual void unknown118();
-    virtual void unknown120();
-    virtual void unknown128();
-    virtual void unknown130();
-    virtual void unknown138();
-    virtual void unknown140();
-    virtual void unknown148();
-    virtual void unknown150();
-    virtual void unknown158();
-    virtual void unknown160();
-    virtual void unknown168();
-    virtual void unknown170();
-    virtual void unknown178();
-    virtual void unknown180();
-    virtual void unknown188();
-    virtual void unknown190();
-    virtual void unknown198();
-    virtual void unknown1a0();
-    virtual void unknown1a8(uint64_t value);
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
+    virtual void Type();
+    virtual void Update();
+    virtual void SetupGeometry();
+    virtual void GetRenderPasses();
+    virtual void GetRenderPasses_ShadowMapOrMask();
+    virtual void GetRenderPasses_LocalMap();
+    virtual void CreateVatsMaskRenderPass();
+    virtual void GetNumberofPasses();
+    virtual void GetRenderDepthPass();
+    virtual void CanMerge();
+    virtual void SetMaterialAlpha();
+    virtual void QMaterialAlpha();
+    virtual void GetRootName();
+    virtual void ForEachTexture(uint64_t value);
 };
 
 struct Intermediate
 {
     uint8_t unknown000[0x138];
-    VirtualTarget* unknown138;
+    BSShaderProperty* unknown138;
 };
 
 struct Entry
@@ -3642,7 +3642,7 @@ struct BSFadeNode
 {
     uint8_t unknown000[0x168];
     Entry* kGeomArray_pBuffer;
-    uint8_t unknown170[0x8];
+    uint8_t CreateVatsMaskRenderPass[0x8];
     uint32_t kGeomArray_iSize;
     void ForEachGeometry(const uint64_t& value);
 };
@@ -3659,9 +3659,9 @@ void BSFadeNode::ForEachGeometry(const uint64_t& aFunc)
     }
     for (Entry* entry = first; entry != last; ++entry)
     {
-        VirtualTarget* target = entry->unknown010->unknown138;
+        BSShaderProperty* target = entry->unknown010->unknown138;
         if (target != 0)
-            target->unknown1a8(aFunc);
+            target->ForEachTexture(aFunc);
     }
 }
 }   // namespace ns_BSFadeNode_ForEachGeometry_lambda_0e61fceb
@@ -4297,16 +4297,16 @@ public:
     virtual void Type();
     virtual void Update();
     virtual void SetupGeometry();
-    virtual void Slot43();
-    virtual void Slot44();
-    virtual void Slot45();
-    virtual void Slot46();
-    virtual void Slot47();
-    virtual void Slot48();
-    virtual void Slot49();
-    virtual void Slot50();
-    virtual void Slot51();
-    virtual void Slot52();
+    virtual void GetRenderPasses();
+    virtual void GetRenderPasses_ShadowMapOrMask();
+    virtual void GetRenderPasses_LocalMap();
+    virtual void CreateVatsMaskRenderPass();
+    virtual void GetNumberofPasses();
+    virtual void GetRenderDepthPass();
+    virtual void CanMerge();
+    virtual void SetMaterialAlpha();
+    virtual void QMaterialAlpha();
+    virtual void GetRootName();
     virtual void Apply(void* apData);
 };
 
@@ -5136,17 +5136,17 @@ BSVisit::BSVisitControl DoSetAlphaTestRef::operator()(NiAVObject* apAVObject)
 
 // @f4 0x1428244f0
 namespace ns_DoSetProjectedUVColor_operator_call {
-class DispatchInterface_1f {
+class NiObject {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t GetRTTI() = 0;
 };
 class DispatchInterface_34 {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t GetRTTI() = 0;
 };
 
 extern unsigned char BSLightingShaderProperty_ms_RTTI[];
@@ -5158,7 +5158,7 @@ uint32_t DoSetProjectedUVColor_operator_call(uint64_t arg1, uint64_t apAVObject)
     if (value1 == 0) {
         return BSVisit::Continue;
     }
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_1f*>(value1)->Invoke();
+    const uint64_t callResult1 = reinterpret_cast<NiObject*>(value1)->GetRTTI();
     if (callResult1 == reinterpret_cast<uintptr_t>(BSLightingShaderProperty_ms_RTTI)) {
         const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1);
         const uint32_t value5 = *reinterpret_cast<const uint32_t*>(value4);
@@ -5172,7 +5172,7 @@ uint32_t DoSetProjectedUVColor_operator_call(uint64_t arg1, uint64_t apAVObject)
         return BSVisit::Continue;
     }
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value1);
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_34*>(value1)->Invoke();
+    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_34*>(value1)->GetRTTI();
     if (callResult2 != reinterpret_cast<uintptr_t>(BSGrassShaderProperty_ms_RTTI)) {
         return BSVisit::Continue;
     }
@@ -5197,7 +5197,7 @@ extern unsigned char BSGrassShaderProperty_ms_RTTI[];  // BSGrassShaderProperty:
 void BSShaderProperty_SetFlag(void* apProperty, int aFlag, bool aEnable);  // BSShaderProperty::SetFlag  // src: PDB 1.10.155
 
 
-struct BSShaderPropertyLike
+struct BSLightingShaderProperty
 {
     virtual void v0() {}
     virtual void v1() {}
@@ -5251,7 +5251,7 @@ struct BSShaderPropertyLike
 struct NiUpdateDataLike
 {
     char pad[0x138];
-    BSShaderPropertyLike* shaderProperty;  // 0x138
+    BSLightingShaderProperty* shaderProperty;  // 0x138
 };
 
 struct DoSetProjectedUVData
@@ -5262,7 +5262,7 @@ struct DoSetProjectedUVData
 
 int DoSetProjectedUVData_operator_call(DoSetProjectedUVData* apThis, NiUpdateDataLike* apAVObject)  // DoSetProjectedUVData::operator()  // src: PDB 1.10.155
 {
-    BSShaderPropertyLike* property = apAVObject->shaderProperty;
+    BSLightingShaderProperty* property = apAVObject->shaderProperty;
     if (property != nullptr && (property->GetRTTI() == BSLightingShaderProperty_ms_RTTI || property->GetRTTI() == BSGrassShaderProperty_ms_RTTI))
     {
         BSShaderProperty_SetFlag(property, 23, true);
@@ -5294,7 +5294,7 @@ class Property_14282464
 {
 public:
     virtual void          Unk00();
-    virtual void          Unk01();
+    virtual void          DeleteThis();
     virtual const NiRTTI* GetRTTI() const; // slot 2
 
     uint8_t  unk08[0x68];

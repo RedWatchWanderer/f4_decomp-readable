@@ -30,14 +30,14 @@ void finishLoadedObjecthkbBehaviorGraphInternalState(void* p)
 namespace ns_cleanupLoadedObjecthkbBehaviorGraphInternalState {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkbBehaviorGraphInternalState;
 
-struct Object
+struct hkbBehaviorGraphInternalState
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbBehaviorGraphInternalState(Object* p)
+void cleanupLoadedObjecthkbBehaviorGraphInternalState(hkbBehaviorGraphInternalState* p)
 {
     p->vf0(0);
 }
@@ -53,15 +53,15 @@ void* getVtablehkbBehaviorGraphInternalState()
 
 // @f4 0x141ddfdf0
 namespace ns_cleanupLoadedObjecthkbNodeInternalStateInfo {
-struct Object;
+struct hkbNodeInternalStateInfo;
 
-struct Object
+struct hkbNodeInternalStateInfo
 {
     virtual void vf0(int);
 };
 
 
-void cleanupLoadedObjecthkbNodeInternalStateInfo(Object* p)
+void cleanupLoadedObjecthkbNodeInternalStateInfo(hkbNodeInternalStateInfo* p)
 {
     p->vf0(0);
 }

@@ -295,13 +295,13 @@ struct BaseAt8 { char b; };
 struct DerivedWithBaseAt8 : PadTo8, BaseAt8 { };
 inline __int64 nullcast_down8(__int64 p) { return (__int64)static_cast<DerivedWithBaseAt8*>((BaseAt8*)p); }
 inline __int64 nullcast_up8(__int64 p) { return (__int64)(p); }
-struct VObject {
+struct NiRefObject {
     virtual void Unk_00();
-    virtual void Unk_01();
+    virtual void DeleteThis();
 };
 struct VObject2 {
     virtual void Unk_00();
-    virtual void Unk_01();
+    virtual void DeleteThis();
 };
 typedef __int64 (*Callback)(__int64);
 typedef __int64 (*Callback2)(__int64, __int64, __int64);
@@ -379,7 +379,7 @@ void BGSProcedureKeepAnEyeOn_ProcessHigh(__int64 value, __int64 obj)
                             ptr7 = ptr6 + 32;
                             if (((unsigned int)(int)_InterlockedDecrement((long*)(ptr7 + 8)) & 1023) == 0) {
                                 *(__int64*)ptr7;
-                                ((VObject*)ptr7)->Unk_01();
+                                ((NiRefObject*)ptr7)->DeleteThis();
                             }
                         }
                     } while (cursor != end);
@@ -398,7 +398,7 @@ void BGSProcedureKeepAnEyeOn_ProcessHigh(__int64 value, __int64 obj)
                     ptr9 = ptr8 + 32;
                     if (((unsigned int)(int)_InterlockedDecrement((long*)(ptr9 + 8)) & 1023) == 0) {
                         *(__int64*)ptr9;
-                        ((VObject2*)ptr9)->Unk_01();
+                        ((VObject2*)ptr9)->DeleteThis();
                     }
                 }
                 done:;
@@ -420,7 +420,7 @@ class IPackageDataAIWorldLocationHandle;
 class Actor;
 enum DETECTION_PRIORITY { DETECTION_PRIORITY_NORMAL = 3 };
 
-struct Targeter {
+struct IAIWorldLocation {
     virtual void vfn0(); virtual void vfn1(); virtual void vfn2(); virtual void vfn3(); virtual void vfn4();
     virtual bool Accepts(Actor* target);
 };
@@ -645,8 +645,8 @@ struct BGSProcessParams {
 
 struct ExecState {
     char pad[8];
-    Targeter* pFirst;
-    Targeter* pSecond;
+    IAIWorldLocation* pFirst;
+    IAIWorldLocation* pSecond;
 };
 
 struct BGSProcessContext {
@@ -1784,14 +1784,14 @@ extern "C" void* BGSProcedureTyped_QExpectedParamType_kProcedureKeepAnEyeOnParam
 namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureKeepAnEyeOnParamTypes {
 // BGSProcedureTyped_QExpectedParamTypeName_kProcedureKeepAnEyeOnParamTypes: calls virtual function 1 of the object in entry a_index of the table kProcedureKeepAnEyeOnParamTypes_0_pTypeCheck.
 // src: reasoned (name unknown)
-class Inner {
+class IPackageDataTypeCheck {
 public:
     virtual void Unk00();
-    virtual void Unk01();  // 08
+    virtual void GetTypeName();  // 08
 };
 
 struct Entry {
-    Inner* object;  // 00
+    IPackageDataTypeCheck* object;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
 };
@@ -1806,7 +1806,7 @@ struct Object {
 
 void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedureKeepAnEyeOnParamTypes(uint32_t iparamIndex)
 {
-    kProcedureKeepAnEyeOnParamTypes_0_pTypeCheck[iparamIndex].object->Unk01();
+    kProcedureKeepAnEyeOnParamTypes_0_pTypeCheck[iparamIndex].object->GetTypeName();
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureKeepAnEyeOnParamTypes
 

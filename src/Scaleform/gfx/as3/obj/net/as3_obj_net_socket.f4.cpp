@@ -1688,9 +1688,9 @@ typedef DefArgs5 DefArgs;
 
 struct BaseA { uint64_t a; };
 struct BaseB { uint64_t b; };
-struct Target : BaseA, BaseB {};
+struct URLLoader : BaseA, BaseB {};
 
-typedef void (Target::*MethodPtr)(Value&, const ASString&, const Value&, bool, int32_t, bool);
+typedef void (URLLoader::*MethodPtr)(Value&, const ASString&, const Value&, bool, int32_t, bool);
 extern MethodPtr Scaleform_GFx_AS3_ThunkFunc5_Method_fl_net;
 
 struct UnboxBase {
@@ -1759,7 +1759,7 @@ struct ThunkInfo {
 
 // src: PC_PDB_2019 0x1421bb1e0
 void ThunkInfo::Scaleform_GFx_AS3_ThunkFunc5_Func_fl_net(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
-    Target* obj = (Target*)_this.value.vptr.p1;
+    URLLoader* obj = (URLLoader*)_this.value.vptr.p1;
     StringMgrHolder& sm = *vm.strHolder;
     DefArgs def_ags(ASString(&sm.stringMgr->emptyNode, 0), Value(Scaleform_GFx_AS3_Value_GetUndefined()), false, 0, false);
     UnboxArgV5 args(vm, result, argc, argv, def_ags);
@@ -2020,7 +2020,7 @@ struct ObjectInterface
 };
 
 // The script object whose getter the thunk forwards to.
-struct Object : ObjectBase, ObjectInterface
+struct URLRequest : ObjectBase, ObjectInterface
 {
 };
 
@@ -2045,13 +2045,13 @@ struct BoolResult
 };
 
 // The getter this thunk is bound to.
-extern void (Object::* const Scaleform_GFx_AS3_ThunkFunc0_Method_URLRequest_20)(bool&);
+extern void (URLRequest::* const Scaleform_GFx_AS3_ThunkFunc0_Method_URLRequest_20)(bool&);
 
 // Calls the bound boolean getter on the script object and returns its result as a script value.
 void Scaleform_GFx_AS3_ThunkFunc0_Func_URLRequest_20(const ThunkInfo&, Machine& vm, const Value& obj,
                    Value& result, unsigned int, const Value*)
 {
-    Object* target = (Object*)obj.GetObject();
+    URLRequest* target = (URLRequest*)obj.GetObject();
     BoolResult args(vm, result);
     (target->*Scaleform_GFx_AS3_ThunkFunc0_Method_URLRequest_20)(args.value);
 }
@@ -3957,7 +3957,7 @@ struct ObjectInterface
 };
 
 // The script object whose getter the thunk forwards to.
-struct Object : ObjectBase, ObjectInterface
+struct Socket : ObjectBase, ObjectInterface
 {
 };
 
@@ -3982,13 +3982,13 @@ struct BoolResult
 };
 
 // The getter this thunk is bound to.
-extern void (Object::* const Scaleform_GFx_AS3_ThunkFunc0_Method_fl_net_Socket_2)(bool&);
+extern void (Socket::* const Scaleform_GFx_AS3_ThunkFunc0_Method_fl_net_Socket_2)(bool&);
 
 // Calls the bound boolean getter on the script object and returns its result as a script value.
 void Scaleform_GFx_AS3_ThunkFunc0_Func_Socket_2(const ThunkInfo&, Machine& vm, const Value& obj,
                    Value& result, unsigned int, const Value*)
 {
-    Object* target = (Object*)obj.GetObject();
+    Socket* target = (Socket*)obj.GetObject();
     BoolResult args(vm, result);
     (target->*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_net_Socket_2)(args.value);
 }
@@ -5313,7 +5313,7 @@ struct ObjectInterface
 };
 
 // The script object whose getter the thunk forwards to.
-struct Object : ObjectBase, ObjectInterface
+struct NetConnection : ObjectBase, ObjectInterface
 {
 };
 
@@ -5338,13 +5338,13 @@ struct BoolResult
 };
 
 // The getter this thunk is bound to.
-extern void (Object::* const Scaleform_GFx_AS3_ThunkFunc0_Method_fl_net_NetConnection)(bool&);
+extern void (NetConnection::* const Scaleform_GFx_AS3_ThunkFunc0_Method_fl_net_NetConnection)(bool&);
 
 // Calls the bound boolean getter on the script object and returns its result as a script value.
 void Scaleform_GFx_AS3_ThunkFunc0_Func_NetConnection_2(const ThunkInfo&, Machine& vm, const Value& obj,
                    Value& result, unsigned int, const Value*)
 {
-    Object* target = (Object*)obj.GetObject();
+    NetConnection* target = (NetConnection*)obj.GetObject();
     BoolResult args(vm, result);
     (target->*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_net_NetConnection)(args.value);
 }
@@ -6906,9 +6906,9 @@ struct LocalVM {
 
 struct BaseA { uint64_t a; };
 struct BaseB { uint64_t b; };
-struct Target : BaseA, BaseB {};
+struct Socket : BaseA, BaseB {};
 
-typedef void (Target::*MethodPtr)(Value&, const ASString&, uint32_t);
+typedef void (Socket::*MethodPtr)(Value&, const ASString&, uint32_t);
 extern MethodPtr Scaleform_GFx_AS3_ThunkFunc2_Method_fl_net_Socket;
 
 struct UnboxBase {
@@ -6952,7 +6952,7 @@ struct ThunkInfo {
 
 // src: PC_PDB_2019 0x1421bdb90
 void ThunkInfo::Scaleform_GFx_AS3_ThunkFunc2_Func_Socket_long(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
-    Target* obj = (Target*)_this.value.vptr.p1;
+    Socket* obj = (Socket*)_this.value.vptr.p1;
     ASString def1(&vm.strHolder->stringMgr->emptyNode);
     UnboxArgV2 args(vm, result, argc, argv, def1, 0u);
     if (!vm.handleException) {
@@ -7015,7 +7015,7 @@ struct ObjectInterface
 };
 
 // The script object whose getter the thunk forwards to.
-struct Object : ObjectBase, ObjectInterface
+struct NetConnection : ObjectBase, ObjectInterface
 {
 };
 
@@ -7040,13 +7040,13 @@ struct BoolResult
 };
 
 // The getter this thunk is bound to.
-extern void (Object::* const Scaleform_GFx_AS3_ThunkFunc0_Method_NetConnection_10)(bool&);
+extern void (NetConnection::* const Scaleform_GFx_AS3_ThunkFunc0_Method_NetConnection_10)(bool&);
 
 // Calls the bound boolean getter on the script object and returns its result as a script value.
 void Scaleform_GFx_AS3_ThunkFunc0_Func_NetConnection_10(const ThunkInfo&, Machine& vm, const Value& obj,
                    Value& result, unsigned int, const Value*)
 {
-    Object* target = (Object*)obj.GetObject();
+    NetConnection* target = (NetConnection*)obj.GetObject();
     BoolResult args(vm, result);
     (target->*Scaleform_GFx_AS3_ThunkFunc0_Method_NetConnection_10)(args.value);
 }
@@ -7106,7 +7106,7 @@ struct ObjectInterface
 };
 
 // The script object whose getter the thunk forwards to.
-struct Object : ObjectBase, ObjectInterface
+struct URLRequest : ObjectBase, ObjectInterface
 {
 };
 
@@ -7131,13 +7131,13 @@ struct BoolResult
 };
 
 // The getter this thunk is bound to.
-extern void (Object::* const Scaleform_GFx_AS3_ThunkFunc0_Method_fl_net_URLRequest_0)(bool&);
+extern void (URLRequest::* const Scaleform_GFx_AS3_ThunkFunc0_Method_fl_net_URLRequest_0)(bool&);
 
 // Calls the bound boolean getter on the script object and returns its result as a script value.
 void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_net_URLRequest(const ThunkInfo&, Machine& vm, const Value& obj,
                    Value& result, unsigned int, const Value*)
 {
-    Object* target = (Object*)obj.GetObject();
+    URLRequest* target = (URLRequest*)obj.GetObject();
     BoolResult args(vm, result);
     (target->*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_net_URLRequest_0)(args.value);
 }
@@ -7197,7 +7197,7 @@ struct ObjectInterface
 };
 
 // The script object whose getter the thunk forwards to.
-struct Object : ObjectBase, ObjectInterface
+struct Socket : ObjectBase, ObjectInterface
 {
 };
 
@@ -7222,13 +7222,13 @@ struct BoolResult
 };
 
 // The getter this thunk is bound to.
-extern void (Object::* const Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_16)(bool&);
+extern void (Socket::* const Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_16)(bool&);
 
 // Calls the bound boolean getter on the script object and returns its result as a script value.
 void Scaleform_GFx_AS3_ThunkFunc0_Func_Socket_16(const ThunkInfo&, Machine& vm, const Value& obj,
                    Value& result, unsigned int, const Value*)
 {
-    Object* target = (Object*)obj.GetObject();
+    Socket* target = (Socket*)obj.GetObject();
     BoolResult args(vm, result);
     (target->*Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_16)(args.value);
 }
@@ -7447,7 +7447,7 @@ struct ObjectInterface
 };
 
 // The script object whose getter the thunk forwards to.
-struct Object : ObjectBase, ObjectInterface
+struct URLRequest : ObjectBase, ObjectInterface
 {
 };
 
@@ -7472,13 +7472,13 @@ struct BoolResult
 };
 
 // The getter this thunk is bound to.
-extern void (Object::* const Scaleform_GFx_AS3_ThunkFunc0_Method_fl_net_URLRequest_2)(bool&);
+extern void (URLRequest::* const Scaleform_GFx_AS3_ThunkFunc0_Method_fl_net_URLRequest_2)(bool&);
 
 // Calls the bound boolean getter on the script object and returns its result as a script value.
 void Scaleform_GFx_AS3_ThunkFunc0_Func_URLRequest_2(const ThunkInfo&, Machine& vm, const Value& obj,
                    Value& result, unsigned int, const Value*)
 {
-    Object* target = (Object*)obj.GetObject();
+    URLRequest* target = (URLRequest*)obj.GetObject();
     BoolResult args(vm, result);
     (target->*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_net_URLRequest_2)(args.value);
 }
@@ -9407,9 +9407,9 @@ struct LocalVM {
 
 struct BaseA { uint64_t a; };
 struct BaseB { uint64_t b; };
-struct Target : BaseA, BaseB {};
+struct Socket : BaseA, BaseB {};
 
-typedef void (Target::*MethodPtr)(ASString&, uint32_t, const ASString&);
+typedef void (Socket::*MethodPtr)(ASString&, uint32_t, const ASString&);
 extern MethodPtr Scaleform_GFx_AS3_ThunkFunc2_Method_Socket_22;
 
 struct UnboxBase {
@@ -9461,7 +9461,7 @@ struct ThunkInfo {
 
 // src: PC_PDB_2019 0x1421beea0
 void ThunkInfo::Scaleform_GFx_AS3_ThunkFunc2_Func_Socket_22(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
-    Target* obj = (Target*)_this.value.p1;
+    Socket* obj = (Socket*)_this.value.p1;
     ASString def2(&vm.strHolder->stringMgr->emptyNode);
     UnboxArgV2 args(vm, result, argc, argv, 0u, def2);
     if (!vm.handleException) {
@@ -10142,7 +10142,7 @@ struct ObjectInterface
 };
 
 // The script object whose getter the thunk forwards to.
-struct Object : ObjectBase, ObjectInterface
+struct URLRequest : ObjectBase, ObjectInterface
 {
 };
 
@@ -10167,13 +10167,13 @@ struct BoolResult
 };
 
 // The getter this thunk is bound to.
-extern void (Object::* const Scaleform_GFx_AS3_ThunkFunc0_Method_URLRequest_10)(bool&);
+extern void (URLRequest::* const Scaleform_GFx_AS3_ThunkFunc0_Method_URLRequest_10)(bool&);
 
 // Calls the bound boolean getter on the script object and returns its result as a script value.
 void Scaleform_GFx_AS3_ThunkFunc0_Func_URLRequest_10(const ThunkInfo&, Machine& vm, const Value& obj,
                    Value& result, unsigned int, const Value*)
 {
-    Object* target = (Object*)obj.GetObject();
+    URLRequest* target = (URLRequest*)obj.GetObject();
     BoolResult args(vm, result);
     (target->*Scaleform_GFx_AS3_ThunkFunc0_Method_URLRequest_10)(args.value);
 }
@@ -10459,7 +10459,7 @@ struct ObjectInterface
 };
 
 // The script object whose getter the thunk forwards to.
-struct Object : ObjectBase, ObjectInterface
+struct URLRequest : ObjectBase, ObjectInterface
 {
 };
 
@@ -10484,13 +10484,13 @@ struct BoolResult
 };
 
 // The getter this thunk is bound to.
-extern void (Object::* const Scaleform_GFx_AS3_ThunkFunc0_Method_URLRequest_12)(bool&);
+extern void (URLRequest::* const Scaleform_GFx_AS3_ThunkFunc0_Method_URLRequest_12)(bool&);
 
 // Calls the bound boolean getter on the script object and returns its result as a script value.
 void Scaleform_GFx_AS3_ThunkFunc0_Func_URLRequest_12(const ThunkInfo&, Machine& vm, const Value& obj,
                    Value& result, unsigned int, const Value*)
 {
-    Object* target = (Object*)obj.GetObject();
+    URLRequest* target = (URLRequest*)obj.GetObject();
     BoolResult args(vm, result);
     (target->*Scaleform_GFx_AS3_ThunkFunc0_Method_URLRequest_12)(args.value);
 }

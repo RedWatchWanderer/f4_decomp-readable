@@ -416,7 +416,7 @@ struct GlobalListNode {
 class GlobalList {
 public:
     virtual void Unk00();
-    virtual void Unk01();
+    virtual void NewItem();
     virtual void FreeNode(GlobalListNode* node);  // 2
 
     GlobalListNode* head;   // 08
@@ -1036,7 +1036,7 @@ namespace ns_BSPointerListBase_BSTempEffectDebris_RemoveHead {
 // Adapted from the saved reviewed reference; original concrete FO4 type is unknown.
 struct Node { Node* next; Node* previous; void* data; };
 struct List {
- virtual void slot0(); virtual void slot1(); virtual void release(Node*);
+ virtual void slot0(); virtual void NewItem(); virtual void release(Node*);
  Node* head; Node* tail; unsigned int count;
  void* BSPointerListBase_BSTempEffectDebris_RemoveHead();
 };
@@ -1373,8 +1373,8 @@ struct Node {
 };
 
 struct VTable {
-    void* unk00;
-    void* unk08;
+    void* pTraits;
+    void* VTMethods_Data_Data;
     void (*unk10)(void* list, Node* node);
 };
 

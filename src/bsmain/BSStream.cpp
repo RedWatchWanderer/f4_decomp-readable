@@ -344,19 +344,19 @@ void BSStream_Load_char(BSStream* apArg1, void* apFileName)
 // @f4 0x141cdfef0
 namespace ns_BSStream_Save_char {
 // A data source that can be deleted through its virtual destructor.
-class Source {
+class NiBinaryStream {
 public:
-    virtual ~Source() throw();
+    virtual ~NiBinaryStream() throw();
 };
 
-Source* NiFile_GetFile(const char* name, int mode, int flags) throw();
+NiBinaryStream* NiFile_GetFile(const char* name, int mode, int flags) throw();
 
 // Owns a source and deletes it when it goes out of scope.
 struct SourceHolder {
-    SourceHolder(Source* source) throw() : source(source) {}
+    SourceHolder(NiBinaryStream* source) throw() : source(source) {}
     ~SourceHolder() throw() { delete source; }
 
-    Source* source;
+    NiBinaryStream* source;
 };
 
 // src: RTTI
@@ -370,7 +370,7 @@ public:
     virtual void Unk05() throw();
     virtual bool Save(const char* name) throw();
 
-    bool NiStream_Save_NiBinaryStream(Source* source) throw();
+    bool NiStream_Save_NiBinaryStream(NiBinaryStream* source) throw();
 };
 
 // Opens the named source and reads from it; the source is closed on the way out.
@@ -444,8 +444,8 @@ struct LoaderNode
 struct LoaderRegistry
 {
     virtual void unk00();
-    virtual uint32_t unk08(const char* name);
-    virtual bool unk10(const char* name, void* data);
+    virtual uint32_t KeyToHashIndex(const char* name);
+    virtual bool IsKeysEqual(const char* name, void* data);
     void* unk08Data;
     LoaderNode** nodes;
 };
@@ -483,10 +483,10 @@ void BSStream_RegisterLoadersINI(const char* apINIFilePath)
         if (GetPrivateProfileStringA("Loaders", section, str_empty, ptoName, 0x80, pini) != 0)
         {
             LoaderRegistry* registry = (*reinterpret_cast<LoaderRegistry**>(&NiStream_ms_pkLoaders));
-            uint32_t index = registry->unk08(ptoName);
+            uint32_t index = registry->KeyToHashIndex(ptoName);
             for (LoaderNode* node = registry->nodes[index]; node; node = node->next)
             {
-                if (registry->unk10(ptoName, node->unk08))
+                if (registry->IsKeysEqual(ptoName, node->unk08))
                 {
                     LoaderFactory factory = node->loader;
                     if (factory)
@@ -772,7 +772,7 @@ bool BSStream::LoadStream() throw()
 
 // @f4 0x141ce0aa0
 namespace ns_BSStream_LoadShaderTextures {
-struct Counted
+struct NiRefObject
 {
     virtual void Dummy0();
     virtual void DeleteThis() throw();
@@ -789,7 +789,7 @@ struct Source;
 extern Source* scpSuffixes[];     // null-terminated
 
 void BSStream_GetModifiedTextureFilename(Request* request, void* context, Source* source) throw();
-void BSTextureDB_Demand(Request* request, Counted** result, bool a, uint64_t b, uint32_t c, bool d, bool e, bool f) throw();
+void BSTextureDB_Demand(Request* request, NiRefObject** result, bool a, uint64_t b, uint32_t c, bool d, bool e, bool f) throw();
 
 void BSStream_LoadShaderTextures(void* unused, void* apcName, void* unused2)
 {
@@ -797,9 +797,9 @@ void BSStream_LoadShaderTextures(void* unused, void* apcName, void* unused2)
     {
         Request cDestName;
         BSStream_GetModifiedTextureFilename(&cDestName, apcName, *it);
-        Counted* sptexture = 0;
+        NiRefObject* sptexture = 0;
         BSTextureDB_Demand(&cDestName, &sptexture, true, 0, 0, false, false, true);
-        Counted* object = sptexture;
+        NiRefObject* object = sptexture;
         if (object && _InterlockedDecrement(&object->count) == 0)
             object->DeleteThis();
     }
@@ -1479,29 +1479,29 @@ namespace ns_NiPointer_BSNodeReferences_operator_assign {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+struct NiRefObject {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
+    long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* held;              // 0x00
+    NiRefObject* held;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSNodeReferences_operator_assign(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_BSNodeReferences_operator_assign(RefCell42a* self, NiRefObject* apObject)
 {
-    RefCounted42a* prev = self->held;
+    NiRefObject* prev = self->held;
 
     if (prev != apObject) {
         if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->count);
+            _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
         if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
+            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
                 prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
@@ -1516,29 +1516,29 @@ namespace ns_NiPointer_BSReference_operator_assign {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+struct NiRefObject {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
+    long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* held;              // 0x00
+    NiRefObject* held;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSReference_operator_assign(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_BSReference_operator_assign(RefCell42a* self, NiRefObject* apObject)
 {
-    RefCounted42a* prev = self->held;
+    NiRefObject* prev = self->held;
 
     if (prev != apObject) {
         if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->count);
+            _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
         if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
+            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
                 prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
@@ -1711,7 +1711,7 @@ namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_char_NiObjectNET_
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
-    uint64_t unk08;
+    uint64_t m_next;
     TableEntry* sentinel;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_char_NiObjectNET_BSStream_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
@@ -1751,7 +1751,7 @@ struct HashTable
 {
     uint32_t unk00;        // 0x00
     uint32_t mask;         // 0x04
-    uint64_t unk08;        // 0x08
+    uint64_t m_next;        // 0x08
     TableBucket* end;      // 0x10
     uint64_t unk18;        // 0x18
     TableBucket* buckets;  // 0x20

@@ -1991,14 +1991,14 @@ struct ScopedMemoryContext
     uint32_t saved;
 };
 
-class Allocator
+class MemoryHeap
 {
 public:
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
-    virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+    virtual void v0(); virtual void CreateArena(); virtual void DestroyArena(); virtual void ArenaIsEmpty(); virtual void CreateHeap();
+    virtual void SetLimitHandler(); virtual void SetLimit(); virtual void AddRef(); virtual void Release(); virtual void v9();
     virtual void* Allocate(size_t size, uint32_t alignment) throw();
 };
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 
 

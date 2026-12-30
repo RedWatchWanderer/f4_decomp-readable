@@ -136,7 +136,7 @@ namespace ns_MuzzleFlash_dtor {
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
 
-class CountedBase
+class NiRefObject
 {
 public:
     virtual void slot0();
@@ -164,7 +164,7 @@ extern void* BSShaderManager_St;
 void BSPrecomputedVisibility_MultiCellVisibilityData_UnregisterDynamicObject(void* owner, NiAVObject* info);
 void TaskQueueInterface_QueueNodeDetach(void* owner, NiAVObject* info);
 void TESObjectREFR_RemoveMasterParticleAddonNodes(void* target);
-void ShadowSceneNode_RemoveLight_NiLight(void* owner, CountedBase* object);
+void ShadowSceneNode_RemoveLight_NiLight(void* owner, NiRefObject* object);
 
 class MuzzleFlash
 {
@@ -175,8 +175,8 @@ public:
     unsigned char bMPSEnabled;                 // 0x01
     unsigned char pad02[0x10 - 2];
     NiAVObject* first;              // 0x10
-    CountedBase* spFireNode;      // 0x18
-    CountedBase* spLight;       // 0x20
+    NiRefObject* spFireNode;      // 0x18
+    NiRefObject* spLight;       // 0x20
 };
 
 void MuzzleFlash::MuzzleFlash_dtor()
@@ -196,17 +196,17 @@ void MuzzleFlash::MuzzleFlash_dtor()
     }
     if (spLight) {
         ShadowSceneNode_RemoveLight_NiLight(BSShaderManager_St, spLight);
-        CountedBase* c = spLight;
+        NiRefObject* c = spLight;
         if (c) {
             spLight = 0;
             if (AtomicDecrement(&c->count) == 0)
                 c->DeleteThis();
         }
     }
-    CountedBase* p3 = spLight;
+    NiRefObject* p3 = spLight;
     if (p3 && AtomicDecrement(&p3->count) == 0)
         p3->DeleteThis();
-    CountedBase* p2 = spFireNode;
+    NiRefObject* p2 = spFireNode;
     if (p2 && AtomicDecrement(&p2->count) == 0)
         p2->DeleteThis();
     NiAVObject* p1 = first;
@@ -591,10 +591,10 @@ void MuzzleFlash::UpdateLight(bool abPlayerAdjust)
 // @f4 0x140fc7b00
 namespace ns_MuzzleFlash_DetachLight {
 uint64_t ShadowSceneNode_RemoveLight_NiLight(uint64_t, uint64_t);
-class DispatchInterface_3d {
+class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 
 extern uint64_t BSShaderManager_St;
@@ -616,7 +616,7 @@ void MuzzleFlash_DetachLight(uint64_t self)
     if (atomicValue6 != 0) {
         return;
     }
-    reinterpret_cast<DispatchInterface_3d*>(value4)->Invoke();
+    reinterpret_cast<NiRefObject*>(value4)->DeleteThis();
     return;
 }
 }   // namespace ns_MuzzleFlash_DetachLight
@@ -1011,9 +1011,9 @@ void init_bhkConvert_vHk2BSScaleSC_MuzzleFlash()
 // @f4 0x142be8af0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MuzzleFlash {
 // An object referred to by handle: the low ten bits of the word after the vtable count its references.
-class HandleRefObject {
+class NiRefObject {
 public:
-    virtual ~HandleRefObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
 
     void DecRefCount()
@@ -1035,7 +1035,7 @@ struct HandleEntry {
         }
     }
 
-    HandleRefObject* object;
+    NiRefObject* object;
     uint32_t handle;
 };
 

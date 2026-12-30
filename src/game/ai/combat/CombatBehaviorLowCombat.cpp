@@ -2034,10 +2034,10 @@ namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorPursueTarget_Update 
 class CombatBehaviorPursueTarget {
 public:
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
+    virtual void DeleteThis();
+    virtual void GetObjectType();
+    virtual void SaveGame();
+    virtual void LoadGame();
     virtual void Update();
 
     uint8_t unknown08[0xc];

@@ -62,9 +62,9 @@ public:
 class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
 
 // The three kinds of reference the pathing maps hold while a load runs.
-class PathingRefObject {
+class BSPathingRequest {
 public:
-  virtual ~PathingRefObject();
+  virtual ~BSPathingRequest();
   volatile long refCount;
 };
 class BSPathingSolution {
@@ -73,10 +73,10 @@ public:
   void operator delete(void *mem) { MemoryManager::Instance().Deallocate(mem, false); }
   volatile long refCount;
 };
-class PathingVirtualRef {
+class IMovementPlayIdleResult {
 public:
-  virtual ~PathingVirtualRef();
-  virtual void Unk1();
+  virtual ~IMovementPlayIdleResult();
+  virtual void OnPlayIdleResult();
   virtual void IncRef();
   virtual int DecRef();
 };
@@ -95,7 +95,7 @@ public:
 };
 class PathingVirtualPointer {
 public:
-  static void Release(PathingVirtualRef *object) {
+  static void Release(IMovementPlayIdleResult *object) {
     if (object->DecRef() == 0)
       delete object;
   }
@@ -103,7 +103,7 @@ public:
     if (ptr)
       Release(ptr);
   }
-  PathingVirtualRef *ptr;
+  IMovementPlayIdleResult *ptr;
 };
 template <class P> struct PathingMapEntry {
   unsigned __int64 key;
@@ -134,7 +134,7 @@ class PathingSmartPointerMaps {
 public:
   PathingSmartPointerMaps() { PathingStreamScrapMaps_pInstance = this; }
   __forceinline ~PathingSmartPointerMaps() { PathingStreamScrapMaps_pInstance = 0; }
-  BSScrapArray<PathingMapEntry<PathingPointer<PathingRefObject>>> objects;
+  BSScrapArray<PathingMapEntry<PathingPointer<BSPathingRequest>>> objects;
   BSScrapArray<PathingMapEntry<PathingPointer<BSPathingSolution>>> containers;
   BSScrapArray<PathingMapEntry<PathingVirtualPointer>> requests;
 };

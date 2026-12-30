@@ -359,7 +359,7 @@ namespace ns_NiHalfSpaceBV_ctor {
 struct NiHalfSpaceBV;
 struct Arg1;
 
-struct Member8_Object
+struct NiPlane
 {
 	char data[0x10];
 };
@@ -367,7 +367,7 @@ struct Member8_Object
 struct NiHalfSpaceBV
 {
 	void** pVtable;
-	Member8_Object m_kPlane;
+	NiPlane m_kPlane;
 	unsigned int m_kCenter_x;
 	unsigned int m_kCenter_y;
 	unsigned int m_kCenter_z;

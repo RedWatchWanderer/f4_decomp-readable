@@ -603,13 +603,13 @@ namespace ns_BSScript_TypeTraits_TESPackage_TypeMatches {
 struct ScriptVariable;
 struct ScriptObject;
 
-struct ObjectHandlePolicy
+struct IObjectHandlePolicy
 {
-    virtual ~ObjectHandlePolicy();
+    virtual ~IObjectHandlePolicy();
     virtual bool IsType(uint32_t formType, uint64_t handle);
 };
 
-extern ObjectHandlePolicy* BSScript_Object_pHandlePolicy;
+extern IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 
 uint32_t BSScript_TypeInfo_GetRawType(const ScriptVariable* value);
 ScriptObject* const* BSScript_Variable_AsObjectReference(const ScriptVariable* value);

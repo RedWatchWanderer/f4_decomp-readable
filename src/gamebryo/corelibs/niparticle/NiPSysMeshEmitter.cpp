@@ -800,43 +800,43 @@ void TransferStreamWord(PositionTrackingStream* os, void* value)
 
 // @f4 0x141c5af40
 namespace ns_NiStreamLoadEnum_NiPSysMeshEmitter_InitialVelocityType {
-struct Stream
+struct NiBinaryStream
 {
 	virtual void F0();
 	virtual void F1();
-	virtual void F2();
-	virtual void F3();
-	virtual void F4();
+	virtual void Seek();
+	virtual void GetPosition();
+	virtual void GetBufferInfo();
 	virtual __int64 Read(void* apBuffer, unsigned int auiSize);
 	virtual __int64 Write(const void* apBuffer, unsigned int auiSize);
-	__int64 iPos;
+	__int64 m_uiAbsoluteCurrentPos;
 };
 
 void NiStreamLoadEnum_NiPSysMeshEmitter_InitialVelocityType(char* kStream, void* value)
 {
-	Stream* pStream = *reinterpret_cast<Stream**>(kStream + 0x398);
-	pStream->iPos += pStream->Read(value, 4);
+	NiBinaryStream* pStream = *reinterpret_cast<NiBinaryStream**>(kStream + 0x398);
+	pStream->m_uiAbsoluteCurrentPos += pStream->Read(value, 4);
 }
 }   // namespace ns_NiStreamLoadEnum_NiPSysMeshEmitter_InitialVelocityType
 
 // @f4 0x141c5af70
 namespace ns_NiStreamLoadEnum_NiPSysMeshEmitter_MeshEmissionType {
-struct Stream
+struct NiBinaryStream
 {
 	virtual void F0();
 	virtual void F1();
-	virtual void F2();
-	virtual void F3();
-	virtual void F4();
+	virtual void Seek();
+	virtual void GetPosition();
+	virtual void GetBufferInfo();
 	virtual __int64 Read(void* apBuffer, unsigned int auiSize);
 	virtual __int64 Write(const void* apBuffer, unsigned int auiSize);
-	__int64 iPos;
+	__int64 m_uiAbsoluteCurrentPos;
 };
 
 void NiStreamLoadEnum_NiPSysMeshEmitter_MeshEmissionType(char* kStream, void* value)
 {
-	Stream* pStream = *reinterpret_cast<Stream**>(kStream + 0x398);
-	pStream->iPos += pStream->Read(value, 4);
+	NiBinaryStream* pStream = *reinterpret_cast<NiBinaryStream**>(kStream + 0x398);
+	pStream->m_uiAbsoluteCurrentPos += pStream->Read(value, 4);
 }
 }   // namespace ns_NiStreamLoadEnum_NiPSysMeshEmitter_MeshEmissionType
 
@@ -1807,10 +1807,10 @@ float ConvertHALFToNiPoint3(uint64_t aPoint, uint64_t apHalfs)
 
 // @f4 0x141c5bdd0
 namespace ns_NiTNewInterface_NiPointer_BSTriShape_Deallocate {
-struct RefCounted {
+struct NiRefObject {
     virtual void Slot0();
     virtual void DeleteThis();
-    uint32_t field_08;
+    uint32_t m_uiRefCount;
 };
 
 struct ArrayHeader {
@@ -1824,16 +1824,16 @@ void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, bool flag);
 
 // Releases every reference held in a counted array of objects and frees the array block.
-void NiTNewInterface_NiPointer_BSTriShape_Deallocate(RefCounted** items)
+void NiTNewInterface_NiPointer_BSTriShape_Deallocate(NiRefObject** items)
 {
     if (items) {
         ArrayHeader* header = reinterpret_cast<ArrayHeader*>(items) - 1;
         int count = header->count;
-        RefCounted** cursor = items + count;
+        NiRefObject** cursor = items + count;
         while (--count >= 0) {
-            RefCounted* object = *--cursor;
+            NiRefObject* object = *--cursor;
             if (object) {
-                uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&object->field_08));
+                uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&object->m_uiRefCount));
                 if (newRefCount == 0)
                     object->DeleteThis();
             }
@@ -1847,10 +1847,10 @@ void NiTNewInterface_NiPointer_BSTriShape_Deallocate(RefCounted** items)
 
 // @f4 0x141c5be70
 namespace ns_NiTNewInterface_NiPointer_NiGeometry_Deallocate {
-struct RefCounted {
+struct NiRefObject {
     virtual void Slot0();
     virtual void DeleteThis();
-    uint32_t field_08;
+    uint32_t m_uiRefCount;
 };
 
 struct ArrayHeader {
@@ -1864,16 +1864,16 @@ void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, bool flag);
 
 // Releases every reference held in a counted array of objects and frees the array block.
-void NiTNewInterface_NiPointer_NiGeometry_Deallocate(RefCounted** items)
+void NiTNewInterface_NiPointer_NiGeometry_Deallocate(NiRefObject** items)
 {
     if (items) {
         ArrayHeader* header = reinterpret_cast<ArrayHeader*>(items) - 1;
         int count = header->count;
-        RefCounted** cursor = items + count;
+        NiRefObject** cursor = items + count;
         while (--count >= 0) {
-            RefCounted* object = *--cursor;
+            NiRefObject* object = *--cursor;
             if (object) {
-                uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&object->field_08));
+                uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&object->m_uiRefCount));
                 if (newRefCount == 0)
                     object->DeleteThis();
             }
@@ -2403,17 +2403,17 @@ void init_NiPSysMeshEmitter_ms_RTTI()
 
 // @f4 0x142bfe240
 namespace ns_atexit_NiTArray_tcmp_BSTriShape {
-struct RefObject
+struct NiRefObject
 {
-    virtual ~RefObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
     volatile long refs;
 };
-extern RefObject* NiTArray_tcmp_BSTriShape;
+extern NiRefObject* NiTArray_tcmp_BSTriShape;
 
 void atexit_NiTArray_tcmp_BSTriShape()
 {
-    RefObject* object = NiTArray_tcmp_BSTriShape;
+    NiRefObject* object = NiTArray_tcmp_BSTriShape;
     if (object && _InterlockedDecrement(&object->refs) == 0)
         object->DeleteThis();
 }
@@ -2421,17 +2421,17 @@ void atexit_NiTArray_tcmp_BSTriShape()
 
 // @f4 0x142bfe260
 namespace ns_atexit_NiTArray_tcmp_NiGeometry {
-struct RefObject
+struct NiRefObject
 {
-    virtual ~RefObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
     volatile long refs;
 };
-extern RefObject* NiTArray_tcmp_NiGeometry;
+extern NiRefObject* NiTArray_tcmp_NiGeometry;
 
 void atexit_NiTArray_tcmp_NiGeometry()
 {
-    RefObject* object = NiTArray_tcmp_NiGeometry;
+    NiRefObject* object = NiTArray_tcmp_NiGeometry;
     if (object && _InterlockedDecrement(&object->refs) == 0)
         object->DeleteThis();
 }

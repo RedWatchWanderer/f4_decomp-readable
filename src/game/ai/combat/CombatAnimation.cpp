@@ -82,11 +82,11 @@ class CombatAnimation
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
+	virtual void GetActorState();
+	virtual void GetActionQueue();
+	virtual void GetAnimationSequencer();
+	virtual void CreateCopy();
+	virtual void DoIt();
 	char pad08[0x50];
 	unsigned int ActionData_uiFlags;
 public:
@@ -96,7 +96,7 @@ public:
 void CombatAnimation::Check()
 {
 	ActionData_uiFlags = 1;
-	V5();
+	DoIt();
 }
 }   // namespace ns_CombatAnimation_Check
 
@@ -343,8 +343,8 @@ public:
 	virtual void GetDecalGroup();
 	virtual void InitDefaultWornImpl();
 	virtual void HasKeywordHelper();
-	virtual void V198();
-	virtual float V199();
+	virtual void PlayPickUpSound();
+	virtual float GetHeading();
 };
 
 struct Localm18
@@ -360,7 +360,7 @@ void Actor_ClearTweenerData(TESObjectREFR*);
 unsigned char CombatAnimation::ExecuteTween(unsigned __int64 arLocation)
 {
 	Localm18 kLocalm18;
-	float r0 = ActionData_spRef->V199();
+	float r0 = ActionData_spRef->GetHeading();
 	unsigned __int64 u482 = ActionData_pAnimObjIdle;
 	TESObjectREFR* v1 = ActionData_spRef;
 	kLocalm18.f8 = r0;

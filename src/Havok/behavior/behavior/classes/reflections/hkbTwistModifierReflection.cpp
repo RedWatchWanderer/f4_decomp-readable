@@ -18,14 +18,14 @@ void finishLoadedObjecthkbTwistModifier(void* apThis)
 namespace ns_cleanupLoadedObjecthkbTwistModifier {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkbTwistModifier;
 
-struct Object
+struct hkbTwistModifier
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbTwistModifier(Object* p)
+void cleanupLoadedObjecthkbTwistModifier(hkbTwistModifier* p)
 {
     p->vf0(0);
 }

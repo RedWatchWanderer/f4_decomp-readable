@@ -294,7 +294,7 @@ public:
     virtual void ReservedSlot0() = 0;
     virtual uint64_t Invoke() = 0;
 };
-class DispatchInterface_2e {
+class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
     virtual uint64_t Invoke() = 0;
@@ -319,7 +319,7 @@ void Projectile_ImpactData_dtor(const ImpactData* typed1)
         const uint32_t atomicValue371 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value281)->value));
         if (!(atomicValue371 != 0)) {
             const uint64_t value431 = *reinterpret_cast<const uint64_t*>(value281);
-            reinterpret_cast<DispatchInterface_2e*>(value281)->Invoke();
+            reinterpret_cast<NiRefObject*>(value281)->Invoke();
         }
     }
     const uint64_t value491 = typed1->field28;
@@ -1135,7 +1135,7 @@ bool Projectile_IsBarrierProjectile(const ArrowProjectile*)
 // @f4 0x140fcb600
 namespace ns_Projectile_Kill {
 struct Node { virtual void V0(); virtual void V8(); virtual void V10(); virtual void V18(); virtual Node* Get20(); };
-struct Inner { virtual void V0(); virtual void V8(); virtual void V10(); virtual void V18(); virtual Node* Get20(); };
+struct NiObject { virtual void V0(); virtual void V8(); virtual void V10(); virtual void V18(); virtual Node* Get20(); };
 
 void BSSoundHandle_ClearFollowedObject(void* p);
 bool TESObjectREFR_HasAddonFlags(Node* n);
@@ -1285,7 +1285,7 @@ struct Projectile
     virtual void V137();
     virtual void V138();
     virtual void V139();
-    virtual Inner* Get460();
+    virtual NiObject* Get460();
     virtual void V141();
     virtual void V142();
     virtual void V143();
@@ -1364,7 +1364,7 @@ void Projectile::Kill()
     if (!b)
     {
         BSSoundHandle_ClearFollowedObject(sub);
-        Inner* inner = Get460();
+        NiObject* inner = Get460();
         if (inner)
         {
             Node* n = inner->Get20();
@@ -1527,7 +1527,7 @@ bool Projectile_GetAllowPromoteToPersistent(const ArrowProjectile*)
 
 // @f4 0x140fcc140
 namespace ns_Projectile_HasKeyword {
-struct Interface
+struct MagicItem
 {
     virtual void unknown000();
     virtual bool unknown008(uint32_t value, void* pointer);
@@ -1536,7 +1536,7 @@ struct Interface
 struct TESObjectREFR
 {
     uint8_t unknown000[0x80];
-    Interface pPendingRegistersA;
+    MagicItem pPendingRegistersA;
 };
 
 struct Projectile
@@ -4858,9 +4858,9 @@ void Projectile::Move(const NiPoint3& arDeltaMove)
 
 // @f4 0x140fd2f30
 namespace ns_Projectile_CombatHit {
-struct HandleRefCount
+struct NiRefObject
 {
-    virtual ~HandleRefCount();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
     volatile long references;
 
@@ -4888,7 +4888,7 @@ struct Reference
     ReferenceDispatch* dispatch;
     uint8_t formState[0x12];
     uint8_t type;
-    HandleRefCount handle;
+    NiRefObject handle;
 };
 
 struct Actor : Reference {};
@@ -5651,7 +5651,7 @@ void Projectile_Relaunch(ArrowProjectile* object)
 namespace ns_Projectile_DropRef {
 struct Tag {};
 struct Projectile;
-struct Object3;
+struct NiRefObject;
 struct Object4;
 struct Object5;
 
@@ -5669,11 +5669,11 @@ struct Projectile
 };
 
 
-struct Object3
+struct NiRefObject
 {
     virtual void unk0();
     virtual void* unk8();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 struct Object4
@@ -5721,8 +5721,8 @@ void Projectile::DropRef(Tag)
         if (value9 != 0)
         {
             spDroppedRefr = 0;
-            Object3* sub = (Object3*)((char*)value9 + 0x20);
-            long result6 = _InterlockedExchangeAdd((long*)&sub->m8, -1);
+            NiRefObject* sub = (NiRefObject*)((char*)value9 + 0x20);
+            long result6 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
             if (((result6 - 1) & 0x3ff) == 0)
             {
                 sub->unk8();
@@ -7739,14 +7739,14 @@ extern "C" void UpdateJob()
 
 // @f4 0x140fd9aa0
 namespace ns_DoUpdate_Projectile {
-struct Ref {
-    int refCount;
+struct NiRefObject {
+    int m_uiRefCount;
     virtual void v0();
     virtual void Destroy();
 };
 
 struct RefHolder {
-    Ref* ref;
+    NiRefObject* ref;
     void* unknown[3];       // remaining fields of the 0x20-byte result record
 };
 struct Param {
@@ -7756,7 +7756,7 @@ struct Param {
     void* second;
 };
 
-class Owner {
+class TESObjectREFR {
 public:
     virtual void v0();
     virtual void v1();
@@ -7902,15 +7902,15 @@ public:
     void DoUpdate_Projectile(Param* p);
 };
 
-void* TESObjectREFR_GetHandle(Owner* owner, void** tmp) throw();
+void* TESObjectREFR_GetHandle(TESObjectREFR* owner, void** tmp) throw();
 int CELLJobs_AddJobData(float f, void* a, void* b, bool flag) throw();
 void CELLJobs_AnimatedRefJobData_ctor(RefHolder* out, float f, void* a, void* b, bool flag) throw();
-void Projectile_Update(Owner* self, RefHolder* ref) throw();
+void Projectile_Update(TESObjectREFR* self, RefHolder* ref) throw();
 void BSJobs_JobList_AddJob(void* target, void* fn, int arg, void* extra) throw();
 void UpdateJob();
 void CELLJobs_PostRenderUpdateJob();
 
-void Owner::DoUpdate_Projectile(Param* p)
+void TESObjectREFR::DoUpdate_Projectile(Param* p)
 {
     if (p->first) {
         void* ctx = GetContext();
@@ -7926,9 +7926,9 @@ void Owner::DoUpdate_Projectile(Param* p)
         RefHolder data;
         CELLJobs_AnimatedRefJobData_ctor(&data, p->scale, a, ctx, false);
         Projectile_Update(this, &data);
-        Ref* r = data.ref;
+        NiRefObject* r = data.ref;
         if (r) {
-            if (_InterlockedDecrement((long*)&r->refCount) == 0) r->Destroy();
+            if (_InterlockedDecrement((long*)&r->m_uiRefCount) == 0) r->Destroy();
         }
     }
 }
@@ -8341,13 +8341,13 @@ extern "C" int Projectile_lambda_e1a4d50e_operator_call(Projectile_lambda_e1a4d5
 
 // @f4 0x140fda060
 namespace ns_Projectile_lambda_f0055337_operator_call {
-struct Object;
+struct EnchantmentItem;
 struct Object2;
 struct Object3;
-struct Object4;
-struct Object5;
+struct Actor;
+struct MagicCaster;
 
-struct Object
+struct EnchantmentItem
 {
     virtual void vf0();
     virtual void vf1();
@@ -8466,10 +8466,10 @@ struct Object2
 
 struct Object3
 {
-    Object4* m0; // +0x0
+    Actor* m0; // +0x0
 };
 
-struct Object4
+struct Actor
 {
     virtual void vf0();
     virtual void vf1();
@@ -8595,10 +8595,10 @@ struct Object4
     virtual void vf121();
     virtual void vf122();
     virtual void vf123();
-    virtual Object5* vf124(int);
+    virtual MagicCaster* vf124(int);
 };
 
-struct Object5
+struct MagicCaster
 {
     virtual void vf0();
     virtual void vf1();
@@ -8606,7 +8606,7 @@ struct Object5
 };
 
 
-int Projectile_lambda_f0055337_operator_call(Object2* apArg1, Object* apEnch)
+int Projectile_lambda_f0055337_operator_call(Object2* apArg1, EnchantmentItem* apEnch)
 {
     if (apEnch != 0)
     {
@@ -8616,7 +8616,7 @@ int Projectile_lambda_f0055337_operator_call(Object2* apArg1, Object* apEnch)
             int result2 = apEnch->vf107();
             if (result2 == 1)
             {
-                Object5* result3 = apArg1->m0->m0->vf124(3);
+                MagicCaster* result3 = apArg1->m0->m0->vf124(3);
                 result3->vf2(apEnch, 0, apArg1->m0->m0, 1.0f, 0, 0.0f, 0);
             }
         }
@@ -11000,23 +11000,23 @@ namespace ns_BSTArray_dtor_BSPointerHandleSmartPointer_Projectile {
 // src: reasoned name unknown; kept as the placeholder.
 
 // The handle reference count of a projectile.
-class HandleRefObject {
+class NiRefObject {
 public:
-    virtual ~HandleRefObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
 
     void DecRefCount()
     {
-        if ((_InterlockedDecrement(&uiRefCount) & 0x3ff) == 0)
+        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
             DeleteThis();
     }
 
-    long uiRefCount;
+    long m_uiRefCount;
 };
 
 struct Projectile {
     uint8_t unk00[0x20];
-    HandleRefObject HandleRefs;
+    NiRefObject HandleRefs;
 };
 
 // A counted reference to a projectile.
@@ -11059,19 +11059,19 @@ void ProjectileArray::BSTArray_dtor_BSPointerHandleSmartPointer_Projectile()
 namespace ns_BSTArray_Projectile_ImpactData_BSTArrayHeapAllocator_dtor {
 // An intrusively reference-counted object; slot 1 is the deleting virtual.
 // src: reasoned name
-struct RefCounted {
+struct NiRefObject {
     virtual void Unknown00();
     virtual void DeleteThis();
-    long count;  // +0x08
+    long m_uiRefCount;  // +0x08
 };
 
 // One stored element of the array.  src: reasoned name
 struct StoredElement {
     intptr_t key;         // +0x00
     char pad08[8];
-    RefCounted* first;    // +0x10
+    NiRefObject* first;    // +0x10
     char pad18[0x10];
-    RefCounted* second;   // +0x28
+    NiRefObject* second;   // +0x28
     char pad30[0x30];
 };
 
@@ -11108,18 +11108,18 @@ void BSTArray_Projectile_ImpactData_BSTArrayHeapAllocator_dtor(ElementArray* sel
                 if (element->key != -1)
                     bhkCollisionQuery_CancelQuery(element);
 
-                RefCounted* second = element->second;
+                NiRefObject* second = element->second;
                 if (second != NULL)
                 {
-                    long refs = _InterlockedDecrement(&second->count);
+                    long refs = _InterlockedDecrement(&second->m_uiRefCount);
                     if (refs == 0)
                         second->DeleteThis();
                 }
 
-                RefCounted* first = element->first;
+                NiRefObject* first = element->first;
                 if (first != NULL)
                 {
-                    long refs = _InterlockedDecrement(&first->count);
+                    long refs = _InterlockedDecrement(&first->m_uiRefCount);
                     if (refs == 0)
                         first->DeleteThis();
                 }
@@ -11676,9 +11676,9 @@ void BSTEventSinkProjectileBeginUpdateEventPtrArray::Clear(bool abFreeMemory)
 // @f4 0x140fddb90
 namespace ns_BSTArray_Clear_BSPointerHandleSmartPointer_Projectile {
 // A handle-counted object: the low ten bits of the count at +8 are the references.
-struct HandleRefObject
+struct NiRefObject
 {
-	virtual ~HandleRefObject();
+	virtual ~NiRefObject();
 	virtual void DeleteThis();
 
 	volatile long refCount;
@@ -11700,7 +11700,7 @@ struct FormBase
 	void* unk18;
 };
 
-struct Reference : FormBase, HandleRefObject
+struct Reference : FormBase, NiRefObject
 {
 };
 
@@ -11901,18 +11901,18 @@ namespace ns_BSTArray_DestructItems_Projectile {
 // BSTArray_DestructItems_Projectile: destroys a_count reference pointers starting at a_first (dropping each
 // reference).
 
-struct RangeHandleRef
+struct NiRefObject
 {
     virtual void Unk_00();
     virtual void DeleteThis();
 
-    long refCount;
+    long m_uiRefCount;
 };
 
 struct RangeReference
 {
     unsigned char pad00[0x20];
-    RangeHandleRef handleRef;
+    NiRefObject handleRef;
 };
 
 struct ReferencePtrArray
@@ -11928,8 +11928,8 @@ void ReferencePtrArray::BSTArray_DestructItems_Projectile(unsigned int aiStartIn
     for (unsigned int i = 0; i < aiCount; ++i, ++entry) {
         RangeReference* reference = *entry;
         if (reference) {
-            RangeHandleRef* ref = &reference->handleRef;
-            if (((_InterlockedExchangeAdd(&ref->refCount, -1) - 1) & 0x3ff) == 0) {
+            NiRefObject* ref = &reference->handleRef;
+            if (((_InterlockedExchangeAdd(&ref->m_uiRefCount, -1) - 1) & 0x3ff) == 0) {
                 ref->DeleteThis();
             }
         }
@@ -12541,15 +12541,15 @@ void BSTEventSource::RegisterSink(BSTEventSink* pSink) {
 
 // @f4 0x140fdeae0
 namespace ns_BSTArray_Remove_BSPointerHandleSmartPointer {
-struct RefInner {
+struct NiRefObject {
     virtual void V0();
     virtual void DeleteThis();
-    long refCount;
+    long m_uiRefCount;
 };
 
 struct Ref {
     uint8_t unk00[0x20];
-    RefInner inner;
+    NiRefObject inner;
 };
 
 struct Arr {
@@ -12570,8 +12570,8 @@ void BSTArray_Remove_BSPointerHandleSmartPointer(Arr* arr, uint32_t aiIndex, uin
                 do {
                     Ref* p = *it;
                     if (p) {
-                        RefInner* r = &p->inner;
-                        if (((_InterlockedExchangeAdd(&r->refCount, -1) - 1) & 0x3ff) == 0) {
+                        NiRefObject* r = &p->inner;
+                        if (((_InterlockedExchangeAdd(&r->m_uiRefCount, -1) - 1) & 0x3ff) == 0) {
                             r->DeleteThis();
                         }
                     }
@@ -12589,8 +12589,8 @@ void BSTArray_Remove_BSPointerHandleSmartPointer(Arr* arr, uint32_t aiIndex, uin
         do {
             Ref* p = *it;
             if (p) {
-                RefInner* r = &p->inner;
-                if (((_InterlockedExchangeAdd(&r->refCount, -1) - 1) & 0x3ff) == 0) {
+                NiRefObject* r = &p->inner;
+                if (((_InterlockedExchangeAdd(&r->m_uiRefCount, -1) - 1) & 0x3ff) == 0) {
                     r->DeleteThis();
                 }
             }
@@ -12997,13 +12997,13 @@ struct bhkCollisionQueryResultHandle
 };
 
 // An object held by a refcounted pointer: vtable, refcount at 0x08.  // src: CommonLibF4
-class NiRefCounted
+class NiRefObject
 {
 public:
     virtual void Unk00();       // 0x00
     virtual void DeleteThis();  // 0x08, frees the object once the last reference is gone
 
-    long refCount;              // 0x08
+    long m_uiRefCount;              // 0x08
 };
 
 // BSTArray<T, Allocator>: the allocator's block, then the element count.  // src: PDB 1.10.155
@@ -13023,11 +13023,11 @@ namespace Projectile
         float normal[3];                                 // 0x0C
         bhkCollisionQueryResultHandle impactDecalQuery;  // 0x18
         unsigned int collidee;                           // 0x20
-        NiRefCounted* collisionObject;                   // 0x28
+        NiRefObject* collisionObject;                   // 0x28
         void* materialType;                              // 0x30
         int damageLimb;                                  // 0x38
         int collisionLayer;                              // 0x3C
-        NiRefCounted* closestBone;                       // 0x40
+        NiRefObject* closestBone;                       // 0x40
         int resultOverride;                              // 0x48
         float decalSize;                                 // 0x4C
         unsigned int collisionShapeKey;                  // 0x50
@@ -13048,9 +13048,9 @@ struct ImpactDataRelease
     bhkCollisionQueryResultHandle impactDecalQuery;  // ImpactData + 0x18
     unsigned int collidee;                           // ImpactData + 0x20
     unsigned int pad0C;                              // ImpactData + 0x24
-    NiRefCounted* collisionObject;                   // ImpactData + 0x28
+    NiRefObject* collisionObject;                   // ImpactData + 0x28
     unsigned __int64 pad18[2];                        // ImpactData + 0x30
-    NiRefCounted* closestBone;                       // ImpactData + 0x40
+    NiRefObject* closestBone;                       // ImpactData + 0x40
     unsigned __int64 pad30[6];                        // ImpactData + 0x48
 };
 
@@ -13094,18 +13094,18 @@ bool BSTArray<Projectile::ImpactData, BSTArrayHeapAllocator>::SetSize(unsigned i
                     if (release->impactDecalQuery.data != 0xFFFFFFFFFFFFFFFFui64)
                         bhkCollisionQuery_CancelQuery(&release->impactDecalQuery);
 
-                    NiRefCounted* closestBone = release->closestBone;
+                    NiRefObject* closestBone = release->closestBone;
                     if (closestBone != nullptr)
                     {
-                        long newRefCount = _InterlockedDecrement(&closestBone->refCount);
+                        long newRefCount = _InterlockedDecrement(&closestBone->m_uiRefCount);
                         if (newRefCount == 0)
                             closestBone->DeleteThis();
                     }
 
-                    NiRefCounted* collisionObject = release->collisionObject;
+                    NiRefObject* collisionObject = release->collisionObject;
                     if (collisionObject != nullptr)
                     {
-                        long newRefCount = _InterlockedDecrement(&collisionObject->refCount);
+                        long newRefCount = _InterlockedDecrement(&collisionObject->m_uiRefCount);
                         if (newRefCount == 0)
                             collisionObject->DeleteThis();
                     }
@@ -13843,7 +13843,7 @@ void DestroyINISetting_fMostCommonProjectileCollisionRadius3_Combat()
 
 // @f4 0x142be8d30
 namespace ns_atexit_Projectile_spAtLargeCachedShapeS {
-class RefObject {
+class hkReferencedObject {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -13870,7 +13870,7 @@ public:
     uint16_t references;  // 08
     uint16_t size;        // 0A
 };
-extern RefObject* Projectile_spAtLargeCachedShapeS;
+extern hkReferencedObject* Projectile_spAtLargeCachedShapeS;
 
 // Releases the reference held at 0x145ad6f30 and clears it.
 void atexit_Projectile_spAtLargeCachedShapeS()
@@ -13884,7 +13884,7 @@ void atexit_Projectile_spAtLargeCachedShapeS()
 
 // @f4 0x142be8d90
 namespace ns_atexit_Projectile_spPreCachedShape1S {
-class RefObject {
+class hkReferencedObject {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -13911,7 +13911,7 @@ public:
     uint16_t references;  // 08
     uint16_t size;        // 0A
 };
-extern RefObject* Projectile_spPreCachedShape1S;
+extern hkReferencedObject* Projectile_spPreCachedShape1S;
 
 // Releases the reference held at 0x145ad6f18 and clears it.
 void atexit_Projectile_spPreCachedShape1S()
@@ -13925,7 +13925,7 @@ void atexit_Projectile_spPreCachedShape1S()
 
 // @f4 0x142be8df0
 namespace ns_atexit_Projectile_spPreCachedShape2S {
-class RefObject {
+class hkReferencedObject {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -13952,7 +13952,7 @@ public:
     uint16_t references;  // 08
     uint16_t size;        // 0A
 };
-extern RefObject* Projectile_spPreCachedShape2S;
+extern hkReferencedObject* Projectile_spPreCachedShape2S;
 
 // Releases the reference held at 0x145ad6f20 and clears it.
 void atexit_Projectile_spPreCachedShape2S()
@@ -13966,7 +13966,7 @@ void atexit_Projectile_spPreCachedShape2S()
 
 // @f4 0x142be8e50
 namespace ns_atexit_Projectile_spPreCachedShape3S {
-class RefObject {
+class hkReferencedObject {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -13993,7 +13993,7 @@ public:
     uint16_t references;  // 08
     uint16_t size;        // 0A
 };
-extern RefObject* Projectile_spPreCachedShape3S;
+extern hkReferencedObject* Projectile_spPreCachedShape3S;
 
 // Releases the reference held at 0x145ad6f28 and clears it.
 void atexit_Projectile_spPreCachedShape3S()

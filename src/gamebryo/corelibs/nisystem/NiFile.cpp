@@ -224,9 +224,9 @@ struct NiFile {
 struct BufferInfo {
     void* pvBuffer;
     void* uiTotalSize;
-    void* f10;
-    void* f18;
-    void* f20;
+    void* uiBufferAllocSize;
+    void* uiBufferReadSize;
+    void* uiBufferPos;
     void* uiStreamPos;
 };
 
@@ -235,9 +235,9 @@ extern "C" void NiFile_GetBufferInfo(NiFile* self, BufferInfo* aInfo)
     aInfo->pvBuffer = self->m_pBuffer;
     void* result = reinterpret_cast<void*(*)(NiFile*)>(self->vtable[8])(self);
     aInfo->uiTotalSize = result;
-    aInfo->f10 = self->m_uiBufferAllocSize;
-    aInfo->f18 = self->m_uiBufferReadSize;
-    aInfo->f20 = self->m_uiPos;
+    aInfo->uiBufferAllocSize = self->m_uiBufferAllocSize;
+    aInfo->uiBufferReadSize = self->m_uiBufferReadSize;
+    aInfo->uiBufferPos = self->m_uiPos;
     aInfo->uiStreamPos = reinterpret_cast<void*(*)(NiFile*)>(self->vtable[3])(self);
 }
 }   // namespace ns_NiFile_GetBufferInfo

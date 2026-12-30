@@ -168,7 +168,7 @@ class BGSKeywordForm
 public:
     virtual ~BGSKeywordForm();
     virtual bool HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* apData) const;
-    uint64_t unk08;
+    uint64_t SourceFiles_pArray;
     uint64_t pKeywordsA;
 };
 

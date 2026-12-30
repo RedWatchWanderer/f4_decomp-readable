@@ -269,9 +269,9 @@ extern void* NiRefObject_vftable[];
 // NiRefObject::ms_uiObjects
 extern long NiRefObject_ms_uiObjects;
 
-struct LocalNiRefObject
+struct NiRefObject
 {
-    virtual ~LocalNiRefObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
 
     unsigned int DecRefCount()
@@ -293,7 +293,7 @@ struct LocalNiPointer
             m_pObject->DecRefCount();
     }
 
-    LocalNiRefObject* m_pObject;
+    NiRefObject* m_pObject;
 };
 
 struct BSWaterShaderMaterial
@@ -431,7 +431,7 @@ uint64_t TESWaterReflections_dtor(uint8_t* self)
 namespace ns_TESWaterDisplacement_dtor {
 struct TESWaterDisplacement;
 struct Object2;
-struct Object3;
+struct NiNode;
 struct NiAVObject;
 struct BSWaterShaderMaterial;
 
@@ -447,10 +447,10 @@ struct TESWaterDisplacement
 struct Object2
 {
     uint8_t pad0[0x88];
-    Object3* m88; // +0x88
+    NiNode* m88; // +0x88
 };
 
-struct Object3
+struct NiNode
 {
     virtual void vf0();
     virtual void vf1();
@@ -1380,7 +1380,7 @@ void TESWaterSystem_RemoveWaterRecurse(TESWaterSystem* self, NiAVObject* apScene
 // @f4 0x1407df680
 namespace ns_TESWaterSystem_DisplayWater {
 // NiAVObject stand-in; slot 45 (0x168) is SetAppCulled, bit 0 of flags is the app-culled flag.
-struct LocalNiAVObject { // src: CommonLibF4 NiAVObject.h
+struct NiAVObject { // src: CommonLibF4 NiAVObject.h
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
@@ -1429,13 +1429,13 @@ struct LocalNiAVObject { // src: CommonLibF4 NiAVObject.h
     virtual void SetAppCulled(bool appCulled); // 0x168 slot // src: CommonLibF4 NiAVObject.h
 
     uint8_t pad08[0x100];
-    uint64_t flags; // 0x108, bit 0 = app culled // src: CommonLibF4 NiAVObject.h
+    uint64_t m_uFlags; // 0x108, bit 0 = app culled // src: CommonLibF4 NiAVObject.h
 };
 
 // TESWaterObject: NiRefObject base, NiPlane kWaterPlane, spWaterObject at 0x20. // src: PDB 1.10.155
 struct LocalTESWaterObject { // src: PDB 1.10.155
     uint8_t unk00[0x20];
-    LocalNiAVObject* spWaterObject; // +0x20
+    NiAVObject* spWaterObject; // +0x20
 };
 
 // WaterObjects: element buffer at 0x18, element count at 0x28 of the system.
@@ -1462,16 +1462,16 @@ public:
 };
 
 // src: reasoned
-static __forceinline void ApplyNodeVisibility(LocalNiAVObject* node, bool abVisible, bool lod, bool abInverseCull)
+static __forceinline void ApplyNodeVisibility(NiAVObject* node, bool abVisible, bool lod, bool abInverseCull)
 {
     if (lod) {
         if (abInverseCull)
-            node->SetAppCulled(!(node->flags & 1));
+            node->SetAppCulled(!(node->m_uFlags & 1));
         else
             node->SetAppCulled(!abVisible);
     } else {
         if (abInverseCull)
-            node->SetAppCulled(!(node->flags & 1));
+            node->SetAppCulled(!(node->m_uFlags & 1));
         else
             node->SetAppCulled(!abVisible);
     }
@@ -1483,7 +1483,7 @@ void TESWaterSystem::DisplayWater(bool abVisible, bool abLOD, bool abInverseCull
     bWaterVisible = abVisible;
 
     for (uint32_t i = 0; i < WaterObjects.size; ++i) {
-        LocalNiAVObject* node = WaterObjects.data[i]->spWaterObject;
+        NiAVObject* node = WaterObjects.data[i]->spWaterObject;
         ApplyNodeVisibility(node, abVisible, abLOD, abInverseCull);
     }
 }
@@ -2382,7 +2382,7 @@ namespace ns_TESWaterSystem_EnableWaterSystem {
 extern uint8_t BSWaterShaderProperty_bEnabled;
 extern uint8_t TESWaterSystem_bUseWater_uValue_str;
 
-class Interface
+class NiAVObject
 {
 public:
     virtual void unknown000();
@@ -2436,7 +2436,7 @@ public:
 struct ArrayElement
 {
     uint8_t unknown000[0x20];
-    Interface* unknown020;
+    NiAVObject* unknown020;
 };
 
 struct TESWaterSystem
@@ -4127,7 +4127,7 @@ void hknpCastShapeFuncs_castShapeConvex_TESWater(
 
 // @f4 0x1407e2c50
 namespace ns_MovePlane {
-class DispatchInterface_1f {
+class NiObject {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -4141,7 +4141,7 @@ uint8_t MovePlane(uint64_t apGeometry, uint64_t arPos)
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(apGeometry + 0x138);
     if (!(value1 == 0)) {
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1);
-        const uint64_t callResult1 = reinterpret_cast<DispatchInterface_1f*>(value1)->Invoke();
+        const uint64_t callResult1 = reinterpret_cast<NiObject*>(value1)->Invoke();
         if (!(callResult1 != reinterpret_cast<uintptr_t>(BSWaterShaderProperty_ms_RTTI))) {
             const uint32_t value4 = *reinterpret_cast<const uint32_t*>(arPos + 0x8);
             *reinterpret_cast<uint32_t*>(value1 + 0x84) = value4;
@@ -5202,21 +5202,21 @@ void DestroyNiTPointerMap_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_Wadi
 
 // @f4 0x1407e3eb0
 namespace ns_BSTSmartPointer_operator_assign_BSWaterShaderMaterial {
-struct RefCounted
+struct BSWaterShaderMaterial
 {
 	virtual void* Dtor(unsigned int auiFlags);
-	long iRefCount;
+	long uiRefCount;
 };
 
-RefCounted** BSTSmartPointer_operator_assign_BSWaterShaderMaterial(RefCounted** apThis, RefCounted* apRhs)
+BSWaterShaderMaterial** BSTSmartPointer_operator_assign_BSWaterShaderMaterial(BSWaterShaderMaterial** apThis, BSWaterShaderMaterial* apRhs)
 {
-	RefCounted* pOld = *apThis;
+	BSWaterShaderMaterial* pOld = *apThis;
 	if (apRhs != pOld)
 	{
 		if (apRhs)
-			_InterlockedIncrement(&apRhs->iRefCount);
+			_InterlockedIncrement(&apRhs->uiRefCount);
 		*apThis = apRhs;
-		if (pOld && !_InterlockedDecrement(&pOld->iRefCount))
+		if (pOld && !_InterlockedDecrement(&pOld->uiRefCount))
 			pOld->Dtor(1);
 	}
 	return apThis;
@@ -5228,29 +5228,29 @@ namespace ns_NiPointer_BSCubeMapCamera_operator_assign {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+struct NiRefObject {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
+    long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* held;              // 0x00
+    NiRefObject* held;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSCubeMapCamera_operator_assign(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_BSCubeMapCamera_operator_assign(RefCell42a* self, NiRefObject* apObject)
 {
-    RefCounted42a* prev = self->held;
+    NiRefObject* prev = self->held;
 
     if (prev != apObject) {
         if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->count);
+            _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
         if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
+            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
                 prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
@@ -5282,29 +5282,29 @@ namespace ns_NiPointer_TESWaterDisplacement_operator_assign_2 {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+struct NiRefObject {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
+    long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* held;              // 0x00
+    NiRefObject* held;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_TESWaterDisplacement_operator_assign_2(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_TESWaterDisplacement_operator_assign_2(RefCell42a* self, NiRefObject* apObject)
 {
-    RefCounted42a* prev = self->held;
+    NiRefObject* prev = self->held;
 
     if (prev != apObject) {
         if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->count);
+            _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
         if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
+            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
                 prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
@@ -5370,29 +5370,29 @@ namespace ns_NiPointer_TESWaterReflections_operator_assign_2 {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+struct NiRefObject {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
+    long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* held;              // 0x00
+    NiRefObject* held;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_TESWaterReflections_operator_assign_2(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_TESWaterReflections_operator_assign_2(RefCell42a* self, NiRefObject* apObject)
 {
-    RefCounted42a* prev = self->held;
+    NiRefObject* prev = self->held;
 
     if (prev != apObject) {
         if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->count);
+            _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
         if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
+            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
                 prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
@@ -5494,7 +5494,7 @@ public:
     virtual void ReservedSlot9() = 0;
     virtual uint64_t Invoke() = 0;
 };
-class DispatchInterface_34 {
+class NiObject {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -5518,7 +5518,7 @@ uint32_t DoRemoveWater_operator_call(uint64_t arg1, uint64_t apAVObject)
         return BSVisit::Continue;
     }
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(apAVObject);
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_34*>(apAVObject)->Invoke();
+    const uint64_t callResult2 = reinterpret_cast<NiObject*>(apAVObject)->Invoke();
     const uint64_t value5 = BSTSingletonSDMBase_pinstanceS_BGSWaterAudio;
     const uint64_t callResult3 = BGSWaterAudio_IsSoundNode(value5, callResult2);
     if (!(static_cast<uint8_t>(callResult3) == 0)) {
@@ -6452,20 +6452,20 @@ void BSTSingletonSDMOpStaticBuffer_BGSWaterAudio_Destroy(void)
 
 // @f4 0x1407e4fa0
 namespace ns_BSTArray_DestructItems_TESWaterDisplacement {
-struct RefCounted
+struct NiRefObject
 {
 	virtual void* Dtor(unsigned int auiFlags);
 	virtual void DeleteThis();
-	long iRefCount;
+	long m_uiRefCount;
 };
 
-void BSTArray_DestructItems_TESWaterDisplacement(RefCounted*** apThis, unsigned int aiStartIndex, unsigned int aiCount)
+void BSTArray_DestructItems_TESWaterDisplacement(NiRefObject*** apThis, unsigned int aiStartIndex, unsigned int aiCount)
 {
-	RefCounted** ppEntry = *apThis + aiStartIndex;
+	NiRefObject** ppEntry = *apThis + aiStartIndex;
 	for (unsigned int i = 0; i < aiCount; ++i)
 	{
-		RefCounted* pObject = ppEntry[i];
-		if (pObject && !_InterlockedDecrement(&pObject->iRefCount))
+		NiRefObject* pObject = ppEntry[i];
+		if (pObject && !_InterlockedDecrement(&pObject->m_uiRefCount))
 			pObject->DeleteThis();
 	}
 }
@@ -6473,20 +6473,20 @@ void BSTArray_DestructItems_TESWaterDisplacement(RefCounted*** apThis, unsigned 
 
 // @f4 0x1407e4ff0
 namespace ns_BSTArray_NiPointer_TESWaterNormals_BSTArrayHeapAllocator_DestructItems {
-struct RefCounted
+struct NiRefObject
 {
 	virtual void* Dtor(unsigned int auiFlags);
 	virtual void DeleteThis();
-	long iRefCount;
+	long m_uiRefCount;
 };
 
-void BSTArray_NiPointer_TESWaterNormals_BSTArrayHeapAllocator_DestructItems(RefCounted*** apThis, unsigned int aiStartIndex, unsigned int aiCount)
+void BSTArray_NiPointer_TESWaterNormals_BSTArrayHeapAllocator_DestructItems(NiRefObject*** apThis, unsigned int aiStartIndex, unsigned int aiCount)
 {
-	RefCounted** ppEntry = *apThis + aiStartIndex;
+	NiRefObject** ppEntry = *apThis + aiStartIndex;
 	for (unsigned int i = 0; i < aiCount; ++i)
 	{
-		RefCounted* pObject = ppEntry[i];
-		if (pObject && !_InterlockedDecrement(&pObject->iRefCount))
+		NiRefObject* pObject = ppEntry[i];
+		if (pObject && !_InterlockedDecrement(&pObject->m_uiRefCount))
 			pObject->DeleteThis();
 	}
 }
@@ -6494,20 +6494,20 @@ void BSTArray_NiPointer_TESWaterNormals_BSTArrayHeapAllocator_DestructItems(RefC
 
 // @f4 0x1407e5040
 namespace ns_BSTArray_NiPointer_TESWaterObject_BSTArrayHeapAllocator_DestructItems {
-struct RefCounted
+struct NiRefObject
 {
 	virtual void* Dtor(unsigned int auiFlags);
 	virtual void DeleteThis();
-	long iRefCount;
+	long m_uiRefCount;
 };
 
-void BSTArray_NiPointer_TESWaterObject_BSTArrayHeapAllocator_DestructItems(RefCounted*** apThis, unsigned int aiStartIndex, unsigned int aiCount)
+void BSTArray_NiPointer_TESWaterObject_BSTArrayHeapAllocator_DestructItems(NiRefObject*** apThis, unsigned int aiStartIndex, unsigned int aiCount)
 {
-	RefCounted** ppEntry = *apThis + aiStartIndex;
+	NiRefObject** ppEntry = *apThis + aiStartIndex;
 	for (unsigned int i = 0; i < aiCount; ++i)
 	{
-		RefCounted* pObject = ppEntry[i];
-		if (pObject && !_InterlockedDecrement(&pObject->iRefCount))
+		NiRefObject* pObject = ppEntry[i];
+		if (pObject && !_InterlockedDecrement(&pObject->m_uiRefCount))
 			pObject->DeleteThis();
 	}
 }
@@ -6515,20 +6515,20 @@ void BSTArray_NiPointer_TESWaterObject_BSTArrayHeapAllocator_DestructItems(RefCo
 
 // @f4 0x1407e5090
 namespace ns_BSTArray_DestructItems_TESWaterReflections {
-struct RefCounted
+struct NiRefObject
 {
 	virtual void* Dtor(unsigned int auiFlags);
 	virtual void DeleteThis();
-	long iRefCount;
+	long m_uiRefCount;
 };
 
-void BSTArray_DestructItems_TESWaterReflections(RefCounted*** apThis, unsigned int aiStartIndex, unsigned int aiCount)
+void BSTArray_DestructItems_TESWaterReflections(NiRefObject*** apThis, unsigned int aiStartIndex, unsigned int aiCount)
 {
-	RefCounted** ppEntry = *apThis + aiStartIndex;
+	NiRefObject** ppEntry = *apThis + aiStartIndex;
 	for (unsigned int i = 0; i < aiCount; ++i)
 	{
-		RefCounted* pObject = ppEntry[i];
-		if (pObject && !_InterlockedDecrement(&pObject->iRefCount))
+		NiRefObject* pObject = ppEntry[i];
+		if (pObject && !_InterlockedDecrement(&pObject->m_uiRefCount))
 			pObject->DeleteThis();
 	}
 }

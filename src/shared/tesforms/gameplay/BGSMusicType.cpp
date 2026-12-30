@@ -23,7 +23,7 @@ enum MusicStatus
     MusicStopped = 4
 };
 
-struct MusicTrack
+struct BSIMusicTrack
 {
     virtual void ReservedSlot0();
     virtual void Update();
@@ -44,7 +44,7 @@ struct BGSMusicType
     float fFadeTime;
     uint32_t currentTrack;
     uint8_t trackSettings[24];
-    MusicTrack** tracks;
+    BSIMusicTrack** tracks;
     uint32_t trackCapacity;
     uint32_t trackOrder;
     uint32_t trackCount;
@@ -162,9 +162,9 @@ namespace ns_BGSMusicType_DoFinish {
 // addr: 0x1404bb750
 // src: public symbol (BGSMusicType::DoFinish)
 
-class MusicTrack {
+class BSIMusicTrack {
 public:
-    virtual ~MusicTrack();
+    virtual ~BSIMusicTrack();
     virtual void DoUpdate();
     virtual void DoPlay();
     virtual void DoPause();
@@ -205,7 +205,7 @@ public:
 void BGSMusicType::BGSMusicType_DoFinish(bool abImmediate)
 {
     if (uiCurrentTrackIndex < TracksA.size) {
-        MusicTrack* pTrack = ((MusicTrack**)TracksA.data)[uiCurrentTrackIndex];
+        BSIMusicTrack* pTrack = ((BSIMusicTrack**)TracksA.data)[uiCurrentTrackIndex];
         pTrack->DoFinish(abImmediate, fFadeTime);
 
         if (abImmediate) {
@@ -213,7 +213,7 @@ void BGSMusicType::BGSMusicType_DoFinish(bool abImmediate)
             return;
         }
 
-        MusicTrack* pPlaying = ((MusicTrack**)TracksA.data)[uiCurrentTrackIndex];
+        BSIMusicTrack* pPlaying = ((BSIMusicTrack**)TracksA.data)[uiCurrentTrackIndex];
         eTypeStatus = pPlaying->GetMusicStatus();
     } else {
         eTypeStatus = 4;
@@ -587,13 +587,13 @@ class TESFullName
 {
 public:
     virtual ~TESFullName();
-    virtual void fn01();
-    virtual void fn02();
-    virtual void fn03();
-    virtual void fn04();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void fn05();
     virtual void fn06();
-    virtual void fn07();
+    virtual void GetFullNameLength();
     virtual const char* GetFullName();                           // slot 8
     void TESFullName_LoadFullNameChunk(TESFile* file);                            // loads FULL
 

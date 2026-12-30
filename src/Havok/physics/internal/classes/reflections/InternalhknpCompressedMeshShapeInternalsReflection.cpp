@@ -1304,14 +1304,14 @@ void finishLoadedObjecthknpCompressedMeshShapeData(CompressedMeshShapeData* p, i
 namespace ns_cleanupLoadedObjecthknpCompressedMeshShapeData {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hknpCompressedMeshShapeData;
 
-struct Object
+struct hknpCompressedMeshShapeData
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthknpCompressedMeshShapeData(Object* p)
+void cleanupLoadedObjecthknpCompressedMeshShapeData(hknpCompressedMeshShapeData* p)
 {
     p->vf0(0);
 }
@@ -1357,14 +1357,14 @@ void finishLoadedObjecthknpCompressedMeshShapeInternalsKeyMask(void* p)
 namespace ns_cleanupLoadedObjecthknpCompressedMeshShapeInternalsKeyMask {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct KeyMask;
 
-struct Object
+struct KeyMask
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthknpCompressedMeshShapeInternalsKeyMask(Object* p)
+void cleanupLoadedObjecthknpCompressedMeshShapeInternalsKeyMask(KeyMask* p)
 {
     p->vf0(0);
 }
@@ -1640,7 +1640,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkcdStaticMeshTree_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
     virtual void v1();
     virtual void Free(void* p, uint32_t size);
@@ -1648,7 +1648,7 @@ struct Allocator {
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 void* target(void* self, uint32_t flags) {

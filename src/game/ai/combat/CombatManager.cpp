@@ -1933,7 +1933,7 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* apTable, uint32
 
 // @f4 0x141087c50
 namespace ns_CombatManager_ForEachCombatant_lambda_0170166f {
-struct vc0 {
+struct NiRefObject {
     virtual void s0();
     virtual void s1();
 };
@@ -2019,7 +2019,7 @@ int CombatManager_ForEachCombatant_lambda_0170166f(__int64 self, __int64 arFunct
                             t16 = (unsigned int)(interlockedDecrement & (unsigned int)1023);
                             if (t16 == (unsigned int)0) {
                                 (*(__int64*)((char*)(v1068)));
-                                ((vc0*)(v1068))->s1();
+                                ((NiRefObject*)(v1068))->s1();
                             }
                         }
                         v1015 = (unsigned int)(v1015 + (unsigned int)1);
@@ -2037,7 +2037,7 @@ int CombatManager_ForEachCombatant_lambda_0170166f(__int64 self, __int64 arFunct
 
 // @f4 0x141087d60
 namespace ns_CombatManager_ForEachCombatant_lambda_9b696e3c {
-struct vc0 {
+struct NiRefObject {
     virtual void s0();
     virtual void s1();
 };
@@ -2113,7 +2113,7 @@ int CombatManager_ForEachCombatant_lambda_9b696e3c(__int64 self)
                             t10 = (unsigned int)(interlockedDecrement & (unsigned int)1023);
                             if (t10 == (unsigned int)0) {
                                 v1038 = (__int64)(*(__int64*)((char*)(v1034)));
-                                ((vc0*)(v1034))->s1();
+                                ((NiRefObject*)(v1034))->s1();
                             }
                         }
                         v1013 = (unsigned int)(v1013 + (unsigned int)1);

@@ -500,9 +500,9 @@ unsigned int BeamProjectile_AddImpact(BeamProjectile* apArg1, ImpactCreation* ar
 // @f4 0x140fa5700
 namespace ns_BeamProjectile_ShouldUseDesiredTarget {
 // src: modding community (BSHandleRefObject: reference count in the low 10 bits at +8, DeleteThis is vtable slot 1)
-class BeamHandleRefObject {
+class NiRefObject {
 public:
-    virtual ~BeamHandleRefObject();
+    virtual ~NiRefObject();
     virtual void DeleteThis();
 
     volatile long handleRefCount;  // 08
@@ -511,7 +511,7 @@ public:
 // src: modding community (TESObjectREFR: its BSHandleRefObject base at +0x20)
 struct BeamShooterReference {
     uint8_t unk00[0x20];
-    BeamHandleRefObject handleRef;  // 20
+    NiRefObject handleRef;  // 20
 };
 
 // src: modding community (an NiPointer to a reference: releasing it drops the handle reference count)
@@ -522,7 +522,7 @@ struct BeamShooterPointer {
     ~BeamShooterPointer()
     {
         if (object) {
-            BeamHandleRefObject* ref = &object->handleRef;
+            NiRefObject* ref = &object->handleRef;
             if ((_InterlockedDecrement(&ref->handleRefCount) & 0x3FF) == 0) {
                 ref->DeleteThis();
             }
@@ -1307,7 +1307,7 @@ struct NodeTarget {
 };
 
 struct Node {
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+    virtual void v00(); virtual void DeleteThis(); virtual void GetRTTI(); virtual void v03();
     virtual Node* GetRoot();            // vtable +0x20
     uint8_t pad[0x120];
     Child** children;                   // +0x128

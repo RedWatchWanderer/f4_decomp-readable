@@ -23,7 +23,7 @@ extern __declspec(thread) int etMemContextS;
 extern void NiCullingProcess_dtor(void* arThis);
 
 // A refcounted render object: slot 1 of its vtable destroys it.  // src: PDB 1.10.155
-struct NiRefCounted {
+struct NiRefObject {
     virtual void firstVirtual() {}
     virtual void DeleteThis() {}
     volatile long m_uiRefCount;  // +8
@@ -31,10 +31,10 @@ struct NiRefCounted {
 
 // Smart pointer holding one refcounted object.  // src: PDB 1.10.155
 struct NiPointer {
-    NiRefCounted* m_pObject;  // +0
+    NiRefObject* m_pObject;  // +0
 
     ~NiPointer() {
-        NiRefCounted* old = m_pObject;
+        NiRefObject* old = m_pObject;
         if (old != nullptr) {
             long remaining = _InterlockedDecrement(&old->m_uiRefCount);
             if (remaining == 0)
@@ -43,7 +43,7 @@ struct NiPointer {
     }
 
     void reset() {
-        NiRefCounted* old = m_pObject;
+        NiRefObject* old = m_pObject;
         if (old != nullptr) {
             m_pObject = nullptr;
             long remaining = _InterlockedDecrement(&old->m_uiRefCount);

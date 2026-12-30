@@ -825,17 +825,17 @@ void* hkSignal1_MemberSlot_operator_new_hknpBSCharacterRigidBody()
 
 // @f4 0x141e1f560
 namespace ns_hkSignal2_MemberSlot_operator_new_hknpStepInput_hknpBSCharacterRigidBody {
-class ThreadAllocator
+class hkMemoryAllocator
 {
 public:
-    virtual ~ThreadAllocator();
+    virtual ~hkMemoryAllocator();
     virtual void* Allocate(int32_t bytes);
 };
 
 struct ThreadMemoryRouter
 {
     unsigned char scratchState[0x58];
-    ThreadAllocator* heap;
+    hkMemoryAllocator* heap;
 };
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -1141,15 +1141,15 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hknpBSCharacterRigidBody_dtor(void* self);
 
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* p, uint32_t size);
 };
 
 struct TlsBlock {
     uint8_t unk00[0x58];
-    Allocator* alloc58;
+    hkMemoryAllocator* alloc58;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -1182,10 +1182,10 @@ struct AddConstraintImmediateCmd
 {
     __m128 m0;
     __m128 m10;
-    void* m20;
-    int m28;
-    int m2c;
-    int m30;
+    void* pSolverData;
+    int BodyId_m_value;
+    int OtherBodyId_m_value;
+    int MaterialFriction;
 };
 
 struct Object3
@@ -1221,10 +1221,10 @@ int BSTArray_Add_AddConstraintImmediateCmd(Object* apArg1, AddConstraintImmediat
         {
             sub->m0 = aValue->m0;
             sub->m10 = aValue->m10;
-            sub->m20 = aValue->m20;
-            sub->m28 = aValue->m28;
-            sub->m2c = aValue->m2c;
-            sub->m30 = aValue->m30;
+            sub->m20 = aValue->pSolverData;
+            sub->m28 = aValue->BodyId_m_value;
+            sub->m2c = aValue->OtherBodyId_m_value;
+            sub->m30 = aValue->MaterialFriction;
         }
     }
     return result;
@@ -1247,9 +1247,9 @@ struct Object
 
 struct SetCharRBLinVelCmd
 {
-    void* m0; // +0x0
+    void* pCharRb; // +0x0
     __m128 m10; // +0x10
-    int m20; // +0x20
+    int TimeStep; // +0x20
 };
 
 struct Object3
@@ -1280,9 +1280,9 @@ int BSTArray_Add_SetCharRBLinVelCmd(Object* apArg1, SetCharRBLinVelCmd* aValue)
         Object3* sub = (Object3*)((uint8_t*)apArg1->m0 + ((uint64_t)result * 0x30));
         if (sub != 0)
         {
-            sub->m0 = aValue->m0;
+            sub->m0 = aValue->pCharRb;
             sub->m10 = aValue->m10;
-            sub->m20 = aValue->m20;
+            sub->m20 = aValue->TimeStep;
         }
     }
     return result;

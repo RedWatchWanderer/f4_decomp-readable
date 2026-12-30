@@ -31,14 +31,14 @@ void finishLoadedObjecthkaFootstepAnalysisInfo(void* p)
 namespace ns_cleanupLoadedObjecthkaFootstepAnalysisInfo {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkaFootstepAnalysisInfo;
 
-struct Object
+struct hkaFootstepAnalysisInfo
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkaFootstepAnalysisInfo(Object* p)
+void cleanupLoadedObjecthkaFootstepAnalysisInfo(hkaFootstepAnalysisInfo* p)
 {
     p->vf0(0);
 }
@@ -82,14 +82,14 @@ void finishLoadedObjecthkaFootstepAnalysisInfoContainer(void* p)
 namespace ns_cleanupLoadedObjecthkaFootstepAnalysisInfoContainer {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkaFootstepAnalysisInfoContainer;
 
-struct Object
+struct hkaFootstepAnalysisInfoContainer
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkaFootstepAnalysisInfoContainer(Object* p)
+void cleanupLoadedObjecthkaFootstepAnalysisInfoContainer(hkaFootstepAnalysisInfoContainer* p)
 {
     p->vf0(0);
 }

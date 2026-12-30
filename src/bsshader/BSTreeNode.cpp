@@ -251,49 +251,49 @@ namespace ns_BSTreeNode_RegisterStreamables {
 struct TreeUpdateContext;
 
 // Scene node of the tree system; the thirtieth virtual function applies an update.
-class BSTreeNodeBase
+class NiAVObject
 {
 public:
     virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void Slot03();
     virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
-    virtual void Slot16();
-    virtual void Slot17();
-    virtual void Slot18();
-    virtual void Slot19();
-    virtual void Slot20();
-    virtual void Slot21();
-    virtual void Slot22();
-    virtual void Slot23();
-    virtual void Slot24();
-    virtual void Slot25();
-    virtual void Slot26();
-    virtual void Slot27();
-    virtual void Slot28();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
     virtual bool Update(TreeUpdateContext* context);
 };
 
 // BSTArray<BSTreeNodeBase*>.
 struct TreeNodeArray : BSTArrayHeapAllocator, BSTArrayBase
 {
-    BSTreeNodeBase* operator[](uint32_t index) const { return static_cast<BSTreeNodeBase**>(data)[index]; }
+    NiAVObject* operator[](uint32_t index) const { return static_cast<NiAVObject**>(data)[index]; }
 };
 
 // Tree node with two lists of child nodes.
-class BSTreeNode : public BSTreeNodeBase
+class BSTreeNode : public NiAVObject
 {
 public:
     bool RegisterStreamables(TreeUpdateContext* context);

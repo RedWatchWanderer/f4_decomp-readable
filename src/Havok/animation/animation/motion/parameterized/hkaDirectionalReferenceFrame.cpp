@@ -124,7 +124,7 @@ hkReal hkaDirectionalReferenceFrame::getDistanceCovered() const
 // @f4 0x141f9fb60
 namespace ns_hkaDirectionalReferenceFrame_dtor {
 struct hkaDirectionalReferenceFrame;
-struct Object2;
+struct hkMemoryAllocator;
 
 class hkVector4f;
 struct hkaDirectionalReferenceFrame
@@ -136,13 +136,13 @@ struct hkaDirectionalReferenceFrame
     int m_referenceFrameSamples_m_capacityAndFlags; // +0x54
 };
 
-struct Object2
+struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4(void*, int);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void*, int);
 };
 
 extern unsigned char hkBaseObject_vftable[];
@@ -156,7 +156,7 @@ void* hkaDirectionalReferenceFrame_dtor(hkaDirectionalReferenceFrame* apArg1)
     apArg1->m_referenceFrameSamples_m_size = 0;
     if (value >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_referenceFrameSamples_m_data, (value & 0x3fffffff) * 0x10);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_referenceFrameSamples_m_data, (value & 0x3fffffff) * 0x10);
     }
     apArg1->m_referenceFrameSamples_m_data = 0;
     apArg1->m_referenceFrameSamples_m_capacityAndFlags = 0x80000000;

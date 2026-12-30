@@ -82,13 +82,13 @@ extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;  // the UI
 
 
 // src: reasoned layout from this function: the prompt's callback (slot 1 answers it; +0x24 waits for a release)
-class PromptCallback {
+class IPromptMenuRequest {
 public:
     virtual void v00();
-    virtual void v01();
+    virtual void onPromptPressed();
 
     uint8_t unk08[0x1c];
-    bool onRelease;   // 24
+    bool bUseHeldInput;   // 24
 };
 
 // src: RTTI (.?AVPromptMenu@@); fields from this function
@@ -96,7 +96,7 @@ struct PromptMenu {
     uint8_t unk00[0x51];
     bool active;               // 51
     uint8_t unk52[0x9e];
-    PromptCallback* callback;  // F0
+    IPromptMenuRequest* callback;  // F0
 };
 
 extern float fPrompt_HoldDownSecs_uValue_str;            // the hold time a press needs
@@ -110,15 +110,15 @@ void PromptMenu_HandleEvent(PromptMenu* menu, ButtonEvent* apEvent)
     if (!menu->active) {
         return;
     }
-    PromptCallback* callback = menu->callback;
-    if (callback->onRelease) {
+    IPromptMenuRequest* callback = menu->callback;
+    if (callback->bUseHeldInput) {
         if (apEvent->fValue == 0.0f || fPrompt_HoldDownSecs_uValue_str > apEvent->fHeldDownSecs) {
             return;
         }
     } else if (apEvent->fValue != 0.0f || 0.0f > apEvent->fHeldDownSecs) {
         return;
     }
-    callback->v01();
+    callback->onPromptPressed();
     UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
     queue->UIMessageQueue_AddMessage(InterfaceStrings_QPromptMenu(), UIMT_HIDE);
     apEvent->eHandled = InputEvent::HR_HANDLED_STOP;

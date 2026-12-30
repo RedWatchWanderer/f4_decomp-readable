@@ -37,7 +37,7 @@ template void InstantiateVtable<Scaleform::GFx::ImageFileHandlerRegistry>();
 // @f4 0x1422fcdc0
 namespace ns_Scaleform_GFx_ImageCreator_scalar_deleting_dtor {
 struct ImageCreator;
-struct Object2;
+struct MemoryHeap;
 
 struct ImageCreator
 {
@@ -46,24 +46,24 @@ struct ImageCreator
     void* pTextureManager; // +0x18
 };
 
-struct Object2
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object2* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_GFx_State_vftable[];
 void Scaleform_RefCountImplCore_dtor(void*);
 void Scaleform_RefCountImpl_Release(void*, int);
@@ -78,7 +78,7 @@ void* Scaleform_GFx_ImageCreator_scalar_deleting_dtor(ImageCreator* apArg1, int 
     Scaleform_RefCountImplCore_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -87,7 +87,7 @@ void* Scaleform_GFx_ImageCreator_scalar_deleting_dtor(ImageCreator* apArg1, int 
 // @f4 0x1422fce20
 namespace ns_Scaleform_GFx_ImageFileHandlerRegistry_scalar_deleting_dtor {
 struct ImageFileHandlerRegistry;
-struct Object2;
+struct MemoryHeap;
 
 struct ImageFileHandlerRegistry
 {
@@ -98,24 +98,24 @@ struct ImageFileHandlerRegistry
     void* Scaleform_GFx_ImageFileHandlerRegistry_scalar_deleting_dtor(int apArg2);
 };
 
-struct Object2
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf3();
-    virtual void vf2();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6() throw();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit() throw();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void* vf12(void*);
+    virtual void Realloc();
+    virtual void* Free(void*);
 };
 
-extern Object2* __restrict Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* __restrict Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_GFx_State_vftable[];
 extern unsigned char Scaleform_Render_ImageFileHandlerRegistry_vftable[];
 void* Scaleform_RefCountImplCore_dtor(void*);
@@ -125,13 +125,13 @@ void* ImageFileHandlerRegistry::Scaleform_GFx_ImageFileHandlerRegistry_scalar_de
     this->m18 = Scaleform_Render_ImageFileHandlerRegistry_vftable;
     if ((&this->Handlers_Data_Data)[0] != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12((this->Handlers_Data_Data));
+        Scaleform_Memory_pGlobalHeap->Free((this->Handlers_Data_Data));
     }
     this->m0 = Scaleform_GFx_State_vftable;
     Scaleform_RefCountImplCore_dtor(this);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(this);
+        Scaleform_Memory_pGlobalHeap->Free(this);
     }
     return this;
 }

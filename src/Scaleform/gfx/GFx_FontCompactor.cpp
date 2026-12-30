@@ -1149,7 +1149,7 @@ struct Object
     Buffer* buffer;
 };
 
-struct Allocator
+struct MemoryHeap
 {
     virtual void unknown000() = 0;
     virtual void unknown008() = 0;
@@ -1166,7 +1166,7 @@ struct Allocator
     virtual void unknown060(Buffer* buffer) = 0;
 };
 
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_HashSet_dtor_ushort_FixedSizeHash(Object* object)
 {
@@ -1239,7 +1239,7 @@ void Scaleform_HashSet_dtor_FontCompactor_ContourKeyType(Target* self)
 namespace ns_Scaleform_HashSet_dtor_GlyphKeyType {
 // Clears every slot of an open-addressed table (marks it empty) and frees the table block.
 
-class HeapAllocator
+class MemoryHeap
 {
 public:
     virtual void Func00();
@@ -1257,7 +1257,7 @@ public:
     virtual void Deallocate(void* block);
 };
 
-extern HeapAllocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct WideTableEntry
 {
@@ -1320,7 +1320,7 @@ struct Object
     Buffer* buffer;
 };
 
-struct Allocator
+struct MemoryHeap
 {
     virtual void unknown000() = 0;
     virtual void unknown008() = 0;
@@ -1337,7 +1337,7 @@ struct Allocator
     virtual void unknown060(Buffer* buffer) = 0;
 };
 
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_HashSetBase_dtor_ushort_AllocatorGH(Object* object)
 {
@@ -1360,7 +1360,7 @@ void Scaleform_HashSetBase_dtor_ushort_AllocatorGH(Object* object)
 namespace ns_Scaleform_HashSetBase_dtor_FontCompactor_ContourKeyType {
 // Clears every slot of an open-addressed table (marks it empty) and frees the table block.
 
-class HeapAllocator
+class MemoryHeap
 {
 public:
     virtual void Func00();
@@ -1378,7 +1378,7 @@ public:
     virtual void Deallocate(void* block);
 };
 
-extern HeapAllocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct WideTableEntry
 {
@@ -1485,7 +1485,7 @@ void ResourceHash::Scaleform_HashSetBase_dtor_GlyphKeyType()
 
 // @f4 0x142425060
 namespace ns_Scaleform_GFx_FontCompactor_dtor {
-class Manager
+class MemoryHeap
 {
 public:
     virtual void unk00();
@@ -1558,7 +1558,7 @@ struct TableRef18
             }
             if (table)
             {
-                Manager* manager = (Manager*)Scaleform_Memory_pGlobalHeap;
+                MemoryHeap* manager = (MemoryHeap*)Scaleform_Memory_pGlobalHeap;
                 manager->unk60(table);
             }
             table = 0;
@@ -1583,7 +1583,7 @@ struct TableRef20
             }
             if (table)
             {
-                Manager* manager = (Manager*)Scaleform_Memory_pGlobalHeap;
+                MemoryHeap* manager = (MemoryHeap*)Scaleform_Memory_pGlobalHeap;
                 manager->unk60(table);
             }
             table = 0;
@@ -1972,7 +1972,7 @@ namespace Scaleform
 
 // @f4 0x142425570
 namespace ns_Scaleform_AllocatorBaseGH_261_Alloc {
-class DispatchInterface_1b {
+class MemoryHeap {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -1994,7 +1994,7 @@ uint64_t Scaleform_AllocatorBaseGH_261_Alloc(uint64_t arg1, uint64_t size, uint6
     uint32_t outputValue1;
     const uint64_t value1 = Scaleform_Memory_pGlobalHeap;
     outputValue1 = 0x105;
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_1b*>(value1)->Invoke(size, reinterpret_cast<uintptr_t>(&outputValue1), arg4);
+    const uint64_t callResult1 = reinterpret_cast<MemoryHeap*>(value1)->Invoke(size, reinterpret_cast<uintptr_t>(&outputValue1), arg4);
     return callResult1;
 }
 }   // namespace ns_Scaleform_AllocatorBaseGH_261_Alloc
@@ -2445,7 +2445,7 @@ struct Object
     Buffer* buffer;
 };
 
-struct Allocator
+struct MemoryHeap
 {
     virtual void unknown000() = 0;
     virtual void unknown008() = 0;
@@ -2462,7 +2462,7 @@ struct Allocator
     virtual void unknown060(Buffer* buffer) = 0;
 };
 
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_HashSetBase_Clear_ushort_AllocatorGH(Object* object)
 {
@@ -2485,25 +2485,25 @@ void Scaleform_HashSetBase_Clear_ushort_AllocatorGH(Object* object)
 namespace ns_Scaleform_HashSetBase_Clear_FontCompactor_ContourKeyType {
 // Clears every slot of an open-addressed table (marks it empty) and frees the table block.
 
-class HeapAllocator
+class MemoryHeap
 {
 public:
     virtual void Func00();
-    virtual void Func01();
-    virtual void Func02();
-    virtual void Func03();
-    virtual void Func04();
-    virtual void Func05();
-    virtual void Func06();
-    virtual void Func07();
-    virtual void Func08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void Func09();
     virtual void Func10();
-    virtual void Func11();
+    virtual void Realloc();
     virtual void Deallocate(void* block);
 };
 
-extern HeapAllocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct WideTableEntry
 {
@@ -2550,7 +2550,7 @@ void Scaleform_HashSetBase_Clear_FontCompactor_ContourKeyType(WideTableOwner* ow
 namespace ns_Scaleform_HashSetBase_Clear_GlyphKeyType {
 // Clears every slot of an open-addressed table (marks it empty) and frees the table block.
 
-class HeapAllocator
+class MemoryHeap
 {
 public:
     virtual void Func00();
@@ -2568,7 +2568,7 @@ public:
     virtual void Deallocate(void* block);
 };
 
-extern HeapAllocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct WideTableEntry
 {
@@ -2630,7 +2630,7 @@ struct Inner {
     uint64_t value;
 };
 
-class Manager {
+class MemoryHeap {
 public:
     virtual void unk00();
     virtual void unk08();
@@ -2701,7 +2701,7 @@ void FontCompactor::Clear()
         if (this->table)
         {
             HandleManager* manager = Scaleform_Memory_pGlobalHeap;
-            ((Manager*)manager)->unk60(this->table);
+            ((MemoryHeap*)manager)->unk60(this->table);
         }
         this->table = 0;
     }
@@ -2776,7 +2776,7 @@ void PagedArray::Scaleform_ArrayPagedBase_ClearAndRelease_ContourType()
 
 // @f4 0x142425cb0
 namespace ns_Scaleform_ArrayPagedBase_ClearAndRelease_GlyphInfoType {
-struct ScrapAllocator {
+struct MemoryHeap {
     virtual void Fn00();
     virtual void Fn01();
     virtual void Fn02();
@@ -2792,7 +2792,7 @@ struct ScrapAllocator {
     virtual void Deallocate(void* block);
 };
 
-extern ScrapAllocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct PointerStack {
     uint64_t unk00;
@@ -4445,16 +4445,16 @@ VertexType* Scaleform_ArrayPagedBase_acquireDataPtr_VertexType(Object* object)
 
 // @f4 0x1424294c0
 namespace ns_Scaleform_ArrayPagedBase_allocatePage_ContourType {
-struct Allocator {
-    virtual ~Allocator();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
-    virtual void Slot8();
+struct MemoryHeap {
+    virtual ~MemoryHeap();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void Slot9();
     virtual void* Allocate(size_t size, uint32_t* flags);
     virtual void* Reallocate(void* block, size_t size);
@@ -4467,7 +4467,7 @@ struct BlockTable {
     void** blocks;
 };
 
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 static inline void* AllocateBlock()
 {
@@ -4495,16 +4495,16 @@ void Scaleform_ArrayPagedBase_allocatePage_ContourType(BlockTable* table, size_t
 
 // @f4 0x142429550
 namespace ns_Scaleform_ArrayPagedBase_allocatePage_GlyphInfoType {
-struct Allocator {
-    virtual ~Allocator();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
-    virtual void Slot8();
+struct MemoryHeap {
+    virtual ~MemoryHeap();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void Slot9();
     virtual void* Allocate(size_t size, uint32_t* flags);
     virtual void* Reallocate(void* block, size_t size);
@@ -4517,7 +4517,7 @@ struct BlockTable {
     void** blocks;
 };
 
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 static inline void* AllocateBlock()
 {
@@ -4545,8 +4545,8 @@ void Scaleform_ArrayPagedBase_allocatePage_GlyphInfoType(BlockTable* table, size
 
 // @f4 0x1424295e0
 namespace ns_Scaleform_ArrayPagedBase_allocatePage_KerningPairType {
-struct Allocator {
-    virtual ~Allocator();
+struct MemoryHeap {
+    virtual ~MemoryHeap();
     virtual void Slot1();
     virtual void Slot2();
     virtual void Slot3();
@@ -4567,7 +4567,7 @@ struct BlockTable {
     void** blocks;
 };
 
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 static inline void* AllocateBlock()
 {
@@ -4596,7 +4596,7 @@ void Scaleform_ArrayPagedBase_allocatePage_KerningPairType(BlockTable* table, si
 // @f4 0x142429670
 namespace ns_Scaleform_ArrayPagedBase_allocatePage_VertexType {
 // Stand-in for the Scaleform global heap and its vtable layout.
-struct ScaleformHeap
+struct MemoryHeap
 {
     virtual void reserved0() = 0;
     virtual void reserved1() = 0;
@@ -4634,17 +4634,17 @@ void Scaleform_ArrayPagedBase_allocatePage_VertexType(PageArray* array, size_t n
     {
         void** newPages;
         if (array->pages)
-            newPages = static_cast<void**>(((ScaleformHeap*)Scaleform_Memory_pGlobalHeap)->Realloc(array->pages, (array->maxPages + 64) * sizeof(void*)));
+            newPages = static_cast<void**>(((MemoryHeap*)Scaleform_Memory_pGlobalHeap)->Realloc(array->pages, (array->maxPages + 64) * sizeof(void*)));
         else
         {
             category = 261;
-            newPages = static_cast<void**>(((ScaleformHeap*)Scaleform_Memory_pGlobalHeap)->Alloc(64 * sizeof(void*), &category));
+            newPages = static_cast<void**>(((MemoryHeap*)Scaleform_Memory_pGlobalHeap)->Alloc(64 * sizeof(void*), &category));
         }
         array->maxPages += 64;
         array->pages = newPages;
     }
     category = 261;
-    array->pages[nb] = (((ScaleformHeap*)Scaleform_Memory_pGlobalHeap)->Alloc(256, &category));
+    array->pages[nb] = (((MemoryHeap*)Scaleform_Memory_pGlobalHeap)->Alloc(256, &category));
     ++array->numPages;
 }
 }   // namespace ns_Scaleform_ArrayPagedBase_allocatePage_VertexType

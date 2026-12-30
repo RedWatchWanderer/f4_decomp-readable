@@ -331,7 +331,7 @@ public:
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetHandle();
 };
 
-class CombatPathRequestData
+class CombatPathingRequest
 {
 public:
     virtual void DeleteThis(unsigned int);
@@ -345,7 +345,7 @@ class CombatPathRequestFlyingAttack
 public:
     CombatPathRequestFlyingAttack(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hTarget);
 
-    NiPointer<CombatPathRequestData> spData;
+    NiPointer<CombatPathingRequest> spData;
     uint64_t data08[2];
 };
 
@@ -3298,10 +3298,10 @@ public:
     uint32_t state;             // 0x14
 };
 
-class RefObject_1411211320
+class CombatPathingRequest
 {
 public:
-    virtual ~RefObject_1411211320();
+    virtual ~CombatPathingRequest();
     volatile long refCount;     // 0x08
 };
 
@@ -3317,7 +3317,7 @@ public:
     virtual ~CombatPathT();
 
     char pad18[0x28];
-    RefObject_1411211320* shared;   // 0x40
+    CombatPathingRequest* shared;   // 0x40
 };
 
 template <class Path, class Request, class Destination>
@@ -3325,7 +3325,7 @@ CombatPathT<Path, Request, Destination>::~CombatPathT()
 {
     if (state - 1 <= 3)
         CombatPath_Fail(this);
-    RefObject_1411211320* object = shared;
+    CombatPathingRequest* object = shared;
     if (object && _InterlockedDecrement(&object->refCount) == 0)
         delete object;
 }
@@ -3409,10 +3409,10 @@ class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * 
 };
 
 // The goals a request refers to (reduced: reference count at +8, deleted through the virtual destructor).
-class CombatPathGoals
+class CombatPathingRequest
 {
 public:
-    virtual ~CombatPathGoals();
+    virtual ~CombatPathingRequest();
 
     volatile long uiRefCount;   // 08
 };
@@ -3436,7 +3436,7 @@ public:
 class CombatPathRequestMultiGoal
 {
 public:
-    BSTSmartPointer<CombatPathGoals> spGoals;   // 00
+    BSTSmartPointer<CombatPathingRequest> spGoals;   // 00
 };
 
 // src: PC_PDB_2019 (CombatPathRequestWeightedMultiGoal)
@@ -3728,14 +3728,14 @@ struct NodePtr {
     }
 };
 
-struct Ref {
+struct PathingRequestFly {
     virtual void DeleteThis(uint32_t flags);
-    long refCount;
+    long uiRefCount;
 };
 
 struct Owner {
     uint8_t pad00[0x168];
-    Ref* sub;
+    PathingRequestFly* sub;
 };
 
 struct OwnerPtr {
@@ -3743,13 +3743,13 @@ struct OwnerPtr {
 };
 
 struct RefPtr {
-    Ref* ptr;
-    RefPtr(Ref* p) : ptr(p) {
-        if (ptr) _InterlockedIncrement(&ptr->refCount);
+    PathingRequestFly* ptr;
+    RefPtr(PathingRequestFly* p) : ptr(p) {
+        if (ptr) _InterlockedIncrement(&ptr->uiRefCount);
     }
     ~RefPtr() {
-        Ref* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+        PathingRequestFly* p = ptr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             p->DeleteThis(1);
         }
     }
@@ -3763,7 +3763,7 @@ bool CombatPathManager_SetPath(void* map, void* k, const RefPtr& a, NodePtr* n);
 // Attaches owner sub-reference and registers tracking node in both global tables.
 // src: reasoned name
 bool RegisterOwnerTrackingNode(OwnerPtr* owner, void* apPath) {
-    Ref* r = owner->ptr->sub;
+    PathingRequestFly* r = owner->ptr->sub;
     RefPtr sub(r);
     BSPathingRequest_CopyTo(owner->ptr, r);
     if (MemoryManager_Instance_uiinitFence != 2) {
@@ -3779,37 +3779,37 @@ bool RegisterOwnerTrackingNode(OwnerPtr* owner, void* apPath) {
 // @f4 0x14121c4f0
 namespace ns_CombatPathRequestAdapter_PathingRequestFlyAction_Build {
 // A reference-counted object whose count sits at 0x08.  src: RTTI layout of NiRefObject (modding community)
-class Unknown_Object {
+class PathingRequestFlyAction {
 public:
-    virtual ~Unknown_Object();
+    virtual ~PathingRequestFlyAction();
 
-    int unk08;
+    int uiRefCount;
 };
 
 // Holds a reference to an Unknown_Object.
 class Unknown_Ref {
 public:
-    Unknown_Ref(Unknown_Object* object) : object(object)
+    Unknown_Ref(PathingRequestFlyAction* object) : object(object)
     {
         if (object) {
-            _InterlockedIncrement(reinterpret_cast<long*>(&object->unk08));
+            _InterlockedIncrement(reinterpret_cast<long*>(&object->uiRefCount));
         }
     }
     Unknown_Ref(const Unknown_Ref& other) : object(other.object)
     {
         if (object) {
-            _InterlockedIncrement(reinterpret_cast<long*>(&object->unk08));
+            _InterlockedIncrement(reinterpret_cast<long*>(&object->uiRefCount));
         }
     }
     ~Unknown_Ref()
     {
-        Unknown_Object* held = object;
-        if (held && !_InterlockedDecrement(reinterpret_cast<long*>(&held->unk08))) {
+        PathingRequestFlyAction* held = object;
+        if (held && !_InterlockedDecrement(reinterpret_cast<long*>(&held->uiRefCount))) {
             delete held;
         }
     }
 
-    Unknown_Object* object;
+    PathingRequestFlyAction* object;
 };
 
 // A block whose reference count sits at 0x00.
@@ -3903,7 +3903,7 @@ public:
     void* unk150;
     void* unk158;
     void* unk160;
-    Unknown_Object* unk168;
+    PathingRequestFlyAction* unk168;
 };
 
 class LocalUnknown;
@@ -3911,7 +3911,7 @@ extern LocalUnknown* BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
 class UnknownCopy;
 extern UnknownCopy* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
 
-void BSPathingRequest_CopyTo(Unknown_Source* source, Unknown_Object* object);
+void BSPathingRequest_CopyTo(Unknown_Source* source, PathingRequestFlyAction* object);
 bool BSPathing_BuildPath(LocalUnknown* manager, const Unknown_Ref& ref, Unknown_DataRef* data);
 bool CombatPathManager_SetPath(UnknownCopy* owner, Unknown_Arg* arg, const Unknown_Ref& ref, Unknown_DataRef* data);
 
@@ -3969,14 +3969,14 @@ struct NodePtr {
     }
 };
 
-struct Ref {
+struct PathingRequestFlyHover {
     virtual void DeleteThis(uint32_t flags);
-    long refCount;
+    long uiRefCount;
 };
 
 struct Owner {
     uint8_t pad00[0x168];
-    Ref* sub;
+    PathingRequestFlyHover* sub;
 };
 
 struct OwnerPtr {
@@ -3984,13 +3984,13 @@ struct OwnerPtr {
 };
 
 struct RefPtr {
-    Ref* ptr;
-    RefPtr(Ref* p) : ptr(p) {
-        if (ptr) _InterlockedIncrement(&ptr->refCount);
+    PathingRequestFlyHover* ptr;
+    RefPtr(PathingRequestFlyHover* p) : ptr(p) {
+        if (ptr) _InterlockedIncrement(&ptr->uiRefCount);
     }
     ~RefPtr() {
-        Ref* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+        PathingRequestFlyHover* p = ptr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             p->DeleteThis(1);
         }
     }
@@ -4004,7 +4004,7 @@ bool CombatPathManager_SetPath(void* map, void* k, const RefPtr& a, NodePtr* n);
 // Attaches owner sub-reference and registers tracking node in both global tables.
 // src: reasoned name
 bool RegisterOwnerTrackingNode(OwnerPtr* owner, void* apPath) {
-    Ref* r = owner->ptr->sub;
+    PathingRequestFlyHover* r = owner->ptr->sub;
     RefPtr sub(r);
     BSPathingRequest_CopyTo(owner->ptr, r);
     if (MemoryManager_Instance_uiinitFence != 2) {
@@ -4053,14 +4053,14 @@ struct NodePtr {
     }
 };
 
-struct Ref {
+struct PathingRequestFlyLand {
     virtual void DeleteThis(uint32_t flags);
-    long refCount;
+    long uiRefCount;
 };
 
 struct Owner {
     uint8_t pad00[0x168];
-    Ref* sub;
+    PathingRequestFlyLand* sub;
 };
 
 struct OwnerPtr {
@@ -4068,13 +4068,13 @@ struct OwnerPtr {
 };
 
 struct RefPtr {
-    Ref* ptr;
-    RefPtr(Ref* p) : ptr(p) {
-        if (ptr) _InterlockedIncrement(&ptr->refCount);
+    PathingRequestFlyLand* ptr;
+    RefPtr(PathingRequestFlyLand* p) : ptr(p) {
+        if (ptr) _InterlockedIncrement(&ptr->uiRefCount);
     }
     ~RefPtr() {
-        Ref* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+        PathingRequestFlyLand* p = ptr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             p->DeleteThis(1);
         }
     }
@@ -4088,7 +4088,7 @@ bool CombatPathManager_SetPath(void* map, void* k, const RefPtr& a, NodePtr* n);
 // Attaches owner sub-reference and registers tracking node in both global tables.
 // src: reasoned name
 bool RegisterOwnerTrackingNode(OwnerPtr* owner, void* apPath) {
-    Ref* r = owner->ptr->sub;
+    PathingRequestFlyLand* r = owner->ptr->sub;
     RefPtr sub(r);
     BSPathingRequest_CopyTo(owner->ptr, r);
     if (MemoryManager_Instance_uiinitFence != 2) {
@@ -4137,14 +4137,14 @@ struct NodePtr {
     }
 };
 
-struct Ref {
+struct PathingRequestFlyOrbit {
     virtual void DeleteThis(uint32_t flags);
-    long refCount;
+    long uiRefCount;
 };
 
 struct Owner {
     uint8_t pad00[0x168];
-    Ref* sub;
+    PathingRequestFlyOrbit* sub;
 };
 
 struct OwnerPtr {
@@ -4152,13 +4152,13 @@ struct OwnerPtr {
 };
 
 struct RefPtr {
-    Ref* ptr;
-    RefPtr(Ref* p) : ptr(p) {
-        if (ptr) _InterlockedIncrement(&ptr->refCount);
+    PathingRequestFlyOrbit* ptr;
+    RefPtr(PathingRequestFlyOrbit* p) : ptr(p) {
+        if (ptr) _InterlockedIncrement(&ptr->uiRefCount);
     }
     ~RefPtr() {
-        Ref* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+        PathingRequestFlyOrbit* p = ptr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             p->DeleteThis(1);
         }
     }
@@ -4172,7 +4172,7 @@ bool CombatPathManager_SetPath(void* map, void* k, const RefPtr& a, NodePtr* n);
 // Attaches owner sub-reference and registers tracking node in both global tables.
 // src: reasoned name
 bool RegisterOwnerTrackingNode(OwnerPtr* owner, void* apPath) {
-    Ref* r = owner->ptr->sub;
+    PathingRequestFlyOrbit* r = owner->ptr->sub;
     RefPtr sub(r);
     BSPathingRequest_CopyTo(owner->ptr, r);
     if (MemoryManager_Instance_uiinitFence != 2) {

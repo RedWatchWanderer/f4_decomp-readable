@@ -2066,17 +2066,17 @@ int Functor::TESObjectREFR_lambda_6afb665b_operator_call(Object* apNode)
 namespace ns_TESObjectREFR_lambda_428baf66_operator_call {
 extern uint8_t BSLightingShaderProperty_ms_RTTI;
 
-struct TypeQuery
+struct NiObject
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void* unk10();
+    virtual void DeleteThis();
+    virtual void* GetRTTI();
 };
 
 struct HandlerHost
 {
     uint8_t unk00[0x138];
-    TypeQuery* handler;
+    NiObject* handler;
 };
 
 struct HandlerTarget
@@ -2088,10 +2088,10 @@ struct HandlerTarget
 int TESObjectREFR_lambda_428baf66_operator_call(HandlerHost* unused, HandlerTarget* apGeometry)
 {
     HandlerHost* owner = reinterpret_cast<HandlerHost*>(apGeometry);
-    TypeQuery* query = owner->handler;
+    NiObject* query = owner->handler;
     if (query != 0)
     {
-        void* typeInfo = query->unk10();
+        void* typeInfo = query->GetRTTI();
         if (typeInfo == &BSLightingShaderProperty_ms_RTTI)
         {
             HandlerTarget* target = reinterpret_cast<HandlerTarget*>(owner->handler);
@@ -2146,14 +2146,14 @@ int CollectUniquePointer(ScrapPointerArray* const& entries, void* apKeyword)
 
 // @f4 0x140416000
 namespace ns_TESObjectREFR_lambda_a4994c7e_operator_call {
-struct Filter {
+struct TESObjectREFR {
     virtual void v0();
     virtual bool Accepts(void* form, void* extra);
 };
 
 struct Context {
     char pad[0x50];
-    Filter filter;
+    TESObjectREFR filter;
 };
 
 struct Source {
@@ -2291,7 +2291,7 @@ extern "C" int TESObjectREFR_lambda_6436565b_helper_func_cdecl(NiAVObject* apObj
 
 // @f4 0x140416260
 namespace ns_TESObjectREFR_lambda_a0a352cc_operator_call {
-class DispatchInterface_16 {
+class NiObject {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -2308,7 +2308,7 @@ extern uint64_t TaskQueueInterface_pInstance;
 
 uint32_t TESObjectREFR_lambda_a0a352cc_operator_call(uint64_t self, uint64_t apChild)
 {
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_16*>(apChild)->Invoke();
+    const uint64_t callResult1 = reinterpret_cast<NiObject*>(apChild)->Invoke();
     if (!(callResult1 == 0)) {
         const uint64_t value3 = FixedStrings_strLimbNodeName;
         const uint64_t value4 = *reinterpret_cast<const uint64_t*>(apChild + 0x10);
@@ -2405,11 +2405,11 @@ extern "C" uint32_t TESObjectREFR_lambda_e7c79164_helper_func_cdecl(void* apObj)
 
 // @f4 0x1404163c0
 namespace ns_DoAttachedModsHavePhysicsRec {
-struct SceneObject;
+struct NiObject;
 struct SceneNode;
 struct Geometry;
 
-struct SceneObject
+struct NiObject
 {
     virtual void Destroy();
     virtual void DeleteThis();
@@ -2421,17 +2421,17 @@ struct SceneObject
 struct SceneNode
 {
     unsigned char sceneState[0x128];
-    SceneObject** children;
+    NiObject** children;
     uint16_t capacity;
     uint16_t childLimit;
 };
 
 extern char BSConnectPoint_Children_TagS;
-void* NiObjectNET_GetExtraData(SceneObject* object, const void* type);
-Geometry* bhkNPCollisionObject_GetbhkNPCollisionObject(SceneObject* object);
+void* NiObjectNET_GetExtraData(NiObject* object, const void* type);
+Geometry* bhkNPCollisionObject_GetbhkNPCollisionObject(NiObject* object);
 bool bhkNPCollisionObject_IsCompoundBody(Geometry* geometry);
 
-bool DoAttachedModsHavePhysicsRec(SceneObject* arObj, bool aUnderModChild)
+bool DoAttachedModsHavePhysicsRec(NiObject* arObj, bool aUnderModChild)
 {
     const bool includeGeometry = aUnderModChild || (arObj && NiObjectNET_GetExtraData(arObj, &BSConnectPoint_Children_TagS));
     Geometry* geometry = bhkNPCollisionObject_GetbhkNPCollisionObject(arObj);
@@ -2448,7 +2448,7 @@ bool DoAttachedModsHavePhysicsRec(SceneObject* arObj, bool aUnderModChild)
         {
             if (index >= node->childLimit)
                 break;
-            SceneObject* child = node->children[index];
+            NiObject* child = node->children[index];
             if (child)
             {
                 found = DoAttachedModsHavePhysicsRec(child, includeGeometry);
@@ -2632,7 +2632,7 @@ uint32_t TESObjectREFR_lambda_d7f8d49d_operator_call(uint64_t self, uint8_t* apO
 
 // @f4 0x1404167b0
 namespace ns_TESObjectREFR_lambda_5c5ea8f4_operator_call {
-class Inner {
+class NiAVObject {
 public:
     virtual void B0();
     virtual void B1();
@@ -2682,7 +2682,7 @@ public:
     virtual void Apply(int value);          // 0x168
 };
 
-class Outer {
+class NiObject {
 public:
     virtual void A0();
     virtual void A1();
@@ -2704,22 +2704,22 @@ public:
     virtual void A17();
     virtual void A18();
     virtual void A19();
-    virtual Inner* GetInner();    // 0xa0
+    virtual NiAVObject* GetInner();    // 0xa0
 };
 
 struct Manager;
 extern Manager* BSShaderManager_St;
 
-void ShadowSceneNode_AddLight_NiLight(Manager* manager, Inner* inner, bool flag);
+void ShadowSceneNode_AddLight_NiLight(Manager* manager, NiAVObject* inner, bool flag);
 
 struct Handler {
-    int TESObjectREFR_lambda_5c5ea8f4_operator_call(Outer* outer);
+    int TESObjectREFR_lambda_5c5ea8f4_operator_call(NiObject* outer);
 };
 
-int Handler::TESObjectREFR_lambda_5c5ea8f4_operator_call(Outer* apObj)
+int Handler::TESObjectREFR_lambda_5c5ea8f4_operator_call(NiObject* apObj)
 {
     if (apObj) {
-        Inner* inner = apObj->GetInner();
+        NiAVObject* inner = apObj->GetInner();
         if (inner) {
             inner->Apply(0);
             ShadowSceneNode_AddLight_NiLight(BSShaderManager_St, inner, true);
@@ -2793,7 +2793,7 @@ uint32_t ProcessOptionalVirtualResource(void *context, void *apObj) {
 
 // @f4 0x1404168c0
 namespace ns_TESObjectREFR_lambda_6ff0289a_helper_func_cdecl {
-class DispatchInterface_c {
+class NiObject {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -2815,7 +2815,7 @@ public:
     virtual void ReservedSlot17() = 0;
     virtual void ReservedSlot18() = 0;
     virtual void ReservedSlot19() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t IsLight() = 0;
 };
 uint64_t ShadowSceneNode_RemoveLight_NiLight(uint64_t, uint64_t);
 
@@ -2826,7 +2826,7 @@ uint32_t TESObjectREFR_lambda_6ff0289a_helper_func_cdecl(uint64_t apObj)
     if (apObj == 0) {
         return BSVisit::Continue;
     }
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_c*>(apObj)->Invoke();
+    const uint64_t callResult1 = reinterpret_cast<NiObject*>(apObj)->IsLight();
     if (callResult1 == 0) {
         return BSVisit::Continue;
     }
@@ -2838,33 +2838,33 @@ uint32_t TESObjectREFR_lambda_6ff0289a_helper_func_cdecl(uint64_t apObj)
 
 // @f4 0x140416920
 namespace ns_TESObjectREFR_lambda_d05fcb48_operator_call {
-struct Object;
+struct NiObject;
 struct Object2;
 struct Object3;
 
-struct Object
+struct NiObject
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void vf3();
     virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void* vf20(Object*);
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void* IsLight(NiObject*);
 };
 
 struct Object2
@@ -2878,12 +2878,12 @@ struct Object3
 };
 
 
-unsigned int TESObjectREFR_lambda_d05fcb48_operator_call(Object2* apArg1, Object* apObj)
+unsigned int TESObjectREFR_lambda_d05fcb48_operator_call(Object2* apArg1, NiObject* apObj)
 {
     void* value2;
     if (apObj != 0)
     {
-        void* result = apObj->vf20(apObj);
+        void* result = apObj->IsLight(apObj);
         value2 = result;
     }
     else
@@ -4097,7 +4097,7 @@ uint32_t ReleaseOptionalObjectResource(NiAVObject *apChild) {
 
 // @f4 0x1404177c0
 namespace ns_TESObjectREFR_lambda_ea0d1a46_operator_call {
-struct vc0 {
+struct TESObjectREFR {
     virtual void s0();
     virtual void s1();
     virtual void s2();
@@ -4246,7 +4246,7 @@ struct vc0 {
     virtual __int64 s145();
 };
 
-struct vc1 {
+struct TBO_InstanceData {
     virtual void s0(int);
 };
 
@@ -4328,7 +4328,7 @@ int TESObjectREFR_lambda_ea0d1a46_operator_call(Lambda* self, unsigned int aSlot
     v1024 = *(__int64*)v1022;
     v1025 = uint;
     if (uint != 0) {
-        v1031 = ((vc0*)v1024)->s145();
+        v1031 = ((TESObjectREFR*)v1024)->s145();
         v1040 = v1031;
         if (v1031 != 0) {
             v1041 = 0;
@@ -4399,7 +4399,7 @@ int TESObjectREFR_lambda_ea0d1a46_operator_call(Lambda* self, unsigned int aSlot
             t29 = (int)_InterlockedDecrement((long*)t27);
             if (t29 == 0) {
                 v1107 = 1;
-                ((vc1*)v1105)->s0(v1107);
+                ((TBO_InstanceData*)v1105)->s0(v1107);
             }
         }
     }
@@ -4416,7 +4416,7 @@ int TESObjectREFR_lambda_ea0d1a46_operator_call(Lambda* self, unsigned int aSlot
 
 // @f4 0x140417960
 namespace ns_TESObjectREFR_lambda_cd15dccd_operator_call {
-struct vc0 {
+struct TESObjectREFR {
     virtual void s0();
     virtual void s1();
     virtual void s2();
@@ -4565,7 +4565,7 @@ struct vc0 {
     virtual __int64 s145();
 };
 
-struct vc1 {
+struct TBO_InstanceData {
     virtual void s0(int);
 };
 
@@ -4647,7 +4647,7 @@ int TESObjectREFR_lambda_cd15dccd_operator_call(Lambda* self, unsigned int aSlot
     v1024 = *(__int64*)v1022;
     v1025 = uint;
     if (uint != 0) {
-        v1031 = ((vc0*)v1024)->s145();
+        v1031 = ((TESObjectREFR*)v1024)->s145();
         v1040 = v1031;
         if (v1031 != 0) {
             v1041 = 0;
@@ -4718,7 +4718,7 @@ int TESObjectREFR_lambda_cd15dccd_operator_call(Lambda* self, unsigned int aSlot
             t29 = (int)_InterlockedDecrement((long*)t27);
             if (t29 == 0) {
                 v1107 = 1;
-                ((vc1*)v1105)->s0(v1107);
+                ((TBO_InstanceData*)v1105)->s0(v1107);
             }
         }
     }
@@ -4971,36 +4971,36 @@ int TESObjectREFR_lambda_78f18ee2_operator_call(Holder* holder, const Context* a
 // @f4 0x140417e20
 namespace ns_TESObjectREFR_lambda_cabe194b_operator_call {
 struct Reference;
-struct ObjectData
+struct TBO_InstanceData
 {
-    virtual ~ObjectData();
-    long referenceCount;
+    virtual ~TBO_InstanceData();
+    long uiRefCount;
 };
 struct VisitContext
 {
     Reference* reference;
-    ObjectData* data;
+    TBO_InstanceData* data;
 };
-struct VisitCallback
+struct InventoryScoringFunctor
 {
     virtual uint32_t Visit(Reference** reference, VisitContext* context);
 };
 struct VisitOperation
 {
-    VisitCallback* callback;
+    InventoryScoringFunctor* callback;
     Reference** reference;
 };
 
-VisitContext* BGSObjectInstance_ctor_TESForm(VisitContext* context, Reference* reference, ObjectData* data);
+VisitContext* BGSObjectInstance_ctor_TESForm(VisitContext* context, Reference* reference, TBO_InstanceData* data);
 
-uint32_t TESObjectREFR_lambda_cabe194b_operator_call(VisitOperation* operation, ObjectData* apInstanceData)
+uint32_t TESObjectREFR_lambda_cabe194b_operator_call(VisitOperation* operation, TBO_InstanceData* apInstanceData)
 {
     VisitContext context;
     Reference* reference = *operation->reference;
     uint32_t result = operation->callback->Visit(operation->reference,
         BGSObjectInstance_ctor_TESForm(&context, reference, apInstanceData));
-    ObjectData* retained = context.data;
-    if (retained && _InterlockedDecrement(&retained->referenceCount) == 0)
+    TBO_InstanceData* retained = context.data;
+    if (retained && _InterlockedDecrement(&retained->uiRefCount) == 0)
         delete retained;
     return result;
 }
@@ -5596,34 +5596,34 @@ struct NameHolder
     const char* unk00;
 };
 
-struct NameProvider
+struct TESObjectREFR
 {
-    virtual void unk00(); virtual void unk08(); virtual void unk10(); virtual void unk18();
-    virtual void unk20(); virtual void unk28(); virtual void unk30(); virtual void unk38();
-    virtual void unk40(); virtual void unk48(); virtual void unk50(); virtual void unk58();
-    virtual void unk60(); virtual void unk68(); virtual void unk70(); virtual void unk78();
-    virtual void unk80(); virtual void unk88(); virtual void unk90(); virtual void unk98();
-    virtual void unka0(); virtual void unka8(); virtual void unkb0(); virtual void unkb8();
-    virtual void unkc0(); virtual void unkc8(); virtual void unkd0(); virtual void unkd8();
-    virtual void unke0(); virtual void unke8(); virtual void unkf0(); virtual void unkf8();
-    virtual void unk100(); virtual void unk108(); virtual void unk110(); virtual void unk118();
-    virtual void unk120(); virtual void unk128(); virtual void unk130(); virtual void unk138();
-    virtual void unk140(); virtual void unk148(); virtual void unk150(); virtual void unk158();
-    virtual void unk160(); virtual void unk168(); virtual void unk170(); virtual void unk178();
-    virtual void unk180(); virtual void unk188(); virtual void unk190(); virtual void unk198();
-    virtual void unk1a0(); virtual void unk1a8(); virtual void unk1b0(); virtual void unk1b8();
-    virtual void unk1c0(); virtual void unk1c8();
-    virtual const char* unk1d0();
+    virtual void unk00(); virtual void GetFormComponentType(); virtual void InitializeDataComponent(); virtual void ClearDataComponent();
+    virtual void InitComponent(); virtual void unk28(); virtual void unk30(); virtual void InitializeData();
+    virtual void ClearData(); virtual void Load(); virtual void LoadPartial(); virtual void LoadEdit();
+    virtual void CreateDuplicateForm(); virtual void AddChange(); virtual void RemoveChange(); virtual void FindInFileFast();
+    virtual void CheckSaveGame(); virtual void SaveGame(); virtual void LoadGame(); virtual void InitLoadGame();
+    virtual void FinishLoadGame(); virtual void Revert(); virtual void InitItemImpl(); virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile(); virtual void GetSavedFormType(); virtual void GetFormDetailedString(); virtual void GetKnown();
+    virtual void GetRandomAnim(); virtual void GetPlayable(); virtual void IsHeadingMarker(); virtual void IsHeadtrackMarker();
+    virtual void GetDangerous(); virtual void QHasCurrents(); virtual void GetObstacle(); virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap(); virtual void GetMustUpdate(); virtual void SetOnLocalMap(); virtual void GetIgnoredBySandbox();
+    virtual void SetDelete(); virtual void SetAltered(); virtual void SaveObjectBound(); virtual void LoadObjectBound();
+    virtual void SavePreviewTransform(); virtual void LoadPreviewTransform(); virtual void IsBoundObject(); virtual void IsObject();
+    virtual void IsMagicItem(); virtual void IsWater(); virtual void unk190(); virtual void unk198();
+    virtual void GetRefCount(); virtual void GetTextForParsedSubTag(); virtual void Copy(); virtual void BelongsInGroup();
+    virtual void CreateGroupData(); virtual void GetFormEditorIDLength();
+    virtual const char* GetFormEditorID();
 
-    uint64_t field08;
-    uint32_t field10;
-    uint32_t unk14;
+    uint64_t SourceFiles;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
 };
 
 struct Context
 {
     NameHolder* unk00;
-    NameProvider* field08;
+    TESObjectREFR* field08;
 };
 
 struct Object
@@ -5650,9 +5650,9 @@ void TESObjectREFR_lambda_9011be17_operator_call(Context* context, Object2* arsS
     buffer.unk100 = 0;
     buffer.unk108 = 0;
 
-    NameProvider* provider = context->field08;
-    const uint32_t value = provider->unk14;
-    const char* name = provider->unk1d0();
+    TESObjectREFR* provider = context->field08;
+    const uint32_t value = provider->iFormID;
+    const char* name = provider->GetFormEditorID();
 
     const char* subject = context->unk00->unk00;
 
@@ -6221,26 +6221,26 @@ int TESObjectREFR_lambda_30569f16_operator_call(void* apArg1, void* arItem)
 
 // @f4 0x1404191e0
 namespace ns_TESObjectREFR_lambda_6f174649_operator_call {
-struct Form {
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
-    virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
-    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
-    virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
-    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24();
-    virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29();
-    virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34();
-    virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
-    virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44();
-    virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49();
-    virtual void v50(); virtual void v51(); virtual void v52(); virtual void v53(); virtual void v54();
-    virtual void v55(); virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59();
-    virtual void v60(); virtual void v61(); virtual void v62(); virtual void v63(); virtual void v64();
-    virtual void v65(); virtual void v66(); virtual void v67(); virtual void v68(); virtual void v69();
-    virtual void v70();
+struct TESForm {
+    virtual void v00(); virtual void GetFormComponentType(); virtual void InitializeDataComponent(); virtual void ClearDataComponent(); virtual void InitComponent();
+    virtual void v05(); virtual void v06(); virtual void InitializeData(); virtual void ClearData(); virtual void Load();
+    virtual void LoadPartial(); virtual void LoadEdit(); virtual void CreateDuplicateForm(); virtual void AddChange(); virtual void RemoveChange();
+    virtual void FindInFileFast(); virtual void CheckSaveGame(); virtual void SaveGame(); virtual void LoadGame(); virtual void InitLoadGame();
+    virtual void FinishLoadGame(); virtual void Revert(); virtual void InitItemImpl(); virtual void GetRevertFile(); virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType(); virtual void GetFormDetailedString(); virtual void GetKnown(); virtual void GetRandomAnim(); virtual void GetPlayable();
+    virtual void IsHeadingMarker(); virtual void IsHeadtrackMarker(); virtual void GetDangerous(); virtual void QHasCurrents(); virtual void GetObstacle();
+    virtual void QIsLODLandObject(); virtual void GetOnLocalMap(); virtual void GetMustUpdate(); virtual void SetOnLocalMap(); virtual void GetIgnoredBySandbox();
+    virtual void SetDelete(); virtual void SetAltered(); virtual void SaveObjectBound(); virtual void LoadObjectBound(); virtual void SavePreviewTransform();
+    virtual void LoadPreviewTransform(); virtual void IsBoundObject(); virtual void IsObject(); virtual void IsMagicItem(); virtual void IsWater();
+    virtual void v50(); virtual void v51(); virtual void GetRefCount(); virtual void GetTextForParsedSubTag(); virtual void Copy();
+    virtual void BelongsInGroup(); virtual void CreateGroupData(); virtual void GetFormEditorIDLength(); virtual void GetFormEditorID(); virtual void SetFormEditorID();
+    virtual void IsParentForm(); virtual void IsParentFormTree(); virtual void IsFormTypeChild(); virtual void LoopingActivate(); virtual void Activate();
+    virtual void SetFormID(); virtual void GetObjectTypeName(); virtual void QAvailableInGame(); virtual void GetObjectTemplate(); virtual void GetPreviewTransform();
+    virtual void GetSoundTagComponent();
     virtual uint32_t GetFlags();
 
     uint8_t pad8[0x12];
-    uint8_t type;
+    uint8_t cFormType;
 };
 
 struct Node {
@@ -6249,14 +6249,14 @@ struct Node {
 };
 
 struct Slot {
-    Form* form;
+    TESForm* form;
     Node* node;
 };
 
 struct Src {
     uint32_t count;
     uint8_t pad4[0x4];
-    Form* form;
+    TESForm* form;
 };
 
 struct Ctx {
@@ -6282,8 +6282,8 @@ uint32_t TESObjectREFR_lambda_6f174649_operator_call(Ctx* ctx, Src* apContObj)
         uint32_t* out = ctx->out;
         if (s->form) {
             if (BGSInventoryItem_IsEquipped_uint(s, 0)) {
-                Form* form = s->form;
-                uint32_t type = form->type;
+                TESForm* form = s->form;
+                uint32_t type = form->cFormType;
                 if (type != 0x22 && (uint32_t)(type - 0x2b) > 1) {
                     *out |= form->GetFlags();
                 }
@@ -11717,22 +11717,22 @@ void BGSInventoryList::BGSInventoryList_ForEach_RemoveOutfitItemsFunctor(void* a
 namespace ns_IAnimationGraphManagerHolder_ForEachAnimationGraph_SetUnlockedBoneConstraintsEnabledFunctor {
 struct InventoryVisitor;
 
-struct Inventory
+struct BSAnimationGraphManager
 {
-    virtual ~Inventory();
-    long referenceCount;
+    virtual ~BSAnimationGraphManager();
+    long uiRefCount;
 };
 
 struct InventoryReference
 {
-    Inventory* inventory;
+    BSAnimationGraphManager* inventory;
 
     InventoryReference() : inventory(0) {}
 
     void Release()
     {
-        Inventory* value = inventory;
-        if (value && _InterlockedDecrement(&value->referenceCount) == 0)
+        BSAnimationGraphManager* value = inventory;
+        if (value && _InterlockedDecrement(&value->uiRefCount) == 0)
         {
             delete value;
         }
@@ -11750,7 +11750,7 @@ struct IAnimationGraphManagerHolder
     void IAnimationGraphManagerHolder_ForEachAnimationGraph_SetUnlockedBoneConstraintsEnabledFunctor(InventoryVisitor* visitor);
 };
 
-void BSAnimationGraphManager_ForEachAnimationGraph_SetUnlockedBoneConstraintsEnabledFunctor(Inventory* inventory, InventoryVisitor* visitor);
+void BSAnimationGraphManager_ForEachAnimationGraph_SetUnlockedBoneConstraintsEnabledFunctor(BSAnimationGraphManager* inventory, InventoryVisitor* visitor);
 
 void IAnimationGraphManagerHolder::IAnimationGraphManagerHolder_ForEachAnimationGraph_SetUnlockedBoneConstraintsEnabledFunctor(InventoryVisitor* arFunctor)
 {
@@ -14607,21 +14607,21 @@ uint32_t TESContainer_ForEachContainerObject_AddAliasContainerListFunctor(const 
 
 // @f4 0x14041f4f0
 namespace ns_BGSInventoryEquipSlots_ForEachEquipSlotIndex_lambda_e407fc68 {
-struct Attachment
+struct TBO_InstanceData
 {
-    virtual ~Attachment();
-    long references;
+    virtual ~TBO_InstanceData();
+    long uiRefCount;
 };
 
 struct AttachmentResult
 {
     void* data;
-    Attachment* owner;
+    TBO_InstanceData* owner;
 
     void Release()
     {
-        Attachment* object = owner;
-        if (object && _InterlockedDecrement(&object->references) == 0)
+        TBO_InstanceData* object = owner;
+        if (object && _InterlockedDecrement(&object->uiRefCount) == 0)
         {
             delete object;
         }
@@ -15166,7 +15166,7 @@ public:
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetOriginalReferenceHandle() const throw();
 };
 
-struct HandleRefObject
+struct NiRefObject
 {
     virtual void v0();
     virtual void DeleteThis();
@@ -15178,7 +15178,7 @@ struct LocalTESObjectREFR
     char pad00[0x14];
     uint32_t formID;                  // 0x14
     char pad18[8];
-    HandleRefObject handleRefObject;   // 0x20
+    NiRefObject handleRefObject;   // 0x20
 };
 
 struct SmartPtr
@@ -15233,7 +15233,7 @@ int BGSInventoryItem::BGSInventoryItem_ForEachExtraList_FindFormIDFunctor(FindFo
         result = arFunctor->bFound == 0;
         if (refr)
         {
-            HandleRefObject* o = &refr->handleRefObject;
+            NiRefObject* o = &refr->handleRefObject;
             if (((_InterlockedExchangeAdd(&o->count, -1) - 1) & 0x3ff) == 0)
                 o->DeleteThis();
         }
@@ -18932,7 +18932,7 @@ enum BSVisitControl {
     kVisitSkip = 2
 };
 
-class HandleRef {
+class NiRefObject {
 public:
     virtual void Unknown0();
     virtual void DeleteThis();
@@ -18957,7 +18957,7 @@ class TESObjectREFR {
 public:
     virtual void Unknown0();
     char pad08[0x18];
-    HandleRef handleRef;
+    NiRefObject handleRef;
     char pad30[0x18];
     char graphHolder[0xb8];
     ExtraDataList* spExtraList;
@@ -19104,51 +19104,51 @@ public:
 
 struct Leaf {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void unk18();
     virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual void unk50();
-    virtual void unk58();
-    virtual void unk60();
-    virtual void unk68();
-    virtual void unk70();
-    virtual void unk78();
-    virtual void unk80();
-    virtual void unk88();
-    virtual void unk90();
-    virtual void unk98();
-    virtual void unka0();
-    virtual void unka8();
-    virtual void unkb0();
-    virtual void unkb8();
-    virtual void unkc0();
-    virtual void unkc8();
-    virtual void unkd0();
-    virtual void unkd8();
-    virtual void unke0();
-    virtual void unke8();
-    virtual void unkf0();
-    virtual void unkf8();
-    virtual void unk100();
-    virtual void unk108();
-    virtual void unk110();
-    virtual void unk118();
-    virtual void unk120();
-    virtual void unk128();
-    virtual void unk130();
-    virtual void unk138();
-    virtual void unk140();
-    virtual void unk148();
-    virtual void unk150();
-    virtual void unk158();
-    virtual void unk160();
-    virtual void unk168(int arg);
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
+    virtual void UpdateControllers();
+    virtual void PerformOp();
+    virtual void AttachProperty();
+    virtual void SetMaterialNeedsUpdate();
+    virtual void SetDefaultMaterialNeedsUpdateFlag();
+    virtual void SetAppCulled(int arg);
 };
 
 struct Node {
@@ -19167,7 +19167,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_5c5ea8f4(NiAVObject* apAVObject, 
     int result = 0;
     if (apAVObject) {
         if (Leaf* leaf = apAVObject->IsLight()) {
-            leaf->unk168(0);
+            leaf->SetAppCulled(0);
             ShadowSceneNode_AddLight_NiLight(BSShaderManager_St, leaf, true);
         }
         if (Node* node = apAVObject->unk20()) {
@@ -19300,13 +19300,13 @@ struct Child;
 struct Node
 {
 	virtual void v00();
-	virtual void v01();
-	virtual void v02();
+	virtual void DeleteThis();
+	virtual void GetRTTI();
 	virtual void v03();
 	virtual Node* GetOwner();   // slot 4 (+0x20)
-	virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
-	virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
-	virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+	virtual void IsSwitchNode(); virtual void IsFadeNode(); virtual void IsMultiBoundNode(); virtual void IsGeometry(); virtual void IsTriStrips();
+	virtual void IsTriShape(); virtual void IsDynamicTriShape(); virtual void IsSegmentedTriShape(); virtual void IsSubIndexTriShape(); virtual void IsNiGeometry();
+	virtual void IsNiTriBasedGeom(); virtual void IsNiTriShape(); virtual void IsParticlesGeom(); virtual void IsParticleSystem(); virtual void IsLinesGeom();
 	virtual void* GetKey();               // slot 20 (+0xa0)
 	char pad[0x128 - 8];
 	Node** children;            // +0x128
@@ -19797,8 +19797,8 @@ enum BSVisitControl
 struct Property
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual const void* unk10();
+    virtual void DeleteThis();
+    virtual const void* GetRTTI();
 
     char field08[0xda];
     unsigned short unkE2;
@@ -19851,7 +19851,7 @@ struct Visitor
 {
     BSVisitControl operator()(Geometry* apGeometry) const
     {
-        if (apGeometry->mpProperty && apGeometry->mpProperty->unk10() == &BSLightingShaderProperty_ms_RTTI)
+        if (apGeometry->mpProperty && apGeometry->mpProperty->GetRTTI() == &BSLightingShaderProperty_ms_RTTI)
         {
             apGeometry->mpProperty->unkE2 = 1;
         }
@@ -19959,31 +19959,31 @@ struct CollisionData {
 class CollisionObject {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void unk18();
     virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual void unk50();
-    virtual void unk58();
-    virtual void unk60();
-    virtual void unk68();
-    virtual void unk70();
-    virtual void unk78();
-    virtual void unk80();
-    virtual void unk88();
-    virtual void unk90();
-    virtual void unk98();
-    virtual void unka0();
-    virtual void unka8();
-    virtual void unkb0();
-    virtual void unkb8();
-    virtual void unkc0();
-    virtual void* unkc8();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void* IsbhkNPCollisionObject();
 
     uint8_t pad08[0x18];
     CollisionData* pData;
@@ -20016,7 +20016,7 @@ public:
 struct Visitor {
     BSVisitControl operator()(CollisionObject* collision) const
     {
-        if (collision->unkc8() && collision->pData)
+        if (collision->IsbhkNPCollisionObject() && collision->pData)
             collision->pData->bMarked = true;
         return kContinue;
     }
@@ -20089,7 +20089,7 @@ struct Node {
 
 struct Visitor {
     void* unk00;
-    void* unk08;
+    void* visited;
 };
 
 struct Counter {
@@ -20107,7 +20107,7 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_caabe569(NiAVObject* apAVObject
         if (owner) {
             if (owner->IsbhkNPCollisionObject()) {
                 TESObjectREFR_lambda_4d9bb533_operator_call(visitor->unk00, owner);
-                ++((Counter*)visitor->unk08)->count;
+                ++((Counter*)visitor->visited)->count;
                 result = 0;
             }
         }

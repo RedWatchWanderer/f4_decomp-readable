@@ -245,7 +245,7 @@ public:
 };
 
 // A Scaleform movie, with the virtual functions the menus call.  src: PC_PDB_2019 (class name)
-class SleepWaitMovie {
+class Movie {
 public:
     virtual void VirtualSlot00();
     virtual void VirtualSlot01();
@@ -336,7 +336,7 @@ SleepWaitMenu::SleepWaitMenu(const UIMessage&)
     BSInputDeviceManager* devices = BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
     if (!devices->QUsingGamepad()) {
         uiMenuFlags |= 4;
-        reinterpret_cast<SleepWaitMovie*>(pUIMovie.pObject)->SetMouseCursorCount(1);
+        reinterpret_cast<Movie*>(pUIMovie.pObject)->SetMouseCursorCount(1);
     }
     ucDepthPriority = 10;
     UpdateCurrentTime();

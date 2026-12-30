@@ -1315,12 +1315,12 @@ void BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BGSPerk(Output* output, SourceTabl
 // @f4 0x140c34b30
 namespace ns_BSTBTreePolicy_ClearImpl_BGSPerk {
 struct TreeNode {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t pChange;
+    uint64_t RefCount;
+    uint64_t pNative;
+    uint64_t pRenderer;
+    uint64_t pParent;
+    uint64_t PNode_pVoidPrev;
     TreeNode* next;
 };
 

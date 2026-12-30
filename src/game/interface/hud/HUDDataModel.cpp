@@ -80,7 +80,7 @@ struct Object3;
 struct Object4;
 struct Object5;
 struct Object6;
-struct Object7;
+struct HUDDataModel;
 struct Object8;
 
 struct GameUIModel
@@ -131,9 +131,9 @@ struct Object6
     unsigned char m10; // +0x10
 };
 
-struct Object7
+struct HUDDataModel
 {
-    virtual void vf0();
+    virtual void PerformInputProcessing();
     virtual void* vf1(int);
 };
 
@@ -148,7 +148,7 @@ extern Object3* BSTSingletonSDMBase_pinstanceS_ColorUpdateEvent;
 extern Object4* BSTSingletonSDMBase_pinstanceS_RevertPlayerCharacterEvent;
 extern Object5* BSTSingletonSDMBase_pinstanceS_DoBeforeNewOrLoadCompletedEvent;
 extern Object6* BSTSingletonSDMBase_pinstanceS_SaveLoadMessageTypeEvent;
-extern Object7* BSTSingletonSDMBase_pinstanceS_HUDDataModel;
+extern HUDDataModel* BSTSingletonSDMBase_pinstanceS_HUDDataModel;
 extern Object8* BSTSingletonSDMBase_pinstanceS_EventSource_FaderMenuDisplayState;
 extern unsigned char BSTEventSink_ColorUpdateEvent_vftable[];
 extern unsigned char BSTEventSink_RevertPlayerCharacterEvent_vftable[];
@@ -522,7 +522,7 @@ int GameUIModel_ProcessEvent_ColorUpdateEvent()
 // @f4 0x140a514e0
 namespace ns_GameUIModel_ProcessEvent_RevertPlayerCharacterEvent {
 uint64_t HUDDataModel_ctor(uint64_t);
-class DispatchInterface_15 {
+class HUDDataModel {
 public:
     virtual void ReservedSlot0() = 0;
     virtual uint64_t Invoke(uint32_t) = 0;
@@ -539,7 +539,7 @@ uint32_t GameUIModel_ProcessEvent_RevertPlayerCharacterEvent()
         BSTSingletonSDMBase_pinstanceS_HUDDataModel = callResult1;
         return Continue;
     }
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_15*>(value1)->Invoke(0);
+    const uint64_t callResult1 = reinterpret_cast<HUDDataModel*>(value1)->Invoke(0);
     BSTSingletonSDMBase_pinstanceS_HUDDataModel = 0;
     const uint64_t callResult2 = HUDDataModel_ctor(reinterpret_cast<uintptr_t>(BSTSingletonSDMOpStaticBuffer_HUDDataModel_QBuffer_cBuffer));
     BSTSingletonSDMBase_pinstanceS_HUDDataModel = callResult2;
@@ -660,9 +660,9 @@ void GameUIModel::SetGameColors() const
 // @f4 0x140a51700
 namespace ns_GameUIModel_ResetHUDDataModel {
 // src: reasoned name. A singleton released through virtual slot 1.
-class ReplacedSingleton700 {
+class HUDDataModel {
 public:
-    virtual void Unk00();
+    virtual void PerformInputProcessing();
     virtual void Release(uint32_t flags);  // 01 (reasoned name)
 };
 
@@ -677,7 +677,7 @@ LazyResult* HUDDataModel_ctor(LazyStatic* source);  // makes the new singleton
 void GameUIModel_ResetHUDDataModel()
 {
     if (BSTSingletonSDMBase_pinstanceS_HUDDataModel) {
-        reinterpret_cast<ReplacedSingleton700*>(BSTSingletonSDMBase_pinstanceS_HUDDataModel)->Release(0);
+        reinterpret_cast<HUDDataModel*>(BSTSingletonSDMBase_pinstanceS_HUDDataModel)->Release(0);
         BSTSingletonSDMBase_pinstanceS_HUDDataModel = 0;
     }
     BSTSingletonSDMBase_pinstanceS_HUDDataModel = HUDDataModel_ctor(&BSTSingletonSDMOpStaticBuffer_HUDDataModel_QBuffer_cBuffer);

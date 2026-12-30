@@ -208,10 +208,10 @@ struct Item;
 class Checker {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual bool Unk04(Item* a_item);  // 20
+    virtual void Add();
+    virtual void Remove();
+    virtual void WriteSetting();
+    virtual bool ReadSetting(Item* a_item);  // 20
 };
 
 struct Callback {
@@ -224,7 +224,7 @@ struct Callback {
 uint32_t Callback::BipedAnim_lambda_8070c6ed_operator_call(void* a_key, Item* apSetting)
 {
     if (apSetting) {
-        *result &= checker->Unk04(apSetting);
+        *result &= checker->ReadSetting(apSetting);
     }
     return BSContainer::Continue;
 }
@@ -2638,7 +2638,7 @@ int Visitor::BipedAnim_lambda_ef41a04c_operator_call(Object* apChild)
 
 // @f4 0x1401c4ad0
 namespace ns_BipedAnim_lambda_bb9b499b_operator_call {
-class DispatchInterface_19 {
+class NiObject {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -2660,7 +2660,7 @@ public:
     virtual void ReservedSlot17() = 0;
     virtual void ReservedSlot18() = 0;
     virtual void ReservedSlot19() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t IsLight() = 0;
 };
 uint64_t ShadowSceneNode_RemoveLight_NiLight(uint64_t, uint64_t);
 struct InterlockedWord4At8 {
@@ -2668,10 +2668,10 @@ struct InterlockedWord4At8 {
     volatile long value;
 };
 uint64_t PlayerCharacter_RemovePlayerLight(uint64_t, uint64_t, uint32_t);
-class DispatchInterface_7a {
+class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 
 extern uint64_t TESObjectREFR_pPlayerRefr;
@@ -2682,7 +2682,7 @@ uint32_t BipedAnim_lambda_bb9b499b_operator_call(uint64_t self, uint64_t apObj)
     uint64_t outputValue1;
     if (!(apObj == 0)) {
         const uint64_t value141 = *reinterpret_cast<const uint64_t*>(apObj);
-        const uint64_t callResult251 = reinterpret_cast<DispatchInterface_19*>(apObj)->Invoke();
+        const uint64_t callResult251 = reinterpret_cast<NiObject*>(apObj)->IsLight();
         if (!(callResult251 == 0)) {
             const uint64_t value391 = *reinterpret_cast<const uint64_t*>(self);
             const uint64_t value451 = *reinterpret_cast<const uint64_t*>(value391);
@@ -2702,7 +2702,7 @@ uint32_t BipedAnim_lambda_bb9b499b_operator_call(uint64_t self, uint64_t apObj)
                     const uint32_t atomicValue1131 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value1031)->value));
                     if (!(atomicValue1131 != 0)) {
                         const uint64_t value1191 = *reinterpret_cast<const uint64_t*>(value1031);
-                        reinterpret_cast<DispatchInterface_7a*>(value1031)->Invoke();
+                        reinterpret_cast<NiRefObject*>(value1031)->DeleteThis();
                     }
                 }
             }
@@ -2733,19 +2733,19 @@ extern "C" bool BipedAnim_lambda_ba6f0b0c_operator_call(BipedAnim_lambda_ba6f0b0
 
 // @f4 0x1401c4f40
 namespace ns_BipedAnim_lambda_8a2b0c07_operator_call {
-class Arg1;
+class NiObject;
 struct Object;
 struct Type2_18;
 struct Type3_10;
 struct Type4_0;
 
-class Arg1
+class NiObject
 {
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
+	virtual void DeleteThis();
+	virtual void GetRTTI();
 	virtual void V3();
 	virtual unsigned __int64 V4();
 };
@@ -2775,7 +2775,7 @@ struct Type4_0
 
 unsigned __int64 BipedAnim_AttachSkinnedObject(unsigned __int64, unsigned __int64, unsigned int, unsigned int, unsigned char);
 
-unsigned int BipedAnim_lambda_8a2b0c07_operator_call(Object* apThis, Arg1* apObject)
+unsigned int BipedAnim_lambda_8a2b0c07_operator_call(Object* apThis, NiObject* apObject)
 {
 	if (apObject)
 	{
@@ -3796,18 +3796,18 @@ BSContainer::ForEachResult NiNode::NiNode_ForEachChild_lambda_61e0ec46<AddBones6
 
 // @f4 0x1401c6420
 namespace ns_NiNode_ForEachChild_lambda_8a2b0c07 {
-class Child {
+class NiObject {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void Unk03();
     virtual void* GetTarget();
 };
 
 struct NiNode {
     char pad000[0x128];
-    Child** m_kChildren_m_pBase;     // 0x128
+    NiObject** m_kChildren_m_pBase;     // 0x128
     char pad130[2];
     uint16_t m_kChildren_m_usSize;            // 0x132
 };
@@ -3831,7 +3831,7 @@ int NiNode_ForEachChild_lambda_8a2b0c07(NiNode* owner, Closure* aFunctor)
             done = true;
         else
         {
-            Child* child = owner->m_kChildren_m_pBase[i];
+            NiObject* child = owner->m_kChildren_m_pBase[i];
             if (child)
             {
                 void* target = child->GetTarget();
@@ -5142,30 +5142,30 @@ void OwnedController_dtor(OwnedController* apThis)
 
 // @f4 0x1401c7840
 namespace ns_BSTSmartPointer_operator_assign_BipedAnim {
-struct RefObject
+struct WeaponAnimationGraphManagerHolder
 {
     virtual void unknown000(uint32_t decrement) = 0;
     uint8_t unknown008[0x8];
-    long refCount;
+    long uiRefCount;
 };
 
 struct RefPointerSlot
 {
-    RefObject* pointer;
+    WeaponAnimationGraphManagerHolder* pointer;
 };
 
 RefPointerSlot* BSTSmartPointer_operator_assign_BipedAnim(RefPointerSlot* target, RefPointerSlot* aRhs)
 {
-    RefObject* newPointer = aRhs->pointer;
-    RefObject* oldPointer = target->pointer;
+    WeaponAnimationGraphManagerHolder* newPointer = aRhs->pointer;
+    WeaponAnimationGraphManagerHolder* oldPointer = target->pointer;
     if (newPointer != oldPointer)
     {
         if (newPointer != NULL)
-            _InterlockedIncrement(&newPointer->refCount);
+            _InterlockedIncrement(&newPointer->uiRefCount);
         target->pointer = newPointer;
         if (oldPointer != NULL)
         {
-            if (_InterlockedDecrement(&oldPointer->refCount) == 0)
+            if (_InterlockedDecrement(&oldPointer->uiRefCount) == 0)
                 oldPointer->unknown000(1);
         }
     }
@@ -5176,23 +5176,23 @@ RefPointerSlot* BSTSmartPointer_operator_assign_BipedAnim(RefPointerSlot* target
 // @f4 0x1401c7880
 namespace ns_BSTSmartPointer_operator_assign_BipedAnim_2 {
 // A reference-counted object with a virtual destructor; the count lives at +0x10.  src: modding community (BSIntrusiveRefCounted)
-struct RefObject {
-    virtual ~RefObject();
+struct WeaponAnimationGraphManagerHolder {
+    virtual ~WeaponAnimationGraphManagerHolder();
     char unknown008[0x8];
     volatile long refCount;
 };
 
 // A counted pointer.  src: modding community (BSTSmartPointer)
 struct RefPtr {
-    RefObject* object;
+    WeaponAnimationGraphManagerHolder* object;
 
-    RefPtr* BSTSmartPointer_operator_assign_BipedAnim_2(RefObject* other);
+    RefPtr* BSTSmartPointer_operator_assign_BipedAnim_2(WeaponAnimationGraphManagerHolder* other);
 };
 
 // Takes a reference to the new object and releases the old one.
-RefPtr* RefPtr::BSTSmartPointer_operator_assign_BipedAnim_2(RefObject* apRhs)
+RefPtr* RefPtr::BSTSmartPointer_operator_assign_BipedAnim_2(WeaponAnimationGraphManagerHolder* apRhs)
 {
-    RefObject* old = object;
+    WeaponAnimationGraphManagerHolder* old = object;
     if (apRhs != old) {
         if (apRhs)
             _InterlockedIncrement(&apRhs->refCount);
@@ -5226,29 +5226,29 @@ namespace ns_NiPointer_ModelReferenceEffect_operator_assign_BipedAnim_2 {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+struct NiRefObject {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
+    long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* held;              // 0x00
+    NiRefObject* held;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_ModelReferenceEffect_operator_assign_BipedAnim_2(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_ModelReferenceEffect_operator_assign_BipedAnim_2(RefCell42a* self, NiRefObject* apObject)
 {
-    RefCounted42a* prev = self->held;
+    NiRefObject* prev = self->held;
 
     if (prev != apObject) {
         if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->count);
+            _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
         if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
+            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
                 prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
@@ -5282,29 +5282,29 @@ namespace ns_NiPointer_NiObject_operator_assign_BipedAnim {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+struct NiRefObject {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
+    long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* held;              // 0x00
+    NiRefObject* held;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiObject_operator_assign_BipedAnim(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_NiObject_operator_assign_BipedAnim(RefCell42a* self, NiRefObject* apObject)
 {
-    RefCounted42a* prev = self->held;
+    NiRefObject* prev = self->held;
 
     if (prev != apObject) {
         if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->count);
+            _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         self->held = apObject;
         if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
+            if (_InterlockedDecrement(&prev->m_uiRefCount) == 0) {
                 prev->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
@@ -5838,14 +5838,14 @@ uint32_t BGSObjectInstanceArray::AddUninitialized()
 
 // @f4 0x1401c8530
 namespace ns_BSTArray_NiPointer_NiAVObject_BSScrapArrayAllocator_Clear {
-struct RefCountedObject {
+struct NiRefObject {
     virtual void DeleteThis();
     virtual void DeleteThisWithFlag();
-    uint32_t refCount;
+    uint32_t m_uiRefCount;
 
     uint32_t DecRefCount()
     {
-        uint32_t count = static_cast<uint32_t>(_InterlockedDecrement(reinterpret_cast<long*>(&refCount)));
+        uint32_t count = static_cast<uint32_t>(_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)));
         if (count == 0) {
             DeleteThisWithFlag();
         }
@@ -5867,9 +5867,9 @@ void BSTArray_NiPointer_NiAVObject_BSScrapArrayAllocator_Clear(RefCountedArray* 
         uint32_t count = array->base.size;
         if (count != 0) {
             size_t remaining = count;
-            RefCountedObject** entry = static_cast<RefCountedObject**>(array->allocator.data);
+            NiRefObject** entry = static_cast<NiRefObject**>(array->allocator.data);
             do {
-                RefCountedObject* object = *entry;
+                NiRefObject* object = *entry;
                 if (object) {
                     object->DecRefCount();
                 }
@@ -6112,10 +6112,10 @@ void NiNode::CompactChildArray() {
 
 // @f4 0x1401c8800
 namespace ns_NiTNewInterface_NiPointer_NiAVObject_Deallocate {
-struct RefCounted {
+struct NiRefObject {
     virtual void Slot0();
     virtual void DeleteThis();
-    uint32_t field_08;
+    uint32_t m_uiRefCount;
 };
 
 struct ArrayHeader {
@@ -6129,16 +6129,16 @@ void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, bool flag);
 
 // Releases every reference held in a counted array of objects and frees the array block.
-void NiTNewInterface_NiPointer_NiAVObject_Deallocate(RefCounted** items)
+void NiTNewInterface_NiPointer_NiAVObject_Deallocate(NiRefObject** items)
 {
     if (items) {
         ArrayHeader* header = reinterpret_cast<ArrayHeader*>(items) - 1;
         int count = header->count;
-        RefCounted** cursor = items + count;
+        NiRefObject** cursor = items + count;
         while (--count >= 0) {
-            RefCounted* object = *--cursor;
+            NiRefObject* object = *--cursor;
             if (object) {
-                uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&object->field_08));
+                uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&object->m_uiRefCount));
                 if (newRefCount == 0)
                     object->DeleteThis();
             }
@@ -6173,9 +6173,9 @@ void BSFlattenedBoneRef::DemandBoneNode()
 
 // @f4 0x1401c88d0
 namespace ns_BSTArray_NiPointer_NiAVObject_BSScrapArrayAllocator_DestructItems {
-class RefCounted { public: virtual ~RefCounted(); virtual void DeleteThis(); volatile long refCount; };
-struct RefPtrArray { void* owner; RefCounted** data; void ReleaseRange(uint32_t index, uint32_t count); };
-void RefPtrArray::ReleaseRange(uint32_t aiStartIndex, uint32_t aiCount) { RefCounted** p = data + aiStartIndex; for (uint32_t i = 0; i < aiCount; i++) { RefCounted* o = p[i]; if (o && _InterlockedDecrement(&o->refCount) == 0) o->DeleteThis(); } }
+class NiRefObject { public: virtual ~NiRefObject(); virtual void DeleteThis(); volatile long refCount; };
+struct RefPtrArray { void* owner; NiRefObject** data; void ReleaseRange(uint32_t index, uint32_t count); };
+void RefPtrArray::ReleaseRange(uint32_t aiStartIndex, uint32_t aiCount) { NiRefObject** p = data + aiStartIndex; for (uint32_t i = 0; i < aiCount; i++) { NiRefObject* o = p[i]; if (o && _InterlockedDecrement(&o->refCount) == 0) o->DeleteThis(); } }
 }   // namespace ns_BSTArray_NiPointer_NiAVObject_BSScrapArrayAllocator_DestructItems
 
 // @f4 0x1401c8930
@@ -6436,14 +6436,14 @@ void NiTArray_UpdateSize(Array* self)
 // @f4 0x1401c8f10
 namespace ns_TESRace_UseBipedObjectFor1stPerson {
 // The interface held at 0x68 (virtual 0x38).
-class TESRace_UseBipedObjectFor1stPerson_Interface
+class BGSBipedObjectForm
 {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void Unk05();
     virtual void Unk06();    virtual void Run();
 };
@@ -6454,7 +6454,7 @@ struct TESRace
     void TESRace_UseBipedObjectFor1stPerson();
 
     uint8_t           unk00[0x68];
-    TESRace_UseBipedObjectFor1stPerson_Interface part; // 0x68
+    BGSBipedObjectForm part; // 0x68
 };
 
 void TESRace::TESRace_UseBipedObjectFor1stPerson()

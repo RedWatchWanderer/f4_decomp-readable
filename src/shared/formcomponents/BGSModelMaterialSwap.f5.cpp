@@ -195,24 +195,24 @@ extern int BSsprintf_char_uint64(char *apDest, unsigned __int64 auiSize,
 extern void NiObjectNET_SetName(BSShaderProperty *self, BSFixedString &&amName);
 extern bool bRenamePropertiesOnMaterialSwap_uValue_str;
 
-class ShaderManager {
+class IRendererResourceManager {
 public:
-  virtual ~ShaderManager();
+  virtual ~IRendererResourceManager();
   virtual void slot1();
   virtual void slot2();
   virtual void slot3();
-  virtual void slot4();
-  virtual void slot5();
-  virtual void slot6();
-  virtual void slot7();
+  virtual void CreateTriShapeRendererData();
+  virtual void CreateSubIndexTriShape();
+  virtual void IncRefTriShape();
+  virtual void DecRefTriShape();
   virtual void slot8();
   virtual void slot9();
-  virtual void slot10();
-  virtual void slot11();
-  virtual void slot12();
+  virtual void IncRefDynamicTriShape();
+  virtual void DecRefDynamicTriShape();
+  virtual void ConvertBSTriShapeToBSDynamicTriShape();
   virtual void Process(BSGeometry *apGeom);
 };
-extern ShaderManager *IRendererResourceManager_pInstance;
+extern IRendererResourceManager *IRendererResourceManager_pInstance;
 
 struct lambda_c3b424f439fe39a17dbd1b48dabfcd62 {
   float *colorRemap;

@@ -477,16 +477,16 @@ uint64_t * Scaleform_ThreadList_ctor(uint64_t *self)
 namespace ns_Scaleform_WaitCondition_ctor {
 struct Manager;
 
-struct Allocator {
+struct MemoryHeap {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void unk48();
     virtual void* Allocate(uint32_t size, uint32_t alignment);
 };
@@ -504,7 +504,7 @@ void Scaleform_Lock_ctor(Object* object, int arg);
 
 Object** Scaleform_WaitCondition_ctor(Object** out)
 {
-    Object* object = (Object*)(*reinterpret_cast<Allocator**>(&Scaleform_Memory_pGlobalHeap))->Allocate(0x40, 0);
+    Object* object = (Object*)(*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->Allocate(0x40, 0);
     if (object != 0)
     {
         Scaleform_Lock_ctor(object, 0);
@@ -552,18 +552,18 @@ struct Manager;
 class MemoryManager {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void unk48();
     virtual void unk50();
-    virtual void unk58();
-    virtual void unk60(void* block);
+    virtual void Realloc();
+    virtual void Free(void* block);
 };
 
 struct Slot {
@@ -592,7 +592,7 @@ void Scaleform_HashSet_dtor_Thread(Table** self)
         }
         Table* block = *self;
         if (block)
-            (*reinterpret_cast<MemoryManager**>(&Scaleform_Memory_pGlobalHeap))->unk60(block);
+            (*reinterpret_cast<MemoryManager**>(&Scaleform_Memory_pGlobalHeap))->Free(block);
         *self = 0;
     }
 }
@@ -603,7 +603,7 @@ namespace ns_Scaleform_HashSetBase_dtor_Thread {
 struct Element
 {
     int64_t unknown000;
-    uint8_t unknown008[0x10];
+    uint8_t CreateArena[0x10];
 };
 
 struct Buffer
@@ -618,24 +618,24 @@ struct Object
     Buffer* buffer;
 };
 
-struct Allocator
+struct MemoryHeap
 {
     virtual void unknown000() = 0;
-    virtual void unknown008() = 0;
-    virtual void unknown010() = 0;
-    virtual void unknown018() = 0;
-    virtual void unknown020() = 0;
-    virtual void unknown028() = 0;
-    virtual void unknown030() = 0;
-    virtual void unknown038() = 0;
-    virtual void unknown040() = 0;
+    virtual void CreateArena() = 0;
+    virtual void DestroyArena() = 0;
+    virtual void ArenaIsEmpty() = 0;
+    virtual void CreateHeap() = 0;
+    virtual void SetLimitHandler() = 0;
+    virtual void SetLimit() = 0;
+    virtual void AddRef() = 0;
+    virtual void Release() = 0;
     virtual void unknown048() = 0;
     virtual void unknown050() = 0;
-    virtual void unknown058() = 0;
-    virtual void unknown060(Buffer* buffer) = 0;
+    virtual void Realloc() = 0;
+    virtual void Free(Buffer* buffer) = 0;
 };
 
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_HashSetBase_dtor_Thread(Object* object)
 {
@@ -648,7 +648,7 @@ void Scaleform_HashSetBase_dtor_Thread(Object* object)
                 object->buffer->elements[i].unknown000 = -2;
         }
         if (object->buffer != NULL)
-            Scaleform_Memory_pGlobalHeap->unknown060(object->buffer);
+            Scaleform_Memory_pGlobalHeap->Free(object->buffer);
         object->buffer = NULL;
     }
 }
@@ -680,20 +680,20 @@ struct MutexImpl
     void *pVtbl;
 };
 
-struct GlobalHeap
+struct MemoryHeap
 {
     virtual void Slot00() {}
-    virtual void Slot01() {}
-    virtual void Slot02() {}
-    virtual void Slot03() {}
-    virtual void Slot04() {}
-    virtual void Slot05() {}
-    virtual void Slot06() {}
-    virtual void Slot07() {}
-    virtual void Slot08() {}
+    virtual void CreateArena() {}
+    virtual void DestroyArena() {}
+    virtual void ArenaIsEmpty() {}
+    virtual void CreateHeap() {}
+    virtual void SetLimitHandler() {}
+    virtual void SetLimit() {}
+    virtual void AddRef() {}
+    virtual void Release() {}
     virtual void Slot09() {}
     virtual void Slot10() {}
-    virtual void Slot11() {}
+    virtual void Realloc() {}
     virtual void Free(void *block) {}
 };
 
@@ -715,7 +715,7 @@ void Scaleform__Mutex__dtor(Mutex *pThis) // src: PC_PDB_2019 0x14203ee80
     {
         CloseHandle(pImpl->hHandle);
         pImpl->pVtbl = (void *)Scaleform_AcquireInterface_vftable;
-        ((GlobalHeap *)Scaleform_Memory_pGlobalHeap)->Free(pImpl);
+        ((MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free(pImpl);
     }
     pThis->AcquireInterface.pVtbl = (void *)Scaleform_AcquireInterface_vftable;
     Scaleform_Waitable_dtor(pThis);
@@ -783,29 +783,29 @@ struct WaitCondition {
     Object* object;
 };
 
-struct Manager {
+struct MemoryHeap {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void unk48();
     virtual void unk50();
-    virtual void unk58();
-    virtual void unk60(Object* object);
+    virtual void Realloc();
+    virtual void Free(Object* object);
 };
 
-extern Manager* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_WaitCondition_dtor(WaitCondition* holder) {
     Object* object = holder->object;
     if (object != 0) {
         Scaleform_WaitConditionImpl_dtor(object);
-        Scaleform_Memory_pGlobalHeap->unk60(object);
+        Scaleform_Memory_pGlobalHeap->Free(object);
     }
 }
 }   // namespace ns_Scaleform_WaitCondition_dtor
@@ -814,26 +814,26 @@ void Scaleform_WaitCondition_dtor(WaitCondition* holder) {
 namespace ns_Scaleform_WaitConditionImpl_dtor {
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* handle);
 
-class Allocator
+class MemoryHeap
 {
 public:
     virtual void v00();
-    virtual void v01();
-    virtual void v02();
-    virtual void v03();
-    virtual void v04();
-    virtual void v05();
-    virtual void v06();
-    virtual void v07();
-    virtual void v08();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void v09();
     virtual void v0a();
-    virtual void v0b();
+    virtual void Realloc();
     virtual void Free(void* block);     // 0x60
 };
 
-extern Allocator* Scaleform_Memory_pGlobalHeap;
-inline Allocator& GetAllocator() { return *Scaleform_Memory_pGlobalHeap; }
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
+inline MemoryHeap& GetAllocator() { return *Scaleform_Memory_pGlobalHeap; }
 
 namespace Scaleform {
 
@@ -883,26 +883,26 @@ WaitConditionImpl::~WaitConditionImpl() throw()
 
 // @f4 0x14203f1a0
 namespace ns_Scaleform_Mutex_scalar_deleting_dtor {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_Mutex_dtor(void*, int);
 
 void* Scaleform_Mutex_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -910,7 +910,7 @@ void* Scaleform_Mutex_scalar_deleting_dtor(void* apArg1, int apArg2)
     Scaleform_Mutex_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -972,7 +972,7 @@ void* Scaleform_Mutex_AreadyLockedAcquireInterface_scalar_deleting_dtor(Mutex_Ar
 // @f4 0x14203f260
 namespace ns_Scaleform_Thread_scalar_deleting_dtor {
 struct Thread;
-struct Object2;
+struct MemoryHeap;
 
 struct Thread
 {
@@ -983,24 +983,24 @@ struct Thread
     void* m48; // +0x48
 };
 
-struct Object2
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object2* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_AcquireInterface_vftable[];
 extern unsigned char Scaleform_Thread_vftable_Waitable[];
 extern unsigned char Scaleform_Thread_vftable_AcquireInterface[];
@@ -1021,7 +1021,7 @@ void* Scaleform_Thread_scalar_deleting_dtor(Thread* apArg1, int apArg2)
     Scaleform_Waitable_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -1029,26 +1029,26 @@ void* Scaleform_Thread_scalar_deleting_dtor(Thread* apArg1, int apArg2)
 
 // @f4 0x14203f2e0
 namespace ns_Scaleform_ThreadList_scalar_deleting_dtor {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_ThreadList_dtor(void*, int);
 
 void* Scaleform_ThreadList_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1056,7 +1056,7 @@ void* Scaleform_ThreadList_scalar_deleting_dtor(void* apArg1, int apArg2)
     Scaleform_ThreadList_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -1064,26 +1064,26 @@ void* Scaleform_ThreadList_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x14203f320
 namespace ns_Scaleform_WaitConditionImpl_scalar_deleting_dtor {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Realloc();
+    virtual void Free(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_WaitConditionImpl_dtor(void*, int);
 
 void* Scaleform_WaitConditionImpl_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1091,7 +1091,7 @@ void* Scaleform_WaitConditionImpl_scalar_deleting_dtor(void* apArg1, int apArg2)
     Scaleform_WaitConditionImpl_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -1181,7 +1181,7 @@ namespace ns_Scaleform_HashSetBase_Clear_Thread {
 struct Element
 {
     int64_t unknown000;
-    uint8_t unknown008[0x10];
+    uint8_t CreateArena[0x10];
 };
 
 struct Buffer
@@ -1196,24 +1196,24 @@ struct Object
     Buffer* buffer;
 };
 
-struct Allocator
+struct MemoryHeap
 {
     virtual void unknown000() = 0;
-    virtual void unknown008() = 0;
-    virtual void unknown010() = 0;
-    virtual void unknown018() = 0;
-    virtual void unknown020() = 0;
-    virtual void unknown028() = 0;
-    virtual void unknown030() = 0;
-    virtual void unknown038() = 0;
-    virtual void unknown040() = 0;
+    virtual void CreateArena() = 0;
+    virtual void DestroyArena() = 0;
+    virtual void ArenaIsEmpty() = 0;
+    virtual void CreateHeap() = 0;
+    virtual void SetLimitHandler() = 0;
+    virtual void SetLimit() = 0;
+    virtual void AddRef() = 0;
+    virtual void Release() = 0;
     virtual void unknown048() = 0;
     virtual void unknown050() = 0;
-    virtual void unknown058() = 0;
-    virtual void unknown060(Buffer* buffer) = 0;
+    virtual void Realloc() = 0;
+    virtual void Free(Buffer* buffer) = 0;
 };
 
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_HashSetBase_Clear_Thread(Object* object)
 {
@@ -1226,7 +1226,7 @@ void Scaleform_HashSetBase_Clear_Thread(Object* object)
                 object->buffer->elements[i].unknown000 = -2;
         }
         if (object->buffer != NULL)
-            Scaleform_Memory_pGlobalHeap->unknown060(object->buffer);
+            Scaleform_Memory_pGlobalHeap->Free(object->buffer);
         object->buffer = NULL;
     }
 }
@@ -2907,10 +2907,10 @@ bool Scaleform_Mutex_TryAcquireCommit()
 // @f4 0x142040290
 namespace ns_Scaleform_Mutex_AreadyLockedAcquireInterface_TryAcquireCommit {
 struct VTable {
-    void* unk00;
-    void* unk08;
-    void* unk10;
-    void* unk18;
+    void* pTraits;
+    void* VTMethods_Data_Data;
+    void* VTMethods_Data_Size;
+    void* VTMethods_Data_Policy_Capacity;
 };
 
 struct Mutex {
@@ -2930,7 +2930,7 @@ void Scaleform_Mutex_AreadyLockedAcquireInterface_TryAcquireCommit(Mutex_AreadyL
     Mutex* inner = self->pMutex;
     VTable* vtable = inner->vtable;
     typedef void (*VirtualMethod)(VTable**);
-    reinterpret_cast<VirtualMethod>(vtable->unk18)(&inner->vtable);
+    reinterpret_cast<VirtualMethod>(vtable->VTMethods_Data_Policy_Capacity)(&inner->vtable);
 }
 }   // namespace ns_Scaleform_Mutex_AreadyLockedAcquireInterface_TryAcquireCommit
 

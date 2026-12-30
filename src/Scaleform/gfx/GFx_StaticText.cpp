@@ -288,12 +288,12 @@ namespace ns_Scaleform_ArrayDataBase_dtor_StaticTextSnapshotData {
 struct Obj;
 void Scaleform_RefCountNTSImpl_Release(Obj*);
 struct CharRef { Obj* p; void* extra; ~CharRef() { if (p) Scaleform_RefCountNTSImpl_Release(p); } };
-struct Alloc {
+struct MemoryHeap {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5();
     virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
     virtual void Free(void*);
 };
-extern Alloc* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 inline void DestructArray(CharRef* p, unsigned __int64 count) {
     CharRef* e = p + count - 1;
     while (count) { e->~CharRef(); --e; --count; }
@@ -319,7 +319,7 @@ struct Object
     void* unknown418;
 };
 
-struct Manager
+struct MemoryHeap
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -336,7 +336,7 @@ struct Manager
     virtual void unknown060(void* current);
 };
 
-extern Manager* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ArrayStaticBuffPOD_unsigned_char_1024_2_dtor(Object* object)
 {
@@ -367,7 +367,7 @@ struct Object
     void* unknown118;
 };
 
-struct Manager
+struct MemoryHeap
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -384,7 +384,7 @@ struct Manager
     virtual void unknown060(void* current);
 };
 
-extern Manager* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ArrayStaticBuffPOD_Scaleform_Render_Font_32_2_dtor(Object* object)
 {
@@ -415,7 +415,7 @@ struct Object
     void* unknown118;
 };
 
-struct Manager
+struct MemoryHeap
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -432,7 +432,7 @@ struct Manager
     virtual void unknown060(void* current);
 };
 
-extern Manager* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ArrayStaticBuffPOD_Scaleform_Render_Image_32_2_dtor(Object* object)
 {
@@ -463,7 +463,7 @@ struct Object
     void* unknown118;
 };
 
-struct Manager
+struct MemoryHeap
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -480,7 +480,7 @@ struct Manager
     virtual void unknown060(void* current);
 };
 
-extern Manager* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ArrayStaticBuffPOD_Scaleform_RefCountImpl_32_2_dtor(Object* object)
 {
@@ -573,7 +573,7 @@ extern "C" void Scaleform_GFx_StaticTextDef_dtor(StaticTextDef* self)
 
 // @f4 0x1422fe6b0
 namespace ns_Scaleform_GFx_StaticTextRecord_dtor {
-class ResourceReleaser
+class MemoryHeap
 {
 public:
     virtual void Unknown00();
@@ -599,7 +599,7 @@ struct PooledResourceHandle {
     void* ownedData;
 };
 
-extern ResourceReleaser* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_GFx_Resource_Release(void* data);
 
 // src: reasoned name (frees owned data unless it is external, then hands the resource back to the releaser)
@@ -613,10 +613,10 @@ void ReleasePooledResource(PooledResourceHandle* handle)
 
 // @f4 0x1422fe6f0
 namespace ns_Scaleform_GFx_StaticTextRecordList_dtor {
-class Type;
+class MemoryHeap;
 struct StaticTextRecordList;
 
-class Type
+class MemoryHeap
 {
 
 public:
@@ -640,7 +640,7 @@ struct StaticTextRecordList
 	unsigned __int64 Records_Data_Data;
 };
 
-extern Type* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_GFx_StaticTextRecordList_Clear();
 
 void Scaleform_GFx_StaticTextRecordList_dtor(StaticTextRecordList* apThis)
@@ -752,7 +752,7 @@ extern "C" HighlightDesc* Scaleform_GFx_StaticTextCharacter_HighlightDesc_scalar
 // @f4 0x1422fe920
 namespace ns_Scaleform_GFx_StaticTextCharacter_scalar_deleting_dtor {
 // The allocator; slot 12 frees an object.
-struct Allocator {
+struct MemoryHeap {
     virtual void Slot0();
     virtual void Slot1();
     virtual void Slot2();
@@ -767,7 +767,7 @@ struct Allocator {
     virtual void Slot11();
     virtual void Free(void* object);
 };
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct StaticTextCharacter {
     StaticTextCharacter* Scaleform_GFx_StaticTextCharacter_scalar_deleting_dtor(uint32_t flags);
@@ -966,7 +966,7 @@ namespace ns_Scaleform_AllocatorBaseLH_258_Alloc {
 // Interface reached through the process-wide dispatcher stored in Scaleform_Memory_pGlobalHeap.
 // The vtable slot at 0x70 dispatches a message given two pointer arguments and
 // an out parameter; src: reasoned from the executable's vtable layout.
-struct MessageDispatcher {
+struct MemoryHeap {
     virtual void slot00() = 0;
     virtual void slot01() = 0;
     virtual void slot02() = 0;
@@ -984,7 +984,7 @@ struct MessageDispatcher {
     virtual void dispatch(void* sender, void* data, int* outCode) = 0;
 };
 
-extern MessageDispatcher* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // State handed to the dispatcher: the first word carries the message code.
 struct DispatchState {
@@ -1003,21 +1003,21 @@ void Scaleform_AllocatorBaseLH_258_Alloc(void* pheapAddr, void* size)
 
 // @f4 0x1422fedf0
 namespace ns_Scaleform_ArrayBase_Clear_StaticTextRecord {
-struct Manager
+struct MemoryHeap
 {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void unknown048();
     virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060(void* pointer);
+    virtual void Realloc();
+    virtual void Free(void* pointer);
 };
 
 struct Object
@@ -1027,7 +1027,7 @@ struct Object
     uint64_t unknown010;
 };
 
-extern Manager* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ArrayBase_Clear_StaticTextRecord(Object* object)
 {
@@ -1038,7 +1038,7 @@ void Scaleform_ArrayBase_Clear_StaticTextRecord(Object* object)
     }
     if (object->pointer != NULL)
     {
-        Scaleform_Memory_pGlobalHeap->unknown060(object->pointer);
+        Scaleform_Memory_pGlobalHeap->Free(object->pointer);
         object->pointer = NULL;
     }
     object->unknown010 = 0ull;
@@ -1057,7 +1057,7 @@ struct Object
     void* unknown418;
 };
 
-struct Manager
+struct MemoryHeap
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -1074,7 +1074,7 @@ struct Manager
     virtual void unknown060(void* current);
 };
 
-extern Manager* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ArrayStaticBuffPOD_unsigned_char_1024_2_Clear(Object* object)
 {
@@ -1105,7 +1105,7 @@ struct Object
     void* unknown118;
 };
 
-struct Manager
+struct MemoryHeap
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -1122,7 +1122,7 @@ struct Manager
     virtual void unknown060(void* current);
 };
 
-extern Manager* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ArrayStaticBuffPOD_Scaleform_Render_Font_32_2_Clear(Object* object)
 {
@@ -1153,7 +1153,7 @@ struct Object
     void* unknown118;
 };
 
-struct Manager
+struct MemoryHeap
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -1170,7 +1170,7 @@ struct Manager
     virtual void unknown060(void* current);
 };
 
-extern Manager* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ArrayStaticBuffPOD_Scaleform_Render_Image_32_2_Clear(Object* object)
 {
@@ -1201,7 +1201,7 @@ struct Object
     void* unknown118;
 };
 
-struct Manager
+struct MemoryHeap
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -1218,7 +1218,7 @@ struct Manager
     virtual void unknown060(void* current);
 };
 
-extern Manager* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ArrayStaticBuffPOD_Scaleform_RefCountImpl_32_2_Clear(Object* object)
 {
@@ -1470,18 +1470,18 @@ struct MemoryHeap
 
 struct MovieImpl
 {
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09(); virtual void v0a(); virtual void v0b();
-    virtual void v0c(); virtual void v0d(); virtual void v0e(); virtual void v0f();
-    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
-    virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
-    virtual void v18(); virtual void v19(); virtual void v1a(); virtual void v1b();
-    virtual void v1c(); virtual void v1d(); virtual void v1e(); virtual void v1f();
-    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
-    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
-    virtual void v28(); virtual void v29(); virtual void v2a(); virtual void v2b();
-    virtual void v2c(); virtual void v2d(); virtual void v2e(); virtual void v2f();
+    virtual void v00(); virtual void GetMovieDef(); virtual void GetCurrentFrame(); virtual void HasLooped();
+    virtual void GotoFrame(); virtual void GotoLabeledFrame(); virtual void SetPlayState(); virtual void GetPlayState();
+    virtual void IsValid(); virtual void SetVisible(); virtual void GetVisible(); virtual void GetASTimerMs();
+    virtual void SetViewport(); virtual void GetViewport(); virtual void SetViewScaleMode(); virtual void GetViewScaleMode();
+    virtual void SetViewAlignment(); virtual void GetViewAlignment(); virtual void GetVisibleFrameRect(); virtual void GetSafeRect();
+    virtual void SetSafeRect(); virtual void SetEdgeAAMode(); virtual void GetEdgeAAMode(); virtual void Restart();
+    virtual void Advance(); virtual void Capture(); virtual void GetDisplayHandle(); virtual void SetCaptureThread();
+    virtual void ShutdownRendering(); virtual void IsShutdownRenderingComplete(); virtual void SetPause(); virtual void IsPaused();
+    virtual void SetBackgroundColor(); virtual void SetBackgroundAlpha(); virtual void GetBackgroundAlpha(); virtual void HandleEvent();
+    virtual void GetMouseState(); virtual void NotifyMouseState(); virtual void HitTest(); virtual void GetUserData();
+    virtual void SetUserData(); virtual void IsMovieFocused(); virtual void GetDirtyFlag(); virtual void SetMouseCursorCount();
+    virtual void GetMouseCursorCount(); virtual void SetControllerCount(); virtual void GetControllerCount(); virtual void GetStats();
     virtual MemoryHeap* GetMovieHeap();
 };
 

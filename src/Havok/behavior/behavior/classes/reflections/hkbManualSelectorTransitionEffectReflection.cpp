@@ -19,14 +19,14 @@ void finishLoadedObjecthkbManualSelectorTransitionEffect(void* apThis)
 namespace ns_cleanupLoadedObjecthkbManualSelectorTransitionEffect {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkbManualSelectorTransitionEffect;
 
-struct Object
+struct hkbManualSelectorTransitionEffect
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbManualSelectorTransitionEffect(Object* p)
+void cleanupLoadedObjecthkbManualSelectorTransitionEffect(hkbManualSelectorTransitionEffect* p)
 {
     p->vf0(0);
 }

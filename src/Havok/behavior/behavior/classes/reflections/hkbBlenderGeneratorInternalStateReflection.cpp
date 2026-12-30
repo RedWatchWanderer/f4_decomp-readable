@@ -25,14 +25,14 @@ void finishLoadedObjecthkbBlenderGeneratorInternalState(void* p)
 namespace ns_cleanupLoadedObjecthkbBlenderGeneratorInternalState {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
-struct Object;
+struct hkbBlenderGeneratorInternalState;
 
-struct Object
+struct hkbBlenderGeneratorInternalState
 {
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthkbBlenderGeneratorInternalState(Object* p)
+void cleanupLoadedObjecthkbBlenderGeneratorInternalState(hkbBlenderGeneratorInternalState* p)
 {
     p->vf0(0);
 }

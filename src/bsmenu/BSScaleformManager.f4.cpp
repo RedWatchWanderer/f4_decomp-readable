@@ -24,7 +24,7 @@ enum BSEventNotifyControl {
 // Sent once the Scaleform renderer exists.  src: PC_PDB_2019 (SFRendererInitializedEvent)
 
 // The global Scaleform heap; the class is not identified yet.
-class Unknown_Heap {
+class MemoryHeap {
 public:
     virtual void Unk00();
     virtual void Unk08();
@@ -39,7 +39,7 @@ public:
     virtual void* Alloc(size_t size, const void* info);
 };
 
-extern Unknown_Heap* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // The reference-counted base of Scaleform objects; the class is not identified yet.
 class Unknown_RefCounted {
@@ -82,9 +82,9 @@ public:
 };
 
 // The Scaleform movie loader; the class is not identified yet.
-class Loader {
+class StateBag {
 public:
-    virtual void Unk00();
+    virtual void GetStateBagImpl();
     virtual void Unk08();
     virtual void SetState(uint32_t aeState, Unknown_RefCounted* apState);
 };
@@ -110,7 +110,7 @@ public:
     virtual BSEventNotifyControl ProcessEvent(const SFRendererInitializedEvent& arEvent, BSTEventSource<SFRendererInitializedEvent>*);
 
     uint64_t unk08;
-    Loader* pLoader;
+    StateBag* pLoader;
     BSScaleformRenderer* pRenderer;
     void* spTextManager;
     Unknown_Ptr<BSScaleformImageLoader> spImageLoader;

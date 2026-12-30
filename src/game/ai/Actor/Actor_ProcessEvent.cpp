@@ -102,21 +102,21 @@ extern void BSAnimationGraphManager_ForEachAnimationGraph_HasRagdollFunctor(BSAn
 class GraphAccess {
 public:
   virtual ~GraphAccess();
-  virtual void Slot1();
-  virtual void Slot2();
-  virtual void Slot3();
+  virtual void NotifyAnimationGraphImpl();
+  virtual void EventSuccessfullyProcessed();
+  virtual void ModifyInitialAnimationStateImpl();
   virtual bool GetAnimationGraphManagerImpl(AnimationGraphManagerPtr &arspOut) const;
-  virtual void Slot5();
-  virtual void Slot6();
-  virtual void Slot7();
-  virtual void Slot8();
-  virtual void Slot9();
-  virtual void Slot10();
-  virtual void Slot11();
-  virtual void Slot12();
-  virtual void Slot13();
-  virtual void Slot14();
-  virtual void Slot15();
+  virtual void SetAnimationGraphManagerImpl();
+  virtual void PopulateGraphNodesToTarget();
+  virtual void ConstructAnimationGraph();
+  virtual void InitializeAnimationGraphVariables();
+  virtual void SetupAnimEventSinks();
+  virtual void DoFailedToLoadGraph();
+  virtual void CreateAnimationChannels();
+  virtual void PostCreateAnimationGraphManager();
+  virtual void PostChangeAnimationManager();
+  virtual void ShouldUpdateAnimation();
+  virtual void GetGraphVariableCacheSize();
   virtual void Slot16();
   virtual bool GetGraphVariableImpl(unsigned int aGraphVarId, bool &arOut) const;
   template <class Functor> void ForEachAnimationGraph(Functor &arFunctor) const {

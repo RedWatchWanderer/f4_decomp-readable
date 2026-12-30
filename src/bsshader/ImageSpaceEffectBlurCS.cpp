@@ -46,7 +46,7 @@ ImageSpaceEffectBlurCS* ImageSpaceEffectBlurCS_ctor(ImageSpaceEffectBlurCS* self
 namespace ns_ImageSpaceEffectBlurCS_dtor {
 struct ImageSpaceEffectBlurCS;
 struct Type1_30;
-class Type2_0;
+class ImageSpaceEffectParam;
 class Type3_8;
 
 struct ImageSpaceEffectBlurCS
@@ -61,11 +61,11 @@ struct ImageSpaceEffectBlurCS
 
 struct Type1_30
 {
-	Type2_0* p0;
+	ImageSpaceEffectParam* p0;
 	Type3_8* p8;
 };
 
-class Type2_0
+class ImageSpaceEffectParam
 {
 
 public:
@@ -85,7 +85,7 @@ void ImageSpaceEffect_dtor(ImageSpaceEffectBlurCS*);
 void ImageSpaceEffectBlurCS_dtor(ImageSpaceEffectBlurCS* apThis)
 {
 	apThis->pVtable = ImageSpaceEffectBlurCS_vftable;
-	Type2_0* v0 = apThis->pEffectParamList_m_pBase->p0;
+	ImageSpaceEffectParam* v0 = apThis->pEffectParamList_m_pBase->p0;
 	if (v0)
 	{
 	v0->V0(1);

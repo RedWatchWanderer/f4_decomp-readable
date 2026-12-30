@@ -674,7 +674,7 @@ struct Object
     Buffer* buffer;
 };
 
-struct Allocator
+struct MemoryHeap
 {
     virtual void unknown000() = 0;
     virtual void unknown008() = 0;
@@ -691,7 +691,7 @@ struct Allocator
     virtual void unknown060(Buffer* buffer) = 0;
 };
 
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_HashSet_dtor_ASStringNode_324(Object* object)
 {
@@ -730,7 +730,7 @@ struct Object
     Buffer* buffer;
 };
 
-struct Allocator
+struct MemoryHeap
 {
     virtual void unknown000() = 0;
     virtual void unknown008() = 0;
@@ -747,7 +747,7 @@ struct Allocator
     virtual void unknown060(Buffer* buffer) = 0;
 };
 
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_HashSetBase_dtor_ASStringNode_ASStringNodeHashFunc(Object* object)
 {
@@ -786,7 +786,7 @@ struct Object
     Buffer* buffer;
 };
 
-struct Allocator
+struct MemoryHeap
 {
     virtual void unknown000() = 0;
     virtual void unknown008() = 0;
@@ -803,7 +803,7 @@ struct Allocator
     virtual void unknown060(Buffer* buffer) = 0;
 };
 
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_HashSetUncachedLH_dtor_ASStringNode(Object* object)
 {
@@ -1080,9 +1080,9 @@ bool Scaleform_GFx_ASString_operator_lt(Object* apArg1, Object2* str)
 
 // @f4 0x1421ab8a0
 namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_ASStringManager {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -1099,7 +1099,7 @@ struct Object
     virtual void vf12(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImplCore_dtor(void*, int);
 
 void* Scaleform_RefCountBase_scalar_deleting_dtor_ASStringManager(void* apArg1, int apArg2)
@@ -1115,26 +1115,26 @@ void* Scaleform_RefCountBase_scalar_deleting_dtor_ASStringManager(void* apArg1, 
 
 // @f4 0x1421ab8e0
 namespace ns_Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountImpl_324 {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void CreateArena();
+    virtual void DestroyArena();
+    virtual void ArenaIsEmpty();
+    virtual void CreateHeap();
+    virtual void SetLimitHandler();
+    virtual void SetLimit();
+    virtual void AddRef();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
     virtual void vf12(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImplCore_dtor(void*, int);
 
 void* Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountImpl_324(void* apArg1, int apArg2)
@@ -1150,9 +1150,9 @@ void* Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountImpl_324(void*
 
 // @f4 0x1421ab920
 namespace ns_Scaleform_GFx_ASStringManager_scalar_deleting_dtor {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -1169,7 +1169,7 @@ struct Object
     virtual void vf12(void*);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_GFx_ASStringManager_dtor(void*, int);
 
 void* Scaleform_GFx_ASStringManager_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1261,7 +1261,7 @@ ASStringNode* ASStringManager::AllocStringNode()
 // @f4 0x1421aba20
 namespace ns_Scaleform_GFx_ASStringManager_AllocTextBuffer {
 struct ASStringManager;
-struct Object2;
+struct MemoryHeap;
 
 struct ASStringManager
 {
@@ -1277,13 +1277,13 @@ struct ASStringManager
     virtual void vf9();
     virtual void* vf10(unsigned __int64, int);
     uint8_t pad8[0x10];
-    Object2* m18;
+    MemoryHeap* m18;
     uint8_t pad20[0x10];
     void* m30;
     void* AllocTextBuffer(unsigned __int64 apArg2);
 };
 
-struct Object2
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -1295,7 +1295,7 @@ struct Object2
     virtual void vf7();
     virtual void vf8();
     virtual void vf9();
-    virtual void* vf10(unsigned __int64, int);
+    virtual void* DestroyArena(unsigned __int64, int);
 };
 
 void Scaleform_GFx_ASStringManager_AllocateTextBuffers(ASStringManager*, unsigned __int64);
@@ -1319,7 +1319,7 @@ void* ASStringManager::AllocTextBuffer(unsigned __int64 length)
     }
     else
     {
-        return m18->vf10(length + 1, 0);
+        return m18->DestroyArena(length + 1, 0);
     }
 }
 }   // namespace ns_Scaleform_GFx_ASStringManager_AllocTextBuffer
@@ -1616,7 +1616,7 @@ struct Object
     Buffer* buffer;
 };
 
-struct Allocator
+struct MemoryHeap
 {
     virtual void unknown000() = 0;
     virtual void unknown008() = 0;
@@ -1633,7 +1633,7 @@ struct Allocator
     virtual void unknown060(Buffer* buffer) = 0;
 };
 
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_HashSetBase_Clear_ASStringNodeHashFunc_324(Object* object)
 {
@@ -2945,8 +2945,8 @@ struct String {
 };
 
 struct StringData {
-    uint32_t unk00;
-    uint32_t unk04;
+    uint32_t uiAliasID;
+    uint32_t uiFullNameFormID;
     long refCount;
     char text[1];
 };
@@ -3004,7 +3004,7 @@ struct ASStringManager
     void FreeStringNode(ASStringNode* node);
 };
 
-struct FreeList
+struct MemoryHeap
 {
     virtual void unk00();
     virtual void unk08();
@@ -3021,7 +3021,7 @@ struct FreeList
     virtual void unk60(void* node);
 };
 
-extern FreeList* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void ASStringManager::FreeStringNode(ASStringNode* pnode)
 {
@@ -3037,7 +3037,7 @@ void ASStringManager::FreeStringNode(ASStringNode* pnode)
             }
             else
             {
-                FreeList* freeList = Scaleform_Memory_pGlobalHeap;
+                MemoryHeap* freeList = Scaleform_Memory_pGlobalHeap;
                 freeList->unk60(old);
             }
         }
